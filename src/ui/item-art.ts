@@ -150,6 +150,10 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
   // Do not give the painter an address to request for either of those.
   const enemy = screen === 'codex_bestiary' && el.picture?.match(/^art\/cache\/(enemy_la[1-8]_[a-z0-9_]+)(\.phase[23])?\.webp$/);
   if (enemy && (el.darken || el.name?.startsWith('unmet '))) return null;
+  if (el.name === 'Victory player standard' && el.picture?.startsWith(COMPOSED_AT + 'banner_') && el.picture.endsWith(KIND)) {
+    const id = el.picture.slice(COMPOSED_AT.length, -KIND.length);
+    if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
+  }
   // Only the World Map binder supplies these already-packed addresses. Neither the menu rows nor the
   // save-card thumbnails serve the realm; all other layouts keep the ordinary picture lookup below.
   if (screen === 'world_map' && el.picture !== undefined &&

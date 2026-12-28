@@ -9,7 +9,8 @@ import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, share } 
 import type { Binder } from '../bind';
 import { FADE_OF } from '../compose';
 import type { RunUi } from '../flow';
-import { ITEM_IDS, showItem, shownItem } from '../item-art';
+import { ITEM_IDS, composedPicture, showItem, shownItem } from '../item-art';
+import type { RunUiFacts } from '../run-moments';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { LINE_HEIGHT, growOwnWords, needOf, over, panesOf, widestPiece, wordWidth } from '../own-words';
 import { layPlainRule, layPointedRules } from '../pointed-rule';
@@ -22,7 +23,7 @@ import { BANNER_FORM, roomOfMoment, roomedMoment } from './g2/banner-room';
 import { layLines, topIn } from './g2/row-lines';
 import { settledOf } from './g2/settled';
 import type { Settled } from './g2/settled';
-import { ITEMS, deedTarget } from './store';
+import { ITEMS, deedTarget, itemOf, kindOf } from './store';
 import { LANDS } from './world_map';
 
 export const screens = ['victory', 'defeat'] as const;
@@ -1815,7 +1816,30 @@ export const bind: Binder = (elements, ctx) => {
   bindEnded(elements, ctx);
   layPointedRules(elements);
   layPlainRules(elements);
+  if (ctx.screen === 'victory') hangStandard(elements, (ctx.ui as RunUiFacts).look);
 };
+
+// Keep the pole on the frame, left of both the crest and title, above the first stat.
+const bannerKind = kindOf('banners');
+function hangStandard(elements: LayoutElement[], look: RunUiFacts['look']): void {
+  if (!bannerKind || !look) return;
+  const worn = itemOf(look[bannerKind] ?? '');
+  if (!worn || worn.tab !== 'banners' || worn.id === 'banner_default') return;
+  const panel = elements.find(el => el.part === PANEL)?.box;
+  const crest = named(elements, 'Victory panel head crest')?.box;
+  const title = named(elements, 'Victory panel head word')?.box;
+  const stats = elements.find(el => el.part === 'plate.stat')?.box;
+  if (!panel || !crest || !title || !stats) return;
+  const inset = stats[X]! - panel[X]!;
+  const space = Math.min(crest[X]!, title[X]!) - inset * 2;
+  const height = stats[Y]! - panel[Y]! - inset / 2;
+  if (space <= 0 || height <= 0) return;
+  const width = Math.min(space, height * 0.85);
+  elements.push({
+    name: 'Victory player standard', picture: composedPicture(worn.id), fit: 'contain',
+    box: [stats[X]!, panel[Y]!, width, Math.min(height, width / 0.85)],
+  });
+}
 /**
  * THE PLAIN RULE OVER THE GOLD BLOCK (the look sample's lines defeat 98 and victory 103; src/ui/pointed-rule.ts
  * `layPlainRule`): the hairline by code over the gold's sum is the kit's plain rule with no star, in the band
