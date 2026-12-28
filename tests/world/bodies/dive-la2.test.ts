@@ -9,7 +9,52 @@ import { fieldBend } from '../../../src/world/bodies/field-bends';
 import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
+import { made, step } from '../../sim/weapons/made_loop';
 import { recorder } from '../marks/raster';
+
+it('keeps the Rookery Call owl on its own orbit and single Dive, never a cleared or child copy', () => {
+  const run = made('LA2.4', null);
+  const { state, ctx } = run.sim;
+  state.due.bossWarning = 1;
+  run.modules.boss.warning(state, ctx);
+  const scene = new SceneModel();
+  const seen = new Set<string>();
+  let id: number | undefined;
+  for (let i = 0; i < ctx.ticks(40) && seen.size < 3; i++) {
+    const events = step(run);
+    id ??= state.enemies.find(e => e.form === 'helper' && !e.gone)?.id;
+    if (id === undefined) continue;
+    scene.tick(state, events);
+    const row = scene.list(state, 0).find(r => r.kind === 'enemy' && r.id === id);
+    if (!row || row.state === 'recover') continue;
+    const phase = row.state ?? 'orbit';
+    if (seen.has(phase)) continue;
+    const key = 'field-la2/' + row.look + (row.state ? '_' + row.state : '');
+    const pose = (patch: Partial<WorldItem>) => diveBendLA2({ ...row, ...patch },
+      recorder(0, state.clock.tick).sink, key, 0, 0, 192, 141, 0);
+    expect(row.look).toBe('enemy_la2_night_owlkin');
+    expect(pose({ fieldRecruit: true })).toBeDefined();
+    expect(pose({ fieldRecruit: false })).toBeUndefined();
+    expect(pose({ form: 'event', fieldRecruit: undefined })).toBeUndefined();
+    expect(pose({ fieldRecruit: true, splitterAge: 0 })).toBeUndefined();
+    expect(pose({ fieldRecruit: true, clearedAt: state.clock.tick })).toBeUndefined();
+    if (row.state) {
+      expect(row.card).toBe('Dive, Flier');
+      expect(pose({ fieldRecruit: true, card: 'Echo Dive, elite Flier' })).toBeUndefined();
+    }
+    seen.add(phase);
+  }
+  expect(seen).toEqual(new Set(['orbit', 'tell', 'strike']));
+  const boss = state.enemies.find(e => e.id === state.boss!.enemyId)!;
+  const hit = { enemyId: boss.id, amount: boss.maxHp * 2, weapon: 'test-weapon', crit: false };
+  expect(run.modules.boss.damage(state, ctx, boss, hit).killed).toBe(true);
+  scene.tick(state, step(run));
+  expect(state.hazards.some(h => h.ownerId === id && h.phase === 'live')).toBe(false);
+  for (const row of scene.list(state, 0).filter(r => r.kind === 'enemy' && r.id === id)) {
+    expect(diveBendLA2(row, recorder(0, state.clock.tick).sink,
+      'field-la2/' + row.look, 0, 0, 192, 141, 0)).toBeUndefined();
+  }
+});
 
 it('beats above and below the harness during a live Night Owlkin orbit, outside Dive', () => {
   const bed = makeBed();
