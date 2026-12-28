@@ -135,7 +135,9 @@ it('grounds the Dire Wolf and phase-three Warden after impact, then fades their 
     layItem(item, { now, add: () => { throw new Error('stand-in'); }, picture: (...args) => { calls.push(args); } });
     return calls.at(-1);
   }
-  hold(pack);
+  // Exercise the fallback even after the optional finale group ships.
+  hold({ ...pack, frames: { ...falls.frames, [key]: pack.frames[key]!,
+    [lordKey]: pack.frames[lordKey]!, [three]: pack.frames[three]! } });
   try {
     const life = ticksOf(regularClipTable().deathS);
     const hit = draw(0)!;
@@ -166,6 +168,45 @@ it('grounds the Dire Wolf and phase-three Warden after impact, then fades their 
     drop(falls);
     expect(draw(100)![0]).toBe(three);
   } finally { drop(pack); }
+});
+
+it('holds the six timed lord cuts through the dead handoff without replaying a hit or standing up', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const phase = pack.frames[lordKey + '_phase3']!;
+  const prefix = 'finale-la2/' + lord + '_k';
+  const keys = { ...pack, frames: Object.fromEntries(Array.from({ length: 6 }, (_, i) => [prefix + (i + 1), phase])) };
+  const item = blankItem();
+  const start = 91, end = start + ticksOf(3);
+  Object.assign(item, { kind: 'enemy', look: lord, form: 'boss', size: 0.72, picture: 3, facing: -1,
+    state: 'dying', stateSince: start, until: end, x: 4, y: 7, flags: FLAG.flash });
+  const draw = (now: number) => {
+    const bodies: Parameters<WorldSink['picture']>[] = [];
+    layItem(item, { now, add: () => { throw new Error('stand-in'); },
+      picture: (...args) => { bodies.push(args); }, shapeOf: () => { throw new Error('duplicate hit'); } });
+    return bodies.at(-1);
+  };
+  hold(pack);
+  hold(keys);
+  try {
+    for (let i = 0; i < 6; i++) {
+      const at = start + i * ticksOf(0.5);
+      const pose = draw(at)!;
+      expect(pose.slice(0, 3)).toEqual([prefix + (i + 1), 4, 7]);
+      expect(pose.slice(8, 10)).toEqual([phase.ax, phase.ay]);
+      expect(draw(at + ticksOf(0.5) - 0.01)).toEqual(pose);
+    }
+    const last = draw(end - 1);
+    item.flags = FLAG.reduceMotion | FLAG.hitTint;
+    expect(draw(end - 1)).toEqual(last);
+    item.state = undefined; item.picture = undefined; item.deadAt = end;
+    expect(draw(end)).toEqual(last);
+    const gone = end + ticksOf(settingNumber('boss_death_fall_s'));
+    expect(draw(gone - 1)![7]).toBeLessThan(1);
+    expect(draw(gone)).toBeUndefined();
+    drop({ ...keys, frames: { [prefix + 2]: phase } });
+    item.flags = 0;
+    expect(draw(end)![0]).toBe(lordKey + '_fall');
+  } finally { drop(keys); drop(pack); }
 });
 
 it('uses the live lord picture for the body, flash and fall, falling directly back to base when absent', () => {
