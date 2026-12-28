@@ -598,6 +598,8 @@ describe('F3 Glacier Draws In', () => {
         toGate(f);
         expect(own(f)).toMatchObject({ step: 'break', phase: 3 });
         expect(keyed(f)).toBe(false);
+        // Finish the shrink before the break ends; a late rider enters a separate rim wait.
+        rideTo(f, ringOf(f));
         until(f, () => { expect(keyed(f)).toBe(false); return own(f).step !== 'break'; }, 'the break ends');
       });
 
