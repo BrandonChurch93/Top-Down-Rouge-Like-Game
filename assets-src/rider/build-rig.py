@@ -56,6 +56,7 @@ sys.path.insert(0, MOUNT)
 import frostcut  # noqa: E402  (assets-src/mount-destrier/frostcut.py: the frost's frames)
 import wingcut   # noqa: E402  (assets-src/mount-destrier/wingcut.py: the near wing's frames)
 import holycut   # noqa: E402  (assets-src/mount-destrier/holycut.py: the three pictures of Holy stage 3)
+import halocut   # noqa: E402  (the plain rings of Holy stages 1 and 2)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets are cut apart
 
@@ -845,6 +846,7 @@ def main():
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
     write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px) + frost_more + wing_more + holy_more,
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
+    halocut.cut()
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
     stood = sorted(os.path.join(MOUNT, d, f) for d in ('keys', 'edge', 'frost') for f in os.listdir(os.path.join(MOUNT, d)) if f.endswith('.png') and (d == 'frost' or f.startswith('horse-')))

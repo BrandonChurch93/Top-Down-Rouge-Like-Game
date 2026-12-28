@@ -104,7 +104,7 @@ describe('the painter with the wing', () => {
     }
   });
 
-  it('lays the folded wing of the horse\'s key once, straight after the mane\'s edge and under the cape and the knight, at the horse\'s own place, size and turn; all else as without', () => {
+  it('lays one folded wing after the mane edge, then the bright halo, both under the cape and knight; the wing follows the horse exactly', () => {
     for (const over of [{}, { speed: 0 }, { facing: -1 as const }] as Partial<WorldItem>[]) {
       for (const now of [0, 7, 31]) {
         const plain = paint(over, now), holy = paint({ ...over, look: LOOK }, now);
@@ -113,8 +113,9 @@ describe('the painter with the wing', () => {
         const at = holy.findIndex((l) => l.frame === name);
         expect(holy.filter(winged).map((l) => l.frame)).toEqual([name]);
         expect(holy[at - 1]!.frame).toBe(`${MOUNT}/edge-${pose.mane}`);
-        expect(holy[at + 1]!.frame.startsWith('rider/')).toBe(true);
-        expect(holy.filter((_, i) => i !== at)).toEqual(plain);
+        expect(holy[at + 1]!.frame).toBe(`${MOUNT}/bright-halo`);
+        expect(holy[at + 2]!.frame.startsWith('rider/')).toBe(true);
+        expect(holy.filter((_, i) => i !== at && i !== at + 1)).toEqual(plain);
         const horse = holy.find((l) => l.frame === `${MOUNT}/horse-${pose.state}`)!;
         expect({ ...holy[at]!, frame: '' }).toEqual({ ...horse, frame: '' });
       }

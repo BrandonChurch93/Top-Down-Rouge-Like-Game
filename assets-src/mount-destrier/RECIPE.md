@@ -2,6 +2,14 @@
 
 Kept by knight_painter (Q4, P5 of `work/SAMPLE-MAP.md` 3.2). Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
+## Holy, the two plain rings (Y16897)
+
+The Holy row of `game-plan/GAME-PLAN-systems.md` §7 calls for a thin gold halo, a brighter halo with the folded wings, then a rayed ring. The first two now come from the plain ring on the right of the existing far wing sheet `original/t2_wing.png` (SHA256 `5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358`; the prompt and inputs are recorded below). No new generation. The third keeps its own cut.
+
+From the repository root: `python3 -B assets-src/mount-destrier/halocut.py` on the existing horse, or the normal `assets-src/rider/build-rig.py` rebuild, which now also runs that cut. Pack with `node pipeline/art/pack.mjs --out <fresh-output-directory>` and use its common pack. The script isolates the ring by alpha, anchors the hole and resamples premultiplied with Lanczos. PICK: Halo keeps the painted width of `wing-marks.json` and warms the centre (RGB multipliers 1, .84, .51). Wings of Light keeps the brighter original ivory and grows a quarter wider. Both use the rayed ring's moving socket behind the knight, with no change to any motion, hit shape or rule.
+
+The two cuts are `halo/thin-halo.png` and `halo/bright-halo.png`. `tests/world/rider/level-mutation.test.ts` checks the actual frame names from a first-level fixture using Knight's Lance grants and evolution. This checks the level's draw calls, not whether every pixel is legible on every device.
+
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
