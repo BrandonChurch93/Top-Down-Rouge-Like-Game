@@ -41,10 +41,11 @@ it.each<Record<string, string>>([
   }
 });
 
-it('keeps the initial starter on the saved rider after fusion and a different Loadout selection', async () => {
+it('keeps the initial starter and earned mutation ranks after fusion and a different Loadout selection', async () => {
   const saves = createSaves({ door: memoryDoor() });
   await saves.open();
   const start = firstRideStart();
+  start.poolUnlocks.push('saints_ray');
   start.loadout = { starter: 'spiked_flail', mount: 'mount_giant_boar' };
   await saves.changeAccount(a => {
     a.unlocks.mounts.push(start.loadout.mount);
@@ -61,7 +62,12 @@ it('keeps the initial starter on the saved rider after fusion and a different Lo
   const recipe = ctx.modules.weapons.readyRecipes(state, ctx).find(r => r.into === 'comet_flail')!;
   ctx.modules.weapons.applyRecipe(state, ctx, recipe);
   expect(state.build.weapons.map(w => w.item)).toEqual(['comet_flail']);
+  ctx.modules.cards.grant(state, ctx, 'saints_ray');
+  sim.step([{ type: 'background' }]);
   expect((await saves.checkpoint(sim.saved(), 'background')).saved).toBe(true);
+  expect(saves.run()).toMatchObject({ kind: 'ready', state: { build: {
+    weapons: [{ item: 'comet_flail' }, { item: 'saints_ray' }],
+  } } });
   await saves.changeAccount(a => { a.loadout = firstRideStart().loadout; });
 
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
@@ -72,6 +78,7 @@ it('keeps the initial starter on the saved rider after fusion and a different Lo
     const laid = bound(id, file, null, core.ui(), true, undefined, core.view());
     expect(named(laid.elements, RIDER_AT), id).toMatchObject({
       part: 'picture.mount_giant_boar', starter: 'spiked_flail',
+      stages: { fire: 3, blight: 3, holy: 1 },
     });
   }
 });
