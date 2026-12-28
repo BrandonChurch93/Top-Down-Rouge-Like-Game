@@ -164,12 +164,16 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   play.ys = spots.map((p) => p.y);
   // The cues (l.367): "Neutral broken spawn circles at child spots". They hurt nothing: spent on the tick
   // their tell ends.
-  play.marks = spots.map((p) => addHazard(state, {
-    ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x: p.x, y: p.y, r: num(heading, 'circleRadius_L') }, liveAt: k.until, endAt: k.until, once: true, raw: 0,
-    effect: 'none',
-    own: { hand: CUE, effect: 'none' },
-  }).id);
+  play.marks = spots.map((p) => {
+    const shape = { kind: 'circle' as const, x: p.x, y: p.y, r: num(heading, 'circleRadius_L') };
+    return addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: NEUTRAL_CLASS, phase: 'tell',
+      shape, liveAt: k.until, endAt: k.until, once: true, raw: 0,
+      mark: { kind: 'spot', shape: { ...shape }, from: state.clock.tick },
+      effect: 'none',
+      own: { hand: CUE, effect: 'none' },
+    }).id;
+  });
   k.hz = -1;
   if (!ringed(heading)) return;
   // The ring (l.389, l.400): a Landing ring, whose disk "deals Graze once on that beat" (l.391).
