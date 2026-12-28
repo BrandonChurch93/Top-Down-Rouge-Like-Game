@@ -243,8 +243,8 @@ interface Laid { id: number; x: number; y: number; landed: Place; low: boolean; 
  * PICK (the addendum words no third finger that rests when the aim thumb lifts; l.279 of the stick, by
  * likeness): a touch passed over does not aim later; a new touch does. To undo: clear `passed` where the aim
  * thumb lifts.
- * PICK (rule 4: "Any grace beyond this, for two thumbs that land a few steps apart, is the team's pick"): none.
- * "One step" is the time between two tellings of `step`. To undo: settle the riding thumb some steps late.
+ * A lone floating thumb rides immediately, but until its first steer a low thumb landing to its left can
+ * take the stick. That keeps the lesson's left/right pairing across frames without delaying a solo ride.
  * OFF (rule 6): the first touch to land in the low part while no thumb rides is the stick, as it was; no touch
  * aims; every other is ignored.
  * The stick's own names for a screen that stands over the ride (`waits`, `slid`, `lifted`, `turns`, `anew`) are
@@ -254,6 +254,7 @@ export class Thumbs {
   /** The stick of the riding thumb. */
   readonly stick: TouchStick;
   private laid: Laid[] = [];
+  private provisional: number | null = null;
   /** `at`: where the aim thumb is now, for its drawn knob (rule 7); the direction is not read from it. */
   private aimer: { id: number; anchor: Place; at: Place; dir: Place | null } | null = null;
   /** `reachPx`, `read`: as the stick's. `read` is asked the flag of the second thumb too, at each step. */
@@ -282,7 +283,7 @@ export class Thumbs {
     touch.trail?.push({ x, y, aim });
   }
   lifts(id: number): void {
-    if (this.stick.pointer === id) { this.stick.end(); return; }
+    if (this.stick.pointer === id) { this.provisional = null; this.stick.end(); return; }
     if (this.aimer !== null && this.aimer.id === id) { this.aimer = null; return; }
     this.laid = this.laid.filter((t) => t.id !== id);
   }
@@ -316,12 +317,23 @@ export class Thumbs {
   step(restAt: Place): void {
     const on = String(this.read(SECOND_THUMB)) === flagWords()[0];
     if (!on) this.aimer = null;
+    if (on && this.provisional !== null && this.stick.pointer === this.provisional && this.laid.length) {
+      const anchor = this.stick.middle(), at = this.stick.finger();
+      if (anchor && at && this.laid.some(t => t.trail !== null && t.low && !t.passed && t.landed.x < anchor.x)) {
+        // Both may have dragged since the last reading. Keep the right thumb's original anchor and
+        // let the ordinary landing path replay the left thumb's trail in this same reading.
+        this.aimer = { id: this.provisional, anchor, at, dir: null };
+        this.tell(at);
+        this.stick.end();
+      }
+    }
     if (this.stick.pointer === null) {
       const can = this.laid.filter((t) => t.trail !== null && t.low);
       const rider = can.length === 0 ? null : on ? can.reduce((left, t) => (t.landed.x < left.landed.x ? t : left)) : can[0]!;
       if (rider !== null) {
         this.laid = this.laid.filter((t) => t !== rider);
         this.stick.begin(rider.id, rider.landed.x, rider.landed.y, restAt);
+        this.provisional = on && !rider.passed && this.read(MODE) === 'floating' ? rider.id : null;
         for (const p of rider.trail ?? []) this.stick.move(p.x, p.y);
       }
     }
@@ -332,6 +344,10 @@ export class Thumbs {
         this.aimer = { id: first.id, anchor: first.trail !== null ? { ...first.landed } : { x: first.x, y: first.y }, at: { x: first.x, y: first.y }, dir: null };
         for (const p of first.trail ?? []) this.tell(p.aim ?? p);
       }
+    }
+    if (this.provisional !== null) {
+      const steer = this.stick.steer();
+      if (!on || this.aimer || steer.x || steer.y) this.provisional = null;
     }
     // A touch waits to aim only while the setting is on, no thumb rides and none aims; else it is passed over.
     const waits = on && this.stick.pointer === null && this.aimer === null;
