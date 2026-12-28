@@ -1,10 +1,48 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
 import { sharedStatus } from '../../src/sim/contract/index';
 import { bodyId } from '../../src/sim/enemies/index';
 import { diveBendLA4 } from '../../src/world/bodies/dive-la4';
 import { FLAG } from '../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
 import { item, recorder } from './marks/raster';
+
+it('beats above the claws on both free-flight cuts after the actual Dive ends', () => {
+  const bed = makeBed(undefined, VIEW_OF_ONE, 'LA4.4');
+  const { state, ctx } = bed;
+  const rider = state.rider.pos;
+  const bird = bed.put(bodyId(bed.data, 'LA4', 'Desert Roc-Chick'), 'regular', { x: rider.x - 2.3, y: rider.y });
+  const scene = new SceneModel();
+  let recovered = false;
+  const strokes: number[] = [];
+  for (let i = 0; i < ctx.ticks(12); i++) {
+    bed.step();
+    state.run.gateTick = state.clock.tick;
+    scene.tick(state, bed.events.splice(0));
+    if (bird.act) {
+      if (strokes.length) break;
+      recovered ||= bird.act.state === 'recover';
+      continue;
+    }
+    if (!recovered) continue;
+    const row = scene.list(state, .5).find(x => x.id === bird.id && x.kind === 'enemy')!;
+    expect(row.state).toBeUndefined();
+    expect(row.card).toBeFalsy();
+    const now = state.clock.tick + .5;
+    const key = 'field-la4/' + row.look;
+    const bend = (cut: string, w = 1, flags = row.flags) =>
+      diveBendLA4({ ...row, flags }, recorder(0, now).sink, cut, 0, 0, w, 1, 0);
+    const pose = bend(key)!;
+    expect(pose.from).toBeLessThan(0);
+    expect(bend('field-la4-tough/' + row.look + '_stride', -1)).toEqual({ ...pose, dx: -pose.dx });
+    expect(bend(key + '_strike')).toBeUndefined();
+    expect(bend(key, 1, FLAG.reduceMotion)).toBeUndefined();
+    expect(bend(key, 1, FLAG.stunned)).toBeUndefined();
+    strokes.push(pose.dy);
+    if (strokes.length >= ctx.ticks(1)) break;
+  }
+  expect(Math.max(...strokes) - Math.min(...strokes)).toBeGreaterThan(.15);
+});
 
 it('banks both Roc cuts, seats the claws on the real live tick and skips a rooted descent', () => {
   for (const root of [false, true]) {

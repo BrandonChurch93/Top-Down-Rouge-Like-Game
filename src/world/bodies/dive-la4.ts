@@ -1,6 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
-import { ticksOf } from '../../sim/contract/ticks';
+import { stepSeconds, ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const ROC = 'enemy_la4_desert_roc_chick';
@@ -13,12 +13,28 @@ function smooth(t: number): number {
 
 export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== ROC || item.form !== 'regular' || item.card !== DIVE || item.deadAt !== undefined ||
+  if (item.look !== ROC || item.form !== 'regular' || item.deadAt !== undefined ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
-    item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
+    sink.now === undefined) return;
+  const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + ROC : 'field-la4/' + ROC;
+  if (!item.card && item.state === undefined) {
+    if (item.heldSince !== undefined || item.pale !== undefined || item.glamour ||
+        item.since === undefined || (key !== base && key !== base + '_stride')) return;
+    const age = sink.now - item.since - (item.heldTicks ?? 0);
+    if (age < 0) return;
+    // Match field-motion's half-beat: the near wing is already down on
+    // _stride. Hinge through row 40, above the trailing feet on both cuts.
+    const speed = item.speed ?? 0;
+    const hz = speed > 0 ? Math.min(4, 1.6 + speed * .34) : 1.6;
+    const beat = age * stepSeconds() * 2 * Math.PI * hz + item.id * 2.4;
+    const dx = w * .045 * Math.cos(beat), dy = h * .13 * Math.sin(beat);
+    return { from: -.46*h, to: -.94*h,
+      dx: dx * Math.cos(rot) - dy * Math.sin(rot),
+      dy: dx * Math.sin(rot) + dy * Math.cos(rot) };
+  }
+  if (item.card !== DIVE || item.stateSince === undefined || item.until === undefined) return;
   const time = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (time < 0 || time >= span) return;
-  const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + ROC : 'field-la4/' + ROC;
   const p = time / span;
   // Both 192 x 123 paintings put the wing joint near row 40 and talons at
   // the foot. A hinge below the foot lifts even the talons above the shadow.
