@@ -1,7 +1,8 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
-import { stepSeconds, ticksOf } from '../../sim/contract/ticks';
+import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 function ease(t: number) {
   const k = Math.max(0, Math.min(1, t));
@@ -18,20 +19,24 @@ export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   if (!card && state === undefined) {
     // Regular fliers have no boss pose on the scene row. The two orbit
     // cuts share the shoulder at row 81 but put the primaries on opposite sides.
-    const speed = item.speed ?? 0;
-    if (!(speed > 0) || !(h > 0) || !w || sink.now === undefined || item.pale !== undefined ||
+    if (!(h > 0) || !w || sink.now === undefined || item.pale !== undefined ||
       item.glamour || item.pose === 'out' || item.pose === 'under' ||
       item.flags & (FLAG.untargetable | FLAG.reduceMotion | FLAG.open)) return;
     const base = (key.startsWith('field-la2-tough/') ? 'field-la2-tough/' : 'field-la2/') + item.look;
     const down = key === base + '_stride';
     if (!down && key !== base) return;
-    // Match field-motion's half-beat. Fold the tips toward one another
-    // at the cut change and extend them at the crest of each stroke.
-    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
-    const phase = age * stepSeconds() * Math.PI * 2 * Math.min(4, 1.6 + speed*.34) + item.id*2.4;
+    // The orbiter still beats its wings when steering briefly stops.
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    const phase = 2*Math.PI*cycle;
     const sweep = Math.sin(phase);
-    const dx = w * .047 * Math.cos(phase);
-    const dy = h * (down ? -.115 + .15*sweep : .16 + .205*sweep);
+    // Trail the bars behind the breast on entry, then cup the wing into
+    // the turn. The talons share the lower rows; keep that stroke shorter.
+    const trail = 1 - ease(arrival/.58);
+    const bank = ease((arrival-.18)/.38) - ease((arrival-.56)/.44);
+    const dx = w * (.045*Math.cos(phase) - .103*trail + .054*bank);
+    const dy = h * (down
+      ? -.128 + .158*sweep - .042*bank
+      : .19 + .238*sweep + .047*trail + .066*bank);
     return {
       from: -h*60/141, to: -h*(down ? 14 : 126)/141,
       dx: Math.cos(rot)*dx - Math.sin(rot)*dy,
