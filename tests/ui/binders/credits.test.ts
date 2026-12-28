@@ -1,4 +1,4 @@
-// The Credits' binder: an empty well (the plan writes no name: LR103), the moment of each road to the screen,
+// The Credits' binder: a painted well while there are no names, the moment of each road to the screen,
 // and the run's own HUD under the viewing from a paused run. Every expectation is read from the data, from
 // the state or from the layout as carried.
 import '../fit/limit-files';
@@ -19,12 +19,22 @@ const files = everyFile(SCREEN);
 const TO_MAP = 'menu.credits.to_map';
 
 describe('the binder of the Credits', () => {
-  it('is found by its file; the plan writes no name, so none is shown and the well is empty in every file', () => {
+  it('uses the title art inside the blank well without adding names or controls', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(shownView().names).toEqual([]);
     for (const { file } of files) {
       const elements = boundBy(bind, SCREEN, file);
-      expect(kids(named(elements, WELL)!)).toEqual([]);
+      const well = named(elements, WELL)!;
+      expect(kids(well).map(el => el.part)).toEqual(['art.title.lettering.computer', 'art.title.rider']);
+      for (const el of kids(well)) {
+        const [x, y, width, height] = el.box!;
+        expect(x!).toBeGreaterThanOrEqual(0);
+        expect(y!).toBeGreaterThanOrEqual(0);
+        expect(x! + width!).toBeLessThanOrEqual(well.box![2]!);
+        expect(y! + height!).toBeLessThanOrEqual(well.box![3]!);
+        expect(el.text ?? el.text_key ?? el.control).toBeUndefined();
+      }
+      well.children = [];
       expect(elements).toEqual(file.elements);
       expect(said([...each(elements)].find((el) => el.text_key === 'menu.credits.title')!)).toBe(words('menu.credits.title'));
     }
@@ -60,7 +70,7 @@ describe('the binder of the Credits', () => {
       expect(line('run.hud.kills')).toBe(words('run.hud.kills', { kills: count(state.stats.kills) }));
       expect(line('run.hud.level')).toBe(words('run.hud.level', { run_level: state.xp.level }));
       expect(named(elements, 'health bar fill')!.amount).toBe(state.rider.hp / state.rider.maxHp);
-      expect(kids(named(elements, WELL)!)).toEqual([]);
+      expect(kids(named(elements, WELL)!).some(el => el.part === 'art.title.rider')).toBe(true);
     }
   });
 
