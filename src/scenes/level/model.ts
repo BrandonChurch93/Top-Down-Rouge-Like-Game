@@ -4070,6 +4070,7 @@ export class SceneModel {
     }
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
+    it.lingeringSector = undefined;
     it.mountId = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -6839,6 +6840,8 @@ export class SceneModel {
     // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
     // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
     if (h.card !== undefined && h.card !== '') it.card = h.card;
+    // R8 chooses at lock, not from the rider's position later in the tell.
+    if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
     let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its

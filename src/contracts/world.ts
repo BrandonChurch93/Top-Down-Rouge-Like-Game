@@ -1200,6 +1200,8 @@ export interface WorldItem {
    * other item; a painter then lays no sign of a beat.
    */
   readonly strikeBeat?: number | undefined;
+  /** A Terrace Apart: the sector marked at lock to stay live into Hinge Line. */
+  readonly lingeringSector?: true | undefined;
   /**
    * kind enemy, a living body that is held (the rules' Enemy.stunUntil past the picture's tick: a stun, a
    * Freeze), by the two ticks of its hold (kit/REQUESTS.md R212, the bodies' builder's ask of Dec 9, 2026,
