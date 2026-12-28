@@ -112,6 +112,19 @@ LA1	assets/la1/la1-6.webp	884	1564	5530304	0
 LA1	assets/la1/la1-7.webp	192	996	764928	0
 LA1	assets/la1/la1-8.webp	1460	968	5653120	0
 LA1	assets/la1/la1-9.webp	188	1004	755008	0
+LA2	assets/la2/la2-0.webp	1164	1836	8548416	0
+LA2	assets/la2/la2-1.webp	1134	1134	5143824	0
+LA2	assets/la2/la2-10.webp	1624	1696	11017216	0
+LA2	assets/la2/la2-11.webp	1176	1740	8184960	0
+LA2	assets/la2/la2-12.webp	900	1804	6494400	0
+LA2	assets/la2/la2-2.webp	184	2016	1483776	0
+LA2	assets/la2/la2-3.webp	38	2016	306432	0
+LA2	assets/la2/la2-4.webp	2016	105	846720	0
+LA2	assets/la2/la2-5.webp	2016	121	975744	0
+LA2	assets/la2/la2-6.webp	192	2016	1548288	0
+LA2	assets/la2/la2-7.webp	68	2016	548352	0
+LA2	assets/la2/la2-8.webp	2016	116	935424	0
+LA2	assets/la2/la2-9.webp	2016	63	508032	0
 LA3	assets/la3/la3-0.webp	1204	1896	9131136	0
 LA3	assets/la3/la3-1.webp	728	2020	5882240	0
 LA3	assets/la3/la3-2.webp	1296	1852	9600768	0
@@ -470,7 +483,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # sum	asked	74 files	37.6 MB
 # sum	menus	110 files	108.9 MB
 # sum	LA1	34 files	184.5 MB
-# sum	LA2	0 files	0.0 MB
+# sum	LA2	13 files	46.5 MB
 # sum	LA3	3 files	24.6 MB
 # sum	LA4	3 files	20.3 MB
 # sum	LA5	3 files	19.6 MB
@@ -478,6 +491,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # sum	LA7	3 files	20.2 MB
 # sum	LA8	3 files	20.6 MB
 # level	LA1	LA1.10	123.0 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 184.5 MB whole
+# level	LA2	LA2.4	31.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 46.5 MB whole
 # level	LA3	LA3.4	9.6 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 24.6 MB whole
 # level	LA4	LA4.4	8.7 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.3 MB whole
 # level	LA5	LA5.1	7.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 19.6 MB whole
@@ -609,6 +623,58 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 132.9 to 133.8 MB	with the flash made at the draw 126.1 to 127.0 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 168.5 MB this ledger counts beside a land	301.4 to 302.3 MB of 300 MB	with the flash made at the draw 294.6 to 295.5 MB of 300 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 125.9 MB the played ride held beside its land (ipad)	258.9 to 259.7 MB of the tripwire of 290 MB	with the flash made at the draw 252.1 to 252.9 MB of the tripwire of 290 MB
+# forecast	LA2	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.943 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# forecast	LA2	MEASURED	ground	floor-la2, walls-la2	185 frames	20.3 MB
+# forecast	LA2	UNKNOWN	regular	Briar Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Dire Wolf	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Barkskin Treant	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Thorn Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Spore Puff	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Bramble Pod	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Coven Hexer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Night Owlkin	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Root Creeper	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	regular	Relic Stag	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	eliteForm	Briar Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	eliteForm	Dire Wolf	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	eliteForm	Barkskin Treant	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	eliteForm	Thorn Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Briar Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Dire Wolf	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Barkskin Treant	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Thorn Archer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Spore Puff	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Bramble Pod	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Coven Hexer	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Night Owlkin	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Root Creeper	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	tougherForm	Relic Stag	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	namedElite	Alpha Dire Wolf	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	namedElite	Elder Briar Witch	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	MEASURED	giant	Giant Dire Wolf	84 frames	6.0 MB	body-la2-giant-dire-wolf
+# forecast	LA2	MEASURED	giant	Giant Briar Thrall	74 frames	7.4 MB	body-la2-giant-briar-thrall
+# forecast	LA2	MEASURED	giant	Giant Barkskin Treant	74 frames	10.2 MB	body-la2-giant-barkskin-treant
+# forecast	LA2	UNKNOWN	boss	Briar Huntmistress	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	boss	Hollow Sentinel	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	boss	Reliquary Hart	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	boss	Wolfmother Thane	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	boss	Rotcap Sporemother	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	boss	Hollowmoon Owl	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	UNKNOWN	lord	The Horned Warden	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA2	FORECAST	whole	the frames 43.9 MB, 43.9 MB of them MEASURED	as sheets 46.5 MB	UNKNOWN and in no sum: Briar Thrall, Dire Wolf, Barkskin Treant, Thorn Archer, Spore Puff, Bramble Pod, Coven Hexer, Night Owlkin, Root Creeper, Relic Stag, Briar Thrall, Dire Wolf, Barkskin Treant, Thorn Archer, Briar Thrall, Dire Wolf, Barkskin Treant, Thorn Archer, Spore Puff, Bramble Pod, Coven Hexer, Night Owlkin, Root Creeper, Relic Stag, Alpha Dire Wolf, Elder Briar Witch, Briar Huntmistress, Hollow Sentinel, Reliquary Hart, Wolfmother Thane, Rotcap Sporemother, Hollowmoon Owl, The Horned Warden
+# forecast	LA2	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 21.6 MB
+# forecast	LA2	FORECAST	level 1	the land's own pack and Giant Dire Wolf, Briar Huntmistress	as sheets 27.9 MB	with the flash made at the draw 27.9 MB	UNKNOWN and in no sum: Briar Huntmistress
+# forecast	LA2	FORECAST	level 2	the land's own pack and Giant Briar Thrall, Hollow Sentinel	as sheets 29.4 MB	with the flash made at the draw 29.4 MB	UNKNOWN and in no sum: Hollow Sentinel
+# forecast	LA2	FORECAST	level 3	the land's own pack and Reliquary Hart, Wolfmother Thane, Rotcap Sporemother	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Reliquary Hart, Wolfmother Thane, Rotcap Sporemother
+# forecast	LA2	FORECAST	level 4	the land's own pack and Giant Barkskin Treant, Hollowmoon Owl, Briar Huntmistress	as sheets 32.3 MB	with the flash made at the draw 32.3 MB	UNKNOWN and in no sum: Hollowmoon Owl, Briar Huntmistress
+# forecast	LA2	FORECAST	level 5	the land's own pack and Rotcap Sporemother, Reliquary Hart, Hollow Sentinel	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Rotcap Sporemother, Reliquary Hart, Hollow Sentinel
+# forecast	LA2	FORECAST	level 6	the land's own pack and Wolfmother Thane, Hollowmoon Owl, Briar Huntmistress	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Wolfmother Thane, Hollowmoon Owl, Briar Huntmistress
+# forecast	LA2	FORECAST	level 7	the land's own pack and Hollow Sentinel, Reliquary Hart, Hollowmoon Owl	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Hollow Sentinel, Reliquary Hart, Hollowmoon Owl
+# forecast	LA2	FORECAST	level 8	the land's own pack and Briar Huntmistress, Rotcap Sporemother, Wolfmother Thane	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Briar Huntmistress, Rotcap Sporemother, Wolfmother Thane
+# forecast	LA2	FORECAST	level 9	the land's own pack and Hollow Sentinel, Hollowmoon Owl, Rotcap Sporemother	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Hollow Sentinel, Hollowmoon Owl, Rotcap Sporemother
+# forecast	LA2	FORECAST	level 10	the land's own pack and Wolfmother Thane, Hollow Sentinel, The Horned Warden	as sheets 21.6 MB	with the flash made at the draw 21.6 MB	UNKNOWN and in no sum: Wolfmother Thane, Hollow Sentinel, The Horned Warden
+# forecast	LA2	FORECAST	the heaviest level, 4, beside the 168.5 MB this ledger counts beside a land	200.8 MB of 300 MB	with the flash made at the draw 200.8 MB of 300 MB
+# forecast	LA2	FORECAST	the heaviest level, 4, beside the 125.9 MB the played ride held beside its land (ipad)	158.3 MB of the tripwire of 290 MB	with the flash made at the draw 158.3 MB of the tripwire of 290 MB
 # forecast	LA3	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.920 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA3	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA3	UNKNOWN	regular	Bog Drowned	no frames known	in no sum	the pack holds no body of its kind
