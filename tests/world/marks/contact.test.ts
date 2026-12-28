@@ -154,6 +154,8 @@ it('puts the elite blows in the right cone, pool, hollow echo or moving slab of 
     inside(paint({ card: cleave, part }, { ...circle, r: 3 }, tick), { ...circle, hole: part.inner, r: part.outer });
   }
   expect(paint({ card: snare }, circle, 35)).toHaveLength(0);
+  expect(paint({ card: snare, look: 'circle.Graze', mark: 'spot' }, circle, 35)).toHaveLength(0);
+  expect(paint({ card: 'Tri-Orb Barrage, Brimstone Warlock', state: 'cinderBurst' }, circle, 35)).toHaveLength(0);
   expect(paint({ card: stampede }, circle, 35)).toHaveLength(0);
   // The two pools have one stationary art key; the lifetime edge counts down separately.
   expect(paint({ card: belch, mark: 'patch' }, circle, 30)).toEqual(paint({ card: stampede, mark: 'patch' }, circle, 49));
@@ -184,6 +186,9 @@ it('paints only the live ground pass and stills the accents, not the simulation 
     [{ card: lunge, liveBox: { x: 1, y: 3, hx: .2, hy: .4, w: .7 } }, rushLane],
     [{ card: cleave, part: { inner: 1.1, outer: 1.35 } }, circle],
     [{ card: snare }, { ...circle, r: 2.1, hole: 1.4 }],
+    [{ card: 'Chain-Snare Orbit, Huntsman of the Glade' }, circle],
+    [{ card: 'X-Cleave Finish, Dread Champion' }, circle],
+    [{ card: 'Tri-Orb Barrage, Brimstone Warlock', look: 'circle.Graze' }, circle],
     [{ card: belch }, circle],
   ] as const) {
     expect(paint(meta, card, 29)).toHaveLength(0);

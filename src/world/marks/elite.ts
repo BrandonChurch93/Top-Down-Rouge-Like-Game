@@ -1,5 +1,11 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { ashenFinality } from './ashen-finality';
+import { bellArc } from './bell-arc';
 import { bellyBelch } from './belly-belch';
+import { captainCleave } from './captain-cleave';
+import { chainOrbit } from './chain-orbit';
+import { chainSnap } from './chain-snap';
+import { cinderBurst } from './cinder-burst';
 import { eliteLA1 } from './elite-la1';
 import { eliteLA2 } from './elite-la2';
 import { eliteLA3 } from './elite-la3';
@@ -12,16 +18,21 @@ import { fairySnare } from './fairy-snare';
 import { glacialCleave } from './glacial-cleave';
 import { halberdCross } from './halberd-cross';
 import { hornToss } from './horn-toss';
+import { jarlCore } from './jarl-core';
 import { lashChain } from './lash-chain';
 import { mireGrasp } from './mire-grasp';
 import { REDUCE_MOTION_BIT } from './numbers';
 import { laneFrame, type Card } from './shapes';
+import { snareCore } from './snare-core';
 import { trollBile } from './troll-bile';
 import { xFinish } from './x-finish';
 
 const lash = 'Chain-Collar Lash, Houndmaster';
 const stampede = 'Acid Stampede, Bile-Belly Troll';
 const belch = 'Belly Belch, Bile-Belly Troll';
+const orbit = 'Chain-Snare Orbit, Huntsman of the Glade';
+const snare = 'Fairy Ring Snare, Armillary Countess';
+const finish = 'X-Cleave Finish, Dread Champion';
 const moving = new Map<string, typeof eliteLA1>([
   [lash, eliteLA1],
   ['Triple Briar Lunge, Alpha Dire Wolf', eliteLA2],
@@ -69,18 +80,26 @@ export function eliteContact(it: WorldItem, card: Card, sink: WorldSink): void {
   const { x, y, r, hole } = card;
   if (card.kind === 'wedge') {
     if (hole > 0) return;
-    if (name === 'Frost-Wake Drag, Frost Giant Jarl') eliteLA5(sink, x, y, card.dir, r, card.half, t);
-    if (name === 'X-Cleave Finish, Dread Champion') xFinish(sink, x, y, card.dir, r, card.half, t);
+    if (name === 'Heavy Cleave, Ironclad Captain') captainCleave(sink, x, y, card.dir, r, card.half, t);
+    else if (name === 'Resonant Chime-Staff, Chime Caller') bellArc(sink, x, y, card.dir, r, card.half, t);
+    else if (name === 'Frost-Wake Drag, Frost Giant Jarl') eliteLA5(sink, x, y, card.dir, r, card.half, t);
+    else if (name === finish) xFinish(sink, x, y, card.dir, r, card.half, t);
     return;
   }
   if (name === 'Glacial Cleave, Frost Giant Jarl') {
     // The printed ring is the entire forecast; its moving band leaves safe floor behind.
+    if (!it.part && !hole) return jarlCore(sink, x, y, r, t);
     const inner = it.part?.inner ?? hole, outer = it.part?.outer ?? r;
     if (inner > 0 && outer <= r + 1e-8) glacialCleave(sink, x, y, inner, outer, t);
   } else if (hole > 0) {
-    if (name === 'Fairy Ring Snare, Armillary Countess') fairySnare(sink, x, y, hole, r, t);
+    if (name === snare) fairySnare(sink, x, y, hole, r, t);
+    else if (name === orbit) chainOrbit(sink, x, y, hole, r, t);
   } else if (it.mark === 'patch') {
     if (name === stampede || name === belch) trollBile(sink, x, y, r, t);
   } else if (name === 'Mire Grasp, Coven Mire-Witch') mireGrasp(sink, x, y, r, t);
   else if (name === belch) bellyBelch(sink, x, y, r, t);
+  else if (name === orbit) chainSnap(sink, x, y, r, t);
+  else if (name === finish) ashenFinality(sink, x, y, r, t);
+  else if (name === snare && !it.mark && it.look.startsWith('circle.')) snareCore(sink, x, y, r, t);
+  else if (name === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'circle.Graze') cinderBurst(sink, x, y, r, t);
 }

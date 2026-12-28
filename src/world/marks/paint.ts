@@ -48,6 +48,8 @@ import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
 import { eliteContact } from './elite';
+import { eliteCall } from './elite-calls';
+import { cadence } from './cadence';
 import { hexCross } from './hex-cross';
 import { standardLA4 } from './standard-la4';
 import { liveBandFront } from './live-band';
@@ -1962,6 +1964,13 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     if (it.mark === 'patch.cross') {
       hexCross(it, into);
       if (it.keptUntil !== undefined) return;
+    }
+    if (it.look === NEUTRAL_LOOK && card.kind === 'round' && !card.hole) {
+      if (form === 'spot') eliteCall(it, into);
+      if (form === 'aura.chime' && it.card === 'Harmonic Cadence, Chime Caller' && it.form === 'live' &&
+          sink.now !== undefined && it.liveAt !== undefined && it.endAt !== undefined &&
+          it.liveAt <= sink.now && sink.now < it.endAt)
+        cadence(into, card.x, card.y, card.r, it.flags & REDUCE_MOTION_BIT ? .5 : spentOf(it, sink));
     }
     brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
     if (it.mark === 'aura.sun') standardLA4(it, into);
