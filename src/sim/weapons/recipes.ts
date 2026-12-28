@@ -130,6 +130,17 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
   const keep = build.weapons[at[0]!]!;
   const own: Slot['own'] = {};
+  if (ready.into === 'unbroken_charge') {
+    const lance = carried(build, 'knight_lance')!;
+    const shield = carried(build, 'iron_bulwark')!;
+    const { startAt, nextAt, couched, hitIds, burst } = lance.own;
+    if (typeof startAt === 'number' && typeof nextAt === 'number' && nextAt > now) {
+      own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
+        hitIds: hitIds ?? [], burst: burst === true };
+    }
+    const waves = shield.own['waves'];
+    if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
+  }
   if (ready.into === 'comet_flail') {
     // Move only launched blasts, not the old cooldown or permission to cast again.
     const parent = carried(build, 'fireball')!;

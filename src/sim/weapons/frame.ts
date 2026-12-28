@@ -112,9 +112,9 @@ export function has(name: string): boolean {
   return settingOf(name) !== undefined;
 }
 
-function rowValue(f: { key: string; slot: Slot; prefix?: 'w' | 'f' }, stat: string): Json | undefined {
+function rowValue(f: { key: string; slot: Slot; prefix?: 'w' | 'f'; sourceForm?: Slot['form'] }, stat: string): Json | undefined {
   const name = `${f.prefix ?? 'w'}_${f.key}_${stat}`;
-  if (f.slot.form !== 'base') {
+  if ((f.sourceForm ?? f.slot.form) !== 'base') {
     const evolved = settingOf(`${name}_evolved`);
     if (evolved) return evolved.value as Json;
   }

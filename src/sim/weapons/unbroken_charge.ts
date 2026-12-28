@@ -4,13 +4,14 @@
 // block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import { proseNumber } from '../../data/index';
-import type { AnyShape, Json } from '../contract/index';
+import type { AnyShape, Json, JsonObject } from '../contract/index';
 import {
   animScale, beat, byNearThenOld, cycle, dist, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import { couchClock, lanceTimes } from './knight_lance';
+import { couchClock, finishThrust, lanceTimes } from './knight_lance';
+import { finishWaves } from './iron_bulwark';
 import { radial, sized } from './shapes';
 
 /**
@@ -26,6 +27,30 @@ function rideClock(f: Fire, couchFrom: number): number {
   return ride;
 }
 
+type ParentCast = JsonObject & { form: 'base' | 'evolved' };
+
+function finishParents(f: Fire, cooldown: number): void {
+  const lance = f.own['pendingThrust'] as ParentCast | undefined;
+  if (lance) {
+    const live = finishThrust({ ...f, id: 'knight_lance', key: 'lance', prefix: 'w', own: lance,
+      sourceForm: lance.form, evolved: lance.form === 'evolved' });
+    if (!live) delete f.own['pendingThrust'];
+    else if (f.own['nextAt'] === undefined) {
+      // A thrust still in progress consumes this cast. Keep its elapsed
+      // cooldown fraction rather than immediately jabbing the same foe again.
+      const next = lance['nextAt'] as number, start = lance['startAt'] as number;
+      const left = (next - f.now) / (next - start);
+      f.own['nextAt'] = f.now + f.ctx.ticks(periodS(f, cooldown) * left);
+    }
+  }
+  const shield = f.own['pendingShield'] as ParentCast | undefined;
+  if (shield) {
+    finishWaves({ ...f, id: 'iron_bulwark', key: 'bulwark', prefix: 'w', own: shield,
+      sourceForm: shield.form, evolved: shield.form === 'evolved' });
+    if (!(shield['waves'] as Json[]).length) delete f.own['pendingShield'];
+  }
+}
+
 function tick(f: Fire): void {
   const r = f.state.rider;
   // The facing (frame.ts, wayForward): the lanes lie on the direction last ridden, not on one of two sides.
@@ -33,6 +58,7 @@ function tick(f: Fire): void {
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');
+  finishParents(f, cooldown);
   // The beats of the Lance it keeps (knight_lance.ts; game-plan/SOUND.md l.277 to l.279): `couched` on the
   // first tick the couch clock is full, and `couchedThrust` in place of `fire` for an attack that starts couched.
   const ready = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
