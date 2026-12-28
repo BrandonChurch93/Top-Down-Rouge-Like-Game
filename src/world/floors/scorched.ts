@@ -1,0 +1,58 @@
+// Flat, walkable sand and buried flagstones. Sand Ridges belong to the rules,
+// never this decoration pass (assets-src/floor-la4/RECIPE.md).
+import type { WorldPainter } from '../../contracts/world';
+import { mix32 } from '../../core/rng';
+import { settingWord } from '../../data/settings';
+import { frameInfo, lay } from '../sheets/pack';
+import { keepShare } from './layout';
+
+const part = 'floor-la4/';
+const tile = part + 'base';
+const unit = (n: number): number => n / 0x100000000;
+
+export const paintScorched: WorldPainter = (item, sink) => {
+  const base = frameInfo(tile);
+  if (!base) return;
+  const left = item.x - item.x2 / 2, right = left + item.x2;
+  const top = item.y - item.y2 / 2, bottom = top + item.y2;
+  const pitch = base.wL;
+  sink.add('box', item.x, item.y, item.x2 + 2*pitch, item.y2 + 2*pitch, 0, 0xcf8f5c, 1);
+  for (let j = Math.floor(top / pitch); j * pitch < bottom; j++) {
+    for (let i = Math.floor(left / pitch); i * pitch < right; i++) {
+      sink.picture(tile, i * pitch, j * pitch, pitch, pitch, 0, 0xffffff, 1, 0, 0);
+    }
+  }
+
+  // Each layer has its own world grid. The visible range never seeds a mark.
+  function scatter(step: number, reach: number, salt: number, density: number,
+    draw: (x: number, y: number, h: number) => void): void {
+    for (let j = Math.floor((top-reach)/step); j*step < bottom+reach; j++) {
+      for (let i = Math.floor((left-reach)/step); i*step < right+reach; i++) {
+        const h = mix32(mix32(i+salt) ^ Math.imul(j, 0x9e3779b1));
+        if (unit(h) >= density) continue;
+        const x = (i + .12 + .76*unit(mix32(h+1))) * step;
+        const y = (j + .12 + .76*unit(mix32(h+2))) * step;
+        draw(x, y, mix32(h+3));
+      }
+    }
+  }
+  // Short, interrupted runs of paving. Offset along the same axis as the
+  // flags so missing stones open into the sand rather than a hard path edge.
+  scatter(8.6, 6, 179, .79, (x, y, h) => {
+    const angle = -.58 + .18 * unit(h);
+    lay(sink, part + 'flags_' + h%5, x, y, 1, false, angle);
+    if (h & 16) {
+      lay(sink, part + 'flags_' + (h+2)%5, x+3.55*Math.cos(angle), y+3.55*Math.sin(angle), 1, false, angle);
+    }
+  });
+  scatter(4.1, 3, 61, .76, (x, y, h) => {
+    lay(sink, part + 'wind_' + h%3, x, y, .82 + .38*unit(h), false, -.28 + .19*unit(mix32(h)));
+  });
+  const ring = item.lordRing;
+  const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
+  scatter(2.1, 1, 301, .48*keep, (x, y, h) => {
+    if (ring && Math.hypot(x-ring.x, y-ring.y) <= ring.r + 1) return;
+    const k = h%3 + (h & 8 ? 0 : 3);
+    lay(sink, part + 'grit_' + k, x, y, .58 + .42*unit(h), !!(h & 64));
+  });
+};
