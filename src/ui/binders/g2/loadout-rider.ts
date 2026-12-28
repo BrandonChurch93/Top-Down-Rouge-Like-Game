@@ -4,6 +4,7 @@ import type { LayoutElement } from '../../layouts';
 import { nameOf } from '../../words';
 import type { Kept } from './account';
 import { fitting } from './store-cloth-stand';
+import { clothPattern } from '../../../world/rider/cloth-pattern';
 
 // Glove position and distance to the stirrup in each original mount painting.
 // The standalone cuts share a 240 × 380 canvas with the glove at (150, 210)
@@ -48,7 +49,7 @@ export const stageSeats: Record<string, [number, number, number]> = {
 export function stallCloth(source: CanvasImageSource, width: number, height: number, mount: string, cloth: string): HTMLCanvasElement | null {
   const seat = seats[mount] ?? stageSeats[mount];
   const weave = fitting(stageSeats[mount] ? 'mount_destrier' : mount, cloth)?.weave;
-  if (!seat || !weave || typeof document === 'undefined') return null;
+  if (!seat || !weave || cloth === 'horse_cloth_crimson_sunbursts' || typeof document === 'undefined') return null;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -56,29 +57,67 @@ export function stallCloth(source: CanvasImageSource, width: number, height: num
   if (!ctx) return null;
   ctx.drawImage(source, 0, 0);
   const [x, y, leg] = seat;
-  const left = x - leg, top = y + Math.round(leg * 0.24);
-  const image = ctx.getImageData(left, top, 2 * leg, leg);
+  // Register the visible panels to the glove, in hundredths of a stirrup drop.
+  // Centre of stock sun, width of embroidery, rise per unit across the hem,
+  // radius of the old gold. The Gryphon exposes only its breast cloth.
+  type Panel = [number, number, number, number, number];
+  const panels: Record<string, Panel[]> = {
+    mount_destrier: [[-78, 57, 46, -.19, 12], [32, 90, 36, .56, 6]],
+    mount_war_wolf: [[-60, 58, 40, -.09, 10]],
+    mount_ninth: [[-67, 66, 35, -.14, 10]],
+    mount_aurochs: [[-73, 60, 43, -.16, 12], [1, 79, 34, .05, 6]],
+    mount_giant_boar: [[-70, 64, 42, -.16, 11]],
+    mount_war_bear: [[-59, 70, 40, .06, 0]],
+    mount_sabre_cat: [[-73, 65, 34, -.32, 9]],
+    mount_wingless_drake: [[-60, 65, 27, -.10, 7]],
+    mount_gryphon: [[12, 83, 30, -.23, 0]],
+  };
+  const fits = panels[stageSeats[mount] ? 'mount_destrier' : mount];
+  if (!fits) return null;
+  const left = x - Math.round(leg * 1.08), top = y + Math.round(leg * 0.2);
+  const image = ctx.getImageData(left, top, Math.round(leg * 2.08), leg);
   const { data } = image;
   const [ground, , thread] = weave.map(hex => parseInt(hex.slice(1), 16));
   const red = (i: number) => data[i] > 44 && data[i] > 2.1 * data[i + 1] && data[i] > 1.55 * data[i + 2] && data[i + 2] > data[i + 1] * 0.63;
-  const fabric = new Uint8Array(image.width * image.height);
-  for (let n = 0; n < fabric.length; n++) {
-    const dx = n % image.width - leg, dy = Math.floor(n / image.width);
+  const sourceRed = new Uint8Array(image.width * image.height);
+  for (let n = 0; n < sourceRed.length; n++) {
+    const dx = n % image.width + left - x, dy = Math.floor(n / image.width);
+    const drop = (top + dy - y) / leg;
     // The cloak trails diagonally behind the rider; the breast strap
     // descends toward the front hem. Exclude the coat beyond both ends.
-    if (dx < -0.92 * leg || dx > 0.66 * leg || dy < Math.max(-dx * 0.30 - leg * 0.17, dx * 0.8)) continue;
-    if (red(n * 4)) fabric[n] = 1;
+    if (dx < -1.01 * leg || dx > 0.66 * leg || dy < Math.max(-dx * 0.30 - leg * 0.17, dx * 0.8)) continue;
+    if (drop > (dx < -.24 * leg ? .92 : 1.08)) continue;
+    if (red(n * 4)) sourceRed[n] = data[n * 4];
   }
-  for (let n = 0; n < fabric.length; n++) {
-    const i = n * 4, r = data[i], g = data[i + 1], b = data[i + 2];
-    // Only change gold touching cloth, not buckles or the mount's coat.
-    if (!fabric[n] && !(r > 60 && r > g * 1.07 && g > b * 1.45 && g > r * 0.55 &&
-      (fabric[n - 2] || fabric[n + 2] || fabric[n - 2 * image.width] || fabric[n + 2 * image.width]))) continue;
-    const ink = fabric[n] ? ground : thread;
-    const light = fabric[n] ? r / 155 : (r + g) / 390;
-    data[i] = (ink >> 16) * light;
-    data[i + 1] = ((ink >> 8) & 255) * light;
-    data[i + 2] = (ink & 255) * light;
+  // Reconstruct only the embroidery inside a panel. Sample the surrounding
+  // folds rather than treating the bright gold rays as highlights in the silk.
+  for (let n = 0; n < sourceRed.length; n++) {
+    const i = n * 4;
+    const dx = (n % image.width + left - x) * 100 / leg;
+    const dy = (Math.floor(n / image.width) + top - y) * 100 / leg;
+    let shade = sourceRed[n], stitch = 0;
+    for (const [cx, cy, span, slope, radius] of fits) {
+      const u = (dx - cx) / span + .5;
+      const v = .57 + (dy - cy - slope * (dx - cx)) / span;
+      if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+      if (radius && Math.hypot(dx - cx, dy - cy) < radius && data[i] > 90 && data[i] > data[i + 2]) {
+        let sum = 0, count = 0;
+        const step = Math.round(leg * radius / 100);
+        for (const offset of [-step, step, -step * image.width, step * image.width]) {
+          const sample = sourceRed[n + offset];
+          if (sample) { sum += sample; count++; }
+        }
+        if (count) shade = sum / count;
+      }
+      stitch = clothPattern(cloth, u, v);
+    }
+    if (!shade) continue;
+    const light = shade / 155;
+    for (let channel = 0; channel < 3; channel++) {
+      const shift = (2 - channel) * 8;
+      data[i + channel] = ((ground >> shift) & 255) * light * (1 - stitch)
+        + ((thread >> shift) & 255) * (.45 + .55 * light) * stitch;
+    }
   }
   ctx.putImageData(image, left, top);
   return canvas;
