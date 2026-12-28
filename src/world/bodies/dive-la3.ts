@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const dive = 'Dive, Flier';
 const descent = ticksOf(behaviourAttackNumber(dive, 'descent_s'));
@@ -20,12 +21,22 @@ export function diveBendLA3(item: WorldItem, sink: WorldSink, key: string,
       item.flags & FLAG.untargetable || sink.now === undefined || !w || !(h > 0)) return;
     const base = (key.startsWith('field-la3-tough/') ? 'field-la3-tough' : 'field-la3') + cut;
     if (key !== base && key !== base + '_stride') return;
-    // Both cuts pivot at row 157 of 448. Keep the needle and legs below
-    // the hinge; the folded stride tip sits lower than the open tip.
-    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
-    const beat = Math.sin(2*Math.PI*age / ticksOf(.2) + item.id);
-    const x = Math.sign(w)*.05*h*beat, y = -.085*h*beat;
-    return { from: -.66*h, to: (key === base ? -.98 : -.86)*h,
+    // EN15-3: rows 3 and 25 on the 174px canvas are the two wing tips.
+    // Split that gap across the cut change. Both roots stay at row 59;
+    // the legs and proboscis never take the wing stroke.
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    const folded = key !== base;
+    const angle = 2*Math.PI*cycle;
+    const idle = !(item.speed && item.speed > 0);
+    const stroke = Math.sin(angle) * (idle ? .126 : .15);
+    // Enter tucked, spread to brake, then bank into the orbit. The bank
+    // runs once over grace, independent of the speed of the wing clock.
+    const enter = 1 - arrival;
+    const bank = Math.sin(Math.PI*arrival) * enter;
+    const sweep = .046*Math.cos(angle) + .021*Math.sin(2*angle);
+    const x = w * (sweep*(idle ? .54 : 1) + .116*enter*enter - .137*bank);
+    const y = h * (stroke + (folded ? -11 : 11)/174 + .043*enter - .106*bank);
+    return { from: -115/174*h, to: (folded ? -149 : -171)/174*h,
       dx: x*Math.cos(rot) - y*Math.sin(rot), dy: x*Math.sin(rot) + y*Math.cos(rot) };
   }
   if (item.card !== dive || item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
