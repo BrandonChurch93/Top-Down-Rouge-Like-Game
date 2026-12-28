@@ -37,14 +37,14 @@ import { recoilChart, type RecoilChart } from './recoil';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
-import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, isKnight, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
 import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
 import { DIM_MODES, DIM_TURN, turnDim } from './dim';
 import type { DimMode } from './dim';
-import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
+import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotCentreY, shotClearL } from './in-mark';
 import { FlatPicture, contextsTold } from './flat-picture';
 import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
 import { GrownBoxes, LaidBoxes } from './laid-box';
@@ -408,8 +408,6 @@ export class LevelView implements LevelScene {
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  /** How far up the screen a missile is drawn from its ground point: the round about it is about the drawn missile (kinds.ts, shotLiftL). */
-  private readonly shotLift = shotLiftL();
   private readonly markOutset = markOutsetL();
   /** The danger marks of the list being laid, for `sink.markOver`: gathered at a picture's first ask, once a picture. */
   private readonly marksOfLaying: DrawItem[] = [];
@@ -1924,7 +1922,7 @@ export class LevelView implements LevelScene {
         // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said, and an event's
         // warning that counts is laid by its own painter as a mark is (in-mark.ts, isThinningMark; row O2126).
         if (isThinningMark(it)) layItem(it, sink);
-        else if (it.kind === 'shot') this.part('discBig', it.x, it.y - this.shotLift, clear, clear, 0, WHITE, 1, 0, 0, 0);
+        else if (it.kind === 'shot') this.part('discBig', it.x, shotCentreY(it), clear, clear, 0, WHITE, 1, 0, 0, 0);
       }
       this.stencilling = false;
       this.bodyLaying = body;

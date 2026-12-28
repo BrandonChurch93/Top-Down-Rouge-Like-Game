@@ -36,6 +36,7 @@ import type { DrawItem, HazardShape } from './kinds';
 import { inCut } from './wall-clip';
 import { paintNumbers } from '../../world/marks/numbers';
 import { squareEnded } from '../../world/marks/paint';
+import { SHATTER_CARD, shardHeight } from '../../world/marks/shatter-shards';
 
 /** Round a drawn enemy missile the listed weapons give way, in L. */
 export function shotClearL(): number {
@@ -258,6 +259,12 @@ function inCutGrown(cut: NonNullable<DrawItem['cut']>, cx: number, cy: number, x
 /** A rounding's width, as a share of a radius: the place asked at the card's rim is taken this much inside it. */
 const RIM_HAIR = 1e-9;
 
+/** LR474 (8): clear around the drawn missile, including a shard's rise from the floor. */
+export function shotCentreY(it: DrawItem): number {
+  if (it.card !== SHATTER_CARD) return it.y - shotLiftL();
+  return it.y - shardHeight(it.flown ?? Math.hypot(it.x - it.x2, it.y - it.y2));
+}
+
 /**
  * Whether (x, y) lies inside a danger mark of the list as it is painted (inPaintedMark), an event's warning
  * that counts as one with them (isThinningMark; row O2126), or within `clearL` of a drawn enemy missile of it.
@@ -267,14 +274,11 @@ const RIM_HAIR = 1e-9;
  */
 export function inMark(list: readonly DrawItem[], x: number, y: number, clearL: number = shotClearL()): boolean {
   const outset = markOutsetL();
-  const lift = shotLiftL();
   for (const it of list) {
     if (isThinningMark(it)) {
       if (inPaintedMark(it, x, y, outset)) return true;
     } else if (it.kind === 'shot') {
-      // About the DRAWN missile (game-plan/BALANCE-feel.md l.206): the item says its ground point, and it is
-      // drawn the flight height up the screen from there (kinds.ts, shotLiftL).
-      if (hypot(x - it.x, y - (it.y - lift)) <= clearL) return true;
+      if (hypot(x - it.x, y - shotCentreY(it)) <= clearL) return true;
     }
   }
   return false;

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { enemyCardNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { inMark, shotClearL } from '../../../src/scenes/level/in-mark';
 import { layItem } from '../../../src/scenes/level/table';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
@@ -29,8 +30,17 @@ it('lets the rider exit the Snow Stalker fan diagonally and melts harmless ice a
   const hp = state.rider.hp;
   for (let i = state.clock.tick; i < liveAt; i++) step(true);
   expect(shots()).toHaveLength(3);
+  // At launch the shards still hug the snow. Frost Horn must not fade
+  // above the warned lanes until a rising disk actually reaches there.
+  const highest = () => shots().reduce((a, b) => a.y < b.y ? a : b);
+  const above = () => {
+    const { x, y } = highest();
+    return inMark(list(), x, y - shotClearL() * 1.6);
+  };
+  expect(above()).toBe(false);
   for (let i = liveAt; i < endAt - 1; i++) step();
   const stops = shots().map(i => [i.x, i.y]);
+  expect(above()).toBe(true);
   expect(stops).toHaveLength(3);
   expect(dust()).toHaveLength(0);
   step();
