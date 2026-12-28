@@ -23,6 +23,7 @@ import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
+import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
@@ -138,6 +139,7 @@ import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
+import { restData } from './hand-moment/data';
 import { createLevelScene } from './scene';
 import { landCode, watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
@@ -627,7 +629,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The places of the moment the Buy prompt stands over, kept until it closes (src/app/places-under.ts; row O3038). */
   let placesUnder: PlacesUnder | null = null;
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
-  let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
+  let drag: { pointer: number; name: string | null; x: number; y: number; bar: boolean; recipeTap?: (stamp: number) => boolean } | null = null;
   /** The slider a finger carries (row O1523; src/app/inputs/lists.ts `slides`): the finger, the slider and the screen it stood on. Its list is not dragged while it stands. */
   /** `caught`: how far from the knob's middle the pointer took the slider (src/app/inputs/lists.ts `caughtOn`). */
   let slide: { pointer: number; id: string; screen: string; caught: number } | null = null;
@@ -3826,6 +3828,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
+    // A split picker has one detail panel shared by all its recipe rows.
+    // A tap still chooses (Screen 21); a rest uses the hand's long-press time to
+    // inspect without spending. Keep the list's normal drag and cancellation.
+    if (e.pointerType === 'touch' && core.screen().id === 'evolve_fuse_choice'
+        && hit?.id.startsWith('card:') && laidNow && recipeDetail(laidNow.laid.elements)) {
+      e.preventDefault();
+      if (secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) return;
+      const run = core.state()?.run, chest = run?.overlay;
+      if (!run || chest?.kind !== 'chest' || chest.stage !== 'choice' || run.gateTick < chest.inputFrom) return;
+      recipeFocus = hit.id;
+      const layout = core.layout(), down = e.timeStamp;
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      drag = { pointer: e.pointerId, name: within?.name ?? null, x: p.x, y: p.y, bar: false,
+        recipeTap: stamp => stamp - down < restData().longPressS * MS_A_SECOND && core.layout() === layout
+          && core.state()?.run.overlay === chest && chest.stage === 'choice' && recipeFocus === hit.id };
+      return;
+    }
     if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
       // A second finger on a list takes nothing: the first's press still waits and its drag goes on (row O1523; src/app/inputs/lists.ts `secondFinger`).
       if (secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
@@ -4249,11 +4268,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The finger that carried a slider lifted, or was taken away: the slider stands where it was last set (row O1523).
     if (slide !== null && slide.pointer === e.pointerId) { slide = null; return; }
     if (drag !== null && drag.pointer === e.pointerId) {
+      const { recipeTap } = drag;
       drag = null;
       // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
       // pressed on the screen that stood then; a touch the browser took away (pointercancel) picks nothing.
+      const end = up && recipeTap ? toCanvas(e) : null;
+      if (end) taps.stays(e.pointerId, end.x, end.y, (dx, dy) => stick.rests(dx, dy));
       const tap = up ? taps.lift(e.pointerId) : null;
       taps.drop();
+      if (recipeTap && (!recipeTap(e.timeStamp) || !end || controlAt(end)?.id !== tap?.id)) return;
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
         const hit = controlAt(tap) ?? reasonRowAt(tap);
         if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }

@@ -94,6 +94,15 @@ export function titleKey(changes: readonly Change[]): string {
 }
 
 const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+/** A sideways phone's detail panel repeats the row but isn't itself a control. */
+export function recipeDetail(elements: LayoutElement[]): LayoutElement | null {
+  const names = new Set<string>();
+  for (const el of each(elements)) if (isCard(el)) {
+    if (names.has(el.name)) return el;
+    names.add(el.name);
+  }
+  return null;
+}
 /** How the files name the cue of the mount's stage on a card. */
 const CUE = 'mount cue';
 const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
@@ -274,12 +283,13 @@ export const bind: Binder = (elements, { state, file, ui }) => {
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
   // Only the repeated card follows focus. Keep the row in the chest's order, including
   // any extra scrolling choices, so the panel and its row send the same choice.
-  const focused = overlay.choices.findIndex((_, i) => ui.recipeFocus === `card:${i}`);
-  const seen = new Set<string>();
+  const focused = Math.max(0, overlay.choices.findIndex((_, i) => ui.recipeFocus === `card:${i}`));
+  const detail = recipeDetail(elements);
   let next = 0;
   for (const card of [...each(elements)].filter(isCard)) {
-    const at = seen.has(card.name) ? Math.max(0, focused) : next++;
-    seen.add(card.name);
+    const at = card === detail ? focused : next++;
+    if (detail && at === focused) card.state = 'selected';
+    else if (detail && card.state === 'selected') delete card.state;
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
