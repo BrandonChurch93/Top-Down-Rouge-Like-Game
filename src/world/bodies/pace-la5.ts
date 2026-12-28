@@ -12,8 +12,18 @@ const gaits: Record<string, Gait> = {
   enemy_la5_snow_stalker: [.25, .56, [[10, 3], [-6, -6], [7, 5], [-8, 1]]],
   // Lag the shield behind the heel, then haul the heavy rim up.
   enemy_la5_icebound_huskarl: [.17, .54, [[-3, 0], [-7, 5], [1, -2], [4, 0], [6, 3], [-1, -3]]],
+  // Keep the raised fist and shaft together above the hunter's shoulder.
+  enemy_la5_rime_javelineer: [.26, .69, [[-4, 2], [2, -3], [5, 1], [-1, 3]]],
+  // The mine banks around its lowest ice spur, below the rigid iron cage.
+  enemy_la5_shatter_wisp: [.11, .29, [[5, 1], [1, -6], [-5, -1], [-2, 4]]],
   // The coiled horns pitch past the forehoof before the withers recover.
   enemy_la5_glacial_ram: [.19, .51, [[4, 1], [7, 7], [-4, -3], [2, 0], [5, 5], [-6, -2]]],
+  // Lead with the crowned ribs; leave the trailing mist behind the blade.
+  enemy_la5_frost_revenant: [.13, .65, [[7, -2], [3, -5], [-3, 1], [4, 3]]],
+  // Rock the loaded shoulder around the rune pillar's grounded base.
+  enemy_la5_runecarver: [.2, .71, [[-4, 3], [-2, -1], [3, 4], [1, -2]]],
+  // Advance the maw from the stacked plates, then gather above the snow.
+  enemy_la5_ice_burrower: [.23, .63, [[9, 5], [2, -4], [-6, -7], [-3, 2]]],
   // No alternate leg cuts: load over each boot before lifting the axe.
   enemy_la5_frost_giant_jarl: [.24, .87, [[-5, 1], [-10, 6], [-4, -2], [6, 1], [9, 5], [2, -3]]],
   // The staff leads the hood on the near step; the hem stays on the snow.
