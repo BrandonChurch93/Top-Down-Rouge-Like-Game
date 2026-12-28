@@ -2,10 +2,10 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
-const orbitBeat = ticksOf(.72);
 const ease = (t: number) => t*t*(3 - 2*t);
 
 /** Both signed cuts have the same wing roots, low jaw and claw rows.
@@ -16,20 +16,23 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const { state, stateSince, until } = item;
   if (!item.card && state === undefined) {
-    // The scene reserves pose='air' for bosses. A regular Flier returns
-    // to its orbit the tick its grounded recovery releases the act.
-    if (item.kind !== 'enemy' || item.form !== 'regular' || item.pale !== undefined ||
-        item.glamour || sink.now === undefined || !(h > 0)) return;
+    if (item.kind !== 'enemy' || item.pale !== undefined || item.heldSince !== undefined ||
+        item.glamour || sink.now === undefined || !w || !(h > 0)) return;
     const base = (key.startsWith('field-la6-tough/') ? 'field-la6-tough/' : 'field-la6/') + drake;
     if (key !== base && key !== base + '_stride') return;
-    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
-    if (age < 0) return;
-    // EN21-5: the elbow swings above the plated back. The low jaws,
-    // hind claws and tail take only a fraction of the tips' upstroke.
-    const phase = 2*Math.PI*age/orbitBeat + item.id;
-    const reach = .035*w*Math.cos(phase);
-    return { from: .39*h, to: -.81*h, dx: reach*Math.cos(rot),
-      dy: reach*Math.sin(rot) - (.28 + .105*Math.sin(phase))*h };
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    // EN21-5, both 192 x 107 cuts: the lowered elbow is on _stride.
+    // Let it flex at the bottom, then reach back into the high base cut.
+    const phase = cycle*2*Math.PI;
+    const high = .5 - .5*Math.sin(phase);
+    // Wings trail across the edge, bank into orbit, then release the
+    // turn. Time, not ground speed, drives even a hovering wingbeat.
+    const cross = 1 - ease(Math.min(1, arrival*1.5));
+    const bank = Math.sin(arrival*Math.PI)**2;
+    const reach = w*(.039*Math.cos(phase) - .126*cross + .072*bank);
+    const lift = h*(.04 + .143*ease(high) + .093*bank);
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return { from: -.31*h, to: -.82*h, dx: reach*c + lift*s, dy: reach*s - lift*c };
   }
   if (item.card !== 'Dive, Flier') return;
   if ((state !== 'tell' && state !== 'strike') || !key.endsWith('/' + drake + '_' + state)) return;
