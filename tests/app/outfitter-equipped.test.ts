@@ -6,7 +6,7 @@ import { TURN } from '../../src/ui/binders/g2/turn';
 import { START } from '../../src/ui/binders/land_view';
 import { OUTFITTER, tileControl } from '../../src/ui/binders/loadout';
 import { LEVEL_SELECT } from '../../src/ui/binders/main_menu';
-import { lookControl } from '../../src/ui/binders/outfitter';
+import { EQUIP, lookControl } from '../../src/ui/binders/outfitter';
 import { tabControl } from '../../src/ui/binders/store';
 import { MAIN_MENU } from '../../src/ui/binders/title';
 import { ENTER } from '../../src/ui/binders/world_map';
@@ -45,14 +45,25 @@ it('carries the Loadout starter through Armour, Dyes and a turned Outfitter prev
   }
 });
 
-it('previews cloth on the chosen Giant Boar with the worn rider rather than the catalogue horse', () => {
+it('changes only the selected layer on the dressed Giant Boar across the three mounted tabs', () => {
   const account = emptyKept();
-  account.unlocks = { weapons: [], mounts: ['mount_giant_boar'], cosmetics: ['dye_azure_and_gold'] };
-  account.look = { Dyes: 'dye_azure_and_gold' };
+  const cloth = 'horse_cloth_midnight_chevrons';
+  account.unlocks = { weapons: [], mounts: ['mount_giant_boar'], cosmetics: ['dye_azure_and_gold', cloth] };
+  account.look = { Dyes: 'dye_azure_and_gold', 'Horse Cloth': cloth };
   const core = makeCore('wide', undefined, undefined, account);
   core.openScreen('title', 'returning_main');
   for (const id of [MAIN_MENU, LEVEL_SELECT, ENTER, START, tileControl('mount', 'mount_giant_boar'), OUTFITTER,
-    tabControl('horse_cloth')]) expect(core.act(id)).toBe('screen');
+    lookControl('armour_lion_knight')]) expect(core.act(id)).toBe('screen');
+  expect(plinth(core)).toMatchObject({ part: 'picture.mount_giant_boar', wears: cloth });
+  const armour = composed(core).items.flatMap(i => i.kind !== 'text' && i.art ? [i.art.address] : []);
+  expect(armour).toContain('assets/outfit/loadout/dye_azure_and_gold.webp');
+  expect(armour).toContain('assets/outfit/loadout/armour_lion_knight-helm.webp');
+  expect(core.act(EQUIP)).not.toBe('screen');
+  core.act(tabControl('dyes'));
+  core.act(lookControl('dye_fire'));
+  expect(plinth(core)).toMatchObject({ part: 'picture.mount_giant_boar', wears: cloth });
+  expect(composed(core).items.some(i => i.kind !== 'text' && i.art?.address === 'assets/outfit/loadout/dye_fire.webp')).toBe(true);
+  core.act(tabControl('horse_cloth'));
   for (const wears of ['horse_cloth_midnight_chevrons', 'horse_cloth_crimson_sunbursts']) {
     core.act(lookControl(wears));
     expect(plinth(core)).toMatchObject({ part: 'picture.mount_giant_boar', starter: 'greatsword', wears });
