@@ -110,13 +110,17 @@ export function paintThings(): void {
   for (const t of THINGS) paint(THINGS_PACK, t.kind as WorldKind, t.look, t.form, painterOf(t));
 }
 
-// Break timing, contact size and the two prop looks are shared. Their three pictures
-// must come from the active land, not the first land's gem and pickup sheet.
-export function paintBreakables(pack: string): void {
-  const local = (name: string) => 'props-' + pack + '/' + name.split('/')[1];
+// Tie the painters to the land, not to common: leaving LA1 removes its look
+// registrations even when the shared textures remain loaded.
+export function paintLandThings(pack: string): void {
   for (const t of THINGS) {
-    if (t.kind !== 'prop' || !t.breaks) continue;
-    paint(pack, 'prop', t.look, t.form, painterOf({ ...t, frame: local(t.frame), breaks: t.breaks.map(local) }));
+    const part = t.kind === 'prop' ? 'props-' + pack : 'field-loot';
+    const local = (name: string) => part + name.slice(name.indexOf('/'));
+    paint(pack, t.kind as WorldKind, t.look, t.form, painterOf({
+      ...t, frame: local(t.frame),
+      ...(t.breaks && { breaks: t.breaks.map(local) }),
+      ...(t.open && { open: local(t.open) }),
+    }));
   }
 }
 

@@ -161,6 +161,13 @@
    "height": 784,
    "bytes": 1330626,
    "sha256": "67bfff864ba70046af30b3d72d6a2a4ca93cdddf24d7784f0213127b543919e7"
+  },
+  {
+   "file": "field-loot.webp",
+   "width": 196,
+   "height": 436,
+   "bytes": 131398,
+   "sha256": "4ba28ec6416cd7794639ced8e19308c4b7a4af62b34e4aeb477fc402f9de8d57"
   }
  ],
  "parts": {
@@ -462,6 +469,13 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "field-loot": {
+   "sizeL": 1.1,
+   "unitL": 0.55,
+   "setting": "prop_small_radius_L",
+   "pxPerL": 131.379261,
+   "closer": "field_zoom_start"
   }
  },
  "frames": {
@@ -8167,6 +8181,230 @@
    "y": 3,
    "w": 116,
    "h": 150
+  },
+  "field-loot/chest_boss": {
+   "sheet": 20,
+   "x": 1,
+   "y": 137,
+   "w": 85,
+   "h": 69,
+   "wL": 0.644722,
+   "hL": 0.525556,
+   "ax": 0.5,
+   "ay": 0.796512,
+   "from": [
+    "assets-src/field-loot/original/chest_sheet_t1.png"
+   ]
+  },
+  "field-loot/chest_boss_open": {
+   "sheet": 20,
+   "x": 101,
+   "y": 64,
+   "w": 89,
+   "h": 110,
+   "wL": 0.675278,
+   "hL": 0.834167,
+   "ax": 0.528009,
+   "ay": 0.871795,
+   "from": [
+    "assets-src/field-loot/original/chest_open_sheet_t1.png"
+   ]
+  },
+  "field-loot/chest_elite": {
+   "sheet": 20,
+   "x": 80,
+   "y": 254,
+   "w": 71,
+   "h": 60,
+   "wL": 0.543889,
+   "hL": 0.458333,
+   "ax": 0.5,
+   "ay": 0.801333,
+   "from": [
+    "assets-src/field-loot/original/chest_sheet_t1.png"
+   ]
+  },
+  "field-loot/chest_elite_open": {
+   "sheet": 20,
+   "x": 1,
+   "y": 208,
+   "w": 77,
+   "h": 94,
+   "wL": 0.586667,
+   "hL": 0.718056,
+   "ax": 0.535469,
+   "ay": 0.868936,
+   "from": [
+    "assets-src/field-loot/original/chest_open_sheet_t1.png"
+   ]
+  },
+  "field-loot/chest_war": {
+   "sheet": 20,
+   "x": 1,
+   "y": 1,
+   "w": 116,
+   "h": 61,
+   "wL": 0.883056,
+   "hL": 0.4675,
+   "ax": 0.5,
+   "ay": 0.781438,
+   "from": [
+    "assets-src/field-loot/original/chest_sheet_t1.png"
+   ]
+  },
+  "field-loot/chest_war_open": {
+   "sheet": 20,
+   "x": 88,
+   "y": 176,
+   "w": 106,
+   "h": 76,
+   "wL": 0.803611,
+   "hL": 0.580556,
+   "ax": 0.483954,
+   "ay": 0.824,
+   "from": [
+    "assets-src/field-loot/original/chest_open_sheet_t1.png"
+   ]
+  },
+  "field-loot/coin": {
+   "sheet": 20,
+   "x": 153,
+   "y": 254,
+   "w": 40,
+   "h": 32,
+   "wL": 0.3025,
+   "hL": 0.241389,
+   "ax": 0.5,
+   "ay": 0.694937,
+   "from": [
+    "assets-src/field-loot/original/loot_sheet_t1.png"
+   ]
+  },
+  "field-loot/gem_tier0": {
+   "sheet": 20,
+   "x": 119,
+   "y": 1,
+   "w": 25,
+   "h": 40,
+   "wL": 0.189444,
+   "hL": 0.305556,
+   "ax": 0.5,
+   "ay": 0.99,
+   "from": [
+    "assets-src/field-loot/original/gem_sheet_t2.png"
+   ]
+  },
+  "field-loot/gem_tier1": {
+   "sheet": 20,
+   "x": 143,
+   "y": 316,
+   "w": 49,
+   "h": 51,
+   "wL": 0.369722,
+   "hL": 0.385,
+   "ax": 0.5,
+   "ay": 0.992063,
+   "from": [
+    "assets-src/field-loot/original/gem_sheet_t2.png"
+   ]
+  },
+  "field-loot/gem_tier2": {
+   "sheet": 20,
+   "x": 80,
+   "y": 316,
+   "w": 61,
+   "h": 58,
+   "wL": 0.464444,
+   "hL": 0.443056,
+   "ax": 0.5,
+   "ay": 0.993103,
+   "from": [
+    "assets-src/field-loot/original/gem_sheet_t2.png"
+   ]
+  },
+  "field-loot/pickup_food": {
+   "sheet": 20,
+   "x": 74,
+   "y": 376,
+   "w": 71,
+   "h": 59,
+   "wL": 0.543889,
+   "hL": 0.452222,
+   "ax": 0.5,
+   "ay": 0.746622,
+   "from": [
+    "assets-src/field-loot/original/pickup_sheet_t1.png"
+   ]
+  },
+  "field-loot/pickup_horn": {
+   "sheet": 20,
+   "x": 1,
+   "y": 304,
+   "w": 77,
+   "h": 54,
+   "wL": 0.583611,
+   "hL": 0.409444,
+   "ax": 0.502618,
+   "ay": 0.795522,
+   "from": [
+    "assets-src/field-loot/original/pickup_sheet_t1.png"
+   ]
+  },
+  "field-loot/pickup_keg": {
+   "sheet": 20,
+   "x": 1,
+   "y": 64,
+   "w": 98,
+   "h": 71,
+   "wL": 0.7425,
+   "hL": 0.543889,
+   "ax": 0.5,
+   "ay": 0.88,
+   "from": [
+    "assets-src/field-loot/original/pickup_keg_t2.png"
+   ]
+  },
+  "field-loot/pickup_phial": {
+   "sheet": 20,
+   "x": 147,
+   "y": 369,
+   "w": 47,
+   "h": 66,
+   "wL": 0.360556,
+   "hL": 0.504167,
+   "ax": 0.5,
+   "ay": 0.914909,
+   "from": [
+    "assets-src/field-loot/original/pickup_sheet_t1.png"
+   ]
+  },
+  "field-loot/pouch": {
+   "sheet": 20,
+   "x": 146,
+   "y": 1,
+   "w": 47,
+   "h": 56,
+   "wL": 0.354444,
+   "hL": 0.424722,
+   "ax": 0.5,
+   "ay": 0.844964,
+   "from": [
+    "assets-src/field-loot/original/loot_sheet_t1.png"
+   ]
+  },
+  "field-loot/purse": {
+   "sheet": 20,
+   "x": 1,
+   "y": 360,
+   "w": 71,
+   "h": 73,
+   "wL": 0.537778,
+   "hL": 0.556111,
+   "ax": 0.497159,
+   "ay": 0.846154,
+   "from": [
+    "assets-src/field-loot/original/loot_sheet_t1.png"
+   ]
   }
  },
  "looks": [],
@@ -8767,7 +9005,24 @@
   "assets-src/ride-mount_wingless_drake/keys/halt-1.png": "ce9659f0fb9971ae328cb427b6f277de29c2cdaf9d30425424726958794c19b0",
   "assets-src/ride-mount_wingless_drake/keys/halt-2.png": "123b8328d5071340a476410f862416c7880a80726fcf17f4dfe87291285903ee",
   "assets-src/ride-mount_wingless_drake/keys/rear-1.png": "57525526cd8f7b1d41593c0173977b36df1301bf5a3c4f874c5bc05edad24f3a",
-  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154"
+  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154",
+  "assets-src/field-loot/chest_boss.png": "7fb5a6f44b73507ba9025c59cafef92079e26138066338eb57419c498b720e81",
+  "assets-src/field-loot/chest_boss_open.png": "1cb986eb3b708db7a0890de5d775ba1e25bbc06c007287cc02ee7b9171800a59",
+  "assets-src/field-loot/chest_elite.png": "337914f4edd315284abef0c41098ce7f5165868ede41d99305af185e14b19e52",
+  "assets-src/field-loot/chest_elite_open.png": "d3b2d5253a60f4c59780d47c5894e6d613c2e1ebcde5f089d6a4ab8e55494c04",
+  "assets-src/field-loot/chest_war.png": "1e1dc14c937ff27e25fc65ad2586c0d2b20225f7a403a237429639abcdcd7667",
+  "assets-src/field-loot/chest_war_open.png": "89b99b0adb2f7ceaeef829a310fe544558904ad19071903e71fe04f99479f2ad",
+  "assets-src/field-loot/coin.png": "560742e900b311f19c4d42fefa0615f0243837e2037835f45a9e41638be23e43",
+  "assets-src/field-loot/gem_tier0.png": "b8cf90440691e637576f540f2add2b8eef7dfc50ef38760242280dfca37b70d3",
+  "assets-src/field-loot/gem_tier1.png": "082918faa974de2dfb3e1dfed10468c65370f33a83a48a583e3d75b6b2dc8f13",
+  "assets-src/field-loot/gem_tier2.png": "fcd6e479add227a3af7601c09dfbddb7d6272933dde162026d44b1002b7c58b2",
+  "assets-src/field-loot/part.json": "ec414043ff6db9905d5dba9553140acac3beca1d005ec50371d2031a200df9a4",
+  "assets-src/field-loot/pickup_food.png": "352387b89eb93329484482d36364dd79e931c44d600f37c0a7c209e552fdc841",
+  "assets-src/field-loot/pickup_horn.png": "2b99ba6429ef5066dddbd4edf5844a66b1a920c30a5f43b8b56fe531459d2f38",
+  "assets-src/field-loot/pickup_keg.png": "efb7e1ae99b608f7aa8adcd80e1c664b0ce6e78e880fb321d597ccc928e21338",
+  "assets-src/field-loot/pickup_phial.png": "7d41d27a038ff983a75268b251fa8ccc1829e0481017fc40e92b260ce063372c",
+  "assets-src/field-loot/pouch.png": "ec881472f2496acd17d7376ddc5784466e669ceb62056dc8fa0422cd5c91eeba",
+  "assets-src/field-loot/purse.png": "18b35519293889c23d7752d5bcaf81f24c113cf87e892a3dfe153b45eb9e79f5"
  },
  "originals": {
   "assets-src/body-ice/original/t2_ice.png": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b",
@@ -8923,7 +9178,13 @@
   "assets-src/ride-mount_wingless_drake/keys/halt-1.png": "ce9659f0fb9971ae328cb427b6f277de29c2cdaf9d30425424726958794c19b0",
   "assets-src/ride-mount_wingless_drake/keys/halt-2.png": "123b8328d5071340a476410f862416c7880a80726fcf17f4dfe87291285903ee",
   "assets-src/ride-mount_wingless_drake/keys/rear-1.png": "57525526cd8f7b1d41593c0173977b36df1301bf5a3c4f874c5bc05edad24f3a",
-  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154"
+  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154",
+  "assets-src/field-loot/original/chest_open_sheet_t1.png": "5d382f5d5fece77466a15394ab4ab9e806ac6e550ee33023c379389c60af72d4",
+  "assets-src/field-loot/original/chest_sheet_t1.png": "80faf65267c19d90589b7dc0065b692692a1e835e72fbf06caed7ce4ee222dce",
+  "assets-src/field-loot/original/gem_sheet_t2.png": "0cb1df04a4bc640c6739b4ce52a1dc9de1123cec1456dfe2acc5511d7667e009",
+  "assets-src/field-loot/original/loot_sheet_t1.png": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+  "assets-src/field-loot/original/pickup_keg_t2.png": "539f3e825eb19a39eee229a3acedba140304a63088a3f16d383c2d9b1f3fd3c0",
+  "assets-src/field-loot/original/pickup_sheet_t1.png": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91"
  },
  "groups": {
   "fx-cathedral": {
@@ -9156,5 +9417,5 @@
    ]
   }
  },
- "memoryBytes": 32444208
+ "memoryBytes": 32786032
 }

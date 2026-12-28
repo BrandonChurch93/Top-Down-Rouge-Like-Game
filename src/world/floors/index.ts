@@ -15,7 +15,7 @@ import { PACK, TILE_L, UNDER, deckOf, feetOf, floor, type Deck, type Foot } from
 import { paintRaisedSolids } from './raised';
 import { paintRingWalls } from './ring-wall';
 import { paintObstacles, paintSolids, pillarShadows } from './solids';
-import { paintBreakables, paintThings } from './things';
+import { paintLandThings, paintThings } from './things';
 
 const WHITE = 0xffffff;
 
@@ -77,7 +77,7 @@ export function paintFloors(): void {
       const feet = feetOfGround(item);
       if (feet) pillarShadows(sink, feet, item.x, item.y, item.x2, item.y2);
     });
-    paintBreakables(pack);
+    paintLandThings(pack);
     paintObstacles(pack);
   }
   // the things that lie on it (things.ts): the props, the gems, the gold
