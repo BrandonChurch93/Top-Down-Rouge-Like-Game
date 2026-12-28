@@ -151,10 +151,7 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
   if (fit === null) return null;
   const address = fit === FIT_WHOLE ? artAddress(el, screen) : menuFilling(el, screen);
   if (address === null && enemy) {
-    // Use a dedicated portrait first. Only Vane has individual field paintings for his phases.
-    const id = enemy[1]!;
-    const phase = id === 'enemy_la1_castellan_vane' ? enemy[2] ?? '' : '';
-    return { address: `assets/bestiary/${id}${phase}.webp`, fit: FIT_WHOLE };
+    return { address: `assets/bestiary/${enemy[1]}${enemy[2] ?? ''}.webp`, fit: FIT_WHOLE };
   }
   if (address === null) return null;
   const anchor = fit === FIT_WHOLE ? null : spotOf(el.anchor);

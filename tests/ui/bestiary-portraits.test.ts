@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { each } from '../../src/ui/bind';
-import { bodyIds, pageOf, show } from '../../src/ui/binders/codex_bestiary';
+import { bodyIds, kindOf, pageOf, show } from '../../src/ui/binders/codex_bestiary';
 import { artLaid } from '../../src/ui/item-art';
 import type { LayoutFile } from '../../src/ui/layouts';
 
@@ -27,9 +27,13 @@ it('resolves every unlocked catalogue body to its own file and renders the lord 
   const ids = bodyIds();
   const vane = 'enemy_la1_castellan_vane';
   const shown = entry(vane, ids, 'lord_entry');
-  expect(shown.detail).toEqual(['', '.phase2', '.phase3'].map((phase) => `assets/bestiary/${vane}${phase}.webp`));
   expect(new Set(shown.all)).toEqual(new Set([...ids.map((id) => `assets/bestiary/${id}.webp`), ...shown.detail]));
   expect(shown.all.filter((file) => !existsSync(`public/${file}`))).toEqual([]);
-  const archon = 'enemy_la8_the_dawn_archon';
-  expect(entry(archon, [archon], 'lord_entry').detail).toEqual(Array(3).fill(`assets/bestiary/${archon}.webp`));
+  const lords = ids.filter((id) => kindOf(id) === 'Lord');
+  expect(lords).toHaveLength(8);
+  for (const id of lords) {
+    const { detail } = entry(id, [id], 'lord_entry');
+    expect(detail).toEqual(['', '.phase2', '.phase3'].map((phase) => `assets/bestiary/${id}${phase}.webp`));
+    expect(new Set(detail.map((file) => readFileSync(`public/${file}`, 'base64'))).size).toBe(3);
+  }
 });
