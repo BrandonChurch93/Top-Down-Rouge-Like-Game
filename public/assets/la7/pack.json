@@ -145,10 +145,10 @@
   },
   {
    "file": "field-la7-strikes.webp",
-   "width": 1035,
-   "height": 1088,
-   "bytes": 950826,
-   "sha256": "be25e08ed530d65bb468441623398493495f1b505def0dcf7ec4d52290aa3120"
+   "width": 1695,
+   "height": 850,
+   "bytes": 1240140,
+   "sha256": "cfbed2366a0680844050fa6d19adf58fec32545a41974dd7f955961312354b0b"
   }
  ],
  "parts": {
@@ -4756,8 +4756,8 @@
   },
   "field-la7/enemy_la7_blackthorn_knight_strike": {
    "sheet": 18,
-   "x": 235,
-   "y": 893,
+   "x": 906,
+   "y": 655,
    "w": 192,
    "h": 175,
    "wL": 1.948557,
@@ -4770,7 +4770,7 @@
   },
   "field-la7/enemy_la7_briar_boggart_strike": {
    "sheet": 18,
-   "x": 355,
+   "x": 567,
    "y": 329,
    "w": 320,
    "h": 304,
@@ -4784,8 +4784,8 @@
   },
   "field-la7/enemy_la7_cap_blight_toadstool_strike": {
    "sheet": 18,
-   "x": 120,
-   "y": 893,
+   "x": 791,
+   "y": 655,
    "w": 109,
    "h": 192,
    "wL": 1.106212,
@@ -4798,8 +4798,8 @@
   },
   "field-la7/enemy_la7_deaths_head_moth_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 655,
+   "x": 1219,
+   "y": 329,
    "w": 320,
    "h": 232,
    "wL": 3.247595,
@@ -4812,7 +4812,7 @@
   },
   "field-la7/enemy_la7_gilded_hob_strike": {
    "sheet": 18,
-   "x": 696,
+   "x": 370,
    "y": 655,
    "w": 162,
    "h": 192,
@@ -4826,7 +4826,7 @@
   },
   "field-la7/enemy_la7_glamour_changeling_strike": {
    "sheet": 18,
-   "x": 329,
+   "x": 3,
    "y": 655,
    "w": 186,
    "h": 192,
@@ -4840,8 +4840,8 @@
   },
   "field-la7/enemy_la7_gloam_hound_strike": {
    "sheet": 18,
-   "x": 433,
-   "y": 893,
+   "x": 1104,
+   "y": 655,
    "w": 192,
    "h": 150,
    "wL": 1.948557,
@@ -4854,8 +4854,8 @@
   },
   "field-la7/enemy_la7_gloom_piper_strike": {
    "sheet": 18,
-   "x": 631,
-   "y": 893,
+   "x": 1302,
+   "y": 655,
    "w": 192,
    "h": 142,
    "wL": 1.948557,
@@ -4868,8 +4868,8 @@
   },
   "field-la7/enemy_la7_gorget_moth_strike": {
    "sheet": 18,
-   "x": 829,
-   "y": 893,
+   "x": 1500,
+   "y": 655,
    "w": 192,
    "h": 121,
    "wL": 1.948557,
@@ -4882,7 +4882,7 @@
   },
   "field-la7/enemy_la7_hob_horse_thief_strike": {
    "sheet": 18,
-   "x": 681,
+   "x": 893,
    "y": 329,
    "w": 320,
    "h": 290,
@@ -4896,7 +4896,7 @@
   },
   "field-la7/enemy_la7_hollow_herald_strike": {
    "sheet": 18,
-   "x": 202,
+   "x": 414,
    "y": 329,
    "w": 147,
    "h": 320,
@@ -4924,7 +4924,7 @@
   },
   "field-la7/enemy_la7_lantern_courtier_strike": {
    "sheet": 18,
-   "x": 3,
+   "x": 215,
    "y": 329,
    "w": 193,
    "h": 320,
@@ -4938,7 +4938,7 @@
   },
   "field-la7/enemy_la7_redcap_cutthroat_strike": {
    "sheet": 18,
-   "x": 521,
+   "x": 195,
    "y": 655,
    "w": 169,
    "h": 192,
@@ -4952,7 +4952,7 @@
   },
   "field-la7/enemy_la7_ring_weaver_strike": {
    "sheet": 18,
-   "x": 864,
+   "x": 538,
    "y": 655,
    "w": 130,
    "h": 192,
@@ -4980,8 +4980,8 @@
   },
   "field-la7/enemy_la7_the_gloaming_queen_strike": {
    "sheet": 18,
-   "x": 826,
-   "y": 3,
+   "x": 3,
+   "y": 329,
    "w": 206,
    "h": 320,
    "wL": 2.090639,
@@ -4994,8 +4994,8 @@
   },
   "field-la7/enemy_la7_will_o_wisp_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 893,
+   "x": 674,
+   "y": 655,
    "w": 111,
    "h": 192,
    "wL": 1.12651,
@@ -5004,6 +5004,62 @@
    "ay": 1,
    "from": [
     "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png"
+   ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase2_strike": {
+   "sheet": 18,
+   "x": 826,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_strike.png"
+   ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase2_tell": {
+   "sheet": 18,
+   "x": 1038,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase3_strike": {
+   "sheet": 18,
+   "x": 1250,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png"
+   ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase3_tell": {
+   "sheet": 18,
+   "x": 1462,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png"
    ]
   }
  },
@@ -5551,7 +5607,11 @@
   "assets-src/field-la7/regular/enemy_la7_gorget_moth_strike.png": "52663a60ed51e2ec708f5b44d465007a1582494aa718ffbe6aac89a1a7de1529",
   "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_strike.png": "ea3038d69bffd7c4b1610e962782dba4257c0f62789d4b5613d7deba8fbe4415",
   "assets-src/field-la7/regular/enemy_la7_ring_weaver_strike.png": "2fe6c82b68d78e8d854667dfad01e2c7523b0c1e3ba485b09e83b6a593047415",
-  "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png": "a1d96764d5970e2bd52e96cd82ac3065426e13e9b129676e1f55e96c875ecfcb"
+  "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png": "a1d96764d5970e2bd52e96cd82ac3065426e13e9b129676e1f55e96c875ecfcb",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_strike.png": "9ebefee3a19f958a8a77627e101853a4240c4af3a73abbb944b905623644ed26",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -5681,7 +5741,11 @@
   "assets-src/field-la7/regular/enemy_la7_gorget_moth_strike.png": "52663a60ed51e2ec708f5b44d465007a1582494aa718ffbe6aac89a1a7de1529",
   "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_strike.png": "ea3038d69bffd7c4b1610e962782dba4257c0f62789d4b5613d7deba8fbe4415",
   "assets-src/field-la7/regular/enemy_la7_ring_weaver_strike.png": "2fe6c82b68d78e8d854667dfad01e2c7523b0c1e3ba485b09e83b6a593047415",
-  "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png": "a1d96764d5970e2bd52e96cd82ac3065426e13e9b129676e1f55e96c875ecfcb"
+  "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png": "a1d96764d5970e2bd52e96cd82ac3065426e13e9b129676e1f55e96c875ecfcb",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_strike.png": "9ebefee3a19f958a8a77627e101853a4240c4af3a73abbb944b905623644ed26",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -5712,5 +5776,5 @@
    "memoryBytes": 7434240
   }
  },
- "memoryBytes": 53602332
+ "memoryBytes": 54861012
 }

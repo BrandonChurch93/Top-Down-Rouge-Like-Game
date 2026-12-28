@@ -145,10 +145,10 @@
   },
   {
    "file": "field-la5-strikes.webp",
-   "width": 895,
-   "height": 1415,
-   "bytes": 1113380,
-   "sha256": "a73e36ca54e8a35590656d7583a520457ebb6a660a11db1e33495d183b63910b"
+   "width": 978,
+   "height": 1718,
+   "bytes": 1450330,
+   "sha256": "67d2ad72e4f4d23cb1a0165c2c6677edb49722e1919e43f6af4aa4752716142c"
   }
  ],
  "parts": {
@@ -4471,7 +4471,7 @@
   "field-la5/enemy_la5_crag_wyvern_matriarch_strike": {
    "sheet": 18,
    "x": 158,
-   "y": 1106,
+   "y": 1409,
    "w": 320,
    "h": 179,
    "wL": 3.247595,
@@ -4485,7 +4485,7 @@
   "field-la5/enemy_la5_crag_wyvern_strike": {
    "sheet": 18,
    "x": 3,
-   "y": 1304,
+   "y": 1607,
    "w": 192,
    "h": 108,
    "wL": 1.948557,
@@ -4498,8 +4498,8 @@
   },
   "field-la5/enemy_la5_draugr_sled_robber_strike": {
    "sheet": 18,
-   "x": 329,
-   "y": 655,
+   "x": 655,
+   "y": 933,
    "w": 320,
    "h": 212,
    "wL": 3.247595,
@@ -4513,7 +4513,7 @@
   "field-la5/enemy_la5_frost_draugr_strike": {
    "sheet": 18,
    "x": 484,
-   "y": 1106,
+   "y": 1409,
    "w": 192,
    "h": 157,
    "wL": 1.948557,
@@ -4540,8 +4540,8 @@
   },
   "field-la5/enemy_la5_frost_revenant_strike": {
    "sheet": 18,
-   "x": 655,
-   "y": 655,
+   "x": 3,
+   "y": 1211,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -4569,7 +4569,7 @@
   "field-la5/enemy_la5_glacial_ram_strike": {
    "sheet": 18,
    "x": 682,
-   "y": 1106,
+   "y": 1409,
    "w": 192,
    "h": 149,
    "wL": 1.948557,
@@ -4582,8 +4582,8 @@
   },
   "field-la5/enemy_la5_ice_burrower_strike": {
    "sheet": 18,
-   "x": 396,
-   "y": 908,
+   "x": 594,
+   "y": 1211,
    "w": 185,
    "h": 192,
    "wL": 1.877516,
@@ -4596,8 +4596,8 @@
   },
   "field-la5/enemy_la5_icebound_huskarl_strike": {
    "sheet": 18,
-   "x": 201,
-   "y": 908,
+   "x": 399,
+   "y": 1211,
    "w": 189,
    "h": 192,
    "wL": 1.918111,
@@ -4624,8 +4624,8 @@
   },
   "field-la5/enemy_la5_mammoth_bull_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 655,
+   "x": 329,
+   "y": 933,
    "w": 320,
    "h": 247,
    "wL": 3.247595,
@@ -4638,8 +4638,8 @@
   },
   "field-la5/enemy_la5_rime_javelineer_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 908,
+   "x": 201,
+   "y": 1211,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -4653,7 +4653,7 @@
   "field-la5/enemy_la5_runecarver_strike": {
    "sheet": 18,
    "x": 3,
-   "y": 1106,
+   "y": 1409,
    "w": 149,
    "h": 192,
    "wL": 1.512162,
@@ -4666,8 +4666,8 @@
   },
   "field-la5/enemy_la5_shatter_wisp_strike": {
    "sheet": 18,
-   "x": 587,
-   "y": 908,
+   "x": 785,
+   "y": 1211,
    "w": 162,
    "h": 192,
    "wL": 1.644095,
@@ -4681,7 +4681,7 @@
   "field-la5/enemy_la5_snow_stalker_strike": {
    "sheet": 18,
    "x": 201,
-   "y": 1304,
+   "y": 1607,
    "w": 192,
    "h": 95,
    "wL": 1.948557,
@@ -4694,6 +4694,20 @@
   },
   "field-la5/enemy_la5_the_winter_sovereign_strike": {
    "sheet": 18,
+   "x": 3,
+   "y": 933,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_strike.png"
+   ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_phase2_strike": {
+   "sheet": 18,
    "x": 538,
    "y": 329,
    "w": 320,
@@ -4703,7 +4717,49 @@
    "ax": 0.5,
    "ay": 1,
    "from": [
-    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_strike.png"
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_strike.png"
+   ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_phase2_tell": {
+   "sheet": 18,
+   "x": 3,
+   "y": 655,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_phase3_strike": {
+   "sheet": 18,
+   "x": 329,
+   "y": 655,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_strike.png"
+   ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_phase3_tell": {
+   "sheet": 18,
+   "x": 655,
+   "y": 655,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png"
    ]
   }
  },
@@ -5232,7 +5288,11 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer_strike.png": "29c33ea1d2ec3f34b58ac4d21f913a7a2bacf22262859bb9dbaa5b22fc6975bc",
   "assets-src/field-la5/regular/enemy_la5_runecarver_strike.png": "9ba3328eea95e32256a6adccf42879fa2e8e84dd0a3b2ec7a5d7b26c2b09de22",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp_strike.png": "484f17ee401d80b7d82b29a99da8186fcdff202ded2e2bb9adc7422d59787f60",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker_strike.png": "5f3ecc794c96ec877c033aefed4b4e73b60c416b2dcfa0b9a8950b613d316b73"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_strike.png": "5f3ecc794c96ec877c033aefed4b4e73b60c416b2dcfa0b9a8950b613d316b73",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_strike.png": "d2b3e4b6afcc8f0f68702d99b211763a3057ec7e86939a212b34a0dcd024b981",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_tell.png": "521ee0d7331aaa8c11586d63a957e3ead28c3e30dfda6b85a8c36a4d46911d95",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_strike.png": "dec6a1d14220189e0174e103e2f910ec523a2a9f333c660ebbc835619b4f1269",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -5370,7 +5430,11 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer_strike.png": "29c33ea1d2ec3f34b58ac4d21f913a7a2bacf22262859bb9dbaa5b22fc6975bc",
   "assets-src/field-la5/regular/enemy_la5_runecarver_strike.png": "9ba3328eea95e32256a6adccf42879fa2e8e84dd0a3b2ec7a5d7b26c2b09de22",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp_strike.png": "484f17ee401d80b7d82b29a99da8186fcdff202ded2e2bb9adc7422d59787f60",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker_strike.png": "5f3ecc794c96ec877c033aefed4b4e73b60c416b2dcfa0b9a8950b613d316b73"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_strike.png": "5f3ecc794c96ec877c033aefed4b4e73b60c416b2dcfa0b9a8950b613d316b73",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_strike.png": "d2b3e4b6afcc8f0f68702d99b211763a3057ec7e86939a212b34a0dcd024b981",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_tell.png": "521ee0d7331aaa8c11586d63a957e3ead28c3e30dfda6b85a8c36a4d46911d95",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_strike.png": "dec6a1d14220189e0174e103e2f910ec523a2a9f333c660ebbc835619b4f1269",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -5401,5 +5465,5 @@
    "memoryBytes": 5424000
   }
  },
- "memoryBytes": 57492348
+ "memoryBytes": 59147464
 }
