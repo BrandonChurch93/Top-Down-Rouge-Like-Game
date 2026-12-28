@@ -1,0 +1,90 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import type { RunnerOwn } from '../sim/boss/runner';
+import type { CutLooseOwn } from '../sim/boss/runner-la5';
+import type { State } from '../sim/contract/index';
+import { FLAG } from './sheets/words';
+
+export type CutLoosePose = { phase: 'raise' | 'stall' | 'pole'; t: number };
+
+export function cutLooseOf(state: State, id: number, alpha = 0): CutLoosePose | undefined {
+  const fight = state.boss;
+  if (!fight || fight.enemyId !== id) return;
+  const sled = fight.own['runner.la5'] as CutLooseOwn | undefined;
+  if (!sled?.cut) return;
+  // A hit can queue the slash behind a kit attack. Only the actual beat owns the ring.
+  const bag = fight.own['runner'] as unknown as RunnerOwn;
+  if (bag.inter?.name === 'Cut Loose') {
+    const t = Math.max(0, Math.min(1, (state.clock.tick + alpha - bag.from) / Math.max(1, bag.until - bag.from)));
+    if (bag.inter.part === 'tell' && !sled.stalled) return { phase: 'raise', t };
+    if (bag.inter.part === 'stand' && sled.stalled) return { phase: 'stall', t };
+  }
+  if (sled.stalled) {
+    const moving = bag.phase === 'run' || bag.phase === 'gate';
+    return { phase: 'pole', t: moving ? state.clock.tick + alpha - bag.from : 0 };
+  }
+}
+
+// The two wolves are baked into every field cut. After the slash keep the
+// painted raider above the harness line, then seat him on short iron runners.
+export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePose | undefined },
+  sink: WorldSink, key: string, w: number, h: number, tint: number, alpha: number): boolean {
+  const pose = item.cutLoose;
+  if (!pose || item.deadAt !== undefined || item.state === 'dying') return false;
+  const { x, y } = item;
+  const still = (item.flags & FLAG.reduceMotion) !== 0;
+  const base = key.replace(/_(tell|strike)$/, '');
+  const face = Math.sign(w);
+  const ink = 0x211e24, oak = 0x80523a, steel = 0x8c999e, ice = 0xe1f6fa;
+  function bar(u: number, v: number, width: number, height: number, rot: number, rgb: number) {
+    sink.add('box', x + u * w, y + v * h, width * h, height * h, face * rot, rgb, alpha);
+  }
+  if (pose.phase === 'raise') {
+    sink.picture(base + '_tell', x, y, w, h, 0, tint, alpha, .5, 1);
+    // Neutral broken rim at the reins, not a new danger mark.
+    const r = .925;
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5;
+      sink.add('sector', x + .12 * w, y - .6 * h, r, r, a, ice,
+        alpha * (still ? 1 : .72 + .28 * Math.cos(4 * Math.PI * pose.t)), .212, .92);
+    }
+    for (const side of [-1, 1]) {
+      bar(.1, -.61 + side * .04, .31, .048, .68, ink);
+      bar(.1, -.61 + side * .04, .31, .022, .68, 0xeab780);
+    }
+    return true;
+  }
+
+  const stall = pose.phase === 'stall';
+  const stroke = still || stall ? 0 : Math.sin(pose.t * .12);
+  const skid = stall && !still ? Math.max(0, 1 - pose.t * 5) : 0;
+  const strike = stall || item.state === 'strike';
+  const frame = strike ? '_strike' : item.state === 'tell' ? '_tell' : '';
+  sink.picture(base + frame, x, y + h * .12, w, h, face * skid * .13, tint, alpha, .43, 1, false, .62);
+  for (const v of [-.15, -.065]) {
+    bar(0, v, 1.04, .065, 0, ink);
+    bar(0, v, 1.02, .022, 0, steel);
+    bar(.36, v - .05, .17, .052, -.68, ink);
+    bar(.36, v - .05, .16, .019, -.68, ice);
+  }
+  bar(0, -.34, 1, .4, 0, ink);
+  for (const v of [-.43, -.32, -.21]) bar(0, v, .96, .077, 0, oak);
+  for (const u of [-.27, -.15, .19, .27]) {
+    bar(u, -.32, .069, .42, 0, ink);
+    bar(u, -.32, .031, .4, 0, steel);
+    bar(u, -.42, .033, .033, 0, ice);
+  }
+  bar(0, -.51, 1.04, .036, 0, steel);
+  // Continue the strike cut's pick into the parted traces. On the walk,
+  // pivot its haft around the glove instead, planting the tip in the snow.
+  if (stall || !frame) {
+    const a = stall ? .77 : 1.37 + .38 * stroke;
+    const u = stall ? .11 : -.15, v = stall ? -.62 : -.64;
+    const dx = .65 * Math.cos(a) * h / Math.abs(w), dy = .65 * Math.sin(a);
+    bar(u + dx / 2, v + dy / 2, .72, .072, a, ink);
+    bar(u + dx / 2, v + dy / 2, .69, .033, a, 0xd79e65);
+    bar(u + dx, v + dy, .29, .11, a + 1.38, ink);
+    bar(u + dx, v + dy, .26, .069, a + 1.38, ice);
+    if (stall) for (const side of [-1, 1]) bar(.32, -.4 + side * .095, .18, .038, side * .64, 0xeab780);
+  }
+  return true;
+}
