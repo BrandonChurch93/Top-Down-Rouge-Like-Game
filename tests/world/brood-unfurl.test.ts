@@ -1,0 +1,45 @@
+import { expect, it } from 'vitest';
+import { behaviourAttackNumber } from '../../src/data/index';
+import { SceneModel } from '../../src/scenes/level/model';
+import { ticksOf } from '../../src/sim/contract/index';
+import { enemies } from '../../src/sim/enemies';
+import { bodyId } from '../../src/sim/enemies/bodies';
+import { broodBirth } from '../../src/world/brood-birth';
+import { FLAG } from '../../src/world/sheets/words';
+import { recorder } from '../scenes/level/run';
+import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
+
+it('opens the late Briarling husk only in S4 and holds it still under reduced motion', () => {
+  const bed = makeBed(1, VIEW_OF_ONE, 'LA2.5');
+  const { state, ctx } = bed;
+  const model = new SceneModel();
+  const tick = () => model.tick(state, bed.events.splice(0));
+  const pod = bed.put(bodyId(ctx.data, 'LA2', 'Bramble Pod'), 'elite', { x: state.rider.pos.x + 3, y: state.rider.pos.y });
+  bed.step(1, tick);
+  enemies.kill(state, ctx, pod.id, null);
+  const wait = state.hazards.find(h => h.own['hand'] === 'splitter.seed')!;
+  bed.step(wait.endAt - state.clock.tick, tick);
+  const first = new Set(state.enemies.map(e => e.id));
+  const tell = state.hazards.find(h => h.own['hand'] === 'splitter.birth')!;
+  const duration = tell.liveAt - state.clock.tick;
+  expect(duration).toBe(ticksOf(behaviourAttackNumber('Backlog Brood, elite Splitter on death', 'secondTell_s')));
+  bed.step(duration, tick);
+  const child = state.enemies.find(e => e.parent === pod.id && !first.has(e.id))!;
+  const item = model.list(state, 0).find(o => o.kind === 'enemy' && o.id === child.id)!;
+  const rise = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
+  const folds = (age: number, quiet = false, lateBrood = true) => {
+    const rec = recorder();
+    const row = { ...item, lateBrood, splitterAge: age, flags: item.flags | (quiet ? FLAG.reduceMotion : 0) };
+    expect(broodBirth(row, rec.sink, state)).toBe(true);
+    return rec.parts.filter(p => p.colour === 0x100e12);
+  };
+  const start = rise * .75;
+  expect(folds(start - 1)).toEqual([]);
+  expect(folds(start, false, false)).toEqual([]);
+  expect(folds(start)).toHaveLength(4);
+  const span = (age: number) => Math.max(...folds(age).map(p => Math.abs(p.x - item.x)));
+  expect(span(rise - 1)).toBeGreaterThan(span(start));
+  expect(folds(start, true)).toHaveLength(4);
+  expect(folds(rise - 1, true)).toEqual(folds(start, true));
+  expect(folds(rise)).toEqual([]);
+});
