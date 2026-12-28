@@ -1,0 +1,98 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { kitCardNumber, kitNumber, settingNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const gap = settingNumber('marksman.burst.gap_s');
+const releases = Array.from({ length: kitNumber('M2', 'Tell', 'count') }, (_, i) => ticksOf(i * gap));
+const flight = ticksOf(kitCardNumber('M2', 'Strike', 'time_s'));
+const ease = (v: number): number => {
+  const t = Math.max(0, Math.min(1, v));
+  return t * t * (3 - 2 * t);
+};
+
+export function bossBendLA7(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const card = item.card;
+  if (!card || item.form !== 'boss' || item.deadAt !== undefined || item.pale !== undefined ||
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+      item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
+  const t = sink.now - item.stateSince, span = item.until - item.stateSince;
+  if (t < 0 || t >= span) return;
+  const tell = item.state === 'tell', call = card === 'W1' && item.state === 'recovery';
+  if (!tell && !call && item.state !== 'strike') return;
+  const body = card[0] === 'B' ? 'briar_boggart' : card[0] === 'M' ? 'lantern_courtier' : 'hollow_herald';
+  const base = (key.startsWith('field-la7-dread/') ? 'field-la7-dread/' : 'field-la7/') + 'enemy_la7_' + body;
+  if (call ? key !== base && key !== base + '_strike' : key !== base + (tell ? '_tell' : '_strike')) return;
+
+  const p = t / span, load = ease(p / .68), release = 1 - ease(p);
+  const face = Math.sign(w), aim = Math.cos(item.angle - rot) * face;
+  // Local row bands run from the fixed lower body to the moving landmark.
+  const bend = (from: number, to: number, x: number, y: number): PictureBend => {
+    const u = x * h * face, v = y * h;
+    return { from: -from * h, to: -to * h,
+      dx: u * Math.cos(rot) - v * Math.sin(rot), dy: u * Math.sin(rot) + v * Math.cos(rot) };
+  };
+  switch (card) {
+    // Raised fists on the tell; planted knuckles on the impact cut.
+    case 'B1':
+    case 'B4': {
+      // Each Twin lane gets a fresh tell clock and its own locked bearing.
+      const twin = card === 'B4';
+      if (tell) {
+        const wind = twin ? Math.sin(2 * Math.PI * load) : 0;
+        return bend(.18, .76, .115 * wind - .12 * aim * load,
+          .18 * ease(p / .34) - (twin ? .105 * Math.sin(Math.PI * load) : 0));
+      }
+      const bound = Math.sin(Math.PI * p * (twin ? 3 : 2)) ** 2;
+      return bend(.15, .59, (.145 - .076 * bound) * aim, .052 - .12 * bound);
+    }
+    case 'B2':
+      return tell ? bend(.22, .84, -.13 * load, .07 * Math.sin(Math.PI * load) - .14 * load)
+        : bend(.15, .55, .12 * aim * release, .135 * release);
+    case 'B3':
+      return tell ? bend(.12, .74, .042 * load, -.19 * load)
+        : bend(.1, .58, -.048 * release, .17 * (1 - ease(p / .42)));
+
+    // Bow hand at half height, mask and upper limb above it.
+    case 'M1':
+      return tell ? bend(.24, .59, -.104 * load, .065 * Math.sin(Math.PI * load) - .055 * load)
+        : bend(.23, .53, .122 * release, -.042 * release);
+    case 'M2': {
+      // One act covers the whole burst. Only the alternating wrist tilt
+      // follows the lure order; aim already points at the newest lock.
+      let n = 0;
+      while (n + 1 < releases.length && t >= releases[n + 1]!) n++;
+      const side = n % 2 ? -1 : 1, age = t - releases[n]!;
+      if (tell) return bend(.47, .81, -.07 * load + side * .065 * ease(age / flight), -.035 * load);
+      const flick = 1 - ease(age / flight);
+      return bend(.38, .76, -.065 + .174 * flick, side * (.09 * flick - .028));
+    }
+    case 'M3':
+      // The arch owns the disappearance and exit; only dip to the moss.
+      return tell ? bend(.17, .58, .105 * Math.sin(Math.PI * load) - .066 * load,
+        .146 * Math.sin(Math.PI * load)) : undefined;
+    case 'M4':
+      return tell ? bend(.18, .68, -.154 * ease((p - .22) / .5), -.104 * ease(p / .33))
+        : bend(.2, .69, -.142 * release, -.09 * release + .062 * Math.sin(Math.PI * p));
+
+    // Keep the Herald's stilt tips and crossing gap outside every bend.
+    case 'W1':
+      // Guards enter on recovery tick zero; there is no strike interval.
+      return tell ? bend(.41, .75, .068 * load, .085 * Math.sin(Math.PI * load) - .064 * load)
+        : bend(.41, .75, .104 * release, -.082 * release + .049 * Math.sin(Math.PI * p));
+    case 'W2':
+      return tell ? bend(.39, .77, -.115 * load, -.122 * load)
+        : bend(.39, .77, -.088 * release, -.078 * release);
+    case 'W3':
+      return tell ? bend(.37, .82, -.172 * load, .084 * load)
+        : bend(.38, .81, .17 - .26 * ease(p), .09 * p);
+    case 'W4': {
+      const point = ease((p - .22) / .25);
+      const pulses = .016 * Math.sin(12 * Math.PI * Math.max(0, (p - .47) / .53));
+      return tell ? bend(.46, .89, -.061 * load + .184 * point,
+        -.118 * ease(p / .22) + .156 * point + pulses)
+        : bend(.45, .86, .138 * (1 - ease(p / .36)), .061 * release);
+    }
+  }
+}

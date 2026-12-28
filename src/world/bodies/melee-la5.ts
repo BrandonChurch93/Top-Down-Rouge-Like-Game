@@ -1,0 +1,62 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { attackCard } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+function motion(heading: string) {
+  const c = attackCard('behaviours', heading);
+  return { heading, tell: ticksOf(c.tell_s!), strike: ticksOf(c.strike_s!), recover: ticksOf(c.recovery_s!) };
+}
+const hook = motion('Hook, Swarmer');
+const cut = motion('Cut-in, Pack Flanker');
+function ease(t: number): number {
+  const q = Math.max(0, Math.min(1, t));
+  return q*q*(3-2*q);
+}
+
+export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const wolf = item.look === 'enemy_la5_snow_stalker';
+  if (!wolf && item.look !== 'enemy_la5_frost_draugr') return;
+  const move = wolf ? cut : hook;
+  if (item.form !== 'regular' || item.card !== move.heading || item.deadAt !== undefined ||
+      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const state = item.state, now = sink.now;
+  if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
+  if (now === undefined || item.stateSince === undefined || now < item.stateSince ||
+      item.until === undefined || now >= item.until) return;
+  const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + item.look;
+  if (state === 'tell' ? key !== base + '_tell' : state === 'strike' ? key !== base + '_strike' :
+      key !== base && key !== base + '_strike') return;
+
+  // The sim slides the deadline during holds. Use thirds of the unheld
+  // duration, not elapsed time since the first frame of the wind-up.
+  const beat = 3*(1 - (item.until - now)/move[state]);
+  const a = ease(beat), b = ease(beat-1), c = ease(beat-2);
+  const face = Math.sign(w);
+  function bend(from: number, to: number, reach: number, drop: number): PictureBend {
+    // Remove the generic lean at the working row before aiming in world space.
+    const shear = -to*Math.sin(rot);
+    return { from: -from*h, to: -to*h,
+      dx: h*(reach*Math.cos(item.angle) + shear),
+      dy: h*(drop + reach*Math.sin(item.angle)) };
+  }
+
+  // EN18-2, 192x95: muzzle on row 62, ruff high, front pads below row 80.
+  // Plant, sink and hold; the sim itself supplies the travelling stride.
+  if (wolf) {
+    if (state === 'tell') return bend(.15, .55, .065*a - .17*b, .03*a + .095*b);
+    if (state === 'strike') return bend(.13, .56, .045 + .095*a + .02*b - .13*c, .035 - .07*a + .115*c);
+    return bend(.15, .55, (.05 - .12*a + .07*b)*(1-c), (.09 - .06*b)*(1-c));
+  }
+
+  // EN18-1, 192x157: the drawn blade points back over the shoulder.
+  // Raise it, then pivot the upright strike blade above the fist (row 56).
+  // A small mirrored cross-cut remains visible even on a vertical lock.
+  if (state === 'tell') return bend(.24, .9, -.085*b, .065*a - .145*b);
+  if (state === 'strike') {
+    const chop = bend(.62, 1, .055 + .105*a + .045*b, .015 + .07*b + .035*c);
+    return { ...chop, dx: chop.dx + face*h*(.055*b + .035*c) };
+  }
+  return bend(.22, .78, (.105 - .15*a + .045*b)*(1-c), (.09 - .07*b)*(1-c));
+}

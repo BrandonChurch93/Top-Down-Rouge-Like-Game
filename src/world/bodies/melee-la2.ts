@@ -1,0 +1,63 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+function ease(t: number) {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+}
+
+export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
+  w: number, h: number, rot: number): PictureBend | undefined {
+  const wolf = item.look === 'enemy_la2_dire_wolf';
+  if (!wolf && item.look !== 'enemy_la2_briar_thrall') return;
+  if (item.card !== (wolf ? 'Cut-in, Pack Flanker' : 'Hook, Swarmer') ||
+    (item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event')) return;
+  if (item.deadAt !== undefined || item.pale !== undefined || key.endsWith('_fall') ||
+    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
+  const { stateSince, until } = item;
+  if (stateSince === undefined || until === undefined) return;
+  const now = sink.now ?? stateSince;
+  if (now < stateSince || now >= until) return;
+  const t = (now - stateSince) / (until - stateSince);
+  let reach: number, drop: number;
+  if (wolf) {
+    // The lane already moves the paws. Gather the ruff, snap the muzzle
+    // out over the forelegs, then tuck it back into the skid.
+    if (item.state === 'tell') {
+      reach = .04 * ease(4*t) - .125 * ease((t-.2)*2);
+      drop = -.065 + .145 * ease(t*1.7);
+    } else if (item.state === 'strike') {
+      const land = ease((t-.48)/.52);
+      reach = .025 + .095 * ease(3*t) - .15 * land;
+      drop = -.04 + .14 * land;
+    } else if (item.state === 'recover') {
+      reach = -.03 * (1-ease(t)) - .06 * Math.sin(Math.PI*t);
+      drop = .10 * (1-ease(t*1.6)) - .04 * Math.sin(Math.PI*t);
+    } else return;
+  } else {
+    // Hold the high claw back, rake down through centre, stumble forward
+    // and bring the arms back under the ribs without taking a step.
+    if (item.state === 'tell') {
+      const wind = ease((t-.18)*2);
+      reach = -.135 * wind;
+      drop = .09 * ease(4*t) - .14 * wind;
+    } else if (item.state === 'strike') {
+      reach = .035 + .11 * Math.sin(Math.PI*t);
+      drop = -.085 + .165 * ease(t);
+    } else if (item.state === 'recover') {
+      reach = .085 * (1-ease(t*1.8)) - .045 * Math.sin(Math.PI*t);
+      drop = .08 * (1-ease(t)) + .055 * Math.sin(2*Math.PI*t);
+    } else return;
+  }
+  // Normal and tough share the 115-row wolf and 179-row thrall cuts.
+  // Aim is world-space even on a mirrored cut; only gravity follows lean.
+  const travel = Math.abs(w) * reach;
+  // On vertical approaches a full downward crouch would undo the coil.
+  const sinkBy = h * drop * Math.abs(Math.cos(item.angle - rot));
+  return {
+    from: wolf ? -22*h/115 : -35*h/179,
+    to: wolf ? -64*h/115 : -90*h/179,
+    dx: Math.cos(item.angle)*travel - Math.sin(rot)*sinkBy,
+    dy: Math.sin(item.angle)*travel + Math.cos(rot)*sinkBy,
+  };
+}

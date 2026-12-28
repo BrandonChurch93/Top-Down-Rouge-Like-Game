@@ -1,0 +1,97 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const shotGap = ticksOf(settingNumber('marksman.burst.gap_s'));
+const titan = 'enemy_la8_gold_seam_titan';
+const arbiter = 'enemy_la8_arbiter_of_rays';
+const hierarch = 'enemy_la8_hierarch_of_the_host';
+
+function ease(t: number) {
+  const u = Math.min(1, Math.max(0, t));
+  return u*u*(3-2*u);
+}
+
+export function bossBendLA8(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { look, card, state, stateSince, until } = item;
+  if (item.form !== 'boss' || item.deadAt !== undefined || !card ||
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable) ||
+      stateSince === undefined || until === undefined || sink.now === undefined) return;
+  const age = sink.now-stateSince, span = until-stateSince;
+  if (age < 0 || age >= span) return;
+  const tell = state === 'tell';
+  // Call has no strike tick. Only its own release cut can point to a guard;
+  // never replay an attack from the strike carry of an ordinary recovery.
+  const call = card === 'W1' && state === 'recovery' && age < 6;
+  if (!tell && state !== 'strike' && !call) return;
+  if (key !== 'field-la8/'+look+(tell ? '_tell' : '_strike') &&
+      key !== 'field-la8-dread/'+look+(tell ? '_tell' : '_strike')) return;
+
+  const t = age/span, set = ease(t/.7), face = Math.sign(w);
+  // Rows measured upward from the boots on the approved cuts. Keep the
+  // grip and weapon head together above the hinge, also in the hit pass.
+  function grip(row: number, across: number, down: number, start = .1): PictureBend {
+    return { from: -start*h, to: -row*h, dx: across*face*h, dy: down*h };
+  }
+  if (look === titan) {
+    const hands = tell ? .43 : .32;
+    switch (card) {
+      case 'B1':
+      case 'B4': {
+        // The second lane has a fresh tell, not a recovery or a continuation
+        // of the first run. Brace the capital; movement belongs to the lane.
+        const brace = ease((t-.32)/.46);
+        return tell ? grip(hands, .145*brace, .085*set)
+          : grip(hands, .08-.035*t, -.075+.04*ease((t-.74)/.26));
+      }
+      case 'B2':
+        return tell ? grip(hands, -.04*set, .045*ease(t/.2)-.23*ease((t-.18)/.56))
+          : grip(hands, .04, .14-.055*ease(t));
+      case 'B3':
+        // Take the weight off the forward boot, then compress at the knee.
+        return tell ? grip(.24, -.055*set, -.095*set, .025)
+          : grip(.24, 0, .084*(1-ease(t/.45)), .025);
+    }
+  }
+  if (look === arbiter && (item.arbiterAngles ?? 0) >= 0) {
+    // The halo lies entirely above this row. Its compass overlay follows
+    // the same full displacement, never the mirror of the world bearing.
+    const gripRow = tell ? .51 : .46;
+    const aim = .055*Math.sin(item.angle);
+    switch (card) {
+      case 'M1':
+      case 'M2':
+      case 'M4': {
+        const wall = card === 'M4';
+        if (tell) return grip(gripRow, .085*set, (wall ? -.165 : aim-.04)*set);
+        // Burst keeps one strike phase from the first launch to the last
+        // bolt's expiry. Cancelled lines shorten that same interval.
+        const elapsed = card === 'M2' ? age % shotGap : age;
+        const kick = 1-ease(elapsed/(shotGap*(wall ? .82 : .52)));
+        const recoil = wall ? .185 : card === 'M1' ? .135 : .095;
+        return grip(gripRow, -recoil*kick-gripRow*Math.sin(rot)*face, aim-.045*kick);
+      }
+      case 'M3':
+        return tell ? grip(gripRow, 0, .105*set) : grip(gripRow, -.095*(1-t), -.08*Math.sin(Math.PI*t));
+    }
+  }
+  if (look === hierarch) {
+    switch (card) {
+      case 'W1':
+        return tell ? grip(.5, .052*set, -.07*set) : grip(.43, .075, 0);
+      case 'W2':
+        return tell ? grip(.82, 0, -.13*set, .38) : grip(.82, 0, -.13*(1-ease(t)), .38);
+      case 'W3':
+        // The painted mace crosses from the far left to the right hand
+        // edge. Load away from that edge, then follow through low.
+        return tell ? grip(.47, -.09*set, .075*ease((t-.26)/.45))
+          : grip(.415, .095*(1-ease(t)), .098*ease(t/.65));
+      case 'W4':
+        return tell ? grip(.8, .115*ease((t-.4)/.4), -.12*ease(t/.35)+.175*ease((t-.4)/.4), .23)
+          : grip(.8, .06*(1-ease(t)), .055*(1-ease(t)), .23);
+    }
+  }
+  return;
+}
