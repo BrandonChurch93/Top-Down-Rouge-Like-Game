@@ -107,7 +107,12 @@ function project({ css, backing }: Submit, { matrix }: Layer, r: Rect): Rect {
     width: a * r.width * sx, height: d * r.height * sy };
 }
 
-it('settles the warm return after Restart without waiting for the abandoned family', async () => {
+it('settles the warm return after Restart without waiting for the abandoned family', () => restartTurn('return'));
+it('keeps Restart playable when a layout fails without turning back, then retries on the same ride', () => restartTurn('offline'));
+
+async function restartTurn(route: 'return' | 'offline') {
+  // Distinct sizes keep the destination file cold for each ride.
+  const pct = route === 'return' ? 125 : 150;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../../src/app/game');
@@ -178,7 +183,7 @@ it('settles the warm return after Restart without waiting for the abandoned fami
   let release!: () => void;
   const blocked = new Promise<void>(resolve => { release = resolve; });
   try {
-    game.setTextSize(125);
+    game.setTextSize(pct);
     await saves.retry();
     game.seedNextRun(SEED);
     await game.draw();
@@ -190,7 +195,7 @@ it('settles the warm return after Restart without waiting for the abandoned fami
       if (c.screen().id === 'hud' && (c.state()?.clock.tick ?? 0) >= 8) break;
     }
     expect([c.screen().id, c.layout().family, c.window().touch, c.store.textSizePct()])
-      .toEqual(['hud', 'ipad', true, 125]);
+      .toEqual(['hud', 'ipad', true, pct]);
     tap('pause');
     frame();
     await game.draw();
@@ -206,11 +211,16 @@ it('settles the warm return after Restart without waiting for the abandoned fami
     expect(rides).toBe(1);
     const confirm = 'run.pause.restart_btn';
     shown(confirm);
-    const path = layoutPath('settings', 'group_display', 'upright_phone', 125);
+    const path = layoutPath('settings', 'group_display', 'upright_phone', pct);
     const map = (await import('../../../src/ui/layout-maps/map_settings')).default;
     const key = '.' + path, original = map[key]!;
     expect(heldLayout(path)).toBeNull();
-    const load = vi.spyOn(map, key).mockImplementationOnce(async () => { await blocked; return original(); });
+    let offline = route === 'offline';
+    const load = vi.spyOn(map, key).mockImplementation(async () => {
+      if (offline) throw new Error('offline');
+      if (route === 'return') await blocked;
+      return original();
+    });
     tap(confirm);
     resize(393, 852);
     expect(c.windowPending()).toBe(true);
@@ -221,6 +231,29 @@ it('settles the warm return after Restart without waiting for the abandoned fami
       ride.run.gateTick, c.screen().id]).toEqual(['restart', tick, 'upright_phone', false, 0, 0, 'hud']);
     const cap = ride.meta.capRow.name;
     expect(cap).not.toBe(old.meta.capRow.name);
+    if (route === 'offline') {
+      await game.draw();
+      for (let i = 0; i < 40; i++) frame();
+      expect(heldLayout(path)).toBeNull();
+      expect([c.screen().id, ride.clock.tick]).toEqual(['pause', 0]);
+      tap('run.pause.resume');
+      for (let i = 0; i < 60 && !ride.clock.tick; i++) frame();
+      expect(ride.clock.tick).toBeGreaterThan(0);
+      offline = false;
+      for (let i = 0; i < 240 && !heldLayout(path); i++) { frame(); await Promise.resolve(); }
+      await game.draw();
+      for (let i = 0; i < 40; i++) frame();
+      expect(heldLayout(path)).not.toBeNull();
+      expect(c.layout().family).toBe('upright_phone');
+      tap('run.pause.resume');
+      for (let i = 0; i < 40; i++) frame();
+      shown('pause');
+      expect(c.state()).toBe(ride);
+      await saves.retry();
+      expect(saves.rides()).toBe(rides + 1);
+      expect(Object.values(saves.account().receipts).map(r => r.route)).toEqual(['restart']);
+      return;
+    }
     resize(1024, 768);
     expect(c.windowPending()).toBe(true);
 
@@ -277,4 +310,4 @@ it('settles the warm return after Restart without waiting for the abandoned fami
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   }
-});
+}
