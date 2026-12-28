@@ -14,15 +14,16 @@ const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 it('uses the live lord picture for the body, flash and fall, falling directly back to base when absent', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const base = pack.frames[lordKey]!;
-  const two = lordKey + '_phase2', three = lordKey + '_phase3';
+  const two = lordKey + '_phase2', three = lordKey + '_phase3', tell = lordKey + '_tell';
   // Supply different trim and anchors without depending on the phase art landing first.
   const initial = { ...pack, frames: { [lordKey]: base, [two]: { ...base, ax: 0.32, ay: 0.91, w: 100 } } };
   const last = { ...pack, frames: { [three]: { ...base, ax: 0.64, ay: 0.95 } } };
+  const warning = { ...pack, frames: { [tell]: { ...base, ax: 0.21, ay: 0.87 } } };
   hold(initial);
   try {
     const item = blankItem();
     Object.assign(item, { kind: 'enemy', look: lord, form: 'boss', id: 21, size: 0.72, facing: 1, flags: FLAG.flash });
-    const draw = (picture: number, now = 20) => {
+    const draw = (picture?: number, now = 20) => {
       item.picture = picture;
       const bodies: Parameters<WorldSink['picture']>[] = [];
       const flashes: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
@@ -31,6 +32,21 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
       return { body: bodies.at(-1), flash: flashes.at(-1) };
     };
     expect(draw(1).body?.[0]).toBe(lordKey);
+    item.state = 'tell';
+    const withoutArt = draw();
+    expect(withoutArt.body?.[0]).toBe(lordKey);
+    hold(warning);
+    const early = draw(); // The live scene omits picture for phase one.
+    for (const call of [early.body, early.flash]) {
+      expect(call?.[0]).toBe(tell);
+      expect(call?.slice(8, 10)).toEqual([base.ax, base.ay]);
+    }
+    expect(draw(1).body?.[0]).toBe(tell);
+    item.state = 'entry';
+    expect(draw().body?.[0]).toBe(lordKey);
+    item.state = 'strike';
+    expect(draw().body?.[0]).toBe(lordKey);
+    item.state = 'tell';
     const changed = draw(2);
     for (const call of [changed.body, changed.flash]) {
       expect(call?.[0]).toBe(two);
@@ -40,8 +56,11 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
     hold(last);
     expect(draw(3).body?.[0]).toBe(three);
     item.size = 0.60; // A stronger non-lord boss also gets picture 2.
+    expect(draw().body?.[0]).toBe(lordKey);
     expect(draw(2).body?.[0]).toBe(lordKey);
     item.size = 0.72;
+    drop(warning);
+    expect(draw()).toEqual(withoutArt);
     item.state = 'dying'; item.stateSince = 0; item.until = 20; item.flags = 0;
     const fallen = draw(3).body!;
     expect(fallen[0]).toBe(three);
@@ -50,7 +69,7 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
     expect(draw(3, 25).body![7]).toBeLessThan(fallen[7]);
     drop(last);
     expect(draw(3).body?.[0]).toBe(lordKey);
-  } finally { drop(last); drop(initial); }
+  } finally { drop(warning); drop(last); drop(initial); }
 });
 
 vi.mock('pixi.js', () => ({
