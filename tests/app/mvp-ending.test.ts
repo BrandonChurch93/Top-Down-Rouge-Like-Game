@@ -16,7 +16,7 @@ import { LANDS } from '../../src/ui/binders/world_map';
 import { COMMITTED } from '../../src/ui/kit-register';
 import { composedOf } from '../ui/binders/g2-kit';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, layoutFile, quietField, SEED, windowOf } from './helpers';
+import { composed, layoutFile, presentHand, quietField, SEED, windowOf } from './helpers';
 
 // Accelerate only the blows. The real boss module owns the phase gates, death,
 // lordKilled event and award. Do not inject a win, a receipt or a pending ending.
@@ -86,7 +86,8 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   await turn();
   const disk = new Map(store);
   tab.end();
-  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  const second = web.tab();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: second.tabs });
   await fresh.open();
   const saved = fresh.account();
   expect(Object.values(saved.receipts)).toMatchObject([{
@@ -102,6 +103,21 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   reopened.step();
   expect(fresh.account().receipts).toEqual(saved.receipts);
   expect(fresh.account().gold).toBe(saved.gold);
+
+  const main = 'run.result.main_menu';
+  expect(presentHand(reopened).controls).toContainEqual(expect.objectContaining({ id: main, enabled: true }));
+  reopened.act(main);
+  expect(reopened.screen().id).toBe('main_menu');
+  second.freeze();
+  await turn();
+  const dismissed = new Map(disk);
+  second.end();
+  const next = createSaves({ door: memoryDoor(dismissed), tabs: web.tab().tabs });
+  await next.open();
+  expect(next.result()).toBeNull();
+  expect(createCore({ window: windowOf('wide'), seed: SEED, saves: next, resultLeftOpen: true }).screen().id).toBe('title');
+  expect(next.account().receipts).toEqual(saved.receipts);
+  expect(next.account().gold).toBe(saved.gold);
 }, RIDES_LOOP_MS);
 
 it.each([
