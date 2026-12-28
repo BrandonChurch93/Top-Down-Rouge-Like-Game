@@ -638,7 +638,7 @@ function layTurn(sink: WorldSink, laid: LaidLength[], frames: TurnFrames, me: Mi
  * frame is the pack's own, trimmed to its paint, its anchor on the white-hot middle of the band.
  * Every other stamp is laid end for end (`stampTicks`: the ticks between two stamps, by which the stamps are
  * told apart), so that where two meet the same end of the picture meets itself and the fire runs on. A
- * stamp of no length (the first of a run) lays nothing.
+ * stamp of no length (the first of a run) burns a single soft-ended hoofprint.
  * `mostAlpha`: `weapon_ground_alpha_max`; paint and light of ONE stamp together never pass it, at any
  * brightness. Where stamps lie on each other the scene's one layer of the ground looks holds them to it
  * (`bandOf`), and the stamps of one picture are joined as one: a stamp whose band shares a place with the band
@@ -653,7 +653,6 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     if (item.endAt !== undefined || !(item.size > 0) || !(bandL > 0)) return;
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const way = Math.hypot(dx, dy);
-    if (!(way > 0)) return;
     const f = book(`${TRAIL_PART}/trail`);
     if (!f) return;
     const { brightness } = settings(sink);
@@ -661,6 +660,15 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     const late = clamp01((clamp01(item.t) - TRAIL.fadeFrom) / (1 - TRAIL.fadeFrom));
     const alpha = most * (1 - late * (1 - TRAIL.endTo));
     if (alpha <= 0) return;
+    if (way === 0) {
+      // The first stamp after a stop already burns, even if the mount
+      // never reaches the next stamp. It has no direction or join.
+      const name = frameOf('soft-ab'), print = book(name);
+      const width = 2 * item.size;
+      if (print) layTrail(sink, name, item.x, item.y, width, print.hL * width / bandL, 0, alpha, print.ax, print.ay);
+      return;
+    }
+    if (!(way > 0)) return;
     const turned = stampTicks > 0 && Math.floor((item.until ?? 0) / stampTicks) % 2 !== 0;
     const high = f.hL * ((2 * item.size) / bandL), rot = Math.atan2(dy, dx);
     const line: StampLine = { x: item.x, y: item.y, dx: dx / way, dy: dy / way, way, lo: -f.ay * high, hi: (1 - f.ay) * high };
