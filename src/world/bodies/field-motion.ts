@@ -3,6 +3,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
+import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { iceTint, noteBody } from './ice';
@@ -174,7 +175,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // The tier changes only the paint. Keep the resolved pose's footprint,
   // including its fall, even when only some tougher cuts are loaded.
-  if (item.picture === 2 && (item.form === 'regular' || item.form === 'event' || item.form === 'child')) {
+  if (usesToughField(item)) {
     const toughKey = key.replace('/', '-tough/');
     const cut = frameInfo(toughKey);
     if (cut && cut.w > 0 && cut.h > 0) key = toughKey;

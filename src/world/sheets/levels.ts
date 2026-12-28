@@ -144,6 +144,11 @@ function pictured(json: Pick<PackJson, 'looks'>, row: PackJson['looks'][number],
  */
 export interface Shown { readonly look: string; readonly form: string; readonly picture?: number | undefined }
 
+/** A boss phase or an elite's second portrait is not a tougher regular. */
+export function usesToughField(body: Pick<Shown, 'form' | 'picture'>): boolean {
+  return body.picture === TOUGHER && (body.form === REGULAR || body.form === 'event' || body.form === 'child');
+}
+
 /**
  * The parts a shown body's painter draws from, by the rule of a painter's line (src/world/sheets/pack.ts,
  * groupOfLine): the pack's rows of that look in that very form; where the pack names no row of the form, the
@@ -186,6 +191,13 @@ function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, needs: readonly Nee
     if (!parts.has(look.part)) continue;
     const group = groupOfPart(json, look.part);
     if (group !== null && !out.includes(group)) out.push(group);
+  }
+  // The field painter selects the alternate cut after resolving the pose.
+  // These sheets have no look rows of their own to select them above.
+  const tough = 'field-tough';
+  if (json.groups?.[tough] && !out.includes(tough) &&
+      (needs.some(n => n.form === REGULAR && n.picture === TOUGHER) || shown?.some(usesToughField))) {
+    out.push(tough);
   }
   return out;
 }
