@@ -10,6 +10,7 @@ import { bodyDef, bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { BILE_CARRIERS, BILE_CLAIM, BILE_POOL, BILE_RULE, bileMeasures, carriesBile, claimBile, ruleCap, ruleInPlay, siteFree } from '../../../src/sim/enemies/landrule';
 import { classOf, num } from '../../../src/sim/enemies/reads';
 import { makeBed } from './driver';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Bed } from './driver';
 import { pairAtItsStart } from './pair-start';
 
@@ -104,6 +105,38 @@ describe('Lingering Bile: who carries the rule and what the data says of it', ()
 });
 
 describe('Lingering Bile: the Marsh Leech claims at its Cut-in\'s tell and seeds where it lands', () => {
+  it('a rider who stays at the landing takes the Cut-in and warned Bile, not a body hit as grace expires', () => {
+    const data = buildData();
+    const sim = createSim({ ...firstRideStart(data), level: 'LA3.5', firstRun: false }, 20261204, 'computer', buildModules());
+    const { state, ctx } = sim;
+    const { x, y } = state.rider.pos;
+    const leech = ctx.modules.enemies.spawn(state, ctx, {
+      body: bodyId(data, LAND, LEECH), form: 'regular', pos: { x: x + 2.5, y }, hpMult: 100, hp: null, slot: -1,
+    });
+    const hits: string[] = [];
+    let liveAt = -1;
+    let grace = -1;
+    for (let i = 0; i < ctx.ticks(3); i++) {
+      // One tap ends start safety; no repositioning during the attack.
+      const { events } = sim.step(i < 2 ? [{ type: 'steer', x: i === 0 ? 1000 : 0, y: 0 }] : []);
+      const pool = state.hazards.find(h => h.ownerId === leech.id && h.own['hand'] === BILE_POOL);
+      if (pool) liveAt = pool.liveAt;
+      for (const ev of events) {
+        if (ev.type !== 'riderHit' || ev.from !== leech.id) continue;
+        hits.push(ev.attack);
+        if (ev.attack === 'Cut-in') grace = state.rider.safetyUntil;
+        if (ev.attack === BILE_RULE) expect(state.clock.tick).toBe(liveAt);
+      }
+      if (state.clock.tick === grace) {
+        expect(grace).toBeLessThan(liveAt);
+        expect(Math.hypot(leech.pos.x - state.rider.pos.x, leech.pos.y - state.rider.pos.y))
+          .toBeLessThan(leech.radius + data.number('rider_hurt_radius_L'));
+        expect(hits).toEqual(['Cut-in']);
+      }
+    }
+    expect(hits).toEqual(['Cut-in', BILE_RULE]);
+  });
+
   for (const form of ['regular', 'elite'] as const) {
     it(`a ${form} Leech: a claim of no size from its first tell, one ring at its last landing, live for its window, then the site rests`, () => {
       const bed = makeBed();
