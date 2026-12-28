@@ -11,7 +11,9 @@ it.each([false, true])('keeps the Ferryman’s jar arc, rolling skin and planted
   const { sink, parts } = recorder();
   const jar = item('burst', { look: 'keg_lob', x: 4, y: 3, x2: -2, y2: 3, size: kit.lob.radiusL, t: .5 });
   expect(mireBomb(state, { ...jar, form: 'shadow' }, sink)).toBe(false);
-  expect(mireBomb(state, { ...jar, look: 'great_barrel' }, sink)).toBe(false);
+  if (!strong) for (const look of ['great_barrel', 'great_burst']) {
+    expect(mireBomb(state, { ...jar, look }, sink)).toBe(false);
+  }
   const other = roleFixture(frame => bombardier(frame, []), 'Bombardier');
   expect(mireBomb(other.state, jar, sink)).toBe(false);
   expect(parts).toEqual([]);
@@ -41,4 +43,19 @@ it.each([false, true])('keeps the Ferryman’s jar arc, rolling skin and planted
   expect(mireBomb(state, { ...jar, look: 'keg_blast' }, sink)).toBe(true);
   expect(parts.length).toBeGreaterThan(0);
   for (const p of parts) expect(Math.hypot(p.x - jar.x, p.y - jar.y) + Math.max(p.sx, p.sy)).toBeLessThan(jar.size);
+});
+
+it('dims one pair of Dread lamps per fuse and retires the broken cage at the end of the blast', () => {
+  const sign = falseMoorings();
+  const { state, kit } = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', true, sign.land);
+  function paint(look: string, t: number) {
+    const { sink, parts } = recorder();
+    expect(mireBomb(state, item('burst', { look, size: kit.barrel.radiusL, t }), sink)).toBe(true);
+    return parts;
+  }
+  const lamps = [0, 1/3, 2/3, .99].map(t =>
+    paint('great_barrel', t).filter(p => p.shape === 'disc' && p.colour === 0xb3de4c).length);
+  expect(lamps).toEqual([6, 4, 2, 2]);
+  expect(paint('great_burst', .5).some(p => p.shape === 'box' && p.alpha > 0)).toBe(true);
+  expect(paint('great_burst', 1)).toEqual([]);
 });
