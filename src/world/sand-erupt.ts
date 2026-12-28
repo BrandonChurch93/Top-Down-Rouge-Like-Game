@@ -3,11 +3,26 @@ import type { Enemy } from '../sim/contract/index';
 
 export const SAND_ERUPT = 'sand-erupt';
 
+const lands: Readonly<Record<string, number>> = {
+  enemy_la2_root_creeper: 2,
+  enemy_la3_mud_lurker: 3,
+  enemy_la4_dune_wyrmling: 4,
+  enemy_la5_ice_burrower: 5,
+};
+
+const soil: Readonly<Record<number, readonly [number, number, number]>> = {
+  2: [0x392720, 0x95633d, 0xc7a46a],
+  3: [0x283832, 0x706242, 0xb1bd8a],
+  4: [0x69452e, 0xcf995d, 0xf0c988],
+  5: [0x345671, 0x9ec9dc, 0xe4f6fa],
+};
+
 // Digging is still interruptible. Travel ends before the target returns:
 // the first wind-up key marks only the seam, the second exposes the head.
 export function sandBelow(e: Enemy): boolean {
-  return !e.gone && e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling' &&
-    (e.pose === 'under' || (!e.targetable && e.act?.state === 'tell' && e.act.card === 'Erupt, Burrower'));
+  if (e.gone || (e.form !== 'regular' && e.form !== 'elite') || !lands[e.body]) return false;
+  return e.pose === 'under' || (!e.targetable && e.act?.state === 'tell' &&
+    (e.act.card === 'Erupt, Burrower' || e.act.card === 'Double Break, elite Burrower'));
 }
 
 export function sandErupt(e: Enemy, alpha: number) {
@@ -21,7 +36,7 @@ export function sandErupt(e: Enemy, alpha: number) {
     x: seam ? e.pos.x : e.prev.x + alpha * dx,
     y: seam ? e.pos.y : e.prev.y + alpha * dy,
     angle: dir ? Math.atan2(dir.y, dir.x) : Math.atan2(dy, dx),
-    t: seam ? 1 : 0,
+    t: seam ? 1 : 0, value: lands[e.body]!,
   };
 }
 
@@ -30,13 +45,27 @@ export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
   if (it.kind !== 'warning' || it.look !== SAND_ERUPT || !(it.size > 0)) return;
   const c = Math.cos(it.angle), s = Math.sin(it.angle);
   const r = it.size, seam = it.t === 1;
+  const [dark, mid, light] = soil[it.value] ?? soil[4]!;
   for (let i = seam ? 0 : 3; i >= 0; i--) {
     const scale = r * (1 - i * .19);
     const back = i * .54 * r, side = i % 2 ? .1 * r : 0;
     const x = it.x - c * back - s * side, y = it.y - s * back + c * side;
     const a = (seam ? .78 : .48) * scale, b = (seam ? .44 : .85) * scale;
-    sink.add('disc', x, y, a, b, it.angle, 0x69452e, .85);
-    sink.add('disc', x, y - .08 * scale, a * .89, b * .81, it.angle, 0xcf995d, 1);
-    sink.add('disc', x, y - .14 * scale, a * .57, b * .49, it.angle, 0xf0c988, .93);
+    const tilt = it.angle + (i % 2 ? .35 : -.35);
+    if (it.value === 2) {
+      // Knotted roots lift the loam at alternate angles.
+      sink.add('disc', x, y, a, b, tilt, dark, .9);
+      sink.add('disc', x, y - .07 * scale, a * .76, b * .88, tilt, mid, 1);
+      sink.add('box', x, y - .12 * scale, a * .32, b * 1.44, tilt, light, .9);
+    } else if (it.value === 5) {
+      sink.add('diamond', x, y, a * 2.6, b * 2, tilt, dark, .94);
+      sink.add('diamond', x, y - .05 * scale, a * 2.2, b * 1.68, tilt, mid, 1);
+      sink.add('diamond', x, y - .12 * scale, a * 1.65, b * 1.22, tilt, light, .96);
+    } else {
+      sink.add('disc', x, y, a, b, it.angle, dark, .85);
+      sink.add('disc', x, y - .08 * scale, a * .89, b * .81, it.angle, mid, 1);
+      if (it.value === 3) sink.add('annulus', x, y, a * .76, b * .72, it.angle, light, .88, .74);
+      else sink.add('disc', x, y - .14 * scale, a * .57, b * .49, it.angle, light, .93);
+    }
   }
 }
