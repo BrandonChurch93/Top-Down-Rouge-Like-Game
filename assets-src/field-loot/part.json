@@ -1,0 +1,157 @@
+{
+  "part": "field-loot",
+  "pack": "common",
+  "size": {
+    "px": 360,
+    "setting": "prop_small_radius_L",
+    "times": 2,
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "frames": [
+    {
+      "name": "gem_tier0",
+      "file": "gem_tier0.png",
+      "anchor": [
+        36,
+        104
+      ],
+      "from": "original/gem_sheet_t2.png"
+    },
+    {
+      "name": "gem_tier1",
+      "file": "gem_tier1.png",
+      "anchor": [
+        66.5,
+        131
+      ],
+      "from": "original/gem_sheet_t2.png"
+    },
+    {
+      "name": "gem_tier2",
+      "file": "gem_tier2.png",
+      "anchor": [
+        81,
+        150
+      ],
+      "from": "original/gem_sheet_t2.png"
+    },
+    {
+      "name": "coin",
+      "file": "coin.png",
+      "anchor": [
+        50.5,
+        55.9
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "pouch",
+      "file": "pouch.png",
+      "anchor": [
+        59,
+        118.45
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "purse",
+      "file": "purse.png",
+      "anchor": [
+        89.5,
+        155
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "chest_elite",
+      "file": "chest_elite.png",
+      "anchor": [
+        90,
+        121.2
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "chest_boss",
+      "file": "chest_boss.png",
+      "anchor": [
+        106.5,
+        138
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "chest_war",
+      "file": "chest_war.png",
+      "anchor": [
+        145.5,
+        120.56
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "pickup_food",
+      "file": "pickup_food.png",
+      "anchor": [
+        90,
+        111.5
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_horn",
+      "file": "pickup_horn.png",
+      "anchor": [
+        97,
+        107.6
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_phial",
+      "file": "pickup_phial.png",
+      "anchor": [
+        60,
+        151.96
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_keg",
+      "file": "pickup_keg.png",
+      "anchor": [
+        122.5,
+        157.64
+      ],
+      "from": "original/pickup_keg_t2.png"
+    },
+    {
+      "name": "chest_elite_open",
+      "file": "chest_elite_open.png",
+      "anchor": [
+        103.81,
+        205.2
+      ],
+      "from": "original/chest_open_sheet_t1.png"
+    },
+    {
+      "name": "chest_boss_open",
+      "file": "chest_boss_open.png",
+      "anchor": [
+        117.69,
+        240
+      ],
+      "from": "original/chest_open_sheet_t1.png"
+    },
+    {
+      "name": "chest_war_open",
+      "file": "chest_war_open.png",
+      "anchor": [
+        128.28,
+        157.56
+      ],
+      "from": "original/chest_open_sheet_t1.png"
+    }
+  ]
+}

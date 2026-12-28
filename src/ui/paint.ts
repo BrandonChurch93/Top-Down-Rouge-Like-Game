@@ -35,6 +35,7 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
+import { wornCard } from './worn-card';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -56,6 +57,7 @@ export const STAND_IN_FACE = 'serif';
  */
 export interface Kit {
   register: KitRegister;
+  cardBorders?: () => Texture | undefined;
   texture(address: string): Texture | undefined;
   face(): string;
   stamp(): number;
@@ -570,6 +572,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let face = STAND_IN_FACE;
   let stamp = 0;
   const waits: Promise<void>[] = [];
+  let borders: Texture | undefined;
+  if (register === COMMITTED && typeof Image !== 'undefined' && io !== null) {
+    const sheet = new Image();
+    sheet.src = new URL('./co7-borders.png', import.meta.url).href;
+    waits.push(sheet.decode().then(() => {
+      borders = new Texture({ source: new ImageSource({ resource: sheet }) });
+      stamp += 1;
+    }, () => { /* Keep the standard border if optional art is unavailable. */ }));
+  }
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
@@ -917,7 +928,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -2215,8 +2226,12 @@ export class ScreenPainter {
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
+    const sheet = piece?.wears && this.kit.cardBorders?.();
+    const border = sheet && piece?.wears ? wornCard(laid, piece.wears) : null;
     const picture = (): Container => {
-      const part = pictureOf(laid, texture);
+      const part = border && sheet
+        ? pictureOf(border.frame, cropOf(sheet, border.source, false))
+        : pictureOf(laid, texture);
       part.alpha = item.alpha;
       return part;
     };

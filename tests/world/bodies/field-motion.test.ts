@@ -101,6 +101,38 @@ it('uses a field boss tell only during its attack warning, including the stronge
   } finally { drop(warning); drop(standing); }
 });
 
+it('shows the Alpha Dire Wolf warning only during each live named elite tell', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const wolf = 'enemy_la2_alpha_dire_wolf', base = 'field-la2/' + wolf, tell = base + '_tell';
+  const frame = pack.frames[base]!;
+  const standing = { ...pack, frames: { [base]: frame } };
+  const warning = { ...pack, frames: { [tell]: { ...frame, ax: 0.3, ay: 0.8 } } };
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look: wolf, form: 'namedElite', size: 0.38, facing: 1 });
+  function draw(state?: string) {
+    item.state = state;
+    const calls: Parameters<WorldSink['picture']>[] = [];
+    const rims: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
+    layItem(item, { now: 20, add: () => undefined, picture: (...args) => { calls.push(args); },
+      shapeOf: (...args) => { rims.push(args); } });
+    const body = calls.at(-1)!;
+    expect(rims[0]?.[0]).toBe(body[0]);
+    expect(rims[0]?.slice(8, 10)).toEqual(body.slice(8, 10));
+    return body[0];
+  }
+  hold(standing);
+  try {
+    expect(draw('tell')).toBe(base);
+    hold(warning);
+    expect(draw('tell')).toBe(tell);
+    item.flags = FLAG.veteran;
+    for (const state of ['strike', 'recover', undefined]) expect(draw(state)).toBe(base);
+    expect(draw('tell')).toBe(tell);
+    item.deadAt = 20;
+    expect(draw('tell')).toBe(base);
+  } finally { drop(warning); drop(standing); }
+});
+
 vi.mock('pixi.js', () => ({
   Assets: {
     load: async ({ src }: { src: string }) => ({ source: { label: src, pixels: decodePng(readFileSync(src.slice(src.indexOf('/') + 1))) } }),

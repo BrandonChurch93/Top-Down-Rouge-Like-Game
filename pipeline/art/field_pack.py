@@ -5,6 +5,7 @@
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
 Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
+Regular _stride canvases use their standing frame's size and feet on a separate sheet.
 """
 import argparse
 import hashlib
@@ -23,6 +24,12 @@ LANDS = tuple(f"la{n}" for n in range(2, 9))
 CAPS = {"regular": 192, "chiefs": 320}
 PAD = 3
 PHASES = ("_phase2", "_phase3", "_tell")
+
+
+def sheet_suffix(key):
+    if key.endswith("_stride"):
+        return "-strides"
+    return "-phases" if key.endswith(PHASES) else ""
 
 
 def digest(data):
@@ -80,27 +87,29 @@ def build(root, land):
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
-    ordinary, phases = {}, {}
+    batches = {"": {}, "-phases": {}, "-strides": {}}
     for folder, cap in CAPS.items():
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
-            phase = folder == "chiefs" and look.endswith(PHASES)
-            base = look.rsplit("_", 1)[0] if phase else look
+            suffix = sheet_suffix(look)
+            if ((suffix == "-phases" and folder != "chiefs") or
+                    (suffix == "-strides" and folder != "regular")):
+                raise ValueError(f"wrong field pose folder: {path}")
+            base = look.rsplit("_", 1)[0] if suffix else look
             if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
-            if not phase and look in dedicated:
+            if not suffix and look in dedicated:
                 continue
             key = f"{part}/{look}"
-            if key in ordinary or key in phases:
+            if key in batches[suffix]:
                 raise ValueError(f"duplicate field look: {look}")
-            inputs = phases if phase else ordinary
-            inputs[key] = (path, cap)
+            batches[suffix][key] = (path, cap)
 
     writes = {}
     count = 0
-    for is_phase, inputs in ((False, ordinary), (True, phases)):
-        target = dest / (part + ("-phases.webp" if is_phase else ".webp"))
-        count += build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes)
+    for suffix, inputs in batches.items():
+        target = dest / f"{part}{suffix}.webp"
+        count += build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes)
     if not writes:
         return count
     pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in pack["sheets"])
@@ -114,11 +123,11 @@ def build(root, land):
     return count
 
 
-def build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes):
+def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
     sheets = pack["sheets"]
     index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
     old = {k: f for k, f in pack["frames"].items()
-           if k.startswith(part + "/") and k.endswith(PHASES) == is_phase}
+           if k.startswith(part + "/") and sheet_suffix(k) == suffix}
     if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
         raise ValueError(f"{target.name}: shared or mismatched sheet index")
     images, paths, hashes = {}, {}, {}
@@ -129,14 +138,20 @@ def build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes):
         alpha = rgba.getchannel("A")
         if alpha.getextrema()[0] or not alpha.getbbox():
             raise ValueError(f"expected transparent cutout: {path}")
+        base = key.rsplit("_", 1)[0]
+        if suffix and base not in pack["frames"]:
+            raise ValueError(f"{key}: missing standing frame {base}")
+        if suffix == "-strides":
+            standing = pack["frames"][base]
+            rgba = rgba.resize((standing["w"], standing["h"]), Image.Resampling.LANCZOS)
         # Tells match the standing canvas height even when a weapon extends sideways.
-        if is_phase and key.endswith("_tell"):
-            height = pack["frames"][key.removesuffix("_tell")]["h"]
+        elif key.endswith("_tell"):
+            height = pack["frames"][base]["h"]
             width = max(1, round(rgba.width * height / rgba.height))
             rgba = rgba.resize((width, height), Image.Resampling.LANCZOS)
         # The Archon's 510px standing canvas sets the scale of both later phases.
-        elif is_phase and key.rsplit("_", 1)[0] == "field-la8/enemy_la8_the_dawn_archon":
-            height = pack["frames"][key.rsplit("_", 1)[0]]["h"]
+        elif suffix and base == "field-la8/enemy_la8_the_dawn_archon":
+            height = pack["frames"][base]["h"]
             size = tuple(round(v * height / 510) for v in rgba.size)
             rgba = rgba.resize(size, Image.Resampling.LANCZOS)
         else:
@@ -176,7 +191,7 @@ def build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes):
         for key in sorted(images):
             x, y = points[key]
             fw, fh = images[key].size
-            anchor = pack["frames"][key.rsplit("_", 1)[0]] if is_phase else {"ax": 0.5, "ay": 1}
+            anchor = pack["frames"][key.rsplit("_", 1)[0]] if suffix else {"ax": 0.5, "ay": 1}
             pack["frames"][key] = dict(sheet=index, x=x, y=y, w=fw, h=fh,
                                        wL=round(fw / px, 6), hL=round(fh / px, 6),
                                        ax=anchor["ax"], ay=anchor["ay"], **{"from": [paths[key]]})

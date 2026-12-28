@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
+import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
 import { SHADOW_FRAME } from '../../../src/world/floors/things';
 
@@ -13,7 +13,7 @@ vi.mock('pixi.js', () => ({
   Rectangle: class {}, Texture: class { destroy(): void {} }, ImageSource: class {},
 }));
 
-function draw(kind: 'solid' | 'prop', look: string, form = '', extra: Partial<WorldItem> = {}) {
+function draw(kind: 'solid' | 'prop' | 'gem' | 'coin' | 'chest' | 'pickup', look: string, form = '', extra: Partial<WorldItem> = {}) {
   const pictures: string[] = [];
   const sink = {
     add: () => undefined,
@@ -29,7 +29,7 @@ function draw(kind: 'solid' | 'prop', look: string, form = '', extra: Partial<Wo
   return pictures;
 }
 
-it('routes obstacles, breaks, walls and independent gates to the current land', { timeout: 60_000 }, async () => {
+it('routes local scenery and shared loot while the current land is loaded', { timeout: 60_000 }, async () => {
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', async (url: string) => ({
     ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(import.meta.dirname, '../../../public', url), 'utf8')),
@@ -42,6 +42,14 @@ it('routes obstacles, breaks, walls and independent gates to the current land', 
       const prefix = 'props-la' + n + '/';
       try {
         expect(await door.enter(level), door.faults().join('; ')).toBe(true);
+        expect(frameInfo('props-la1/coin')).toBeNull();
+        for (const tier of ['tier0', 'tier1', 'tier2']) expect(draw('gem', tier)).toContain('field-loot/gem_' + tier);
+        for (const gold of ['coin', 'pouch', 'purse']) expect(draw('coin', gold)).toContain('field-loot/' + gold);
+        for (const pickup of ['food', 'horn', 'phial', 'keg']) expect(draw('pickup', pickup)).toContain('field-loot/pickup_' + pickup);
+        for (const form of ['elite', 'boss', 'war']) {
+          expect(draw('chest', '', form)).toContain('field-loot/chest_' + form);
+          expect(draw('chest', '', form, { flags: FLAG.set })).toContain('field-loot/chest_' + form + '_open');
+        }
         const bounds = { x0: -12, x1: 12, y0: -9, y1: 9 };
         const walls = 'walls-la' + n + '/';
         for (const [side, x, y, x2, y2] of [
@@ -71,6 +79,7 @@ it('routes obstacles, breaks, walls and independent gates to the current land', 
       }
       expect(lookFor('solid', 'small', '')).toBeNull();
       expect(lookFor('prop', 'food', '')).toBeNull();
+      expect(lookFor('coin', 'coin', '')).toBeNull();
     }
   } finally {
     leave(SHARED);

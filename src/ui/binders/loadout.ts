@@ -15,6 +15,7 @@ import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
 import { mountedFigure, wearPortraits } from './g2/portraits';
+import { dressPreview } from './g2/loadout-rider';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -131,6 +132,7 @@ export interface LoadoutView {
   /** The starter and the mount equipped: the ride's. */
   starter: string;
   mount: string;
+  look?: Kept['look'];
   /** The starters owned and the mounts won, by id. */
   starters: readonly string[];
   mounts: readonly string[];
@@ -142,6 +144,8 @@ export interface LoadoutView {
   turn?: number;
   /** The found weapons for sale: revealed and not bought, by id, in the catalogue's order (`FOUND`). None where it is not told. */
   found?: readonly string[];
+  /** Purchased discoveries no longer have sale tiles. */
+  foundOwned?: number;
 }
 
 /** The starters of the Loadout: the weapons of the Store the data tells are starters (`unlockOf(id).starter`), in the catalogue's order. */
@@ -166,10 +170,7 @@ export const foundMoment = (n: number): string => `found_${n}_not_approved`;
 /**
  * The moment whose file shows a view (the keeper's row O196, the Loadout's half): the build's moment of as many
  * found weapons as the view has for sale, where `moments`, the moments the screen holds in this window, has
- * it; else the planning's Loadout, whose Found weapons say that none is revealed.
- * PICK (rule 24; SCREENS-menus.md l.501: "For Save A the found-weapon section has nothing revealed to buy";
- * GAME-PLAN-text.md l.518 holds one line of an empty section and no other): an account that has bought every
- * weapon it has found has nothing revealed to buy, and reads the same line.
+ * it; else the resting layout, whose empty row distinguishes no discoveries from all discoveries owned.
  */
 export function momentOf(view: LoadoutView, moments: readonly string[] = []): string {
   const n = foundOf(view).length, own = foundMoment(n);
@@ -189,10 +190,12 @@ const hide = (el: LayoutElement, hidden: boolean): void => { if (hidden) el.hidd
  * composed Loadout under every prompt): under a prompt the weapons beyond the file's tiles are not shown, a
  * tile beyond the weapons for sale is hidden, and the line that none is revealed is hidden where one is.
  */
-function showFound(elements: LayoutElement[], found: readonly string[], first?: string): void {
+function showFound(elements: LayoutElement[], view: LoadoutView, first?: string): void {
+  const found = foundOf(view);
   const all = [...each(elements)];
   const none = find(elements, (el) => el.text_key === FOUND_NONE);
   if (none !== null) hide(none, found.length > 0);
+  if (!found.length && view.foundOwned) setText(none, `${words(OWNED)}: ${count(view.foundOwned)}`);
   const order = first !== undefined && found.includes(first) ? [first, ...found.filter((id) => id !== first)] : found;
   // Every tile's pieces are found by the sample's name before any is renamed: a weapon may take the tile of another that is shown as well.
   const sets = all.filter((el) => el.name.startsWith(FOUND_TILE)).map((tile) => {
@@ -228,9 +231,11 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
 }
 
 /** A locked tile can have focus, but only the equipped species belongs on the stone. */
-function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn'>): void {
+function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn' | 'look'>): void {
   const preview = named(elements, 'preview rider, mount and weapon');
-  if (preview !== null) mountedFigure(preview, view.mount, turnOf(view));
+  if (preview === null) return;
+  mountedFigure(preview, view.mount, turnOf(view));
+  if (view.look) dressPreview(elements, preview, view.mount, view.look);
 }
 
 /**
@@ -247,7 +252,7 @@ function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 
 export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null, first?: string): void {
   standTurned(elements, 0, sibling, STANDS.loadout);
   showFront(elements, view);
-  showFound(elements, foundOf(view), first);
+  showFound(elements, view, first);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === landOfLevel(view.level));
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: numberOfLevel(view.level) });
@@ -315,6 +320,9 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const revealed = account.revealed ?? [];
   const found = FOUND.filter((id) => revealed.includes(id) && !account.unlocks.weapons.includes(id));
   const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true, found };
+  const owned = FOUND.filter(id => account.unlocks.weapons.includes(id)).length;
+  if (owned) view.foundOwned = owned;
+  if (account.look.Armour || account.look.Dyes) view.look = account.look;
   return was?.turn === undefined ? view : { ...view, turn: was.turn };
 }
 

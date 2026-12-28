@@ -125,6 +125,7 @@ import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
 import { mouseLaunch, wideMouseBlock } from './hand-mouse-flight';
 import { pressedHandFrame } from './hand-press-feedback';
+import { dressedHand } from '../ui/worn-card';
 import { openingBadges } from './hand-opening-badges';
 import { cardRiseShare } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
@@ -2518,7 +2519,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? pressedHandFrame(core, submittedFrame, pick.id, underMouse()) : submittedFrame;
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    const dressed = core.screen().id === HAND_SCREEN
+      ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
+    painter.show(dressed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({

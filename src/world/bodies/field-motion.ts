@@ -50,7 +50,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
   // Only 'tell' warns of an attack; 'entry' is the ring warning. Picture 2
   // means a stronger ordinary boss, not a second phase, so it still uses the tell.
-  const canTell = lord ? item.picture === undefined || item.picture === 1 : item.form === 'boss';
+  // Named veterans keep form namedElite. The act warns from its first tick
+  // (wind is still zero); pivots between lunges are recover, not a tell.
+  const canTell = lord ? item.picture === undefined || item.picture === 1
+    : item.form === 'boss' || (item.form === 'namedElite' && !(item.flags & FLAG.leaving));
   let anchor = frame;
   if (lord && (item.picture === 2 || item.picture === 3)) {
     const phaseKey = key + '_phase' + item.picture;
@@ -149,7 +152,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const d = sink.pixelL ? line.px * sink.pixelL : line.l;
       for (let i = 0; i < 8; i++) {
         const a = i * Math.PI / 4;
-        sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot, line.rgb, 1, frame.ax, frame.ay);
+        sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot, line.rgb, 1, anchor.ax, anchor.ay);
       }
     }
   }

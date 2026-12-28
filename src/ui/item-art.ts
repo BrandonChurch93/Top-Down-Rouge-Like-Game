@@ -146,10 +146,22 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     const id = el.picture.slice(COMPOSED_AT.length, -KIND.length).replace(CUT, '');
     if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
   }
+  if (screen === 'loadout' && el.name === 'rider picture') {
+    const id = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)-head\.webp$/)?.[1];
+    if (id && outfitIds.has(id)) return { address: 'assets/outfit/loadout/' + id + '-head.webp', fit: 'cover' };
+  }
+  if (screen === 'loadout' && el.name?.startsWith('worn rider ')) {
+    const cut = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)(-helm)?(-left)?\.webp$/);
+    if (cut && outfitIds.has(cut[1]!)) return { address: 'assets/outfit/loadout/' + cut[0].slice(COMPOSED_AT.length), fit: FIT_WHOLE };
+  }
   // The Bestiary binder keeps the real picture id even on locked tiles and veiled detail pages.
   // Do not give the painter an address to request for either of those.
   const enemy = screen === 'codex_bestiary' && el.picture?.match(/^art\/cache\/(enemy_la[1-8]_[a-z0-9_]+)(\.phase[23])?\.webp$/);
   if (enemy && (el.darken || el.name?.startsWith('unmet '))) return null;
+  if (el.name === 'Victory player standard' && el.picture?.startsWith(COMPOSED_AT + 'banner_') && el.picture.endsWith(KIND)) {
+    const id = el.picture.slice(COMPOSED_AT.length, -KIND.length);
+    if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
+  }
   // Only the World Map binder supplies these already-packed addresses. Neither the menu rows nor the
   // save-card thumbnails serve the realm; all other layouts keep the ordinary picture lookup below.
   if (screen === 'world_map' && el.picture !== undefined &&
