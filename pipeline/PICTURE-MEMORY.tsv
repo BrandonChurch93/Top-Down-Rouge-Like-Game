@@ -134,6 +134,9 @@ LA4	assets/la4/la4-2.webp	1100	1968	8659200	0
 LA5	assets/la5/la5-0.webp	1116	1768	7892352	0
 LA5	assets/la5/la5-1.webp	868	1796	6235712	0
 LA5	assets/la5/la5-2.webp	904	1500	5424000	0
+LA6	assets/la6/la6-0.webp	1184	1412	6687232	0
+LA6	assets/la6/la6-1.webp	900	1528	5500800	0
+LA6	assets/la6/la6-2.webp	1868	1180	8816960	0
 LA7	assets/la7/la7-0.webp	768	1964	6033408	0
 LA7	assets/la7/la7-1.webp	1284	1304	6697344	0
 LA7	assets/la7/la7-2.webp	968	1920	7434240	0
@@ -487,7 +490,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # sum	LA3	3 files	24.6 MB
 # sum	LA4	3 files	20.3 MB
 # sum	LA5	3 files	19.6 MB
-# sum	LA6	0 files	0.0 MB
+# sum	LA6	3 files	21.0 MB
 # sum	LA7	3 files	20.2 MB
 # sum	LA8	3 files	20.6 MB
 # level	LA1	LA1.10	123.0 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 184.5 MB whole
@@ -495,6 +498,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # level	LA3	LA3.4	9.6 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 24.6 MB whole
 # level	LA4	LA4.4	8.7 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.3 MB whole
 # level	LA5	LA5.1	7.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 19.6 MB whole
+# level	LA6	LA6.4	8.8 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 21.0 MB whole
 # level	LA7	LA7.1	7.4 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.2 MB whole
 # level	LA8	LA8.2	7.6 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.6 MB whole
 # kept	the files of the menus, as fetched	116 files	14.5 MB
@@ -831,6 +835,58 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
 # forecast	LA5	FORECAST	the heaviest level, 1, beside the 168.5 MB this ledger counts beside a land	176.3 MB of 300 MB	with the flash made at the draw 176.3 MB of 300 MB
 # forecast	LA5	FORECAST	the heaviest level, 1, beside the 125.9 MB the played ride held beside its land (ipad)	133.8 MB of the tripwire of 290 MB	with the flash made at the draw 133.8 MB of the tripwire of 290 MB
+# forecast	LA6	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.918 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
+# forecast	LA6	MEASURED	ground		0 frames	0.0 MB
+# forecast	LA6	UNKNOWN	regular	Ash Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Hellhound	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Obsidian Knight	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Cinder Acolyte	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Magma Imp	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Iron Juggernaut	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Ember Husk	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Dread Herald	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Banner of Ruin	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	regular	Ash Drake	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	eliteForm	Ash Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	eliteForm	Hellhound	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	eliteForm	Obsidian Knight	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	eliteForm	Cinder Acolyte	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Ash Thrall	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Hellhound	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Obsidian Knight	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Cinder Acolyte	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Magma Imp	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Iron Juggernaut	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Ember Husk	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Dread Herald	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Banner of Ruin	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	tougherForm	Ash Drake	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	namedElite	Dread Champion	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	namedElite	Brimstone Warlock	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	MEASURED	giant	Giant Hellhound	70 frames	5.1 MB	body-la6-giant-hellhound
+# forecast	LA6	MEASURED	giant	Giant Ash Thrall	58 frames	6.1 MB	body-la6-giant-ash-thrall
+# forecast	LA6	MEASURED	giant	Giant Iron Juggernaut	64 frames	8.1 MB	body-la6-giant-iron-juggernaut
+# forecast	LA6	UNKNOWN	boss	Twin Forge-Wardens	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	boss	Ruin Arbalester	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	boss	Marshal of Ruin	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	boss	Ashen Tithe-Rider	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	boss	Basalt Behemoth	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	boss	Ember Wyrm	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	UNKNOWN	lord	The Ashen Monarch	no frames known	in no sum	the pack holds no body of its kind
+# forecast	LA6	FORECAST	whole	the frames 19.3 MB, 19.3 MB of them MEASURED	as sheets 21.0 MB	UNKNOWN and in no sum: Ash Thrall, Hellhound, Obsidian Knight, Cinder Acolyte, Magma Imp, Iron Juggernaut, Ember Husk, Dread Herald, Banner of Ruin, Ash Drake, Ash Thrall, Hellhound, Obsidian Knight, Cinder Acolyte, Ash Thrall, Hellhound, Obsidian Knight, Cinder Acolyte, Magma Imp, Iron Juggernaut, Ember Husk, Dread Herald, Banner of Ruin, Ash Drake, Dread Champion, Brimstone Warlock, Twin Forge-Wardens, Ruin Arbalester, Marshal of Ruin, Ashen Tithe-Rider, Basalt Behemoth, Ember Wyrm, The Ashen Monarch
+# forecast	LA6	FORECAST	the land's own pack	the ground, the regulars, their elite forms and tougher forms, and the named elites	as sheets 0.0 MB
+# forecast	LA6	FORECAST	level 1	the land's own pack and Giant Hellhound, Twin Forge-Wardens	as sheets 5.5 MB	with the flash made at the draw 5.5 MB	UNKNOWN and in no sum: Twin Forge-Wardens
+# forecast	LA6	FORECAST	level 2	the land's own pack and Giant Ash Thrall, Ruin Arbalester	as sheets 6.7 MB	with the flash made at the draw 6.7 MB	UNKNOWN and in no sum: Ruin Arbalester
+# forecast	LA6	FORECAST	level 3	the land's own pack and Marshal of Ruin, Ashen Tithe-Rider, Basalt Behemoth	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Marshal of Ruin, Ashen Tithe-Rider, Basalt Behemoth
+# forecast	LA6	FORECAST	level 4	the land's own pack and Giant Iron Juggernaut, Ember Wyrm, Twin Forge-Wardens	as sheets 8.8 MB	with the flash made at the draw 8.8 MB	UNKNOWN and in no sum: Ember Wyrm, Twin Forge-Wardens
+# forecast	LA6	FORECAST	level 5	the land's own pack and Ruin Arbalester, Ashen Tithe-Rider, Marshal of Ruin	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Ruin Arbalester, Ashen Tithe-Rider, Marshal of Ruin
+# forecast	LA6	FORECAST	level 6	the land's own pack and Basalt Behemoth, Ember Wyrm, Ruin Arbalester	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Basalt Behemoth, Ember Wyrm, Ruin Arbalester
+# forecast	LA6	FORECAST	level 7	the land's own pack and Twin Forge-Wardens, Ashen Tithe-Rider, Basalt Behemoth	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Twin Forge-Wardens, Ashen Tithe-Rider, Basalt Behemoth
+# forecast	LA6	FORECAST	level 8	the land's own pack and Ember Wyrm, Marshal of Ruin, Ruin Arbalester	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Ember Wyrm, Marshal of Ruin, Ruin Arbalester
+# forecast	LA6	FORECAST	level 9	the land's own pack and Basalt Behemoth, Twin Forge-Wardens, Marshal of Ruin	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Basalt Behemoth, Twin Forge-Wardens, Marshal of Ruin
+# forecast	LA6	FORECAST	level 10	the land's own pack and Ember Wyrm, Basalt Behemoth, The Ashen Monarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Ember Wyrm, Basalt Behemoth, The Ashen Monarch
+# forecast	LA6	FORECAST	the heaviest level, 4, beside the 168.5 MB this ledger counts beside a land	177.3 MB of 300 MB	with the flash made at the draw 177.3 MB of 300 MB
+# forecast	LA6	FORECAST	the heaviest level, 4, beside the 125.9 MB the played ride held beside its land (ipad)	134.7 MB of the tripwire of 290 MB	with the flash made at the draw 134.7 MB of the tripwire of 290 MB
 # forecast	LA7	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.913 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA7	MEASURED	ground		0 frames	0.0 MB
 # forecast	LA7	UNKNOWN	regular	Redcap Cutthroat	no frames known	in no sum	the pack holds no body of its kind
