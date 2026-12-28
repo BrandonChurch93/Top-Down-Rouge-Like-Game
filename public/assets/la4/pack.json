@@ -131,10 +131,10 @@
   },
   {
    "file": "field-la4-phases.webp",
-   "width": 1510,
+   "width": 1768,
    "height": 575,
-   "bytes": 899342,
-   "sha256": "a21acab5e9b483a35bcc3e6a99b2dab60ee06690e37911ba6fd632451af2d960"
+   "bytes": 1054480,
+   "sha256": "39c2e28e950cf101b05ebe4a9119819924496f84673fd7504ab5896c4317b5da"
   },
   {
    "file": "field-la4-strides.webp",
@@ -4283,7 +4283,7 @@
   },
   "field-la4/enemy_la4_jackal_sun_archer_tell": {
    "sheet": 16,
-   "x": 1187,
+   "x": 1445,
    "y": 3,
    "w": 320,
    "h": 266,
@@ -4447,6 +4447,34 @@
    "ay": 1,
    "from": [
     "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png"
+   ]
+  },
+  "field-la4/enemy_la4_obsidian_scarab_guard_tell": {
+   "sheet": 16,
+   "x": 1308,
+   "y": 329,
+   "w": 321,
+   "h": 171,
+   "wL": 3.257744,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_tell.png"
+   ]
+  },
+  "field-la4/enemy_la4_sun_priestess_tell": {
+   "sheet": 16,
+   "x": 1187,
+   "y": 3,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_tell.png"
    ]
   }
  },
@@ -4953,7 +4981,9 @@
   "assets-src/field-la4/regular/enemy_la4_sand_skitterer_stride.png": "ffe22a2da715e3c9711b1d59248c70d247bb45af304fb360a34add034936d3d7",
   "assets-src/field-la4/regular/enemy_la4_sand_wraith_stride.png": "ca55d6816eacc775f31f205b62f04801d91b644e92d187c8c3702a2febd603ff",
   "assets-src/field-la4/regular/enemy_la4_sandstone_golem_stride.png": "76ab64ef9f61fcb39167cd7759fbd959d501e66fcc744c071353678020cf82c3",
-  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png": "8c2b1f959733e3ffdb343f07eab1a02439d51a54051eb98db268065fb9ce80dc"
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png": "8c2b1f959733e3ffdb343f07eab1a02439d51a54051eb98db268065fb9ce80dc",
+  "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_tell.png": "1aec4d9b76fe4b5f32d7ff7201ae51b23cf74e5ceb876a77920ff3268a6761fb",
+  "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_tell.png": "6e07e2a70e3e6998401524cb07bc78cd9f2e792d8fa1484ae6a6b793563b05cf"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -5042,7 +5072,9 @@
   "assets-src/field-la4/regular/enemy_la4_sand_skitterer_stride.png": "ffe22a2da715e3c9711b1d59248c70d247bb45af304fb360a34add034936d3d7",
   "assets-src/field-la4/regular/enemy_la4_sand_wraith_stride.png": "ca55d6816eacc775f31f205b62f04801d91b644e92d187c8c3702a2febd603ff",
   "assets-src/field-la4/regular/enemy_la4_sandstone_golem_stride.png": "76ab64ef9f61fcb39167cd7759fbd959d501e66fcc744c071353678020cf82c3",
-  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png": "8c2b1f959733e3ffdb343f07eab1a02439d51a54051eb98db268065fb9ce80dc"
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png": "8c2b1f959733e3ffdb343f07eab1a02439d51a54051eb98db268065fb9ce80dc",
+  "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_tell.png": "1aec4d9b76fe4b5f32d7ff7201ae51b23cf74e5ceb876a77920ff3268a6761fb",
+  "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_tell.png": "6e07e2a70e3e6998401524cb07bc78cd9f2e792d8fa1484ae6a6b793563b05cf"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -5073,5 +5105,5 @@
    "memoryBytes": 8659200
   }
  },
- "memoryBytes": 44468696
+ "memoryBytes": 45062096
 }
