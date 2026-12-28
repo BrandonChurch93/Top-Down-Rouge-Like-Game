@@ -3992,6 +3992,8 @@ export class SceneModel {
     const it = this.item('hazard', first.id, first.x, first.y, first.size);
     Object.assign(it, first);
     it.line = true;
+    // Only the ground pass carries the attack itself, never either rim pass.
+    it.spillLand = it.swingLand = it.contactLand = it.crestLand = undefined;
     // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
@@ -4165,6 +4167,8 @@ export class SceneModel {
     it.dropLand = undefined;
     it.spillLand = undefined;
     it.swingLand = undefined;
+    it.contactLand = undefined;
+    it.crestLand = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.raiseRise = undefined;
@@ -4800,9 +4804,28 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
-      if (fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
-          h.card === 'B2' && h.attack === 'Overhead Smash' && h.shape.kind === 'circle' &&
-          h.phase === 'live' && !it.seen) it.smashLand = this.landCode;
+      if (fight && h.owner === 'boss' && h.ownerId === fight.enemyId && h.phase === 'live' && !it.seen) {
+        const shape = wholeOf(h.shape).kind;
+        if (fight.role === 'boss') {
+          if (h.card === 'B2' && h.attack === 'Overhead Smash' && shape === 'circle') it.smashLand = this.landCode;
+          if (h.card === 'R4' && h.attack === 'Cart Fishtail' && shape === 'sector' && this.landCode !== 'LA1') {
+            it.swingLand = this.landCode;
+          }
+          if (h.card === 'B3' && h.attack === 'Quake Stomp' && (shape === 'ring' || shape === 'sector')) {
+            it.crestLand = this.landCode;
+          }
+        } else if (fight.role === 'giant') {
+          if ((h.card === 'Giant Hook, inherited giant Swarmer move' && h.attack === 'Giant Hook' && shape === 'sector') ||
+              (h.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move' && h.attack === 'Giant Shield Shove' && shape === 'sector') ||
+              (h.card === 'G3' && h.attack === 'Wall Breaker' && shape === 'circle')) {
+            it.contactLand = this.landCode;
+          }
+          if ((h.card === 'G1' && h.attack === 'Warcry Rally' && shape === 'ring') ||
+              (h.card === 'G4' && h.attack === 'Bulwark Slam' && shape === 'sector')) {
+            it.crestLand = this.landCode;
+          }
+        }
+      }
       if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h, now + a);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
@@ -7107,6 +7130,12 @@ export class SceneModel {
     if (!shot && h.owner === 'boss' && h.card === 'W3' && h.attack === 'Scimitar Reave' &&
         h.phase === 'live' && !it.seen && s.kind === 'sector' && this.landCode !== 'LA1') {
       it.reaveLand = this.landCode;
+    }
+    // A patch can outlive its maker. Use its own card and clock, not the next fight's.
+    if (!shot && h.owner === 'boss' && h.phase === 'live' && !it.seen && !isNeutralHazard(h) &&
+        this.landCode !== 'LA1' && s.kind === 'circle' && printed?.kind === 'patch' &&
+        ((h.card === 'R1' && h.attack === 'Caltrop Spill') || (h.card === 'M3' && h.attack === 'Fall Back'))) {
+      it.spillLand = this.landCode;
     }
     if (drum) { it.card = ROC_ROLL; it.mark = 'lane'; }
     if (h.attack === 'Acid Glob and Puddle' && printed?.kind === 'patch') {

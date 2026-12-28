@@ -41,6 +41,8 @@ import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { lordStrike } from './lord-strikes';
 import { reave } from './reave';
+import { spill } from './spill';
+import { contact } from './contact';
 import { firstLightTicks } from './first-light-ticks';
 import { smash } from './smash';
 import { liveBoxFront } from './live-box';
@@ -392,6 +394,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (!live && it?.lordMark && it.card === 'B1') anchorTell(it, card, sink, n, w);
   if (live && it?.lordMark) lordStrike(it, card, sink, n, w);
   if (live && it?.reaveLand) reave(it, card, sink, n);
+  if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
@@ -1556,7 +1559,11 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
-    else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
+    else if (patch) {
+      const age = spentOf(it, sink);
+      paintPatch(card, age, into, strikesNow(it, sink), tol, about);
+      if (it.spillLand) spill(it, card, into, age);
+    }
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
     if (it.backdraftBloom) paintBackdraftBloom(it, into);
     if (!spent) cinderFall(it, into);

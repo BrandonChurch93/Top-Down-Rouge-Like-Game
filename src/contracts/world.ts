@@ -1254,6 +1254,10 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly spillLand?: string | undefined;
   /** Only the strong Runner's live Cart Fishtail, never a lord's R4. */
   readonly swingLand?: string | undefined;
+  /** The giant's live Hook, Shield Shove or the landing of Wall Breaker. */
+  readonly contactLand?: string | undefined;
+  /** Material carried by the moving Warcry, Bulwark or Quake band. */
+  readonly crestLand?: string | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */

@@ -597,7 +597,7 @@ function over(whole: Lay, lap: number, most: number): Lay {
 export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): boolean {
   let done = false;
   const lay = over(whole, lap, most);
-  if (shape === 'box' || shape === 'tri') {
+  if (shape === 'box' || shape === 'tri' || shape === 'diamond') {
     const cos = Math.cos(rot);
     const sin = Math.sin(rot);
     const p: Poly = [];
@@ -609,6 +609,11 @@ export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, 
       at(0.5, -0.5);
       at(0.5, 0.5);
       at(-0.5, 0.5);
+    } else if (shape === 'diamond') {
+      at(0, -0.5);
+      at(0.36, 0);
+      at(0, 0.5);
+      at(-0.36, 0);
     } else {
       at(0.5, 0);
       at(-0.5, 0.5);

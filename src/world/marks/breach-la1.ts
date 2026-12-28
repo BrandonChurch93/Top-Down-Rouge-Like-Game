@@ -1,4 +1,5 @@
 import type { WorldSink } from '../../contracts/world';
+import { cutting } from './hole';
 
 // G3 impact. The body key carries the upright, iron-bound log. Leave
 // its dark bite in the paving stationary as the broken staves fly out.
@@ -8,7 +9,9 @@ export function breachLA1(sink: WorldSink, x: number, y: number, r: number, t: n
   const fade = 1 - t * t;
   const ink = 0x100b08;
   const dust = r * (.64 + .62 * spread);
-  sink.picture('fx-steel/dust-2', x, y, dust, dust * .56, -.09, 0xb9a388, .67 * fade, .5, .5);
+  if (!cutting(sink, x, y, Math.hypot(dust, dust * .56) / 2)) {
+    sink.picture('fx-steel/dust-2', x, y, dust, dust * .56, -.09, 0xb9a388, .67 * fade, .5, .5);
+  }
   sink.add('disc', x, y + .05*r, .33*r, .14*r, 0, ink, .93 * fade);
   sink.add('disc', x, y + .09*r, .24*r, .067*r, 0, 0x56301b, fade);
 

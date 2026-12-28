@@ -1,4 +1,5 @@
 import type { WorldSink } from '../../contracts/world';
+import { cutting } from './hole';
 
 // Arbiter M3: pieces of Highdawn's gold floor inlay fizz in place.
 // The striped ground and its lifetime belong to the live patch.
@@ -14,7 +15,9 @@ export function trapLA8(sink: WorldSink, x: number, y: number, r: number, t: num
     const tilt = (phase - .5) * .5;
     sink.add('diamond', px, py, span * .58, span * 1.12, tilt, bronze, .96);
     sink.add('diamond', px, py, span * .58, span * 1.12, tilt + Math.PI / 2, bronze, .96);
-    sink.picture('floor-la8/star', px, py, span, span * .96, tilt, 0xffe6ac, 1, .5, .5);
+    if (!cutting(sink, px, py, Math.hypot(span, span * .96) / 2)) {
+      sink.picture('floor-la8/star', px, py, span, span * .96, tilt, 0xffe6ac, 1, .5, .5);
+    }
   };
   spark(-.29, -.14, .26, .04);
   spark(.19, -.25, .21, .41);
