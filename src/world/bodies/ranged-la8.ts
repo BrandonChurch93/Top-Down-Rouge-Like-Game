@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { cantorSocket } from './bolt-la8';
 
 const ink = 0x190f0c, bronze = 0xba712e, amber = 0xffba42, ivory = 0xffefc5;
 
@@ -33,7 +34,7 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
   if (cantor) {
     // The vertical sceptre turns almost horizontal on release. Its finial
     // changes sockets, but the bolt itself belongs to the projectile painter.
-    const u = tell ? .275 : .84, v = tell ? .254 : .391;
+    const u = tell ? .275 : cantorSocket.u, v = tell ? .254 : cantorSocket.v;
     const charge = tell ? .32+.68*t : 1-.8*t;
     const tilt = tell ? 0 : Math.PI/2-.36;
     const length = .07+.09*charge;

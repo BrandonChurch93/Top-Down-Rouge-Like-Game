@@ -55,6 +55,7 @@ import { rangedLA7 } from './ranged-la7';
 import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
+import { cantorLaunch } from './bolt-la8';
 import {
   bodyRadiusL, drawnLengthL, edgeAndShadow, HIT_LOOK,
   hitLookOf, reducedHitTint, stepHz,
@@ -484,8 +485,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     stretch += .036 * travelStride * amount;
     if (!quiet) lift += .055 * Math.max(0, travelStride);
   }
-  const h = frame.h * scale * stretch * (item.rallyRise ?? 1);
-  const x = item.x, y = item.y - lift * length, rot = face * lean;
+  let h = frame.h * scale * stretch * (item.rallyRise ?? 1), rot = face * lean;
+  const x = item.x, y = item.y - lift * length;
+  if (regular && item.state === 'strike' && item.card === 'Single Bolt, Skirmisher' &&
+      key.endsWith('/enemy_la8_choir_cantor_strike')) {
+    ({ h, rot } = cantorLaunch(w, h, rot, phase, quiet));
+  }
   if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
