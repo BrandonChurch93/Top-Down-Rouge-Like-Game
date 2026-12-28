@@ -42,7 +42,10 @@ export function diveBendLA7(item: WorldItem, sink: WorldSink, key: string,
     return { from: (raised ? 66 - 121 : 77 - 121) * h / 121, to: (raised ? 18 - 121 : 44 - 121) * h / 121,
       dx: u * Math.cos(rot) - v * Math.sin(rot), dy: u * Math.sin(rot) + v * Math.cos(rot) };
   }
-  if (item.form !== 'regular' || item.card !== card || item.stateSince === undefined || item.until === undefined) return;
+  if (item.card !== card || item.stateSince === undefined || item.until === undefined) return;
+  // Only the Skylord calls Gorget Moths, not the Glade's ambushes.
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.look === 'enemy_la7_gorget_moth' &&
+      'fieldRecruit' in item && item.fieldRecruit === true)) return;
   const t = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (t < 0 || t >= span) return;
   const base = key.startsWith(tough) ? tough : normal;
