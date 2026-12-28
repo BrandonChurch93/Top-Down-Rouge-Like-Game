@@ -42,7 +42,8 @@ it('keeps the painted Thorn Archer arrow on the original bearing until release',
   bed.state.rider.pos.y += 2;
   bed.step(e.act!.until - bed.state.clock.tick - 1);
   const { body, parts } = draw();
-  expect(body[0]).toMatch(/thorn_archer_tell$/);
+  // The painted tell has its own fixed arrow. The empty bow carries the moving nock.
+  expect(body[0]).toMatch(/thorn_archer_strike$/);
   expect(body[3]).toBeLessThan(0);
   expect(parts.find(p => p.shape === 'tri')!.rot).toBeCloseTo(angle);
   bed.step();

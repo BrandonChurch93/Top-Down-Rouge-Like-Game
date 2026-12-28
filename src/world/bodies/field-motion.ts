@@ -46,7 +46,7 @@ import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
 import { chimeReforming, eliteLA8 } from './elite-la8';
-import { rangedLA2 } from './ranged-la2';
+import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
@@ -231,7 +231,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       : boss || reinforcement || (targetable && ambushSnap(item)) ||
         ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
-      const tellKey = key + '_tell';
+      const tellKey = key + (bareThornBow(item) && frameInfo(key + '_strike') ? '_strike' : '_tell');
       const cut = frameInfo(tellKey);
       if (cut && cut.w > 0 && cut.h > 0) {
         key = tellKey;
