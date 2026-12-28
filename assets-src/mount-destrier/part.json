@@ -1582,6 +1582,978 @@
         11.81
       ],
       "from": "original/t2_wing.png"
+    },
+    {
+      "name": "storm-1-tail-1",
+      "file": "wear/storm-1-tail-1.png",
+      "anchor": [
+        145,
+        46
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-tail-2",
+      "file": "wear/storm-1-tail-2.png",
+      "anchor": [
+        146,
+        36
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-tail-3",
+      "file": "wear/storm-1-tail-3.png",
+      "anchor": [
+        143,
+        26
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-1",
+      "file": "wear/storm-1-mane-1.png",
+      "anchor": [
+        130,
+        30
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-2",
+      "file": "wear/storm-1-mane-2.png",
+      "anchor": [
+        131,
+        29
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-3",
+      "file": "wear/storm-1-mane-3.png",
+      "anchor": [
+        130,
+        30
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-2-tail-1",
+      "file": "wear/storm-2-tail-1.png",
+      "anchor": [
+        170,
+        68
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-tail-2",
+      "file": "wear/storm-2-tail-2.png",
+      "anchor": [
+        172,
+        57
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-tail-3",
+      "file": "wear/storm-2-tail-3.png",
+      "anchor": [
+        171,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-1",
+      "file": "wear/storm-2-mane-1.png",
+      "anchor": [
+        139,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-2",
+      "file": "wear/storm-2-mane-2.png",
+      "anchor": [
+        140,
+        39
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-3",
+      "file": "wear/storm-2-mane-3.png",
+      "anchor": [
+        139,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-3-tail-1",
+      "file": "wear/storm-3-tail-1.png",
+      "anchor": [
+        202,
+        84
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-tail-2",
+      "file": "wear/storm-3-tail-2.png",
+      "anchor": [
+        204,
+        69
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-tail-3",
+      "file": "wear/storm-3-tail-3.png",
+      "anchor": [
+        203,
+        51
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-1",
+      "file": "wear/storm-3-mane-1.png",
+      "anchor": [
+        149,
+        46
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-2",
+      "file": "wear/storm-3-mane-2.png",
+      "anchor": [
+        151,
+        46
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-3",
+      "file": "wear/storm-3-mane-3.png",
+      "anchor": [
+        150,
+        46
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-1",
+      "file": "wear/fire-1-horse-gallop-1.png",
+      "anchor": [
+        114.53999999999999,
+        122.38999999999999
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-1",
+      "file": "wear/steel-1-horse-gallop-1.png",
+      "anchor": [
+        -4.460000000000008,
+        235.39
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-1",
+      "file": "wear/blight-1-horse-gallop-1.png",
+      "anchor": [
+        166.54,
+        255.39
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-2",
+      "file": "wear/fire-1-horse-gallop-2.png",
+      "anchor": [
+        140.4,
+        127.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-2",
+      "file": "wear/steel-1-horse-gallop-2.png",
+      "anchor": [
+        -4.599999999999994,
+        242.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-2",
+      "file": "wear/blight-1-horse-gallop-2.png",
+      "anchor": [
+        165.4,
+        257.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-3",
+      "file": "wear/fire-1-horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        99.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-3",
+      "file": "wear/steel-1-horse-gallop-3.png",
+      "anchor": [
+        -4.009999999999991,
+        205.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-3",
+      "file": "wear/blight-1-horse-gallop-3.png",
+      "anchor": [
+        174.99,
+        222.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-4",
+      "file": "wear/fire-1-horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        93.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-4",
+      "file": "wear/steel-1-horse-gallop-4.png",
+      "anchor": [
+        -5.439999999999998,
+        222.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-4",
+      "file": "wear/blight-1-horse-gallop-4.png",
+      "anchor": [
+        174.56,
+        250.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-5",
+      "file": "wear/fire-1-horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        94.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-5",
+      "file": "wear/steel-1-horse-gallop-5.png",
+      "anchor": [
+        -1.4799999999999898,
+        210.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-5",
+      "file": "wear/blight-1-horse-gallop-5.png",
+      "anchor": [
+        180.52,
+        262.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-gallop-6",
+      "file": "wear/fire-1-horse-gallop-6.png",
+      "anchor": [
+        115.66,
+        121.25
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-gallop-6",
+      "file": "wear/steel-1-horse-gallop-6.png",
+      "anchor": [
+        -2.3400000000000034,
+        227.25
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-gallop-6",
+      "file": "wear/blight-1-horse-gallop-6.png",
+      "anchor": [
+        167.66,
+        268.25
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-halt-1",
+      "file": "wear/fire-1-horse-halt-1.png",
+      "anchor": [
+        184.31,
+        43.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-halt-1",
+      "file": "wear/steel-1-horse-halt-1.png",
+      "anchor": [
+        -6.689999999999998,
+        246.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-halt-1",
+      "file": "wear/blight-1-horse-halt-1.png",
+      "anchor": [
+        173.31,
+        300.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-halt-2",
+      "file": "wear/fire-1-horse-halt-2.png",
+      "anchor": [
+        158.01,
+        50.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-halt-2",
+      "file": "wear/steel-1-horse-halt-2.png",
+      "anchor": [
+        -8.990000000000009,
+        242.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-halt-2",
+      "file": "wear/blight-1-horse-halt-2.png",
+      "anchor": [
+        173.01,
+        276.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-rear-1",
+      "file": "wear/fire-1-horse-rear-1.png",
+      "anchor": [
+        199.44,
+        179.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-rear-1",
+      "file": "wear/steel-1-horse-rear-1.png",
+      "anchor": [
+        68.44,
+        294.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-rear-1",
+      "file": "wear/blight-1-horse-rear-1.png",
+      "anchor": [
+        212.44,
+        389.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-1-horse-rear-2",
+      "file": "wear/fire-1-horse-rear-2.png",
+      "anchor": [
+        174.14,
+        368.0
+      ],
+      "from": "original/mu5-4.png"
+    },
+    {
+      "name": "steel-1-horse-rear-2",
+      "file": "wear/steel-1-horse-rear-2.png",
+      "anchor": [
+        95.13999999999999,
+        378.0
+      ],
+      "from": "original/mu5-1.png"
+    },
+    {
+      "name": "blight-1-horse-rear-2",
+      "file": "wear/blight-1-horse-rear-2.png",
+      "anchor": [
+        171.14,
+        468.0
+      ],
+      "from": "original/mu7-1.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-1",
+      "file": "wear/fire-2-horse-gallop-1.png",
+      "anchor": [
+        128.54,
+        137.39
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-1",
+      "file": "wear/steel-2-horse-gallop-1.png",
+      "anchor": [
+        174.54,
+        235.39
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-1",
+      "file": "wear/blight-2-horse-gallop-1.png",
+      "anchor": [
+        166.54,
+        255.39
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-2",
+      "file": "wear/fire-2-horse-gallop-2.png",
+      "anchor": [
+        154.4,
+        143.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-2",
+      "file": "wear/steel-2-horse-gallop-2.png",
+      "anchor": [
+        172.4,
+        242.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-2",
+      "file": "wear/blight-2-horse-gallop-2.png",
+      "anchor": [
+        165.4,
+        257.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-3",
+      "file": "wear/fire-2-horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        114.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-3",
+      "file": "wear/steel-2-horse-gallop-3.png",
+      "anchor": [
+        174.99,
+        205.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-3",
+      "file": "wear/blight-2-horse-gallop-3.png",
+      "anchor": [
+        174.99,
+        222.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-4",
+      "file": "wear/fire-2-horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        99.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-4",
+      "file": "wear/steel-2-horse-gallop-4.png",
+      "anchor": [
+        174.56,
+        222.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-4",
+      "file": "wear/blight-2-horse-gallop-4.png",
+      "anchor": [
+        174.56,
+        250.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-5",
+      "file": "wear/fire-2-horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        109.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-5",
+      "file": "wear/steel-2-horse-gallop-5.png",
+      "anchor": [
+        178.52,
+        223.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-5",
+      "file": "wear/blight-2-horse-gallop-5.png",
+      "anchor": [
+        180.52,
+        262.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-gallop-6",
+      "file": "wear/fire-2-horse-gallop-6.png",
+      "anchor": [
+        128.66,
+        135.25
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-gallop-6",
+      "file": "wear/steel-2-horse-gallop-6.png",
+      "anchor": [
+        174.66,
+        228.25
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-gallop-6",
+      "file": "wear/blight-2-horse-gallop-6.png",
+      "anchor": [
+        167.66,
+        268.25
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-halt-1",
+      "file": "wear/fire-2-horse-halt-1.png",
+      "anchor": [
+        184.31,
+        57.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-halt-1",
+      "file": "wear/steel-2-horse-halt-1.png",
+      "anchor": [
+        180.31,
+        246.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-halt-1",
+      "file": "wear/blight-2-horse-halt-1.png",
+      "anchor": [
+        173.31,
+        300.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-halt-2",
+      "file": "wear/fire-2-horse-halt-2.png",
+      "anchor": [
+        172.01,
+        64.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-halt-2",
+      "file": "wear/steel-2-horse-halt-2.png",
+      "anchor": [
+        180.01,
+        242.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-halt-2",
+      "file": "wear/blight-2-horse-halt-2.png",
+      "anchor": [
+        173.01,
+        276.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-rear-1",
+      "file": "wear/fire-2-horse-rear-1.png",
+      "anchor": [
+        213.44,
+        193.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-rear-1",
+      "file": "wear/steel-2-horse-rear-1.png",
+      "anchor": [
+        221.44,
+        294.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-rear-1",
+      "file": "wear/blight-2-horse-rear-1.png",
+      "anchor": [
+        212.44,
+        389.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-2-horse-rear-2",
+      "file": "wear/fire-2-horse-rear-2.png",
+      "anchor": [
+        183.14,
+        382.0
+      ],
+      "from": "original/mu5-5.png"
+    },
+    {
+      "name": "steel-2-horse-rear-2",
+      "file": "wear/steel-2-horse-rear-2.png",
+      "anchor": [
+        180.14,
+        378.0
+      ],
+      "from": "original/mu5-2.png"
+    },
+    {
+      "name": "blight-2-horse-rear-2",
+      "file": "wear/blight-2-horse-rear-2.png",
+      "anchor": [
+        171.14,
+        468.0
+      ],
+      "from": "original/mu7-2.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-1",
+      "file": "wear/fire-3-horse-gallop-1.png",
+      "anchor": [
+        133.54,
+        149.39
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-1",
+      "file": "wear/steel-3-horse-gallop-1.png",
+      "anchor": [
+        176.54,
+        243.39
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-1",
+      "file": "wear/blight-3-horse-gallop-1.png",
+      "anchor": [
+        166.54,
+        255.39
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-2",
+      "file": "wear/fire-3-horse-gallop-2.png",
+      "anchor": [
+        160.4,
+        156.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-2",
+      "file": "wear/steel-3-horse-gallop-2.png",
+      "anchor": [
+        176.4,
+        250.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-2",
+      "file": "wear/blight-3-horse-gallop-2.png",
+      "anchor": [
+        165.4,
+        257.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-3",
+      "file": "wear/fire-3-horse-gallop-3.png",
+      "anchor": [
+        258.99,
+        126.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-3",
+      "file": "wear/steel-3-horse-gallop-3.png",
+      "anchor": [
+        180.99,
+        214.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-3",
+      "file": "wear/blight-3-horse-gallop-3.png",
+      "anchor": [
+        174.99,
+        222.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-4",
+      "file": "wear/fire-3-horse-gallop-4.png",
+      "anchor": [
+        235.56,
+        103.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-4",
+      "file": "wear/steel-3-horse-gallop-4.png",
+      "anchor": [
+        179.56,
+        230.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-4",
+      "file": "wear/blight-3-horse-gallop-4.png",
+      "anchor": [
+        174.56,
+        250.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-5",
+      "file": "wear/fire-3-horse-gallop-5.png",
+      "anchor": [
+        201.52,
+        121.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-5",
+      "file": "wear/steel-3-horse-gallop-5.png",
+      "anchor": [
+        185.52,
+        224.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-5",
+      "file": "wear/blight-3-horse-gallop-5.png",
+      "anchor": [
+        180.52,
+        262.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-gallop-6",
+      "file": "wear/fire-3-horse-gallop-6.png",
+      "anchor": [
+        133.66,
+        148.25
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-gallop-6",
+      "file": "wear/steel-3-horse-gallop-6.png",
+      "anchor": [
+        178.66,
+        235.25
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-gallop-6",
+      "file": "wear/blight-3-horse-gallop-6.png",
+      "anchor": [
+        167.66,
+        268.25
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-halt-1",
+      "file": "wear/fire-3-horse-halt-1.png",
+      "anchor": [
+        184.31,
+        70.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-halt-1",
+      "file": "wear/steel-3-horse-halt-1.png",
+      "anchor": [
+        183.31,
+        254.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-halt-1",
+      "file": "wear/blight-3-horse-halt-1.png",
+      "anchor": [
+        173.31,
+        300.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-halt-2",
+      "file": "wear/fire-3-horse-halt-2.png",
+      "anchor": [
+        177.01,
+        77.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-halt-2",
+      "file": "wear/steel-3-horse-halt-2.png",
+      "anchor": [
+        183.01,
+        251.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-halt-2",
+      "file": "wear/blight-3-horse-halt-2.png",
+      "anchor": [
+        173.01,
+        276.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-rear-1",
+      "file": "wear/fire-3-horse-rear-1.png",
+      "anchor": [
+        218.44,
+        206.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-rear-1",
+      "file": "wear/steel-3-horse-rear-1.png",
+      "anchor": [
+        222.44,
+        301.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-rear-1",
+      "file": "wear/blight-3-horse-rear-1.png",
+      "anchor": [
+        212.44,
+        389.0
+      ],
+      "from": "original/mu7-3.png"
+    },
+    {
+      "name": "fire-3-horse-rear-2",
+      "file": "wear/fire-3-horse-rear-2.png",
+      "anchor": [
+        183.14,
+        395.0
+      ],
+      "from": "original/mu5-6.png"
+    },
+    {
+      "name": "steel-3-horse-rear-2",
+      "file": "wear/steel-3-horse-rear-2.png",
+      "anchor": [
+        180.14,
+        384.0
+      ],
+      "from": "original/mu5-3.png"
+    },
+    {
+      "name": "blight-3-horse-rear-2",
+      "file": "wear/blight-3-horse-rear-2.png",
+      "anchor": [
+        171.14,
+        468.0
+      ],
+      "from": "original/mu7-3.png"
     }
   ]
 }

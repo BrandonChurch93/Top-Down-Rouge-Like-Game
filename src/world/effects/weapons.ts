@@ -96,6 +96,7 @@ export interface ShapePainters {
   huntArrow(settings: SettingsOf): WorldPainter;
   /** The mark a Wild Hunt's dive lays on its foe (hunt.ts, huntMark): a ring of four arcs at his feet, paint alone, under the plan's cap of a ground effect. */
   huntMark(settings: SettingsOf): WorldPainter;
+  stormwardJump(settings: SettingsOf): WorldPainter;
   /** The Frostfire Maelstrom's ice ring (maelstrom.ts): it reads what is left of its shape's light itself. */
   ice(settings: SettingsOf): WorldPainter;
   /** The Frostfire Maelstrom's shatter (maelstrom.ts, iceShatter): the Horn's shards bursting at a Frozen foe that was hit, on the scene's item. */
@@ -178,10 +179,11 @@ function huntOf(falcon: WorldPainter, arrow: WorldPainter, mark: WorldPainter): 
  * circle that says no word is a snare (waiting or sprung), one that says STORMWARD_BOLT is the bolt a snap
  * calls. A word the look does not know lays nothing.
  */
-function stormwardOf(snare: WorldPainter, bolt: WorldPainter): WorldPainter {
+function stormwardOf(snare: WorldPainter, bolt: WorldPainter, jump: WorldPainter): WorldPainter {
   return (item, sink): void => {
     if (item.shape !== 'circle') return;
-    if (item.what === undefined) snare(item, sink);
+    if (item.state === 'jump') jump(item, sink);
+    else if (item.what === undefined) snare(item, sink);
     else if (item.what === STORMWARD_BOLT) bolt(item, sink);
   };
 }
@@ -545,9 +547,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // THE STORMWARD SNARES (game-plan/BALANCE-weapons.md l.1106: "Keeps from the Snares: three snares in a line
     // behind the knight ... From the Bell: a bolt and Shock"): its snares are the Iron Snares' own painter (the
     // trap; its tell IS drawn, as theirs: the trap landing), its bolt the Thunder Bell's own, fading as the
-    // Bell's. No picture of its own. The jumps of the bolt are listed by no shape of the rules and are laid by
-    // nothing here.
-    { look: STORMWARD_SNARES, painter: stormwardOf(of.snare(settings), fading(settings, of.bell)) },
+    // Bell's. The scene supplies the hit points for jumps and returns, without a second sky bolt.
+    { look: STORMWARD_SNARES, painter: stormwardOf(of.snare(settings), fading(settings, of.bell), of.stormwardJump(settings)) },
     // THE FROSTFIRE MAELSTROM (the fusion of the Pyre Nova and the Frost Horn; game-plan/BALANCE-weapons.md l.1112:
     // "Keeps from the Pyre: the ring round the knight ... From the Horn: Freeze outright. Each cooldown sends an
     // ice ring, then a fire ring"; the lead's order of Dec 9, 2026, 3:57 AM MT): the fire ring is the Pyre's own

@@ -8,6 +8,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
+import { paintMire } from './mire';
 import made from './solids.json';
 import { shadowOf } from './things';
 import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot, sideOf, wallFootPainter, wallPainter } from './walls';
@@ -228,6 +229,22 @@ const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
 
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
+  // Keep the Mire deck, its edge and its separate gate under one land pack.
+  paint('la3', 'ground', 'LA3', ANY, paintMire);
+  const mireRim = wallPainter('walls-la3', { side: sideOf });
+  paint('la3', 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
+    if (sideOf(item)) mireRim(item, sink);
+    else plainWall(item, sink);
+  });
+  paint('la3', 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFootPainter('walls-la3', { side: sideOf }));
+  paint('la3', 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {
+    const frame = 'walls-la3/gate';
+    const gate = frameInfo(frame);
+    if (!gate) return;
+    const width = Math.min((Math.hypot(item.x2, item.y2) + item.size) * 2, gate.wL);
+    sink.picture(frame, item.x, item.y, width, Math.min(item.size * 2, gate.hL),
+      Math.atan2(item.y2, item.x2), 0xd7dbcc, 1, .5, .5);
+  });
   // The Weald runs carry no fixed gates. Place timber only where a gate
   // actually exists, centred along the legal capsule and clear of play.
   paint('la2', 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {

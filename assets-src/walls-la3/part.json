@@ -1,0 +1,193 @@
+{
+  "part": "walls-la3",
+  "pack": "la3",
+  "alpha": "asis",
+  "made": "code",
+  "size": {
+    "px": 98.534446,
+    "L": 1,
+    "pick": "LA3 native density in public/assets/la3/pack.json"
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ],
+      "file": "paint/run_top.png"
+    },
+    {
+      "name": "run_top_foot",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/run_top_foot.png"
+    },
+    {
+      "name": "run_left",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ],
+      "file": "paint/run_left.png"
+    },
+    {
+      "name": "run_left_foot",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/run_left_foot.png"
+    },
+    {
+      "name": "run_right",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/run_right.png"
+    },
+    {
+      "name": "run_right_foot",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ],
+      "file": "paint/run_right_foot.png"
+    },
+    {
+      "name": "run_low",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/run_low.png"
+    },
+    {
+      "name": "run_low_foot",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ],
+      "file": "paint/run_low_foot.png"
+    },
+    {
+      "name": "corner_ul",
+      "anchor": [
+        166,
+        166
+      ],
+      "file": "paint/corner_ul.png"
+    },
+    {
+      "name": "corner_ul_side",
+      "anchor": [
+        166,
+        0
+      ],
+      "file": "paint/corner_ul_side.png"
+    },
+    {
+      "name": "corner_ul_foot",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/corner_ul_foot.png"
+    },
+    {
+      "name": "corner_ur",
+      "anchor": [
+        202,
+        166
+      ],
+      "file": "paint/corner_ur.png"
+    },
+    {
+      "name": "corner_ur_side",
+      "anchor": [
+        0,
+        0
+      ],
+      "file": "paint/corner_ur_side.png"
+    },
+    {
+      "name": "corner_ur_foot",
+      "anchor": [
+        202,
+        0
+      ],
+      "file": "paint/corner_ur_foot.png"
+    },
+    {
+      "name": "corner_ll",
+      "anchor": [
+        166,
+        0
+      ],
+      "file": "paint/corner_ll.png"
+    },
+    {
+      "name": "corner_ll_side",
+      "anchor": [
+        166,
+        202
+      ],
+      "file": "paint/corner_ll_side.png"
+    },
+    {
+      "name": "corner_ll_foot",
+      "anchor": [
+        0,
+        202
+      ],
+      "file": "paint/corner_ll_foot.png"
+    },
+    {
+      "name": "corner_lr",
+      "anchor": [
+        202,
+        0
+      ],
+      "file": "paint/corner_lr.png"
+    },
+    {
+      "name": "corner_lr_side",
+      "anchor": [
+        0,
+        202
+      ],
+      "file": "paint/corner_lr_side.png"
+    },
+    {
+      "name": "corner_lr_foot",
+      "anchor": [
+        202,
+        202
+      ],
+      "file": "paint/corner_lr_foot.png"
+    },
+    {
+      "name": "gate",
+      "file": "paint/gate.png"
+    }
+  ]
+}

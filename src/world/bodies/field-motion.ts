@@ -1,0 +1,146 @@
+// Right-facing field cuts are anchored at the feet. No additional registration:
+// presence in the live frame book is the lifetime of a fallback.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
+import { ticksOf } from '../../sim/contract/ticks';
+import { frameInfo, type FrameInfo } from '../sheets/pack';
+import { FLAG } from '../sheets/words';
+import { iceTint, noteBody } from './ice';
+import {
+  bodyRadiusL, drawnLengthL, edgeAndShadow, eliteClipTable, HIT_LOOK,
+  hitLookOf, reducedHitTint, regularClipTable, stepHz,
+} from './plan';
+import { eliteLines, frozenOf, SHADOW_FRAME } from './regular';
+
+const clamp = (x: number): number => Math.max(0, Math.min(1, x));
+const painters = new WeakMap<FrameInfo, WorldPainter>();
+
+export function fieldPainter(look: string): WorldPainter | null {
+  if (!/^enemy_la[2-8]_/.test(look)) return null;
+  const key = 'field-' + look.slice(6, 9) + '/' + look;
+  const frame = frameInfo(key);
+  if (!frame || !(frame.w > 0 && frame.h > 0)) return null;
+  let paint = painters.get(frame);
+  if (!paint) {
+    paint = (item, sink) => draw(key, frame, item, sink);
+    painters.set(frame, paint);
+  }
+  return paint;
+}
+
+function styles() {
+  const rows = ['Fodder', 'Medium', 'Heavy', 'Elite', 'Boss', 'Lord'].map(name =>
+    ({ r: bodyRadiusL(name), h: drawnLengthL(name) }));
+  return {
+    rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
+    normal: ticksOf(regularClipTable().deathS), elite: ticksOf(eliteClipTable().deathS),
+    stop: ticksOf(settingNumber('boss_death_hitstop_s')),
+    fall: ticksOf(settingNumber('boss_death_fall_s')), lordRadius: bodyRadiusL('Lord'),
+  };
+}
+let style: ReturnType<typeof styles> | undefined;
+
+function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
+  if (item.pose === 'out' || item.pose === 'under') return;
+  const s = style ??= styles();
+  const now = sink.now ?? 0;
+  const dead = item.deadAt !== undefined;
+  const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
+  const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
+  const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
+  const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
+  const length = row.h * (item.size > 0 ? item.size / row.r : 1);
+  const held = !dead && (item.flags & FLAG.stunned) !== 0;
+  const quiet = (item.flags & FLAG.reduceMotion) !== 0;
+  const air = item.pose === 'air' || item.state === 'aloft';
+  const face = item.facing;
+  const elapsed = now - (item.stateSince ?? now);
+  const duration = (item.until ?? 0) - (item.stateSince ?? 0);
+  const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
+  let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
+  let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
+  if (dead || item.state === 'dying') {
+    // Lords play the fall while alive in the dying phase. deadAt starts
+    // their final fade, not a second fall from an upright pose.
+    const age = now - (item.deadAt ?? now);
+    const life = lord ? s.fall : big ? s.stop + s.fall : elite ? s.elite : s.normal;
+    if (dead && age >= life) return;
+    const stop = big && !lord ? s.stop : 0;
+    const fall = !dead ? phase : lord ? 1 : clamp((age - stop) / Math.max(1, life - stop));
+    lean = quiet ? 0 : -0.95 * fall * fall;
+    stretch -= (quiet ? 0.12 : 0.57) * fall;
+    lift *= 1 - fall;
+    if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (!held) {
+    const speed = item.speed ?? 0;
+    const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
+    const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
+    const stride = Math.sin(beat);
+    if (item.state === 'crouch') {
+      lean = -0.1;
+      stretch = 0.8;
+    } else if (item.state === 'wallStun' || item.state === 'opening' || item.state === 'break' || item.flags & FLAG.open) {
+      lean = -0.15 * (1 - phase);
+      stretch = 0.88 + 0.08 * phase;
+    } else if (item.state === 'tell' || item.state === 'windup' || item.state === 'windUp') {
+      const load = Math.min(1, phase * 1.4);
+      lean = -0.16 * load;
+      stretch -= 0.12 * load;
+    } else if (item.state === 'strike' || item.state === 'charge' || item.state === 'slam') {
+      lean = 0.24 - 0.13 * phase;
+      stretch += 0.07 * (1 - phase);
+    } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
+      lean = 0.11 * (1 - phase) - 0.12 * Math.sin(Math.PI * phase);
+      stretch -= 0.08 * (1 - phase);
+    } else if (speed > 0) {
+      lean = 0.045 + 0.045 * stride;
+      stretch += 0.036 * stride;
+      lift += 0.055 * Math.max(0, stride);
+    } else {
+      stretch += 0.018 * stride;
+      lean = 0.012 * Math.cos(beat);
+    }
+    const hit = item.flinchAt ?? item.hitAt;
+    if (hit !== undefined && hit <= now) {
+      const kick = 1 - clamp((now - hit) / (0.12 * s.hz));
+      lean -= 0.12 * kick;
+      stretch -= 0.055 * kick;
+    }
+    if (quiet) {
+      lean *= 0.35;
+      stretch = 1 + (stretch - 1) * 0.35;
+      lift = air ? 0.42 : 0;
+    }
+  }
+  const shadow = frameInfo(SHADOW_FRAME);
+  if (shadow) {
+    const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
+    sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
+      0, s.edge.shadowRgb, alpha * (air ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
+  }
+  // Bound long horizontal silhouettes as well as vertical ones. Preserve the
+  // original proportions before applying the small pose deformation.
+  const scale = length / Math.max(frame.h, frame.w / 1.3);
+  const w = face * frame.w * scale, h = frame.h * scale * stretch;
+  const x = item.x, y = item.y - lift * length, rot = face * lean;
+  if (elite && alpha === 1 && sink.shapeOf) {
+    const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
+    for (const line of lines) {
+      const d = sink.pixelL ? line.px * sink.pixelL : line.l;
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot, line.rgb, 1, frame.ax, frame.ay);
+      }
+    }
+  }
+  sink.picture(key, x, y, w, h, rot, frozenOf(item) ? iceTint() : 0xffffff, alpha, frame.ax, frame.ay);
+  if (item.flags & (FLAG.flash | FLAG.hitTint)) {
+    const hit = hitLookOf(sink.flashing, item.form);
+    const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;
+    if (hit !== 'none' && (!capped || item.hitAt === undefined || now - item.hitAt < s.hit.ticks)) {
+      sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), frame.ax, frame.ay);
+    }
+  }
+  // The scene's frozen/thawed status item owns the crystal around this box.
+  noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
+}

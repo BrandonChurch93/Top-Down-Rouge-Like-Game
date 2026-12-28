@@ -1,0 +1,64 @@
+// Blighted Mire. Decoration is fixed in world space; none of these pools is
+// a rules-owned puddle, danger mark or collision surface.
+import type { WorldPainter } from '../../contracts/world';
+import { mix32 } from '../../core/rng';
+import { settingWord } from '../../data/settings';
+import { frameInfo, lay } from '../sheets/pack';
+import { deckOf, keepShare } from './layout';
+
+const part = 'floor-la3/';
+const unit = (value: number): number => value / 0x100000000;
+
+export const paintMire: WorldPainter = (item, sink) => {
+  const tile = part + 'base';
+  const base = frameInfo(tile);
+  if (!base) return;
+  const left = item.x - item.x2 / 2, right = left + item.x2;
+  const top = item.y - item.y2 / 2, bottom = top + item.y2;
+  const pitch = base.wL;
+  sink.add('box', item.x, item.y, item.x2 + 2 * pitch, item.y2 + 2 * pitch, 0, 0x55493d, 1);
+  for (let j = Math.floor(top / pitch); j * pitch < bottom; j++) {
+    for (let i = Math.floor(left / pitch); i * pitch < right; i++) {
+      sink.picture(tile, i * pitch, j * pitch, pitch, pitch, 0, 0xffffff, 1, 0, 0);
+    }
+  }
+
+  const deck = deckOf(item.bounds);
+  const ring = item.lordRing;
+  function scatter(step: number, reach: number, salt: number, density: number,
+    draw: (x: number, y: number, h: number) => void): void {
+    for (let j = Math.floor((top - reach) / step); j * step < bottom + reach; j++) {
+      for (let i = Math.floor((left - reach) / step); i * step < right + reach; i++) {
+        const hash = mix32(mix32(i + salt) ^ Math.imul(j, 0x9e3779b1));
+        if (unit(hash) >= density) continue;
+        const x = (i + .1 + .8 * unit(mix32(hash + 1))) * step;
+        const y = (j + .1 + .8 * unit(mix32(hash + 2))) * step;
+        draw(x, y, mix32(hash + 3));
+      }
+    }
+  }
+  const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
+  scatter(4.4, 3, 124, .82, (x, y, h) => {
+    lay(sink, part + 'pool_' + h % 4, x, y, .78 + .55 * unit(h), !!(h & 32));
+  });
+  if (!deck) scatter(6.4, 2.5, 327, .58, (x, y, h) => {
+    const angle = h & 16 ? .47 : -.53;
+    lay(sink, part + 'boards_' + h % 4, x, y, 1, false, angle);
+  });
+  scatter(1.57, 1, 161, .53 * keep, (x, y, h) => {
+    if (ring && Math.hypot(x - ring.x, y - ring.y) <= ring.r + 1) return;
+    lay(sink, part + 'rush_' + h % 8, x, y, .56 + .4 * unit(h), !!(h & 32));
+  });
+  // The bridge is open along x. Rails and gates are separate solid items.
+  const board = frameInfo(part + 'deck');
+  if (deck && board) {
+    const rows = Math.ceil((deck.y1 - deck.y0) / board.hL);
+    const height = (deck.y1 - deck.y0) / rows;
+    for (let row = 0; row < rows; row++) {
+      const start = row % 2 ? board.wL / 2 : 0;
+      for (let x = start + Math.floor((left - start) / board.wL) * board.wL; x < right; x += board.wL) {
+        sink.picture(part + 'deck', x, deck.y0 + row * height, board.wL, height, 0, 0xc1bfaf, 1, 0, 0);
+      }
+    }
+  }
+};
