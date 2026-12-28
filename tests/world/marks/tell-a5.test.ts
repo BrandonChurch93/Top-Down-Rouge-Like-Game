@@ -1,0 +1,60 @@
+import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { paintNumbers } from '../../../src/world/marks/numbers';
+import { cardOf, widths } from '../../../src/world/marks/paint';
+import { litanyTell } from '../../../src/world/marks/tell-a5';
+import { enter, hazards, lordFixture, tick, ticks, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { recorder } from './raster';
+
+it('times both Litany pairs to their actual landing and marks only the disk that survives into A4', () => {
+  const f = lordFixture({ land: 6, rider: false }), scene = new SceneModel();
+  enter(f);
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'A5');
+  const disks = hazards(f).filter(h => h.card === 'A5');
+  expect(disks.map(h => h.strikeBeat)).toEqual([1, 1, 2, 2]);
+  const n = paintNumbers(), w = widths(n, 1/64);
+  function draw() {
+    scene.tick(f.state, []);
+    const rows = scene.list(f.state, 0);
+    return disks.flatMap(h => {
+      const row = rows.find(r => r.kind === 'hazard' && !r.line && !r.edges && r.id === h.id);
+      if (!row) return [];
+      // Same lock bit as the shared lord-mark hook; never infer it from the side.
+      const actor = { ...row, lingeringSector: h.own['dotted'] === true ? true as const : undefined };
+      const { sink, parts } = recorder(1/64, f.state.clock.tick);
+      const used = litanyTell(actor, cardOf(row), sink, n, w);
+      expect(used).toBe(h.phase === 'tell');
+      if (!used) return [];
+      const fill = parts.find(p => p.shape === 'discBig')!;
+      expect([fill.x, fill.y]).toEqual([row.x, row.y]);
+      const dashes = parts.filter(p => p.shape === 'box' && p.colour === n.palette.bright);
+      expect(dashes).toHaveLength(h.strikeBeat!);
+      return [{ id: h.id, front: fill.sx, fall: dashes[0]!.y - row.y, dotted: parts.some(p => p.shape === 'disc') }];
+    });
+  }
+  const lock = draw();
+  expect(lock).toHaveLength(4);
+  const marked = lock.filter(p => p.dotted);
+  expect(marked).toHaveLength(1);
+  untilStep(f, 'strike', 'A5');
+  const first = draw();
+  expect(first).toHaveLength(2);
+  ticks(f, f.ctx.ticks(.3));
+  expect(hazards(f).some(h => h.phase === 'live')).toBe(false);
+  const gap = draw();
+  ticks(f, f.ctx.ticks(.75) - f.ctx.ticks(.3) - 1);
+  const last = draw();
+  for (const id of first.map(p => p.id)) {
+    const sequence = [lock, first, gap, last].map(list => list.find(p => p.id === id)!);
+    for (let i = 1; i < sequence.length; i++) {
+      expect(sequence[i]!.front).toBeGreaterThan(sequence[i-1]!.front);
+      expect(sequence[i]!.fall).toBeGreaterThan(sequence[i-1]!.fall);
+    }
+  }
+  tick(f);
+  expect(draw()).toEqual([]);
+  expect(hazards(f).filter(h => h.phase === 'live').map(h => h.id)).toEqual(first.map(p => p.id));
+  untilStep(f, 'tell', 'A4');
+  expect(hazards(f).filter(h => h.card === 'A5' && h.phase === 'live').map(h => h.id)).toEqual([marked[0]!.id]);
+});
