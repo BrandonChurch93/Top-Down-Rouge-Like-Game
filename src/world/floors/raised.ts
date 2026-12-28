@@ -218,6 +218,25 @@ export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSin
   sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
 };
 
+// Keep the full blocking footprint even while the sand settles at the two ends.
+const sandRidge: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const crest = 'props-la4/long';
+  if (!frameInfo(crest)) return plainWall(item, sink);
+  const half = Math.hypot(item.x2, item.y2);
+  const r = item.size;
+  const angle = Math.atan2(item.y2, item.x2);
+  sink.picture(crest, item.x, item.y, 2 * (half + r), 2 * r, angle, WHITE, 1, 0.5, 0.5);
+  const age = Math.max(0, (sink.now ?? 0) - (item.since ?? 0));
+  const lift = Math.max(0, 1 - age / 12);
+  for (const side of [-1, 1]) {
+    const grit = side < 0 ? 'floor-la4/grit_0' : 'floor-la4/grit_1';
+    if (!frameInfo(grit)) continue;
+    sink.picture(grit, item.x + side * item.x2, item.y + side * item.y2 - lift * r,
+      3 * r, 2 * r, angle, WHITE, 1, 0.5, 0.5);
+  }
+};
+
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (item.form === RAISED.foot || falls(item)) return;
@@ -258,6 +277,7 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
  * land's raised things take their own land's pictures (the lead's ruling of Dec 5, 2026, 9:02 AM MT, (7)).
  */
 export function paintRaisedSolids(): void {
+  paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
   paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
   paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
   paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);

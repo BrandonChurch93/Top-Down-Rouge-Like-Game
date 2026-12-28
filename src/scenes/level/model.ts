@@ -3795,6 +3795,7 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
+      if (it.what === 'ridge' && lookFor('solid', BARRIER, 'ridge')) it.form = 'ridge';
       const gone = this.goneBarriers.goneOf(so.id);
       if (gone !== undefined && gone.solid === so) {
         it.brokenAt = gone.at;

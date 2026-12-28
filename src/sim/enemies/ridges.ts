@@ -400,7 +400,7 @@ export const ridges: LandRule = {
       if (solid !== undefined || tick < h.liveAt) continue;
       const shape = ridgeSolid(h);
       const id = !overlapped(state, ctx, shape) && routeRound(state, ctx, ridgeOf(h)) && routeOpen(state, ctx, h)
-        ? ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true })
+        ? ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true, what: 'ridge' })
         : undefined;
       if (id === undefined) crumble(state, h);
       else h.own['solid'] = id;
