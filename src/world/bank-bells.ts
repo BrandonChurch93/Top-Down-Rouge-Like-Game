@@ -1,0 +1,109 @@
+import type { WorldPainter } from '../contracts/world';
+import { settingNumber } from '../data/settings';
+import type { State } from '../sim/contract/index';
+import type { WarlordOwn } from '../sim/boss/warlord';
+import type { ClapperOwn } from '../sim/boss/warlord-la3';
+import { NEUTRAL, REDUCE_MOTION_BIT } from './marks/numbers';
+
+interface Bell {
+  look: string; form: string; facing: 1 | -1; flags: number;
+  x2: number; y2: number; t: number;
+}
+
+/** The role only spawns the left clapper. Both stands belong on the floor,
+ * even when no guard survived to make the next rotation possible. */
+export function listBankBells(state: State, add: (id: number, x: number, y: number, size: number) => Bell,
+  reduceMotion: boolean): void {
+  const fight = state.boss;
+  if (state.meta.level.land !== 3 || fight?.stage !== 'fight' || !fight.ring) return;
+  const sign = fight.own['warlord.la3'] as ClapperOwn | undefined;
+  const bag = fight.own['warlord'] as WarlordOwn | undefined;
+  if (!sign || !bag) return;
+  const part = state.enemies.find(e => e.id === bag.clapper && !e.gone);
+  const { x, y, r } = fight.ring;
+  const reach = part ? x - part.pos.x : r - settingNumber('bellcaptain.bank.inset_L');
+  const beat = bag.inter?.name === 'Empty-Bank Clapper' && !sign.rung ? bag.inter : null;
+  const line = beat?.part === 'tell' ? beat.neutral.find(s => s.kind === 'capsule') : null;
+  const tick = state.clock.tick;
+  const open = part?.targetable && !sign.rung && tick < sign.window;
+  for (const side of [-1, 1] as const) {
+    const bell = add(-2 * fight.enemyId - (side === 1 ? 1 : 0), x + side * reach, y,
+      settingNumber('bellcaptain.clapper.radius_L'));
+    bell.look = 'bank-bell';
+    bell.facing = side;
+    bell.form = 'idle';
+    bell.flags = reduceMotion ? REDUCE_MOTION_BIT : 0;
+    bell.t = 0;
+    if (side === -1 && open) bell.form = 'open';
+    else if (side === -1 && sign.rung && fight.open) {
+      bell.form = 'rung';
+      bell.t = (tick - bag.from) / Math.max(1, bag.until - bag.from);
+    } else if (beat?.guardsTo && Math.sign(beat.guardsTo.x - x) === side) {
+      bell.form = 'transfer';
+      if (line?.kind === 'capsule') {
+        bell.form = 'toll';
+        bell.x2 = line.x0;
+        bell.y2 = line.y0;
+        bell.t = Math.min(1, Math.max(0, (tick - bag.from) / Math.max(1, bag.until - bag.from)));
+      }
+    }
+  }
+}
+
+const ink = 0x151311, wet = 0x484438, bronze = 0x916740, brass = 0xc09961;
+
+export const paintBankBell: WorldPainter = (it, sink) => {
+  const { x, y, size, form } = it;
+  const chosen = form === 'toll' || form === 'transfer';
+  const pale = form === 'open';
+  if (form === 'toll') {
+    const dx = x - it.x2, dy = y - it.y2;
+    const length = Math.hypot(dx, dy);
+    const count = Math.floor(length / 0.45);
+    const a = Math.atan2(dy, dx);
+    for (let i = 1; i < count; i++) {
+      const t = i / count;
+      sink.add('box', it.x2 + dx*t, it.y2 + dy*t, .30, .095, a, NEUTRAL.outer, 1);
+      sink.add('box', it.x2 + dx*t, it.y2 + dy*t, .24, .043, a, NEUTRAL.inner, 1);
+    }
+  }
+  if (pale) {
+    const r = settingNumber('bellcaptain.clapper.range_L');
+    for (let i = 0; i < 16; i++) {
+      const angle = i * Math.PI / 8;
+      sink.add('sector', x, y, r+.05, r+.05, angle, NEUTRAL.outer, 1, .135, (r-.05)/(r+.05));
+      sink.add('sector', x, y, r+.022, r+.022, angle, NEUTRAL.inner, 1, .11, (r-.022)/(r+.022));
+    }
+  }
+
+  // Splayed timber trestle. The approach circle and hanging striker share
+  // the rules' target centre, not the centre of the bell's metal shell.
+  function beam(u: number, v: number, length: number, width: number, angle: number, colour: number) {
+    sink.add('box', x+u*size, y+v*size, (length+.11)*size, (width+.11)*size, angle, ink, 1);
+    sink.add('box', x+u*size, y+v*size, length*size, width*size, angle, colour, 1);
+  }
+  sink.add('disc', x, y+.32*size, 1.13*size, .19*size, 0, ink, .44);
+  for (const side of [-1, 1]) {
+    beam(.81*side, -.56, 1.76, .17, Math.PI/2 - side*.14, wet);
+    beam(.92*side, .29, .38, .14, 0, bronze);
+  }
+  beam(0, -1.42, 1.93, .18, 0, bronze);
+  const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
+  const angle = chosen ? -it.facing * (form === 'toll' && !still ? .28 + .34*Math.sin(Math.PI*it.t) : .38) : 0;
+  const dx = -Math.sin(angle), dy = Math.cos(angle);
+  const u = (d: number) => dx*d;
+  const v = (d: number) => dy*d - 1.37;
+  const metal = chosen ? brass : bronze;
+  const twist = form === 'rung' ? .29 : 0;
+  const glint = twist && !still && it.t < .08;
+  beam(u(.76)+twist/2, v(.76), 1.24, .08, angle+Math.PI/2-twist, ink);
+  const cx = x + size*(u(1.37) + twist), cy = y+size*v(1.37);
+  sink.add('disc', cx, cy, .235*size, .235*size, 0, ink, 1);
+  sink.add('disc', cx, cy, .166*size, .166*size, 0, pale || glint ? NEUTRAL.inner : metal, 1);
+  for (const [radius, colour] of [[.45, ink], [.38, metal]] as const) {
+    sink.add('disc', x+size*u(.57), y+size*v(.57), size*radius, size*radius*1.23, angle, colour, 1);
+  }
+  beam(u(.79), v(.79), .82, .37, angle, metal);
+  beam(u(.99), v(.99), 1.06, .13, angle, chosen || pale ? NEUTRAL.inner : brass);
+  sink.add('disc', x+size*(u(.49)-.16), y+size*v(.49), .06*size, .16*size, angle, brass, 1);
+};

@@ -55,15 +55,32 @@ function finaleCut(base: string, step: number) {
   return { key, frame: frameInfo(key)! };
 }
 
+// Crossfire shares a catalogue body and health bar. The Hammer is the
+// Bombardier's part, even on its dead item after the fight has cleared.
+function forgeStand(base: string, item: WorldItem) {
+  if (base !== 'field-la6/enemy_la6_twin_forge_wardens') return;
+  const role = item.form === 'part' ? '_hammer' : item.form === 'boss' ? '_cannon' : null;
+  if (!role) return;
+  const key = (item.picture === 2 ? base.replace('/', '-dread/') : base) + role;
+  const frame = frameInfo(key);
+  if (frame && frame.w > 0 && frame.h > 0) return { key, frame };
+}
+
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
+  const forge = forgeStand(key, item);
+  if (forge) {
+    key = forge.key;
+    frame = forge.frame;
+  }
   const baseKey = key;
   const s = style ??= styles();
   const now = sink.now ?? 0;
   const dead = item.deadAt !== undefined;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
-  const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
+  const boss = item.form === 'boss' || !!forge;
+  const big = boss || item.form === 'giant' || item.form === 'lord';
+  const lord = item.form === 'lord' || (!forge && item.form === 'boss' && item.size >= s.lordRadius);
   // Picture 2 on an ordinary boss means stronger, not a second phase.
   let anchor = frame;
   const phasedLord = lord && (item.picture === 2 || item.picture === 3);
@@ -80,10 +97,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const canAct = !phasedLord || key !== baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
   const air = item.pose === 'air' || item.state === 'aloft';
-  const dread = item.form === 'boss' && item.picture === 2 && !lord;
+  // A Forge-Warden's standing key already includes its tier.
+  const dread = !forge && item.form === 'boss' && item.picture === 2 && !lord;
   // A Breaker's wallStun and a Runner's shied can both be real openings.
   // The fight's flag, not the pose name or the recovery timer, decides.
-  const openBoss = item.form === 'boss' && !lord && !figure && !dead && !air &&
+  const openBoss = boss && !lord && !figure && !dead && !air &&
     (item.flags & FLAG.open) !== 0 && !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
     item.state !== 'dying' && item.state !== 'break';
   const openLord = lord && !figure && !dead && (item.flags & FLAG.open) !== 0 &&
@@ -93,7 +111,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // warns from its first tick (wind is still zero), including named veterans.
   if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
-      : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
+      : boss || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
       const tellKey = key + '_tell';
       const cut = frameInfo(tellKey);

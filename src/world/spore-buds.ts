@@ -1,0 +1,47 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import { budsOf, TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
+import type { BossFight } from '../sim/contract/index';
+
+export const SPORE_BUD = 'spore-bud';
+const EMPTY: readonly ReturnType<typeof budsOf>[number][] = [];
+
+// The signature owns all removals, including crushing on the hatch tick.
+// Never reconstruct a bud from a missed ring or retain one across frames.
+export function sporeBuds(fight: BossFight | null | undefined, tick: number): typeof EMPTY {
+  if (fight?.stage !== 'fight' || !fight.own[TRAMPLE_KEY]) return EMPTY;
+  return budsOf(fight, tick).filter(b => b.grown >= 0 && b.grown < 1);
+}
+
+const INK = 0x221921;
+const PLUM = 0xc1aabd;
+const DOTS = Array.from({ length: 16 }, (_, i) => {
+  const a = i * Math.PI / 8;
+  return { x: Math.cos(a), y: Math.sin(a) };
+});
+
+export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
+  const { x, y, size: r, t } = it;
+  if (it.kind !== 'prop' || it.look !== SPORE_BUD || !(r > 0 && t >= 0 && t < 1)) return;
+  // The knight's centre crosses this dotted boundary. Its radius never
+  // tracks the growing cap and the ground between the dots stays bare.
+  for (const d of DOTS) {
+    const px = x + d.x * r, py = y + d.y * r;
+    sink.add('disc', px, py, .077 * r, .077 * r, 0, INK, .94);
+    sink.add('disc', px, py, .049 * r, .049 * r, 0, PLUM, 1);
+  }
+  const stage = Math.floor(t * 3);
+  const s = r * (.29 + stage * .1);
+  const cap = y - .47 * s;
+  sink.add('disc', x, y + .2 * s, 1.1 * s, .47 * s, 0, INK, .62);
+  sink.add('disc', x, y + .04 * s, .54 * s, .59 * s, 0, INK, 1);
+  sink.add('disc', x, y + .04 * s, .39 * s, .44 * s, 0, 0xddc694, 1);
+  sink.add('disc', x, cap, s, .78 * s, 0, INK, 1);
+  sink.add('disc', x, cap, .87 * s, .64 * s, 0, 0x965624, 1);
+  sink.add('disc', x, cap - .13 * s, .81 * s, .51 * s, 0, 0xdea340, 1);
+  sink.add('disc', x - .32 * s, cap - .3 * s, .23 * s, .13 * s, -.4, 0xffe2a0, 1);
+  // The ochre crown splits just before the toadstool emerges.
+  if (stage === 2) {
+    sink.add('tri', x + .11 * s, cap - .36 * s, .78 * s, .36 * s, 1.78, INK, 1);
+    sink.add('disc', x + .42 * s, cap, .14 * s, .11 * s, 0, 0xf8dea0, 1);
+  }
+}

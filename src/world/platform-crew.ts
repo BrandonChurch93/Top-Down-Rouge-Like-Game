@@ -1,0 +1,57 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import type { BossFight } from '../sim/contract/index';
+import { frameInfo } from './sheets/pack';
+
+export type CrewPose = 'watch' | 'tell' | 'strike' | 'exposed' | 'spent' | 'silent';
+
+// LA5 131–137: two reserved seats, not two damageable helpers. The
+// Warlord's pose says "beat" for the whole interlude, even a skipped one.
+export function platformPose(fight: BossFight): CrewPose | undefined {
+  const crew = fight.own['warlord.la5'];
+  const role = fight.own['warlord'];
+  if (!crew || typeof crew !== 'object' || Array.isArray(crew) ||
+      !role || typeof role !== 'object' || Array.isArray(role) || fight.stage === 'dead') return;
+  const beat = role['inter'];
+  if (crew['silenced']) return 'silent';
+  if (role['phase'] !== 'beat' || !beat || typeof beat !== 'object' || Array.isArray(beat)) return 'watch';
+  // The sim clears silenced when it starts this empty beat.
+  if (beat['name'] === 'Platform Crew, silent') return 'silent';
+  if (beat['name'] !== 'Platform Crew') return 'watch';
+  const part = beat['part'];
+  if (part === 'tell' || part === 'strike') return part;
+  if (part === 'recovery') return crew['rattled'] === role['loop'] ? 'spent' : 'exposed';
+  return 'watch';
+}
+
+const JAVELIN = 'field-la5/enemy_la5_rime_javelineer';
+
+/** After the Mammoth body. Seat coordinates in its 320×247 packed cuts,
+ * on the upper lip of the slatted rail. The same rail carries Dread. */
+export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: CrewPose | undefined },
+  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number, alpha: number): void {
+  const pose = item.platformCrew;
+  if (!pose || item.look !== 'enemy_la5_mammoth_bull' || item.form !== 'boss' ||
+      item.deadAt !== undefined || item.state === 'dying' || key.endsWith('_fall') || !(alpha > 0)) return;
+  const watch = pose === 'watch';
+  const aiming = pose === 'tell';
+  const exposed = pose === 'exposed';
+  const duck = pose === 'silent' || pose === 'spent';
+  // The follow-through cut has empty hands. Never put a spear back into
+  // the silenced crew's grip or substitute the owner's art for a missing cut.
+  const frame = watch ? JAVELIN : JAVELIN + (aiming ? '_tell' : '_strike');
+  if (!frameInfo(frame)) return;
+  const open = key.endsWith('_open');
+  const strike = key.endsWith('_strike');
+  const side = Math.sign(w);
+  const cos = Math.cos(rot), sin = Math.sin(rot);
+  const size = Math.abs(w) * (duck ? .208 : .245);
+  const crop = duck ? .36 : watch ? .43 : .53;
+  const lean = exposed ? .62 : aiming ? .22 : pose === 'strike' ? .32 : 0;
+  for (let i = 0; i < 2; i++) {
+    const u = open ? 109 + 44*i : 86 + 43*i;
+    const v = open ? 66 + 2*i : strike ? 68 + 4*i : 65 - 14*i;
+    const dx = (u / 320 - .5) * w, dy = (v / 247 - 1) * h;
+    sink.picture(frame, x + dx*cos - dy*sin, y + dx*sin + dy*cos,
+      side * size, size, rot + side * lean, 0xffffff, alpha, .53, crop, false, 1 - crop);
+  }
+}
