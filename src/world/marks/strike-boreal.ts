@@ -21,7 +21,21 @@ export function borealStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   const ux = Math.cos(beam.angle), uy = Math.sin(beam.angle);
   const count = Math.min(8, Math.max(1, Math.round(run / (1.5 * beam.wide))));
   const pitch = run / count;
-  for (let i = 0; i < count; i++) {
+  // The first facet is the staff head. Its two short flukes frame one longer
+  // point on the damage axis, including the snap back to the start at release.
+  // Use the capsule's own bearing, never the sprite's left/right facing.
+  for (const side of [-1, 1, 0]) {
+    const span = pitch * (side ? .54 : .86);
+    const base = radius + pitch * (side ? .11 : .05);
+    const cross = side * room * .68;
+    const breadth = room * (side ? .56 : 1.08);
+    for (const [scale, colour] of [[1, 0x04070d], [.78, 0x317baa], [.5, side ? 0x82dbfa : 0xe5fcff]] as const) {
+      const d = base + span * (.5 + (1 - scale) * .14);
+      sink.add('tri', card.x + ux * d - uy * cross, card.y + uy * d + ux * cross,
+        span * scale, breadth * scale, beam.angle, colour, 1);
+    }
+  }
+  for (let i = 1; i < count; i++) {
     const side = i % 2 ? -1 : 1;
     const along = radius + (i + .5) * pitch;
     const offset = side * room * .13;

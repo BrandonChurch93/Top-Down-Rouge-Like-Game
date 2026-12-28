@@ -19,7 +19,7 @@ const lord = { ...blankItem(), kind: 'enemy' as const, look, form: 'boss', size:
 
 function draw(changes: Partial<WorldItem> = {}, now = 20) {
   const calls: Parameters<WorldSink['picture']>[] = [];
-  fieldPainter(look)!({ ...lord, ...changes }, { now, add: () => {}, picture: (...args) => calls.push(args) });
+  fieldPainter(changes.look ?? look)!({ ...lord, ...changes }, { now, add: () => {}, picture: (...args) => calls.push(args) });
   return calls;
 }
 
@@ -56,11 +56,62 @@ it('never borrows another phase, replaces a higher-priority pose or grounds a co
     expect(draw({ form: 'lord' }).at(-1)![0]).toBe(base + '_open');
     for (const changes of [{ picture: 2 }, { flags: FLAG.open | FLAG.stunned },
       { flags: FLAG.open | FLAG.leaving }, { state: 'break' }, { state: 'wallStun' },
-      { flags: 0, state: 'opening' }, { form: 'regular', picture: 2 }, { form: 'boss', size: .4 }]) {
+      { flags: 0, state: 'opening' }, { form: 'regular', picture: 2 }]) {
       expect(draw(changes).at(-1)![0]).toBe(base);
     }
     expect(draw({ pale: .4 }, 40).map(p => p[0])).toEqual([base]);
     expect(draw({ state: 'dying' }, 62).at(-1)![0]).toBe(base + '_fall');
     expect(draw({ deadAt: 20 }).at(-1)![0]).toBe(base + '_fall');
   } finally { drop(cuts); }
+});
+
+const boss = { look: 'enemy_la5_breaker', size: .4 };
+const normal = 'field-la5/' + boss.look;
+const dread = 'field-la5-dread/' + boss.look;
+
+it('opens grounded bosses on the flag, not a pose word, and keeps hit feedback', () => {
+  const cuts = pack({ [normal]: { ...standing }, [normal + '_open']: { ...standing, ax: .2 },
+    [normal + '_strike']: standing, [normal + '_tell']: standing, [normal + '_fall']: standing });
+  hold(cuts);
+  try {
+    for (const state of ['recovery', 'opening', 'wallStun', 'shied']) {
+      const body = draw({ ...boss, state })[0]!;
+      expect(body[0]).toBe(normal + '_open');
+      expect(body.slice(1, 3)).toEqual([lord.x, lord.y]);
+      expect(body.slice(8, 10)).toEqual([standing.ax, standing.ay]);
+      expect(Math.abs(body[5])).toBe(0);
+      expect(draw({ ...boss, state, flags: 0 })[0]![0]).toBe(normal + (state === 'recovery' ? '_strike' : ''));
+    }
+    const hit = draw({ ...boss, flinchAt: 20 })[0]!;
+    expect(hit[0]).toBe(normal + '_open');
+    expect(Math.abs(hit[5])).toBeGreaterThan(0);
+    expect(draw({ ...boss, state: 'tell', flags: 0 })[0]![0]).toBe(normal + '_tell');
+    expect(draw({ ...boss, state: 'dying' }, 62)[0]![0]).toBe(normal + '_fall');
+    for (const changes of [{ pose: 'air' }, { state: 'aloft' }, { form: 'giant' }, { form: 'regular' },
+      { deadAt: 20 }, { flags: FLAG.open | FLAG.stunned }, { flags: FLAG.open | FLAG.untargetable },
+      { flags: FLAG.open | FLAG.leaving }]) {
+      expect(draw({ ...boss, ...changes })[0]![0]).not.toBe(normal + '_open');
+    }
+    for (const pose of ['under', 'out']) expect(draw({ ...boss, pose })).toEqual([]);
+  } finally { drop(cuts); }
+});
+
+it('resolves Dread and normal openings independently without borrowing lord phases', () => {
+  const cuts = pack({ [normal]: { ...standing }, [dread]: standing, [normal + '_phase2']: standing,
+    [normal + '_phase2_open']: standing, [normal + '_strike']: standing, [dread + '_strike']: standing });
+  const plain = pack({ [normal + '_open']: standing });
+  const strong = pack({ [dread + '_open']: standing });
+  const tougher = { ...boss, picture: 2 };
+  hold(cuts);
+  try {
+    expect(draw(boss)[0]![0]).toBe(normal);
+    hold(plain);
+    expect(draw(tougher)[0]![0]).toBe(dread);
+    hold(strong);
+    expect(draw(tougher)[0]![0]).toBe(dread + '_open');
+    expect(draw(boss)[0]![0]).toBe(normal + '_open');
+    drop(plain);
+    expect(draw(tougher)[0]![0]).toBe(dread + '_open');
+    expect(draw({ ...tougher, flags: 0 })[0]![0]).toBe(dread + '_strike');
+  } finally { drop(strong); drop(plain); drop(cuts); }
 });

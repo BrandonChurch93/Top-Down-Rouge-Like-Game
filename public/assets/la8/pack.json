@@ -203,6 +203,21 @@
    "bytes": 307442,
    "sha256": "f5791a62e74b792fd04348868ff24705382ed34d36fba7fbec4ea7281721a77d",
    "group": "lord-finale"
+  },
+  {
+   "file": "field-la8-boss-open.webp",
+   "width": 1469,
+   "height": 326,
+   "bytes": 375390,
+   "sha256": "8ceaaf2a6f98b52c1dc3f08e8c46292ae2e889df933e29271ca34e18ef07c6c3"
+  },
+  {
+   "file": "field-la8-dread-boss-open.webp",
+   "width": 1469,
+   "height": 326,
+   "bytes": 388052,
+   "sha256": "6752e2e90cc880603d5bc90ee4be5efe8f84800672cb895108178ecc73b312fd",
+   "group": "field-dread"
   }
  ],
  "parts": {
@@ -6501,6 +6516,192 @@
    "from": [
     "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png"
    ]
+  },
+  "field-la8/enemy_la8_seraph_of_the_long_watch_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png"
+   ]
+  },
+  "field-la8/enemy_la8_gold_seam_titan_open": {
+   "sheet": 26,
+   "x": 305,
+   "y": 3,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png"
+   ]
+  },
+  "field-la8/enemy_la8_smoke_chain_bearer_open": {
+   "sheet": 26,
+   "x": 564,
+   "y": 3,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png"
+   ]
+  },
+  "field-la8/enemy_la8_hierarch_of_the_host_open": {
+   "sheet": 26,
+   "x": 768,
+   "y": 3,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png"
+   ]
+  },
+  "field-la8/enemy_la8_arbiter_of_rays_open": {
+   "sheet": 26,
+   "x": 958,
+   "y": 3,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png"
+   ]
+  },
+  "field-la8/enemy_la8_treasury_chariot_open": {
+   "sheet": 26,
+   "x": 1146,
+   "y": 3,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_seraph_of_the_long_watch_open": {
+   "sheet": 27,
+   "x": 3,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_gold_seam_titan_open": {
+   "sheet": 27,
+   "x": 305,
+   "y": 3,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_smoke_chain_bearer_open": {
+   "sheet": 27,
+   "x": 564,
+   "y": 3,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_hierarch_of_the_host_open": {
+   "sheet": 27,
+   "x": 768,
+   "y": 3,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_arbiter_of_rays_open": {
+   "sheet": 27,
+   "x": 958,
+   "y": 3,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_treasury_chariot_open": {
+   "sheet": 27,
+   "x": 1146,
+   "y": 3,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la8.py",
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png"
+   ]
   }
  },
  "looks": [
@@ -7064,7 +7265,8 @@
   "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_open.png": "acc1469a4ecd91c0624f1306f64b68b02c7b2b9629929e253f9679906aa0dbe5",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_open.png": "41a73ff08cdafa5b676bb9352aae4fc83bf52146920a817598f0a5bd2da49fe7",
-  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd"
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd",
+  "pipeline/art/boss_open_la8.py": "ace093b34e64d9192779b711f4ef5eb4f1c25ec21c376686af91a56fbc48f3aa"
  },
  "originals": {
   "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
@@ -7208,7 +7410,8 @@
   "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_open.png": "acc1469a4ecd91c0624f1306f64b68b02c7b2b9629929e253f9679906aa0dbe5",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_open.png": "41a73ff08cdafa5b676bb9352aae4fc83bf52146920a817598f0a5bd2da49fe7",
-  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd"
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd",
+  "pipeline/art/boss_open_la8.py": "ace093b34e64d9192779b711f4ef5eb4f1c25ec21c376686af91a56fbc48f3aa"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -7262,9 +7465,10 @@
     "field-la8-dread"
    ],
    "sheets": [
-    23
+    23,
+    27
    ],
-   "memoryBytes": 7850304
+   "memoryBytes": 9765880
   },
   "field-veteran": {
    "parts": [
@@ -7276,5 +7480,5 @@
    "memoryBytes": 3235768
   }
  },
- "memoryBytes": 74983516
+ "memoryBytes": 78814668
 }

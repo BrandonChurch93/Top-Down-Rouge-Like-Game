@@ -196,6 +196,21 @@
    "bytes": 249088,
    "sha256": "b03979f65f6ea89eae834a9b5d3c34a29657eb914a4b05586b333dbf550438a6",
    "group": "lord-finale"
+  },
+  {
+   "file": "field-la5-boss-open.webp",
+   "width": 326,
+   "height": 1634,
+   "bytes": 465360,
+   "sha256": "7fa0161da951a5f5cee08b61a5a9f5086c4a7079f20674dce91e43f0d1dd35dd"
+  },
+  {
+   "file": "field-la5-dread-boss-open.webp",
+   "width": 326,
+   "height": 1634,
+   "bytes": 486224,
+   "sha256": "7c1137ccd78ebdf460da589f0df9c1f99aa2bafe2483a04ad7e5e3de64884b6f",
+   "group": "field-dread"
   }
  ],
  "parts": {
@@ -6349,6 +6364,192 @@
    "from": [
     "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_open.png"
    ]
+  },
+  "field-la5/enemy_la5_frostbow_draugr_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr.png"
+   ]
+  },
+  "field-la5/enemy_la5_avalanche_ettin_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin.png"
+   ]
+  },
+  "field-la5/enemy_la5_icebound_mortarman_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman.png"
+   ]
+  },
+  "field-la5/enemy_la5_mammoth_bull_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull.png"
+   ]
+  },
+  "field-la5/enemy_la5_draugr_sled_robber_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber.png"
+   ]
+  },
+  "field-la5/enemy_la5_crag_wyvern_matriarch_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_frostbow_draugr_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_avalanche_ettin_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_icebound_mortarman_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_mammoth_bull_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_draugr_sled_robber_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_crag_wyvern_matriarch_open": {
+   "sheet": 26,
+   "x": 3,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la5.py",
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch.png"
+   ]
   }
  },
  "looks": [
@@ -6888,7 +7089,8 @@
   "pipeline/art/veteran_la5.py": "5696123fbbf1de7ca75e5184a0d07d06aff4fd20d9aac0a73dd38df968128571",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_open.png": "6ddf508da1e90318243431a190ff62c8ded810e74d30cd71584759166a250ede",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_open.png": "2cc965264dbe8ac890d98e43971f55ed5f38cff65e3475286b74e5110470aa4a",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_open.png": "1e97aa3f92803ffff580b302c91d743a3321539d51059c854b1d3038440c0264"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_open.png": "1e97aa3f92803ffff580b302c91d743a3321539d51059c854b1d3038440c0264",
+  "pipeline/art/boss_open_la5.py": "af53c9e3657f728b953b3bb90559f744dd35b1fa9a5b83b9022cb99c9920afc1"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -7038,7 +7240,8 @@
   "pipeline/art/veteran_la5.py": "5696123fbbf1de7ca75e5184a0d07d06aff4fd20d9aac0a73dd38df968128571",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_open.png": "6ddf508da1e90318243431a190ff62c8ded810e74d30cd71584759166a250ede",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2_open.png": "2cc965264dbe8ac890d98e43971f55ed5f38cff65e3475286b74e5110470aa4a",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_open.png": "1e97aa3f92803ffff580b302c91d743a3321539d51059c854b1d3038440c0264"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_open.png": "1e97aa3f92803ffff580b302c91d743a3321539d51059c854b1d3038440c0264",
+  "pipeline/art/boss_open_la5.py": "af53c9e3657f728b953b3bb90559f744dd35b1fa9a5b83b9022cb99c9920afc1"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -7092,9 +7295,10 @@
     "field-la5-dread"
    ],
    "sheets": [
-    22
+    22,
+    26
    ],
-   "memoryBytes": 8522944
+   "memoryBytes": 10653680
   },
   "field-veteran": {
    "parts": [
@@ -7106,5 +7310,5 @@
    "memoryBytes": 3181760
   }
  },
- "memoryBytes": 81069040
+ "memoryBytes": 85330512
 }
