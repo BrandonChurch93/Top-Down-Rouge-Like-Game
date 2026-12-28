@@ -1,5 +1,5 @@
 // Gloaming Glade. The moss, cobbles and flowers are separate cuts of LA7.
-import type { WorldPainter } from '../../contracts/world';
+import type { WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
 import { frameInfo, lay } from '../sheets/pack';
@@ -8,6 +8,22 @@ import { keepShare } from './layout';
 const glade = 'floor-la7/';
 const base = glade + 'base';
 const unit = (n: number): number => n / 0x100000000;
+
+// Broad overlapping moss leaves, not a perimeter or a timer. Stagger the
+// tips and tuck the shorter row between them, with one sprig at the heart.
+function rosette(sink: WorldSink, x: number, y: number): void {
+  const moss = frameInfo(glade + 'clover');
+  if (!moss) return;
+  for (let i = 0; i < 12; i++) {
+    const outer = i < 7;
+    const turn = outer ? i * Math.PI * 2 / 7 : (i - 7) * Math.PI * 2 / 5 + .43;
+    const reach = (outer ? .57 : .29) + .055 * Math.sin(3 * turn);
+    sink.picture(glade + 'clover', x + reach * Math.cos(turn), y + reach * Math.sin(turn),
+      moss.wL * (outer ? .94 : .61), moss.hL * (outer ? .78 : .60), turn + .22,
+      outer ? 0xc4dabc : 0xe4ebbf, .78, moss.ax, moss.ay);
+  }
+  lay(sink, glade + 'sprig', x, y, .91, false, -.28, 0xe4ebca, .84);
+}
 
 export const paintGloaming: WorldPainter = (item, sink) => {
   const tile = frameInfo(base);
@@ -34,7 +50,7 @@ export const paintGloaming: WorldPainter = (item, sink) => {
         const x = (i + 0.22 + 0.56 * unit(mix32(h + 1))) * step;
         const y = (j + 0.22 + 0.56 * unit(mix32(h + 2))) * step;
         const ring = item.lordRing;
-        if (flowers && ring && Math.hypot(x - ring.x, y - ring.y) <= ring.r + reach) continue;
+        if (ring && Math.hypot(x - ring.x, y - ring.y) <= (flowers ? ring.r : 1.35) + reach) continue;
         const scale = 0.76 + 0.24 * unit(mix32(h + 3));
         const angle = (unit(mix32(h + 4)) - 0.5) * 0.65;
         lay(sink, glade + (h & 1 ? first : second), x, y, scale, !!(h & 2), angle);
@@ -44,4 +60,8 @@ export const paintGloaming: WorldPainter = (item, sink) => {
   patches(1.8, 0.9, 701, 0.58 * keep, 'clover', 'sprig');
   patches(7, 3.8, 702, 0.78, 'trail', 'turn');
   patches(3, 0.9, 703, 0.38 * keep, 'stars', 'pair', true);
+  const ring = item.lordRing;
+  if (ring && ring.x + 1.4 >= left && ring.x - 1.4 <= right && ring.y + 1.4 >= top && ring.y - 1.4 <= bottom) {
+    rosette(sink, ring.x, ring.y);
+  }
 };
