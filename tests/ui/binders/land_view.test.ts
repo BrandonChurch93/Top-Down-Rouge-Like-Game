@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, rosters, settingNumber } from '../../../src/data/index';
 import { buildData, firstRideStart, stepHz } from '../../../src/sim/contract/index';
-import { bind, featuredKey, featuredVars, firstClearReward, screens, shownLevel } from '../../../src/ui/binders/land_view';
+import { bind, featuredKey, featuredVars, firstClearReward, press, screens, sealControl, show, shownLevel, viewOf } from '../../../src/ui/binders/land_view';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { NO_VALUE, clockText, count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -36,6 +37,24 @@ const every = (): { moment: string; family: string; size: string }[] =>
   MOMENTS.flatMap((moment) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ moment, family, size }))));
 
 describe('the binder of the Land view', () => {
+  it('keeps the frontier marker in place while showing the saved beast only for its own level', () => {
+    const run = { land: 'LA1', level: 1, clock: 180, weapons: [], relics: [], mount: 'mount_giant_boar' };
+    const account = { ...emptyKept(), run, loadout: { starter: 'longbow', mount: 'mount_war_bear' } };
+    const view = viewOf(account);
+    const marker = (v: typeof view) => {
+      const elements = layout('level_open').elements;
+      show(elements, v);
+      return elements.find(el => el.name.startsWith('knight marker'))!;
+    };
+    const original = marker(viewOf(emptyKept()));
+    expect(marker(view)).toMatchObject({ part: 'picture.mount_giant_boar', box: original.box });
+    const next = press(view, sealControl(2));
+    if (next?.kind !== 'stay') throw Error('Expected the level panel to stay open');
+    expect(marker(next.view)).toMatchObject({ part: 'picture.mount_war_bear', box: original.box });
+    expect(marker(viewOf({ ...account, run: null }, view)).part).toBe('picture.mount_war_bear');
+    expect(account.loadout.mount).toBe('mount_war_bear');
+  });
+
   const level = shownLevel();
   const land = levels.find((l) => l.number === level.land)!;
 
