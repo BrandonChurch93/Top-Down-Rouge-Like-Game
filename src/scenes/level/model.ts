@@ -4204,6 +4204,8 @@ export class SceneModel {
     it.mountId = undefined;
     it.starterId = undefined;
     it.swordSweep = undefined;
+    it.lanceAngle = undefined;
+    it.lanceRider = undefined;
     it.flailRider = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -5893,6 +5895,16 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    if (r.starterId === 'knight_lance') {
+      r.lanceAngle = aimAngle(state);
+      for (let i = underKnight; i < endOfWeapons; i++) {
+        const lane = this.pool[i]!;
+        if (lane.look !== 'knight_lance' || lane.shape !== 'capsule' || lane.endAt !== undefined) continue;
+        r.lanceAngle = Math.atan2(lane.y2 - lane.y, lane.x2 - lane.x);
+        if (lane.state === SHAPE_LIVE) lane.lanceRider = r;
+        break;
+      }
+    }
     // Follow only the current sector, never a lingering flash of a previous cut.
     if (r.starterId === 'greatsword') {
       for (const sh of state.shapes ?? NO_SHAPES) {

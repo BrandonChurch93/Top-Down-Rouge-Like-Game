@@ -386,6 +386,10 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly starterId?: string | undefined;
   /** Signed screen sweep of the held Greatsword, from wind-up through recovery. */
   readonly swordSweep?: number | undefined;
+  /** Mounted lance only: the seated grip turns independently of the mount. */
+  readonly lanceAngle?: number | undefined;
+  /** Shared by the active thrust only, never its retained ground image. */
+  readonly lanceRider?: WorldItem | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
   readonly flailRider?: WorldItem | undefined;
   /**

@@ -15,6 +15,7 @@ import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
+import { fist, paintedSlope } from './lance-cut';
 import { beastMarks } from './beast-marks';
 import { FEATHERS, GRYPHON } from './gryphon-light';
 
@@ -734,6 +735,22 @@ const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY /
 const LANCE_SHARE = flinchShare(RIG.lance[1]!);
 const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
+/** Same hand for the ink above the mount and the thrust light beneath it. */
+export function lanceGrip(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>,
+  pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing)) {
+  const join = RIG.states[pose.state];
+  if (!join || pose.fall || rider.lanceAngle === undefined || rider.starterId !== 'knight_lance') return;
+  const w = pose.width, lean = join.lean * (w < 0 ? -1 : 1);
+  const u = (fist.x / 173 - frame.ax) * frame.wL * w;
+  const v = (fist.y / 126 - frame.ay) * frame.hL;
+  const share = Math.abs(w) === 1 ? LANCE_SHARE : flinchShare(v);
+  return {
+    x: rider.x + join.seat[0]! * w + u * Math.cos(lean) - v * Math.sin(lean) + pose.dx * share,
+    y: rider.y + join.seat[1]! - join.rise + u * Math.sin(lean) + v * Math.cos(lean) + pose.dy * share,
+    angle: rider.lanceAngle,
+  };
+}
+
 /** The carry artwork's chain ring, (127,95) before the (16,40) trim.
  * Use the same seated turn, lean and recoil chart as the knight, not the horse's centre. */
 export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>) {
@@ -1237,6 +1254,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
+    const key = starter === 'knight_lance' && item.lanceAngle !== undefined && frames('rider/knight');
+    const grip = key && lanceGrip(item, sink, key, pose);
+    const cut = (name: string): string => grip && name.endsWith('knight') ? name + '-grip' : name;
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
     const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
@@ -1249,6 +1269,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
       if (!f) return;
+      if (at === seat) name = cut(name);
       if (bend && at === seat) {
         sink.picture(name, xAt(at), yAt(at), f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined, undefined, bend);
       } else {
@@ -1389,9 +1410,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
         if (made && sink.shapeOf) {
           if (bend && part === KNIGHT && key === seated) {
-            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add, bend);
+            sink.shapeOf(cut(`${part}/${key}`), x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add, bend);
           } else {
-            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
+            sink.shapeOf(cut(`${part}/${key}`), x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
           }
         }
         return;
@@ -1512,6 +1533,16 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     } else {
       for (const l of rig) layer(...l);
       for (const l of rig) over(...l);
+    }
+    if (grip && key) {
+      // Do not mirror the bearing again when the mount turns. The edge
+      // was trimmed separately, so pivot both passes in saddle coordinates.
+      const rot = grip.angle - paintedSlope;
+      const ax = fist.x / 173, ay = fist.y / 126;
+      sink.picture('rider/lance-shaft', grip.x, grip.y, key.wL, key.hL, rot, WHITE, 1, ax, ay);
+      const edge = frames('rider/edge-knight');
+      if (edge) sink.picture('rider/edge-lance-shaft', grip.x, grip.y, edge.wL, edge.hL, rot, WHITE, 1,
+        edge.ax + (ax - key.ax) * key.wL / edge.wL, edge.ay + (ay - key.ay) * key.hL / edge.hL);
     }
     rising(false);
   };
