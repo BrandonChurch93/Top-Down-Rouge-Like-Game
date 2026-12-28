@@ -30,6 +30,8 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber, settingNumbers } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { eased, layShotShadow, saddleOfTheRig } from './hatchets';
+import { poseAt } from '../rider/index';
+import rig from '../rider/rig.json';
 import { ringLeft } from './pyre';
 import type { FrameBook } from './steel';
 import { planShadow } from './stones';
@@ -132,14 +134,33 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     // flip jumps across the seat when the rider crosses a returning throw.
     const distance = Math.hypot(item.x - kx, item.y - ky);
     const side = distance > 0 ? (item.x - kx) / distance : 1;
+    const mounted = item.glaivePose;
+    const bearing = mounted?.bearing ?? 0;
+    // Freeze the blade where the rider actually caught it. Restarting at
+    // the release angle would snap on any trip short of a whole turn.
+    const turnAt = (a: number): number => {
+      const ticks = item.state === 'catch' ? (item.until ?? now) + 1 - (item.stateSince ?? now) : a;
+      return bearing + ((ticks / ticksASecond) * GLAIVE.turnsASecond % 1) * TURN - GLAIVE_CUT.ownRad;
+    };
+    let handX = seatX * side, handY = seatY;
+    if (mounted) {
+      const pose = poseAt(mounted.rider, now, undefined, undefined, sink.sinceEnd, sink.flashing);
+      const join = rig.states[pose.state as keyof typeof rig.states];
+      // The throwing hand sits above the withers. Put the short haft there,
+      // not the centre of the blade; the two mount facings never flip the ice.
+      if (join && !pose.fall) {
+        const haft = turnAt(age) + GLAIVE_CUT.ownRad;
+        handX = join.withers[0]! * pose.width + pose.dx + r * .52 * Math.cos(haft);
+        handY = join.withers[1]! - join.rise + pose.dy + r * .52 * Math.sin(haft);
+      }
+    }
     /** Where a glaive whose ground point is (gx, gy) is drawn: at the saddle beside the knight, on its lane from the pick's length on. */
     const drawnAt = (gx: number, gy: number): { x: number; y: number; on: number } => {
       const on = eased(GLAIVE.easeL > 0 ? Math.hypot(gx - kx, gy - ky) / GLAIVE.easeL : 1);
-      return { x: gx + seatX * side * (1 - on), y: gy + seatY * (1 - on) - lift * on, on };
+      return { x: gx + handX * (1 - on), y: gy + handY * (1 - on) - lift * on, on };
     };
     const at = drawnAt(item.x, item.y);
     layShotShadow(sink, item.x, item.y, r, left * at.on, shadow(), GLAIVE.shadowDiscs);
-    const turnAt = (a: number): number => ((a / ticksASecond) * GLAIVE.turnsASecond % 1) * TURN - GLAIVE_CUT.ownRad;
     // the way is told where the scene says the length of the glaive's last step (the contract's line (B)); the step the trace is laid by is that
     // one (Fletching speeds the flight), and never shorter than the data's: the tick a glaive turns in is a part step, and the trace does not leap for it
     const stepNow = Math.max(stepL, item.size2);

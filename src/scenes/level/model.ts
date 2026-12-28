@@ -2497,14 +2497,28 @@ export class SceneModel {
         // at the knight's place and flies its first step in that same tick): its move since the tick before is
         // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
         // Every other shape seen for the first time stands, as before.
-        const born = newbornFromKnight(sh, it, state.rider.pos, now) ||
+        const born = (sh.weapon === 'rime_glaive' && sh.flight && sh.from === now) ||
+          newbornFromKnight(sh, it, state.rider.pos, now) ||
           (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
+        if (sh.weapon === 'rime_glaive') seen.glaiveBearing = Math.atan2(it.y - state.rider.pos.y, it.x - state.rider.pos.x);
       }
       seen.tick = now;
     }
     this.wingSwept(state, now);
+    // A catch removes the shot this tick. Reuse its retained drawing rather
+    // than spawning a second blade. A twin stopped at a ridge stays there.
+    for (const e of events) {
+      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || e.beat !== 'catch') continue;
+      let closest: SeenShape | undefined, distance = Infinity;
+      for (const seen of this.shapesSeen.values()) {
+        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state === 'catch') continue;
+        const d = Math.hypot(seen.item.x - e.pos.x, seen.item.y - e.pos.y);
+        if (d < distance) { closest = seen; distance = d; }
+      }
+      if (closest) closest.item.state = 'catch';
+    }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) { this.shapesSeen.delete(id); this.wing.swept.delete(id); }
       // What the world had stood when the shape left the rules' list: its kept time is counted from there.
@@ -4253,6 +4267,7 @@ export class SceneModel {
     it.bowShot = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
+    it.glaivePose = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
     it.hatchetGrip = undefined;
@@ -6221,6 +6236,36 @@ export class SceneModel {
       if (seen) seen.item.hatchetGrip = grip;
       shot.hatchetGrip = grip;
     }
+    const glaive = state.build.weapons.find(w => w.item === 'rime_glaive');
+    if (glaive) {
+      for (let i = overStart; i < this.used; i++) {
+        const blade = this.pool[i]!;
+        if (blade.look !== 'rime_glaive') continue;
+        const bearing = this.shapesSeen.get(blade.id)?.glaiveBearing ?? blade.angle;
+        if (blade.state === 'catch') {
+          blade.x = rx; blade.y = ry;
+        } else if (blade.stateSince === now) {
+          // The first step starts at this tick's simulated rider. Move that
+          // origin back to the interpolated seat before showing the step.
+          blade.x += rx - state.rider.pos.x;
+          blade.y += ry - state.rider.pos.y;
+        }
+        if (blade.endAt === undefined || blade.state === 'catch') blade.glaivePose = { rider: r, bearing };
+      }
+      // Only windup tracks a target. From release onward each blade owns its direction.
+      if (glaive.own['loosed'] === false && !state.run.end) {
+        const at = state.rider.pos;
+        const target = nearest(aimable(state), at, num('aim_reach_nearest_L'));
+        if (target) {
+          const dx = target.pos.x - at.x, dy = target.pos.y - at.y;
+          const blade = this.item('shape', -1 - state.build.weapons.indexOf(glaive), rx, ry,
+            num('w_glaive_radius_L') * state.build.derived.areaMult);
+          blade.look = 'rime_glaive'; blade.shape = 'circle'; blade.state = SHAPE_TELL;
+          blade.x2 = rx; blade.y2 = ry;
+          blade.glaivePose = { rider: r, bearing: dx || dy ? Math.atan2(dy, dx) : aimAngle(state) };
+        }
+      }
+    }
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
     // lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT, on game-plan/ENEMIES-lords.md l.31, "draw marks
@@ -8004,6 +8049,7 @@ interface WingBox { id: number; slot: number; form: string; x: number; y: number
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  glaiveBearing?: number;
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
