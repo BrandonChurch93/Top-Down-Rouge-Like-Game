@@ -9,7 +9,7 @@ import { expect, it, vi } from 'vitest';
 import { createSaves } from '../../../src/app/save/index';
 import type { Composed } from '../../../src/ui/compose';
 import { COMMITTED_FAULTS } from '../../../src/ui/kit-register';
-import { handLimit, SEED } from '../helpers';
+import { handLimit, SEED, windowOf } from '../helpers';
 import type { Rect } from '../../../src/ui/window-rule';
 import { watchContext } from '../../../src/core/context';
 import { lastingStore } from '../save/kit';
@@ -107,12 +107,13 @@ function project({ css, backing }: Submit, { matrix }: Layer, r: Rect): Rect {
     width: a * r.width * sx, height: d * r.height * sy };
 }
 
-it('settles the warm return after Restart without waiting for the abandoned family', () => restartTurn('return'));
-it('keeps Restart playable when a layout fails without turning back, then retries on the same ride', () => restartTurn('offline'));
+it('settles the warm return after Restart without waiting for the abandoned family', () => rideTurn('return'));
+it('keeps Restart playable when a layout fails without turning back, then retries on the same ride', () => rideTurn('offline'));
+it('retries Title Resume after turning to an unavailable layout during the land request', () => rideTurn('resume'));
 
-async function restartTurn(route: 'return' | 'offline') {
+async function rideTurn(route: 'return' | 'offline' | 'resume') {
   // Distinct sizes keep the destination file cold for each ride.
-  const pct = route === 'return' ? 125 : 150;
+  const pct = route === 'resume' ? 100 : route === 'return' ? 125 : 150;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../../src/app/game');
@@ -140,6 +141,14 @@ async function restartTurn(route: 'return' | 'offline') {
   const store = lastingStore(), web = browser();
   const saves = createSaves({ door: store.door(), rules, tabs: web.tab().tabs });
   await saves.open();
+  if (route === 'resume') {
+    const { createCore } = await import('../../../src/app/core');
+    const first = createCore({ window: windowOf('ipad'), saves, seed: SEED });
+    first.act('menu.title.ride');
+    for (let i = 0; i < 60; i++) first.step();
+    const checkpoint = first.away()!;
+    expect((await saves.leave(checkpoint.state, checkpoint.why)).saved).toBe(true);
+  }
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -188,6 +197,52 @@ async function restartTurn(route: 'return' | 'offline') {
     game.seedNextRun(SEED);
     await game.draw();
     frame();
+    if (route === 'resume') {
+      const parked = saves.run();
+      if (parked.kind !== 'ready') throw Error(parked.kind);
+      const { WorldBoot } = await import('../../../src/app/world');
+      const ask = WorldBoot.prototype.ask;
+      const land = vi.spyOn(WorldBoot.prototype, 'ask').mockImplementationOnce(function (this: InstanceType<typeof WorldBoot>, level, beside) {
+        return ask.call(this, level, Promise.all([beside, blocked]));
+      });
+      const path = layoutPath('settings', 'group_display', 'upright_phone', pct);
+      const map = (await import('../../../src/ui/layout-maps/map_settings')).default;
+      const key = '.' + path, original = map[key]!;
+      expect(heldLayout(path)).toBeNull();
+      let offline = true;
+      const load = vi.spyOn(map, key).mockImplementation(async () => {
+        if (offline) throw new Error('offline');
+        return original();
+      });
+      tap('menu.title.resume');
+      for (let i = 0; i < 8 && !land.mock.calls.length; i++) frame();
+      expect(land).toHaveBeenCalledTimes(1);
+      resize(393, 852);
+      frame();
+      expect(c.layout().family).toBe('upright_phone');
+      release();
+      await game.draw();
+      for (let i = 0; i < 40; i++) frame();
+      expect(load).toHaveBeenCalled();
+      expect(c.screen().id).toBe('land_refused');
+      expect(c.state()).toBeNull();
+      expect(saves.canResume()).toBe(true);
+      offline = false;
+      tap('land.try_again');
+      for (let i = 0; i < 8; i++) frame();
+      await game.draw();
+      for (let i = 0; i < 40; i++) frame();
+      expect(c.state()!.clock.wave).toBe(parked.state.clock.wave);
+      tap('run.pause.resume');
+      for (let i = 0; i < 60; i++) frame();
+      expect(c.state()!.clock.wave).toBeGreaterThan(parked.state.clock.wave);
+      expect(c.state()!.meta.seed).toBe(parked.state.meta.seed);
+      await saves.retry();
+      expect(saves.run()).toMatchObject({ kind: 'ready', runId: parked.runId });
+      expect(saves.rides()).toBe(1);
+      expect(saves.account().receipts).toEqual({});
+      return;
+    }
     tap('menu.title.ride');
     for (let i = 0; i < handLimit(); i++) {
       if (c.asking() || game.world().entering) await game.draw();
