@@ -185,8 +185,8 @@ export interface Settlement {
   /** The level ridden and how the ride ended, as the rules name them. */
   level: string;
   route: string;
-  /** A won campaign ride needs its receipt before the Victory screen can close. */
-  victory?: boolean;
+  /** Commit the receipt before the player can close Victory or Defeat. */
+  showsResult?: boolean;
   /** The gold the ride banked. The wallet takes it up to its bound (H10). */
   gold: number;
   /** The mount ridden, from the saved ride's loadout. */
@@ -502,7 +502,7 @@ export function createSaves(options: SavesOptions): Saves {
   function ownAccount(atOnce = false): Slot {
     if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
     const name = accountName(token);
-    // A victory may use the same-task token check only on the holder's
+    // A result may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
     if (atOnce && tabs !== undefined && name !== KEY.account) {
       const holder = token;
@@ -1517,8 +1517,8 @@ export function createSaves(options: SavesOptions): Saves {
       runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
       runClearPending = end.state === undefined;
       // A finished ride cannot use leave(). Even without a reveal, persist
-      // the clear and rewards together. The normal pass still owns run cleanup.
-      if (status === 'saved' && !held && end.victory) {
+      // the receipt and rewards together. The normal pass still owns run cleanup.
+      if (status === 'saved' && !held && end.showsResult) {
         void commitAccount(true);
       }
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
