@@ -12,6 +12,7 @@
 // before and reads one that is in the list no longer as gone: see the PICKS below, and the need they stand
 // for. Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import { RIDER_PASSING } from '../../sim/contract/index';
+import { RIDGE, ridgeSolid } from '../../sim/enemies/ridges';
 import type { Barrier, BarrierEndHow, BarrierWhat, SimEvent, State } from '../../sim/contract/index';
 import { PIKE_SINK_TICKS } from '../../world/floors/index';
 import { CLEARED_SHOW_TICKS } from './standin-style';
@@ -129,6 +130,7 @@ interface Stood { id: number; x: number; y: number; r: number; hx: number; hy: n
  * the barrier kept in the list with the tick and the word); with it both readings go.
  */
 export class GoneBarriers {
+  private readonly ridgeTips = new Map<number, Extract<Barrier['shape'], { kind: 'capsule' }>>();
   private readonly stood = new Map<number, Stood>();
   private stoodAt = -1;
   /** The barriers that went and are still listed, the oldest first. */
@@ -171,6 +173,7 @@ export class GoneBarriers {
   }
 
   reset(): void {
+    this.ridgeTips.clear();
     this.raised.clear();
     this.passed.clear();
     this.stood.clear();
@@ -188,6 +191,20 @@ export class GoneBarriers {
     let kept = 0;
     for (const b of this.gone) if (now - b.at < goneTicks(b) && now >= b.at) this.gone[kept++] = b;
     this.gone.length = kept;
+    // A denied Sand Ridge never stood. Keep its last bracket for the same flat
+    // crumble as an expired crest, but never register it in the field or as raised.
+    if (this.stoodAt === now - 1) for (const [hazard, shape] of this.ridgeTips) {
+      if (state.hazards.some(h => h.id === hazard && h.phase === 'live')) continue;
+      const id = -hazard;
+      const solid: Barrier = { id, class: 'barrier', shape, until: now, owner: 'enemies', what: 'ridge' };
+      this.gone.push({ id, at: now, ...shape, state: BARRIER_END.spent, told: false, what: 'ridge', solid });
+    }
+    this.ridgeTips.clear();
+    if (state.meta.level.land === 4) for (const h of state.hazards) {
+      if (h.liveAt !== now + 1 || h.phase !== 'tell' || h.effect !== 'solid' || h.own['hand'] !== RIDGE) continue;
+      const shape = ridgeSolid(h);
+      if (shape.kind === 'capsule') this.ridgeTips.set(h.id, shape);
+    }
     if (this.stoodAt === now - 1) {
       for (const [id, was] of this.stood) {
         let stands = false;

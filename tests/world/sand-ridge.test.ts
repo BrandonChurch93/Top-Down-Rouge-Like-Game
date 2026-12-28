@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldSink } from '../../src/contracts/world';
 import { SceneModel } from '../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart, STEER_GRID } from '../../src/sim/index';
 import { firstHit, makeFixture, solidsOf, stubModules } from '../../src/sim/contract/index';
 import { bodyId, enemies, hostOf } from '../../src/sim/enemies/index';
 import { RIDGE_CARRIERS, ridgeSolid, ridges } from '../../src/sim/enemies/ridges';
@@ -11,6 +12,51 @@ import { warning } from '../../src/world/marks/paint';
 import { inPart, recorder } from './marks/raster';
 import { lookFor, register, unregister } from '../../src/world/index';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+
+it('crumbles instead of packing a Dune Scorpion ridge under the galloping rider', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
+  hold(pack);
+  register('solid', 'barrier', 'ridge', sandRidge);
+  try {
+    const data = buildData();
+    const sim = createSim({ ...firstRideStart(data), level: 'LA4.1', firstRun: false }, 20261202, 'computer', buildModules());
+    const { state, ctx } = sim;
+    const scene = new SceneModel();
+    const scorpion = enemies.spawn(state, ctx, { body: bodyId(data, 'LA4', 'Dune Scorpion'), form: 'regular',
+      pos: { x: state.rider.pos.x - 4, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: -1 });
+    const step = (x = 0) => {
+      const result = sim.step([{ type: 'steer', x, y: 0 }]);
+      scene.tick(state, result.events);
+    };
+    const preview = () => state.hazards.find(h => h.ownerId === scorpion.id && h.effect === 'solid');
+    for (let i = 0; i < ctx.ticks(5) && !preview(); i++) step();
+    const ridge = preview()!;
+    const shape = ridgeSolid(ridge);
+    if (shape.kind !== 'capsule') throw Error('Expected the Ram follow-up');
+    const stride = state.build.derived.mountSpeed / data.stepHz;
+    for (let left = ridge.liveAt - state.clock.tick; left > 0; left--) {
+      expect(state.field.barriers?.some(b => b.what === 'ridge')).not.toBe(true);
+      if (left === 1) expect(scene.list(state, 0).some(i => i.look === 'solid' && i.form === 'tell')).toBe(true);
+      step(left <= Math.ceil(shape.x / stride) ? STEER_GRID : 0);
+    }
+    expect(Math.abs(state.rider.pos.x - shape.x)).toBeLessThan(shape.r);
+    expect(state.field.barriers?.some(b => b.what === 'ridge')).not.toBe(true);
+    const rows = scene.list(state, 0);
+    expect(rows.some(i => i.look === 'solid' && i.form === 'live')).toBe(false);
+    const crumble = rows.find(i => i.what === 'ridge' && i.brokenAt === ridge.liveAt);
+    expect(crumble).toBeDefined();
+    const keys: string[] = [];
+    sandRidge(crumble!, { now: state.clock.tick, picture(key) { keys.push(key); }, add() {} });
+    expect(keys).toContain('floor-la4/grit_0');
+    const x = state.rider.pos.x;
+    const steps = ctx.ticks(.3);
+    for (let i = 0; i < steps; i++) step(STEER_GRID);
+    expect(state.rider.pos.x).toBeCloseTo(x + steps * stride);
+  } finally {
+    unregister('solid', 'barrier', 'ridge');
+    drop(pack);
+  }
+});
 
 it('closes only the real Cut-in ridge, reopening on the first frame of the flat crumble', () => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
