@@ -30,9 +30,10 @@ export const screens = ['store'] as const;
 export interface StoreView {
   /** The armour actually worn, not a pick on the Armour tab. Absent on a new save. */
   wornArmour?: string;
-  /** Horse Cloth changes only the cloth on the equipped ride. */
+  /** Mounted previews change only the selected layer of the equipped ride. */
   wornMount?: string;
   wornStarter?: string;
+  wornCloth?: string;
   wornDye?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
@@ -579,14 +580,15 @@ export const bind: Binder = (elements, ctx) => {
   // Some locked cards deliberately have no such place.
   if (!well) return;
   dressWell(well, picked.id, turnOf(shown));
-  if (tab === 'horse_cloth') {
+  if (!heraldry) {
     const mount = shown.wornMount ?? firstRide().mount;
     mountedFigure(well, mount, turnOf(shown));
     Object.assign(well, { starter: shown.wornStarter ?? firstRide().starter });
-    well.wears = picked.id;
+    const cloth = tab === 'horse_cloth' ? picked.id : shown.wornCloth;
+    if (cloth) well.wears = cloth;
     dressPreview(elements, well, mount, {
-      Armour: shown.wornArmour ?? 'armour_default',
-      Dyes: shown.wornDye ?? 'dye_default',
+      Armour: tab === 'armour' ? picked.id : shown.wornArmour ?? 'armour_default',
+      Dyes: tab === 'dyes' ? picked.id : shown.wornDye ?? 'dye_default',
     });
   }
 };
@@ -608,9 +610,12 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
   const wornArmour = armour === undefined ? undefined : account.look[armour];
   const dyes = kindOf('dyes');
   const wornDye = dyes === undefined ? undefined : account.look[dyes];
+  const cloth = kindOf('horse_cloth');
+  const wornCloth = cloth === undefined ? undefined : account.look[cloth];
   return {
     ...(wornArmour === undefined ? {} : { wornArmour }),
     ...(wornDye === undefined ? {} : { wornDye }),
+    ...(wornCloth === undefined ? {} : { wornCloth }),
     ...(account.loadout ? { wornMount: account.loadout.mount, wornStarter: account.loadout.starter } : {}),
     gold: account.gold,
     tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
