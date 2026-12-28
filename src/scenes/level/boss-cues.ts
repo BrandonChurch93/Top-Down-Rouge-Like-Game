@@ -1,5 +1,6 @@
 import type { BossFight, Enemy, State } from '../../sim/contract/index';
 import { runnerOwn } from '../../sim/boss/runner';
+import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
@@ -43,6 +44,18 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la2_briar_huntmistress' && it.card === 'M2' && fight.own.marksman &&
+      (it.state === 'tell' || it.state === 'strike')) {
+    // The act aims at the newest lock. At release the bow must recoil along
+    // the firing line instead, even when two later warnings already exist.
+    let firing: Shot | undefined;
+    for (const shot of marksmanOwn(fight).shots) {
+      if (shot.attack === 'burst' && shot.liveAt <= now && now < shot.endAt &&
+          (!firing || shot.liveAt > firing.liveAt)) firing = shot;
+    }
+    if (firing) it.angle = Math.atan2(firing.y1 - firing.y0, firing.x1 - firing.x0);
+    it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+  }
   if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
     it.run = skylordOwn(fight).dive;
   }
