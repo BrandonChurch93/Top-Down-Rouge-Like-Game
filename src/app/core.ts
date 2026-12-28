@@ -13,7 +13,7 @@ import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
 import { capRule } from '../scenes/test/plan';
 import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, OPTION_NUMBERS, optionNumber, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import type { CapRowName, CheckpointWhy, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -733,6 +733,12 @@ const RECOVERY = NOTICE_SCREENS[0];
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
 const BACKGROUND = 'background';
+
+const IMMEDIATE_CHECKPOINTS: ReadonlySet<CheckpointWhy> = new Set<CheckpointWhy>([
+  'beforeHand', 'beforeChest', 'afterPick', 'afterCollect',
+  'afterTool', 'afterRecipe', 'discovery',
+  'bossWarning', 'bossDeath', 'runnerExit', 'revivePrompt', 'reviveChoice',
+]);
 /** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
 const HAND_CARD = /^card:(\d+)$/;
 const HAND_TOOL = 'run.card.tool_';
@@ -3435,24 +3441,13 @@ export function createCore(options: CoreOptions): Core {
     } else {
       wentAway = null;
       if (saves !== null && ours && !ended) {
-        // All causes in this step share one final state. A tab can freeze on
-        // the very frame that shows a choice, a reward or the end of a fight.
+        // Save the final state once under its last cause. A trailing pause
+        // must not delay an earlier commitment past the tab's last task.
         const checkpoint = report.checkpoints[report.checkpoints.length - 1];
         if (checkpoint) {
-          const { why } = checkpoint;
-          switch (why) {
-            case 'beforeHand': case 'beforeChest': case 'afterPick': case 'afterCollect':
-            case 'afterTool': case 'afterRecipe': case 'discovery':
-            case 'bossWarning': case 'bossDeath': case 'runnerExit':
-            case 'revivePrompt': case 'reviveChoice':
-              void saves.leave(sim.saved(), why);
-              break;
-            default:
-              // Blur can pause in the same step as a pick or a rise.
-              // Keep the final pause without deferring the choice behind a lock reply.
-              if (report.checkpoints.some(c => c.why === 'afterPick' || c.why === 'reviveChoice')) void saves.leave(sim.saved(), why);
-              else void saves.checkpoint(sim.saved(), why);
-          }
+          const immediate = report.checkpoints.some(c => IMMEDIATE_CHECKPOINTS.has(c.why));
+          if (immediate) void saves.leave(sim.saved(), checkpoint.why);
+          else void saves.checkpoint(sim.saved(), checkpoint.why);
         }
       }
     }
