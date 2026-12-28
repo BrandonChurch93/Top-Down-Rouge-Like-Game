@@ -3435,7 +3435,12 @@ export function createCore(options: CoreOptions): Core {
     } else {
       wentAway = null;
       if (saves !== null && ours && !ended) {
-        for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+        for (const event of report.events) if (event.type === 'checkpoint') {
+          // A close on the first live frame must not restore the unanswered
+          // prompt. Fall ends the run and is handled by settlement instead.
+          if (event.why === 'reviveChoice') void saves.leave(sim.saved(), event.why);
+          else void saves.checkpoint(sim.saved(), event.why);
+        }
       }
     }
     let restartGold: number | null = null;
