@@ -341,9 +341,7 @@ interface Memo {
   /** Whether the last living tick showed the open cut. Kept for death alone. */
   open: boolean;
   /**
-   * What a body of a fight did at that tick, as its living item said it (model.ts, the living bodies): `didIn`
-   * the item's word of state (saidState), for a body of the fight alone (the fight's `enemyId` or one of its
-   * `enemyIds`) and undefined where that item said none; with it the act's `since`, `until` and `card`, each
+   * The last living state of a fight body or LA2–8 field attacker, with the act's `since`, `until` and `card`, each
    * undefined with no act. Its aim is `aim`, below. Kept for its death alone.
    */
   didIn: string | undefined;
@@ -475,7 +473,7 @@ export interface DeadBody {
   /**
    * WHAT A FIGHT'S BODY DID AS IT DIED (the lead's ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT;
    * src/contracts/world.ts at the contract builder's 55453da8, l.416 to l.428): on a body of a fight (the
-   * fight's `enemyId` or one of its `enemyIds`), the word of state its living item said at the last tick the
+   * fight's `enemyId` or one of its `enemyIds`) or an attacking LA2–8 field foe, the state at the last tick the
    * scene saw it alive, and with it the state's first tick, the tick it was to end, the code of its card and
    * its aim as that item said them, so that its painter goes on from the picture the body showed at the
    * blow. `diedIn` is undefined where the living item said no state and on every other body; the three are
@@ -793,9 +791,12 @@ export class BodyMoments {
         m.open = field ? e.targetable && !m.air && e.stunUntil <= now && pose !== 'dying' && pose !== 'break'
           : primary && pose === STATE_OPENING;
       }
-      // What a body of the fight does, as its living item says it (model.ts: the fight's pose for a body of
-      // the fight, else its own act; the act's two ticks and its card), kept for its death.
-      m.didIn = fight && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id))) ? saidState(e, fight) : undefined;
+      // Summons and Splitter children can wear a regular's form but have their own exit pictures.
+      const fieldAttack = e.act && e.act.state !== 'move' && e.act.card && e.owner === 'enemies' &&
+        e.parent === undefined && (e.form === 'regular' || e.form === 'elite' || e.form === 'namedElite') &&
+        state.meta.level.land >= 2 && state.meta.level.land <= 8;
+      m.didIn = fight && (fight.enemyId === e.id || fight.enemyIds?.includes(e.id)) ? saidState(e, fight)
+        : fieldAttack ? e.act?.state : undefined;
       const did = m.didIn !== undefined ? e.act : undefined;
       m.didSince = did ? did.since : undefined;
       m.didUntil = did ? did.until : undefined;
