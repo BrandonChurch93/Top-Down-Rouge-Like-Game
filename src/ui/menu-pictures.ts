@@ -152,7 +152,10 @@ export function menuPicture(el: { name?: string; picture?: string; crop?: unknow
     const address = rowAddress(CUT_ROW + id, register, sheets);
     return address === null ? null : { row: CUT_ROW + id, address };
   }
-  if (el.name === undefined || !laidWhole(el.name, screen)) return null;
+  // The Bestiary's land header uses the same paintings as the Resume card.
+  // Its name starts with the selected land, not a fixed tile prefix.
+  const landHeader = screen === 'codex_bestiary' && /^LA[1-8]$/.test(id) && el.name?.endsWith(' painting picture');
+  if (el.name === undefined || (!landHeader && !laidWhole(el.name, screen))) return null;
   const row = WHOLE_ROW + id;
   if (!isWonGround(el.name, screen)) return { row, address: rowAddress(row, register, sheets) };
   const mapGround = /^LA[2-8]$/.test(id) ? `assets/ui/world-map/ground.land${id.slice(2)}.webp` : null;
