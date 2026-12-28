@@ -1,10 +1,53 @@
 import { expect, it } from 'vitest';
+import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA2 } from '../../../src/world/bodies/lord-la2';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordFixture, rideRound, tick, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordBody, lordFixture, rideRound, tick, ticks, toGate, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { toTell } from '../../sim/boss/lords/lord-suite';
 import { recorder } from '../marks/raster';
+
+it('raises the Warden at entry, frees the mantle and lowers the crown only in the two safe breaks', () => {
+  const f = lordFixture({ land: 2 });
+  warn(f);
+  const lord = lordBody(f);
+  const model = new SceneModel();
+  const read = () => {
+    model.tick(f.state, []);
+    return { ...model.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === lord.id)! };
+  };
+  for (const phase of [1, 2, 3]) {
+    if (phase > 1) toGate(f);
+    const start = read();
+    expect(start.state).toBe(phase === 1 ? 'entry' : 'break');
+    expect(start.picture ?? 1).toBe(phase);
+    expect(start.flags & FLAG.untargetable).toBeTruthy();
+    const key = 'field-la2/'+start.look+(phase === 1 ? '' : '_phase'+phase);
+    const pose = (row = start, w = 320) =>
+      lordBendLA2(row, recorder(0, f.state.clock.tick).sink, key, 0, 0, w, 234, 0);
+    const first = pose()!;
+    expect(bendWeight(first, -12)).toBe(0);
+    expect(bendWeight(first, -165)).toBe(1);
+    expect(pose({ ...start, flags: start.flags | FLAG.reduceMotion })).toBeUndefined();
+    expect(pose({ ...start, deadAt: f.state.clock.tick })).toBeUndefined();
+    const step = phase === 1 ? Math.floor((start.until!-start.stateSince!)/2) : f.ctx.ticks(f.data.number('lord_gate_key_every_s'));
+    ticks(f, step);
+    const middle = read();
+    const held = pose(middle)!;
+    expect(pose(middle, -320)!.dx).toBeCloseTo(-held.dx);
+    if (phase === 1) expect(held.dy).toBeLessThan(first.dy);
+    else {
+      ticks(f, step);
+      const last = pose(read())!;
+      if (phase === 2) expect(held.dx).toBeGreaterThan(last.dx);
+      else expect(held.dy).toBeLessThan(last.dy);
+    }
+    expect(hazards(f).some(h => h.phase === 'live')).toBe(false);
+    ticks(f, start.until!-f.state.clock.tick);
+    expect(pose(start)).toBeUndefined();
+    expect(read().flags & FLAG.untargetable).toBe(0);
+  }
+});
 
 it('snaps the Warden’s wrist on the sole live Root Snare tick, not at strike entry', () => {
   const f = lordFixture({ land: 2 });

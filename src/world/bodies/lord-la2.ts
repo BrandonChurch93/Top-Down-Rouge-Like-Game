@@ -1,10 +1,11 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
-import { enemyCardNumber } from '../../data/index';
+import { enemyCardNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const breach = ticksOf(enemyCardNumber('W3. Root Snare, The Horned Warden', 'Keys', 'time_s'));
 const fan = enemyCardNumber('W2. Crooked Axe, The Horned Warden', 'Tell', 'angle_deg') * Math.PI/180;
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 
 function ease(t: number) {
   const u = Math.min(1, Math.max(0, t));
@@ -14,15 +15,53 @@ function ease(t: number) {
 export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look !== 'enemy_la2_the_horned_warden' || item.deadAt !== undefined || item.pale !== undefined ||
-    item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
+    item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     key.endsWith('_open') || key.endsWith('_fall') || key.includes('_break')) return;
   const { state, stateSince, until, card } = item;
-  const tell = state === 'tell', hit = state === 'strike';
-  if (!tell && !hit && state !== 'recovery') return;
   if (stateSince === undefined || until === undefined) return;
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;
   const elapsed = now-stateSince, duration = until-stateSince, t = elapsed/duration;
+  if (state === 'entry' || state === 'break') {
+    if (!(item.flags & FLAG.untargetable) || card || item.glamour || sink.now === undefined) return;
+    const phase = item.picture ?? 1;
+    const base = 'field-la2/' + item.look;
+    let lean: number, sinkBy: number;
+    if (state === 'entry') {
+      if (phase !== 1 || key !== base) return;
+      // Rise into EN22's upright stance. The skull lifts for the answering
+      // howl and the heavy mantle settles, without aiming at the rider.
+      const rise = 1-ease(t*2), howl = Math.sin(Math.PI*ease((t-.2)/.65));
+      lean = -.065*rise - .035*howl;
+      sinkBy = .15*rise - .064*howl + .018*Math.sin(2*Math.PI*t);
+    } else {
+      if ((phase !== 2 && phase !== 3) || key !== base+'_phase'+phase) return;
+      const first = ease(elapsed/gateKey), second = ease((elapsed-gateKey)/gateKey);
+      const settle = 1-ease((elapsed-2*gateKey)/Math.max(1, duration-2*gateKey));
+      if (phase === 2) {
+        // Strain against the trailing roots, shake the crown free, then
+        // let the new hunter stance take the weight over the planted hoof.
+        lean = -.07*(1-first) + .067*(first-second) - .022*second*settle;
+        sinkBy = -.095*(1-first) + .09*(first-second) - .035*Math.sin(2*Math.PI*second);
+      } else {
+        // Bare plate rolls up out of the mantle; the skull settles low
+        // against the axe already braced on the ground in the third cut.
+        lean = .028*(1-first) - .093*(first-second);
+        sinkBy = -.045 - .12*first + .165*second + .045*second*settle;
+      }
+    }
+    // All three cuts share hoof row 234. Keep the blade and boots below
+    // the hinge, with the lower skull of III carried by the exposed shoulder.
+    const dx = w*lean, dy = h*sinkBy;
+    return {
+      from: -h*50/234, to: -h*(phase === 3 ? 103 : 140)/234,
+      dx: Math.cos(rot)*dx - Math.sin(rot)*dy,
+      dy: Math.sin(rot)*dx + Math.cos(rot)*dy,
+    };
+  }
+  if (item.flags & FLAG.untargetable) return;
+  const tell = state === 'tell', hit = state === 'strike';
+  if (!tell && !hit && state !== 'recovery') return;
   const load = ease(t*1.3), settle = 1-ease(t), arc = Math.sin(Math.PI*t);
   let aim = item.angle, push: number, drop: number;
   switch (card) {
