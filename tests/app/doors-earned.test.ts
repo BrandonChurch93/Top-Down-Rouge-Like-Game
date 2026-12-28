@@ -33,6 +33,7 @@ import type { Modules } from '../../src/sim/index';
 import { EARNED, doorKey } from '../../src/ui/binders/main_menu';
 import type { Door, MainView } from '../../src/ui/binders/main_menu';
 import { MAIN_MENU as TO_MAIN, RIDE } from '../../src/ui/binders/title';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser } from './stand-ins';
 
@@ -208,6 +209,36 @@ describe('OWED O286, I3 l.145, systems l.580: the Stable opens at the first muta
     expect(locked(at.core, CODEX)).toBe(true);
     expect(at.core.act(doorKey(STABLE))).toBe('screen');
     expect(at.core.screen().id, 'the Stable stands').not.toBe('main_menu');
+  });
+
+  it('the first Stable visit paints the earned mutation on the ridden mount once', async () => {
+    const at = await page();
+    const mount = 'mount_giant_boar';
+    await at.saves.changeAccount(d => {
+      d.rides = 1;
+      d.unlocks.mounts.push(mount);
+      d.loadout = { mount, starter: 'longbow' };
+      d.unlocks.weapons.push('longbow');
+    });
+    at.core.openScreen('title', 'returning_main');
+    for (const id of [TO_MAIN, 'level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) {
+      expect(at.core.act(id), id).not.toBe('none');
+    }
+    at.core.step();
+    expect(at.core.state()!.meta.start.loadout.mount).toBe(mount);
+    at.gain.now = true;
+    at.core.step();
+    const [line, stage] = Object.entries(at.core.state()!.build.mutation)[0]!;
+    endToMain(at.core);
+    expect(at.core.act(doorKey(STABLE))).toBe('screen');
+    const painted = () => composed(at.core).items.some(i => i.kind !== 'text'
+      && i.piece?.part === 'picture.' + mount && i.piece.starter === 'longbow'
+      && i.piece.stages?.[line.toLowerCase()] === stage);
+    expect(painted()).toBe(true);
+    at.core.act('back');
+    expect(at.core.act(doorKey(STABLE))).toBe('screen');
+    expect(composed(at.core).items.some(i => i.kind !== 'text'
+      && i.piece?.part === 'picture.' + mount && i.piece.starter === 'longbow' && !i.piece.stages)).toBe(true);
   });
 
   it('both doors of one ride stand together, each once', async () => {
