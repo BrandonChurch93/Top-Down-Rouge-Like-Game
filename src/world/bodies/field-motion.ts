@@ -45,7 +45,7 @@ import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
-import { chimeReforming, eliteLA8 } from './elite-la8';
+import { chimeReforming, chimeStaff, eliteLA8 } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
@@ -174,6 +174,7 @@ function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
+  if (item.form === 'part' && item.look === 'enemy_la8_chime_caller') return chimeStaff(item, sink, frameInfo);
   if (paintCinderHusk(item, sink)) return;
   const forge = forgeStand(key, item);
   if (forge) {

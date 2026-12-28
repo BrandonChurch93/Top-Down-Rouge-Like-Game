@@ -12,6 +12,7 @@ import { BATTLEMENT, battlementPainter } from './battlement';
 import { hitCapped, paintedAs } from './plan';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
+import { chimeStaff } from './elite-la8';
 
 /**
  * THE FORM THE ICE'S TWO PAINTERS ARE NAMED FOR (the scene's `status` items `frozen` and `thawed`): every form.
@@ -164,7 +165,9 @@ export function plainLines(): BodyLine[] {
   const slabTarget: BodyLine = { pack: 'la6', look: 'enemy_la6_ember_wyrm', form: 'part', painter: () => () => {} };
   // The bell on the bank is drawn at the breach, not as a second Captain.
   const bellTarget: BodyLine = { pack: 'la3', look: 'enemy_la3_drowned_bell_captain', form: 'part', painter: () => () => {} };
-  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? []), slabTarget, bellTarget];
+  const staff: BodyLine = { pack: 'la8', look: 'enemy_la8_chime_caller', form: 'part',
+    painter: frames => (item, sink) => chimeStaff(item, sink, frames) };
+  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? []), slabTarget, bellTarget, staff];
 }
 
 /**
