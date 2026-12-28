@@ -3,6 +3,12 @@ import type { CrossfireOwn } from '../../sim/boss/bombardier-la6';
 import type { BossFight, Enemy } from '../../sim/contract/index';
 import { FLAG, type DrawItem } from './kinds';
 
+/** The shared fight clock is not a pose for the Warden sitting out this attack. */
+export function forgeActs(loop: BombardierOwn, cannon: boolean): boolean {
+  return loop.attack === 'barrel' || (cannon ? loop.attack === 'lob'
+    : loop.attack === 'roll' || loop.attack === 'ring');
+}
+
 /** Refine the shared fight pose after the scene has flagged each Warden's own opening. */
 export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
   const loop = fight.own.bombardier as unknown as BombardierOwn | undefined;
@@ -23,9 +29,7 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
 
   const action = loop.phase === 'windup' || loop.phase === 'tell' ||
     loop.phase === 'strike' || loop.phase === 'recovery';
-  const acts = loop.attack === 'barrel' || (cannon ? loop.attack === 'lob'
-    : loop.attack === 'roll' || loop.attack === 'ring');
-  if (action && acts) {
+  if (action && forgeActs(loop, cannon)) {
     // The ordinary turn hold can point away from a newly locked ring.
     if (cannon && loop.attack === 'lob' && loop.phase === 'tell') it.facing = Math.cos(loop.aim) < 0 ? -1 : 1;
     it.state = loop.phase;
