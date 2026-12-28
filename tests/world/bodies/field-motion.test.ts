@@ -56,9 +56,10 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
     hold(last);
     expect(draw(3).body?.[0]).toBe(three);
     item.size = 0.60; // A stronger non-lord boss also gets picture 2.
-    expect(draw().body?.[0]).toBe(lordKey);
+    item.state = 'strike';
     expect(draw(2).body?.[0]).toBe(lordKey);
     item.size = 0.72;
+    item.state = 'tell';
     drop(warning);
     expect(draw()).toEqual(withoutArt);
     item.state = 'dying'; item.stateSince = 0; item.until = 20; item.flags = 0;
@@ -70,6 +71,34 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
     drop(last);
     expect(draw(3).body?.[0]).toBe(lordKey);
   } finally { drop(warning); drop(last); drop(initial); }
+});
+
+it('uses a field boss tell only during its attack warning, including the stronger form', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const boss = 'enemy_la2_briar_huntmistress', base = 'field-la2/' + boss, tell = base + '_tell';
+  const frame = pack.frames[base]!;
+  const standing = { ...pack, frames: { [base]: frame } };
+  const warning = { ...pack, frames: { [tell]: { ...frame, ax: 0.3, ay: 0.8 } } };
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look: boss, form: 'boss', size: 0.60, facing: -1 });
+  function draw(state: string) {
+    item.state = state;
+    const calls: Parameters<WorldSink['picture']>[] = [];
+    layItem(item, { now: 20, add: () => undefined, picture: (...args) => { calls.push(args); } });
+    return calls.at(-1)!;
+  }
+  hold(standing);
+  try {
+    const fallback = draw('tell');
+    expect(fallback[0]).toBe(base);
+    hold(warning);
+    expect(draw('tell')).toEqual([tell, ...fallback.slice(1)]);
+    item.picture = 2;
+    expect(draw('tell')[0]).toBe(tell);
+    for (const state of ['entry', 'strike', 'recovery', 'dying']) expect(draw(state)[0]).toBe(base);
+    item.deadAt = 20;
+    expect(draw('tell')[0]).toBe(base);
+  } finally { drop(warning); drop(standing); }
 });
 
 vi.mock('pixi.js', () => ({
