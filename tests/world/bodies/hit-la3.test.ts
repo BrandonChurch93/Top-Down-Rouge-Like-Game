@@ -20,6 +20,14 @@ it('replants Mire hits over the moving cut and tucks only the high mosquito wing
     return { actor, key, w, h, hit };
   }
   const foot = cut('bog_drowned');
+  for (const form of ['event', 'helper']) {
+    const recruit = { ...foot.actor, form, fieldRecruit: true };
+    const flinch = (row: typeof foot.actor) => hitLA3(row, foot.key, foot.w, foot.h, 0, 0);
+    expect(flinch(recruit)).toEqual(foot.hit(0));
+    expect(flinch({ ...foot.actor, form })).toBeUndefined();
+    expect(flinch({ ...recruit, heldSince: 0 })).toBeUndefined();
+    expect(flinch({ ...recruit, splitterAge: 0 })).toBeUndefined();
+  }
   expect(foot.hit(0).dx).toBeLessThan(0);
   expect(foot.hit(0, -1).dx).toBeCloseTo(-foot.hit(0).dx);
   expect(foot.hit(.8).dx).toBeGreaterThan(0);

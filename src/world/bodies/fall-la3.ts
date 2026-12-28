@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem } from '../../contracts/world';
+import { mireRecruit } from './arrive-la3';
 
 // Heights above the foot anchor. The upper landmark travels in cut space
 // while the lower one stays put until the painted _fall replaces the pose.
@@ -29,7 +30,7 @@ export function fallLA3(item: WorldItem, key: string, w: number, h: number, rot:
   progress: number): PictureBend | undefined {
   if (item.kind !== 'enemy' || !(progress >= 0 && progress <= 1) || !w || !(h > 0)) return;
   if (item.form !== 'regular' && item.form !== 'elite' && item.form !== 'namedElite' &&
-      item.form !== 'veteran') return;
+      item.form !== 'veteran' && !mireRecruit(item)) return;
   const cut = '/' + item.look;
   if (!/^field-la3(?:-tough|-veteran)?\//.test(key)) return;
   const strike = key.endsWith(cut + '_strike'), stride = key.endsWith(cut + '_stride');

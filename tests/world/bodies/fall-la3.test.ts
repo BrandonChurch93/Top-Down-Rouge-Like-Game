@@ -3,6 +3,19 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { fallLA3 } from '../../../src/world/bodies/fall-la3';
 import { item } from '../marks/raster';
 
+it('retains the Drowned hook on recruited deaths but not scripted or split bodies', () => {
+  const actor = item('enemy', { form: 'regular', look: 'enemy_la3_bog_drowned', deadAt: 12 });
+  const fold = (row: typeof actor) => fallLA3(row, 'field-la3/' + actor.look + '_strike', -1, 1, 0, .7);
+  expect(fold(actor)!.dy).toBeGreaterThan(0);
+  for (const form of ['event', 'helper']) {
+    const recruit = { ...actor, form, fieldRecruit: true };
+    expect(fold(recruit)).toEqual(fold(actor));
+    expect(fold({ ...actor, form })).toBeUndefined();
+    expect(fold({ ...recruit, splitterAge: 0 })).toBeUndefined();
+    expect(fold({ ...recruit, form: 'boss' })).toBeUndefined();
+  }
+});
+
 it('crumples the retained Dive wing above its lower root without dragging the needle', () => {
   const bug = item('enemy', { form: 'regular', look: 'enemy_la3_plague_mosquito', deadAt: 10 });
   const key = 'field-la3-tough/' + bug.look;
