@@ -20,6 +20,11 @@ it.each([
     const lit = (u: number, v: number) => parts.some(p => inPart(p, 2 - .6*u - .8*v, 3 + .8*u - .6*v));
     for (const side of [-1, 1]) expect(lit(.95*depth, side*tip*.375)).toBe(true);
     expect(lit(.95*depth, 0)).toBe(solid);
+    // Either cheek must still read outside the torso, fore and aft of the old studs.
+    if (contactLand === 'LA1') for (const side of [-1, 1]) {
+      expect(lit(.45*depth, side*.73*.375)).toBe(true);
+      expect(lit(.84*depth, side*.73*.375)).toBe(true);
+    }
     if (contactLand === 'LA5') expect(lit(.75*depth, .5*.375)).toBe(false);
     if (contactLand === 'LA8') expect(lit(.65*depth, .75*.375)).toBe(false);
     if (contactLand === 'LA6') expect(lit(.70*depth, .58*.375)).toBe(true);
