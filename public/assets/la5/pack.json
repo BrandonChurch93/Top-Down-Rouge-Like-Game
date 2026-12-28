@@ -138,10 +138,10 @@
   },
   {
    "file": "field-la5-strides.webp",
-   "width": 396,
-   "height": 1721,
-   "bytes": 709574,
-   "sha256": "b899ed0971199032b453852d78c33a891be4b308f29213093073e4f8dbb3598c"
+   "width": 1295,
+   "height": 1523,
+   "bytes": 1506068,
+   "sha256": "1ec9d7c57fc4b273b2cf6ebb58e22ebe836674bce60bbb49ec8074ee283aa5ce"
   }
  ],
  "parts": {
@@ -3861,8 +3861,8 @@
   },
   "field-la5/enemy_la5_crag_wyvern_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 1509,
+   "x": 201,
+   "y": 1412,
    "w": 192,
    "h": 108,
    "wL": 1.948557,
@@ -3875,8 +3875,8 @@
   },
   "field-la5/enemy_la5_frost_draugr_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 1191,
+   "x": 201,
+   "y": 1249,
    "w": 192,
    "h": 157,
    "wL": 1.948557,
@@ -3889,8 +3889,8 @@
   },
   "field-la5/enemy_la5_frost_revenant_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 3,
+   "x": 201,
+   "y": 655,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -3903,8 +3903,8 @@
   },
   "field-la5/enemy_la5_glacial_ram_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 1354,
+   "x": 795,
+   "y": 1249,
    "w": 192,
    "h": 149,
    "wL": 1.948557,
@@ -3917,8 +3917,8 @@
   },
   "field-la5/enemy_la5_ice_burrower_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 597,
+   "x": 779,
+   "y": 853,
    "w": 185,
    "h": 192,
    "wL": 1.877516,
@@ -3931,8 +3931,8 @@
   },
   "field-la5/enemy_la5_icebound_huskarl_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 399,
+   "x": 198,
+   "y": 853,
    "w": 189,
    "h": 192,
    "wL": 1.918111,
@@ -3945,8 +3945,8 @@
   },
   "field-la5/enemy_la5_rime_javelineer_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 201,
+   "x": 795,
+   "y": 655,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -3959,8 +3959,8 @@
   },
   "field-la5/enemy_la5_runecarver_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 993,
+   "x": 662,
+   "y": 1051,
    "w": 149,
    "h": 192,
    "wL": 1.512162,
@@ -3973,8 +3973,8 @@
   },
   "field-la5/enemy_la5_shatter_wisp_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 795,
+   "x": 171,
+   "y": 1051,
    "w": 162,
    "h": 192,
    "wL": 1.644095,
@@ -3987,8 +3987,8 @@
   },
   "field-la5/enemy_la5_snow_stalker_stride": {
    "sheet": 17,
-   "x": 3,
-   "y": 1623,
+   "x": 795,
+   "y": 1412,
    "w": 192,
    "h": 95,
    "wL": 1.948557,
@@ -4029,8 +4029,8 @@
   },
   "field-la5/enemy_la5_crag_wyvern_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 1509,
+   "x": 399,
+   "y": 1412,
    "w": 192,
    "h": 108,
    "wL": 1.948557,
@@ -4043,8 +4043,8 @@
   },
   "field-la5/enemy_la5_frost_draugr_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 1191,
+   "x": 399,
+   "y": 1249,
    "w": 192,
    "h": 157,
    "wL": 1.948557,
@@ -4057,8 +4057,8 @@
   },
   "field-la5/enemy_la5_frost_revenant_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 3,
+   "x": 399,
+   "y": 655,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -4071,8 +4071,8 @@
   },
   "field-la5/enemy_la5_glacial_ram_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 1354,
+   "x": 993,
+   "y": 1249,
    "w": 192,
    "h": 149,
    "wL": 1.948557,
@@ -4085,8 +4085,8 @@
   },
   "field-la5/enemy_la5_ice_burrower_tell": {
    "sheet": 17,
-   "x": 194,
-   "y": 597,
+   "x": 970,
+   "y": 853,
    "w": 185,
    "h": 192,
    "wL": 1.877516,
@@ -4099,8 +4099,8 @@
   },
   "field-la5/enemy_la5_icebound_huskarl_tell": {
    "sheet": 17,
-   "x": 198,
-   "y": 399,
+   "x": 393,
+   "y": 853,
    "w": 189,
    "h": 192,
    "wL": 1.918111,
@@ -4113,8 +4113,8 @@
   },
   "field-la5/enemy_la5_rime_javelineer_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 201,
+   "x": 993,
+   "y": 655,
    "w": 192,
    "h": 192,
    "wL": 1.948557,
@@ -4127,8 +4127,8 @@
   },
   "field-la5/enemy_la5_runecarver_tell": {
    "sheet": 17,
-   "x": 158,
-   "y": 993,
+   "x": 817,
+   "y": 1051,
    "w": 149,
    "h": 192,
    "wL": 1.512162,
@@ -4141,8 +4141,8 @@
   },
   "field-la5/enemy_la5_shatter_wisp_tell": {
    "sheet": 17,
-   "x": 171,
-   "y": 795,
+   "x": 339,
+   "y": 1051,
    "w": 162,
    "h": 192,
    "wL": 1.644095,
@@ -4155,8 +4155,8 @@
   },
   "field-la5/enemy_la5_snow_stalker_tell": {
    "sheet": 17,
-   "x": 201,
-   "y": 1623,
+   "x": 993,
+   "y": 1412,
    "w": 192,
    "h": 95,
    "wL": 1.948557,
@@ -4165,6 +4165,272 @@
    "ay": 1,
    "from": [
     "assets-src/field-la5/regular/enemy_la5_snow_stalker_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_avalanche_ettin_fall": {
+   "sheet": 17,
+   "x": 608,
+   "y": 3,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_blizzard_caller_fall": {
+   "sheet": 17,
+   "x": 898,
+   "y": 3,
+   "w": 268,
+   "h": 320,
+   "wL": 2.719861,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_blizzard_caller_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_crag_wyvern_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1412,
+   "w": 192,
+   "h": 108,
+   "wL": 1.948557,
+   "hL": 1.096063,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_crag_wyvern_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_crag_wyvern_matriarch_fall": {
+   "sheet": 17,
+   "x": 972,
+   "y": 1051,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_draugr_sled_robber_fall": {
+   "sheet": 17,
+   "x": 916,
+   "y": 329,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_frost_draugr_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1249,
+   "w": 192,
+   "h": 157,
+   "wL": 1.948557,
+   "hL": 1.593351,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_frost_draugr_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_frost_giant_jarl_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 3,
+   "w": 299,
+   "h": 320,
+   "wL": 3.034472,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_frost_giant_jarl_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_frost_revenant_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 655,
+   "w": 192,
+   "h": 192,
+   "wL": 1.948557,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_frost_revenant_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_frostbow_draugr_fall": {
+   "sheet": 17,
+   "x": 308,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_glacial_ram_fall": {
+   "sheet": 17,
+   "x": 597,
+   "y": 1249,
+   "w": 192,
+   "h": 149,
+   "wL": 1.948557,
+   "hL": 1.512162,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_glacial_ram_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_ice_burrower_fall": {
+   "sheet": 17,
+   "x": 588,
+   "y": 853,
+   "w": 185,
+   "h": 192,
+   "wL": 1.877516,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_ice_burrower_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_icebound_huskarl_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 853,
+   "w": 189,
+   "h": 192,
+   "wL": 1.918111,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_icebound_huskarl_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_icebound_mortarman_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 329,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_mammoth_bull_fall": {
+   "sheet": 17,
+   "x": 590,
+   "y": 329,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_rime_javelineer_fall": {
+   "sheet": 17,
+   "x": 597,
+   "y": 655,
+   "w": 192,
+   "h": 192,
+   "wL": 1.948557,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_rime_javelineer_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_runecarver_fall": {
+   "sheet": 17,
+   "x": 507,
+   "y": 1051,
+   "w": 149,
+   "h": 192,
+   "wL": 1.512162,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_runecarver_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_shatter_wisp_fall": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1051,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_shatter_wisp_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_snow_stalker_fall": {
+   "sheet": 17,
+   "x": 597,
+   "y": 1412,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/regular/enemy_la5_snow_stalker_fall.png"
+   ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_fall": {
+   "sheet": 17,
+   "x": 264,
+   "y": 329,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_fall.png"
    ]
   }
  },
@@ -4655,7 +4921,26 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer_tell.png": "03768ce788375932dd0e795deb988904ee9f2d81c6d6ef5aaca37eac9b29a548",
   "assets-src/field-la5/regular/enemy_la5_runecarver_tell.png": "38dd8ce63455a720fb175bdb7c5f818a2597ac59a943e307f520b88d2c1dff8d",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp_tell.png": "1c693f9a19455dd820e4beb108b5378cb44c887fec0a6e2a326dcc44421d81da",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker_tell.png": "0d1e41fe9f001881de8fab2a936759bfbed2ece7f0571cbb71581f0170742e5b"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_tell.png": "0d1e41fe9f001881de8fab2a936759bfbed2ece7f0571cbb71581f0170742e5b",
+  "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_fall.png": "d24d4b85c6b8de2c856154f724f36c60f0c245d0084d730653e2f9cc92daef0a",
+  "assets-src/field-la5/chiefs/enemy_la5_blizzard_caller_fall.png": "24a5df15c45510e33b90f6d4e891fe4526eca8df3517f98ba2472bad0ebb5061",
+  "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_fall.png": "b53e21df85340e468bd84de337fb44dcc71bd7e8f83d6de061178b2dc709652e",
+  "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_fall.png": "47a30cc4cbf0187a3f360eee33bfb8f04552471624e87a1a89f97a7cc5e9640c",
+  "assets-src/field-la5/chiefs/enemy_la5_frost_giant_jarl_fall.png": "92b2fe1631c992cad495097578fccfeef5b6842a04a3b2095c00013a8d64b671",
+  "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_fall.png": "4eca2ad5222ee3041c6513a542d9e33a05dbc835787036085ba6025673f9cb7b",
+  "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_fall.png": "b3b082734d1ed1e65cc3211c5737449fc2a33afe11fad21f69b91a4ca36524dd",
+  "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_fall.png": "07e5a7923aa276ffadd29c2ffcb13936895cc8a47d3c4df210d5b2b14e3256bb",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_fall.png": "b77a5e54a9607d0d1cbf496260cf6c2956a78f8497543d8e3127283786a52068",
+  "assets-src/field-la5/regular/enemy_la5_crag_wyvern_fall.png": "e0c5fa2876ef33a8a579b72f2a2fcf0cbae5dfa8e3e6932b0fd7763fee59e1af",
+  "assets-src/field-la5/regular/enemy_la5_frost_draugr_fall.png": "37e4d4f669e0f1d8d3d4cb361f65c21e32f1e35c42c1c54fb64c2c80cac1ad49",
+  "assets-src/field-la5/regular/enemy_la5_frost_revenant_fall.png": "87a03348c82f5f7ea6f9ee388c4b53a5a778b9780ec4514d33f842a70db1ae03",
+  "assets-src/field-la5/regular/enemy_la5_glacial_ram_fall.png": "d5037cda521f57702596bc5b1744f05247fb9d2028bebb625039b55b2ac73844",
+  "assets-src/field-la5/regular/enemy_la5_ice_burrower_fall.png": "bbeddd85e78508d8b4080e028bbcfa2f393675cd9b545f4e1a23bfa7970bc822",
+  "assets-src/field-la5/regular/enemy_la5_icebound_huskarl_fall.png": "0889c0d4b0964fe883ab1af99ebc64236b60753bfc954d6a85ba4bf0ae4efcaa",
+  "assets-src/field-la5/regular/enemy_la5_rime_javelineer_fall.png": "b5916626cf5194824becbe20801fc2823703580e2d997fa463ee9dd49763f8d7",
+  "assets-src/field-la5/regular/enemy_la5_runecarver_fall.png": "43849142199289f9100816a23937dd68fcfff3dc3baeb2eeeee713c8b4e0d502",
+  "assets-src/field-la5/regular/enemy_la5_shatter_wisp_fall.png": "acd16f13d8ddb0613efecf3c86c21d2b3616a7cd24d76c048fc905a3066773c2",
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_fall.png": "0fe7d5da2db8d1adb56fb22d273cdf406fda77992a94d22e342dc3a5d7a1e461"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -4755,7 +5040,26 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer_tell.png": "03768ce788375932dd0e795deb988904ee9f2d81c6d6ef5aaca37eac9b29a548",
   "assets-src/field-la5/regular/enemy_la5_runecarver_tell.png": "38dd8ce63455a720fb175bdb7c5f818a2597ac59a943e307f520b88d2c1dff8d",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp_tell.png": "1c693f9a19455dd820e4beb108b5378cb44c887fec0a6e2a326dcc44421d81da",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker_tell.png": "0d1e41fe9f001881de8fab2a936759bfbed2ece7f0571cbb71581f0170742e5b"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_tell.png": "0d1e41fe9f001881de8fab2a936759bfbed2ece7f0571cbb71581f0170742e5b",
+  "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_fall.png": "d24d4b85c6b8de2c856154f724f36c60f0c245d0084d730653e2f9cc92daef0a",
+  "assets-src/field-la5/chiefs/enemy_la5_blizzard_caller_fall.png": "24a5df15c45510e33b90f6d4e891fe4526eca8df3517f98ba2472bad0ebb5061",
+  "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_fall.png": "b53e21df85340e468bd84de337fb44dcc71bd7e8f83d6de061178b2dc709652e",
+  "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_fall.png": "47a30cc4cbf0187a3f360eee33bfb8f04552471624e87a1a89f97a7cc5e9640c",
+  "assets-src/field-la5/chiefs/enemy_la5_frost_giant_jarl_fall.png": "92b2fe1631c992cad495097578fccfeef5b6842a04a3b2095c00013a8d64b671",
+  "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_fall.png": "4eca2ad5222ee3041c6513a542d9e33a05dbc835787036085ba6025673f9cb7b",
+  "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_fall.png": "b3b082734d1ed1e65cc3211c5737449fc2a33afe11fad21f69b91a4ca36524dd",
+  "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_fall.png": "07e5a7923aa276ffadd29c2ffcb13936895cc8a47d3c4df210d5b2b14e3256bb",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_fall.png": "b77a5e54a9607d0d1cbf496260cf6c2956a78f8497543d8e3127283786a52068",
+  "assets-src/field-la5/regular/enemy_la5_crag_wyvern_fall.png": "e0c5fa2876ef33a8a579b72f2a2fcf0cbae5dfa8e3e6932b0fd7763fee59e1af",
+  "assets-src/field-la5/regular/enemy_la5_frost_draugr_fall.png": "37e4d4f669e0f1d8d3d4cb361f65c21e32f1e35c42c1c54fb64c2c80cac1ad49",
+  "assets-src/field-la5/regular/enemy_la5_frost_revenant_fall.png": "87a03348c82f5f7ea6f9ee388c4b53a5a778b9780ec4514d33f842a70db1ae03",
+  "assets-src/field-la5/regular/enemy_la5_glacial_ram_fall.png": "d5037cda521f57702596bc5b1744f05247fb9d2028bebb625039b55b2ac73844",
+  "assets-src/field-la5/regular/enemy_la5_ice_burrower_fall.png": "bbeddd85e78508d8b4080e028bbcfa2f393675cd9b545f4e1a23bfa7970bc822",
+  "assets-src/field-la5/regular/enemy_la5_icebound_huskarl_fall.png": "0889c0d4b0964fe883ab1af99ebc64236b60753bfc954d6a85ba4bf0ae4efcaa",
+  "assets-src/field-la5/regular/enemy_la5_rime_javelineer_fall.png": "b5916626cf5194824becbe20801fc2823703580e2d997fa463ee9dd49763f8d7",
+  "assets-src/field-la5/regular/enemy_la5_runecarver_fall.png": "43849142199289f9100816a23937dd68fcfff3dc3baeb2eeeee713c8b4e0d502",
+  "assets-src/field-la5/regular/enemy_la5_shatter_wisp_fall.png": "acd16f13d8ddb0613efecf3c86c21d2b3616a7cd24d76c048fc905a3066773c2",
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker_fall.png": "0fe7d5da2db8d1adb56fb22d273cdf406fda77992a94d22e342dc3a5d7a1e461"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -4786,5 +5090,5 @@
    "memoryBytes": 5424000
   }
  },
- "memoryBytes": 47263572
+ "memoryBytes": 52426648
 }
