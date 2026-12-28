@@ -1261,8 +1261,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (whole !== null) cutShort = true;
     const beside = Promise.all([formed, pictured, whole]);
     const land = world.ask(level, beside);
-    const asked = Promise.all([land, beside]).then(([stands, [held]]) => {
-      if (!dead && mine === landAsk) core.landAnswer(stands && held);
+    const asked = Promise.all([land, beside]).then(async ([stands, [held]]) => {
+      // A turn during the request can leave only the old family's files ready.
+      // Keep the same land held while checking the new layout, before taking
+      // a saved ride off Title and leaving its Pause without a working clock.
+      while (!dead && mine === landAsk && core.asking()) {
+        const family = core.layout().family, pct = core.store.textSizePct();
+        if (!stands || !held || forms.state(family, pct) === 'held') {
+          core.landAnswer(stands && held);
+          return;
+        }
+        const layouts = forms.hold(family, pct, true) ?? Promise.resolve(false);
+        [stands, held] = await Promise.all([world.ask(level, layouts), layouts]);
+      }
     });
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
