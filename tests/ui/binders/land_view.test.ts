@@ -56,6 +56,10 @@ describe('the binder of the Land view', () => {
     expect(marker(next.view)).toMatchObject(equipped);
     expect(marker(viewOf({ ...account, run: null }, view))).toMatchObject(equipped);
     expect(marker(viewOf(account, { land: 'LA2', level: 1 }))).toMatchObject(equipped);
+    const legacy = { ...run, starter: undefined };
+    expect(marker(viewOf({ ...account, run: legacy })).starter).toBe('greatsword');
+    const evolved = { ...legacy, weapons: [{ id: 'evolved_slot', rank: 5 }] };
+    expect(marker(viewOf({ ...account, run: evolved })).starter).toBeUndefined();
     expect(account.loadout.mount).toBe('mount_war_bear');
   });
 

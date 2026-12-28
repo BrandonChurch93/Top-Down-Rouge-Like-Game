@@ -7,6 +7,7 @@ import type { LevelData } from '../../sim/contract/index';
 import { REVEAL_SCHEDULE } from '../../sim/cards/pool';
 import { stepHz } from '../../sim/contract/ticks';
 import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, views } from '../../data/index';
+import type { Unlock } from '../../data/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -736,8 +737,10 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   const saved = rideOf(account);
   // Older menu summaries listed only the carried slots. The original
   // starter takes priority because a weapon can evolve during the ride.
+  const first = saved?.weapons[0]?.id;
+  const locks: Readonly<Record<string, Unlock | undefined>> = views.unlocks.locks;
   const starter = saved && 'starter' in saved && typeof saved.starter === 'string'
-    ? saved.starter : saved?.weapons[0]?.id;
+    ? saved.starter : first && locks[first]?.starter ? first : undefined;
   const made: LandView = {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
     ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
