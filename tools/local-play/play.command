@@ -4,22 +4,53 @@ use warnings;
 use FindBin;
 use IO::Socket::INET;
 use IO::Select;
+use Digest::SHA;
 
 # Keep the same origin on every launch: changing the port hides the player's save.
 my $host = '127.0.0.1:41739';
 my $root = "$FindBin::Bin/Game";
-die "Keep the Game folder beside this launcher.\n" unless -f "$root/index.html" && !-l $root;
-my $server = IO::Socket::INET->new(LocalAddr => $host, Proto => 'tcp', Listen => 64, ReuseAddr => 1)
-    or die "Cannot open $host. Close the previous launcher, then open this one again.\n";
+die "Keep the Game folder beside this launcher.\n" unless -f "$root/index.html" && !-l $root && !-l "$root/index.html";
+# The built page names its versioned scripts. Remember this copy at startup,
+# not the files a later extraction might put in its place.
+open my $page, '<:raw', "$root/index.html" or die "Cannot read the game page.\n";
+my $copy = Digest::SHA->new(256)->add($root, "\0")->addfile($page)->hexdigest;
+close $page;
+$SIG{PIPE} = 'IGNORE';
+
+sub same_game {
+    # A busy port alone is not permission to open whatever is listening there.
+    local $SIG{ALRM} = sub { die "Timeout\n" };
+    my $match = eval {
+        alarm 3;
+        my $peer = IO::Socket::INET->new(PeerAddr => $host, Proto => 'tcp', Timeout => 2) or die;
+        print $peer "GET / HTTP/1.1\r\nHost: $host\r\nConnection: close\r\n\r\n" or die;
+        my $reply = '';
+        while (length($reply) < 4096 && index($reply, "\r\n\r\n") < 0) {
+            sysread($peer, my $part, 1024) or last;
+            $reply .= $part;
+        }
+        $reply =~ /\AHTTP\/1\.1 200 OK\r\nX-Dusk-Knight-Copy: \Q$copy\E\r\n/;
+    };
+    alarm 0;
+    return $match;
+}
+
+my $server = IO::Socket::INET->new(LocalAddr => $host, Proto => 'tcp', Listen => 64, ReuseAddr => 1);
+unless ($server) {
+    die "Cannot open $host. If another Dusk Knight copy is running, stop it with Control-C in its Terminal window and try again. Leave unrelated programs alone.\n"
+        unless same_game();
+    print "Dusk Knight is already running. Keep the original Terminal window open.\n";
+}
 my %mime = (
     html => 'text/html; charset=utf-8', js => 'text/javascript', css => 'text/css',
     webmanifest => 'application/manifest+json', json => 'application/json', ttf => 'font/ttf',
     png => 'image/png', webp => 'image/webp', ico => 'image/x-icon', txt => 'text/plain',
 );
 $| = 1;
-$SIG{PIPE} = 'IGNORE';
-print "Dusk Knight: http://$host/\nLeave this window open while playing. Press Control-C to stop.\n";
+print "Dusk Knight: http://$host/\n";
+print "Leave this window open while playing. Press Control-C to stop.\n" if $server;
 system('/usr/bin/open', "http://$host/") if $^O eq 'darwin';
+exit 0 unless $server;
 
 sub serve {
     my ($socket, $request) = @_;
@@ -38,7 +69,7 @@ sub serve {
     return unless -f $file;
     open my $in, '<:raw', $file or return;
     my $size = -s $in;
-    print $socket "HTTP/1.1 200 OK\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n",
+    print $socket "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n",
         "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
     while (read($in, my $block, 65536)) { print $socket $block or last; }
     return 1;

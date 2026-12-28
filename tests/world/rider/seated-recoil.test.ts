@@ -28,6 +28,24 @@ function calls(rider: WorldItem, now: number, sinceEnd?: number) {
   return { ink, shapes };
 }
 
+for (const facing of [-1, 1] as const) {
+  it(`moves the outlined Greatsword through guard without rotating the boar facing ${facing}`, () => {
+    const rider = item({ facing, mountId: 'mount_giant_boar', starterId: 'greatsword' });
+    const draw = (swordSweep: number, flags = 0) => calls({ ...rider, swordSweep, flags }, HIT).ink;
+    const guard = draw(0);
+    const rotation = (ink: typeof guard, key: string) => ink.find(([name]) => name === key + '-greatsword')![5];
+    const boar = (ink: typeof guard) => ink.filter(([name]) => name.startsWith('ride-mount_giant_boar/'));
+    expect(boar(guard).length).toBeGreaterThan(0);
+    for (const sense of [-1, 1]) {
+      const cut = draw(sense);
+      expect((rotation(cut, body) - rotation(guard, body)) * sense).toBeGreaterThan(0);
+      expect(rotation(cut, edge)).toBe(rotation(cut, body));
+      expect(boar(cut)).toEqual(boar(guard));
+      expect(draw(sense, FLAG.reduceMotion)).toEqual(draw(0, FLAG.reduceMotion));
+    }
+  });
+}
+
 // Independent landmarks of the rounded stroke: age / duration, distance / amplitude.
 // The first and last tenth of each half stroke accelerate and brake symmetrically.
 const stroke = [

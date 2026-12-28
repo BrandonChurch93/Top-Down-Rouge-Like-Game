@@ -384,6 +384,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly mountId?: string | undefined;
   /** Knight only: the weapon equipped at Ride, independent of later pickups. */
   readonly starterId?: string | undefined;
+  /** Signed screen sweep of the held Greatsword, from wind-up through recovery. */
+  readonly swordSweep?: number | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
   readonly flailRider?: WorldItem | undefined;
   /**
