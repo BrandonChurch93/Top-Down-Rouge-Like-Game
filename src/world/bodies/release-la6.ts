@@ -1,0 +1,93 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { kitNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const rider = 'enemy_la6_ashen_tithe_rider';
+const wyrm = 'enemy_la6_ember_wyrm';
+const twins = 'enemy_la6_twin_forge_wardens';
+const gap = kitNumber('Bo1', 'Tell', 'gap_s');
+const throws = Array.from({ length: kitNumber('Bo1', 'Tell', 'count') }, (_, i) => ticksOf(i * gap));
+
+function ease(t: number): number {
+  const p = Math.min(1, Math.max(0, t));
+  return p * p * (3 - 2 * p);
+}
+
+export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number | undefined },
+  sink: WorldSink, key: string, _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { look, state, card, stateSince, until } = item;
+  if (look !== rider && look !== wyrm && look !== twins) return;
+  if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.untargetable)) return;
+  if (state !== 'tell' && state !== 'strike' && state !== 'windup') return;
+  const now = sink.now;
+  if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const age = now - stateSince, p = age / (until - stateSince);
+  const tell = state === 'tell', load = ease(p * 1.35), snap = 1 - ease(p * 2);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  // Local pivots follow the mirrored cut. Lane drive already has a world bearing.
+  function pivot(side: number, down: number, from: number, to: number, drive = 0): PictureBend {
+    const u = w * side, v = h * down, push = Math.abs(w) * drive;
+    const bearing = card === 'S4' ? item.moveAngle ?? item.angle : item.angle;
+    return { dx: c*u - s*v + push*Math.cos(bearing), dy: s*u + c*v + push*Math.sin(bearing),
+      from: -h * from, to: -h * to };
+  }
+
+  if (look === twins) {
+    const suffix = state === 'windup' ? '' : '_' + state;
+    const cannon = key.endsWith('/' + twins + '_cannon' + suffix);
+    if (!cannon && !key.endsWith('/' + twins + '_hammer' + suffix)) return;
+    if (state === 'windup') return cannon ? pivot(.035*load, -.055*load, .23, .59) : undefined;
+    if (card === 'Bo4') return tell ? pivot(.04*load, .066*load, .19, .53)
+      : pivot(-.105*(1 - ease(p)), -.04*snap, .19, .53);
+    if (cannon) {
+      // The cluster fires on ring creation, not detonation. A rejected
+      // throw leaves the old count in place, so it cannot kick again.
+      if (!tell || card !== 'Bo1') return;
+      const at = throws[(item.lobThrown ?? 0) - 1];
+      if (at === undefined || age < at) return;
+      const kick = 1 - ease((age - at) / ticksOf(gap * .62));
+      if (kick > 0) return pivot(-.096*kick, .054*kick, .24, .62);
+      return;
+    }
+    // Bowl drives through the ingot; the vent slam seats the head low.
+    if (card === 'Bo2') return tell ? pivot(-.078*load, -.03*load, .18, .51)
+      : pivot(.105*snap, .024*snap, .18, .51);
+    if (card === 'Bo3') return tell ? pivot(-.025*load, -.096*load, .21, .59)
+      : pivot(.022, .105*(1 - .55*ease(p)), .15, .48);
+    return;
+  }
+  if (state === 'windup' || !key.endsWith('/' + look + '_' + state)) return;
+  if (look === rider) {
+    switch (card) {
+      // Spill goes straight to rest. Tip the chest before the tell ends.
+      case 'R1': return tell ? pivot(-.071*load, -.063*load + .105*ease((p - .78)/.22), .21, .46) : undefined;
+      // Only the rider above the saddle twists for the backward volley.
+      case 'R2': return tell ? pivot(-.077*load, -.038*load, .53, .81)
+        : pivot(.103*snap, .043*snap, .53, .81);
+      case 'R3': return tell ? pivot(0, .083*load, .2, .52, -.059*load)
+        : pivot(0, .06 - .108*ease((p - .72)/.28), .2, .52, .119 - .048*ease(p));
+      case 'R4': return tell ? pivot(.084*load, -.034*load, .17, .45)
+        : pivot(-.109*(1 - ease(p)), .065*Math.sin(Math.PI*p), .17, .45);
+    }
+    return;
+  }
+  switch (card) {
+    case 'S1': case 'S4': {
+      // Ascent is offscreen. Each live lane starts a new skim, then
+      // brakes into the perch or bank without bending the shadow.
+      if (tell) return;
+      const brake = ease((p - .73)/.27);
+      // Cross retains the first aim on both passes. With no velocity,
+      // flare the painted wing locally rather than borrow the wrong lane.
+      const drive = .092 - .145*brake;
+      return card === 'S4' && item.moveAngle === undefined
+        ? pivot(drive, .091 - .177*brake, .22, .65)
+        : pivot(0, .091 - .177*brake, .22, .65, drive);
+    }
+    case 'S2': return tell ? pivot(.02*load, -.102*load + .14*ease((p - .77)/.23), .19, .64)
+      : pivot(-.03*snap, -.115*(1 - ease(p)), .42, .79);
+    case 'S3': return tell ? pivot(-.046*load, -.128*load, .4, .82)
+      : pivot(.035*snap, .137*(1 - ease(p)), .4, .82);
+  }
+}
