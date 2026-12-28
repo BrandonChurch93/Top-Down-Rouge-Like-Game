@@ -1,0 +1,213 @@
+{
+  "part": "walls-la4",
+  "pack": "la4",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "assets-src/walls-la4/cut.py: native pack density"
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "file": "wastes/run_top.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ]
+    },
+    {
+      "name": "run_top_foot",
+      "file": "wastes/run_top_foot.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_left",
+      "file": "wastes/run_left.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ]
+    },
+    {
+      "name": "run_left_foot",
+      "file": "wastes/run_left_foot.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right",
+      "file": "wastes/run_right.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right_foot",
+      "file": "wastes/run_right_foot.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ]
+    },
+    {
+      "name": "run_low",
+      "file": "wastes/run_low.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_low_foot",
+      "file": "wastes/run_low_foot.png",
+      "from": "original/scorched-wastes.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ]
+    },
+    {
+      "name": "corner_ul",
+      "file": "wastes/corner_ul.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        166,
+        166
+      ]
+    },
+    {
+      "name": "corner_ul_side",
+      "file": "wastes/corner_ul_side.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ul_foot",
+      "file": "wastes/corner_ul_foot.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur",
+      "file": "wastes/corner_ur.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        202,
+        166
+      ]
+    },
+    {
+      "name": "corner_ur_side",
+      "file": "wastes/corner_ur_side.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur_foot",
+      "file": "wastes/corner_ur_foot.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll",
+      "file": "wastes/corner_ll.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll_side",
+      "file": "wastes/corner_ll_side.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        166,
+        202
+      ]
+    },
+    {
+      "name": "corner_ll_foot",
+      "file": "wastes/corner_ll_foot.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr",
+      "file": "wastes/corner_lr.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_lr_side",
+      "file": "wastes/corner_lr_side.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr_foot",
+      "file": "wastes/corner_lr_foot.png",
+      "from": "original/scorched-wastes.png",
+      "anchor": [
+        202,
+        202
+      ]
+    },
+    {
+      "name": "gate",
+      "file": "wastes/gate.png",
+      "from": "original/scorched-wastes.png"
+    }
+  ]
+}
