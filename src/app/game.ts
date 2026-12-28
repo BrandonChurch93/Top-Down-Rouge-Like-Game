@@ -4105,6 +4105,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    // Capture can end before up/cancel. Ignore the usual trailing loss and non-game contacts.
+    if (e.type === 'lostpointercapture' && (e.pointerType !== 'touch'
+        || (thumbs.rides() !== e.pointerId && thumbs.aims() !== e.pointerId))) return;
     preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
@@ -4561,6 +4564,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('lostpointercapture', onPointerUp);
     window.addEventListener('pointerleave', leavePreview);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
@@ -4819,6 +4823,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('lostpointercapture', onPointerUp);
       window.removeEventListener('pointerleave', leavePreview);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
