@@ -16,6 +16,7 @@ import { horizonsTell } from './tell-d5';
 import { glassesTell } from './tell-d6';
 import { pillarsTell } from './tell-d7';
 import { needlesTell } from './tell-f2';
+import { lowDiamondsTell } from './tell-f4';
 import { faultsTell } from './tell-f5';
 import { avalancheTell } from './tell-f6';
 import { rimeTell } from './tell-f7';
@@ -25,6 +26,7 @@ import { bellowsTell } from './tell-a3';
 import { litanyTell } from './tell-a5';
 import { chainTell } from './tell-a6';
 import { draughtTell } from './tell-a7';
+import { thornTell } from './tell-g1';
 import { mirrorTell } from './tell-mirror';
 import { queenTell } from './tell-g3';
 import { truthTell } from './tell-truth';
@@ -34,6 +36,7 @@ import { divideTell } from './tell-r2';
 import { processionTell } from './tell-r3';
 import { marbleTell } from './tell-r4';
 import { edictsTell } from './tell-r5';
+import { hingeTell } from './tell-r7';
 import { terraceTell } from './tell-r8';
 
 // Only the front changes. The parent painter still clips the whole mark,
@@ -55,6 +58,7 @@ const tells = new Map<string, typeof oakTell>([
   ['D6', glassesTell],
   ['D7', pillarsTell],
   ['F2', needlesTell],
+  ['F4', lowDiamondsTell],
   ['F5', faultsTell],
   ['F6', avalancheTell],
   ['F7', rimeTell],
@@ -65,6 +69,7 @@ const tells = new Map<string, typeof oakTell>([
   ['A5', litanyTell],
   ['A6', chainTell],
   ['A7', draughtTell],
+  ['G1', thornTell],
   ['G2', mirrorTell],
   ['G3', queenTell],
   ['G5', truthTell],
@@ -76,6 +81,7 @@ const tells = new Map<string, typeof oakTell>([
   ['R3', processionTell],
   ['R4', marbleTell],
   ['R5', edictsTell],
+  ['R7', hingeTell],
   ['R8', terraceTell],
 ]);
 

@@ -29,6 +29,7 @@ import { terraceStrike } from './strike-terrace';
 import { bladesStrike } from './strike-blades';
 import { marbleStrike } from './strike-marble';
 import { wingsStrike } from './strike-wings';
+import { hingeStrike } from './strike-hinge';
 
 // The parent paints the contact area and rim. Each effect runs once on that
 // same clipped ground layer, never on the outline repeated over the rider.
@@ -47,7 +48,7 @@ const strikes = new Map<string, typeof oakStrike>([
   ['G1', bloomStrike], ['G2', glassStrike], ['G3', bellsStrike],
   ['G5', mirrorStrike], ['G6', glassStrike], ['G7', mirrorStrike], ['G8', courtStrike],
   ['R1', terraceStrike], ['R2', terraceStrike], ['R3', bladesStrike],
-  ['R4', marbleStrike], ['R5', marbleStrike], ['R6', wingsStrike], ['R8', wingsStrike],
+  ['R4', marbleStrike], ['R5', marbleStrike], ['R6', wingsStrike], ['R7', hingeStrike], ['R8', wingsStrike],
 ]);
 
 export function lordStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {

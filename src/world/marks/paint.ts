@@ -1508,6 +1508,7 @@ function hingeStrike(it: WorldItem, lane: Extract<Card, { kind: 'lane' }>, sink:
   const under = n.outsetL - darkWide(w);
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb), lane, under);
   fill(layer(sink, n.palette.core, n.coreStrength), head, under);
+  lordStrike(it, lane, sink, n, w);
   edgeLines(head, sink, n, w, false);
   edgeLines(lane, sink, n, w, strikesNow(it, sink));
   return true;
