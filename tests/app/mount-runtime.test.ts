@@ -48,7 +48,7 @@ it('rides the chosen boar at its own anchor across resume, with the same seated 
     const fallback = draw(item, false).pictures;
     expect(fallback.some(([key]) => key.startsWith('mount-destrier/horse-'))).toBe(true);
     const knight = (calls: typeof pictures) => calls.filter(([key]) => key.startsWith('rider/'));
-    expect(knight(pictures).some(([key]) => key === 'rider/knight')).toBe(true);
+    expect(knight(pictures).some(([key]) => key === 'rider/knight-greatsword')).toBe(true);
     expect(knight(pictures)).toEqual(knight(fallback));
   }
   const rider = asWorldItem(new SceneModel().list(started, 0).find(isKnight)!);
@@ -58,8 +58,12 @@ it('rides the chosen boar at its own anchor across resume, with the same seated 
   expect(body[0]).toBe('ride-mount_giant_boar/gallop-1');
   expect(body[3]).toBe(-frame.wL);
   expect(tinted.pictures.some(([key]) => key.endsWith('/thin-halo'))).toBe(true);
-  expect(tinted.shapes.filter(([key]) => key === body[0])).toHaveLength(2);
+  expect(tinted.pictures.map(([key]) => key)).toEqual(expect.arrayContaining([
+    'mount-destrier/frost-2-horse-halt-1', 'mount-destrier/storm-1-mane-1', 'mount-destrier/storm-1-tail-1',
+  ]));
   const hit = draw({ ...moving, look: '', hitAt: 0, flags: FLAG.flash }, true);
   expect(hit.shapes.some(([key]) => key === body[0])).toBe(true);
-  expect([...hit.pictures, ...hit.shapes, ...tinted.pictures].some(([key]) => /horse-|mane-|tail-/.test(key))).toBe(false);
+  expect(hit.shapes.some(([key]) => key === 'rider/knight-greatsword')).toBe(true);
+  expect([...hit.pictures, ...hit.shapes, ...tinted.pictures].some(([key]) =>
+    /\/(edge-|rim-)?(horse|mane|tail)-/.test(key))).toBe(false);
 });

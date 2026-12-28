@@ -168,6 +168,13 @@
    "height": 436,
    "bytes": 131398,
    "sha256": "4ba28ec6416cd7794639ced8e19308c4b7a4af62b34e4aeb477fc402f9de8d57"
+  },
+  {
+   "file": "rider-carry.webp",
+   "width": 353,
+   "height": 563,
+   "bytes": 61082,
+   "sha256": "7c1192cfd663ed7f6169b6f6c83cebb22410dc68c76ddeb65f16c279dd4546a6"
   }
  ],
  "parts": {
@@ -8405,6 +8412,141 @@
    "from": [
     "assets-src/field-loot/original/loot_sheet_t1.png"
    ]
+  },
+  "rider/edge-knight-longbow": {
+   "sheet": 21,
+   "w": 95,
+   "h": 160,
+   "wL": 0.7238637572254335,
+   "hL": 1.2207504761904762,
+   "ax": 0.4034202421052631,
+   "ay": 0.6076276249999999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/longbow.png"
+   ],
+   "x": 3,
+   "y": 3
+  },
+  "rider/knight-longbow": {
+   "sheet": 21,
+   "w": 93,
+   "h": 158,
+   "wL": 0.7086245202312139,
+   "hL": 1.2054910952380953,
+   "ax": 0.4013432580645161,
+   "ay": 0.6089899999999999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/longbow.png"
+   ],
+   "x": 104,
+   "y": 3
+  },
+  "rider/rim-knight-longbow": {
+   "sheet": 21,
+   "w": 90,
+   "h": 156,
+   "wL": 0.6857656647398844,
+   "hL": 1.1902317142857144,
+   "ax": 0.41472136666666665,
+   "ay": 0.616797564102564,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/longbow.png"
+   ],
+   "x": 203,
+   "y": 3
+  },
+  "rider/edge-knight-greatsword": {
+   "sheet": 21,
+   "w": 180,
+   "h": 128,
+   "wL": 1.3715313294797689,
+   "hL": 0.976600380952381,
+   "ax": 0.2129162388888889,
+   "ay": 0.6345345312499999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "public/assets/items/greatsword.webp"
+   ],
+   "x": 3,
+   "y": 169
+  },
+  "rider/edge-knight-spiked_flail": {
+   "sheet": 21,
+   "w": 161,
+   "h": 128,
+   "wL": 1.2267585780346821,
+   "hL": 0.976600380952381,
+   "ax": 0.23804299999999998,
+   "ay": 0.6345345312499999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/spiked_flail.png"
+   ],
+   "x": 189,
+   "y": 169
+  },
+  "rider/knight-greatsword": {
+   "sheet": 21,
+   "w": 178,
+   "h": 126,
+   "wL": 1.3562920924855493,
+   "hL": 0.961341,
+   "ax": 0.2096905786516854,
+   "ay": 0.63667,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "public/assets/items/greatsword.webp"
+   ],
+   "x": 3,
+   "y": 303
+  },
+  "rider/knight-spiked_flail": {
+   "sheet": 21,
+   "w": 159,
+   "h": 126,
+   "wL": 1.2115193410404625,
+   "hL": 0.961341,
+   "ax": 0.2347479433962264,
+   "ay": 0.63667,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/spiked_flail.png"
+   ],
+   "x": 187,
+   "y": 303
+  },
+  "rider/rim-knight-greatsword": {
+   "sheet": 21,
+   "w": 176,
+   "h": 125,
+   "wL": 1.3410528554913295,
+   "hL": 0.9537113095238096,
+   "ax": 0.21207342613636362,
+   "ay": 0.6417633599999999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "public/assets/items/greatsword.webp"
+   ],
+   "x": 3,
+   "y": 435
+  },
+  "rider/rim-knight-spiked_flail": {
+   "sheet": 21,
+   "w": 159,
+   "h": 125,
+   "wL": 1.2115193410404625,
+   "hL": 0.9537113095238096,
+   "ax": 0.2347479433962264,
+   "ay": 0.6417633599999999,
+   "from": [
+    "assets-src/rider/original/t2_rider.png",
+    "assets-src/rider/carry/spiked_flail.png"
+   ],
+   "x": 185,
+   "y": 435
   }
  },
  "looks": [],
@@ -9022,7 +9164,10 @@
   "assets-src/field-loot/pickup_keg.png": "efb7e1ae99b608f7aa8adcd80e1c664b0ce6e78e880fb321d597ccc928e21338",
   "assets-src/field-loot/pickup_phial.png": "7d41d27a038ff983a75268b251fa8ccc1829e0481017fc40e92b260ce063372c",
   "assets-src/field-loot/pouch.png": "ec881472f2496acd17d7376ddc5784466e669ceb62056dc8fa0422cd5c91eeba",
-  "assets-src/field-loot/purse.png": "18b35519293889c23d7752d5bcaf81f24c113cf87e892a3dfe153b45eb9e79f5"
+  "assets-src/field-loot/purse.png": "18b35519293889c23d7752d5bcaf81f24c113cf87e892a3dfe153b45eb9e79f5",
+  "public/assets/items/greatsword.webp": "c1d01972c450c97f2e3b40abe4f15a36cf49f3283b0dd1c3531411b21937b78d",
+  "assets-src/rider/carry/longbow.png": "610c868d0e2326957c2f7f5b1417b6991090dac29476ba0531f2828bd8100e96",
+  "assets-src/rider/carry/spiked_flail.png": "13863100e1e34e48ce434cd2a7af365084dc2cb0a24ca2f5967c33ba4526126f"
  },
  "originals": {
   "assets-src/body-ice/original/t2_ice.png": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b",
@@ -9184,7 +9329,10 @@
   "assets-src/field-loot/original/gem_sheet_t2.png": "0cb1df04a4bc640c6739b4ce52a1dc9de1123cec1456dfe2acc5511d7667e009",
   "assets-src/field-loot/original/loot_sheet_t1.png": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
   "assets-src/field-loot/original/pickup_keg_t2.png": "539f3e825eb19a39eee229a3acedba140304a63088a3f16d383c2d9b1f3fd3c0",
-  "assets-src/field-loot/original/pickup_sheet_t1.png": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91"
+  "assets-src/field-loot/original/pickup_sheet_t1.png": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
+  "public/assets/items/greatsword.webp": "c1d01972c450c97f2e3b40abe4f15a36cf49f3283b0dd1c3531411b21937b78d",
+  "assets-src/rider/carry/longbow.png": "610c868d0e2326957c2f7f5b1417b6991090dac29476ba0531f2828bd8100e96",
+  "assets-src/rider/carry/spiked_flail.png": "13863100e1e34e48ce434cd2a7af365084dc2cb0a24ca2f5967c33ba4526126f"
  },
  "groups": {
   "fx-cathedral": {
@@ -9417,5 +9565,5 @@
    ]
   }
  },
- "memoryBytes": 32786032
+ "memoryBytes": 33580988
 }
