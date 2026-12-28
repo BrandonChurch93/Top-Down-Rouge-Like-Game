@@ -901,6 +901,9 @@ function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   k.st = 'recover';
   k.until = bag.until;
   e.vel = { x: 0, y: 0 };
+  // A weapon can break the staff after the Caller has already acted this tick.
+  // Publish the new pose with the spent arc, not on the next enemy turn.
+  show(state, ctx, e);
 }
 
 /** The strike's first tick: the births and the links. */
