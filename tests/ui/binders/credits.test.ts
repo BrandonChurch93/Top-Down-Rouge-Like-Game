@@ -3,6 +3,8 @@
 // the state or from the layout as carried.
 import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import { ROADS } from '../../../src/app/roads';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { WELL, bind, creditsMoment, screens, show, shownView } from '../../../src/ui/binders/credits';
@@ -76,13 +78,23 @@ describe('the binder of the Credits', () => {
     }
   });
 
-  it('uses the awarded Gryphon on direct victory credits rather than the mount ridden into battle', () => {
+  it('carries the winning bow and equipped cloth onto the awarded Gryphon only in the finale', () => {
     const state = runState();
+    state.meta.start.loadout.starter = 'longbow';
     state.stats.lordKilled = { card: 'The Dawn Archon', mount: 'mount_gryphon', opensLand: null };
     expect(state.meta.start.loadout.mount).not.toBe(state.stats.lordKilled.mount);
-    const elements = boundBy(bind, SCREEN, fileOf(SCREEN, 'first_viewing'), state);
+    const cloth = 'horse_cloth_midnight_chevrons';
+    const account = { ...emptyKept(), look: { 'Horse Cloth': cloth } };
+    const file = fileOf(SCREEN, 'first_viewing');
+    const where = { family: file.shape, moments: [], paused: false, bindings: {} };
+    const view = ROADS[SCREEN]!.view(account, { finale: true }, where);
+    const elements = structuredClone(file.elements);
+    bind(elements, { screen: SCREEN, state, file, ui: freshRunUi(), view });
     expect(kids(named(elements, WELL)!).map(el => el.text_key)).toEqual(['menu.ending.title']);
-    expect(named(elements, 'preview rider, mount and weapon')!.picture).toBe(composedPicture('mount_gryphon'));
+    expect(named(elements, 'preview rider, mount and weapon')).toMatchObject({
+      picture: composedPicture('mount_gryphon'), starter: 'longbow', wears: cloth,
+    });
+    expect(ROADS[SCREEN]!.view(account, undefined, where)).not.toHaveProperty('cloth');
     expect([...each(elements)].some(el => el.part?.startsWith('art.title.'))).toBe(false);
   });
 
