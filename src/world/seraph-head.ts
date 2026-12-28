@@ -37,7 +37,7 @@ export function seraphHead(fight: BossFight): SeraphHead | undefined {
 const INK = 0x211825, GOLD = 0xe9b655, MARBLE = 0xfff2d8, SHADE = 0xa59994;
 
 /** Neutral floor inlay below the actual damage marks. */
-export function paintSeraphHead(cue: SeraphHead, sink: WorldSink): void {
+export function paintSeraphHead(cue: SeraphHead, sink: WorldSink, drawHead = true): void {
   const { ring, hand, head } = cue;
   const stroke = Math.max(.025, 1.4 * (sink.pixelL ?? 0));
   if (hand !== null) {
@@ -65,14 +65,20 @@ export function paintSeraphHead(cue: SeraphHead, sink: WorldSink): void {
       sink.add('box', u, v, 1.6*stroke, length*.85, a, MARBLE, 1);
     }
   }
-  // Fallen statue, tilted on its cheek. The crack, closed eyes and
-  // scalloped curls all share the block's origin, not the dive bearing.
-  const tilt = -.42, c = Math.cos(tilt), s = Math.sin(tilt);
+  if (!drawHead) return;
+  sink.add('disc', x, y, r, r*.89, 0, INK, .66);
+  statueFace(sink, x, y, r, 1, 1, false);
+}
+
+/** Tip the closed-eyed face onto its cheek as the head falls. The contact
+ * shadow belongs to the caller, never to the face in flight. */
+export function statueFace(sink: WorldSink, x: number, y: number, r: number,
+  fall: number, alpha: number, cracked: boolean): void {
+  const tilt = -.42 * fall * fall, c = Math.cos(tilt), s = Math.sin(tilt);
   function cut(shape: 'disc' | 'box' | 'tri', u: number, v: number, w: number, h: number,
     colour: number, angle = 0): void {
-    sink.add(shape, x + r*(c*u - s*v), y + r*(s*u + c*v), r*w, r*h, tilt + angle, colour, 1);
+    sink.add(shape, x + r*(c*u - s*v), y + r*(s*u + c*v), r*w, r*h, tilt + angle, colour, alpha);
   }
-  sink.add('disc', x, y, r, r*.89, 0, INK, .66);
   cut('disc', 0, .02, .81, .98, INK);
   cut('disc', 0, .02, .73, .9, SHADE);
   cut('disc', .09, .09, .63, .81, MARBLE);
@@ -88,5 +94,11 @@ export function paintSeraphHead(cue: SeraphHead, sink: WorldSink): void {
   for (const [u, v, a] of [[-.28, -.56, -.63], [-.25, -.32, .48], [-.23, -.12, -.7]] as const) {
     cut('box', u, v, .13, .34, 0x75451e, a);
     cut('box', u, v, .075, .34, GOLD, a);
+  }
+  // The gold repair is original. A lane hit opens the opposite temple.
+  if (cracked) {
+    cut('box', .46, -.48, .085, .39, INK, .68);
+    cut('box', .39, -.24, .08, .24, INK, -.47);
+    cut('box', .36, -.085, .065, .2, INK, .91);
   }
 }
