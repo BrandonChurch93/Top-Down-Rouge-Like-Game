@@ -113,6 +113,8 @@ export interface Kit {
    * ledger counted it; the list is the app's to give.
    */
   ask?(address: string): void;
+  /** Ask for one picture and wait only if it is in flight. A fault must not block navigation. */
+  takePicture?(address: string): Promise<void> | undefined;
   /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
   asked?(): Promise<void>;
   /**
@@ -923,13 +925,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
+  const takePicture = (address: string): Promise<void> | undefined => {
+    if (textures.has(address) || faults.includes(address)) return;
+    ask(address);
+    return coming.get(address);
+  };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
   const card = (send: (picture: Texture) => void): void => {
     toCard = send;
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
