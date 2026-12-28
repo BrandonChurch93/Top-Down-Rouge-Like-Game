@@ -6,6 +6,7 @@ import { baronBend } from './baron-attack';
 import { callBend } from './call-field';
 import { echoDiveBend } from './echo-dive';
 import { eliteCloseBend } from './elite-close';
+import { graspBend } from './elite-la3';
 import { elitePairBend } from './elite-pair';
 import { eliteVolleyBend } from './elite-volley';
 import { eruptBend } from './erupt-body';
@@ -264,6 +265,7 @@ export function fieldBend(item: WorldItem, sink: WorldSink, key: string, x: numb
     ?? ramBend(item, sink, key, x, y, w, h, rot);
   if (shared) return shared;
   if (elite) return echoDiveBend(item, sink, key, x, y, w, h, rot)
+    ?? (land === '3' ? graspBend(item, sink, key, w, h, rot) : undefined)
     ?? eliteCloseBend(item, sink, key, x, y, w, h, rot)
     ?? elitePairBend(item, sink, key, x, y, w, h, rot)
     ?? eliteVolleyBend(item, sink, key, x, y, w, h, rot);
