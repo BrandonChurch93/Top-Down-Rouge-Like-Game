@@ -172,6 +172,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = air ? 0.42 : 0;
     }
   }
+  // The tier changes only the paint. Keep the resolved pose's footprint,
+  // including its fall, even when only some tougher cuts are loaded.
+  if (item.picture === 2 && (item.form === 'regular' || item.form === 'event' || item.form === 'child')) {
+    const toughKey = key + '_tough';
+    const cut = frameInfo(toughKey);
+    if (cut && cut.w > 0 && cut.h > 0) key = toughKey;
+  }
   const shadow = frameInfo(SHADOW_FRAME);
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
