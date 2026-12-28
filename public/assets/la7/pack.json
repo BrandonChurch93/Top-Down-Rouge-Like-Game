@@ -172,6 +172,14 @@
    "height": 652,
    "bytes": 326360,
    "sha256": "dce8230707360ee6e7f45bb12df4442646d7baba2c6f647f0e2c9c7be34b1342"
+  },
+  {
+   "file": "field-la7-dread.webp",
+   "group": "field-dread",
+   "width": 1304,
+   "height": 1496,
+   "bytes": 1680516,
+   "sha256": "04bf86e0b65df37511d674743713d02e99a1b98262827509bd2c8017d02bba3c"
   }
  ],
  "parts": {
@@ -227,6 +235,11 @@
    "edge": "baked"
   },
   "finale-la7": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la7-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6093,6 +6106,366 @@
     "pipeline/art/finale_la7.py",
     "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
    ]
+  },
+  "field-la7-dread/enemy_la7_spore_duchess": {
+   "sheet": 22,
+   "x": 3,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_spore_duchess.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_spore_duchess_fall": {
+   "sheet": 22,
+   "x": 274,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_spore_duchess_strike": {
+   "sheet": 22,
+   "x": 545,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_spore_duchess_tell": {
+   "sheet": 22,
+   "x": 816,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_tell.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_lantern_courtier": {
+   "sheet": 22,
+   "x": 1087,
+   "y": 3,
+   "w": 193,
+   "h": 320,
+   "wL": 1.958706,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_lantern_courtier_fall": {
+   "sheet": 22,
+   "x": 3,
+   "y": 329,
+   "w": 193,
+   "h": 320,
+   "wL": 1.958706,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_lantern_courtier_strike": {
+   "sheet": 22,
+   "x": 202,
+   "y": 329,
+   "w": 193,
+   "h": 320,
+   "wL": 1.958706,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_lantern_courtier_tell": {
+   "sheet": 22,
+   "x": 401,
+   "y": 329,
+   "w": 193,
+   "h": 320,
+   "wL": 1.958706,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_tell.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hollow_herald": {
+   "sheet": 22,
+   "x": 600,
+   "y": 329,
+   "w": 147,
+   "h": 320,
+   "wL": 1.491864,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hollow_herald.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hollow_herald_fall": {
+   "sheet": 22,
+   "x": 753,
+   "y": 329,
+   "w": 147,
+   "h": 320,
+   "wL": 1.491864,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hollow_herald_strike": {
+   "sheet": 22,
+   "x": 906,
+   "y": 329,
+   "w": 147,
+   "h": 320,
+   "wL": 1.491864,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hollow_herald_tell": {
+   "sheet": 22,
+   "x": 1059,
+   "y": 329,
+   "w": 147,
+   "h": 320,
+   "wL": 1.491864,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_tell.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_briar_boggart": {
+   "sheet": 22,
+   "x": 3,
+   "y": 655,
+   "w": 320,
+   "h": 304,
+   "wL": 3.247595,
+   "hL": 3.085215,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_briar_boggart.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_briar_boggart_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 655,
+   "w": 320,
+   "h": 304,
+   "wL": 3.247595,
+   "hL": 3.085215,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_briar_boggart_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 655,
+   "w": 320,
+   "h": 304,
+   "wL": 3.247595,
+   "hL": 3.085215,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_briar_boggart_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 655,
+   "w": 320,
+   "h": 304,
+   "wL": 3.247595,
+   "hL": 3.085215,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_tell.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hob_horse_thief": {
+   "sheet": 22,
+   "x": 3,
+   "y": 965,
+   "w": 320,
+   "h": 290,
+   "wL": 3.247595,
+   "hL": 2.943133,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hob_horse_thief_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 965,
+   "w": 320,
+   "h": 290,
+   "wL": 3.247595,
+   "hL": 2.943133,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hob_horse_thief_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 965,
+   "w": 320,
+   "h": 290,
+   "wL": 3.247595,
+   "hL": 2.943133,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_hob_horse_thief_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 965,
+   "w": 320,
+   "h": 290,
+   "wL": 3.247595,
+   "hL": 2.943133,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_tell.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_deaths_head_moth": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1261,
+   "w": 320,
+   "h": 232,
+   "wL": 3.247595,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_deaths_head_moth_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1261,
+   "w": 320,
+   "h": 232,
+   "wL": 3.247595,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_fall.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_deaths_head_moth_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1261,
+   "w": 320,
+   "h": 232,
+   "wL": 3.247595,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_strike.png"
+   ]
+  },
+  "field-la7-dread/enemy_la7_deaths_head_moth_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1261,
+   "w": 320,
+   "h": 232,
+   "wL": 3.247595,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6646,7 +7019,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
   "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
-  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03"
+  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03",
+  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -6783,7 +7157,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
   "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
-  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03"
+  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03",
+  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -6830,7 +7205,16 @@
     21
    ],
    "memoryBytes": 1658688
+  },
+  "field-dread": {
+   "parts": [
+    "field-la7-dread"
+   ],
+   "sheets": [
+    22
+   ],
+   "memoryBytes": 7803136
   }
  },
- "memoryBytes": 63002724
+ "memoryBytes": 70805860
 }

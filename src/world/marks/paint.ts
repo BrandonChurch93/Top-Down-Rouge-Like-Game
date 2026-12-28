@@ -1485,6 +1485,18 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink));
+    // R8's dotted inner ticks stay on the same side through the R7 handover.
+    if (it.lingeringSector && !spent && card.kind === 'wedge' && card.hole > 0) {
+      const dot = TOLL_SIGNS.dotL / 2, rim = dot + w.surround;
+      const step = TOLL_SIGNS.stepL / card.hole;
+      const side = Math.floor((card.half - rim / card.hole) / step);
+      for (let j = -side; j <= side; j++) {
+        const angle = card.dir + j * step;
+        const x = card.x + card.hole * Math.cos(angle), y = card.y + card.hole * Math.sin(angle);
+        into.add('disc', x, y, rim, rim, 0, n.edge, 1);
+        into.add('disc', x, y, dot, dot, 0, n.palette.bright, 1);
+      }
+    }
   };
   const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   if (cuts.length === 0) {

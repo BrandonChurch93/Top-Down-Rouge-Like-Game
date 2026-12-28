@@ -172,6 +172,14 @@
    "height": 652,
    "bytes": 560230,
    "sha256": "f7a449468bd8547fe8649968bc7c5d612e637719b73f16193cdfa9c32ad11136"
+  },
+  {
+   "file": "field-la4-dread.webp",
+   "group": "field-dread",
+   "width": 1305,
+   "height": 1527,
+   "bytes": 2135058,
+   "sha256": "9d793549f9bdf9a536bb5289a711d27781e0f35e5fe601c8d14aa332649f3707"
   }
  ],
  "parts": {
@@ -227,6 +235,11 @@
    "edge": "baked"
   },
   "finale-la4": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la4-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6243,6 +6256,366 @@
     "pipeline/art/finale_la4.py",
     "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
    ]
+  },
+  "field-la4-dread/enemy_la4_sand_khan_of_the_jackals": {
+   "sheet": 22,
+   "x": 3,
+   "y": 3,
+   "w": 305,
+   "h": 320,
+   "wL": 3.095364,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_sand_khan_of_the_jackals_fall": {
+   "sheet": 22,
+   "x": 314,
+   "y": 3,
+   "w": 305,
+   "h": 320,
+   "wL": 3.095364,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_sand_khan_of_the_jackals_strike": {
+   "sheet": 22,
+   "x": 625,
+   "y": 3,
+   "w": 305,
+   "h": 320,
+   "wL": 3.095364,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_sand_khan_of_the_jackals_tell": {
+   "sheet": 22,
+   "x": 936,
+   "y": 3,
+   "w": 305,
+   "h": 320,
+   "wL": 3.095364,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals_tell.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_jackal_sun_archer": {
+   "sheet": 22,
+   "x": 3,
+   "y": 329,
+   "w": 320,
+   "h": 266,
+   "wL": 3.247595,
+   "hL": 2.699564,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_jackal_sun_archer_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 266,
+   "wL": 3.247595,
+   "hL": 2.699564,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_jackal_sun_archer_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 329,
+   "w": 320,
+   "h": 266,
+   "wL": 3.247595,
+   "hL": 2.699564,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_jackal_sun_archer_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 329,
+   "w": 320,
+   "h": 266,
+   "wL": 3.247595,
+   "hL": 2.699564,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer_tell.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_giant_dune_scorpion_tell": {
+   "sheet": 22,
+   "x": 3,
+   "y": 601,
+   "w": 321,
+   "h": 243,
+   "wL": 3.257744,
+   "hL": 2.466143,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion_tell.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_giant_dune_scorpion": {
+   "sheet": 22,
+   "x": 330,
+   "y": 601,
+   "w": 320,
+   "h": 243,
+   "wL": 3.247595,
+   "hL": 2.466143,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_giant_dune_scorpion_fall": {
+   "sheet": 22,
+   "x": 656,
+   "y": 601,
+   "w": 320,
+   "h": 243,
+   "wL": 3.247595,
+   "hL": 2.466143,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_giant_dune_scorpion_strike": {
+   "sheet": 22,
+   "x": 982,
+   "y": 601,
+   "w": 320,
+   "h": 243,
+   "wL": 3.247595,
+   "hL": 2.466143,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_cinder_dung_roller": {
+   "sheet": 22,
+   "x": 3,
+   "y": 850,
+   "w": 320,
+   "h": 235,
+   "wL": 3.247595,
+   "hL": 2.384953,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_cinder_dung_roller_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 850,
+   "w": 320,
+   "h": 235,
+   "wL": 3.247595,
+   "hL": 2.384953,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_cinder_dung_roller_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 850,
+   "w": 320,
+   "h": 235,
+   "wL": 3.247595,
+   "hL": 2.384953,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_cinder_dung_roller_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 850,
+   "w": 320,
+   "h": 235,
+   "wL": 3.247595,
+   "hL": 2.384953,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller_tell.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_gold_thief_on_a_sand_strider": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1091,
+   "w": 320,
+   "h": 218,
+   "wL": 3.247595,
+   "hL": 2.212424,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_gold_thief_on_a_sand_strider_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1091,
+   "w": 320,
+   "h": 218,
+   "wL": 3.247595,
+   "hL": 2.212424,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_gold_thief_on_a_sand_strider_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1091,
+   "w": 320,
+   "h": 218,
+   "wL": 3.247595,
+   "hL": 2.212424,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_gold_thief_on_a_sand_strider_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1091,
+   "w": 320,
+   "h": 218,
+   "wL": 3.247595,
+   "hL": 2.212424,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider_tell.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_great_roc": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1315,
+   "w": 320,
+   "h": 209,
+   "wL": 3.247595,
+   "hL": 2.121086,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_great_roc.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_great_roc_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1315,
+   "w": 320,
+   "h": 209,
+   "wL": 3.247595,
+   "hL": 2.121086,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_great_roc_fall.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_great_roc_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1315,
+   "w": 320,
+   "h": 209,
+   "wL": 3.247595,
+   "hL": 2.121086,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_great_roc_strike.png"
+   ]
+  },
+  "field-la4-dread/enemy_la4_great_roc_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1315,
+   "w": 320,
+   "h": 209,
+   "wL": 3.247595,
+   "hL": 2.121086,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_great_roc_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6805,7 +7178,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
   "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
-  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9"
+  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9",
+  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -6951,7 +7325,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
   "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
-  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9"
+  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9",
+  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -6998,7 +7373,16 @@
     21
    ],
    "memoryBytes": 2276784
+  },
+  "field-dread": {
+   "parts": [
+    "field-la4-dread"
+   ],
+   "sheets": [
+    22
+   ],
+   "memoryBytes": 7970940
   }
  },
- "memoryBytes": 66763360
+ "memoryBytes": 74734300
 }

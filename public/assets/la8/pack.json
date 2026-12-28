@@ -179,6 +179,14 @@
    "height": 801,
    "bytes": 458108,
    "sha256": "2a57c5cf6d9a18ee28e0e31cb31b3dc75b60d494bd696ceaed9d5c45d26ff690"
+  },
+  {
+   "file": "field-la8-dread.webp",
+   "group": "field-dread",
+   "width": 1593,
+   "height": 1232,
+   "bytes": 1843760,
+   "sha256": "563a43dad9d9799db9f7bd107ff4d651bea0605ec0cfc276aa800c6f92b15f61"
   }
  ],
  "parts": {
@@ -234,6 +242,11 @@
    "edge": "baked"
   },
   "finale-la8": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la8-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5945,6 +5958,366 @@
     "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_tell.png",
     "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_strike.png"
    ]
+  },
+  "field-la8-dread/enemy_la8_seraph_of_the_long_watch": {
+   "sheet": 23,
+   "x": 3,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_seraph_of_the_long_watch_fall": {
+   "sheet": 23,
+   "x": 305,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_seraph_of_the_long_watch_strike": {
+   "sheet": 23,
+   "x": 607,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_seraph_of_the_long_watch_tell": {
+   "sheet": 23,
+   "x": 909,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_tell.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_gold_seam_titan": {
+   "sheet": 23,
+   "x": 1211,
+   "y": 3,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_gold_seam_titan_fall": {
+   "sheet": 23,
+   "x": 3,
+   "y": 329,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_gold_seam_titan_strike": {
+   "sheet": 23,
+   "x": 262,
+   "y": 329,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_gold_seam_titan_tell": {
+   "sheet": 23,
+   "x": 521,
+   "y": 329,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_tell.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_smoke_chain_bearer": {
+   "sheet": 23,
+   "x": 780,
+   "y": 329,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_smoke_chain_bearer_fall": {
+   "sheet": 23,
+   "x": 984,
+   "y": 329,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_smoke_chain_bearer_strike": {
+   "sheet": 23,
+   "x": 1188,
+   "y": 329,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_smoke_chain_bearer_tell": {
+   "sheet": 23,
+   "x": 1392,
+   "y": 329,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_tell.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_hierarch_of_the_host": {
+   "sheet": 23,
+   "x": 3,
+   "y": 655,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_hierarch_of_the_host_fall": {
+   "sheet": 23,
+   "x": 193,
+   "y": 655,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_hierarch_of_the_host_strike": {
+   "sheet": 23,
+   "x": 383,
+   "y": 655,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_hierarch_of_the_host_tell": {
+   "sheet": 23,
+   "x": 573,
+   "y": 655,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_tell.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_arbiter_of_rays": {
+   "sheet": 23,
+   "x": 763,
+   "y": 655,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_arbiter_of_rays_fall": {
+   "sheet": 23,
+   "x": 951,
+   "y": 655,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_arbiter_of_rays_strike": {
+   "sheet": 23,
+   "x": 1139,
+   "y": 655,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_arbiter_of_rays_tell": {
+   "sheet": 23,
+   "x": 1327,
+   "y": 655,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_tell.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_treasury_chariot": {
+   "sheet": 23,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_treasury_chariot_fall": {
+   "sheet": 23,
+   "x": 329,
+   "y": 981,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_fall.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_treasury_chariot_strike": {
+   "sheet": 23,
+   "x": 655,
+   "y": 981,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_strike.png"
+   ]
+  },
+  "field-la8-dread/enemy_la8_treasury_chariot_tell": {
+   "sheet": 23,
+   "x": 981,
+   "y": 981,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6503,7 +6876,8 @@
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_tell.png": "ba26684c9f78cd21881b6ee86427e3d1a9855c478ccfa17fa49464088f457d4b",
   "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
-  "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989"
+  "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
+  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336"
  },
  "originals": {
   "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
@@ -6642,7 +7016,8 @@
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_tell.png": "ba26684c9f78cd21881b6ee86427e3d1a9855c478ccfa17fa49464088f457d4b",
   "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
-  "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989"
+  "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
+  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -6689,7 +7064,16 @@
     22
    ],
    "memoryBytes": 2582424
+  },
+  "field-dread": {
+   "parts": [
+    "field-la8-dread"
+   ],
+   "sheets": [
+    23
+   ],
+   "memoryBytes": 7850304
   }
  },
- "memoryBytes": 62695156
+ "memoryBytes": 70545460
 }
