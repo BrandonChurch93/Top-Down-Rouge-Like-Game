@@ -165,9 +165,6 @@ export function fireballFlight(book: FrameBook, settings: SettingsOf, radiusL: n
 
 // PICKS of the Frost Horn's look: shares.
 export const HORN = {
-  /** The gust is this share of the cone's length on the first tick and whole at `outBy` of its life. */
-  from: 0.5,
-  outBy: 0.3,
   /** From this share of the life on the gust thins and the dying gust shows; what is left of the gust on the last tick. */
   fadeFrom: 0.5,
   fadeTo: 0.15,
@@ -199,8 +196,8 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     const wide = Math.tan(item.arc) / Math.tan((deg * Math.PI) / HALF_TURN_DEG / 2);
     const late = clamp01((t - HORN.fadeFrom) / (1 - HORN.fadeFrom));
     twice(sink, `${HORN_PART}/after-${deg}`, after, item.x, item.y, after.wL * k, after.hL * k * wide, item.angle, late * HORN.after * brightness, HORN.body, HORN.glow);
-    const s = k * (HORN.from + (1 - HORN.from) * thrown(t / HORN.outBy));
-    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * s, gust.hL * s * wide, item.angle, (1 - late * (1 - HORN.fadeTo)) * brightness, HORN.body, HORN.glow);
+    // Wind-up is a separate tell. Chill and Freeze both hit the entire moving sector from tick one.
+    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, (1 - late * (1 - HORN.fadeTo)) * brightness, HORN.body, HORN.glow);
   };
 }
 
@@ -424,15 +421,19 @@ export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number)
     const light = (1 - late * (1 - CURSE.fadeTo)) * brightness;
     const n = Math.max(1, Math.round(reach / vine.wL));
     const each = reach / n;
-    const out = thrown(t / CURSE.outBy) * n;
+    // A one-tick thread records a hit, not a flight. Both ends must be visible before
+    // the struck body can disappear; the retained frames only swell and fade the hit.
+    const contact = item.stateSince !== undefined && item.stateSince === item.until;
+    const arrival = contact ? 0 : CURSE.outBy;
+    const out = contact ? n : thrown(t / CURSE.outBy) * n;
     for (let i = 0; i < n; i++) {
       const shown = clamp01(out - i);
       if (shown <= 0) break;
       const at = each * (i + 0.5);
       twice(sink, `${CURSE_PART}/vine`, vine, item.x + ux * at, item.y + uy * at, each, vine.hL * (i % 2 === 0 ? 1 : -1), rot, shown * light, CURSE.body, CURSE.glow);
     }
-    if (t >= CURSE.outBy) {
-      const s = CURSE.strikeFrom + (1 - CURSE.strikeFrom) * thrown((t - CURSE.outBy) / (1 - CURSE.outBy));
+    if (t >= arrival) {
+      const s = CURSE.strikeFrom + (1 - CURSE.strikeFrom) * thrown((t - arrival) / (1 - arrival));
       twice(sink, `${CURSE_PART}/strike`, strike, item.x2, item.y2, strike.wL * s, strike.hL * s, turnOf(item.x2, item.y2), light, CURSE.body, CURSE.glow);
     }
   };
