@@ -6,8 +6,12 @@
 
 If you close the game tab, double-click the same launcher again. Keep the original Terminal window open. If Terminal shows the game address but the browser doesn’t open, visit [Dusk Knight](http://127.0.0.1:41739/). Don’t open Game/index.html directly.
 
-Before switching to a newer copy, save and leave, close the game tab and press Control-C in the old launcher’s Terminal window. Then open the new copy. If the address is busy, don’t stop unrelated programs.
-
 Use the same browser and profile each time. Saves live in that browser, not in the game folder.
 
 When finished, return to Terminal and press Control-C. To play again, double-click the launcher.
+
+## If the game won’t open
+
+- If Terminal can’t load Game/index.html or a script in Game/assets, extract the entire ZIP into a new folder. Don’t merge it with an older copy. Run Play Dusk Knight.command next to the newly extracted Game folder.
+- If another copy is running, pause any active ride in the old tab and choose Leave, then Save and Leave. Close that tab, press Control-C in the old launcher’s Terminal window, then double-click the new launcher.
+- If the address is busy, leave unrelated programs alone. Wait for the address to become available rather than changing the port, which would hide your saves.

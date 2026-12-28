@@ -9,17 +9,36 @@ use Digest::SHA;
 # Keep the same origin on every launch: changing the port hides the player's save.
 my $host = '127.0.0.1:41739';
 my $root = "$FindBin::Bin/Game";
-die "Keep the Game folder beside this launcher.\n" unless -f "$root/index.html" && !-l $root && !-l "$root/index.html";
+sub incomplete {
+    die "Dusk Knight cannot load Game/$_[0].\n"
+      . "Extract the entire ZIP into a new folder. Do not replace the old copy.\n"
+      . "Run Play Dusk Knight.command beside Game. Use the same browser profile for your saves.\n";
+}
+incomplete('index.html') unless -f "$root/index.html" && !-l $root && !-l "$root/index.html";
 # The built page names its versioned scripts. Remember this copy at startup,
 # not the files a later extraction might put in its place.
-open my $page, '<:raw', "$root/index.html" or die "Cannot read the game page.\n";
-my $copy = Digest::SHA->new(256)->add($root, "\0")->addfile($page)->hexdigest;
+open my $page, '<:raw', "$root/index.html" or incomplete('index.html');
+my $html = do { local $/; <$page> };
 close $page;
+my $copy = Digest::SHA::sha256_hex($root, "\0", $html);
+# The entry itself must load before Retry can appear. Check the build's
+# startup script sizes too, without scanning the art or opening a browser.
+my ($entry) = $html =~ m{<script\b[^>]*\bsrc=["'](?:\./|/)?(assets/[\w.~-]+\.js)["']};
+incomplete('index.html') unless $entry;
+my %scripts = ($entry => 0);
+while ($html =~ m{"(assets/[\w.~-]+\.js)"\s*:\s*(\d+)}g) {
+    $scripts{$1} = $2;
+}
+for my $script (sort keys %scripts) {
+    my $file = "$root/$script";
+    incomplete($script) unless !-l "$root/assets" && !-l $file && -f $file && -r $file && -s $file
+        && (!$scripts{$script} || -s $file == $scripts{$script});
+}
 # Revalidate warm land requests within this launch, never across player upgrades.
 my $launch = Digest::SHA::sha256_hex($copy, $$, time, rand());
 $SIG{PIPE} = 'IGNORE';
 
-sub same_game {
+sub running_copy {
     # A busy port alone is not permission to open whatever is listening there.
     local $SIG{ALRM} = sub { die "Timeout\n" };
     my $match = eval {
@@ -31,7 +50,7 @@ sub same_game {
             sysread($peer, my $part, 1024) or last;
             $reply .= $part;
         }
-        $reply =~ /\AHTTP\/1\.1 200 OK\r\nX-Dusk-Knight-Copy: \Q$copy\E\r\n/;
+        $reply =~ /\AHTTP\/1\.1 200 OK\r\nX-Dusk-Knight-Copy: ([a-f0-9]{64})\r\n/ ? $1 : undef;
     };
     alarm 0;
     return $match;
@@ -39,8 +58,12 @@ sub same_game {
 
 my $server = IO::Socket::INET->new(LocalAddr => $host, Proto => 'tcp', Listen => 64, ReuseAddr => 1);
 unless ($server) {
-    die "Cannot open $host. If another Dusk Knight copy is running, stop it with Control-C in its Terminal window and try again. Leave unrelated programs alone.\n"
-        unless same_game();
+    my $running = running_copy();
+    die "Cannot open $host. Leave unrelated programs alone. Try again when the address is free.\n"
+        unless defined $running;
+    die "Another copy of Dusk Knight is running. In the old game, pause and choose Leave, then Save and Leave.\n"
+      . "Close its tab and press Control-C in its launcher Terminal. Then open this launcher again in the same browser profile.\n"
+        unless $running eq $copy;
     print "Dusk Knight is already running. Keep the original Terminal window open.\n";
 }
 my %mime = (
