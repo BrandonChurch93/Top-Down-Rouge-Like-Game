@@ -6,6 +6,22 @@
  "sheets": [
   {
    "file": "la7-0.webp",
+   "width": 615,
+   "height": 492,
+   "bytes": 233508,
+   "sha256": "7d5c0b7225d5c3ecec61c668d4752c28d658374c141635ce7362ea4d5d80ee62"
+  },
+  {
+   "file": "la7-1.webp",
+   "width": 768,
+   "height": 768,
+   "bytes": 223620,
+   "sha256": "98eaf8e6c220b6087ccce95b236c8520f5e1137f3275af178d01fc06765096a1",
+   "lossy": 92,
+   "repeat": true
+  },
+  {
+   "file": "la7-2.webp",
    "width": 768,
    "height": 1964,
    "bytes": 1160056,
@@ -13,7 +29,7 @@
    "group": "body-la7-giant-blackthorn-knight"
   },
   {
-   "file": "la7-1.webp",
+   "file": "la7-3.webp",
    "width": 1284,
    "height": 1304,
    "bytes": 1317656,
@@ -21,7 +37,7 @@
    "group": "body-la7-giant-gloam-hound"
   },
   {
-   "file": "la7-2.webp",
+   "file": "la7-4.webp",
    "width": 968,
    "height": 1920,
    "bytes": 1495372,
@@ -53,11 +69,15 @@
     "frames": 66,
     "recoloured": 0
    }
+  },
+  "floor-la7": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
   "body-la7-giant-blackthorn-knight/death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 646,
    "y": 848,
    "w": 121,
@@ -71,7 +91,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1170,
    "w": 121,
@@ -85,7 +105,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 123,
    "y": 1340,
    "w": 119,
@@ -99,7 +119,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 129,
    "y": 849,
    "w": 123,
@@ -113,7 +133,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 126,
    "y": 1018,
    "w": 123,
@@ -127,7 +147,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1300,
    "w": 120,
@@ -141,7 +161,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 160,
    "y": 179,
    "w": 150,
@@ -155,7 +175,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 312,
    "y": 321,
    "w": 144,
@@ -169,7 +189,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 541,
    "y": 1593,
    "w": 109,
@@ -183,7 +203,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 602,
    "y": 321,
    "w": 138,
@@ -197,7 +217,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 476,
    "y": 1,
    "w": 155,
@@ -211,7 +231,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-flinch-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 251,
    "y": 1141,
    "w": 122,
@@ -225,7 +245,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 630,
    "y": 1041,
    "w": 122,
@@ -239,7 +259,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 652,
    "y": 1745,
    "w": 115,
@@ -253,7 +273,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 497,
    "y": 1212,
    "w": 120,
@@ -267,7 +287,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 633,
    "y": 1,
    "w": 133,
@@ -281,7 +301,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 520,
    "w": 132,
@@ -295,7 +315,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 414,
    "y": 1779,
    "w": 108,
@@ -309,7 +329,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1769,
    "w": 94,
@@ -323,7 +343,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-rest-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 111,
    "y": 1637,
    "w": 106,
@@ -337,7 +357,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1,
    "w": 157,
@@ -351,7 +371,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 594,
    "y": 487,
    "w": 132,
@@ -365,7 +385,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 458,
    "y": 475,
    "w": 134,
@@ -379,7 +399,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 133,
    "y": 664,
    "w": 129,
@@ -393,7 +413,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 318,
    "y": 1,
    "w": 156,
@@ -407,7 +427,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-strike-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 151,
    "y": 361,
    "w": 138,
@@ -421,7 +441,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 400,
    "y": 659,
    "w": 129,
@@ -435,7 +455,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 249,
    "y": 1324,
    "w": 119,
@@ -449,7 +469,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-shove-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 254,
    "y": 968,
    "w": 124,
@@ -463,7 +483,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 524,
    "y": 1813,
    "w": 107,
@@ -477,7 +497,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1615,
    "w": 108,
@@ -491,7 +511,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 824,
    "w": 126,
@@ -505,7 +525,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 393,
    "y": 844,
    "w": 125,
@@ -519,7 +539,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 520,
    "y": 848,
    "w": 124,
@@ -533,7 +553,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 328,
    "y": 1556,
    "w": 112,
@@ -547,7 +567,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/edge-slam-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 219,
    "y": 1715,
    "w": 99,
@@ -561,7 +581,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 181,
    "w": 148,
@@ -575,7 +595,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 458,
    "y": 321,
    "w": 142,
@@ -589,7 +609,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 219,
    "y": 1497,
    "w": 107,
@@ -603,7 +623,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 631,
    "y": 150,
    "w": 136,
@@ -617,7 +637,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 318,
    "y": 174,
    "w": 153,
@@ -631,7 +651,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/flinch-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 375,
    "y": 1190,
    "w": 120,
@@ -645,7 +665,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 619,
    "y": 1226,
    "w": 120,
@@ -659,7 +679,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 609,
    "y": 1409,
    "w": 113,
@@ -673,7 +693,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 370,
    "y": 1371,
    "w": 118,
@@ -687,7 +707,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 135,
    "y": 521,
    "w": 131,
@@ -701,7 +721,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 268,
    "y": 659,
    "w": 130,
@@ -715,7 +735,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 660,
    "y": 665,
    "w": 106,
@@ -729,7 +749,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 320,
    "y": 1760,
    "w": 92,
@@ -743,7 +763,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/rest-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 113,
    "y": 1452,
    "w": 104,
@@ -757,7 +777,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 160,
    "y": 1,
    "w": 156,
@@ -771,7 +791,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 648,
    "w": 130,
@@ -785,7 +805,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 291,
    "y": 477,
    "w": 132,
@@ -799,7 +819,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 531,
    "y": 665,
    "w": 127,
@@ -813,7 +833,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 476,
    "y": 150,
    "w": 153,
@@ -827,7 +847,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-strike-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 362,
    "w": 136,
@@ -841,7 +861,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 264,
    "y": 785,
    "w": 127,
@@ -855,7 +875,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 490,
    "y": 1399,
    "w": 117,
@@ -869,7 +889,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/shove-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 506,
    "y": 1041,
    "w": 122,
@@ -883,7 +903,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 97,
    "y": 1824,
    "w": 105,
@@ -897,7 +917,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 652,
    "y": 1593,
    "w": 107,
@@ -911,7 +931,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 380,
    "y": 1012,
    "w": 124,
@@ -925,7 +945,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1004,
    "w": 123,
@@ -939,7 +959,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 126,
    "y": 1149,
    "w": 121,
@@ -953,7 +973,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1413,
    "w": 110,
@@ -967,7 +987,7 @@
    ]
   },
   "body-la7-giant-blackthorn-knight/slam-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 442,
    "y": 1570,
    "w": 97,
@@ -981,7 +1001,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 161,
    "y": 871,
    "w": 156,
@@ -995,7 +1015,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1156,
    "y": 790,
    "w": 127,
@@ -1009,7 +1029,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1053,
    "y": 654,
    "w": 163,
@@ -1023,7 +1043,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1080,
    "y": 395,
    "w": 180,
@@ -1037,7 +1057,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 467,
    "y": 1,
    "w": 230,
@@ -1051,7 +1071,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-strike-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 711,
    "y": 655,
    "w": 163,
@@ -1065,7 +1085,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 819,
    "y": 203,
    "w": 194,
@@ -1079,7 +1099,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 678,
    "y": 762,
    "w": 158,
@@ -1093,7 +1113,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/cutin-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 458,
    "w": 174,
@@ -1107,7 +1127,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 959,
    "y": 1035,
    "w": 167,
@@ -1121,7 +1141,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 465,
    "y": 1071,
    "w": 151,
@@ -1135,7 +1155,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 617,
    "y": 321,
    "w": 194,
@@ -1149,7 +1169,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 838,
    "y": 778,
    "w": 157,
@@ -1163,7 +1183,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1015,
    "y": 203,
    "w": 129,
@@ -1177,7 +1197,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 630,
    "w": 164,
@@ -1191,7 +1211,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 897,
    "y": 395,
    "w": 181,
@@ -1205,7 +1225,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1,
    "w": 231,
@@ -1219,7 +1239,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-strike-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 771,
    "y": 1175,
    "w": 164,
@@ -1233,7 +1253,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 231,
    "y": 132,
    "w": 196,
@@ -1247,7 +1267,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 735,
    "y": 383,
    "w": 160,
@@ -1261,7 +1281,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-cutin-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 371,
    "y": 447,
    "w": 176,
@@ -1275,7 +1295,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 541,
    "y": 599,
    "w": 168,
@@ -1289,7 +1309,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1065,
    "w": 152,
@@ -1303,7 +1323,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 178,
    "w": 196,
@@ -1317,7 +1337,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 234,
    "y": 1,
    "w": 231,
@@ -1331,7 +1351,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 175,
    "y": 600,
    "w": 180,
@@ -1345,7 +1365,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1161,
    "y": 1,
    "w": 121,
@@ -1359,7 +1379,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 618,
    "y": 1168,
    "w": 151,
@@ -1373,7 +1393,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 937,
    "y": 1179,
    "w": 144,
@@ -1387,7 +1407,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-flinch-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 724,
    "y": 529,
    "w": 172,
@@ -1401,7 +1421,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 997,
    "y": 790,
    "w": 157,
@@ -1415,7 +1435,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 699,
    "y": 1,
    "w": 229,
@@ -1429,7 +1449,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 311,
    "y": 1048,
    "w": 152,
@@ -1443,7 +1463,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 429,
    "y": 222,
    "w": 186,
@@ -1457,7 +1477,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 549,
    "y": 523,
    "w": 173,
@@ -1471,7 +1491,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pace-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 306,
    "w": 183,
@@ -1485,7 +1505,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pace-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 357,
    "y": 695,
    "w": 163,
@@ -1499,7 +1519,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pace-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 186,
    "y": 338,
    "w": 183,
@@ -1513,7 +1533,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 819,
    "y": 308,
    "w": 190,
@@ -1527,7 +1547,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 156,
    "y": 1022,
    "w": 153,
@@ -1541,7 +1561,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 898,
    "y": 654,
    "w": 153,
@@ -1555,7 +1575,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1080,
    "y": 528,
    "w": 173,
@@ -1569,7 +1589,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1128,
    "y": 1035,
    "w": 154,
@@ -1583,7 +1603,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-pounce-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 997,
    "y": 899,
    "w": 156,
@@ -1597,7 +1617,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 479,
    "y": 853,
    "w": 157,
@@ -1611,7 +1631,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 801,
    "y": 930,
    "w": 156,
@@ -1625,7 +1645,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-rest-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 328,
    "y": 835,
    "w": 149,
@@ -1639,7 +1659,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-step-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1146,
    "y": 297,
    "w": 120,
@@ -1653,7 +1673,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-step-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 930,
    "y": 1,
    "w": 229,
@@ -1667,7 +1687,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/edge-step-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 167,
    "y": 713,
    "w": 159,
@@ -1681,7 +1701,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 930,
    "y": 73,
    "w": 229,
@@ -1695,7 +1715,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 177,
    "y": 488,
    "w": 179,
@@ -1709,7 +1729,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 697,
    "y": 119,
    "w": 120,
@@ -1723,7 +1743,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 155,
    "y": 1172,
    "w": 150,
@@ -1737,7 +1757,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 307,
    "y": 1179,
    "w": 142,
@@ -1751,7 +1771,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/flinch-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 898,
    "y": 529,
    "w": 170,
@@ -1765,7 +1785,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 319,
    "y": 940,
    "w": 155,
@@ -1779,7 +1799,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 467,
    "y": 106,
    "w": 228,
@@ -1793,7 +1813,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1175,
    "w": 150,
@@ -1807,7 +1827,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 192,
    "y": 238,
    "w": 184,
@@ -1821,7 +1841,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 556,
    "w": 172,
@@ -1835,7 +1855,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pace-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 551,
    "y": 373,
    "w": 182,
@@ -1849,7 +1869,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pace-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 638,
    "y": 880,
    "w": 161,
@@ -1863,7 +1883,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pace-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 358,
    "y": 546,
    "w": 181,
@@ -1877,7 +1897,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 232,
    "w": 189,
@@ -1891,7 +1911,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 633,
    "y": 1019,
    "w": 152,
@@ -1905,7 +1925,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1083,
    "y": 1179,
    "w": 151,
@@ -1919,7 +1939,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 378,
    "y": 323,
    "w": 171,
@@ -1933,7 +1953,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 923,
    "w": 153,
@@ -1947,7 +1967,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/pounce-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 787,
    "y": 1040,
    "w": 155,
@@ -1961,7 +1981,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 476,
    "y": 963,
    "w": 155,
@@ -1975,7 +1995,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 522,
    "y": 744,
    "w": 154,
@@ -1989,7 +2009,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/rest-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 451,
    "y": 1180,
    "w": 148,
@@ -2003,7 +2023,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/step-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1146,
    "y": 204,
    "w": 119,
@@ -2017,7 +2037,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/step-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 107,
    "w": 228,
@@ -2031,7 +2051,7 @@
    ]
   },
   "body-la7-giant-gloam-hound/step-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 767,
    "w": 158,
@@ -2045,7 +2065,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1548,
    "w": 135,
@@ -2059,7 +2079,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1357,
    "w": 137,
@@ -2073,7 +2093,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 488,
    "y": 663,
    "w": 155,
@@ -2087,7 +2107,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 801,
    "y": 670,
    "w": 153,
@@ -2101,7 +2121,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 580,
    "y": 1346,
    "w": 138,
@@ -2115,7 +2135,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1003,
    "w": 145,
@@ -2129,7 +2149,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/cry-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 208,
    "y": 1,
    "w": 204,
@@ -2143,7 +2163,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1177,
    "w": 143,
@@ -2157,7 +2177,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 789,
    "y": 1,
    "w": 149,
@@ -2171,7 +2191,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 641,
    "y": 881,
    "w": 178,
@@ -2185,7 +2205,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 140,
    "y": 1547,
    "w": 136,
@@ -2199,7 +2219,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 418,
    "y": 1530,
    "w": 138,
@@ -2213,7 +2233,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 329,
    "y": 512,
    "w": 157,
@@ -2227,7 +2247,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 645,
    "y": 670,
    "w": 154,
@@ -2241,7 +2261,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 289,
    "y": 1236,
    "w": 140,
@@ -2255,7 +2275,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 303,
    "y": 878,
    "w": 147,
@@ -2269,7 +2289,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-cry-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1,
    "w": 205,
@@ -2283,7 +2303,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 293,
    "y": 1054,
    "w": 144,
@@ -2297,7 +2317,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 699,
    "w": 150,
@@ -2311,7 +2331,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 208,
    "y": 190,
    "w": 180,
@@ -2325,7 +2345,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 192,
    "w": 177,
@@ -2339,7 +2359,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 842,
    "w": 148,
@@ -2353,7 +2373,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 166,
    "y": 465,
    "w": 161,
@@ -2367,7 +2387,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 599,
    "y": 1159,
    "w": 143,
@@ -2381,7 +2401,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 834,
    "y": 1564,
    "w": 132,
@@ -2395,7 +2415,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-flinch-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 517,
    "y": 325,
    "w": 164,
@@ -2409,7 +2429,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 254,
    "y": 1760,
    "w": 131,
@@ -2423,7 +2443,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 558,
    "y": 1711,
    "w": 131,
@@ -2437,7 +2457,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 823,
    "y": 1746,
    "w": 129,
@@ -2451,7 +2471,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 788,
    "y": 299,
    "w": 167,
@@ -2465,7 +2485,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-strike-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 744,
    "y": 1225,
    "w": 162,
@@ -2479,7 +2499,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-strike-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 317,
    "y": 690,
    "w": 150,
@@ -2493,7 +2513,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 439,
    "y": 1190,
    "w": 139,
@@ -2507,7 +2527,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 414,
    "y": 1,
    "w": 186,
@@ -2521,7 +2541,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-hook-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 602,
    "y": 1,
    "w": 185,
@@ -2535,7 +2555,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 469,
    "y": 840,
    "w": 170,
@@ -2549,7 +2569,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 641,
    "y": 971,
    "w": 145,
@@ -2563,7 +2583,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 510,
    "w": 157,
@@ -2577,7 +2597,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 558,
    "y": 1544,
    "w": 138,
@@ -2591,7 +2611,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 431,
    "y": 1369,
    "w": 136,
@@ -2605,7 +2625,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 841,
    "y": 489,
    "w": 117,
@@ -2619,7 +2639,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 278,
    "y": 1601,
    "w": 124,
@@ -2633,7 +2653,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/edge-rest-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 452,
    "y": 1026,
    "w": 145,
@@ -2647,7 +2667,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 789,
    "y": 143,
    "w": 176,
@@ -2661,7 +2681,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 821,
    "y": 879,
    "w": 146,
@@ -2675,7 +2695,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 680,
    "y": 489,
    "w": 159,
@@ -2689,7 +2709,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 146,
    "y": 1184,
    "w": 141,
@@ -2703,7 +2723,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 691,
    "y": 1722,
    "w": 130,
@@ -2717,7 +2737,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/flinch-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 350,
    "w": 163,
@@ -2731,7 +2751,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 720,
    "y": 1404,
    "w": 129,
@@ -2745,7 +2765,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 404,
    "y": 1723,
    "w": 129,
@@ -2759,7 +2779,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1748,
    "w": 127,
@@ -2773,7 +2793,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 350,
    "y": 324,
    "w": 165,
@@ -2787,7 +2807,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-strike-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 517,
    "y": 486,
    "w": 161,
@@ -2801,7 +2821,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-strike-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 153,
    "y": 835,
    "w": 148,
@@ -2815,7 +2835,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 140,
    "y": 1369,
    "w": 137,
@@ -2829,7 +2849,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 602,
    "y": 151,
    "w": 184,
@@ -2843,7 +2863,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/hook-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 414,
    "y": 176,
    "w": 184,
@@ -2857,7 +2877,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 180,
    "y": 281,
    "w": 168,
@@ -2871,7 +2891,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 788,
    "y": 1039,
    "w": 144,
@@ -2885,7 +2905,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 160,
    "y": 648,
    "w": 155,
@@ -2899,7 +2919,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 279,
    "y": 1435,
    "w": 137,
@@ -2913,7 +2933,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 698,
    "y": 1563,
    "w": 134,
@@ -2927,7 +2947,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 851,
    "y": 1404,
    "w": 116,
@@ -2941,7 +2961,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 130,
    "y": 1749,
    "w": 122,
@@ -2955,7 +2975,7 @@
    ]
   },
   "body-la7-giant-redcap-cutthroat/rest-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 148,
    "y": 1022,
    "w": 143,
@@ -2966,6 +2986,104 @@
    "ay": 1,
    "from": [
     "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "floor-la7/base": {
+   "sheet": 1,
+   "x": 0,
+   "y": 0,
+   "w": 768,
+   "h": 768,
+   "wL": 7.794229,
+   "hL": 7.794229,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/clover": {
+   "sheet": 0,
+   "x": 413,
+   "y": 306,
+   "w": 141,
+   "h": 81,
+   "wL": 1.430972,
+   "hL": 0.822048,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/pair": {
+   "sheet": 0,
+   "x": 413,
+   "y": 389,
+   "w": 108,
+   "h": 75,
+   "wL": 1.096063,
+   "hL": 0.761155,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/sprig": {
+   "sheet": 0,
+   "x": 523,
+   "y": 389,
+   "w": 84,
+   "h": 71,
+   "wL": 0.852494,
+   "hL": 0.72056,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/stars": {
+   "sheet": 0,
+   "x": 282,
+   "y": 306,
+   "w": 129,
+   "h": 100,
+   "wL": 1.309187,
+   "hL": 1.014874,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/trail": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1,
+   "w": 613,
+   "h": 303,
+   "wL": 6.221175,
+   "hL": 3.075067,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
+   ]
+  },
+  "floor-la7/turn": {
+   "sheet": 0,
+   "x": 1,
+   "y": 306,
+   "w": 279,
+   "h": 184,
+   "wL": 2.831497,
+   "hL": 1.867367,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la7/original/la7.png"
    ]
   }
  },
@@ -3384,7 +3502,15 @@
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-1.png": "1030ae191ebc7aee57337dc964524d41d42b20f0eb6aeac106928cbe8e641f30",
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-2.png": "4d942217a9bf029b02d567054900c8d6f536f68794298e0e658ba542722a8c04",
   "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-3.png": "13941d24fbf3b5b499c161ea955a73603f3b3354ef449ec78dc03b889b7ac177",
-  "assets-src/body-la7-giant-redcap-cutthroat/part.json": "63f65bb257e620bcae9e735b0f1462731989d905f46a1889a95d59c34b13f93d"
+  "assets-src/body-la7-giant-redcap-cutthroat/part.json": "63f65bb257e620bcae9e735b0f1462731989d905f46a1889a95d59c34b13f93d",
+  "assets-src/floor-la7/base.png": "f4f7a2f37b6f4eb160cc7a0642c11ab8665feaa1e41ac85042b2c44b2150ab85",
+  "assets-src/floor-la7/clover.png": "39f3af6594fa2974d9539beb52c83dac0e371bdadf5d5225b7a0736304533379",
+  "assets-src/floor-la7/pair.png": "0a0675fa4b55b4087c17b9906d98977902f6899fe7d3c15ec487d4b060e1f29c",
+  "assets-src/floor-la7/part.json": "c2111244688b631982975b4bf56d5119d712dc8b8a5ff7e00928b65bd818afc2",
+  "assets-src/floor-la7/sprig.png": "f9b2f9ae2553833afa40652cdb4842fea7367fc3cd761d9c8b842f046345929e",
+  "assets-src/floor-la7/stars.png": "0a2747a7318350d9d3e16855a3b6a4d43db92c8a3c9f923d129eab8580df8a6e",
+  "assets-src/floor-la7/trail.png": "f5192bb98e14866ab8d80951fa359027dafe68a680128834a10c4b2b8e06bed8",
+  "assets-src/floor-la7/turn.png": "c678183632143325adf80d6207a2cb52b18d496ca1bc09c1434173c471680456"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -3423,7 +3549,8 @@
   "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png": "63b406ab699f372561aaa12d25bf58f4243356a9b093eae62373f96ccacead45",
   "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png": "b789edfad8043aa417c221db8fc1b854395f299049442a9abbe2743305e35069",
   "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png": "7c18e4356cd8b4d79d73f3fe0f6fea5ff28209edd19172d858fbf050052783cf",
-  "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png": "b693342ceff08388b579bfe092748a5e0f10195c7545d88e24c65dc6b7b03555"
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png": "b693342ceff08388b579bfe092748a5e0f10195c7545d88e24c65dc6b7b03555",
+  "assets-src/floor-la7/original/la7.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -3431,7 +3558,7 @@
     "body-la7-giant-blackthorn-knight"
    ],
    "sheets": [
-    0
+    2
    ],
    "memoryBytes": 6033408
   },
@@ -3440,7 +3567,7 @@
     "body-la7-giant-gloam-hound"
    ],
    "sheets": [
-    1
+    3
    ],
    "memoryBytes": 6697344
   },
@@ -3449,10 +3576,10 @@
     "body-la7-giant-redcap-cutthroat"
    ],
    "sheets": [
-    2
+    4
    ],
    "memoryBytes": 7434240
   }
  },
- "memoryBytes": 20164992
+ "memoryBytes": 23734608
 }

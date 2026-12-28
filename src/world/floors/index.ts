@@ -5,6 +5,11 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
 import { paintBlackwood } from './blackwood';
+import { paintFrostpeak } from './frostpeak';
+import { paintGloaming } from './gloaming';
+import { paintHighdawn } from './highdawn';
+import { paintAshFloor } from './la6';
+import { paintScorched } from './scorched';
 import { PACK, TILE_L, UNDER, deckOf, feetOf, floor, type Deck, type Foot } from './layout';
 import { paintRaisedSolids } from './raised';
 import { paintRingWalls } from './ring-wall';
@@ -64,6 +69,11 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
 export function paintFloors(): void {
   for (const land of LANDS) paint(PACK, 'ground', land, ANY, paintGround);
   paint('la2', 'ground', 'LA2', ANY, paintBlackwood);
+  paint('la4', 'ground', 'LA4', ANY, paintScorched);
+  paint('la5', 'ground', 'LA5', ANY, paintFrostpeak);
+  paintAshFloor();
+  paint('la7', 'ground', 'LA7', ANY, paintGloaming);
+  paint('la8', 'ground', 'LA8', ANY, paintHighdawn);
   // the things that lie on it (things.ts): the props, the gems, the gold
   paintThings();
   // the solid props that stand on it (solids.ts): the pillar, the tower, the wall
