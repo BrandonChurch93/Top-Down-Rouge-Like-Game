@@ -1,0 +1,82 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { enemyCardNumber } from '../../data/enemy-card-measures';
+import { lordNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const light = 'R6. First Light, The Dawn Archon';
+const ink = 0x171313, bronze = 0x985522, gold = 0xf0b74b, ivory = 0xffefd0;
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const point = it.card === 'R1', tell = it.state === 'tell';
+  if ((!point && it.card !== 'R6') || (!tell && it.state !== 'strike') ||
+      it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
+      it.stateSince === undefined || it.until === undefined) return;
+  const cut = point ? '/enemy_la8_the_dawn_archon' : '/enemy_la8_the_dawn_archon_phase3';
+  if (!key.endsWith(cut + (tell ? '_tell' : '_strike'))) return;
+  const now = sink.now ?? it.stateSince;
+  const age = now - it.stateSince, left = it.until - now;
+  if (age < 0 || left <= 0) return;
+  const still = (it.flags & FLAG.reduceMotion) !== 0;
+  const t = still ? .8 : age / (it.until - it.stateSince);
+  const c = Math.cos(rot), s = Math.sin(rot);
+
+  // Cut-local coordinates, from the top left before mirroring. Each blade
+  // pivots from its painted socket; neither bearing nor lift moves the feet.
+  function blade(u: number, v: number, a: number, length: number, width: number, metal: boolean) {
+    const dx = (u - .5)*w, dy = (v - 1)*h;
+    const bx = x + dx*c - dy*s, by = y + dx*s + dy*c;
+    const angle = rot + (w < 0 ? Math.PI - a : a);
+    const ux = Math.cos(angle), uy = Math.sin(angle);
+    function facet(start: number, end: number, breadth: number, offset: number, color: number) {
+      const d = (start + end)*h/2;
+      sink.add('tri', bx + d*ux - offset*h*uy, by + d*uy + offset*h*ux,
+        (end-start)*h, breadth*h, angle, color, 1);
+    }
+    facet(0, length, width, 0, ink);
+    facet(.009, length-.028, width-.019, 0, metal ? bronze : 0x947c66);
+    facet(.016, length-.05, width-.038, 0, metal ? gold : 0xe3cfad);
+    facet(.022, length-.074, width*.28, -.006, ivory);
+  }
+
+  if (point) {
+    // Follow the socket from the sloping waist grip to the level thrust.
+    // Keep the head attached even for a vertical aim in the ground plane.
+    const reach = tell ? .134 + .045*clamp((t-.28)*2) : .16 + .12*(1-t*t);
+    const pitch = tell ? -.28 + .08*t : .05 + .06*t*t;
+    blade(tell ? .765 : .80, tell ? .425 : .562,
+      pitch + .04*Math.sin(it.angle), reach, .076, true);
+    return;
+  }
+
+  // The two live spans are fixed. The role puts all extra travel allowance
+  // in the middle, so measuring beat two from stateSince would stamp early.
+  const first = ticksOf(lordNumber(light, 'firstOff_s'));
+  const last = ticksOf(enemyCardNumber(light, 'Strike', 'duration_s') - lordNumber(light, 'secondOn_s'));
+  const reel = ticksOf(.30);
+  let near = 0, far = 0;
+  if (tell) {
+    near = -.4*clamp(t*1.5);
+    far = -.32*clamp(t*1.5);
+  } else if (age < first) {
+    near = still ? 1 : 1 - .34*clamp((age-ticksOf(.12))/(first-ticksOf(.12)));
+  } else if (left <= last) {
+    far = still ? 1 : 1 - .32*(1-left/last);
+  } else if (!still) {
+    if (left <= last + reel) far = -.45*(1-(left-last)/reel);
+    else near = far = .035*Math.sin(2*Math.PI*(age-first)/ticksOf(.20));
+  }
+  // Overlapping, gold-backed flight feathers along the outer wing joints.
+  // The low wing in the phase III strike already hangs below its neighbour.
+  for (let i = 2; i >= 0; i--) {
+    const spread = i*.145;
+    blade(.29, .39+i*.049, Math.PI - ((tell ? .07 : .32) + spread + .57*near),
+      .435-i*.045, .125, false);
+    blade(.70, .405+i*.046, -.085 + spread + .94*far, .45-i*.052, .117, false);
+  }
+  // Short overlapping bronze coverts seat the fan against the shoulder plates.
+  blade(.315, .365, Math.PI - 1.37 + .24*near, .235, .083, true);
+  blade(.677, .36, 1.25 + .24*far, .23, .083, true);
+}
