@@ -842,8 +842,13 @@ export function createSaves(options: SavesOptions): Saves {
    * commits is that state and no other.
    */
   let halted = false;
-  /** No write is taken from this page: it reads only, or its loop has thrown. */
-  const refuses = (): boolean => readsOnly() || halted;
+  /**
+   * H6: a lock grant is not yet a fresh checkpoint. Keep the page read-only through the token transfer
+   * and the reread. Internal commits still use the actual claim (readsOnly). A second press shares the
+   * whole handoff, not just the lock wait, so it cannot queue another load over the new ride.
+   */
+  let taking: Promise<Opened> | null = null;
+  const refuses = (): boolean => readsOnly() || taking !== null || halted;
 
   /**
    * Retry save has found the store answering again and writes memory: until that write is through, the page
@@ -1345,7 +1350,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   return {
     open: () => queued(() => load()),
-    status: () => (returning ? 'cannotSave' : status),
+    status: () => (taking !== null ? 'elsewhere' : returning ? 'cannotSave' : status),
     local: () => local,
     account: () => account,
 
@@ -1658,9 +1663,13 @@ export function createSaves(options: SavesOptions): Saves {
 
     takeOver() {
       const asIs = (): Promise<Opened> => queued(async () => ({ status, local, run: offered() }));
+      if (taking !== null) return taking;
       if (tabs === undefined || !readsOnly()) return asIs();
       tabs.line.say(ASK);
-      return tabs.claim.wait(rules.takeOverReplyS).then((got) => (got ? queued(() => load(true)) : asIs()));
+      taking = tabs.claim.wait(rules.takeOverReplyS)
+        .then((got) => (got ? queued(() => load(true)) : asIs()))
+        .finally(() => { taking = null; });
+      return taking;
     },
 
     stopTakeOver() {
