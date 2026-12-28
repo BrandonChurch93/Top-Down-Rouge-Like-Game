@@ -500,7 +500,7 @@ export function createSaves(options: SavesOptions): Saves {
   function ownAccount(atOnce = false): Slot {
     if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
     const name = accountName(token);
-    // The final award may use the same-task token check only on the holder's
+    // A lord award may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
     if (atOnce && tabs !== undefined && name !== KEY.account) {
       const holder = token;
@@ -1514,10 +1514,10 @@ export function createSaves(options: SavesOptions): Saves {
       // (O2973); with no state handed the record goes, as before.
       runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
       runClearPending = end.state === undefined;
-      // The finished ride cannot use leave(). Persist the first finale's
-      // receipt, clear, Gryphon and pending presentation as one record before
+      // The finished ride cannot use leave(). Persist a first lord clear's
+      // receipt, mount and pending presentation as one record before
       // another browser task is needed. The normal pass still owns run cleanup.
-      if (status === 'saved' && !held && draft.pending.some(p => p.run_id === runId && p.ending)) {
+      if (status === 'saved' && !held && draft.pending.some(p => p.run_id === runId && (p.ending || p.mount !== ''))) {
         void commitAccount(true);
       }
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));

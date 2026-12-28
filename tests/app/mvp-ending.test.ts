@@ -32,16 +32,17 @@ function finalFight(): Modules {
   } } };
 }
 
-async function archonWin(tabs?: SavesOptions['tabs']) {
+async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!) {
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), ...(tabs ? { tabs } : {}) });
   await saves.open();
-  const last = LANDS.at(-1)!;
   const level = last.levels.at(-1)!.level;
   const id = levelId({ land: last.number, level });
-  expect(id).toBe('LA8.10');
   await saves.changeAccount((draft) => {
-    for (const land of LANDS) draft.clears[land.code] = land.levels.map((row) => row.level).filter((n) => land !== last || n !== level);
+    for (const land of LANDS) {
+      draft.clears[land.code] = land.levels.map((row) => row.level).filter((n) => land !== last || n !== level);
+      if (land === last) break;
+    }
   });
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: finalFight });
   core.rideAt(id, true);
@@ -59,7 +60,7 @@ async function archonWin(tabs?: SavesOptions['tabs']) {
 }
 
 async function firstClear() {
-  const win = await archonWin();
+  const win = await lordWin();
   const { core, saves, lord } = win;
   await saves.retry();
   expect(saves.account().pending).toMatchObject([{ mount: lord.mount, ending: true }]);
@@ -69,10 +70,14 @@ async function firstClear() {
   return win;
 }
 
-it('LA8.10: closing at Victory before Continue or another lock reply keeps the first clear', async () => {
+it.each([
+  { code: 'LA8.10', land: LANDS.at(-1)!, ending: true, next: '' },
+  { code: 'LA1.10', land: LANDS[0]!, ending: false, next: LANDS[1]!.code },
+])('$code: closing at Victory before Continue or another lock reply keeps the first clear', async ({ code, land, ending, next }) => {
   const web = browser();
   const tab = web.tab();
-  const { store, last, level, lord, id } = await archonWin(tab.tabs);
+  const { store, last, level, lord, id } = await lordWin(tab.tabs, land);
+  expect(id).toBe(code);
   // The browser answers a lock query in a later task. Snapshot at the first
   // boundary, without waiting on the settlement queue or asking for a retry.
   tab.freeze();
@@ -85,14 +90,14 @@ it('LA8.10: closing at Victory before Continue or another lock reply keeps the f
   expect(saved.clears[last.code]).toContain(level);
   expect(saved.unlocks.mounts.filter(m => m === lord.mount)).toHaveLength(1);
   expect(Object.values(saved.receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
-  expect(saved.pending).toMatchObject([{ mount: lord.mount, ending: true }]);
+  expect(saved.pending).toMatchObject([{ mount: lord.mount, ending, land: next }]);
   expect(fresh.canResume()).toBe(false);
   const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: finalFight });
   expect(page.act(MAIN_MENU)).toBe('screen');
   expect(page.act(VIEW_VICTORY)).toBe('screen');
   expect(page.screen().id).toBe('mount_won');
   expect(page.act(REVEAL)).toBe('screen');
-  expect(page.screen().id).toBe('campaign_ending');
+  expect(page.screen().id).toBe(ending ? 'campaign_ending' : 'world_map');
 }, RIDES_LOOP_MS);
 
 it('LA8.10: the last lord grants the mount, shows the painted finale and saves campaign credit after Credits', async () => {
