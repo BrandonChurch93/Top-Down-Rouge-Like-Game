@@ -13,9 +13,22 @@ const clamp = (p: number) => Math.max(0, Math.min(1, p));
 // the wings, then hold its tip at the foot anchor once the disk goes live.
 export function diveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.card !== dive || item.form !== 'regular' || item.deadAt !== undefined ||
+  if (item.form !== 'regular' || item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
-  if (item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
+  if (!item.card && !item.state) {
+    if (item.kind !== 'enemy' || '/' + item.look !== cut || item.pale !== undefined ||
+      item.flags & FLAG.untargetable || sink.now === undefined || !w || !(h > 0)) return;
+    const base = (key.startsWith('field-la3-tough/') ? 'field-la3-tough' : 'field-la3') + cut;
+    if (key !== base && key !== base + '_stride') return;
+    // Both cuts pivot at row 157 of 448. Keep the needle and legs below
+    // the hinge; the folded stride tip sits lower than the open tip.
+    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
+    const beat = Math.sin(2*Math.PI*age / ticksOf(.2) + item.id);
+    const x = Math.sign(w)*.05*h*beat, y = -.085*h*beat;
+    return { from: -.66*h, to: (key === base ? -.98 : -.86)*h,
+      dx: x*Math.cos(rot) - y*Math.sin(rot), dy: x*Math.sin(rot) + y*Math.cos(rot) };
+  }
+  if (item.card !== dive || item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const t = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (t < 0 || t >= span) return;
   const p = t / span;
