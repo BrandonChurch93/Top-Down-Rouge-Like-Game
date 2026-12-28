@@ -5,24 +5,59 @@ import { FLAG } from '../sheets/words';
 
 const run = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s');
 const radians = stepSeconds() * 2 * Math.PI;
+const roc = 'enemy_la4_great_roc';
+
+function rocTravel(item: WorldItem, key: string, now: number, cycle: number,
+  w: number, h: number, rot: number): PictureBend | undefined {
+  const { state, stateSince, until } = item;
+  // Flight to the centre ends on arrival, not on the nominal start tick.
+  if (stateSince === undefined || now < stateSince ||
+      (state !== 'toMiddle' && (until === undefined || now >= until))) return;
+  const open = (item.flags & FLAG.open) !== 0;
+  const cut = roc + (open ? '_open' : '');
+  if (key !== 'field-la4/'+cut && key !== 'field-la4-dread/'+cut) return;
+  let from: number, to: number, x: number, y: number;
+  if (open) {
+    if (item.pose === 'air' || (state !== 'perch' && state !== 'opening')) return;
+    // The folded tips already drag on the sand in the open cut. Breathe
+    // through the shoulders, leaving the column and lower feathers still.
+    const breath = Math.sin(1.45 * cycle);
+    from = .28; to = .57;
+    x = .012 * breath;
+    y = .034 * breath;
+  } else {
+    if (item.pose !== 'air' || (state !== 'flight' && state !== 'rest' && state !== 'toMiddle')) return;
+    // High primaries above the shoulder (row 80/209), with the lower
+    // hinge clear of the talons. Hover still needs a full downstroke.
+    const t = 1.22 * cycle;
+    from = .47; to = .94;
+    x = .061 * Math.sin(t);
+    y = .045 - .134 * Math.cos(t) + .025 * Math.sin(2*t);
+  }
+  const dx = Math.sign(w)*x*h, dy = y*h;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { from: -from*h, to: -to*h, dx: c*dx - s*dy, dy: s*dx + c*dy };
+}
 
 export function travelBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { look, state, speed, since } = item;
   if (item.kind !== 'enemy' || item.form !== 'boss' || item.card || item.deadAt !== undefined ||
       item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
-      item.pose === 'under' || item.pose === 'out' || item.pose === 'air' ||
-      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
-      !speed || speed <= 0 || since === undefined || sink.now === undefined ||
+      item.pose === 'under' || item.pose === 'out' ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
+      since === undefined || sink.now === undefined) return;
+  const age = sink.now - since - (item.heldTicks ?? 0);
+  if (age < 0) return;
+  const cycle = age * radians;
+  if (look === roc) return rocTravel(item, key, sink.now, cycle, w, h, rot);
+  if (item.pose === 'air' || item.flags & FLAG.open || !speed || speed <= 0 ||
       (key !== 'field-la4/'+look && key !== 'field-la4-dread/'+look)) return;
   if (state !== 'rest' && !(state === 'approach' && look === 'enemy_la4_giant_dune_scorpion') &&
       !(state === 'run' && look === 'enemy_la4_gold_thief_on_a_sand_strider')) return;
 
   // The Runner's run has no fixed end. Keep phase on the body's running
   // clock, not the attack window or instantaneous speed (which can jump).
-  const age = sink.now - since - (item.heldTicks ?? 0);
-  if (age < 0) return;
-  const cycle = age * radians;
   let from: number, to: number, x: number, y: number;
   switch (look) {
     case 'enemy_la4_giant_dune_scorpion': {

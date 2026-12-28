@@ -55,3 +55,48 @@ it.each(['Breaker', 'Marksman', 'Bombardier', 'Warlord', 'Runner'] as const)('tr
   }
   expect(samples).toBe(2);
 });
+
+it('beats through Skylord flight and hover, then breathes on the vulnerable cut', () => {
+  const lv = land.levels.find(l => l.fights.some(x => x.role === 'Skylord' && !x.strongerForm))!;
+  const f = bossFixture({ level: `LA4.${lv.level}` });
+  const e = enter(f, lv.fights.findIndex(x => x.role === 'Skylord' && !x.strongerForm));
+  const { state, ctx } = f;
+  const scene = new SceneModel();
+  const strokes = { flight: [], rest: [], toMiddle: [], perch: [], opening: [] } as Record<string, number[]>;
+  for (let i = 0; i < ctx.ticks(35); i++) {
+    tick(f);
+    state.run.gateTick = state.clock.tick;
+    scene.tick(state, ctx.takeEvents());
+    const item = scene.list(state, .5).find(x => x.id === e.id && x.kind === 'enemy')!;
+    const now = state.clock.tick + .5;
+    const open = !!(item.flags & FLAG.open);
+    const key = 'field-la4/' + item.look + (open ? '_open' : '');
+    const bend = (extra: Partial<WorldItem> = {}, cut = key) =>
+      travelBendLA4({ ...item, ...extra }, recorder(0, now).sink, cut, item.x, item.y, 1, 1, 0);
+    const samples = strokes[item.state!];
+    if (!samples || item.card) {
+      expect(bend()).toBeUndefined();
+      continue;
+    }
+    const grounded = item.state === 'perch' || item.state === 'opening';
+    expect(open).toBe(grounded);
+    expect(item.pose === 'air').toBe(!grounded);
+    const pose = bend();
+    expect(pose, item.state).toBeDefined();
+    if (!samples.length) {
+      expect(bend({ heldSince: now })).toBeUndefined();
+      expect(bend({ deadAt: now })).toBeUndefined();
+      expect(bend({ flags: item.flags | FLAG.reduceMotion })).toBeUndefined();
+      expect(bend({}, key + '_strike')).toBeUndefined();
+      expect(bend({ speed: 0 })).toEqual(pose);
+    }
+    samples.push(pose!.dy);
+    if (strokes.opening.length >= ctx.ticks(1)) break;
+  }
+  for (const [phase, samples] of Object.entries(strokes)) {
+    const range = Math.max(...samples) - Math.min(...samples);
+    expect(range, phase).toBeGreaterThan(0);
+    if (phase === 'flight' || phase === 'rest') expect(range).toBeGreaterThan(.12);
+    if (phase === 'perch' || phase === 'opening') expect(range).toBeLessThan(.08);
+  }
+});
