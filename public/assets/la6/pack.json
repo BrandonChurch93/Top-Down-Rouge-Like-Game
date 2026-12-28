@@ -50,6 +50,13 @@
    "height": 1818,
    "bytes": 1230544,
    "sha256": "db395a96fff7f19c71b8e189f43b9fc9b7bf1511487662cce432c38d893602df"
+  },
+  {
+   "file": "props-la6-0.webp",
+   "width": 936,
+   "height": 224,
+   "bytes": 258788,
+   "sha256": "2f4966c0c2bc712ccaaecf14773a50cd4e67cdf1a614d2ccde1c0e28b390d96e"
   }
  ],
  "parts": {
@@ -85,6 +92,10 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "props-la6": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
@@ -3111,6 +3122,281 @@
    "from": [
     "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens.png"
    ]
+  },
+  "props-la6/crate": {
+   "sheet": 6,
+   "x": 576,
+   "y": 102,
+   "w": 109,
+   "h": 104,
+   "wL": 1.106212,
+   "hL": 1.055468,
+   "ax": 0.499908,
+   "ay": 0.843846,
+   "from": [
+    "assets-src/props-la6/original/crate.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.097,
+    0.068,
+    0.068,
+    0.068,
+    0.068,
+    0.058,
+    0.049,
+    0.039,
+    0.01,
+    0.039,
+    0.145,
+    0.193,
+    0.799
+   ]
+  },
+  "props-la6/crate_break_0": {
+   "sheet": 6,
+   "x": 687,
+   "y": 102,
+   "w": 136,
+   "h": 111,
+   "wL": 1.380228,
+   "hL": 1.12651,
+   "ax": 0.496103,
+   "ay": 0.83,
+   "from": [
+    "assets-src/props-la6/original/crate_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la6/crate_break_1": {
+   "sheet": 6,
+   "x": 200,
+   "y": 153,
+   "w": 139,
+   "h": 60,
+   "wL": 1.410674,
+   "hL": 0.608924,
+   "ax": 0.500576,
+   "ay": 0.501167,
+   "from": [
+    "assets-src/props-la6/original/crate_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la6/food_barrel": {
+   "sheet": 6,
+   "x": 465,
+   "y": 76,
+   "w": 109,
+   "h": 145,
+   "wL": 1.106212,
+   "hL": 1.471567,
+   "ax": 0.500092,
+   "ay": 0.885379,
+   "from": [
+    "assets-src/props-la6/original/food_barrel.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.29,
+    0.2,
+    0.173,
+    0.159,
+    0.118,
+    0.104,
+    0.104,
+    0.097,
+    0.083,
+    0.173,
+    0.2,
+    0.304,
+    1
+   ]
+  },
+  "props-la6/food_barrel_break_0": {
+   "sheet": 6,
+   "x": 200,
+   "y": 1,
+   "w": 153,
+   "h": 150,
+   "wL": 1.552756,
+   "hL": 1.52231,
+   "ax": 0.473856,
+   "ay": 0.866267,
+   "from": [
+    "assets-src/props-la6/original/food_barrel_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la6/food_barrel_break_1": {
+   "sheet": 6,
+   "x": 465,
+   "y": 1,
+   "w": 173,
+   "h": 73,
+   "wL": 1.755731,
+   "hL": 0.740858,
+   "ax": 0.499075,
+   "ay": 0.499589,
+   "from": [
+    "assets-src/props-la6/original/food_barrel_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la6/long": {
+   "sheet": 6,
+   "x": 640,
+   "y": 1,
+   "w": 256,
+   "h": 99,
+   "wL": 2.598076,
+   "hL": 1.004725,
+   "ax": 0.5,
+   "ay": 0.83,
+   "from": [
+    "assets-src/props-la6/original/PR6.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.627,
+    0.162,
+    0.152,
+    0.152,
+    0.152,
+    0.182,
+    0.213,
+    0.506,
+    0.445,
+    0.506,
+    0.506,
+    0.314,
+    0.475,
+    0.465,
+    0.445,
+    0.445,
+    0.435,
+    0.415,
+    0.394,
+    0.394,
+    0.415,
+    0.405,
+    0.051,
+    0.041,
+    0.041,
+    0.071,
+    0.102,
+    0.495,
+    0.596,
+    0.637,
+    1
+   ]
+  },
+  "props-la6/medium": {
+   "sheet": 6,
+   "x": 1,
+   "y": 1,
+   "w": 197,
+   "h": 207,
+   "wL": 1.999301,
+   "hL": 2.100788,
+   "ax": 0.5,
+   "ay": 0.844976,
+   "from": [
+    "assets-src/props-la6/original/PR6.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.764,
+    0.706,
+    0.696,
+    0.614,
+    0.59,
+    0.527,
+    0.445,
+    0.372,
+    0.329,
+    0.3,
+    0.242,
+    0.174,
+    0.107,
+    0.073,
+    0.054,
+    0.029,
+    0.59,
+    0.566,
+    0.6,
+    0.706,
+    0.691,
+    0.711,
+    0.735,
+    1
+   ]
+  },
+  "props-la6/pillar": {
+   "sheet": 6,
+   "x": 355,
+   "y": 1,
+   "w": 108,
+   "h": 198,
+   "wL": 1.096063,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 0.875,
+   "from": [
+    "assets-src/props-la6/original/PR6.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.793,
+    0.061,
+    0.041,
+    0.026,
+    0.011,
+    0.011,
+    0.021,
+    0.041,
+    0.768,
+    0.819,
+    0.596,
+    0.627,
+    1
+   ]
+  },
+  "props-la6/small": {
+   "sheet": 6,
+   "x": 825,
+   "y": 102,
+   "w": 108,
+   "h": 115,
+   "wL": 1.096063,
+   "hL": 1.167105,
+   "ax": 0.5,
+   "ay": 0.84,
+   "from": [
+    "assets-src/props-la6/original/PR6.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.261,
+    0.2,
+    0.157,
+    0.114,
+    0.114,
+    0.096,
+    0.035,
+    0.105,
+    0.122,
+    0.14,
+    0.192,
+    0.244,
+    1
+   ]
   }
  },
  "looks": [
@@ -3533,7 +3819,18 @@
   "assets-src/field-la6/regular/enemy_la6_hellhound.png": "947f1673e4919d3b5bd6daa03c8d54893bcc82fbfa53e369f1eb4e1951f81fc0",
   "assets-src/field-la6/regular/enemy_la6_iron_juggernaut.png": "021882bf963b1920e2991f638ad8d18a55ad0907a1b818b0446ce829f60b8a7a",
   "assets-src/field-la6/regular/enemy_la6_magma_imp.png": "fec2ec59f79ab610e121d56eab5bd39c00907e13f64751ced2cd0c39de3ad159",
-  "assets-src/field-la6/regular/enemy_la6_obsidian_knight.png": "c71acce93cd89b3dfa948142fcd04b45fd4abbb9a58dcb0452ea43bf003487b2"
+  "assets-src/field-la6/regular/enemy_la6_obsidian_knight.png": "c71acce93cd89b3dfa948142fcd04b45fd4abbb9a58dcb0452ea43bf003487b2",
+  "assets-src/props-la6/crate.png": "363d4bfeff6e47b13928dfebe55b62baea739dff73b60a5433feb918bee36609",
+  "assets-src/props-la6/crate_break_0.png": "463f2926bae5313c7dfe0b93b91d89fa92495a1feb042a425851ade7a7eaed22",
+  "assets-src/props-la6/crate_break_1.png": "fa0f65497e2fa6267339066ab572763788779e401ea95a2fb6512ba598ab7bd2",
+  "assets-src/props-la6/food_barrel.png": "445168746604f750c9ae04711749cebf625b783b0448302e4284b60fdb1abee3",
+  "assets-src/props-la6/food_barrel_break_0.png": "189ac35469196b3c40ca28377e5b806d1d613729477cc6d38525fffe9e56474e",
+  "assets-src/props-la6/food_barrel_break_1.png": "3287f7c93dbfc248e797b77f343b034a1c6016f5c00075de1b9b1302712e0ad6",
+  "assets-src/props-la6/long.png": "a13032918f2e897bb4938948c23a339953d5cdbd6ed437c23edcf15808fd0136",
+  "assets-src/props-la6/medium.png": "2e9d8b158370c0a9ec2fcd3ecaf33c40b53418691aa51e2e320a7a08937e041e",
+  "assets-src/props-la6/part.json": "365c8a0af00fa621a055789e2050dbce8d4249a630d591b1818c68f95cfe4d26",
+  "assets-src/props-la6/pillar.png": "0f2a8461ff816d78d5cce89225d4c84e67f6e1bd0ee9123cb6cbbce6cd3ce4ab",
+  "assets-src/props-la6/small.png": "edc24d77c3e0875565cee235f72c7e6aa04ca8c3bedb6802c8dc99ade692f289"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -3593,7 +3890,14 @@
   "assets-src/field-la6/regular/enemy_la6_hellhound.png": "947f1673e4919d3b5bd6daa03c8d54893bcc82fbfa53e369f1eb4e1951f81fc0",
   "assets-src/field-la6/regular/enemy_la6_iron_juggernaut.png": "021882bf963b1920e2991f638ad8d18a55ad0907a1b818b0446ce829f60b8a7a",
   "assets-src/field-la6/regular/enemy_la6_magma_imp.png": "fec2ec59f79ab610e121d56eab5bd39c00907e13f64751ced2cd0c39de3ad159",
-  "assets-src/field-la6/regular/enemy_la6_obsidian_knight.png": "c71acce93cd89b3dfa948142fcd04b45fd4abbb9a58dcb0452ea43bf003487b2"
+  "assets-src/field-la6/regular/enemy_la6_obsidian_knight.png": "c71acce93cd89b3dfa948142fcd04b45fd4abbb9a58dcb0452ea43bf003487b2",
+  "assets-src/props-la6/original/PR6.png": "39918257cc1fb05e5fe9f3e23b2cf939ec1b16b08e85743f768c75eddaafe3e4",
+  "assets-src/props-la6/original/crate.png": "4248c4bfbbaad41f44b3fc82c2b097d50cf88ab248750f45d5a85d0aef49273f",
+  "assets-src/props-la6/original/crate_break_0.png": "cc6d1ed2ef2d3a504302949376f13ae622b367b5de86bec3df29ac9f456b9524",
+  "assets-src/props-la6/original/crate_break_1.png": "153d459515be65bb2a6da74d821140810fdd400328d11a28d2a636a2d73754fd",
+  "assets-src/props-la6/original/food_barrel.png": "8baf6e54dfc1fe5117e20d29371c0cfd991edd427e41158f8c5ddc00802d2075",
+  "assets-src/props-la6/original/food_barrel_break_0.png": "c2f269a1cd135969e3d67c40700a9a0904f91e448929c82c9d3855197705d90f",
+  "assets-src/props-la6/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -3624,5 +3928,5 @@
    "memoryBytes": 8816960
   }
  },
- "memoryBytes": 27126176
+ "memoryBytes": 27964832
 }

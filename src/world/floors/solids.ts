@@ -8,7 +8,6 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
-import { paintMire } from './mire';
 import made from './solids.json';
 import { shadowOf } from './things';
 import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot, sideOf, wallFootPainter, wallPainter } from './walls';
@@ -157,6 +156,18 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
   };
 }
 
+// These packs have one silhouette per class. The long frame is painted
+// horizontally; wornOf turns it along the actual collision capsule.
+export function paintObstacles(pack: string): void {
+  for (const cls of [...STONE_FOOT_CLASSES, PILLAR_CLASS]) {
+    const bodyL = SOLIDS.find(row => row.class === cls)!.bodyL;
+    const rows = [{ class: cls, frame: 'props-' + pack + '/' + cls, bodyL,
+      ...(cls === 'long' ? { angleDeg: 0 } : {}) }];
+    paint(pack, 'solid', cls, ANY, painterOf(rows));
+    if (cls !== PILLAR_CLASS) paint(pack, 'solid', cls, STONE_FOOT, footOf(rows));
+  }
+}
+
 function byClass(): ReadonlyMap<string, readonly SolidRow[]> {
   const out = new Map<string, SolidRow[]>();
   for (const s of SOLIDS) out.set(s.class, [...(out.get(s.class) ?? []), s]);
@@ -217,8 +228,6 @@ const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
 
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
-  // Keep the Mire deck, its edge and its separate gate under one land pack.
-  paint('la3', 'ground', 'LA3', ANY, paintMire);
   const mireRim = wallPainter('walls-la3', { side: sideOf });
   paint('la3', 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
     if (sideOf(item)) mireRim(item, sink);

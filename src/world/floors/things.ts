@@ -110,6 +110,16 @@ export function paintThings(): void {
   for (const t of THINGS) paint(THINGS_PACK, t.kind as WorldKind, t.look, t.form, painterOf(t));
 }
 
+// Break timing, contact size and the two prop looks are shared. Their three pictures
+// must come from the active land, not the first land's gem and pickup sheet.
+export function paintBreakables(pack: string): void {
+  const local = (name: string) => 'props-' + pack + '/' + name.split('/')[1];
+  for (const t of THINGS) {
+    if (t.kind !== 'prop' || !t.breaks) continue;
+    paint(pack, 'prop', t.look, t.form, painterOf({ ...t, frame: local(t.frame), breaks: t.breaks.map(local) }));
+  }
+}
+
 /** Name them outright, with no pack (a test). */
 export function registerThings(): void {
   for (const t of THINGS) register(t.kind as WorldKind, t.look, t.form, painterOf(t));

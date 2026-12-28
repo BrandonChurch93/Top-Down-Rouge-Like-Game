@@ -1,0 +1,244 @@
+{
+  "part": "props-la6",
+  "pack": "la6",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "Native field density; one L at pack resolution"
+  },
+  "stand": {
+    "by": "assets-src/floor-la1/stand.py",
+    "hides": 200,
+    "strip_px": 8,
+    "gap_px": 3,
+    "places": 3
+  },
+  "frames": [
+    {
+      "name": "small",
+      "file": "small.png",
+      "anchor": [
+        54.0,
+        96.6
+      ],
+      "from": "original/PR6.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.261,
+        0.2,
+        0.157,
+        0.114,
+        0.114,
+        0.096,
+        0.035,
+        0.105,
+        0.122,
+        0.14,
+        0.192,
+        0.244,
+        1.0
+      ]
+    },
+    {
+      "name": "medium",
+      "file": "medium.png",
+      "anchor": [
+        98.5,
+        174.91
+      ],
+      "from": "original/PR6.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.764,
+        0.706,
+        0.696,
+        0.614,
+        0.59,
+        0.527,
+        0.445,
+        0.372,
+        0.329,
+        0.3,
+        0.242,
+        0.174,
+        0.107,
+        0.073,
+        0.054,
+        0.029,
+        0.59,
+        0.566,
+        0.6,
+        0.706,
+        0.691,
+        0.711,
+        0.735,
+        1.0
+      ]
+    },
+    {
+      "name": "long",
+      "file": "long.png",
+      "anchor": [
+        128.0,
+        82.17
+      ],
+      "from": "original/PR6.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.627,
+        0.162,
+        0.152,
+        0.152,
+        0.152,
+        0.182,
+        0.213,
+        0.506,
+        0.445,
+        0.506,
+        0.506,
+        0.314,
+        0.475,
+        0.465,
+        0.445,
+        0.445,
+        0.435,
+        0.415,
+        0.394,
+        0.394,
+        0.415,
+        0.405,
+        0.051,
+        0.041,
+        0.041,
+        0.071,
+        0.102,
+        0.495,
+        0.596,
+        0.637,
+        1.0
+      ]
+    },
+    {
+      "name": "pillar",
+      "file": "pillar.png",
+      "anchor": [
+        54.0,
+        173.25
+      ],
+      "from": "original/PR6.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.793,
+        0.061,
+        0.041,
+        0.026,
+        0.011,
+        0.011,
+        0.021,
+        0.041,
+        0.768,
+        0.819,
+        0.596,
+        0.627,
+        1.0
+      ]
+    },
+    {
+      "name": "crate",
+      "file": "crate.png",
+      "anchor": [
+        54.49,
+        87.76
+      ],
+      "from": "original/crate.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.097,
+        0.068,
+        0.068,
+        0.068,
+        0.068,
+        0.058,
+        0.049,
+        0.039,
+        0.01,
+        0.039,
+        0.145,
+        0.193,
+        0.799
+      ]
+    },
+    {
+      "name": "food_barrel",
+      "file": "food_barrel.png",
+      "anchor": [
+        54.51,
+        128.38
+      ],
+      "from": "original/food_barrel.png",
+      "lies": "stands",
+      "top": [
+        1.0,
+        0.29,
+        0.2,
+        0.173,
+        0.159,
+        0.118,
+        0.104,
+        0.104,
+        0.097,
+        0.083,
+        0.173,
+        0.2,
+        0.304,
+        1.0
+      ]
+    },
+    {
+      "name": "crate_break_0",
+      "file": "crate_break_0.png",
+      "anchor": [
+        67.47,
+        92.13
+      ],
+      "from": "original/crate_break_0.png",
+      "lies": "flat"
+    },
+    {
+      "name": "crate_break_1",
+      "file": "crate_break_1.png",
+      "anchor": [
+        69.58,
+        30.07
+      ],
+      "from": "original/crate_break_1.png",
+      "lies": "flat"
+    },
+    {
+      "name": "food_barrel_break_0",
+      "file": "food_barrel_break_0.png",
+      "anchor": [
+        72.5,
+        129.94
+      ],
+      "from": "original/food_barrel_break_0.png",
+      "lies": "flat"
+    },
+    {
+      "name": "food_barrel_break_1",
+      "file": "food_barrel_break_1.png",
+      "anchor": [
+        86.34,
+        36.47
+      ],
+      "from": "original/food_barrel_break_1.png",
+      "lies": "flat"
+    }
+  ]
+}

@@ -114,6 +114,13 @@
    "height": 1558,
    "bytes": 1213962,
    "sha256": "d13c5ccc833ef0c4e28d3aceed4e93fe45695ee4d0e4b9afb5fa23d5fbf161a9"
+  },
+  {
+   "file": "props-la2-0.webp",
+   "width": 368,
+   "height": 504,
+   "bytes": 272402,
+   "sha256": "50cec2dc455712c6a59418aff244edd79dc5355882d142abaf5eea831d9bd12e"
   }
  ],
  "parts": {
@@ -153,6 +160,10 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "props-la2": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
@@ -6261,6 +6272,156 @@
    "from": [
     "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane.png"
    ]
+  },
+  "props-la2/crate": {
+   "sheet": 14,
+   "x": 139,
+   "y": 291,
+   "w": 109,
+   "h": 104,
+   "wL": 1.11,
+   "hL": 1.06,
+   "ax": 0.5,
+   "ay": 0.839811,
+   "from": [
+    "assets-src/props-la2/original/crate.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la2/crate_break_0": {
+   "sheet": 14,
+   "x": 1,
+   "y": 291,
+   "w": 136,
+   "h": 111,
+   "wL": 1.38,
+   "hL": 1.13,
+   "ax": 0.5,
+   "ay": 0.833805,
+   "from": [
+    "assets-src/props-la2/original/crate_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la2/crate_break_1": {
+   "sheet": 14,
+   "x": 111,
+   "y": 154,
+   "w": 139,
+   "h": 60,
+   "wL": 1.41,
+   "hL": 0.61,
+   "ax": 0.5,
+   "ay": 0.500656,
+   "from": [
+    "assets-src/props-la2/original/crate_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la2/food_barrel": {
+   "sheet": 14,
+   "x": 252,
+   "y": 154,
+   "w": 109,
+   "h": 146,
+   "wL": 1.11,
+   "hL": 1.48,
+   "ax": 0.5,
+   "ay": 0.885135,
+   "from": [
+    "assets-src/props-la2/original/food_barrel.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la2/food_barrel_break_0": {
+   "sheet": 14,
+   "x": 200,
+   "y": 1,
+   "w": 153,
+   "h": 151,
+   "wL": 1.55,
+   "hL": 1.53,
+   "ax": 0.503226,
+   "ay": 0.86719,
+   "from": [
+    "assets-src/props-la2/original/food_barrel_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la2/food_barrel_break_1": {
+   "sheet": 14,
+   "x": 1,
+   "y": 216,
+   "w": 173,
+   "h": 73,
+   "wL": 1.76,
+   "hL": 0.74,
+   "ax": 0.5,
+   "ay": 0.49973,
+   "from": [
+    "assets-src/props-la2/original/food_barrel_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la2/long": {
+   "sheet": 14,
+   "x": 1,
+   "y": 404,
+   "w": 256,
+   "h": 99,
+   "wL": 2.6,
+   "hL": 1,
+   "ax": 0.5,
+   "ay": 0.67,
+   "from": [
+    "assets-src/props-la2/original/right.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la2/medium": {
+   "sheet": 14,
+   "x": 1,
+   "y": 1,
+   "w": 197,
+   "h": 134,
+   "wL": 2,
+   "hL": 1.36,
+   "ax": 0.5,
+   "ay": 0.76,
+   "from": [
+    "assets-src/props-la2/original/left.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la2/pillar": {
+   "sheet": 14,
+   "x": 259,
+   "y": 302,
+   "w": 108,
+   "h": 193,
+   "wL": 1.1,
+   "hL": 1.96,
+   "ax": 0.5,
+   "ay": 0.88,
+   "from": [
+    "assets-src/props-la2/original/left.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la2/small": {
+   "sheet": 14,
+   "x": 1,
+   "y": 137,
+   "w": 108,
+   "h": 77,
+   "wL": 1.1,
+   "hL": 0.78,
+   "ax": 0.5,
+   "ay": 0.75,
+   "from": [
+    "assets-src/props-la2/original/right.png"
+   ],
+   "lies": "stands"
   }
  },
  "looks": [
@@ -6924,7 +7085,18 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag.png": "0a8f895ef6afa61eafdcd87b8e625f3e0047cb8d6cbd82fa3f34b3fd432a4103",
   "assets-src/field-la2/regular/enemy_la2_root_creeper.png": "531f0a4468234da018af9baa40d825db6ff1498571a1b98e441b0c82973b3c84",
   "assets-src/field-la2/regular/enemy_la2_spore_puff.png": "7514ce64be09d2983d47a337ced8fe4dbee4bffc72a2d24e3c9899904f74a618",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer.png": "62e2a38e4a08b8875fdab44d8656c77865a249d1429adfd02549a9242f485bee"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer.png": "62e2a38e4a08b8875fdab44d8656c77865a249d1429adfd02549a9242f485bee",
+  "assets-src/props-la2/crate.png": "1ca58ccc1566d7f8d6048eae12bdf3a396f23e6e8d75a94d45fbe598cead77c7",
+  "assets-src/props-la2/crate_break_0.png": "12b44955e33b1a5a7be4b3b3a1107d2fe53c381b117e21b4bfbcfab6fab15f2a",
+  "assets-src/props-la2/crate_break_1.png": "a8f98c6da9bcf9a5db011f87fa337c9c19ae62b5ebe8dc6f696e6db3db36adc5",
+  "assets-src/props-la2/food_barrel.png": "edbeac1f409a53b6cef868eb31801b1335cc4e68c195a932527ac746ebddb69d",
+  "assets-src/props-la2/food_barrel_break_0.png": "f11851acc6e9611211b5b21082be103169a0a95df9b0301de63aedae3556ab33",
+  "assets-src/props-la2/food_barrel_break_1.png": "f7337271d7d5c9aad7ca04913f64381c3c0ac86913ea9602d7da2fed8b39de5b",
+  "assets-src/props-la2/long.png": "1aa0fae9a0287ff355b09337fe696e34f93b1b51097d40ce5a32976fe9799881",
+  "assets-src/props-la2/medium.png": "0e49aba70b49ac31fbd5f15f65593120f350fb0747974382ca988280c4e6453f",
+  "assets-src/props-la2/part.json": "866c0b84659cc79860dfde3ae9efc6bd731cc313bdfeaa7a831f8356780b0204",
+  "assets-src/props-la2/pillar.png": "1161d1558d4e8f90402f654d871252395d2da1d3c73302c40c7a9ecc182551da",
+  "assets-src/props-la2/small.png": "6ca66a2107416afcf12f4f408046507472e38867d1eebbc7f9b6c5d01a15c740"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -6997,7 +7169,15 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag.png": "0a8f895ef6afa61eafdcd87b8e625f3e0047cb8d6cbd82fa3f34b3fd432a4103",
   "assets-src/field-la2/regular/enemy_la2_root_creeper.png": "531f0a4468234da018af9baa40d825db6ff1498571a1b98e441b0c82973b3c84",
   "assets-src/field-la2/regular/enemy_la2_spore_puff.png": "7514ce64be09d2983d47a337ced8fe4dbee4bffc72a2d24e3c9899904f74a618",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer.png": "62e2a38e4a08b8875fdab44d8656c77865a249d1429adfd02549a9242f485bee"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer.png": "62e2a38e4a08b8875fdab44d8656c77865a249d1429adfd02549a9242f485bee",
+  "assets-src/props-la2/original/crate.png": "1c7a198081736e2af41b87705d65ee98142c2cfa35062525ba04fc8dcd49b4b4",
+  "assets-src/props-la2/original/crate_break_0.png": "faab168659c2cd54fef8e3524fd0cc2df2f44a77534e726437cb862c6b29a99e",
+  "assets-src/props-la2/original/crate_break_1.png": "6d82262928d85d556d53c104674e47ba90a1b184daa8886ed0f0004686dd93b1",
+  "assets-src/props-la2/original/food_barrel.png": "769d6a1034ab69fd4c95a1ca39a8c4a3b41217b9c0a5bd3f6564660b0daa0868",
+  "assets-src/props-la2/original/food_barrel_break_0.png": "6effb040de07ac38b76acd49125431558f536bca21308a54cc4e527a5bbf9178",
+  "assets-src/props-la2/original/food_barrel_break_1.png": "b024ddf6a5439ad4b5e341a9efe7c2952451f03abf45561b45b2a05450754a0b",
+  "assets-src/props-la2/original/left.png": "57c4fadaed889bfabb68dc5d72693308c7a94199480de54c305ef2ca29875c9e",
+  "assets-src/props-la2/original/right.png": "39bebfd710d34808d2186b30552ea78993aec79f38aa1d6e2ee3ab6c46f6aef2"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -7028,5 +7208,5 @@
    "memoryBytes": 6494400
   }
  },
- "memoryBytes": 51284136
+ "memoryBytes": 52026024
 }

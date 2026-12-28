@@ -154,6 +154,13 @@
    "bytes": 105570,
    "sha256": "e6d371ce21af279a7e21c19037b4407192d419c59fc9cce7653bd021f6c6baba",
    "group": "fx-sunder"
+  },
+  {
+   "file": "ride-mounts.webp",
+   "width": 1566,
+   "height": 784,
+   "bytes": 1330626,
+   "sha256": "67bfff864ba70046af30b3d72d6a2a4ca93cdddf24d7784f0213127b543919e7"
   }
  ],
  "parts": {
@@ -415,6 +422,46 @@
    "unitL": 0.6,
    "setting": "enemy_giant_body_radius_L",
    "pxPerL": 98.534446
+  },
+  "ride-mount_aurochs": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_giant_boar": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_gryphon": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_ninth": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_sabre_cat": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_war_bear": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_war_wolf": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "ride-mount_wingless_drake": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
   }
  },
  "frames": {
@@ -7000,6 +7047,1126 @@
    "from": [
     "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
    ]
+  },
+  "ride-mount_aurochs/gallop-1": {
+   "wL": 1.4427083333333333,
+   "hL": 0.8385416666666666,
+   "ax": 0.5667870036101083,
+   "ay": 0.9875776397515528,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 752,
+   "y": 609,
+   "w": 142,
+   "h": 83
+  },
+  "ride-mount_aurochs/gallop-2": {
+   "wL": 1.2916666666666667,
+   "hL": 0.9114583333333334,
+   "ax": 0.5645161290322581,
+   "ay": 0.9142857142857143,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 1102,
+   "y": 417,
+   "w": 127,
+   "h": 90
+  },
+  "ride-mount_aurochs/gallop-3": {
+   "wL": 1.328125,
+   "hL": 0.8177083333333334,
+   "ax": 0.5529411764705883,
+   "ay": 0.9044585987261147,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 420,
+   "y": 699,
+   "w": 131,
+   "h": 81
+  },
+  "ride-mount_aurochs/gallop-4": {
+   "wL": 1.296875,
+   "hL": 0.875,
+   "ax": 0.5582329317269076,
+   "ay": 0.9107142857142857,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 667,
+   "y": 515,
+   "w": 128,
+   "h": 86
+  },
+  "ride-mount_aurochs/gallop-5": {
+   "wL": 1.28125,
+   "hL": 0.921875,
+   "ax": 0.5528455284552846,
+   "ay": 0.9152542372881356,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 681,
+   "y": 417,
+   "w": 126,
+   "h": 91
+  },
+  "ride-mount_aurochs/gallop-6": {
+   "wL": 1.4166666666666667,
+   "hL": 0.8489583333333334,
+   "ax": 0.5772058823529411,
+   "ay": 1.0122699386503067,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 152,
+   "y": 609,
+   "w": 140,
+   "h": 84
+  },
+  "ride-mount_aurochs/halt-1": {
+   "wL": 1.1302083333333333,
+   "hL": 1.0208333333333333,
+   "ax": 0.5391705069124424,
+   "ay": 0.923469387755102,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 310,
+   "w": 111,
+   "h": 101
+  },
+  "ride-mount_aurochs/halt-2": {
+   "wL": 1.171875,
+   "hL": 0.9479166666666666,
+   "ax": 0.5466666666666666,
+   "ay": 0.9175824175824175,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 1310,
+   "y": 310,
+   "w": 115,
+   "h": 93
+  },
+  "ride-mount_aurochs/rear-1": {
+   "wL": 1.140625,
+   "hL": 1.3697916666666667,
+   "ax": 0.6986301369863014,
+   "ay": 0.9429657794676806,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 1122,
+   "y": 3,
+   "w": 112,
+   "h": 135
+  },
+  "ride-mount_aurochs/rear-2": {
+   "wL": 1.046875,
+   "hL": 1.6458333333333333,
+   "ax": 0.6616915422885572,
+   "ay": 0.9525316455696202,
+   "from": [
+    "assets-src/ride-mount_aurochs/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 213,
+   "y": 3,
+   "w": 103,
+   "h": 162
+  },
+  "ride-mount_giant_boar/gallop-1": {
+   "wL": 1.2604166666666667,
+   "hL": 0.890625,
+   "ax": 0.5247933884297521,
+   "ay": 0.9707602339181286,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 272,
+   "y": 515,
+   "w": 124,
+   "h": 88
+  },
+  "ride-mount_giant_boar/gallop-2": {
+   "wL": 1.2708333333333333,
+   "hL": 0.9583333333333334,
+   "ax": 0.5245901639344263,
+   "ay": 0.907608695652174,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 914,
+   "y": 310,
+   "w": 125,
+   "h": 94
+  },
+  "ride-mount_giant_boar/gallop-3": {
+   "wL": 1.2916666666666667,
+   "hL": 0.8697916666666666,
+   "ax": 0.5282258064516129,
+   "ay": 0.8922155688622755,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 801,
+   "y": 515,
+   "w": 127,
+   "h": 86
+  },
+  "ride-mount_giant_boar/gallop-4": {
+   "wL": 1.2916666666666667,
+   "hL": 0.9322916666666666,
+   "ax": 0.5282258064516129,
+   "ay": 0.8938547486033519,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 417,
+   "w": 127,
+   "h": 92
+  },
+  "ride-mount_giant_boar/gallop-5": {
+   "wL": 1.2864583333333333,
+   "hL": 0.9791666666666666,
+   "ax": 0.5182186234817814,
+   "ay": 0.9095744680851063,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 513,
+   "y": 310,
+   "w": 127,
+   "h": 96
+  },
+  "ride-mount_giant_boar/gallop-6": {
+   "wL": 1.3125,
+   "hL": 0.8958333333333334,
+   "ax": 0.5317460317460317,
+   "ay": 1.005813953488372,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 515,
+   "w": 129,
+   "h": 88
+  },
+  "ride-mount_giant_boar/halt-1": {
+   "wL": 1.296875,
+   "hL": 1.0520833333333333,
+   "ax": 0.5100401606425703,
+   "ay": 0.905940594059406,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 1422,
+   "y": 177,
+   "w": 128,
+   "h": 104
+  },
+  "ride-mount_giant_boar/halt-2": {
+   "wL": 1.2916666666666667,
+   "hL": 1.0052083333333333,
+   "ax": 0.5282258064516129,
+   "ay": 0.9015544041450777,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 120,
+   "y": 310,
+   "w": 127,
+   "h": 99
+  },
+  "ride-mount_giant_boar/rear-1": {
+   "wL": 1.1822916666666667,
+   "hL": 1.2916666666666667,
+   "ax": 0.6079295154185022,
+   "ay": 0.9314516129032258,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 133,
+   "y": 177,
+   "w": 116,
+   "h": 127
+  },
+  "ride-mount_giant_boar/rear-2": {
+   "wL": 1.0260416666666667,
+   "hL": 1.6197916666666667,
+   "ax": 0.5329949238578681,
+   "ay": 0.9453376205787781,
+   "from": [
+    "assets-src/ride-mount_giant_boar/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 448,
+   "y": 3,
+   "w": 101,
+   "h": 160
+  },
+  "ride-mount_gryphon/gallop-1": {
+   "wL": 1.390625,
+   "hL": 0.8489583333333334,
+   "ax": 0.602996254681648,
+   "ay": 0.9938650306748467,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 298,
+   "y": 609,
+   "w": 137,
+   "h": 84
+  },
+  "ride-mount_gryphon/gallop-2": {
+   "wL": 1.5520833333333333,
+   "hL": 0.9270833333333334,
+   "ax": 0.5302013422818792,
+   "ay": 0.9269662921348315,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 243,
+   "y": 417,
+   "w": 153,
+   "h": 91
+  },
+  "ride-mount_gryphon/gallop-3": {
+   "wL": 1.6822916666666667,
+   "hL": 0.8385416666666666,
+   "ax": 0.47987616099071206,
+   "ay": 0.9130434782608695,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 580,
+   "y": 609,
+   "w": 166,
+   "h": 83
+  },
+  "ride-mount_gryphon/gallop-4": {
+   "wL": 1.546875,
+   "hL": 0.8958333333333334,
+   "ax": 0.5791245791245792,
+   "ay": 0.9069767441860465,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 1380,
+   "y": 417,
+   "w": 152,
+   "h": 88
+  },
+  "ride-mount_gryphon/gallop-5": {
+   "wL": 1.2864583333333333,
+   "hL": 0.9270833333333334,
+   "ax": 0.5748987854251012,
+   "ay": 0.9101123595505618,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 548,
+   "y": 417,
+   "w": 127,
+   "h": 91
+  },
+  "ride-mount_gryphon/gallop-6": {
+   "wL": 1.3229166666666667,
+   "hL": 0.84375,
+   "ax": 0.6023622047244095,
+   "ay": 1.0185185185185186,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 1181,
+   "y": 609,
+   "w": 130,
+   "h": 83
+  },
+  "ride-mount_gryphon/halt-1": {
+   "wL": 1.3020833333333333,
+   "hL": 0.9479166666666666,
+   "ax": 0.596,
+   "ay": 0.9120879120879121,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 1176,
+   "y": 310,
+   "w": 128,
+   "h": 93
+  },
+  "ride-mount_gryphon/halt-2": {
+   "wL": 1.3125,
+   "hL": 0.9635416666666666,
+   "ax": 0.5992063492063492,
+   "ay": 0.9135135135135135,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 779,
+   "y": 310,
+   "w": 129,
+   "h": 95
+  },
+  "ride-mount_gryphon/rear-1": {
+   "wL": 1.3177083333333333,
+   "hL": 1.1770833333333333,
+   "ax": 0.6086956521739131,
+   "ay": 0.9336283185840708,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 1286,
+   "y": 177,
+   "w": 130,
+   "h": 116
+  },
+  "ride-mount_gryphon/rear-2": {
+   "wL": 1.1458333333333333,
+   "hL": 1.5,
+   "ax": 0.5909090909090909,
+   "ay": 0.9513888888888888,
+   "from": [
+    "assets-src/ride-mount_gryphon/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 883,
+   "y": 3,
+   "w": 113,
+   "h": 148
+  },
+  "ride-mount_ninth/gallop-1": {
+   "wL": 1.2135416666666667,
+   "hL": 1.1875,
+   "ax": 0.4678111587982833,
+   "ay": 0.9912280701754386,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 1060,
+   "y": 177,
+   "w": 120,
+   "h": 117
+  },
+  "ride-mount_ninth/gallop-2": {
+   "wL": 1.1875,
+   "hL": 1.2760416666666667,
+   "ax": 0.47368421052631576,
+   "ay": 0.9387755102040817,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 255,
+   "y": 177,
+   "w": 117,
+   "h": 126
+  },
+  "ride-mount_ninth/gallop-3": {
+   "wL": 1.5520833333333333,
+   "hL": 1.1875,
+   "ax": 0.5436241610738255,
+   "ay": 0.9342105263157895,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 901,
+   "y": 177,
+   "w": 153,
+   "h": 117
+  },
+  "ride-mount_ninth/gallop-4": {
+   "wL": 1.484375,
+   "hL": 1.234375,
+   "ax": 0.5754385964912281,
+   "ay": 0.9409282700421941,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 378,
+   "y": 177,
+   "w": 146,
+   "h": 122
+  },
+  "ride-mount_ninth/gallop-5": {
+   "wL": 1.2604166666666667,
+   "hL": 1.2916666666666667,
+   "ax": 0.5041322314049587,
+   "ay": 0.9475806451612904,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 177,
+   "w": 124,
+   "h": 127
+  },
+  "ride-mount_ninth/gallop-6": {
+   "wL": 1.1822916666666667,
+   "hL": 1.2239583333333333,
+   "ax": 0.47577092511013214,
+   "ay": 1.0085106382978724,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 530,
+   "y": 177,
+   "w": 116,
+   "h": 121
+  },
+  "ride-mount_ninth/halt-1": {
+   "wL": 1.1614583333333333,
+   "hL": 1.40625,
+   "ax": 0.484304932735426,
+   "ay": 0.9444444444444444,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 1002,
+   "y": 3,
+   "w": 114,
+   "h": 139
+  },
+  "ride-mount_ninth/halt-2": {
+   "wL": 1.25,
+   "hL": 1.3333333333333333,
+   "ax": 0.45416666666666666,
+   "ay": 0.94140625,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 1240,
+   "y": 3,
+   "w": 123,
+   "h": 131
+  },
+  "ride-mount_ninth/rear-1": {
+   "wL": 1.0416666666666667,
+   "hL": 1.6822916666666667,
+   "ax": 0.695,
+   "ay": 0.9535603715170279,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 104,
+   "y": 3,
+   "w": 103,
+   "h": 166
+  },
+  "ride-mount_ninth/rear-2": {
+   "wL": 0.96875,
+   "hL": 1.7083333333333333,
+   "ax": 0.6451612903225806,
+   "ay": 0.9542682926829268,
+   "from": [
+    "assets-src/ride-mount_ninth/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 3,
+   "w": 95,
+   "h": 168
+  },
+  "ride-mount_sabre_cat/gallop-1": {
+   "wL": 1.5260416666666667,
+   "hL": 0.8072916666666666,
+   "ax": 0.6177474402730375,
+   "ay": 0.9935483870967742,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 557,
+   "y": 699,
+   "w": 150,
+   "h": 80
+  },
+  "ride-mount_sabre_cat/gallop-2": {
+   "wL": 1.40625,
+   "hL": 0.8645833333333334,
+   "ax": 0.6074074074074074,
+   "ay": 0.9216867469879518,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 1209,
+   "y": 515,
+   "w": 139,
+   "h": 85
+  },
+  "ride-mount_sabre_cat/gallop-3": {
+   "wL": 1.3177083333333333,
+   "hL": 0.7916666666666666,
+   "ax": 0.5612648221343873,
+   "ay": 0.8881578947368421,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 1147,
+   "y": 699,
+   "w": 130,
+   "h": 78
+  },
+  "ride-mount_sabre_cat/gallop-4": {
+   "wL": 1.3177083333333333,
+   "hL": 0.84375,
+   "ax": 0.5691699604743083,
+   "ay": 0.8950617283950617,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 1317,
+   "y": 609,
+   "w": 130,
+   "h": 83
+  },
+  "ride-mount_sabre_cat/gallop-5": {
+   "wL": 1.4479166666666667,
+   "hL": 0.8541666666666666,
+   "ax": 0.5971223021582733,
+   "ay": 0.9146341463414634,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 609,
+   "w": 143,
+   "h": 84
+  },
+  "ride-mount_sabre_cat/gallop-6": {
+   "wL": 1.609375,
+   "hL": 0.7760416666666666,
+   "ax": 0.598705501618123,
+   "ay": 1.0268456375838926,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 1283,
+   "y": 699,
+   "w": 159,
+   "h": 76
+  },
+  "ride-mount_sabre_cat/halt-1": {
+   "wL": 1.2864583333333333,
+   "hL": 0.9791666666666666,
+   "ax": 0.5870445344129555,
+   "ay": 0.9148936170212766,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 646,
+   "y": 310,
+   "w": 127,
+   "h": 96
+  },
+  "ride-mount_sabre_cat/halt-2": {
+   "wL": 1.3020833333333333,
+   "hL": 0.8958333333333334,
+   "ax": 0.588,
+   "ay": 0.9069767441860465,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 138,
+   "y": 515,
+   "w": 128,
+   "h": 88
+  },
+  "ride-mount_sabre_cat/rear-1": {
+   "wL": 1.3541666666666667,
+   "hL": 1.3177083333333333,
+   "ax": 0.6730769230769231,
+   "ay": 0.9446640316205533,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 1369,
+   "y": 3,
+   "w": 133,
+   "h": 130
+  },
+  "ride-mount_sabre_cat/rear-2": {
+   "wL": 1.21875,
+   "hL": 1.6302083333333333,
+   "ax": 0.6367521367521367,
+   "ay": 0.9584664536741214,
+   "from": [
+    "assets-src/ride-mount_sabre_cat/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 322,
+   "y": 3,
+   "w": 120,
+   "h": 161
+  },
+  "ride-mount_war_bear/gallop-1": {
+   "wL": 1.4166666666666667,
+   "hL": 0.8020833333333334,
+   "ax": 0.5367647058823529,
+   "ay": 0.9935064935064936,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 863,
+   "y": 699,
+   "w": 140,
+   "h": 79
+  },
+  "ride-mount_war_bear/gallop-2": {
+   "wL": 1.25,
+   "hL": 0.8697916666666666,
+   "ax": 0.5375,
+   "ay": 0.9161676646706587,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 934,
+   "y": 515,
+   "w": 123,
+   "h": 86
+  },
+  "ride-mount_war_bear/gallop-3": {
+   "wL": 1.0833333333333333,
+   "hL": 0.7760416666666666,
+   "ax": 0.46634615384615385,
+   "ay": 0.9060402684563759,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 1448,
+   "y": 699,
+   "w": 107,
+   "h": 76
+  },
+  "ride-mount_war_bear/gallop-4": {
+   "wL": 1.046875,
+   "hL": 0.828125,
+   "ax": 0.44776119402985076,
+   "ay": 0.9119496855345912,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 163,
+   "y": 699,
+   "w": 103,
+   "h": 82
+  },
+  "ride-mount_war_bear/gallop-5": {
+   "wL": 1.0677083333333333,
+   "hL": 0.8645833333333334,
+   "ax": 0.44390243902439025,
+   "ay": 0.9216867469879518,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 1354,
+   "y": 515,
+   "w": 105,
+   "h": 85
+  },
+  "ride-mount_war_bear/gallop-6": {
+   "wL": 1.34375,
+   "hL": 0.7916666666666666,
+   "ax": 0.5310077519379846,
+   "ay": 1.019736842105263,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 1009,
+   "y": 699,
+   "w": 132,
+   "h": 78
+  },
+  "ride-mount_war_bear/halt-1": {
+   "wL": 1.0260416666666667,
+   "hL": 0.9375,
+   "ax": 0.4720812182741117,
+   "ay": 0.9222222222222223,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 136,
+   "y": 417,
+   "w": 101,
+   "h": 92
+  },
+  "ride-mount_war_bear/halt-2": {
+   "wL": 1.0208333333333333,
+   "hL": 0.8958333333333334,
+   "ax": 0.47959183673469385,
+   "ay": 0.9186046511627907,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 402,
+   "y": 515,
+   "w": 101,
+   "h": 88
+  },
+  "ride-mount_war_bear/rear-1": {
+   "wL": 0.953125,
+   "hL": 1.1875,
+   "ax": 0.5628415300546448,
+   "ay": 0.9385964912280702,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 1186,
+   "y": 177,
+   "w": 94,
+   "h": 117
+  },
+  "ride-mount_war_bear/rear-2": {
+   "wL": 1.0052083333333333,
+   "hL": 1.5260416666666667,
+   "ax": 0.42487046632124353,
+   "ay": 0.9556313993174061,
+   "from": [
+    "assets-src/ride-mount_war_bear/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 778,
+   "y": 3,
+   "w": 99,
+   "h": 150
+  },
+  "ride-mount_war_wolf/gallop-1": {
+   "wL": 1.34375,
+   "hL": 0.84375,
+   "ax": 0.5930232558139535,
+   "ay": 0.9691358024691358,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 1043,
+   "y": 609,
+   "w": 132,
+   "h": 83
+  },
+  "ride-mount_war_wolf/gallop-2": {
+   "wL": 1.390625,
+   "hL": 0.9114583333333334,
+   "ax": 0.5805243445692884,
+   "ay": 0.8971428571428571,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 959,
+   "y": 417,
+   "w": 137,
+   "h": 90
+  },
+  "ride-mount_war_wolf/gallop-3": {
+   "wL": 1.5677083333333333,
+   "hL": 0.828125,
+   "ax": 0.53156146179402,
+   "ay": 0.8805031446540881,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 3,
+   "y": 699,
+   "w": 154,
+   "h": 82
+  },
+  "ride-mount_war_wolf/gallop-4": {
+   "wL": 1.5416666666666667,
+   "hL": 0.8802083333333334,
+   "ax": 0.5743243243243243,
+   "ay": 0.893491124260355,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 509,
+   "y": 515,
+   "w": 152,
+   "h": 87
+  },
+  "ride-mount_war_wolf/gallop-5": {
+   "wL": 1.4166666666666667,
+   "hL": 0.9270833333333334,
+   "ax": 0.6029411764705882,
+   "ay": 0.898876404494382,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 402,
+   "y": 417,
+   "w": 140,
+   "h": 91
+  },
+  "ride-mount_war_wolf/gallop-6": {
+   "wL": 1.3541666666666667,
+   "hL": 0.8489583333333334,
+   "ax": 0.6,
+   "ay": 0.9938650306748467,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 441,
+   "y": 609,
+   "w": 133,
+   "h": 84
+  },
+  "ride-mount_war_wolf/halt-1": {
+   "wL": 1.2447916666666667,
+   "hL": 1.0052083333333333,
+   "ax": 0.5899581589958159,
+   "ay": 0.9067357512953368,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 253,
+   "y": 310,
+   "w": 123,
+   "h": 99
+  },
+  "ride-mount_war_wolf/halt-2": {
+   "wL": 1.2708333333333333,
+   "hL": 0.953125,
+   "ax": 0.5942622950819673,
+   "ay": 0.9016393442622951,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 1045,
+   "y": 310,
+   "w": 125,
+   "h": 94
+  },
+  "ride-mount_war_wolf/rear-1": {
+   "wL": 1.2395833333333333,
+   "hL": 1.1979166666666667,
+   "ax": 0.6764705882352942,
+   "ay": 0.9217391304347826,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 773,
+   "y": 177,
+   "w": 122,
+   "h": 118
+  },
+  "ride-mount_war_wolf/rear-2": {
+   "wL": 0.96875,
+   "hL": 1.53125,
+   "ax": 0.6720430107526881,
+   "ay": 0.9387755102040817,
+   "from": [
+    "assets-src/ride-mount_war_wolf/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 555,
+   "y": 3,
+   "w": 95,
+   "h": 151
+  },
+  "ride-mount_wingless_drake/gallop-1": {
+   "wL": 1.4427083333333333,
+   "hL": 0.8229166666666666,
+   "ax": 0.6209386281588448,
+   "ay": 0.9936708860759493,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-1.png"
+   ],
+   "sheet": 19,
+   "x": 272,
+   "y": 699,
+   "w": 142,
+   "h": 81
+  },
+  "ride-mount_wingless_drake/gallop-2": {
+   "wL": 1.40625,
+   "hL": 0.9010416666666666,
+   "ax": 0.6185185185185185,
+   "ay": 0.9190751445086706,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-2.png"
+   ],
+   "sheet": 19,
+   "x": 1235,
+   "y": 417,
+   "w": 139,
+   "h": 89
+  },
+  "ride-mount_wingless_drake/gallop-3": {
+   "wL": 1.4583333333333333,
+   "hL": 0.8072916666666666,
+   "ax": 0.6142857142857143,
+   "ay": 0.9096774193548387,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-3.png"
+   ],
+   "sheet": 19,
+   "x": 713,
+   "y": 699,
+   "w": 144,
+   "h": 80
+  },
+  "ride-mount_wingless_drake/gallop-4": {
+   "wL": 1.421875,
+   "hL": 0.8645833333333334,
+   "ax": 0.6153846153846154,
+   "ay": 0.9156626506024096,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-4.png"
+   ],
+   "sheet": 19,
+   "x": 1063,
+   "y": 515,
+   "w": 140,
+   "h": 85
+  },
+  "ride-mount_wingless_drake/gallop-5": {
+   "wL": 1.4166666666666667,
+   "hL": 0.9166666666666666,
+   "ax": 0.6029411764705882,
+   "ay": 0.9204545454545454,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-5.png"
+   ],
+   "sheet": 19,
+   "x": 813,
+   "y": 417,
+   "w": 140,
+   "h": 90
+  },
+  "ride-mount_wingless_drake/gallop-6": {
+   "wL": 1.3854166666666667,
+   "hL": 0.8385416666666666,
+   "ax": 0.6090225563909775,
+   "ay": 1.0186335403726707,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/gallop-6.png"
+   ],
+   "sheet": 19,
+   "x": 900,
+   "y": 609,
+   "w": 137,
+   "h": 83
+  },
+  "ride-mount_wingless_drake/halt-1": {
+   "wL": 1.2708333333333333,
+   "hL": 0.984375,
+   "ax": 0.5983606557377049,
+   "ay": 0.9259259259259259,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/halt-1.png"
+   ],
+   "sheet": 19,
+   "x": 382,
+   "y": 310,
+   "w": 125,
+   "h": 97
+  },
+  "ride-mount_wingless_drake/halt-2": {
+   "wL": 1.34375,
+   "hL": 0.9375,
+   "ax": 0.6162790697674418,
+   "ay": 0.9222222222222223,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/halt-2.png"
+   ],
+   "sheet": 19,
+   "x": 1431,
+   "y": 310,
+   "w": 132,
+   "h": 92
+  },
+  "ride-mount_wingless_drake/rear-1": {
+   "wL": 1.1666666666666667,
+   "hL": 1.203125,
+   "ax": 0.7366071428571429,
+   "ay": 0.9393939393939394,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/rear-1.png"
+   ],
+   "sheet": 19,
+   "x": 652,
+   "y": 177,
+   "w": 115,
+   "h": 119
+  },
+  "ride-mount_wingless_drake/rear-2": {
+   "wL": 1.1770833333333333,
+   "hL": 1.5208333333333333,
+   "ax": 0.6061946902654868,
+   "ay": 0.952054794520548,
+   "from": [
+    "assets-src/ride-mount_wingless_drake/keys/rear-2.png"
+   ],
+   "sheet": 19,
+   "x": 656,
+   "y": 3,
+   "w": 116,
+   "h": 150
   }
  },
  "looks": [],
@@ -7520,7 +8687,87 @@
   "assets-src/ui-kit/field/health_fill.png": "ad63c7b8b3788ddb50a0d2186d59f901550ee86e818cc3ed1ee41bd9c69e89f2",
   "assets-src/ui-kit/field/health_rim.png": "562d4a16ea93167687366bd6fbdb83ce8bbca089f978b55f08ca9c0ba5e43635",
   "assets-src/ui-kit/field/health_track.png": "1a1ef29a724a6f1be49bd9140fab1c227878e2bc2313678c163122985dcf9ef0",
-  "assets-src/ui-kit/part.json": "617a5245e89429cecbbf3c4c205b707619577c09e40ed1016ca58ac6a5c1bdfb"
+  "assets-src/ui-kit/part.json": "617a5245e89429cecbbf3c4c205b707619577c09e40ed1016ca58ac6a5c1bdfb",
+  "assets-src/ride-mount_aurochs/keys/gallop-1.png": "5be573e8c16010314199efcf6676d27501feffe6fb511fb27c9b61ab761994fa",
+  "assets-src/ride-mount_aurochs/keys/gallop-2.png": "832d850b8678f0991efe1b4166afd6b20d3a9d82259cad8e6b61fb2327a17e5c",
+  "assets-src/ride-mount_aurochs/keys/gallop-3.png": "59cf861164fc00834ba4eb5fc740cf7e0f3eb09f08bcdcf33277ca060a9bd0e2",
+  "assets-src/ride-mount_aurochs/keys/gallop-4.png": "788b72190402949a1ab5768d83b6c8dfc4a5d7b47b70e8d381899fb09560ec0e",
+  "assets-src/ride-mount_aurochs/keys/gallop-5.png": "f64827a96bb7053060c8ef7c053d0c34a3695ae7ca9b3bfe5c0ec7577f09d8aa",
+  "assets-src/ride-mount_aurochs/keys/gallop-6.png": "b9ed4c74bf1bd7a60d796013b0d2131b2c2dcab95aa0460c52b8ab7905c20128",
+  "assets-src/ride-mount_aurochs/keys/halt-1.png": "6d4bb8f9fcae40c7a4baac63841e30ec5fbddeaf984151cc05bf79de3447c4a4",
+  "assets-src/ride-mount_aurochs/keys/halt-2.png": "1a833096137a2e810d2b44a2a9321db383cd412cd6d79ba642525163bb50949b",
+  "assets-src/ride-mount_aurochs/keys/rear-1.png": "281fdd0fe9640fc2247ee014936f516b590f276bafe7d847382cffb39881d787",
+  "assets-src/ride-mount_aurochs/keys/rear-2.png": "16b669e061d15f6281e4d64bc2bc2686267237590488353638fc41b6ac8e4648",
+  "assets-src/ride-mount_giant_boar/keys/gallop-1.png": "26a4cd65498190b491cfbaa7357094a88c7bd2c65a27c2bf3e287a168ff79b39",
+  "assets-src/ride-mount_giant_boar/keys/gallop-2.png": "dc846ad0a391c178fcf419e1358729a801c213e1d75209d6ee936a1367f46d4c",
+  "assets-src/ride-mount_giant_boar/keys/gallop-3.png": "ec81f300216f8023840b8c87544bd545290f643a105dfc16e25103e7aee36180",
+  "assets-src/ride-mount_giant_boar/keys/gallop-4.png": "b04efefdfda8e083e663c881e11dc5f92057d6346d343518a3994b31c49f2f76",
+  "assets-src/ride-mount_giant_boar/keys/gallop-5.png": "365d0f0d3a20b003204e1bc4999bc2001d8c337078cc6ba1ac49a05608755fb9",
+  "assets-src/ride-mount_giant_boar/keys/gallop-6.png": "d81f3244eaa9182812a4cc02aa5cee5403e3074331207f6f4f982c7ac3acc78e",
+  "assets-src/ride-mount_giant_boar/keys/halt-1.png": "11d9627cad318134ccb832b4a115f61af5dad02d8457d194c973fa2fcb384518",
+  "assets-src/ride-mount_giant_boar/keys/halt-2.png": "ea5614d603075373fa7cd02febbead8010d52a22b5659eb36c608b5a91863654",
+  "assets-src/ride-mount_giant_boar/keys/rear-1.png": "fbd6a3a479ca73ae841e6ae63950b32955649c5f7397ba6377f7373aa9b44911",
+  "assets-src/ride-mount_giant_boar/keys/rear-2.png": "cbd6796dcedf92c1329e72001426adae38350a31104962c12808335c5b498ce8",
+  "assets-src/ride-mount_gryphon/keys/gallop-1.png": "977d9efd691b8719544cb0d570c1ca6c1636713168e49ea9eb9fa544b8e90775",
+  "assets-src/ride-mount_gryphon/keys/gallop-2.png": "525884a74e769f8b666c2abff85bbb7b6d864dd979ad288ada32a4890a5ac10a",
+  "assets-src/ride-mount_gryphon/keys/gallop-3.png": "8360a8012f774859e64520f27c2a08f45efc2301646e5098a6c1c3e8a16889eb",
+  "assets-src/ride-mount_gryphon/keys/gallop-4.png": "4ce86108876241c9d385ee2abde1e667762ab5602bc2d5bcad121d7a7c76650f",
+  "assets-src/ride-mount_gryphon/keys/gallop-5.png": "cb36a8b6a5884bde87b64139f65a7d6a3e3fa5b5673d2a80cb43277f9e80768a",
+  "assets-src/ride-mount_gryphon/keys/gallop-6.png": "e3004876864ebfbedb0ca6d98a6e93660b5feec98decd80ea9bfe1cd7314ed56",
+  "assets-src/ride-mount_gryphon/keys/halt-1.png": "e122ad1feb6ec5ab8c3d186957d477aefe1e7c2d765e43348881ae7e27a106f7",
+  "assets-src/ride-mount_gryphon/keys/halt-2.png": "ef24765b98a7d13c90414796fa216e030a4a4b9753ff903cb52d2f6f17537ca8",
+  "assets-src/ride-mount_gryphon/keys/rear-1.png": "992014a98f3e9c0ec7e8c05e1217bff78e297ad84f6c0f3be49ac09ec0bec348",
+  "assets-src/ride-mount_gryphon/keys/rear-2.png": "489f119c4f7ddf3f593315df4656be16ba0ec468675c1911f2a3d008d5e491e2",
+  "assets-src/ride-mount_ninth/keys/gallop-1.png": "edf0ff6efbd4997ac4846a11aa452c69837f0ddc118168b5adb11b0b9e64f4ce",
+  "assets-src/ride-mount_ninth/keys/gallop-2.png": "235a2320bad7194f6cf68f0cdd43c3038dab9c61b96dfd331574d4cf50d5d975",
+  "assets-src/ride-mount_ninth/keys/gallop-3.png": "4f0cf34e2d3671ce8993532d825d44545b03f742b9db4f7c5e686a1848b0e120",
+  "assets-src/ride-mount_ninth/keys/gallop-4.png": "5b6fb8defd747fb35afcb71cf59c8ef81cac8349e848459b078497c205d59d21",
+  "assets-src/ride-mount_ninth/keys/gallop-5.png": "2431503f1c4f3745a3206089d0d505be3fbe40040a486436c5b43a7792a2797f",
+  "assets-src/ride-mount_ninth/keys/gallop-6.png": "06d2a799929b4e3d5832f65ac20dbb905633396e3c69d268fde9c8e5967c17be",
+  "assets-src/ride-mount_ninth/keys/halt-1.png": "0b17e57d49bf0178e6bfd06ca14b016c683e297b9b6baa4d606b3416a179e8f3",
+  "assets-src/ride-mount_ninth/keys/halt-2.png": "1aa438d56424df0e33352c6c56e99dc29cfb3ebe93e3134a067eb436fdcc9db7",
+  "assets-src/ride-mount_ninth/keys/rear-1.png": "b6eb457808aa8306d7583e19f0826d1ba676ea781f4593d62466bf4b326c97e8",
+  "assets-src/ride-mount_ninth/keys/rear-2.png": "3987fb334c30e5f9fa376fd803ec1f6f707b0d0fb82e0b2c50a41a3c5c43c806",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-1.png": "28753657418efc114e727e5e7f0ee40152bd9f217203211b9429421c9e224ab0",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-2.png": "ce2ed2cbfbc40bd927931f14c0163d9317d02b362c80702fb941a9e6199a7c55",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-3.png": "cdbddb2cb212989d7ed060200c02628cc421b70ed254edaad8f459c9617658b9",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-4.png": "0f4a27cea70289266ff8485ff0949db19e7552e97504154cafaf8355bb6a31a9",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-5.png": "1eef288300e9a3e88ef25ab498a6cf3c6d3d1ab400312d907ee88df18097a5f6",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-6.png": "073f9a417063b9c88d25d6c32bbc56cd6e9ab0848f10083f4c05ac7111fd5c8b",
+  "assets-src/ride-mount_sabre_cat/keys/halt-1.png": "794eaff8dee2abc489bc6f896e5962d51e4d14f61d430ca23936391a4d0122a0",
+  "assets-src/ride-mount_sabre_cat/keys/halt-2.png": "0041c38f6e2c323e4f3abf374964fed6ef66b424ab4296e50665a923f8331800",
+  "assets-src/ride-mount_sabre_cat/keys/rear-1.png": "473c6edc4c28adbea7d7f6978578037e16a9f089e7abd05c43072ea7a1eb6ae9",
+  "assets-src/ride-mount_sabre_cat/keys/rear-2.png": "1fe99b2b040d9758f8276ea5852198c9426c2071c6793a196ea800f7faebd9e8",
+  "assets-src/ride-mount_war_bear/keys/gallop-1.png": "e40bdb6d1f7f9826476de2f7c073161f67b25f8c4e1f72c67591fa934d7fbe00",
+  "assets-src/ride-mount_war_bear/keys/gallop-2.png": "ed6ea0c70608686fdc04061eeb0dcb8445c0e746f416aba30ff76fb6a2fd018a",
+  "assets-src/ride-mount_war_bear/keys/gallop-3.png": "7c68065844a0cadedbd6fee9a71ad718169f9d0d3100ffc6b6a0e332eebcf124",
+  "assets-src/ride-mount_war_bear/keys/gallop-4.png": "9386ce5eac43cdf3dbd8654af632c1e753c04235289b6f5886c6130ea02b5b37",
+  "assets-src/ride-mount_war_bear/keys/gallop-5.png": "96b7c123ad3e7362446f8d783bb414c94b0518b4a40e525d480d9b8a51a4e16e",
+  "assets-src/ride-mount_war_bear/keys/gallop-6.png": "3076ebc9d92d84e7403fb2fc771ac37aeecf666ea9733dac2112c1db717f09f4",
+  "assets-src/ride-mount_war_bear/keys/halt-1.png": "4aa575ba61f8fd9e86c62dc7820f834b7952d296bbd59b50f4c0a267c0377f00",
+  "assets-src/ride-mount_war_bear/keys/halt-2.png": "1ba6d122a2ef68b3078cd382ea2b7e033d9a787339c3c58120324d7d62c801c9",
+  "assets-src/ride-mount_war_bear/keys/rear-1.png": "83147f6823b009ac965bb56352e4b1110d91077c2606d1d1981f87a2966e1088",
+  "assets-src/ride-mount_war_bear/keys/rear-2.png": "32e76a685f0794e7019ab9088a40c9099dca74d382b6077253ddef5967b62444",
+  "assets-src/ride-mount_war_wolf/keys/gallop-1.png": "0b20fc0d06c3b7e1de2b1f0c73b1fc8d0b61b24d6bc91df89b0e1cfc0b313dc8",
+  "assets-src/ride-mount_war_wolf/keys/gallop-2.png": "d77dc226d1aa5878c3116e7c18fc73a23a3879def1664a657393f8f9c3770332",
+  "assets-src/ride-mount_war_wolf/keys/gallop-3.png": "a4c1fa7bfba89e45e2c162716e4b8d4941565d92e587567cc3c1fc73c869d709",
+  "assets-src/ride-mount_war_wolf/keys/gallop-4.png": "d8e47212b7a0d4b02fb50f5337b8041c38d1259367e9cee944b5df0fa39a5337",
+  "assets-src/ride-mount_war_wolf/keys/gallop-5.png": "ebbfd3ef6ba0a1f5c800f164ae7b289bbc6166077b3faae736d330cf5abbfe41",
+  "assets-src/ride-mount_war_wolf/keys/gallop-6.png": "f71b7ef3f71009c42b46afdb104802e0c22b607fb68d9c59a13c4598ff917034",
+  "assets-src/ride-mount_war_wolf/keys/halt-1.png": "96ecfb8395fd3f51a091b3ca3e91b829292381d6575f4b13e5ba08bb67af3bdd",
+  "assets-src/ride-mount_war_wolf/keys/halt-2.png": "7fa86a70620da4e98e5554dce83615c9b38669fd1bcc72a787ebb432cffa790b",
+  "assets-src/ride-mount_war_wolf/keys/rear-1.png": "4e8093bae103b1ec96a5d8c26d4d00b149f2d7f0e611bf9d6b8552ce71d12e33",
+  "assets-src/ride-mount_war_wolf/keys/rear-2.png": "4fba142bb89cd08c9b2d19beadbc692b68fea3fbf2bdb6c96dea64e37bb0a968",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-1.png": "f9d9790eb0cb2c60eb1972258cd075f747e944878e8cf6addbd5498f2a6bbf9c",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-2.png": "5dae88c5dfad0c40f57d5bef2ea540cddd6973003373bf5abfd22cf68bcd9ed5",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-3.png": "90e22b8fe9eee737caebbc3693a0aab66b3c752a8590e4e9a8d43b17d8c65135",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-4.png": "98088447341801b7af947562e6601f48fa92b068c98214c801f32e17ef3ebfda",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-5.png": "37a1e0bfb2a04b1273e06600fffb5be2a2c3f69b193c44833b216ffa5dd8c3d7",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-6.png": "6e17590d5c330cdd2e9c38067cc3828dda7af56f43077bd8ce7aeadd215093d1",
+  "assets-src/ride-mount_wingless_drake/keys/halt-1.png": "ce9659f0fb9971ae328cb427b6f277de29c2cdaf9d30425424726958794c19b0",
+  "assets-src/ride-mount_wingless_drake/keys/halt-2.png": "123b8328d5071340a476410f862416c7880a80726fcf17f4dfe87291285903ee",
+  "assets-src/ride-mount_wingless_drake/keys/rear-1.png": "57525526cd8f7b1d41593c0173977b36df1301bf5a3c4f874c5bc05edad24f3a",
+  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154"
  },
  "originals": {
   "assets-src/body-ice/original/t2_ice.png": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b",
@@ -7596,7 +8843,87 @@
   "assets-src/rider/original/t4_fall.png": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745",
   "assets-src/status-mark/original/st1_marks_bare.png": "3d832b1e23bd8ddd522c630934ed485d11f6b9496d3beee29f6b0f275c3fe6db",
   "assets-src/status-mark/original/st2_marks_badge.png": "68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6",
-  "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
+  "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+  "assets-src/ride-mount_aurochs/keys/gallop-1.png": "5be573e8c16010314199efcf6676d27501feffe6fb511fb27c9b61ab761994fa",
+  "assets-src/ride-mount_aurochs/keys/gallop-2.png": "832d850b8678f0991efe1b4166afd6b20d3a9d82259cad8e6b61fb2327a17e5c",
+  "assets-src/ride-mount_aurochs/keys/gallop-3.png": "59cf861164fc00834ba4eb5fc740cf7e0f3eb09f08bcdcf33277ca060a9bd0e2",
+  "assets-src/ride-mount_aurochs/keys/gallop-4.png": "788b72190402949a1ab5768d83b6c8dfc4a5d7b47b70e8d381899fb09560ec0e",
+  "assets-src/ride-mount_aurochs/keys/gallop-5.png": "f64827a96bb7053060c8ef7c053d0c34a3695ae7ca9b3bfe5c0ec7577f09d8aa",
+  "assets-src/ride-mount_aurochs/keys/gallop-6.png": "b9ed4c74bf1bd7a60d796013b0d2131b2c2dcab95aa0460c52b8ab7905c20128",
+  "assets-src/ride-mount_aurochs/keys/halt-1.png": "6d4bb8f9fcae40c7a4baac63841e30ec5fbddeaf984151cc05bf79de3447c4a4",
+  "assets-src/ride-mount_aurochs/keys/halt-2.png": "1a833096137a2e810d2b44a2a9321db383cd412cd6d79ba642525163bb50949b",
+  "assets-src/ride-mount_aurochs/keys/rear-1.png": "281fdd0fe9640fc2247ee014936f516b590f276bafe7d847382cffb39881d787",
+  "assets-src/ride-mount_aurochs/keys/rear-2.png": "16b669e061d15f6281e4d64bc2bc2686267237590488353638fc41b6ac8e4648",
+  "assets-src/ride-mount_giant_boar/keys/gallop-1.png": "26a4cd65498190b491cfbaa7357094a88c7bd2c65a27c2bf3e287a168ff79b39",
+  "assets-src/ride-mount_giant_boar/keys/gallop-2.png": "dc846ad0a391c178fcf419e1358729a801c213e1d75209d6ee936a1367f46d4c",
+  "assets-src/ride-mount_giant_boar/keys/gallop-3.png": "ec81f300216f8023840b8c87544bd545290f643a105dfc16e25103e7aee36180",
+  "assets-src/ride-mount_giant_boar/keys/gallop-4.png": "b04efefdfda8e083e663c881e11dc5f92057d6346d343518a3994b31c49f2f76",
+  "assets-src/ride-mount_giant_boar/keys/gallop-5.png": "365d0f0d3a20b003204e1bc4999bc2001d8c337078cc6ba1ac49a05608755fb9",
+  "assets-src/ride-mount_giant_boar/keys/gallop-6.png": "d81f3244eaa9182812a4cc02aa5cee5403e3074331207f6f4f982c7ac3acc78e",
+  "assets-src/ride-mount_giant_boar/keys/halt-1.png": "11d9627cad318134ccb832b4a115f61af5dad02d8457d194c973fa2fcb384518",
+  "assets-src/ride-mount_giant_boar/keys/halt-2.png": "ea5614d603075373fa7cd02febbead8010d52a22b5659eb36c608b5a91863654",
+  "assets-src/ride-mount_giant_boar/keys/rear-1.png": "fbd6a3a479ca73ae841e6ae63950b32955649c5f7397ba6377f7373aa9b44911",
+  "assets-src/ride-mount_giant_boar/keys/rear-2.png": "cbd6796dcedf92c1329e72001426adae38350a31104962c12808335c5b498ce8",
+  "assets-src/ride-mount_gryphon/keys/gallop-1.png": "977d9efd691b8719544cb0d570c1ca6c1636713168e49ea9eb9fa544b8e90775",
+  "assets-src/ride-mount_gryphon/keys/gallop-2.png": "525884a74e769f8b666c2abff85bbb7b6d864dd979ad288ada32a4890a5ac10a",
+  "assets-src/ride-mount_gryphon/keys/gallop-3.png": "8360a8012f774859e64520f27c2a08f45efc2301646e5098a6c1c3e8a16889eb",
+  "assets-src/ride-mount_gryphon/keys/gallop-4.png": "4ce86108876241c9d385ee2abde1e667762ab5602bc2d5bcad121d7a7c76650f",
+  "assets-src/ride-mount_gryphon/keys/gallop-5.png": "cb36a8b6a5884bde87b64139f65a7d6a3e3fa5b5673d2a80cb43277f9e80768a",
+  "assets-src/ride-mount_gryphon/keys/gallop-6.png": "e3004876864ebfbedb0ca6d98a6e93660b5feec98decd80ea9bfe1cd7314ed56",
+  "assets-src/ride-mount_gryphon/keys/halt-1.png": "e122ad1feb6ec5ab8c3d186957d477aefe1e7c2d765e43348881ae7e27a106f7",
+  "assets-src/ride-mount_gryphon/keys/halt-2.png": "ef24765b98a7d13c90414796fa216e030a4a4b9753ff903cb52d2f6f17537ca8",
+  "assets-src/ride-mount_gryphon/keys/rear-1.png": "992014a98f3e9c0ec7e8c05e1217bff78e297ad84f6c0f3be49ac09ec0bec348",
+  "assets-src/ride-mount_gryphon/keys/rear-2.png": "489f119c4f7ddf3f593315df4656be16ba0ec468675c1911f2a3d008d5e491e2",
+  "assets-src/ride-mount_ninth/keys/gallop-1.png": "edf0ff6efbd4997ac4846a11aa452c69837f0ddc118168b5adb11b0b9e64f4ce",
+  "assets-src/ride-mount_ninth/keys/gallop-2.png": "235a2320bad7194f6cf68f0cdd43c3038dab9c61b96dfd331574d4cf50d5d975",
+  "assets-src/ride-mount_ninth/keys/gallop-3.png": "4f0cf34e2d3671ce8993532d825d44545b03f742b9db4f7c5e686a1848b0e120",
+  "assets-src/ride-mount_ninth/keys/gallop-4.png": "5b6fb8defd747fb35afcb71cf59c8ef81cac8349e848459b078497c205d59d21",
+  "assets-src/ride-mount_ninth/keys/gallop-5.png": "2431503f1c4f3745a3206089d0d505be3fbe40040a486436c5b43a7792a2797f",
+  "assets-src/ride-mount_ninth/keys/gallop-6.png": "06d2a799929b4e3d5832f65ac20dbb905633396e3c69d268fde9c8e5967c17be",
+  "assets-src/ride-mount_ninth/keys/halt-1.png": "0b17e57d49bf0178e6bfd06ca14b016c683e297b9b6baa4d606b3416a179e8f3",
+  "assets-src/ride-mount_ninth/keys/halt-2.png": "1aa438d56424df0e33352c6c56e99dc29cfb3ebe93e3134a067eb436fdcc9db7",
+  "assets-src/ride-mount_ninth/keys/rear-1.png": "b6eb457808aa8306d7583e19f0826d1ba676ea781f4593d62466bf4b326c97e8",
+  "assets-src/ride-mount_ninth/keys/rear-2.png": "3987fb334c30e5f9fa376fd803ec1f6f707b0d0fb82e0b2c50a41a3c5c43c806",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-1.png": "28753657418efc114e727e5e7f0ee40152bd9f217203211b9429421c9e224ab0",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-2.png": "ce2ed2cbfbc40bd927931f14c0163d9317d02b362c80702fb941a9e6199a7c55",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-3.png": "cdbddb2cb212989d7ed060200c02628cc421b70ed254edaad8f459c9617658b9",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-4.png": "0f4a27cea70289266ff8485ff0949db19e7552e97504154cafaf8355bb6a31a9",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-5.png": "1eef288300e9a3e88ef25ab498a6cf3c6d3d1ab400312d907ee88df18097a5f6",
+  "assets-src/ride-mount_sabre_cat/keys/gallop-6.png": "073f9a417063b9c88d25d6c32bbc56cd6e9ab0848f10083f4c05ac7111fd5c8b",
+  "assets-src/ride-mount_sabre_cat/keys/halt-1.png": "794eaff8dee2abc489bc6f896e5962d51e4d14f61d430ca23936391a4d0122a0",
+  "assets-src/ride-mount_sabre_cat/keys/halt-2.png": "0041c38f6e2c323e4f3abf374964fed6ef66b424ab4296e50665a923f8331800",
+  "assets-src/ride-mount_sabre_cat/keys/rear-1.png": "473c6edc4c28adbea7d7f6978578037e16a9f089e7abd05c43072ea7a1eb6ae9",
+  "assets-src/ride-mount_sabre_cat/keys/rear-2.png": "1fe99b2b040d9758f8276ea5852198c9426c2071c6793a196ea800f7faebd9e8",
+  "assets-src/ride-mount_war_bear/keys/gallop-1.png": "e40bdb6d1f7f9826476de2f7c073161f67b25f8c4e1f72c67591fa934d7fbe00",
+  "assets-src/ride-mount_war_bear/keys/gallop-2.png": "ed6ea0c70608686fdc04061eeb0dcb8445c0e746f416aba30ff76fb6a2fd018a",
+  "assets-src/ride-mount_war_bear/keys/gallop-3.png": "7c68065844a0cadedbd6fee9a71ad718169f9d0d3100ffc6b6a0e332eebcf124",
+  "assets-src/ride-mount_war_bear/keys/gallop-4.png": "9386ce5eac43cdf3dbd8654af632c1e753c04235289b6f5886c6130ea02b5b37",
+  "assets-src/ride-mount_war_bear/keys/gallop-5.png": "96b7c123ad3e7362446f8d783bb414c94b0518b4a40e525d480d9b8a51a4e16e",
+  "assets-src/ride-mount_war_bear/keys/gallop-6.png": "3076ebc9d92d84e7403fb2fc771ac37aeecf666ea9733dac2112c1db717f09f4",
+  "assets-src/ride-mount_war_bear/keys/halt-1.png": "4aa575ba61f8fd9e86c62dc7820f834b7952d296bbd59b50f4c0a267c0377f00",
+  "assets-src/ride-mount_war_bear/keys/halt-2.png": "1ba6d122a2ef68b3078cd382ea2b7e033d9a787339c3c58120324d7d62c801c9",
+  "assets-src/ride-mount_war_bear/keys/rear-1.png": "83147f6823b009ac965bb56352e4b1110d91077c2606d1d1981f87a2966e1088",
+  "assets-src/ride-mount_war_bear/keys/rear-2.png": "32e76a685f0794e7019ab9088a40c9099dca74d382b6077253ddef5967b62444",
+  "assets-src/ride-mount_war_wolf/keys/gallop-1.png": "0b20fc0d06c3b7e1de2b1f0c73b1fc8d0b61b24d6bc91df89b0e1cfc0b313dc8",
+  "assets-src/ride-mount_war_wolf/keys/gallop-2.png": "d77dc226d1aa5878c3116e7c18fc73a23a3879def1664a657393f8f9c3770332",
+  "assets-src/ride-mount_war_wolf/keys/gallop-3.png": "a4c1fa7bfba89e45e2c162716e4b8d4941565d92e587567cc3c1fc73c869d709",
+  "assets-src/ride-mount_war_wolf/keys/gallop-4.png": "d8e47212b7a0d4b02fb50f5337b8041c38d1259367e9cee944b5df0fa39a5337",
+  "assets-src/ride-mount_war_wolf/keys/gallop-5.png": "ebbfd3ef6ba0a1f5c800f164ae7b289bbc6166077b3faae736d330cf5abbfe41",
+  "assets-src/ride-mount_war_wolf/keys/gallop-6.png": "f71b7ef3f71009c42b46afdb104802e0c22b607fb68d9c59a13c4598ff917034",
+  "assets-src/ride-mount_war_wolf/keys/halt-1.png": "96ecfb8395fd3f51a091b3ca3e91b829292381d6575f4b13e5ba08bb67af3bdd",
+  "assets-src/ride-mount_war_wolf/keys/halt-2.png": "7fa86a70620da4e98e5554dce83615c9b38669fd1bcc72a787ebb432cffa790b",
+  "assets-src/ride-mount_war_wolf/keys/rear-1.png": "4e8093bae103b1ec96a5d8c26d4d00b149f2d7f0e611bf9d6b8552ce71d12e33",
+  "assets-src/ride-mount_war_wolf/keys/rear-2.png": "4fba142bb89cd08c9b2d19beadbc692b68fea3fbf2bdb6c96dea64e37bb0a968",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-1.png": "f9d9790eb0cb2c60eb1972258cd075f747e944878e8cf6addbd5498f2a6bbf9c",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-2.png": "5dae88c5dfad0c40f57d5bef2ea540cddd6973003373bf5abfd22cf68bcd9ed5",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-3.png": "90e22b8fe9eee737caebbc3693a0aab66b3c752a8590e4e9a8d43b17d8c65135",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-4.png": "98088447341801b7af947562e6601f48fa92b068c98214c801f32e17ef3ebfda",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-5.png": "37a1e0bfb2a04b1273e06600fffb5be2a2c3f69b193c44833b216ffa5dd8c3d7",
+  "assets-src/ride-mount_wingless_drake/keys/gallop-6.png": "6e17590d5c330cdd2e9c38067cc3828dda7af56f43077bd8ce7aeadd215093d1",
+  "assets-src/ride-mount_wingless_drake/keys/halt-1.png": "ce9659f0fb9971ae328cb427b6f277de29c2cdaf9d30425424726958794c19b0",
+  "assets-src/ride-mount_wingless_drake/keys/halt-2.png": "123b8328d5071340a476410f862416c7880a80726fcf17f4dfe87291285903ee",
+  "assets-src/ride-mount_wingless_drake/keys/rear-1.png": "57525526cd8f7b1d41593c0173977b36df1301bf5a3c4f874c5bc05edad24f3a",
+  "assets-src/ride-mount_wingless_drake/keys/rear-2.png": "2f6fafa96f3be1105fb52d88763c9aa5bfa897b273898643a9921a257f2ac154"
  },
  "groups": {
   "fx-cathedral": {
@@ -7829,5 +9156,5 @@
    ]
   }
  },
- "memoryBytes": 27533232
+ "memoryBytes": 32444208
 }

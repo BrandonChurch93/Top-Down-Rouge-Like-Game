@@ -180,6 +180,7 @@ export interface DrawItem {
    * of 4:39 PM MT). Absent until he first sets off, and on every other kind (model.ts, the rider's gait).
    */
   gaitFrom: number | undefined;
+  mountId?: string | undefined;
   hitAt: number | undefined;
   /**
    * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/

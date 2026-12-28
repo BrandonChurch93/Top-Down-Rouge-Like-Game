@@ -50,6 +50,13 @@
    "height": 850,
    "bytes": 1105568,
    "sha256": "1a27644615c4a6b081e5fcd70a29d19708f345f48960b316c7b32e04af9111b2"
+  },
+  {
+   "file": "props-la8-0.webp",
+   "width": 284,
+   "height": 324,
+   "bytes": 134222,
+   "sha256": "e560606848eaf815155890b998af99bcd03682e0c8f169eb50281335d252ba9e"
   }
  ],
  "parts": {
@@ -85,6 +92,10 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "props-la8": {
+   "sizeL": 1,
+   "pxPerL": 64
   }
  },
  "frames": {
@@ -3307,6 +3318,156 @@
    "from": [
     "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png"
    ]
+  },
+  "props-la8/crate": {
+   "sheet": 6,
+   "x": 200,
+   "y": 75,
+   "w": 71,
+   "h": 68,
+   "wL": 1.109375,
+   "hL": 1.0625,
+   "ax": 0.499859,
+   "ay": 0.819853,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la8/crate_break_0": {
+   "sheet": 6,
+   "x": 168,
+   "y": 1,
+   "w": 88,
+   "h": 72,
+   "wL": 1.375,
+   "hL": 1.125,
+   "ax": 0.496136,
+   "ay": 0.815278,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la8/crate_break_1": {
+   "sheet": 6,
+   "x": 101,
+   "y": 228,
+   "w": 89,
+   "h": 41,
+   "wL": 1.390625,
+   "hL": 0.640625,
+   "ax": 0.500449,
+   "ay": 0.500732,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la8/food_barrel": {
+   "sheet": 6,
+   "x": 200,
+   "y": 145,
+   "w": 71,
+   "h": 93,
+   "wL": 1.109375,
+   "hL": 1.453125,
+   "ax": 0.500141,
+   "ay": 0.868602,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la8/food_barrel_break_0": {
+   "sheet": 6,
+   "x": 1,
+   "y": 224,
+   "w": 98,
+   "h": 96,
+   "wL": 1.53125,
+   "hL": 1.5,
+   "ax": 0.473571,
+   "ay": 0.851875,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la8/food_barrel_break_1": {
+   "sheet": 6,
+   "x": 101,
+   "y": 271,
+   "w": 110,
+   "h": 49,
+   "wL": 1.71875,
+   "hL": 0.765625,
+   "ax": 0.5,
+   "ay": 0.499796,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la8/long": {
+   "sheet": 6,
+   "x": 1,
+   "y": 1,
+   "w": 165,
+   "h": 64,
+   "wL": 2.578125,
+   "hL": 1,
+   "ax": 0.50303,
+   "ay": 0.6125,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la8/medium": {
+   "sheet": 6,
+   "x": 1,
+   "y": 67,
+   "w": 125,
+   "h": 155,
+   "wL": 1.953125,
+   "hL": 2.421875,
+   "ax": 0.54224,
+   "ay": 0.856645,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la8/pillar": {
+   "sheet": 6,
+   "x": 128,
+   "y": 75,
+   "w": 70,
+   "h": 151,
+   "wL": 1.09375,
+   "hL": 2.359375,
+   "ax": 0.5,
+   "ay": 0.842781,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la8/small": {
+   "sheet": 6,
+   "x": 213,
+   "y": 240,
+   "w": 70,
+   "h": 76,
+   "wL": 1.09375,
+   "hL": 1.1875,
+   "ax": 0.5,
+   "ay": 0.814079,
+   "from": [
+    "assets-src/props-la8/original/LA8.png"
+   ],
+   "lies": "stands"
   }
  },
  "looks": [
@@ -3744,7 +3905,18 @@
   "assets-src/field-la8/regular/enemy_la8_shattered_idol.png": "c1323b5fb9624e519f15beea1093b237f5feeba854f9933d2f848e165626856d",
   "assets-src/field-la8/regular/enemy_la8_standard_of_dawn.png": "a45dbad7a717657beb826d5762f29ceb1d7ca51b0b279b3bf37763e6719fd664",
   "assets-src/field-la8/regular/enemy_la8_votive_censer.png": "0d27e490818c45397695e8a32a0b04e4b91e2576fd3bc094aaba7f6b9fc95df9",
-  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390"
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390",
+  "assets-src/props-la8/crate.png": "b327732f8abf431a770ba6c6cffe0146462d950fe3e5f6c11d0ad7545f1e569f",
+  "assets-src/props-la8/crate_break_0.png": "22817d1538006231d3bceda23d2f3278475c5f8b2522bb951fdc2142d30a5ffd",
+  "assets-src/props-la8/crate_break_1.png": "53cee31df2d2df0346527914b1a71e95f288a1cbbe4713ee9420df2f6ee216cf",
+  "assets-src/props-la8/food_barrel.png": "e71dd1da4bc5be2662485c3f79b8b21d28f9348d3bc60c691e7af0d8302fda57",
+  "assets-src/props-la8/food_barrel_break_0.png": "1a974c6d706b60086dfe35df0c18224bcc2b00358be5d90e809b0831933003e9",
+  "assets-src/props-la8/food_barrel_break_1.png": "fe777e16fc8bf899bc7865c93004366da4031fa86c4ab62b8a3444e15ca888f6",
+  "assets-src/props-la8/long.png": "ec07393b1043e1274fe7e3d652ef92cabce012489128fcc530a47ea326ab4995",
+  "assets-src/props-la8/medium.png": "7802e439311cb9c13a1cb2efda669f460e6ae8d74fdbce837e6d32fe0d97504e",
+  "assets-src/props-la8/part.json": "a5c505c0b39da95abf7be390e92179ab3c3e83a2f6b68b2053518e072c1f08a8",
+  "assets-src/props-la8/pillar.png": "e61416298c957a1692dd2dd8b794f5b4229afb73d50dd47ae3d5ca7625f6b00b",
+  "assets-src/props-la8/small.png": "0117d8372fda3d28d6a3c70ab42a518f34603fd4745ef73dcd185a67fac8e2bd"
  },
  "originals": {
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",
@@ -3804,7 +3976,8 @@
   "assets-src/field-la8/regular/enemy_la8_shattered_idol.png": "c1323b5fb9624e519f15beea1093b237f5feeba854f9933d2f848e165626856d",
   "assets-src/field-la8/regular/enemy_la8_standard_of_dawn.png": "a45dbad7a717657beb826d5762f29ceb1d7ca51b0b279b3bf37763e6719fd664",
   "assets-src/field-la8/regular/enemy_la8_votive_censer.png": "0d27e490818c45397695e8a32a0b04e4b91e2576fd3bc094aaba7f6b9fc95df9",
-  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390"
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390",
+  "assets-src/props-la8/original/LA8.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -3835,5 +4008,5 @@
    "memoryBytes": 5616384
   }
  },
- "memoryBytes": 29333628
+ "memoryBytes": 29701692
 }

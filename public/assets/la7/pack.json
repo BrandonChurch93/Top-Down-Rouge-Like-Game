@@ -50,6 +50,13 @@
    "height": 1088,
    "bytes": 1124974,
    "sha256": "a19278b435d4cedd03b91890ee97e63c93577b325e77955fc732845ce1fd5fad"
+  },
+  {
+   "file": "props-la7-0.webp",
+   "width": 788,
+   "height": 212,
+   "bytes": 245652,
+   "sha256": "2f2e4f993ba9d6ec2de356de6c040561fc4bed8a4514f4b4239a4948b60efa2b"
   }
  ],
  "parts": {
@@ -85,6 +92,10 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "props-la7": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
@@ -3363,6 +3374,281 @@
    "from": [
     "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png"
    ]
+  },
+  "props-la7/crate": {
+   "sheet": 6,
+   "x": 200,
+   "y": 102,
+   "w": 109,
+   "h": 104,
+   "wL": 1.106212,
+   "hL": 1.055468,
+   "ax": 0.5,
+   "ay": 0.83,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.097,
+    0.068,
+    0.068,
+    0.068,
+    0.068,
+    0.058,
+    0.049,
+    0.039,
+    0.01,
+    0.039,
+    0.135,
+    0.193,
+    1
+   ]
+  },
+  "props-la7/crate_break_0": {
+   "sheet": 6,
+   "x": 422,
+   "y": 117,
+   "w": 109,
+   "h": 89,
+   "wL": 1.106212,
+   "hL": 0.903237,
+   "ax": 0.5,
+   "ay": 0.76,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la7/crate_break_1": {
+   "sheet": 6,
+   "x": 533,
+   "y": 164,
+   "w": 109,
+   "h": 47,
+   "wL": 1.106212,
+   "hL": 0.476991,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la7/food_barrel": {
+   "sheet": 6,
+   "x": 678,
+   "y": 1,
+   "w": 109,
+   "h": 145,
+   "wL": 1.106212,
+   "hL": 1.471567,
+   "ax": 0.5,
+   "ay": 0.882966,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.283,
+    0.2,
+    0.173,
+    0.152,
+    0.111,
+    0.104,
+    0.097,
+    0.097,
+    0.083,
+    0.069,
+    0.2,
+    0.297,
+    1
+   ]
+  },
+  "props-la7/food_barrel_break_0": {
+   "sheet": 6,
+   "x": 311,
+   "y": 102,
+   "w": 109,
+   "h": 107,
+   "wL": 1.106212,
+   "hL": 1.085915,
+   "ax": 0.5,
+   "ay": 0.82,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la7/food_barrel_break_1": {
+   "sheet": 6,
+   "x": 678,
+   "y": 148,
+   "w": 109,
+   "h": 46,
+   "wL": 1.106212,
+   "hL": 0.466842,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la7/long": {
+   "sheet": 6,
+   "x": 200,
+   "y": 1,
+   "w": 256,
+   "h": 99,
+   "wL": 2.598076,
+   "hL": 1.004725,
+   "ax": 0.5,
+   "ay": 0.61,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.556,
+    0.556,
+    0.233,
+    0.203,
+    0.192,
+    0.182,
+    0.162,
+    0.142,
+    0.142,
+    0.122,
+    0.112,
+    0.091,
+    0.091,
+    0.091,
+    0.091,
+    0.071,
+    0.061,
+    0.041,
+    0.041,
+    0.031,
+    0.031,
+    0.021,
+    0.021,
+    0.011,
+    0.031,
+    0.051,
+    0.061,
+    0.374,
+    0.617,
+    0.677,
+    1
+   ]
+  },
+  "props-la7/medium": {
+   "sheet": 6,
+   "x": 1,
+   "y": 1,
+   "w": 197,
+   "h": 164,
+   "wL": 1.999301,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 0.83,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.781,
+    0.744,
+    0.543,
+    0.348,
+    0.208,
+    0.092,
+    0.049,
+    0.025,
+    0.019,
+    0.013,
+    0.025,
+    0.08,
+    0.263,
+    0.263,
+    0.153,
+    0.135,
+    0.135,
+    0.147,
+    0.177,
+    0.208,
+    0.305,
+    0.5,
+    0.799,
+    1
+   ]
+  },
+  "props-la7/pillar": {
+   "sheet": 6,
+   "x": 568,
+   "y": 1,
+   "w": 108,
+   "h": 161,
+   "wL": 1.096063,
+   "hL": 1.633946,
+   "ax": 0.5,
+   "ay": 0.864969,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.479,
+    0.199,
+    0.131,
+    0.087,
+    0.056,
+    0.038,
+    0.013,
+    0.007,
+    0.019,
+    0.038,
+    0.193,
+    0.516,
+    1
+   ]
+  },
+  "props-la7/small": {
+   "sheet": 6,
+   "x": 458,
+   "y": 1,
+   "w": 108,
+   "h": 114,
+   "wL": 1.096063,
+   "hL": 1.156956,
+   "ax": 0.5,
+   "ay": 0.79,
+   "from": [
+    "assets-src/props-la7/original/glade-wood.png"
+   ],
+   "lies": "stands",
+   "top": [
+    1,
+    0.5,
+    0.448,
+    0.439,
+    0.457,
+    0.509,
+    0.474,
+    0.018,
+    0.018,
+    0.615,
+    0.641,
+    0.658,
+    0.72,
+    1
+   ]
   }
  },
  "looks": [
@@ -3807,7 +4093,18 @@
   "assets-src/field-la7/regular/enemy_la7_gorget_moth.png": "79e96d6f143d2defe1c5d4c2c88b8d80595f2807623c3bf6678583c47681ed78",
   "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat.png": "2dc9e58361556cffde816cb24afaf2ee9b58eede31ee0360e7a665f71790f34d",
   "assets-src/field-la7/regular/enemy_la7_ring_weaver.png": "8d5351b9441c77be6c4e56bd04c06f2e2928f24e8d4c8287c055bcd48fd52fc4",
-  "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png": "22b59ebb491deead784496adbfe0c65332365a6269a0ccab084477c1f0b56202"
+  "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png": "22b59ebb491deead784496adbfe0c65332365a6269a0ccab084477c1f0b56202",
+  "assets-src/props-la7/crate.png": "95966ea8bdc5e8b0791110fba832668e84c9c5e554f43c10827ddadef0910f76",
+  "assets-src/props-la7/crate_break_0.png": "c13d2601879a82df46bf36bbd6ceee2c134e77f37bb774c4fa3271a5723a858f",
+  "assets-src/props-la7/crate_break_1.png": "a6674001651acd85e86eb22b044022f017472f42a26275cedc363750b82e3cc4",
+  "assets-src/props-la7/food_barrel.png": "c1f1788ce3be72dd298535ead149fb7508a4a528c0de8e73e18feb78ff71d884",
+  "assets-src/props-la7/food_barrel_break_0.png": "146cd8a75ec9717fb08e9dd7c9009b6ff620e78f34c32b7c11cad08105ad2c44",
+  "assets-src/props-la7/food_barrel_break_1.png": "09a029ce04a304a5574a30efacdc292daf478aa439a4c52315b9404f609f7fb9",
+  "assets-src/props-la7/long.png": "b0265665cb2a4231e73994987a4dcf11233d3a9acb1c326c1fd8e8e2124c2a55",
+  "assets-src/props-la7/medium.png": "36c24fd2735d82c586a43dbc4756cde1ca75da300b330c7c263478219f15a3c0",
+  "assets-src/props-la7/part.json": "364193402b4c94dfe27e2eac5c33c1a39ceb6258d5c473273192f3ace2eb1ff5",
+  "assets-src/props-la7/pillar.png": "8bcff0f6789ea2c5c49cb719113df7f26f89f18d85ed718a681ca8f9e78cfe68",
+  "assets-src/props-la7/small.png": "46d203ef5e40eaf322048419b6539d662de70141d0d99da3bd461aace77f3a6a"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -3866,7 +4163,8 @@
   "assets-src/field-la7/regular/enemy_la7_gorget_moth.png": "79e96d6f143d2defe1c5d4c2c88b8d80595f2807623c3bf6678583c47681ed78",
   "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat.png": "2dc9e58361556cffde816cb24afaf2ee9b58eede31ee0360e7a665f71790f34d",
   "assets-src/field-la7/regular/enemy_la7_ring_weaver.png": "8d5351b9441c77be6c4e56bd04c06f2e2928f24e8d4c8287c055bcd48fd52fc4",
-  "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png": "22b59ebb491deead784496adbfe0c65332365a6269a0ccab084477c1f0b56202"
+  "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png": "22b59ebb491deead784496adbfe0c65332365a6269a0ccab084477c1f0b56202",
+  "assets-src/props-la7/original/glade-wood.png": "a37e1e729971c7aa1a1ecba4c0a95870be634ecd231cf78a44d0c0660e9b611e"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -3897,5 +4195,5 @@
    "memoryBytes": 7434240
   }
  },
- "memoryBytes": 28238928
+ "memoryBytes": 28907152
 }

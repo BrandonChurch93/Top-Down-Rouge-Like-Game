@@ -50,6 +50,13 @@
    "height": 1415,
    "bytes": 1269432,
    "sha256": "37b802f92e05c2bee6c6475b1d04e797eaab354339f79ec6d8b8de724ac112a6"
+  },
+  {
+   "file": "props-la5-0.webp",
+   "width": 1084,
+   "height": 176,
+   "bytes": 269350,
+   "sha256": "257149de3806fc9009b20fb3ec201a9e9d751317335d16f3d9d1c51f10e699af"
   }
  ],
  "parts": {
@@ -85,6 +92,10 @@
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
+  },
+  "props-la5": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
@@ -3161,6 +3172,162 @@
    "from": [
     "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign.png"
    ]
+  },
+  "props-la5/crate": {
+   "sheet": 6,
+   "x": 577,
+   "y": 1,
+   "w": 109,
+   "h": 104,
+   "wL": 1.106212,
+   "hL": 1.055468,
+   "ax": 0.5,
+   "ay": 0.839798,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/crate.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la5/crate_break_0": {
+   "sheet": 6,
+   "x": 946,
+   "y": 63,
+   "w": 136,
+   "h": 110,
+   "wL": 1.380228,
+   "hL": 1.116361,
+   "ax": 0.5,
+   "ay": 0.833773,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/crate_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la5/crate_break_1": {
+   "sheet": 6,
+   "x": 863,
+   "y": 1,
+   "w": 139,
+   "h": 60,
+   "wL": 1.410674,
+   "hL": 0.608924,
+   "ax": 0.5,
+   "ay": 0.5007,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/crate_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la5/food_barrel": {
+   "sheet": 6,
+   "x": 356,
+   "y": 1,
+   "w": 109,
+   "h": 145,
+   "wL": 1.106212,
+   "hL": 1.471567,
+   "ax": 0.5,
+   "ay": 0.885159,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/food_barrel.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la5/food_barrel_break_0": {
+   "sheet": 6,
+   "x": 200,
+   "y": 1,
+   "w": 154,
+   "h": 150,
+   "wL": 1.562905,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 0.867173,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/food_barrel_break_0.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la5/food_barrel_break_1": {
+   "sheet": 6,
+   "x": 688,
+   "y": 1,
+   "w": 173,
+   "h": 73,
+   "wL": 1.755731,
+   "hL": 0.740858,
+   "ax": 0.5,
+   "ay": 0.499753,
+   "from": [
+    "assets-src/props-la5/original/pass.png",
+    "assets-src/props-la5/original/food_barrel_break_1.png"
+   ],
+   "lies": "flat"
+  },
+  "props-la5/long": {
+   "sheet": 6,
+   "x": 688,
+   "y": 76,
+   "w": 256,
+   "h": 99,
+   "wL": 2.598076,
+   "hL": 1.004725,
+   "ax": 0.5,
+   "ay": 0.67,
+   "from": [
+    "assets-src/props-la5/original/pass.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la5/medium": {
+   "sheet": 6,
+   "x": 1,
+   "y": 1,
+   "w": 197,
+   "h": 169,
+   "wL": 1.999301,
+   "hL": 1.715136,
+   "ax": 0.5,
+   "ay": 0.78,
+   "from": [
+    "assets-src/props-la5/original/pass.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la5/pillar": {
+   "sheet": 6,
+   "x": 467,
+   "y": 1,
+   "w": 108,
+   "h": 156,
+   "wL": 1.096063,
+   "hL": 1.583203,
+   "ax": 0.5,
+   "ay": 0.85,
+   "from": [
+    "assets-src/props-la5/original/pass.png"
+   ],
+   "lies": "stands"
+  },
+  "props-la5/small": {
+   "sheet": 6,
+   "x": 577,
+   "y": 107,
+   "w": 108,
+   "h": 60,
+   "wL": 1.096063,
+   "hL": 0.608924,
+   "ax": 0.5,
+   "ay": 0.7,
+   "from": [
+    "assets-src/props-la5/original/pass.png"
+   ],
+   "lies": "stands"
   }
  },
  "looks": [
@@ -3586,7 +3753,18 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer.png": "38e80a761f91a5e1834bc246894672e0f284b4190e95349afb526f26ab42ba71",
   "assets-src/field-la5/regular/enemy_la5_runecarver.png": "dfbfce580b959096329bb587dadfde0041ed2311dd493f56c60f52119b278b7a",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp.png": "22b7c7cff70e2f4328e2ee863bfebd7d0ea6cfee36de8f403af41a9b6f25e590",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker.png": "f15a03a92f9e67a58582827ef8ecb480728a19cc28895c69e49b93f6a35f5641"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker.png": "f15a03a92f9e67a58582827ef8ecb480728a19cc28895c69e49b93f6a35f5641",
+  "assets-src/props-la5/crate.png": "58d241edaf1fa34a559403e22da15694d1be56e2f4b2ea6aa023550a38957b0d",
+  "assets-src/props-la5/crate_break_0.png": "f0f400315c6884a7e53d1940a8959da8d69ea7407bd8429d411106202202feac",
+  "assets-src/props-la5/crate_break_1.png": "9ae55c5ed65894e7b2696d1c1870568d52442d8f502658b72ae00b3d3e180121",
+  "assets-src/props-la5/food_barrel.png": "098918c1ac3f997991e5175019cd4d4ce4a404611f78ad46bdd2411964b95595",
+  "assets-src/props-la5/food_barrel_break_0.png": "c53ef055677ca14cb37fe2583ea162673f592ad667354973c241c86c9f59f8ed",
+  "assets-src/props-la5/food_barrel_break_1.png": "6024cd16e3deae06b7d6d2911fa27114e3bf7cc29549f161fcccf5b00bc6620f",
+  "assets-src/props-la5/long.png": "a80b6c3892ad3ad39012313e85659a1229c617f37ae69e97829852abe0adf662",
+  "assets-src/props-la5/medium.png": "8fd5396a42c8563c7b1529f09e2c8603263ecd439df0014cfc9fc6aaca77136a",
+  "assets-src/props-la5/part.json": "6c4fef68f5899b2d2add6a9bd5381959132897ea6841365f97d05b18b3457719",
+  "assets-src/props-la5/pillar.png": "496fd0fa6567fada05b289d08b1f1dbdae81580f646f08c4ffeacdeb2487c3bc",
+  "assets-src/props-la5/small.png": "de06fab0edceb6e449c35c16d9147539eedb7f7a05af09c0b205581f39559dda"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -3646,7 +3824,14 @@
   "assets-src/field-la5/regular/enemy_la5_rime_javelineer.png": "38e80a761f91a5e1834bc246894672e0f284b4190e95349afb526f26ab42ba71",
   "assets-src/field-la5/regular/enemy_la5_runecarver.png": "dfbfce580b959096329bb587dadfde0041ed2311dd493f56c60f52119b278b7a",
   "assets-src/field-la5/regular/enemy_la5_shatter_wisp.png": "22b7c7cff70e2f4328e2ee863bfebd7d0ea6cfee36de8f403af41a9b6f25e590",
-  "assets-src/field-la5/regular/enemy_la5_snow_stalker.png": "f15a03a92f9e67a58582827ef8ecb480728a19cc28895c69e49b93f6a35f5641"
+  "assets-src/field-la5/regular/enemy_la5_snow_stalker.png": "f15a03a92f9e67a58582827ef8ecb480728a19cc28895c69e49b93f6a35f5641",
+  "assets-src/props-la5/original/crate.png": "4248c4bfbbaad41f44b3fc82c2b097d50cf88ab248750f45d5a85d0aef49273f",
+  "assets-src/props-la5/original/crate_break_0.png": "cc6d1ed2ef2d3a504302949376f13ae622b367b5de86bec3df29ac9f456b9524",
+  "assets-src/props-la5/original/crate_break_1.png": "153d459515be65bb2a6da74d821140810fdd400328d11a28d2a636a2d73754fd",
+  "assets-src/props-la5/original/food_barrel.png": "8baf6e54dfc1fe5117e20d29371c0cfd991edd427e41158f8c5ddc00802d2075",
+  "assets-src/props-la5/original/food_barrel_break_0.png": "c2f269a1cd135969e3d67c40700a9a0904f91e448929c82c9d3855197705d90f",
+  "assets-src/props-la5/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a",
+  "assets-src/props-la5/original/pass.png": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -3677,5 +3862,5 @@
    "memoryBytes": 5424000
   }
  },
- "memoryBytes": 29922788
+ "memoryBytes": 30685924
 }
