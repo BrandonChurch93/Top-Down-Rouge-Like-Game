@@ -17,7 +17,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { at, mt, writeJson } from './lib.mjs';
-import { seamsLedger } from './lib/gate2.mjs';
+import { seamsLedger } from './lib/game-data.mjs';
 
 export const SEAMS = { ledger: 'tools/store-seams.tsv', site: 'dist/index.html', record: 'out/work/seams/seams.json', log: 'out/work/seams/seams.log' };
 /** The words the ledger's proof `hostcheck` stands for, on dist/ as it lies. */
@@ -50,7 +50,7 @@ export function seamCommands(ledger) {
 
 /**
  * The seams a test file is titled for: the numbers after `M12.` where a title opens with it ("M12.<n>: ..."),
- * as the gate finds a seam's tests (tools/lib/gate2.mjs, testsOfMeasure). Read from the file's words, in any
+ * as the gate finds a seam's tests (tools/lib/game-data.mjs, testsOfMeasure). Read from the file's words, in any
  * of the three quotes; each number once, in order.
  * @param {string} text @returns {number[]}
  */

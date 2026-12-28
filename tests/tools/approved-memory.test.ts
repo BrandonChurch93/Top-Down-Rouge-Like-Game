@@ -287,8 +287,8 @@ describe('the approved pictures remembered between starts (tools/config-env.mjs,
     expect(readFileSync(laid.memory, 'utf8')).toBe(before);
   });
 
-  it('the gate and npm run check-config hand no memory: their call is the bare one, which reads every picture', () => {
-    for (const tool of ['tools/gate.mjs', 'tools/check-config.mjs']) {
+  it('npm run check-config reads the pictures without a cached result', () => {
+    for (const tool of ['tools/check-config.mjs']) {
       const calls = readFileSync(join(ROOT, tool), 'utf8').split('\n').filter((line) => /\bloadConfig\(/.test(line));
       expect(calls.length, tool).toBeGreaterThan(NONE);
       for (const line of calls) expect(line, tool).toContain('loadConfig()');

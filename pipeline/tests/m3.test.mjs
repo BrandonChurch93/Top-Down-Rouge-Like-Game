@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourcePath } from '../lib/source-path.mjs';
 import { spawnSync } from 'node:child_process';
 import { ROOT, DATA, OVERRIDES, CHECKS, runCheck, planFixtures, loadData, near, numbersIn, sameNumbers } from './helpers.mjs';
 import { verifyData } from '../lib/verify.mjs';
@@ -108,7 +109,7 @@ test('M3 fixture check_settings.py: the data holds the three tables it parses, c
       const laid = at[t.id].laid ?? [];
       assert.equal(at[t.id].rowLines.length, t.rows.length, `${head}: the rows and their lines one for one`);
       assert.deepEqual(t.rows.map((_, i) => i).filter((i) => at[t.id].rowLines[i] === null), laid.map((l) => l.row), `${head}: the rows with no line of the plan's file are the rows an addendum laid, and no row of the plan bears the key`);
-      for (const l of laid) assert.ok(path.dirname(l.file) === 'kit/addenda' && fs.statSync(path.join(ROOT, l.file), { throwIfNoEntry: false })?.isFile(), `${head}: row ${l.row} names ${l.file}, which is no paper that stands in kit/addenda`);
+      for (const l of laid) assert.ok(path.dirname(l.file) === 'kit/addenda' && fs.statSync(path.join(ROOT, sourcePath(l.file)), { throwIfNoEntry: false })?.isFile(), `${head}: row ${l.row} names ${l.file}, which is no paper that stands in kit/addenda`);
       assert.equal(t.rows.length, fx[key].length + laid.length, `${head}: the plan's rows and the laid ones, and no other`);
       // THE COUNT OF THE ROWS AN ADDENDUM LAID IS HELD: ONE, the lead's number (pr508 (2) (a) of Dec 16, 2026), in
       // every table of every file of the plan together, and that one is of this table. A second row laid later

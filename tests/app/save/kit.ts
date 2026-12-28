@@ -28,7 +28,7 @@ export function planNumbers(): { accountVersion: number; runVersion: number; wal
   return { accountVersion: Number(versions[1]), runVersion: Number(versions[2]), walletMax: Number(bound[1]!.replace(/,/g, '')) };
 }
 
-const ADDENDUM_012 = 'kit/addenda/012-sizes-and-lengths.md';
+const ADDENDUM_012 = 'archive/pre-mvp/kit/addenda/012-sizes-and-lengths.md';
 /** The old tab's time to reply, as kit/addenda/012-sizes-and-lengths.md writes it (The settings; rule 5). */
 export function addendumReplyS(): number {
   // The name is the one the save's reader asks the data for: a reader that asks another name finds no line here.

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { validateConfig } from '../../src/core/config.mjs';
 import { makeEnv } from '../../tools/config-env.mjs';
-import { levelsOfData } from '../../tools/lib/gate2.mjs';
+import { levelsOfData } from '../../tools/lib/game-data.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own

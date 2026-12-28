@@ -2,6 +2,7 @@
 // Nothing of the game is typed here: every value comes from a plan file and a line.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ARCHIVE, sourcePath } from './source-path.mjs';
 import { execFileSync } from 'node:child_process';
 import { parseMd } from './md.mjs';
 import { readSettingOccurrences, chooseOwners } from './settings.mjs';
@@ -165,7 +166,7 @@ export function cueMapReadsByBody(r, entryMap, mapFile, wherePath, bodyOf) {
 
 /** The files of the list that are not under the root (a sparse clone without them, or a path the planning has not laid). */
 export function missingSources(root, files) {
-  return files.filter((p) => !fs.existsSync(path.join(root, p)));
+  return files.filter((p) => !fs.existsSync(path.join(root, sourcePath(p))));
 }
 
 function walk(dir, keep, out = []) {
@@ -198,13 +199,19 @@ export function buildData(root, opt = {}) {
   const rel = (p) => path.relative(root, p).split(path.sep).join('/');
   const sources = {};
   const readSource = (relPath) => {
-    const buf = fs.readFileSync(path.join(root, relPath));
+    const buf = fs.readFileSync(path.join(root, sourcePath(relPath)));
     sources[relPath] = { sha256: sha256(buf), bytes: buf.length, gitBlob: gitBlobId(buf) };
     return buf.toString('utf8');
   };
 
   // 1. The plan's Markdown files.
-  const mdPaths = walk(path.join(root, planDir), (n) => n.endsWith('.md')).map(rel);
+  const markdown = (name) => name.endsWith('.md');
+  const mdPaths = walk(path.join(root, planDir), markdown).map(rel);
+  const history = path.join(root, ARCHIVE, planDir);
+  if (fs.existsSync(history)) {
+    for (const p of walk(history, markdown)) mdPaths.push(rel(p).slice(ARCHIVE.length));
+    mdPaths.sort(cmp);
+  }
   const mds = mdPaths.map((p) => ({ path: p, md: parseMd(readSource(p)) }));
 
   // 2. The settings.
@@ -232,7 +239,8 @@ export function buildData(root, opt = {}) {
   // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
   // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
   const addendaWhere = 'pipeline/addenda.where.tsv';
-  const addendaSettings = readAddendaSettings((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''), settings,
+  const historicalText = (p) => fs.existsSync(path.join(root, sourcePath(p))) ? readSource(p) : null;
+  const addendaSettings = readAddendaSettings(historicalText, 'kit/addenda', settings,
     { path: addendaWhere, text: fs.readFileSync(path.join(root, addendaWhere), 'utf8') });
   Object.assign(settings, addendaSettings.values);
   Object.assign(settingsProv, addendaSettings.provenance);
@@ -294,7 +302,7 @@ export function buildData(root, opt = {}) {
   const addendaWordsWhere = 'pipeline/addenda-words.where.tsv';
   let addendaWords;
   try {
-    addendaWords = readAddendaWords((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+    addendaWords = readAddendaWords(historicalText, 'kit/addenda',
       { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), wordPicks.strings,
       { path: addendaWordsWhere, text: fs.readFileSync(path.join(root, addendaWordsWhere), 'utf8') });
   } catch (e) { if (e instanceof AddendumWordError) throw new BuildError(e.message); throw e; }
@@ -317,7 +325,7 @@ export function buildData(root, opt = {}) {
   const addendaRowsWhere = 'pipeline/addenda-rows.where.tsv';
   let addendaRows;
   try {
-    addendaRows = readAddendaRows((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+    addendaRows = readAddendaRows(historicalText, 'kit/addenda',
       planTables, planDir, { path: addendaRowsWhere, text: fs.readFileSync(path.join(root, addendaRowsWhere), 'utf8') });
   } catch (e) { if (e instanceof AddendumRowError) throw new BuildError(e.message); throw e; }
 
@@ -445,7 +453,7 @@ export function buildData(root, opt = {}) {
   const ofPlanCommitOnly = new Set();
   const readRecord = (relPath) => {
     ofPlanCommitOnly.add(relPath);
-    if (fs.existsSync(path.join(root, relPath))) return readSource(relPath);
+    if (fs.existsSync(path.join(root, sourcePath(relPath)))) return readSource(relPath);
     const fault = (why) => new BuildError(`${relPath} is not in this clone and ${why}, so ${config.paths.data} cannot be made whole. In a sparse clone add it to the sparse set: git sparse-checkout add /${relPath}`);
     if (opt.git === false) throw fault('git is not asked (--no-git)');
     let buf;

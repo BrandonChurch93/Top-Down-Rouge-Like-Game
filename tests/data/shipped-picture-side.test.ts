@@ -5,6 +5,7 @@
 // (`sprite_sheet_side_max_px`, game-plan/STORES.md) stands above it (rule 2 of the addendum: "a second, lower
 // line"). The packer, the kit's build and the host check read it by this name (rules 3, 5 and 7).
 // Every expected value is read from the addendum's line or the made data; none is typed.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -27,7 +28,7 @@ describe('the largest side of a shipped picture (addendum 028)', () => {
     expect(p, NAME).toBeDefined();
     expect(p!.source).toBe('addendum');
     expect(p!.file.startsWith('game-plan/')).toBe(false);
-    const text = readFileSync(new URL(`../../${p!.file}`, import.meta.url), 'utf8').split('\n');
+    const text = readFileSync(new URL(`../../${sourcePath(p!.file)}`, import.meta.url), 'utf8').split('\n');
     const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[p!.line - 1]!);
     expect(m, text[p!.line - 1]).not.toBeNull();
     expect(m![1]).toBe(NAME);

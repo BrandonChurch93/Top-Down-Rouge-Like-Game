@@ -69,7 +69,7 @@ import { HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../p
 const READS_MS = 60_000;
 const SHEET = `${SRC}/tool_round/sheet.json`;
 const TAKES = `${SRC}/original/takes`;
-const PLAN = 'kit/addenda/037-level-up-is-a-moment.md';
+const PLAN = 'archive/pre-mvp/kit/addenda/037-level-up-is-a-moment.md';
 /** The chunk of a PNG file in which the picture tool says what made it. */
 const MADE_BY = 'caBX';
 /** A pixel fainter than this is not drawn (the makers' DRAWN, of the picture alone; no number of the game). */
@@ -102,7 +102,7 @@ type Pack = { sheets: { file: string; hold?: string; bytes: number; sha256: stri
 const FOLDER = `${SRC}/tool_round`;
 const CUT = `${FOLDER}/cut.json`;
 /** The plan's numbers as they stand now: point 4 of the addendum that keeps one margin, one line a sketched window. */
-const MARGIN = 'kit/addenda/038-level-up-keeps-one-margin.md';
+const MARGIN = 'archive/pre-mvp/kit/addenda/038-level-up-keeps-one-margin.md';
 /** The windows the game is shown or recorded in: the four judged, the stores' and the film's (the trim's own list). */
 const SHOWN = `${SRC}/trim/asked.json`;
 const STYLES = 'src/data/ui/styles.json';

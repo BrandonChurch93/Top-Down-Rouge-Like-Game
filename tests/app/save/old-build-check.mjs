@@ -24,7 +24,7 @@ function oneLine(rel, test) {
 }
 const versions = oneLine('game-plan/GAME-PLAN-settings.md', /`account_schema_version` = `(\d+)` and `run_schema_version` = `(\d+)`/);
 const bound = oneLine('game-plan/GAME-PLAN-exact-rules.md', /^H10\. The wallet's bound is seven digits, `([\d,]+)`/);
-const reply = oneLine('kit/addenda/012-sizes-and-lengths.md', /^- `take_over_reply_s` = ([\d.]+) s$/);
+const reply = oneLine('archive/pre-mvp/kit/addenda/012-sizes-and-lengths.md', /^- `take_over_reply_s` = ([\d.]+) s$/);
 const REPLY_S = Number(reply[1]);
 const lacking = { account_schema_version: Number(versions[1]), run_schema_version: Number(versions[2]), wallet_gold_max: Number(bound[1].replace(/,/g, '')), take_over_reply_s: REPLY_S };
 const MS_PER_S = 1000;

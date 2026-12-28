@@ -2,8 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { HOSTCHECK, SEAMS, lastLine, seamCommands, seamLine, seamsEnd } from '../../tools/seams.mjs';
-import { ledgerCommands } from '../../tools/gate.mjs';
-import { seamsLedger } from '../../tools/lib/gate2.mjs';
+import { seamsLedger } from '../../tools/lib/game-data.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -34,12 +33,11 @@ describe('the commands of the seams\' ledger', () => {
     expect(seamsEnd([], faults, 0).code).toBe(1);
   });
 
-  it('holds the commands the gate runs for M12 by the ledger of this tree, and no other', () => {
+  it('reads the runnable checks in the store ledger', () => {
     const ledger = seamsLedger(readFileSync(SEAMS.ledger, 'utf8'));
     const { commands, faults } = seamCommands(ledger);
     expect(faults).toEqual([]);
-    const gates = ledgerCommands(ledger).map((c: { proof: string }) => c.proof);
-    expect(commands.map((c: { proof: string }) => c.proof).sort()).toEqual(['hostcheck', ...gates].sort());
+    expect(commands.map((c: { proof: string }) => c.proof)).toContain('hostcheck');
     expect(commands.length).toBeGreaterThan(1);
     for (const c of commands) expect(c.seams.every((s: string) => /^M12\.\d+$/.test(s))).toBe(true);
   });
@@ -57,9 +55,7 @@ describe('the commands of the seams\' ledger', () => {
     const hidden = seamCommands(seam).commands;
     expect(hidden.map((c: { file: string }) => c.file)).toEqual(['tests/app/save/hidden-page-check.mjs', 'tests/app/hidden-page-check.mjs']);
     expect(new Set(hidden.flatMap((c: { seams: string[] }) => c.seams)).size).toBe(1);
-    // Each is a file of this tree, so the gate runs it and does not read NOT BUILT; and the gate holds the same two.
     for (const c of hidden) expect(existsSync(c.file), c.file).toBe(true);
-    expect(ledgerCommands(seam).map((c: { file: string }) => c.file)).toEqual(hidden.map((c: { file: string }) => c.file));
   });
 });
 

@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { approvedNotChecked, assertConfig, m1State, requireApproved, runtimeView, validateConfig } from '../src/core/config.mjs';
-import { levelsOfData } from '../tools/lib/gate2.mjs';
+import { assertConfig, requireApproved, runtimeView, validateConfig } from '../src/core/config.mjs';
+import { levelsOfData } from '../tools/lib/game-data.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const real = () => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8'));
@@ -95,20 +95,6 @@ describe('the config validator', () => {
     // Where the hash check ran whole, --require-approved has nothing to say.
     expect(requireApproved(validateConfig(real(), env() as never))).toBeNull();
   });
-  it('case (b): a manifest not checked out leaves gate line M1 NOT CHECKED, never green', () => {
-    const line = approvedNotChecked(validateConfig(real(), manifestNotCheckedOut() as never));
-    expect(line).not.toBeNull();
-    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: line })).toBe('NOT CHECKED');
-    // The same holds where the manifest is there and the pictures are not.
-    const pictures = env({ approved: { ...allChecked, sparse: true, checked: 0, missing: ['a.png', 'b.png', 'c.png'] } });
-    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: approvedNotChecked(validateConfig(real(), pictures as never)) })).toBe('NOT CHECKED');
-    // Green only with both exit codes 0 and every hash checked; a failing build or test is a fail either way.
-    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: approvedNotChecked(validateConfig(real(), env() as never)) })).toBe('PASS');
-    expect(m1State({ buildCode: 1, testCode: 0, configFault: null, approvedNotChecked: line })).toBe('FAIL');
-    expect(m1State({ buildCode: 0, testCode: 1, configFault: null, approvedNotChecked: null })).toBe('FAIL');
-    expect(m1State({ buildCode: 0, testCode: 0, configFault: 'a fault', approvedNotChecked: null })).toBe('FAIL');
-    expect(m1State({ buildCode: null, testCode: 0, configFault: null, approvedNotChecked: null })).toBe('FAIL');
-  });
   it('case (c): a missing manifest is a fault in a clone that is not sparse, and when git does not track it', () => {
     const whole = env({ approved: { ...allChecked, manifestFound: false, manifestTracked: true, sparse: false } });
     expect(errorsOf(real(), whole).join('\n')).toMatch(/MANIFEST\.sha256 is missing: the approved pictures cannot be checked \(git tracks it and this clone is not sparse/);
@@ -138,8 +124,8 @@ describe('the config validator', () => {
   });
   it('fails on a number of the game found in the config', () => {
     const cfg = real();
-    cfg.working.cap_phone = 150;
-    expect(errorsOf(cfg).join('\n')).toMatch(/working\.cap_phone: "cap_phone" is a setting of the plan/);
+    cfg.build.cap_phone = 150;
+    expect(errorsOf(cfg).join('\n')).toMatch(/build\.cap_phone: "cap_phone" is a setting of the plan/);
   });
   it('says, and does not fail, a key that shares its name with a setting and holds a word of the kit', () => {
     const cfg = real();

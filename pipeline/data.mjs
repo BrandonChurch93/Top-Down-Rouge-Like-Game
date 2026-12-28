@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildData } from './lib/build.mjs';
+import { sourcePath } from './lib/source-path.mjs';
 import { verifyData } from './lib/verify.mjs';
 import { setAnewLines } from './lib/addenda.mjs';
 
@@ -58,7 +59,10 @@ console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tabl
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
 {
   // a setting of an addendum that a newer addendum set anew: both lines, as they are written (pipeline/lib/addenda.mjs)
-  const read = (p) => (fs.existsSync(path.join(root, p)) ? fs.readFileSync(path.join(root, p), 'utf8') : null);
+  const read = (p) => {
+    const file = path.join(root, sourcePath(p));
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+  };
   let said;
   try { said = setAnewLines(c.addendaSetAnew, read); } catch (e) { console.error(`${config.name} data: FAILED: ${e.message}`); process.exit(1); }
   console.log(`settings of an addendum that a newer addendum set anew: ${said.length}`);

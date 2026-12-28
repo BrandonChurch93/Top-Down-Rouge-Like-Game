@@ -5,6 +5,7 @@
 // addendum's own words say of them ("Lengths are in L; a strength is a share of 1", and rule 7), so that a line
 // mended into a value the mark cannot be drawn from fails here by name before a still is made on it.
 // The code that reads them is the marks painter's (src/world/marks/facing.ts); the scene lists the mark's item.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -15,7 +16,7 @@ import settingsProvenance from '../../src/data/provenance/settings.json';
 const FILE = /^036-[^/\t]+\.md$/;
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; heading?: string; where?: { file: string; line: number } } | undefined>;
 const held = settings as unknown as Record<string, { kind: string; raw: string; value: unknown; unit?: string; unitInValue?: string } | undefined>;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda.where.tsv';
 const rows = lines(WHERE).map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => FILE.test(r.cells[0] ?? ''));
 const file = rows.length === 1 ? `kit/addenda/${rows[0]!.cells[0]}` : '';

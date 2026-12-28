@@ -40,7 +40,7 @@ import type { Family } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { SEED, windowOf } from './helpers';
 
-const ruling = readFileSync(new URL('../../game-plan/rulings/LR515.md', import.meta.url), 'utf8');
+const ruling = readFileSync(new URL('../../archive/pre-mvp/game-plan/rulings/LR515.md', import.meta.url), 'utf8');
 /** Numbers of the ruling, by the words round them. */
 function said(re: RegExp): number[] {
   const m = ruling.match(re);

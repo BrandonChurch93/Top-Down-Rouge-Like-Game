@@ -1,0 +1,2033 @@
+{
+  "version": 1,
+  "quality": {
+    "hours": 36,
+    "gameHours": 18,
+    "filmHours": 18,
+    "pickedOn": "2026-12-02",
+    "added": [],
+    "usedHours": 0.130675,
+    "usedGameHours": 0.130675,
+    "usedFilmHours": 0,
+    "startedAt": "2026-12-28T17:55:03.732Z",
+    "running": true,
+    "buildTeamDone": false,
+    "buildTeamDoneWhen": "True when the freeze of Phase 5 is logged, and at no other time.",
+    "check": "not reached",
+    "runningFor": "game"
+  },
+  "lastTickAt": "2026-12-28T18:02:54.162Z",
+  "lastStatusAt": "2026-12-28T17:07:34.326Z",
+  "log": [
+    {
+      "at": "2026-12-23T07:05:08.407Z",
+      "atMT": "Dec 23, 2026, 12:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T07:08:18.636Z",
+      "atMT": "Dec 23, 2026, 12:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T07:36:55.884Z",
+      "atMT": "Dec 23, 2026, 12:36 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T08:37:22.844Z",
+      "atMT": "Dec 23, 2026, 1:37 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T08:38:58.276Z",
+      "atMT": "Dec 23, 2026, 1:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T10:06:24.406Z",
+      "atMT": "Dec 23, 2026, 3:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T10:08:28.335Z",
+      "atMT": "Dec 23, 2026, 3:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T10:56:55.988Z",
+      "atMT": "Dec 23, 2026, 3:56 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T10:57:43.642Z",
+      "atMT": "Dec 23, 2026, 3:57 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T11:27:20.516Z",
+      "atMT": "Dec 23, 2026, 4:27 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T11:35:06.908Z",
+      "atMT": "Dec 23, 2026, 4:35 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T11:47:15.030Z",
+      "atMT": "Dec 23, 2026, 4:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T11:50:30.456Z",
+      "atMT": "Dec 23, 2026, 4:50 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T11:53:22.085Z",
+      "atMT": "Dec 23, 2026, 4:53 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T11:57:23.928Z",
+      "atMT": "Dec 23, 2026, 4:57 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T12:15:58.235Z",
+      "atMT": "Dec 23, 2026, 5:15 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T12:46:28.128Z",
+      "atMT": "Dec 23, 2026, 5:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T13:16:57.372Z",
+      "atMT": "Dec 23, 2026, 6:16 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T13:18:34.627Z",
+      "atMT": "Dec 23, 2026, 6:18 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T14:15:15.127Z",
+      "atMT": "Dec 23, 2026, 7:15 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T14:57:20.942Z",
+      "atMT": "Dec 23, 2026, 7:57 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T15:23:22.874Z",
+      "atMT": "Dec 23, 2026, 8:23 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T15:47:22.537Z",
+      "atMT": "Dec 23, 2026, 8:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T16:51:24.319Z",
+      "atMT": "Dec 23, 2026, 9:51 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T17:18:02.363Z",
+      "atMT": "Dec 23, 2026, 10:18 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T17:54:38.050Z",
+      "atMT": "Dec 23, 2026, 10:54 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T18:26:05.133Z",
+      "atMT": "Dec 23, 2026, 11:26 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T18:40:40.350Z",
+      "atMT": "Dec 23, 2026, 11:40 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T18:47:42.814Z",
+      "atMT": "Dec 23, 2026, 11:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T19:13:33.763Z",
+      "atMT": "Dec 23, 2026, 12:13 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T19:16:33.685Z",
+      "atMT": "Dec 23, 2026, 12:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T19:57:15.948Z",
+      "atMT": "Dec 23, 2026, 12:57 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T20:27:07.444Z",
+      "atMT": "Dec 23, 2026, 1:27 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T20:33:12.262Z",
+      "atMT": "Dec 23, 2026, 1:33 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T21:01:11.481Z",
+      "atMT": "Dec 23, 2026, 2:01 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T22:17:17.055Z",
+      "atMT": "Dec 23, 2026, 3:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T22:26:10.767Z",
+      "atMT": "Dec 23, 2026, 3:26 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T22:47:02.029Z",
+      "atMT": "Dec 23, 2026, 3:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-23T23:44:20.708Z",
+      "atMT": "Dec 23, 2026, 4:44 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-23T23:47:21.592Z",
+      "atMT": "Dec 23, 2026, 4:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T00:21:56.291Z",
+      "atMT": "Dec 23, 2026, 5:21 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T00:47:20.088Z",
+      "atMT": "Dec 23, 2026, 5:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T01:50:46.979Z",
+      "atMT": "Dec 23, 2026, 6:50 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T03:07:28.976Z",
+      "atMT": "Dec 23, 2026, 8:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T04:02:49.995Z",
+      "atMT": "Dec 23, 2026, 9:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T04:26:27.122Z",
+      "atMT": "Dec 23, 2026, 9:26 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T04:37:31.929Z",
+      "atMT": "Dec 23, 2026, 9:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T04:40:14.602Z",
+      "atMT": "Dec 23, 2026, 9:40 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T05:11:04.255Z",
+      "atMT": "Dec 23, 2026, 10:11 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T05:13:49.520Z",
+      "atMT": "Dec 23, 2026, 10:13 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T06:15:45.143Z",
+      "atMT": "Dec 23, 2026, 11:15 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T06:17:19.423Z",
+      "atMT": "Dec 23, 2026, 11:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T07:20:01.355Z",
+      "atMT": "Dec 24, 2026, 12:20 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T07:43:48.476Z",
+      "atMT": "Dec 24, 2026, 12:43 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T08:49:38.497Z",
+      "atMT": "Dec 24, 2026, 1:49 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T09:49:47.456Z",
+      "atMT": "Dec 24, 2026, 2:49 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T10:22:14.140Z",
+      "atMT": "Dec 24, 2026, 3:22 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T10:47:25.191Z",
+      "atMT": "Dec 24, 2026, 3:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T11:31:14.651Z",
+      "atMT": "Dec 24, 2026, 4:31 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T12:20:58.469Z",
+      "atMT": "Dec 24, 2026, 5:20 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T13:47:39.262Z",
+      "atMT": "Dec 24, 2026, 6:47 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T14:17:19.926Z",
+      "atMT": "Dec 24, 2026, 7:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T15:15:07.835Z",
+      "atMT": "Dec 24, 2026, 8:15 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T16:04:44.723Z",
+      "atMT": "Dec 24, 2026, 9:04 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T16:04:45.007Z",
+      "atMT": "Dec 24, 2026, 9:04 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T17:21:34.284Z",
+      "atMT": "Dec 24, 2026, 10:21 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T17:59:45.603Z",
+      "atMT": "Dec 24, 2026, 10:59 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T18:34:20.601Z",
+      "atMT": "Dec 24, 2026, 11:34 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T19:41:13.635Z",
+      "atMT": "Dec 24, 2026, 12:41 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T20:16:27.831Z",
+      "atMT": "Dec 24, 2026, 1:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T20:41:45.111Z",
+      "atMT": "Dec 24, 2026, 1:41 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T22:02:23.062Z",
+      "atMT": "Dec 24, 2026, 3:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T22:05:21.207Z",
+      "atMT": "Dec 24, 2026, 3:05 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T22:08:24.278Z",
+      "atMT": "Dec 24, 2026, 3:08 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T22:37:06.112Z",
+      "atMT": "Dec 24, 2026, 3:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-24T22:46:57.974Z",
+      "atMT": "Dec 24, 2026, 3:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T23:12:19.048Z",
+      "atMT": "Dec 24, 2026, 4:12 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T23:22:50.043Z",
+      "atMT": "Dec 24, 2026, 4:22 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-24T23:24:55.964Z",
+      "atMT": "Dec 24, 2026, 4:24 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T00:05:57.350Z",
+      "atMT": "Dec 24, 2026, 5:05 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T01:29:16.095Z",
+      "atMT": "Dec 24, 2026, 6:29 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T01:34:42.611Z",
+      "atMT": "Dec 24, 2026, 6:34 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T02:00:52.791Z",
+      "atMT": "Dec 24, 2026, 7:00 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T03:07:58.695Z",
+      "atMT": "Dec 24, 2026, 8:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T03:13:23.377Z",
+      "atMT": "Dec 24, 2026, 8:13 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T03:17:00.634Z",
+      "atMT": "Dec 24, 2026, 8:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T04:07:35.419Z",
+      "atMT": "Dec 24, 2026, 9:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T04:08:12.797Z",
+      "atMT": "Dec 24, 2026, 9:08 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T04:54:46.143Z",
+      "atMT": "Dec 24, 2026, 9:54 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T05:05:14.952Z",
+      "atMT": "Dec 24, 2026, 10:05 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T05:56:44.126Z",
+      "atMT": "Dec 24, 2026, 10:56 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T06:03:04.498Z",
+      "atMT": "Dec 24, 2026, 11:03 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T06:33:43.583Z",
+      "atMT": "Dec 24, 2026, 11:33 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T06:39:57.006Z",
+      "atMT": "Dec 24, 2026, 11:39 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T06:59:33.042Z",
+      "atMT": "Dec 24, 2026, 11:59 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T07:08:48.395Z",
+      "atMT": "Dec 25, 2026, 12:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T07:33:31.339Z",
+      "atMT": "Dec 25, 2026, 12:33 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T08:04:05.561Z",
+      "atMT": "Dec 25, 2026, 1:04 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T08:07:48.748Z",
+      "atMT": "Dec 25, 2026, 1:07 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T08:08:26.235Z",
+      "atMT": "Dec 25, 2026, 1:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T09:02:58.911Z",
+      "atMT": "Dec 25, 2026, 2:02 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T09:35:20.490Z",
+      "atMT": "Dec 25, 2026, 2:35 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T09:35:25.557Z",
+      "atMT": "Dec 25, 2026, 2:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T09:38:36.827Z",
+      "atMT": "Dec 25, 2026, 2:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T09:42:19.222Z",
+      "atMT": "Dec 25, 2026, 2:42 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T09:59:10.155Z",
+      "atMT": "Dec 25, 2026, 2:59 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T10:34:36.845Z",
+      "atMT": "Dec 25, 2026, 3:34 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T10:58:57.246Z",
+      "atMT": "Dec 25, 2026, 3:58 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T11:26:49.771Z",
+      "atMT": "Dec 25, 2026, 4:26 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T11:37:34.407Z",
+      "atMT": "Dec 25, 2026, 4:37 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T12:01:37.034Z",
+      "atMT": "Dec 25, 2026, 5:01 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T12:04:08.281Z",
+      "atMT": "Dec 25, 2026, 5:04 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:10:49.907Z",
+      "atMT": "Dec 25, 2026, 5:10 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:13:29.639Z",
+      "atMT": "Dec 25, 2026, 5:13 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:16:01.667Z",
+      "atMT": "Dec 25, 2026, 5:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:19:38.181Z",
+      "atMT": "Dec 25, 2026, 5:19 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:21:57.034Z",
+      "atMT": "Dec 25, 2026, 5:21 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:28:42.984Z",
+      "atMT": "Dec 25, 2026, 5:28 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:29:31.868Z",
+      "atMT": "Dec 25, 2026, 5:29 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T12:34:56.338Z",
+      "atMT": "Dec 25, 2026, 5:34 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T12:48:18.697Z",
+      "atMT": "Dec 25, 2026, 5:48 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T13:07:11.735Z",
+      "atMT": "Dec 25, 2026, 6:07 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T13:08:11.527Z",
+      "atMT": "Dec 25, 2026, 6:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T13:37:47.539Z",
+      "atMT": "Dec 25, 2026, 6:37 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T13:38:40.273Z",
+      "atMT": "Dec 25, 2026, 6:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T14:03:40.937Z",
+      "atMT": "Dec 25, 2026, 7:03 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T14:44:15.440Z",
+      "atMT": "Dec 25, 2026, 7:44 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:12:36.493Z",
+      "atMT": "Dec 25, 2026, 8:12 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T15:13:28.185Z",
+      "atMT": "Dec 25, 2026, 8:13 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:14:48.570Z",
+      "atMT": "Dec 25, 2026, 8:14 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:30:04.503Z",
+      "atMT": "Dec 25, 2026, 8:30 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:31:12.915Z",
+      "atMT": "Dec 25, 2026, 8:31 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:33:03.603Z",
+      "atMT": "Dec 25, 2026, 8:33 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T15:47:12.192Z",
+      "atMT": "Dec 25, 2026, 8:47 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T17:06:02.539Z",
+      "atMT": "Dec 25, 2026, 10:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T17:07:02.225Z",
+      "atMT": "Dec 25, 2026, 10:07 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T17:10:25.575Z",
+      "atMT": "Dec 25, 2026, 10:10 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T17:53:03.651Z",
+      "atMT": "Dec 25, 2026, 10:53 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T17:57:00.607Z",
+      "atMT": "Dec 25, 2026, 10:57 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T18:00:03.310Z",
+      "atMT": "Dec 25, 2026, 11:00 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T18:02:40.966Z",
+      "atMT": "Dec 25, 2026, 11:02 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T18:05:26.219Z",
+      "atMT": "Dec 25, 2026, 11:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T18:06:38.178Z",
+      "atMT": "Dec 25, 2026, 11:06 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T18:46:56.283Z",
+      "atMT": "Dec 25, 2026, 11:46 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T19:20:38.081Z",
+      "atMT": "Dec 25, 2026, 12:20 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T19:49:30.258Z",
+      "atMT": "Dec 25, 2026, 12:49 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T20:14:26.482Z",
+      "atMT": "Dec 25, 2026, 1:14 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T20:19:01.302Z",
+      "atMT": "Dec 25, 2026, 1:19 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T20:25:32.234Z",
+      "atMT": "Dec 25, 2026, 1:25 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T20:27:11.867Z",
+      "atMT": "Dec 25, 2026, 1:27 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T20:30:50.953Z",
+      "atMT": "Dec 25, 2026, 1:30 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T20:32:55.391Z",
+      "atMT": "Dec 25, 2026, 1:32 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T21:01:29.438Z",
+      "atMT": "Dec 25, 2026, 2:01 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T21:07:03.087Z",
+      "atMT": "Dec 25, 2026, 2:07 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T21:30:05.118Z",
+      "atMT": "Dec 25, 2026, 2:30 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T21:31:08.313Z",
+      "atMT": "Dec 25, 2026, 2:31 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T22:07:27.457Z",
+      "atMT": "Dec 25, 2026, 3:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T22:08:20.307Z",
+      "atMT": "Dec 25, 2026, 3:08 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-25T22:40:45.693Z",
+      "atMT": "Dec 25, 2026, 3:40 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T23:37:02.845Z",
+      "atMT": "Dec 25, 2026, 4:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-25T23:39:13.503Z",
+      "atMT": "Dec 25, 2026, 4:39 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T00:03:12.466Z",
+      "atMT": "Dec 25, 2026, 5:03 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T00:23:34.401Z",
+      "atMT": "Dec 25, 2026, 5:23 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T00:43:07.617Z",
+      "atMT": "Dec 25, 2026, 5:43 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T01:21:23.718Z",
+      "atMT": "Dec 25, 2026, 6:21 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T01:43:04.839Z",
+      "atMT": "Dec 25, 2026, 6:43 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T02:16:13.777Z",
+      "atMT": "Dec 25, 2026, 7:16 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T02:16:36.490Z",
+      "atMT": "Dec 25, 2026, 7:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:29:51.207Z",
+      "atMT": "Dec 25, 2026, 7:29 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:32:19.365Z",
+      "atMT": "Dec 25, 2026, 7:32 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:34:58.186Z",
+      "atMT": "Dec 25, 2026, 7:34 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:38:50.964Z",
+      "atMT": "Dec 25, 2026, 7:38 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:44:43.428Z",
+      "atMT": "Dec 25, 2026, 7:44 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T02:47:40.141Z",
+      "atMT": "Dec 25, 2026, 7:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:50:27.756Z",
+      "atMT": "Dec 25, 2026, 7:50 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T02:55:09.243Z",
+      "atMT": "Dec 25, 2026, 7:55 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T03:10:10.141Z",
+      "atMT": "Dec 25, 2026, 8:10 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T03:38:19.000Z",
+      "atMT": "Dec 25, 2026, 8:38 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T03:38:39.783Z",
+      "atMT": "Dec 25, 2026, 8:38 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T03:39:43.184Z",
+      "atMT": "Dec 25, 2026, 8:39 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T04:16:45.763Z",
+      "atMT": "Dec 25, 2026, 9:16 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T04:31:55.773Z",
+      "atMT": "Dec 25, 2026, 9:31 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T04:58:47.352Z",
+      "atMT": "Dec 25, 2026, 9:58 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T04:59:51.438Z",
+      "atMT": "Dec 25, 2026, 9:59 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T05:13:21.796Z",
+      "atMT": "Dec 25, 2026, 10:13 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T05:48:13.094Z",
+      "atMT": "Dec 25, 2026, 10:48 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T05:48:40.680Z",
+      "atMT": "Dec 25, 2026, 10:48 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T05:49:42.396Z",
+      "atMT": "Dec 25, 2026, 10:49 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T06:09:07.795Z",
+      "atMT": "Dec 25, 2026, 11:09 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T06:10:18.220Z",
+      "atMT": "Dec 25, 2026, 11:10 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T06:36:51.181Z",
+      "atMT": "Dec 25, 2026, 11:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T06:39:15.333Z",
+      "atMT": "Dec 25, 2026, 11:39 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T07:06:49.502Z",
+      "atMT": "Dec 26, 2026, 12:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T07:08:22.025Z",
+      "atMT": "Dec 26, 2026, 12:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T07:25:03.098Z",
+      "atMT": "Dec 26, 2026, 12:25 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T07:35:50.785Z",
+      "atMT": "Dec 26, 2026, 12:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T07:36:14.743Z",
+      "atMT": "Dec 26, 2026, 12:36 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T07:38:37.047Z",
+      "atMT": "Dec 26, 2026, 12:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T07:41:17.061Z",
+      "atMT": "Dec 26, 2026, 12:41 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T08:05:49.444Z",
+      "atMT": "Dec 26, 2026, 1:05 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T08:09:21.563Z",
+      "atMT": "Dec 26, 2026, 1:09 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T08:38:20.608Z",
+      "atMT": "Dec 26, 2026, 1:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T08:40:57.897Z",
+      "atMT": "Dec 26, 2026, 1:40 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T08:59:39.357Z",
+      "atMT": "Dec 26, 2026, 1:59 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T09:05:02.249Z",
+      "atMT": "Dec 26, 2026, 2:05 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T09:32:15.969Z",
+      "atMT": "Dec 26, 2026, 2:32 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T10:06:59.139Z",
+      "atMT": "Dec 26, 2026, 3:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T10:08:50.416Z",
+      "atMT": "Dec 26, 2026, 3:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:16:58.028Z",
+      "atMT": "Dec 26, 2026, 3:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:21:19.269Z",
+      "atMT": "Dec 26, 2026, 3:21 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:23:27.387Z",
+      "atMT": "Dec 26, 2026, 3:23 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:24:34.845Z",
+      "atMT": "Dec 26, 2026, 3:24 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:26:38.425Z",
+      "atMT": "Dec 26, 2026, 3:26 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:28:30.336Z",
+      "atMT": "Dec 26, 2026, 3:28 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:33:05.735Z",
+      "atMT": "Dec 26, 2026, 3:33 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:35:44.870Z",
+      "atMT": "Dec 26, 2026, 3:35 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:43:55.658Z",
+      "atMT": "Dec 26, 2026, 3:43 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T10:44:14.026Z",
+      "atMT": "Dec 26, 2026, 3:44 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:50:45.595Z",
+      "atMT": "Dec 26, 2026, 3:50 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:56:47.341Z",
+      "atMT": "Dec 26, 2026, 3:56 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T10:58:23.230Z",
+      "atMT": "Dec 26, 2026, 3:58 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:00:02.160Z",
+      "atMT": "Dec 26, 2026, 4:00 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:02:37.215Z",
+      "atMT": "Dec 26, 2026, 4:02 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:06:16.231Z",
+      "atMT": "Dec 26, 2026, 4:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T11:08:50.608Z",
+      "atMT": "Dec 26, 2026, 4:08 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:39:37.921Z",
+      "atMT": "Dec 26, 2026, 4:39 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T11:39:50.836Z",
+      "atMT": "Dec 26, 2026, 4:39 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:40:54.034Z",
+      "atMT": "Dec 26, 2026, 4:40 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T11:47:10.796Z",
+      "atMT": "Dec 26, 2026, 4:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T12:33:06.069Z",
+      "atMT": "Dec 26, 2026, 5:33 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T12:35:48.744Z",
+      "atMT": "Dec 26, 2026, 5:35 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T13:02:18.093Z",
+      "atMT": "Dec 26, 2026, 6:02 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T13:28:10.785Z",
+      "atMT": "Dec 26, 2026, 6:28 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T13:56:53.130Z",
+      "atMT": "Dec 26, 2026, 6:56 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T14:39:10.764Z",
+      "atMT": "Dec 26, 2026, 7:39 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T14:43:05.824Z",
+      "atMT": "Dec 26, 2026, 7:43 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T15:03:27.432Z",
+      "atMT": "Dec 26, 2026, 8:03 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T15:09:05.897Z",
+      "atMT": "Dec 26, 2026, 8:09 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T15:39:01.984Z",
+      "atMT": "Dec 26, 2026, 8:39 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T16:20:46.670Z",
+      "atMT": "Dec 26, 2026, 9:20 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T16:23:12.040Z",
+      "atMT": "Dec 26, 2026, 9:23 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T16:38:57.116Z",
+      "atMT": "Dec 26, 2026, 9:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T16:51:10.893Z",
+      "atMT": "Dec 26, 2026, 9:51 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T16:52:18.617Z",
+      "atMT": "Dec 26, 2026, 9:52 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T16:53:59.913Z",
+      "atMT": "Dec 26, 2026, 9:53 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T16:55:13.003Z",
+      "atMT": "Dec 26, 2026, 9:55 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T16:56:31.202Z",
+      "atMT": "Dec 26, 2026, 9:56 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:02:29.433Z",
+      "atMT": "Dec 26, 2026, 10:02 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:04:05.400Z",
+      "atMT": "Dec 26, 2026, 10:04 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:06:33.312Z",
+      "atMT": "Dec 26, 2026, 10:06 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:10:50.414Z",
+      "atMT": "Dec 26, 2026, 10:10 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:14:45.889Z",
+      "atMT": "Dec 26, 2026, 10:14 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:16:30.797Z",
+      "atMT": "Dec 26, 2026, 10:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:16:34.293Z",
+      "atMT": "Dec 26, 2026, 10:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:26:41.086Z",
+      "atMT": "Dec 26, 2026, 10:26 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T17:30:43.578Z",
+      "atMT": "Dec 26, 2026, 10:30 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T17:54:10.342Z",
+      "atMT": "Dec 26, 2026, 10:54 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T17:54:35.801Z",
+      "atMT": "Dec 26, 2026, 10:54 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T18:22:52.434Z",
+      "atMT": "Dec 26, 2026, 11:22 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T19:08:42.514Z",
+      "atMT": "Dec 26, 2026, 12:08 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T19:12:04.008Z",
+      "atMT": "Dec 26, 2026, 12:12 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T19:16:02.934Z",
+      "atMT": "Dec 26, 2026, 12:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T19:45:00.318Z",
+      "atMT": "Dec 26, 2026, 12:45 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T19:46:45.431Z",
+      "atMT": "Dec 26, 2026, 12:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T20:07:43.587Z",
+      "atMT": "Dec 26, 2026, 1:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T20:08:16.651Z",
+      "atMT": "Dec 26, 2026, 1:08 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T20:22:01.874Z",
+      "atMT": "Dec 26, 2026, 1:22 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T20:37:43.375Z",
+      "atMT": "Dec 26, 2026, 1:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T20:38:54.203Z",
+      "atMT": "Dec 26, 2026, 1:38 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T21:07:30.157Z",
+      "atMT": "Dec 26, 2026, 2:07 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T21:10:02.210Z",
+      "atMT": "Dec 26, 2026, 2:10 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T21:27:32.242Z",
+      "atMT": "Dec 26, 2026, 2:27 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T21:28:46.029Z",
+      "atMT": "Dec 26, 2026, 2:28 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T21:51:29.487Z",
+      "atMT": "Dec 26, 2026, 2:51 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T22:25:53.368Z",
+      "atMT": "Dec 26, 2026, 3:25 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T22:29:20.240Z",
+      "atMT": "Dec 26, 2026, 3:29 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T22:29:49.853Z",
+      "atMT": "Dec 26, 2026, 3:29 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T22:31:22.888Z",
+      "atMT": "Dec 26, 2026, 3:31 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T22:53:28.066Z",
+      "atMT": "Dec 26, 2026, 3:53 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T23:19:25.276Z",
+      "atMT": "Dec 26, 2026, 4:19 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T23:21:02.086Z",
+      "atMT": "Dec 26, 2026, 4:21 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T23:22:44.406Z",
+      "atMT": "Dec 26, 2026, 4:22 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T23:25:49.108Z",
+      "atMT": "Dec 26, 2026, 4:25 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T23:28:11.792Z",
+      "atMT": "Dec 26, 2026, 4:28 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-26T23:37:12.396Z",
+      "atMT": "Dec 26, 2026, 4:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-26T23:38:29.042Z",
+      "atMT": "Dec 26, 2026, 4:38 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T00:16:42.496Z",
+      "atMT": "Dec 26, 2026, 5:16 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T00:19:20.629Z",
+      "atMT": "Dec 26, 2026, 5:19 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T00:48:42.890Z",
+      "atMT": "Dec 26, 2026, 5:48 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T00:50:15.558Z",
+      "atMT": "Dec 26, 2026, 5:50 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T00:53:41.131Z",
+      "atMT": "Dec 26, 2026, 5:53 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T01:00:10.278Z",
+      "atMT": "Dec 26, 2026, 6:00 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T01:07:50.781Z",
+      "atMT": "Dec 26, 2026, 6:07 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T01:36:15.536Z",
+      "atMT": "Dec 26, 2026, 6:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T02:35:12.972Z",
+      "atMT": "Dec 26, 2026, 7:35 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T02:35:46.294Z",
+      "atMT": "Dec 26, 2026, 7:35 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T03:10:14.415Z",
+      "atMT": "Dec 26, 2026, 8:10 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T03:42:49.678Z",
+      "atMT": "Dec 26, 2026, 8:42 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T04:17:18.348Z",
+      "atMT": "Dec 26, 2026, 9:17 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T04:20:17.593Z",
+      "atMT": "Dec 26, 2026, 9:20 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T05:01:08.794Z",
+      "atMT": "Dec 26, 2026, 10:01 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T05:41:15.146Z",
+      "atMT": "Dec 26, 2026, 10:41 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T05:41:52.583Z",
+      "atMT": "Dec 26, 2026, 10:41 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T06:04:46.493Z",
+      "atMT": "Dec 26, 2026, 11:04 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T06:05:38.467Z",
+      "atMT": "Dec 26, 2026, 11:05 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T07:07:22.848Z",
+      "atMT": "Dec 27, 2026, 12:07 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T07:10:19.471Z",
+      "atMT": "Dec 27, 2026, 12:10 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T07:36:27.703Z",
+      "atMT": "Dec 27, 2026, 12:36 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T07:38:54.529Z",
+      "atMT": "Dec 27, 2026, 12:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T08:12:53.171Z",
+      "atMT": "Dec 27, 2026, 1:12 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T08:39:24.823Z",
+      "atMT": "Dec 27, 2026, 1:39 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T09:36:32.911Z",
+      "atMT": "Dec 27, 2026, 2:36 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T09:38:59.429Z",
+      "atMT": "Dec 27, 2026, 2:38 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T10:26:32.120Z",
+      "atMT": "Dec 27, 2026, 3:26 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T11:08:44.671Z",
+      "atMT": "Dec 27, 2026, 4:08 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T12:30:11.493Z",
+      "atMT": "Dec 27, 2026, 5:30 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T13:12:22.740Z",
+      "atMT": "Dec 27, 2026, 6:12 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T14:02:49.727Z",
+      "atMT": "Dec 27, 2026, 7:02 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T15:28:24.620Z",
+      "atMT": "Dec 27, 2026, 8:28 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T15:57:51.097Z",
+      "atMT": "Dec 27, 2026, 8:57 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T16:25:50.360Z",
+      "atMT": "Dec 27, 2026, 9:25 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T16:47:58.890Z",
+      "atMT": "Dec 27, 2026, 9:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T17:18:34.525Z",
+      "atMT": "Dec 27, 2026, 10:18 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T17:33:09.721Z",
+      "atMT": "Dec 27, 2026, 10:33 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T17:45:26.512Z",
+      "atMT": "Dec 27, 2026, 10:45 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T17:46:46.275Z",
+      "atMT": "Dec 27, 2026, 10:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T18:20:55.656Z",
+      "atMT": "Dec 27, 2026, 11:20 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T18:43:01.972Z",
+      "atMT": "Dec 27, 2026, 11:43 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T18:54:37.141Z",
+      "atMT": "Dec 27, 2026, 11:54 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T18:56:25.599Z",
+      "atMT": "Dec 27, 2026, 11:56 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T19:29:26.405Z",
+      "atMT": "Dec 27, 2026, 12:29 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T19:46:45.302Z",
+      "atMT": "Dec 27, 2026, 12:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T19:59:54.229Z",
+      "atMT": "Dec 27, 2026, 12:59 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T20:46:54.313Z",
+      "atMT": "Dec 27, 2026, 1:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T21:15:11.878Z",
+      "atMT": "Dec 27, 2026, 2:15 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T21:46:52.097Z",
+      "atMT": "Dec 27, 2026, 2:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T22:13:23.085Z",
+      "atMT": "Dec 27, 2026, 3:13 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-27T23:17:01.216Z",
+      "atMT": "Dec 27, 2026, 4:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-27T23:37:14.885Z",
+      "atMT": "Dec 27, 2026, 4:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T00:06:31.666Z",
+      "atMT": "Dec 27, 2026, 5:06 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T00:16:56.476Z",
+      "atMT": "Dec 27, 2026, 5:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T00:32:49.741Z",
+      "atMT": "Dec 27, 2026, 5:32 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T00:55:56.206Z",
+      "atMT": "Dec 27, 2026, 5:55 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T01:36:01.241Z",
+      "atMT": "Dec 27, 2026, 6:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T01:40:40.787Z",
+      "atMT": "Dec 27, 2026, 6:40 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T02:09:03.644Z",
+      "atMT": "Dec 27, 2026, 7:09 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T02:34:11.324Z",
+      "atMT": "Dec 27, 2026, 7:34 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T02:34:57.544Z",
+      "atMT": "Dec 27, 2026, 7:34 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T03:06:28.970Z",
+      "atMT": "Dec 27, 2026, 8:06 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T03:16:32.800Z",
+      "atMT": "Dec 27, 2026, 8:16 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T03:37:26.743Z",
+      "atMT": "Dec 27, 2026, 8:37 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T03:46:57.627Z",
+      "atMT": "Dec 27, 2026, 8:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T04:02:43.131Z",
+      "atMT": "Dec 27, 2026, 9:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T04:17:16.736Z",
+      "atMT": "Dec 27, 2026, 9:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T04:35:25.612Z",
+      "atMT": "Dec 27, 2026, 9:35 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T04:47:03.374Z",
+      "atMT": "Dec 27, 2026, 9:47 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T05:06:52.190Z",
+      "atMT": "Dec 27, 2026, 10:06 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T05:17:40.072Z",
+      "atMT": "Dec 27, 2026, 10:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T05:31:44.500Z",
+      "atMT": "Dec 27, 2026, 10:31 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T05:46:57.242Z",
+      "atMT": "Dec 27, 2026, 10:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T06:02:54.915Z",
+      "atMT": "Dec 27, 2026, 11:02 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T06:17:04.405Z",
+      "atMT": "Dec 27, 2026, 11:17 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T06:36:16.169Z",
+      "atMT": "Dec 27, 2026, 11:36 PM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T06:46:59.353Z",
+      "atMT": "Dec 27, 2026, 11:46 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T07:05:44.806Z",
+      "atMT": "Dec 28, 2026, 12:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T07:17:06.827Z",
+      "atMT": "Dec 28, 2026, 12:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T07:40:55.884Z",
+      "atMT": "Dec 28, 2026, 12:40 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T07:46:50.591Z",
+      "atMT": "Dec 28, 2026, 12:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T08:06:46.789Z",
+      "atMT": "Dec 28, 2026, 1:06 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T08:16:59.729Z",
+      "atMT": "Dec 28, 2026, 1:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T08:31:12.823Z",
+      "atMT": "Dec 28, 2026, 1:31 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T08:49:52.879Z",
+      "atMT": "Dec 28, 2026, 1:49 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T09:05:50.924Z",
+      "atMT": "Dec 28, 2026, 2:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T09:17:22.661Z",
+      "atMT": "Dec 28, 2026, 2:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T09:35:02.415Z",
+      "atMT": "Dec 28, 2026, 2:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T09:47:18.852Z",
+      "atMT": "Dec 28, 2026, 2:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T10:08:36.875Z",
+      "atMT": "Dec 28, 2026, 3:08 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T10:17:16.117Z",
+      "atMT": "Dec 28, 2026, 3:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T10:34:22.139Z",
+      "atMT": "Dec 28, 2026, 3:34 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T11:00:05.574Z",
+      "atMT": "Dec 28, 2026, 4:00 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T11:07:28.650Z",
+      "atMT": "Dec 28, 2026, 4:07 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T11:33:56.630Z",
+      "atMT": "Dec 28, 2026, 4:33 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T11:59:08.612Z",
+      "atMT": "Dec 28, 2026, 4:59 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T12:32:36.356Z",
+      "atMT": "Dec 28, 2026, 5:32 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T13:28:19.460Z",
+      "atMT": "Dec 28, 2026, 6:28 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T13:46:57.123Z",
+      "atMT": "Dec 28, 2026, 6:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T14:05:47.756Z",
+      "atMT": "Dec 28, 2026, 7:05 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T14:19:51.044Z",
+      "atMT": "Dec 28, 2026, 7:19 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T14:38:26.049Z",
+      "atMT": "Dec 28, 2026, 7:38 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T14:47:28.717Z",
+      "atMT": "Dec 28, 2026, 7:47 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T15:00:15.758Z",
+      "atMT": "Dec 28, 2026, 8:00 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T15:19:47.412Z",
+      "atMT": "Dec 28, 2026, 8:19 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T16:00:07.536Z",
+      "atMT": "Dec 28, 2026, 9:00 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T16:17:29.116Z",
+      "atMT": "Dec 28, 2026, 9:17 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T16:35:27.548Z",
+      "atMT": "Dec 28, 2026, 9:35 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T16:46:57.619Z",
+      "atMT": "Dec 28, 2026, 9:46 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T17:07:34.326Z",
+      "atMT": "Dec 28, 2026, 10:07 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-28T17:16:54.178Z",
+      "atMT": "Dec 28, 2026, 10:16 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-28T17:35:02.483Z",
+      "atMT": "Dec 28, 2026, 10:35 AM MT",
+      "what": "build phase is 3"
+    },
+    {
+      "at": "2026-12-28T17:55:03.732Z",
+      "atMT": "Dec 28, 2026, 10:55 AM MT",
+      "what": "quality clock runs, for the game"
+    }
+  ],
+  "build": {
+    "phase": 3,
+    "phaseHours": {
+      "0": 1.0954544444444445,
+      "1": 4.044421388888889,
+      "2": 460.8860349999987,
+      "3": 0.46435527777777774
+    },
+    "note": "Build time per phase, a measurement only: build work has no hour cap (HOUSE-RULES 3)."
+  }
+}

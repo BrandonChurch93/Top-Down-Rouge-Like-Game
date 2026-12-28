@@ -1,4 +1,4 @@
-// The one loader and validator of config/showcase.json (kit/05-ARCHITECTURE.md, The config).
+// Configuration shared by the game and its local tools.
 // Plain JavaScript, so that the helper commands (Node) and the page (through Vite) run the same code.
 // It is pure: what it needs to know of the disk and of git comes in as `env` (tools/config-env.mjs).
 //
@@ -22,9 +22,8 @@
 const REQUIRED = [
   'name', 'slug', 'pageTitle', 'packageName', 'seed', 'repo.url', 'repo.branch', 'repo.maxFileMb',
   'plan.commit', 'paths.config', 'paths.approved', 'paths.manifest', 'paths.data', 'paths.work',
-  'phases', 'windows', 'units', 'keys', 'approved.folder', 'approved.manifest', 'export.files',
-  'quality.aim', 'quality.minimum', 'quality.hours', 'formats.game', 'tiers', 'modes', 'build.packs',
-  'commands.template', 'commands.added', 'stack.renderer', 'working', 'hosting',
+  'windows', 'units', 'keys', 'approved.folder', 'approved.manifest', 'export.files',
+  'formats.game', 'tiers', 'modes', 'build.packs', 'stack.renderer',
 ];
 const MODES = ['live', 'autopilot', 'capture', 'probe'];
 
@@ -75,7 +74,7 @@ export function validateConfig(cfg, env) {
   }
   if (errors.length) return { errors, notChecked, notes };
 
-  // 2. The project name is one name everywhere (kit/shared/HOUSE-RULES.md, Project names).
+  // 2. The project name is one name everywhere.
   const kebab = String(cfg.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (cfg.pageTitle !== cfg.name) errors.push(`pageTitle "${cfg.pageTitle}" is not the project name "${cfg.name}"`);
   if (cfg.slug !== kebab) errors.push(`slug "${cfg.slug}" is not the project name as a slug ("${kebab}")`);
@@ -90,10 +89,9 @@ export function validateConfig(cfg, env) {
   // 3. Plain values.
   if (!Number.isInteger(cfg.seed)) errors.push(`seed is not a whole number: ${JSON.stringify(cfg.seed)}`);
   if (!(typeof cfg.repo.maxFileMb === 'number' && cfg.repo.maxFileMb > 0)) errors.push('repo.maxFileMb is not a number above 0');
-  if (!(cfg.quality.minimum <= cfg.quality.aim)) errors.push('quality.minimum is above quality.aim');
   if (cfg.build.packs !== false) errors.push('build.packs is on: the showcase build is made with packs off (game-plan/PACKS.md, section 2)');
 
-  // 4. The modes: the four of kit/05-ARCHITECTURE.md, Modes, and no other.
+  // 4. Supported runtime modes.
   const modes = Array.isArray(cfg.modes) ? cfg.modes : [];
   if (modes.length !== MODES.length || MODES.some((m) => !modes.includes(m))) {
     errors.push(`modes must be exactly ${MODES.join(', ')}; the config has ${JSON.stringify(cfg.modes)}`);
@@ -114,8 +112,6 @@ export function validateConfig(cfg, env) {
   }
 
   // 6. The units and their views.
-  const phaseIds = Array.isArray(cfg.phases) ? cfg.phases.map((p) => p.id) : [];
-  if (phaseIds.length === 0) errors.push('phases is empty');
   const keyNames = new Set();
   for (const [i, k] of (Array.isArray(cfg.keys) ? cfg.keys : []).entries()) {
     if (!k || typeof k.key !== 'string' || typeof k.file !== 'string') { errors.push(`keys[${i}] needs a key and a file`); continue; }
@@ -124,9 +120,6 @@ export function validateConfig(cfg, env) {
   }
   for (const [unit, u] of Object.entries(cfg.units)) {
     if (!u || typeof u !== 'object') { errors.push(`units.${unit} is not an object`); continue; }
-    if (u.builtInPhase !== undefined && u.builtInPhase !== null && !phaseIds.includes(u.builtInPhase)) {
-      errors.push(`units.${unit}.builtInPhase ${u.builtInPhase} is not a phase`);
-    }
     if (Array.isArray(u.pictures)) {
       for (const p of u.pictures) if (!keyNames.has(p)) errors.push(`units.${unit}.pictures names the key "${p}", which does not exist`);
     }
@@ -170,7 +163,7 @@ export function validateConfig(cfg, env) {
   if (yetToMake.length) notes.push(`paths the build has yet to make (${yetToMake.length}): ${yetToMake.join(', ')}`);
   if (notCheckedOut.length) notes.push(`paths that are tracked and not checked out in this sparse clone (${notCheckedOut.length}): ${notCheckedOut.join(', ')}`);
 
-  // 8. The approved pictures, by hash (kit/08-BUILD-ORDER.md, Phase 0, step 12).
+  // 8. The approved pictures, by hash.
   const a = env.approved;
   if (!a.manifestFound && a.sparse && a.manifestTracked) {
     // The manifest is tracked by git and this sparse clone did not check it out: like the pictures
@@ -285,17 +278,4 @@ export function approvedNotChecked(result) {
 export function requireApproved(result) {
   const line = approvedNotChecked(result);
   return line ? `config: FAIL. --require-approved was given and the approved pictures were not checked. ${line}` : null;
-}
-
-
-/**
- * The state of gate line M1 (kit/07-QUALITY-GATES.md). It is green only when the build and the tests
- * end with exit code 0 and the approved pictures were checked against their manifest. A clone that
- * could not check them is NOT CHECKED: not a pass.
- * @param {{ buildCode: number | null, testCode: number | null, configFault: string | null, approvedNotChecked: string | null }} m
- * @returns {'PASS' | 'FAIL' | 'NOT CHECKED'}
- */
-export function m1State(m) {
-  if (m.buildCode !== 0 || m.testCode !== 0 || m.configFault) return 'FAIL';
-  return m.approvedNotChecked ? 'NOT CHECKED' : 'PASS';
 }

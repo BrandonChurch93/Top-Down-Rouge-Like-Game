@@ -34,6 +34,7 @@
 // has one of its own. A part with no file of its own has `file: null` and `hash: null`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourcePath } from './lib/source-path.mjs';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -734,10 +735,11 @@ const readJson = (root, file) => JSON.parse(fs.readFileSync(path.join(root, file
 
 /** A file of the planning record: from the tree, or from HEAD by `git show` when this clone does not hold it. */
 export function recordText(root, file) {
-  const p = path.join(root, file);
+  const rel = sourcePath(file);
+  const p = path.join(root, rel);
   if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
-  const r = spawnSync('git', ['show', `HEAD:${file}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
-  if (r.status !== 0) throw new Error(`${file} is not in this clone and git show HEAD:${file} failed: ${r.stderr}`);
+  const r = spawnSync('git', ['show', `HEAD:${rel}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(`${file} is not in this clone and git show HEAD:${rel} failed: ${r.stderr}`);
   return r.stdout;
 }
 

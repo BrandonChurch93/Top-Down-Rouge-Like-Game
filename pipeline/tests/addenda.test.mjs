@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourcePath } from '../lib/source-path.mjs';
 import { ROOT, loadData } from './helpers.mjs';
 import { spawnSync } from 'node:child_process';
 import { readAddendaSettings, setAnewLines, AddendumSettingError } from '../lib/addenda.mjs';
@@ -12,7 +13,7 @@ const settings = loadData('settings.json'), prov = loadData('provenance/settings
 const names = Object.keys(settings).filter((n) => prov[n].source === 'addendum');
 const wherePath = prov[names[0]]?.where.file, whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
 const rows = whereText.split('\n').filter(Boolean).slice(1).map((l) => l.split('\t'));
-const read = (p) => (fs.existsSync(path.join(ROOT, p)) ? fs.readFileSync(path.join(ROOT, p), 'utf8') : null);
+const read = (p) => (fs.existsSync(path.join(ROOT, sourcePath(p))) ? fs.readFileSync(path.join(ROOT, sourcePath(p)), 'utf8') : null);
 const dir = path.dirname(prov[names[0]].file);
 const plans = Object.fromEntries(Object.entries(settings).filter(([n]) => prov[n].source !== 'addendum'));
 
@@ -101,7 +102,7 @@ test('addenda: the reader stops by name when a file, a heading or a line no long
 // An addendum that says in its own words that the data reads its line "by a row of" the where file has that row
 // (addendum 028 is the first that says so; the lead's pen from 027 on). No name of a file is typed here.
 test('addenda: an addendum whose own words send its line to a row of the where file has that row, and its setting is in the data', () => {
-  const said = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.md') && read(`${dir}/${f}`).includes('by a row of `' + wherePath + '`'));
+  const said = fs.readdirSync(path.join(ROOT, sourcePath(dir))).filter((f) => f.endsWith('.md') && read(`${dir}/${f}`).includes('by a row of `' + wherePath + '`'));
   assert.ok(said.length > 0, 'an addendum that names the where file');
   for (const f of said) {
     assert.ok(rows.some((r) => r[0] === f), `${f}: its words send its setting to a row of ${wherePath}, and the file holds no row for it`);

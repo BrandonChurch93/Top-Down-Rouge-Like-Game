@@ -11,6 +11,7 @@
 // a whole number above 0 with no unit in its value, as the plan's own counts a second stand in the data.
 // No code reads either setting yet: the show that reads them is the screens' app builder's (rule 15 of the
 // addendum), and the count of the show's flashes against the second is owed with that hand-in (rule 14).
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -23,7 +24,7 @@ const MOST = 'chest_flashes_most_per_s';
 const GUARD = 'card_input_delay_s';
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; heading?: string; overridden?: unknown } | undefined>;
 const held = settings as unknown as Record<string, { kind: string; raw: string; value: unknown; unit?: string; unitInValue?: string; overridden?: boolean } | undefined>;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit.
 const READS_CARRIED_FILES_MS = 60_000;

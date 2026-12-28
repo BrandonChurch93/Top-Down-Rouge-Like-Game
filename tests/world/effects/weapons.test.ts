@@ -23,6 +23,7 @@ function spies(seen: Seen[]): ShapePainters {
   return {
     // the reach's two painters (reach.ts; tests/world/effects/reach.test.ts holds them) say nothing here: this file reads what the blow's own painters are given
     greatswordReach: () => () => undefined, lanceBand: () => () => undefined,
+    stormwardJump: spy('stormwardJump'),
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
     fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), unbrokenBlock: spy('unbrokenBlock'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), hatchetBurst: spy('hatchetBurst'), glaive: () => spy('glaive')(), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), cathedralStar: spy('cathedralStar'), huntArrow: spy('huntArrow'), ice: spy('ice'), shatter: spy('shatter'), huntMark: spy('huntMark'),
   };

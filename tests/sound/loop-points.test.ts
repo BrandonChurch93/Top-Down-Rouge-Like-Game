@@ -57,7 +57,7 @@ import { SOUND_TEST_LIMIT_MS } from './limits';
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const PLAN = readFileSync(join(ROOT, 'game-plan/SOUND.md'), 'utf8');
-const KIT = readFileSync(join(ROOT, 'kit/06-ASSETS.md'), 'utf8');
+const KIT = readFileSync(join(ROOT, 'archive/pre-mvp/kit/06-ASSETS.md'), 'utf8');
 /** The plan's own words (game-plan/SOUND.md l.215). */
 const LOOP_WORDS = 'A loop is looped in memory, between two loop points that a build script measures and writes beside the file, so that it repeats with no gap.';
 /** The kit's own words (kit/06-ASSETS.md l.339). */

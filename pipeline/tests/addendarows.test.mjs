@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourcePath } from '../lib/source-path.mjs';
 import { ROOT, CONFIG, loadData } from './helpers.mjs';
 import { ADDENDA_ROWS_HEADER, AddendumRowError, readAddendaRows } from '../lib/addendarows.mjs';
 import { parseMd, splitRow } from '../lib/md.mjs';
@@ -13,9 +14,9 @@ import { readPlanTables } from '../lib/tables.mjs';
 const whereName = 'pipeline/addenda-rows.where.tsv';
 const whereText = fs.readFileSync(path.join(ROOT, whereName), 'utf8');
 const prov = loadData('provenance/plan-tables.json'), manifest = loadData('MANIFEST.json');
-const dir = CONFIG.paths.addenda.replace(/\/$/, '');
+const dir = 'kit/addenda';
 const planDir = path.dirname(CONFIG.plan.door);
-const read = (p) => (fs.existsSync(path.join(ROOT, p)) ? fs.readFileSync(path.join(ROOT, p), 'utf8') : null);
+const read = (p) => (fs.existsSync(path.join(ROOT, sourcePath(p))) ? fs.readFileSync(path.join(ROOT, sourcePath(p)), 'utf8') : null);
 const refuses = (f, re) => assert.throws(f, (e) => e instanceof AddendumRowError && re.test(e.message), String(re));
 
 test('addenda rows: every row of the table under the heading of a row is a row of the data\'s table of that header, behind the row the where-file names, with the addendum\'s file and line', () => {

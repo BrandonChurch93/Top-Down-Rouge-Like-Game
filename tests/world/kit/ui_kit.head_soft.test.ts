@@ -53,8 +53,8 @@ const CUT = `${FOLDER}/cut.json`;
 const NAME = 'plate.heading.soft';
 /** The cut the same maker makes beside it (KIT 196, ui_kit.hint_soft.test.ts). */
 const BESIDE = 'plate.hint.soft';
-const MOMENT = 'kit/addenda/037-level-up-is-a-moment.md';
-const MARGIN = 'kit/addenda/038-level-up-keeps-one-margin.md';
+const MOMENT = 'archive/pre-mvp/kit/addenda/037-level-up-is-a-moment.md';
+const MARGIN = 'archive/pre-mvp/kit/addenda/038-level-up-keeps-one-margin.md';
 /** The windows the game is shown or recorded in: the four judged, the stores' and the film's (the trim's own list). */
 const SHOWN = `${SRC}/trim/asked.json`;
 const STYLES = 'src/data/ui/styles.json';
