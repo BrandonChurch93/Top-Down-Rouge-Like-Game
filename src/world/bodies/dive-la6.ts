@@ -1,0 +1,49 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { behaviourAttackNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
+const drake = 'enemy_la6_ash_drake';
+const ease = (t: number) => t*t*(3 - 2*t);
+
+/** Both signed cuts have the same wing roots, low jaw and claw rows.
+ * Return a single transform for the picture and its hit silhouette. */
+export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look !== drake || item.card !== 'Dive, Flier' || item.deadAt !== undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const { state, stateSince, until } = item;
+  if ((state !== 'tell' && state !== 'strike') || !key.endsWith('/' + drake + '_' + state)) return;
+  const now = sink.now;
+  if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const t = now - stateSince, duration = until - stateSince;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  if (state === 'tell') {
+    // W1 lift the spars, W2 bank back, W3 hold the swept wing above
+    // the lowered muzzle. The claws and jaw below the shoulder stay put.
+    const p = t/duration;
+    const up = ease(Math.min(1, 3*p));
+    const bank = ease(Math.min(1, Math.max(0, 3*p - 1)));
+    const tuck = ease(Math.max(0, 3*p - 2));
+    const u = w*(.032*up - .16*bank + .037*tuck);
+    const v = h*(-.25*up + .11*bank + .095*tuck);
+    return { dx: u*c - v*s, dy: u*s + v*c, from: -.26*h, to: -.72*h };
+  }
+  if (t < descent) {
+    // field-motion lifts the entire air pose until the exact tick the
+    // landing goes live. Spend that *actual* lift progressively; give the
+    // jaw and feet the full descent and let the high wing tips lag behind.
+    const p = t/descent;
+    const drop = Math.max(0, item.y - y)*p*p;
+    const snap = .073*Math.abs(w)*Math.sin(Math.PI*p);
+    return { dx: snap*Math.cos(item.angle), dy: drop + snap*Math.sin(item.angle)*.36,
+      from: -2.5*h, to: -.35*h };
+  }
+  // On contact the field anchor is already grounded. Only the wings
+  // overshoot and fold; never replay the hit on a recovery strike cut.
+  const p = (t - descent)/(duration - descent);
+  const u = w*.096*Math.sin(Math.PI*p);
+  const v = h*(-.19*(1 - p) + .14*Math.sin(Math.PI*p));
+  return { dx: u*c - v*s, dy: u*s + v*c, from: -.35*h, to: -h };
+}
