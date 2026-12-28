@@ -144,11 +144,13 @@ export class RiderOutfit {
   frame(name: string, original: Texture | null): Texture | null {
     if (!original || (!this.plate && !this.dye && !this.fabric)) return original;
     const mounted = mountedKnight(name);
+    const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
+    const helmet = (mounted || accent) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    if (accent && !helmet) return original;
     const metal = mounted || name.startsWith('rider/fall-');
-    const palette = metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
+    const palette = accent ? this.plate : metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     if (!palette) return original;
     const cached = this.copies.get(name);
-    const helmet = mounted && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
     const { x, y, width, height } = original.frame;
     const canvas = document.createElement('canvas');
@@ -163,9 +165,11 @@ export class RiderOutfit {
       if (!source || source.width < x + width || source.height < y + height) return original;
       ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
     }
-    const image = ctx.getImageData(0, 0, width, height);
-    finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
-    ctx.putImageData(image, 0, 0);
+    if (!accent) {
+      const image = ctx.getImageData(0, 0, width, height);
+      finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
+      ctx.putImageData(image, 0, 0);
+    }
     if (helmet) seatPlate(ctx, name, helmet);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),

@@ -37,7 +37,16 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: No
   const [visor, top] = plate.fit;
   ctx.save();
   // The bow has sixteen extra rows above the same 173 x 126 seat.
-  if (name === 'rider/knight-longbow') ctx.translate(0, 16);
+  if (name.endsWith('knight-longbow')) ctx.translate(0, 16);
+  // Separate outline and rise-light cuts still trace the old plume.
+  // Allow the two-pixel edge bleed, stopping short of the weapon.
+  if (!mountedKnight(name)) {
+    ctx.clearRect(0, -2, 66, 26);
+    ctx.clearRect(0, 24, 70, 14);
+    ctx.clearRect(43, 38, 28, 8);
+    ctx.restore();
+    return;
+  }
   // Retire the stock plume and visor, but never the forearm, grip or shaft.
   ctx.clearRect(0, 0, 62, 22);
   ctx.clearRect(24, 22, 43, 14);
