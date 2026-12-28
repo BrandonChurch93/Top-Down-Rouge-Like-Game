@@ -28,7 +28,9 @@ export function hitLA8(item: WorldItem, key: string, w: number, h: number, rot: 
   progress: number): PictureBend | undefined {
   const { look, form } = item;
   const elite = form === 'elite' || form === 'namedElite' || form === 'veteran';
-  if (item.kind !== 'enemy' || (!elite && form !== 'regular') || !look.startsWith('enemy_la8_') ||
+  const recruit = item.fieldRecruit === true && (form === 'helper' || form === 'event') &&
+    item.pose !== 'air' && look !== 'enemy_la8_winged_sentinel';
+  if (item.kind !== 'enemy' || (!elite && form !== 'regular' && !recruit) || !look.startsWith('enemy_la8_') ||
       item.card || item.state !== undefined || item.deadAt !== undefined || item.heldSince !== undefined ||
       item.splitterAge !== undefined || item.raiseRise !== undefined || item.huntEntry !== undefined ||
       item.glamour || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable) ||
