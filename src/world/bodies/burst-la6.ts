@@ -1,0 +1,47 @@
+import type { WorldSink } from '../../contracts/world';
+
+// Fragments of the back boiler and belly straps, not the blast itself.
+const coals = [
+  [-.48, -.17, .12], [-.23, .19, .25], [.09, -.31, .13],
+  [.28, .16, .22], [.50, -.13, .18],
+] as const;
+
+export function burstLA6(sink: WorldSink, x: number, y: number, h: number, t: number, fade: number, tough: boolean): void {
+  if (!(h > 0 && fade > 0)) return;
+  const out = t*(2-t), arc = 4*t*(1-t);
+  const soot = 0x100d11, iron = 0x493639, rim = tough ? 0xe8dfc9 : 0xb07c54;
+  const fire = tough ? 0xfff4cf : 0xffa22a;
+
+  // The short, collared chimney flips clear of the split tank.
+  const neck = -1.42 - 2.2*t;
+  const nx = x - h*(.08 + .26*out), ny = y - h*(.36 - .28*t*t + .065*arc);
+  const dx = h*Math.cos(neck), dy = h*Math.sin(neck);
+  sink.add('box', nx, ny, .18*h, .125*h, neck, soot, fade);
+  sink.add('box', nx, ny, .15*h, .08*h, neck, tough ? rim : iron, fade);
+  sink.add('box', nx + .07*dx, ny + .07*dy, .069*h, .18*h, neck, soot, fade);
+  sink.add('box', nx + .07*dx, ny + .07*dy, .029*h, .144*h, neck, rim, fade);
+
+  for (const side of [-1, 1]) {
+    const a = side*(.3 + (side < 0 ? 2.1 : 3.4)*t);
+    const c = h*Math.cos(a), s = h*Math.sin(a);
+    const px = x + side*h*(.08 + .31*out);
+    const py = y + h*(-.21 + (.24 - side*.07)*t*t - (side < 0 ? .06 : .17)*arc);
+    // Torn shell behind a riveted strap. The exposed furnace edge cools
+    // before the iron lands, leaving only inert scrap during the fade.
+    sink.add('tri', px + .074*s, py - .074*c, .22*h, .23*h, a - Math.PI/2, soot, fade);
+    sink.add('tri', px + .066*s, py - .066*c, .16*h, .17*h, a - Math.PI/2, rim, fade);
+    sink.add('tri', px + .056*s, py - .056*c, .11*h, .125*h, a - Math.PI/2, fire, fade*(1-t));
+    sink.add('box', px, py, .29*h, .12*h, a, soot, fade);
+    sink.add('box', px, py, .25*h, .074*h, a, tough ? 0x292328 : iron, fade);
+    for (const u of [-.077, .077]) sink.add('disc', px + u*c, py + u*s, .021*h, .021*h, a, rim, fade);
+  }
+
+  if (t === 1) return;
+  for (const [u, v, lift] of coals) {
+    const px = x + h*u*out, py = y + h*(-.22*(1-t) + v*t - lift*arc);
+    const a = Math.atan2(v + .22 - lift*4*(1-2*t), 2*u*(1-t));
+    const glow = fade*(1-t*t);
+    sink.add('diamond', px, py, .17*h, .079*h, a, soot, glow);
+    sink.add('diamond', px, py, .115*h, .044*h, a, fire, glow);
+  }
+}
