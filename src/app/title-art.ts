@@ -59,6 +59,11 @@
 // (`COMMITTED`, the one the page's kit is made of, src/ui/paint.ts `committedKit`), so `withPaintings` is asked
 // as before by what the page holds; another register is given as its third word.
 import rules from '../data/ui/rules.json';
+import type { Kept } from '../ui/binders/g2/account';
+import { dressPreview } from '../ui/binders/g2/loadout-rider';
+import { mountedFigure } from '../ui/binders/g2/portraits';
+import { firstRide } from '../ui/binders/g2/ride';
+import { viewOf } from '../ui/binders/loadout';
 import { COMMITTED, lay } from '../ui/kit-register';
 import type { KitRegister } from '../ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
@@ -143,6 +148,33 @@ function pinned(file: LayoutFile, has: (part: string) => boolean, kit: KitRegist
   return [art.x + stand.foot_middle * art.width - wide / HALF, art.y + stand.foot_line * art.height - high, wide, high];
 }
 
+// UI10: the original rider's hooves extend below the inner box, into its bleed.
+// Keep the mounted cut and any worn layers together when settling them on that bank.
+function homeRider(elements: LayoutElement[], rider: LayoutElement, account: Kept, kit: KitRegister, has: (part: string) => boolean): void {
+  const { mount, starter, look } = viewOf(account);
+  const first = firstRide();
+  const cloth = look?.['Horse Cloth'];
+  const wears = cloth && cloth !== 'horse_cloth_crimson_sunbursts' ? cloth : undefined;
+  if (mount === first.mount && starter === first.starter && !wears
+    && (!look?.Armour || look.Armour === 'armour_default') && (!look?.Dyes || look.Dyes === 'dye_default')) return;
+  if (!rider.box || !has('picture.' + mount)) return;
+  const [x, y, width, height] = rider.box as [number, number, number, number];
+  const original = lay(kit, { part: RIDER_ROW, pt: UNIT }, { x, y, width, height });
+  if (original.kind !== 'whole') return;
+  const group = [rider];
+  mountedFigure(rider, mount);
+  Object.assign(rider, { starter });
+  if (wears) rider.wears = wears;
+  rider.box = [original.x, original.y, original.width, original.height];
+  dressPreview(group, rider, mount, look ?? {});
+  const body = lay(kit, { part: rider.part!, pt: UNIT }, { x: rider.box[0]!, y: rider.box[1]!, width: rider.box[2]!, height: rider.box[3]! });
+  if (body.kind === 'whole') {
+    const shift = original.y + original.height - (body.y + body.height);
+    for (const layer of group) if (layer.box) layer.box[1] = layer.box[1]! + shift;
+  }
+  elements.splice(elements.indexOf(rider), 1, ...group);
+}
+
 // LR246 (3), KIT 164: only the Title has a measured place for the cut. Main and the save
 // panels have smaller boxes; the Ending uses the same name for entirely different words.
 function lettering(el: LayoutElement, family: string, has: (part: string) => boolean, kit: KitRegister): LayoutElement {
@@ -162,8 +194,9 @@ function lettering(el: LayoutElement, family: string, has: (part: string) => boo
  * where nothing was. A file that names neither comes back as it is. Where both are laid the rider's box is his
  * place on the painting (`pinned`, by the shares of his row in `kit`), not the file's.
  */
-export function withPaintings(file: LayoutFile, has: (part: string) => boolean, kit: KitRegister = COMMITTED): LayoutFile {
+export function withPaintings(file: LayoutFile, has: (part: string) => boolean, kit: KitRegister = COMMITTED, account?: Kept): LayoutFile {
   let laid = false;
+  let rider: LayoutElement | undefined;
   const elements = file.elements.map((el): LayoutElement => {
     if (file.screen_id === 'title') {
       const cut = lettering(el, file.shape, has, kit);
@@ -179,8 +212,11 @@ export function withPaintings(file: LayoutFile, has: (part: string) => boolean, 
     // The rider's layer: its box is his place on the painting where the painting is laid too (`pinned`), and
     // the file's own where it is not.
     const box = part === RIDER_ROW ? pinned(file, has, kit) : null;
-    return box === null ? { ...rest, part } : { ...rest, box, part };
+    if (box === null) return { ...rest, part };
+    rider = { ...rest, box, part };
+    return rider;
   });
+  if (rider && account && (file.screen_id === 'title' || file.screen_id === 'main_menu')) homeRider(elements, rider, account, kit, has);
   return laid ? { ...file, elements } : file;
 }
 
