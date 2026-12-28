@@ -4,7 +4,7 @@
 
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
-Chiefs ending in _phase2 or _phase3 share their base look's anchor, not its sheet.
+Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
 """
 import argparse
 import hashlib
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LANDS = tuple(f"la{n}" for n in range(2, 9))
 CAPS = {"regular": 192, "chiefs": 320}
 PAD = 3
-PHASES = ("_phase2", "_phase3")
+PHASES = ("_phase2", "_phase3", "_tell")
 
 
 def digest(data):
@@ -129,9 +129,13 @@ def build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes):
         alpha = rgba.getchannel("A")
         if alpha.getextrema()[0] or not alpha.getbbox():
             raise ValueError(f"expected transparent cutout: {path}")
-        # Never recenter a weapon or tail. The Archon's 510px standing canvas
-        # sets both poses' scale; capping the kneeling wings would shrink the body.
-        if is_phase and key.rsplit("_", 1)[0] == "field-la8/enemy_la8_the_dawn_archon":
+        # Tells match the standing canvas height even when a weapon extends sideways.
+        if is_phase and key.endswith("_tell"):
+            height = pack["frames"][key.removesuffix("_tell")]["h"]
+            width = max(1, round(rgba.width * height / rgba.height))
+            rgba = rgba.resize((width, height), Image.Resampling.LANCZOS)
+        # The Archon's 510px standing canvas sets the scale of both later phases.
+        elif is_phase and key.rsplit("_", 1)[0] == "field-la8/enemy_la8_the_dawn_archon":
             height = pack["frames"][key.rsplit("_", 1)[0]]["h"]
             size = tuple(round(v * height / 510) for v in rgba.size)
             rgba = rgba.resize(size, Image.Resampling.LANCZOS)
