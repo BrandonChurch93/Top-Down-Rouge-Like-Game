@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest';
 import { hazardLook } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { hazard } from '../../../src/world/marks/paint';
 import { paintNumbers } from '../../../src/world/marks/numbers';
+import { at, enter, hazards, lordFixture, rideTo, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inPart, item, recorder } from './raster';
 
 it('leaves First Light’s second pair open until the handover, including the over-body passes', () => {
@@ -29,4 +31,70 @@ it('leaves First Light’s second pair open until the handover, including the ov
     expect(parts.some(p => inPart(p, 4, 0))).toBe(true);
     expect(parts.some(p => inPart(p, 0, 0))).toBe(false);
   }
+});
+
+it('draws both First Light sweeps only as far as their live front, with a safe handover and centre', () => {
+  const f = lordFixture({ land: 8 });
+  enter(f);
+  const ring = f.state.boss!.ring!;
+  rideTo(f, at(ring, 0, 3.3));
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'R6');
+  const pair = hazards(f).filter(h => h.card === 'R6');
+  const first = pair.find(h => h.strikeBeat === 1)!;
+  const second = pair.find(h => h.strikeBeat === 2)!;
+  const model = new SceneModel();
+  const n = paintNumbers();
+  function ground() {
+    model.tick(f.state, []);
+    return model.list(f.state, 0).filter(row =>
+      row.kind === 'hazard' && row.card === 'R6' && !row.line && !row.edges);
+  }
+  const preview = ground().filter(row => row.strikeBeat === 2);
+  expect(preview).toHaveLength(2);
+  for (const row of preview) {
+    expect(row).toMatchObject({ mark: 'cone', form: 'tell', t: 0, size: ring.r });
+    const { parts, sink } = recorder(.02, f.state.clock.tick);
+    hazard(row, sink);
+    expect(parts.some(p => p.colour === n.palette.fill)).toBe(false);
+  }
+  untilStep(f, 'strike', 'R6');
+  const front = [0, 0];
+  let safe = 0;
+  while (f.state.clock.tick < second.endAt) {
+    const now = f.state.clock.tick;
+    const rows = ground();
+    const live = rows.filter(row => row.form === 'live' && row.seen !== 'spent');
+    if (now >= first.endAt && now < second.liveAt) {
+      expect(live).toHaveLength(0);
+      expect(rows.filter(row => row.strikeBeat === 2 && row.form === 'tell')).toHaveLength(2);
+      safe++;
+    } else {
+      expect(live).toHaveLength(2);
+      const beat = now < second.liveAt ? 1 : 2;
+      for (const row of live) {
+        const shape = pair.find(h => h.id === row.id)!.shape;
+        if (shape.kind !== 'sector') throw new Error('First Light needs a sector');
+        expect(row.strikeBeat).toBe(beat);
+        expect(row.size).toBeCloseTo(shape.rOuter);
+        expect(row.size2).toBeCloseTo(shape.rInner);
+        expect(row.mark).toBeUndefined();
+        const { parts, sink } = recorder(.02, now);
+        hazard(row, sink);
+        expect(parts.some(p => inPart(p, ring.x, ring.y))).toBe(false);
+        const gold = parts.filter(p => p.colour === 0xffdb73);
+        if (row.size > 3) expect(gold.length).toBeGreaterThan(0);
+        for (const p of gold) {
+          const r = Math.hypot(p.x - ring.x, p.y - ring.y);
+          expect(r).toBeGreaterThan(shape.rInner);
+          expect(r).toBeLessThan(shape.rOuter);
+          front[beat - 1] = Math.max(front[beat - 1]!, r);
+        }
+      }
+    }
+    tick(f);
+  }
+  expect(safe).toBeGreaterThanOrEqual(f.ctx.ticks(2));
+  expect(front[0]).toBeGreaterThan(ring.r - 1);
+  expect(front[1]).toBeCloseTo(front[0]!);
 });
