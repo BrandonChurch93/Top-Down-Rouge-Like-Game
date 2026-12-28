@@ -3,6 +3,7 @@ import { runnerOwn } from '../../sim/boss/runner';
 import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
+import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
@@ -33,7 +34,13 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
-  if (it.look === 'enemy_la6_twin_forge_wardens') forgePose(it, fight, e);
+  if (it.look === 'enemy_la6_twin_forge_wardens') {
+    forgePose(it, fight, e);
+    if (fight.own[CROSSFIRE_KEY]) {
+      const rim = rimsOf(state, fight).find(r => r.id === e.id);
+      if (rim) it.forgeRim = rim.foot ? 'tell' : 'blast';
+    }
+  }
   if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
   else if (e.form === 'helper' && fight.own['warlord']) it.emptyBanner = captainMuster(state, e);
   if (it.look === 'enemy_la2_dire_wolf') it.wolfCount = wolfCount(state, e);

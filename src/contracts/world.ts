@@ -43,6 +43,8 @@ export interface BossCues {
   chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
+  /** Crossfire: a partner's blast reaches this Warden. Only the tell marks the feet. */
+  forgeRim?: 'tell' | 'blast' | undefined;
   /** Phase II Hung Chain: neither weapon is active during the heel turn. */
   hungChain?: 'censer' | 'lance' | undefined;
   censerOut?: boolean | undefined;
