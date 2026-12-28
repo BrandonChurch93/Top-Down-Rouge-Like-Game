@@ -5,6 +5,7 @@ import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { fusions, weapons } from '../../../src/data/index';
 import { partnerRelic } from '../../../src/sim/cards/pool';
+import { chestTold } from '../../../src/sim/chests/told';
 import type { DataId, Recipe } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
 import { changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
@@ -111,8 +112,9 @@ describe('the binder of a fusion\'s reveal', () => {
         if (moment === REST) {
           expect(card).toContain(words(`card.fusion.${FUSION}.desc`));
           expect(card).toContain(words('run.fuse.slot_freed'));
-          // STAND-IN ui.mount-cue: the sample's cue is not shown as this change's.
-          expect([...showing(elements)].filter((el) => el.name.startsWith('mount cue'))).toEqual([]);
+          const stages = chestTold(state, chestOf(state)!)[0]!;
+          const cues = [...showing(elements)].filter(el => el.name.startsWith('mount cue cut-out'));
+          expect(cues.map(fileId)).toEqual(stages.map(stage => stage.id));
         } else expect(card).toContain(recipe);
       }
     }

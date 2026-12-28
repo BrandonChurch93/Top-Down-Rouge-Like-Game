@@ -5,7 +5,7 @@
 import { fusions, weapons } from '../../data/index';
 import { partnerRelic } from '../../sim/cards/pool';
 import { chestTold } from '../../sim/chests/told';
-import type { DataId, State } from '../../sim/contract/index';
+import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -110,16 +110,31 @@ function likeCard(cards: readonly LayoutElement[], change: Change | null): Layou
 /** Preview only the recipe's first place, not ranks from the rest of the chest. The same
  * read-only rule as Collect omits stages the mount has already earned on another weapon. */
 function bindMount(card: LayoutElement, change: Change, state: State): void {
+  const chest = chestOf(state);
+  if (chest?.stage !== 'choice' || !chest.choices.includes(change.into)) return;
+  paintMount(card, state, chest, { kind: change.kind, item: change.into, rank: 0, gold: 0 });
+}
+
+/** The final reveal has a real first place. Later rank rewards belong to the summary. */
+export function bindRevealMount(card: LayoutElement, change: Change, state: State): void {
+  const chest = chestOf(state);
+  const first = chest?.places[0];
+  if (chest?.stage !== 'summary' || first?.kind !== change.kind || first.item !== change.into) return;
+  paintMount(card, state, chest, first);
+}
+
+function paintMount(card: LayoutElement, state: State, chest: ChestOverlay, place: ChestOverlay['places'][number]): void {
   const rows = kids(card);
   const cue = rows.filter(isCue);
   const label = cue.find(el => el.name === CUE);
   const icons = cue.filter(el => el.picture !== undefined);
   const first = icons[0];
-  const chest = chestOf(state);
-  if (!label?.box || !first?.box || !chest || chest.stage !== 'choice' || !chest.choices.includes(change.into)) return;
-  const [stages = []] = chestTold(state, { ...chest, places: [{ kind: change.kind, item: change.into, rank: 0, gold: 0 }] });
+  if (!label?.box || !first?.box) return;
+  const [stages = []] = chestTold(state, { ...chest, places: [place] });
   const [a, b] = stages;
   if (!a) return;
+  const pill = cue.find(el => el.name === 'mount cue pill');
+  if (pill) pill.hidden = false;
 
   // A fusion can occupy a one-icon sample card. Share its cue band without moving
   // the description, closing line or any other card.

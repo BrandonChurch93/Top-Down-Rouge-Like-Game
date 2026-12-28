@@ -16,7 +16,7 @@ import type { RunFacts, RunUiFacts } from '../run-moments';
 import { nameOf } from '../words';
 import { chestOf } from './chest';
 import { madeChange } from './evolution';
-import { bindChange, changeName } from './evolve_fuse_choice';
+import { bindChange, bindRevealMount, changeName } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
 import { layPointedRules } from '../pointed-rule';
 
@@ -152,11 +152,11 @@ export const bind: Binder = (elements, { state }) => {
       if (id !== undefined) for (const k of each(kids(el))) { withPicture(k, id); if (k.name_id !== undefined) k.name_id = id; }
       continue;
     }
-    // The card of the weapon made: its picture, its name and what it does, as on the card of the choice
-    // (the mount's cue is taken off there as here, STAND-IN ui.mount-cue); then the strip of slots.
+    // The card at rest also shows the chosen recipe's mount stages and the strip of slots.
     for (const card of each([el])) {
       if (!card.name.startsWith('card ') || !kids(card).some((k) => k.name_id !== undefined)) continue;
       bindChange(card, change, state, []);
+      bindRevealMount(card, change, state);
       bindStrip(card, weaponsAfter(state, change));
     }
   }
