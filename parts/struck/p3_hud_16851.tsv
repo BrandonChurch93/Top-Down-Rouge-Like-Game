@@ -1,0 +1,8 @@
+# Working play art, not a look judgment. The Dread floor is a draft; the paused ramp is intentionally by code.
+# hud.159: the field draft drops over play (tests/lands/look/field-stand-in-over-a-ride.test.ts).
+# The Keep uses src/world/floors/index.ts and ring-wall.ts; tests/world/marks/arena-gates.test.ts
+# holds the opening. The phone test below follows the gate marks through composition to their shipped pixels.
+boss_bar.132	built	tests/ui/p3-hud-16851.test.ts
+boss_bar.133	built	tests/ui/p3-hud-16851.test.ts
+hud.159	built	tests/ui/p3-hud-16851.test.ts
+hud.160	built	tests/ui/p3-hud-16851.test.ts
