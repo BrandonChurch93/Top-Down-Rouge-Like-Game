@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import type { WorldItem } from '../../../src/contracts/world';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
@@ -7,6 +8,39 @@ import { diveBendLA2 } from '../../../src/world/bodies/dive-la2';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+it('beats above and below the harness during a live Night Owlkin orbit, outside Dive', () => {
+  const bed = makeBed();
+  const { state } = bed;
+  const { x, y } = state.rider.pos;
+  const owl = bed.put(bodyId(bed.data, 'LA2', 'Night Owlkin'), 'regular', { x: x-4, y });
+  const scene = new SceneModel();
+  const seen = new Set<string>();
+  for (let i = 0; i < 400 && seen.size < 2; i++) {
+    bed.step();
+    scene.tick(state, []);
+    if (owl.act || owl.pose !== 'air') continue;
+    const row = scene.list(state, 0).find(r => r.kind === 'enemy' && r.id === owl.id);
+    if (!row || row.card || row.state || !row.speed) continue;
+    const now = state.clock.tick;
+    const age = now - (row.since ?? 0) - (row.heldTicks ?? 0);
+    const beat = age / bed.data.stepHz * Math.PI * 2 * Math.min(4, 1.6 + row.speed*.34) + row.id*2.4;
+    const stride = Math.sin(beat) > 0;
+    const cut = row.look + (stride ? '_stride' : '');
+    const pose = (item: WorldItem = row, tier = 'field-la2/', w = 192/141, at = now) =>
+      diveBendLA2(item, recorder(0, at).sink, tier+cut, 0, 0, w, 1, 0);
+    const wing = pose()!;
+    expect(wing).toBeDefined();
+    expect(bendWeight(wing, -60/141)).toBe(0);
+    expect(bendWeight(wing, stride ? -12/141 : -133/141)).toBe(1);
+    expect(pose(row, 'field-la2-tough/', -192/141)!.dx).toBeCloseTo(-wing.dx);
+    expect(pose(row, 'field-la2/', 192/141, now+1)).not.toEqual(wing);
+    expect(pose({ ...row, flags: row.flags | FLAG.reduceMotion })).toBeUndefined();
+    expect(pose({ ...row, flags: row.flags | FLAG.stunned })).toBeUndefined();
+    seen.add(cut);
+  }
+  expect(seen.size).toBe(2);
+});
 
 function dive(form: 'regular' | 'elite') {
   const bed = makeBed();

@@ -1,6 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
-import { ticksOf } from '../../sim/contract/ticks';
+import { stepSeconds, ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 function ease(t: number) {
@@ -13,8 +13,32 @@ function ease(t: number) {
 export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   const { card, state, stateSince, until } = item;
-  if (item.look !== 'enemy_la2_night_owlkin' || (card !== 'Dive, Flier' && card !== 'Echo Dive, elite Flier')) return;
+  if (item.look !== 'enemy_la2_night_owlkin') return;
   if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) || key.endsWith('_fall')) return;
+  if (!card && state === undefined) {
+    // Regular fliers have no boss pose on the scene row. The two orbit
+    // cuts share the shoulder at row 81 but put the primaries on opposite sides.
+    const speed = item.speed ?? 0;
+    if (!(speed > 0) || !(h > 0) || !w || sink.now === undefined || item.pale !== undefined ||
+      item.glamour || item.pose === 'out' || item.pose === 'under' ||
+      item.flags & (FLAG.untargetable | FLAG.reduceMotion | FLAG.open)) return;
+    const base = (key.startsWith('field-la2-tough/') ? 'field-la2-tough/' : 'field-la2/') + item.look;
+    const down = key === base + '_stride';
+    if (!down && key !== base) return;
+    // Match field-motion's half-beat. Fold the tips toward one another
+    // at the cut change and extend them at the crest of each stroke.
+    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
+    const phase = age * stepSeconds() * Math.PI * 2 * Math.min(4, 1.6 + speed*.34) + item.id*2.4;
+    const sweep = Math.sin(phase);
+    const dx = w * .047 * Math.cos(phase);
+    const dy = h * (down ? -.115 + .15*sweep : .16 + .205*sweep);
+    return {
+      from: -h*60/141, to: -h*(down ? 14 : 126)/141,
+      dx: Math.cos(rot)*dx - Math.sin(rot)*dy,
+      dy: Math.sin(rot)*dx + Math.cos(rot)*dy,
+    };
+  }
+  if (card !== 'Dive, Flier' && card !== 'Echo Dive, elite Flier') return;
   if (stateSince === undefined || until === undefined || h <= 0) return;
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;
