@@ -210,7 +210,7 @@ export interface BigMoment {
    */
   readonly stateSince?: number | undefined;
   /**
-   * Zero-based Pounce Chain lane on the Blackwood wolf's strikes (WorldItem.run).
+   * Zero-based Pounce Chain lane on the Blackwood wolf and Mire leech strikes (WorldItem.run).
    * Without it every run shows the first run's keys.
    */
   readonly run?: number | undefined;

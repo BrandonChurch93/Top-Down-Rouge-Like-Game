@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { levelLooks } from '../../../../src/scenes/level/level-looks';
+import { SceneModel } from '../../../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../../src/sim';
+import { STEER_GRID } from '../../../../src/sim/contract';
 import { frame, install, leave, lookFor, SHARED } from '../../../../src/world/index';
 import type { PackJson } from '../../../../src/world/sheets/pack';
 
@@ -64,6 +67,57 @@ it('loads the Mire giant of each fight and paints its own cut before first sight
       expect(frame(key)).toBeNull();
       expect(lookFor(item.kind, look, item.form)).toBeNull();
     }
+  } finally {
+    leave('la3');
+    leave(SHARED);
+    vi.unstubAllGlobals();
+  }
+}, 60_000);
+
+it('the Giant Marsh Leech paints the committed Pounce Chain impact before each travel key', async () => {
+  const level = 'LA3.2';
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level, firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  state.clock.wave = ctx.ticks(data.level(level).fights[0]!.atS) - 1;
+  const scene = new SceneModel();
+  vi.stubGlobal('document', {});
+  vi.stubGlobal('fetch', async (url: string) => new Response(readFileSync(url)));
+  const door = install('public/assets/');
+  try {
+    expect(await door.enter(level, levelLooks(level))).toBe(true);
+    const look = 'enemy_la3_giant_marsh_leech';
+    const paint = lookFor('enemy', look, 'giant')!;
+    const shown: string[] = [];
+    let cuts = 0, last = '', steerAt = -1;
+    for (let i = 0; i < ctx.ticks(20); i++) {
+      state.rider.hp = state.rider.maxHp;
+      // Ride across the second Cut-in's recovery into G2 range.
+      const steer = i === steerAt ? STEER_GRID : steerAt >= 0 && i === steerAt + 55 ? 0 : undefined;
+      const { events } = sim.step(steer === undefined ? [] : [{ type: 'steer', x: 0, y: steer }]);
+      scene.tick(state, events);
+      const fight = state.boss;
+      if (!fight) continue;
+      if (fight.pose !== last && fight.pose === 'recovery' && fight.own.attack === 'cutin') {
+        cuts++;
+        if (cuts === 2) steerAt = i + 1;
+      }
+      last = fight.pose ?? '';
+      if (fight.own.attack !== 'pounce') continue;
+      if (fight.pose === 'recovery') break;
+      if (fight.pose !== 'strike') continue;
+      const row = scene.list(state, 0).find(it => it.kind === 'enemy' && it.look === look)!;
+      const keys: string[] = [];
+      paint(row, { now: state.clock.tick, add() {}, picture(key) { keys.push(key); } });
+      const key = keys.find(k => k.startsWith('body-la3-giant-marsh-leech/pounce-'))!;
+      expect(frame(key)).not.toBeNull();
+      expect(keys).toContain(key.replace('/', '/edge-'));
+      if (shown.at(-1) !== key) shown.push(key);
+    }
+    expect(shown.map(key => key.split('/')[1])).toEqual([
+      'pounce-strike-1', 'pounce-travel-1', 'pounce-strike-2', 'pounce-travel-1', 'pounce-strike-3', 'pounce-travel-1',
+    ]);
   } finally {
     leave('la3');
     leave(SHARED);

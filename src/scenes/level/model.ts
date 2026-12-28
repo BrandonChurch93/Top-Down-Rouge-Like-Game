@@ -5592,7 +5592,7 @@ export class SceneModel {
       if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
       // Use the lane the fight actually committed, including after a resume.
       if (fight && fight.enemyId === e.id && typeof fight.own.run === 'number' && (
-        (e.form === 'giant' && it.look === 'enemy_la2_giant_dire_wolf' &&
+        (e.form === 'giant' && (it.look === 'enemy_la2_giant_dire_wolf' || it.look === 'enemy_la3_giant_marsh_leech') &&
           fight.pose === 'strike' && fight.own.attack === 'pounce') ||
         (e.form === 'boss' && it.look === 'enemy_la2_hollow_sentinel' &&
           (fight.pose === 'tell' || fight.pose === 'strike') && fight.own.attack === 'twin')
