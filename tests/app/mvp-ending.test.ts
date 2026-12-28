@@ -7,8 +7,10 @@ import { recorder } from '../world/marks/raster';
 import { hazard } from '../../src/world/marks/paint';
 import { shapeTouchesRider } from '../../src/sim/rider/geometry';
 import { expect, it } from 'vitest';
-import { createCore } from '../../src/app/core';
-import { endingSeen } from '../../src/app/roads';
+import { createCore, SETTINGS } from '../../src/app/core';
+import { endingSeen, SETTINGS_OPENS } from '../../src/app/roads';
+import { CONTINUE as PREVIEW, IMPORT } from '../../src/ui/binders/import_save';
+import { words } from '../../src/ui/words';
 import { createSaves, memoryDoor, type SavesOptions } from '../../src/app/save/index';
 import { browser, turn } from './save/web';
 import { buildModules, levelId, ticksOf, type Modules } from '../../src/sim/index';
@@ -135,6 +137,52 @@ it('clears First Light on its last live tick and reaches the ending with one Gry
   } finally {
     drop(pack);
   }
+}, RIDES_LOOP_MS);
+
+it('PC transfer keeps an earned lord award but neither ride after closing on the imported Title', async () => {
+  const source = await lordWin(undefined, LANDS[0]!);
+  source.core.act('run.result.main_menu');
+  source.core.rideAt('LA2.1');
+  source.core.step();
+  const away = source.core.away()!;
+  await source.saves.leave(away.state, away.why);
+  await source.saves.retry();
+  expect(source.saves.canResume()).toBe(true);
+  const earned = source.saves.account();
+  expect(earned.pending).toMatchObject([{ mount: source.lord.mount, land: 'LA2' }]);
+  const code = source.saves.exportCode();
+
+  const web = browser(), tab = web.tab(), disk = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(disk), tabs: tab.tabs });
+  await saves.open();
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  core.act('menu.title.ride');
+  core.step();
+  for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_save_btn']) {
+    core.act(id);
+    core.step();
+  }
+  await saves.retry();
+  core.step();
+  expect(core.screen().id).toBe('main_menu');
+  expect(saves.canResume()).toBe(true);
+  core.act(SETTINGS);
+  core.act(Object.entries(SETTINGS_OPENS).find(([, screen]) => screen === 'import_save')![0]);
+  expect(core.paste(code)).toBe(true);
+  core.act(PREVIEW);
+  expect(core.screen().moment).toBe('preview_valid');
+  expect(composed(core).items.some(i => i.kind === 'text' && i.text === words('menu.save.import_warning'))).toBe(true);
+  expect(saves.canResume()).toBe(true);
+  core.act(IMPORT);
+  expect(core.screen().id).toBe('title');
+  tab.freeze();
+  await turn();
+  const fresh = createSaves({ door: memoryDoor(new Map(disk)), tabs: web.tab().tabs });
+  tab.end();
+  await fresh.open();
+  expect(fresh.canResume()).toBe(false);
+  expect(fresh.account()).toEqual(earned);
+  expect(source.saves.canResume()).toBe(true);
 }, RIDES_LOOP_MS);
 
 it('reopening Vane’s Mount Won lifts Blackwood fog once, not again on Back', async () => {
