@@ -8,7 +8,8 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
  * mine socket in the atlas. w carries the mirror about the boot anchor. */
 export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
-  if (item.form !== 'regular' || item.deadAt !== undefined || item.pale !== undefined ||
+  if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+      item.deadAt !== undefined || item.pale !== undefined ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const bolt = item.card === 'Single Bolt, Skirmisher';
   if (!bolt && item.card !== 'Lit Fuse, Sapper') return;

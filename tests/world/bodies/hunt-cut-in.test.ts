@@ -4,6 +4,8 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyDef } from '../../../src/sim/enemies/bodies';
 import { enemies } from '../../../src/sim/enemies/index';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { huntEntry } from '../../../src/world/bodies/hunt-entry';
+import { paceCycle } from '../../../src/world/bodies/pace-clock';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { hold } from '../../../src/world/sheets/pack';
 import { enter, lordFixture, own, rideTo, toPhase, untilStep } from '../../sim/boss/lords/helpers';
@@ -46,7 +48,8 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
         seen.add(q.state);
       } else if (!q.state) {
         expect(frames).not.toContain(base + '_tell');
-        expect(bent).toBe(false);
+        expect(frames).not.toContain(base + '_strike');
+        expect(bent).toBe(!huntEntry(q) && paceCycle(q, now) !== undefined);
       }
     }
     const ring = f.state.boss!.ring!;

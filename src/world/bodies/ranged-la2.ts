@@ -4,7 +4,8 @@ import { FLAG } from '../sheets/words';
 export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
   const { stateSince, until, card, look } = item;
-  if (item.form !== 'regular' || item.state !== 'tell' || item.deadAt !== undefined ||
+  if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+    item.state !== 'tell' || item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving) || stateSince === undefined || until === undefined) return;
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until || !key.endsWith('_tell')) return;

@@ -5649,6 +5649,9 @@ export class SceneModel {
       }
       for (const m of STATUS_MARKS) {
         if ((flags & m.flag) === 0 || (frozen && m.flag === FLAG.stunned) || STATUS_UNDER.includes(m.look)) continue;
+        // These four purses already glint on the moving body. Keep the
+        // random coin in the simulation without drawing a second marker.
+        if (m.flag === FLAG.carriesGold && GOLD_RUNNERS.has(it.look)) continue;
         const st = this.item('status', e.id, x, y, e.radius);
         st.look = m.look;
         st.facing = facing;
@@ -8277,6 +8280,9 @@ function isFloorPaint(fx: { kind: string; look: string }): boolean {
 
 /** The status marks that lie under their body (kinds.ts, STATUS_UNDER), with the bit each stands for. */
 const UNDER_MARKS = STATUS_MARKS.filter((m) => STATUS_UNDER.includes(m.look));
+const GOLD_RUNNERS = new Set([
+  'enemy_la1_camp_looter', 'enemy_la2_relic_stag', 'enemy_la3_sunken_peddler', 'enemy_la7_gilded_hob',
+]);
 
 /**
  * Whether a living body carries the fact a bit of an item's flags stands for, of the two the rules hold as

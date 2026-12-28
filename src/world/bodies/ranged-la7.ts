@@ -13,7 +13,7 @@ const bells = [
 export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
   const release = item.state === 'strike';
-  if ((!release && item.state !== 'tell') || item.form !== 'regular' ||
+  if ((!release && item.state !== 'tell') || (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
       item.deadAt !== undefined || item.pale !== undefined || item.glamour ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
       item.stateSince === undefined || item.until === undefined) return;

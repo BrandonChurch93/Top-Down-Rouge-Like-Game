@@ -71,6 +71,21 @@ function mark(look: string, over: Partial<DrawItem> = {}): DrawItem {
 }
 
 describe('the status marks of a body, items of their own (R62)', () => {
+  it('retains the Plunderer’s bonus coin and other statuses without painting a second gold marker', () => {
+    const { state, model } = shown(PHASE_1_WINDOWS[0]);
+    const e = state.enemies.find(o => o.form === 'regular')!;
+    e.carriesGold = true;
+    e.slowMult = .5;
+    for (const name of ['enemy_la1_camp_looter', 'enemy_la2_relic_stag', 'enemy_la3_sunken_peddler',
+      'enemy_la7_gilded_hob', 'enemy_la2_dire_wolf']) {
+      e.body = name;
+      const { body, marks } = after(copy(model.list(state, 0))).find(g => g.body.id === e.id)!;
+      expect(body.flags & FLAG.carriesGold).toBe(FLAG.carriesGold);
+      expect(marks.some(m => m.look === 'slowed')).toBe(true);
+      expect(marks.some(m => m.look === 'gold')).toBe(name === 'enemy_la2_dire_wolf');
+    }
+  });
+
   it('names one look for each fact, each a bit of the body\'s flags, and asks the table for exactly those', () => {
     // The three that stand for a bit, then the ice of a Freeze, which is a word of the rules' list of what a body shows (R78).
     expect(STATUS_LOOKS).toEqual([...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN]);

@@ -25,7 +25,9 @@ function readPace(look: string, elite: boolean): Pace | null {
     return null;
   }
   if (body.flier) return null;
-  const table = elite ? eliteClipTable() : body.heavy ? heavyClipTable() : regularClipTable();
+  // Size alone doesn't determine speed: the 1.4x Relic Stag runs and sprints.
+  const table = elite ? eliteClipTable()
+    : body.heavy && heavyClipTable().movePoseRate[body.gait] ? heavyClipTable() : regularClipTable();
   const rate = table.movePoseRate[body.gait];
   if (!rate) return null;
   const divisor = stepHz() * table.moveKeys;

@@ -2,7 +2,8 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 
 function pressure(item: WorldItem, sink: WorldSink, key: string) {
-  if (item.form !== 'regular' || item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving)) return;
+  if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+      item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving)) return;
   const toad = item.card === 'Acid Glob and Puddle, LA3 Venom Toad';
   if (!toad && item.card !== 'Lit Fuse, Sapper') return;
   // A Sapper leaves the living list at impact. Never prime the departure

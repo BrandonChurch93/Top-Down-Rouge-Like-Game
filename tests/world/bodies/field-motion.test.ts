@@ -9,10 +9,68 @@ import { drop, dropGroup, hold, type PackJson } from '../../../src/world/sheets/
 import { regularClipTable } from '../../../src/world/bodies/plan';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { settingNumber } from '../../../src/data/settings';
+import { recorder } from '../marks/raster';
 
 // Real cuts as single-frame sheets, independent of the atlas arrangement.
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
 const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
+
+function fieldDraw(row: ReturnType<typeof blankItem>, now: number) {
+  const { sink, parts } = recorder(0, now);
+  const pictures: Parameters<WorldSink['picture']>[] = [];
+  sink.picture = (...args) => { pictures.push(args); };
+  layItem(row, sink);
+  return { body: pictures.at(-1)!, parts };
+}
+
+it('keeps the same single glint on the Stag’s coffer through a stride and a Back Kick, with or without a bonus coin', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const stag = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_relic_stag', form: 'regular',
+    size: .4, id: 2, facing: -1 as const, x: 3, y: 4, speed: 3, angle: Math.PI });
+  hold(pack);
+  try {
+    for (const kick of [false, true]) {
+      if (kick) Object.assign(stag, { card: 'Back Kick, Plunderer', state: 'strike', stateSince: 0, until: 12 });
+      const { body, parts } = fieldDraw(stag, 0);
+      expect(body[0]).toBe('field-la2/' + stag.look + (kick ? '_strike' : '_stride'));
+      expect(fieldDraw({ ...stag, flags: FLAG.carriesGold }, 0).parts).toEqual(parts);
+      expect(parts).toHaveLength(5);
+      const [, x, y, w, h, rot] = body;
+      const u = (kick ? -23 : -21) * w / 192, v = (kick ? -89 : -92) * h / 144;
+      const bend = body[12]!;
+      for (const part of parts) {
+        expect(part.x).toBeCloseTo(x + u * Math.cos(rot) - v * Math.sin(rot) + bend.dx, 6);
+        expect(part.y).toBeCloseTo(y + u * Math.sin(rot) + v * Math.cos(rot) + bend.dy, 6);
+      }
+    }
+    expect(fieldDraw({ ...stag, deadAt: 0 }, 1).parts).toEqual([]);
+  } finally { drop(pack); }
+});
+
+it('shows a reinforcement drawing and releasing a locked shot, never a passive crossing', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const archer = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_thorn_archer',
+    form: 'helper', facing: 1 as const, size: .3, state: 'tell', angle: .29, stateSince: 10, until: 30 });
+  const base = 'field-la2/' + archer.look;
+  hold(pack);
+  try {
+    for (const form of ['event', 'helper']) {
+      const shot = { ...archer, form, card: 'Single Bolt, Skirmisher' };
+      const tell = fieldDraw(shot, 20);
+      expect(tell.body[0]).toBe(base + '_tell');
+      expect(tell.parts.find(p => p.shape === 'tri')!.rot).toBeCloseTo(shot.angle);
+      for (const passive of [{ ...archer, form }, { ...shot, flags: FLAG.untargetable }]) {
+        const { body, parts } = fieldDraw(passive, 20);
+        expect(body[0]).toBe(base);
+        expect(parts).toEqual([]);
+      }
+      const release = fieldDraw({ ...shot, state: 'strike' }, 20);
+      expect(release.body[0]).toBe(base + '_strike');
+      expect(release.body[12]?.dx).toBeLessThan(0);
+      expect(release.parts).toEqual([]);
+    }
+  } finally { drop(pack); }
+});
 
 it('keeps plain and tougher wolves independent through movement, attacks and falling', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
@@ -24,9 +82,9 @@ it('keeps plain and tougher wolves independent through movement, attacks and fal
     frames[toughKey + suffix] = { ...frames[pose]!, ax: 0.2, ay: 0.6, w: 17 };
   }
   const cuts = { ...pack, frames };
-  const plain = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular', id: 1,
+  const plain = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular', id: 2,
     size: 0.24, facing: -1 as const, flags: FLAG.flash });
-  const tough = { ...plain, picture: 2, id: 2 };
+  const tough = { ...plain, picture: 2, id: 4 };
   function pair(now = 0) {
     const bodies: Parameters<WorldSink['picture']>[] = [];
     const hits: string[] = [];
@@ -44,7 +102,7 @@ it('keeps plain and tougher wolves independent through movement, attacks and fal
   try {
     expect(pair()).toEqual([key, toughKey]);
     plain.speed = tough.speed = 3;
-    tough.id = 3; // Both on the forward half of their stride at tick zero.
+    // IDs 2 and 4 both plant the near foot at tick zero.
     expect(pair()).toEqual([key + '_stride', toughKey + '_stride']);
     plain.speed = tough.speed = 0;
     for (const state of ['tell', 'strike']) {
@@ -385,7 +443,7 @@ it('alternates the wolf stride on the walking beat, keeping both rims and hits o
   const standing = { ...pack, frames: { [key]: base } };
   const moving = { ...pack, frames: { [step]: pack.frames[step]!, [tell]: { ...base, ax: 0.3, ay: 0.8 } } };
   const item = blankItem();
-  Object.assign(item, { kind: 'enemy', look, form: 'elite', id: 1, x: 9, y: 2, facing: -1, size: 0.24,
+  Object.assign(item, { kind: 'enemy', look, form: 'elite', id: 2, x: 9, y: 2, facing: -1, size: 0.24,
     speed: 3, since: 0, flags: FLAG.flash, hitAt: 0 });
   function draw(now: number) {
     const bodies: Parameters<WorldSink['picture']>[] = [];
@@ -409,9 +467,11 @@ it('alternates the wolf stride on the walking beat, keeping both rims and hits o
     expect(first.body).toEqual([step, ...fallback.slice(1)]);
     expect(first.body[3]).toBeLessThan(0);
     expect(first.shapes.length).toBeGreaterThan(1);
-    expect(draw(7).body[0]).toBe(key);
-    item.heldTicks = 7;
-    expect(draw(7).body[0]).toBe(step);
+    expect(first.body[12]).toBeDefined();
+    for (const shape of first.shapes) expect(shape[11]).toEqual(first.body[12]);
+    expect(draw(10).body[0]).toBe(key);
+    item.heldTicks = 10;
+    expect(draw(10).body[0]).toBe(step);
     item.flags = FLAG.stunned;
     expect(draw(7).body).toEqual(draw(15).body);
     item.flags = FLAG.reduceMotion;

@@ -11,6 +11,7 @@ const walker: WorldItem = { ...blankItem(), kind: 'enemy', look: 'enemy_la2_bria
 it.each([
   ['enemy_la2_briar_thrall', 'regular', 4, 8],
   ['enemy_la2_dire_wolf', 'regular', 4, 11],
+  ['enemy_la2_relic_stag', 'regular', 4, 11],
   ['enemy_la2_barkskin_treant', 'regular', 6, 8],
   ['enemy_la2_briar_thrall', 'elite', 6, 10],
   ['enemy_la2_alpha_dire_wolf', 'namedElite', 6, 12],
@@ -19,6 +20,11 @@ it.each([
   const period = stepHz() * keys / rate;
   for (const quarter of [0, 1, 2, 3, 4])
     expect(paceCycle(item, 32 + quarter * period / 4)).toBeCloseTo((quarter % 4) / 4);
+});
+
+it('takes a Sprint stride when the loaded Stag flees', () => {
+  const stag = { ...walker, look: 'enemy_la2_relic_stag', speed: 4.4 };
+  expect(paceCycle(stag, 32 + stepHz() * 2 / 14)).toBeCloseTo(.5);
 });
 
 it('keeps each body in phase across a hold and off its neighbour’s step', () => {

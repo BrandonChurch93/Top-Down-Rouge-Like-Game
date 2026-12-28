@@ -13,6 +13,21 @@ import { raiseBend } from './raise-field';
 import { ramBend } from './ram-field';
 import { rangedBend } from './ranged-la3';
 import { shellSnapBend } from './shell-snap';
+import { paceCargo } from './pace-cargo';
+import { paceLA2 } from './pace-la2';
+import { boltBendLA2 } from './bolt-la2';
+import { paceLA3 } from './pace-la3';
+import { boltBendLA3 } from './bolt-la3';
+import { paceLA4 } from './pace-la4';
+import { boltBendLA4 } from './bolt-la4';
+import { paceLA5 } from './pace-la5';
+import { boltBendLA5 } from './bolt-la5';
+import { paceLA6 } from './pace-la6';
+import { boltBendLA6 } from './bolt-la6';
+import { paceLA7 } from './pace-la7';
+import { boltBendLA7 } from './bolt-la7';
+import { paceLA8 } from './pace-la8';
+import { boltBendLA8 } from './bolt-la8';
 import { diveBendLA2 } from './dive-la2';
 import { shoveBendLA2 } from './shove-la2';
 import { meleeBendLA2 } from './melee-la2';
@@ -85,44 +100,51 @@ import { vulnerableLA8 } from './vulnerable-la8';
 import { counterLA8 } from './counter-la8';
 
 type Region = Readonly<Record<'dive' | 'shove' | 'melee' | 'entry' | 'boss' | 'release' | 'travel' | 'lord'
-  | 'vulnerable' | 'counter', typeof diveBendLA2>>;
+  | 'vulnerable' | 'counter' | 'bolt', typeof diveBendLA2> & { pace: typeof paceLA2 }>;
 const poses: Readonly<Partial<Record<string, Region>>> = {
   '2': {
     dive: diveBendLA2, shove: shoveBendLA2, melee: meleeBendLA2,
     entry: entryBendLA2, boss: bossBendLA2, release: releaseBendLA2, travel: travelBendLA2, lord: lordBendLA2,
-    vulnerable: vulnerableLA2, counter: counterLA2,
+    vulnerable: vulnerableLA2, counter: counterLA2, bolt: boltBendLA2, pace: paceLA2,
   },
   '3': {
     dive: diveBendLA3, shove: shoveBendLA3, melee: meleeBendLA3,
     entry: entryBendLA3, boss: bossBendLA3, release: releaseBendLA3, travel: travelBendLA3, lord: lordBendLA3,
-    vulnerable: vulnerableLA3, counter: counterLA3,
+    vulnerable: vulnerableLA3, counter: counterLA3, bolt: boltBendLA3, pace: paceLA3,
   },
   '4': {
     dive: diveBendLA4, shove: shoveBendLA4, melee: meleeBendLA4,
     entry: entryBendLA4, boss: bossBendLA4, release: releaseBendLA4, travel: travelBendLA4, lord: lordBendLA4,
-    vulnerable: vulnerableLA4, counter: counterLA4,
+    vulnerable: vulnerableLA4, counter: counterLA4, bolt: boltBendLA4, pace: paceLA4,
   },
   '5': {
     dive: diveBendLA5, shove: shoveBendLA5, melee: meleeBendLA5,
     entry: entryBendLA5, boss: bossBendLA5, release: releaseBendLA5, travel: travelBendLA5, lord: lordBendLA5,
-    vulnerable: vulnerableLA5, counter: counterLA5,
+    vulnerable: vulnerableLA5, counter: counterLA5, bolt: boltBendLA5, pace: paceLA5,
   },
   '6': {
     dive: diveBendLA6, shove: shoveBendLA6, melee: meleeBendLA6,
     entry: entryBendLA6, boss: bossBendLA6, release: releaseBendLA6, travel: travelBendLA6, lord: lordBendLA6,
-    vulnerable: vulnerableLA6, counter: counterLA6,
+    vulnerable: vulnerableLA6, counter: counterLA6, bolt: boltBendLA6, pace: paceLA6,
   },
   '7': {
     dive: diveBendLA7, shove: shoveBendLA7, melee: meleeBendLA7,
     entry: entryBendLA7, boss: bossBendLA7, release: releaseBendLA7, travel: travelBendLA7, lord: lordBendLA7,
-    vulnerable: vulnerableLA7, counter: counterLA7,
+    vulnerable: vulnerableLA7, counter: counterLA7, bolt: boltBendLA7, pace: paceLA7,
   },
   '8': {
     dive: diveBendLA8, shove: shoveBendLA8, melee: meleeBendLA8,
     entry: entryBendLA8, boss: bossBendLA8, release: releaseBendLA8, travel: travelBendLA8, lord: lordBendLA8,
-    vulnerable: vulnerableLA8, counter: counterLA8,
+    vulnerable: vulnerableLA8, counter: counterLA8, bolt: boltBendLA8, pace: paceLA8,
   },
 };
+
+/** Resolve ground travel before adding any generic whole-body lift. */
+export function fieldPace(item: WorldItem, key: string, w: number, h: number, rot: number,
+  cycle: number): PictureBend | undefined {
+  return poses[item.look[8]!]?.pace(item, key, w, h, rot, cycle)
+    ?? paceCargo(item, key, w, h, rot, cycle);
+}
 
 /** Resolve one motion for the final painted cut. The outline and hit mask
  * share it with the body, while the foot shadow stays on the ground. */
@@ -164,5 +186,6 @@ export function fieldBend(item: WorldItem, sink: WorldSink, key: string, x: numb
     ?? region.melee(item, sink, key, x, y, w, h, rot)
     ?? shellSnapBend(item, sink, key, x, y, w, h, rot)
     ?? backKickBend(item, sink, key, x, y, w, h, rot)
+    ?? region.bolt(item, sink, key, x, y, w, h, rot)
     ?? (land === '3' ? rangedBend(item, sink, key, x, y, w, h, rot) : undefined);
 }

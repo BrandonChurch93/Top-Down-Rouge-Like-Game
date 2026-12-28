@@ -11,7 +11,8 @@ const cracks = [
 
 export function rangedLA4(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
-  if (item.state !== 'tell' || item.form !== 'regular' || item.deadAt !== undefined ||
+  if (item.state !== 'tell' || (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+    item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) || !key.endsWith('_tell') ||
     item.stateSince === undefined || item.until === undefined) return;
   const bow = item.look === 'enemy_la4_sun_cult_archer' && item.card === 'Single Bolt, Skirmisher';

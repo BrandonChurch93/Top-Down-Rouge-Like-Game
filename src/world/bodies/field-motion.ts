@@ -20,7 +20,11 @@ import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { archonAttack } from './archon-attack';
 import { baronAttack } from './baron-attack';
-import { fieldBend } from './field-bends';
+import { cargoLA2 } from './cargo-la2';
+import { cargoLA3 } from './cargo-la3';
+import { cargoLA7 } from './cargo-la7';
+import { fieldBend, fieldPace } from './field-bends';
+import { paceCycle } from './pace-clock';
 import { fuseForge } from './fuse-forge';
 import { fuseLate } from './fuse-late';
 import { fuseWood } from './fuse-wood';
@@ -57,6 +61,15 @@ import { paintTreantSeam } from './treant-seam';
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 const painters = new WeakMap<FrameInfo, WorldPainter>();
+const cargo: Readonly<Partial<Record<string, typeof cargoLA2>>> = {
+  enemy_la2_relic_stag: cargoLA2, enemy_la3_sunken_peddler: cargoLA3, enemy_la7_gilded_hob: cargoLA7,
+};
+// Only a committed attack gets a warning. A pacing partner or a body in
+// a scripted crossing must not borrow another fighter's tell.
+const reinforcementCards = new Set([
+  'Lit Fuse, Sapper', 'Single Bolt, Skirmisher', 'Hook, Swarmer', 'Cut-in, Pack Flanker',
+  'Shield Shove, Heavy Shieldbearer', 'Acid Glob and Puddle, LA3 Venom Toad',
+]);
 const rangedAttacks: Readonly<Partial<Record<string, typeof rangedLA2>>> = {
   '2': rangedLA2, '3': rangedLA3, '4': rangedLA4, '5': rangedLA5,
   '6': rangedLA6, '7': rangedLA7, '8': rangedLA8,
@@ -155,6 +168,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const canAct = !phasedLord || key !== baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
   const air = item.pose === 'air' || item.state === 'aloft';
+  const held = !dead && (item.flags & FLAG.stunned) !== 0;
+  const active = !dead && !figure && !item.glamour && !held && !(item.flags & FLAG.leaving);
+  const targetable = active && !(item.flags & FLAG.untargetable);
+  const regular = targetable && item.form === 'regular';
+  const reinforcement = targetable && (item.form === 'event' || item.form === 'helper') &&
+    item.card !== undefined && reinforcementCards.has(item.card);
   // A Forge-Warden's standing key already includes its tier.
   const dread = !forge && item.form === 'boss' && item.picture === 2 && !lord;
   // A Breaker's wallStun and a Runner's shied can both be real openings.
@@ -168,13 +187,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Only 'tell' warns of an attack; 'entry' is the ring warning. The act
   // warns from its first tick (wind is still zero), including named veterans.
   if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
-    // The committed hunt helper has no ground warning. Its pacing
-    // partner has no card and must keep the ordinary field cut.
-    const hunt = item.form === 'helper' && item.card === 'Cut-in, Pack Flanker' &&
-      (item.look === 'enemy_la7_gloam_hound' || item.look === 'enemy_la2_dire_wolf') &&
-      !item.glamour && !figure && !(item.flags & (FLAG.stunned | FLAG.untargetable));
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
-      : boss || ((item.form === 'regular' || elite || hunt) && !(item.flags & FLAG.leaving));
+      : boss || reinforcement || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
       const tellKey = key + '_tell';
       const cut = frameInfo(tellKey);
@@ -186,7 +200,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
-  const held = !dead && (item.flags & FLAG.stunned) !== 0;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
   const crossing = item.glamour?.step && !dead && !held && !quiet && !item.state
     ? glamourStep(item.glamour, item.x, item.y, item.facing) : undefined;
@@ -199,6 +212,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
       liveBurst(item, sink, baseKey, length, phase)) return;
   let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
+  let cycle: number | undefined, travelStride: number | undefined;
   let finale = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
   if (dead || item.state === 'dying') {
@@ -261,6 +275,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       }
     }
     const speed = item.speed ?? 0;
+    const entry = huntEntry(item);
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
     const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
     const stride = Math.sin(beat);
@@ -283,17 +298,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
       lean = 0.11 * (1 - phase) - 0.12 * Math.sin(Math.PI * phase);
       stretch -= 0.08 * (1 - phase);
-    } else if (speed > 0) {
-      // A rush can have speed too. Change feet only between actions, on
-      // the same half-beat as the lift. The base cut owns the footprint.
-      if (!quiet && !big && !air && item.state === undefined && stride > 0) {
+    } else if (speed > 0 && !entry && !crossing) {
+      cycle = paceCycle(item, now);
+      if (cycle !== undefined && cycle < .5) {
         const next = key + '_stride';
         const cut = frameInfo(next);
         if (cut && cut.w > 0 && cut.h > 0) key = next;
       }
-      lean = 0.045 + 0.045 * stride;
-      stretch += 0.036 * stride;
-      lift += 0.055 * Math.max(0, stride);
+      travelStride = stride;
     } else {
       stretch += 0.018 * stride;
       lean = 0.012 * Math.cos(beat);
@@ -304,7 +316,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = 0;
       key = baseKey;
     }
-    const entry = huntEntry(item);
     if (entry) {
       stretch = entry.stretch;
       lean = entry.lean;
@@ -354,7 +365,18 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Bound long horizontal silhouettes as well as vertical ones. The decoy
   // borrows the carrier's pose but owns neither a shadow nor a hit shape.
   const scale = length / Math.max(frame.h, frame.w / 1.3);
-  const w = face * frame.w * scale, h = frame.h * scale * stretch * (item.rallyRise ?? 1);
+  const w = face * frame.w * scale;
+  // Both feet and shoulders use the same cycle. Keep the planted foot
+  // grounded; only unsupported cuts need the old whole-body bob.
+  const pace = cycle === undefined ? undefined
+    : fieldPace(item, key, w, frame.h * scale * stretch, face * lean, cycle);
+  if (!pace && travelStride !== undefined) {
+    const amount = quiet ? .35 : 1;
+    lean += .045 * (1 + travelStride) * amount;
+    stretch += .036 * travelStride * amount;
+    if (!quiet) lift += .055 * Math.max(0, travelStride);
+  }
+  const h = frame.h * scale * stretch * (item.rallyRise ?? 1);
   const x = item.x, y = item.y - lift * length, rot = face * lean;
   if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
   // Mirror Court and Last Court copies share the Queen's look and form.
@@ -366,12 +388,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
-  // A tell on only the real bearer would give away a Glamour copy.
-  const active = !dead && !figure && !item.glamour && !held && !(item.flags & FLAG.leaving);
-  const regular = active && item.form === 'regular' && !(item.flags & FLAG.untargetable);
   const land = item.look[8]!;
   const bend = active && canAct
-    ? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
+    ? pace ?? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
@@ -395,7 +414,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (!dead && !figure) {
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
-    if (regular) rangedAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+    if (regular || reinforcement) {
+      const socket = land === '8' && item.card === 'Single Bolt, Skirmisher' && item.state === 'strike' ? bend : undefined;
+      rangedAttacks[land]?.(item, sink, key, x + (socket?.dx ?? 0), y + (socket?.dy ?? 0), w, h, rot);
+    }
+    // A Plunderer always has a purse. Its optional extra coin is unrelated.
+    // The cargo painters already follow the kick, but not the walking load.
+    if (regular) cargo[item.look]?.(item, sink, key, x + (pace?.dx ?? 0), y + (pace?.dy ?? 0), w, h, rot);
     if (elite && alpha === 1) {
       eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
       if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
