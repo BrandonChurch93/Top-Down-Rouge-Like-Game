@@ -7539,7 +7539,11 @@ export class SceneModel {
     if (printed && printed.preview === true) return 0;
     // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
     const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
-    const span = h.liveAt - from;
+    // G3 fills the landing ring with the lane, then holds it through the
+    // shortened run. Its damage still starts at liveAt, when the ram lands.
+    const fullAt = h.owner === 'boss' && h.card === 'G3' && h.attack === 'Wall Breaker' &&
+      printed?.kind === 'ring' ? h.own['fullAt'] : undefined;
+    const span = (typeof fullAt === 'number' ? fullAt : h.liveAt) - from;
     return span > 0 ? clamp01((now + alpha - from) / span) : 1;
   }
 
