@@ -407,6 +407,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
+    resultLeftOpen: !driven,
     resultShown: state => shownResults.has(state),
     sounds: soundSession,
     // The role of a pressed control among those drawn last, a binder's own rows with them (src/app/sound-signals.ts, roleAmong).
@@ -1149,18 +1150,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return false;
   }
   function kitHolds(next: Composed, key: string): boolean {
-    if (!early()) return true;
-    if (!takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
+    if (!twoParts) return true;
+    if (early() && !takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
       firstLaid = true;
-      // THE LAND IS ASKED AS SOON AS THE TITLE STANDS (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "beside the
-      // ride's rows of the kit and before the menus' rows. Which land: the one the save's Resume names, else
-      // land 1"): the door's warming (src/app/world.ts `warm`), before the kit is told to fetch its rest.
-      // PICK (the same ruling; game-plan/GAME-PLAN-exact-rules.md l.145, I3): Resume is on no road yet
-      // (src/app/core.ts `account`), so every save's land is land 1's first level, the level of a first ride.
-      world.warm(firstRideStart(core.data).level);
-      void kit.rest?.();
-      world.common();
+      // Warm the level behind Resume, not the first land of a new game.
+      // A restored result already has its field and overlay.
+      if (core.state() === null) {
+        const read = saves?.canResume() ? saves.run() : null;
+        world.warm(read?.kind === 'ready' ? read.state.meta.start.level : firstRideStart(core.data).level);
+        void kit.rest?.();
+        world.common();
+      }
       barsOwed = true;
       firstUp();
     }
@@ -1243,38 +1244,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // and refuses no ride).
     for (const address of list) kit.ask?.(address);
     const pictured = kit.asked?.() ?? Promise.resolve();
-    // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
-    // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
-    // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
-    // tests/doorways/stand-in-check.mjs, the four windows, the first ride: 73 files of the menus asked from the
-    // ride's beginning on, and the menus' pictures held with the land's for 406 to 874 ms). The rest of a kit in
-    // two parts is asked when the first screen stands (`kitHolds`), a few files at once, and a press on RIDE can
-    // come before it has; the ride's telling to the kit stands in its queue behind the rest (src/ui/paint.ts
-    // `Kit.rest`), so a ride begun before the kit was whole held the menus until the rest had come. So the
-    // answer waits for the rest with the land: the ride begins on a whole kit, as it does from every menu after
-    // the first. `rest` told again is the same coming, and on a kit not in two parts it is the kit's `ready`.
-    // The wait is on the bar already (`takenParts`, the kit's line). A picture that failed has answered.
-    // PICK (the order names the wait, not its order; kit/03-METHOD.md l.184 names no order either): the land is
-    // asked when the rest has come, not beside it, so the whole kit as it stands before the menus' telling lets
-    // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
-    // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
-    // THE REST IS CUT SHORT FOR THE RIDE (the lead's YES of Dec 6, 2026, 8:13 AM MT: "a ride skipping the menus'
-    // rows"; src/ui/paint.ts `Kit.short`): the wait is for the rows a ride and the time over it hold, not for
-    // the menus' own, which the ride's telling would let go again; their BYTES alone are asked from the ride's
-    // first step on (`refresh`, `Kit.bring`). No picture of the menus is made from the ride's beginning on, no
-    // file of them is asked a second time, and no frame holds both.
-    const whole = twoParts && kit.whole?.() === false ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
+    // Fetch the land alongside the ride UI. Keep it until the layouts,
+    // pictures and shortened kit have all answered, even on a failed load.
+    const whole = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
     if (whole !== null) cutShort = true;
-    // The land is the press's until the layouts and the ride's pictures have answered too (src/app/world.ts
-    // `ask`, `beside`): a land that answers first is not let go by the pictures painted meanwhile (`paint`:
-    // no ride stands) and is entered once (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2)).
-    const beside = Promise.all([formed, pictured]);
-    const land = whole === null ? world.ask(level, beside) : whole.then(() => dead ? false : world.ask(level, beside));
-    // THE WAY BACK OUT OF THE WAIT (src/app/core.ts `act`; the lead's ruling of Dec 6, 2026, 7:23 AM MT: "Escape
-    // or the back control returning to the Title with the load going on behind"): what was asked for here goes
-    // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
-    // its own press alone (`landAsk`).
-    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => { if (mine === landAsk) core.landAnswer(stands && held); });
+    const beside = Promise.all([formed, pictured, whole]);
+    const land = world.ask(level, beside);
+    const asked = Promise.all([land, beside]).then(([stands, [held]]) => {
+      if (!dead && mine === landAsk) core.landAnswer(stands && held);
+    });
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
     };
@@ -4548,6 +4526,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (paused !== null) void keep(paused.state, paused.why);
       });
     }
+    // The core restored a paid result before the page could install onRun.
+    // Rebuild its frozen field, not a new ride. There is no Title frame to
+    // start loading the kit, and the result overlay itself waits for it.
+    const reopening = !driven && !!core.state()?.run.end;
+    if (reopening) {
+      world.common();
+      const overlay = kit.short?.() ?? kit.rest?.() ?? kit.ready;
+      core.onRun?.();
+      barsStand();
+      await Promise.all([overlay, ...pending]);
+      if (dead) return;
+      tendForms();
+    }
     // A resize during stage creation has already gone by. Fit once to the current page,
     // including inset-only changes, and listen before the driven page's next wait.
     if (followsPage) {
@@ -4558,9 +4549,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     fit();
     refresh();
     window.addEventListener('resize', onResize);
-    // THE KIT IN TWO PARTS: a page by the clock does not wait for the kit here; its loop lays the first screen
-    // when its own pictures have come, and `ready` waits for that below.
-    if (!twoParts) await Promise.all([...pending, kit.ready]);
+    // A normal Title loads in parts. A reopened result needs its over-ride
+    // pictures before the first paint, just like the field underneath it.
+    if (!twoParts || reopening) await Promise.all([...pending, kit.ready]);
     if (dead) return;
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
