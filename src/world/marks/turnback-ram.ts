@@ -80,9 +80,16 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   plate('tri', .56, 0, .84, 1.88, ink);
   plate('tri', .54, 0, .66, 1.55, iron);
   plate('tri', .53, -.12, .54, .66, light);
+  // Down the screen his torso hides the brow. Carry the same taper out
+  // either side with brass-bound iron cheeks, leaving the feet unextended.
   for (const side of [-1, 1]) {
-    plate('box', .24, side*.76, .36, .36, ink);
-    plate('box', .24, side*.76, .22, .26, iron);
-    plate('disc', .25, side*.76, .068, .068, light);
+    const shoulder = side*.73;
+    plate('disc', .04, shoulder, .34, .26, ink);
+    plate('tri', .48, shoulder, .92, .52, ink);
+    plate('disc', .04, shoulder, .26, .20, 0xb17a43);
+    plate('tri', .42, shoulder, .76, .40, 0xb17a43);
+    plate('disc', .04, shoulder, .17, .12, ink);
+    plate('tri', .34, shoulder, .54, .23, iron);
+    plate('disc', .01, shoulder, .07, .065, iron);
   }
 }
