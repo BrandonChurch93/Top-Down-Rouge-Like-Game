@@ -734,6 +734,24 @@ const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY /
 const LANCE_SHARE = flinchShare(RIG.lance[1]!);
 const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
+/** The carry artwork's chain ring, (127,95) before the (16,40) trim.
+ * Use the same seated turn, lean and recoil chart as the knight, not the horse's centre. */
+export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>) {
+  const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
+  const join = RIG.states[pose.state];
+  if (!join || pose.fall || rider.starterId !== 'spiked_flail') return;
+  const w = pose.width;
+  const c = Math.cos(join.lean), s = Math.sin(join.lean) * (w < 0 ? -1 : 1);
+  const u = (111 / 114 - frame.ax) * frame.wL * w;
+  const v = (55 / 126 - frame.ay) * frame.hL;
+  // A full-width seated weapon recoils as one piece. A narrow turn bends by row.
+  const share = Math.abs(w) === 1 ? LANCE_SHARE : flinchShare(v);
+  return {
+    x: rider.x + join.seat[0]! * w + u * c - v * s + pose.dx * share,
+    y: rider.y + join.seat[1]! - join.rise + u * s + v * c + pose.dy * share,
+  };
+}
+
 /**
  * The lance's point of the knight on one key of the horse he rides (a name of rig.json's `gallop` or `halt`), for
  * a rider looking right: [L ahead of the rider's place on the ground, L down the screen from it]. It is the

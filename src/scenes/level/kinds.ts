@@ -182,6 +182,7 @@ export interface DrawItem extends BossCues {
   gaitFrom: number | undefined;
   mountId?: string | undefined;
   starterId?: string | undefined;
+  flailRider?: WorldItem | undefined;
   hitAt: number | undefined;
   /**
    * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/

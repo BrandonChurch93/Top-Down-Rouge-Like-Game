@@ -9,6 +9,7 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
+import { flailHand } from '../rider/index';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -188,15 +189,21 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
     if (reach > 0) {
       // the chain: whole lengths of the painted piece, end to end, each a little longer or shorter than
       // painted so that they end on the ball's iron
-      const ux = dx / reach, uy = dy / reach;
-      const from = reach * FLAIL.chainFrom, to = reach - item.size * FLAIL.socket;
+      // Move only the links. The orbit, ghosts and ball stay on the live shape.
+      const frame = item.flailRider && book('rider/knight-spiked_flail');
+      const grip = item.flailRider && frame && flailHand(item.flailRider, sink, frame);
+      const x = grip?.x ?? item.x2, y = grip?.y ?? item.y2;
+      const length = grip ? Math.hypot(item.x - x, item.y - y) : reach;
+      const from = grip ? 0 : reach * FLAIL.chainFrom, to = length - item.size * FLAIL.socket;
       const span = to - from;
       if (span > 0) {
+        const ux = (item.x - x) / length, uy = (item.y - y) / length;
+        const tilt = grip ? Math.atan2(item.y - y, item.x - x) : angle;
         const n = Math.max(1, Math.round(span / (chain.wL * k)));
         const each = span / n;
         for (let i = 0; i < n; i++) {
           const at = from + each * (i + 0.5);
-          sink.picture(`${FLAIL_PART}/chain`, item.x2 + ux * at, item.y2 + uy * at, each, chain.hL * k, angle, WHITE, 1, chain.ax, chain.ay, false);
+          sink.picture(`${FLAIL_PART}/chain`, x + ux * at, y + uy * at, each, chain.hL * k, tilt, WHITE, 1, chain.ax, chain.ay, false);
         }
       }
       // the afterimages, the farthest first

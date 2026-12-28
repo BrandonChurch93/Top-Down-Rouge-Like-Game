@@ -368,6 +368,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly mountId?: string | undefined;
   /** Knight only: the weapon equipped at Ride, independent of later pickups. */
   readonly starterId?: string | undefined;
+  /** This picture's seated rider, only for a starter flail's chain. */
+  readonly flailRider?: WorldItem | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid

@@ -20,7 +20,7 @@ import {
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { setLordMark } from './lord-mark';
 import { flatRootLock } from '../../world/marks/flat-roots';
-import { BELL_LOOK, CATHEDRAL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -4174,6 +4174,7 @@ export class SceneModel {
     it.faultSide = undefined;
     it.mountId = undefined;
     it.starterId = undefined;
+    it.flailRider = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
@@ -5775,7 +5776,9 @@ export class SceneModel {
     // PICK (the order names the pass and not the order inside it; no plan line): the shapes first, the rings
     // of a take over them, so that a take's small glint is not lost under a wave as wide as the pulse.
     // To undo: the two lines change places.
+    const underKnight = this.used;
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
+    const endOfWeapons = this.used;
     // The fallback of the lead's fx57 (b) (kinds.ts, SPARKS_LIE.underKnight; nothing of the game sets it): the
     // sparks and the death bursts of the foes here, over the shapes and under the rings of a take.
     if (this.sparksLie === SPARKS_LIE.underKnight) for (const fx of this.effects) if (isOfBody(fx)) this.effect(fx, flashNow, a, rx, ry);
@@ -5787,6 +5790,13 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    // The links draw behind the rider, but follow the finished pose of this same picture.
+    if (r.starterId === FLAIL_LOOK) {
+      for (let i = underKnight; i < endOfWeapons; i++) {
+        const it = this.pool[i]!;
+        if (it.look === FLAIL_LOOK && it.shape === 'circle') it.flailRider = r;
+      }
+    }
     // The mount's mutation, a word a line (kit/REQUESTS.md R120; mount-look.ts).
     r.look = this.mountLook.of(state.build.mutation);
     r.facing = rider.facing;
