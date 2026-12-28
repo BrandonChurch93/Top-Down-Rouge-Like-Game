@@ -199,14 +199,23 @@ function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, level: string, need
       (needs.some(n => n.form === REGULAR && n.picture === TOUGHER) || shown?.some(usesToughField))) {
     out.push(tough);
   }
-  // A lord uses the boss form in the scene. Match its catalogue ID, not
-  // picture 2 (also used by Dread bosses) or a hard-coded level number.
+  // A lord uses the boss form in the scene. Its second phase and a Dread
+  // boss both say picture 2, but only the latter uses the Dread sheet.
   const finale = 'lord-finale';
-  if (json.groups?.[finale] && !out.includes(finale)) {
-    const code = levelOf(level)?.code;
-    const name = levels.find(land => land.code === code)?.lord?.name;
-    const lord = code && name ? idOf(code, name) : null;
-    if (lord && (needs.some(n => n.look === lord) || shown?.some(b => b.look === lord))) out.push(finale);
+  const dread = 'field-dread';
+  const at = levelOf(level);
+  const land = at && levels.find(l => l.code === at.code);
+  if (!at || !land) return out;
+  const lord = land.lord && idOf(at.code, land.lord.name);
+  if (json.groups?.[finale] && !out.includes(finale) && lord &&
+      (needs.some(n => n.look === lord) || shown?.some(b => b.look === lord))) out.push(finale);
+  if (json.groups?.[dread] && !out.includes(dread)) {
+    // The first stronger fight varies by land, independently of the regular tier.
+    const row = land.levels.find(l => l.level === at.level);
+    if (row?.fights.some(f => f.strongerForm) || shown?.some(b =>
+      b.form === 'boss' && b.picture === TOUGHER && b.look !== lord &&
+      land.levels.some(l => l.fights.some(f => f.strongerForm && f.cardName && idOf(at.code, f.cardName) === b.look))
+    )) out.push(dread);
   }
   return out;
 }
