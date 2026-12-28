@@ -57,6 +57,7 @@ export interface LessonFacts {
   seen: readonly string[];
   /** The device that last steered (the app's). */
   device: RideDevice;
+  secondThumb?: boolean;
   /** Whether the danger marks wear the default palette (the setting `danger_mark_palette`): the first boss's lesson names red only then. */
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
@@ -191,6 +192,33 @@ export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
   return { ...shown, ...given.lesson, seen: given.lessonsSeen ?? shown.seen };
 }
 
+/** Keep the lesson's key and bounds. Pair its floating stick with a second one pointing the other way. */
+function showThumbs(elements: LayoutElement[]): void {
+  for (const { plate, lines } of platesOf(elements)) {
+    const ride = lines.find(line => line.text_key === RIDE);
+    const stick = kids(plate).filter(el => el.name.startsWith('touch icon:'));
+    const trail = kids(plate).find(el => el.part === 'timer.flourish');
+    if (!plate.box || !plate.children || !ride?.box || !ride.size || !stick[0]?.box || !trail) continue;
+    const half = plate.box[2] / 2;
+    const [start,, diameter] = stick[0].box;
+    const inset = start * 0.8;
+    const offset = inset + diameter + (ride.box[0] - start - diameter);
+    trail.hidden = true;
+    for (const part of stick) {
+      if (!part.box) continue;
+      const [x, y, w, h] = part.box;
+      part.box = [inset + x - start, y, w, h];
+      plate.children.push({ ...part, name: 'aim ' + part.name,
+        box: [half + diameter - (x - start) - w, y, w, h] });
+    }
+    ride.text = 'Left: ride';
+    ride.size *= 0.75;
+    ride.box = [offset, 0, half - offset, plate.box[3]];
+    plate.children.push({ ...ride, name: 'aim words', text_key: undefined, text: 'Right: aim',
+      box: [half + offset - inset, 0, half - offset, plate.box[3]] });
+  }
+}
+
 /**
  * Over a run: the run's own readings, the warning's own words while a boss's warning stands (the ground's
  * binder, src/ui/binders/boss_warning.ts), and the lessons due by the facts of the run's ui (factsOf). With no run (a moment opened by itself) the
@@ -206,5 +234,8 @@ export const bind: Binder = (elements, ctx) => {
   if (state === null) return;
   if (state.boss !== null && state.boss.stage === 'warning') bindWarning(elements, ctx);
   else { hudKeys(elements); bindHud(elements, state); }
-  show(elements, lessonNow(state, factsOf(elements, ctx.ui)));
+  const facts = factsOf(elements, ctx.ui);
+  const due = lessonNow(state, facts);
+  show(elements, due);
+  if (facts.device === 'touch' && facts.secondThumb && due?.keys.includes(RIDE)) showThumbs(elements);
 };

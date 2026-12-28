@@ -209,11 +209,12 @@ type ReadHand = NonNullable<Lesson['handGeometry']>;
  * the authority to read the current hand, in the facts a spread passes on to a caption. */
 export class LiveLesson {
   declare readonly device: Lesson['device'];
+  declare readonly secondThumb?: boolean;
   declare readonly paletteDefault: boolean;
   declare readonly holds: NonNullable<Lesson['holds']>;
   readonly #read: ReadHand;
 
-  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>>, read: ReadHand) {
+  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>> & Pick<Lesson, 'secondThumb'>, read: ReadHand) {
     Object.defineProperties(this, Object.getOwnPropertyDescriptors(facts));
     this.#read = read;
   }
