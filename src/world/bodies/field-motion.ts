@@ -158,8 +158,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Only 'tell' warns of an attack; 'entry' is the ring warning. The act
   // warns from its first tick (wind is still zero), including named veterans.
   if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
+    // The committed hunt helper has no ground warning. Its pacing
+    // partner has no card and must keep the ordinary field cut.
+    const hunt = item.form === 'helper' && item.card === 'Cut-in, Pack Flanker' &&
+      (item.look === 'enemy_la7_gloam_hound' || item.look === 'enemy_la2_dire_wolf') &&
+      !item.glamour && !figure && !(item.flags & (FLAG.stunned | FLAG.untargetable));
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
-      : boss || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
+      : boss || ((item.form === 'regular' || elite || hunt) && !(item.flags & FLAG.leaving));
     if (canTell) {
       const tellKey = key + '_tell';
       const cut = frameInfo(tellKey);

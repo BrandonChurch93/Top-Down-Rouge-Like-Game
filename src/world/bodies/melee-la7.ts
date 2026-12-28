@@ -9,7 +9,8 @@ const ease = (v: number): number => {
 export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.card === 'Cut-in, Pack Flanker';
-  if ((!dog && item.card !== 'Hook, Swarmer') || item.form !== 'regular' ||
+  const hunt = dog && item.form === 'helper' && item.look === 'enemy_la7_gloam_hound';
+  if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !hunt) ||
       item.glamour || item.pale !== undefined || item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
