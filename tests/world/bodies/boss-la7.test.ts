@@ -1,4 +1,9 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { levels } from '../../../src/data/index';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
 import { bossBendLA7 } from '../../../src/world/bodies/boss-la7';
@@ -52,6 +57,45 @@ it('restarts the Dread Boggart coil on the next Twin Charge lane', () => {
   expect(draw()!.dy).toBeCloseTo(0);
   tick(f);
   expect(draw()!.dy).not.toBe(0);
+});
+
+it('turns the Courtier with each lock and its own release as the rider crosses right', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const data = buildData(), scene = new SceneModel();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA7.3', firstRun: false }, 1, 'computer', buildModules());
+  const s = sim.state;
+  s.fightsDone = [0, 1];
+  s.clock.wave = sim.ctx.ticks(data.level('LA7.3').fights[2]!.atS) - 1;
+  const locks: number[] = [], fired: number[] = [];
+  for (let k = 0; k < 540 && fired.length < 3; k++) {
+    s.rider.hp = s.rider.maxHp;
+    const step = sim.step(k >= 356 ? [{ type: 'steer', x: STEER_GRID, y: 0 }] : []);
+    scene.tick(s, step.events);
+    const e = s.enemies.find(v => v.id === s.boss?.enemyId);
+    if (!e || e.act?.card !== 'M2') continue;
+    const { shots, burst } = marksmanOwn(s.boss!);
+    const lock = burst.shown > locks.length;
+    const shot = shots.find(v => v.attack === 'burst' && (lock ? v.nth === locks.length :
+      (v.bent?.from ?? v.liveAt) === s.clock.tick));
+    if (!shot) continue;
+    const side = Math.sign((shot.bent?.mx ?? shot.x0) - e.pos.x);
+    const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
+    const { sink } = recorder(0, s.clock.tick);
+    sink.picture = (frame, _x, _y, width, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
+      if (frame !== 'field-la7/' + e.body + (lock ? '_tell' : '_strike')) return;
+      expect(Math.sign(width)).toBe(side);
+      (lock ? locks : fired).push(side);
+      if (!lock && !shot.bent) {
+        expect(bend!.dy * Math.cos(rot) - bend!.dx * Math.sin(rot)).toBeCloseTo(0);
+        expect(bend!.dx).toBeGreaterThan(0);
+      }
+    };
+    fieldPainter(body.look)!(body, sink);
+  }
+  expect(locks).toEqual([-1, -1, 1]);
+  expect(fired).toEqual(locks);
 });
 
 it('flicks the Courtier bow on each actual Lure release, reversing the middle tilt', () => {
