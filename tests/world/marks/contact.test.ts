@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { contact } from '../../../src/world/marks/contact';
+import { eliteContact } from '../../../src/world/marks/elite';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { rush } from '../../../src/world/marks/rush';
@@ -21,6 +22,7 @@ function paint(more: Partial<WorldItem>, card: Card, now: number, clip = false) 
   if (more.rushLand) rush(row, into);
   else if (more.spillLand) spill(row, circle, into, (now - 30) / 20);
   else contact(row, card, into);
+  eliteContact(row, card, into);
   return parts;
 }
 
@@ -28,6 +30,7 @@ function paint(more: Partial<WorldItem>, card: Card, now: number, clip = false) 
 // its short axis, and the point of a wedge may straddle the -pi seam.
 function rim(p: Part) {
   if (p.shape === 'box' || p.shape === 'disc') return outline(p, 32);
+  if (p.shape === 'annulus') return outline({ ...p, shape: 'disc' }, 32);
   const at = (u: number, v: number) => ({
     x: p.x + u*p.sx*Math.cos(p.rot) - v*p.sy*Math.sin(p.rot),
     y: p.y + u*p.sx*Math.sin(p.rot) + v*p.sy*Math.cos(p.rot),
@@ -83,6 +86,79 @@ it('leaves the hole and safe angles open as Warcry, Slam and split Quake advance
 const rushLane = { kind: 'lane', x: 7, y: 5, x2: -7, y2: -9, r: .7 } as const;
 const angle = -2.37, c = Math.cos(angle), s = Math.sin(angle);
 const liveCapsule = { x0: 2 - .6*c, y0: 1 - .6*s, x1: 2, y1: 1, r: .7 };
+const lash = 'Chain-Collar Lash, Houndmaster';
+const stampede = 'Acid Stampede, Bile-Belly Troll';
+const belch = 'Belly Belch, Bile-Belly Troll';
+const lunge = 'Triple Briar Lunge, Alpha Dire Wolf';
+const cleave = 'Glacial Cleave, Frost Giant Jarl';
+const snare = 'Fairy Ring Snare, Armillary Countess';
+
+function inBox(parts: Part[], half: number, w: number, what: string) {
+  expect(parts.length, what).toBeGreaterThan(0);
+  const points = parts.flatMap(rim);
+  expect(Math.max(...points.map(p => Math.abs((p.x-2)*c + (p.y-1)*s))), what).toBeLessThan(half + 1e-7);
+  expect(Math.max(...points.map(p => Math.abs((p.y-1)*c - (p.x-2)*s))), what).toBeLessThan(w + 1e-7);
+}
+
+it('keeps seven elite heads on the actual swept box, not the forecast or the previous step', () => {
+  for (const card of [lash, lunge, stampede, 'Obsidian Lance-Charge, Obsidian Scarab-Guard',
+    'Twin-Blade Rush, Dread Champion', 'Glamour Spear-Vault, Huntsman of the Glade',
+    'Cardinal Bastion March, Judicator of the Gate']) {
+    expect(paint({ card }, rushLane, 40)).toHaveLength(0);
+    for (const half of [.025, .42]) for (const tick of [30, 40, 49.9]) {
+      const liveBox = { x: 2, y: 1, hx: half*c, hy: half*s, w: .45 };
+      inBox(paint({ card, liveBox }, rushLane, tick), half, liveBox.w, card);
+    }
+  }
+});
+
+it('fits the harmless links from the planted end to the back of the collar, including the first step', () => {
+  const liveBox = { x: 2, y: 1, hx: .3*c, hy: .3*s, w: .4 };
+  const head = paint({ card: lash, liveBox }, rushLane, 41);
+  for (const length of [0, .01, 2.3]) {
+    const d = -.3 - length + .4;
+    const lane = { ...rushLane, square: true, x: 2+d*c, y: 1+d*s, x2: 2+3*c, y2: 1+3*s, r: .4 };
+    const parts = paint({ card: lash, liveBox }, lane, 41);
+    expect(parts.slice(-head.length)).toEqual(head);
+    const links = parts.slice(0, -head.length);
+    if (!length) { expect(links).toHaveLength(0); continue; }
+    const along = links.flatMap(rim).map(p => (p.x - 2)*c + (p.y - 1)*s);
+    expect(Math.min(...along)).toBeCloseTo(-.3 - length, 7);
+    expect(Math.max(...along)).toBeCloseTo(-.3, 7);
+  }
+});
+
+it('breaks a complete fissure at once even when it ends short of its own width', () => {
+  for (const card of ['Judgement Halberd-Cross, Judicator of the Gate', 'Horn-Toss Fissure, Obsidian Scarab-Guard']) {
+    for (const span of [0, 1.2]) {
+      const reach = span ? .35 : .09;
+      const lane = { ...rushLane, x: 2-span*c, y: 1-span*s, x2: 2+span*c, y2: 1+span*s,
+        square: true, r: .35, way: angle, reach };
+      inBox(paint({ card, mark: 'fissure' }, lane, 38), span + reach, .35, card);
+      expect(paint({ card, mark: 'lane' }, lane, 38)).toHaveLength(0);
+    }
+  }
+});
+
+it('puts the elite blows in the right cone, pool, hollow echo or moving slab of ice', () => {
+  const echo = { ...circle, hole: 1.4, r: 2.1 };
+  const fan = { ...cone, half: 65*Math.PI/360, r: 2.4 };
+  for (const tick of [30, 39, 49.99]) {
+    for (const card of ['Frost-Wake Drag, Frost Giant Jarl', 'X-Cleave Finish, Dread Champion'])
+      inside(paint({ card }, fan, tick), fan);
+    for (const meta of [{ card: 'Mire Grasp, Coven Mire-Witch' }, { card: belch },
+      { card: belch, mark: 'patch' }, { card: stampede, mark: 'patch' }])
+      inside(paint(meta, circle, tick), circle);
+    inside(paint({ card: snare }, echo, tick), echo);
+    const part = { inner: 1.1, outer: 1.38 };
+    inside(paint({ card: cleave, part }, { ...circle, r: 3 }, tick), { ...circle, hole: part.inner, r: part.outer });
+  }
+  expect(paint({ card: snare }, circle, 35)).toHaveLength(0);
+  expect(paint({ card: stampede }, circle, 35)).toHaveLength(0);
+  // The two pools have one stationary art key; the lifetime edge counts down separately.
+  expect(paint({ card: belch, mark: 'patch' }, circle, 30)).toEqual(paint({ card: stampede, mark: 'patch' }, circle, 49));
+  expect(paint({ card: belch, mark: 'patch' }, circle, 50)).toHaveLength(0);
+});
 
 it('keeps the claws on the cap and the charge, gore and swoop art inside even a clipped first step', () => {
   for (const rushLand of ['LA1','LA2','LA3','LA4','LA5','LA6','LA7','LA8']) {
@@ -91,12 +167,7 @@ it('keeps the claws on the cap and the charge, gore and swoop art inside even a 
         { kind: 'round', x: 2, y: 1, r: .7, hole: 0 });
       for (const half of [.025, .5]) for (const card of ['B1', 'R3', 'S4']) {
         const liveBox = { x: 2, y: 1, hx: half*c, hy: half*s, w: .7 };
-        const parts = paint({ rushLand, card, liveBox }, rushLane, tick);
-        expect(parts.length).toBeGreaterThan(0);
-        const ends = parts.flatMap(rim);
-        const what = rushLand + ' ' + card + ' at ' + tick;
-        expect(Math.max(...ends.map(p => Math.abs((p.x-2)*c + (p.y-1)*s))), what).toBeLessThan(half + 1e-7);
-        expect(Math.max(...ends.map(p => Math.abs((p.y-1)*c - (p.x-2)*s))), what).toBeLessThan(.7 + 1e-7);
+        inBox(paint({ rushLand, card, liveBox }, rushLane, tick), half, .7, rushLand + ' ' + card + ' at ' + tick);
       }
     }
   }
@@ -110,6 +181,10 @@ it('paints only the live ground pass and stills the accents, not the simulation 
     [{ swingLand: 'LA3', card: 'R4' }, { ...cone, half: Math.PI / 3 }],
     [{ rushLand: 'LA1', card: 'G2', liveCapsule, pounceAngle: angle }, rushLane],
     [{ rushLand: 'LA8', card: 'B4', liveBox: { x: 1, y: 3, hx: .2, hy: .4, w: .7 } }, rushLane],
+    [{ card: lunge, liveBox: { x: 1, y: 3, hx: .2, hy: .4, w: .7 } }, rushLane],
+    [{ card: cleave, part: { inner: 1.1, outer: 1.35 } }, circle],
+    [{ card: snare }, { ...circle, r: 2.1, hole: 1.4 }],
+    [{ card: belch }, circle],
   ] as const) {
     expect(paint(meta, card, 29)).toHaveLength(0);
     expect(paint(meta, card, 50)).toHaveLength(0);

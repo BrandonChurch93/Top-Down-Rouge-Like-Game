@@ -1,6 +1,4 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { eliteAttackNumber } from '../../data/views';
-import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const march = 'Cardinal Bastion March, Judicator of the Gate';
@@ -12,9 +10,7 @@ const cadence = 'Harmonic Cadence, Chime Caller';
  * Hold it through the longer, silent recovery on either Bell-Arc tell. */
 export function chimeReforming(it: WorldItem): boolean {
   return it.look === 'enemy_la8_chime_caller' && it.card === staff && it.state === 'recover' &&
-    it.deadAt === undefined && !(it.flags & FLAG.leaving) &&
-    it.until !== undefined && it.stateSince !== undefined &&
-    it.until - it.stateSince >= ticksOf(eliteAttackNumber(staff, 'brokenRecovery_s'));
+    it.chimeBroken === true && it.deadAt === undefined && !(it.flags & FLAG.leaving);
 }
 
 /** Bronze catches on the active part of the signed, foot-anchored LA8 cut.

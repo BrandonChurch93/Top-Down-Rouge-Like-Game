@@ -47,6 +47,9 @@ import { firstLightTicks } from './first-light-ticks';
 import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
+import { eliteContact } from './elite';
+import { hexCross } from './hex-cross';
+import { standardLA4 } from './standard-la4';
 import { liveBandFront } from './live-band';
 import { anchorTell } from './tell-b1';
 import { faultsTell } from './tell-f5';
@@ -397,6 +400,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it?.reaveLand) reave(it, card, sink, n);
   if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
   if (live && it?.rushLand && card.kind === 'lane') rush(it, sink);
+  if (live && it?.card) eliteContact(it, card, sink);
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
@@ -1565,6 +1569,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
       const age = spentOf(it, sink);
       paintPatch(card, age, into, strikesNow(it, sink), tol, about);
       if (it.spillLand) spill(it, card, into, age);
+      if (it.card) eliteContact(it, card, into);
     }
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
     if (it.backdraftBloom) paintBackdraftBloom(it, into);
@@ -1954,7 +1959,12 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     comingRidge(it, into);
     hartHusk(it, into);
     if (key < 0 && it.mark === 'patch') briarSnag(it, into);
+    if (it.mark === 'patch.cross') {
+      hexCross(it, into);
+      if (it.keptUntil !== undefined) return;
+    }
     brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
+    if (it.mark === 'aura.sun') standardLA4(it, into);
     return;
   }
   dangerOf(it, sink);

@@ -14,8 +14,13 @@ it('holds the empty hand for a shattered staff but not an intact recall', () => 
   const recovering = (duration: number) => item('enemy', {
     look: caller, state: 'recover', stateSince: 20, until: 20 + duration, card: staff.heading,
   });
-  expect(chimeReforming(recovering(staff.prop!.recovery))).toBe(true);
+  const broken = { ...recovering(staff.prop!.recovery), chimeBroken: true as const };
+  expect(chimeReforming(broken)).toBe(true);
+  expect(chimeReforming({ ...broken, flags: FLAG.stunned })).toBe(true);
+  expect(chimeReforming({ ...broken, flags: FLAG.leaving })).toBe(false);
+  expect(chimeReforming({ ...broken, state: 'move' })).toBe(false);
   expect(chimeReforming(recovering(staff.recovery))).toBe(false);
+  expect(chimeReforming(recovering(staff.recovery + stepHz()))).toBe(false);
 });
 
 function draw(name: string, prefix: string, state = 'tell', t = .5, face = 1, flags = 0, angle = 0, act = 0) {

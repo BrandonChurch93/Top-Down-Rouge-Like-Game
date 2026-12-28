@@ -34,7 +34,7 @@ import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
-import { eliteLA8 } from './elite-la8';
+import { chimeReforming, eliteLA8 } from './elite-la8';
 import { rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
@@ -309,6 +309,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lean *= 0.35;
       stretch = 1 + (stretch - 1) * 0.35;
       lift = air ? 0.42 : 0;
+    }
+  }
+  if (!dead && !figure && chimeReforming(item)) {
+    const cut = frameInfo(baseKey + '_strike');
+    if (cut && cut.w > 0 && cut.h > 0) {
+      key = baseKey + '_strike';
+      frame = cut;
     }
   }
   // The tier changes only the paint. Keep the resolved pose's footprint,

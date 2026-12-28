@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
+import { SceneModel } from '../../../../src/scenes/level/model';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start, stepWhile } from './bed';
@@ -269,6 +270,25 @@ describe('the planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; addendum 01
       bed.e.hp = bed.e.maxHp;
     });
     expect(staff.maxHp).toBe(settingNumber('hp_light') * growth);
+  });
+
+  it('distinguishes a shatter from a frozen intact recall, including on first draw after resume', () => {
+    const model = new SceneModel();
+    for (const broken of [true, false]) {
+      const { bed, staff, at } = planted();
+      if (broken) strike(bed, staff, staff.maxHp);
+      else stepWhile(bed, () => bed.keys().st !== 'recover', () => bed.step(), 'intact staff recall');
+      const caller = (scene: SceneModel) => scene.list(bed.state, .5).find(row =>
+        row.kind === 'enemy' && row.id === bed.e.id)!;
+      expect(caller(model).chimeBroken === true).toBe(broken);
+      const hold = bed.ctx.ticks(1);
+      bed.e.stunUntil = bed.state.clock.tick + hold + 1;
+      bed.step(hold);
+      expect(bed.e.act!.until - bed.e.act!.since).toBeGreaterThan(bed.cards[at]!.prop!.recovery);
+      expect(caller(new SceneModel()).chimeBroken === true).toBe(broken);
+      bed.step(bed.e.act!.until - bed.state.clock.tick);
+      expect(caller(model).chimeBroken).toBeUndefined();
+    }
   });
 
   it('unbroken: a target through the tell alone, it takes nothing in the chime, and is recalled as the recovery begins', () => {

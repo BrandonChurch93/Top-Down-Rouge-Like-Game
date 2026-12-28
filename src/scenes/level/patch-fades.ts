@@ -22,12 +22,10 @@
 // PICK (game-plan/ENEMIES-behaviours.md l.517: "Drop pending or live land effects on an arena boundary or
 // stage end"; no line says whether a dropped snag fades): a patch the rules take off BEFORE its `endAt` is
 // listed no more from that tick, with no fade: it did not run out, it was dropped. To undo: `ranOut` below.
-// NOT HERE: the Elder Briar Witch's Hex-Cross Root Glyph (game-plan/ENEMIES-elites.md l.143, "0.30 s
-// harmless fade"): its card is a named elite's and its fade is no number of the land rules' view; it is
-// listed to the end of its live time as before.
+// The Witch's harmless glyph fade is timed by the elite card, not the land's snag.
 import { markFamilyOf, ticksOf } from '../../sim/contract/index';
 import type { Hazard, State } from '../../sim/contract/index';
-import { enemyCardNumber, landRuleAttack, views } from '../../data/index';
+import { eliteAttackNumber, enemyCardNumber, landRuleAttack, views } from '../../data/index';
 import type { LandRuleAttackCard } from '../../data/index';
 import { isGround, printedOf } from './footprint';
 import { MARK_PATCH, isPlainNeutral } from './kinds';
@@ -43,6 +41,9 @@ const drain = ticksOf(enemyCardNumber(bile, 'Recovery', 'duration_s'));
  */
 export function fadeTicksOf(h: Hazard): number {
   const card = h.card;
+  if (card === 'Crossed Hex-Wands, Elder Briar Witch' && h.phase === 'live' &&
+      h.mark?.kind === 'patch.cross' && h.shape.kind === 'circle' && isPlainNeutral(h))
+    return ticksOf(eliteAttackNumber(card, 'glyphFade_s'));
   // The leech's reservation and site cooldown also name this card, but
   // only a deposited pool that ran its live interval can leave a stain.
   if (card === bile && h.phase === 'live' && h.mark?.kind === 'patch' && h.shape.kind === 'circle') return drain;

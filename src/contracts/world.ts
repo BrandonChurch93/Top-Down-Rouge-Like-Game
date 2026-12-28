@@ -25,6 +25,8 @@ export interface BossCues {
   rallyRise?: number | undefined;
   /** Height of a newly raised swarm body during its contact grace. */
   raiseRise?: number | undefined;
+  /** The Chime Caller is recovering without a staff, not recalling an intact one. */
+  chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
   censerOut?: boolean | undefined;

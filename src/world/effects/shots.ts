@@ -40,6 +40,9 @@ import { SHATTER_CARD, shatterShards } from '../marks/shatter-shards';
 import { marksmanFlight } from './marksman-flight';
 import { bossFlight, bossPiece } from './boss-flight';
 import { solarOrb } from './solar-orb';
+import { iceFlight } from './ice-flight';
+import { armillaryFlight } from './armillary';
+import { triOrb } from './tri-orb';
 
 const TURN = Math.PI * 2;
 
@@ -724,6 +727,8 @@ export function shotPainter(book?: FrameBook): WorldPainter {
   return (item, sink): void => {
     if (item.card === SHATTER_CARD && item.form === 'live') return shatterShards(item, sink);
     facts = shotFacts(item);
+    if (iceFlight(item, sink, facts, flight) || triOrb(item, sink, facts, flight) ||
+        armillaryFlight(item, sink, facts, flight)) return;
     if (solarOrb(item, sink, facts, flight)) return;
     if (!facts) { roundShot(item, sink); return; }
     if (bossFlight(item, sink, facts, flight)) return;
