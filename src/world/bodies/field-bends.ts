@@ -119,10 +119,32 @@ import { fallLA7 } from './fall-la7';
 import { bossFallLA7 } from './boss-fall-la7';
 import { fallLA8 } from './fall-la8';
 import { bossFallLA8 } from './boss-fall-la8';
+import { hitLA2 } from './hit-la2';
+import { bossHitLA2 } from './boss-hit-la2';
+import { lordHitLA2 } from './lord-hit-la2';
+import { hitLA3 } from './hit-la3';
+import { bossHitLA3 } from './boss-hit-la3';
+import { lordHitLA3 } from './lord-hit-la3';
+import { hitLA4 } from './hit-la4';
+import { bossHitLA4 } from './boss-hit-la4';
+import { lordHitLA4 } from './lord-hit-la4';
+import { hitLA5 } from './hit-la5';
+import { bossHitLA5 } from './boss-hit-la5';
+import { lordHitLA5 } from './lord-hit-la5';
+import { hitLA6 } from './hit-la6';
+import { bossHitLA6 } from './boss-hit-la6';
+import { lordHitLA6 } from './lord-hit-la6';
+import { hitLA7 } from './hit-la7';
+import { bossHitLA7 } from './boss-hit-la7';
+import { lordHitLA7 } from './lord-hit-la7';
+import { hitLA8 } from './hit-la8';
+import { bossHitLA8 } from './boss-hit-la8';
+import { lordHitLA8 } from './lord-hit-la8';
 
 type Region = Readonly<Record<'dive' | 'shove' | 'melee' | 'entry' | 'boss' | 'release' | 'travel' | 'lord'
   | 'vulnerable' | 'counter' | 'bolt', typeof diveBendLA2> & {
     pace: typeof paceLA2; arrive: typeof arriveLA2; fall: typeof fallLA2; bossFall: typeof bossFallLA2;
+    hit: typeof hitLA2; bossHit: typeof bossHitLA2; lordHit: typeof lordHitLA2;
   }>;
 const poses: Readonly<Partial<Record<string, Region>>> = {
   '2': {
@@ -130,44 +152,63 @@ const poses: Readonly<Partial<Record<string, Region>>> = {
     entry: entryBendLA2, boss: bossBendLA2, release: releaseBendLA2, travel: travelBendLA2, lord: lordBendLA2,
     vulnerable: vulnerableLA2, counter: counterLA2, bolt: boltBendLA2, pace: paceLA2, arrive: arriveLA2,
     fall: fallLA2, bossFall: bossFallLA2,
+    hit: hitLA2, bossHit: bossHitLA2, lordHit: lordHitLA2,
   },
   '3': {
     dive: diveBendLA3, shove: shoveBendLA3, melee: meleeBendLA3,
     entry: entryBendLA3, boss: bossBendLA3, release: releaseBendLA3, travel: travelBendLA3, lord: lordBendLA3,
     vulnerable: vulnerableLA3, counter: counterLA3, bolt: boltBendLA3, pace: paceLA3, arrive: arriveLA3,
     fall: fallLA3, bossFall: bossFallLA3,
+    hit: hitLA3, bossHit: bossHitLA3, lordHit: lordHitLA3,
   },
   '4': {
     dive: diveBendLA4, shove: shoveBendLA4, melee: meleeBendLA4,
     entry: entryBendLA4, boss: bossBendLA4, release: releaseBendLA4, travel: travelBendLA4, lord: lordBendLA4,
     vulnerable: vulnerableLA4, counter: counterLA4, bolt: boltBendLA4, pace: paceLA4, arrive: arriveLA4,
     fall: fallLA4, bossFall: bossFallLA4,
+    hit: hitLA4, bossHit: bossHitLA4, lordHit: lordHitLA4,
   },
   '5': {
     dive: diveBendLA5, shove: shoveBendLA5, melee: meleeBendLA5,
     entry: entryBendLA5, boss: bossBendLA5, release: releaseBendLA5, travel: travelBendLA5, lord: lordBendLA5,
     vulnerable: vulnerableLA5, counter: counterLA5, bolt: boltBendLA5, pace: paceLA5, arrive: arriveLA5,
     fall: fallLA5, bossFall: bossFallLA5,
+    hit: hitLA5, bossHit: bossHitLA5, lordHit: lordHitLA5,
   },
   '6': {
     dive: diveBendLA6, shove: shoveBendLA6, melee: meleeBendLA6,
     entry: entryBendLA6, boss: bossBendLA6, release: releaseBendLA6, travel: travelBendLA6, lord: lordBendLA6,
     vulnerable: vulnerableLA6, counter: counterLA6, bolt: boltBendLA6, pace: paceLA6, arrive: arriveLA6,
     fall: fallLA6, bossFall: bossFallLA6,
+    hit: hitLA6, bossHit: bossHitLA6, lordHit: lordHitLA6,
   },
   '7': {
     dive: diveBendLA7, shove: shoveBendLA7, melee: meleeBendLA7,
     entry: entryBendLA7, boss: bossBendLA7, release: releaseBendLA7, travel: travelBendLA7, lord: lordBendLA7,
     vulnerable: vulnerableLA7, counter: counterLA7, bolt: boltBendLA7, pace: paceLA7, arrive: arriveLA7,
     fall: fallLA7, bossFall: bossFallLA7,
+    hit: hitLA7, bossHit: bossHitLA7, lordHit: lordHitLA7,
   },
   '8': {
     dive: diveBendLA8, shove: shoveBendLA8, melee: meleeBendLA8,
     entry: entryBendLA8, boss: bossBendLA8, release: releaseBendLA8, travel: travelBendLA8, lord: lordBendLA8,
     vulnerable: vulnerableLA8, counter: counterLA8, bolt: boltBendLA8, pace: paceLA8, arrive: arriveLA8,
     fall: fallLA8, bossFall: bossFallLA8,
+    hit: hitLA8, bossHit: bossHitLA8, lordHit: lordHitLA8,
   },
 };
+
+/** React on the actual stride, attack or opening, never a substitute standing frame. */
+export function fieldHit(item: WorldItem, key: string, w: number, h: number, rot: number,
+  progress: number, lord: boolean): PictureBend | undefined {
+  const region = poses[item.look[8]!];
+  if (!region) return;
+  // The scene can use form 'boss' for a Lord: use the same classification
+  // as the painted phase, not the form or picture number alone.
+  if (lord) return region.lordHit(item, key, w, h, rot, progress);
+  const hit = item.form === 'boss' || item.form === 'part' ? region.bossHit : region.hit;
+  return hit(item, key, w, h, rot, progress);
+}
 
 /** A Forge-Warden's hammer is a part in the scene, but falls like its partner. */
 export function fieldFall(item: WorldItem, key: string, w: number, h: number, rot: number,

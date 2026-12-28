@@ -26,6 +26,111 @@ function fieldDraw(row: ReturnType<typeof blankItem>, now: number) {
   return { body: pictures.at(-1)!, parts, masks, pictures };
 }
 
+it('takes a hit on the current wolf stride or idle cut and settles on the clip boundary', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const wolf = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular',
+    size: .24, id: 2, x: 6, y: 3, facing: 1 as const, since: 0 });
+  const end = 100 + ticksOf(regularClipTable().hitS);
+  hold(pack);
+  try {
+    for (const speed of [0, 3]) {
+      const live = { ...wolf, speed };
+      const hit = { ...live, hitAt: 100 };
+      const before = fieldDraw(live, 100).body;
+      const first = fieldDraw(hit, 100).body;
+      expect(first.slice(0, 12)).toEqual(before.slice(0, 12));
+      expect(first[12]!.dx).toBeLessThan(before[12]?.dx ?? 0);
+      expect(fieldDraw(hit, end - 1).body[12]).not.toEqual(fieldDraw(live, end - 1).body[12]);
+      for (const now of [99, end, end + 1]) expect(fieldDraw(hit, now).body).toEqual(fieldDraw(live, now).body);
+      for (const stop of [{ heldSince: 99 }, { flags: FLAG.stunned }, { flags: FLAG.reduceMotion }]) {
+        expect(fieldDraw({ ...hit, ...stop }, 100).body).toEqual(fieldDraw({ ...live, ...stop }, 100).body);
+      }
+    }
+  } finally { drop(pack); }
+});
+
+it('tucks the moving Owlkin wing on either side of the hinge without losing the elite outline', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const owl = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_night_owlkin',
+    form: 'elite', id: 2, x: 6, y: 4, speed: 0, size: .4, since: 100, flags: FLAG.flash });
+  hold(pack);
+  try {
+    for (const now of [110, 113]) {
+      const flight = fieldDraw(owl, now).body;
+      const { body, masks } = fieldDraw({ ...owl, hitAt: now }, now);
+      expect(body[0].endsWith('_stride')).toBe(now === 110);
+      expect(body.slice(0, 12)).toEqual(flight.slice(0, 12));
+      const bend = body[12]!;
+      expect(bend.from).toBe(flight[12]!.from);
+      expect(bend.to).toBe(flight[12]!.to);
+      expect(bend.to > bend.from).toBe(now === 110);
+      expect(bend.dx).not.toBe(flight[12]!.dx);
+      expect(masks.length).toBeGreaterThan(1);
+      for (const mask of masks) expect(mask[11]).toBe(bend);
+    }
+  } finally { drop(pack); }
+});
+
+it('keeps the Dread Sentinel’s B2 windup moving under a burst and reacts on the struck Forge hammer', () => {
+  const wood = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const forge = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8')) as PackJson;
+  const boss = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_hollow_sentinel',
+    form: 'boss', size: .6, picture: 2, x: 6, y: 3, state: 'tell', card: 'B2',
+    stateSince: 88, until: 148, flags: FLAG.flash });
+  const end = 100 + ticksOf(settingNumber('boss_flinch_s'));
+  hold(wood); hold(forge);
+  try {
+    const hit = { ...boss, hitAt: 100, flinchAt: 100 };
+    const attack = fieldDraw(boss, 102).body;
+    const { body, masks } = fieldDraw({ ...hit, hitAt: 102 }, 102);
+    expect(body[0]).toBe('field-la2-dread/' + boss.look + '_tell');
+    expect(body.slice(0, 12)).toEqual(attack.slice(0, 12));
+    expect(body[12]!.from).toBe(attack[12]!.from);
+    expect(body[12]!.dx).not.toBe(attack[12]!.dx);
+    expect(masks.at(-1)![11]).toBe(body[12]);
+    expect(body).toEqual(fieldDraw(hit, 102).body);
+    expect(body[12]).not.toEqual(fieldDraw({ ...hit, flinchAt: 102 }, 102).body[12]);
+    expect(fieldDraw({ ...hit, hitAt: end - 1 }, end).body).toEqual(fieldDraw(boss, end).body);
+    const hammer = { ...boss, look: 'enemy_la6_twin_forge_wardens', form: 'part', state: 'rest', card: '' };
+    const struck = fieldDraw({ ...hammer, flinchAt: 100, hitAt: 101 }, 101).body;
+    expect(struck[0]).toBe('field-la6-dread/' + hammer.look + '_hammer');
+    expect(struck[12]).toBeDefined();
+    expect(struck[12]).not.toEqual(fieldDraw(hammer, 101).body[12]);
+    expect(fieldDraw({ ...hammer, form: 'boss' }, 101).body[12]).toBeUndefined();
+  } finally { drop(forge); drop(wood); }
+});
+
+it('plants the Horned Warden through a cardless approach and a hit in the live phase', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const warden = Object.assign(blankItem(), { kind: 'enemy' as const, look: lord, form: 'boss',
+    size: .72, id: 21, x: 6, y: 3, speed: 2, state: 'approach', stateSince: 100, until: 160 });
+  hold(pack);
+  try {
+    for (const picture of [2, 3]) {
+      const row = { ...warden, picture };
+      const step = fieldDraw(row, 109).body;
+      expect(step[0]).toBe(lordKey + '_phase' + picture);
+      expect(step[2]).toBe(row.y);
+      expect(step[5]).toBe(0);
+      expect(step[12]).toBeDefined();
+      const next = fieldDraw(row, 113).body;
+      expect(next.slice(1, 6)).toEqual(step.slice(1, 6));
+      expect(next[12]).not.toEqual(step[12]);
+      const hit = fieldDraw({ ...row, flinchAt: 109, hitAt: 109 }, 109).body;
+      expect(hit.slice(0, 12)).toEqual(step.slice(0, 12));
+      expect(hit[12]!.from).toBe(step[12]!.from);
+      expect(hit[12]!.dx).not.toBe(step[12]!.dx);
+      for (const inactive of [{ speed: 0 }, { card: 'W2' }, { flags: FLAG.reduceMotion }, { heldSince: 105 }]) {
+        expect(fieldDraw({ ...row, ...inactive }, 109).body[12]).toBeUndefined();
+      }
+    }
+    drop({ ...pack, frames: { [lordKey + '_phase2']: pack.frames[lordKey + '_phase2']! } });
+    const fallback = fieldDraw({ ...warden, picture: 2, hitAt: 109 }, 109).body;
+    expect(fallback[0]).toBe(lordKey);
+    expect(fallback[12]).toBeUndefined();
+  } finally { drop(pack); }
+});
+
 it('plants a wolf on entry until 24 live ticks, without stealing a tell or an unsupported gait', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const wolf = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular',
@@ -97,9 +202,11 @@ it('keeps the same single glint on the Stag’s coffer through a stride and a Ba
   try {
     for (const kick of [false, true]) {
       if (kick) Object.assign(stag, { card: 'Back Kick, Plunderer', state: 'strike', stateSince: 0, until: 12 });
-      const { body, parts } = fieldDraw(stag, 0);
+      const struck = { ...stag, hitAt: 0 };
+      const { body, parts } = fieldDraw(struck, 0);
       expect(body[0]).toBe('field-la2/' + stag.look + (kick ? '_strike' : '_stride'));
-      expect(fieldDraw({ ...stag, flags: FLAG.carriesGold }, 0).parts).toEqual(parts);
+      if (!kick) expect(body[12]).not.toEqual(fieldDraw(stag, 0).body[12]);
+      expect(fieldDraw({ ...struck, flags: FLAG.carriesGold }, 0).parts).toEqual(parts);
       expect(parts).toHaveLength(5);
       const [, x, y, w, h, rot] = body;
       const u = (kick ? -23 : -21) * w / 192, v = (kick ? -89 : -92) * h / 144;

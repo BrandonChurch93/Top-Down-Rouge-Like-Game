@@ -1,6 +1,6 @@
 // Right-facing field cuts are anchored at the feet. No additional registration:
 // presence in the live frame book is the lifetime of a fallback.
-import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { paintArbiterAngles } from '../arbiter-angles';
@@ -24,7 +24,7 @@ import { cargoLA2 } from './cargo-la2';
 import { cargoLA3 } from './cargo-la3';
 import { cargoLA7 } from './cargo-la7';
 import { bossLethalCut } from './fall-boss';
-import { fieldArrival, fieldBend, fieldFall, fieldPace } from './field-bends';
+import { fieldArrival, fieldBend, fieldFall, fieldHit, fieldPace } from './field-bends';
 import { gaitOf, isFlier, paceCycle } from './pace-clock';
 import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
@@ -108,6 +108,7 @@ function styles() {
   return {
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
     arrival: ticksOf(settingNumber('arrival_grace_s')),
+    flinch: ticksOf(settingNumber('boss_flinch_s')),
     stop: ticksOf(settingNumber('boss_death_hitstop_s')),
     finaleStep: ticksOf(settingNumber('lord_death_key_every_s')),
     fall: ticksOf(settingNumber('boss_death_fall_s')), lordRadius: bodyRadiusL('Lord'),
@@ -155,6 +156,19 @@ function lethalAttack(item: WorldItem, base: string): string | undefined {
   if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(diedIn, stateSince, deadAt))) {
     return base + '_strike';
   }
+}
+
+/** Keep the moving cut's hinge, even when a wing changes from upstroke to
+ * downstroke. Limit only compression along its rotated rows, not the sweep. */
+function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number): PictureBend {
+  if (!pose) return hit;
+  const span = pose.to - pose.from;
+  if (!span) return pose;
+  const dx = pose.dx + hit.dx, dy = pose.dy + hit.dy;
+  const nx = -Math.sin(rot), ny = Math.cos(rot);
+  const depth = dx * nx + dy * ny;
+  const restore = depth / span < -.9 ? -.9 * span - depth : 0;
+  return { ...pose, dx: dx + restore * nx, dy: dy + restore * ny };
 }
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
@@ -239,6 +253,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     !(item.flags & (FLAG.leaving | FLAG.untargetable | FLAG.open));
   const orbit = roaming && isFlier(item.look, elite);
   const free = roaming && !held && !quiet && item.heldSince === undefined;
+  const bossBody = boss || lord;
+  const hitAt = bossBody ? item.flinchAt ?? item.hitAt : item.hitAt;
+  const canReact = canAct && targetable && !quiet && item.heldSince === undefined &&
+    item.state !== 'entry' && item.state !== 'break' && item.state !== 'dying';
+  const hitAge = canReact && hitAt !== undefined ? now - hitAt : -1;
   const flight = free && orbit ? wingBeat(item, now) : undefined;
   let lean = 0, stretch = 1, lift = orbit ? .16 : air ? .42 : 0;
   let cycle: number | undefined, travelStride: number | undefined, idleBeat: number | undefined;
@@ -382,9 +401,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = 0;
       key = baseKey;
     }
-    const hit = item.flinchAt ?? item.hitAt;
-    if (hit !== undefined && hit <= now) {
-      const kick = 1 - clamp((now - hit) / (0.12 * s.hz));
+    // Don't change the footprint before selecting a regional hit, or
+    // reintroduce a whole-body kick after a short hit has already settled.
+    if (!roaming && !bossBody && hitAge >= 0 && hitAge < .12 * s.hz) {
+      const kick = 1 - hitAge / (.12 * s.hz);
       lean -= 0.12 * kick;
       stretch -= 0.055 * kick;
     }
@@ -442,7 +462,15 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // Both feet and shoulders use the same cycle. Keep the planted foot
   // grounded; only unsupported cuts need the old whole-body bob.
-  const pace = arrival ?? (cycle === undefined ? undefined
+  // Lords walk into range on the fight's own clock, not the wave stride.
+  // Resolve that cut while the soles are still at the ground point; a
+  // missing phase or an unsupported walk keeps the ordinary travel below.
+  const approach = lord && item.state === 'approach';
+  const march = approach && canAct && targetable && !quiet && !air && !item.card &&
+    item.heldSince === undefined && travelStride !== undefined
+    ? fieldBend(item, sink, key, item.x, item.y, w, frame.h * scale * stretch * (item.rallyRise ?? 1),
+      face * lean, lord, boss, elite) : undefined;
+  const pace = march ?? arrival ?? (cycle === undefined ? undefined
     : fieldPace(item, key, w, frame.h * scale * stretch, face * lean, cycle));
   if (!pace && travelStride !== undefined) {
     const amount = quiet ? .35 : 1;
@@ -463,9 +491,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
   const land = item.look[8]!;
-  const bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
+  let bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
     : active && canAct && !(orbit && !flight)
-    ? pace ?? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
+    ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
+  if (hitAge >= 0 && (free || bossBody)) {
+    const duration = bossBody ? s.flinch : gaitOf(item.look, elite).hitTicks;
+    if (hitAge < duration) {
+      const hit = fieldHit(item, key, w, h, rot, hitAge / duration, lord);
+      if (hit) bend = struckPose(bend, hit, rot);
+    }
+  }
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
@@ -494,8 +529,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       rangedAttacks[land]?.(item, sink, key, x + (socket?.dx ?? 0), y + (socket?.dy ?? 0), w, h, rot);
     }
     // A Plunderer always has a purse. Its optional extra coin is unrelated.
-    // The cargo painters already follow the kick, but not the walking load.
-    if (regular) cargo[item.look]?.(item, sink, key, x + (pace?.dx ?? 0), y + (pace?.dy ?? 0), w, h, rot);
+    // Follow the coffer through both pace and impact. The cargo painter
+    // already applies its own Back Kick while the attack card is live.
+    const load = free ? bend : undefined;
+    if (regular) cargo[item.look]?.(item, sink, key, x + (load?.dx ?? 0), y + (load?.dy ?? 0), w, h, rot);
     if (elite && alpha === 1) {
       eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
       if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
