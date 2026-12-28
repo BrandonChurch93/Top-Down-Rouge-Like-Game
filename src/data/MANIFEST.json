@@ -383,7 +383,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "0b511210bc4c021f6b069749c3f6e4e5be0a366255f32267ab5f7ac1630ef53a",
+  "dataSetHash": "5bdb550beeeb1f4eec77596037fea04d4bf866a26b9c1e40a0f8f0ebed22c07f",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -452,7 +452,7 @@
     "sound-triggers.json": "069d807888b0a0aaa23395a85d56be225d6b024e6f890d25a4d0d18543d3fd38",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
     "tables.json": "a0594d559318cbec802877d953ff128ab5d00ce380ba5ce2c0bcc4bdd45042ad",
-    "text.json": "66ce7554b9ddbce0eedccfb09275d0d637fe3d54e79e840da73abeab92148cad",
+    "text.json": "9de1eb9f48b082ec0be818ea7e5ad0bd79b619bb1b7d9a5cdc4b08c502c203ab",
     "ui/icons.json": "c34878037a261e98b1c4ad11b1c8c33cb00bf6265bbef72e6fdd1db11662e025",
     "ui/kit_parts.json": "138ffedeb3116debaaf3698e3ba8579dd430354c6c84e67214153b433fda7bf4",
     "ui/rules.json": "0883374f2f8a9b2e8193e65f834d7e938f49f5414bf8169d159d1053ad60a7a0",
