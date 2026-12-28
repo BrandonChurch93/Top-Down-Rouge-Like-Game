@@ -9,7 +9,7 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
-import { flailHand } from '../rider/index';
+import { flailHand, lanceGrip } from '../rider/index';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -100,7 +100,12 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
     const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
     const tipL = Math.min(tip.wL * k, out);
-    const px = item.x + ux * out, py = item.y + uy * out;
+    // Raise only the active steel to saddle height. The ground band and
+    // afterimage remain the actual lane and never follow the next aim.
+    const rider = item.lanceRider;
+    const seat = rider && book('rider/knight');
+    const grip = rider && seat && lanceGrip(rider, sink, seat);
+    const px = (grip?.x ?? item.x) + ux * out, py = (grip?.y ?? item.y) + uy * out;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
       if (alpha <= 0 || wL <= 0) return;
       const a = alpha > 1 ? 1 : alpha;
