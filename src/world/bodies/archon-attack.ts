@@ -49,7 +49,7 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
 }
 
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, pose?: PictureBend): void {
   const point = it.card === 'R1', tell = it.state === 'tell';
   if ((!point && it.card !== 'R6') || it.firstLightSpent || (!tell && it.state !== 'strike') ||
       it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
@@ -62,14 +62,16 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   const still = (it.flags & FLAG.reduceMotion) !== 0;
   const t = still ? .8 : age / (it.until - it.stateSince);
   const c = Math.cos(rot), s = Math.sin(rot);
-  const bend = point ? undefined : firstLightBend(it, sink, key, x, y, w, h, rot);
+  // The field's final pose already includes First Light and any recoil.
+  const bend = pose ?? (point ? undefined : firstLightBend(it, sink, key, x, y, w, h, rot));
 
   // Cut-local coordinates, from the top left before mirroring. Each blade
   // pivots from its painted socket; neither bearing nor lift moves the feet.
   function blade(u: number, v: number, a: number, length: number, width: number, metal: boolean) {
     const dx = (u - .5)*w, dy = (v - 1)*h;
-    // Every R6 root is above the upper hinge, including the last covert.
-    const bx = x + dx*c - dy*s + (bend?.dx ?? 0), by = y + dx*s + dy*c + (bend?.dy ?? 0);
+    // Sample the socket before mirroring and lean; the displacement is in world space.
+    const k = bend && bend.from !== bend.to ? clamp((dy - bend.from)/(bend.to - bend.from)) : 0;
+    const bx = x + dx*c - dy*s + k*(bend?.dx ?? 0), by = y + dx*s + dy*c + k*(bend?.dy ?? 0);
     const angle = rot + (w < 0 ? Math.PI - a : a);
     const ux = Math.cos(angle), uy = Math.sin(angle);
     function facet(start: number, end: number, breadth: number, offset: number, color: number) {

@@ -3,6 +3,7 @@ import { ticksOf } from '../../../src/sim/contract/ticks';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { archonAttack, firstLightBend } from '../../../src/world/bodies/archon-attack';
+import { lordHitLA8 } from '../../../src/world/bodies/lord-hit-la8';
 import { FLAG } from '../../../src/world/sheets/words';
 import { at, enter, events, hazards, lordFixture, rideTo, tick, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
@@ -108,6 +109,30 @@ it('stamps opposite wings at the actual ends of an extended First Light handover
   expect(wing(second, -1)).toEqual(wing(beat, -1));
   expect(draw(beat+1, duration)[0]!.y).toBeCloseTo(draw(beat+1+ticksOf(.20), duration)[0]!.y);
   expect(draw(duration, duration)).toEqual([]);
+});
+
+it('seats the mirrored Archon blades on their struck rows without turning the hit or repeating the stamp', () => {
+  const look = 'enemy_la8_the_dawn_archon', rot = .17;
+  for (const card of ['R1', 'R6'] as const) {
+    const spear = card === 'R1', w = spear ? -189 : -397, h = spear ? 320 : 261;
+    const body = item('enemy', { look, form: 'boss', picture: spear ? 1 : 3, card,
+      state: 'strike', stateSince: 50, until: 50 + ticksOf(2) });
+    const key = 'field-la8/' + look + (spear ? '' : '_phase3') + '_strike';
+    const { sink, parts } = recorder(0, 50);
+    const hit = lordHitLA8(body, key, w, h, rot, .2)!;
+    const stamp = firstLightBend(body, sink, key, 0, 0, w, h, rot);
+    const bend = stamp ? { ...stamp, dx: stamp.dx + hit.dx, dy: stamp.dy + hit.dy } : hit;
+    archonAttack(body, sink, key, 0, 0, w, h, rot, bend);
+    // The spear grip sits below the crown flinch. The lowest right
+    // feather is inside the First Light hinge, not above it like the left.
+    const roots = spear ? [[.80, .562]] : [[.29, .488], [.70, .497]];
+    roots.forEach(([u, v], i) => {
+      const p = parts[4*i]!, x = (u!-.5)*w, y = (v!-1)*h;
+      const k = bendWeight(bend, y);
+      expect(p.x - Math.cos(p.rot)*p.sx/2).toBeCloseTo(x*Math.cos(rot)-y*Math.sin(rot)+k*bend.dx);
+      expect(p.y - Math.sin(p.rot)*p.sx/2).toBeCloseTo(x*Math.sin(rot)+y*Math.cos(rot)+k*bend.dy);
+    });
+  }
 });
 
 it('extends the opening spear from the signed grip and leaves other casts untouched', () => {
