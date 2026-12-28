@@ -3,6 +3,30 @@ import { NEUTRAL, REDUCE_MOTION_BIT, SOLID } from './numbers';
 
 const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 
+// The wind and grit on the standing barrier have transparent gaps. Replace
+// the broken preview underneath with packed sand only while the ridge blocks.
+export function packedRidge(it: WorldItem, sink: WorldSink): boolean {
+  if (it.look !== 'solid' || it.card !== RIDGES || it.shape !== 'capsule' || it.form !== 'live' ||
+      it.seen === 'spent' || it.line || it.edges) return false;
+  const dx = it.x2 - it.x, dy = it.y2 - it.y;
+  const length = Math.hypot(dx, dy), r = it.size;
+  if (!(length > 0 && r > 0)) return false;
+  const angle = Math.atan2(dy, dx);
+  // Keep the lit edge on the upper side for either direction of the spine.
+  const up = dx < 0 ? -1 : 1;
+  function layer(radius: number, lift: number, colour: number) {
+    const x = it.x + up * lift * dy / length, y = it.y - up * lift * dx / length;
+    sink.add('box', x + dx / 2, y + dy / 2, length, 2 * radius, angle, colour, 1);
+    sink.add('disc', x, y, radius, radius, 0, colour, 1);
+    sink.add('disc', x + dx, y + dy, radius, radius, 0, colour, 1);
+  }
+  layer(r, 0, 0x593522);
+  layer(.8*r, .09*r, 0xad6734);
+  layer(.5*r, .26*r, 0xe3a35d);
+  layer(.16*r, .37*r, 0xffda98);
+  return true;
+}
+
 /** Inside the stationary broken bracket only. The two capsule centres,
  * not it.angle (zero on a capsule), are the tips used by ridgeSolid. */
 export function comingRidge(it: WorldItem, sink: WorldSink): void {
