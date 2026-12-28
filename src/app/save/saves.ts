@@ -185,7 +185,7 @@ export interface Settlement {
   /** The level ridden and how the ride ended, as the rules name them. */
   level: string;
   route: string;
-  /** Commit the receipt before the player can close Victory or Defeat. */
+  /** Keep the paid Victory or Defeat available until the player leaves it. */
   showsResult?: boolean;
   /** The gold the ride banked. The wallet takes it up to its bound (H10). */
   gold: number;
@@ -502,7 +502,7 @@ export function createSaves(options: SavesOptions): Saves {
   function ownAccount(atOnce = false): Slot {
     if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
     const name = accountName(token);
-    // A result may use the same-task token check only on the holder's
+    // A settlement may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
     if (atOnce && tabs !== undefined && name !== KEY.account) {
       const holder = token;
@@ -915,7 +915,7 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   // A pending ride checkpoint may be waiting for a later browser task when
-  // Victory opens. Share the award write with the queue, never race two slots.
+  // a ride ends. Share the receipt write with the queue, never race two slots.
   let accountWrite: Promise<boolean> | null = null;
   async function commitAccount(atOnce = false): Promise<boolean> {
     while (accountWrite) if (!(await accountWrite)) return false;
@@ -1544,10 +1544,11 @@ export function createSaves(options: SavesOptions): Saves {
       // (O2973); with no state handed the record goes, as before.
       runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
       runClearPending = end.state === undefined;
-      // A finished ride cannot use leave(). Even without a reveal, persist
-      // the receipt and rewards together. The normal pass still owns run cleanup.
+      // An exit can be the last action before the tab closes, even if there
+      // is no result screen. Bank the receipt and retire the old ride in the
+      // same account write, before Restart or Ride Out can replace its ID.
       let paid: Promise<boolean> | undefined;
-      if (status === 'saved' && !held && end.showsResult) {
+      if (status === 'saved' && !held) {
         paid = commitAccount(true);
       }
       if (end.showsResult && paid && runPending !== null) keepResult(runPending, paid);
