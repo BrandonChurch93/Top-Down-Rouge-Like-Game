@@ -216,6 +216,21 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
     const k = item.size / arrowRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const rot = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : item.angle;
-    sink.picture(`${LONGBOW_PART}/arrow`, item.x, item.y, f.wL * k, f.hL * k, rot, WHITE, 1, f.ax, f.ay, false);
+    const width = f.wL * k;
+    let ax = f.ax;
+    const b = item.bounds;
+    if (b && width > 0) {
+      // wallStop stops the disc centre, unlike a barrier hit which includes
+      // the radius. Keep the root there in free flight; only seat the steel
+      // point against a face when the painted head would cross it.
+      const ux = Math.cos(rot), uy = Math.sin(rot);
+      const xFace = ux > 0 ? b.x1 : b.x0;
+      const yFace = uy > 0 ? b.y1 : b.y0;
+      const xRoom = xFace !== null && Math.abs(ux) > Number.EPSILON ? (xFace - item.x) / ux : Infinity;
+      const yRoom = yFace !== null && Math.abs(uy) > Number.EPSILON ? (yFace - item.y) / uy : Infinity;
+      const room = Math.max(0, Math.min(xRoom, yRoom));
+      ax = Math.max(ax, 1 - room / width);
+    }
+    sink.picture(`${LONGBOW_PART}/arrow`, item.x, item.y, width, f.hL * k, rot, WHITE, 1, ax, f.ay, false);
   };
 }
