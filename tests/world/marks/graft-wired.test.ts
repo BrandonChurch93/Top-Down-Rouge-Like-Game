@@ -110,8 +110,13 @@ it('LA2.10: two neutral shoots grow from the Dread Sentinel’s hands without oc
   const boss = bossBody(f);
   const model = new SceneModel();
   installMarks();
+  boss.prev = { x: boss.pos.x - .04, y: boss.pos.y + .02 };
   model.tick(f.state, []);
-  const seam = model.list(f.state, 0).find(it => it.kind === 'warning' && it.look === GRAFT_SEAM.look)!;
+  const items = model.list(f.state, .5);
+  const seam = items.find(it => it.kind === 'warning' && it.look === GRAFT_SEAM.look)!;
+  const sentinel = items.find(it => it.kind === 'enemy' && it.id === boss.id)!;
+  expect(seam.from).toEqual({ x: sentinel.x, y: sentinel.y });
+  expect(seam.facing).toBe(sentinel.facing);
   const paint = (now: number, facing: 1 | -1, from?: Vec) => {
     const rec = recorder(1 / 32, now);
     lookFor('warning', GRAFT_SEAM.look, '')!({ ...seam, from, facing }, rec.sink);

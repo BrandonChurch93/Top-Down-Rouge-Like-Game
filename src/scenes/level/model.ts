@@ -4645,7 +4645,7 @@ export class SceneModel {
     // shown and is no hazard"): with the trail, the first things listed over the floor.
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
-    if (fight) this.fightGrounds(fight, a < 1, now);
+    if (fight) this.fightGrounds(state, fight, a, now);
     if (fight?.stage === 'fight') {
       bossFloorCues(state, fight, this.reduceMotion, seen, (kind, id, x, y, size) => this.item(kind, id, x, y, size));
     }
@@ -4723,7 +4723,7 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
-      if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h);
+      if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h, now + a);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
@@ -6571,22 +6571,22 @@ export class SceneModel {
    * NOT DONE: no cut at a map's wall or at the ring's fence (WorldItem.paintCut) is said on it: the seam is
    * locked "on clear floor" by its card (l.32), and no ground that reaches a wall is written yet.
    */
-  private fightGrounds(fight: BossFight, between: boolean, now: number): void {
+  private fightGrounds(state: State, fight: BossFight, a: number, now: number): void {
     const said = groundsOf(fight);
     if (said.length === 0) return;
     const any = lookFor('warning', '', '');
     for (const g of said) {
       const painter = lookFor('warning', g.kind, '');
       if (painter === null || painter === any) continue;
-      this.fightGround(g, between, now);
+      this.fightGround(state, fight, g, a, now);
     }
   }
 
   /**
    * One ground of a fight as its item (fightGrounds). The seam's carries the roots under the horse
-   * (seam-roots.ts): `between`, the picture lies before the tick `now`.
+   * (seam-roots.ts) and the Sentinel's hands at the same pose as the displayed body.
    */
-  private fightGround(g: FightGround, between: boolean, now: number): void {
+  private fightGround(state: State, fight: BossFight, g: FightGround, a: number, now: number): void {
     const s = g.shape;
     let it: DrawItem;
     switch (s.kind) {
@@ -6618,7 +6618,15 @@ export class SceneModel {
     it.state = g.state;
     it.stateSince = g.stateSince;
     it.value = g.side ?? 0;
-    if (g.kind === SEAM_LOOK) it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, between, now);
+    if (g.kind === SEAM_LOOK) {
+      it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, a < 1, now);
+      const boss = enemyById(state, fight.enemyId);
+      if (boss) {
+        it.from = { x: lerp(boss.prev.x, boss.pos.x, a), y: lerp(boss.prev.y, boss.pos.y, a) };
+        const side = this.moments.facingOf(boss.id, now);
+        it.facing = side !== 0 ? side : facingAtFirst(boss, this.drawnRider.x, it.from.x);
+      }
+    }
     if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
   }
 
