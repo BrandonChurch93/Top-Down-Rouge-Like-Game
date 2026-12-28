@@ -1,5 +1,7 @@
 import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
+import { frame } from '../index';
+import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { drakeCloth } from './drake-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 
@@ -142,14 +144,17 @@ export class RiderOutfit {
   }
 
   frame(name: string, original: Texture | null): Texture | null {
-    if (!original || (!this.plate && !this.dye && !this.fabric)) return original;
+    const feather = name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined;
+    if (feather) original = frame(GRYPHON + '/' + feather);
+    if (!original || (!feather && !this.plate && !this.dye && !this.fabric)) return original;
+    const fallback = feather ? null : original;
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const helmet = (mounted || accent) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet) return original;
     const metal = mounted || name.startsWith('rider/fall-');
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!palette) return original;
+    if (!palette && !feather) return original;
     const cached = this.copies.get(name);
     if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
     const { x, y, width, height } = original.frame;
@@ -157,17 +162,18 @@ export class RiderOutfit {
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return original;
+    if (!ctx) return fallback;
     const paint = outfitSource(original);
     if (paint) ctx.drawImage(paint, 0, 0);
     else {
       const source = original.source.resource;
-      if (!source || source.width < x + width || source.height < y + height) return original;
+      if (!source || source.width < x + width || source.height < y + height) return fallback;
       ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
     }
     if (!accent) {
       const image = ctx.getImageData(0, 0, width, height);
-      finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
+      if (feather) lightFeathers(image, feather);
+      else if (palette) finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
       ctx.putImageData(image, 0, 0);
     }
     if (helmet) seatPlate(ctx, name, helmet);
