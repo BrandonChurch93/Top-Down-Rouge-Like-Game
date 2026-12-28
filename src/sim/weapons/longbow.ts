@@ -23,6 +23,7 @@ interface Arrow {
   share: number; extra: boolean; shot: number;
   /** The tick it left, and its own number for the scene (frame.ts, nameOf). */
   born: number; n: number;
+  form: Fire['slot']['form'];
 }
 
 /**
@@ -44,6 +45,7 @@ function loose(f: Fire, arrows: Arrow[]): boolean {
     const dx = len === 0 ? facing.x : aim.x / len;
     const dy = len === 0 ? facing.y : aim.y / len;
     arrows.push({
+      form: f.slot.form,
       x: at.x, y: at.y, dx, dy, left: num('w_longbow_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, big: rowHas(f, 'big_bonus') ? row(f, 'big_bonus') : 0, chill: rowHas(f, 'chill_stacks') ? row(f, 'chill_stacks') : 0, freeze: rowFlag(f, 'freeze'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(), radius: sized(f, num('w_longbow_arrow_radius_L')),
@@ -69,12 +71,26 @@ function tick(f: Fire): void {
     // next shot starts on the first tick a foe is in reach, and spends its cooldown from its own start.
     if (!loose(f, arrows)) f.own['nextAt'] = f.now;
   }
+  fly(f, arrows);
+}
+
+/** A fusion inherits flights, never the parent's draw or cooldown. */
+export function finishLongbow(f: Fire): void {
+  const pending = f.own['pendingLongbow'];
+  if (!pending || typeof pending !== 'object' || Array.isArray(pending)) return;
+  fly({ ...f, id: 'longbow', own: pending }, ownList<Arrow>(pending, 'arrows'));
+  if (ownList<Arrow>(pending, 'arrows').length === 0) delete f.own['pendingLongbow'];
+}
+
+function fly(frame: Fire, arrows: Arrow[]): void {
+  const { own } = frame;
   // Quiver's hits on one foe in one shot (quiver_extra_same_target_cap): pairs of shot and foe.
-  const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
+  const quiver = ownList<[number, number]>(own, 'quiver').filter((q) => q[0] >= ownNumber(own, 'attackNo', 0) - 1);
   // An arrow's step and radius are its own, taken at its release (BALANCE-build.md l.30; the note at the end
   // of this file).
   const live: Arrow[] = [];
   for (const a of arrows) {
+    const f = { ...frame, sourceForm: a.form };
     const go = Math.min(a.step, a.left);
     const from: Vec = { x: a.x, y: a.y };
     a.x += a.dx * go;
@@ -115,15 +131,16 @@ function tick(f: Fire): void {
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
       // of the arrow's path this tick, the place it came from (the tick's start), so an arrow that has
       // flown through a body in one tick still comes from the side it flew in from. To undo: the `from` of this `hit`.
-      hit(f, e, a.damage, { local: a.share * big, gain: a.gain, from, pierces: row(f, 'pierce') + f.d.extraPierce > 0 });
+      // Remaining plus spent hits is the launch capacity, independent of the new weapon's row.
+      hit(f, e, a.damage, { local: a.share * big, gain: a.gain, from, pierces: a.hits + a.taken.length > 1 });
       // The row's Chill and Freeze, as the arrow took them at its release.
       if (a.chill > 0) addChill(f, e, a.chill);
       if (a.freeze) freeze(f, e);
     }
     if (a.hits > 0 && a.left > 0) live.push(a);
   }
-  f.own['arrows'] = live;
-  f.own['quiver'] = quiver;
+  own['arrows'] = live;
+  own['quiver'] = quiver;
 }
 
 export const longbow: WeaponDef = {
