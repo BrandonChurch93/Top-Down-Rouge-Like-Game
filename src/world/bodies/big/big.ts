@@ -210,9 +210,8 @@ export interface BigMoment {
    */
   readonly stateSince?: number | undefined;
   /**
-   * The run of the attack it plays, from 0: the lane of a Pounce Chain it tells or lunges along (the boss module's
-   * `run`, src/sim/boss/index.ts). The scene's item says none today (asked of the lead for kit/REQUESTS.md): a
-   * caller that knows it (the dev page, a test) says it; without it every run shows the first run's keys.
+   * Zero-based Pounce Chain lane on the Blackwood wolf's strikes (WorldItem.run).
+   * Without it every run shows the first run's keys.
    */
   readonly run?: number | undefined;
   readonly since?: number | undefined;
