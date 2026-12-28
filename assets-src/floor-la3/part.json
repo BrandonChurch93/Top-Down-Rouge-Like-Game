@@ -1,0 +1,91 @@
+{
+  "part": "floor-la3",
+  "pack": "la3",
+  "alpha": "asis",
+  "made": "code",
+  "size": {
+    "px": 98.534446,
+    "L": 1,
+    "pick": "LA3 native density in public/assets/la3/pack.json"
+  },
+  "frames": [
+    {
+      "name": "base",
+      "alone": true,
+      "opaque": true,
+      "repeat": true,
+      "lossy": 90,
+      "file": "paint/base.png"
+    },
+    {
+      "name": "deck",
+      "alone": true,
+      "repeat": "x",
+      "file": "paint/deck.png"
+    },
+    {
+      "name": "pool_0",
+      "file": "paint/pool_0.png"
+    },
+    {
+      "name": "boards_0",
+      "file": "paint/boards_0.png"
+    },
+    {
+      "name": "pool_1",
+      "file": "paint/pool_1.png"
+    },
+    {
+      "name": "boards_1",
+      "file": "paint/boards_1.png"
+    },
+    {
+      "name": "pool_2",
+      "file": "paint/pool_2.png"
+    },
+    {
+      "name": "boards_2",
+      "file": "paint/boards_2.png"
+    },
+    {
+      "name": "pool_3",
+      "file": "paint/pool_3.png"
+    },
+    {
+      "name": "boards_3",
+      "file": "paint/boards_3.png"
+    },
+    {
+      "name": "rush_0",
+      "file": "paint/rush_0.png"
+    },
+    {
+      "name": "rush_1",
+      "file": "paint/rush_1.png"
+    },
+    {
+      "name": "rush_2",
+      "file": "paint/rush_2.png"
+    },
+    {
+      "name": "rush_3",
+      "file": "paint/rush_3.png"
+    },
+    {
+      "name": "rush_4",
+      "file": "paint/rush_4.png"
+    },
+    {
+      "name": "rush_5",
+      "file": "paint/rush_5.png"
+    },
+    {
+      "name": "rush_6",
+      "file": "paint/rush_6.png"
+    },
+    {
+      "name": "rush_7",
+      "file": "paint/rush_7.png"
+    }
+  ]
+}
