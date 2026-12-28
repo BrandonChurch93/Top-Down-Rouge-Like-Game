@@ -11,14 +11,16 @@ const smooth = (t: number) => t*t*(3-2*t);
 /** Move the Sentinel's painted wing roots, not the simulation's travelling shadow. */
 export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  // Rookery Call sends the land's own Flier, not a part of the Seraph.
+  if (item.kind !== 'enemy' || item.look !== sentinel ||
+      (item.form !== 'regular' && !(item.form === 'helper' && 'fieldRecruit' in item && item.fieldRecruit === true))) return;
+  const base = (key.startsWith('field-la8-tough/') ? 'field-la8-tough/' : 'field-la8/') + sentinel;
   // The orbit has no act. Only bosses carry the simulation's air pose
   // through SceneModel; regular fliers can also hover at zero speed.
   if (!item.card && item.state === undefined) {
-    if (item.kind !== 'enemy' || item.form !== 'regular' || item.look !== sentinel ||
-        item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined ||
+    if (item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined ||
         item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
         sink.now === undefined) return;
-    const base = (key.startsWith('field-la8-tough/') ? 'field-la8-tough/' : 'field-la8/') + sentinel;
     if (key !== base && key !== base+'_stride') return;
     const { cycle, arrival } = wingBeat(item, sink.now);
     // Both 192×129 tiers share the pauldrons. The low fan folds at row
@@ -48,7 +50,7 @@ export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   if (item.card !== dive || (!tell && item.state !== 'strike') ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       item.deadAt !== undefined || item.stateSince === undefined || item.until === undefined ||
-      !key.endsWith('/enemy_la8_winged_sentinel' + (tell ? '_tell' : '_strike'))) return;
+      key !== base + (tell ? '_tell' : '_strike')) return;
   const age = (sink.now ?? item.stateSince) - item.stateSince;
   const span = item.until - item.stateSince;
   if (age < 0 || age >= span) return;
