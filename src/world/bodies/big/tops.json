@@ -1123,10 +1123,10 @@
    "frames": 16,
    "topPx": 874,
    "topFrame": "edge-dreadstand-1",
-   "sidePx": 921,
-   "sideFrame": "edge-dreadlie-1",
+   "sidePx": 724,
+   "sideFrame": "edge-lie-1",
    "topL": 3.158008,
-   "sideL": 3.327832,
+   "sideL": 2.616016,
    "keys": {
     "stand-1": [[2.612402, 0.426367]],
     "stand-2": [[2.612402, 0.448047]],
@@ -1135,9 +1135,9 @@
     "dreadstand-1": [[3.158008, 0.531152]],
     "dreadstand-2": [[3.158008, 0.523926]],
     "dreadstand-3": [[3.158008, 0.596191]],
-    "dreadlie-1": [[0.646777, 3.327832]]
+    "dreadlie-1": [[0.646777, 2.243848]]
    },
-   "framesSha256": "a62ec9fa04878a4d586177072737e72d1cedbfeb926f1d7b5a20dbb055e2f3f0"
+   "framesSha256": "aa6e70b82247c836db02edf8a5be24deb3e3c16b683e746f34a0eaa96f351a15"
   },
   "body-la1-fox-plunder-rider": {
    "look": "enemy_la1_fox_plunder_rider",
