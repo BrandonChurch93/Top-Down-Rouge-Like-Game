@@ -41,6 +41,8 @@ export function bossPiece(it: WorldItem, frames: { LEG_KNIFE: string; JAVELIN: s
   if (flickMissile(it.by) === 'dart') return frames.CHIME;
   switch (it.by) {
     case 'enemy_la5_mammoth_bull': return frames.JAVELIN;
+    // Slag Fan, Cinder Bead and Furnace Fan all loose molten bolts.
+    case 'enemy_la6_ruin_arbalester':
     case 'enemy_la6_ember_wyrm': return frames.CINDER;
     case 'enemy_la3_toadback_smuggler':
     case 'enemy_la4_gold_thief_on_a_sand_strider':
