@@ -749,6 +749,15 @@ export function createSaves(options: SavesOptions): Saves {
       const ride = await rideUnder(rideName(before), named ?? null);
       if (ride.kept !== null) brought = await own.write(ride.kept.body, brought);
       else if (brought === null) for (const [i, at] of ride.torn.entries()) await door.write(keysOf(rideName(mine))[i]!, at.text);
+    } else if (!readBefore && last.kept && last.under === before) {
+      // A fresh page (never Take over) also brings a result left open.
+      // Require the same holder's intact record and its already-paid receipt.
+      const ride = await rideUnder(rideName(before), null);
+      if (ride.kept && !ride.torn.length) {
+        const wrapper = parseJson(last.kept.body);
+        const saved = readAccount(isObject(wrapper) ? wrapper['account'] : undefined, rules);
+        if (saved.ok && endedIn(ride.kept.body, saved.account)) brought = await own.write(ride.kept.body, brought);
+      }
     }
     // 3. The token. It is the one write of a taking that names this page to every other, and it can wait:
     // the browser is asked again, and the store must still name the holder this taking began with.
@@ -946,6 +955,33 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /** Serialize the result with same-task checkpoints, but never write it
+   * before the receipt or after leaving the result or losing this holder. */
+  function keepResult(body: string, paid: Promise<boolean>): void {
+    const holder = token;
+    hidings = hidings.then(async () => {
+      try {
+        if (!(await paid) || runPending !== body || rideBusy || runStrays.length) return;
+        await owns(true);
+        if (holder !== token || runPending !== body || refuses() || held || movedAway || rideBusy) return;
+        await writeRide(body);
+      } catch (e) {
+        failed(e);
+      }
+    });
+  }
+
+  async function writeRide(body: string): Promise<void> {
+    rideBusy = true;
+    try {
+      runKept = await ownRide(door).write(body, runKept);
+    } finally {
+      rideBusy = false;
+    }
+    wrote = true;
+    if (runPending === body) runPending = null;
+  }
+
   /** Write or remove the ride's record as memory asks. True when the store now agrees. */
   async function commitRun(): Promise<boolean> {
     if (held || readsOnly() || movedAway) return false;
@@ -966,16 +1002,7 @@ export function createSaves(options: SavesOptions): Saves {
         await owns();
         await hidings;
         const body = runPending;
-        if (body !== null) {
-          rideBusy = true;
-          try {
-            runKept = await ownRide(door).write(body, runKept);
-          } finally {
-            rideBusy = false;
-          }
-          wrote = true;
-          if (runPending === body) runPending = null;
-        }
+        if (body !== null) await writeRide(body);
       }
       return true;
     } catch (e) {
@@ -1142,9 +1169,9 @@ export function createSaves(options: SavesOptions): Saves {
    * The ended ride a record's body holds (O2973): a ride of this build whose receipt the account holds and
    * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
    */
-  function endedIn(body: string): { runId: string; state: State } | null {
+  function endedIn(body: string, owner = account): { runId: string; state: State } | null {
     const read = readRun(body, rules);
-    if (read.kind !== 'ready' || account.receipts[read.runId] === undefined) return null;
+    if (read.kind !== 'ready' || owner.receipts[read.runId] === undefined) return null;
     const run = (read.state as { run?: { end?: unknown } | null }).run;
     return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
   }
@@ -1518,9 +1545,11 @@ export function createSaves(options: SavesOptions): Saves {
       runClearPending = end.state === undefined;
       // A finished ride cannot use leave(). Even without a reveal, persist
       // the receipt and rewards together. The normal pass still owns run cleanup.
+      let paid: Promise<boolean> | undefined;
       if (status === 'saved' && !held && end.showsResult) {
-        void commitAccount(true);
+        paid = commitAccount(true);
       }
+      if (end.showsResult && paid && runPending !== null) keepResult(runPending, paid);
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
     },
 

@@ -75,7 +75,7 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
   await saves.open();
-  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField, resultLeftOpen: true });
   core.act('menu.title.ride');
   await saves.retry(); // Finish the start checkpoint only.
   const state = core.state()!;
@@ -96,6 +96,12 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   expect(saved.clears[LANDS[0]!.code]).toContain(1);
   expect(saved.pending).toEqual([]);
   expect(fresh.canResume()).toBe(false);
+  const reopened = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: quietField, resultLeftOpen: true });
+  expect(reopened.screen().id).toBe('victory');
+  expect(reopened.state()!.run.end).toEqual(state.run.end);
+  reopened.step();
+  expect(fresh.account().receipts).toEqual(saved.receipts);
+  expect(fresh.account().gold).toBe(saved.gold);
 }, RIDES_LOOP_MS);
 
 it.each([
