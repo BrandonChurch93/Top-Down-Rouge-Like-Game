@@ -1,0 +1,26 @@
+import type { WorldSink } from '../../contracts/world';
+
+// Briar Ring Call: two dry roots stay planted at the outside while their
+// pale ends curl down into the spot. The caller owns the broken spawn rim.
+export function callLA2(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+  if (!(r > 0)) return;
+  const ink = 0x24190f;
+  for (const side of [-1, 1]) {
+    const turn = side < 0 ? Math.PI : 0;
+    const bend = .9 + .49 * t;
+    const tip = 1.34 + 1.16 * t;
+    const end = .47 - .39 * t;
+    for (const edge of [true, false]) {
+      function twig(u: number, v: number, a: number, b: number, colour: number, leaf = false): void {
+        sink.add(leaf ? 'tri' : 'box', x + side * r * (u + a) / 2, y + side * r * (v + b) / 2,
+          r * (Math.hypot(a - u, b - v) + (edge ? .066 : .014)), r * (edge ? .163 : .081),
+          turn + Math.atan2(b - v, a - u), edge ? ink : colour, 1);
+      }
+      const u = (.55 - .17 * t) * Math.cos(bend), v = (.55 - .17 * t) * Math.sin(bend);
+      twig(.66, -.18, .51, .20, 0x997041);
+      twig(.51, .20, u, v, 0xc1945e);
+      twig(u, v, end * Math.cos(tip), end * Math.sin(tip), 0xe5c28c);
+      twig(.50, .19, .57, .43, 0xb17b2e, true);
+    }
+  }
+}
