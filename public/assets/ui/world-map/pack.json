@@ -1,0 +1,400 @@
+{
+  "bytes": 3163828,
+  "inputs": {
+    "assets-src/ui-kit/flags/flag.lord.LA1.png": "04bc8a5cff75a4233d8e00907655c4417bfa55f32f233d0f9a82700f72158cbb",
+    "assets-src/ui-kit/flags/flag.lord.LA2.png": "7dfb5143d764d3d6f752aca4fc8c397cea7f3d06d77f5212fc3eb8d369e2a5a4",
+    "assets-src/ui-kit/flags/flag.lord.LA3.png": "44d7d26134f910aec10affd5c4b93700942b54321f82a69b304b652c838d9648",
+    "assets-src/ui-kit/flags/flag.lord.LA4.png": "b2f84f454c364ef42accf7d678b4f6a1ac2876d8c99cf5aa38eae15ed4c187f3",
+    "assets-src/ui-kit/flags/flag.lord.LA5.png": "ea13c0eeffdb4b77389515dc86326f93f4431c3b5214072fce1f0a79a0a41d1b",
+    "assets-src/ui-kit/flags/flag.lord.LA6.png": "bfef5ff462d238d6e12a2a72a1dd67a0a9fca91a89eabeec7aa0c3bb235319f7",
+    "assets-src/ui-kit/flags/flag.lord.LA7.png": "f4e9ec92351037fe3aff2db7291ca3919ce6030e730204afddef7f6db5b72cf8",
+    "assets-src/ui-kit/flags/flag.lord.LA8.png": "4bfdfbddd6ba4d7df1bd42934499937b3a100ecc6d5ea7a943e403ed3dd9b586",
+    "assets-src/ui-kit/flags/flags.json": "4547ace25381d65f898c8cf1de28446411b640646c08b8df90f5eae792ca60f1",
+    "assets-src/ui-kit/fog/fog.json": "b9b5e656ae0c2a3b8ce133c046f4fd02f12b59c9164f664cc9e5ac37339da93c",
+    "assets-src/ui-kit/fog/fog.layer.png": "9ae2b4b84aceafa95b9904e665e168afe57bd3b43f5234f2fcc85559666686b4",
+    "assets-src/ui-kit/grounds/grounds.json": "9d1051a88db63dfb82fb52503f07b011b37411d65dbe5a76664278eea67898f7",
+    "assets-src/ui-kit/grounds/map.LA2.webp": "59b2e822f799ded0b21869b7c77c28cb0c0b30328d79e1c00e68d5a2e107d9a3",
+    "assets-src/ui-kit/grounds/map.LA3.webp": "61f5a6190095e961db94f6e0ad46b88ed71057432dbf69679d296c1a32d3da62",
+    "assets-src/ui-kit/grounds/map.LA4.webp": "d42dc349e5131d9bdf73c675a98fa0aa1ee30bec5364a7b53d35e3ff0f7c0ddc",
+    "assets-src/ui-kit/grounds/map.LA5.webp": "cdf41d31a903d3954766ae5860880d6d9ab77ae5eca5ea15b3fa52111bd183d1",
+    "assets-src/ui-kit/grounds/map.LA6.webp": "1d80fc952d09860c2763e6b72ad2444ac0b2621d89d0af2c4b09bfbd537212f1",
+    "assets-src/ui-kit/grounds/map.LA7.webp": "efd1a6602eeb0d1436149b1af25c5aaa9e105d354546215e33acd3299426f189",
+    "assets-src/ui-kit/grounds/map.LA8.webp": "c295961e1e8aca39b494ee240769d4b582ce464924637928388c97f877e4392c",
+    "assets-src/ui-kit/road/road.json": "3caa36171065f7c6e6aaab585fc735c16afd3fd106c17a6ceb63e22f7fce1abe",
+    "assets-src/ui-kit/road/road.strip.png": "2d6435b68f96d4a4edf1c8a0401fb40213d3af17814b7a3b75cd4de66eb539bc"
+  },
+  "outputs": {
+    "flag.LA1.webp": {
+      "bytes": 33128,
+      "sha256": "c59540b9a49e42b14906fa2b420d78593daab93e51f282b5137d4dc80387be68",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA1.png"
+    },
+    "flag.LA2.webp": {
+      "bytes": 30770,
+      "sha256": "7b7778cde09856c39ee6ef91fe4e8f7255e111f0d74b09c2b96f60b0ffb77e25",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA2.png"
+    },
+    "flag.LA3.webp": {
+      "bytes": 31272,
+      "sha256": "25f7af364bbdb2f8de71fa8b3e958a6902eec9b7a23f9ea8bf592ec75ee0efe8",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA3.png"
+    },
+    "flag.LA4.webp": {
+      "bytes": 35038,
+      "sha256": "166aa36f168b38e251c9c1c51bb953577c899863dc4f2721f0d75109f1ce4595",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA4.png"
+    },
+    "flag.LA5.webp": {
+      "bytes": 34424,
+      "sha256": "da6132463fc027ed9c20dfeb490ce44c3e409436e0b7a9b83dc3bff9a68b6e1e",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA5.png"
+    },
+    "flag.LA6.webp": {
+      "bytes": 31888,
+      "sha256": "862aa64547c893bf619d8c32a92a071d9d1089a71d1126b1beb458fde8be29d5",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA6.png"
+    },
+    "flag.LA7.webp": {
+      "bytes": 33176,
+      "sha256": "3657847caee3763d24a706fb873356a516b23c5f5c3f4805966b93b30917a798",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA7.png"
+    },
+    "flag.LA8.webp": {
+      "bytes": 40806,
+      "sha256": "76bb66e6474e8caaec493eb01bfced55309e67277557f4b82f7e6a51519cec70",
+      "size": [
+        327,
+        439
+      ],
+      "source": "flag.lord.LA8.png"
+    },
+    "fog.webp": {
+      "bytes": 272322,
+      "sha256": "9a61610d523daad724cfbe1ebf34b1b2f4da6bdc40783d469627d82b09b80827",
+      "size": [
+        1097,
+        618
+      ],
+      "source": "fog.layer.png"
+    },
+    "ground.LA2.webp": {
+      "bytes": 238014,
+      "sha256": "3644d6c854a044886a6f22cd456dbb213567128af0f0566f4f58c6b632159dfe",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA2.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA3.webp": {
+      "bytes": 218362,
+      "sha256": "32f7344a78dbd3c450c49b89722cf21dbfc90e52f2ba6ef84c96ab8be6195d86",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA3.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA4.webp": {
+      "bytes": 218732,
+      "sha256": "aca73c671e69568cf2652282551053b528b34edbb737d5aeddd2b8fe55d3d540",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA4.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA5.webp": {
+      "bytes": 233962,
+      "sha256": "421ecca4e0809704481429a56538fe8058b303497c8dbf2347fcc414856b1315",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA5.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA6.webp": {
+      "bytes": 195108,
+      "sha256": "a8d6f166c4618e47cab44cd962c2bebfecd1a30a3a8f3ef30e084312acee4310",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA6.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA7.webp": {
+      "bytes": 248792,
+      "sha256": "d676882ac54fc9dd8d77ac4da6452f5084bd49d564dab7df1e218b267bc0b6c5",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA7.webp",
+        "fog.layer.png"
+      ]
+    },
+    "ground.LA8.webp": {
+      "bytes": 204684,
+      "sha256": "7187f855ca8f1f65f44f1503e7e794fd85618f2d94638d23ef523a541b00e55b",
+      "size": [
+        773,
+        561
+      ],
+      "source": [
+        "map.LA8.webp",
+        "fog.layer.png"
+      ]
+    },
+    "lift.0.webp": {
+      "bytes": 181788,
+      "sha256": "df73a6ba165e582dcdbb4f35b1d4d0761bdeb84b688b9f867fc315f95dcef3d5",
+      "size": [
+        824,
+        824
+      ],
+      "source": "fog.layer.png"
+    },
+    "lift.180.webp": {
+      "bytes": 171554,
+      "sha256": "bccb79064bee6b86aafd5f798a8c4c27027d24a60d97230aaff1a39ab5053a9e",
+      "size": [
+        824,
+        824
+      ],
+      "source": "fog.layer.png"
+    },
+    "lift.270.webp": {
+      "bytes": 181458,
+      "sha256": "248e8e9a57b9e4400e52ee009b298c2a04030477f0f2511fbeb4e43d5650a628",
+      "size": [
+        824,
+        824
+      ],
+      "source": "fog.layer.png"
+    },
+    "lift.90.webp": {
+      "bytes": 179092,
+      "sha256": "3dcae5bbbe61a3477dc4bdedc13d9337b5a2946d40963b3bf6ba28387bd84135",
+      "size": [
+        824,
+        824
+      ],
+      "source": "fog.layer.png"
+    },
+    "road.computer-1-525.webp": {
+      "bytes": 46972,
+      "sha256": "9faf544b5b780bda36b2a09bc46809780c0b37c241037d95cd5a0a6ff9954aeb",
+      "size": [
+        1550,
+        402
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_computer.json"
+      ]
+    },
+    "road.computer-1.25-525.webp": {
+      "bytes": 46972,
+      "sha256": "9faf544b5b780bda36b2a09bc46809780c0b37c241037d95cd5a0a6ff9954aeb",
+      "size": [
+        1550,
+        402
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_computer_t125.json"
+      ]
+    },
+    "road.computer-1.5-519.webp": {
+      "bytes": 46852,
+      "sha256": "0b1f290ece66445370ca7825e7afe3f825dc4e3dc7ec9d3aa83461e6faffe9a1",
+      "size": [
+        1550,
+        396
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_computer_t150.json"
+      ]
+    },
+    "road.ipad-1-367.5.webp": {
+      "bytes": 20260,
+      "sha256": "be460f989eff4699840fbb046bdb363f9b3f810e31e8a312aaa97f3d07aa1e82",
+      "size": [
+        834,
+        263
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_ipad.json"
+      ]
+    },
+    "road.ipad-1-375.5.webp": {
+      "bytes": 20504,
+      "sha256": "fd49e6c0ac1fca9b354f38e52eb55c7931660bc86fc9f8fd8317ebc6d77f13fa",
+      "size": [
+        834,
+        271
+      ],
+      "source": [
+        "road.strip.png",
+        "fog_lifting_ipad.json"
+      ]
+    },
+    "road.ipad-1.25-397.webp": {
+      "bytes": 20356,
+      "sha256": "90adc9612512ba46662626ba32853255e1b9e6a3024e9c20a11daf33cbee48f1",
+      "size": [
+        821,
+        283
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_ipad_t125.json"
+      ]
+    },
+    "road.ipad-1.5-410.5.webp": {
+      "bytes": 22092,
+      "sha256": "1a1993191bc18e1f8e7aa83d017583f2203dec1afcd5faeda0ffbd920f684cfb",
+      "size": [
+        901,
+        300
+      ],
+      "source": [
+        "road.strip.png",
+        "fog_lifting_ipad_t150.json"
+      ]
+    },
+    "road.ipad-1.5-413.webp": {
+      "bytes": 22188,
+      "sha256": "5c19c3100ed41655a4591c3d87ea9b8dc47e74b01b610dd53414fe257e7df652",
+      "size": [
+        901,
+        299
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_ipad_t150.json"
+      ]
+    },
+    "road.sideways_phone-1-393.webp": {
+      "bytes": 14702,
+      "sha256": "05375a799a2f6e548d945377f2d76e519c6a1928b66d0b390951e185366615e3",
+      "size": [
+        1717,
+        32
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_sideways_phone.json"
+      ]
+    },
+    "road.sideways_phone-1.25-393.webp": {
+      "bytes": 16264,
+      "sha256": "efa61e9b5d5063ec1cd66a804e378d6496fe52391c260f13e945487e7f28b9ec",
+      "size": [
+        1949,
+        32
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_sideways_phone_t125.json"
+      ]
+    },
+    "road.sideways_phone-1.5-393.webp": {
+      "bytes": 17734,
+      "sha256": "e652bbe8533002e278100d514f16797e32e64c60e0fe2a54bd9e980b717bb142",
+      "size": [
+        2221,
+        32
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_sideways_phone_t150.json"
+      ]
+    },
+    "road.upright_phone-1-344.webp": {
+      "bytes": 16890,
+      "sha256": "53158d4076ff95576d235586851d615bfbeda3a91f71eb5200f0921e159a0860",
+      "size": [
+        63,
+        1358
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_upright_phone.json"
+      ]
+    },
+    "road.upright_phone-1.25-349.webp": {
+      "bytes": 17344,
+      "sha256": "8be369cfd1470ca04a1dab7ed29f61533739091659f97fc8ebfcf2e6d359444b",
+      "size": [
+        62,
+        1393
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_upright_phone_t125.json"
+      ]
+    },
+    "road.upright_phone-1.5-392.5.webp": {
+      "bytes": 20328,
+      "sha256": "288f52920f168b2db52049ba510a3f9ebb4b52de55bc1ffe07af381d22502d76",
+      "size": [
+        63,
+        1698
+      ],
+      "source": [
+        "road.strip.png",
+        "focus_land_upright_phone_t150.json"
+      ]
+    }
+  },
+  "recipe": "pipeline/art/world-map.py",
+  "status": "working",
+  "webp": "1.6.0"
+}
