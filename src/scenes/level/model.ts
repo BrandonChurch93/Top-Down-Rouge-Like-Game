@@ -5639,6 +5639,22 @@ export class SceneModel {
       }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
+      // The planted staff has no act of its own. Follow its holder's current
+      // Bell-Arc (including a separately warned echo), never a guessed timer.
+      if (e.form === PART_FORM && e.body === 'enemy_la8_chime_caller' && e.parent !== undefined) {
+        const holder = enemyById(state, e.parent);
+        const pulse = holder?.act;
+        if (holder && !holder.gone && pulse?.card === 'Resonant Chime-Staff, Chime Caller' &&
+            (pulse.state === 'tell' || pulse.state === 'strike')) {
+          it.card = pulse.card;
+          it.state = pulse.state;
+          it.stateSince = pulse.since;
+          it.until = pulse.until;
+          it.x2 = holder.pos.x;
+          it.y2 = holder.pos.y;
+          it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+        }
+      }
       if (act) {
         it.state = act.state;
         it.stateSince = act.since;

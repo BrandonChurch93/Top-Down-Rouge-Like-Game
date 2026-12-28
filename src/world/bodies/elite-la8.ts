@@ -1,10 +1,43 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import type { FrameBook } from './regular';
 
 const march = 'Cardinal Bastion March, Judicator of the Gate';
 const cross = 'Judgement Halberd-Cross, Judicator of the Gate';
 const staff = 'Resonant Chime-Staff, Chime Caller';
 const cadence = 'Harmonic Cadence, Chime Caller';
+
+/** The part shares the Caller's look, not its silhouette or facing. */
+export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): void {
+  if (it.deadAt !== undefined || it.flags & FLAG.leaving) return;
+  const key = 'field-la8/chime_staff';
+  const cut = frames(key);
+  if (!cut) return;
+  const { x, y } = it;
+  const h = cut.hL;
+  const live = it.state === 'strike';
+  const sounding = it.card === staff && (live || it.state === 'tell');
+  if (sounding) {
+    const dx = it.x2 - x, dy = it.y2 - y + .22*h;
+    sink.add('box', x + dx/2, y - .81*h + dy/2, Math.hypot(dx, dy), .018,
+      Math.atan2(dy, dx), 0xffdf90, .85);
+  }
+  sink.picture(key, x, y, cut.wL, h, 0, 0xffffff, 1, cut.ax, cut.ay);
+  if (!sounding) return;
+  const start = it.stateSince ?? 0;
+  const t = it.flags & FLAG.reduceMotion ? .5 :
+    Math.max(0, Math.min(1, ((sink.now ?? start) - start) / Math.max(1, (it.until ?? start) - start)));
+  // Twin ring centres on the packed cut. Only the live hit blooms beyond the metal.
+  const r = h * (live ? .084 + .09*t : .046 + .021*t);
+  for (const v of [.904, .81]) {
+    sink.add('annulus', x, y - h*v, r, r, 0, 0xffedab, live ? 1 - t : .4 + .55*t, .81);
+  }
+  if (!live) {
+    const half = .19*h;
+    sink.add('box', x, y - .68*h, 2*half + .036, .062, 0, 0x211710, 1);
+    sink.add('box', x - half*(1-it.value), y - .68*h, 2*half*it.value, .032, 0, 0xffcd69, 1);
+  }
+}
 
 /** The empty-handed cut is the Caller's strike, not its staff-bearing idle.
  * Hold it through the longer, silent recovery on either Bell-Arc tell. */
