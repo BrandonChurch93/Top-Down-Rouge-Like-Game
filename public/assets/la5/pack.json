@@ -131,10 +131,10 @@
   },
   {
    "file": "field-la5-phases.webp",
-   "width": 326,
-   "height": 834,
-   "bytes": 272982,
-   "sha256": "d50c425a6c2af713a5f86562f8b78bd981ba20f6b5945ebce2e7862d3de26ced"
+   "width": 978,
+   "height": 857,
+   "bytes": 808880,
+   "sha256": "3d6ca1089817500a0846e8f2df20ceef90fe48f14bd950fff07f7663db36f976"
   }
  ],
  "parts": {
@@ -3729,7 +3729,7 @@
   "field-la5/enemy_la5_the_winter_sovereign_phase2": {
    "sheet": 16,
    "x": 3,
-   "y": 3,
+   "y": 329,
    "w": 320,
    "h": 272,
    "wL": 3.247595,
@@ -3742,8 +3742,8 @@
   },
   "field-la5/enemy_la5_the_winter_sovereign_phase3": {
    "sheet": 16,
-   "x": 3,
-   "y": 281,
+   "x": 329,
+   "y": 329,
    "w": 320,
    "h": 272,
    "wL": 3.247595,
@@ -3756,8 +3756,8 @@
   },
   "field-la5/enemy_la5_the_winter_sovereign_tell": {
    "sheet": 16,
-   "x": 3,
-   "y": 559,
+   "x": 655,
+   "y": 329,
    "w": 320,
    "h": 272,
    "wL": 3.247595,
@@ -3766,6 +3766,90 @@
    "ay": 1,
    "from": [
     "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_avalanche_ettin_tell": {
+   "sheet": 16,
+   "x": 303,
+   "y": 3,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_crag_wyvern_matriarch_tell": {
+   "sheet": 16,
+   "x": 655,
+   "y": 607,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_draugr_sled_robber_tell": {
+   "sheet": 16,
+   "x": 329,
+   "y": 607,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_frostbow_draugr_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_icebound_mortarman_tell": {
+   "sheet": 16,
+   "x": 593,
+   "y": 3,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_tell.png"
+   ]
+  },
+  "field-la5/enemy_la5_mammoth_bull_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 607,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_tell.png"
    ]
   }
  },
@@ -4228,7 +4312,13 @@
   "assets-src/walls-la5/part.json": "1e62b2b90fb68bd3824991c7d2e6e0d666e3e8b626b872269bcd8b977dd24e95",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2.png": "71f3d679fddd8a29450230eea8ce62e6e2a54149203f2091f4dcda3d90318eb6",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba",
+  "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_tell.png": "34e03b9ef79edaa142c62ad2f2eaef9e257a8e0552c21c034326f5a11e6ce83e",
+  "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_tell.png": "b8a7e8f331b4e2ec72ef5eef014de00a63b1d4df959cc0e8ca8e4eee0d273077",
+  "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_tell.png": "fbf5d58f660ef06301cae25d86f5e906da1906e8798efbdc4a59cbedce3fef99",
+  "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_tell.png": "6bf295416f1f59b28ba214519dcc9a12760b9971dec3c9920984471a51bb2d8f",
+  "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_tell.png": "c5d5bccdb3421a28daf63ac5c98201da680a001ea97d85075a45f70d7dbcc98e",
+  "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_tell.png": "44c9fc20adf606dea4d13f8e8e9cfd23d19def5c4aa3d91c0351e52e10b035f5"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -4300,7 +4390,13 @@
   "assets-src/walls-la5/original/LA5.png": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2.png": "71f3d679fddd8a29450230eea8ce62e6e2a54149203f2091f4dcda3d90318eb6",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba",
+  "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_tell.png": "34e03b9ef79edaa142c62ad2f2eaef9e257a8e0552c21c034326f5a11e6ce83e",
+  "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_tell.png": "b8a7e8f331b4e2ec72ef5eef014de00a63b1d4df959cc0e8ca8e4eee0d273077",
+  "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_tell.png": "fbf5d58f660ef06301cae25d86f5e906da1906e8798efbdc4a59cbedce3fef99",
+  "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_tell.png": "6bf295416f1f59b28ba214519dcc9a12760b9971dec3c9920984471a51bb2d8f",
+  "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_tell.png": "c5d5bccdb3421a28daf63ac5c98201da680a001ea97d85075a45f70d7dbcc98e",
+  "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_tell.png": "44c9fc20adf606dea4d13f8e8e9cfd23d19def5c4aa3d91c0351e52e10b035f5"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -4331,5 +4427,5 @@
    "memoryBytes": 5424000
   }
  },
- "memoryBytes": 41382548
+ "memoryBytes": 43647596
 }
