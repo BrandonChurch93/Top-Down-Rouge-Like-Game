@@ -9,6 +9,7 @@ import { buildModules, createSim, type LevelId } from '../../../src/sim';
 import { shapeOfLevel } from '../../../src/sim/field/maps';
 import { frameInfo, install, leave, lookFor } from '../../../src/world';
 import { BED_SEEDS, start } from '../../sim/integration/bed';
+import { enter, lordFixture, ticks, toGate } from '../../sim/boss/lords/helpers';
 
 // The ordinary door chooses the active groups. Only replace the network and GPU.
 vi.mock('pixi.js', () => ({
@@ -74,3 +75,51 @@ it('the Mire loads its base independently of giant groups and paints the deck on
     expect(lookFor('ground', 'LA3', '')).toBeNull();
   }
 }, 60_000);
+
+it('the Baron drains the fixed seal only on the second break and leaves the gutters exposed', async () => {
+  vi.stubGlobal('document', {});
+  vi.stubGlobal('fetch', async (url: string) => new Response(readFileSync(join('public', url))));
+  const door = install('/assets/');
+  expect(await door.enter('LA3.10')).toBe(true);
+  const f = lordFixture({ land: 3 });
+  const body = enter(f);
+  const model = new SceneModel();
+  const sample = (elapsed: number, unlocked = false) => {
+    ticks(f, elapsed);
+    model.tick(f.state, []);
+    const ground = asWorldItem(model.list(f.state, 0).find(i => i.kind === 'ground')!);
+    const ring = ground.lordRing!;
+    const fight = f.state.boss!;
+    const painter = lookFor(ground.kind, ground.look, ground.form)!;
+    let water = 0, channels = 0;
+    // Supply the scene's gate fields from the actual fight at this tick.
+    painter({ ...ground, lordRing: unlocked ? undefined : ring, picture: fight.phase,
+      state: fight.stage, stateSince: body.act?.since, until: body.act?.until }, {
+      now: f.state.clock.tick,
+      add() {},
+      picture(key, x, y, width) {
+        if (!key.startsWith('floor-la3/pool_')) return;
+        const distance = Math.hypot(x - ring.x, y - ring.y);
+        if (distance === 0) water = width;
+        else if (distance < 3) channels++;
+      },
+    });
+    return { water, channels };
+  };
+  const full = sample(0);
+  expect(full.water).toBeGreaterThan(0);
+  expect(full.channels).toBe(0);
+  toGate(f);
+  expect(sample(120)).toEqual(full);
+  toGate(f);
+  expect(sample(50)).toEqual(full);
+  const falling = sample(26);
+  expect(falling.water).toBeLessThan(full.water);
+  const drained = sample(26);
+  expect(drained.water).toBeLessThan(falling.water);
+  expect(drained.water).toBeGreaterThan(0);
+  expect(drained.channels).toBe(4);
+  expect(sample(18)).toEqual(drained);
+  expect(sample(0, true).water).toBe(0);
+  door.leave('LA3.10');
+});
