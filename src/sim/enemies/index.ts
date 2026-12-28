@@ -2012,10 +2012,10 @@ function childForm(parent: Enemy | null): 'helper' | 'regular' {
  * cannot pass (the manager's BUILD-55, point 6 (f), Dec 4, 2026): the wall of a locked ring, and for a body
  * that flies the map's (ENEMIES-behaviours.md l.436, "cannot leave the playable world or cross an arena wall").
  */
-function legalBirth(state: State, ctx: Ctx, def: BodyDef, pos: Vec): boolean {
-  if (!insideRing(state, pos, def.radius)) return false;
-  if (def.flies) return insideBounds(state.field.bounds, pos.x, pos.y, def.radius);
-  const free = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius);
+function legalBirth(state: State, ctx: Ctx, def: BodyDef, pos: Vec, radius = def.radius): boolean {
+  if (!insideRing(state, pos, radius)) return false;
+  if (def.flies) return insideBounds(state.field.bounds, pos.x, pos.y, radius);
+  const free = ctx.modules.field.freePlace?.(state, ctx, pos, radius);
   return free === undefined || (free.x === pos.x && free.y === pos.y);
 }
 
@@ -2107,6 +2107,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // born"): its place under the cap was taken at the tell, and it is spent here, the told place's own or
       // else the first.
       const told = parent !== null && !parent.gone ? birthsOf(parent) : [];
+      // Splitter children reuse the parent's body id, not its feet. Both the
+      // birth check and spawn's freePlace must use the painted child's radius.
+      const broodRadius = small ? ctx.data.number(`enemy_${small.hpClass.toLowerCase()}_body_radius_L` as SettingName) : def.radius;
       if (told.length > 0) {
         let at = 0;
         for (let i = 0; i < told.length; i += PAIR) if (told[i] === pos.x && told[i + 1] === pos.y) at = i;
@@ -2139,13 +2142,16 @@ export function hostOf(state: State, ctx: Ctx): Host {
         if (birthRoom(state, null) === 0) return null;
         // The place is legal when a ground body stands free there (the field's own answer): a child is never
         // moved to another place, it is not born.
-        if (!legalBirth(state, ctx, def, pos)) return null;
+        if (!legalBirth(state, ctx, def, pos, broodRadius)) return null;
       }
       // PICK (ENEMIES-behaviours.md l.343, l.367 name a child's class and no health step of the minute): a
       // child takes the share of its class's health its living parent came with, the whole when none lives.
       const hpMult = parent !== null && parent.maxHp > 0 ? parent.maxHp / defOf(parent).hp : 1;
       const of = parent !== null ? parent.id : small ? small.of : -1;
-      const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
+      const child = enemies.spawn(state, ctx, {
+        body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1,
+        ...(of >= 0 ? { parent: of } : {}), ...(small ? { broodRadius } : {}),
+      });
       const ai = aiOf(child);
       ai.parent = of;
       // A body born of another body carries no coin (ENEMIES-behaviours.md l.369, of a Summoner's summons:
@@ -2161,7 +2167,6 @@ export function hostOf(state: State, ctx: Ctx): Host {
         child.hpClass = small.hpClass;
         child.maxHp = ctx.data.number(`hp_${size}` as SettingName);
         child.hp = child.maxHp;
-        child.radius = ctx.data.number(`enemy_${size}_body_radius_L` as SettingName);
         child.hurtRadius = ctx.data.number(`enemy_${size}_hurt_radius_L` as SettingName);
         child.contactClass = 'Graze';
         ai.small = 1;
@@ -2871,7 +2876,7 @@ export const enemies: EnemiesModule = {
   // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
   promisedBirths: (state: State): number => promisedBirths(state, null),
 
-  spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
+  spawn(state: State, ctx: Ctx, request: SpawnRequest & { broodRadius?: number }): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
     const maxHp = def.hp * request.hpMult;
     // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
@@ -2881,7 +2886,8 @@ export const enemies: EnemiesModule = {
     // points"; contract 2, FieldModule.freePlace): the field gives the place nearest the one asked where the
     // body is free, the place itself when it is. A body that flies is left where it was asked.
     // A part (contract 3A3) is planted where its holder's card says: it blocks nothing and is not moved.
-    const at = def.flies || request.form === 'part' ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, def.radius) ?? request.pos;
+    const radius = request.broodRadius ?? def.radius;
+    const at = def.flies || request.form === 'part' ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, radius) ?? request.pos;
     const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
@@ -2892,7 +2898,7 @@ export const enemies: EnemiesModule = {
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
       pos: { x: at.x, y: at.y }, prev: { x: at.x, y: at.y }, vel: { x: 0, y: 0 },
-      radius: def.radius, hurtRadius: def.hurtRadius, hp: request.hp ?? maxHp, maxHp,
+      radius, hurtRadius: def.hurtRadius, hp: request.hp ?? maxHp, maxHp,
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
     });
