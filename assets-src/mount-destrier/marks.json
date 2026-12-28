@@ -756,6 +756,14 @@
   "assets-src/mount-destrier/holy/rayed-ring.png": {
    "original": "assets-src/mount-destrier/original/t3_halo.png",
    "sha256": "4346e4ea48622a6c5d4dbff0d9bdfb090ba6142da0cf54ed9c10289a80ba3fae"
+  },
+  "assets-src/mount-destrier/halo/thin-halo.png": {
+   "original": "assets-src/mount-destrier/original/t2_wing.png",
+   "sha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "assets-src/mount-destrier/halo/bright-halo.png": {
+   "original": "assets-src/mount-destrier/original/t2_wing.png",
+   "sha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
   }
  }
 }
