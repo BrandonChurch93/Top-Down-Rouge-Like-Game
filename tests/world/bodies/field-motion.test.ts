@@ -16,11 +16,12 @@ const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 
 it('keeps plain and tougher wolves independent through movement, attacks and falling', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const toughKey = 'field-la2-tough/' + look;
   const frames: Record<string, PackJson['frames'][string]> = {};
   for (const suffix of ['', '_stride', '_tell', '_strike', '_fall']) {
     const pose = key + suffix;
     frames[pose] = pack.frames[pose]!;
-    frames[pose + '_tough'] = { ...frames[pose]!, ax: 0.2, ay: 0.6, w: 17 };
+    frames[toughKey + suffix] = { ...frames[pose]!, ax: 0.2, ay: 0.6, w: 17 };
   }
   const cuts = { ...pack, frames };
   const plain = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular', id: 1,
@@ -41,28 +42,28 @@ it('keeps plain and tougher wolves independent through movement, attacks and fal
   }
   hold(cuts);
   try {
-    expect(pair()).toEqual([key, key + '_tough']);
+    expect(pair()).toEqual([key, toughKey]);
     plain.speed = tough.speed = 3;
     tough.id = 3; // Both on the forward half of their stride at tick zero.
-    expect(pair()).toEqual([key + '_stride', key + '_stride_tough']);
+    expect(pair()).toEqual([key + '_stride', toughKey + '_stride']);
     plain.speed = tough.speed = 0;
     for (const state of ['tell', 'strike']) {
       plain.state = tough.state = state;
-      expect(pair()).toEqual([key + '_' + state, key + '_' + state + '_tough']);
+      expect(pair()).toEqual([key + '_' + state, toughKey + '_' + state]);
     }
     for (const form of ['event', 'child']) {
       tough.form = form;
-      expect(pair()[1]).toBe(key + '_strike_tough');
+      expect(pair()[1]).toBe(toughKey + '_strike');
     }
     for (const form of ['boss', 'elite', 'namedElite', 'lord']) {
       tough.form = form;
-      expect(pair()[1]).not.toContain('_tough');
+      expect(pair()[1]).not.toContain('-tough/');
     }
     tough.form = 'regular';
     plain.deadAt = tough.deadAt = 0;
     const settled = Math.ceil(ticksOf(regularClipTable().deathS) * 0.65);
-    expect(pair(settled)).toEqual([key + '_fall', key + '_fall_tough']);
-    drop({ ...pack, frames: { [key + '_fall_tough']: frames[key + '_fall_tough']! } });
+    expect(pair(settled)).toEqual([key + '_fall', toughKey + '_fall']);
+    drop({ ...pack, frames: { [toughKey + '_fall']: frames[toughKey + '_fall']! } });
     expect(pair(settled)).toEqual([key + '_fall', key + '_fall']);
   } finally { drop(cuts); }
 });
