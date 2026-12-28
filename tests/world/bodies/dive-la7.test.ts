@@ -1,10 +1,45 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA7 } from '../../../src/world/bodies/dive-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it('flutters above the hooks on both free-orbit cuts until the dive commits', () => {
+  for (const level of [4, 6]) {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    bed.state.meta.level = { ...bed.state.meta.level, land: 7, level };
+    const { x, y } = bed.state.rider.pos;
+    const e = bed.put(bodyId(bed.data, 'LA7', 'Gorget Moth'), 'regular', { x: x - 6, y });
+    const scene = new SceneModel();
+    const base = (level === 6 ? 'field-la7-tough/' : 'field-la7/') + e.body;
+    const signs = new Set<number>();
+    for (let i = 0; i < bed.ctx.ticks(8); i++) {
+      bed.step();
+      scene.tick(bed.state, []);
+      const q = scene.list(bed.state, 1).find(v => v.kind === 'enemy' && v.id === e.id);
+      if (!q) continue;
+      const sink = recorder(0, bed.state.clock.tick).sink;
+      const draw = (patch: Partial<typeof q> = {}, key = base) =>
+        diveBendLA7({ ...q, ...patch }, sink, key, q.x, q.y, 1.58, 1, 0);
+      if (e.act) {
+        expect(draw()).toBeUndefined();
+        break;
+      }
+      const bend = draw()!;
+      expect(bend.from).toBeLessThan(-.36);
+      expect(draw({}, base + '_stride')).toEqual(bend);
+      expect(draw({ heldSince: bed.state.clock.tick })).toBeUndefined();
+      expect(draw({ flags: FLAG.reduceMotion })).toBeUndefined();
+      expect(draw({ state: 'tell' })).toBeUndefined();
+      signs.add(Math.sign(bend.dy));
+    }
+    expect(signs).toEqual(new Set([-1, 1]));
+    expect(e.act?.card).toBe('Dive, Flier');
+  }
+});
 
 function moth(level: number) {
   const bed = makeBed(undefined, VIEW_OF_ONE);
