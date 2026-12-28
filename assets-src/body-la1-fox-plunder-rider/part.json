@@ -292,6 +292,24 @@
       "from": "original/t1_fall.png"
     },
     {
+      "name": "cart-1",
+      "file": "keys/cart-1.png",
+      "from": "original/EN10-take-2.png",
+      "anchor": [
+        600,
+        600
+      ]
+    },
+    {
+      "name": "crown-1",
+      "file": "keys/crown-1.png",
+      "from": "original/EN10-take-2.png",
+      "anchor": [
+        600,
+        600
+      ]
+    },
+    {
       "name": "edge-rider-rest-1",
       "file": "edge/rider-rest-1.png",
       "from": "original/t1_rider.png"
@@ -569,6 +587,24 @@
       "name": "edge-death-4",
       "file": "edge/death-4.png",
       "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-cart-1",
+      "file": "edge/cart-1.png",
+      "from": "original/EN10-take-2.png",
+      "anchor": [
+        600,
+        600
+      ]
+    },
+    {
+      "name": "edge-crown-1",
+      "file": "edge/crown-1.png",
+      "from": "original/EN10-take-2.png",
+      "anchor": [
+        600,
+        600
+      ]
     }
   ],
   "looks": [
@@ -669,6 +705,12 @@
           "death-2",
           "death-3",
           "death-4"
+        ],
+        "cart": [
+          "cart-1"
+        ],
+        "crown": [
+          "crown-1"
         ]
       }
     }

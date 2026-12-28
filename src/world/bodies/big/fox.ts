@@ -31,13 +31,13 @@ import type { WorldItem, WorldSink } from '../../../contracts/world';
 import { FLAG } from '../../sheets/words';
 import type { Clip } from '../clip';
 import { keyAt } from '../clip';
-import { hitLookOf, reducedHitTint, stepHz } from '../plan';
+import { drawnLengthL, hitLookOf, reducedHitTint, stepHz } from '../plan';
 // of the regular bodies' file the TYPE alone: that file opens the world's door as it loads, and the door reads
 // this file's FOX_PART while it does (./index.ts), so a file that loaded this one first met the door half made
 // (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
 import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, bigPoseAt, blowMoment, even, holds, recoiled, walkKept } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, bigTell, blowMoment, even, holds, recoiled, walkKept } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -219,8 +219,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
         const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
         return thrown(back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
       }
-      // PICK (Cart Fishtail, R4, is the stronger form's, and the stronger form is not painted): he rides on; the
-      // rules' own mark tells the attack. A false tell of another card would be worse than none.
+      // R4: the gallop continues. The independently hitched cart plays the card (layRegalia).
       return thrown(back(riding(at, now, 'ride', 0, since), at), at, now);
     }
     // The opening, and its two lead-ins (the head of this file).
@@ -302,7 +301,8 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
   };
   // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.165): "a short spray and a ring of coins, fading";
   // the ring is his own layer's (layRing below), the spray the effects painter's, called by the big bodies' painter
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys), spray: true };
+  const cartTell = bigTell(kit.cart.tellS, ticksOf(kit.cart.tellS), SWERVE.length, times);
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys, cartTell), spray: true };
 }
 
 /** The colour a picture is laid in where nothing tints it. */
@@ -401,11 +401,78 @@ function layRing(part: PartName, coin: string, shadowFrame: string, frames: Fram
  * the big bodies' own painter wherever it paints him. A part that names no coin holds nothing.
  * The game's line of him (./index.ts) is not touched: it asks the big bodies' painter for his body, as before.
  */
-function coinsBehind(part: PartName, deathKeys: number): BigBody['behind'] {
+function coinsBehind(part: PartName, deathKeys: number, cartTell: Clip): BigBody['behind'] {
   const coins = saddlesOf(part as SaddledPart).coins;
   if (coins === undefined) return undefined;
   const last = `death-${deathKeys}`;
-  return (frames, shadow) => (item, sink, pose, scale, alpha) => layCoins(part, coins, last, shadow, frames, item, sink, pose, scale, alpha);
+  return (frames, shadow) => (item, sink, pose, scale, alpha) => {
+    if (part === FOX_PART && item.picture === STRONGER_PICTURE) layRegalia(frames, item, sink, pose, scale, alpha, cartTell);
+    layCoins(part, coins, last, shadow, frames, item, sink, pose, scale, alpha);
+  };
+}
+
+// EN10-3 take 2. Pins at the base of the crown, measured from the feet in the original
+// 521px Fox key space, not world units. It sits behind the ears; the rider layer's pin
+// rides the same saddle. From death-2 he has tumbled off and the crown is loose in the spill.
+const CROWN: Readonly<Record<string, readonly [number,number]>> = {
+  'death-1':[97,-401],
+  'entry-1':[93,-372], 'entry-2':[50,-392], 'entry-3':[1,-472], 'entry-4':[77,-396],
+  'escape-1':[48,-529], 'escape-2':[87,-337], 'escape-3':[-1,-430],
+  'flinch-1':[95,-391], 'flinch-2':[72,-388], 'flinch-3':[12,-481],
+  'gore-recovery-1':[34,-427], 'gore-recovery-2':[45,-483], 'gore-recovery-3':[41,-446],
+  'gore-strike-1':[96,-284], 'gore-strike-2':[64,-485],
+  'gore-tell-1':[-20,-439], 'gore-tell-2':[72,-372], 'gore-tell-3':[74,-300],
+  'headoff-1':[-81,-536], 'headoff-2':[-83,-538], 'headoff-3':[48,-481], 'headoff-4':[24,-537],
+  'open-1':[3,-447], 'open-2':[-16,-447],
+  'rider-caltrop-recovery-1':[43,-465], 'rider-caltrop-recovery-2':[53,-491], 'rider-caltrop-recovery-3':[57,-452],
+  'rider-caltrop-strike-1':[49,-478], 'rider-caltrop-tell-1':[43,-460], 'rider-caltrop-tell-2':[55,-450], 'rider-caltrop-tell-3':[38,-484],
+  'rider-knife-recovery-1':[28,-462], 'rider-knife-recovery-2':[35,-447], 'rider-knife-recovery-3':[63,-425],
+  'rider-knife-strike-1':[36,-453], 'rider-knife-tell-1':[28,-496], 'rider-knife-tell-2':[-36,-470], 'rider-knife-tell-3':[-36,-465],
+  'rider-rest-1':[34,-489], 'rider-rest-2':[64,-457], 'rider-ride-1':[48,-469], 'rider-ride-2':[55,-469],
+};
+
+// Hitch (x,y) in key pixels and share of the tilt limit. The swing never moves the
+// world body or its cone. LR79: extra tell time holds the final swerving pose.
+type Hitch = readonly [number,number,number];
+const RUN_CART: Hitch = [-153,-158,0];
+const SWERVE: readonly Hitch[] = [[-150,-163,0.25],[-165,-180,0.6],[-179,-203,1]];
+const SWEEP: readonly Hitch[] = [[-176,-165,-1]];
+const RIGHT: readonly Hitch[] = [[-168,-171,0.65],[-156,-149,-0.25],RUN_CART];
+function hitchAt(item: WorldItem, now: number, cartTell: Clip): Hitch {
+  if (item.card !== 'R4' || item.stateSince === undefined || item.until === undefined) return RUN_CART;
+  const word = item.deadAt === undefined ? item.state : item.diedIn;
+  const keys = word === 'tell' ? SWERVE : word === 'strike' ? SWEEP :
+    word === 'recovery' || word === 'recover' ? RIGHT : undefined;
+  if (!keys || item.until <= item.stateSince) return RUN_CART;
+  const elapsed = Math.floor(item.deadAt ?? now) - item.stateSince;
+  const index = word === 'tell' ? keyAt(cartTell, elapsed) : Math.floor(elapsed * keys.length / (item.until - item.stateSince));
+  return keys[clamp(index,0,keys.length-1)]!;
+}
+
+function layRegalia(frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number, cartTell: Clip): void {
+  const unit = drawnLengthL('Boss') / 521, side = item.facing;
+  const now = sink.now ?? 0;
+  const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
+  const tint = reducedHitTint();
+  const lay = (key: string, x: number, y: number, rot: number, tall: number) => {
+    const frame = frames(`${FOX_PART}/${key}`), rim = frames(`${FOX_PART}/edge-${key}`);
+    if (!frame || !rim) return;
+    sink.picture(`${FOX_PART}/${key}`, x, y, frame.wL*scale*side, frame.hL*scale*tall, rot, WHITE, alpha, frame.ax, frame.ay);
+    sink.picture(`${FOX_PART}/edge-${key}`, x, y, rim.wL*scale*side, rim.hL*scale*tall, rot, WHITE, alpha, rim.ax, rim.ay);
+    if (hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks))) {
+      layShape(sink, frames, FOX_PART, key, frame, p => [p.wL*scale*side,p.hL*scale*tall], x, y, rot,
+        hit === 'tint' ? tint.rgb : hitPulseRgb(), hit === 'tint' ? alpha*tint.alpha : alpha);
+    }
+  };
+  // In death-3 the baked chest bursts; no second intact cart behind the wreck.
+  if (pose.clip === DEATH && pose.key >= 2) return;
+  const [cx,cy,turn] = pose.clip === DEATH ? RUN_CART : hitchAt(item,now,cartTell);
+  lay('cart-1',item.x+cx*unit*side*scale,item.y+cy*unit*scale,turn*side*codeMotionOfBig().tiltRad,1);
+  const pin = CROWN[pose.over?.frame ?? pose.frame];
+  if (!pin) return;
+  const tall = 1 + pose.squash, rot = pose.tilt*side;
+  const x = pin[0]*unit*scale*side, y = (pin[1]*unit+(pose.over?.dy ?? 0))*scale*tall;
+  lay('crown-1',item.x+x*Math.cos(rot)-y*Math.sin(rot),item.y+x*Math.sin(rot)+y*Math.cos(rot),rot,tall);
 }
 
 /**
