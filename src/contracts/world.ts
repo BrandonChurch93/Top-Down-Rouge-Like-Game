@@ -388,6 +388,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly starterId?: string | undefined;
   /** Signed screen sweep of the held Greatsword, from wind-up through recovery. */
   readonly swordSweep?: number | undefined;
+  /** The seated knight's committed side for this Greatsword cut. The mount still uses facing. */
+  readonly swordFacing?: 1 | -1 | undefined;
   /** Aim in screen radians and string tension, only while drawing or loosing. */
   readonly bowShot?: { angle: number; pull: number } | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */

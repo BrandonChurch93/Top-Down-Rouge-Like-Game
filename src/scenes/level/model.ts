@@ -2466,7 +2466,17 @@ export class SceneModel {
       // painter's find of Dec 13, 2026, 7:45:58 AM MT): the rules keep a side cut's facing from its wind-up
       // (src/sim/weapons/greatsword.ts, `faced`), so its middle stands while his aim turns; read anew on each
       // tick the sense turned to its mirror inside the cut. To undo: say it on every tick, as before.
-      if (first) seen.sense = senseFirstSeen(sh, this.shapesSeen, now, aimAngle(state));
+      if (first) {
+        const previous = matchingSector(sh, this.shapesSeen, now);
+        seen.sense = previous?.sense ?? sweepSense(sh, aimAngle(state));
+        // A tell and its live cut are separate shapes. Keep the seated knight
+        // facing the same way across both, but let a new tell choose again.
+        if (sh.weapon === 'greatsword' && sh.shape.kind === 'sector' && roundAngle(sh) === undefined) {
+          const held = sh.phase === SHAPE_TELL ? undefined : previous?.swordFacing;
+          const x = wayForward(state).x;
+          seen.swordFacing = held ?? (x === 0 ? state.rider.facing : x < 0 ? -1 : 1);
+        }
+      }
       // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
       // 7:56 AM MT; src/contracts/world.ts, WorldItem.firstAngle): the rules turn a whole round with his
       // facing on every step (src/sim/weapons/greatsword.ts), so a painter that sweeps once round from `angle`
@@ -4237,6 +4247,7 @@ export class SceneModel {
     it.mountId = undefined;
     it.starterId = undefined;
     it.swordSweep = undefined;
+    it.swordFacing = undefined;
     it.bowShot = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
@@ -5952,7 +5963,9 @@ export class SceneModel {
     if (r.starterId === 'greatsword') {
       for (const sh of state.shapes ?? NO_SHAPES) {
         if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
-        const sense = this.shapesSeen.get(sh.id)?.sense ?? sweepSense(sh, aimAngle(state));
+        const seen = this.shapesSeen.get(sh.id);
+        const sense = seen?.sense ?? sweepSense(sh, aimAngle(state));
+        r.swordFacing = seen?.swordFacing;
         const t = clamp01((now + a - sh.from) / Math.max(1, sh.until - sh.from));
         // Draw back on the tell, pass through guard, then settle before the next tell.
         r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
@@ -7947,6 +7960,7 @@ interface WingBox { id: number; slot: number; form: string; x: number; y: number
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
+  swordFacing?: 1 | -1 | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
   firstAngle: number | undefined;
   /**
@@ -8153,16 +8167,15 @@ function sweepSense(sh: WeaponShape, face: number): 1 | -1 {
  * turn inside the wind-up. Of several, the one the scene saw first. To undo: the loop (every sector first
  * seen then says the sense by the aim of its own first tick).
  */
-function senseFirstSeen(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>, now: number, face: number): 1 | -1 {
+function matchingSector(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>, now: number): SeenShape | undefined {
   const s = sh.shape;
   if (s.kind === 'sector') {
     for (const [id, was] of seenAll) {
       const it = was.item;
       if (id === sh.id || was.tick < now - 1 || it.shape !== 'sector') continue;
-      if (it.value === sh.slot && it.angle === s.dir && it.arc === s.halfAngle) return was.sense;
+      if (it.value === sh.slot && it.angle === s.dir && it.arc === s.halfAngle) return was;
     }
   }
-  return sweepSense(sh, face);
 }
 
 /**
