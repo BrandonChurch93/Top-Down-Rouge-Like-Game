@@ -46,3 +46,42 @@ it.each([
   }
   throw new Error('No free step: '+[...states].join(','));
 });
+
+it('Hollowmoon banks in free air, beats at hover and leaves the actual perch and releases alone', () => {
+  const f = bossFixture({ level: 'LA2.7' });
+  const boss = enter(f, 2);
+  const model = new SceneModel();
+  const seen = new Set<string>();
+  for (let n = 0; n < 30*f.data.stepHz; n++) {
+    if (seen.has('bank') && !seen.has('hover') && f.state.boss?.pose === 'rest') rideRound(f, boss.radius, 0);
+    tick(f);
+    model.tick(f.state, []);
+    const row = model.list(f.state, 0).find(item => item.kind === 'enemy' && item.id === boss.id);
+    if (!row) continue;
+    const now = f.state.clock.tick;
+    const key = (row.picture === 2 ? 'field-la2-dread/' : 'field-la2/') + row.look;
+    const pose = (item: WorldItem = row, at = now) =>
+      travelBendLA2(item, recorder(0, at).sink, key, 0, 0, item.facing * 320/223, 1, 0);
+    if (row.pose === 'air' && row.state === 'rest') {
+      const bend = pose()!;
+      expect(bendWeight(bend, -30/223)).toBe(0);
+      expect(bendWeight(bend, -190/223)).toBe(1);
+      if (row.speed! > 0) {
+        expect(bend).not.toEqual(pose({ ...row, speed: 0 }));
+        seen.add('bank');
+      } else {
+        expect(bend).not.toEqual(pose(row, now+1));
+        seen.add('hover');
+      }
+      for (const flag of [FLAG.stunned, FLAG.reduceMotion, FLAG.open]) {
+        expect(pose({ ...row, flags: row.flags | flag })).toBeUndefined();
+      }
+    } else if (row.state !== 'toMiddle') {
+      expect(pose()).toBeUndefined();
+      if (row.state === 'perch') seen.add('perch');
+      if (row.card) seen.add('attack');
+    }
+    if (seen.size === 4) break;
+  }
+  expect([...seen].sort()).toEqual(['attack', 'bank', 'hover', 'perch']);
+});
