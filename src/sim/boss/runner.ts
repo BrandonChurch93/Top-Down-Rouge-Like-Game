@@ -663,6 +663,8 @@ export interface RunnerSeams extends BeatSeams {
    * gold cap (l.545).
    */
   cooled?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, at: Vec): { coins: number } | null;
+  /** The field pickup that actually received a cooled coin, before the rider pulls it. */
+  cooledCoin?(fight: BossFight, id: number): void;
   /** Asked when a rest ends: true keeps it in its rest another tick, fleeing. */
   holds?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
   /** Its stride's pace in L a second in place of its Run and its bursts; null for the kit's. */
@@ -797,7 +799,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       // Behind its body; or, for a signature's coins at a place, at that place.
       const pos = at ? { x: at.x + 0, y: at.y + 0 } : { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
       if (k < pouches) ctx.modules.field.place(state, ctx, { kind: 'coin', pos, gold: kit.spill.pouchGold, line: 'pouch' });
-      else ctx.modules.field.place(state, ctx, { kind: 'coin', pos, gold: kit.spill.coinGold, line: 'coin' });
+      else {
+        const placed = at && seamsFor(state)?.cooledCoin;
+        const loose = state.field.coins;
+        const count = loose.length;
+        // At the field cap the value joins an existing pickup instead.
+        const before = placed && count >= ctx.data.number('gold_pickup_field_cap') ? loose.map(c => c.gold) : null;
+        ctx.modules.field.place(state, ctx, { kind: 'coin', pos, gold: kit.spill.coinGold, line: 'coin' });
+        if (placed) {
+          const coin = before ? loose.find((c, i) => c.gold > before[i]!) : loose[count];
+          if (coin) placed(fight, coin.id);
+        }
+      }
     }
   }
 

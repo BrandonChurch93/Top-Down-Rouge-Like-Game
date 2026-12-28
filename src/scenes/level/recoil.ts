@@ -157,6 +157,29 @@ function bowChart(pull: number, sx: number, sy: number, ax: number, ay: number, 
   return { vertices, faces };
 }
 
+// The carried sword, guard and hands share the knight texture. Swing the
+// steel as one rigid piece; only the short span of sleeve behind the glove
+// takes the reach. All landmarks are relative to the saddle, including on
+// the separately trimmed edge and safety light.
+function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number, dx: number) {
+  const w = Math.abs(sx), gripX = .28, gripY = -.17;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const xs = [-ax * w, .07, .15, gripX, .31, (1 - ax) * w];
+  const ys = [-ay * sy, -.245, -.205, gripY, -.11, -.07, (1 - ay) * sy];
+  const vertices: Vertex[] = [], faces: number[][] = [];
+  for (const y of ys) for (const x of xs) {
+    const i = vertices.length, n = xs.length;
+    const u = x - gripX, v = y - gripY;
+    const steel = x > gripX || (x === gripX && y >= -.205 && y <= -.11);
+    const glove = x === .15 && y >= -.205 && y <= -.11;
+    vertices.push({ x: (ax + x / w) * WIDTH, y: (ay + y / sy) * HEIGHT,
+      dx: steel ? dx + ((c - 1) * u - s * v) * WIDTH / w : glove ? dx : 0,
+      dy: steel ? (s * u + (c - 1) * v) * HEIGHT / sy : 0 });
+    if (i >= n && i % n) faces.push([i - n - 1, i - n, i], [i - n - 1, i, i - 1]);
+  }
+  return { vertices, faces };
+}
+
 /** Seated, full-width strokes. Rotation already includes facing. The caller handles
  * the atlas and places the result at the picture anchor, with no further lean or scale. */
 export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: number, ax: number, ay: number,
@@ -175,8 +198,9 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
   const head = -14.32 * Math.PI / 180 * down * down, lance = 0.023 * down * down;
   const hc = Math.cos(head) - 1, hs = Math.sin(head);
   const tc = Math.cos(lance) - 1, ts = Math.sin(lance);
-  const bow = bend.bowPull ? bowChart(bend.bowPull, sx, sy, ax, ay, dx, dy) : undefined;
-  const vertices: Vertex[] = bow?.vertices ?? rest.pins.map(({ x, y, part }) => {
+  const weapon = bend.swordTurn !== undefined ? swordChart(bend.swordTurn, sx, sy, ax, ay, dx)
+    : bend.bowPull ? bowChart(bend.bowPull, sx, sy, ax, ay, dx, dy) : undefined;
+  const vertices: Vertex[] = weapon?.vertices ?? rest.pins.map(({ x, y, part }) => {
     if (part === 'seat') return { x, y, dx: 0, dy: 0 };
     if (part === 'collar') return { x, y, dx: COLLAR_SHARE * dx, dy: COLLAR_SHARE * dy };
     if (part === 'helm') {
@@ -190,7 +214,7 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
     return { x, y, dx: share * (TIP_SHARE * dx + tc * a - ts * b),
       dy: share * (TIP_SHARE * dy + ts * a + tc * b) };
   });
-  let faces = bow?.faces ?? rest.faces;
+  let faces = weapon?.faces ?? rest.faces;
   if (left > 0) faces = clip(vertices, faces, 'x', left, 1);
   if (right < WIDTH) faces = clip(vertices, faces, 'x', right, -1);
   if (top > 0) faces = clip(vertices, faces, 'y', top, 1);

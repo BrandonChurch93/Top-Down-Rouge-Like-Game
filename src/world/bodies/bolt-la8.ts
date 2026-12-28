@@ -1,5 +1,24 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { settingNumber } from '../../data/settings';
+
+// The same finial on the ordinary and tough S1 cuts, from the top left.
+export const cantorSocket = { u: .84, v: .391 } as const;
+const releaseReach = .06;
+
+/** Set the foot-anchored release pose, not the bolt's collision shadow.
+ * Rotate the rigid sceptre over the launch point and solve its height
+ * there. S1's bend adds .06w along the cut; reduced motion has no bend.
+ * Hand back to the regular recoil by the second key. */
+export function cantorLaunch(w: number, h: number, rot: number, phase: number, quiet: boolean) {
+  const t = quiet ? 0 : ease(phase / .5);
+  const across = (cantorSocket.u - .5 + (quiet ? 0 : releaseReach)) * w;
+  const lift = settingNumber('shot_flight_height_L');
+  const up = Math.sqrt(Math.max(0, lift*lift - across*across));
+  const startH = up / (1 - cantorSocket.v);
+  const startRot = -Math.atan2(across, up);
+  return { h: startH + (h - startH)*t, rot: startRot + (rot - startRot)*t };
+}
 
 function ease(t: number): number {
   const p = Math.max(0, Math.min(1, t));
@@ -25,7 +44,7 @@ export function boltBendLA8(item: WorldItem, sink: WorldSink, key: string,
   // open cut; follow the clock, not the sprite change, to avoid firing twice.
   let dx: number, dy: number;
   if (strike) {
-    dx = w * (.06 - .36 * ease(t / .5) + .10 * ease((t - .5) / .5));
+    dx = w * (releaseReach - .36 * ease(t / .5) + .10 * ease((t - .5) / .5));
     dy = -h * (.018 * ease(t / .5) + .04 * ease((t - .5) / .5));
   } else {
     const lower = ease(t / .33);

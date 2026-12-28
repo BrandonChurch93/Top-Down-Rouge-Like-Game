@@ -1,7 +1,42 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { eliteAttackNumber, eliteTrimNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const ink = 0x181411;
+const grasp = 'Mire Grasp, Coven Mire-Witch';
+const first = ticksOf(eliteAttackNumber(grasp, 'tell_s'));
+const second = ticksOf(eliteAttackNumber(grasp, 'tell2_s')) - first;
+const third = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimTell_s')) - first;
+const beat = ticksOf(eliteAttackNumber(grasp, 'strike_s'));
+const lastBeat = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimStrike_s'));
+
+/** One strike cut spans every eruption, including the harmless gaps.
+ * Bend through the pale wrist above the lashed raft, not the staff tip. */
+export function graspBend(it: WorldItem, sink: WorldSink, key: string,
+  w: number, h: number, rot: number): PictureBend | undefined {
+  if (it.card !== grasp || it.deadAt !== undefined || it.stateSince === undefined ||
+      it.until === undefined || sink.now === undefined ||
+      it.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable)) return;
+  const age = sink.now - it.stateSince, span = it.until - it.stateSince;
+  if (age < 0 || age >= span) return;
+  let reach: number, drop: number, wrist: number;
+  if (it.state === 'tell' && key.endsWith('/enemy_la3_coven_mire_witch_tell')) {
+    const load = Math.min(1, age / span * 1.4);
+    reach = .095 * load;
+    drop = -.105 * load;
+    wrist = 1 - 126 / 320;
+  } else if (it.state === 'strike' && key.endsWith('/enemy_la3_coven_mire_witch_strike')) {
+    // The plain cast ends before the veteran's third beat can be reached.
+    const start = age >= third ? third : age >= second ? second : 0;
+    const snap = Math.max(0, 1 - (age - start) / (start === third ? lastBeat : beat));
+    reach = .025 + .085 * snap;
+    drop = -.065 + .145 * snap;
+    wrist = 1 - 179 / 320;
+  } else return;
+  const dx = w * reach, dy = h * drop, c = Math.cos(rot), s = Math.sin(rot);
+  return { from: -.17*h, to: -wrist*h, dx: dx*c - dy*s, dy: dx*s + dy*c };
+}
 
 // Both tiers use the same foot anchor. Work in the painted cut, not the
 // ground plane: even the veteran's two extra bells are NOT the casting bell.

@@ -1,4 +1,9 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, makeFixture, STEER_GRID } from '../../../src/sim/index';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { EnemyAct } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { rangedLA7 } from '../../../src/world/bodies/ranged-la7';
@@ -50,6 +55,53 @@ it('waits out Glamour, then focuses the lantern on the locked Single Bolt throug
   bed.step(e.act!.until - bed.state.clock.tick);
   expect(draw(e.act!, bed.state.clock.tick)).toHaveLength(0);
 }, 15000);
+
+it('burns the Cap-Blight sparks inward until the single live contact, not through its smoke', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const scene = new SceneModel();
+  const { state, ctx, modules } = makeFixture({ modules: buildModules(), start: { level: 'LA7.3' } });
+  const { x, y } = state.rider.pos;
+  const e = modules.enemies.spawn(state, ctx, { body: bodyId(ctx.data, 'LA7', 'Cap-Blight Toadstool'),
+    form: 'regular', pos: { x: x + 2, y }, hpMult: 1, hp: null, slot: -1 });
+  const step = () => {
+    state.clock.tick++;
+    modules.rider.move(state, ctx);
+    modules.enemies.move(state, ctx);
+    modules.rider.takeHits(state, ctx);
+    modules.enemies.cleanUp(state, ctx);
+    scene.tick(state, ctx.takeEvents());
+  };
+  const rays = () => {
+    const body = scene.list(state, 1).find(q => q.kind === 'enemy' && q.id === e.id)!;
+    const { sink, parts } = recorder(0, state.clock.tick);
+    const frames: string[] = [];
+    sink.picture = key => { frames.push(key); };
+    fieldPainter(body.look)!(body, sink);
+    if (body.state === 'tell') expect(frames).toContain('field-la7/' + e.body + '_tell');
+    return parts.filter(p => p.shape === 'diamond' && p.colour === 0xffea93).map(p => p.sx);
+  };
+  state.rider.steer.x = STEER_GRID;
+  step();
+  state.rider.steer.x = 0;
+  for (let i = 0; !e.act && i < ctx.ticks(5); i++) step();
+  const { since, until } = e.act!, hp = state.rider.hp;
+  while (state.clock.tick < since + .8 * (until - since)) step();
+  const lit = rays();
+  expect(lit).toHaveLength(6);
+  while (state.clock.tick < until - 1) step();
+  const last = rays();
+  expect(last).toHaveLength(6);
+  expect(last.every((size, i) => size > 0 && size < lit[i]!)).toBe(true);
+  expect(state.rider.hp).toBe(hp);
+  step();
+  expect(rays()).toHaveLength(0);
+  expect(state.rider.hp).toBeLessThan(hp);
+  const blast = state.departed.find(d => d.enemyId === e.id)!.blast!;
+  while (state.clock.tick < blast.strikeUntil) step();
+  expect(state.hazards.some(h => h.ownerId === e.id && h.phase === 'live')).toBe(false);
+});
 
 it('primes all three bells through the real Lit Fuse and clears them at the retained blast cutoff', () => {
   const { bed, e, draw } = encounter('Cap-Blight Toadstool', 1);

@@ -392,6 +392,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly swordSweep?: number | undefined;
   /** The seated knight's committed side for this Greatsword cut. The mount still uses facing. */
   readonly swordFacing?: 1 | -1 | undefined;
+  /** Elevation of that aim in the seated knight's facing, positive down. */
+  readonly swordAim?: { readonly angle: number; readonly reach: number } | undefined;
   /** Aim in screen radians and string tension, only while drawing or loosing. */
   readonly bowShot?: { angle: number; pull: number } | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */
@@ -1285,6 +1287,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly smashLand?: string | undefined;
   /** Skylord obstacle, from its first shadow to the last falling chip. */
   readonly dropLand?: string | undefined;
+  /** Mortarman clusters sharing this passable footprint, including this one. */
+  readonly passingClusters?: number | undefined;
   /** A Runner's live Caltrop Spill or a Marksman's live Fall Back patch. */
   readonly spillLand?: string | undefined;
   /** Only the strong Runner's live Cart Fishtail, never a lord's R4. */
@@ -1508,6 +1512,8 @@ export interface PictureBend {
   readonly to: number;
   readonly seated?: true;
   readonly bowPull?: number;
+  /** Turn of the mounted Greatsword about the forward glove, in local radians. */
+  readonly swordTurn?: number;
 }
 
 /**

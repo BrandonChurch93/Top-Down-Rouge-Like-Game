@@ -13,6 +13,7 @@ import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, nearest, num } from '../../sim/weapons/frame';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import { sharedStatus } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
@@ -40,7 +41,7 @@ import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
-import { chainSnagOf } from '../../world/chain-snag';
+import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
@@ -716,22 +717,9 @@ export class SceneModel {
   private readonly cinderFade = ticksOf(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
-  /**
-   * THE CENSER ON THE TICK OF ITS BURST (the keeper's row O2882, the ride of the real rules;
-   * tests/scenes/level/haul-censer-ride.test.ts). MEASURED on the Smoke-Chain Bearer's own role, 3 of 3
-   * loops: on the tick of the burst the lane's hazard is spent and the haul-back is laid one tick later, so
-   * for that one tick the rules hold nothing the censer is read from, and it was gone between the censer
-   * that rolled and the censer of the haul (kegs.ts, THE CENSER HAULED BACK: "a censer gone for the tell and
-   * back for the haul would read as a fault"). Kept here: the last tick his censer rolled, its hazard, his
-   * body, the lane's far end, the way back toward him and its half width.
-   * PICKS: (1) for ONE tick after the last it rolled, and only while his body stands and no haul of his is
-   * told, the censer is listed lying at the lane's far end, turned toward him, not hauled: as the haul's own
-   * item lies while told, so nothing moves when the haul is laid. To undo: `tick` never set (tick()).
-   * (2) Under the number it rolled by, since the haul's number is not yet given. (3) The Bearer alone, by the
-   * Bestiary's id (kegs.ts, HAUL_BOSS): a Fuse Roll's keg of another Bombardier bursts and is gone, as before.
-   * (4) No chain on that tick: the chain is listed with the haul's own hazard (kegs.ts, THE CHAIN).
-   */
-  private readonly censerRolled = { tick: -1, id: 0, owner: 0, x: 0, y: 0, half: 0, heading: 0 };
+  // Reuse the rolling prop's identity on the landing tick. Only the
+  // live burst decides whether and where to draw it (censerImpactOf).
+  private readonly censerRolled = { tick: -1, id: 0, owner: 0 };
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
   private readonly rollsNow: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }[] = [];
   /**
@@ -2144,14 +2132,9 @@ export class SceneModel {
         kept.flown = roll.flown;
         kept.tick = now;
       } else kept.flown = roll.flown;
-      // The Bearer's censer (censerRolled): where it rolls to, kept for the tick of its burst; a haul of his ends it.
-      const last = this.censerRolled;
-      if (roll.hauled) {
-        if (h.ownerId === last.owner) last.tick = -1;
-      } else if (roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+      if (!roll.hauled && roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+        const last = this.censerRolled;
         last.tick = now; last.id = h.id; last.owner = h.ownerId;
-        last.x = roll.x0 + roll.ux * roll.length; last.y = roll.y0 + roll.uy * roll.length;
-        last.half = roll.half; last.heading = Math.atan2(-roll.uy, -roll.ux);
       }
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
@@ -2453,7 +2436,10 @@ export class SceneModel {
       shapeInto(it, sh);
       if (sh.snared) {
         // Only a real root can hold the iron. Boss slows and lethal hits leave the ordinary short fade.
-        const caught = sh.snared.filter(id => stillCaught(state, id));
+        const caught = sh.snared.flatMap(id => {
+          const until = catchUntil(state, id);
+          return until === undefined ? [] : [{ id, until }];
+        });
         if (caught.length) seen.caught = caught;
       }
       // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
@@ -2484,8 +2470,9 @@ export class SceneModel {
         // facing the same way across both, but let a new tell choose again.
         if (sh.weapon === 'greatsword' && sh.shape.kind === 'sector' && roundAngle(sh) === undefined) {
           const held = sh.phase === SHAPE_TELL ? undefined : previous?.swordFacing;
-          const x = wayForward(state).x;
+          const { x, y } = wayForward(state);
           seen.swordFacing = held ?? (x === 0 ? state.rider.facing : x < 0 ? -1 : 1);
+          seen.swordAim = held === undefined ? Math.atan2(y, Math.abs(x)) : previous?.swordAim;
         }
       }
       // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
@@ -2517,21 +2504,30 @@ export class SceneModel {
       seen.tick = now;
     }
     this.wingSwept(state, now);
-    // A catch removes the shot this tick. Reuse its retained drawing rather
-    // than spawning a second blade. A twin stopped at a ridge stays there.
+    // Both terminal beats remove a shot. Give each missing twin just one
+    // destination: the moving hand or the precise point of terrain contact.
     for (const e of events) {
-      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || e.beat !== 'catch') continue;
+      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || (e.beat !== 'catch' && e.beat !== 'end')) continue;
       let closest: SeenShape | undefined, distance = Infinity;
       for (const seen of this.shapesSeen.values()) {
-        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state === 'catch') continue;
+        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state !== SHAPE_LIVE) continue;
         const d = Math.hypot(seen.item.x - e.pos.x, seen.item.y - e.pos.y);
         if (d < distance) { closest = seen; distance = d; }
       }
-      if (closest) closest.item.state = 'catch';
+      if (!closest) continue;
+      if (e.beat === 'catch') closest.item.state = 'catch';
+      else {
+        closest.item.state = 'blocked';
+        closest.item.x = e.pos.x;
+        closest.item.y = e.pos.y;
+        closest.item.angle = closest.glaiveBearing!;
+      }
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.caught && seen.tick < now) {
-        if (seen.caught.some(body => stillCaught(state, body))) continue;
+        // A new snap can refresh an existing root without clearing the flag between ticks.
+        // Its jaws take over immediately; the old iron must not inherit the longer timer.
+        if (seen.caught.some(body => catchUntil(state, body.id) === body.until)) continue;
         this.shapesSeen.delete(id);
         continue;
       }
@@ -3929,7 +3925,7 @@ export class SceneModel {
   }
 
   /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
-  private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
+  private solidItem(so: Solid, bounds: Bounds | undefined, barriers?: readonly Barrier[]): DrawItem {
     const sh = so.shape;
     const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
     it.look = so.class;
@@ -3979,6 +3975,14 @@ export class SceneModel {
       // tick he left and the hole as it last stood (gone-barriers.ts, passedOf), until the barrier ends.
       if (passesRider(so as Barrier)) {
         it.state = BARRIER_PASSING;
+        if (it.what === 'cluster' && barriers) {
+          let count = 0;
+          for (const b of barriers) {
+            if (b.what === 'cluster' && b.shape.x === sh.x && b.shape.y === sh.y &&
+                b.shape.r === sh.r && passesRider(b)) count++;
+          }
+          if (count > 1) it.passingClusters = count;
+        }
         it.hole = riderHole(this.drawnRider.x, this.drawnRider.y, this.riderR);
       } else {
         const passed = this.goneBarriers.passedOf(so.id);
@@ -4249,6 +4253,7 @@ export class SceneModel {
     it.backdraftBloom = undefined;
     it.smashLand = undefined;
     it.dropLand = undefined;
+    it.passingClusters = undefined;
     it.spillLand = undefined;
     it.swingLand = undefined;
     it.contactLand = undefined;
@@ -4279,6 +4284,7 @@ export class SceneModel {
     it.starterId = undefined;
     it.swordSweep = undefined;
     it.swordFacing = undefined;
+    it.swordAim = undefined;
     it.bowShot = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
@@ -5309,7 +5315,7 @@ export class SceneModel {
     const layStanding = (k: number): void => {
       const st = standing[k]!;
       st.laid = true;
-      const it = this.solidItem(st.so, bounds);
+      const it = this.solidItem(st.so, bounds, barriers);
       // Where it gives way, or a part of it is laid after the knight: its item says so, and this one is the
       // solid in its own place (kinds.ts, DrawItem.gives, givePart).
       if (st.g.gives || st.g.covers) {
@@ -5436,9 +5442,14 @@ export class SceneModel {
         if (!seen(x, y, roll.half)) continue;
         putRoll(h.id, x, y, roll.half, roll.heading, flown, h.liveAt, h.endAt);
       }
-      // The Bearer's censer on the tick of its burst (censerRolled): lying at the lane's far end, toward him.
+      // The live fuse is authoritative, including a first picture on the
+      // impact tick. Keep the old roll's identity only when we saw it.
       const last = this.censerRolled;
-      if (last.tick === now - 1 && enemyById(state, last.owner) !== undefined && seen(last.x, last.y, last.half)) putRoll(last.id, last.x, last.y, last.half, last.heading, 0, now, now);
+      const impact = censerImpactOf(state.boss, now);
+      if (impact && state.boss && enemyById(state, state.boss.enemyId)?.gone === false && seen(impact.x, impact.y, impact.half)) {
+        const id = last.tick === now - 1 && last.owner === state.boss.enemyId ? last.id : impact.id;
+        putRoll(id, impact.x, impact.y, impact.half, impact.heading, 0, now, now);
+      }
     }
     // THE FIGURES OF A ROW (row-figures.ts; Hazard.figures; the lead's ruling of Dec 6, 2026, 3:19 PM MT:
     // "the guards of the land from bodies the pack holds, each in its own walk, washed pale and see-through,
@@ -5595,7 +5606,10 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
-      if (e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling' && e.targetable)
+      // Both burrowers stay vulnerable until the underground wake. The
+      // simulation also owns the shifted deadline after a hold or Double Break.
+      if (e.targetable && !e.gone && ((e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling') ||
+          (!e.act && e.body === 'enemy_la3_mud_lurker')))
         it.digProgress = digProgress(e, now + (now < e.stunUntil ? 0 : a));
       if (e.form === 'event' || e.form === 'helper') it.fieldRecruit = this.moments.fieldRecruitOf(e.id);
       it.splitterAge = splitterAge(e, now + a);
@@ -5718,6 +5732,12 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la2_dire_wolf') {
+          // The regular has no lane mark. Its paws trail only the ground already swept.
+          const cut = state.hazards.find(h => h.owner === 'enemies' && h.ownerId === e.id &&
+            h.card === act.card && h.phase === 'live' && !seenSpent(h));
+          if (cut?.shape.kind === 'box') it.liveBox = cut.shape;
+        }
         if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
           // Follow the released capsule, never the rider or a predicted endpoint.
           const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h));
@@ -6038,6 +6058,10 @@ export class SceneModel {
         // Draw back on the tell, pass through guard, then settle before the next tell.
         r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
           : t < 2 / 3 ? -Math.cos(t * 1.5 * Math.PI) : Math.sin((1 - t) * 1.5 * Math.PI));
+        if (seen?.swordAim !== undefined) {
+          const reach = sh.phase !== SHAPE_TELL && t < 2 / 3 ? 1 : Math.abs(r.swordSweep);
+          r.swordAim = { angle: seen.swordAim, reach };
+        }
         break;
       }
     }
@@ -6181,7 +6205,7 @@ export class SceneModel {
     // own place, under him as every solid's does (R93).
     for (const st of standing) {
       if (!st.laid || !st.g.covers) continue;
-      const it = this.solidItem(st.so, bounds);
+      const it = this.solidItem(st.so, bounds, barriers);
       it.gives = st.g;
       it.givePart = 'over';
     }
@@ -7539,7 +7563,11 @@ export class SceneModel {
     if (printed && printed.preview === true) return 0;
     // The tick its tell began: the one its maker wrote (Hazard.tellAt, H6), else the first the scene saw it.
     const from = h.tellAt ?? this.hazardSeen.get(h.id) ?? now;
-    const span = h.liveAt - from;
+    // G3 fills the landing ring with the lane, then holds it through the
+    // shortened run. Its damage still starts at liveAt, when the ram lands.
+    const fullAt = h.owner === 'boss' && h.card === 'G3' && h.attack === 'Wall Breaker' &&
+      printed?.kind === 'ring' ? h.own['fullAt'] : undefined;
+    const span = (typeof fullAt === 'number' ? fullAt : h.liveAt) - from;
     return span > 0 ? clamp01((now + alpha - from) / span) : 1;
   }
 
@@ -8073,17 +8101,18 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
-function stillCaught(state: State, id: number): boolean {
+function catchUntil(state: State, id: number): number | undefined {
   const body = enemyById(state, id);
-  return !!body && !body.gone && body.hp > 0 && body.shown?.includes('root') === true;
+  return body && !body.gone && body.hp > 0 && body.shown?.includes('root') ? sharedStatus(body).rootUntil : undefined;
 }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   glaiveBearing?: number;
-  caught?: readonly number[];
+  caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
+  swordAim?: number | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
   firstAngle: number | undefined;
   /**

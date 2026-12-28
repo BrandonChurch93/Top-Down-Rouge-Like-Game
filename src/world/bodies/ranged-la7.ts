@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { codeMotionOfRegular } from './plan';
 
 const ink = 0x110e1c;
 // The cap skirts on the upright and broken-root cuts, in 159 x 280 units.
@@ -55,6 +56,10 @@ export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
   }
   // All three undersides prime together. The scene retains the strike
   // cut only for a live blast, not the harmless-to-rider Dead Fuse.
+  // W3 holds the full flare, but the visible fuse burns back to the
+  // centre of each bell until the landing ring closes.
+  const held = codeMotionOfRegular().tellLastKeyShare;
+  const fuse = release || quiet ? 1 : Math.min(1, (1 - t) / (1 - held));
   for (const [u, v, wide, tilt] of bells[release ? 1 : 0]) {
     const at = socket(u, v);
     const angle = rot + Math.sign(w)*tilt;
@@ -64,9 +69,9 @@ export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
     sink.add('disc', at.x, at.y, .79*r, (3 + 4*focus)*unit, angle, hot, 1);
     for (const side of [-1, 1]) {
       const ray = angle + Math.PI/2 + side*.49;
-      const dist = (release ? 12 + 19*t : 9)*unit;
+      const dist = (release ? 12 + 19*t : 9*fuse)*unit;
       const px = at.x + Math.cos(ray)*dist, py = at.y + Math.sin(ray)*dist;
-      sink.add('diamond', px, py, (release ? 38 : 26)*unit*focus, 9*unit, ray, hot, 1);
+      sink.add('diamond', px, py, (release ? 38 : 26)*unit*focus*fuse, 9*unit*fuse, ray, hot, 1);
     }
   }
 }

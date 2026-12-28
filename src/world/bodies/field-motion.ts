@@ -3,6 +3,7 @@
 import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
+import { gustLA4 } from '../marks/gust-la4';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
@@ -50,11 +51,13 @@ import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
+import { rimeDraw } from './bolt-la5';
 import { rangedLA6 } from './ranged-la6';
 import { rangedLA7 } from './ranged-la7';
 import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
+import { cantorLaunch } from './bolt-la8';
 import {
   bodyRadiusL, drawnLengthL, edgeAndShadow, HIT_LOOK,
   hitLookOf, reducedHitTint, stepHz,
@@ -249,6 +252,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
+  const mudDig = item.digProgress !== undefined && item.look === 'enemy_la3_mud_lurker' &&
+    !dead && !figure && !(item.flags & (FLAG.leaving | FLAG.untargetable));
   // The scene keeps a blast, not an attacker. It owns no shadow, live
   // outline, freeze box or six-tick release hold after detonation.
   if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
@@ -339,7 +344,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
-  } else if (item.digProgress !== undefined && !figure) {
+  } else if (mudDig) {
+    // Keep both claws planted. Brace, fold the head down, then bob once.
+    const beat = item.digProgress! * 3;
+    const dip = clamp(beat - 1);
+    const bob = clamp(beat - 2);
+    const depth = .12 * clamp(beat) + .34 * dip + .24 * bob - .12 * Math.sin(Math.PI * bob);
+    stretch = 1 - depth * (quiet ? .35 : 1);
+  } else if (item.digProgress !== undefined && !figure && item.look === 'enemy_la4_dune_wyrmling') {
     // Plant the foreclaws, tip the snout, then fold into the sand. Keep
     // the crest and shadow until the first genuinely buried tick.
     const p = item.digProgress;
@@ -387,7 +399,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lean = -0.15 * (1 - phase);
       stretch = 0.88 + 0.08 * phase;
     } else if (item.state === 'tell' || item.state === 'windup' || item.state === 'windUp') {
-      const load = Math.min(1, phase * 1.4);
+      const load = rimeDraw(item, key) ? 0 : Math.min(1, phase * 1.4);
       lean = -0.16 * load;
       stretch -= 0.12 * load;
     } else if (strike) {
@@ -492,20 +504,49 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     stretch += .036 * travelStride * amount;
     if (!quiet) lift += .055 * Math.max(0, travelStride);
   }
-  const h = frame.h * scale * stretch * (item.rallyRise ?? 1);
-  const x = item.x, y = item.y - lift * length, rot = face * lean;
+  let h = frame.h * scale * stretch * (item.rallyRise ?? 1), rot = face * lean;
+  const x = item.x, y = item.y - lift * length;
+  if (regular && item.state === 'strike' && item.card === 'Single Bolt, Skirmisher' &&
+      key.endsWith('/enemy_la8_choir_cantor_strike')) {
+    ({ h, rot } = cantorLaunch(w, h, rot, phase, quiet));
+  }
   if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
   const shadow = figure ? null : frameInfo(SHADOW_FRAME);
+  // Follow the locked lane even when the sprite faces across it. The
+  // recovery starts at the actual stop, including a shortened rush.
+  if (regular && !quiet && item.look === 'enemy_la4_dune_scorpion' &&
+      item.card === 'Ram, Telegraphed Charger' && (item.state === 'strike' || item.state === 'recover') &&
+      duration > 0 && elapsed >= 0 && phase < 1 / 3) {
+    const t = phase * 3, brake = item.state === 'recover';
+    const c = Math.cos(item.angle), s = Math.sin(item.angle);
+    const back = item.size * (brake ? .3 : 1.25 + t);
+    for (const side of [-1, 1]) {
+      const out = side * item.size * (.84 + t * (brake ? 1.1 : .5));
+      gustLA4(sink, x - c * back - s * out, y - s * back + c * out,
+        item.angle + side * (brake ? Math.PI / 2 : 2.8), item.size * (2 + t), 1 - t*t, item.id + side);
+    }
+  }
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
+  if (active && item.liveBox && item.look === 'enemy_la2_dire_wolf' && frameInfo('fx-pulse/streak')) {
+    // cardBox can put the long axis across the lane during takeoff.
+    // Keep the pointed end at the swept rear, even on a vertical cut.
+    const { x, y, hx, hy, w } = item.liveBox;
+    const along = Math.abs(hx * Math.cos(item.angle) + hy * Math.sin(item.angle));
+    const across = Math.abs(hy * Math.cos(item.angle) - hx * Math.sin(item.angle));
+    const depth = along > across ? along : w;
+    const width = along > across ? w : across;
+    sink.picture('fx-pulse/streak', x, y, 2 * depth, width, item.angle, 0xffd89b, alpha * .85, .5, .5);
+  }
   const land = item.look[8]!;
   let bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
+    : mudDig ? { from: -.22 * h, to: -.83 * h, dx: w * (1 - stretch) * .31, dy: h * (1 - stretch) * .32 }
     : active && canAct && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
   if (hitAge >= 0 && (free || bossBody)) {
@@ -539,7 +580,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
     if (regular || reinforcement) {
-      const socket = land === '8' && item.card === 'Single Bolt, Skirmisher' && item.state === 'strike' ? bend : undefined;
+      const socket = rimeDraw(item, key) ||
+        (land === '8' && item.card === 'Single Bolt, Skirmisher' && item.state === 'strike') ? bend : undefined;
       rangedAttacks[land]?.(item, sink, key, x + (socket?.dx ?? 0), y + (socket?.dy ?? 0), w, h, rot);
     }
     // A Plunderer always has a purse. Its optional extra coin is unrelated.

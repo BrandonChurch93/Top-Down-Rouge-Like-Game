@@ -6,10 +6,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, inheritedAttackNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { STEER_GRID } from '../../../src/sim/contract/index';
+import { chests } from '../../../src/sim/chests/index';
+import { field } from '../../../src/sim/field/index';
 import { kitOf } from '../../../src/sim/boss/kit';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, hit, inside, own, rideTo, tick, tickWithHits, tickWithWall, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -134,6 +138,63 @@ function tellBreaker(f: BossFixture, giantAt: Vec, riderAt: Vec): { l: LungeTold
   const l = own(f).chain[0]!;
   return { l, lane: laneHazard(f, l), ring: hazardById(f, own(f).endRing) };
 }
+
+it('Keep Wall Breaker: a solid near the rim shortens the charge, not the shared tell or the route to treasure', () => {
+  const where = chargerFights().filter(x => x.land === 1).at(-1)!;
+  const f = bossFixture({ level: where.level, rider: true, field: true });
+  const b = enter(f, where.fight);
+  beforePlace(f, 2);
+  const { state, ctx } = f;
+  const rim = state.boss!.ring!;
+  const rock = state.field.solids!.find(s => s.class === 'medium')!.shape;
+  rim.x = rock.x - rim.r + rock.r;
+  rim.y = rock.y;
+  const from = { x: rock.x - 4 - b.radius - rock.r, y: rim.y };
+  ctx.modules.field.solidsWindow?.(state, ctx);
+  place(f, from);
+  rideTo(f, { x: from.x + 3.2, y: rim.y });
+  tick(f);
+  expect(own(f).attack).toBe('wallbreaker');
+  const l = own(f).chain[0]!;
+  expect(l.travel).toBeCloseTo(4);
+  const lane = laneHazard(f, l), end = hazardById(f, own(f).endRing);
+  const model = new SceneModel();
+  const marks = () => {
+    model.tick(state, []);
+    const items = model.list(state, 0);
+    return [lane, end].map(h => items.find(i => i.kind === 'hazard' && i.id === h.id && !i.line && !i.edges)!);
+  };
+  state.rider.steer = { x: 0, y: STEER_GRID };
+  const mid = Math.floor((lane.tellAt! + lane.liveAt) / 2);
+  while (state.clock.tick < mid) tickWithWall(f);
+  const [warning, landing] = marks();
+  expect(landing!.t).toBeCloseTo(warning!.t);
+  while (state.clock.tick < lane.liveAt) tickWithWall(f);
+  state.rider.steer = { x: 0, y: 0 };
+  const [front, target] = marks();
+  expect(target!.t).toBe(1);
+  expect(target!.liveAt).toBe(lane.endAt);
+  expect(target!.form).toBe('tell');
+  expect(front!.liveCapsule ?? front!.liveBox).toEqual(lane.shape);
+  expect(inside(end.shape, state.rider.pos)).toBe(false);
+  const box = lane.mark!.shape;
+  if (box.kind !== 'box') throw new Error('Expected the marked charge lane');
+  expect(inside(box, state.rider.pos)).toBe(false);
+  while (state.clock.tick < lane.endAt - 1) tickWithWall(f);
+  ctx.modules.chests = chests;
+  expect(hit(f, b.maxHp * 2).killed).toBe(true);
+  expect(state.hazards.some(h => h.ownerId === b.id && h.phase === 'live')).toBe(false);
+  const chest = state.field.chests.find(c => c.source === 'boss')!;
+  for (let i = 0; i < ctx.ticks(4) && !chest.touched; ++i) {
+    const angle = Math.atan2(chest.pos.y - state.rider.pos.y, chest.pos.x - state.rider.pos.x);
+    state.rider.steer = { x: Math.round(STEER_GRID * Math.cos(angle)), y: Math.round(STEER_GRID * Math.sin(angle)) };
+    tickWithWall(f);
+    field.collect(state, ctx);
+  }
+  expect(chest.touched).toBe(true);
+  chests.open(state, ctx, chest.id);
+  expect(state.run.overlay).toMatchObject({ kind: 'chest', chestId: chest.id });
+});
 
 describe('the data of the Giant Charger', () => {
   it('the names the data gives card G3 and the Ram (DV20) hold what the plan writes, and the Ram is as long as card G3\'s lane', () => {

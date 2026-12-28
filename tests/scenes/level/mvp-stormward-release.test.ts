@@ -1,0 +1,98 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { sharedStatus, ticksOf, type Enemy } from '../../../src/sim/contract/index';
+import { taughtBodies } from '../../../src/sim/director/index';
+import { weaponLines } from '../../../src/world/effects/index';
+import { BELL_PART } from '../../../src/world/effects/open';
+import { SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../src/world/effects/snares';
+import { BED_SEEDS, data, level, start } from '../../sim/integration/bed';
+
+it('hands a live catch to Stormward with one closed jaw and the Bell pulse on the hit', () => {
+  const fused = 'stormward_snares';
+  const frames = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
+  const lines = weaponLines(name => frames[name]);
+  const model = new SceneModel();
+  const base = buildModules();
+  let runner: Enemy | undefined;
+  let fuse = false;
+  // Stage capped parents and a survivor. The outer trap catches it, then the fusion drops in the
+  // same lane before the first root ends, so its snap renews the root with no intervening free tick.
+  const sim = createSim(start, BED_SEEDS[0], 'computer', {
+    ...base,
+    weapons: { ...base.weapons, init(s, c) {
+      base.weapons.init(s, c);
+      s.build.weapons = ['thunder_bell', SNARE_LOOK].map(item => ({
+        item, rank: settingNumber('rank_cap'), form: 'base', since: 0, own: {},
+      }));
+      base.weapons.rebuild(s, c);
+    } },
+    enemies: { ...base.enemies, move(s, c) {
+      const trap = s.shapes?.filter(sh => sh.weapon === SNARE_LOOK && sh.phase === 'armed').at(-1)?.shape;
+      if (!runner && trap?.kind === 'circle') {
+        runner = base.enemies.spawn(s, c, {
+          body: taughtBodies(data, level)[0]!.id, form: 'regular', pos: { x: trap.x - 1.2, y: trap.y },
+          hpMult: 1, hp: 500, slot: -1,
+        });
+      }
+      if (fuse) {
+        const recipe = base.weapons.readyRecipes(s, c).find(r => r.into === fused)!;
+        base.weapons.applyRecipe(s, c, recipe);
+        fuse = false;
+      }
+      base.enemies.move(s, c);
+    } },
+  });
+  const state = sim.state;
+  const step = () => {
+    const { events } = sim.step([]);
+    model.tick(state, events);
+    return events;
+  };
+  const pictures = () => {
+    const out: { look: string; name: string; x: number; y: number; h: number }[] = [];
+    for (const item of model.list(state, 1)) {
+      if (item.kind !== 'shape' || (item.look !== fused && item.look !== SNARE_LOOK)) continue;
+      lines.find(l => l.look === item.look)!.painter(item, {
+        now: state.clock.tick, add() {},
+        picture(name, x, y, _w, h, _r, _t, alpha) {
+          if (alpha > 0) out.push({ look: item.look, name, x, y, h });
+        },
+      });
+    }
+    return out;
+  };
+  const jaws = () => pictures().filter(p => p.name === SNARE_FRAME && p.h === frames[SNARE_FRAME].hL * SNARES.shut);
+  for (let i = 0; i < ticksOf(3) && !runner?.shown?.includes('root'); i++) step();
+  const foe = runner!;
+  const original = sharedStatus(foe).rootUntil!;
+  const caught = { ...foe.pos };
+  for (let i = 0; i < ticksOf(settingNumber('w_snares_hit_s')); i++) step();
+  expect(jaws()).toHaveLength(1);
+  const jaw = jaws()[0]!;
+  fuse = true;
+  step();
+  expect(state.build.weapons.map(w => w.item)).toEqual([fused]);
+  while (state.clock.tick < original && sharedStatus(foe).rootUntil === original) {
+    const events = step();
+    if (sharedStatus(foe).rootUntil === original) continue;
+    const hits = events.filter(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === fused);
+    expect(hits).toHaveLength(2);
+    expect(hits).toMatchObject([{ pos: caught }, { pos: caught }]);
+    expect(pictures()).toContainEqual(expect.objectContaining({ name: BELL_PART + '/strike', ...caught }));
+    break;
+  }
+  const release = sharedStatus(foe).rootUntil!;
+  expect(release).toBeGreaterThan(original);
+  expect(release - state.clock.tick).toBe(ticksOf(settingNumber('f_stormward_root_s')));
+  while (state.clock.tick < release) {
+    expect(foe.pos).toEqual(caught);
+    expect(jaws(), 'tick ' + state.clock.tick).toEqual([{ ...jaw, look: fused }]);
+    step();
+  }
+  expect(foe.shown).not.toContain('root');
+  expect(jaws()).toEqual([]);
+  expect(foe.pos).not.toEqual(caught);
+});
