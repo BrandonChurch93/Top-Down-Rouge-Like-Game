@@ -40,14 +40,12 @@
 // place that is no place, or that lies on the one kept before it, is left out; fewer than two places left
 // lay nothing; a root too long to measure is none. To undo: `placesOf` below and the guard of the length.
 //
-// NOT DONE HERE: the shoots of the root hands (l.32 "the shoots are drawn as roots"), and the settling of
-// the tips (l.33 "the two tips meet end to end and settle flat"): the item says neither. NOT SEEN: the look
-// of the roots in a picture (the law: tests/world/marks/graft-roots.test.ts). No cut at a wall: the scene says none on a
-// ground (model.ts, fightGrounds, NOT DONE), and the seam is locked "on clear floor" (l.32).
+// The two shoots at the Sentinel's hands use the same neutral stroke, never a ring or a hazard.
 // It never throws: an item with no two ends or of no length lays nothing; a word of state it does not know
 // is painted as the first state; a side that is none told lights both sides and lays no arrow.
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { CUE, GRAFT_SEAM, NEUTRAL, paintNumbers } from './numbers';
+import { drawnLengthL } from '../bodies/plan';
+import { CUE, GRAFT_SEAM, NEUTRAL, REDUCE_MOTION_BIT, paintNumbers } from './numbers';
 import { widths } from './paint';
 
 /** No measure of the game: a count that lies on a whole number to this share is that number. */
@@ -70,6 +68,35 @@ function placesOf(list: unknown): Place[] {
     out.push({ x, y });
   }
   return out;
+}
+
+// Both 320 x 260 cuts stand on (160,260). Start under the outer claws, bow
+// apart and turn toward the locked seam. Stop short of the entire marked lane.
+function handShoots(it: WorldItem, now: number | undefined, clearance: number): Place[][] {
+  const { from, since, until } = it;
+  if (!from || since === undefined || until === undefined || until <= since ||
+      now === undefined || now < since || now >= until) return [];
+  const grow = it.flags & REDUCE_MOTION_BIT ? 1 : Math.min(1, 3 * (now - since + 1) / (until - since));
+  const scale = drawnLengthL('Boss') / 260;
+  const mx = (it.x + it.x2) / 2, my = (it.y + it.y2) / 2;
+  const keep = Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2 + clearance;
+  return [-1, 1].map(hand => {
+    const side = hand * it.facing;
+    const x = from.x + side * 130 * scale, y = from.y - (hand < 0 ? 25 : 30) * scale;
+    const angle = Math.atan2(my - y, mx - x);
+    const points: Place[] = [];
+    for (let i = 0; i <= 6; i++) {
+      const t = Math.min(i / 6, grow);
+      const turn = scale * 105 * t * t;
+      const bow = scale * 115 * t * (1 - t);
+      const px = x + side * bow + turn * Math.cos(angle);
+      const py = y + bow + turn * Math.sin(angle);
+      if (Math.hypot(px - mx, py - my) <= keep) break;
+      points.push({ x: px, y: py });
+      if (t === grow) break;
+    }
+    return points;
+  });
 }
 
 /** The row `warning`, the look `seam`. */
@@ -106,7 +133,8 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
   };
   // The roots. The word is read ahead of a main: ONE cast, this line (own-words.test.ts, AHEAD).
   const roots: unknown = (it as { roots?: unknown }).roots;
-  for (const list of Array.isArray(roots) ? (roots as unknown[]) : []) {
+  const shoots = handShoots(it, sink.now, off + g.tickLongL / 2 + wide);
+  for (const list of [...shoots, ...(Array.isArray(roots) ? roots : [])]) {
     const at = placesOf(list);
     const longs: number[] = [];
     for (let i = 1; i < at.length; i++) longs.push(Math.hypot(at[i]!.x - at[i - 1]!.x, at[i]!.y - at[i - 1]!.y));

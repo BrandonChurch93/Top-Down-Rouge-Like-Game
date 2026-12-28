@@ -103,6 +103,43 @@ describe('the two words of the seam', () => {
   });
 });
 
+it('LA2.10: two neutral shoots grow from the Dread Sentinel’s hands without occupying the crossing', () => {
+  const f = bossFixture({ level: 'LA2.10' });
+  enter(f, 1);
+  const { mid } = offered(f);
+  const boss = bossBody(f);
+  const model = new SceneModel();
+  installMarks();
+  model.tick(f.state, []);
+  const seam = model.list(f.state, 0).find(it => it.kind === 'warning' && it.look === GRAFT_SEAM.look)!;
+  const paint = (now: number, facing: 1 | -1, from?: Vec) => {
+    const rec = recorder(1 / 32, now);
+    lookFor('warning', GRAFT_SEAM.look, '')!({ ...seam, from, facing }, rec.sink);
+    return rec.parts;
+  };
+  const shoots = (now: number, facing: 1 | -1 = 1) => {
+    const parts = paint(now, facing, boss.pos);
+    for (const p of paint(now, facing)) {
+      const i = parts.findIndex(q => JSON.stringify(q) === JSON.stringify(p));
+      expect(i).toBeGreaterThanOrEqual(0);
+      parts.splice(i, 1);
+    }
+    return parts;
+  };
+  const start = shoots(seam.since!);
+  expect(start.filter(p => p.colour === NEUTRAL.outer)).toHaveLength(2);
+  expect(start.some(p => p.x < boss.pos.x)).toBe(true);
+  expect(start.some(p => p.x > boss.pos.x)).toBe(true);
+  expect(shoots(seam.since!, -1)[0]!.x).toBeGreaterThan(boss.pos.x);
+  const grown = shoots(seam.until! - 1);
+  expect(grown.length).toBeGreaterThan(start.length);
+  for (const p of grown) {
+    expect([NEUTRAL.outer, NEUTRAL.inner]).toContain(p.colour);
+    expect(Math.hypot(p.x - mid.x, p.y - mid.y)).toBeGreaterThan(f.data.number('sentinel.graft.seam_L') / 2);
+  }
+  expect(shoots(seam.until!)).toHaveLength(0);
+});
+
 describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden out through it and back (the boss\'s fixture, the rules\' own hand)', () => {
   /**
    * The ride. `rooted`: the crossed seam's item bears a root, from the seam's middle to the rider (MADE here:
@@ -134,7 +171,7 @@ describe('wired: the seam the Hollow Sentinel\'s own Crossed Graft locks, ridden
       const g = said[0]!;
       const whole = rooted && g.state === CROSSED ? ({ ...got[0]!, roots: [[{ x: mid.x, y: mid.y }, { x: f.state.rider.pos.x, y: f.state.rider.pos.y }]] } as WorldItem) : got[0]!;
       // The item less its roots: the seam's signs are counted on it (the roots are no sign of the seam).
-      const { roots: _roots, ...bare } = whole as WorldItem & { roots?: unknown };
+      const { roots: _roots, from: _hands, ...bare } = whole as WorldItem & { roots?: unknown };
       const it0: WorldItem = bare;
       if (g.shape.kind !== 'capsule') throw new Error('the seam is no line');
       expect(it0.shape, what).toBe('capsule');
