@@ -2,6 +2,7 @@
 // The plan supplies no names (LR103). Until there are rows, reuse the painted title and rider.
 // See src/ui/bind.ts for a binder's shape.
 import { bindHud, named } from '../bind';
+import { composedPicture } from '../item-art';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
@@ -29,13 +30,26 @@ export function creditsMoment(road: CreditsRoad): string {
 /** The well the names stand in. */
 export const WELL = 'credit names';
 /** Keep both pieces inside the existing well; neither changes its scroll extent. */
-export function show(elements: LayoutElement[], view: CreditsView): void {
+export function show(elements: LayoutElement[], view: CreditsView, rideMount?: string): void {
   const well = named(elements, WELL);
   if (!well?.box || well.children?.length) return;
   if (view.names.length) throw new Error('The Credits\' layout holds no sample row of a name: the names wait for a composed row (LR103).');
   const width = well.box[2]!, height = well.box[3]!;
   const size = Math.min(width * 0.92, height);
   const left = (width - size) / 2, top = (height - size) / 2;
+  // The title kit is menu-only. While a ride remains behind Credits use
+  // the ending's lettering and the same whole mount as the reveal.
+  if (rideMount) {
+    well.children = [
+      { name: 'credits title', text_key: 'menu.ending.title', style: 'title', size: size * 0.114,
+        scales: false, line_height: 1.2, box: [left, top + size * 0.03, size, size * 0.14] },
+    ];
+    // The plinth name requests the whole picture (menu-pictures.ts).
+    // Draw it at the root so transparent pixels don't get a tile backing.
+    elements.push({ name: 'preview rider, mount and weapon', picture: composedPicture(rideMount), fit: 'contain',
+      box: [well.box[0]! + left, well.box[1]! + top + size * 0.21, size, size * 0.76] });
+    return;
+  }
   well.children = [
     { name: 'credits title painting', part: 'art.title.lettering.computer', box: [left, top + size * 0.03, size, size * 0.14] },
     { name: 'credits mounted knight', part: 'art.title.rider', box: [left, top + size * 0.21, size, size * 0.76] },
@@ -45,7 +59,7 @@ export function show(elements: LayoutElement[], view: CreditsView): void {
 export const bind: Binder = (elements, ctx) => {
   // Over a paused run (from_settings_paused) the HUD under the dim is the run's own.
   if (ctx.state !== null) bindHud(elements, ctx.state);
-  show(elements, shownView());
+  show(elements, shownView(), ctx.state?.stats.lordKilled?.mount || ctx.state?.meta.start.loadout.mount);
 };
 
 /** The button of the first viewing, and where it leads. */
