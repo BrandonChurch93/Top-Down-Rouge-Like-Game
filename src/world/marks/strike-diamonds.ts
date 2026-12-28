@@ -4,7 +4,7 @@ import type { Widths } from './paint';
 import type { Card } from './shapes';
 
 // EN25: dark shoulders, a cold blue face and a narrow snow-lit facet.
-function diamond(sink: WorldSink, x: number, y: number, angle: number, long: number, wide: number): void {
+export function diamond(sink: WorldSink, x: number, y: number, angle: number, long: number, wide: number): void {
   const u = Math.cos(angle), v = Math.sin(angle);
   const rider = sink.riderBox?.();
   if (rider) {

@@ -4,6 +4,7 @@ import { chevronStep, REDUCE_MOTION_BIT, SHOCK_TICKS, type PaintNumbers } from '
 import type { Widths } from './paint';
 import type { Card, Lay } from './shapes';
 import { ticksRoom } from './shock';
+import { diamond } from './strike-diamonds';
 
 /** Crown of Rime: both bands lock together, then hand the inward run from one to the other. */
 export function rimeTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
@@ -34,6 +35,19 @@ export function rimeTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNum
       const y = card.y + distance * uy;
       headSurround(dark, x, y, inward, length, width, w.surround);
       sink.add('tri', x, y, length, width, inward, n.palette.bright, 1);
+    }
+  }
+  // EN25: the crown diamonds bracket the escape before the dive. Keep them
+  // parallel to the locked rays, on the dangerous side of the two rim lines.
+  if (it.lordMark && it.card === 'F7' && it.form === 'tell') {
+    const mid = (card.r + card.hole) / 2;
+    const wide = width / 2;
+    const inset = wide + w.surround + Math.max(0, w.dark + w.pale - n.outsetL);
+    for (const side of [-1, 1]) {
+      const a = card.dir + side * card.half;
+      const u = Math.cos(a), v = Math.sin(a);
+      diamond(sink, card.x + mid * u + side * inset * v, card.y + mid * v - side * inset * u,
+        a + Math.PI, length, wide);
     }
   }
   return true;
