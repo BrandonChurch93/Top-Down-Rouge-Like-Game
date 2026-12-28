@@ -37,9 +37,11 @@ const every = (): { moment: string; family: string; size: string }[] =>
   MOMENTS.flatMap((moment) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ moment, family, size }))));
 
 describe('the binder of the Land view', () => {
-  it('keeps the frontier marker in place while showing the saved beast only for its own level', () => {
-    const run = { land: 'LA1', level: 1, clock: 180, weapons: [], relics: [], mount: 'mount_giant_boar' };
-    const account = { ...emptyKept(), run, loadout: { starter: 'longbow', mount: 'mount_war_bear' } };
+  it('keeps the frontier marker in place while showing the saved beast and starter only for their own level', () => {
+    const run = { land: 'LA1', level: 1, clock: 180, weapons: [{ id: 'greatsword', rank: 2 }], relics: [],
+      mount: 'mount_giant_boar', starter: 'spiked_flail' };
+    const cloth = 'horse_cloth_pine_leaves';
+    const account = { ...emptyKept(), run, look: { 'Horse Cloth': cloth }, loadout: { starter: 'longbow', mount: 'mount_war_bear' } };
     const view = viewOf(account);
     const marker = (v: typeof view) => {
       const elements = layout('level_open').elements;
@@ -47,11 +49,17 @@ describe('the binder of the Land view', () => {
       return elements.find(el => el.name.startsWith('knight marker'))!;
     };
     const original = marker(viewOf(emptyKept()));
-    expect(marker(view)).toMatchObject({ part: 'picture.mount_giant_boar', box: original.box });
+    const equipped = { part: 'picture.mount_war_bear', starter: 'longbow', wears: cloth, box: original.box };
+    expect(marker(view)).toMatchObject({ part: 'picture.mount_giant_boar', starter: 'spiked_flail', wears: cloth, box: original.box });
     const next = press(view, sealControl(2));
     if (next?.kind !== 'stay') throw Error('Expected the level panel to stay open');
-    expect(marker(next.view)).toMatchObject({ part: 'picture.mount_war_bear', box: original.box });
-    expect(marker(viewOf({ ...account, run: null }, view)).part).toBe('picture.mount_war_bear');
+    expect(marker(next.view)).toMatchObject(equipped);
+    expect(marker(viewOf({ ...account, run: null }, view))).toMatchObject(equipped);
+    expect(marker(viewOf(account, { land: 'LA2', level: 1 }))).toMatchObject(equipped);
+    const legacy = { ...run, starter: undefined };
+    expect(marker(viewOf({ ...account, run: legacy })).starter).toBe('greatsword');
+    const evolved = { ...legacy, weapons: [{ id: 'evolved_slot', rank: 5 }] };
+    expect(marker(viewOf({ ...account, run: evolved })).starter).toBeUndefined();
     expect(account.loadout.mount).toBe('mount_war_bear');
   });
 

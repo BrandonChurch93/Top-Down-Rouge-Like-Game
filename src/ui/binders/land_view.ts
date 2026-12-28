@@ -7,6 +7,7 @@ import type { LevelData } from '../../sim/contract/index';
 import { REVEAL_SCHEDULE } from '../../sim/cards/pool';
 import { stepHz } from '../../sim/contract/ticks';
 import { landRuleNameKey, levels, planTable, rosters, settingNumber, strings, views } from '../../data/index';
+import type { Unlock } from '../../data/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -404,7 +405,9 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
 /** What the Land view reads of the account, and the level picked. */
 export interface LandView {
   mount?: string;
-  savedMount?: { level: number; mount: string };
+  starter?: string;
+  cloth?: string;
+  savedMount?: { level: number; mount: string; starter?: string };
   gold: number;
   /** The land, by its code. */
   land: string;
@@ -511,9 +514,15 @@ export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view), recordsOf(view));
   // Only the saved level previews the continuing ride. The marker still stands
   // at the frontier, even when the player inspects another seal.
-  const mount = view.savedMount?.level === view.level ? view.savedMount.mount : view.mount;
+  const ride = view.savedMount?.level === view.level ? view.savedMount : view;
   const marker = elements.find(el => el.name.startsWith('knight marker'));
-  if (marker && mount) mountedFigure(marker, mount);
+  if (marker && ride.mount) {
+    mountedFigure(marker, ride.mount);
+    if (ride.starter) marker.starter = ride.starter;
+    else delete marker.starter;
+    if (view.cloth && view.cloth !== 'horse_cloth_crimson_sunbursts') marker.wears = view.cloth;
+    else delete marker.wears;
+  }
 }
 
 /** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
@@ -726,10 +735,17 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   const longest = Object.fromEntries(all.flatMap((n) => { const seconds = account.records.longest?.[levelName(land, n)]; return seconds === undefined ? [] : [[n, Math.round(seconds * stepHz())]]; }));
   const lordBest = account.records.lord_best?.[land];
   const saved = rideOf(account);
+  // Older menu summaries listed only the carried slots. The original
+  // starter takes priority because a weapon can evolve during the ride.
+  const first = saved?.weapons[0]?.id;
+  const locks: Readonly<Record<string, Unlock | undefined>> = views.unlocks.locks;
+  const starter = saved && 'starter' in saved && typeof saved.starter === 'string'
+    ? saved.starter : first && locks[first]?.starter ? first : undefined;
   const made: LandView = {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
-    ...(account.loadout?.mount ? { mount: account.loadout.mount } : {}),
-    ...(saved?.land === land && saved.mount ? { savedMount: { level: saved.level, mount: saved.mount } } : {}),
+    ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
+    ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
+    ...(saved?.land === land && saved.mount ? { savedMount: { level: saved.level, mount: saved.mount, ...(starter ? { starter } : {}) } } : {}),
     ...(revealed.length > 0 ? { revealed: [...revealed] } : {}),
     ...(Object.keys(longest).length > 0 ? { longest } : {}),
     ...(lordBest === undefined ? {} : { lordBest }),
