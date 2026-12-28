@@ -309,7 +309,7 @@ export interface WorldItem extends Readonly<BossCues> {
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
-   * `flinchAt`: on a boss, lord or the Hammer Warden, the tick of the hit that began its flinch
+   * `flinchAt`: on a boss, lord, LA2–8 giant or the Hammer Warden, the tick of the hit that began its flinch
    * in course, a tick as `hitAt` is: a flinch is in course on the ticks of `boss_flinch_s` from that tick,
    * that tick the first; a hit on one of them moves `hitAt` and not `flinchAt`; the first hit after them
    * begins the next; once the flinch has run out it stays that tick until then. Absent where the body was

@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 import { boss } from '../../../src/sim/boss/index';
-import { bossFixture, enter, tick, until, TEST_WEAPON } from '../../sim/boss/helpers';
+import { bossFixture, enter, hit, tick, until, TEST_WEAPON } from '../../sim/boss/helpers';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop. */
 const TEST_MS = 60_000;
@@ -137,6 +137,19 @@ describe('the step of the hit that began the flinch in course, on the item of a 
         const inside = struck(b, b.boss, over);
         expect([inside.it.hitAt, flinchAtOf(inside.it)], `${who} ${JSON.stringify(over)}`).toEqual([first.at, first.at]);
       }
+    }
+  }, TEST_MS);
+
+  it('holds the Giant Dire Wolf’s flinch through consecutive hits until the next full window', () => {
+    const f = bossFixture({ level: 'LA2.1' });
+    const giant = enter(f, 0), scene = new SceneModel();
+    const first = f.state.clock.tick;
+    for (let i = 0; i <= FLINCH; i++) {
+      if (i) tick(f);
+      hit(f, 1);
+      scene.tick(f.state, f.ctx.takeEvents());
+      const row = scene.list(f.state, 0).find(it => it.kind === 'enemy' && it.id === giant.id);
+      expect(row).toMatchObject({ form: 'giant', hitAt: first + i, flinchAt: i < FLINCH ? first : first + i });
     }
   }, TEST_MS);
 
