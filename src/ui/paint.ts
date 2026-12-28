@@ -36,6 +36,7 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
+import { stallCloth } from './binders/g2/loadout-rider';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -1790,6 +1791,27 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
+  private stall?: { original: Texture; cloth: string; copy: Texture; used: boolean };
+
+  private dressedMount(original: Texture, mount: string, cloth: string): Texture {
+    if (this.stall?.original === original && this.stall.cloth === cloth) {
+      this.stall.used = true;
+      return this.stall.copy;
+    }
+    // One mount in the stall. Never overwrite the shared kit texture.
+    if (this.stall?.used) return original;
+    try {
+      const canvas = stallCloth(original.source.resource, original.width, original.height, mount, cloth);
+      if (!canvas) return original;
+      const copy = new Texture({ source: new ImageSource({ resource: canvas }) });
+      this.stall?.copy.destroy(true);
+      this.stall = { original, cloth, copy, used: true };
+      return copy;
+    } catch {
+      // Hosts without image readback keep the original painting.
+      return original;
+    }
+  }
   /**
    * THE WELL OF A BAR IS PUT TOGETHER ONCE AND KEPT (row O1664 of work/OWED.md; tests/ui/bar-well-kept.test.ts,
    * floor reader 4's red): the shapes of the wells of the screen that stands, each in its holder (`wellsOn`),
@@ -2205,7 +2227,9 @@ export class ScreenPainter {
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
     // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
-    const drawn = artSprite(texture, item.rect, art.fit === 'cover', art.anchor);
+    const painting = art.wears?.startsWith('horse_cloth_')
+      ? this.dressedMount(texture, art.address.split('/').pop()!.replace(/\.webp$/, ''), art.wears) : texture;
+    const drawn = artSprite(painting, item.rect, art.fit === 'cover', art.anchor);
     drawn.label = art.address;
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
@@ -2226,12 +2250,14 @@ export class ScreenPainter {
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
-    const sheet = piece?.wears && this.kit.cardBorders?.();
+    const cloth = piece?.wears?.startsWith('horse_cloth_') ? piece.wears : undefined;
+    const painting = cloth ? this.dressedMount(texture, laid.part.slice('picture.'.length), cloth) : texture;
+    const sheet = !cloth && piece?.wears && this.kit.cardBorders?.();
     const border = sheet && piece?.wears ? wornCard(laid, piece.wears) : null;
     const picture = (): Container => {
       const part = border && sheet
         ? pictureOf(border.frame, cropOf(sheet, border.source, false))
-        : pictureOf(laid, texture);
+        : pictureOf(laid, painting);
       part.alpha = item.alpha;
       return part;
     };
@@ -2430,6 +2456,11 @@ export class ScreenPainter {
   }
 
   private drain(): void {
+    if (this.stall && !this.stall.used) {
+      this.stall.copy.destroy(true);
+      this.stall = undefined;
+    }
+    if (this.stall) this.stall.used = false;
     for (const [key, picture] of this.glows) {
       if (this.glowsUsed.has(key) || this.aheadGlows.has(key)) continue;
       picture.destroy(true);

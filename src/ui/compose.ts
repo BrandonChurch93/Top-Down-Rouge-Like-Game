@@ -123,7 +123,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number] }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number]; wears?: string }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -1778,7 +1778,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
         const laid = artLaid(el, carried.screen_id);
-        if (laid !== null) art = { ...laid, darken: el.darken ?? 0 };
+        if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...(el.wears !== undefined ? { wears: el.wears } : {}) };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
