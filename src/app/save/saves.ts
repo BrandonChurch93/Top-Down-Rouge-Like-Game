@@ -984,6 +984,7 @@ export function createSaves(options: SavesOptions): Saves {
 
   /** Write or remove the ride's record as memory asks. True when the store now agrees. */
   async function commitRun(): Promise<boolean> {
+    if (runClearPending) await hidings;
     if (held || readsOnly() || movedAway) return false;
     try {
       if (runClearPending) {
@@ -1565,6 +1566,23 @@ export function createSaves(options: SavesOptions): Saves {
       if (activeRun === null && !held && (runPending !== null || runKept !== null)) {
         runPending = null;
         runClearPending = true;
+        // Main can be the last frame before close. Remove only this holder's
+        // paid result, after any result write and without touching reveals.
+        const holder = token;
+        if (holder !== null && status === 'saved') {
+          hidings = hidings.then(async () => {
+            try {
+              if (!runClearPending || rideBusy || !runKept || !endedIn(runKept.body)) return;
+              await owns(true);
+              if (token !== holder || !runClearPending || activeRun !== null || refuses() || held || movedAway || rideBusy) return;
+              await ownRide(door).clear();
+              runKept = null;
+              runClearPending = false;
+            } catch (e) {
+              failed(e);
+            }
+          });
+        }
       }
       return queued(commitAll);
     },
