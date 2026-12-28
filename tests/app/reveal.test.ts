@@ -12,6 +12,9 @@ import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { fusions, settingNumber, weapons } from '../../src/data/index';
 import { ALWAYS_OPEN, partnerRelic } from '../../src/sim/cards/pool';
+import { chestTold } from '../../src/sim/chests/told';
+import { cueAddress } from '../../src/ui/item-art';
+import { nameOf, words } from '../../src/ui/words';
 import { buildModules, ticksOf } from '../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, State } from '../../src/sim/index';
 import { chestOf } from '../../src/ui/binders/chest';
@@ -34,13 +37,13 @@ const KINDS = [
   { name: 'a fusion', recipe: FUSE, screen: 'fusion', moments: FUSED as readonly string[] },
 ];
 
-/** The rules of the game, with one ready recipe and an elite's chest dropped under the rider at the first tick. */
-function modulesOf(recipe: Recipe): () => Modules {
+/** Drop an elite chest at the first tick. Null keeps the full live recipe list. */
+function modulesOf(recipe: Recipe | null): () => Modules {
   return () => {
     const base = buildModules();
     return {
       ...base,
-      weapons: { ...base.weapons, readyRecipes: () => [structuredClone(recipe)] },
+      weapons: recipe === null ? base.weapons : { ...base.weapons, readyRecipes: () => [structuredClone(recipe)] },
       enemies: {
         ...base.enemies,
         init() {},
@@ -64,8 +67,8 @@ function armed(core: Core): void {
     core.step();
   }
 }
-/** A ride whose chest stands on the choice of its one change, armed. */
-function atChoice(recipe: Recipe, quick?: boolean): Core {
+/** A ride whose chest stands on the choice, armed. */
+function atChoice(recipe: Recipe | null, quick?: boolean): Core {
   const core = makeCore(undefined, undefined, modulesOf(recipe));
   if (quick !== undefined && core.options().quickChests !== quick) core.setQuickChests(quick);
   core.act('menu.title.ride');
@@ -96,6 +99,36 @@ describe('the reveal of an evolution and of a fusion (addendum 012, rule 9)', ()
     for (const { screen, moments } of KINDS) {
       expect(moments.length).toBe(LENGTHS.length + FIRST);
       for (const moment of moments) expect(layoutMoments(core.layout().family)).toContain(`${screen}/${moment}`);
+    }
+  });
+
+  it('keeps the selected fusion’s first-place mount cues through the final reveal without granting them before Collect', () => {
+    const core = atChoice(null, false);
+    const before = structuredClone(core.state()!.build);
+    const index = chestOf(core.state()!)!.choices.indexOf(FUSION);
+    expect(index).toBeGreaterThanOrEqual(0);
+    const choice = composed(core);
+    expect(core.act('card:' + index)).toBe('input');
+    core.step();
+    armed(core);
+    expect(core.act(SKIP)).toBe('screen');
+    expect(core.screen()).toEqual({ id: 'fusion', moment: FUSED.at(-1) });
+    const state = core.state()!;
+    const stages = chestTold(state, chestOf(state)!)[0]!;
+    expect(stages).toHaveLength(2);
+    const line = words('run.chest.choice_mount_two', { stage: nameOf(stages[0]!.id), stage_b: nameOf(stages[1]!.id) });
+    const reveal = composed(core);
+    for (const frame of [choice, reveal]) expect(frame.items.some(it => it.kind === 'text' && it.text === line)).toBe(true);
+    expect(reveal.items.flatMap(it => it.kind !== 'text' && it.art?.address.endsWith('_cue.webp') ? [it.art.address] : []))
+      .toEqual(stages.map(stage => cueAddress(stage.id)));
+    expect(state.build).toEqual(before);
+    expect(core.act(CONTINUE)).toBe('screen');
+    expect(core.state()!.build).toEqual(before);
+    expect(core.act('run.chest.collect')).toBe('input');
+    core.step();
+    for (const { element, stage } of stages) {
+      expect(before.mutation[element] ?? 0).toBeLessThan(stage);
+      expect(core.state()!.build.mutation[element]).toBe(stage);
     }
   });
 

@@ -13,7 +13,7 @@ import type { Binder } from '../bind';
 import type { RunUiFacts } from '../run-moments';
 import { nameOf } from '../words';
 import { chestOf, itemName } from './chest';
-import { bindChange, changeName, changeOf } from './evolve_fuse_choice';
+import { bindChange, bindRevealMount, changeName, changeOf } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
 import { layPointedRules } from '../pointed-rule';
 
@@ -85,9 +85,11 @@ export const bind: Binder = (elements, { state }) => {
       continue;
     }
     // The card of the weapon made: its picture, its name, what it does and what it used, as on the card of the
-    // choice; the mount's cue is taken off there as here (STAND-IN ui.mount-cue).
+    // choice. Only the card at rest has the mount band.
     for (const card of each([el])) {
-      if (card.name.startsWith('card ') && find(kids(card), (k) => k.name_id !== undefined) !== null) bindChange(card, change, state, []);
+      if (!card.name.startsWith('card ') || find(kids(card), (k) => k.name_id !== undefined) === null) continue;
+      bindChange(card, change, state, []);
+      bindRevealMount(card, change, state);
     }
   }
 };
