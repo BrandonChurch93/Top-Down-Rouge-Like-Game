@@ -1,8 +1,51 @@
 import { expect, it } from 'vitest';
 import { lordBendLA6 } from '../../../src/world/bodies/lord-la6';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordFixture, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordBody, lordFixture, tick, toGate, toPhase, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('marches into stance, then lifts the cage and plants the lance only in the two protected breaks', () => {
+  const f = lordFixture({ land: 6, rider: false });
+  warn(f);
+  const body = lordBody(f);
+  const look = 'enemy_la6_the_ashen_monarch';
+  function pose(extra = 0, w = 508) {
+    const fight = f.state.boss!, act = body.act!, phase = fight.phase!;
+    const actor = item('enemy', { look, picture: phase > 1 ? phase : undefined,
+      flags: extra | (body.targetable ? 0 : FLAG.untargetable), state: fight.pose,
+      stateSince: act.since, until: act.until, card: act.card });
+    return lordBendLA6(actor, recorder(0, f.state.clock.tick).sink,
+      'field-la6/' + look + (phase > 1 ? '_phase' + phase : ''), 0, 0, w, 264, 0);
+  }
+  function protectedStep(state: string) {
+    expect(f.state.boss!.pose).toBe(state);
+    expect(pose(FLAG.reduceMotion)).toBeUndefined();
+    const frames = [];
+    while (f.state.boss!.pose === state) {
+      const b = pose()!;
+      expect(b.from).toBe(-30);
+      expect(pose(0, -508)!.dx).toBeCloseTo(-b.dx);
+      frames.push(b);
+      tick(f);
+    }
+    expect(Math.hypot(frames.at(-1)!.dx, frames.at(-1)!.dy)).toBe(0);
+    expect(pose()).toBeUndefined();
+    return frames;
+  }
+  const walk = protectedStep('entry');
+  expect(walk.some(b => b.dx > 10)).toBe(true);
+  expect(walk.some(b => b.dx < -10)).toBe(true);
+  const k = f.ctx.ticks(0.85);
+  toGate(f);
+  const lift = protectedStep('break');
+  expect(lift[0]!.dy).toBeGreaterThan(lift[k]!.dy);
+  expect(lift[2*k]!.dx).toBeLessThan(lift[k]!.dx);
+  toGate(f);
+  const plant = protectedStep('break');
+  expect(plant[0]!.dy).toBeLessThan(plant[k]!.dy);
+  expect(plant[2*k]!.dy).toBeLessThan(0);
+  expect(plant[2*k]!.to).toBeLessThan(plant[k]!.to);
+});
 
 it('recoils between the real Hung Chain disk and reverse fan, then sweeps to the back edge', () => {
   const f = lordFixture({ land: 6, rider: false });
