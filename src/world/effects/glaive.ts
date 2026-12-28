@@ -128,8 +128,10 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     const age = Math.max(0, now - (item.stateSince ?? now));
     const lift = settingNumber('shot_flight_height_L') * GLAIVE.low;
     const kx = item.x2, ky = item.y2;
-    // the hand it leaves and comes home to is on the side of the knight's middle the glaive is on
-    const side = item.x < kx ? -1 : 1;
+    // Project the saddle offset onto the blade's bearing. A hard left/right
+    // flip jumps across the seat when the rider crosses a returning throw.
+    const distance = Math.hypot(item.x - kx, item.y - ky);
+    const side = distance > 0 ? (item.x - kx) / distance : 1;
     /** Where a glaive whose ground point is (gx, gy) is drawn: at the saddle beside the knight, on its lane from the pick's length on. */
     const drawnAt = (gx: number, gy: number): { x: number; y: number; on: number } => {
       const on = eased(GLAIVE.easeL > 0 ? Math.hypot(gx - kx, gy - ky) / GLAIVE.easeL : 1);

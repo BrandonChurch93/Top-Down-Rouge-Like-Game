@@ -10,6 +10,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { markFamilyOf, shapeBox } from '../../contract/index';
+import { boxSweptByRider } from '../../rider/geometry';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteChild, eliteClass, eliteHas, eliteListed, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
@@ -1160,7 +1161,21 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // l.251, "while Lance-Charge is on cooldown": once the Lance-Charge has been made (`Card.after`), or in
       // its stead where it was never made and may not begin (`Card.instead`).
       after: 0, instead: true,
-      when: (look) => (inRange(f, look) ? look.lock() : null),
+      when: (look) => {
+        if (!inRange(f, look)) return null;
+        const l = look.lock();
+        // Horn-Toss needs clear straight floor (l.251). Lance recovery can finish one tick
+        // before its bracket packs, so check committed crests before locking the full strip.
+        const box = lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L'));
+        const end = look.state.clock.tick + ticks(n('tell_s')) + ticks(n('strike_s'));
+        for (const h of look.state.hazards) {
+          if (h.effect !== 'solid' || h.phase === 'spent' || h.own['rule'] !== 'Sand Ridges' || h.liveAt >= end) continue;
+          const s = h.shape;
+          if (s.kind === 'capsule' && boxSweptByRider(box.x, box.y, box.hx, box.hy, box.w,
+            { x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }, s.r)) return null;
+        }
+        return l;
+      },
     });
   }
 

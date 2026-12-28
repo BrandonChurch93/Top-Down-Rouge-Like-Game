@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { solidCapsule } from '../../../src/sim/contract/index';
+import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { weapons } from '../../../src/sim/weapons/index';
 import { GLAIVE_FRAME, GLAIVE_LOOK } from '../../../src/world/effects/glaive';
@@ -12,6 +15,56 @@ import { fixtureOn, stand, stillAt, walledLevels } from '../../sim/weapons/wall_
 const rows = checkRows(GLAIVE_LOOK);
 const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
 const paint = weaponLines(key => pack.frames[key] ?? null).find(line => line.look === GLAIVE_LOOK)!.painter;
+
+it('keeps Winter’s Crescent continuous across the saddle while its twin stops at a ridge', () => {
+  const fx = fixtureOn(GLAIVE_LOOK, rows.at(-1)!, 'LA5.3');
+  const { state, ctx, bounds } = fx;
+  const wall = bounds.y1!, y = wall - 1.9;
+  stand(fx, { x: 0, y }, { x: 0, y: 1 });
+  const target = stillAt(fx, { x: 0, y: wall });
+  const behind = stillAt(fx, { x: 0, y: y - 2.5 });
+  target.body = behind.body = 'enemy_la5_glacial_ram';
+  const ridge = ridgeMeasures(), face = y - 1.6;
+  fx.modules.field.raise!(state, ctx, { shape: solidCapsule(0, face - ridge.thick / 2, ridge.across, ridge.thick, 0),
+    owner: 'enemies', what: 'ridge', until: ctx.ticks(ridge.solid), stopsShots: true });
+  const scene = new SceneModel();
+  let age = 0, caught = false, stopped = false, jump = -1;
+  for (let tick = 0; tick < ctx.ticks(1) && !caught; tick++, state.clock.tick++) {
+    const r = state.rider;
+    r.prev = { ...r.pos };
+    // Ride across the throw and double back as the wall blade comes home.
+    if (age) r.pos.x = Math.min(age, 22 - age) * .04;
+    weapons.fire(state, ctx);
+    const events = ctx.takeEvents();
+    scene.tick(state, events);
+    for (const e of events) if (e.type === 'weaponFired') {
+      if (e.beat === 'catch') caught = true;
+      if (e.beat === 'end') {
+        expect(e.pos.y).toBeCloseTo(face + settingNumber('w_glaive_radius_L'));
+        stopped = true;
+      }
+    }
+    const shot = state.shapes.find(q => q.flight && q.shape.kind === 'circle' && q.shape.y > y);
+    if (!shot || shot.shape.kind !== 'circle') continue;
+    age++;
+    expect(shot.shape.y).toBeLessThanOrEqual(wall);
+    const sample = (alpha: number) => {
+      const row = scene.list(state, alpha).find(q => q.kind === 'shape' && q.id === shot.id)!;
+      const rec = recorder();
+      paint(row, { ...rec.sink, now: state.clock.tick + alpha });
+      return { offset: row.x - row.x2, x: rec.pictures.find(p => p.frame === GLAIVE_FRAME)!.x };
+    };
+    const a = sample(0), b = sample(1);
+    if (a.offset < 0 && b.offset > 0) {
+      const t = -a.offset / (b.offset - a.offset);
+      jump = Math.abs(sample(t + .0001).x - sample(t - .0001).x);
+    }
+  }
+  expect(stopped && caught).toBe(true);
+  expect(fx.hits.filter(h => h.kind !== 'status').map(h => h.enemyId)).toEqual([target.id, target.id]);
+  expect(jump).toBeGreaterThanOrEqual(0);
+  expect(jump).toBeLessThan(.001);
+});
 
 it.each([rows[0]!, rows.at(-1)!])('$label: turning at the LA5 wall does not invent a trail past the face', row => {
   const courtyard = walledLevels().find(w => w.shape === WALLED_COURTYARD)!;

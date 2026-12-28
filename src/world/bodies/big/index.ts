@@ -23,6 +23,7 @@ import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
 import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_HELLHOUND_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { gloamPainter } from './gloam';
 import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_ASH_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_KNIGHT_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
@@ -188,7 +189,7 @@ export const LINES: readonly BodyLine[] = [
   { pack: FOX.pack, look: FOX.look, form: FOX.form, painter: (frames: FrameBook) => bigPainter(foxOnce(), frames) },
   // land 7's three giants (game-plan/boss-cards/LA7-gloaming-glade.md l.204 to l.242)
   { pack: REDCAP.pack, look: REDCAP.look, form: REDCAP.form, painter: (frames: FrameBook) => bigPainter(redcapOnce(), frames) },
-  { pack: GLOAM.pack, look: GLOAM.look, form: GLOAM.form, painter: (frames: FrameBook) => bigPainter(gloamOnce(), frames) },
+  { pack: GLOAM.pack, look: GLOAM.look, form: GLOAM.form, painter: (frames: FrameBook) => gloamPainter(gloamOnce(), frames) },
   { pack: KNIGHT.pack, look: KNIGHT.look, form: KNIGHT.form, painter: (frames: FrameBook) => bigPainter(knightOnce(), frames) },
   // land 8's three giants (game-plan/boss-cards/LA8-dawnreach-terrace.md l.209 to l.249)
   { pack: ACOLYTE.pack, look: ACOLYTE.look, form: ACOLYTE.form, painter: (frames: FrameBook) => bigPainter(acolyteOnce(), frames) },
