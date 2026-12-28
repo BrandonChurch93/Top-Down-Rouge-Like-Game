@@ -1,0 +1,51 @@
+import { expect, it } from 'vitest';
+import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { buckTheDowndraft, BUCK_THE_DOWNDRAFT, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
+import { rocDowndraft } from '../../../src/world/roc-downdraft';
+import { at, rideTo, roleFixture, tick, until } from '../../sim/boss/role-helpers';
+import { item, recorder } from './raster';
+
+it('streams along the locked Roc sector and points back to stall range only after the rider clears the Cry', () => {
+  const sign = buckTheDowndraft();
+  const f = roleFixture(frame => skylord(frame, [sign]), 'Skylord', false, sign.land);
+  f.answer = () => true;
+  const bag = skylordOwn(f.fight);
+  until(f, () => bag.attack === BUCK_THE_DOWNDRAFT, 'the Cry ends');
+  const gust = downdraftOwn(f.fight);
+  const cone = bag.inter?.neutral[0];
+  if (cone?.kind !== 'sector') throw new Error('missing neutral downdraft');
+  const draw = (t: number, flags = 0) => {
+    const { sink, parts } = recorder();
+    rocDowndraft(item('warning', { look: 'roc-downdraft', x: cone.x, y: cone.y, size: cone.rOuter,
+      angle: cone.dir, arc: cone.halfAngle, value: gust.outside ? 1 : 0, t, flags }), sink);
+    return parts;
+  };
+  expect(draw(0).some(p => p.colour === 0xfff4ce)).toBe(false);
+  rideTo(f, at(f.body.pos, gust.dir, f.kit.call.radiusL + 0.1));
+  tick(f);
+  expect(gust.outside).toBe(true);
+  const close = f.data.number('greatroc.gust_close_L');
+  const vanes = draw(0).filter(p => p.colour === 0xfff4ce);
+  expect(vanes.length).toBeGreaterThan(0);
+  for (const p of vanes) {
+    const x = p.x - gust.x, y = p.y - gust.y;
+    expect(Math.hypot(x + p.sx * Math.cos(p.rot), y + p.sx * Math.sin(p.rot))).toBeCloseTo(close);
+  }
+  for (const t of [0, 0.25, 0.5, 0.75, 0.99]) {
+    const parts = draw(t);
+    const offsets = parts.map(p => {
+      const x = p.x - gust.x, y = p.y - gust.y;
+      expect(Math.hypot(x, y)).toBeLessThanOrEqual(cone.rOuter);
+      const a = Math.atan2(y, x) - gust.dir;
+      return Math.atan2(Math.sin(a), Math.cos(a)) / cone.halfAngle;
+    });
+    expect(Math.max(...offsets)).toBeCloseTo(0.94);
+    expect(Math.min(...offsets)).toBeCloseTo(-0.94);
+  }
+  expect(draw(0, 4096)).toEqual(draw(0.25, 4096));
+  expect(draw(0)).not.toEqual(draw(0.25));
+  rideTo(f, at(gust, gust.dir, close - 0.01));
+  tick(f);
+  expect(gust.bucked).toBe(true);
+  expect(bag.inter?.neutral ?? []).toHaveLength(0);
+}, 15000);
