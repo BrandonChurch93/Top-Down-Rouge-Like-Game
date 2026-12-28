@@ -1,6 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 
+// EN12-4's tell has a horizontal arrow baked in. Its lean and the
+// moving nock would reveal two tips even on a horizontal lock.
+export function bareThornBow(item: WorldItem): boolean {
+  return item.look === 'enemy_la2_thorn_archer' && item.card === 'Single Bolt, Skirmisher' &&
+    item.form === 'regular';
+}
+
 export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
   const { stateSince, until, card, look } = item;
@@ -8,7 +15,8 @@ export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: numb
     item.state !== 'tell' || item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving) || stateSince === undefined || until === undefined) return;
   const now = sink.now ?? stateSince;
-  if (now < stateSince || now >= until || !key.endsWith('_tell')) return;
+  const bare = bareThornBow(item) && key.endsWith('_strike');
+  if (now < stateSince || now >= until || (!bare && !key.endsWith('_tell'))) return;
   const archer = look === 'enemy_la2_thorn_archer' && card === 'Single Bolt, Skirmisher';
   const puff = look === 'enemy_la2_spore_puff' && card === 'Lit Fuse, Sapper';
   if (!archer && !puff) return;
@@ -23,14 +31,14 @@ export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: numb
     sink.add('box', (ax+bx)/2, (ay+by)/2, len, width, a, colour, 1);
   }
   if (archer) {
-    // The bow tips and grip sit at (114,17), (113,136), (142,76)
-    // in both 177 x 192 cuts. The shot bearing is already in world space.
-    const gx = x + c*w*.302 + s*h*.604, gy = y + s*w*.302 - c*h*.604;
+    // The bare cut raises the grip from row 76 to 69 on the 177 x 192 canvas.
+    const grip = w*(bare ? .348 : .302), rise = h*(bare ? .641 : .604);
+    const gx = x + c*grip + s*rise, gy = y + s*grip - c*rise;
     const ux = Math.cos(item.angle), uy = Math.sin(item.angle);
     const draw = Math.min(1, t*1.5);
     const pull = h*(.14 + .26*draw);
     const nx = gx - ux*pull, ny = gy - uy*pull;
-    for (const v of [-.91, -.29])
+    for (const v of bare ? [-.97, -.27] : [-.91, -.29])
       line(x + c*w*.14 - s*h*v, y + s*w*.14 + c*h*v, nx, ny, .011*h, tough ? ivory : 0xe3bc76);
     const out = h*.52 - pull;
     const tx = gx + ux*out, ty = gy + uy*out;
