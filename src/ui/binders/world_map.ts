@@ -388,12 +388,13 @@ export function viewOf(account: Kept, was?: MapView): MapView {
  * A press. A land's plaque or flag picks the land, open or not (a locked land tells what opens it,
  * GAME-PLAN-exact-rules.md l.145, I3); ENTER opens the Land view of the land picked, `with` its code, and
  * takes no press on a land not open. PICK (GAME-PLAN-exact-rules.md l.89, F6: the map opens "with the fog
- * lifting", and names no end of it): the lifting is over at the first land picked.
+ * lifting", and names no end of it): the lifting is over at the first land picked
+ * or entered. Back restores the picked land, not the lord's one-time reveal.
  */
 export function press(view: MapView, control: string): Step<MapView> | null {
   if (control === ENTER) {
     const land = landOf(view.picked);
-    return land !== undefined && isOpen(view, land.number) ? { kind: 'open', view, screen: OPENS.land, with: { land: land.code } } : null;
+    return land !== undefined && isOpen(view, land.number) ? { kind: 'open', view: { ...view, lifting: null }, screen: OPENS.land, with: { land: land.code } } : null;
   }
   const land = LANDS.find((l) => landControl(l.code) === control);
   return land === undefined ? null : { kind: 'stay', view: { ...view, picked: land.number, lifting: null } };

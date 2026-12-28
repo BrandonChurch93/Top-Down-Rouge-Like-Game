@@ -41,7 +41,8 @@ function finalFight(): Modules {
 }
 
 async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!, modules = finalFight,
-  afterStep?: (state: Parameters<Modules['weapons']['fire']>[0]) => void) {
+  afterStep?: (state: Parameters<Modules['weapons']['fire']>[0]) => void,
+  { resultLeftOpen = false, keptAlive = true } = {}) {
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), ...(tabs ? { tabs } : {}) });
   await saves.open();
@@ -53,8 +54,8 @@ async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!, module
       if (land === last) break;
     }
   });
-  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules });
-  core.rideAt(id, true);
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules, resultLeftOpen });
+  core.rideAt(id, keptAlive);
   if (tabs) await saves.retry(); // Only the ride start; no storage wait after the win.
   const state = core.state()!;
   const data = core.data.level(id);
@@ -134,6 +135,47 @@ it('clears First Light on its last live tick and reaches the ending with one Gry
   } finally {
     drop(pack);
   }
+}, RIDES_LOOP_MS);
+
+it('reopening Vane’s Mount Won lifts Blackwood fog once, not again on Back', async () => {
+  const web = browser(), first = web.tab();
+  const { core, saves, store, lord } = await lordWin(first.tabs, LANDS[0]!, finalFight, state => {
+    if (!state.run.end) state.rider.hp = 1;
+  }, { resultLeftOpen: true, keptAlive: false });
+  expect(core.state()!.rider.hp).toBe(1);
+  const gold = saves.account().gold;
+  core.act(CONTINUE);
+  expect(core.screen().id).toBe('mount_won');
+  first.freeze();
+  await turn();
+  const disk = new Map(store);
+  first.end();
+
+  const second = web.tab();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: second.tabs });
+  await fresh.open();
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, resultLeftOpen: true });
+  expect(page.screen().id).toBe('victory');
+  page.act(CONTINUE);
+  expect(page.screen().id).toBe('mount_won');
+  page.act(REVEAL);
+  expect(page.view()).toMatchObject({ picked: 2, lifting: 2 });
+  const lifts = () => composed(page).items.filter(i => i.kind !== 'text' && i.art?.address.includes('world-map/lift.'));
+  expect(lifts()).toHaveLength(1);
+  page.act('menu.map.enter');
+  expect(page.view()).toMatchObject({ land: 'LA2', level: 1 });
+  page.act('back');
+  expect(lifts()).toHaveLength(0);
+  expect(page.view()).toMatchObject({ picked: 2, lifting: null });
+  second.freeze();
+  await turn();
+  const last = createSaves({ door: memoryDoor(new Map(disk)), tabs: web.tab().tabs });
+  second.end();
+  await last.open();
+  expect(last.result()).toBeNull();
+  expect(last.account()).toMatchObject({ pending: [], gold });
+  expect(last.account().unlocks.mounts.filter(m => m === lord.mount)).toHaveLength(1);
+  expect(Object.values(last.account().receipts)).toMatchObject([{ level: 'LA1.10', mount_awarded_id: lord.mount }]);
 }, RIDES_LOOP_MS);
 
 it('Pharaoh reward survives reopening Mount Won and closing on the first Frostpeak step', async () => {

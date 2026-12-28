@@ -1408,7 +1408,9 @@ export function createSaves(options: SavesOptions): Saves {
     // The wallet stops at its bound: gold past it is not added (exact-rules l.137, H10).
     if (typeof draft.gold === 'number') draft.gold = Math.min(draft.gold, rules.walletMax);
     mustBeAccount(draft);
-    const confirmed = shopChanged(account, draft);
+    // Continue can finish a lord reveal and retire the result in the same
+    // turn. A close on the map must not offer that presentation again.
+    const confirmed = shopChanged(account, draft) || draft.pending.length < account.pending.length;
     account = draft;
     accountDirty = true;
     // A tab can close before the next lock reply. Bank the choice and any
