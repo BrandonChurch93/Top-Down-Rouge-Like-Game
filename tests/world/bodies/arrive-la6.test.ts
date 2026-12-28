@@ -4,6 +4,21 @@ import { arriveLA6 } from '../../../src/world/bodies/arrive-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { item } from '../marks/raster';
 
+it('plants a called Ash Thrall like the regular, but not a split or raised Thrall', () => {
+  const look = 'enemy_la6_ash_thrall';
+  const plant = (form: string, extra: Partial<WorldItem> = {}) =>
+    arriveLA6(item('enemy', { look, form, ...extra }), 'field-la6/' + look, 1, 1, 0, 1/3);
+  const regular = plant('regular');
+  expect(regular).toBeDefined();
+  for (const form of ['helper', 'event']) {
+    expect(plant(form)).toBeUndefined();
+    expect(plant(form, { fieldRecruit: true })).toEqual(regular);
+  }
+  expect(plant('child', { fieldRecruit: true })).toBeUndefined();
+  for (const cue of [{ splitterAge: 0 }, { raiseRise: 0 }, { rallyRise: 0 }])
+    expect(plant('helper', { fieldRecruit: true, ...cue })).toBeUndefined();
+});
+
 it('plants the lead foot before the Citadel load, checks elite weight and yields at pursuit', () => {
   function pose(body: string, progress: number, form = 'regular', w = 1, extra: Partial<WorldItem> = {}) {
     const look = 'enemy_la6_' + body;

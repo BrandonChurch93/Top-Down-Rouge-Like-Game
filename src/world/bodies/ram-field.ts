@@ -20,7 +20,10 @@ function ramp(t: number, from: number, to: number): number {
 export function ramBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const elite = item.card === 'Turnback Ram, elite Telegraphed Charger';
-  if (!(elite ? item.form === 'elite' : item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') ||
+  // Stampedes share the event form but follow a lane rather than a Ram card.
+  const recruit = (item.form === 'event' || item.form === 'helper') &&
+    'fieldRecruit' in item && item.fieldRecruit === true;
+  if (!(elite ? item.form === 'elite' : (item.form === 'regular' || recruit) && item.card === 'Ram, Telegraphed Charger') ||
       item.kind !== 'enemy' || item.deadAt !== undefined || item.glamour ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined || item.until <= item.stateSince ||

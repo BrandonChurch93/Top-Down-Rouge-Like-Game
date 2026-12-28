@@ -28,7 +28,9 @@ const rest: Offset = [0, 0];
 export function arriveLA7(item: WorldItem, key: string, w: number, h: number, rot: number,
   progress: number): PictureBend | undefined {
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if (!(progress >= 0 && progress < 1) || (!elite && item.form !== 'regular' && item.form !== 'event') ||
+  const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
+  if (item.kind !== 'enemy' || !(progress >= 0 && progress < 1) || (!elite && item.form !== 'regular' && !recruit) ||
+      item.huntEntry !== undefined || item.rallyRise !== undefined ||
       item.state !== undefined || item.card || item.pose === 'air' || item.deadAt !== undefined ||
       item.pale !== undefined || item.glamour || item.splitterAge !== undefined || item.raiseRise !== undefined ||
       item.flags & (FLAG.stunned | FLAG.reduceMotion | FLAG.leaving)) return;

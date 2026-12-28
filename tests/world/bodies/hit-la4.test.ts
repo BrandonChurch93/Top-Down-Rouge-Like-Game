@@ -3,9 +3,27 @@ import { expect, it } from 'vitest';
 import { hitLA4 } from '../../../src/world/bodies/hit-la4';
 import { paceLA4 } from '../../../src/world/bodies/pace-la4';
 import type { PackJson } from '../../../src/world/sheets/pack';
+import { FLAG } from '../../../src/world/sheets/words';
 import { item } from '../marks/raster';
 
 const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+
+it('flinches a recruited Raider or Roc on its stride without taking over a scripted pose', () => {
+  for (const [form, name] of [['event', 'jackal_raider'], ['helper', 'desert_roc_chick']] as const) {
+    const look = 'enemy_la4_' + name;
+    const key = 'field-la4/' + look + '_stride';
+    const { w, h } = pack.frames[key]!;
+    const wave = item('enemy', { look, form: 'regular' });
+    const draw = (body: typeof wave) => hitLA4(body, key, w, h, 0, 0);
+    const recruit = { ...wave, form, fieldRecruit: true };
+    expect(draw(wave)!.dx).toBeLessThan(0);
+    expect(draw(recruit)).toEqual(draw(wave));
+    expect(draw({ ...wave, form })).toBeUndefined();
+    for (const extra of [{ fieldRecruit: false }, { form: 'child' }, { flags: FLAG.stunned },
+      { heldSince: 0 }, { raiseRise: 0 }, { splitterAge: 0 }, { pose: 'under' }, { card: 'Dive, Flier' }])
+      expect(draw({ ...recruit, ...extra })).toBeUndefined();
+  }
+});
 
 it('keeps feet fixed and rows ordered over both steps, including heavier and named silhouettes', () => {
   for (const name of ['sand_skitterer', 'jackal_raider', 'sandstone_golem', 'sun_cult_archer',

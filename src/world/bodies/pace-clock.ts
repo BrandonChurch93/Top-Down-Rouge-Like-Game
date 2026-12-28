@@ -71,7 +71,8 @@ export function paceCycle(item: WorldItem, now: number): number | undefined {
       (item.pose !== undefined && item.pose !== 'ground') || item.heldSince !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if (!elite && item.form !== 'regular' && item.form !== 'child' && item.form !== 'helper') return;
+  if (!elite && item.form !== 'regular' && item.form !== 'child' && item.form !== 'helper' &&
+      !(item.form === 'event' && item.fieldRecruit)) return;
   const pace = gaitOf(item.look, elite).move;
   if (!pace || pace === 'flight') return;
   const elapsed = Math.max(0, now - (item.since ?? 0) - (item.heldTicks ?? 0));

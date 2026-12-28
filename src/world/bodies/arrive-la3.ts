@@ -45,13 +45,23 @@ const ground = new Map<string, Plant>([
   ] }],
 ]);
 
+// Scripted rises and split children share field looks with free fighters.
+// Keep that distinction through the last retained cut, not just entry.
+export function mireRecruit(item: WorldItem): boolean {
+  return item.kind === 'enemy' && item.fieldRecruit === true && (item.form === 'event' || item.form === 'helper') &&
+    item.splitterAge === undefined && item.raiseRise === undefined && item.rallyRise === undefined &&
+    item.huntEntry === undefined && item.heldSince === undefined && item.clearedAt === undefined &&
+    !item.glamour && item.pale === undefined && item.pose !== 'under' &&
+    !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion));
+}
+
 export function arriveLA3(item: WorldItem, key: string, w: number, h: number, rot: number, progress: number): PictureBend | undefined {
   if (!(progress >= 0 && progress < 1) || item.deadAt !== undefined || item.card ||
       (item.state && item.state !== 'move') || (item.pose && item.pose !== 'ground') ||
       item.splitterAge !== undefined || item.raiseRise !== undefined || item.glamour || item.pale !== undefined ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if (item.form !== 'regular' && !elite) return;
+  if (item.form !== 'regular' && !elite && !mireRecruit(item)) return;
   const plant = ground.get(item.look);
   const cut = '/' + item.look;
   if (!plant || (!key.endsWith(cut) && !key.endsWith(cut + '_stride'))) return;

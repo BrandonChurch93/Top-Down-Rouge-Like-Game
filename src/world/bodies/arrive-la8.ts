@@ -29,7 +29,9 @@ function ease(value: number): number {
 
 export function arriveLA8(item: WorldItem, key: string, w: number, h: number, rot: number, progress: number): PictureBend | undefined {
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if (!(progress >= 0 && progress < 1) || (!elite && item.form !== 'regular') ||
+  const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
+  if (!(progress >= 0 && progress < 1) || (!elite && item.form !== 'regular' && !recruit) ||
+      item.kind !== 'enemy' || item.heldSince !== undefined ||
       item.deadAt !== undefined || item.card || item.state !== undefined || item.pose === 'air' ||
       item.splitterAge !== undefined || item.raiseRise !== undefined || item.huntEntry !== undefined ||
       item.glamour || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;

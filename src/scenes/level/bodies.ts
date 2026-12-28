@@ -293,6 +293,7 @@ export function splitterAge(e: Enemy, now: number): number | undefined {
 }
 
 interface Memo {
+  fieldRecruit?: boolean | undefined;
   lastMoveSpeed?: number | undefined;
   splitterAge?: number | undefined;
   lateFoot?: LateFoot | undefined;
@@ -430,6 +431,7 @@ export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
+  fieldRecruit?: boolean | undefined;
   lastMoveSpeed?: number | undefined;
   lastMoveHeldTicks?: number | undefined;
   splitterAge?: number | undefined;
@@ -663,6 +665,10 @@ export class BodyMoments {
     return this.memo.get(id)?.lateFoot;
   }
 
+  fieldRecruitOf(id: number): boolean | undefined {
+    return this.memo.get(id)?.fieldRecruit;
+  }
+
   split(source: SplitSource): void {
     const dead = this.dead.find(d => d.id === source.id && d.at === source.tellAt);
     if (!dead || dead.splitSource || dead.splitterAge !== undefined) return;
@@ -685,6 +691,7 @@ export class BodyMoments {
       // The word is written at the spawn alone: the state's own body says it where the list still holds it.
       tougher: body ? body.tougher === true : known!.tougher,
       splitterAge: (body && splitterAge(body, tick)) ?? known?.splitterAge,
+      fieldRecruit: m?.fieldRecruit,
       lastMoveSpeed: m?.lastMoveSpeed,
       lastMoveHeldTicks: m?.lastMoveSpeed !== undefined ? m.heldTicks : undefined,
       lateFoot: known?.lateFoot,
@@ -796,10 +803,15 @@ export class BodyMoments {
         m.open = field ? e.targetable && !m.air && e.stunUntil <= now && pose !== 'dying' && pose !== 'break'
           : primary && pose === STATE_OPENING;
       }
-      // Summons and Splitter children can wear a regular's form but have their own exit pictures.
-      const fieldBody = e.owner === 'enemies' &&
-        e.parent === undefined && (e.form === 'regular' || e.form === 'elite' || e.form === 'namedElite') &&
+      // Only a free fighter takes the field motion. Stampede lanes, raised
+      // swarms and offspring can share a form or picture but not this clock.
+      const independent = e.owner === 'enemies' && e.parent === undefined &&
         state.meta.level.land >= 2 && state.meta.level.land <= 8;
+      m.fieldRecruit = independent && (e.form === 'event' || e.form === 'helper') &&
+        e.ai['lane'] !== 1 && !e.ai['summon'] && !e.ai['splitter'] && e.ai['small'] !== 1
+        ? true : undefined;
+      const fieldBody = independent &&
+        (e.form === 'regular' || e.form === 'elite' || e.form === 'namedElite' || m.fieldRecruit);
       const fieldAttack = fieldBody && e.act && e.act.state !== 'move' && e.act.card;
       m.didIn = fight && (fight.enemyId === e.id || fight.enemyIds?.includes(e.id)) ? saidState(e, fight)
         : fieldAttack ? e.act?.state : undefined;

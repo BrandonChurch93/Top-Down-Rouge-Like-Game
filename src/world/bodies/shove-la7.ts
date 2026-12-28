@@ -10,7 +10,8 @@ const ease = (t: number): number => {
 
 export function shoveBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' || item.card !== 'Shield Shove, Heavy Shieldbearer' ||
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
+  if (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
       item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);

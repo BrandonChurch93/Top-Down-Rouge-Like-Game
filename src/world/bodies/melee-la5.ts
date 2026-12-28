@@ -20,7 +20,10 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   if (!wolf && item.look !== 'enemy_la5_frost_draugr') return;
   const move = wolf ? cut : hook;
   const freed = wolf && item.form === 'helper' && !item.glamour;
-  if ((item.form !== 'regular' && !freed) || item.card !== move.heading || item.deadAt !== undefined ||
+  // Ring and ambush arrivals fight on their regular cards. Stampede
+  // crossings share the bodies but never lock a Hook or Cut-in.
+  const event = item.form === 'event' && !item.glamour;
+  if ((item.form !== 'regular' && !freed && !event) || item.card !== move.heading || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const state = item.state, now = sink.now;
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;

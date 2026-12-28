@@ -6,11 +6,19 @@ function ease(t: number): number {
   return p*p*(3 - 2*p);
 }
 
+// Scripted waves and W4 hounds share these forms but own their entrances.
+export function blackwoodRecruit(item: WorldItem): boolean {
+  return item.fieldRecruit === true && (item.form === 'event' || item.form === 'helper') &&
+    item.huntEntry === undefined && item.splitterAge === undefined && item.raiseRise === undefined &&
+    item.rallyRise === undefined && item.heldSince === undefined;
+}
+
 /** First foot over the edge, weight onto it, then open into pursuit.
  * Progress follows the visible body's grace clock, not the gait phase. */
 export function arriveLA2(item: WorldItem, key: string, w: number, h: number, rot: number,
   progress: number): PictureBend | undefined {
-  if (!(progress >= 0 && progress < 1) || item.form !== 'regular' || !(item.speed && item.speed > 0) ||
+  if (!(progress >= 0 && progress < 1) || (item.form !== 'regular' && !blackwoodRecruit(item)) ||
+      !(item.speed && item.speed > 0) ||
       item.card || item.deadAt !== undefined || item.raiseRise !== undefined || item.pose === 'under' ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable) ||
       !(key.endsWith(item.look) || key.endsWith(item.look + '_stride'))) return;

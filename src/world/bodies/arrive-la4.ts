@@ -1,4 +1,16 @@
 import type { PictureBend, WorldItem } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+// A scripted crossing can wear the same field cut as an ambush or ring.
+// Only the scene knows which event bodies and helpers are free fighters.
+export function freeSandRecruit(item: WorldItem): boolean {
+  return item.fieldRecruit === true && (item.form === 'event' || item.form === 'helper') &&
+    item.heldSince === undefined && item.clearedAt === undefined && item.pale === undefined &&
+    !item.glamour && item.splitterAge === undefined && item.raiseRise === undefined &&
+    item.rallyRise === undefined && item.huntEntry === undefined &&
+    item.pose !== 'under' && item.pose !== 'out' &&
+    !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open | FLAG.reduceMotion));
+}
 
 // Foot-anchored cuts. Hold everything below pin; carry rows above full
 // together. Each pair moves the upper mass in signed widths and heights.
@@ -60,7 +72,7 @@ export function arriveLA4(item: WorldItem, key: string, w: number, h: number, ro
   progress: number): PictureBend | undefined {
   const { look, form } = item;
   const elite = form === 'elite' || form === 'namedElite' || form === 'veteran';
-  if (item.kind !== 'enemy' || (!elite && form !== 'regular') || item.state || item.card ||
+  if (item.kind !== 'enemy' || (!elite && form !== 'regular' && !freeSandRecruit(item)) || item.state || item.card ||
     item.pose === 'air' || item.pose === 'under' || item.pose === 'out' || item.deadAt !== undefined ||
     item.splitterAge !== undefined || item.raiseRise !== undefined || item.huntEntry !== undefined ||
     item.glamour || !(progress >= 0 && progress < 1)) return;

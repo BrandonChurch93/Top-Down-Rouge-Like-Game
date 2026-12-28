@@ -5,6 +5,22 @@ import { hitLA8 } from '../../../src/world/bodies/hit-la8';
 import { paceLA8 } from '../../../src/world/bodies/pace-la8';
 import { item } from '../marks/raster';
 
+it('recoils only recruited ground events and helpers on their own walking cut', () => {
+  for (const [form, look] of [['event', 'enemy_la8_marble_acolyte'], ['helper', 'enemy_la8_marble_praetor']] as const) {
+    const base = item('enemy', { look, form });
+    const recruit = { ...base, fieldRecruit: true };
+    const draw = (actor: typeof base) => hitLA8(actor, 'field-la8/'+actor.look+'_stride', 1, 1, 0, .4);
+    const hit = draw(recruit)!;
+    expect(hit.dx).toBeLessThan(0);
+    expect(hit).toEqual(draw({ ...base, form: 'regular' }));
+    expect(draw(base)).toBeUndefined();
+    for (const cue of [{ form: 'child' }, { heldSince: 0 }, { raiseRise: 0 }, { huntEntry: 0 },
+      { splitterAge: 0 }, { pose: 'air' }, { look: 'enemy_la8_winged_sentinel' }]) {
+      expect(draw({ ...recruit, ...cue })).toBeUndefined();
+    }
+  }
+});
+
 it('adds contact to Highdawn steps without folding the planted strip or grounding the Sentinel', () => {
   const { frames } = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8'));
   for (const [name, tier, form, row] of [

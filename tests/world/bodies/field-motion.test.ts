@@ -220,6 +220,51 @@ it('keeps the same single glint on the Stag’s coffer through a stride and a Ba
   } finally { drop(pack); }
 });
 
+it('keeps the free wolf’s landing, flinch and fall distinct from a scripted crossing', () => {
+  const wood = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const wolf = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular', id: 2,
+    size: .24, x: 6, y: 4, speed: 3, since: 100, facing: 1 as const });
+  hold(wood);
+  try {
+    for (const form of ['helper', 'event']) {
+      const row = { ...wolf, form, fieldRecruit: true };
+      expect(fieldDraw(row, 108).body[12]).toBeDefined();
+      for (const now of [108, 137, 152]) expect(fieldDraw(row, now).body).toEqual(fieldDraw(wolf, now).body);
+      expect(fieldDraw({ ...row, hitAt: 137 }, 137).body).toEqual(fieldDraw({ ...wolf, hitAt: 137 }, 137).body);
+      const fallen = { speed: 0, deadAt: 138, lastMoveSpeed: 3 };
+      expect(fieldDraw({ ...row, ...fallen }, 140).body).toEqual(fieldDraw({ ...wolf, ...fallen }, 140).body);
+      expect(fieldDraw({ ...row, fieldRecruit: undefined }, 108).body).not.toEqual(fieldDraw(row, 108).body);
+    }
+  } finally { drop(wood); }
+});
+
+it('only warns for a committed charge or dive and follows the called owl down to its mark', () => {
+  const wood = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const sand = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  hold(wood); hold(sand);
+  try {
+    for (const [form, look, card] of [
+      ['helper', 'enemy_la2_night_owlkin', 'Dive, Flier'],
+      ['event', 'enemy_la4_dune_scorpion', 'Ram, Telegraphed Charger'],
+    ] as const) {
+      const row = Object.assign(blankItem(), { kind: 'enemy' as const, form, look, card, size: .3,
+        x: 2, y: 4, id: 4, facing: 1 as const, fieldRecruit: true, state: 'tell', stateSince: 100, until: 134 });
+      const key = 'field-' + look.slice(6, 9) + '/' + look;
+      expect(fieldDraw(row, 122).body[0]).toBe(key + '_tell');
+      expect(fieldDraw(row, 122).body[12]).toBeDefined();
+      expect(fieldDraw({ ...row, fieldRecruit: undefined }, 122).body[0]).toBe(key);
+      expect(fieldDraw({ ...row, flags: FLAG.leaving }, 122).body[0]).toBe(key);
+      if (form === 'helper') {
+        const moving = { ...row, state: undefined, card: undefined, since: 75 };
+        expect(fieldDraw(moving, 122).body[2]).toBeLessThan(row.y);
+        const strike = fieldDraw({ ...row, flags: FLAG.untargetable, state: 'strike' }, 101).body;
+        expect(strike[0]).toBe(key + '_strike');
+        expect(strike[12]!.dy).toBeLessThan(0);
+      }
+    }
+  } finally { drop(sand); drop(wood); }
+});
+
 it('shows a reinforcement drawing and releasing a locked shot, never a passive crossing', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const archer = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_thorn_archer',

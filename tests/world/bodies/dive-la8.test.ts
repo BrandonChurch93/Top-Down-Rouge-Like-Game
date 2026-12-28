@@ -79,6 +79,27 @@ it('opens the entering wings and keeps both painted fans beating above the spear
   expect(Math.min(...crests[1]!)).toBeLessThan(5);
 });
 
+it('keeps Rookery Call Sentinels on their own wing cuts through orbit, tell and descent', () => {
+  const look = 'enemy_la8_winged_sentinel';
+  const helper = { ...item('enemy', { look, form: 'helper', since: 0 }), fieldRecruit: true };
+  const { sink } = recorder(0, 30);
+  for (const tier of ['field-la8/', 'field-la8-tough/']) {
+    for (const suffix of ['', '_stride', '_tell', '_strike']) {
+      const state = suffix === '_tell' ? 'tell' : suffix === '_strike' ? 'strike' : undefined;
+      const act = state ? { card: 'Dive, Flier', state, stateSince: 29, until: 60,
+        flags: state === 'strike' ? FLAG.untargetable : 0 } : {};
+      const draw = (body: typeof helper, key = tier+look+suffix) =>
+        diveBendLA8({ ...body, ...act }, sink, key, 0, 0, 192, 129, 0);
+      const regular = draw({ ...helper, form: 'regular', fieldRecruit: false });
+      expect(regular).toBeDefined();
+      expect(draw(helper)).toEqual(regular);
+      expect(draw({ ...helper, fieldRecruit: false })).toBeUndefined();
+      expect(draw({ ...helper, form: 'event' })).toBeUndefined();
+      expect(draw(helper, 'field-la7/'+look+suffix)).toBeUndefined();
+    }
+  }
+});
+
 function sentinel(tough = false) {
   const bed = makeBed(undefined, undefined, tough ? 'LA8.6' : 'LA8.4');
   const rider = bed.state.rider.pos;
@@ -89,7 +110,7 @@ function sentinel(tough = false) {
   const ring = bed.state.hazards.find(h => h.ownerId === e.id && h.mark?.kind === 'dive')!;
   const draw = (flags = 0, face = 1, fraction = 0) => {
     const act = e.act!;
-    const body = item('enemy', { card: act.card, state: act.state, stateSince: act.since, until: act.until,
+    const body = item('enemy', { look: e.body, form: e.form, card: act.card, state: act.state, stateSince: act.since, until: act.until,
       angle: Math.atan2(act.dir.y, act.dir.x), y: e.pos.y, pose: e.pose, flags });
     const key = (tough ? 'field-la8-tough/' : 'field-la8/') + 'enemy_la8_winged_sentinel_' +
       (act.state === 'tell' ? 'tell' : 'strike');

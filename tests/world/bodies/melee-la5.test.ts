@@ -3,11 +3,45 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { blankItem, bodyLook } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
+import { eventBody, taughtBodies } from '../../../src/sim/director/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { meleeBendLA5 } from '../../../src/world/bodies/melee-la5';
 import { FLAG } from '../../../src/world/sheets/words';
-import { makeBed } from '../../sim/enemies/driver';
+import { cardOf, makeBed, nearOf, toItsSide } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+for (const [kind, attack, h] of [['ring', 'Hook', 157], ['ambush', 'Cut-in', 95]] as const) {
+  it('paints the Frostpeak ' + kind + ' ' + attack + ' but not the same body crossing in a stampede', () => {
+    const bed = makeBed(1, undefined, 'LA5.6'), { state, data } = bed;
+    const roster = taughtBodies(data, data.level(state.meta.start.level));
+    const body = eventBody(kind, roster, () => 0);
+    const card = cardOf(attack);
+    const { x, y } = state.rider.pos;
+    const foe = toItsSide(bed, bed.put(body.id, 'event', { x: x + nearOf(card), y }));
+    const scene = new SceneModel();
+    const draw = (id: number, suffix: string) => {
+      const row = scene.list(state, 0).find(r => r.kind === 'enemy' && r.id === id)!;
+      return meleeBendLA5(row, recorder(0, state.clock.tick).sink,
+        'field-la5-tough/' + row.look + suffix, 0, 0, -192, h, 0);
+    };
+    for (let i = 0; i < 500 && foe.act?.state !== 'tell'; i++) bed.step();
+    expect(foe.act?.card).toBe(card.heading);
+    bed.step(foe.act!.until - state.clock.tick - 1);
+    const loaded = draw(foe.id, '_tell')!;
+    expect(attack === 'Hook' ? -loaded.dy : loaded.dy).toBeGreaterThan(0);
+    bed.step();
+    expect(foe.act?.state).toBe('strike');
+    const drive = draw(foe.id, '_strike')!;
+    const dir = foe.act!.dir;
+    expect((drive.dx - loaded.dx) * dir.x + (drive.dy - loaded.dy) * dir.y).toBeGreaterThan(0);
+    expect(bendWeight(drive, -12)).toBe(0);
+    bed.step(foe.act!.until - state.clock.tick);
+    expect(draw(foe.id, '')!.dy).toBeGreaterThan(0);
+    const crossing = bed.put(body.id, 'event', { x: x - 3, y }, 1, { x: 1, y: 0 });
+    bed.step();
+    expect(draw(crossing.id, '')).toBeUndefined();
+  });
+}
 
 it('the Sled-Robber’s freed Snow Stalker coils before its helper Cut-in and drives from planted paws', () => {
   const bed = makeBed(1, undefined, 'LA5.7'), { state, data } = bed;

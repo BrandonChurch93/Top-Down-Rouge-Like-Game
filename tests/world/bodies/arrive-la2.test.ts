@@ -3,6 +3,23 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { WorldItem } from '../../../src/contracts/world';
 import { arriveLA2 } from '../../../src/world/bodies/arrive-la2';
 import { made, put, standOutStart, step } from '../../sim/weapons/made_loop';
+import { item } from '../marks/raster';
+
+it.each([['event', 'briar_thrall'], ['event', 'dire_wolf'], ['event', 'bramble_pod'],
+  ['helper', 'briar_thrall'], ['helper', 'dire_wolf']])(
+  'plants the painted %s %s only on a free field arrival', (form, name) => {
+    const look = 'enemy_la2_' + name;
+    const pose = (patch: Partial<WorldItem>) => arriveLA2(item('enemy', { look, form, speed: 1, ...patch }),
+      'field-la2/' + look + '_stride', -1, 1, .2, .3);
+    const regular = pose({ form: 'regular' });
+    expect(regular).toBeDefined();
+    expect(pose({ fieldRecruit: true })).toEqual(regular);
+    expect(pose({})).toBeUndefined();
+    for (const cue of [{ huntEntry: 0 }, { splitterAge: 0 }, { raiseRise: 0 }, { rallyRise: 0 },
+      { heldSince: 0 }, { form: 'boss' }]) {
+      expect(pose({ fieldRecruit: true, ...cue })).toBeUndefined();
+    }
+  });
 
 it('finishes the Thrall plant when contact opens and gives the wolf and shield different landings', () => {
   const run = made('LA2.1', null);

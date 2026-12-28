@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem } from '../../contracts/world';
+import { mireRecruit } from './arrive-la3';
 
 // Share the walk's planted landmarks; the displacement is additional to
 // the gait, not a replacement stance. Pull is measured in signed widths.
@@ -20,7 +21,7 @@ const joints = new Map<string, Joint>([
 export function hitLA3(item: WorldItem, key: string, w: number, h: number, rot: number,
   progress: number): PictureBend | undefined {
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if (item.kind !== 'enemy' || (!elite && item.form !== 'regular') || item.deadAt !== undefined ||
+  if (item.kind !== 'enemy' || (!elite && item.form !== 'regular' && !mireRecruit(item)) || item.deadAt !== undefined ||
       item.card || (item.state && item.state !== 'move' && item.state !== 'idle') ||
       item.pose === 'under' || !w || !(h > 0) || !(progress >= 0 && progress <= 1)) return;
   const base = (key.startsWith('field-la3-tough/') ? 'field-la3-tough/' :

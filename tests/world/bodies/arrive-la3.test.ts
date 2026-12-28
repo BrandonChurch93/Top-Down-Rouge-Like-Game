@@ -23,6 +23,13 @@ it('plants the first Mire step on visible grace, then releases the cut to pursui
     return arriveLA3(actor, key, i ? 1 : -1, 1, 0, progress);
   }
   expect(draw(0)!.dx).toBeGreaterThan(0);
+  for (const form of ['event', 'helper']) {
+    const recruit = { form, fieldRecruit: true };
+    expect(draw(0, recruit)).toEqual(draw(0));
+    expect(draw(0, { form })).toBeUndefined();
+    expect(draw(0, { ...recruit, raiseRise: 0 })).toBeUndefined();
+    expect(draw(0, { ...recruit, rallyRise: 0 })).toBeUndefined();
+  }
   expect(draw(1)!.dx).toBeLessThan(0);
   expect(draw(0, { form: 'elite' })!.dy).toBeLessThan(draw(0)!.dy);
   expect(draw(1, { splitterAge: 0 })).toBeUndefined();

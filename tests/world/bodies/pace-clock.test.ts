@@ -22,6 +22,16 @@ it.each([
     expect(paceCycle(item, 32 + quarter * period / 4)).toBeCloseTo((quarter % 4) / 4);
 });
 
+it('shares wave foot timing with free ambushers, not a stampede in the same skin', () => {
+  const event = { ...walker, form: 'event' };
+  expect(paceCycle(event, 43)).toBeUndefined();
+  for (const now of [32, 37, 43, 64]) {
+    const foot = paceCycle(walker, now);
+    expect(foot).toBeDefined();
+    expect(paceCycle({ ...event, fieldRecruit: true }, now)).toBe(foot);
+  }
+});
+
 it('takes a Sprint stride when the loaded Stag flees', () => {
   const stag = { ...walker, look: 'enemy_la2_relic_stag', speed: 4.4 };
   expect(paceCycle(stag, 32 + stepHz() * 2 / 14)).toBeCloseTo(.5);

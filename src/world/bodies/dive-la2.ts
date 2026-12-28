@@ -14,13 +14,18 @@ function ease(t: number) {
 export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   const { card, state, stateSince, until } = item;
-  if (item.look !== 'enemy_la2_night_owlkin') return;
-  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) || key.endsWith('_fall')) return;
+  if (item.kind !== 'enemy' || item.look !== 'enemy_la2_night_owlkin') return;
+  const elite = item.form === 'elite';
+  const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
+  if (!elite && item.form !== 'regular' && !recruit) return;
+  if (item.deadAt !== undefined || item.clearedAt !== undefined || item.heldSince !== undefined ||
+      item.splitterAge !== undefined || item.raiseRise !== undefined || item.pale !== undefined ||
+      item.glamour || item.pose === 'out' || item.pose === 'under' ||
+      item.flags & (FLAG.stunned | FLAG.leaving) || key.endsWith('_fall')) return;
   if (!card && state === undefined) {
     // Regular fliers have no boss pose on the scene row. The two orbit
     // cuts share the shoulder at row 81 but put the primaries on opposite sides.
-    if (!(h > 0) || !w || sink.now === undefined || item.pale !== undefined ||
-      item.glamour || item.pose === 'out' || item.pose === 'under' ||
+    if (!(h > 0) || !w || sink.now === undefined ||
       item.flags & (FLAG.untargetable | FLAG.reduceMotion | FLAG.open)) return;
     const base = (key.startsWith('field-la2-tough/') ? 'field-la2-tough/' : 'field-la2/') + item.look;
     const down = key === base + '_stride';
@@ -43,7 +48,8 @@ export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
       dy: Math.sin(rot)*dx + Math.cos(rot)*dy,
     };
   }
-  if (card !== 'Dive, Flier' && card !== 'Echo Dive, elite Flier') return;
+  // Rookery Call summons a regular flier, never the elite's second landing.
+  if (card !== (elite ? 'Echo Dive, elite Flier' : 'Dive, Flier')) return;
   if (stateSince === undefined || until === undefined || h <= 0) return;
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;

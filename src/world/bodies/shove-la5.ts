@@ -18,7 +18,8 @@ function ease(t: number): number {
  * original cone axis. The low mace and the stance are not a second attack. */
 export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' || item.look !== look || item.card !== shove ||
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
+  if (item.look !== look || item.card !== shove ||
       item.deadAt !== undefined || item.pale !== undefined ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable)) return;
   const state = item.state, now = sink.now, end = item.until;

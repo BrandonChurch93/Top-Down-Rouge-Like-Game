@@ -207,8 +207,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const active = !dead && !figure && !item.glamour && !held && !(item.flags & FLAG.leaving);
   const targetable = active && !(item.flags & FLAG.untargetable);
   const regular = targetable && item.form === 'regular';
-  const reinforcement = targetable && (item.form === 'event' || item.form === 'helper') &&
-    item.card !== undefined && reinforcementCards.has(item.card);
+  const called = item.form === 'event' || item.form === 'helper';
+  const recruit = called && item.fieldRecruit === true && item.huntEntry === undefined &&
+    item.raiseRise === undefined && item.splitterAge === undefined && item.clearedAt === undefined;
+  // A Dive remains committed above its mark, even while the flier cannot be hit.
+  const reinforcement = (targetable && called && item.card !== undefined && reinforcementCards.has(item.card)) ||
+    (recruit && (active && item.card === 'Dive, Flier' || targetable && item.card === 'Ram, Telegraphed Charger'));
   // A Forge-Warden's standing key already includes its tier.
   const dread = !forge && item.form === 'boss' && item.picture === 2 && !lord;
   // A Breaker's wallStun and a Runner's shied can both be real openings.
@@ -246,7 +250,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // outline, freeze box or six-tick release hold after detonation.
   if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
       liveBurst(item, sink, baseKey, length, phase)) return;
-  const roaming = item.kind === 'enemy' && (item.form === 'regular' || elite) &&
+  const roaming = item.kind === 'enemy' && (item.form === 'regular' || elite || recruit) &&
     !dead && !figure && !item.glamour && !item.card && item.state === undefined &&
     item.clearedAt === undefined && item.huntEntry === undefined && item.splitterAge === undefined &&
     item.raiseRise === undefined && item.rallyRise === undefined &&
@@ -293,7 +297,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       if (!quiet) stretch -= 0.08 * (1 - clamp((fall - landing) / 0.22));
     } else {
       const drop = clamp(fall / landing);
-      const wave = (item.form === 'regular' || elite) && item.splitterAge === undefined;
+      const wave = (item.form === 'regular' || elite || recruit) && item.splitterAge === undefined;
       if (dead && !lord && (wave || boss) && !figure && !item.glamour && !(item.flags & FLAG.leaving)) {
         const struck = boss ? bossLethalCut(item, baseKey) : lethalAttack(item, baseKey);
         if (struck) {

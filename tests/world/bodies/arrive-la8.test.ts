@@ -4,6 +4,22 @@ import { arriveLA8 } from '../../../src/world/bodies/arrive-la8';
 import { FLAG } from '../../../src/world/sheets/words';
 import { item } from '../marks/raster';
 
+it('plants recruited files and ring bodies but not a crossing or a separate birth', () => {
+  for (const [form, look] of [['helper', 'enemy_la8_marble_acolyte'], ['event', 'enemy_la8_brazen_eye_wheel']] as const) {
+    const base = item('enemy', { look, form });
+    const recruit = { ...base, fieldRecruit: true };
+    const draw = (actor: typeof base) => arriveLA8(actor, 'field-la8/'+actor.look, -1, 1, 0, 1/3);
+    const step = draw(recruit)!;
+    expect(step.dx).toBeLessThan(0);
+    expect(step).toEqual(draw({ ...base, form: 'regular' }));
+    expect(draw(base)).toBeUndefined();
+    for (const cue of [{ form: 'child' }, { heldSince: 0 }, { raiseRise: 0 }, { huntEntry: 0 },
+      { splitterAge: 0 }, { pose: 'air' }, { look: 'enemy_la8_winged_sentinel' }]) {
+      expect(draw({ ...recruit, ...cue })).toBeUndefined();
+    }
+  }
+});
+
 it('plants the Highdawn file, transfers shield weight and yields to pursuit without replaying births', () => {
   const look = 'enemy_la8_marble_acolyte';
   const body = item('enemy', { look, form: 'regular' });

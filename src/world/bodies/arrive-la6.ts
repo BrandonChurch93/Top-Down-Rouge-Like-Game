@@ -27,7 +27,9 @@ export function arriveLA6(item: WorldItem, key: string, w: number, h: number,
   rot: number, progress: number): PictureBend | undefined {
   const { look, form } = item;
   const elite = form === 'elite' || form === 'namedElite' || form === 'veteran';
-  if (item.kind !== 'enemy' || (!elite && form !== 'regular' && form !== 'event') ||
+  const recruit = item.fieldRecruit === true && (form === 'helper' || form === 'event');
+  if (item.kind !== 'enemy' || (!elite && form !== 'regular' && !recruit) ||
+      item.huntEntry !== undefined ||
       item.state !== undefined || item.card || item.pose === 'air' || item.glamour ||
       item.splitterAge !== undefined || item.raiseRise !== undefined || item.rallyRise !== undefined ||
       item.heldSince !== undefined || item.deadAt !== undefined ||

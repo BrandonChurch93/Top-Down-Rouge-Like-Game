@@ -4,6 +4,47 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { made, put, standOutStart } from '../../sim/weapons/made_loop';
 
+it('keeps the ambusher’s stride or called flier’s commitment through death, never on crossing lanes or reused rows', () => {
+  register('enemy', ANY, ANY, () => true);
+  onTestFinished(() => unregister('enemy', ANY, ANY));
+  const run = made('LA2.6', null);
+  standOutStart(run);
+  const s = run.sim.state, scene = new SceneModel();
+  const spawn = (body = 'enemy_la2_dire_wolf') => put(run, body, { x: s.rider.pos.x + 2, y: s.rider.pos.y });
+  const wolf = spawn(), owl = spawn('enemy_la2_night_owlkin'), lane = spawn(), child = spawn(), small = spawn();
+  const group = [wolf, owl, lane, child, small];
+  for (const e of group) {
+    e.onScreenTick = s.clock.tick - 32;
+    e.form = 'event';
+    e.vel = { x: 3, y: 4 };
+  }
+  owl.form = child.form = 'helper';
+  owl.act = { state: 'tell', since: s.clock.tick, until: s.clock.tick + 24, card: 'Dive, Flier', dir: { x: 1, y: 0 } };
+  lane.ai['lane'] = 1;
+  child.parent = wolf.id;
+  small.ai['small'] = 1;
+  scene.tick(s, []);
+  const live = scene.list(s, 0);
+  const marked = () => live.filter(row => row.kind === 'enemy' && row.fieldRecruit).map(row => row.id);
+  expect(new Set(marked())).toEqual(new Set([wolf.id, owl.id]));
+  s.enemies = s.enemies.filter(e => !group.includes(e));
+  s.clock.tick++;
+  scene.tick(s, group.map(e => ({ type: 'enemyKilled', tick: s.clock.tick, id: e.id, body: e.body,
+    form: e.form, weapon: s.meta.start.loadout.starter, credit: true, pos: { ...e.pos } })));
+  const list = scene.list(s, 0);
+  const dead = (id: number) => list.find(row => row.kind === 'enemy' && row.id === id && row.deadAt === s.clock.tick)!;
+  const slot = dead(wolf.id);
+  expect(slot).toMatchObject({ fieldRecruit: true, speed: 0, lastMoveSpeed: 5 });
+  expect(dead(owl.id)).toMatchObject({ fieldRecruit: true, diedIn: 'tell', card: 'Dive, Flier', lastMoveSpeed: undefined });
+  for (const e of [lane, child, small])
+    expect(dead(e.id)).toMatchObject({ fieldRecruit: undefined, lastMoveSpeed: undefined });
+  s.clock.tick += Math.max(deadBodyListedTicks('helper'), deadBodyListedTicks('event'));
+  group.forEach(() => spawn());
+  scene.tick(s, []);
+  expect(scene.list(s, 0)).toContain(slot);
+  expect(slot.fieldRecruit).toBeUndefined();
+});
+
 it('keeps the last free stride clock and zero-speed hover through cleanup only', () => {
   register('enemy', ANY, ANY, () => true);
   onTestFinished(() => unregister('enemy', ANY, ANY));
