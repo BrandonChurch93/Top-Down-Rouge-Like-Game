@@ -1,0 +1,74 @@
+{
+  "commit": "51cb082d23a32691532513e87e53c58127ea422b",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 28, 2026, 10:50 AM MT",
+  "frame": {
+    "file": "work/reports/p3-portrait-crowd-16869/portrait.png",
+    "sha256": "c0bbb295575601dad5efe27a8804fb84525549e73b4ae8c6ee6bdf6c3de0a4fe",
+    "measures": {
+      "width": 1179,
+      "height": 2556,
+      "luminance": {
+        "mean": 0.2135,
+        "p5": 0.017,
+        "p95": 0.371,
+        "deviation": 0.1101
+      },
+      "colour": {
+        "red": 137.9,
+        "green": 120.4,
+        "blue": 50.4
+      },
+      "dark": 0.1113,
+      "light": 0.0011
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+    "key": "LA1",
+    "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.2317,
+        "p5": 0.056,
+        "p95": 0.479,
+        "deviation": 0.1346
+      },
+      "colour": {
+        "red": 142.5,
+        "green": 125.5,
+        "blue": 58.7
+      },
+      "dark": 0.1225,
+      "light": 0.0028
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": -0.0182,
+      "p5": -0.039,
+      "p95": -0.108,
+      "deviation": -0.0245
+    },
+    "colour": {
+      "red": -4.6,
+      "green": -5.1,
+      "blue": -8.3
+    },
+    "dark": -0.0112,
+    "light": -0.0017
+  },
+  "sha256": "f4a8ac918e0d5704f630a6cb1288f56a1a25b01e7454abef815909e0efe494c7",
+  "browser": "159.0.8154.6"
+}
