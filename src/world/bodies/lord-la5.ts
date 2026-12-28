@@ -1,9 +1,16 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
-import { lordNumber } from '../../data/index';
+import { enemyCardNumber, lordNumber } from '../../data/index';
+import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const king = 'field-la5/enemy_la5_the_winter_sovereign';
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+const arena = 'Fight, space and warnings';
+// The ring rides with the rider during entry. Only the gate-to-stand
+// distance counts toward a weight transfer, not that world displacement.
+const transfers = (lordNumber(arena, 'ring_L') - settingNumber('enemy_lord_body_radius_L')
+  - enemyCardNumber(arena, 'Arena', 'to_L')) / settingNumber('lord_march_step_L');
 const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const hit = ticksOf(lordNumber(needles, 'hit_s'));
 const cutoff = ticksOf(lordNumber(needles, 'end_s'));
@@ -18,12 +25,34 @@ export function lordBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, card, stateSince: start, until: end } = item, now = sink.now;
   if (item.deadAt !== undefined || item.pale !== undefined ||
-      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
-      (state !== 'tell' && state !== 'strike') || start === undefined || end === undefined ||
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+      start === undefined || end === undefined ||
       now === undefined || now < start || now >= end) return;
   const phase = item.picture ?? 1;
-  if (key !== king + (phase === 1 ? '' : '_phase' + phase) + '_' + state) return;
+  const standing = king + (phase === 1 ? '' : '_phase' + phase);
   const age = now-start, p = age/(end-start), tell = state === 'tell';
+  if (item.flags & FLAG.untargetable) {
+    if (item.form !== 'boss' || card || key !== standing) return;
+    // Counter the generic lean at the carried part, not at the boots.
+    function carry(from: number, to: number, across: number, down: number): PictureBend {
+      return { from: -from*h, to: -to*h, dx: Math.sign(w)*across*h - to*h*Math.sin(rot), dy: down*h };
+    }
+    if (state === 'entry' && phase === 1) {
+      const step = Math.PI * transfers * p;
+      const settle = 1 - ease((p-.8)*5);
+      return carry(.16, .67, .064*Math.cos(step)*settle, -.042*Math.sin(step)**2*settle);
+    }
+    if (state !== 'break') return;
+    const change = ease(age/gateKey), brace = ease(age/gateKey - 1);
+    // II: slant the high staff onto its planted heel. Leave the level
+    // diamonds (rows 190–220 of 272) below the hinge throughout.
+    if (phase === 2) return carry(.31, .81, .117*change - .082*brace, -.14 + .065*change + .095*brace);
+    // III already carries separate blades. Lift them clear at the split,
+    // then bow the brow forward without moving the braced grip (row 158).
+    if (phase === 3) return carry(.44, .87, -.042 + .042*change + .076*brace, -.045 - .085*change + .145*brace);
+    return;
+  }
+  if ((!tell && state !== 'strike') || key !== standing + '_' + state) return;
   // 320x272 cuts: high horizontal draw in I, upright haft in II/III.
   // On release the fist descends from row 151 to 165. Counter the
   // shared lean at that row; keep the hem and boots below the hinge.
