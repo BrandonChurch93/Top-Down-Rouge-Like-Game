@@ -1,8 +1,9 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber, lordNumber } from '../../data/index';
+import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
-import { lineNumber } from './plan';
+import { lineNumber, stepHz } from './plan';
 import { bowedWakes } from './bowed-wakes';
 
 const base = 'field-la3/enemy_la3_the_drowned_baron';
@@ -11,6 +12,7 @@ const nearEnd = ticksOf(lordNumber(breath, 'nearEnd_s'));
 const farAt = ticksOf(enemyCardNumber(breath, 'Keys', 'time_s'));
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
+const march = settingNumber('lord_march_step_L') * stepHz();
 const ease = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
 export function lordBendLA3(item: WorldItem, sink: WorldSink, key: string,
@@ -20,6 +22,31 @@ export function lordBendLA3(item: WorldItem, sink: WorldSink, key: string,
     sink.now === undefined || item.stateSince === undefined || item.until === undefined) return;
   const t = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (t < 0 || t >= span) return;
+  if (item.state === 'approach') {
+    const phase = item.picture ?? 1;
+    if (item.kind !== 'enemy' || (item.form !== 'boss' && item.form !== 'lord') ||
+        'field-la3/' + item.look !== base || (phase !== 1 && phase !== 2 && phase !== 3) ||
+        key !== base + (phase === 1 ? '' : '_phase' + phase) ||
+        !(item.speed && item.speed > 0) || item.heldSince !== undefined || item.glamour ||
+        item.pale !== undefined || item.flags & FLAG.untargetable) return;
+    // March K1/K2: the loaded side settles before the shoulder comes
+    // through. The approach's own start already moves forward with Freeze.
+    const steps = t * item.speed / march;
+    const foot = Math.floor(steps), q = steps - foot;
+    const near = foot % 2 === 0;
+    const transfer = ease((q - .14) / .86);
+    const press = ease(q / .17) - ease((q - .17) / .5);
+    const rise = ease((q - .17) / .5) - ease((q - .67) / .33);
+    // Shoulder the anchor, drag the long arm, then brace higher over
+    // the exposed knee and planted flukes on the last plate.
+    const plant = phase === 3 ? .31 : phase === 2 ? .17 : .23;
+    const top = phase === 3 ? .84 : phase === 2 ? .59 : .8;
+    const roll = (near ? 1 : -1) * (2*transfer - 1);
+    const u = w * (roll*(phase === 2 ? .057 : .044) - .017*press);
+    const v = h * ((near ? .065 : .046)*press - (phase === 3 ? .028 : .039)*rise);
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return { from: -plant*h, to: -top*h, dx: u*c - v*s, dy: u*s + v*c };
+  }
   const p = t / span;
   if (!card && (item.state === 'entry' || item.state === 'break')) {
     if (!(item.flags & FLAG.untargetable) || item.pale !== undefined || item.form !== 'boss') return;
