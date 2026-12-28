@@ -57,6 +57,77 @@
    "height": 224,
    "bytes": 258788,
    "sha256": "2f4966c0c2bc712ccaaecf14773a50cd4e67cdf1a614d2ccde1c0e28b390d96e"
+  },
+  {
+   "file": "walls-la6-0.webp",
+   "width": 720,
+   "height": 628,
+   "bytes": 504010,
+   "sha256": "731f4596680321b012559c4cfd22d7a2262c0f7982983759beababc24c9032b5"
+  },
+  {
+   "file": "walls-la6-1.webp",
+   "width": 184,
+   "height": 2016,
+   "bytes": 549314,
+   "sha256": "8c0b0647fe621ef6176ba32f7d5873f90eba6c4b552f8f0cb915689c9110035e",
+   "repeat": "y"
+  },
+  {
+   "file": "walls-la6-2.webp",
+   "width": 38,
+   "height": 2016,
+   "bytes": 82488,
+   "sha256": "2f548ab0494f216f75bc8e3a83ef1b3fe09c1b6dac49c206db3688a03ac6846a",
+   "repeat": "y"
+  },
+  {
+   "file": "walls-la6-3.webp",
+   "width": 2016,
+   "height": 105,
+   "bytes": 268256,
+   "sha256": "2bcf6171d5b1392343591312bfeab57da34c4940d3ca97c76dd524032bfba4c3",
+   "repeat": "x"
+  },
+  {
+   "file": "walls-la6-4.webp",
+   "width": 2016,
+   "height": 121,
+   "bytes": 85670,
+   "sha256": "17d59944e9d14ec36a691ebc68627fc404c5a4a315f373684d972e3884940a61",
+   "repeat": "x"
+  },
+  {
+   "file": "walls-la6-5.webp",
+   "width": 192,
+   "height": 2016,
+   "bytes": 569422,
+   "sha256": "5b13a5aa213e9ba5028ab35eb64e3bb6d3263508187c505dc3bd49b6efc1d61c",
+   "repeat": "y"
+  },
+  {
+   "file": "walls-la6-6.webp",
+   "width": 68,
+   "height": 2016,
+   "bytes": 85014,
+   "sha256": "eed13687f5d8593d0b279d176e831e8a418b0820e70471eb804581e92d02c835",
+   "repeat": "y"
+  },
+  {
+   "file": "walls-la6-7.webp",
+   "width": 2016,
+   "height": 116,
+   "bytes": 273758,
+   "sha256": "7710447973153de8d6c0ea1c44ca92c81f7f9ea713882105e6db0d800fc75e60",
+   "repeat": "x"
+  },
+  {
+   "file": "walls-la6-8.webp",
+   "width": 2016,
+   "height": 63,
+   "bytes": 93776,
+   "sha256": "4a206aeb360a8fcc3f128ffeb79dc82717b26e2d5b936878fb8e115bca224763",
+   "repeat": "x"
   }
  ],
  "parts": {
@@ -94,6 +165,10 @@
    "edge": "baked"
   },
   "props-la6": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
+  },
+  "walls-la6": {
    "sizeL": 1,
    "pxPerL": 98.534446
   }
@@ -3397,6 +3472,300 @@
     0.244,
     1
    ]
+  },
+  "walls-la6/corner_ll": {
+   "sheet": 7,
+   "x": 1,
+   "y": 305,
+   "w": 356,
+   "h": 159,
+   "wL": 3.61295,
+   "hL": 1.613649,
+   "ax": 0.460674,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ll_foot": {
+   "sheet": 7,
+   "x": 359,
+   "y": 389,
+   "w": 80,
+   "h": 40,
+   "wL": 0.811899,
+   "hL": 0.405949,
+   "ax": 0,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ll_side": {
+   "sheet": 7,
+   "x": 552,
+   "y": 43,
+   "w": 160,
+   "h": 199,
+   "wL": 1.623798,
+   "hL": 2.019598,
+   "ax": 1.025,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_lr": {
+   "sheet": 7,
+   "x": 1,
+   "y": 466,
+   "w": 356,
+   "h": 159,
+   "wL": 3.61295,
+   "hL": 1.613649,
+   "ax": 0.539326,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_lr_foot": {
+   "sheet": 7,
+   "x": 634,
+   "y": 1,
+   "w": 80,
+   "h": 40,
+   "wL": 0.811899,
+   "hL": 0.405949,
+   "ax": 1,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_lr_side": {
+   "sheet": 7,
+   "x": 527,
+   "y": 244,
+   "w": 160,
+   "h": 199,
+   "wL": 1.623798,
+   "hL": 2.019598,
+   "ax": -0.025,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ul": {
+   "sheet": 7,
+   "x": 1,
+   "y": 139,
+   "w": 359,
+   "h": 164,
+   "wL": 3.643396,
+   "hL": 1.664393,
+   "ax": 0.456825,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ul_foot": {
+   "sheet": 7,
+   "x": 441,
+   "y": 389,
+   "w": 80,
+   "h": 40,
+   "wL": 0.811899,
+   "hL": 0.405949,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ul_side": {
+   "sheet": 7,
+   "x": 387,
+   "y": 1,
+   "w": 163,
+   "h": 192,
+   "wL": 1.654244,
+   "hL": 1.948557,
+   "ax": 1,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ur": {
+   "sheet": 7,
+   "x": 359,
+   "y": 445,
+   "w": 359,
+   "h": 164,
+   "wL": 3.643396,
+   "hL": 1.664393,
+   "ax": 0.543175,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ur_foot": {
+   "sheet": 7,
+   "x": 552,
+   "y": 1,
+   "w": 80,
+   "h": 40,
+   "wL": 0.811899,
+   "hL": 0.405949,
+   "ax": 1,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/corner_ur_side": {
+   "sheet": 7,
+   "x": 362,
+   "y": 195,
+   "w": 163,
+   "h": 192,
+   "wL": 1.654244,
+   "hL": 1.948557,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/gate": {
+   "sheet": 7,
+   "x": 1,
+   "y": 1,
+   "w": 384,
+   "h": 136,
+   "wL": 3.897114,
+   "hL": 1.380228,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_left": {
+   "sheet": 8,
+   "x": 0,
+   "y": 0,
+   "w": 184,
+   "h": 2016,
+   "wL": 1.867367,
+   "hL": 20.45985,
+   "ax": 1,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_left_foot": {
+   "sheet": 9,
+   "x": 0,
+   "y": 0,
+   "w": 38,
+   "h": 2016,
+   "wL": 0.385652,
+   "hL": 20.45985,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_low": {
+   "sheet": 10,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 105,
+   "wL": 20.45985,
+   "hL": 1.065617,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_low_foot": {
+   "sheet": 11,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 121,
+   "wL": 20.45985,
+   "hL": 1.227997,
+   "ax": 0,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_right": {
+   "sheet": 12,
+   "x": 0,
+   "y": 0,
+   "w": 192,
+   "h": 2016,
+   "wL": 1.948557,
+   "hL": 20.45985,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_right_foot": {
+   "sheet": 13,
+   "x": 0,
+   "y": 0,
+   "w": 68,
+   "h": 2016,
+   "wL": 0.690114,
+   "hL": 20.45985,
+   "ax": 1,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_top": {
+   "sheet": 14,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 116,
+   "wL": 20.45985,
+   "hL": 1.177253,
+   "ax": 0,
+   "ay": 1,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
+  },
+  "walls-la6/run_top_foot": {
+   "sheet": 15,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 63,
+   "wL": 20.45985,
+   "hL": 0.63937,
+   "ax": 0,
+   "ay": 0,
+   "from": [
+    "assets-src/walls-la6/original/citadel.png"
+   ]
   }
  },
  "looks": [
@@ -3830,7 +4199,29 @@
   "assets-src/props-la6/medium.png": "2e9d8b158370c0a9ec2fcd3ecaf33c40b53418691aa51e2e320a7a08937e041e",
   "assets-src/props-la6/part.json": "365c8a0af00fa621a055789e2050dbce8d4249a630d591b1818c68f95cfe4d26",
   "assets-src/props-la6/pillar.png": "0f2a8461ff816d78d5cce89225d4c84e67f6e1bd0ee9123cb6cbbce6cd3ce4ab",
-  "assets-src/props-la6/small.png": "edc24d77c3e0875565cee235f72c7e6aa04ca8c3bedb6802c8dc99ade692f289"
+  "assets-src/props-la6/small.png": "edc24d77c3e0875565cee235f72c7e6aa04ca8c3bedb6802c8dc99ade692f289",
+  "assets-src/walls-la6/citadel/corner_ll.png": "21e731266f7f28d60ddd43bdef8b56aa8c39e46e081aa138310d5bd0cf35a51f",
+  "assets-src/walls-la6/citadel/corner_ll_foot.png": "b0a9f587a4cdc2fcdbb3a06b4d5776d31525187565d9febc356f249db34f1792",
+  "assets-src/walls-la6/citadel/corner_ll_side.png": "b8e8d64beea0a350c6414b0355948d22592aed30bef42fbf395d2f8bfd02530b",
+  "assets-src/walls-la6/citadel/corner_lr.png": "12f11539a9c946782dbbe87c9949d711d3872c6e7d695b6ab72b45490db61ed5",
+  "assets-src/walls-la6/citadel/corner_lr_foot.png": "bb46df8fd6cbd7859ee76a01902e6ade5bb5fb8941b5c83af653464dc65e87db",
+  "assets-src/walls-la6/citadel/corner_lr_side.png": "3a4211d2065dabfcecfce035baad4bd4e26c7df56bb965971d9839d0dd89c25a",
+  "assets-src/walls-la6/citadel/corner_ul.png": "dc5e047a6e53a581c9b9583c5939c263b9c6f002293f7b413e39c7ea51e46819",
+  "assets-src/walls-la6/citadel/corner_ul_foot.png": "35008c674b426f2e8737152eda9714066a149b6e1420d5f4ca430eb016f716bd",
+  "assets-src/walls-la6/citadel/corner_ul_side.png": "342d86ae39b1afb9c8b589a8efcae58d45bc0f8c333d71ea05a2a81336e48a2f",
+  "assets-src/walls-la6/citadel/corner_ur.png": "329106c9977ee10667e5921eb554cd29909f9662886e87f8284f9d162617ff1b",
+  "assets-src/walls-la6/citadel/corner_ur_foot.png": "826e111840579a1c828000f3cbe8efc323ae1b1b0369ae6311cecc90ed530109",
+  "assets-src/walls-la6/citadel/corner_ur_side.png": "2abdc9b9e4c6fb7587d606c3edb12fbea302729db7c7776fdc778714776539a4",
+  "assets-src/walls-la6/citadel/gate.png": "bf9cb3f5a66c38491f90a0ecd7e4b888f810c798cf3b4ecd34afe07fb079888f",
+  "assets-src/walls-la6/citadel/run_left.png": "ec450f02bf64b54259e3ef646911a6e3c6ccb1315d47ba7df403dc5058ceee89",
+  "assets-src/walls-la6/citadel/run_left_foot.png": "2d10f95f39a8dd81af875ff2da100d3779d87c1c0b2b21adca473221042160e2",
+  "assets-src/walls-la6/citadel/run_low.png": "3161eb2694144b69e8b7316a2ecc5fe7e9c1daeb0b9b855da21303dbfc50f6a6",
+  "assets-src/walls-la6/citadel/run_low_foot.png": "bbde93e02e9e272e39b63aed75842bfb36105d6acab21eb4a83a398c011a1beb",
+  "assets-src/walls-la6/citadel/run_right.png": "3fb87e283cb87c59eb15ddb750ede15468792a8667f1fe46587b312dba53c40a",
+  "assets-src/walls-la6/citadel/run_right_foot.png": "5a0475c1ec6c7922dfecc9750791f7bc9aea3f2b878e39faf75dd5f9b861a4b9",
+  "assets-src/walls-la6/citadel/run_top.png": "aa7fab1a97efce1e305e7ce5af45a45828c957a7027d95e5f0ffce2dd86d458d",
+  "assets-src/walls-la6/citadel/run_top_foot.png": "8a20f609984a78965360275de5f6567c9a590e98c00d005323a9787722717a3a",
+  "assets-src/walls-la6/part.json": "3d207f3d09ccae9fc6779a50c61facb8a0983245c88cb7f89c6a60e075c7fc1f"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -3897,7 +4288,8 @@
   "assets-src/props-la6/original/crate_break_1.png": "153d459515be65bb2a6da74d821140810fdd400328d11a28d2a636a2d73754fd",
   "assets-src/props-la6/original/food_barrel.png": "8baf6e54dfc1fe5117e20d29371c0cfd991edd427e41158f8c5ddc00802d2075",
   "assets-src/props-la6/original/food_barrel_break_0.png": "c2f269a1cd135969e3d67c40700a9a0904f91e448929c82c9d3855197705d90f",
-  "assets-src/props-la6/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a"
+  "assets-src/props-la6/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a",
+  "assets-src/walls-la6/original/citadel.png": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -3928,5 +4320,5 @@
    "memoryBytes": 8816960
   }
  },
- "memoryBytes": 27964832
+ "memoryBytes": 36926240
 }

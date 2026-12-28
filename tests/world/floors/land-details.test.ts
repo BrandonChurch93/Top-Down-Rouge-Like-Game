@@ -29,7 +29,7 @@ function draw(kind: 'solid' | 'prop', look: string, form = '', extra: Partial<Wo
   return pictures;
 }
 
-it('routes the stone, separate foot, and both break sequences to the current land', { timeout: 60_000 }, async () => {
+it('routes obstacles, breaks, walls and independent gates to the current land', { timeout: 60_000 }, async () => {
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', async (url: string) => ({
     ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(import.meta.dirname, '../../../public', url), 'utf8')),
@@ -42,6 +42,20 @@ it('routes the stone, separate foot, and both break sequences to the current lan
       const prefix = 'props-la' + n + '/';
       try {
         expect(await door.enter(level), door.faults().join('; ')).toBe(true);
+        const bounds = { x0: -12, x1: 12, y0: -9, y1: 9 };
+        const walls = 'walls-la' + n + '/';
+        for (const [side, x, y, x2, y2] of [
+          ['top', 0, -10, 14, 0], ['low', 0, 10, 14, 0],
+          ['left', -13, 0, 0, 9], ['right', 13, 0, 0, 9],
+        ] as const) {
+          const edge = { x, y, x2, y2, bounds };
+          const rim = draw('solid', 'wall', '', edge);
+          expect(rim).toContain(walls + 'run_' + side);
+          expect(rim).not.toContain(walls + 'gate');
+          if (x2) expect(rim.some(k => k.startsWith(walls + 'corner_'))).toBe(true);
+          expect(draw('solid', 'wall', 'foot', edge)).toContain(walls + 'run_' + side + '_foot');
+        }
+        expect(draw('solid', 'gate', '', { y: -10, x2: 1.75, y2: 0, bounds })).toEqual([walls + 'gate']);
         for (const cls of ['small', 'medium', 'long', 'pillar']) {
           expect(draw('solid', cls)).toEqual([prefix + cls]);
           if (cls !== 'pillar') expect(draw('solid', cls, 'foot')).toEqual([SHADOW_FRAME]);
