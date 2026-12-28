@@ -1,0 +1,72 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+const ink = 0x110e1c;
+// The cap skirts on the upright and broken-root cuts, in 159 x 280 units.
+const bells = [
+  [[43, 120, 28, -.18], [90, 89, 33, -.04], [124, 140, 23, -.05]],
+  [[49, 149, 19, -.84], [73, 118, 30, -.04], [121, 168, 17, .72]],
+] as const;
+
+/** Socket paint only. The attack clock starts after Glamour travel; neither
+ * the copy, the bolt in flight nor the sapper's floor ring is drawn here. */
+export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const release = item.state === 'strike';
+  if ((!release && item.state !== 'tell') || item.form !== 'regular' ||
+      item.deadAt !== undefined || item.pale !== undefined || item.glamour ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      item.stateSince === undefined || item.until === undefined) return;
+  const wisp = item.card === 'Single Bolt, Skirmisher';
+  if (!wisp && item.card !== 'Lit Fuse, Sapper') return;
+  const tough = key.startsWith('field-la7-tough/');
+  const body = wisp ? 'will_o_wisp' : 'cap_blight_toadstool';
+  if (key !== (tough ? 'field-la7-tough/' : 'field-la7/') + 'enemy_la7_' + body + (release ? '_strike' : '_tell')) return;
+  const now = sink.now ?? item.stateSince;
+  if (now < item.stateSince || now >= item.until) return;
+  const quiet = (item.flags & FLAG.reduceMotion) !== 0;
+  const t = quiet ? (release ? .25 : .85) : (now - item.stateSince) / (item.until - item.stateSince);
+  const focus = release ? 1 - t : Math.min(1, .2 + t);
+  const c = Math.cos(rot), s = Math.sin(rot), unit = h / 280;
+  const hot = tough ? 0xfffdf1 : 0xffea93, rim = tough ? 0xd2bc7b : 0xe59125;
+  const socket = (u: number, v: number) => {
+    const dx = (u / (wisp ? 162 : 159) - .5) * w, dy = (v - 280) * unit;
+    return { x: x + dx*c - dy*s, y: y + dx*s + dy*c };
+  };
+  if (wisp) {
+    // Preserve the iron bar between the sockets. Both pupils narrow toward
+    // the lock, then the short cast opens on the cage lip, never at the feet.
+    const eyes = release ? [[107, 103], [139, 104]] : [[79, 103], [108, 104]];
+    const a = item.angle, ux = Math.cos(a), uy = Math.sin(a);
+    for (const [u, v] of eyes) {
+      const eye = socket(u!, v!);
+      const cx = eye.x + ux*unit*3, cy = eye.y + uy*unit*3;
+      sink.add('disc', cx, cy, 13*unit, 11*unit, a, ink, 1);
+      sink.add('diamond', cx, cy, (14 + 17*focus)*unit, (15 - 6*focus)*unit, a, hot, 1);
+    }
+    const mask = socket(release ? 123 : 94, 111);
+    const d = (release ? 35 + 14*t : 22 + 12*focus) * unit;
+    const cx = mask.x + d*ux, cy = mask.y + d*uy;
+    const len = (release ? 66 : 42)*unit*focus;
+    sink.add('diamond', cx, cy, len + 12*unit, 24*unit, a, ink, 1);
+    sink.add('diamond', cx, cy, len + 4*unit, 16*unit, a, rim, 1);
+    sink.add('diamond', cx, cy, len, 9*unit, a, hot, 1);
+    return;
+  }
+  // All three undersides prime together. The scene retains the strike
+  // cut only for a live blast, not the harmless-to-rider Dead Fuse.
+  for (const [u, v, wide, tilt] of bells[release ? 1 : 0]) {
+    const at = socket(u, v);
+    const angle = rot + Math.sign(w)*tilt;
+    const r = wide * unit * (.55 + .45*focus);
+    sink.add('disc', at.x, at.y, r, 11*unit, angle, ink, 1);
+    sink.add('disc', at.x, at.y, .91*r, 8*unit, angle, rim, 1);
+    sink.add('disc', at.x, at.y, .79*r, (3 + 4*focus)*unit, angle, hot, 1);
+    for (const side of [-1, 1]) {
+      const ray = angle + Math.PI/2 + side*.49;
+      const dist = (release ? 12 + 19*t : 9)*unit;
+      const px = at.x + Math.cos(ray)*dist, py = at.y + Math.sin(ray)*dist;
+      sink.add('diamond', px, py, (release ? 38 : 26)*unit*focus, 9*unit, ray, hot, 1);
+    }
+  }
+}
