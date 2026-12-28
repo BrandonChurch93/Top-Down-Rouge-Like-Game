@@ -10,6 +10,7 @@ import { expect, it } from 'vitest';
 import { createCore, SETTINGS } from '../../src/app/core';
 import { endingSeen, SETTINGS_OPENS } from '../../src/app/roads';
 import { CONTINUE as PREVIEW, IMPORT } from '../../src/ui/binders/import_save';
+import { CANCEL, GO_ON } from '../../src/ui/binders/delete_save';
 import { words } from '../../src/ui/words';
 import { createSaves, memoryDoor, type SavesOptions } from '../../src/app/save/index';
 import { browser, turn } from './save/web';
@@ -137,6 +138,47 @@ it('clears First Light on its last live tick and reaches the ending with one Gry
   } finally {
     drop(pack);
   }
+}, RIDES_LOOP_MS);
+
+it('closing at Delete Save keeps the ride on Cancel but not after the second confirmation', async () => {
+  const web = browser();
+  const earned = await lordWin(undefined, LANDS[0]!);
+  earned.core.act('run.result.main_menu');
+  earned.core.rideAt('LA2.1');
+  earned.core.step();
+  const away = earned.core.away()!;
+  await earned.saves.leave(away.state, away.why);
+  await earned.saves.retry();
+
+  const row = Object.entries(SETTINGS_OPENS).find(([, screen]) => screen === 'delete_save')![0];
+  async function open(disk: Map<string, string>) {
+    const tab = web.tab();
+    const saves = createSaves({ door: memoryDoor(disk), tabs: tab.tabs });
+    await saves.open();
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+    return { core, saves, tab };
+  }
+  async function closeAfterChoice(disk: Map<string, string>, choice: string) {
+    const { core, saves, tab } = await open(disk);
+    expect(saves.run()).toMatchObject({ kind: 'ready', state: { meta: { start: { level: 'LA2.1' } } } });
+    expect(saves.account()).toEqual(earned.saves.account());
+    for (const id of [SETTINGS, 'menu.settings.group_save', row, GO_ON.first, choice]) {
+      expect(core.act(id), id).toBe('screen');
+    }
+    expect(core.screen().id).toBe(choice === CANCEL ? 'delete_save' : 'title');
+    tab.freeze();
+    await turn();
+    const snapshot = new Map(disk);
+    tab.end();
+    return snapshot;
+  }
+  const cancelled = await closeAfterChoice(new Map(earned.store), CANCEL);
+  const deleted = await closeAfterChoice(cancelled, GO_ON.second);
+  const { saves, core } = await open(deleted);
+  expect(saves.canResume()).toBe(false);
+  expect(saves.account()).toMatchObject({ rides: 0, gold: 0, receipts: {}, pending: [], unlocks: { mounts: [] } });
+  expect(Object.keys(saves.account().receipts)).toHaveLength(0);
+  expect(core.screen()).toEqual({ id: 'title', moment: 'first_ride' });
 }, RIDES_LOOP_MS);
 
 it('PC transfer keeps an earned lord award but neither ride after closing on the imported Title', async () => {
