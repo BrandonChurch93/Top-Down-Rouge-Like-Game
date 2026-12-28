@@ -13,6 +13,7 @@ import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, nearest, num } from '../../sim/weapons/frame';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
+import { sharedStatus } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, MARK_EDGES_LISTED, PATCH_FADE_LISTED, SHOW_RUNS_OUT, SHOW_RUNS_OUT_WHEN, deathBurstTicks, SHAPE_KEPT_S, shortShowTicks, BAR_LIFT_POSE_STEPS, BAR_LIFT_EASE_STEPS, RUNE_STONES_LOOK, RUNE_STONES_BOUNCE, RING_STONE_BOUNCE, WAY_TOLD, WAY_NOT_TOLD, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, edgeMarkerInsetsL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape, isShapeUnderTheKnight, isShapeUnderTheMarks,
@@ -2453,7 +2454,10 @@ export class SceneModel {
       shapeInto(it, sh);
       if (sh.snared) {
         // Only a real root can hold the iron. Boss slows and lethal hits leave the ordinary short fade.
-        const caught = sh.snared.filter(id => stillCaught(state, id));
+        const caught = sh.snared.flatMap(id => {
+          const until = catchUntil(state, id);
+          return until === undefined ? [] : [{ id, until }];
+        });
         if (caught.length) seen.caught = caught;
       }
       // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
@@ -2539,7 +2543,9 @@ export class SceneModel {
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.caught && seen.tick < now) {
-        if (seen.caught.some(body => stillCaught(state, body))) continue;
+        // A new snap can refresh an existing root without clearing the flag between ticks.
+        // Its jaws take over immediately; the old iron must not inherit the longer timer.
+        if (seen.caught.some(body => catchUntil(state, body.id) === body.until)) continue;
         this.shapesSeen.delete(id);
         continue;
       }
@@ -8086,15 +8092,15 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
-function stillCaught(state: State, id: number): boolean {
+function catchUntil(state: State, id: number): number | undefined {
   const body = enemyById(state, id);
-  return !!body && !body.gone && body.hp > 0 && body.shown?.includes('root') === true;
+  return body && !body.gone && body.hp > 0 && body.shown?.includes('root') ? sharedStatus(body).rootUntil : undefined;
 }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   glaiveBearing?: number;
-  caught?: readonly number[];
+  caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
   swordAim?: number | undefined;
