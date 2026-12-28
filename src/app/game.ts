@@ -48,6 +48,7 @@ import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint'
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
+import { itemAddress } from '../ui/item-art';
 import { iconWidth } from '../ui/beside';
 import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -477,9 +478,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Start the single painting at the leave prompt, without holding up the prompt or Back.
       // Only Main's actual saved ride can carry it across the change of kit.
       const state = core.state();
-      const portrait = id === 'leave_prompt' && state ? landCode(state.meta.level.land)
-        : id === MAIN_MENU ? (core.view() as MainView | undefined)?.ride?.land : null;
-      kit.menuPicture?.(portrait ? resumeSheet(portrait) : null);
+      const saved = id === MAIN_MENU ? (core.view() as MainView | undefined)?.ride : undefined;
+      const portrait = id === 'leave_prompt' && state ? landCode(state.meta.level.land) : saved?.land;
+      const gear = saved ? [...saved.weapons, ...saved.relics].map(slot => itemAddress(slot.id)) : [];
+      kit.menuPicture?.(portrait ? resumeSheet(portrait) : null, gear);
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
     }
