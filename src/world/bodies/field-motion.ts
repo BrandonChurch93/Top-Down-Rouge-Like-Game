@@ -3,6 +3,7 @@
 import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
+import { gustLA4 } from '../marks/gust-la4';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
@@ -505,6 +506,20 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
   const shadow = figure ? null : frameInfo(SHADOW_FRAME);
+  // Follow the locked lane even when the sprite faces across it. The
+  // recovery starts at the actual stop, including a shortened rush.
+  if (regular && !quiet && item.look === 'enemy_la4_dune_scorpion' &&
+      item.card === 'Ram, Telegraphed Charger' && (item.state === 'strike' || item.state === 'recover') &&
+      duration > 0 && elapsed >= 0 && phase < 1 / 3) {
+    const t = phase * 3, brake = item.state === 'recover';
+    const c = Math.cos(item.angle), s = Math.sin(item.angle);
+    const back = item.size * (brake ? .3 : 1.25 + t);
+    for (const side of [-1, 1]) {
+      const out = side * item.size * (.84 + t * (brake ? 1.1 : .5));
+      gustLA4(sink, x - c * back - s * out, y - s * back + c * out,
+        item.angle + side * (brake ? Math.PI / 2 : 2.8), item.size * (2 + t), 1 - t*t, item.id + side);
+    }
+  }
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
