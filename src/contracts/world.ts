@@ -41,6 +41,8 @@ export interface BossCues {
   chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
+  /** Phase II Hung Chain: neither weapon is active during the heel turn. */
+  hungChain?: 'censer' | 'lance' | undefined;
   censerOut?: boolean | undefined;
   /** LA8: the statue head belongs to the falling or landed obstacle, not the carrier. */
   seraphHeadOut?: boolean | undefined;
