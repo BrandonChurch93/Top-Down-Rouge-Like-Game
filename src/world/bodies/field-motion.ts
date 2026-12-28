@@ -53,7 +53,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Named veterans keep form namedElite. The act warns from its first tick
   // (wind is still zero); pivots between lunges are recover, not a tell.
   const canTell = lord ? item.picture === undefined || item.picture === 1
-    : item.form === 'boss' || (item.form === 'namedElite' && !(item.flags & FLAG.leaving));
+    : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
   let anchor = frame;
   if (lord && (item.picture === 2 || item.picture === 3)) {
     const phaseKey = key + '_phase' + item.picture;
@@ -116,6 +116,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lean = 0.11 * (1 - phase) - 0.12 * Math.sin(Math.PI * phase);
       stretch -= 0.08 * (1 - phase);
     } else if (speed > 0) {
+      // A rush can have speed too. Change feet only between actions, on
+      // the same half-beat as the lift. The base cut owns the footprint.
+      if (!quiet && !big && !air && item.state === undefined && stride > 0) {
+        const next = key + '_stride';
+        const cut = frameInfo(next);
+        if (cut && cut.w > 0 && cut.h > 0) key = next;
+      }
       lean = 0.045 + 0.045 * stride;
       stretch += 0.036 * stride;
       lift += 0.055 * Math.max(0, stride);

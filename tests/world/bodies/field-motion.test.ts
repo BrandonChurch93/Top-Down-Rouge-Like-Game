@@ -101,6 +101,63 @@ it('uses a field boss tell only during its attack warning, including the stronge
   } finally { drop(warning); drop(standing); }
 });
 
+it('alternates the wolf stride on the walking beat, keeping both rims and hits on the moving silhouette', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const base = pack.frames[key]!, step = key + '_stride', tell = key + '_tell';
+  const standing = { ...pack, frames: { [key]: base } };
+  const moving = { ...pack, frames: { [step]: pack.frames[step]!, [tell]: { ...base, ax: 0.3, ay: 0.8 } } };
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look, form: 'elite', id: 1, x: 9, y: 2, facing: -1, size: 0.24,
+    speed: 3, since: 0, flags: FLAG.flash, hitAt: 0 });
+  function draw(now: number) {
+    const bodies: Parameters<WorldSink['picture']>[] = [];
+    const shapes: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
+    layItem(item, { now, add: () => { throw new Error('stand-in'); },
+      picture: (...args) => { bodies.push(args); }, shapeOf: (...args) => { shapes.push(args); } });
+    const body = bodies.at(-1)!;
+    expect(body.slice(8, 10)).toEqual([base.ax, base.ay]);
+    for (const shape of shapes) {
+      expect(shape[0]).toBe(body[0]);
+      expect(shape.slice(8, 10)).toEqual(body.slice(8, 10));
+    }
+    return { body, shapes };
+  }
+  hold(standing);
+  try {
+    const fallback = draw(0).body;
+    expect(fallback[0]).toBe(key);
+    hold(moving);
+    const first = draw(0);
+    expect(first.body).toEqual([step, ...fallback.slice(1)]);
+    expect(first.body[3]).toBeLessThan(0);
+    expect(first.shapes.length).toBeGreaterThan(1);
+    expect(draw(7).body[0]).toBe(key);
+    item.heldTicks = 7;
+    expect(draw(7).body[0]).toBe(step);
+    item.flags = FLAG.stunned;
+    expect(draw(7).body).toEqual(draw(15).body);
+    item.flags = FLAG.reduceMotion;
+    expect(draw(7).body[0]).toBe(key);
+    item.flags = 0;
+    item.form = 'regular';
+    item.speed = 0;
+    expect(draw(7).body[0]).toBe(key);
+    item.speed = 3;
+    item.state = 'tell';
+    expect(draw(7).body[0]).toBe(tell);
+    for (const state of ['strike', 'recover', 'opening', 'charge', 'dying']) {
+      item.state = state;
+      expect(draw(7).body[0]).toBe(key);
+    }
+    item.state = undefined;
+    item.deadAt = 7;
+    expect(draw(7).body[0]).toBe(key);
+    item.deadAt = undefined;
+    drop(moving);
+    expect(draw(7).body[0]).toBe(key);
+  } finally { drop(moving); drop(standing); }
+});
+
 it('shows the Alpha Dire Wolf warning only during each live named elite tell', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const wolf = 'enemy_la2_alpha_dire_wolf', base = 'field-la2/' + wolf, tell = base + '_tell';

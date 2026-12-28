@@ -321,7 +321,7 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
     setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
     // The carried layout samples LA1. Use the same painted land row as the saved-run card.
     const backdrop = named(elements, 'backdrop (painted art)');
-    if (backdrop) backdrop.picture = composedPicture(land.code);
+    if (backdrop && land.code) backdrop.picture = composedPicture(land.code);
   }
   setText(named(elements, 'wallet'), wallet);
   setVars(elements, 'menu.land.level', { level: level.level });

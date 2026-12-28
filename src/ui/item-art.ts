@@ -52,7 +52,7 @@ const CUT = /_\d+$/;
 
 // Only the cosmetic catalogue has standalone outfit plates. Weapon purchases
 // must still resolve through the item art, not this shop-specific directory.
-const outfitIds = new Set(dataTableIds('store').filter(id =>
+const outfitIds = new Set<string>(dataTableIds('store').filter(id =>
   /^(armour|dye|banner|card_frame|horse_cloth)_/.test(id)));
 
 /** The address of an item's picture in the site. */
