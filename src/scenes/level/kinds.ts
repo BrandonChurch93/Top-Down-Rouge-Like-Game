@@ -185,7 +185,7 @@ export interface DrawItem extends BossCues {
   flailRider?: WorldItem | undefined;
   hitAt: number | undefined;
   /**
-   * kind enemy, a boss, lord or the Hammer Warden: THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
+   * kind enemy, a boss, lord, LA2–8 giant or the Hammer Warden: THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
    * Dec 9, 2026, 12:24 PM MT, and his ruling: "a hit inside a flinch in course does not begin it anew"). A
    * tick of the rules as `hitAt` is, begun by the hits `hitAt` counts (none a guard halved, no tick of a
    * status). A flinch is in course on the `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from that
