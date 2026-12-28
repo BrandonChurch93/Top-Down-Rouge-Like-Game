@@ -144,6 +144,13 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     if (item.size2 > 0 && stepL > 0) {
       const cos = Math.cos(item.angle), sin = Math.sin(item.angle);
       const away = cos * (item.x - kx) + sin * (item.y - ky) >= 0;
+      // The last step can straddle the turn. The scene interpolates the
+      // position but gives the whole tick's sinceTurn in arc. Reserve one
+      // step, as for Rune Stones, rather than projecting a new leg backwards
+      // through a wall. A one-frame preview has no flight history.
+      const tracked = item.arc > 0 || (item.arc === 0 && item.until !== undefined &&
+        item.stateSince !== undefined && item.until > item.stateSince);
+      const history = tracked ? Math.max(0, item.arc - item.size2) : Infinity;
       /** The glaive's ground point `back` ticks ago, had it flown its way of now all the while. */
       const groundAt = (back: number): readonly [number, number] => [item.x - cos * stepNow * back, item.y - sin * stepNow * back];
       if (away) {
@@ -152,7 +159,7 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
           const a0 = n * GLAIVE.dashEvery;
           const a1 = Math.min(a0 + GLAIVE.dashOn, age);
           const old = age - a1;
-          if (a1 <= a0 || old >= GLAIVE.traceTicks) continue;
+          if (a1 <= a0 || old >= GLAIVE.traceTicks || (age - a0) * stepNow > history) continue;
           const g0 = groundAt(age - a0), g1 = groundAt(age - a1);
           // a stroke is laid no farther back than the knight: the glaive did not fly from behind him
           if (cos * (g0[0] - kx) + sin * (g0[1] - ky) < 0) continue;
@@ -178,7 +185,7 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
         for (let n = Math.max(0, Math.ceil((age - GLAIVE.chipTicks) / GLAIVE.chipEvery)); n * GLAIVE.chipEvery <= age; n++) {
           const born = n * GLAIVE.chipEvery;
           const old = age - born;
-          if (old < 0 || old >= GLAIVE.chipTicks) continue;
+          if (old < 0 || old >= GLAIVE.chipTicks || old * stepNow > history) continue;
           const g = groundAt(old);
           if (Math.hypot(g[0] - kx, g[1] - ky) > longest) continue;
           const then = drawnAt(g[0], g[1]);
