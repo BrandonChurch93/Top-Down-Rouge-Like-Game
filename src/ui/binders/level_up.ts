@@ -345,6 +345,16 @@ const RIBBON_SHAPES: readonly string[] = ['computer', 'ipad'];
  * ribbon's maker lays it (assets-src/ui-ribbon-card/look.json `ink`).
  */
 const RIBBON_INK = 'ink_text';
+/** The Mutation horseshoe is gold on a dark pill. On cream it takes the
+ * same ink as the word, using the mount line's copy of the very same cut.
+ * Only dress the copy that actually wears a ribbon: a row that falls back
+ * to the file's dark pills must keep its gold. */
+function dressRibbon(tag: LayoutElement): void {
+  tag.part = RIBBON_PART;
+  tag.style = RIBBON_INK;
+  if (tag.text_key === MUTATION_TAG && tag.icon === 'icon.horseshoe') tag.icon = 'icon.horseshoe.ink';
+  delete (tag as { note?: string }).note;
+}
 /** The sides of a register row's `face` this file reads, and the figure of its `face_inset` R209 lays at each end. */
 const FACE_LEFT = 0;
 const FACE_RIGHT = 2;
@@ -385,9 +395,7 @@ export function ribbonTags<F extends { shape: string; elements: LayoutElement[] 
   const walk = (list: LayoutElement[]): void => {
     for (const el of list) {
       if (el.text_key !== undefined && STATE_TAGS.includes(el.text_key) && el.box !== undefined) {
-        el.part = RIBBON_PART;
-        el.style = RIBBON_INK;
-        delete (el as { note?: string }).note;
+        dressRibbon(el);
         el.box[WIDTH] = Math.ceil(el.box[WIDTH]! + ribbon * el.box[HEIGHT]!);
       }
       if (el.children !== undefined) walk(el.children);
@@ -448,10 +456,7 @@ function tagRow(places: LayoutElement[], keys: string[], form: CardForm, ribbon:
     }
     let width = tagWidth(key, sorted[i] ?? last, form);
     if (ribbon !== null && STATE_TAGS.includes(key)) {
-      copy.part = RIBBON_PART;
-      copy.style = RIBBON_INK;
-      // The file's note of a stand-in is no longer true of this tag (a word the carried files hold beside the type).
-      delete (copy as { note?: string }).note;
+      dressRibbon(copy);
       const word = form.told(copy);
       if (word !== null) width = Math.ceil(word + besideWord(copy) + ribbon * copy.box![HEIGHT]! - HAIR);
     }
