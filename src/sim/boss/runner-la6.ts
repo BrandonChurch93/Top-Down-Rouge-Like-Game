@@ -182,6 +182,14 @@ export function moltenTrail(): Signature<RunnerSeams> {
         return { coins };
       },
 
+      // Collection runs after boss movement. A pulled coin can leave its
+      // puddle on this very tick without having paid the rider yet.
+      cooledCoin(fight, id) {
+        const p = moltenTrailOwn(fight).puddles.at(-1)!;
+        p.coins.push(id);
+        p.looked = p.coins.length === p.laid;
+      },
+
       /**
        * Happens (l.159): the clink is heard; the Rider skids, open for `tithe_rider.greed_stagger_s`. The
        * skid spills nothing: the card names no coins for it.
