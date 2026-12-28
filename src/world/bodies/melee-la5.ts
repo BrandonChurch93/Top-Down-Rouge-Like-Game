@@ -19,14 +19,17 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   const wolf = item.look === 'enemy_la5_snow_stalker';
   if (!wolf && item.look !== 'enemy_la5_frost_draugr') return;
   const move = wolf ? cut : hook;
-  if (item.form !== 'regular' || item.card !== move.heading || item.deadAt !== undefined ||
+  const freed = wolf && item.form === 'helper' && !item.glamour;
+  if ((item.form !== 'regular' && !freed) || item.card !== move.heading || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const state = item.state, now = sink.now;
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
   if (now === undefined || item.stateSince === undefined || now < item.stateSince ||
       item.until === undefined || now >= item.until) return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + item.look;
-  if (state === 'tell' ? key !== base + '_tell' : state === 'strike' ? key !== base + '_strike' :
+  // Cut Loose helpers can keep the standing cut during the tell. Its
+  // 192×95 paw and ruff rows match the dedicated crouch.
+  if (state === 'tell' ? key !== base + '_tell' && !(freed && key === base) : state === 'strike' ? key !== base + '_strike' :
       key !== base && key !== base + '_strike') return;
 
   // The sim slides the deadline during holds. Use thirds of the unheld

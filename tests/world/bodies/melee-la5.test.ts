@@ -1,11 +1,41 @@
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { blankItem, bodyLook } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { meleeBendLA5 } from '../../../src/world/bodies/melee-la5';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
+import { recorder } from '../marks/raster';
+
+it('the Sled-Robber’s freed Snow Stalker coils before its helper Cut-in and drives from planted paws', () => {
+  const bed = makeBed(1, undefined, 'LA5.7'), { state, data } = bed;
+  const id = bodyId(data, 'LA5', 'Snow Stalker');
+  const move = bodyDef(data, id, 'helper').cards.find(c => c.name === 'Cut-in')!;
+  const wolf = bed.put(id, 'helper', { x: state.rider.pos.x + (move.minL + move.rangeL)/2, y: state.rider.pos.y });
+  const scene = new SceneModel();
+  const step = () => bed.step(1, () => scene.tick(state, bed.events.splice(0)));
+  for (let i = 0; i < 500 && wolf.act?.state !== 'tell'; i++) step();
+  expect(wolf.act?.card).toBe('Cut-in, Pack Flanker');
+  const draw = (suffix: string) => {
+    const row = scene.list(state, 0).find(i => i.kind === 'enemy' && i.id === wolf.id)!;
+    expect(row.form).toBe('helper');
+    return meleeBendLA5(row, recorder(0, state.clock.tick).sink,
+      'field-la5/' + row.look + suffix, 0, 0, -192, 95, 0);
+  };
+  const release = wolf.act!.until;
+  while (state.clock.tick < release - 1) step();
+  const crouch = draw('');
+  expect(crouch).toBeDefined();
+  expect(crouch!.dy).toBeGreaterThan(0);
+  expect(draw('_tell')).toEqual(crouch);
+  step();
+  expect(wolf.act?.state).toBe('strike');
+  const drive = draw('_strike')!;
+  expect(drive.dx).toBeLessThan(crouch!.dx);
+  expect(bendWeight(drive, -12)).toBe(0);
+});
 
 function play(wolf: boolean, tough: boolean) {
   const bed = makeBed(), { data, state } = bed;
