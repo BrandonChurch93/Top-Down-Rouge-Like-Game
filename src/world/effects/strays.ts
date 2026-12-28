@@ -28,6 +28,7 @@
 // coin's own turn and throw come of its id, its place of the share `t` the item says.
 import type { WorldSink } from '../../contracts/world';
 import { edgeAndShadow } from '../bodies/plan';
+import { flickMissile, flightBody, flightShape } from './boss-flight';
 import type { FrameBook } from './steel';
 
 const TURN = Math.PI * 2;
@@ -132,7 +133,7 @@ export function coinStray(sink: WorldSink, c: StrayCoin): void {
  * root, the share of the leg spent (1 on the release tick), the knife's half breadth (kit card R2, Tell, wide_L,
  * halved), how many knives, the height a shot flies at.
  */
-export interface FlickLeg { id: number; x: number; y: number; x2: number; y2: number; t: number; size: number; count: number; flightL: number }
+export interface FlickLeg { id: number; x: number; y: number; x2: number; y2: number; t: number; size: number; count: number; flightL: number; by?: string | undefined }
 
 export type LegLook = 'pieces' | 'streak' | 'both';
 
@@ -179,12 +180,16 @@ export function legAt(l: FlickLeg): { x: number; y: number; way: number; flown: 
 }
 
 /** The leg: each knife as the pack's painted piece (legPieceOf) with NO line of a shot about it, its shadow under it, and (by the look) a pale streak behind it. `pieceName`: a frame named outright (a sheet's still of the stand-in or of a trial); the game passes none. */
-export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook, pieceName: string = legPieceOf(book)): void {
+export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: LegLook, override?: string): void {
   if (!(l.t > 0) || l.t > 1 || !(l.size > 0)) return;
-  const piece = book(pieceName);
+  const missile = override === undefined ? flickMissile(l.by) : null;
+  const shape = missile === 'stone' || missile === 'pin' ? flightShape(missile, l.size) : null;
+  const dart = 'fx-chime/chime';
+  const pieceName = override ?? (missile === 'dart' && book(dart) ? dart : shape ? null : legPieceOf(book));
+  const piece = pieceName ? book(pieceName) : null;
   const es = edgeAndShadow();
-  const len = piece ? piece.wL : l.size * 4;
-  const thick = (piece ? piece.hL : l.size / 2) * LEG.streakWide;
+  const len = shape ? 2 * shape.half : piece?.wL ?? l.size * 4;
+  const thick = (shape ? 2 * shape.w : piece?.hL ?? l.size / 2) * LEG.streakWide;
   for (const d of legAt(l)) {
     const cos = Math.cos(d.way), sin = Math.sin(d.way);
     const y = d.y - l.flightL;
@@ -198,8 +203,10 @@ export function flickLeg(sink: WorldSink, book: FrameBook, l: FlickLeg, look: Le
         sink.add('box', d.x - cos * back, y - sin * back, step, thick * (1 - (1 - LEG.endWide) * mid), d.way, LEG.steel, LEG.streakAlpha * (1 - mid));
       }
     }
-    if (look !== 'streak' && piece) sink.picture(pieceName, d.x, y, piece.wL, piece.hL, d.way, WHITE, 1, piece.ax, piece.ay);
-    else if (look !== 'streak') sink.add('box', d.x, y, len, l.size, d.way, es.darkRgb, 1);
+    if (look === 'streak') continue;
+    if (shape) flightBody(sink, shape, d.x, y, d.way);
+    else if (piece && pieceName) sink.picture(pieceName, d.x, y, piece.wL, piece.hL, d.way, WHITE, 1, piece.ax, piece.ay);
+    else sink.add('box', d.x, y, len, l.size, d.way, es.darkRgb, 1);
   }
 }
 
@@ -212,7 +219,7 @@ export const STRAY_LOOKS = ['coin_stray', 'flick_leg'] as const;
 export type StrayLook = (typeof STRAY_LOOKS)[number];
 
 /** What a painter of these looks reads of the scene's item. */
-export interface StrayItem { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number }
+export interface StrayItem { id: number; x: number; y: number; x2: number; y2: number; size: number; angle: number; t: number; by?: string | undefined }
 
 /** What is read by name for the leg (index.ts, strayFacts): how many knives a flick throws, the height a shot flies at. */
 export interface StrayFacts { knives: number; flightL: number }
@@ -230,7 +237,7 @@ export function strayPainter(look: StrayLook, book: FrameBook, facts: () => Stra
     if (look === 'coin_stray') coinStray(sink, { id: item.id, x: item.x, y: item.y, size: item.size, angle: item.angle, t: item.t });
     else {
       const f = facts();
-      flickLeg(sink, book, { id: item.id, x: item.x, y: item.y, x2: item.x2, y2: item.y2, t: item.t, size: item.size, count: f.knives, flightL: f.flightL }, 'both');
+      flickLeg(sink, book, { id: item.id, by: item.by, x: item.x, y: item.y, x2: item.x2, y2: item.y2, t: item.t, size: item.size, count: f.knives, flightL: f.flightL }, 'both');
     }
   };
 }

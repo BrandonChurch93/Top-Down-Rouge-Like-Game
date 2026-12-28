@@ -25,14 +25,25 @@ export function bossLane(h: Hazard, now: number, alpha: number) {
   };
 }
 
+export function flickMissile(by: string | undefined) {
+  switch (by) {
+    case 'enemy_la2_reliquary_hart': return 'stone';
+    case 'enemy_la7_hob_horse_thief': return 'pin';
+    case 'enemy_la8_treasury_chariot': return 'dart';
+    default: return null;
+  }
+}
+
 // Use the same common atlas and figure as the shared knife wind-up, the
 // rime javelineer's icicle, the banded gilt dart and the Wyrm's hot coal.
 export function bossPiece(it: WorldItem, frames: { LEG_KNIFE: string; JAVELIN: string; CHIME: string; CINDER: string }): string | null {
   if (it.kind !== 'shot') return null;
+  if (flickMissile(it.by) === 'dart') return frames.CHIME;
   switch (it.by) {
     case 'enemy_la5_mammoth_bull': return frames.JAVELIN;
+    // Slag Fan, Cinder Bead and Furnace Fan all loose molten bolts.
+    case 'enemy_la6_ruin_arbalester':
     case 'enemy_la6_ember_wyrm': return frames.CINDER;
-    case 'enemy_la8_treasury_chariot': return frames.CHIME;
     case 'enemy_la3_toadback_smuggler':
     case 'enemy_la4_gold_thief_on_a_sand_strider':
     case 'enemy_la5_draugr_sled_robber':
@@ -53,42 +64,59 @@ interface Flight {
 // Owl's barred feathers nor the Hob's silver pins have a missile frame.
 export function bossFlight(it: WorldItem, sink: WorldSink, f: QuarrelFacts, flight: Flight): boolean {
   if (it.kind !== 'shot' || !(it.size > 0)) return false;
-  const stone = it.by === 'enemy_la2_reliquary_hart';
-  const quill = it.by === 'enemy_la2_hollowmoon_owl';
-  if (!stone && !quill && it.by !== 'enemy_la7_hob_horse_thief') return false;
+  const kind = it.by === 'enemy_la2_hollowmoon_owl' ? 'quill' : flickMissile(it.by);
+  if (!kind || kind === 'dart') return false;
   const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
   const { bright, dark } = flight.lineWidths(sink, n.highlight);
   const c = Math.cos(f.way), s = Math.sin(f.way);
-  const half = Math.min(settingNumber('shot_body_max_len_L') / 2, it.size * (stone ? 1.34 : 2.4));
-  const w = it.size * (stone ? 1 : quill ? 0.78 : 0.56);
+  const shape = flightShape(kind, it.size);
+  const { half, w } = shape;
   const at = flight.drawnAt(it.x, it.y, f);
   const back = flight.heldBack(it, at, c, s, half);
   const x = at.x - c * back, y = at.y - s * back;
   flight.layShadow(it, sink);
   flight.layTail(it, sink, { ...f, travelled: Math.max(0, f.travelled - back) }, { x, y }, half * 2, w * 2, n.palette.core);
+  flightBody(sink, shape, x, y, f.way, { dark, bright, rim: n.palette.rim, light: n.palette.bright });
+  return true;
+}
+
+export function flightShape(kind: 'stone' | 'quill' | 'pin', size: number) {
+  const half = Math.min(settingNumber('shot_body_max_len_L') / 2, size * (kind === 'stone' ? 1.34 : 2.4));
+  const w = size * (kind === 'stone' ? 1 : kind === 'quill' ? 0.78 : 0.56);
+  return { kind, half, w };
+}
+
+// Only a live shot wears the two danger outlines. The hand-to-root leg
+// shares the same painted core, without borrowing a shot's warning.
+export function flightBody(sink: WorldSink, shape: ReturnType<typeof flightShape>, x: number, y: number, way: number,
+  edge?: { dark: number; bright: number; rim: number; light: number }): void {
+  const { half, w, kind } = shape;
+  const stone = kind === 'stone', quill = kind === 'quill';
+  const c = Math.cos(way), s = Math.sin(way);
   const ink = 0x261f32, bone = 0xfff4ce;
   const body = (grow: number, colour: number): void => {
-    if (stone || quill) sink.add('disc', x, y, half + grow, w + grow, f.way, colour, 1);
+    if (stone || quill) sink.add('disc', x, y, half + grow, w + grow, way, colour, 1);
     else {
-      sink.add('box', x, y, 2 * (half + grow), 1.35 * w + 2 * grow, f.way, colour, 1);
+      sink.add('box', x, y, 2 * (half + grow), 1.35 * w + 2 * grow, way, colour, 1);
       sink.add('disc', x - c * (half - w), y - s * (half - w), w + grow, w + grow, 0, colour, 1);
     }
   };
-  body(dark + bright, n.palette.rim);
-  body(bright, n.palette.bright);
+  if (edge) {
+    body(edge.dark + edge.bright, edge.rim);
+    body(edge.bright, edge.light);
+  }
   body(0, ink);
   if (stone) {
-    sink.add('box', x, y, 1.34 * half, 1.16 * w, f.way + 0.22, 0x837e78, 1);
-    sink.add('tri', x, y, 1.44 * half, w, f.way - 0.35, 0xe1d3af, 1);
+    sink.add('box', x, y, 1.34 * half, 1.16 * w, way + 0.22, 0x837e78, 1);
+    sink.add('tri', x, y, 1.44 * half, w, way - 0.35, 0xe1d3af, 1);
   } else if (quill) {
-    sink.add('disc', x, y, half * 0.91, w * 0.79, f.way, bone, 1);
+    sink.add('disc', x, y, half * 0.91, w * 0.79, way, bone, 1);
     for (const d of [-0.49, -0.12, 0.25]) {
-      sink.add('box', x + c * half * d, y + s * half * d, half * 0.16, 1.44 * w, f.way - 0.32, 0x644e58, 1);
+      sink.add('box', x + c * half * d, y + s * half * d, half * 0.16, 1.44 * w, way - 0.32, 0x644e58, 1);
     }
-    sink.add('box', x, y, half * 1.9, w * 0.27, f.way, bone, 1);
+    sink.add('box', x, y, half * 1.9, w * 0.27, way, bone, 1);
   } else {
-    sink.add('tri', x, y, 1.92 * half, w, f.way, 0xd9edf7, 1);
+    sink.add('tri', x, y, 1.92 * half, w, way, 0xd9edf7, 1);
     sink.add('disc', x - c * (half - w), y - s * (half - w), w * 0.69, w * 0.69, 0, 0xabbecd, 1);
   }
-  return true;
 }
