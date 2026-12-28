@@ -3,6 +3,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA7 } from '../../../src/world/bodies/dive-la7';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
@@ -28,16 +29,44 @@ it('flutters above the hooks on both free-orbit cuts until the dive commits', ()
         expect(draw()).toBeUndefined();
         break;
       }
-      const bend = draw()!;
-      expect(bend.from).toBeLessThan(-.36);
-      expect(draw({}, base + '_stride')).toEqual(bend);
+      const raised = wingBeat(q, bed.state.clock.tick).cycle < .5;
+      const bend = draw({}, raised ? base + '_stride' : base)!;
+      expect(bend.from).toBeCloseTo((raised ? 66 : 77) / 121 - 1);
+      expect(bend.to).toBeLessThan(bend.from);
       expect(draw({ heldSince: bed.state.clock.tick })).toBeUndefined();
       expect(draw({ flags: FLAG.reduceMotion })).toBeUndefined();
       expect(draw({ state: 'tell' })).toBeUndefined();
       signs.add(Math.sign(bend.dy));
     }
-    expect(signs).toEqual(new Set([-1, 1]));
+    expect(signs).toContain(-1);
+    expect(signs).toContain(1);
     expect(e.act?.card).toBe('Dive, Flier');
+  }
+});
+
+it('sweeps through arrival then beats at rest and in pursuit without pulling the hooks', () => {
+  const look = 'enemy_la7_gorget_moth';
+  for (const speed of [0, 2]) {
+    const q = item('enemy', { look, form: 'regular', since: 0, speed });
+    const cuts = new Set<string>();
+    let low = 0, high = 0;
+    for (let now = 0; now < 24 + (speed ? 30 : 45); now++) {
+      const { cycle, arrival } = wingBeat(q, now);
+      const key = 'field-la7/' + look + (cycle < .5 ? '_stride' : '');
+      const draw = (face: number) => diveBendLA7(q, recorder(0, now).sink, key, 0, 0, face * 1.58, 1, 0)!;
+      const bend = draw(1);
+      expect(bend.from).toBeLessThan(80 / 121 - 1);
+      expect(draw(-1).dx).toBeCloseTo(-bend.dx);
+      if (now === 0) expect(bend.dx).toBeLessThan(-.09);
+      if (now === 12) expect(bend.dx).toBeGreaterThan(0);
+      if (arrival < 1) continue;
+      cuts.add(key);
+      low = Math.max(low, bend.dy);
+      high = Math.min(high, bend.dy);
+    }
+    expect(cuts.size).toBe(2);
+    expect(high).toBeLessThan(-.08);
+    expect(low).toBeGreaterThan(.08);
   }
 });
 

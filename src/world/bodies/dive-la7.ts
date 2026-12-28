@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const card = 'Dive, Flier';
 const descent = ticksOf(behaviourAttackNumber(card, 'descent_s'));
@@ -14,24 +15,34 @@ const ease = (v: number): number => {
 
 export function diveBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' || item.deadAt !== undefined || item.heldSince !== undefined ||
+  if (item.deadAt !== undefined || item.heldSince !== undefined ||
       item.pale !== undefined || item.glamour ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       sink.now === undefined) return;
   if (!item.card && item.state === undefined) {
-    if (item.look !== 'enemy_la7_gorget_moth' || item.flags & FLAG.untargetable ||
+    if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+        item.look !== 'enemy_la7_gorget_moth' || item.flags & FLAG.untargetable ||
         (key !== normal && key !== tough && key !== normal + '_stride' && key !== tough + '_stride')) return;
-    // Both 192 x 121 cuts pivot at the gorget just above the hooks.
-    // The stride already lifts the near wing; keep the faster flutter
-    // continuous across both paintings, independent of the orbit speed.
-    const elapsed = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
-    const beat = elapsed * 2 * Math.PI / ticksOf(.18) + item.id;
-    const u = Math.sign(w) * h * .066 * Math.cos(beat);
-    const v = h * .146 * Math.sin(beat);
-    return { from: -.4 * h, to: -.91 * h,
+    // On both 192 x 121 paintings the raised wing joins the gorget at
+    // row 66. The broad wing opens down to row 77, eyespot at row 44.
+    const raised = key.endsWith('_stride');
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    const beat = 6 * cycle;
+    const lift = ease(beat), reach = ease(beat - 1), press = ease(beat - 2);
+    const flex = ease(beat - 3), sweep = ease(beat - 4);
+    // Hold high for the sixth beat before the near wing changes cut.
+    const wingX = -.045 * lift + .074 * reach + .018 * press - .095 * flex + .048 * sweep;
+    const wingY = -.112 * lift + .087 * reach + .151 * press - .065 * flex - .061 * sweep;
+    // Hooks follow the shadow. Sweep through the edge, then bank the
+    // skull over them into orbit without restarting the wing clock.
+    const cross = ease(3 * arrival - .5), turn = ease(3 * arrival - 1.5);
+    const orbit = ease(3 * arrival - 2);
+    const u = w * (wingX - .119 * (1 - cross) + .074 * (cross - turn) - .033 * (turn - orbit));
+    const v = h * (wingY + .093 * (1 - cross) - .055 * (cross - turn));
+    return { from: (raised ? 66 - 121 : 77 - 121) * h / 121, to: (raised ? 18 - 121 : 44 - 121) * h / 121,
       dx: u * Math.cos(rot) - v * Math.sin(rot), dy: u * Math.sin(rot) + v * Math.cos(rot) };
   }
-  if (item.card !== card || item.stateSince === undefined || item.until === undefined) return;
+  if (item.form !== 'regular' || item.card !== card || item.stateSince === undefined || item.until === undefined) return;
   const t = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (t < 0 || t >= span) return;
   const base = key.startsWith(tough) ? tough : normal;
