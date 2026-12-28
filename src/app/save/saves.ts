@@ -502,7 +502,7 @@ export function createSaves(options: SavesOptions): Saves {
   function ownAccount(atOnce = false): Slot {
     if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
     const name = accountName(token);
-    // A settlement may use the same-task token check only on the holder's
+    // An immediate account write may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
     if (atOnce && tabs !== undefined && name !== KEY.account) {
       const holder = token;
@@ -1388,8 +1388,13 @@ export function createSaves(options: SavesOptions): Saves {
     // The wallet stops at its bound: gold past it is not added (exact-rules l.137, H10).
     if (typeof draft.gold === 'number') draft.gold = Math.min(draft.gold, rules.walletMax);
     mustBeAccount(draft);
+    const boughtRank = draft.gold < account.gold &&
+      Object.entries(draft.ranks).some(([id, rank]) => rank > (account.ranks[id] ?? 0));
     account = draft;
     accountDirty = true;
+    // A tab can close at confirmation before the next lock reply. Bank the
+    // rank and its debit together under the same holder guard as a receipt.
+    if (boughtRank && status === 'saved' && !held) void commitAccount(true);
     return queued(commitAll);
   }
 
