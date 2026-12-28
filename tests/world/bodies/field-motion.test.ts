@@ -14,6 +14,66 @@ import { settingNumber } from '../../../src/data/settings';
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
 const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 
+it('shows a live strike through six recovery ticks without requiring a rendered impact', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const strike = key + '_strike', base = pack.frames[key]!;
+  const poses = { ...pack, frames: {
+    [strike]: { ...base, ax: 0.2, ay: 0.7 },
+    [lordKey + '_strike']: pack.frames[lordKey]!,
+  } };
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look, form: 'elite', size: 0.24, facing: -1,
+    flags: FLAG.flash, stateSince: 20, until: 60 });
+  function draw(state: string, now = 20) {
+    item.state = state;
+    const calls: Parameters<WorldSink['picture']>[] = [];
+    const shapes: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
+    layItem(item, { now, add: () => { throw new Error('stand-in'); },
+      picture: (...args) => { calls.push(args); }, shapeOf: (...args) => { shapes.push(args); } });
+    return { body: calls.at(-1)!, shapes };
+  }
+  hold(pack);
+  hold(poses);
+  try {
+    for (const state of ['recover', 'recovery']) {
+      expect(draw(state, 19).body[0]).toBe(key);
+      expect(draw(state, 20).body[0]).toBe(strike);
+      expect(draw(state, 25.9).body[0]).toBe(strike);
+      expect(draw(state, 26).body[0]).toBe(key);
+    }
+    item.stateSince = undefined;
+    expect(draw('recover').body[0]).toBe(key);
+    for (const state of ['strike', 'charge', 'slam']) {
+      const { body, shapes } = draw(state, 40);
+      expect(body[0]).toBe(strike);
+      expect(body[3]).toBeLessThan(0);
+      expect(body.slice(8, 10)).toEqual([base.ax, base.ay]);
+      expect(shapes.length).toBeGreaterThan(1);
+      for (const shape of shapes) {
+        expect(shape[0]).toBe(strike);
+        expect(shape.slice(8, 10)).toEqual(body.slice(8, 10));
+      }
+    }
+    for (const state of ['entry', 'beat', 'recoil']) expect(draw(state).body[0]).toBe(key);
+    for (const flag of [FLAG.stunned, FLAG.leaving]) {
+      item.flags = flag;
+      expect(draw('strike').body[0]).toBe(key);
+    }
+    Object.assign(item, { flags: 0, look: lord, form: 'boss', size: 0.72, picture: 1 });
+    expect(draw('strike').body[0]).toBe(lordKey + '_strike');
+    for (const picture of [2, 3]) {
+      item.picture = picture;
+      expect(draw('strike').body[0]).toBe(lordKey + '_phase' + picture);
+    }
+    item.picture = 1;
+    item.deadAt = 20;
+    expect(draw('strike').body[0]).toBe(lordKey + '_fall');
+    item.deadAt = undefined;
+    drop(poses);
+    expect(draw('strike').body[0]).toBe(lordKey);
+  } finally { drop(poses); drop(pack); }
+});
+
 it('grounds the Dire Wolf and phase-three Warden after impact, then fades their real fallen cuts', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const three = lordKey + '_phase3', wolfFall = key + '_fall', lordFall = lordKey + '_fall';
