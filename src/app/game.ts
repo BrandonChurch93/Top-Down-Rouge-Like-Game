@@ -3836,7 +3836,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       if (secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) return;
       const run = core.state()?.run, chest = run?.overlay;
-      if (!run || chest?.kind !== 'chest' || chest.stage !== 'choice' || run.gateTick < chest.inputFrom) return;
+      if (!run || chest?.kind !== 'chest' || chest.stage !== 'choice') return;
+      // Restart the guard at landing. Never hold this early press for an armed lift.
+      if (run.gateTick < chest.inputFrom) { core.act(hit.id); return; }
       recipeFocus = hit.id;
       const layout = core.layout(), down = e.timeStamp;
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });

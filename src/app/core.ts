@@ -2821,8 +2821,9 @@ export function createCore(options: CoreOptions): Core {
     if (handShut('choice')) return 'none';
     if (control === 'pause') { sounds.app('pause'); deaf.asked(); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
-    // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
-    if (run.gateTick < overlay.inputFrom) {
+    // Only a recipe choice needs to hear an early press: the chest rules discard
+    // it and restart the quiet interval (Screen 21, LR359), including Not now.
+    if (run.gateTick < overlay.inputFrom && !(overlay.kind === 'chest' && overlay.stage === 'choice')) {
       // But the Skip of a chest's reveal is kept for the tick the guard is over (the ruling under the chest's branch below).
       if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { showSkip(); return 'input'; }
       return 'none';
