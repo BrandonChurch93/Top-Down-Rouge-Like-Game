@@ -1,0 +1,276 @@
+{
+  "part": "walls-la5",
+  "pack": "la5",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "Frostpeak Pass LA5 native painting, 98.53444594169613 px per L"
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "file": "frostpeak/run_top.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ]
+    },
+    {
+      "name": "run_top_foot",
+      "file": "frostpeak/run_top_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_left",
+      "file": "frostpeak/run_left.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ]
+    },
+    {
+      "name": "run_left_foot",
+      "file": "frostpeak/run_left_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right",
+      "file": "frostpeak/run_right.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right_foot",
+      "file": "frostpeak/run_right_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ]
+    },
+    {
+      "name": "run_low",
+      "file": "frostpeak/run_low.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_low_foot",
+      "file": "frostpeak/run_low_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ]
+    },
+    {
+      "name": "corner_ul",
+      "file": "frostpeak/corner_ul.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        166,
+        166
+      ]
+    },
+    {
+      "name": "corner_ul_side",
+      "file": "frostpeak/corner_ul_side.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ul_foot",
+      "file": "frostpeak/corner_ul_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur",
+      "file": "frostpeak/corner_ur.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        202,
+        166
+      ]
+    },
+    {
+      "name": "corner_ur_side",
+      "file": "frostpeak/corner_ur_side.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur_foot",
+      "file": "frostpeak/corner_ur_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll",
+      "file": "frostpeak/corner_ll.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll_side",
+      "file": "frostpeak/corner_ll_side.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        166,
+        202
+      ]
+    },
+    {
+      "name": "corner_ll_foot",
+      "file": "frostpeak/corner_ll_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr",
+      "file": "frostpeak/corner_lr.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_lr_side",
+      "file": "frostpeak/corner_lr_side.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr_foot",
+      "file": "frostpeak/corner_lr_foot.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ],
+      "anchor": [
+        202,
+        202
+      ]
+    },
+    {
+      "name": "gate",
+      "file": "frostpeak/gate.png",
+      "from": [
+        "original/LA5.png",
+        "original/EN18.png"
+      ]
+    }
+  ]
+}
