@@ -1,0 +1,1359 @@
+{
+  "part": "floor-la2",
+  "pack": "la2",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "assets-src/walls-la2/make.json px_to_one_L: working art at native pack density"
+  },
+  "frames": [
+    {
+      "name": "base",
+      "file": "blackwood/base.png",
+      "from": [
+        "original/floor2_base_t2.png",
+        "original/floor2_base_t4.png"
+      ],
+      "alone": true,
+      "opaque": true,
+      "repeat": true,
+      "lossy": 92
+    },
+    {
+      "name": "moss_0",
+      "file": "blackwood/moss_0.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "moss_1",
+      "file": "blackwood/moss_1.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "moss_2",
+      "file": "blackwood/moss_2.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "moss_3",
+      "file": "blackwood/moss_3.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "moss_4",
+      "file": "blackwood/moss_4.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "moss_5",
+      "file": "blackwood/moss_5.png",
+      "from": "original/floor2_moss_t1.png"
+    },
+    {
+      "name": "slab_072_taken_1",
+      "file": "blackwood/slab_072_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_078",
+      "file": "blackwood/slab_078.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        62.0,
+        32.5
+      ]
+    },
+    {
+      "name": "slab_084_taken_1",
+      "file": "blackwood/slab_084_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_086",
+      "file": "blackwood/slab_086.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        52.5,
+        25.5
+      ]
+    },
+    {
+      "name": "slab_090",
+      "file": "blackwood/slab_090.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        47.5,
+        25.0
+      ]
+    },
+    {
+      "name": "slab_097",
+      "file": "blackwood/slab_097.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        41.0,
+        25.0
+      ]
+    },
+    {
+      "name": "slab_089",
+      "file": "blackwood/slab_089.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        91.5,
+        45.5
+      ]
+    },
+    {
+      "name": "slab_102",
+      "file": "blackwood/slab_102.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        39.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_110",
+      "file": "blackwood/slab_110.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.5,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_112",
+      "file": "blackwood/slab_112.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        60.0,
+        31.5
+      ]
+    },
+    {
+      "name": "slab_117",
+      "file": "blackwood/slab_117.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        76.5,
+        39.0
+      ]
+    },
+    {
+      "name": "slab_120",
+      "file": "blackwood/slab_120.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        49.0,
+        27.5
+      ]
+    },
+    {
+      "name": "slab_123",
+      "file": "blackwood/slab_123.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.5,
+        23.0
+      ]
+    },
+    {
+      "name": "slab_129",
+      "file": "blackwood/slab_129.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        36.0,
+        17.0
+      ]
+    },
+    {
+      "name": "slab_130_taken_1",
+      "file": "blackwood/slab_130_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        25.5,
+        17.0
+      ]
+    },
+    {
+      "name": "slab_135",
+      "file": "blackwood/slab_135.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        25.0,
+        16.5
+      ]
+    },
+    {
+      "name": "slab_136_taken_1",
+      "file": "blackwood/slab_136_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        90.5,
+        44.5
+      ]
+    },
+    {
+      "name": "slab_142",
+      "file": "blackwood/slab_142.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.5,
+        24.5
+      ]
+    },
+    {
+      "name": "slab_148",
+      "file": "blackwood/slab_148.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        50.5,
+        26.5
+      ]
+    },
+    {
+      "name": "slab_154_taken_2",
+      "file": "blackwood/slab_154_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        36.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_161_taken_2",
+      "file": "blackwood/slab_161_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        69.5,
+        38.0
+      ]
+    },
+    {
+      "name": "slab_037",
+      "file": "blackwood/slab_037.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        49.5,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_044",
+      "file": "blackwood/slab_044.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        41.5,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_046",
+      "file": "blackwood/slab_046.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        63.5,
+        30.5
+      ]
+    },
+    {
+      "name": "slab_054",
+      "file": "blackwood/slab_054.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        29.5,
+        16.5
+      ]
+    },
+    {
+      "name": "slab_058",
+      "file": "blackwood/slab_058.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        17.0
+      ]
+    },
+    {
+      "name": "slab_057",
+      "file": "blackwood/slab_057.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        59.5,
+        27.5
+      ]
+    },
+    {
+      "name": "slab_067",
+      "file": "blackwood/slab_067.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        34.0,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_062",
+      "file": "blackwood/slab_062.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        55.5,
+        26.5
+      ]
+    },
+    {
+      "name": "slab_061",
+      "file": "blackwood/slab_061.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        57.5,
+        29.0
+      ]
+    },
+    {
+      "name": "slab_063",
+      "file": "blackwood/slab_063.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        80.0,
+        37.5
+      ]
+    },
+    {
+      "name": "slab_071",
+      "file": "blackwood/slab_071.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        41.0,
+        21.5
+      ]
+    },
+    {
+      "name": "slab_074",
+      "file": "blackwood/slab_074.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        32.5,
+        17.5
+      ]
+    },
+    {
+      "name": "slab_075",
+      "file": "blackwood/slab_075.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        49.5,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_081",
+      "file": "blackwood/slab_081.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        44.0,
+        20.5
+      ]
+    },
+    {
+      "name": "slab_085",
+      "file": "blackwood/slab_085.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        30.5,
+        16.5
+      ]
+    },
+    {
+      "name": "slab_080",
+      "file": "blackwood/slab_080.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        67.0,
+        31.5
+      ]
+    },
+    {
+      "name": "slab_092",
+      "file": "blackwood/slab_092.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        45.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_100_taken_1",
+      "file": "blackwood/slab_100_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        28.5,
+        18.5
+      ]
+    },
+    {
+      "name": "slab_098",
+      "file": "blackwood/slab_098.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        67.5,
+        35.0
+      ]
+    },
+    {
+      "name": "slab_103",
+      "file": "blackwood/slab_103.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        54.0,
+        25.5
+      ]
+    },
+    {
+      "name": "slab_106",
+      "file": "blackwood/slab_106.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        55.5,
+        27.0
+      ]
+    },
+    {
+      "name": "slab_109",
+      "file": "blackwood/slab_109.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        83.5,
+        38.0
+      ]
+    },
+    {
+      "name": "slab_118",
+      "file": "blackwood/slab_118.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        37.5,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_114",
+      "file": "blackwood/slab_114.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        101.5,
+        46.0
+      ]
+    },
+    {
+      "name": "slab_132",
+      "file": "blackwood/slab_132.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        27.5,
+        16.0
+      ]
+    },
+    {
+      "name": "slab_137",
+      "file": "blackwood/slab_137.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        53.5,
+        25.0
+      ]
+    },
+    {
+      "name": "slab_138",
+      "file": "blackwood/slab_138.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        74.0,
+        40.0
+      ]
+    },
+    {
+      "name": "slab_157",
+      "file": "blackwood/slab_157.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_162_taken_1",
+      "file": "blackwood/slab_162_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        52.5,
+        28.5
+      ]
+    },
+    {
+      "name": "slab_045",
+      "file": "blackwood/slab_045.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        98.5,
+        47.5
+      ]
+    },
+    {
+      "name": "slab_072",
+      "file": "blackwood/slab_072.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_084",
+      "file": "blackwood/slab_084.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        37.5,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_120_taken_1",
+      "file": "blackwood/slab_120_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        49.0,
+        27.5
+      ]
+    },
+    {
+      "name": "slab_138_taken_1",
+      "file": "blackwood/slab_138_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        73.5,
+        38.0
+      ]
+    },
+    {
+      "name": "slab_159",
+      "file": "blackwood/slab_159.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        42.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_166_taken_1",
+      "file": "blackwood/slab_166_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        46.0,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_169",
+      "file": "blackwood/slab_169.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        47.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_076_taken_2",
+      "file": "blackwood/slab_076_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        49.5,
+        26.0
+      ]
+    },
+    {
+      "name": "slab_080_taken_2",
+      "file": "blackwood/slab_080_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        65.0,
+        30.0
+      ]
+    },
+    {
+      "name": "slab_094_taken_1",
+      "file": "blackwood/slab_094_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        43.0,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_115_taken_1",
+      "file": "blackwood/slab_115_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        68.5,
+        39.0
+      ]
+    },
+    {
+      "name": "slab_133_taken_2",
+      "file": "blackwood/slab_133_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        31.5,
+        22.0
+      ]
+    },
+    {
+      "name": "slab_134_taken_2",
+      "file": "blackwood/slab_134_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        69.5,
+        35.0
+      ]
+    },
+    {
+      "name": "slab_140_taken_2",
+      "file": "blackwood/slab_140_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        37.5,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_141_taken_1",
+      "file": "blackwood/slab_141_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        43.5,
+        22.0
+      ]
+    },
+    {
+      "name": "slab_149",
+      "file": "blackwood/slab_149.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        40.0,
+        19.5
+      ]
+    },
+    {
+      "name": "slab_147",
+      "file": "blackwood/slab_147.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        44.0,
+        23.0
+      ]
+    },
+    {
+      "name": "slab_080_taken_1",
+      "file": "blackwood/slab_080_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        64.0,
+        31.5
+      ]
+    },
+    {
+      "name": "slab_094_taken_2",
+      "file": "blackwood/slab_094_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        40.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_099_taken_1",
+      "file": "blackwood/slab_099_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        52.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_119_taken_1",
+      "file": "blackwood/slab_119_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        38.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_130",
+      "file": "blackwood/slab_130.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        29.0,
+        17.0
+      ]
+    },
+    {
+      "name": "slab_127",
+      "file": "blackwood/slab_127.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        39.5,
+        22.0
+      ]
+    },
+    {
+      "name": "slab_133",
+      "file": "blackwood/slab_133.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        34.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_141",
+      "file": "blackwood/slab_141.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        44.5,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_143",
+      "file": "blackwood/slab_143.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_153",
+      "file": "blackwood/slab_153.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        62.0,
+        30.0
+      ]
+    },
+    {
+      "name": "slab_165",
+      "file": "blackwood/slab_165.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        24.0,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_171",
+      "file": "blackwood/slab_171.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.0,
+        26.5
+      ]
+    },
+    {
+      "name": "slab_061_taken_1",
+      "file": "blackwood/slab_061_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        51.5,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_071_taken_1",
+      "file": "blackwood/slab_071_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        40.5,
+        21.5
+      ]
+    },
+    {
+      "name": "slab_089_taken_1",
+      "file": "blackwood/slab_089_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        89.0,
+        45.0
+      ]
+    },
+    {
+      "name": "slab_126_taken_2",
+      "file": "blackwood/slab_126_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        100.0,
+        46.0
+      ]
+    },
+    {
+      "name": "slab_088",
+      "file": "blackwood/slab_088.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        65.5,
+        31.5
+      ]
+    },
+    {
+      "name": "slab_096_taken_1",
+      "file": "blackwood/slab_096_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        78.0,
+        33.0
+      ]
+    },
+    {
+      "name": "slab_109_taken_1",
+      "file": "blackwood/slab_109_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        79.5,
+        38.0
+      ]
+    },
+    {
+      "name": "slab_076_taken_1",
+      "file": "blackwood/slab_076_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        52.0,
+        26.5
+      ]
+    },
+    {
+      "name": "slab_151_taken_1",
+      "file": "blackwood/slab_151_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        37.0,
+        21.5
+      ]
+    },
+    {
+      "name": "slab_115",
+      "file": "blackwood/slab_115.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        73.0,
+        40.0
+      ]
+    },
+    {
+      "name": "slab_130_taken_2",
+      "file": "blackwood/slab_130_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        22.5,
+        16.0
+      ]
+    },
+    {
+      "name": "slab_143_taken_2",
+      "file": "blackwood/slab_143_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        26.0,
+        16.5
+      ]
+    },
+    {
+      "name": "slab_161_taken_1",
+      "file": "blackwood/slab_161_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        72.0,
+        40.0
+      ]
+    },
+    {
+      "name": "slab_167_taken_1",
+      "file": "blackwood/slab_167_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        45.0,
+        23.0
+      ]
+    },
+    {
+      "name": "slab_170",
+      "file": "blackwood/slab_170.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        36.0,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_172_taken_2",
+      "file": "blackwood/slab_172_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        71.5,
+        39.0
+      ]
+    },
+    {
+      "name": "slab_181_taken_2",
+      "file": "blackwood/slab_181_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        31.5,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_065_taken_1",
+      "file": "blackwood/slab_065_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        27.5,
+        15.5
+      ]
+    },
+    {
+      "name": "slab_069_taken_1",
+      "file": "blackwood/slab_069_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        62.5,
+        32.5
+      ]
+    },
+    {
+      "name": "slab_136_taken_2",
+      "file": "blackwood/slab_136_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        82.5,
+        42.0
+      ]
+    },
+    {
+      "name": "slab_142_taken_1",
+      "file": "blackwood/slab_142_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.5,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_148_taken_2",
+      "file": "blackwood/slab_148_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.5,
+        24.0
+      ]
+    },
+    {
+      "name": "slab_154_taken_1",
+      "file": "blackwood/slab_154_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        37.0,
+        21.5
+      ]
+    },
+    {
+      "name": "slab_159_taken_1",
+      "file": "blackwood/slab_159_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        42.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_036_taken_1",
+      "file": "blackwood/slab_036_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        53.0,
+        25.5
+      ]
+    },
+    {
+      "name": "slab_047_taken_1",
+      "file": "blackwood/slab_047_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        36.0,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_088_taken_1",
+      "file": "blackwood/slab_088_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        63.0,
+        31.0
+      ]
+    },
+    {
+      "name": "slab_107_taken_1",
+      "file": "blackwood/slab_107_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        42.0,
+        22.0
+      ]
+    },
+    {
+      "name": "slab_052",
+      "file": "blackwood/slab_052.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        36.5,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_056",
+      "file": "blackwood/slab_056.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        35.0,
+        19.0
+      ]
+    },
+    {
+      "name": "slab_108_taken_2",
+      "file": "blackwood/slab_108_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        47.0,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_121_taken_2",
+      "file": "blackwood/slab_121_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        18.0,
+        15.0
+      ]
+    },
+    {
+      "name": "slab_125_taken_2",
+      "file": "blackwood/slab_125_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        54.5,
+        23.5
+      ]
+    },
+    {
+      "name": "slab_124_taken_2",
+      "file": "blackwood/slab_124_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        81.5,
+        41.0
+      ]
+    },
+    {
+      "name": "slab_133_taken_1",
+      "file": "blackwood/slab_133_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        34.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_048_taken_1",
+      "file": "blackwood/slab_048_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        29.0,
+        20.5
+      ]
+    },
+    {
+      "name": "slab_055_taken_2",
+      "file": "blackwood/slab_055_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        39.0,
+        20.5
+      ]
+    },
+    {
+      "name": "slab_045_taken_1",
+      "file": "blackwood/slab_045_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        96.5,
+        46.5
+      ]
+    },
+    {
+      "name": "slab_058_taken_2",
+      "file": "blackwood/slab_058_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        34.5,
+        16.5
+      ]
+    },
+    {
+      "name": "slab_051_taken_1",
+      "file": "blackwood/slab_051_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        78.5,
+        38.0
+      ]
+    },
+    {
+      "name": "slab_063_taken_2",
+      "file": "blackwood/slab_063_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        77.0,
+        35.0
+      ]
+    },
+    {
+      "name": "slab_069_taken_2",
+      "file": "blackwood/slab_069_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        57.5,
+        31.0
+      ]
+    },
+    {
+      "name": "slab_073_taken_1",
+      "file": "blackwood/slab_073_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        48.0,
+        24.0
+      ]
+    },
+    {
+      "name": "slab_082_taken_2",
+      "file": "blackwood/slab_082_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "name": "slab_098_taken_1",
+      "file": "blackwood/slab_098_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        61.0,
+        31.5
+      ]
+    },
+    {
+      "name": "slab_084_taken_2",
+      "file": "blackwood/slab_084_taken_2.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "name": "slab_086_taken_1",
+      "file": "blackwood/slab_086_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        52.0,
+        25.0
+      ]
+    },
+    {
+      "name": "slab_106_taken_1",
+      "file": "blackwood/slab_106_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        54.0,
+        26.0
+      ]
+    },
+    {
+      "name": "slab_107",
+      "file": "blackwood/slab_107.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        44.0,
+        22.5
+      ]
+    },
+    {
+      "name": "slab_114_taken_1",
+      "file": "blackwood/slab_114_taken_1.png",
+      "from": "original/floor2_slabs_t1.png",
+      "anchor": [
+        97.0,
+        45.5
+      ]
+    },
+    {
+      "name": "growth_0",
+      "file": "blackwood/growth_0.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_1",
+      "file": "blackwood/growth_1.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_2",
+      "file": "blackwood/growth_2.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_3",
+      "file": "blackwood/growth_3.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_4",
+      "file": "blackwood/growth_4.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_5",
+      "file": "blackwood/growth_5.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "growth_6",
+      "file": "blackwood/growth_6.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_7",
+      "file": "blackwood/growth_7.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_8",
+      "file": "blackwood/growth_8.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_9",
+      "file": "blackwood/growth_9.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_10",
+      "file": "blackwood/growth_10.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_11",
+      "file": "blackwood/growth_11.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_12",
+      "file": "blackwood/growth_12.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_13",
+      "file": "blackwood/growth_13.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_14",
+      "file": "blackwood/growth_14.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_15",
+      "file": "blackwood/growth_15.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_16",
+      "file": "blackwood/growth_16.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "growth_17",
+      "file": "blackwood/growth_17.png",
+      "from": "original/floor2_growth_t2.png"
+    },
+    {
+      "name": "leaf_0",
+      "file": "blackwood/leaf_0.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_1",
+      "file": "blackwood/leaf_1.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_2",
+      "file": "blackwood/leaf_2.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_3",
+      "file": "blackwood/leaf_3.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_4",
+      "file": "blackwood/leaf_4.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_5",
+      "file": "blackwood/leaf_5.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_6",
+      "file": "blackwood/leaf_6.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_7",
+      "file": "blackwood/leaf_7.png",
+      "from": "original/floor2_bits_t1.png"
+    },
+    {
+      "name": "leaf_8",
+      "file": "blackwood/leaf_8.png",
+      "from": "original/floor2_bits_t1.png"
+    }
+  ]
+}

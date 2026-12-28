@@ -10,7 +10,7 @@ import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
-import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot } from './walls';
+import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot, sideOf, wallFootPainter, wallPainter } from './walls';
 
 /** One row of solids.json (assets-src/floor-la1/solids.py). */
 export interface SolidRow {
@@ -216,6 +216,24 @@ const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
 
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
+  // The Weald runs carry no fixed gates. Place timber only where a gate
+  // actually exists, centred along the legal capsule and clear of play.
+  paint('la2', 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {
+    const frame = 'walls-la2/gate';
+    const gate = frameInfo(frame);
+    if (!gate) return;
+    const spine = Math.hypot(item.x2, item.y2);
+    const depth = Math.min(item.size * 2, gate.hL);
+    const width = Math.min((spine + item.size) * 2, gate.wL);
+    sink.picture(frame, item.x, item.y, width, depth, Math.atan2(item.y2, item.x2), 0xd8e2ee, 1, 0.5, 0.5);
+  });
+  // A field obstacle is not an edge and must not disappear into this painter.
+  const rim = wallPainter('walls-la2', { side: sideOf });
+  paint('la2', 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
+    if (groundOf(item)) rim(item, sink);
+    else plainWall(item, sink);
+  });
+  paint('la2', 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFootPainter('walls-la2', { side: sideOf }));
   for (const [cls, painter] of painters()) paint(SOLIDS_PACK, 'solid', cls, ANY, painter);
   paint(SOLIDS_PACK, 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
   for (const [cls, foot] of feet()) paint(SOLIDS_PACK, 'solid', cls, STONE_FOOT, foot);
