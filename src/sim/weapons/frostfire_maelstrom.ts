@@ -9,13 +9,32 @@
 import type { Json, JsonObject, Tick } from '../contract/index';
 import { addBurn, animScale, beat, cycle, foes, freeze, frozen, hit, inRing, num, ownList, ownNumber, periodS, push, row, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import { bandAt } from './pyre_nova';
+import { finishGust } from './frost_horn';
+import { bandAt, finishRings } from './pyre_nova';
 import { radial } from './shapes';
 
 /** A ring: the tick it starts to grow, ice or fire, the bodies it has hit. */
 interface Ring extends JsonObject { at: Tick; fire: boolean; hit: number[] }
 
+type ParentCast = JsonObject & { form: 'base' | 'evolved' };
+
+function finishParents(f: Fire): void {
+  const pyre = f.own['pendingPyre'] as ParentCast | undefined;
+  if (pyre) {
+    finishRings({ ...f, id: 'pyre_nova', key: 'pyre', prefix: 'w', own: pyre,
+      sourceForm: pyre.form, evolved: pyre.form === 'evolved' });
+    if (!(pyre['rings'] as Json[]).length) delete f.own['pendingPyre'];
+  }
+  const horn = f.own['pendingHorn'] as ParentCast | undefined;
+  if (horn) {
+    const ongoing = finishGust({ ...f, id: 'frost_horn', key: 'horn', prefix: 'w', own: horn,
+      sourceForm: horn.form, evolved: horn.form === 'evolved' });
+    if (!ongoing) delete f.own['pendingHorn'];
+  }
+}
+
 function tick(f: Fire): void {
+  finishParents(f);
   const cooldown = row(f, 'cooldown_s');
   const delay = row(f, 'fire_delay_s');
   // PICK (BALANCE-weapons.md l.1033, "rings' last radius, grown in 0.6 s", and l.1115 give the growing time in
