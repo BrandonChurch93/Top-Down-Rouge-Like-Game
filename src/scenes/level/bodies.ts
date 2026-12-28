@@ -293,6 +293,7 @@ export function splitterAge(e: Enemy, now: number): number | undefined {
 }
 
 interface Memo {
+  lastMoveSpeed?: number | undefined;
   splitterAge?: number | undefined;
   lateFoot?: LateFoot | undefined;
   /** The tick the body was last seen alive on the state's list. */
@@ -429,6 +430,8 @@ export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
+  lastMoveSpeed?: number | undefined;
+  lastMoveHeldTicks?: number | undefined;
   splitterAge?: number | undefined;
   lateFoot?: LateFoot | undefined;
   splitSource?: (SplitSource & { height: number }) | undefined;
@@ -682,6 +685,8 @@ export class BodyMoments {
       // The word is written at the spawn alone: the state's own body says it where the list still holds it.
       tougher: body ? body.tougher === true : known!.tougher,
       splitterAge: (body && splitterAge(body, tick)) ?? known?.splitterAge,
+      lastMoveSpeed: m?.lastMoveSpeed,
+      lastMoveHeldTicks: m?.lastMoveSpeed !== undefined ? m.heldTicks : undefined,
       lateFoot: known?.lateFoot,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
@@ -792,11 +797,17 @@ export class BodyMoments {
           : primary && pose === STATE_OPENING;
       }
       // Summons and Splitter children can wear a regular's form but have their own exit pictures.
-      const fieldAttack = e.act && e.act.state !== 'move' && e.act.card && e.owner === 'enemies' &&
+      const fieldBody = e.owner === 'enemies' &&
         e.parent === undefined && (e.form === 'regular' || e.form === 'elite' || e.form === 'namedElite') &&
         state.meta.level.land >= 2 && state.meta.level.land <= 8;
+      const fieldAttack = fieldBody && e.act && e.act.state !== 'move' && e.act.card;
       m.didIn = fight && (fight.enemyId === e.id || fight.enemyIds?.includes(e.id)) ? saidState(e, fight)
         : fieldAttack ? e.act?.state : undefined;
+      // Only the last live picture counts: a hold, attack or emergence must erase a previous stride.
+      m.lastMoveSpeed = fieldBody && m.didIn === undefined && (!e.act || e.act.state === 'move') &&
+        !m.frozen && e.stunUntil <= now && e.pose !== 'under' && e.pose !== 'out' &&
+        !e.ai['summon'] && m.splitterAge === undefined && e.ai['small'] !== 1
+        ? Math.hypot(e.vel.x, e.vel.y) : undefined;
       const did = m.didIn !== undefined ? e.act : undefined;
       m.didSince = did ? did.since : undefined;
       m.didUntil = did ? did.until : undefined;

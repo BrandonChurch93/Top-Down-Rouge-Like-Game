@@ -4183,6 +4183,7 @@ export class SceneModel {
     it.crestLand = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
+    it.lastMoveSpeed = it.lastMoveHeldTicks = undefined;
     it.splitterAge = undefined;
     it.splitSource = undefined;
     it.lateBrood = undefined;
@@ -5081,6 +5082,8 @@ export class SceneModel {
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(look)) it.flags |= FLAG.reduceMotion;
       it.form = d.form;
       it.splitterAge = d.splitterAge;
+      it.lastMoveSpeed = d.lastMoveSpeed;
+      it.lastMoveHeldTicks = d.lastMoveHeldTicks;
       it.splitSource = d.splitSource;
       if (d.lateFoot) {
         it.lateBrood = true;
