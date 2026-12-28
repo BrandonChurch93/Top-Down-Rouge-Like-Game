@@ -149,6 +149,14 @@
    "height": 850,
    "bytes": 1240140,
    "sha256": "cfbed2366a0680844050fa6d19adf58fec32545a41974dd7f955961312354b0b"
+  },
+  {
+   "file": "field-la7-tough.webp",
+   "group": "field-tough",
+   "width": 990,
+   "height": 1602,
+   "bytes": 1166222,
+   "sha256": "37830253131369a7da8e22ba881e6cc477b40ca47697ae1f4138c4a110b59a39"
   }
  ],
  "parts": {
@@ -192,6 +200,11 @@
   "walls-la7": {
    "sizeL": 1,
    "pxPerL": 98.534446
+  },
+  "field-la7-tough": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
   }
  },
  "frames": {
@@ -5061,6 +5074,756 @@
    "from": [
     "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png"
    ]
+  },
+  "field-la7-tough/enemy_la7_glamour_changeling": {
+   "sheet": 19,
+   "x": 3,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_glamour_changeling.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_glamour_changeling_fall": {
+   "sheet": 19,
+   "x": 195,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_glamour_changeling_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_glamour_changeling_stride": {
+   "sheet": 19,
+   "x": 387,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_glamour_changeling_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_glamour_changeling_strike": {
+   "sheet": 19,
+   "x": 579,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_glamour_changeling_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_glamour_changeling_tell": {
+   "sheet": 19,
+   "x": 771,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_glamour_changeling_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_redcap_cutthroat": {
+   "sheet": 19,
+   "x": 3,
+   "y": 201,
+   "w": 169,
+   "h": 192,
+   "wL": 1.715136,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_redcap_cutthroat_fall": {
+   "sheet": 19,
+   "x": 178,
+   "y": 201,
+   "w": 169,
+   "h": 192,
+   "wL": 1.715136,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_redcap_cutthroat_stride": {
+   "sheet": 19,
+   "x": 353,
+   "y": 201,
+   "w": 169,
+   "h": 192,
+   "wL": 1.715136,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_redcap_cutthroat_strike": {
+   "sheet": 19,
+   "x": 528,
+   "y": 201,
+   "w": 169,
+   "h": 192,
+   "wL": 1.715136,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_redcap_cutthroat_tell": {
+   "sheet": 19,
+   "x": 703,
+   "y": 201,
+   "w": 169,
+   "h": 192,
+   "wL": 1.715136,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_redcap_cutthroat_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gilded_hob": {
+   "sheet": 19,
+   "x": 3,
+   "y": 399,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gilded_hob.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gilded_hob_fall": {
+   "sheet": 19,
+   "x": 171,
+   "y": 399,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gilded_hob_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gilded_hob_stride": {
+   "sheet": 19,
+   "x": 339,
+   "y": 399,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gilded_hob_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gilded_hob_strike": {
+   "sheet": 19,
+   "x": 507,
+   "y": 399,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gilded_hob_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gilded_hob_tell": {
+   "sheet": 19,
+   "x": 675,
+   "y": 399,
+   "w": 162,
+   "h": 192,
+   "wL": 1.644095,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gilded_hob_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_ring_weaver": {
+   "sheet": 19,
+   "x": 843,
+   "y": 399,
+   "w": 130,
+   "h": 192,
+   "wL": 1.319336,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_ring_weaver.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_ring_weaver_fall": {
+   "sheet": 19,
+   "x": 3,
+   "y": 597,
+   "w": 130,
+   "h": 192,
+   "wL": 1.319336,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_ring_weaver_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_ring_weaver_stride": {
+   "sheet": 19,
+   "x": 139,
+   "y": 597,
+   "w": 130,
+   "h": 192,
+   "wL": 1.319336,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_ring_weaver_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_ring_weaver_strike": {
+   "sheet": 19,
+   "x": 275,
+   "y": 597,
+   "w": 130,
+   "h": 192,
+   "wL": 1.319336,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_ring_weaver_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_ring_weaver_tell": {
+   "sheet": 19,
+   "x": 411,
+   "y": 597,
+   "w": 130,
+   "h": 192,
+   "wL": 1.319336,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_ring_weaver_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_will_o_wisp": {
+   "sheet": 19,
+   "x": 547,
+   "y": 597,
+   "w": 111,
+   "h": 192,
+   "wL": 1.12651,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_will_o_wisp_fall": {
+   "sheet": 19,
+   "x": 664,
+   "y": 597,
+   "w": 111,
+   "h": 192,
+   "wL": 1.12651,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_will_o_wisp_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_will_o_wisp_stride": {
+   "sheet": 19,
+   "x": 781,
+   "y": 597,
+   "w": 111,
+   "h": 192,
+   "wL": 1.12651,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_will_o_wisp_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_will_o_wisp_strike": {
+   "sheet": 19,
+   "x": 3,
+   "y": 795,
+   "w": 111,
+   "h": 192,
+   "wL": 1.12651,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_will_o_wisp_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_will_o_wisp_tell": {
+   "sheet": 19,
+   "x": 120,
+   "y": 795,
+   "w": 111,
+   "h": 192,
+   "wL": 1.12651,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_will_o_wisp_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_cap_blight_toadstool": {
+   "sheet": 19,
+   "x": 237,
+   "y": 795,
+   "w": 109,
+   "h": 192,
+   "wL": 1.106212,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_cap_blight_toadstool.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_cap_blight_toadstool_fall": {
+   "sheet": 19,
+   "x": 352,
+   "y": 795,
+   "w": 109,
+   "h": 192,
+   "wL": 1.106212,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_cap_blight_toadstool_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_cap_blight_toadstool_stride": {
+   "sheet": 19,
+   "x": 467,
+   "y": 795,
+   "w": 109,
+   "h": 192,
+   "wL": 1.106212,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_cap_blight_toadstool_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_cap_blight_toadstool_strike": {
+   "sheet": 19,
+   "x": 582,
+   "y": 795,
+   "w": 109,
+   "h": 192,
+   "wL": 1.106212,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_cap_blight_toadstool_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_cap_blight_toadstool_tell": {
+   "sheet": 19,
+   "x": 697,
+   "y": 795,
+   "w": 109,
+   "h": 192,
+   "wL": 1.106212,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_cap_blight_toadstool_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_blackthorn_knight": {
+   "sheet": 19,
+   "x": 3,
+   "y": 993,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_blackthorn_knight.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_blackthorn_knight_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 993,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_blackthorn_knight_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_blackthorn_knight_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 993,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_blackthorn_knight_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_blackthorn_knight_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 993,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_blackthorn_knight_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_blackthorn_knight_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 993,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_blackthorn_knight_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloam_hound": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1174,
+   "w": 192,
+   "h": 150,
+   "wL": 1.948557,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloam_hound.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloam_hound_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1174,
+   "w": 192,
+   "h": 150,
+   "wL": 1.948557,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloam_hound_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloam_hound_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1174,
+   "w": 192,
+   "h": 150,
+   "wL": 1.948557,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloam_hound_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloam_hound_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1174,
+   "w": 192,
+   "h": 150,
+   "wL": 1.948557,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloam_hound_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloam_hound_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1174,
+   "w": 192,
+   "h": 150,
+   "wL": 1.948557,
+   "hL": 1.52231,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloam_hound_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloom_piper": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1330,
+   "w": 192,
+   "h": 142,
+   "wL": 1.948557,
+   "hL": 1.44112,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloom_piper.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloom_piper_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1330,
+   "w": 192,
+   "h": 142,
+   "wL": 1.948557,
+   "hL": 1.44112,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloom_piper_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloom_piper_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1330,
+   "w": 192,
+   "h": 142,
+   "wL": 1.948557,
+   "hL": 1.44112,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloom_piper_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloom_piper_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1330,
+   "w": 192,
+   "h": 142,
+   "wL": 1.948557,
+   "hL": 1.44112,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloom_piper_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gloom_piper_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1330,
+   "w": 192,
+   "h": 142,
+   "wL": 1.948557,
+   "hL": 1.44112,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gloom_piper_tell.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gorget_moth": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1478,
+   "w": 192,
+   "h": 121,
+   "wL": 1.948557,
+   "hL": 1.227997,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gorget_moth.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gorget_moth_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1478,
+   "w": 192,
+   "h": 121,
+   "wL": 1.948557,
+   "hL": 1.227997,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gorget_moth_fall.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gorget_moth_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1478,
+   "w": 192,
+   "h": 121,
+   "wL": 1.948557,
+   "hL": 1.227997,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gorget_moth_stride.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gorget_moth_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1478,
+   "w": 192,
+   "h": 121,
+   "wL": 1.948557,
+   "hL": 1.227997,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gorget_moth_strike.png"
+   ]
+  },
+  "field-la7-tough/enemy_la7_gorget_moth_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1478,
+   "w": 192,
+   "h": 121,
+   "wL": 1.948557,
+   "hL": 1.227997,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la7.py",
+    "assets-src/field-la7/regular/enemy_la7_gorget_moth_tell.png"
+   ]
   }
  },
  "looks": [
@@ -5611,7 +6374,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_strike.png": "9ebefee3a19f958a8a77627e101853a4240c4af3a73abbb944b905623644ed26",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
-  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4"
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
+  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -5745,7 +6509,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_strike.png": "9ebefee3a19f958a8a77627e101853a4240c4af3a73abbb944b905623644ed26",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
-  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4"
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
+  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -5774,7 +6539,16 @@
     4
    ],
    "memoryBytes": 7434240
+  },
+  "field-tough": {
+   "parts": [
+    "field-la7-tough"
+   ],
+   "sheets": [
+    19
+   ],
+   "memoryBytes": 6343920
   }
  },
- "memoryBytes": 54861012
+ "memoryBytes": 61204932
 }
