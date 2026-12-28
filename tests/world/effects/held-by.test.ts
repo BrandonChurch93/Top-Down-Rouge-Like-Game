@@ -72,7 +72,12 @@ function framesHeld(sharedAlone: boolean): Set<string> {
 }
 const BOOKS = ['every name', 'every fx part', 'the shared pack alone'] as const;
 /** Whether a line of the drive is a weapon's: a shape whose look is an id of the data. */
-const isAWeapons = (who: string): boolean => { const [kind, look] = who.split(' '); return kind === 'shape' && IDS.includes(look!); };
+const families = new Map(Object.entries(weaponsOfTheData.weapons).map(([id, w]) => [w.armoury['Evolved ID'], id]));
+function owner(who: string): string | null {
+  const [kind, look] = who.split(' ');
+  if (kind !== 'shape' || !look) return null;
+  return IDS.includes(look) ? look : families.get(look) ?? null;
+}
 /**
  * Who asked which part: a line's name -> its parts. `held`: the frames the book holds; null: it answers every name.
  * `only`: the lines driven (absent: all).
@@ -192,8 +197,7 @@ describe('held-by.json: the weapons whose holding draws each fx part of the shar
       // nothing is asked while the lines are named: a frame is asked when it is laid
       expect([...(asked.get('while the lines were named') ?? [])], which).toEqual([]);
       for (const [who, parts] of asked) {
-        const [kind, look] = who.split(' ');
-        const weapon = kind === 'shape' && IDS.includes(look!) ? look! : null;
+        const weapon = owner(who);
         for (const part of parts) {
           const by = TABLE[part];
           // a part of a land's pack, or of a body's: not this table's
@@ -231,7 +235,7 @@ describe('held-by.json: the weapons whose holding draws each fx part of the shar
     for (const [part, by] of Object.entries(TABLE)) {
       if (by !== ALWAYS) continue;
       const without = new Set([...all].filter((f) => !f.startsWith(`${part}/`)));
-      for (const [who, parts] of drive(without, (line) => !isAWeapons(line))) {
+      for (const [who, parts] of drive(without, (line) => owner(line) === null)) {
         for (const p of parts) if (TABLE[p] !== undefined && TABLE[p] !== ALWAYS) borrowed.push(`without ${part}, the line "${who}" asks ${p}`);
       }
     }

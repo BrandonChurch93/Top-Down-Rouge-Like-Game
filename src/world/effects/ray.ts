@@ -24,15 +24,16 @@
  * faint, then whole) and GOES OUT, closing, over the time the scene lists it on after the rules let it go.
  *
  * THE COLOURS are the weapon's own icon's, MEASURED by script (assets-src/fx-ray/measure.py, no take, no picture
- * cut): the middle colour of the brooch's gold paint and of its pale paint. The beam is laid by code alone: no
- * frame of a pack, no added light. This file reads no clock and keeps no memory.
+ * cut): the middle colour of the brooch's gold paint and of its pale paint. A painted four-point light rides
+ * the core like the crossing light in FX5-3. This file reads no clock and keeps no memory.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { eased } from './hatchets';
 import { ringLeft } from './pyre';
-import type { SettingsOf } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 export const RAY_LOOK = 'saints_ray';
+export const RAY_GLINT = 'fx-steel/glint';
 
 /**
  * The beam's two colours, MEASURED on the icon (assets-src/fx-ray/colours.json; held to it by
@@ -86,7 +87,7 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
  * `settings`: the player's settings an effect answers to (the beam is light and nothing else: every part of it
  * is laid at the player's Effect brightness, BALANCE-weapons.md l.1209).
  */
-export function saintsRay(settings: SettingsOf): WorldPainter {
+export function saintsRay(book: FrameBook, settings: SettingsOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.x2 === undefined || item.y2 === undefined) return;
     const half = item.size ?? 0;
@@ -130,5 +131,15 @@ export function saintsRay(settings: SettingsOf): WorldPainter {
     };
     for (const g of RAY.glow) lay(g.wide, g.alpha, RAY_COLOURS.gold);
     lay(RAY.core.wide, RAY.core.alpha, RAY_COLOURS.pale);
+    // Cross the beam just before the tip fades. Keep both arms inside even a short strike;
+    // the coded core remains readable while the common sheet is absent.
+    if (strength <= 0) return;
+    const glint = book(RAY_GLINT);
+    if (!glint) return;
+    const width = 2 * half * open;
+    const spanL = Math.min(body, width * 3);
+    const at = rise + body - spanL / 2;
+    sink.picture(RAY_GLINT, rx + c * at, ry + s * at, spanL, width, way,
+      RAY_COLOURS.pale, Math.min(1, strength), 0.5, 0.5);
   };
 }
