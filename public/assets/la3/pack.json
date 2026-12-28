@@ -27,6 +27,94 @@
    "bytes": 2149084,
    "sha256": "511a222bb3e0ca40705db22640212e168ebfb181535be8b8e2076e27612efbdf",
    "group": "body-la3-giant-mire-troll"
+  },
+  {
+   "file": "la3-3.webp",
+   "width": 544,
+   "height": 1768,
+   "bytes": 849180,
+   "sha256": "5f9eda4704d2059e95d68047cab326d1c196f499fd34037240e8449e3a98c800"
+  },
+  {
+   "file": "la3-4.webp",
+   "width": 768,
+   "height": 768,
+   "bytes": 196248,
+   "sha256": "f7cc65ea09e52aaf66f1b63823c5af4c5fa9fbbcb6d5abb4f70741beef30231c",
+   "lossy": 90,
+   "repeat": true
+  },
+  {
+   "file": "la3-5.webp",
+   "width": 416,
+   "height": 138,
+   "bytes": 37284,
+   "sha256": "88dfcd96b9325fa0cbf2a0143ad48529719e5999a2fc57eba8c7b3ec02a03548",
+   "repeat": "x"
+  },
+  {
+   "file": "la3-6.webp",
+   "width": 184,
+   "height": 2016,
+   "bytes": 430768,
+   "sha256": "87cf22b1a6be00c7556071f3f27cace30e36628a825b71d3355111547acd40d9",
+   "repeat": "y"
+  },
+  {
+   "file": "la3-7.webp",
+   "width": 38,
+   "height": 2016,
+   "bytes": 87784,
+   "sha256": "730394c9aa6e133db7812ae09c2f172e8b11bcfb4a4c9db64983635478faee3a",
+   "repeat": "y"
+  },
+  {
+   "file": "la3-8.webp",
+   "width": 2016,
+   "height": 105,
+   "bytes": 328418,
+   "sha256": "25c0dbde61e3b5393bf217c42977da0fc342d10112575cbc58e333ede31a977c",
+   "repeat": "x"
+  },
+  {
+   "file": "la3-9.webp",
+   "width": 2016,
+   "height": 121,
+   "bytes": 235822,
+   "sha256": "4dfbe9790150ec98c4c24d42f22cf23f32fb674df4fc4b4dee405e810cf876ca",
+   "repeat": "x"
+  },
+  {
+   "file": "la3-10.webp",
+   "width": 192,
+   "height": 2016,
+   "bytes": 425990,
+   "sha256": "e821885dac159c983a733046b118b2dc4c3f8f99bb29580f389587c7ad48820a",
+   "repeat": "y"
+  },
+  {
+   "file": "la3-11.webp",
+   "width": 68,
+   "height": 2016,
+   "bytes": 143002,
+   "sha256": "3a25ff559938e3b4f4d3377f43921b9a58508d23cf1672ce1dede2bc9d42caad",
+   "repeat": "y"
+  },
+  {
+   "file": "la3-12.webp",
+   "width": 2016,
+   "height": 116,
+   "bytes": 325708,
+   "sha256": "e2b164de23fb869409d7b15d06f962d5838e02b19ea216e76b32ed16fbab29b6",
+   "repeat": "x"
+  },
+  {
+   "file": "la3-13.webp",
+   "width": 2016,
+   "height": 63,
+   "bytes": 164732,
+   "sha256": "081ba65ab59ecef30d666a7167b44f7dcf1cba8f0d1e0c1b6eaaf5a124cf9980",
+   "repeat": "x"
   }
  ],
  "parts": {
@@ -53,6 +141,14 @@
     "frames": 74,
     "recoloured": 0
    }
+  },
+  "floor-la3": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
+  },
+  "walls-la3": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
   }
  },
  "frames": {
@@ -3303,6 +3399,435 @@
    "from": [
     "assets-src/body-la3-giant-mire-troll/original/t1_slamtell.png"
    ]
+  },
+  "floor-la3/base": {
+   "sheet": 4,
+   "x": 0,
+   "y": 0,
+   "w": 768,
+   "h": 768,
+   "wL": 7.794229,
+   "hL": 7.794229,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/boards_0": {
+   "sheet": 3,
+   "x": 302,
+   "y": 1115,
+   "w": 224,
+   "h": 123,
+   "wL": 2.273317,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/boards_1": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1469,
+   "w": 224,
+   "h": 129,
+   "wL": 2.273317,
+   "hL": 1.309187,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/boards_2": {
+   "sheet": 3,
+   "x": 296,
+   "y": 1630,
+   "w": 224,
+   "h": 115,
+   "wL": 2.273317,
+   "hL": 1.167105,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/boards_3": {
+   "sheet": 3,
+   "x": 302,
+   "y": 984,
+   "w": 224,
+   "h": 129,
+   "wL": 2.273317,
+   "hL": 1.309187,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/deck": {
+   "sheet": 5,
+   "x": 0,
+   "y": 0,
+   "w": 416,
+   "h": 138,
+   "wL": 4.221874,
+   "hL": 1.400525,
+   "ax": 0.5,
+   "ay": 0.507246
+  },
+  "floor-la3/pool_0": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1297,
+   "w": 274,
+   "h": 170,
+   "wL": 2.780753,
+   "hL": 1.725285,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/pool_1": {
+   "sheet": 3,
+   "x": 1,
+   "y": 499,
+   "w": 289,
+   "h": 186,
+   "wL": 2.932984,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/pool_2": {
+   "sheet": 3,
+   "x": 1,
+   "y": 984,
+   "w": 299,
+   "h": 140,
+   "wL": 3.034472,
+   "hL": 1.420823,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/pool_3": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1126,
+   "w": 282,
+   "h": 169,
+   "wL": 2.861943,
+   "hL": 1.715136,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_0": {
+   "sheet": 3,
+   "x": 149,
+   "y": 1624,
+   "w": 145,
+   "h": 71,
+   "wL": 1.471567,
+   "hL": 0.72056,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_1": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1698,
+   "w": 145,
+   "h": 68,
+   "wL": 1.471567,
+   "hL": 0.690114,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_2": {
+   "sheet": 3,
+   "x": 149,
+   "y": 1697,
+   "w": 145,
+   "h": 68,
+   "wL": 1.471567,
+   "hL": 0.690114,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_3": {
+   "sheet": 3,
+   "x": 389,
+   "y": 907,
+   "w": 145,
+   "h": 72,
+   "wL": 1.471567,
+   "hL": 0.730709,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_4": {
+   "sheet": 3,
+   "x": 374,
+   "y": 1528,
+   "w": 145,
+   "h": 100,
+   "wL": 1.471567,
+   "hL": 1.014874,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_5": {
+   "sheet": 3,
+   "x": 389,
+   "y": 809,
+   "w": 148,
+   "h": 96,
+   "wL": 1.502013,
+   "hL": 0.974279,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_6": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1600,
+   "w": 146,
+   "h": 96,
+   "wL": 1.481715,
+   "hL": 0.974279,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la3/rush_7": {
+   "sheet": 3,
+   "x": 227,
+   "y": 1528,
+   "w": 145,
+   "h": 94,
+   "wL": 1.471567,
+   "hL": 0.953981,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "walls-la3/corner_ll": {
+   "sheet": 3,
+   "x": 1,
+   "y": 1,
+   "w": 364,
+   "h": 164,
+   "wL": 3.69414,
+   "hL": 1.664393,
+   "ax": 0.450549,
+   "ay": 0
+  },
+  "walls-la3/corner_ll_foot": {
+   "sheet": 3,
+   "x": 277,
+   "y": 1384,
+   "w": 127,
+   "h": 142,
+   "wL": 1.288889,
+   "hL": 1.44112,
+   "ax": 0,
+   "ay": 1
+  },
+  "walls-la3/corner_ll_side": {
+   "sheet": 3,
+   "x": 367,
+   "y": 405,
+   "w": 164,
+   "h": 200,
+   "wL": 1.664393,
+   "hL": 2.029747,
+   "ax": 1,
+   "ay": 1
+  },
+  "walls-la3/corner_lr": {
+   "sheet": 3,
+   "x": 1,
+   "y": 687,
+   "w": 364,
+   "h": 164,
+   "wL": 3.69414,
+   "hL": 1.664393,
+   "ax": 0.549451,
+   "ay": 0
+  },
+  "walls-la3/corner_lr_foot": {
+   "sheet": 3,
+   "x": 406,
+   "y": 1384,
+   "w": 127,
+   "h": 142,
+   "wL": 1.288889,
+   "hL": 1.44112,
+   "ax": 1,
+   "ay": 1
+  },
+  "walls-la3/corner_lr_side": {
+   "sheet": 3,
+   "x": 367,
+   "y": 203,
+   "w": 164,
+   "h": 200,
+   "wL": 1.664393,
+   "hL": 2.029747,
+   "ax": 0,
+   "ay": 1
+  },
+  "walls-la3/corner_ul": {
+   "sheet": 3,
+   "x": 1,
+   "y": 167,
+   "w": 364,
+   "h": 164,
+   "wL": 3.69414,
+   "hL": 1.664393,
+   "ax": 0.450549,
+   "ay": 1
+  },
+  "walls-la3/corner_ul_foot": {
+   "sheet": 3,
+   "x": 285,
+   "y": 1240,
+   "w": 127,
+   "h": 142,
+   "wL": 1.288889,
+   "hL": 1.44112,
+   "ax": 0,
+   "ay": 0
+  },
+  "walls-la3/corner_ul_side": {
+   "sheet": 3,
+   "x": 367,
+   "y": 1,
+   "w": 164,
+   "h": 200,
+   "wL": 1.664393,
+   "hL": 2.029747,
+   "ax": 1,
+   "ay": 0
+  },
+  "walls-la3/corner_ur": {
+   "sheet": 3,
+   "x": 1,
+   "y": 333,
+   "w": 364,
+   "h": 164,
+   "wL": 3.69414,
+   "hL": 1.664393,
+   "ax": 0.549451,
+   "ay": 1
+  },
+  "walls-la3/corner_ur_foot": {
+   "sheet": 3,
+   "x": 414,
+   "y": 1240,
+   "w": 127,
+   "h": 142,
+   "wL": 1.288889,
+   "hL": 1.44112,
+   "ax": 1,
+   "ay": 0
+  },
+  "walls-la3/corner_ur_side": {
+   "sheet": 3,
+   "x": 367,
+   "y": 607,
+   "w": 164,
+   "h": 200,
+   "wL": 1.664393,
+   "hL": 2.029747,
+   "ax": 0,
+   "ay": 0
+  },
+  "walls-la3/gate": {
+   "sheet": 3,
+   "x": 1,
+   "y": 853,
+   "w": 386,
+   "h": 129,
+   "wL": 3.917412,
+   "hL": 1.309187,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "walls-la3/run_left": {
+   "sheet": 6,
+   "x": 0,
+   "y": 0,
+   "w": 184,
+   "h": 2016,
+   "wL": 1.867367,
+   "hL": 20.45985,
+   "ax": 1,
+   "ay": 0
+  },
+  "walls-la3/run_left_foot": {
+   "sheet": 7,
+   "x": 0,
+   "y": 0,
+   "w": 38,
+   "h": 2016,
+   "wL": 0.385652,
+   "hL": 20.45985,
+   "ax": 0,
+   "ay": 0
+  },
+  "walls-la3/run_low": {
+   "sheet": 8,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 105,
+   "wL": 20.45985,
+   "hL": 1.065617,
+   "ax": 0,
+   "ay": 0
+  },
+  "walls-la3/run_low_foot": {
+   "sheet": 9,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 121,
+   "wL": 20.45985,
+   "hL": 1.227997,
+   "ax": 0,
+   "ay": 1
+  },
+  "walls-la3/run_right": {
+   "sheet": 10,
+   "x": 0,
+   "y": 0,
+   "w": 192,
+   "h": 2016,
+   "wL": 1.948557,
+   "hL": 20.45985,
+   "ax": 0,
+   "ay": 0
+  },
+  "walls-la3/run_right_foot": {
+   "sheet": 11,
+   "x": 0,
+   "y": 0,
+   "w": 68,
+   "h": 2016,
+   "wL": 0.690114,
+   "hL": 20.45985,
+   "ax": 1,
+   "ay": 0
+  },
+  "walls-la3/run_top": {
+   "sheet": 12,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 116,
+   "wL": 20.45985,
+   "hL": 1.177253,
+   "ax": 0,
+   "ay": 1
+  },
+  "walls-la3/run_top_foot": {
+   "sheet": 13,
+   "x": 0,
+   "y": 0,
+   "w": 2016,
+   "h": 63,
+   "wL": 20.45985,
+   "hL": 0.63937,
+   "ax": 0,
+   "ay": 0
   }
  },
  "looks": [
@@ -3760,7 +4285,48 @@
   "assets-src/body-la3-giant-mire-troll/keys/slam-tell-2.png": "2aa111017e413245bdc92722b15857c1681199b372b87f72b00a4e6fbed2cc0d",
   "assets-src/body-la3-giant-mire-troll/keys/slam-tell-3.png": "d1947ca07ac41a140f355d26c9176a983a2f32bddab9daa198d01f3e8dbc0e33",
   "assets-src/body-la3-giant-mire-troll/keys/slam-tell-4.png": "d2ee7cf0bf9ab47df12d410649c551cbc9827c3de7e3319144222e87158fd740",
-  "assets-src/body-la3-giant-mire-troll/part.json": "e9f400f43f155d7bd29f8a0aceaf4ae4ef51cbcb521eaedc0e7727fac9f1ba16"
+  "assets-src/body-la3-giant-mire-troll/part.json": "e9f400f43f155d7bd29f8a0aceaf4ae4ef51cbcb521eaedc0e7727fac9f1ba16",
+  "assets-src/floor-la3/paint/base.png": "1bb34a7f2d31737a41a55b7fa690f1df7221d64d6fa4e9e3062094100435f198",
+  "assets-src/floor-la3/paint/boards_0.png": "2fff4aa753af22835c26aaa506ca6538a262213d8ca10729d43355dc9ff81ee5",
+  "assets-src/floor-la3/paint/boards_1.png": "989416323a6f65ab58d8fd04ec53ecaf30b578bfe335bb699950afbf951e6583",
+  "assets-src/floor-la3/paint/boards_2.png": "77201f1b0df80c0be688e1202cb4f330c6b106dea5dd35df0d475ef91d9ef24a",
+  "assets-src/floor-la3/paint/boards_3.png": "f6416beeaece2b53c9092eaf3a6940046c6b92bb7cbee034c764d6b37ed55dc3",
+  "assets-src/floor-la3/paint/deck.png": "d9ccecc2ffb7de6e8fab74c69aaf1af8b593004e367cbd9678d77143a396c680",
+  "assets-src/floor-la3/paint/pool_0.png": "e698e521c8267443521edf87b94b6bb4da10ddbdc6cc511e57791cb8d71a5e4e",
+  "assets-src/floor-la3/paint/pool_1.png": "6ed9b6d84f7f57d90acdf9dea7b48c3479ec8c23d29d048039ad92b9c5cca13a",
+  "assets-src/floor-la3/paint/pool_2.png": "21e222adeec7e6dcb683a9d8d9e2adbfba3caeb8c1b2b769f74d7ade4498c89a",
+  "assets-src/floor-la3/paint/pool_3.png": "be1ae3f25d96ff22f11c57bdbb3ce5fabfc93270a280ee8780aba5cd2b6cc4fb",
+  "assets-src/floor-la3/paint/rush_0.png": "0814a05bc552870988d70098da55f86dc495dc51f64114788cf58688b73f947a",
+  "assets-src/floor-la3/paint/rush_1.png": "f8232a612d0c49d8c66fd9978f2e610a1d944d6c21d28d0c898a105481a74d4b",
+  "assets-src/floor-la3/paint/rush_2.png": "75c71214806ae1aefb50039700c2883be87a3f0cd34d67034ee6b54ef57e3f49",
+  "assets-src/floor-la3/paint/rush_3.png": "37a0b1b2a354046a5519da4b9202585e803d35cc6a828d9a13a6fe2caf441e4f",
+  "assets-src/floor-la3/paint/rush_4.png": "e6d07c33a11ff4b1ce2de918c5be469bbcf08d69b8b0572a34076a2fea08e2d3",
+  "assets-src/floor-la3/paint/rush_5.png": "29129f88acf772d9bf5fa31e559eb234a7084132e3292b4883ea1acf23e15b91",
+  "assets-src/floor-la3/paint/rush_6.png": "1a9ca0a1685bc8f3c1d67fa48f0436268c343f122b83ba0c8ebb97d9c50dbcf8",
+  "assets-src/floor-la3/paint/rush_7.png": "98af0c81938b23ff37711a77427aff18f3c3dc67124df87ba4cbe09d19640c0e",
+  "assets-src/floor-la3/part.json": "5cef2846746e1a9fea372b8efdf7838975b5f3368c042a0bd926b45b8eb4f4e0",
+  "assets-src/walls-la3/paint/corner_ll.png": "abc4528fc68fbff907d50284d788031bb683b4eaf2b0317b94e71fb0d52327e8",
+  "assets-src/walls-la3/paint/corner_ll_foot.png": "be92b9b136067d6fbdb97d62fbdca292e251add13052862184daa9d41e565e15",
+  "assets-src/walls-la3/paint/corner_ll_side.png": "cdd1226acb662799e533075f57f6e3f77a73881b5b64f4ef7a8fcf05f51a3f24",
+  "assets-src/walls-la3/paint/corner_lr.png": "0dacc83e1467e9ab54dafc78a932e495b772fdba321a2adc48270cc6dc8c1f3e",
+  "assets-src/walls-la3/paint/corner_lr_foot.png": "ea395ea281d1ce08353162a1f42d8b67a82b8c43af2e88043bc35e821de093ac",
+  "assets-src/walls-la3/paint/corner_lr_side.png": "cd4edf1509a619540b4aea53073496331b79ae3f153cb66b832c4a9201bcff0e",
+  "assets-src/walls-la3/paint/corner_ul.png": "966e5810498e788ca225cce46cf8f700d3378eb8d52c9133a54b666b65e2eb50",
+  "assets-src/walls-la3/paint/corner_ul_foot.png": "de056b61d33413fc05d8c561255f963cd3a330dc52528a37cad936c43791b509",
+  "assets-src/walls-la3/paint/corner_ul_side.png": "5425007aaca432f5a327091ec01cbbcb95cb8746161b23d780c614918d37894c",
+  "assets-src/walls-la3/paint/corner_ur.png": "4fddccf24f03272e7da3fb270bb0f16b42534d66604c2b6ebc6664597f56fff5",
+  "assets-src/walls-la3/paint/corner_ur_foot.png": "3e11ba350b5a465a2bd34c681e946445ab6405a3e3356f7f65347e8a61146612",
+  "assets-src/walls-la3/paint/corner_ur_side.png": "a57c31670b00975f89bb214cb78e03761800177f42121fe3340fdae836720884",
+  "assets-src/walls-la3/paint/gate.png": "ad69a8436f0a45c4dfa70f46f2fede7c63879e81ab63a6ad182d9f0ef090c0b9",
+  "assets-src/walls-la3/paint/run_left.png": "6603168de507a671455a1e8b16e664eba453d8ab02404eea19616deec282d6e1",
+  "assets-src/walls-la3/paint/run_left_foot.png": "8c6c179a31fdcb292aad7668b09a5f97b7898b111729f7a79ab46a972e035b55",
+  "assets-src/walls-la3/paint/run_low.png": "c37219e0f092bbc32407583a7f74623f379a6dd4b3d8fcf81f2ac5f8c178510a",
+  "assets-src/walls-la3/paint/run_low_foot.png": "19f5309df1dcdd5261ab4dcff7bdfa86235f586fce12b65cc2c157def203fd0f",
+  "assets-src/walls-la3/paint/run_right.png": "123ee25346d9d60db64ca389a88184febe69e961b99860e8317aa4ec75541626",
+  "assets-src/walls-la3/paint/run_right_foot.png": "88d593d1c0040cb5fc297318a6a7c2a35b0188d4d2591f7baaa4392dfd478b1e",
+  "assets-src/walls-la3/paint/run_top.png": "9ced6b400862889cc972766f6247fb3bdf43328981ef14fe49b73b984d457cb5",
+  "assets-src/walls-la3/paint/run_top_foot.png": "d85a8af9c552f517866d14511bddee5c400cc30fb21213e371af85ad7e2d0397",
+  "assets-src/walls-la3/part.json": "f2fe4a7225ebe48146de7f41da6e91323098251c5dd0c7764e5c6ddff4c55b08"
  },
  "originals": {
   "assets-src/body-la3-giant-bog-drowned/original/t1_cryrecovery.png": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
@@ -3833,5 +4399,5 @@
    "memoryBytes": 9600768
   }
  },
- "memoryBytes": 24614144
+ "memoryBytes": 38203008
 }
