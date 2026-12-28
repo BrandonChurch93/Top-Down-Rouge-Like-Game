@@ -1,0 +1,41 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { NEUTRAL, REDUCE_MOTION_BIT, SOLID } from './numbers';
+
+const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
+
+/** Inside the stationary broken bracket only. The two capsule centres,
+ * not it.angle (zero on a capsule), are the tips used by ridgeSolid. */
+export function comingRidge(it: WorldItem, sink: WorldSink): void {
+  if (it.kind !== 'warning' || it.look !== 'solid' || it.card !== RIDGES || it.shape !== 'capsule'
+    || it.form !== 'tell' || it.seen === 'spent' || it.line || it.edges) return;
+  const dx = it.x2 - it.x, dy = it.y2 - it.y;
+  const length = Math.hypot(dx, dy), r = it.size;
+  if (!(length > 0 && r > 0 && Number.isFinite(length + r + it.t))) return;
+  const turn = Math.atan2(dy, dx), ux = dx / length, uy = dy / length;
+  const t = Math.max(0, Math.min(1, it.t));
+  const key = Math.min(2, Math.floor(t * 3));
+  const time = it.flags & REDUCE_MOTION_BIT ? [.08, .53, .95][key]! : t;
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  const drift = ease(time);
+  const pack = ease(Math.max(0, (time * 3 - 1) / 2));
+  for (const side of [-1, 1]) {
+    // Distances inward from each tip. Keep the dark lip below the cap
+    // of each heap and leave a break even in the last, packed key.
+    const clod = (along: number, across: number, w: number, h: number, sand: number) => {
+      const d = side * (.5 - along) * length;
+      const x = (it.x + it.x2) / 2 + ux * d - uy * across;
+      const y = (it.y + it.y2) / 2 + uy * d + ux * across;
+      sink.add('diamond', x, y, w, h, turn, NEUTRAL.outer, .93);
+      sink.add('diamond', x + uy * h * .05, y - ux * h * .05, w * .78, h * .65, turn, sand, 1);
+    };
+    if (pack > 0) {
+      clod(.18 + .065 * pack, 0, length * .46 * pack, r * .64, SOLID.tan);
+      clod(.15 + .065 * pack, -.07 * r, length * .27 * pack, r * .4, 0xc5a36c);
+    }
+    for (let i = 0; i < 3; i++) {
+      const scatter = (i === 1 ? .15 : -.12) * side * r;
+      clod(i * .11 + (.39 - i * .065) * drift, scatter * (1 - drift),
+        r * (i === 1 ? .46 : .37), r * .31, 0xd7b980);
+    }
+  }
+}
