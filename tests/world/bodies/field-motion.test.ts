@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { blankItem } from '../../../src/scenes/level/kinds';
@@ -6,11 +6,9 @@ import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
 
-// One real cut as a single-frame sheet. The atlas can land independently:
-// until the regular is in the checkout, take a Dire Wolf key from the same land.
+// Real cuts as single-frame sheets, independent of the atlas arrangement.
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
-const regular = 'assets-src/field-la2/regular/' + look + '.png';
-const wolf = existsSync(regular) ? regular : 'assets-src/body-la2-giant-dire-wolf/keys/rest-1.png';
+const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 
 vi.mock('pixi.js', () => ({
   Assets: {
@@ -29,14 +27,18 @@ it('installs a real field cut, paints moving live items behind dedicated art, an
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', async (url: string) => {
     const pack = url.split('/')[0];
-    const file = pack === 'la2' ? wolf : 'assets-src/body-common/shadow.png';
-    const bytes = readFileSync(file);
-    const { width: w, height: h } = decodePng(bytes);
-    const sheet = { file, width: w, height: h, bytes: bytes.length };
-    const facts = { sheet: 0, x: 0, y: 0, w, h, ax: 0.5, ay: 1, wL: w / 100, hL: h / 100 };
-    const frames = pack === 'la2' ? { [key]: facts } :
-      { 'body-common/shadow': { ...facts, wL: 0.75, hL: 0.24, ay: 0.5 } };
-    return Response.json({ pack, packer: 1, frames, sheets: [sheet], parts: {}, looks: [] });
+    const cuts = pack === 'la2' ? [
+      [key, 'assets-src/field-la2/regular/' + look + '.png'],
+      [lordKey, 'assets-src/field-la2/chiefs/' + lord + '.png'],
+    ] : [['body-common/shadow', 'assets-src/body-common/shadow.png']];
+    const frames: Record<string, unknown> = {};
+    const sheets = cuts.map(([name, file], sheet) => {
+      const bytes = readFileSync(file!);
+      const { width: w, height: h } = decodePng(bytes);
+      frames[name!] = { sheet, x: 0, y: 0, w, h, ax: 0.5, ay: pack === 'la2' ? 1 : 0.5, wL: w / 100, hL: h / 100 };
+      return { file, width: w, height: h, bytes: bytes.length };
+    });
+    return Response.json({ pack, packer: 1, frames, sheets, parts: {}, looks: [] });
   });
   const door = install('', ['common', 'la2']);
   try {
@@ -53,7 +55,7 @@ it('installs a real field cut, paints moving live items behind dedicated art, an
         now, add: () => { throw new Error('stand-in'); },
         picture: (...args) => { calls.push(args); }, shapeOf: (...args) => { shapes.push(args); },
       })).toBe(true);
-      return { calls, shapes, body: calls.find(c => c[0] === key)! };
+      return { calls, shapes, body: calls.find(c => c[0] === 'field-la2/' + item.look)! };
     };
     const first = draw(0);
     expect(first.calls.map(c => c[0])).toEqual(['body-common/shadow', key]);
@@ -76,6 +78,15 @@ it('installs a real field cut, paints moving live items behind dedicated art, an
     for (const form of ['boss', 'namedElite', 'elite', 'helper', 'event', 'regular']) {
       expect(lookFor('enemy', look, form)).not.toBeNull();
     }
+    Object.assign(item, { look: lord, form: 'boss', state: 'dying', size: 0.72, flags: FLAG.untargetable,
+      deadAt: undefined, stateSince: 50, until: 230 });
+    const fallen = draw(230).body;
+    expect(fallen[0]).toBe(lordKey);
+    expect(fallen[4]).toBeLessThan(draw(50).body[4]);
+    item.state = undefined; item.deadAt = 230; item.flags = 0;
+    expect(draw(230).body).toEqual(fallen);
+    expect(draw(255).body[7]).toBeLessThan(fallen[7]);
+    expect(draw(400).calls).toEqual([]);
     const dedicated = () => {};
     register('enemy', look, 'regular', dedicated);
     expect(lookFor('enemy', look, 'regular')).toBe(dedicated);

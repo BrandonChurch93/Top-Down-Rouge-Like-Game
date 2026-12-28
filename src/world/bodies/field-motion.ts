@@ -16,8 +16,8 @@ const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 const painters = new WeakMap<FrameInfo, WorldPainter>();
 
 export function fieldPainter(look: string): WorldPainter | null {
-  if (!look.startsWith('enemy_la') || look[8]! < '2' || look[8]! > '8' || look[9] !== '_') return null;
-  const key = 'field-la' + look[8] + '/' + look;
+  if (!/^enemy_la[2-8]_/.test(look)) return null;
+  const key = 'field-' + look.slice(6, 9) + '/' + look;
   const frame = frameInfo(key);
   if (!frame || !(frame.w > 0 && frame.h > 0)) return null;
   let paint = painters.get(frame);
@@ -35,7 +35,7 @@ function styles() {
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
     normal: ticksOf(regularClipTable().deathS), elite: ticksOf(eliteClipTable().deathS),
     stop: ticksOf(settingNumber('boss_death_hitstop_s')),
-    fall: ticksOf(settingNumber('boss_death_fall_s')), lord: ticksOf(settingNumber('lord_death_s')),
+    fall: ticksOf(settingNumber('boss_death_fall_s')), lordRadius: bodyRadiusL('Lord'),
   };
 }
 let style: ReturnType<typeof styles> | undefined;
@@ -47,8 +47,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const dead = item.deadAt !== undefined;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
-  const lord = item.form === 'lord' || (big && item.size >= s.rows[5]!.r);
-  const row = s.rows.find(v => v.r >= item.size) ?? s.rows[5]!;
+  const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
+  const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
@@ -58,27 +58,35 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
   let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
-  let alpha = item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
-  if (dead) {
-    const age = now - item.deadAt!;
-    const life = lord ? s.lord : big ? s.stop + s.fall : elite ? s.elite : s.normal;
-    if (age >= life) return;
-    const stop = big ? s.stop : 0;
-    const fall = clamp((age - stop) / Math.max(1, life - stop));
+  let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
+  if (dead || item.state === 'dying') {
+    // Lords play the fall while alive in the dying phase. deadAt starts
+    // their final fade, not a second fall from an upright pose.
+    const age = now - (item.deadAt ?? now);
+    const life = lord ? s.fall : big ? s.stop + s.fall : elite ? s.elite : s.normal;
+    if (dead && age >= life) return;
+    const stop = big && !lord ? s.stop : 0;
+    const fall = !dead ? phase : lord ? 1 : clamp((age - stop) / Math.max(1, life - stop));
     lean = quiet ? 0 : -0.95 * fall * fall;
     stretch -= (quiet ? 0.12 : 0.57) * fall;
     lift *= 1 - fall;
-    alpha *= 1 - clamp((fall - 0.4) / 0.6);
+    if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
   } else if (!held) {
     const speed = item.speed ?? 0;
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
     const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
     const stride = Math.sin(beat);
-    if (item.state === 'tell' || item.state === 'windup' || item.state === 'windUp') {
+    if (item.state === 'crouch') {
+      lean = -0.1;
+      stretch = 0.8;
+    } else if (item.state === 'wallStun' || item.state === 'opening' || item.state === 'break' || item.flags & FLAG.open) {
+      lean = -0.15 * (1 - phase);
+      stretch = 0.88 + 0.08 * phase;
+    } else if (item.state === 'tell' || item.state === 'windup' || item.state === 'windUp') {
       const load = Math.min(1, phase * 1.4);
       lean = -0.16 * load;
       stretch -= 0.12 * load;
-    } else if (item.state === 'strike' || item.state === 'charge') {
+    } else if (item.state === 'strike' || item.state === 'charge' || item.state === 'slam') {
       lean = 0.24 - 0.13 * phase;
       stretch += 0.07 * (1 - phase);
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
