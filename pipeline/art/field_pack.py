@@ -1,6 +1,7 @@
 """Add the available field cutouts after the base/floor packer. Requires Pillow with WebP.
 
     python3 pipeline/art/field_pack.py la2 la5
+    python3 pipeline/art/field_pack.py --open-only la2 la5
 
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
@@ -8,6 +9,7 @@ Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not i
 Regular _stride and _tell canvases and both folders' _fall poses share a sheet.
 Both folders' _strike releases and later lord phases' tells use a separate
 land sheet. These poses keep their own standing phase's size and feet.
+Lord _open poses live on a separate sheet loaded with the finale.
 """
 import argparse
 import hashlib
@@ -27,9 +29,23 @@ CAPS = {"regular": 192, "chiefs": 320}
 PAD = 3
 PHASES = ("_phase2", "_phase3", "_tell")
 LORD_ACTIONS = ("_phase2_tell", "_phase2_strike", "_phase3_tell", "_phase3_strike")
+FINALE = "lord-finale"
+
+
+def index_finale(pack):
+    # _open keys still belong to the base field part. Group only their
+    # sheet, never the whole field, and keep both sheets on either rebuild.
+    sheets = pack["sheets"]
+    indices = [i for i, row in enumerate(sheets) if row.get("group") == FINALE]
+    part = "finale-" + pack["pack"]
+    pack.setdefault("groups", {})[FINALE] = dict(
+        parts=[part] if part in pack["parts"] else [], sheets=indices,
+        memoryBytes=sum(4 * sheets[i]["width"] * sheets[i]["height"] for i in indices))
 
 
 def sheet_suffix(key, folder):
+    if key.endswith("_open"):
+        return "-open"
     if key.endswith(LORD_ACTIONS) or key.endswith("_strike"):
         return "-strikes"
     if key.endswith(("_stride", "_fall")) or (folder == "regular" and key.endswith("_tell")):
@@ -78,7 +94,7 @@ def atlas(images):
     return sheet.size, points, data.getvalue()
 
 
-def build(root, land):
+def build(root, land, open_only=False):
     if land not in LANDS:
         raise ValueError(land)
     part = f"field-{land}"
@@ -95,18 +111,21 @@ def build(root, land):
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
-    batches = {"": {}, "-phases": {}, "-strides": {}, "-strikes": {}}
+    batches = {} if open_only else {"": {}, "-phases": {}, "-strides": {}, "-strikes": {}}
+    batches["-open"] = {}
     for folder, cap in CAPS.items():
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
             suffix = sheet_suffix(look, folder)
-            if (((suffix == "-phases" or look.endswith(LORD_ACTIONS)) and folder != "chiefs") or
+            if open_only and suffix != "-open":
+                continue
+            if (((suffix in ("-phases", "-open") or look.endswith(LORD_ACTIONS)) and folder != "chiefs") or
                     (look.endswith("_stride") and folder != "regular")):
                 raise ValueError(f"wrong field pose folder: {path}")
             # The catalogue knows the lord, while build_sheet needs the phase
             # as the parent frame for both scale and anchor.
             base = look.rsplit("_", 1)[0] if suffix else look
-            if look.endswith(LORD_ACTIONS):
+            if look.endswith(LORD_ACTIONS) or (suffix == "-open" and base.endswith(("_phase2", "_phase3"))):
                 base = base.rsplit("_", 1)[0]
             if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
@@ -155,7 +174,11 @@ def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
         base = key.rsplit("_", 1)[0]
         if suffix and base not in pack["frames"]:
             raise ValueError(f"{key}: missing standing frame {base}")
-        if suffix in ("-strides", "-strikes"):
+        if suffix == "-open":
+            lord = base.removesuffix("_phase2").removesuffix("_phase3")
+            if lord + "_phase3" not in pack["frames"]:
+                raise ValueError(f"{key}: expected lord vulnerability pose")
+        if suffix in ("-strides", "-strikes", "-open"):
             standing = pack["frames"][base]
             rgba = rgba.resize((standing["w"], standing["h"]), Image.Resampling.LANCZOS)
         # Tells match the standing canvas height even when a weapon extends sideways.
@@ -206,14 +229,22 @@ def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
             x, y = points[key]
             fw, fh = images[key].size
             anchor = pack["frames"][key.rsplit("_", 1)[0]] if suffix else {"ax": 0.5, "ay": 1}
+            if suffix == "-open":
+                if (fw, fh) != (anchor["w"], anchor["h"]):
+                    raise ValueError(f"{key}: standing canvas changed; restore the open source")
+                pack["frames"][key] = {**anchor, "sheet": index, "x": x, "y": y, "from": [paths[key]]}
+                continue
             pack["frames"][key] = dict(sheet=index, x=x, y=y, w=fw, h=fh,
                                        wL=round(fw / px, 6), hL=round(fh / px, 6),
                                        ax=anchor["ax"], ay=anchor["ay"], **{"from": [paths[key]]})
         for table in ("sources", "originals"):
             pack[table].update(sorted(hashes.items()))
-        # No group or look row: hold with the land, let the field painter select by look.
+        # The field painter selects by look; only vulnerability poses are deferred.
         sheets[index:index + 1] = [dict(file=target.name, width=w, height=h,
                                         bytes=len(data), sha256=digest(data))]
+        if suffix == "-open":
+            sheets[index]["group"] = FINALE
+            index_finale(pack)
         writes[target] = data
     else:
         # Every prior fallback now has a dedicated painter. Preserve other sheet references.
@@ -231,6 +262,8 @@ def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--open-only", action="store_true", help="rebuild only lord vulnerability sheets")
     parser.add_argument("lands", nargs="*", metavar="laN")
-    for name in parser.parse_args().lands or LANDS:
-        print(f"{name}: {build(ROOT, name)} field frames")
+    args = parser.parse_args()
+    for name in args.lands or LANDS:
+        print(f"{name}: {build(ROOT, name, args.open_only)} field frames")

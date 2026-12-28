@@ -6,10 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from field_pack import LANDS, ROOT, atlas, digest, replace
-
-
-GROUP = "lord-finale"
+from field_pack import FINALE, LANDS, ROOT, atlas, digest, index_finale, replace
 
 
 def build(land):
@@ -47,10 +44,10 @@ def build(land):
     if existing and existing != images.keys():
         raise ValueError(f"{filename}: sheet shared with other frames")
     (width, height), points, data = atlas(images)
-    sheets[index:index + 1] = [dict(file=filename, group=GROUP, width=width, height=height,
+    sheets[index:index + 1] = [dict(file=filename, group=FINALE, width=width, height=height,
                                     bytes=len(data), sha256=digest(data))]
     pack["parts"][part] = pack["parts"][field].copy()
-    pack["groups"][GROUP] = dict(parts=[part], sheets=[index], memoryBytes=4 * width * height)
+    index_finale(pack)
     for key, (x, y) in points.items():
         frames[key] = {**standing, "sheet": index, "x": x, "y": y, "from": sources}
     for table in ("sources", "originals"):

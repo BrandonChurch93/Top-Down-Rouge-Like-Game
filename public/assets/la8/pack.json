@@ -195,6 +195,14 @@
    "height": 641,
    "bytes": 636322,
    "sha256": "e7703b65b6ddcaec560e1c79eb527d51b196b3dc5e3764dc87c1afc487348fc1"
+  },
+  {
+   "file": "field-la8-open.webp",
+   "width": 922,
+   "height": 326,
+   "bytes": 307442,
+   "sha256": "f5791a62e74b792fd04348868ff24705382ed34d36fba7fbec4ea7281721a77d",
+   "group": "lord-finale"
   }
  ],
  "parts": {
@@ -6451,6 +6459,48 @@
     "pipeline/art/veteran_la8.py",
     "assets-src/field-la8/chiefs/enemy_la8_chime_caller_tell.png"
    ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_open": {
+   "sheet": 25,
+   "x": 327,
+   "y": 3,
+   "w": 189,
+   "h": 320,
+   "wL": 1.918111,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_open.png"
+   ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_phase2_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 3,
+   "w": 318,
+   "h": 320,
+   "wL": 3.227298,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_open.png"
+   ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_phase3_open": {
+   "sheet": 25,
+   "x": 522,
+   "y": 3,
+   "w": 397,
+   "h": 261,
+   "wL": 4.029048,
+   "hL": 2.64882,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png"
+   ]
   }
  },
  "looks": [
@@ -7011,7 +7061,10 @@
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
   "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
   "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336",
-  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04"
+  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_open.png": "acc1469a4ecd91c0624f1306f64b68b02c7b2b9629929e253f9679906aa0dbe5",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_open.png": "41a73ff08cdafa5b676bb9352aae4fc83bf52146920a817598f0a5bd2da49fe7",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd"
  },
  "originals": {
   "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
@@ -7152,7 +7205,10 @@
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
   "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
   "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336",
-  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04"
+  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_open.png": "acc1469a4ecd91c0624f1306f64b68b02c7b2b9629929e253f9679906aa0dbe5",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_open.png": "41a73ff08cdafa5b676bb9352aae4fc83bf52146920a817598f0a5bd2da49fe7",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_open.png": "4eec68ff6c1ae0a0c8961b6b9d27699785826c1d43f8e9fa2bdd10619f6beffd"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -7196,9 +7252,10 @@
     "finale-la8"
    ],
    "sheets": [
-    22
+    22,
+    25
    ],
-   "memoryBytes": 2582424
+   "memoryBytes": 3784712
   },
   "field-dread": {
    "parts": [
@@ -7219,5 +7276,5 @@
    "memoryBytes": 3235768
   }
  },
- "memoryBytes": 73781228
+ "memoryBytes": 74983516
 }
