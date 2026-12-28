@@ -3448,9 +3448,9 @@ export function createCore(options: CoreOptions): Core {
               void saves.leave(sim.saved(), why);
               break;
             default:
-              // Blur can finish a card flight and then pause in this step.
-              // Keep the final pause, but don't defer the pick behind a lock reply.
-              if (report.checkpoints.some(c => c.why === 'afterPick')) void saves.leave(sim.saved(), why);
+              // Blur can pause in the same step as a pick or a rise.
+              // Keep the final pause without deferring the choice behind a lock reply.
+              if (report.checkpoints.some(c => c.why === 'afterPick' || c.why === 'reviveChoice')) void saves.leave(sim.saved(), why);
               else void saves.checkpoint(sim.saved(), why);
           }
         }

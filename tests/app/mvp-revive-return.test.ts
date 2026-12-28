@@ -2,22 +2,43 @@ import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
-import { RESUME_CARD } from '../../src/ui/binders/main_menu';
+import { CONFIRM } from '../../src/ui/binders/buy_confirm';
+import { START } from '../../src/ui/binders/land_view';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { LEVEL_SELECT, RESUME_CARD, UPGRADES } from '../../src/ui/binders/main_menu';
 import { RESUME } from '../../src/ui/binders/resume_panel';
 import { RISE } from '../../src/ui/binders/revive_prompt';
-import { MAIN_MENU, RIDE } from '../../src/ui/binders/title';
-import { handLimit, presentHand, SEED, windowOf } from './helpers';
+import { MAIN_MENU } from '../../src/ui/binders/title';
+import { BUY, rowControl, singlePrice } from '../../src/ui/binders/upgrades';
+import { ENTER } from '../../src/ui/binders/world_map';
+import { composed, handLimit, presentHand, SEED, windowOf } from './helpers';
 import { reviveSingle } from './save/review-codes';
 import { browser, turn } from './save/web';
 
-it('a close on the first live beat after Rise Again keeps the spent charge and the ride', async () => {
-  const web = browser(), tab = web.tab();
-  const store = new Map<string, string>();
+it.each(['live', 'blur', 'hide'] as const)('keeps the Revive purchase and spends one charge across Rise Again (%s)', async exit => {
+  const web = browser(), shop = web.tab();
+  const wallet = new Map<string, string>();
+  const account = createSaves({ door: memoryDoor(wallet), tabs: shop.tabs });
+  await account.open();
+  const revive = reviveSingle();
+  await account.changeAccount(a => { a.rides = 1; a.gold = singlePrice(revive); });
+  const forge = createCore({ window: windowOf('wide'), seed: SEED, saves: account });
+  for (const id of [MAIN_MENU, UPGRADES, rowControl(revive), BUY, CONFIRM]) {
+    expect(composed(forge).controls.some(c => c.id === id && c.enabled), id).toBe(true);
+    expect(forge.act(id)).toBe('screen');
+  }
+  shop.freeze();
+  await turn();
+  const store = new Map(wallet);
+  shop.end();
+  const tab = web.tab();
   const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
   await saves.open();
-  await saves.changeAccount(draft => { draft.purchases.push(reviveSingle()); });
+  expect(saves.account()).toMatchObject({ gold: 0, purchases: [revive] });
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
-  core.act(RIDE);
+  for (const id of [MAIN_MENU, LEVEL_SELECT, ENTER, START, RIDE_OUT]) {
+    expect(core.act(id), id).not.toBe('none');
+  }
   core.step();
   const state = core.state()!;
   const charges = state.rider.reviveLeft;
@@ -31,7 +52,13 @@ it('a close on the first live beat after Rise Again keeps the spent charge and t
   await saves.retry(); // The last durable checkpoint is the unanswered prompt.
   expect(presentHand(core).controls.some(c => c.id === RISE && c.enabled)).toBe(true);
   expect(core.act(RISE)).toBe('input');
-  core.step();
+  if (exit === 'hide') {
+    const away = core.away()!;
+    void saves.leave(away.state, away.why);
+  } else {
+    if (exit === 'blur') core.focusLost();
+    core.step();
+  }
   expect(state.rider.hp).toBeGreaterThan(0);
   expect(state.stats.rises).toBe(1);
   tab.freeze();
@@ -40,6 +67,7 @@ it('a close on the first live beat after Rise Again keeps the spent charge and t
   tab.end();
   const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
   await fresh.open();
+  expect(fresh.account()).toMatchObject({ gold: 0, purchases: [revive] });
   expect(fresh.canResume()).toBe(true);
   const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh });
   page.act(MAIN_MENU);
@@ -51,6 +79,9 @@ it('a close on the first live beat after Rise Again keeps the spent charge and t
   expect(back.rider.reviveLeft).toBe(charges - 1);
   expect(back.stats.rises).toBe(1);
   const before = back.clock.wave;
-  page.step();
+  if (back.run.pause) page.act('run.pause.resume');
+  for (let i = 0; i < handLimit() && back.clock.wave === before; ++i) page.step();
   expect(back.clock.wave).toBeGreaterThan(before);
+  expect(back.stats.rises).toBe(1);
+  expect(back.rider.reviveLeft).toBe(charges - 1);
 });
