@@ -1250,10 +1250,16 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const sword = seated === 'knight-greatsword' && !spent && Math.abs(w) === 1 ? item.swordFacing : undefined;
     const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
     const upper = bow || sword !== undefined ? hand : w;
-    const brace = -hand * (bow?.pull ?? 0) * 0.04;
+    // The guard key points uphill. Bring the glove forward over the stroke
+    // and turn the blade toward the locked bearing, not the next mouse sample.
+    const aim = sword !== undefined && !calm && !struck ? item.swordAim : undefined;
+    // The grip stands about half a blade above a foot soldier's chest.
+    // Project to that height before removing the uphill rake of the key.
+    const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach;
+    const brace = aim ? hand * .09 * aim.reach : -hand * (bow?.pull ?? 0) * 0.04;
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace
       ? { dx: pose.dx + brace, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
-          ...(bow ? { bowPull: bow.pull } : {}) } : undefined;
+          ...(bow ? { bowPull: bow.pull } : {}), ...(turn === undefined ? {} : { swordTurn: turn }) } : undefined;
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
     const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
@@ -1262,7 +1268,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.
     const xAt = (at: readonly number[]): number => item.x + at[0]! * w + (at === collar
-      ? (pose.dx + brace) * COLLAR_SHARE + (at[0]! - seat[0]!) * (upper - w) : 0);
+      ? (pose.dx + (bow ? brace : 0)) * COLLAR_SHARE + (at[0]! - seat[0]!) * (upper - w) : 0);
     const yAt = (at: readonly number[]): number => item.y + at[1]! + (at === collar ? pose.dy * COLLAR_SHARE : 0);
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);

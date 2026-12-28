@@ -388,6 +388,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly swordSweep?: number | undefined;
   /** The seated knight's committed side for this Greatsword cut. The mount still uses facing. */
   readonly swordFacing?: 1 | -1 | undefined;
+  /** Elevation of that aim in the seated knight's facing, positive down. */
+  readonly swordAim?: { readonly angle: number; readonly reach: number } | undefined;
   /** Aim in screen radians and string tension, only while drawing or loosing. */
   readonly bowShot?: { angle: number; pull: number } | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
@@ -1495,6 +1497,8 @@ export interface PictureBend {
   readonly to: number;
   readonly seated?: true;
   readonly bowPull?: number;
+  /** Turn of the mounted Greatsword about the forward glove, in local radians. */
+  readonly swordTurn?: number;
 }
 
 /**
