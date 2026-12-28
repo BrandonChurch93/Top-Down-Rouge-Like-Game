@@ -10,6 +10,8 @@ export interface Carried { id: string; rank: number }
 /** A run that was saved: where it stood, its wave clock in ticks, what it carried, in the order of its slots, and the gold an Abandon keeps of it (the save's reckoning: exact rules G6). */
 export interface SavedRun {
   land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[]; kept: number; mount?: string;
+  /** The original starter, even after a fusion replaces its slot. */
+  starter?: string;
   /** Presentation only: the same account look worn on resuming combat. */
   look?: Readonly<Record<string, string>>;
 }

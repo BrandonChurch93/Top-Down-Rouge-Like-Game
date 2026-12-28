@@ -375,6 +375,7 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
   const rider = named(elements, 'rider layer (knight; Greatsword rider owed)');
   if (rider && run.mount) {
     mountedFigure(rider, run.mount);
+    if (run.starter) Object.assign(rider, { starter: run.starter });
     if (run.look) dressPreview(elements, rider, run.mount, run.look);
   }
   setVars(elements, 'menu.resume.land', { land: landOf(run.land) });
