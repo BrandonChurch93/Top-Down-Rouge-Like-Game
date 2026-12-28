@@ -1,5 +1,6 @@
 import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
+import { drakeCloth } from './drake-cloth';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -73,7 +74,8 @@ function crimson(r: number, g: number, b: number): boolean {
   return r > 44 && r > 2.1 * g && r > 1.55 * b && b > g * 0.63;
 }
 
-function finish(image: ImageData, metal: boolean, palette: Finish, mounted: boolean, edging?: Finish): void {
+function finish(image: ImageData, metal: boolean, palette: Finish, mounted: boolean, edging?: Finish,
+  fitted?: (x: number, y: number) => boolean): void {
   const { data, width, height } = image;
   // Only gold touching the fitted red cloth is embroidery. Keep horns,
   // buckles and warm coats out of the cloth pass, even on the orange drake.
@@ -83,6 +85,7 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
       const i = n * 4;
       if (!crimson(data[i]!, data[i + 1]!, data[i + 2]!)) continue;
       const x = n % width;
+      if (fitted && !fitted(x, Math.floor(n / width))) continue;
       for (let row = n - 2 * width; row <= n + 2 * width; row += width) {
         if (row >= 0 && row < stitching.length) stitching.fill(1, row - Math.min(2, x), row + Math.min(3, width - x));
       }
@@ -91,6 +94,7 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
   for (let i = 0; i < data.length; i += 4) {
     // Beyond the mounted knight's glove the right half is only the lance.
     if (!data[i + 3] || (mounted && (i / 4) % width >= width / 2)) continue;
+    if (fitted && !fitted((i / 4) % width, Math.floor(i / 4 / width))) continue;
     const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
     const gold = r > 60 && r > g * 1.07 && g > b * 1.45 && g > r * 0.55;
     if (metal) {
@@ -149,7 +153,7 @@ export class RiderOutfit {
       ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
     }
     const image = ctx.getImageData(0, 0, width, height);
-    finish(image, metal, palette, name === 'rider/knight', this.dye && this.plate);
+    finish(image, metal, palette, name === 'rider/knight', this.dye && this.plate, drakeCloth(name));
     ctx.putImageData(image, 0, 0);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
