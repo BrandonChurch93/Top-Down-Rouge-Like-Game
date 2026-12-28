@@ -4064,6 +4064,7 @@ export class SceneModel {
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
+    it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -5291,6 +5292,11 @@ export class SceneModel {
       // crank, the Quarrelmaster's): the fight's own body alone (`enemyId`), no part and no helper of it. To
       // undo: the condition.
       if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
+      // Only the Blackwood wolf has a different painted impact for each lunge.
+      if (fight && fight.enemyId === e.id && e.form === 'giant' && it.look === 'enemy_la2_giant_dire_wolf'
+        && fight.pose === 'strike' && fight.own.attack === 'pounce' && typeof fight.own.run === 'number') {
+        it.run = fight.own.run;
+      }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {

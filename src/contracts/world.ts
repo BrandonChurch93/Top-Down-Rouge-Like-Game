@@ -478,6 +478,8 @@ export interface WorldItem {
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  /** Zero-based lane during the Blackwood Dire Wolf's Pounce Chain strikes. */
+  readonly run?: number | undefined;
   readonly diedIn?: string | undefined;
   /**
    * Where a living body of the form `boss` is (kind enemy; the scene's ask of Dec 5, 2026, 7:08 PM MT for
