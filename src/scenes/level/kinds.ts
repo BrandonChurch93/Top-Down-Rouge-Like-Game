@@ -185,8 +185,7 @@ export interface DrawItem extends BossCues {
   flailRider?: WorldItem | undefined;
   hitAt: number | undefined;
   /**
-   * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/
-   * contract/types.ts l.678): THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
+   * kind enemy, a boss, lord or the Hammer Warden: THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
    * Dec 9, 2026, 12:24 PM MT, and his ruling: "a hit inside a flinch in course does not begin it anew"). A
    * tick of the rules as `hitAt` is, begun by the hits `hitAt` counts (none a guard halved, no tick of a
    * status). A flinch is in course on the `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from that
@@ -194,8 +193,6 @@ export interface DrawItem extends BossCues {
    * after them begins the next. Once the flinch has run out it stays the old tick until that hit. Absent
    * where the body was never hit; a dead body's item keeps it as it keeps `hitAt` (bodies.ts, flinchTicks
    * and BodyMoments.hit).
-   * PICK (the order names a lord and a boss): a giant, a part, a helper and every other form say none. To
-   * undo: one condition to widen in model.ts, at the two places it is set.
    */
   flinchAt: number | undefined;
   /**

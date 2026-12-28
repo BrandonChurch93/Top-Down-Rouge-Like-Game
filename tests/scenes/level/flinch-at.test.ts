@@ -2,8 +2,7 @@
 // order sc42 of Dec 9, 2026, 12:24 PM MT, with his ruling where the plan leaves it open: "a hit inside a
 // flinch in course does not begin it anew"). The plan: game-plan/ENEMIES-bosses.md l.228 (`boss_flinch_s`),
 // game-plan/ENEMIES-lords.md l.40. The field is `flinchAt`, a tick of the rules as `hitAt` is; `hitAt` stays
-// the tick of the last hit. A lord is a body of the form `boss` (src/sim/contract/types.ts l.678), so one
-// form carries it; every other form says none.
+// the tick of the last hit. The Hammer Warden is the second boss body despite its part form.
 // Every expected number is read from the state's clock or from the data; none is typed.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
@@ -16,6 +15,8 @@ import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { boss } from '../../../src/sim/boss/index';
+import { bossFixture, enter, tick, until, TEST_WEAPON } from '../../sim/boss/helpers';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop. */
 const TEST_MS = 60_000;
@@ -139,7 +140,28 @@ describe('the step of the hit that began the flinch in course, on the item of a 
     }
   }, TEST_MS);
 
-  it('is a word of the form `boss` alone: a regular that is hit says its `hitAt` and no `flinchAt`', () => {
+  it('keeps the Hammer Warden’s flinch through repeated hits independently of Cannon', () => {
+    const f = bossFixture({ level: 'LA6.1' });
+    const cannon = enter(f, 1), scene = new SceneModel();
+    until(f, () => f.state.enemies.some(e => e.ai['shared'] === true), 'Hammer enters');
+    const hammer = f.state.enemies.find(e => e.ai['shared'] === true)!;
+    const strike = (e: Enemy) => boss.damage(f.state, f.ctx, e, {
+      enemyId: e.id, amount: 1, weapon: TEST_WEAPON, crit: false,
+    });
+    const first = f.state.clock.tick;
+    strike(hammer);
+    scene.tick(f.state, f.ctx.takeEvents());
+    tick(f);
+    strike(hammer);
+    strike(cannon);
+    scene.tick(f.state, f.ctx.takeEvents());
+    const rows = scene.list(f.state, 0).filter(it => it.kind === 'enemy');
+    const last = f.state.clock.tick;
+    expect(rows.find(it => it.id === hammer.id)).toMatchObject({ hitAt: last, flinchAt: first });
+    expect(rows.find(it => it.id === cannon.id)).toMatchObject({ hitAt: last, flinchAt: last });
+  }, TEST_MS);
+
+  it('a regular that is hit says its `hitAt` and no `flinchAt`', () => {
     const b = bed('boss');
     const hit = struck(b, b.regular);
     expect(hit.it.hitAt).toBe(hit.at);
