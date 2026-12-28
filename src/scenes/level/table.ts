@@ -6,6 +6,7 @@
 import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_HOOF_DUST, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass, State } from '../../sim/contract/index';
+import { courtDouble } from './queen-figure';
 import { mix32 } from '../../core/rng';
 import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { frameInfo, lookFor } from '../../world/index';
@@ -1771,7 +1772,7 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
   if (it.ash !== undefined) s = ashBy(s, it.ash, it.y);
   // A figure of a row (kinds.ts, DrawItem.pale): all that is laid for it is thinned and washed pale.
-  if (it.pale !== undefined) s = paleBy(s, it.pale);
+  if (it.pale !== undefined) s = (painter && courtDouble(it, s, state)) ?? paleBy(s, it.pale);
   // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
   // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
   // code names no foot) is not handed the wall a second time, under the marks.
