@@ -25,7 +25,7 @@ import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
-import { CINDER_FALL } from '../../world/marks/cinder-fall';
+import { CINDER_FALL } from '../../world/marks/cinder-card';
 import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';

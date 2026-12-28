@@ -1,8 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
-
-export const CINDER_FALL = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
+import { CINDER_FALL } from './cinder-card';
 
 /** LA6 corpse pulse. The landing mark owns the fill, timer, both rims and
  * terrain cuts. Only the three coals and their low impact go into its sink. */
