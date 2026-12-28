@@ -20,6 +20,8 @@ import type { GlamourCopy } from '../world/bodies/glamour-copy';
 
 /** Transient cues for the particular combatant on screen, never part of a save. */
 export interface BossCues {
+  /** Splitter offspring only: ticks since the freeze-adjusted birth, held at death or clearing. */
+  splitterAge?: number | undefined;
   glamour?: GlamourCopy | undefined;
   /** Stance of a rallied regular, scaled about the planted foot. */
   rallyRise?: number | undefined;
