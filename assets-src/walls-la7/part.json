@@ -1,0 +1,213 @@
+{
+  "part": "walls-la7",
+  "pack": "la7",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "pipeline/art/pack.mjs sharpest(): native pack density, cut at one sheet pixel per source pixel"
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "file": "glade/run_top.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ]
+    },
+    {
+      "name": "run_top_foot",
+      "file": "glade/run_top_foot.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_left",
+      "file": "glade/run_left.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ]
+    },
+    {
+      "name": "run_left_foot",
+      "file": "glade/run_left_foot.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right",
+      "file": "glade/run_right.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right_foot",
+      "file": "glade/run_right_foot.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ]
+    },
+    {
+      "name": "run_low",
+      "file": "glade/run_low.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_low_foot",
+      "file": "glade/run_low_foot.png",
+      "from": "original/la7.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ]
+    },
+    {
+      "name": "corner_ul",
+      "file": "glade/corner_ul.png",
+      "from": "original/la7.png",
+      "anchor": [
+        166,
+        166
+      ]
+    },
+    {
+      "name": "corner_ul_side",
+      "file": "glade/corner_ul_side.png",
+      "from": "original/la7.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ul_foot",
+      "file": "glade/corner_ul_foot.png",
+      "from": "original/la7.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur",
+      "file": "glade/corner_ur.png",
+      "from": "original/la7.png",
+      "anchor": [
+        202,
+        166
+      ]
+    },
+    {
+      "name": "corner_ur_side",
+      "file": "glade/corner_ur_side.png",
+      "from": "original/la7.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur_foot",
+      "file": "glade/corner_ur_foot.png",
+      "from": "original/la7.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll",
+      "file": "glade/corner_ll.png",
+      "from": "original/la7.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll_side",
+      "file": "glade/corner_ll_side.png",
+      "from": "original/la7.png",
+      "anchor": [
+        166,
+        202
+      ]
+    },
+    {
+      "name": "corner_ll_foot",
+      "file": "glade/corner_ll_foot.png",
+      "from": "original/la7.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr",
+      "file": "glade/corner_lr.png",
+      "from": "original/la7.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_lr_side",
+      "file": "glade/corner_lr_side.png",
+      "from": "original/la7.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr_foot",
+      "file": "glade/corner_lr_foot.png",
+      "from": "original/la7.png",
+      "anchor": [
+        202,
+        202
+      ]
+    },
+    {
+      "name": "gate",
+      "file": "glade/gate.png",
+      "from": "original/la7.png"
+    }
+  ]
+}
