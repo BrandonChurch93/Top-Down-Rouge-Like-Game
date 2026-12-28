@@ -19,7 +19,9 @@ function smooth(t: number): number {
 
 export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== ROC || item.form !== 'regular' || item.deadAt !== undefined ||
+  const recruit = item.fieldRecruit && (item.form === 'helper' || item.form === 'event');
+  if (item.kind !== 'enemy' || item.look !== ROC || (item.form !== 'regular' && !recruit) ||
+    item.deadAt !== undefined ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
     sink.now === undefined) return;
   const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + ROC : 'field-la4/' + ROC;

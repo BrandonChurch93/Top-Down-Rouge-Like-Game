@@ -14,10 +14,12 @@ const clamp = (p: number) => Math.max(0, Math.min(1, p));
 // the wings, then hold its tip at the foot anchor once the disk goes live.
 export function diveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' || item.deadAt !== undefined ||
+  const recruit = item.fieldRecruit && (item.form === 'helper' || item.form === 'event');
+  if (item.kind !== 'enemy' || '/' + item.look !== cut || (item.form !== 'regular' && !recruit) ||
+    item.deadAt !== undefined ||
     item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
   if (!item.card && !item.state) {
-    if (item.kind !== 'enemy' || '/' + item.look !== cut || item.pale !== undefined ||
+    if (item.pale !== undefined ||
       item.flags & FLAG.untargetable || sink.now === undefined || !w || !(h > 0)) return;
     const base = (key.startsWith('field-la3-tough/') ? 'field-la3-tough' : 'field-la3') + cut;
     if (key !== base && key !== base + '_stride') return;
