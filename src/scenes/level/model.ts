@@ -78,6 +78,7 @@ import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
 import { dustKept } from '../../sim/boss/skylord-la7';
+import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -3795,7 +3796,11 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
-      if (it.what === 'ridge' && lookFor('solid', BARRIER, 'ridge')) it.form = 'ridge';
+      if ((it.what === 'ridge' || it.what === 'cluster') && lookFor('solid', BARRIER, it.what)) it.form = it.what;
+      // The Mortarman can move after impact; the light is locked when the spikes rise.
+      if (it.form === 'cluster' && this.fightNow && this.fightNow.own[ICE_SPIKE_BOX_IN_KEY] !== undefined) {
+        it.value = boxInOwn(this.fightNow).spikes.some(s => s.solid === so.id && s.lit) ? 1 : 0;
+      }
       const gone = this.goneBarriers.goneOf(so.id);
       if (gone !== undefined && gone.solid === so) {
         it.brokenAt = gone.at;

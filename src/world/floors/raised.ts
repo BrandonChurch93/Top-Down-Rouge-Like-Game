@@ -237,6 +237,20 @@ const sandRidge: WorldPainter = (item, sink) => {
   }
 };
 
+// Ice-Spike Box-In: a steady cyan core, not a pulse. Leave the rider visible until clear.
+const iceCluster: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const ice = 'body-ice/cluster-' + (1 + Math.abs(item.id) % 3);
+  const frame = frameInfo(ice);
+  if (!frame) return plainWall(item, sink);
+  const width = 2 * item.size;
+  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  const base = 'props-la5/small';
+  if (frameInfo(base)) sink.picture(base, item.x, item.y, width, width * 0.55, 0, WHITE, alpha, 0.5, 0.5);
+  sink.picture(ice, item.x, item.y + width * 0.16, width, width * frame.h / frame.w, 0,
+    item.value === 1 ? 0x45ffff : WHITE, alpha, 0.5, 1);
+};
+
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (item.form === RAISED.foot || falls(item)) return;
@@ -278,6 +292,7 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
  */
 export function paintRaisedSolids(): void {
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
+  paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);
   paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
   paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
   paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
