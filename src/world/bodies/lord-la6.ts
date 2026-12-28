@@ -6,9 +6,11 @@ import { FLAG } from '../sheets/words';
 const monarch = 'enemy_la6_the_ashen_monarch';
 const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 const space = 'Fight, space and warnings';
+const marchStep = settingNumber('lord_march_step_L');
+const hz = settingNumber('sim_step_hz');
 // Only travel relative to the moving ring counts towards a weight transfer.
 const entrySteps = (lordNumber(space, 'ring_L') - settingNumber('enemy_lord_body_radius_L')
-  - enemyCardNumber(space, 'Arena', 'to_L')) / settingNumber('lord_march_step_L');
+  - enemyCardNumber(space, 'Arena', 'to_L')) / marchStep;
 const bellows = 'A3. Bellows Close, The Ashen Monarch';
 const litany = 'A5. Ember Litany, The Ashen Monarch';
 const chain = 'A6. Hung Chain, The Ashen Monarch';
@@ -35,6 +37,22 @@ export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
   const t = now - stateSince, span = until - stateSince, tell = state === 'tell';
+  if (state === 'approach') {
+    // The range check belongs to A2 in phases I and II. The scene gives
+    // the walk its own pose but no attack card until the actual lock.
+    const speed = item.speed ?? 0;
+    if (phase === 3 || (card && card !== 'A2') || key !== 'field-la6/' + cut ||
+        item.kind !== 'enemy' || (item.form !== 'boss' && item.form !== 'lord') ||
+        item.heldSince !== undefined || item.pale !== undefined || item.glamour ||
+        item.flags & (FLAG.untargetable | FLAG.down) || !(speed > 0 && h > 0) || !w) return;
+    const step = Math.PI*t*speed/(hz*marchStep);
+    // Transfer over each boot, then let the breastplate catch up. The
+    // raised cage pulls against the lance in II; in I it hangs low.
+    const shift = Math.sin(step), lag = Math.sin(2*step);
+    const reach = phase === 2 ? 12*shift - 6*lag : 17*shift - 4*lag;
+    const weight = (phase === 2 ? 11 : 8)*shift*shift - 3*lag;
+    return bend(phase === 2 ? 86 : 115, reach, weight);
+  }
   if (item.flags & FLAG.untargetable) {
     if (card || !key.endsWith('/' + cut)) return;
     if (state === 'entry' && phase === 1) {
