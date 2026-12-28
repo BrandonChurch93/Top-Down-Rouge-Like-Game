@@ -172,14 +172,15 @@ function arrive(c: CardCtx): void {
   c.ctx.emit({ type: 'ringChanged', fight: c.fight.fight, r: ring.r });
 }
 
+function glacierBand(c: CardCtx, rim: number): Shape {
+  const ring = c.fight.ring!;
+  return { kind: 'ring', x: ring.x, y: ring.y, rInner: rim, rOuter: Math.max(rim, ring.r) };
+}
+
 function glacier(code: string, heading: string): LordCard {
   const rim = byName(heading, 'rim_L');
   const strikeS = byName(heading, 'strike_s');
   if (classOf(heading) !== null) throw new Error(`${code} hurts nobody: its Strike names a damage class`);
-  const band = (c: CardCtx): Shape => {
-    const ring = c.fight.ring!;
-    return { kind: 'ring', x: ring.x, y: ring.y, rInner: rim, rOuter: Math.max(rim, ring.r) };
-  };
   return {
     ...base(code, heading),
     ready: () => true,
@@ -188,7 +189,7 @@ function glacier(code: string, heading: string): LordCard {
       // "One shrink only" (l.415): a ring already drawn in is left as it is.
       const ring = c.fight.ring!;
       if (ring.r > rim) {
-        c.own.props.push({ card: code, kind: 'rim', shape: band(c), from: c.state.clock.tick, until: strikeAt + of, solid: false });
+        c.own.props.push({ card: code, kind: 'rim', shape: glacierBand(c, rim), from: c.state.clock.tick, until: strikeAt + of, solid: false });
         // The warned rim, for the scene (contract 3, B13), and the card's own moment (V3).
         ring.next = { r: rim, from: strikeAt };
         say(c, 'rimWarned');
@@ -209,7 +210,7 @@ function glacier(code: string, heading: string): LordCard {
       // not hurt stands for as long as he waits (the ruling: "the open sector keeps the sign", l.31).
       for (const p of c.own.props) {
         if (p.card !== code) continue;
-        p.shape = band(c);
+        p.shape = glacierBand(c, rim);
         p.until = c.own.until;
       }
     },
@@ -577,6 +578,17 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       if (own.phase > rimPhase && own.step === 'break' && tick >= own.until && ring.r > rim) {
         own.until = tick + 1;
         holdMend(c, F3_WAIT_HOLDS_MEND);
+      }
+      // Cancelling the card sinks its props, not the moving wall. Keep
+      // the same inward brackets until the rider's whole body is inside.
+      const sign = own.props.find(p => p.card === 'F3' && p.kind === 'rim');
+      if (ring.r <= rim) {
+        if (sign) own.props = own.props.filter(p => p !== sign);
+      } else if (sign) {
+        sign.shape = glacierBand(c, rim);
+        sign.until = tick + 1;
+      } else {
+        own.props.push({ card: 'F3', kind: 'rim', shape: glacierBand(c, rim), from: tick, until: tick + 1, solid: false });
       }
     },
     cards: {

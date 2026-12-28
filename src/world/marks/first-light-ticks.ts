@@ -28,14 +28,19 @@ export function firstLightTicks(it: WorldItem, card: Card, sink: WorldSink, n: P
       const radius = start + progress * travel + row * step;
       const x = card.x + radius * Math.cos(a), y = card.y + radius * Math.sin(a);
       if (beat === 1) {
-        sink.add('box', x, y, 2 * long, line + 2 * edge, a, n.edge, 1);
-        sink.add('box', x, y, 2 * (long - edge), line, a, n.palette.bright, 1);
+        // Point out of the refuge even at a held Reduce Motion step.
+        // Both layers share the radial centre and the same outward tip axis.
+        sink.add('tri', x, y, 1.32 * long, 1.5 * wide, a, n.edge, 1);
+        sink.add('tri', x, y, long, wide - edge, a, n.palette.bright, 1);
       } else {
         // Both strokes are hollow, including the dark surround. Nothing
         // masks the safe floor through the middle of a preview tick.
-        sink.add('annulus', x, y, long, wide, a, n.edge, 1, 1 - (line + 2 * edge) / wide);
+        // The shorter trailing notch points the pair toward the longer
+        // leading one without filling the preview or changing either clock.
+        const reach = row === 0 ? wide : long;
+        sink.add('annulus', x, y, reach, wide, a, n.edge, 1, 1 - (line + 2 * edge) / wide);
         const inner = wide - edge;
-        sink.add('annulus', x, y, long * inner / wide, inner, a, n.palette.bright, 1, 1 - line / inner);
+        sink.add('annulus', x, y, reach * inner / wide, inner, a, n.palette.bright, 1, 1 - line / inner);
       }
     }
   }

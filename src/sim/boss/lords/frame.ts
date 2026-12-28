@@ -10,6 +10,7 @@
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
+import { attackCard } from '../../../data/index';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
 import type { AnyShape, BarrierLowerHow, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, PickupKind, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
@@ -259,6 +260,8 @@ export interface Lord {
   section: LordSection;
   cards: Record<string, LordCard>;
   helpers: LordHelpers | null;
+  /** Minimum time needed for a new helper attack, including its recovery. */
+  helperAttackTicks?: number;
   /**
    * Every tick of the fight, after a landed strike is noted and before the step under way is asked whether it
    * has run out: what a lord keeps beside his cards (figures and marks that outlive a card; a strike held by
@@ -1594,6 +1597,12 @@ function closeWindow(c: CardCtx): void {
   }
 }
 
+/** Both hunts use the base Cut-in, with each beat rounded on its own clock. */
+export function huntTicks(ctx: Ctx): number {
+  const cut = attackCard('behaviours', 'Cut-in, Pack Flanker');
+  return ctx.ticks(cut.tell_s!) + ctx.ticks(cut.strike_s!) + ctx.ticks(cut.recovery_s!);
+}
+
 /** Each tick: a helper that died or whose life ran out leaves the list; in the window one is let go. */
 function tendHelpers(c: CardCtx): void {
   const { state, ctx, own, kit } = c;
@@ -1629,6 +1638,10 @@ function tendHelpers(c: CardCtx): void {
   }
   own.helpers = still;
   if (own.reserved >= 0 && !still.some((h) => h.id === own.reserved)) own.reserved = -1;
+  // Enemies move before the lord. Check the next possible start against both
+  // deadlines (l.41), including when a dead helper just freed its reservation.
+  const duration = c.lord.helperAttackTicks;
+  const fits = (born: number) => duration === undefined || tick + 1 + duration <= Math.min(own.until, born + life);
   // "Reserve one helper at a time through its full regular tell, strike and recovery" (l.41): in the window
   // the first-born living helper is let go (its hold ends on this tick; a weapon's stun on it stands); the
   // others stay held back and pace.
@@ -1636,12 +1649,23 @@ function tendHelpers(c: CardCtx): void {
   // checks are the regular card's own, in the enemies' module; the frame gives the reservation to the
   // first-born and does not pass it on while that helper lives.
   if (own.window && own.reserved < 0 && still.length > 0 && tick >= own.landedAt + ctx.ticks(kit.hitGraceS)) {
-    const first = enemyById(state, still[0]!.id)!;
+    const next = still.find(h => fits(h.born));
+    if (!next) return;
+    const first = enemyById(state, next.id)!;
     own.reserved = first.id;
     first.holdAttackUntil = tick;
     first.harmlessUntil = tick;
     // Contract 3 (V3): the lords' moment, a helper let go to attack.
     moment(ctx, c.body, 'helperReleased');
+  }
+  // holdAttackUntil leaves a committed Cut-in running.
+  if (own.window && duration !== undefined && own.reserved >= 0) {
+    const h = still.find(x => x.id === own.reserved)!;
+    if (!fits(h.born)) {
+      const e = enemyById(state, h.id)!;
+      e.holdAttackUntil = Math.max(e.holdAttackUntil ?? 0, own.until + 1);
+      if (!e.act || e.act.state === 'move') e.harmlessUntil = Math.max(e.harmlessUntil ?? 0, own.until + 1);
+    }
   }
 }
 

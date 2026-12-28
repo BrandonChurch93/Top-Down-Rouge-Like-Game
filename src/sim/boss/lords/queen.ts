@@ -19,7 +19,7 @@ import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { byName, wordByName } from './by-name';
 import { callCard, classOf, nameOf } from './cards';
-import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, huntTicks, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
@@ -600,6 +600,7 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
     // "Two base Gloam Hounds at most. G4 calls them once. Post-call rest" (l.558), from the data's view of her
     // fight (numbers.ts, lordHelpers: the body by its id, the most alive at once, the rest after a call).
     helpers: lordHelpers(ctx.data, section.land),
+    helperAttackTicks: huntTicks(ctx),
     cards: {
       G1: thornCourtesy('G1', h['G1']!),
       G2: mirrorCourt('G2', h['G2']!),
