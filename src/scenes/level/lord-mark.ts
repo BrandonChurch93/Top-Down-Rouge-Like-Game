@@ -6,6 +6,9 @@ import type { DrawItem } from './kinds';
 
 const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
+const glasses = 'D6. The Two Sand Glasses, Pharaoh of Dust';
+const glassDelay = ticksOf(enemyCardNumber(glasses, 'Keys', 'time_s'));
+const glassTell = ticksOf(enemyCardNumber(glasses, 'Tell', 'time_s'));
 const door = 'D7. Pillars of the Last Door, Pharaoh of Dust';
 const sightAt = ticksOf(enemyCardNumber(sight, 'Keys', 'time_s'));
 const horizonsAt = ticksOf(enemyCardNumber(horizons, 'Keys', 'time_s'));
@@ -14,8 +17,17 @@ const horizonsEnd = ticksOf(lordNumber(horizons, 'firstEnd_s'));
 const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
 
 // The hazard clock covers the entire cast, including the harmless pivot.
-// The warning and ignition accent belong to each individual beam instead.
-function beamClock(it: DrawItem, h: Hazard, now?: number): void {
+// The warning and ignition accent belong to each individual beam or glass instead.
+function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
+  if (h.card === 'D6' && h.own['part'] === 'far') {
+    // Both disks share the cast clock. Only the notched disk waits for the second drop.
+    it.liveAt = h.liveAt + glassDelay;
+    if (h.phase === 'tell' && now !== undefined) {
+      const from = h.tellAt ?? h.liveAt - glassTell;
+      it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+    }
+    return;
+  }
   if (h.mark?.kind !== 'boltLine') return;
   if (h.strikeBeat === 1) {
     if (h.card === 'D5') it.endAt = h.liveAt + horizonsEnd;
@@ -37,7 +49,7 @@ function beamClock(it: DrawItem, h: Hazard, now?: number): void {
 export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   it.lordMark = true;
   if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
-  beamClock(it, h, now);
+  pharaohClock(it, h, now);
   const part = h.own['part'];
   if (it.strikeBeat === undefined) {
     switch (h.card) {
