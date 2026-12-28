@@ -1,0 +1,22 @@
+import type { WorldSink } from '../../contracts/world';
+
+/** Twin Root Hammer: two fixed bites in the soil; only the splinters travel. */
+export function smashLA2(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+  if (!(r > 0 && t >= 0 && t < 1)) return;
+  const hold = Math.min(1, (1 - t) * 4);
+  for (let side = -1; side <= 1; side += 2) {
+    const palm = x + side * 0.28 * r;
+    sink.add('disc', palm, y - 0.06 * r, 0.235 * r, 0.19 * r, side * 0.22, 0x281910, 0.86 * hold);
+    // Three hooked furrows fan out of each palm. Mirror the broken painted
+    // edge so the pale wood curls back towards the centre on both hands.
+    for (let i = -1; i <= 1; i++) {
+      sink.picture('fx-greatsword/cut-110-3', palm + side * i * 0.135 * r, y + 0.045 * r,
+        side * 0.145 * r, (i === 0 ? 0.57 : 0.45) * r, -side * (0.14 + i * 0.32),
+        i === 0 ? 0xffce81 : 0xd69b5c, hold, 0.5, 0.5);
+    }
+  }
+  // One shared spray. Its largest half-diagonal is 0.75 r.
+  const spread = r * (1 - 0.38 * (1 - t) ** 2);
+  sink.picture('fx-steel/shards', x, y, 1.2 * spread, 0.9 * spread, -0.18 + 0.34 * t,
+    0xf1b36b, hold * (1 - 0.55 * t), 0.5, 0.5);
+}
