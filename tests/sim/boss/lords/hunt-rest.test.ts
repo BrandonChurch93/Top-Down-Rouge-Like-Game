@@ -4,12 +4,12 @@ import { bodyDef } from '../../../../src/sim/enemies/bodies';
 import { enemies } from '../../../../src/sim/enemies/index';
 import { enter, lordFixture, own, rideTo, toGate, toPhase, untilStep } from './helpers';
 
-function hunt() {
-  const f = lordFixture({ land: 7 });
+function hunt(land: number) {
+  const f = lordFixture({ land });
   enter(f);
   toPhase(f, 2);
   Object.assign(f.ctx.modules.enemies, enemies);
-  untilStep(f, 'strike', 'G4');
+  untilStep(f, 'strike', land === 7 ? 'G4' : 'W4');
   const dogs = f.state.enemies.filter(e => e.form === 'helper');
   expect(dogs).toHaveLength(2);
   const first = dogs[0]!, card = bodyDef(f.data, first.body, 'helper').cards[0]!;
@@ -28,7 +28,7 @@ function hunt() {
 }
 
 it('cancels a real G4 Cut-in and both hounds on the phase III gate', () => {
-  const { f, dogs, first, advance } = hunt();
+  const { f, dogs, first, advance } = hunt(7);
   for (let i = 0; i < f.ctx.ticks(3) && first.act?.state !== 'strike'; i++) {
     if (!own(f).window) for (const dog of dogs) expect(harmlessAt(dog, f.state.clock.tick)).toBe(true);
     advance(true);
@@ -43,15 +43,21 @@ it('cancels a real G4 Cut-in and both hounds on the phase III gate', () => {
   expect(f.state.hazards.some(h => dogs.some(d => d.id === h.ownerId) && h.phase !== 'spent')).toBe(false);
 });
 
-it('does not warn a new Cut-in when it cannot finish before the next Queen tell', () => {
-  const { f, first, card, advance } = hunt();
+it.each([2, 7])('LA%i: rejects a Cut-in one tick too late to finish before rest ends', land => {
+  const { f, first, card, advance } = hunt(land);
   const duration = f.ctx.ticks(card.tellS) + f.ctx.ticks(card.strikeS) + f.ctx.ticks(card.recoveryS);
-  for (let i = 0; i < f.ctx.ticks(3) && own(f).step !== 'tell'; i++) {
-    const near = own(f).window && own(f).until - f.state.clock.tick < duration / 2;
+  let lastStart = false;
+  for (let i = 0; i < f.ctx.ticks(5) && own(f).step !== 'tell'; i++) {
+    if (own(f).window && own(f).until - f.state.clock.tick === duration + 1) {
+      expect(first.holdAttackUntil).toBeLessThanOrEqual(f.state.clock.tick + 1);
+      lastStart = true;
+    }
+    const near = own(f).window && own(f).until - f.state.clock.tick <= duration;
     advance(near);
     expect(first.act?.state).not.toBe('tell');
     if (near) expect(harmlessAt(first, f.state.clock.tick)).toBe(true);
   }
-  expect(own(f).card).toBe('G6');
+  expect(lastStart).toBe(true);
+  expect(own(f).card).toBe(land === 7 ? 'G6' : 'W2');
   expect(first.stunUntil).toBeLessThanOrEqual(f.state.clock.tick);
 });

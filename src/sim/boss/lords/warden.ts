@@ -7,7 +7,7 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
 import type { BoxShape, Ctx, DangerMarkKind, Hazard, Tick, Vec } from '../../contract/index';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
-import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, runs, spend } from './frame';
+import { frontFoot, helperBodies, holdInRing, huntTicks, laid, lay, moment, paceHelper, printLane, runs, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, head, laneBox, rad, toWall, unitOf } from './geometry';
 import { keyed, lordHelpers, named } from './numbers';
@@ -247,6 +247,7 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
     section,
     // "Two base Dire Wolves at once ... Post-call rest" (l.135), from the data's view of his fight.
     helpers: lordHelpers(ctx.data, section.land),
+    helperAttackTicks: huntTicks(ctx),
     cards: {
       W1: antlerRush('W1', h['W1']!),
       // PICK (W2 l.153 "A wedge moves left to right through the edge" names no side to stand on): his own

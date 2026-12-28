@@ -19,7 +19,7 @@ import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { byName, wordByName } from './by-name';
 import { callCard, classOf, nameOf } from './cards';
-import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, huntTicks, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
@@ -595,13 +595,12 @@ function lastCourt(code: string, heading: string): LordCard {
 export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const g4 = h['G4']!;
-  const cut = attackCard('behaviours', 'Cut-in, Pack Flanker');
-  const cutTicks = ctx.ticks(cut.tell_s!) + ctx.ticks(cut.strike_s!) + ctx.ticks(cut.recovery_s!);
   return {
     section,
     // "Two base Gloam Hounds at most. G4 calls them once. Post-call rest" (l.558), from the data's view of her
     // fight (numbers.ts, lordHelpers: the body by its id, the most alive at once, the rest after a call).
     helpers: lordHelpers(ctx.data, section.land),
+    helperAttackTicks: huntTicks(ctx),
     cards: {
       G1: thornCourtesy('G1', h['G1']!),
       G2: mirrorCourt('G2', h['G2']!),
@@ -621,15 +620,6 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
       G8: lastCourt('G8', h['G8']!),
     },
     tend(c) {
-      // G4 reserves a whole Cut-in (l.41, l.558). Enemies move before the Queen, so
-      // test the next possible start, not this tick. A committed card runs on.
-      if (c.own.window && c.own.card === 'G4' && c.state.clock.tick + 1 + cutTicks > c.own.until) {
-        const dog = c.state.enemies.find(e => e.id === c.own.reserved && !e.gone);
-        if (dog) {
-          dog.holdAttackUntil = Math.max(dog.holdAttackUntil ?? 0, c.own.until + 1);
-          if (!dog.act || dog.act.state === 'move') dog.harmlessUntil = Math.max(dog.harmlessUntil ?? 0, c.own.until + 1);
-        }
-      }
       // "the two copies fold" in the recovery (G2 l.579; G5 l.612; G7; G8): a copy stands to its card's
       // recovery's end, the open one's when the recovery is open; a copy of a card that is not under way (a
       // placement the frame found no way out of and gave to the fallback) is gone.
