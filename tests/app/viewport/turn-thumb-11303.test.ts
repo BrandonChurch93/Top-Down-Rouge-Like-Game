@@ -66,7 +66,7 @@ vi.mock('../../../src/ui/paint', async () => {
 });
 
 
-it.each(['withdraw', 'mirror', 'letterbox', 'never aimed', 'inside again', 'up', 'cancel', 'ride up', 'rotate'])(
+it.each(['withdraw', 'mirror', 'letterbox', 'never aimed', 'inside again', 'up', 'cancel', 'ride up', 'rotate', 'lost capture'])(
   'the resting second thumb through a fit: %s', async route => {
   const rotate = route === 'rotate', mirror = route === 'mirror', bar = route === 'letterbox';
   const width = 1024, end = rotate ? 768 : mirror || bar ? 1072 : 1000;
@@ -157,6 +157,37 @@ it.each(['withdraw', 'mirror', 'letterbox', 'never aimed', 'inside again', 'up',
     expect(rider.steer.x).toBeGreaterThan(0);
     expect(rider.steer.y).toBe(0);
     expect(rider.faceTold ?? null).toBe(neutral ? null : mirror || back ? -1 : 1);
+    if (route === 'lost capture') {
+      const lost = (pointerId: number) => win.dispatchEvent(Object.assign(new Event('lostpointercapture'), {
+        pointerId, pointerType: 'touch', isPrimary: pointerId === 2, buttons: 1,
+      }));
+      lost(3);
+      frame();
+      expect(rider.faceTold ?? null).toBeNull();
+      expect(steering()).toEqual(before);
+      send('down', 3, anchor, 384);
+      frame();
+      send('move', 3, anchor - 40, 384);
+      frame();
+      expect(rider.faceTold).toBe(-1);
+      send('cancel', 3, anchor - 40, 384);
+      lost(3);
+      frame();
+      expect(rider.faceTold ?? null).toBeNull();
+      expect(steering()).toEqual(before);
+      send('down', 3, anchor, 384);
+      frame();
+      send('move', 3, anchor - 40, 384);
+      frame();
+      lost(2);
+      frame();
+      expect([game.stick().middle, rider.steer.x, rider.steer.y]).toEqual([null, 0, 0]);
+      expect(rider.faceTold).toBe(-1);
+      send('move', 3, anchor + 40, 384);
+      frame();
+      expect(rider.faceTold).toBe(1);
+      return;
+    }
     const tick = state.clock.tick, gate = state.run.gateTick, turns = c.turnsLaid();
     const start = c.replay()!.inputs.length;
     win.innerWidth = end;
