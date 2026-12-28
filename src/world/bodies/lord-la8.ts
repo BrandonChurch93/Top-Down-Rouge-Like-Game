@@ -1,9 +1,14 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
 import { lordNumber } from '../../data/views';
+import { lordKit } from '../../sim/boss/lords/numbers';
+import { buildData } from '../../sim/contract/data';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const archon = 'enemy_la8_the_dawn_archon';
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+let entrySteps: number | undefined;
 const raysOn = ticksOf(lordNumber('R2. Divide the Terrace, The Dawn Archon', 'on_s'));
 const slabs = 'R4. Marble Sentence, The Dawn Archon';
 const firstOff = ticksOf(lordNumber(slabs, 'firstOff_s'));
@@ -25,14 +30,13 @@ export function lordBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, card, stateSince, until } = item;
   const tell = state === 'tell';
-  if (item.look !== archon || (!tell && state !== 'strike') ||
+  if (item.look !== archon ||
       item.deadAt !== undefined || item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
       stateSince === undefined || until === undefined || sink.now === undefined) return;
   const age = sink.now-stateSince, span = until-stateSince;
   if (age < 0 || age >= span) return;
   const phase = item.picture ?? 1;
   const cut = 'field-la8/'+archon+(phase === 1 ? '' : '_phase'+phase);
-  if (key !== cut+(tell ? '_tell' : '_strike')) return;
 
   const t = age/span, face = Math.sign(w);
   // The spear changes from a two-hand waist grip to a low one-hand
@@ -41,6 +45,31 @@ export function lordBendLA8(item: WorldItem, sink: WorldSink, key: string,
   function pose(dx: number, dy: number, top = hand, base = .12): PictureBend {
     return { from: -base*h, to: -top*h, dx: h*(face*dx-top*Math.sin(rot)), dy: h*dy };
   }
+  if (state === 'entry' || state === 'break') {
+    if (key !== cut || card || !(item.flags & FLAG.untargetable)) return;
+    if (state === 'entry') {
+      if (phase !== 1) return;
+      // The gate travels with the rider. Only the walk down the steps
+      // counts toward the two alternating transfers, not world velocity.
+      if (entrySteps === undefined) {
+        const k = lordKit(buildData(), 8);
+        entrySteps = Math.abs(k.ringR-k.bodyR-k.standL)/k.marchStepL;
+      }
+      const weight = Math.cos(Math.PI*t*entrySteps);
+      const settle = ease((span-age)/ticksOf(.3));
+      return pose(.035*weight*settle, .023*weight*weight*settle, .73, .16);
+    }
+    // The new phase cut is already on screen at K1. Raise the compressed
+    // wing roots, then square the paired rings; at the second gate lower
+    // the tall guard onto the left wing, leaving palm and knee grounded.
+    const mid = ease(age/gateKey), set = ease((age-gateKey)/gateKey);
+    const hold = ease((age-2*gateKey)/(span-2*gateKey));
+    if (phase === 2) return pose(-.048*(1-set), .105-.13*mid+.018*set+.007*hold, .88, .44);
+    if (phase === 3) return pose(-.066*mid+.043*set+.023*hold,
+      -.13+.095*mid+.046*set-.011*hold, .78, .25);
+    return;
+  }
+  if ((!tell && state !== 'strike') || key !== cut+(tell ? '_tell' : '_strike')) return;
   switch (card) {
     case 'R2': {
       // Set the upper halo first. The new cut is not the flash: all
