@@ -734,6 +734,15 @@ const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY /
 const LANCE_SHARE = flinchShare(RIG.lance[1]!);
 const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
+// Raise the handle on the far half of the orbit and follow through on the near
+// half. The fore/aft weight shift mirrors with the seat, not with the orbit.
+function flailLean(rider: WorldItem, width: number): number {
+  const angle = rider.flailOrbit;
+  if (angle === undefined || rider.starterId !== 'spiked_flail' || rider.state === 'down' ||
+      (rider.flags & world.FLAG.reduceMotion) !== 0) return 0;
+  return 0.24 * Math.sin(angle) + 0.09 * width * Math.cos(angle);
+}
+
 /** The carry artwork's chain ring, (127,95) before the (16,40) trim.
  * Use the same seated turn, lean and recoil chart as the knight, not the horse's centre. */
 export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>) {
@@ -741,7 +750,8 @@ export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<
   const join = RIG.states[pose.state];
   if (!join || pose.fall || rider.starterId !== 'spiked_flail') return;
   const w = pose.width;
-  const c = Math.cos(join.lean), s = Math.sin(join.lean) * (w < 0 ? -1 : 1);
+  const lean = join.lean + flailLean(rider, w);
+  const c = Math.cos(lean), s = Math.sin(lean) * (w < 0 ? -1 : 1);
   const u = (111 / 114 - frame.ax) * frame.wL * w;
   const v = (55 / 126 - frame.ay) * frame.hL;
   // A full-width seated weapon recoils as one piece. A narrow turn bends by row.
@@ -1246,7 +1256,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
     const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
-    const lean = join.lean + side * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0);
+    const lean = join.lean + side * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0) + flailLean(item, w);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.

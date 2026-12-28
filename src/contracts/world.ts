@@ -390,6 +390,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly bowShot?: { angle: number; pull: number } | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
   readonly flailRider?: WorldItem | undefined;
+  /** Screen angle of the lead ball; all links share the same painted grip. */
+  readonly flailOrbit?: number | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
