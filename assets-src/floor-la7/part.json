@@ -1,0 +1,20 @@
+{
+  "part": "floor-la7",
+  "pack": "la7",
+  "alpha": "asis",
+  "from": "original/la7.png",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "pipeline/art/pack.mjs sharpest(): iPad native pack density, one cut pixel per sheet pixel"
+  },
+  "frames": [
+    { "name": "base", "file": "base.png", "alone": true, "opaque": true, "repeat": true, "lossy": 92 },
+    { "name": "trail", "file": "trail.png" },
+    { "name": "turn", "file": "turn.png" },
+    { "name": "clover", "file": "clover.png" },
+    { "name": "sprig", "file": "sprig.png" },
+    { "name": "stars", "file": "stars.png" },
+    { "name": "pair", "file": "pair.png" }
+  ]
+}

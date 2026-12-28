@@ -1723,7 +1723,14 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
       // A stepper that names no part is the stepper's plate (STEPPER_PLATE).
       // A picture that stands in for a piece the kit has cut is that piece (`standInPart`).
-      const stoodIn = el.part === undefined ? standInPart(el.picture, options.cut) : undefined;
+      let stoodIn = el.part === undefined ? standInPart(el.picture, options.cut) : undefined;
+      // KIT 186: the finale can still have the ended ride behind it. Resolve its
+      // ground here, not just on the menu path, including the Credits after it.
+      if (top && el.part === undefined && el.name === 'PLACEHOLDER backdrop owed: the Ending painting'
+          && (carried.screen_id === 'campaign_ending' || carried.screen_id === 'credits')) {
+        const painting = `art.ending.${carried.shape}`;
+        if (options.cut?.(painting)) stoodIn = painting;
+      }
       const named = el.part ?? stoodIn ?? (el.role === 'stepper' ? STEPPER_PLATE : undefined);
       const part = isOff(el) && named !== undefined ? DEAD_PLATE[named] ?? named : named;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).

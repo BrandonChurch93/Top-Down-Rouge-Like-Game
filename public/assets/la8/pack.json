@@ -6,6 +6,22 @@
  "sheets": [
   {
    "file": "la8-0.webp",
+   "width": 354,
+   "height": 388,
+   "bytes": 19816,
+   "sha256": "15a6090e16f1517f631cf7b806f4fcbed1271e3277befdff1f32b4e689a40fa4"
+  },
+  {
+   "file": "la8-1.webp",
+   "width": 985,
+   "height": 985,
+   "bytes": 135700,
+   "sha256": "afe041d6af37942aeb987083ff4db29bf8b93bbcc041f272dcd3ea2ff2fd72d9",
+   "lossy": 92,
+   "repeat": true
+  },
+  {
+   "file": "la8-2.webp",
    "width": 1732,
    "height": 1064,
    "bytes": 1640334,
@@ -13,7 +29,7 @@
    "group": "body-la8-giant-brazen-eye-wheel"
   },
   {
-   "file": "la8-1.webp",
+   "file": "la8-3.webp",
    "width": 932,
    "height": 2048,
    "bytes": 1198690,
@@ -21,12 +37,19 @@
    "group": "body-la8-giant-dawn-lancer"
   },
   {
-   "file": "la8-2.webp",
+   "file": "la8-4.webp",
    "width": 824,
    "height": 1704,
    "bytes": 1108572,
    "sha256": "e0ca77e68056085e09cdabd9667f759d3b898809ed2d3b487cd9ab55085a2a92",
    "group": "body-la8-giant-marble-acolyte"
+  },
+  {
+   "file": "field-la8.webp",
+   "width": 1259,
+   "height": 850,
+   "bytes": 1105568,
+   "sha256": "1a27644615c4a6b081e5fcd70a29d19708f345f48960b316c7b32e04af9111b2"
   }
  ],
  "parts": {
@@ -53,11 +76,20 @@
     "frames": 66,
     "recoloured": 0
    }
+  },
+  "floor-la8": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
+  },
+  "field-la8": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
   }
  },
  "frames": {
   "body-la8-giant-brazen-eye-wheel/cutin-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1579,
    "y": 551,
    "w": 145,
@@ -71,7 +103,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 722,
    "w": 174,
@@ -85,7 +117,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 362,
    "w": 152,
@@ -99,7 +131,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 166,
    "y": 1,
    "w": 150,
@@ -113,7 +145,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1598,
    "y": 183,
    "w": 73,
@@ -127,7 +159,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-strike-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 150,
    "y": 546,
    "w": 143,
@@ -141,7 +173,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1271,
    "y": 891,
    "w": 140,
@@ -155,7 +187,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 295,
    "y": 706,
    "w": 148,
@@ -169,7 +201,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/cutin-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 951,
    "y": 871,
    "w": 136,
@@ -183,7 +215,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1419,
    "y": 546,
    "w": 158,
@@ -197,7 +229,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 385,
    "y": 969,
    "w": 168,
@@ -211,7 +243,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 385,
    "y": 874,
    "w": 202,
@@ -225,7 +257,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 545,
    "w": 147,
@@ -239,7 +271,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 773,
    "y": 871,
    "w": 176,
@@ -253,7 +285,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1262,
    "y": 546,
    "w": 155,
@@ -267,7 +299,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 155,
    "y": 366,
    "w": 152,
@@ -281,7 +313,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1608,
    "y": 1,
    "w": 75,
@@ -295,7 +327,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-strike-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1115,
    "y": 540,
    "w": 145,
@@ -309,7 +341,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1274,
    "y": 731,
    "w": 142,
@@ -323,7 +355,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1419,
    "y": 707,
    "w": 150,
@@ -337,7 +369,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-cutin-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1592,
    "y": 362,
    "w": 139,
@@ -351,7 +383,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 621,
    "y": 553,
    "w": 160,
@@ -365,7 +397,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 183,
    "y": 979,
    "w": 171,
@@ -379,7 +411,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 841,
    "w": 205,
@@ -393,7 +425,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 445,
    "y": 714,
    "w": 149,
@@ -407,7 +439,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1439,
    "y": 362,
    "w": 151,
@@ -421,7 +453,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 318,
    "y": 1,
    "w": 159,
@@ -435,7 +467,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 939,
    "y": 716,
    "w": 158,
@@ -449,7 +481,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 791,
    "y": 369,
    "w": 170,
@@ -463,7 +495,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-flinch-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 967,
    "y": 1,
    "w": 157,
@@ -477,7 +509,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 638,
    "y": 183,
    "w": 151,
@@ -491,7 +523,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 465,
    "y": 546,
    "w": 154,
@@ -505,7 +537,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 479,
    "y": 365,
    "w": 152,
@@ -519,7 +551,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 596,
    "y": 716,
    "w": 182,
@@ -533,7 +565,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 596,
    "y": 844,
    "w": 175,
@@ -547,7 +579,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pace-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1,
    "w": 163,
@@ -561,7 +593,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pace-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1115,
    "y": 372,
    "w": 156,
@@ -575,7 +607,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pace-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 784,
    "y": 534,
    "w": 156,
@@ -589,7 +621,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 208,
    "y": 866,
    "w": 175,
@@ -603,7 +635,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1099,
    "y": 852,
    "w": 170,
@@ -617,7 +649,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1566,
    "y": 965,
    "w": 163,
@@ -631,7 +663,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 479,
    "y": 1,
    "w": 165,
@@ -645,7 +677,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 646,
    "y": 1,
    "w": 162,
@@ -659,7 +691,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-pounce-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 810,
    "y": 1,
    "w": 155,
@@ -673,7 +705,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1439,
    "y": 183,
    "w": 157,
@@ -687,7 +719,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1126,
    "y": 1,
    "w": 156,
@@ -701,7 +733,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/edge-rest-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1447,
    "y": 1,
    "w": 159,
@@ -715,7 +747,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1418,
    "y": 869,
    "w": 146,
@@ -729,7 +761,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 633,
    "y": 372,
    "w": 149,
@@ -743,7 +775,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 479,
    "y": 181,
    "w": 157,
@@ -757,7 +789,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1571,
    "y": 724,
    "w": 156,
@@ -771,7 +803,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 309,
    "y": 373,
    "w": 168,
@@ -785,7 +817,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/flinch-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1123,
    "y": 188,
    "w": 154,
@@ -799,7 +831,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 328,
    "y": 187,
    "w": 149,
@@ -813,7 +845,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 942,
    "y": 551,
    "w": 152,
@@ -827,7 +859,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 963,
    "y": 372,
    "w": 150,
@@ -841,7 +873,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 938,
    "w": 180,
@@ -855,7 +887,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1099,
    "y": 731,
    "w": 173,
@@ -869,7 +901,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pace-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1284,
    "y": 1,
    "w": 161,
@@ -883,7 +915,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pace-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 783,
    "y": 706,
    "w": 154,
@@ -897,7 +929,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pace-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 309,
    "y": 536,
    "w": 154,
@@ -911,7 +943,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1089,
    "y": 942,
    "w": 173,
@@ -925,7 +957,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 589,
    "y": 968,
    "w": 167,
@@ -939,7 +971,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1566,
    "y": 876,
    "w": 161,
@@ -953,7 +985,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 185,
    "w": 163,
@@ -967,7 +999,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 166,
    "y": 187,
    "w": 160,
@@ -981,7 +1013,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/pounce-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1284,
    "y": 183,
    "w": 153,
@@ -995,7 +1027,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1279,
    "y": 369,
    "w": 155,
@@ -1009,7 +1041,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 967,
    "y": 187,
    "w": 154,
@@ -1023,7 +1055,7 @@
    ]
   },
   "body-la8-giant-brazen-eye-wheel/rest-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 791,
    "y": 190,
    "w": 157,
@@ -1037,7 +1069,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 194,
    "y": 1,
    "w": 81,
@@ -1051,7 +1083,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 277,
    "y": 1,
    "w": 104,
@@ -1065,7 +1097,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1461,
    "w": 142,
@@ -1079,7 +1111,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 952,
    "w": 216,
@@ -1093,7 +1125,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 480,
    "y": 1139,
    "w": 137,
@@ -1107,7 +1139,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 673,
    "y": 205,
    "w": 144,
@@ -1121,7 +1153,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 219,
    "y": 952,
    "w": 161,
@@ -1135,7 +1167,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 396,
    "w": 163,
@@ -1149,7 +1181,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/breaker-tell-4": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 296,
    "y": 584,
    "w": 163,
@@ -1163,7 +1195,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 764,
    "y": 1781,
    "w": 162,
@@ -1177,7 +1209,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 516,
    "y": 1914,
    "w": 147,
@@ -1191,7 +1223,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 665,
    "y": 1929,
    "w": 176,
@@ -1205,7 +1237,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1,
    "w": 83,
@@ -1219,7 +1251,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 86,
    "y": 1,
    "w": 106,
@@ -1233,7 +1265,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 534,
    "y": 1310,
    "w": 144,
@@ -1247,7 +1279,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 382,
    "y": 959,
    "w": 217,
@@ -1261,7 +1293,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 192,
    "y": 1133,
    "w": 139,
@@ -1275,7 +1307,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 673,
    "y": 1,
    "w": 146,
@@ -1289,7 +1321,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 769,
    "w": 162,
@@ -1303,7 +1335,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 383,
    "y": 208,
    "w": 165,
@@ -1317,7 +1349,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-breaker-tell-4": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 194,
    "y": 210,
    "w": 165,
@@ -1331,7 +1363,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 145,
    "y": 1601,
    "w": 164,
@@ -1345,7 +1377,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1896,
    "w": 149,
@@ -1359,7 +1391,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 665,
    "y": 1987,
    "w": 178,
@@ -1373,7 +1405,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 165,
    "y": 769,
    "w": 149,
@@ -1387,7 +1419,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1616,
    "w": 121,
@@ -1401,7 +1433,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 482,
    "y": 1467,
    "w": 165,
@@ -1415,7 +1447,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 383,
    "y": 1,
    "w": 144,
@@ -1429,7 +1461,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 156,
    "y": 1302,
    "w": 155,
@@ -1443,7 +1475,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-flinch-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 312,
    "y": 397,
    "w": 152,
@@ -1457,7 +1489,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 212,
    "w": 146,
@@ -1471,7 +1503,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 753,
    "y": 407,
    "w": 148,
@@ -1485,7 +1517,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 605,
    "y": 593,
    "w": 146,
@@ -1499,7 +1531,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 821,
    "y": 1,
    "w": 109,
@@ -1513,7 +1545,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 808,
    "y": 1143,
    "w": 107,
@@ -1527,7 +1559,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 680,
    "y": 1310,
    "w": 147,
@@ -1541,7 +1573,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 298,
    "y": 1754,
    "w": 146,
@@ -1555,7 +1587,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 608,
    "y": 407,
    "w": 143,
@@ -1569,7 +1601,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1128,
    "w": 189,
@@ -1583,7 +1615,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 313,
    "y": 1307,
    "w": 219,
@@ -1597,7 +1629,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-strike-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 124,
    "y": 1751,
    "w": 172,
@@ -1611,7 +1643,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 313,
    "y": 1463,
    "w": 167,
@@ -1625,7 +1657,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 311,
    "y": 1618,
    "w": 168,
@@ -1639,7 +1671,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-ram-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 152,
    "y": 1898,
    "w": 181,
@@ -1653,7 +1685,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 466,
    "y": 397,
    "w": 140,
@@ -1667,7 +1699,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 166,
    "y": 397,
    "w": 144,
@@ -1681,7 +1713,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/edge-rest-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 461,
    "y": 584,
    "w": 142,
@@ -1695,7 +1727,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 606,
    "y": 958,
    "w": 147,
@@ -1709,7 +1741,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 550,
    "y": 206,
    "w": 119,
@@ -1723,7 +1755,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 481,
    "y": 1620,
    "w": 163,
@@ -1737,7 +1769,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 529,
    "y": 1,
    "w": 142,
@@ -1751,7 +1783,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1297,
    "w": 153,
@@ -1765,7 +1797,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/flinch-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 144,
    "y": 584,
    "w": 150,
@@ -1779,7 +1811,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 752,
    "y": 776,
    "w": 143,
@@ -1793,7 +1825,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 316,
    "y": 769,
    "w": 146,
@@ -1807,7 +1839,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 606,
    "y": 776,
    "w": 144,
@@ -1821,7 +1853,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 821,
    "y": 176,
    "w": 107,
@@ -1835,7 +1867,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 816,
    "y": 1618,
    "w": 106,
@@ -1849,7 +1881,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 333,
    "y": 1137,
    "w": 145,
@@ -1863,7 +1895,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 618,
    "y": 1771,
    "w": 144,
@@ -1877,7 +1909,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 583,
    "w": 141,
@@ -1891,7 +1923,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 619,
    "y": 1143,
    "w": 187,
@@ -1905,7 +1937,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-strike-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 680,
    "y": 1464,
    "w": 217,
@@ -1919,7 +1951,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-strike-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 446,
    "y": 1771,
    "w": 170,
@@ -1933,7 +1965,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 649,
    "y": 1618,
    "w": 165,
@@ -1947,7 +1979,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 145,
    "y": 1467,
    "w": 166,
@@ -1961,7 +1993,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/ram-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 335,
    "y": 1914,
    "w": 179,
@@ -1975,7 +2007,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 755,
    "y": 958,
    "w": 139,
@@ -1989,7 +2021,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 753,
    "y": 592,
    "w": 143,
@@ -2003,7 +2035,7 @@
    ]
   },
   "body-la8-giant-dawn-lancer/rest-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 464,
    "y": 776,
    "w": 140,
@@ -2017,7 +2049,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 630,
    "y": 425,
    "w": 113,
@@ -2031,7 +2063,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 402,
    "y": 1303,
    "w": 97,
@@ -2045,7 +2077,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 330,
    "y": 747,
    "w": 92,
@@ -2059,7 +2091,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 228,
    "y": 1,
    "w": 223,
@@ -2073,7 +2105,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 187,
    "w": 105,
@@ -2087,7 +2119,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 121,
    "y": 529,
    "w": 112,
@@ -2101,7 +2133,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/cry-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 453,
    "y": 1,
    "w": 116,
@@ -2115,7 +2147,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 711,
    "y": 1377,
    "w": 105,
@@ -2129,7 +2161,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 609,
    "y": 1381,
    "w": 99,
@@ -2143,7 +2175,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 82,
    "y": 1537,
    "w": 101,
@@ -2157,7 +2189,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 250,
    "y": 528,
    "w": 115,
@@ -2171,7 +2203,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 410,
    "y": 964,
    "w": 99,
@@ -2185,7 +2217,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 698,
    "w": 94,
@@ -2199,7 +2231,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1,
    "w": 225,
@@ -2213,7 +2245,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 571,
    "y": 1,
    "w": 107,
@@ -2227,7 +2259,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 493,
    "y": 1526,
    "w": 114,
@@ -2241,7 +2273,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-cry-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 680,
    "y": 1,
    "w": 118,
@@ -2255,7 +2287,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 705,
    "y": 1042,
    "w": 107,
@@ -2269,7 +2301,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 96,
    "y": 1029,
    "w": 101,
@@ -2283,7 +2315,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 187,
    "y": 1416,
    "w": 103,
@@ -2297,7 +2329,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 505,
    "y": 603,
    "w": 132,
@@ -2311,7 +2343,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 745,
    "y": 460,
    "w": 78,
@@ -2325,7 +2357,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 723,
    "y": 856,
    "w": 93,
@@ -2339,7 +2371,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 403,
    "y": 1126,
    "w": 101,
@@ -2353,7 +2385,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 97,
    "y": 854,
    "w": 105,
@@ -2367,7 +2399,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-flinch-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 234,
    "y": 708,
    "w": 94,
@@ -2381,7 +2413,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 711,
    "y": 1210,
    "w": 93,
@@ -2395,7 +2427,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 204,
    "y": 892,
    "w": 102,
@@ -2409,7 +2441,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 424,
    "y": 778,
    "w": 96,
@@ -2423,7 +2455,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 382,
    "y": 418,
    "w": 123,
@@ -2437,7 +2469,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-strike-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 228,
    "y": 185,
    "w": 186,
@@ -2451,7 +2483,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-strike-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 602,
    "y": 250,
    "w": 142,
@@ -2465,7 +2497,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 190,
    "y": 1244,
    "w": 104,
@@ -2479,7 +2511,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 529,
    "w": 118,
@@ -2493,7 +2525,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-hook-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 367,
    "y": 595,
    "w": 136,
@@ -2507,7 +2539,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 511,
    "y": 964,
    "w": 95,
@@ -2521,7 +2553,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1417,
    "w": 79,
@@ -2535,7 +2567,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 608,
    "y": 967,
    "w": 95,
@@ -2549,7 +2581,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 501,
    "y": 1381,
    "w": 106,
@@ -2563,7 +2595,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 185,
    "y": 1550,
    "w": 104,
@@ -2577,7 +2609,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 639,
    "y": 603,
    "w": 99,
@@ -2591,7 +2623,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 308,
    "y": 937,
    "w": 100,
@@ -2605,7 +2637,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/edge-rest-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 292,
    "y": 1444,
    "w": 99,
@@ -2619,7 +2651,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 250,
    "y": 355,
    "w": 130,
@@ -2633,7 +2665,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 746,
    "y": 250,
    "w": 76,
@@ -2647,7 +2679,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 94,
    "y": 1352,
    "w": 91,
@@ -2661,7 +2693,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 506,
    "y": 1147,
    "w": 99,
@@ -2675,7 +2707,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 199,
    "y": 1071,
    "w": 103,
@@ -2689,7 +2721,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/flinch-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 96,
    "y": 1170,
    "w": 92,
@@ -2703,7 +2735,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1252,
    "w": 91,
@@ -2717,7 +2749,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 621,
    "y": 790,
    "w": 100,
@@ -2731,7 +2763,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 609,
    "y": 1520,
    "w": 94,
@@ -2745,7 +2777,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 507,
    "y": 425,
    "w": 121,
@@ -2759,7 +2791,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-strike-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 416,
    "y": 250,
    "w": 184,
@@ -2773,7 +2805,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-strike-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 108,
    "y": 355,
    "w": 140,
@@ -2787,7 +2819,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 607,
    "y": 1210,
    "w": 102,
@@ -2801,7 +2833,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 108,
    "y": 187,
    "w": 116,
@@ -2815,7 +2847,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/hook-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 97,
    "y": 704,
    "w": 135,
@@ -2829,7 +2861,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 889,
    "w": 93,
@@ -2843,7 +2875,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 740,
    "y": 672,
    "w": 78,
@@ -2857,7 +2889,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1071,
    "w": 93,
@@ -2871,7 +2903,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 296,
    "y": 1300,
    "w": 104,
@@ -2885,7 +2917,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 705,
    "y": 1544,
    "w": 102,
@@ -2899,7 +2931,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 304,
    "y": 1115,
    "w": 97,
@@ -2913,7 +2945,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 393,
    "y": 1463,
    "w": 98,
@@ -2927,7 +2959,7 @@
    ]
   },
   "body-la8-giant-marble-acolyte/rest-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 522,
    "y": 778,
    "w": 97,
@@ -2938,6 +2970,342 @@
    "ay": 1,
    "from": [
     "assets-src/body-la8-giant-marble-acolyte/original/t1_rest.png"
+   ]
+  },
+  "floor-la8/arc": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1,
+   "w": 352,
+   "h": 352,
+   "wL": 3.57,
+   "hL": 3.57,
+   "ax": 0.008403,
+   "ay": 0.008403,
+   "from": [
+    "assets-src/floor-la8/original/pr8-6.webp"
+   ]
+  },
+  "floor-la8/base": {
+   "sheet": 1,
+   "x": 0,
+   "y": 0,
+   "w": 985,
+   "h": 985,
+   "wL": 10,
+   "hL": 10,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la8/original/pr8-5.webp"
+   ]
+  },
+  "floor-la8/chain": {
+   "sheet": 0,
+   "x": 1,
+   "y": 355,
+   "w": 49,
+   "h": 30,
+   "wL": 0.5,
+   "hL": 0.3,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la8/original/pr8-6.webp"
+   ]
+  },
+  "floor-la8/leaf": {
+   "sheet": 0,
+   "x": 79,
+   "y": 355,
+   "w": 23,
+   "h": 13,
+   "wL": 0.23,
+   "hL": 0.13,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la8/original/pr8-5.webp"
+   ]
+  },
+  "floor-la8/star": {
+   "sheet": 0,
+   "x": 52,
+   "y": 355,
+   "w": 25,
+   "h": 24,
+   "wL": 0.25,
+   "hL": 0.24,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/floor-la8/original/pr8-6.webp"
+   ]
+  },
+  "field-la8/enemy_la8_arbiter_of_rays": {
+   "sheet": 5,
+   "x": 193,
+   "y": 329,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png"
+   ]
+  },
+  "field-la8/enemy_la8_brazen_eye_wheel": {
+   "sheet": 5,
+   "x": 179,
+   "y": 655,
+   "w": 153,
+   "h": 192,
+   "wL": 1.552756,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel.png"
+   ]
+  },
+  "field-la8/enemy_la8_chime_caller": {
+   "sheet": 5,
+   "x": 381,
+   "y": 329,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller.png"
+   ]
+  },
+  "field-la8/enemy_la8_choir_cantor": {
+   "sheet": 5,
+   "x": 801,
+   "y": 655,
+   "w": 59,
+   "h": 192,
+   "wL": 0.598775,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_choir_cantor.png"
+   ]
+  },
+  "field-la8/enemy_la8_dawn_lancer": {
+   "sheet": 5,
+   "x": 1064,
+   "y": 655,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_dawn_lancer.png"
+   ]
+  },
+  "field-la8/enemy_la8_gate_prelate": {
+   "sheet": 5,
+   "x": 485,
+   "y": 655,
+   "w": 124,
+   "h": 192,
+   "wL": 1.258443,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_gate_prelate.png"
+   ]
+  },
+  "field-la8/enemy_la8_gold_seam_titan": {
+   "sheet": 5,
+   "x": 305,
+   "y": 3,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png"
+   ]
+  },
+  "field-la8/enemy_la8_hierarch_of_the_host": {
+   "sheet": 5,
+   "x": 3,
+   "y": 329,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png"
+   ]
+  },
+  "field-la8/enemy_la8_judicator_of_the_gate": {
+   "sheet": 5,
+   "x": 564,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate.png"
+   ]
+  },
+  "field-la8/enemy_la8_marble_acolyte": {
+   "sheet": 5,
+   "x": 615,
+   "y": 655,
+   "w": 88,
+   "h": 192,
+   "wL": 0.893089,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_marble_acolyte.png"
+   ]
+  },
+  "field-la8/enemy_la8_marble_praetor": {
+   "sheet": 5,
+   "x": 338,
+   "y": 655,
+   "w": 141,
+   "h": 192,
+   "wL": 1.430972,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_marble_praetor.png"
+   ]
+  },
+  "field-la8/enemy_la8_seraph_of_the_long_watch": {
+   "sheet": 5,
+   "x": 3,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png"
+   ]
+  },
+  "field-la8/enemy_la8_shattered_idol": {
+   "sheet": 5,
+   "x": 709,
+   "y": 655,
+   "w": 86,
+   "h": 192,
+   "wL": 0.872791,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_shattered_idol.png"
+   ]
+  },
+  "field-la8/enemy_la8_smoke_chain_bearer": {
+   "sheet": 5,
+   "x": 798,
+   "y": 3,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png"
+   ]
+  },
+  "field-la8/enemy_la8_standard_of_dawn": {
+   "sheet": 5,
+   "x": 1033,
+   "y": 329,
+   "w": 174,
+   "h": 192,
+   "wL": 1.76588,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_standard_of_dawn.png"
+   ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon": {
+   "sheet": 5,
+   "x": 1002,
+   "y": 3,
+   "w": 189,
+   "h": 320,
+   "wL": 1.918111,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon.png"
+   ]
+  },
+  "field-la8/enemy_la8_treasury_chariot": {
+   "sheet": 5,
+   "x": 707,
+   "y": 329,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png"
+   ]
+  },
+  "field-la8/enemy_la8_votive_censer": {
+   "sheet": 5,
+   "x": 3,
+   "y": 655,
+   "w": 170,
+   "h": 192,
+   "wL": 1.725285,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_votive_censer.png"
+   ]
+  },
+  "field-la8/enemy_la8_winged_sentinel": {
+   "sheet": 5,
+   "x": 866,
+   "y": 655,
+   "w": 192,
+   "h": 129,
+   "wL": 1.948557,
+   "hL": 1.309187,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png"
    ]
   }
  },
@@ -3351,7 +3719,32 @@
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-1.png": "10e23d5cd0a7e380e3c35d96b42aac198b98efaf7c2d045ec1c58ba2823ed98a",
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-2.png": "be03c1ee0ad246de59af2529f5f86ea60a436b27455893b3048a2a0cb34ea8b8",
   "assets-src/body-la8-giant-marble-acolyte/keys/rest-3.png": "17c6c047fe2d0e9abfc91fb6e91a667e9e391a0fdac113ef629e80c41abca714",
-  "assets-src/body-la8-giant-marble-acolyte/part.json": "f30b0ee90a1c93cedb3803a2a7766d4312b3d9ca2c3e58a3105d6fd5601d409d"
+  "assets-src/body-la8-giant-marble-acolyte/part.json": "f30b0ee90a1c93cedb3803a2a7766d4312b3d9ca2c3e58a3105d6fd5601d409d",
+  "assets-src/floor-la8/arc.png": "180f526de3c1c846350793020dceaf543647fd07bdbc5ae4190faac07b210208",
+  "assets-src/floor-la8/base.png": "3aa9e759d962413cf038737b8a55df0834e090a3b2478dde09f477b245849d5b",
+  "assets-src/floor-la8/chain.png": "dea626057c2c1bc3f7d2101fb9828942a1baccab072d813ff74198a1f2cf953a",
+  "assets-src/floor-la8/leaf.png": "3eb09bdb875e16a2826216c13018b22045029b4188194f3e9f98626520c4246a",
+  "assets-src/floor-la8/part.json": "e4f0e10c895ac789fa0127f4483d0cbf8391393788da813c401fdfef21aae3d9",
+  "assets-src/floor-la8/star.png": "8d96b8c79099f5d408b27f1a98c180249206c71972865c699ba95d0cdaa18096",
+  "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png": "3ab1cbaec19f239ab65e5c9ea078f200d890c8e4c0d5875011d02fd7890fc3a8",
+  "assets-src/field-la8/chiefs/enemy_la8_chime_caller.png": "ac7a3505e1fd19416638cbde82cd00c75392742d750446bb4f131b682189c400",
+  "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png": "b469da457dd5737cc4b31a1de498ab9cd81bfc23ed246bef5bfc1984d0ec2d42",
+  "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png": "6feb2118ab66eb0e72675220cda95f6b22a83a9f8e466d6956a83b26dafe7e41",
+  "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate.png": "e2ac9c1d789aefc55d81355b7cf5888df887cf6a72ff59e02f541a8daa8d302c",
+  "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png": "ebadfbafd1629d8e6a01d1de3348dab824c2d271ced9086f44bb16eb5df56219",
+  "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png": "1877d41e4c8c55c397991a22d148046c17a3423c61ce8b5944d1e0310d78eb93",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon.png": "13bf19ccdbfb45b8612fbe38f4fb9677c24a04063295ed8e17e2401bee9dd69e",
+  "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png": "2f94c409ea695338ba567cd1f1f662f88dd908d38cefe2118043a31b67c6cfbd",
+  "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel.png": "fab550b31aa5317c178a8777118c2492cabe306ed7090f734c1c48faeac82b71",
+  "assets-src/field-la8/regular/enemy_la8_choir_cantor.png": "af59d2bb1c4f6eabf593e066aa25c4c0a3b3f2b86f48882aef7634199e91c9eb",
+  "assets-src/field-la8/regular/enemy_la8_dawn_lancer.png": "599861fc1380b5b25fe93fbd6f8fd0c07bda30254faadba7d0b657b5a6b56fc6",
+  "assets-src/field-la8/regular/enemy_la8_gate_prelate.png": "636dd93c6dfce3db604258f4cd86ebb8b1fd8a75a6427ed21e02bf959f7e9487",
+  "assets-src/field-la8/regular/enemy_la8_marble_acolyte.png": "e8fcbb9c656131c0f7491bedc2d5e26f2a58b60d4e2234412d967bdd90794502",
+  "assets-src/field-la8/regular/enemy_la8_marble_praetor.png": "2e8c3075eb2666317d00cd5ce191fc02e8d237d93e1a8a125adbd8360152f1f3",
+  "assets-src/field-la8/regular/enemy_la8_shattered_idol.png": "c1323b5fb9624e519f15beea1093b237f5feeba854f9933d2f848e165626856d",
+  "assets-src/field-la8/regular/enemy_la8_standard_of_dawn.png": "a45dbad7a717657beb826d5762f29ceb1d7ca51b0b279b3bf37763e6719fd664",
+  "assets-src/field-la8/regular/enemy_la8_votive_censer.png": "0d27e490818c45397695e8a32a0b04e4b91e2576fd3bc094aaba7f6b9fc95df9",
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390"
  },
  "originals": {
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",
@@ -3390,7 +3783,28 @@
   "assets-src/body-la8-giant-marble-acolyte/original/t1_opening.png": "104e0a8e4cdfffe40dd8b896249d8c6187e4665f889edf562a0ee716839d2a79",
   "assets-src/body-la8-giant-marble-acolyte/original/t1_rest.png": "a275f926653a5910249f8ab77b92fa7aff5c86f72d4b2a8c3b70d1a59d317073",
   "assets-src/body-la8-giant-marble-acolyte/original/t2_crytell.png": "3fb92a0790af454d3c740d48d1a125653dd9a39bfbc00c89aaed25d8cff61ca3",
-  "assets-src/body-la8-giant-marble-acolyte/original/t2_hooktell.png": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f"
+  "assets-src/body-la8-giant-marble-acolyte/original/t2_hooktell.png": "99ea59863ca0a20b7aed563f41b7955e0eb4b2c1d512a3c5343dd06ad655293f",
+  "assets-src/floor-la8/original/pr8-5.webp": "9d3fdc4057a951885f290d4e6e5bdbd58e447ee5fd9cd39ea35173259c1a7405",
+  "assets-src/floor-la8/original/pr8-6.webp": "3b5a26613ee9b32022176b171811b84ed67a063c12fd85331bf2dc2e69809173",
+  "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays.png": "3ab1cbaec19f239ab65e5c9ea078f200d890c8e4c0d5875011d02fd7890fc3a8",
+  "assets-src/field-la8/chiefs/enemy_la8_chime_caller.png": "ac7a3505e1fd19416638cbde82cd00c75392742d750446bb4f131b682189c400",
+  "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan.png": "b469da457dd5737cc4b31a1de498ab9cd81bfc23ed246bef5bfc1984d0ec2d42",
+  "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host.png": "6feb2118ab66eb0e72675220cda95f6b22a83a9f8e466d6956a83b26dafe7e41",
+  "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate.png": "e2ac9c1d789aefc55d81355b7cf5888df887cf6a72ff59e02f541a8daa8d302c",
+  "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch.png": "ebadfbafd1629d8e6a01d1de3348dab824c2d271ced9086f44bb16eb5df56219",
+  "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer.png": "1877d41e4c8c55c397991a22d148046c17a3423c61ce8b5944d1e0310d78eb93",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon.png": "13bf19ccdbfb45b8612fbe38f4fb9677c24a04063295ed8e17e2401bee9dd69e",
+  "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot.png": "2f94c409ea695338ba567cd1f1f662f88dd908d38cefe2118043a31b67c6cfbd",
+  "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel.png": "fab550b31aa5317c178a8777118c2492cabe306ed7090f734c1c48faeac82b71",
+  "assets-src/field-la8/regular/enemy_la8_choir_cantor.png": "af59d2bb1c4f6eabf593e066aa25c4c0a3b3f2b86f48882aef7634199e91c9eb",
+  "assets-src/field-la8/regular/enemy_la8_dawn_lancer.png": "599861fc1380b5b25fe93fbd6f8fd0c07bda30254faadba7d0b657b5a6b56fc6",
+  "assets-src/field-la8/regular/enemy_la8_gate_prelate.png": "636dd93c6dfce3db604258f4cd86ebb8b1fd8a75a6427ed21e02bf959f7e9487",
+  "assets-src/field-la8/regular/enemy_la8_marble_acolyte.png": "e8fcbb9c656131c0f7491bedc2d5e26f2a58b60d4e2234412d967bdd90794502",
+  "assets-src/field-la8/regular/enemy_la8_marble_praetor.png": "2e8c3075eb2666317d00cd5ce191fc02e8d237d93e1a8a125adbd8360152f1f3",
+  "assets-src/field-la8/regular/enemy_la8_shattered_idol.png": "c1323b5fb9624e519f15beea1093b237f5feeba854f9933d2f848e165626856d",
+  "assets-src/field-la8/regular/enemy_la8_standard_of_dawn.png": "a45dbad7a717657beb826d5762f29ceb1d7ca51b0b279b3bf37763e6719fd664",
+  "assets-src/field-la8/regular/enemy_la8_votive_censer.png": "0d27e490818c45397695e8a32a0b04e4b91e2576fd3bc094aaba7f6b9fc95df9",
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -3398,7 +3812,7 @@
     "body-la8-giant-brazen-eye-wheel"
    ],
    "sheets": [
-    0
+    2
    ],
    "memoryBytes": 7371392
   },
@@ -3407,7 +3821,7 @@
     "body-la8-giant-dawn-lancer"
    ],
    "sheets": [
-    1
+    3
    ],
    "memoryBytes": 7634944
   },
@@ -3416,10 +3830,10 @@
     "body-la8-giant-marble-acolyte"
    ],
    "sheets": [
-    2
+    4
    ],
    "memoryBytes": 5616384
   }
  },
- "memoryBytes": 20622720
+ "memoryBytes": 29333628
 }

@@ -27,6 +27,7 @@ import { ticksOf } from '../sim/contract/ticks';
 import { ASSETS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
+import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
 import { installField, installMarks } from './marks/index';
@@ -81,6 +82,8 @@ export const lookFor: LookFor = (kind, look, form) => {
   }
   // a thing with no painter whose line waits for its group's sheets: this asking is its sight (`sight`)
   if (found === null && owedLines !== 0) sight(kind, look, form);
+  // A base-sheet cut may show while the dedicated group streams, never instead of it.
+  if (found === null && kind === 'enemy') return fieldPainter(look);
   return found;
 };
 

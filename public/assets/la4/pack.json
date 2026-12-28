@@ -6,6 +6,22 @@
  "sheets": [
   {
    "file": "la4-0.webp",
+   "width": 748,
+   "height": 796,
+   "bytes": 433922,
+   "sha256": "d18a016f68923fe8e198f6af8434fb7505768ae59d7ae5b37f59b226d5dc4d4c"
+  },
+  {
+   "file": "la4-1.webp",
+   "width": 768,
+   "height": 768,
+   "bytes": 148046,
+   "sha256": "ac83a07ebe7db017a1b46f35046576822eef38bb42552b1fc8a714f299cdbabf",
+   "lossy": 90,
+   "repeat": true
+  },
+  {
+   "file": "la4-2.webp",
    "width": 992,
    "height": 1728,
    "bytes": 1328036,
@@ -13,7 +29,7 @@
    "group": "body-la4-giant-jackal-raider"
   },
   {
-   "file": "la4-1.webp",
+   "file": "la4-3.webp",
    "width": 704,
    "height": 1716,
    "bytes": 903358,
@@ -21,12 +37,19 @@
    "group": "body-la4-giant-sand-skitterer"
   },
   {
-   "file": "la4-2.webp",
+   "file": "la4-4.webp",
    "width": 1100,
    "height": 1968,
    "bytes": 1885106,
    "sha256": "68d22757e81d34b15e35956e48d02e3e1e69aadd2203516d6a0627f0b99f7439",
    "group": "body-la4-giant-sandstone-golem"
+  },
+  {
+   "file": "field-la4.webp",
+   "width": 652,
+   "height": 1814,
+   "bytes": 1248808,
+   "sha256": "dd24eaf59f66fd5ba11613bab6c5345fc1eeb05c22fad8720348817d046a3cc4"
   }
  ],
  "parts": {
@@ -53,11 +76,20 @@
     "frames": 66,
     "recoloured": 0
    }
+  },
+  "floor-la4": {
+   "sizeL": 1,
+   "pxPerL": 98.534446
+  },
+  "field-la4": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
   }
  },
  "frames": {
   "body-la4-giant-jackal-raider/cutin-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 561,
    "y": 368,
    "w": 177,
@@ -71,7 +103,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 438,
    "y": 1270,
    "w": 136,
@@ -85,7 +117,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1540,
    "w": 123,
@@ -99,7 +131,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 627,
    "y": 1,
    "w": 199,
@@ -113,7 +145,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 214,
    "y": 1,
    "w": 208,
@@ -127,7 +159,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 392,
    "y": 1443,
    "w": 130,
@@ -141,7 +173,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 788,
    "y": 758,
    "w": 149,
@@ -155,7 +187,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/cutin-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 380,
    "y": 1595,
    "w": 132,
@@ -169,7 +201,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 741,
    "y": 889,
    "w": 144,
@@ -183,7 +215,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 594,
    "y": 947,
    "w": 144,
@@ -197,7 +229,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 438,
    "y": 996,
    "w": 150,
@@ -211,7 +243,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-4": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 599,
    "y": 248,
    "w": 188,
@@ -225,7 +257,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-5": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 822,
    "y": 169,
    "w": 163,
@@ -239,7 +271,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/death-6": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 363,
    "y": 532,
    "w": 162,
@@ -253,7 +285,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 740,
    "y": 408,
    "w": 180,
@@ -267,7 +299,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1237,
    "w": 138,
@@ -281,7 +313,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 126,
    "y": 1540,
    "w": 125,
@@ -295,7 +327,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 424,
    "y": 1,
    "w": 201,
@@ -309,7 +341,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-strike-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1,
    "w": 211,
@@ -323,7 +355,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 576,
    "y": 1392,
    "w": 133,
@@ -337,7 +369,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 482,
    "y": 695,
    "w": 151,
@@ -351,7 +383,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-cutin-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1412,
    "w": 135,
@@ -365,7 +397,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 445,
    "y": 828,
    "w": 147,
@@ -379,7 +411,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 848,
    "w": 146,
@@ -393,7 +425,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 328,
    "y": 684,
    "w": 152,
@@ -407,7 +439,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-4": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 407,
    "y": 235,
    "w": 190,
@@ -421,7 +453,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-5": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 363,
    "y": 459,
    "w": 165,
@@ -435,7 +467,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-death-6": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 822,
    "y": 115,
    "w": 164,
@@ -449,7 +481,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 828,
    "y": 1,
    "w": 157,
@@ -463,7 +495,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 282,
    "y": 1277,
    "w": 152,
@@ -477,7 +509,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 294,
    "y": 956,
    "w": 142,
@@ -491,7 +523,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 189,
    "y": 411,
    "w": 172,
@@ -505,7 +537,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 665,
    "y": 554,
    "w": 154,
@@ -519,7 +551,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 253,
    "y": 1584,
    "w": 125,
@@ -533,7 +565,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 424,
    "y": 117,
    "w": 193,
@@ -547,7 +579,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 578,
    "y": 1235,
    "w": 138,
@@ -561,7 +593,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 149,
    "y": 956,
    "w": 143,
@@ -575,7 +607,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 977,
    "w": 142,
@@ -589,7 +621,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pace-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 530,
    "y": 512,
    "w": 133,
@@ -603,7 +635,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pace-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 711,
    "y": 1392,
    "w": 136,
@@ -617,7 +649,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pace-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 849,
    "y": 1420,
    "w": 131,
@@ -631,7 +663,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-crouch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 141,
    "y": 1391,
    "w": 116,
@@ -645,7 +677,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 789,
    "y": 248,
    "w": 187,
@@ -659,7 +691,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 882,
    "y": 1056,
    "w": 106,
@@ -673,7 +705,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 173,
    "y": 594,
    "w": 153,
@@ -687,7 +719,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 627,
    "y": 115,
    "w": 193,
@@ -701,7 +733,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 821,
    "y": 554,
    "w": 154,
@@ -715,7 +747,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 634,
    "w": 152,
@@ -729,7 +761,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 153,
    "y": 844,
    "w": 147,
@@ -743,7 +775,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-pounce-travel-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 189,
    "y": 307,
    "w": 185,
@@ -757,7 +789,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 740,
    "y": 1056,
    "w": 140,
@@ -771,7 +803,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/edge-rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 143,
    "y": 1217,
    "w": 137,
@@ -785,7 +817,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/entry-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 363,
    "y": 583,
    "w": 155,
@@ -799,7 +831,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/entry-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 155,
    "y": 720,
    "w": 150,
@@ -813,7 +845,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/entry-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 590,
    "y": 1074,
    "w": 140,
@@ -827,7 +859,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/flinch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 453,
    "w": 170,
@@ -841,7 +873,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/flinch-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 284,
    "y": 1120,
    "w": 152,
@@ -855,7 +887,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/move-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 654,
    "y": 1578,
    "w": 123,
@@ -869,7 +901,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/move-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 179,
    "w": 191,
@@ -883,7 +915,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/move-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 718,
    "y": 1237,
    "w": 136,
@@ -897,7 +929,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/open-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 1095,
    "w": 140,
@@ -911,7 +943,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/open-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 143,
    "y": 1101,
    "w": 139,
@@ -925,7 +957,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pace-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 259,
    "y": 1403,
    "w": 131,
@@ -939,7 +971,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pace-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 856,
    "y": 1237,
    "w": 134,
@@ -953,7 +985,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pace-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 524,
    "y": 1547,
    "w": 128,
@@ -967,7 +999,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-crouch-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 779,
    "y": 1603,
    "w": 114,
@@ -981,7 +1013,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-recovery-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 295,
    "w": 186,
@@ -995,7 +1027,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-recovery-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 887,
    "y": 889,
    "w": 104,
@@ -1009,7 +1041,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-recovery-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 635,
    "y": 713,
    "w": 151,
@@ -1023,7 +1055,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-strike-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 214,
    "y": 176,
    "w": 191,
@@ -1037,7 +1069,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-tell-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 821,
    "y": 657,
    "w": 152,
@@ -1051,7 +1083,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-tell-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 1,
    "y": 742,
    "w": 150,
@@ -1065,7 +1097,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-tell-3": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 594,
    "y": 837,
    "w": 145,
@@ -1079,7 +1111,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/pounce-travel-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 376,
    "y": 357,
    "w": 183,
@@ -1093,7 +1125,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/rest-1": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 438,
    "y": 1092,
    "w": 138,
@@ -1107,7 +1139,7 @@
    ]
   },
   "body-la4-giant-jackal-raider/rest-2": {
-   "sheet": 0,
+   "sheet": 2,
    "x": 307,
    "y": 782,
    "w": 136,
@@ -1121,7 +1153,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 194,
    "y": 1,
    "w": 179,
@@ -1135,7 +1167,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 358,
    "y": 1018,
    "w": 172,
@@ -1149,7 +1181,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 532,
    "y": 1146,
    "w": 167,
@@ -1163,7 +1195,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 532,
    "y": 1238,
    "w": 170,
@@ -1177,7 +1209,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 573,
    "y": 1,
    "w": 128,
@@ -1191,7 +1223,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 336,
    "y": 1575,
    "w": 148,
@@ -1205,7 +1237,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/cry-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 543,
    "y": 698,
    "w": 142,
@@ -1219,7 +1251,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1347,
    "w": 169,
@@ -1233,7 +1265,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 171,
    "y": 1510,
    "w": 163,
@@ -1247,7 +1279,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 519,
    "w": 180,
@@ -1261,7 +1293,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-4": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 486,
    "y": 1623,
    "w": 157,
@@ -1275,7 +1307,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-5": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 522,
    "y": 1346,
    "w": 174,
@@ -1289,7 +1321,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/death-6": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 532,
    "y": 1112,
    "w": 164,
@@ -1303,7 +1335,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 375,
    "y": 1,
    "w": 181,
@@ -1317,7 +1349,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 175,
    "y": 1287,
    "w": 173,
@@ -1331,7 +1363,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 532,
    "y": 1018,
    "w": 169,
@@ -1345,7 +1377,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 177,
    "y": 1043,
    "w": 173,
@@ -1359,7 +1391,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 573,
    "y": 173,
    "w": 130,
@@ -1373,7 +1405,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 550,
    "y": 556,
    "w": 149,
@@ -1387,7 +1419,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-cry-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 556,
    "y": 379,
    "w": 144,
@@ -1401,7 +1433,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 350,
    "y": 1313,
    "w": 170,
@@ -1415,7 +1447,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 522,
    "y": 1397,
    "w": 165,
@@ -1429,7 +1461,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 381,
    "y": 295,
    "w": 182,
@@ -1443,7 +1475,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-4": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 162,
    "y": 1608,
    "w": 158,
@@ -1457,7 +1489,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-5": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 358,
    "y": 965,
    "w": 175,
@@ -1471,7 +1503,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-death-6": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 336,
    "y": 1539,
    "w": 166,
@@ -1485,7 +1517,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1,
    "w": 191,
@@ -1499,7 +1531,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 177,
    "y": 1153,
    "w": 173,
@@ -1513,7 +1545,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 188,
    "y": 299,
    "w": 182,
@@ -1527,7 +1559,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 539,
    "y": 873,
    "w": 161,
@@ -1541,7 +1573,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 184,
    "y": 516,
    "w": 180,
@@ -1555,7 +1587,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1474,
    "w": 168,
@@ -1569,7 +1601,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 181,
    "y": 737,
    "w": 179,
@@ -1583,7 +1615,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 311,
    "w": 182,
@@ -1597,7 +1629,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 704,
    "w": 178,
@@ -1611,7 +1643,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 602,
    "w": 180,
@@ -1625,7 +1657,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 361,
    "y": 858,
    "w": 176,
@@ -1639,7 +1671,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-hook-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 172,
    "y": 1383,
    "w": 167,
@@ -1653,7 +1685,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 372,
    "y": 379,
    "w": 182,
@@ -1667,7 +1699,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 365,
    "y": 656,
    "w": 176,
@@ -1681,7 +1713,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 180,
    "y": 839,
    "w": 179,
@@ -1695,7 +1727,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 381,
    "y": 216,
    "w": 183,
@@ -1709,7 +1741,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 366,
    "y": 557,
    "w": 180,
@@ -1723,7 +1755,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 192,
    "y": 200,
    "w": 187,
@@ -1737,7 +1769,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/edge-rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 100,
    "w": 189,
@@ -1751,7 +1783,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/entry-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 192,
    "y": 103,
    "w": 189,
@@ -1765,7 +1797,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/entry-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1215,
    "w": 172,
@@ -1779,7 +1811,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/entry-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 183,
    "y": 622,
    "w": 180,
@@ -1793,7 +1825,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/flinch-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1573,
    "w": 159,
@@ -1807,7 +1839,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/flinch-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 352,
    "y": 1112,
    "w": 178,
@@ -1821,7 +1853,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-recovery-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 341,
    "y": 1442,
    "w": 167,
@@ -1835,7 +1867,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-recovery-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 808,
    "w": 177,
@@ -1849,7 +1881,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-recovery-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 416,
    "w": 181,
@@ -1863,7 +1895,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-strike-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 908,
    "w": 176,
@@ -1877,7 +1909,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-tell-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 362,
    "y": 758,
    "w": 178,
@@ -1891,7 +1923,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-tell-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1110,
    "w": 174,
@@ -1905,7 +1937,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/hook-tell-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 510,
    "y": 1497,
    "w": 165,
@@ -1919,7 +1951,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/move-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 184,
    "y": 416,
    "w": 181,
@@ -1933,7 +1965,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/move-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 1010,
    "w": 174,
@@ -1947,7 +1979,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/move-3": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 179,
    "y": 942,
    "w": 177,
@@ -1961,7 +1993,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/open-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 367,
    "y": 480,
    "w": 181,
@@ -1975,7 +2007,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/open-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 352,
    "y": 1216,
    "w": 178,
@@ -1989,7 +2021,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/rest-1": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 1,
    "y": 214,
    "w": 185,
@@ -2003,7 +2035,7 @@
    ]
   },
   "body-la4-giant-sand-skitterer/rest-2": {
-   "sheet": 1,
+   "sheet": 3,
    "x": 383,
    "y": 103,
    "w": 188,
@@ -2017,7 +2049,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 875,
    "w": 177,
@@ -2031,7 +2063,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1236,
    "w": 174,
@@ -2045,7 +2077,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 757,
    "y": 368,
    "w": 185,
@@ -2059,7 +2091,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-4": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 380,
    "y": 363,
    "w": 187,
@@ -2073,7 +2105,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-5": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 644,
    "y": 102,
    "w": 192,
@@ -2087,7 +2119,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/death-6": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 358,
    "y": 1315,
    "w": 178,
@@ -2101,7 +2133,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 359,
    "y": 1138,
    "w": 178,
@@ -2115,7 +2147,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 729,
    "y": 1031,
    "w": 176,
@@ -2129,7 +2161,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 191,
    "y": 340,
    "w": 187,
@@ -2143,7 +2175,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-4": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 225,
    "y": 191,
    "w": 189,
@@ -2157,7 +2189,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-5": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 644,
    "y": 1,
    "w": 194,
@@ -2171,7 +2203,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-death-6": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 369,
    "y": 713,
    "w": 180,
@@ -2185,7 +2217,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 637,
    "y": 201,
    "w": 189,
@@ -2199,7 +2231,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 374,
    "y": 510,
    "w": 183,
@@ -2213,7 +2245,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 840,
    "y": 1,
    "w": 192,
@@ -2227,7 +2259,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1,
    "w": 222,
@@ -2241,7 +2273,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 707,
    "w": 181,
@@ -2255,7 +2287,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 734,
    "y": 850,
    "w": 177,
@@ -2269,7 +2301,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 176,
    "y": 1536,
    "w": 172,
@@ -2283,7 +2315,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 914,
    "y": 668,
    "w": 181,
@@ -2297,7 +2329,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-move-4": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 743,
    "y": 668,
    "w": 169,
@@ -2311,7 +2343,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 376,
    "w": 185,
@@ -2325,7 +2357,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 757,
    "y": 516,
    "w": 183,
@@ -2339,7 +2371,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 528,
    "y": 1397,
    "w": 173,
@@ -2353,7 +2385,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 890,
    "y": 1374,
    "w": 172,
@@ -2367,7 +2399,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 914,
    "y": 846,
    "w": 178,
@@ -2381,7 +2413,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 184,
    "y": 866,
    "w": 183,
@@ -2395,7 +2427,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1406,
    "w": 173,
@@ -2409,7 +2441,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 863,
    "y": 1809,
    "w": 199,
@@ -2423,7 +2455,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 188,
    "y": 490,
    "w": 184,
@@ -2437,7 +2469,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 179,
    "y": 1196,
    "w": 177,
@@ -2451,7 +2483,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-shove-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 180,
    "y": 1033,
    "w": 177,
@@ -2465,7 +2497,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 550,
    "y": 869,
    "w": 177,
@@ -2479,7 +2511,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 192,
    "w": 188,
@@ -2493,7 +2525,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 369,
    "y": 944,
    "w": 175,
@@ -2507,7 +2539,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 942,
    "y": 516,
    "w": 156,
@@ -2521,7 +2553,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1790,
    "w": 169,
@@ -2535,7 +2567,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 715,
    "y": 1374,
    "w": 173,
@@ -2549,7 +2581,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/edge-slam-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 890,
    "y": 1559,
    "w": 171,
@@ -2563,7 +2595,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/entry-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 828,
    "y": 208,
    "w": 187,
@@ -2577,7 +2609,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/entry-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 186,
    "y": 665,
    "w": 181,
@@ -2591,7 +2623,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/entry-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 446,
    "y": 158,
    "w": 189,
@@ -2605,7 +2637,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/flinch-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 225,
    "y": 1,
    "w": 219,
@@ -2619,7 +2651,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/flinch-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 369,
    "y": 778,
    "w": 179,
@@ -2633,7 +2665,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/move-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 539,
    "y": 1218,
    "w": 174,
@@ -2647,7 +2679,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/move-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 523,
    "y": 1766,
    "w": 169,
@@ -2661,7 +2693,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/move-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 546,
    "y": 1043,
    "w": 179,
@@ -2675,7 +2707,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/move-4": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 694,
    "y": 1785,
    "w": 167,
@@ -2689,7 +2721,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/open-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 543,
    "w": 183,
@@ -2703,7 +2735,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/open-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 551,
    "y": 719,
    "w": 181,
@@ -2717,7 +2749,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/rest-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 695,
    "y": 1602,
    "w": 170,
@@ -2731,7 +2763,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/rest-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 523,
    "y": 1583,
    "w": 170,
@@ -2745,7 +2777,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1050,
    "w": 176,
@@ -2759,7 +2791,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 907,
    "y": 1034,
    "w": 181,
@@ -2773,7 +2805,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 1,
    "y": 1599,
    "w": 171,
@@ -2787,7 +2819,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 446,
    "y": 1,
    "w": 196,
@@ -2801,7 +2833,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 559,
    "y": 546,
    "w": 182,
@@ -2815,7 +2847,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 907,
    "y": 1199,
    "w": 175,
@@ -2829,7 +2861,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/shove-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 177,
    "y": 1374,
    "w": 174,
@@ -2843,7 +2875,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-recovery-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 727,
    "y": 1203,
    "w": 175,
@@ -2857,7 +2889,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-recovery-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 569,
    "y": 363,
    "w": 186,
@@ -2871,7 +2903,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-recovery-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 353,
    "y": 1378,
    "w": 173,
@@ -2885,7 +2917,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-strike-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 944,
    "y": 368,
    "w": 153,
@@ -2899,7 +2931,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-tell-1": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 345,
    "y": 1797,
    "w": 167,
@@ -2913,7 +2945,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-tell-2": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 350,
    "y": 1571,
    "w": 171,
@@ -2927,7 +2959,7 @@
    ]
   },
   "body-la4-giant-sandstone-golem/slam-tell-3": {
-   "sheet": 2,
+   "sheet": 4,
    "x": 174,
    "y": 1717,
    "w": 169,
@@ -2938,6 +2970,437 @@
    "ay": 1,
    "from": [
     "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png"
+   ]
+  },
+  "floor-la4/base": {
+   "sheet": 1,
+   "x": 0,
+   "y": 0,
+   "w": 768,
+   "h": 768,
+   "wL": 7.794229,
+   "hL": 7.794229,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/flags_0": {
+   "sheet": 0,
+   "x": 420,
+   "y": 617,
+   "w": 324,
+   "h": 177,
+   "wL": 3.28819,
+   "hL": 1.796326,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/flags_1": {
+   "sheet": 0,
+   "x": 426,
+   "y": 70,
+   "w": 302,
+   "h": 182,
+   "wL": 3.064918,
+   "hL": 1.84707,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/flags_2": {
+   "sheet": 0,
+   "x": 426,
+   "y": 435,
+   "w": 311,
+   "h": 180,
+   "wL": 3.156257,
+   "hL": 1.826772,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/flags_3": {
+   "sheet": 0,
+   "x": 1,
+   "y": 592,
+   "w": 321,
+   "h": 184,
+   "wL": 3.257744,
+   "hL": 1.867367,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/flags_4": {
+   "sheet": 0,
+   "x": 426,
+   "y": 254,
+   "w": 297,
+   "h": 179,
+   "wL": 3.014174,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_0": {
+   "sheet": 0,
+   "x": 324,
+   "y": 661,
+   "w": 94,
+   "h": 54,
+   "wL": 0.953981,
+   "hL": 0.548032,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_1": {
+   "sheet": 0,
+   "x": 426,
+   "y": 1,
+   "w": 94,
+   "h": 54,
+   "wL": 0.953981,
+   "hL": 0.548032,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_2": {
+   "sheet": 0,
+   "x": 618,
+   "y": 1,
+   "w": 94,
+   "h": 63,
+   "wL": 0.953981,
+   "hL": 0.63937,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_3": {
+   "sheet": 0,
+   "x": 522,
+   "y": 1,
+   "w": 94,
+   "h": 67,
+   "wL": 0.953981,
+   "hL": 0.679965,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_4": {
+   "sheet": 0,
+   "x": 324,
+   "y": 592,
+   "w": 94,
+   "h": 67,
+   "wL": 0.953981,
+   "hL": 0.679965,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/grit_5": {
+   "sheet": 0,
+   "x": 324,
+   "y": 717,
+   "w": 94,
+   "h": 68,
+   "wL": 0.953981,
+   "hL": 0.690114,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/wind_0": {
+   "sheet": 0,
+   "x": 1,
+   "y": 198,
+   "w": 423,
+   "h": 195,
+   "wL": 4.292915,
+   "hL": 1.979003,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/wind_1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1,
+   "w": 423,
+   "h": 195,
+   "wL": 4.292915,
+   "hL": 1.979003,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "floor-la4/wind_2": {
+   "sheet": 0,
+   "x": 1,
+   "y": 395,
+   "w": 423,
+   "h": 195,
+   "wL": 4.292915,
+   "hL": 1.979003,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "field-la4/enemy_la4_cinder_dung_roller": {
+   "sheet": 5,
+   "x": 329,
+   "y": 655,
+   "w": 320,
+   "h": 235,
+   "wL": 3.247595,
+   "hL": 2.384953,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller.png"
+   ]
+  },
+  "field-la4/enemy_la4_cinder_scarab": {
+   "sheet": 5,
+   "x": 201,
+   "y": 1326,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab.png"
+   ]
+  },
+  "field-la4/enemy_la4_desert_roc_chick": {
+   "sheet": 5,
+   "x": 201,
+   "y": 1684,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick.png"
+   ]
+  },
+  "field-la4/enemy_la4_dune_scorpion": {
+   "sheet": 5,
+   "x": 329,
+   "y": 1507,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion.png"
+   ]
+  },
+  "field-la4/enemy_la4_dune_wyrmling": {
+   "sheet": 5,
+   "x": 3,
+   "y": 1128,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling.png"
+   ]
+  },
+  "field-la4/enemy_la4_giant_dune_scorpion": {
+   "sheet": 5,
+   "x": 3,
+   "y": 655,
+   "w": 320,
+   "h": 243,
+   "wL": 3.247595,
+   "hL": 2.466143,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion.png"
+   ]
+  },
+  "field-la4/enemy_la4_gold_thief_on_a_sand_strider": {
+   "sheet": 5,
+   "x": 3,
+   "y": 904,
+   "w": 320,
+   "h": 218,
+   "wL": 3.247595,
+   "hL": 2.212424,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider.png"
+   ]
+  },
+  "field-la4/enemy_la4_great_roc": {
+   "sheet": 5,
+   "x": 329,
+   "y": 904,
+   "w": 320,
+   "h": 209,
+   "wL": 3.247595,
+   "hL": 2.121086,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_great_roc.png"
+   ]
+  },
+  "field-la4/enemy_la4_jackal_raider": {
+   "sheet": 5,
+   "x": 3,
+   "y": 1684,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider.png"
+   ]
+  },
+  "field-la4/enemy_la4_jackal_sun_archer": {
+   "sheet": 5,
+   "x": 261,
+   "y": 329,
+   "w": 320,
+   "h": 266,
+   "wL": 3.247595,
+   "hL": 2.699564,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer.png"
+   ]
+  },
+  "field-la4/enemy_la4_mirage_priest": {
+   "sheet": 5,
+   "x": 195,
+   "y": 1128,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest.png"
+   ]
+  },
+  "field-la4/enemy_la4_obsidian_scarab_guard": {
+   "sheet": 5,
+   "x": 3,
+   "y": 1507,
+   "w": 320,
+   "h": 171,
+   "wL": 3.247595,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust": {
+   "sheet": 5,
+   "x": 314,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust.png"
+   ]
+  },
+  "field-la4/enemy_la4_sand_khan_of_the_jackals": {
+   "sheet": 5,
+   "x": 3,
+   "y": 3,
+   "w": 305,
+   "h": 320,
+   "wL": 3.095364,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals.png"
+   ]
+  },
+  "field-la4/enemy_la4_sand_skitterer": {
+   "sheet": 5,
+   "x": 399,
+   "y": 1684,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer.png"
+   ]
+  },
+  "field-la4/enemy_la4_sand_wraith": {
+   "sheet": 5,
+   "x": 399,
+   "y": 1326,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith.png"
+   ]
+  },
+  "field-la4/enemy_la4_sandstone_golem": {
+   "sheet": 5,
+   "x": 3,
+   "y": 1326,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem.png"
+   ]
+  },
+  "field-la4/enemy_la4_sun_cult_archer": {
+   "sheet": 5,
+   "x": 377,
+   "y": 1128,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer.png"
+   ]
+  },
+  "field-la4/enemy_la4_sun_priestess": {
+   "sheet": 5,
+   "x": 3,
+   "y": 329,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess.png"
    ]
   }
  },
@@ -3357,7 +3820,42 @@
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-1.png": "ae50af2e1c74b9c5c241310f91d31103b04b25a61ed18a5e25cc854ff19b89e0",
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-2.png": "4ef09dcdf07a5249d9d81c192a5df456b2adc57675fcb8172acc2d947fb7a012",
   "assets-src/body-la4-giant-sandstone-golem/keys/slam-tell-3.png": "a15d3164a55f729a84bbc0cda70284fa3580e7c1659ce486d84ec938b7b402b6",
-  "assets-src/body-la4-giant-sandstone-golem/part.json": "ab0487609435689efff70c5226823af9b700d04fed8bf7574c6835761c6336c0"
+  "assets-src/body-la4-giant-sandstone-golem/part.json": "ab0487609435689efff70c5226823af9b700d04fed8bf7574c6835761c6336c0",
+  "assets-src/floor-la4/paint/base.png": "4dee0038a3421b8e23e0b81cf36c0cb51cc1ea31a1f350556a3673108b79cfa3",
+  "assets-src/floor-la4/paint/flags_0.png": "8b927d0209c112e440a8fa07fddcefdcbaff2763674bc5f5cccc2fa4a8d09bc6",
+  "assets-src/floor-la4/paint/flags_1.png": "c5c5004be4522a2bf6929ccb8935ffdcd75015c20d79b8832e3c75b4ec0698d4",
+  "assets-src/floor-la4/paint/flags_2.png": "29cbcb2e16a138950af2cea4b609e078db80ab6e88931d06246876b99ff67fa5",
+  "assets-src/floor-la4/paint/flags_3.png": "8e169ed82e34e72827df1b1e4b8292ebc3b8b9eef41b1ae458346ee96cb3bc7e",
+  "assets-src/floor-la4/paint/flags_4.png": "4a193723941bfbfe5b44ded1870a7457df479f750be35f8fcef735a8519c87d1",
+  "assets-src/floor-la4/paint/grit_0.png": "861d7e682fc5661e6b3ccbc5b968b1ee03208b30ed0c7d281271a96caf81e1c0",
+  "assets-src/floor-la4/paint/grit_1.png": "640766beeae4d42df4434f98d834551994bd871a4c60631786db0ede0fa3e18b",
+  "assets-src/floor-la4/paint/grit_2.png": "c24be44e68ef69942fd46dd5795ba2c8cdf7a806144a583f85f6998d5ea66b38",
+  "assets-src/floor-la4/paint/grit_3.png": "78028afa46239206e0f04b90f9972fbb37b3d19622322a16a9e1fa9f96466272",
+  "assets-src/floor-la4/paint/grit_4.png": "65a6f1c61d079b2758622b4ee81ba2c850287dfab46b67a8cdacc91fa5b481e4",
+  "assets-src/floor-la4/paint/grit_5.png": "ad80940a144b1d6bb597237f3a337a39b6d2a334afe0143a9309e05154fe62ce",
+  "assets-src/floor-la4/paint/wind_0.png": "17c8981b2d905a97274bd6f3901200f2fe1102116463adc605f754c684b4d1ac",
+  "assets-src/floor-la4/paint/wind_1.png": "548782a380b2aea0d88210496e129be95f60d073ececc7d1e1d12d8238e8fc37",
+  "assets-src/floor-la4/paint/wind_2.png": "c277eb59dc72ccbdea7f082aa25c9f44a5957ce6eb0f80757dfd671756c78930",
+  "assets-src/floor-la4/part.json": "b25be66e5c7ba304e005c4e3033fa4a026ca92889028fc541d40cd995edf4b0b",
+  "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller.png": "3c9324c8ae7fec10221441c34be85f2fc4cd7e6b75e04771d25091ca4938ab45",
+  "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion.png": "ee00c11224620494942f5c6a251689ccda7df6d5b73c49a3a482d279015efe04",
+  "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider.png": "04d47be099d187e3032d968777e25c7b1c3cf2139300d8c9a16f043f66b30009",
+  "assets-src/field-la4/chiefs/enemy_la4_great_roc.png": "0a4524932fd1ffc38adb800e2af123de509b2cd5aecae84f8c44fcf0727997c3",
+  "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer.png": "dd47dc63c45463032c1ffd8419728cbcf8dae0e4b8e78929abed8afbfc4ee232",
+  "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard.png": "7cd61a9ec98d186944ce1feeb4bf1dc3dd75a514a56077c28cf6676904f3f9f2",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust.png": "3bf37ee3fef2e782fd47e6b7deed00192e3f7aecebf3498d648b3651ab8cb9d7",
+  "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals.png": "85f1f73e6c02b93608c50a36cf8f8d5516293b3cc9674b3bd383c7ee29fdfd1a",
+  "assets-src/field-la4/chiefs/enemy_la4_sun_priestess.png": "70944f8837281dc79e091a9e9becfa0d682b1d30e3d6d3ff666d8ee43d057b19",
+  "assets-src/field-la4/regular/enemy_la4_cinder_scarab.png": "46c364270889ce93b4625a43fdc889cd74bb1bd9920e2a4c49aaa7bdb55b4712",
+  "assets-src/field-la4/regular/enemy_la4_desert_roc_chick.png": "309939443905586f01e711cb6157a2f50acb427c3f426629c081dbb19ecc5046",
+  "assets-src/field-la4/regular/enemy_la4_dune_scorpion.png": "0efaa02d6d859e5ee23aebfb37c1457de79e27dcf856c86c2c50e0d748612652",
+  "assets-src/field-la4/regular/enemy_la4_dune_wyrmling.png": "5187c76ae6755ebadf8d0ee141e1141f1ba681002e993d19eb9298849685a7f3",
+  "assets-src/field-la4/regular/enemy_la4_jackal_raider.png": "314f9ef90120fec95d575be9c3b737dc83e6f924dfc0b304668fbbc919765d7e",
+  "assets-src/field-la4/regular/enemy_la4_mirage_priest.png": "ac0323959252290149eaaab3999d6cd0b1a8f432f633b3010c7431418a5265e2",
+  "assets-src/field-la4/regular/enemy_la4_sand_skitterer.png": "4fb45f505371e0e41d03f87e76f3430a71ef5232c91d74ee8b5b84e9064fdcca",
+  "assets-src/field-la4/regular/enemy_la4_sand_wraith.png": "77462aed2e4a15bf0b2d12c1cf3da89e02998626518f3209cd55407931249684",
+  "assets-src/field-la4/regular/enemy_la4_sandstone_golem.png": "66ba7d2e79f8471cadbe4e743677e04ee1a5cff6367871723a60b88f9abc40db",
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer.png": "534b2820dd5db3082a78e98bc26b942ce0f6bb4902519956afa1c0d3426c5358"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -3399,7 +3897,26 @@
   "assets-src/body-la4-giant-sandstone-golem/original/t1_slamstrike.png": "91869f2137888691b55c538549fe1d2f4d033afa9b4e1647dbf291b0b7b5afa9",
   "assets-src/body-la4-giant-sandstone-golem/original/t1_slamtell.png": "e46881cf0ac08cef591d91faeb1642d1536ff40a61d549ec715b82d1dd68a978",
   "assets-src/body-la4-giant-sandstone-golem/original/t2_entry.png": "0ea6ba55688e9810069277451c280cc2048273505f56182f4cdadc7560976a6d",
-  "assets-src/body-la4-giant-sandstone-golem/original/t2_flinch.png": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b"
+  "assets-src/body-la4-giant-sandstone-golem/original/t2_flinch.png": "18a52418b5bef3fb4b5b29cacfecb8cce500e7ff22c7ea13c1368050bcc60d7b",
+  "assets-src/field-la4/chiefs/enemy_la4_cinder_dung_roller.png": "3c9324c8ae7fec10221441c34be85f2fc4cd7e6b75e04771d25091ca4938ab45",
+  "assets-src/field-la4/chiefs/enemy_la4_giant_dune_scorpion.png": "ee00c11224620494942f5c6a251689ccda7df6d5b73c49a3a482d279015efe04",
+  "assets-src/field-la4/chiefs/enemy_la4_gold_thief_on_a_sand_strider.png": "04d47be099d187e3032d968777e25c7b1c3cf2139300d8c9a16f043f66b30009",
+  "assets-src/field-la4/chiefs/enemy_la4_great_roc.png": "0a4524932fd1ffc38adb800e2af123de509b2cd5aecae84f8c44fcf0727997c3",
+  "assets-src/field-la4/chiefs/enemy_la4_jackal_sun_archer.png": "dd47dc63c45463032c1ffd8419728cbcf8dae0e4b8e78929abed8afbfc4ee232",
+  "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard.png": "7cd61a9ec98d186944ce1feeb4bf1dc3dd75a514a56077c28cf6676904f3f9f2",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust.png": "3bf37ee3fef2e782fd47e6b7deed00192e3f7aecebf3498d648b3651ab8cb9d7",
+  "assets-src/field-la4/chiefs/enemy_la4_sand_khan_of_the_jackals.png": "85f1f73e6c02b93608c50a36cf8f8d5516293b3cc9674b3bd383c7ee29fdfd1a",
+  "assets-src/field-la4/chiefs/enemy_la4_sun_priestess.png": "70944f8837281dc79e091a9e9becfa0d682b1d30e3d6d3ff666d8ee43d057b19",
+  "assets-src/field-la4/regular/enemy_la4_cinder_scarab.png": "46c364270889ce93b4625a43fdc889cd74bb1bd9920e2a4c49aaa7bdb55b4712",
+  "assets-src/field-la4/regular/enemy_la4_desert_roc_chick.png": "309939443905586f01e711cb6157a2f50acb427c3f426629c081dbb19ecc5046",
+  "assets-src/field-la4/regular/enemy_la4_dune_scorpion.png": "0efaa02d6d859e5ee23aebfb37c1457de79e27dcf856c86c2c50e0d748612652",
+  "assets-src/field-la4/regular/enemy_la4_dune_wyrmling.png": "5187c76ae6755ebadf8d0ee141e1141f1ba681002e993d19eb9298849685a7f3",
+  "assets-src/field-la4/regular/enemy_la4_jackal_raider.png": "314f9ef90120fec95d575be9c3b737dc83e6f924dfc0b304668fbbc919765d7e",
+  "assets-src/field-la4/regular/enemy_la4_mirage_priest.png": "ac0323959252290149eaaab3999d6cd0b1a8f432f633b3010c7431418a5265e2",
+  "assets-src/field-la4/regular/enemy_la4_sand_skitterer.png": "4fb45f505371e0e41d03f87e76f3430a71ef5232c91d74ee8b5b84e9064fdcca",
+  "assets-src/field-la4/regular/enemy_la4_sand_wraith.png": "77462aed2e4a15bf0b2d12c1cf3da89e02998626518f3209cd55407931249684",
+  "assets-src/field-la4/regular/enemy_la4_sandstone_golem.png": "66ba7d2e79f8471cadbe4e743677e04ee1a5cff6367871723a60b88f9abc40db",
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer.png": "534b2820dd5db3082a78e98bc26b942ce0f6bb4902519956afa1c0d3426c5358"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -3407,7 +3924,7 @@
     "body-la4-giant-jackal-raider"
    ],
    "sheets": [
-    0
+    2
    ],
    "memoryBytes": 6856704
   },
@@ -3416,7 +3933,7 @@
     "body-la4-giant-sand-skitterer"
    ],
    "sheets": [
-    1
+    3
    ],
    "memoryBytes": 4832256
   },
@@ -3425,10 +3942,10 @@
     "body-la4-giant-sandstone-golem"
    ],
    "sheets": [
-    2
+    4
    ],
    "memoryBytes": 8659200
   }
  },
- "memoryBytes": 20348160
+ "memoryBytes": 29820000
 }

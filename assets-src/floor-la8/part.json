@@ -1,0 +1,17 @@
+{
+  "part": "floor-la8",
+  "pack": "la8",
+  "alpha": "asis",
+  "size": {
+    "px": 100,
+    "L": 1,
+    "pick": "game-plan/BALANCE-feel.md:353,381 and game-plan/boss-cards/LA8-dawnreach-terrace.md:11: 350 px compass radius, 5 px band and 25 px stars. Ten L stone repeat for fifty cuts."
+  },
+  "frames": [
+    { "name": "base", "file": "base.png", "from": "original/pr8-5.webp", "alone": true, "opaque": true, "repeat": true, "lossy": 92 },
+    { "name": "arc", "file": "arc.png", "anchor": [4, 4], "from": "original/pr8-6.webp" },
+    { "name": "star", "file": "star.png", "from": "original/pr8-6.webp" },
+    { "name": "chain", "file": "chain.png", "from": "original/pr8-6.webp" },
+    { "name": "leaf", "file": "leaf.png", "from": "original/pr8-5.webp" }
+  ]
+}

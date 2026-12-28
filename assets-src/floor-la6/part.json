@@ -1,0 +1,19 @@
+{
+  "part": "floor-la6",
+  "pack": "la6",
+  "size": {
+    "px": 760,
+    "L": 7.713039,
+    "pick": "Width in pixels divided by pipeline/art/pack.mjs sharpest (98.534446 px/L); the floor lay uses BASE_LAY.side at the closer opening. LR330 point 1: no stretch."
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "from": "original/la6.png",
+  "frames": [
+    { "name": "base", "file": "base.png", "alone": true, "opaque": true, "repeat": true, "lossy": 90 },
+    { "name": "chips", "file": "chips.png" },
+    { "name": "iron", "file": "iron.png" },
+    { "name": "dust", "file": "dust.png" },
+    { "name": "fissure", "file": "fissure.png" }
+  ]
+}
