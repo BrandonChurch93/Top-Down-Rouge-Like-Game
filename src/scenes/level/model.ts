@@ -3796,7 +3796,8 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
-      if ((it.what === 'ridge' || it.what === 'cluster') && lookFor('solid', BARRIER, it.what)) it.form = it.what;
+      if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum')
+        && lookFor('solid', BARRIER, it.what)) it.form = it.what;
       if (it.what === 'block' && lookFor('solid', BARRIER, 'hot-slab') !== lookFor('solid', BARRIER, '')) it.form = 'hot-slab';
       // The Mortarman can move after impact; the light is locked when the spikes rise.
       if (it.form === 'cluster' && this.fightNow && this.fightNow.own[ICE_SPIKE_BOX_IN_KEY] !== undefined) {
