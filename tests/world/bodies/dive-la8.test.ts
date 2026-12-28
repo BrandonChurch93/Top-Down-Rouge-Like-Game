@@ -5,6 +5,7 @@ import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { diveBendLA8 } from '../../../src/world/bodies/dive-la8';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
@@ -36,16 +37,17 @@ it('beats the regular Sentinel’s wings during its actual orbit and hands off t
     expect(body.state).toBeUndefined();
     expect(body.pose).toBeUndefined();
     expect(body.speed).toBeGreaterThan(0);
-    const wing = draw()!;
+    const { cycle } = wingBeat(body, now);
+    const suffix = cycle < .5 ? '_stride' : '';
+    const wing = draw(body, base+suffix)!;
     strokes.push(wing.dy);
     if (strokes.length > 1) continue;
     expect(bendWeight(wing, -.35)).toBe(0);
-    expect(bendWeight(wing, -.93)).toBe(1);
-    const other = draw(body, 'field-la8-tough/'+look+'_stride', -192/129)!;
+    expect(bendWeight(wing, -.98)).toBe(1);
+    const other = draw(body, 'field-la8-tough/'+look+suffix, -192/129)!;
     expect(other.dx).toBeCloseTo(-wing.dx);
     expect(other.dy).toBe(wing.dy);
-    expect(draw({ ...body, speed: 0 })).toEqual(wing);
-    expect(draw({ ...body, heldTicks: 8 }, base, 192/129, now+8)).toEqual(wing);
+    expect(draw({ ...body, heldTicks: 8 }, base+suffix, 192/129, now+8)).toEqual(wing);
     expect(draw({ ...body, form: 'elite' })).toBeUndefined();
     expect(draw({ ...body, flags: FLAG.reduceMotion })).toBeUndefined();
     expect(draw({ ...body, flags: FLAG.stunned })).toBeUndefined();
@@ -53,6 +55,28 @@ it('beats the regular Sentinel’s wings during its actual orbit and hands off t
   }
   expect(e.act?.state).toBe('tell');
   expect(Math.max(...strokes)-Math.min(...strokes)).toBeGreaterThan(.05);
+});
+
+it('opens the entering wings and keeps both painted fans beating above the spear in a stationary hover', () => {
+  const look = 'enemy_la8_winged_sentinel';
+  const body = item('enemy', { look, form: 'regular', speed: 0, since: 0 });
+  const crests: number[][] = [[], []];
+  let entry = false, bank = false;
+  for (let now = 0; now < 120; now++) {
+    const { cycle, arrival } = wingBeat(body, now);
+    const low = cycle < .5;
+    const key = 'field-la8/' + look + (low ? '_stride' : '');
+    const wing = diveBendLA8(body, recorder(0, now).sink, key, 0, 0, 192, 129, 0)!;
+    expect(bendWeight(wing, 36-129)).toBe(0);
+    expect(bendWeight(wing, (low ? 13 : 5)-129)).toBe(1);
+    if (arrival === 0) entry = wing.dx < 0;
+    if (arrival > .4 && arrival < .6) bank ||= wing.dx > 0;
+    if (arrival === 1) crests[low ? 0 : 1]!.push((low ? 13 : 5) + wing.dy);
+  }
+  expect(entry && bank).toBe(true);
+  for (const heights of crests) expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(4);
+  expect(Math.max(...crests[0]!)).toBeGreaterThan(13);
+  expect(Math.min(...crests[1]!)).toBeLessThan(5);
 });
 
 function sentinel(tough = false) {
