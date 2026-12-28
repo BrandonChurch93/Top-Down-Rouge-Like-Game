@@ -261,6 +261,13 @@ export const THROWN: Readonly<Record<string, string>> = {
   enemy_la6_cinder_acolyte: CINDER,
   enemy_la7_will_o_wisp: WISPBOLT,
   enemy_la8_choir_cantor: CHIME,
+  // Reuse the lands' painted missiles for frost splinters and needles, cinder orbs,
+  // armillary motes and sceptre rays. The Lantern Courtier fires actual arrows.
+  enemy_la5_frost_giant_jarl: JAVELIN,
+  enemy_la5_blizzard_caller: JAVELIN,
+  enemy_la6_brimstone_warlock: CINDER,
+  enemy_la7_armillary_countess: WISPBOLT,
+  enemy_la8_arbiter_of_rays: CHIME,
 };
 
 /**
@@ -664,10 +671,8 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * round (`roundShot`).
  * NOT TOLD by the item, so not drawn: the ease from the bow's mouth (no height of the mouth on a shot's item:
  * it is born at the flight height over its ground point). WHICH missile it is the item says since the contract's
- * ct86 (WorldItem.by): the Runner's knife, the Thorn Archer's thorn, the Elder Briar Witch's hex bolt, the
- * Venom Toad's spit, the Rime Javelineer's javelin, the Cinder Acolyte's cinder, the Will-o'-Wisp's lantern bolt
- * and the Choir Cantor's bolt are laid as their own pieces where the pack holds them (THROWN, FIGURES, thrownShot); every
- * other enemy's shot is still laid as the arrow (kit/FAULTS.md "one thing reads as another", a row a body).
+ * ct86 (WorldItem.by): use the shooter's painted piece where the pack holds it (THROWN, FIGURES,
+ * thrownShot). Unlisted shooters and missing pieces keep the arrow.
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
