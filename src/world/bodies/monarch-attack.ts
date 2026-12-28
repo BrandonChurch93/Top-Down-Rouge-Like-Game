@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
@@ -11,7 +11,7 @@ const sparks = ticksOf(lordNumber('A1. Furnace Lance, The Ashen Monarch', 'spark
 const iron = 0x140f10;
 
 export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.look !== monarch || it.deadAt !== undefined || it.flags & (FLAG.open | FLAG.stunned | FLAG.leaving)) return;
   const tell = it.state === 'tell';
   if (!tell && it.state !== 'strike') return;
@@ -30,7 +30,11 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   function seam(px: number, py: number, length: number, depth: number, angle: number, colour: number) {
     const u = (px - 254)*sx, v = (py - 264)*sy;
     const a = Math.atan2(sy*Math.sin(angle), sx*Math.cos(angle));
-    sink.add('disc', x + c*u - s*v, y + s*u + c*v, length*scale, depth*scale, rot + a, colour, 1);
+    // Each socket follows its own foot-relative row. The final bend is
+    // already in world axes, including the mirrored shoulder recoil.
+    const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from)/(bend.to - bend.from))) : 0;
+    sink.add('disc', x + c*u - s*v + k*(bend?.dx ?? 0), y + s*u + c*v + k*(bend?.dy ?? 0),
+      length*scale, depth*scale, rot + a, colour, 1);
   }
 
   if (lance) {

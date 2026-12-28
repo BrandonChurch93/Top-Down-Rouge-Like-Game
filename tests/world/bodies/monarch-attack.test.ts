@@ -1,10 +1,33 @@
 import { expect, it } from 'vitest';
+import { bendWeight } from '../../../src/scenes/level/bend';
 import { ticksOf } from '../../../src/sim/contract/ticks';
+import { lordHitLA6 } from '../../../src/world/bodies/lord-hit-la6';
 import { monarchAttack } from '../../../src/world/bodies/monarch-attack';
 import { FLAG } from '../../../src/world/sheets/words';
 import { item, recorder } from '../marks/raster';
 
 const look = 'enemy_la6_the_ashen_monarch';
+
+it('keeps lance flutes, braking censer and bellows on their painted rows during a mirrored hit', () => {
+  for (const [card, state, at] of [['A1', 'tell', 45], ['A1', 'strike', 2], ['A1', 'strike', 59],
+    ['A7', 'tell', 15], ['A7', 'strike', 10]] as const) {
+    const picture = card === 'A7' ? 3 : 1;
+    const actor = item('enemy', { form: 'boss', look, picture, card, state, stateSince: 0, until: 60 });
+    const key = 'field-la6/' + look + (picture === 3 ? '_phase3_' : '_') + state;
+    const rot = -.17, bend = lordHitLA6(actor, key, -508, 264, rot, 1/3)!;
+    const flat = recorder(0, at), hit = recorder(0, at);
+    monarchAttack(actor, flat.sink, key, 0, 0, -508, 264, 0);
+    monarchAttack(actor, hit.sink, key, 3, 5, -508, 264, rot, bend);
+    expect(hit.parts).toHaveLength(flat.parts.length);
+    expect(hit.parts.length).toBeGreaterThan(0);
+    flat.parts.forEach((p, i) => {
+      const k = bendWeight(bend, p.y), moved = hit.parts[i]!;
+      expect(moved.x).toBeCloseTo(3 + p.x*Math.cos(rot) - p.y*Math.sin(rot) + k*bend.dx, 8);
+      expect(moved.y).toBeCloseTo(5 + p.x*Math.sin(rot) + p.y*Math.cos(rot) + k*bend.dy, 8);
+      expect([moved.sx, moved.sy, moved.colour]).toEqual([p.sx, p.sy, p.colour]);
+    });
+  }
+});
 function paint(card: string, at: number, duration: number, state = 'strike', flags = 0, sign = 1) {
   const { sink, parts } = recorder(0, 100 + at);
   const key = 'field-la6/' + look + (card === 'A7' ? '_phase3_' : '_') + state;

@@ -1,9 +1,37 @@
 import { expect, it } from 'vitest';
 import { queenAttack } from '../../../src/world/bodies/queen-attack';
+import { lordHitLA7 } from '../../../src/world/bodies/lord-hit-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordBody, lordFixture, own, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('pins the Queen’s wand, wrists and mirror to their own hit rows after mirror and lean', () => {
+  const look = 'enemy_la7_the_gloaming_queen';
+  const w = -206, h = 320, rot = 0.21;
+  function draw(picture: number) {
+    const key = 'field-la7/' + look + (picture === 1 ? '' : '_phase' + picture) + '_tell';
+    const body = item('enemy', { look, form: 'boss', picture, state: 'tell',
+      card: picture === 3 ? 'G8' : 'G1', stateSince: 0, until: 100 });
+    const bend = lordHitLA7(body, key, w, h, rot, 1 / 3)!;
+    const { sink, parts } = recorder(0, 95);
+    queenAttack(body, sink, key, 0, 0, w, h, rot, bend);
+    function check(p: typeof parts[number], u: number, v: number, share: number, inset = 0) {
+      const x = 103 - u, y = v - 320;
+      expect(p.x - inset * Math.cos(p.rot)).toBeCloseTo(x * Math.cos(rot) - y * Math.sin(rot) + bend.dx * share, 8);
+      expect(p.y - inset * Math.sin(p.rot)).toBeCloseTo(x * Math.sin(rot) + y * Math.cos(rot) + bend.dy * share, 8);
+    }
+    return { parts, check, bud: parts.find(p => p.colour === 0xffdda1)! };
+  }
+  const low = draw(1), high = draw(2), court = draw(3);
+  low.check(low.bud, 8, 253, 0);
+  high.check(high.bud, 61, 49, 1);
+  court.check(court.parts.find(p => p.shape === 'diamond' && p.colour === 0xe6d9c1 && p.sx === 39)!, 194, 57, 1);
+  const threads = court.parts.filter(p => p.shape === 'box' && p.colour === 0xe6d9c1);
+  // Each silver thread extends half a pixel past its wrist at either end.
+  court.check(threads[0]!, 80, 99, 40 / 79, (threads[0]!.sx - 1) / 2);
+  court.check(threads[1]!, 186, 90, 49 / 79, (threads[1]!.sx - 1) / 2);
+});
 
 it('keeps Thorn Courtesy separate from the two true Last Court gestures and closes both in the gap', () => {
   const f = lordFixture({ land: 7 });
