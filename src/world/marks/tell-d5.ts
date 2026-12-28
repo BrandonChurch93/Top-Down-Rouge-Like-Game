@@ -1,0 +1,50 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
+import type { Widths } from './paint';
+import { laneFrame, type Card } from './shapes';
+
+/** Crossed Horizons. The sim clips each chord in increasing aim order;
+ * both stone arrows point toward the second end, even on a reversed axis. */
+export function horizonsTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+  const beat = it.strikeBeat;
+  if (card.kind !== 'lane' || (beat !== 1 && beat !== 2)) return false;
+  const { len, turn, reach } = laneFrame(card);
+  const inset = w.dark + w.pale;
+  const start = inset - (card.square ? reach : 0);
+  const run = len - 2 * start;
+  const half = card.r - inset;
+  const edge = w.surround;
+  const head = Math.min(0.48, half * 1.5, run / 4);
+  const shaft = head * 0.56;
+  if (!(shaft > 2 * edge + w.pale) || !Number.isFinite(run + turn)) return false;
+
+  // Fit whole signs between the rims. Each has its own travel space so a
+  // clipped or wrapping dash never makes beat two look like beat one.
+  const count = Math.min(10, Math.max(1, Math.floor(run / (5.5 * head))));
+  const cell = run / count;
+  const tail = cell * 0.49;
+  const gap = beat === 2 ? Math.max(2 * edge, tail * 0.18) : 0;
+  const dash = (tail - gap) / beat;
+  if (dash <= 2 * edge) return false;
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const t = it.t > 0 ? Math.min(1, it.t) : 0;
+  const travel = (it.flags & REDUCE_MOTION_BIT) !== 0 ? 0.5 : t;
+  const place = (shape: 'box' | 'tri', at: number, length: number, width: number, colour: number, alpha: number) => {
+    sink.add(shape, card.x + ux * at, card.y + uy * at, length, width, turn, colour, alpha);
+  };
+  for (let k = 0; k < count; k++) {
+    const base = start + k * cell + travel * (cell - tail - head);
+    const strength = Math.max(0, Math.min(1, t * count - k));
+    for (let j = 0; j < beat; j++) {
+      const at = base + j * (dash + gap) + dash / 2;
+      place('box', at, dash, shaft, n.edge, 1);
+      place('box', at, dash - 2 * edge, shaft - 2 * edge, n.palette.core, n.stripeStrength);
+      place('box', at, dash - 2 * edge, shaft - 2 * edge, n.palette.bright, 0.52 + 0.48 * strength);
+    }
+    const tip = base + tail + head / 2;
+    place('tri', tip, head, head * 1.2, n.edge, 1);
+    place('tri', tip - edge / 2, head - 3 * edge, (head - 3 * edge) * 1.2, n.palette.bright, 1);
+  }
+  return true;
+}
