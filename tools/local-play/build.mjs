@@ -7,6 +7,7 @@ import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSyn
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { layoutScript } from '../../pipeline/art/boot-list.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -49,9 +50,10 @@ await build({
   plugins: [{
     name: 'local-play-only',
     config(config) {
-      // The default groups rely on the replay entry importing the rules.
-      // Let Vite order the live-only graph so world reads initialized data.
-      delete config.build.rollupOptions.output.codeSplitting;
+      // Keep each screen's layouts with their packed data rather than making
+      // a separate request per pose. Leave live game initialization to Vite:
+      // the other groups expect the replay entry to import the rules first.
+      config.build.rollupOptions.output.codeSplitting = { groups: [{ name: layoutScript, priority: 5 }] };
     },
     transformIndexHtml: {
       order: 'pre',
