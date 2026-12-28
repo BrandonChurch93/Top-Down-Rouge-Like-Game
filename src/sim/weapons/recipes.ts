@@ -129,7 +129,15 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   // The fused item takes the earlier parent slot; the other slot is emptied (D4).
   const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
   const keep = build.weapons[at[0]!]!;
+  const orbit = ready.into === 'comet_flail' ? carried(build, 'spiked_flail')?.own : undefined;
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own: {} };
+  // The first ball continues its pass. Neither an evolved second ball nor any progress toward
+  // the Comet's first full-circle cast comes with it.
+  if (orbit && typeof orbit['angle'] === 'number') {
+    const own = build.weapons[at[0]!]!.own;
+    own['angle'] = orbit['angle'];
+    if (orbit['gate']) own['gate'] = structuredClone(orbit['gate']);
+  }
   build.weapons.splice(at[1]!, 1);
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
   // so the two ids are added here.
