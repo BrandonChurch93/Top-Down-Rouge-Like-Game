@@ -15,6 +15,7 @@ import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
+import { beastMarks } from './beast-marks';
 
 /** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
 export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; ay: number } | null;
@@ -22,11 +23,6 @@ export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; 
 export const PACK = 'common';
 export const MOUNT = 'mount-destrier';
 export const KNIGHT = 'rider';
-// Horse-shaped frost, hair, armour and hoof cuts do not fit other species.
-// Use the creature's own alpha for those colours; Holy's free-standing wings and halo still fit.
-const SPECIES_COLOUR: Readonly<Record<string, number>> = {
-  frost: 0x92dfff, storm: 0x93a3f5, steel: 0xe7e9ed, fire: 0xf77604, blight: 0xb5cb43,
-};
 /** The contact shadow every body stands on (assets-src/body-common/, made by code). */
 export const SHADOW_FRAME = 'body-common/shadow';
 /**
@@ -1226,15 +1222,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
-      if (part === species && item.look) {
-        for (const word of item.look.split(' ')) {
-          const colour = SPECIES_COLOUR[word.slice(0, -1)];
-          const rank = Number(word.slice(-1));
-          if (colour !== undefined && rank > 0) {
-            shape(part, key, xAt(at), yAt(at), rot, colour, 0.06 * rank, undefined, true);
-          }
-        }
-      }
+      if (part === species && item.look) beastMarks(sink, part, key, item.look, baseFrame, xAt(at), yAt(at), w, rot);
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
         if (look.auraGlaze > 0) one(`${part}/rim-${key}`, at, rot, look.auraGlaze * left, p.aura.gold);

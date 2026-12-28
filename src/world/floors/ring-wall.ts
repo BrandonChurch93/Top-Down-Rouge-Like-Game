@@ -347,12 +347,49 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);
 };
 
+// Bridge locks can put a Runner's exits on the sides. Later lands have their own
+// painted gate but no palisade: leave the arena band's gap and the rest of it alone.
+function sideGatePainter(pack: string): WorldPainter {
+  const frame = 'walls-' + pack + '/gate';
+  const width = RING_GATE.widthL;
+  const band = proseNumber('boss_arena_band_L');
+  return (item, sink) => {
+    if (!item.gates?.length || !(item.size > 0)) return;
+    const dead = item.form === 'dead';
+    if (!dead && !(item.flags & FLAG.set)) return;
+    const fade = RING_WALL.fall.fadeFrom;
+    const alpha = dead ? 1 - clamp01((item.t - fade) / (1 - fade)) : clamp01(item.t);
+    if (!alpha || !frameInfo(frame)) return;
+    for (const gate of item.gates) {
+      const dx = Math.cos(gate.dir), dy = Math.sin(gate.dir);
+      if (Math.abs(dx) <= Math.abs(dy)) continue;
+      const mid = item.size + band / 2;
+      if (!gate.open) {
+        sink.picture(frame, item.x + mid * dx, item.y + mid * dy, width + 2 * RING_GATE.post.alongL,
+          band + 2 * RING_GATE.post.overL, gate.dir + TURN / 4, WHITE, alpha, 0.5, 0.5);
+        continue;
+      }
+      // Hinge at the curved band's centre line. Both leaves extend away
+      // from the ring and their inner edges stop at the full clear width.
+      const jamb = width / 2 + band / 2;
+      const along = Math.sqrt(Math.max(0, mid * mid - jamb * jamb));
+      for (const side of [-1, 1]) {
+        sink.picture(frame, item.x + along * dx - side * jamb * dy, item.y + along * dy + side * jamb * dx,
+          width / 2 * RING_GATE.leaf.share, band, gate.dir, WHITE, alpha, 0, 0.5);
+      }
+    }
+  };
+}
+
 /**
  * Name the wall's painter for the rings of its own land (index.ts, LANDS), for as long as the pack that holds
  * its pictures stands. Called by the floors' one call (index.ts, paintFloors).
  */
 export function paintRingWalls(): void {
   for (const land of LANDS) paint(PACK, RING_WALL_KIND, land, ANY, paintRingWall);
+  for (const pack of ['la2', 'la3', 'la4', 'la5', 'la6', 'la7', 'la8']) {
+    paint(pack, RING_WALL_KIND, '', ANY, sideGatePainter(pack));
+  }
 }
 
 /** Name it outright, with no pack (a test, a dev page). */

@@ -14,6 +14,60 @@ import { settingNumber } from '../../../src/data/settings';
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
 const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 
+it('keeps plain and tougher wolves independent through movement, attacks and falling', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const toughKey = 'field-la2-tough/' + look;
+  const frames: Record<string, PackJson['frames'][string]> = {};
+  for (const suffix of ['', '_stride', '_tell', '_strike', '_fall']) {
+    const pose = key + suffix;
+    frames[pose] = pack.frames[pose]!;
+    frames[toughKey + suffix] = { ...frames[pose]!, ax: 0.2, ay: 0.6, w: 17 };
+  }
+  const cuts = { ...pack, frames };
+  const plain = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular', id: 1,
+    size: 0.24, facing: -1 as const, flags: FLAG.flash });
+  const tough = { ...plain, picture: 2, id: 2 };
+  function pair(now = 0) {
+    const bodies: Parameters<WorldSink['picture']>[] = [];
+    const hits: string[] = [];
+    const sink: WorldSink = { now, add: () => { throw new Error('stand-in'); },
+      picture: (...args) => { bodies.push(args); }, shapeOf: name => { hits.push(name); } };
+    for (const item of [plain, tough]) {
+      hits.length = 0;
+      layItem(item, sink);
+      expect(hits.at(-1)).toBe(bodies.at(-1)![0]);
+      expect(bodies.at(-1)!.slice(8, 10)).toEqual(bodies[0]!.slice(8, 10));
+    }
+    return bodies.map(body => body[0]);
+  }
+  hold(cuts);
+  try {
+    expect(pair()).toEqual([key, toughKey]);
+    plain.speed = tough.speed = 3;
+    tough.id = 3; // Both on the forward half of their stride at tick zero.
+    expect(pair()).toEqual([key + '_stride', toughKey + '_stride']);
+    plain.speed = tough.speed = 0;
+    for (const state of ['tell', 'strike']) {
+      plain.state = tough.state = state;
+      expect(pair()).toEqual([key + '_' + state, toughKey + '_' + state]);
+    }
+    for (const form of ['event', 'child']) {
+      tough.form = form;
+      expect(pair()[1]).toBe(toughKey + '_strike');
+    }
+    for (const form of ['boss', 'elite', 'namedElite', 'lord']) {
+      tough.form = form;
+      expect(pair()[1]).not.toContain('-tough/');
+    }
+    tough.form = 'regular';
+    plain.deadAt = tough.deadAt = 0;
+    const settled = Math.ceil(ticksOf(regularClipTable().deathS) * 0.65);
+    expect(pair(settled)).toEqual([key + '_fall', toughKey + '_fall']);
+    drop({ ...pack, frames: { [toughKey + '_fall']: frames[toughKey + '_fall']! } });
+    expect(pair(settled)).toEqual([key + '_fall', key + '_fall']);
+  } finally { drop(cuts); }
+});
+
 it('shows a live strike through six recovery ticks without requiring a rendered impact', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const strike = key + '_strike', base = pack.frames[key]!;

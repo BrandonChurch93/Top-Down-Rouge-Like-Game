@@ -149,6 +149,14 @@
    "height": 790,
    "bytes": 1618002,
    "sha256": "8faaaa98c68fff6ae100cb3a0f620790c5796c63205fd112ffdaa0535e0bf05a"
+  },
+  {
+   "file": "field-la4-tough.webp",
+   "group": "field-tough",
+   "width": 990,
+   "height": 1662,
+   "bytes": 945372,
+   "sha256": "8cea7e6a3c27d78581101f255bc152c5cc77fed6351b086c4a1725248afa2cad"
   }
  ],
  "parts": {
@@ -192,6 +200,11 @@
   "walls-la4": {
    "sizeL": 1,
    "pxPerL": 98.534446
+  },
+  "field-la4-tough": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
   }
  },
  "frames": {
@@ -5211,6 +5224,756 @@
    "from": [
     "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png"
    ]
+  },
+  "field-la4-tough/enemy_la4_dune_wyrmling": {
+   "sheet": 19,
+   "x": 3,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_wyrmling_fall": {
+   "sheet": 19,
+   "x": 195,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_wyrmling_stride": {
+   "sheet": 19,
+   "x": 387,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_wyrmling_strike": {
+   "sheet": 19,
+   "x": 579,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_wyrmling_tell": {
+   "sheet": 19,
+   "x": 771,
+   "y": 3,
+   "w": 186,
+   "h": 192,
+   "wL": 1.887665,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_wyrmling_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_mirage_priest": {
+   "sheet": 19,
+   "x": 3,
+   "y": 201,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_mirage_priest_fall": {
+   "sheet": 19,
+   "x": 185,
+   "y": 201,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_mirage_priest_stride": {
+   "sheet": 19,
+   "x": 367,
+   "y": 201,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_mirage_priest_strike": {
+   "sheet": 19,
+   "x": 549,
+   "y": 201,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_mirage_priest_tell": {
+   "sheet": 19,
+   "x": 731,
+   "y": 201,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_mirage_priest_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sun_cult_archer": {
+   "sheet": 19,
+   "x": 3,
+   "y": 399,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sun_cult_archer_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 399,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sun_cult_archer_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 399,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sun_cult_archer_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 399,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sun_cult_archer_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 399,
+   "w": 192,
+   "h": 186,
+   "wL": 1.948557,
+   "hL": 1.887665,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sandstone_golem": {
+   "sheet": 19,
+   "x": 3,
+   "y": 591,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sandstone_golem_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 591,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sandstone_golem_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 591,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sandstone_golem_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 591,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sandstone_golem_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 591,
+   "w": 192,
+   "h": 175,
+   "wL": 1.948557,
+   "hL": 1.776029,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sandstone_golem_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_cinder_scarab": {
+   "sheet": 19,
+   "x": 3,
+   "y": 772,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_cinder_scarab_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 772,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_cinder_scarab_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 772,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_cinder_scarab_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 772,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_cinder_scarab_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 772,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_cinder_scarab_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_wraith": {
+   "sheet": 19,
+   "x": 3,
+   "y": 952,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_wraith_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 952,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_wraith_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 952,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_wraith_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 952,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_wraith_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 952,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_wraith_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_scorpion": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1132,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_scorpion_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1132,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_scorpion_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1132,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_scorpion_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1132,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_dune_scorpion_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1132,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_dune_scorpion_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_jackal_raider": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1302,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_jackal_raider_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1302,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_jackal_raider_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1302,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_jackal_raider_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1302,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_jackal_raider_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1302,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_jackal_raider_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_desert_roc_chick": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1435,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_desert_roc_chick_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1435,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_desert_roc_chick_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1435,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_desert_roc_chick_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1435,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_desert_roc_chick_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1435,
+   "w": 192,
+   "h": 123,
+   "wL": 1.948557,
+   "hL": 1.248294,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_desert_roc_chick_tell.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_skitterer": {
+   "sheet": 19,
+   "x": 3,
+   "y": 1564,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_skitterer_fall": {
+   "sheet": 19,
+   "x": 201,
+   "y": 1564,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer_fall.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_skitterer_stride": {
+   "sheet": 19,
+   "x": 399,
+   "y": 1564,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer_stride.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_skitterer_strike": {
+   "sheet": 19,
+   "x": 597,
+   "y": 1564,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer_strike.png"
+   ]
+  },
+  "field-la4-tough/enemy_la4_sand_skitterer_tell": {
+   "sheet": 19,
+   "x": 795,
+   "y": 1564,
+   "w": 192,
+   "h": 95,
+   "wL": 1.948557,
+   "hL": 0.96413,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/tough_la4.py",
+    "assets-src/field-la4/regular/enemy_la4_sand_skitterer_tell.png"
+   ]
   }
  },
  "looks": [
@@ -5770,7 +6533,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_strike.png": "cc9b77bb7ccfd99344e10992e45c61ba7091293bec26785c9b97f74d0cbbb363",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_tell.png": "b15ec98193c5f848e484264c2ddeb46171c1eaefec1c1b8b85b53fea6eb32327",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
-  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56"
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
+  "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -5913,7 +6677,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_strike.png": "cc9b77bb7ccfd99344e10992e45c61ba7091293bec26785c9b97f74d0cbbb363",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_tell.png": "b15ec98193c5f848e484264c2ddeb46171c1eaefec1c1b8b85b53fea6eb32327",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
-  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56"
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
+  "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -5942,7 +6707,16 @@
     4
    ],
    "memoryBytes": 8659200
+  },
+  "field-tough": {
+   "parts": [
+    "field-la4-tough"
+   ],
+   "sheets": [
+    19
+   ],
+   "memoryBytes": 6581520
   }
  },
- "memoryBytes": 57765952
+ "memoryBytes": 64347472
 }
