@@ -102,13 +102,17 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
   };
   // The ride's every true kill (G4); a count of before that key holds the kills by body alone, and they stand for it.
   const kills = tallies?.kills ?? Object.values(tallies?.slain ?? {}).reduce((sum, count) => sum + count, 0);
+  // Voluntary losses have no result page. Keep the field's exact G7 snapshot
+  // in the receipt before the paused ride is discarded or restarted.
+  const showsResult = end.route === CLEAR || end.route === 'death';
+  const fight = showsResult ? null : receiptOf(state)?.fight;
   return {
     level: String(start.level),
     route: end.route,
-    showsResult: end.route === CLEAR || end.route === 'death',
+    showsResult,
     gold: end.bankedGold,
     mountUsedId: start.loadout.mount,
-    end: structuredClone(end) as unknown as Json,
+    end: structuredClone(fight ? { ...end, fight } : end) as unknown as Json,
     ...(won !== null && won.mount !== '' ? { mountAwardedId: won.mount } : {}),
     // The ride's evidence for the deeds that count over all rides, on every route (catalogue l.156); a ride with none says so.
     evidence: { evolved: [...(tallies?.evolved ?? [])], fused: [...(tallies?.fused ?? [])], rises: state.stats.rises ?? 0 },
