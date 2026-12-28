@@ -1,0 +1,36 @@
+import type { BombardierOwn } from '../../sim/boss/bombardier';
+import type { CrossfireOwn } from '../../sim/boss/bombardier-la6';
+import type { BossFight, Enemy } from '../../sim/contract/index';
+import { FLAG, type DrawItem } from './kinds';
+
+/** Refine the shared fight pose after the scene has flagged each Warden's own opening. */
+export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
+  const loop = fight.own.bombardier as unknown as BombardierOwn | undefined;
+  if (!loop || fight.stage !== 'fight') return;
+  const cannon = e.id === fight.enemyId;
+  if (!cannon && e.id !== loop.twin?.id) return;
+
+  if (it.flags & FLAG.open) {
+    it.state = 'opening';
+    // A Crossfire on Hammer does not interrupt Cannon's attack clock.
+    const cross = fight.own['bombardier.la6'] as unknown as CrossfireOwn | undefined;
+    const stagger = !cannon && loop.phase !== 'opening';
+    it.stateSince = stagger ? (cross?.struck === e.id ? cross.at : undefined) : loop.from;
+    it.until = cannon ? fight.openUntil : stagger ? loop.twin?.openUntil : loop.until;
+    return;
+  }
+
+  const action = loop.phase === 'windup' || loop.phase === 'tell' ||
+    loop.phase === 'strike' || loop.phase === 'recovery';
+  const acts = loop.attack === 'barrel' || (cannon ? loop.attack === 'lob'
+    : loop.attack === 'roll' || loop.attack === 'ring');
+  if (action && acts) {
+    it.state = loop.phase;
+    it.stateSince = loop.from;
+    it.until = loop.until;
+  } else {
+    // No inherited release, backswing or opening on the other body.
+    it.state = 'rest';
+    it.stateSince = it.until = undefined;
+  }
+}
