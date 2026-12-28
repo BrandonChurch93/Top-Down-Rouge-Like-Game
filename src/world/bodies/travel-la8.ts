@@ -60,7 +60,8 @@ export function travelBendLA8(item: WorldItem, sink: WorldSink, key: string,
       return shift(.15, .4, .034*Math.cos(a), .021 - .064*Math.sin(a)**2);
     }
     case 'enemy_la8_treasury_chariot': {
-      if (state !== 'run') return;
+      // The escape drops the rail route, not the horse's running gait.
+      if (state !== 'run' && state !== 'gate') return;
       // The driver pulls against the reins; the wheels never ride the bend.
       const a = seconds * 2*Math.PI * 2.8;
       return shift(.4, .75, -.05*Math.cos(a), .034*Math.sin(a) + .012*Math.sin(2*a));
