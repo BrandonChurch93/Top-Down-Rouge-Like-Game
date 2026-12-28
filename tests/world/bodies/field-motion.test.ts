@@ -6,7 +6,7 @@ import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
 import { drop, dropGroup, hold, type PackJson } from '../../../src/world/sheets/pack';
-import { edgeAndShadow, regularClipTable } from '../../../src/world/bodies/plan';
+import { edgeAndShadow, eliteClipTable, flierClipTable, heavyClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { settingNumber } from '../../../src/data/settings';
@@ -247,6 +247,130 @@ it('shows a live strike through six recovery ticks without requiring a rendered 
     drop(poses);
     expect(draw('strike').body[0]).toBe(lordKey);
   } finally { drop(poses); drop(pack); }
+});
+
+it('folds the last arrow and veteran lunge into the landing without restarting a live attack', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const archer = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'regular',
+    look: 'enemy_la2_thorn_archer', picture: 2, size: .24, flags: FLAG.flash,
+    x: 3, y: 4, deadAt: 100, stateSince: 95, until: 120, card: 'Single Bolt, Skirmisher' });
+  const base = 'field-la2-tough/' + archer.look;
+  hold(pack);
+  try {
+    for (const diedIn of ['tell', 'strike', 'recover']) {
+      const dead = { ...archer, diedIn };
+      const pose = base + (diedIn === 'tell' ? '_tell' : '_strike');
+      expect(fieldDraw(dead, 100).body[0]).toBe(pose);
+      const { body, masks, parts } = fieldDraw(dead, 105);
+      expect(body[0]).toBe(pose);
+      expect(body[12]!.dy).toBeGreaterThan(0);
+      expect(masks.at(-1)![11]).toEqual(body[12]);
+      expect(parts).toEqual([]);
+      const floor = fieldDraw(dead, 107).body;
+      expect(floor[0]).toBe(base + '_fall');
+      expect(floor[12]).toBeUndefined();
+    }
+    expect(fieldDraw({ ...archer, diedIn: 'recover', stateSince: 94 }, 103).body[0]).toBe(base);
+    expect(fieldDraw({ ...archer, diedIn: 'tell', until: 99 }, 103).body[0]).toBe(base);
+    for (const flags of [FLAG.reduceMotion, FLAG.stunned]) {
+      expect(fieldDraw({ ...archer, flags, diedIn: 'tell' }, 105).body[12]).toBeUndefined();
+    }
+    const alpha = { ...archer, look: 'enemy_la2_alpha_dire_wolf', form: 'namedElite',
+      flags: FLAG.flash | FLAG.veteran, diedIn: 'charge', card: 'Triple Briar Lunge, Alpha Dire Wolf' };
+    const { body, masks, parts } = fieldDraw(alpha, 108);
+    expect(body[0]).toBe('field-la2-veteran/' + alpha.look + '_strike');
+    expect(body[12]).toBeDefined();
+    expect(masks.length).toBeGreaterThan(1);
+    for (const mask of masks) expect(mask[11]).toBe(body[12]);
+    expect(parts).toEqual([]);
+  } finally { drop(pack); }
+});
+
+it('keeps the last live foot through a kill, but never invents a stride mid-arrival', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const wolf = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'regular', look,
+    size: .24, id: 2, x: 6, y: 3, speed: 3, since: 100, heldTicks: 12 });
+  hold(pack);
+  try {
+    const dead = { ...wolf, speed: 0, heldTicks: undefined, lastMoveSpeed: 3, lastMoveHeldTicks: 12 };
+    expect(fieldDraw({ ...dead, deadAt: 113 }, 116).body[0]).toBe(key);
+    // Kill on the exact tick the live animal would change feet.
+    let at = 137;
+    while (at < 220 && !(fieldDraw(wolf, at - 1).body[0] === key + '_stride' &&
+        fieldDraw(wolf, at).body[0] === key)) at++;
+    expect(at).toBeLessThan(220);
+    for (const offset of [0, 3, 6]) {
+      const { body } = fieldDraw({ ...dead, deadAt: at }, at + offset);
+      expect(body[0]).toBe(key + '_stride');
+      expect(body[2]).toBe(wolf.y);
+    }
+    expect(fieldDraw({ ...dead, deadAt: at, flags: FLAG.reduceMotion }, at + 2).body[0]).toBe(key);
+    expect(fieldDraw({ ...dead, deadAt: at }, at + 7).body[0]).toBe(key + '_fall');
+  } finally { drop(pack); }
+});
+
+it('closes a hovering wing onto its shadow and retires each body on its own clip clock', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const owl = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'regular', id: 2,
+    look: 'enemy_la2_night_owlkin', x: 6, y: 4, speed: 0, size: .24, since: 100, heldTicks: 20 });
+  const dead = { ...owl, heldTicks: undefined, deadAt: 131, lastMoveSpeed: 0, lastMoveHeldTicks: 20, state: 'aloft' };
+  hold(pack); hold(common);
+  try {
+    const live = fieldDraw(owl, 130).body;
+    expect(live[0]).toContain('_stride');
+    expect(fieldDraw(dead, 131).body.slice(0, 3)).toEqual(live.slice(0, 3));
+    const middle = fieldDraw(dead, 135);
+    expect(middle.body[0]).toBe(live[0]);
+    expect(middle.body[2]).toBeGreaterThan(live[2]);
+    expect(middle.body[2]).toBeLessThan(owl.y);
+    expect(middle.pictures[0]![2]).toBe(owl.y);
+    expect(middle.body[12]).toBeDefined();
+    const landed = fieldDraw(dead, 131 + Math.ceil(.35 * ticksOf(flierClipTable().deathS))).body;
+    expect(landed[0]).toContain('_fall');
+    expect(landed[2]).toBe(owl.y);
+    expect(landed[12]).toBeUndefined();
+    for (const [skin, form, table] of [
+      [look, 'regular', regularClipTable()], ['enemy_la2_relic_stag', 'regular', heavyClipTable()],
+      [owl.look, 'regular', flierClipTable()], [owl.look, 'elite', eliteClipTable()],
+    ] as const) {
+      const row = { ...owl, form, look: skin, deadAt: 100 };
+      const end = 100 + ticksOf(table.deathS);
+      expect(fieldDraw(row, end - 1).body[0]).toContain('_fall');
+      expect(fieldDraw(row, end).pictures).toEqual([]);
+    }
+  } finally { drop(common); drop(pack); }
+});
+
+it('holds the actual Dread attack or open pose through hitstop, including both Forge roles', () => {
+  const wood = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const forge = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8')) as PackJson;
+  const start = 100 + ticksOf(settingNumber('boss_death_hitstop_s'));
+  const landing = start + Math.ceil(.35 * ticksOf(settingNumber('boss_death_fall_s')));
+  const boss = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'boss', size: .6, picture: 2,
+    x: 6, y: 3, deadAt: 100, stateSince: 88, until: 148, diedIn: 'tell', flags: FLAG.flash });
+  const twins = 'enemy_la6_twin_forge_wardens', sentinel = 'enemy_la2_hollow_sentinel';
+  hold(wood); hold(forge);
+  try {
+    for (const [row, root, cut] of [
+      [{ ...boss, look: sentinel }, 'field-la2-dread/' + sentinel, '_tell'],
+      [{ ...boss, look: sentinel, flags: FLAG.open | FLAG.flash }, 'field-la2-dread/' + sentinel, '_open'],
+      [{ ...boss, look: twins }, 'field-la6-dread/' + twins + '_cannon', '_tell'],
+      [{ ...boss, look: twins, form: 'part', diedIn: 'slam' }, 'field-la6-dread/' + twins + '_hammer', '_strike'],
+    ] as const) {
+      const first = fieldDraw(row, 100).body;
+      expect(first[0]).toBe(root + cut);
+      expect(first[12]).toBeUndefined();
+      expect(fieldDraw(row, start - 1).body).toEqual(first);
+      const { body, masks } = fieldDraw(row, landing - 2);
+      expect(body[0]).toBe(first[0]);
+      expect(body[12]!.dy).toBeGreaterThan(0);
+      expect(masks.at(-1)![11]).toBe(body[12]);
+      const floor = fieldDraw(row, landing).body;
+      expect(floor[0]).toBe(root + '_fall');
+      expect(floor[12]).toBeUndefined();
+    }
+  } finally { drop(forge); drop(wood); }
 });
 
 it('grounds the Dire Wolf and phase-three Warden after impact, then fades their real fallen cuts', () => {

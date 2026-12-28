@@ -23,8 +23,9 @@ import { baronAttack } from './baron-attack';
 import { cargoLA2 } from './cargo-la2';
 import { cargoLA3 } from './cargo-la3';
 import { cargoLA7 } from './cargo-la7';
-import { fieldArrival, fieldBend, fieldPace } from './field-bends';
-import { isFlier, paceCycle } from './pace-clock';
+import { bossLethalCut } from './fall-boss';
+import { fieldArrival, fieldBend, fieldFall, fieldPace } from './field-bends';
+import { gaitOf, isFlier, paceCycle } from './pace-clock';
 import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
 import { fuseLate } from './fuse-late';
@@ -54,8 +55,8 @@ import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
 import {
-  bodyRadiusL, drawnLengthL, edgeAndShadow, eliteClipTable, HIT_LOOK,
-  hitLookOf, reducedHitTint, regularClipTable, stepHz,
+  bodyRadiusL, drawnLengthL, edgeAndShadow, HIT_LOOK,
+  hitLookOf, reducedHitTint, stepHz,
 } from './plan';
 import { eliteLines, frozenOf, SHADOW_FRAME } from './regular';
 import { paintTreantSeam } from './treant-seam';
@@ -106,7 +107,6 @@ function styles() {
     ({ r: bodyRadiusL(name), h: drawnLengthL(name) }));
   return {
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
-    normal: ticksOf(regularClipTable().deathS), elite: ticksOf(eliteClipTable().deathS),
     arrival: ticksOf(settingNumber('arrival_grace_s')),
     stop: ticksOf(settingNumber('boss_death_hitstop_s')),
     finaleStep: ticksOf(settingNumber('lord_death_key_every_s')),
@@ -136,6 +136,25 @@ function forgeStand(base: string, item: WorldItem) {
   const key = (item.picture === 2 ? base.replace('/', '-dread/') : base) + role;
   const frame = frameInfo(key);
   if (frame && frame.w > 0 && frame.h > 0) return { key, frame };
+}
+
+function striking(state: string | undefined): boolean {
+  return state === 'strike' || state === 'charge' || state === 'slam';
+}
+
+function releasing(state: string | undefined, since: number | undefined, at: number): boolean {
+  return (state === 'recover' || state === 'recovery') && since !== undefined && at >= since && at - since < 6;
+}
+
+// Keep the last attack painting, not its live effects or a running attack clock.
+function lethalAttack(item: WorldItem, base: string): string | undefined {
+  const { deadAt, diedIn, stateSince, until } = item;
+  if (deadAt === undefined || !diedIn || (stateSince !== undefined && deadAt < stateSince) ||
+      (until !== undefined && deadAt > until)) return;
+  if (diedIn === 'tell') return base + '_tell';
+  if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(diedIn, stateSince, deadAt))) {
+    return base + '_strike';
+  }
 }
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
@@ -223,13 +242,15 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const flight = free && orbit ? wingBeat(item, now) : undefined;
   let lean = 0, stretch = 1, lift = orbit ? .16 : air ? .42 : 0;
   let cycle: number | undefined, travelStride: number | undefined, idleBeat: number | undefined;
+  let fallProgress: number | undefined, lastStroke: number | undefined;
+  let tierResolved = false;
   let finale = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
   if (dead || item.state === 'dying') {
     // Lords play the fall while alive in the dying phase. deadAt starts
     // their final fade, not a second fall from an upright pose.
     const age = now - (item.deadAt ?? now);
-    const life = lord ? s.fall : big ? s.stop + s.fall : elite ? s.elite : s.normal;
+    const life = lord ? s.fall : big ? s.stop + s.fall : gaitOf(item.look, elite).deathTicks;
     if (dead && age >= life) return;
     const stop = big && !lord ? s.stop : 0;
     const fall = !dead ? phase : lord ? 1 : clamp((age - stop) / Math.max(1, life - stop));
@@ -252,9 +273,44 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = 0;
       if (!quiet) stretch -= 0.08 * (1 - clamp((fall - landing) / 0.22));
     } else {
+      const drop = clamp(fall / landing);
+      const wave = (item.form === 'regular' || elite) && item.splitterAge === undefined;
+      if (dead && !lord && (wave || boss) && !figure && !item.glamour && !(item.flags & FLAG.leaving)) {
+        const struck = boss ? bossLethalCut(item, baseKey) : lethalAttack(item, baseKey);
+        if (struck) {
+          // The live attack is scaled on its plain canvas. A Dread boss has
+          // already selected its own paint, including the role of either Twin.
+          const pose = frameInfo(dread ? struck.replace('-dread/', '/') : struck);
+          if (pose && pose.w > 0 && pose.h > 0) {
+            key = struck;
+            frame = pose;
+            tierResolved = boss;
+          }
+        } else if (wave && !item.diedIn && item.lastMoveSpeed !== undefined) {
+          // The scene stops dead bodies. Sample their final live foot or wing
+          // just once in simulation time, regardless of how late we draw.
+          const last = item.deadAt! - 1;
+          const hovering = isFlier(item.look, elite);
+          if (hovering) lift = .16;
+          if (!quiet && !(item.flags & FLAG.stunned)) {
+            const live = { ...item, speed: item.lastMoveSpeed, heldTicks: item.lastMoveHeldTicks,
+              deadAt: undefined, state: undefined };
+            if (hovering) {
+              lastStroke = wingBeat(live, last).cycle;
+              lift += .032 * Math.sin(2 * Math.PI * lastStroke);
+            } else {
+              const age = live.since === undefined ? -1 : last - live.since - (live.heldTicks ?? 0);
+              const arriving = !air && age >= 0 && age < s.arrival &&
+                fieldArrival(live, baseKey, face * frame.w, frame.h, 0, age / s.arrival);
+              if (!arriving) lastStroke = paceCycle(live, last);
+            }
+          }
+        }
+        if (!quiet && !(item.flags & FLAG.stunned) && fall > 0 && fall < landing) fallProgress = drop;
+      }
       lean = quiet ? 0 : -0.95 * fall * fall;
       stretch -= (quiet ? 0.12 : 0.57) * fall;
-      lift *= 1 - fall;
+      lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
   } else if (item.raiseRise !== undefined && !figure) {
@@ -272,11 +328,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (cut && cut.w > 0 && cut.h > 0) key = openKey;
     lift = 0;
   } else if (!held) {
-    const striking = item.state === 'strike' || item.state === 'charge' || item.state === 'slam';
+    const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
-    const release = (item.state === 'recover' || item.state === 'recovery')
-      && item.stateSince !== undefined && elapsed >= 0 && elapsed < 6;
-    if ((striking || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
+    const release = releasing(item.state, item.stateSince, now);
+    if ((strike || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
       if (cut && cut.w > 0 && cut.h > 0) {
@@ -302,7 +357,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const load = Math.min(1, phase * 1.4);
       lean = -0.16 * load;
       stretch -= 0.12 * load;
-    } else if (striking) {
+    } else if (strike) {
       lean = 0.24 - 0.13 * phase;
       stretch += 0.07 * (1 - phase);
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
@@ -353,7 +408,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const age = item.since === undefined ? -1 : now - item.since - (item.heldTicks ?? 0);
   const arrival = free && !air && !orbit && key === baseKey && age >= 0 && age < s.arrival
     ? fieldArrival(item, key, w, frame.h * scale * stretch, face * lean, age / s.arrival) : undefined;
-  const stroke = flight?.cycle ?? cycle;
+  const stroke = flight?.cycle ?? cycle ?? lastStroke;
   if (!arrival && stroke !== undefined && stroke < .5) {
     const next = key + '_stride';
     const cut = frameInfo(next);
@@ -380,7 +435,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const fallback = frameInfo(stand);
       if (fallback && fallback.w > 0 && fallback.h > 0) key = stand;
     }
-  } else if (tier) {
+  } else if (tier && !tierResolved) {
     const tierKey = key.replace('/', '-' + tier + '/');
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
@@ -408,7 +463,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
   const land = item.look[8]!;
-  const bend = active && canAct && !(orbit && !flight)
+  const bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
+    : active && canAct && !(orbit && !flight)
     ? pace ?? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;

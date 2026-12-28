@@ -105,46 +105,78 @@ import { travelBendLA8 } from './travel-la8';
 import { lordBendLA8 } from './lord-la8';
 import { vulnerableLA8 } from './vulnerable-la8';
 import { counterLA8 } from './counter-la8';
+import { fallLA2 } from './fall-la2';
+import { bossFallLA2 } from './boss-fall-la2';
+import { fallLA3 } from './fall-la3';
+import { bossFallLA3 } from './boss-fall-la3';
+import { fallLA4 } from './fall-la4';
+import { bossFallLA4 } from './boss-fall-la4';
+import { fallLA5 } from './fall-la5';
+import { bossFallLA5 } from './boss-fall-la5';
+import { fallLA6 } from './fall-la6';
+import { bossFallLA6 } from './boss-fall-la6';
+import { fallLA7 } from './fall-la7';
+import { bossFallLA7 } from './boss-fall-la7';
+import { fallLA8 } from './fall-la8';
+import { bossFallLA8 } from './boss-fall-la8';
 
 type Region = Readonly<Record<'dive' | 'shove' | 'melee' | 'entry' | 'boss' | 'release' | 'travel' | 'lord'
-  | 'vulnerable' | 'counter' | 'bolt', typeof diveBendLA2> & { pace: typeof paceLA2; arrive: typeof arriveLA2 }>;
+  | 'vulnerable' | 'counter' | 'bolt', typeof diveBendLA2> & {
+    pace: typeof paceLA2; arrive: typeof arriveLA2; fall: typeof fallLA2; bossFall: typeof bossFallLA2;
+  }>;
 const poses: Readonly<Partial<Record<string, Region>>> = {
   '2': {
     dive: diveBendLA2, shove: shoveBendLA2, melee: meleeBendLA2,
     entry: entryBendLA2, boss: bossBendLA2, release: releaseBendLA2, travel: travelBendLA2, lord: lordBendLA2,
     vulnerable: vulnerableLA2, counter: counterLA2, bolt: boltBendLA2, pace: paceLA2, arrive: arriveLA2,
+    fall: fallLA2, bossFall: bossFallLA2,
   },
   '3': {
     dive: diveBendLA3, shove: shoveBendLA3, melee: meleeBendLA3,
     entry: entryBendLA3, boss: bossBendLA3, release: releaseBendLA3, travel: travelBendLA3, lord: lordBendLA3,
     vulnerable: vulnerableLA3, counter: counterLA3, bolt: boltBendLA3, pace: paceLA3, arrive: arriveLA3,
+    fall: fallLA3, bossFall: bossFallLA3,
   },
   '4': {
     dive: diveBendLA4, shove: shoveBendLA4, melee: meleeBendLA4,
     entry: entryBendLA4, boss: bossBendLA4, release: releaseBendLA4, travel: travelBendLA4, lord: lordBendLA4,
     vulnerable: vulnerableLA4, counter: counterLA4, bolt: boltBendLA4, pace: paceLA4, arrive: arriveLA4,
+    fall: fallLA4, bossFall: bossFallLA4,
   },
   '5': {
     dive: diveBendLA5, shove: shoveBendLA5, melee: meleeBendLA5,
     entry: entryBendLA5, boss: bossBendLA5, release: releaseBendLA5, travel: travelBendLA5, lord: lordBendLA5,
     vulnerable: vulnerableLA5, counter: counterLA5, bolt: boltBendLA5, pace: paceLA5, arrive: arriveLA5,
+    fall: fallLA5, bossFall: bossFallLA5,
   },
   '6': {
     dive: diveBendLA6, shove: shoveBendLA6, melee: meleeBendLA6,
     entry: entryBendLA6, boss: bossBendLA6, release: releaseBendLA6, travel: travelBendLA6, lord: lordBendLA6,
     vulnerable: vulnerableLA6, counter: counterLA6, bolt: boltBendLA6, pace: paceLA6, arrive: arriveLA6,
+    fall: fallLA6, bossFall: bossFallLA6,
   },
   '7': {
     dive: diveBendLA7, shove: shoveBendLA7, melee: meleeBendLA7,
     entry: entryBendLA7, boss: bossBendLA7, release: releaseBendLA7, travel: travelBendLA7, lord: lordBendLA7,
     vulnerable: vulnerableLA7, counter: counterLA7, bolt: boltBendLA7, pace: paceLA7, arrive: arriveLA7,
+    fall: fallLA7, bossFall: bossFallLA7,
   },
   '8': {
     dive: diveBendLA8, shove: shoveBendLA8, melee: meleeBendLA8,
     entry: entryBendLA8, boss: bossBendLA8, release: releaseBendLA8, travel: travelBendLA8, lord: lordBendLA8,
     vulnerable: vulnerableLA8, counter: counterLA8, bolt: boltBendLA8, pace: paceLA8, arrive: arriveLA8,
+    fall: fallLA8, bossFall: bossFallLA8,
   },
 };
+
+/** A Forge-Warden's hammer is a part in the scene, but falls like its partner. */
+export function fieldFall(item: WorldItem, key: string, w: number, h: number, rot: number,
+  progress: number): PictureBend | undefined {
+  const region = poses[item.look[8]!];
+  if (!region) return;
+  const fold = item.form === 'boss' || item.form === 'part' ? region.bossFall : region.fall;
+  return fold(item, key, w, h, rot, progress);
+}
 
 /** Try the planted standing cut first. A body without an entrance keeps its ordinary gait. */
 export function fieldArrival(item: WorldItem, key: string, w: number, h: number, rot: number,
