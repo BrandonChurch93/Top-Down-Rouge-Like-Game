@@ -6,8 +6,7 @@
 //                   trail's width, for the patch's life (l.295): the painted trail, one length a capsule;
 //   mutation_frost  a sector at the knight for ONE tick, r the breath's length (l.368): the Frost Horn's gust;
 //   mutation_steel  a circle at the knight for ONE tick, r the pulse's radius (l.265): the Iron Bulwark's wave;
-//   mutation_storm  a circle at the knight for ONE tick, r the reach of a scan that sparked (l.337): the
-//                   Thunder Bell's strike, small, round the knight;
+//   mutation_storm  a scan with the bodies it shocked; a capsule per direct arc or leap;
 //   mutation_holy   a box a side for ONE tick, from the knight out across his facing (l.432): two of the
 //                   Greatsword's cuts back to back, in gold, a wing a side;
 //   mutation_blight a circle for ONE tick, at the knight when he is hurt (l.470) and at a rotted body's death
@@ -759,12 +758,6 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
   };
 }
 
-// PICKS of the fit of the two shapes of one tick: shares.
-export const FLASH = {
-  /** The pulse's wave is this share of the rules' radius on the tick it is laid and whole at the end of its shown life. */
-  pulseFrom: 0.35,
-} as const;
-
 // PICKS of the storm line's sparks: shares and a count.
 export const SPARKS = {
   /** A crackle is laid at the most as large as the pack holds it (the pack never scales a picture up, and a strike blown up to the scan's reach is soft), and no wider than the scan's radius. */
@@ -789,37 +782,57 @@ export const SPARKS = {
 } as const;
 
 /**
- * The storm line's sparks (Static Charge: a gallop sparks the foes near the knight, mutation.ts l.317 to
- * l.337). It reads: x, y = the knight; size = the scan's reach; t = the share of the shown life; id = the
- * scan's own. Crackles of the Thunder Bell's strike stand round the knight, their far ends on the scan's
- * rim, turned by the scan's id so that two scans do not show the same crown; light before paint.
+ * Static Charge only shocks: a crackle per body, at the place of the scan. Stormcrest and Living
+ * Lightning actually strike: the rules give both ends of each leap, including those between foes.
+ * Older scans without a cast retain their radius cue.
  */
 export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    if (!(item.size > 0)) return;
+    const arc = item.shape === 'capsule';
+    if (!arc && !(item.size > 0)) return;
     const f = book(`${BELL_PART}/strike`);
     if (!f || !(f.wL > 0)) return;
     const t = clamp01(item.t);
     const alpha = (1 - clamp01((t - SPARKS.fadeFrom) / (1 - SPARKS.fadeFrom))) * Math.min(1, settings(sink).brightness);
     if (alpha <= 0) return;
-    const k = Math.min(SPARKS.most, item.size / f.wL);
-    const wide = f.wL * k;
-    const ring = item.size - wide / 2;
-    const n = Math.max(SPARKS.fewest, Math.round((TURN * ring) / (wide * SPARKS.apart)));
+    const k = arc ? SPARKS.from : Math.min(SPARKS.most, item.size / f.wL);
     const id = Number(item.id) || 0;
-    const first = shareOf(id, 0) * TURN;
     const u = 1 - t;
     const grow = k * (SPARKS.from + (1 - SPARKS.from) * (1 - u * u * u));
     const share = flareShare(sink);
-    for (let i = 0; i < n; i++) {
-      const a = first + (i / n) * TURN;
-      const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
+    const paint = share > 0 ? paintUnder(alpha * SPARKS.body, alpha * SPARKS.glow, share) : alpha * SPARKS.bodyAlone;
+    const spark = (x: number, y: number, i: number) => {
       const rot = shareOf(id, i + 1) * TURN;
       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
       // the paint: at `body` under its light, at `bodyAlone` where the light is not laid (SPARKS)
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, share > 0 ? paintUnder(alpha * SPARKS.body, alpha * SPARKS.glow, share) : alpha * SPARKS.bodyAlone, f.ax, f.ay, false);
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, paint, f.ax, f.ay, false);
       // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
       if (share > 0) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow * share, f.ax, f.ay, true);
+    };
+    if (arc) {
+      const bolt = book(`${BELL_PART}/bolt`);
+      const dx = item.x2 - item.x, dy = item.y2 - item.y;
+      const length = Math.hypot(dx, dy);
+      if (bolt && length > 0) {
+        const width = bolt.wL * Math.min(SPARKS.from, length / bolt.hL);
+        const angle = Math.atan2(-dx, dy);
+        sink.picture(`${BELL_PART}/bolt`, item.x2, item.y2, width, length, angle, WHITE, paint, bolt.ax, bolt.ay, false);
+        if (share > 0) sink.picture(`${BELL_PART}/bolt`, item.x2, item.y2, width, length, angle, WHITE, alpha * SPARKS.glow * share, bolt.ax, bolt.ay, true);
+      }
+      spark(item.x2, item.y2, 0);
+      return;
+    }
+    if (item.cast) {
+      item.cast.forEach((body, i) => spark(body.x, body.y, i));
+      return;
+    }
+    const wide = f.wL * k;
+    const ring = item.size - wide / 2;
+    const n = Math.max(SPARKS.fewest, Math.round((TURN * ring) / (wide * SPARKS.apart)));
+    const first = shareOf(id, 0) * TURN;
+    for (let i = 0; i < n; i++) {
+      const a = first + (i / n) * TURN;
+      spark(item.x + Math.cos(a) * ring, item.y + Math.sin(a) * ring, i);
     }
   };
 }
@@ -1359,17 +1372,15 @@ export function breathOf(gust: WorldPainter, facts: MutationFacts): WorldPainter
 }
 
 /**
- * The steel line's pulse: the wave's painter (open.ts, `bulwarkWave`: x, y, size = the front NOW, t) on the
- * rules' circle. The rules lay the whole radius at once, so the front is run out to it here, fast at first,
- * from `FLASH.pulseFrom` of it; it never passes the rules' radius.
+ * Ironclad pushes once across the entire impact circle. Keep its centre and radius from that tick
+ * even as the rider turns away (x2, y2); only the crescents' rotation and fade advance.
  */
 export function pulseOf(wave: WorldPainter, facts: MutationFacts): WorldPainter {
   return (item, sink): void => {
     if (item.shape !== 'circle') return;
     const t = flashT(item, sink, facts);
     if (t < 0) return;
-    const u = 1 - t;
-    wave({ ...item, size: item.size * (FLASH.pulseFrom + (1 - FLASH.pulseFrom) * (1 - u * u * u)), t }, sink);
+    wave({ ...item, t }, sink);
   };
 }
 
@@ -1379,8 +1390,6 @@ export const PULSE = {
   crescents: 4,
   /** The crescents turn this share of a whole turn, clockwise on the screen, over the wave's shown life. */
   turn: 0.25,
-  /** Nothing is laid while the wave's share of its life is under this (the lead, Dec 4, 2026: the first tenth of the wave left out). */
-  leftOut: 0.1,
   /** The wave's opacity is 1 less this share of the cube of its share of life: it ends seen, at its whole reach. */
   fade: 0.6,
   /** The streaks' bright end lies this share of a pushed body's radius short of the body's middle, on the knight's side (the look the lead saw, assets-src/fx-pulse/take2_proof.py, NEAR). */
@@ -1391,7 +1400,7 @@ export const PULSE = {
 
 /**
  * The steel line's pulse from its crescents (the part fx-pulse). It reads: x, y = the wave's middle (the
- * knight); size = the radius of its front NOW (`pulseOf` runs it out); t = the share of the wave's shown life.
+ * knight at impact); size = the push radius; t = the share of the wave's shown life.
  * `radiusL`: the radius the crescents' FARTHEST PAINT was laid for (part.json's size: the pulse's radius of the
  * plan), so no paint of the pulse lies beyond the front. Every crescent is laid about the knight's place, all
  * turned together by `PULSE.turn` of a turn over the life: four blades with four empty wedges between them
@@ -1409,7 +1418,6 @@ export function steelPulse(book: FrameBook, settings: SettingsOf, radiusL: numbe
     if (frames.some((f) => !f)) { wave(item, sink); return; }
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const t = clamp01(item.t);
-    if (t < PULSE.leftOut) return;
     const alpha = (1 - PULSE.fade * t * t * t) * clamp01(settings(sink).brightness);
     if (!(alpha > 0)) return;
     const k = item.size / radiusL;
@@ -1563,7 +1571,10 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // the opacity meant where the breath is whole, and the whole key's share of it
     const most = FROST.most * bright * (1 - FROST.fade * late);
     // evenly (ROW O1147; the PICK is marked at FROST.outBy)
-    const under = t < FROST.outBy ? most * (t / FROST.outBy) : most * (1 - late);
+    // A mounted cast chills the entire sector at once. Show its reach beneath the
+    // muzzle plume even on the first tick, then crossfade as before.
+    const opening = item.muzzle ? 0.4 : 0;
+    const under = t < FROST.outBy ? most * (opening + (1 - opening) * t / FROST.outBy) : most * (1 - late);
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
@@ -1635,6 +1646,8 @@ export function flashOf(painter: WorldPainter, facts: MutationFacts): WorldPaint
 /** The lines of the register: the six mutations' shapes (the lines of mutation.ts that lay one), in every form. */
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
   const trail = of.trail(settings);
+  const sparks = of.sparks(settings);
+  const scan = flashOf(sparks, facts), arc = pushOf(sparks, facts);
   const pulse = pulseOf(of.wave(settings), facts), streak = of.streak ? pushOf(of.streak(settings), facts) : null;
   // every line is LISTED (WorldPainter.dimInMark; the manager's BUILD-56: "Inside a danger mark and round a drawn enemy shot the field effects of a mutation
   // line draw at effect_in_mark_alpha 0.40, and the mark itself is never dimmed"): the scene's sink holds their pictures down there, nothing here does
@@ -1642,7 +1655,7 @@ export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, f
     { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
     { look: MUTATION_STEEL, painter: streak ? (item, sink): void => { if (item.shape === 'capsule') streak(item, sink); else pulse(item, sink); } : pulse },
-    { look: MUTATION_STORM, painter: flashOf(of.sparks(settings), facts) },
+    { look: MUTATION_STORM, painter: (item, sink) => (item.shape === 'capsule' ? arc : scan)(item, sink) },
     { look: MUTATION_HOLY, painter: wingsAs(of.wingLight ? of.wingLight(settings) : null, wingsOf(of.wing(settings), facts)) },
     { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },
   ];

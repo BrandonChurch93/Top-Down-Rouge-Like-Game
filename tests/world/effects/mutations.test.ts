@@ -7,7 +7,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { installEffects, mutationLines, sunderLifeTicks, trailBandL, trailPainter, trailStampTicks } from '../../../src/world/effects/index';
-import { FLASH, MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_FROST, MUTATION_HOLY, MUTATION_STEEL, MUTATION_STORM, TRAIL, TRAIL_PART, breathOf, mutationShapeLines, pulseOf, trailFire } from '../../../src/world/effects/mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_FROST, MUTATION_HOLY, MUTATION_STEEL, MUTATION_STORM, TRAIL, TRAIL_PART, breathOf, mutationShapeLines, pulseOf, trailFire } from '../../../src/world/effects/mutations';
 import { BULWARK_PART, BULWARK_PART_SETTING, HORN_PART, HORN_PART_SETTING } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import trailPart from '../../../assets-src/fx-trail/part.json';
@@ -395,15 +395,14 @@ describe('the breath and the pulse, shapes of one tick', () => {
     expect(seen.map((x) => x.item.t)).toEqual([0, 0.5]);
     expect(seen.every((x) => x.item.size === 2 && x.item.arc === 0.4 && x.item.angle === 1)).toBe(true);
   });
-  it('the pulse answers a circle alone; its front runs out to the radius of the rules and never past it', () => {
+  it('the pulse answers a circle alone and holds its impact radius from the first tick', () => {
     const seen: Seen[] = [];
     const p = pulseOf(spy(seen), facts);
     const c = item({ look: MUTATION_STEEL, shape: 'circle', size: 3, stateSince: 50, until: 50, t: 1 });
     for (let now = 50; now <= 60; now++) run(p, { ...c, ...(now > 50 ? { endAt: 50 } : {}) } as WorldItem, now);
     run(p, { ...c, shape: 'sector' } as WorldItem, 50);
     expect(seen.length).toBe(facts.flashLifeTicks);
-    expect(seen[0]!.item.size).toBeCloseTo(3 * FLASH.pulseFrom, 12);
-    for (let i = 1; i < seen.length; i++) { expect(seen[i]!.item.size).toBeGreaterThan(seen[i - 1]!.item.size); expect(seen[i]!.item.size).toBeLessThanOrEqual(3); }
+    for (const frame of seen) expect(frame.item.size).toBe(c.size);
     expect(seen.at(-1)!.item.t).toBeCloseTo((facts.flashLifeTicks - 1) / facts.flashLifeTicks, 12);
   });
   it('R94 (the lead, Dec 4, 2026, 11:09 AM MT: "the wave\'s last quarter never drawn (the scene keeps 6 ticks, you count 8): mend with keptUntil"): on an item that names `keptUntil` the share of life is read from the ITEM, `sink.now` less `endAt` over `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`, whatever length the scene keeps; the last tick it is listed is drawn at the whole', () => {

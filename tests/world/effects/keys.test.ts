@@ -12,7 +12,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
 import { deathFacts, frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
-import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PUFF_FRAME, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
+import { FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PUFF_FRAME, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
@@ -417,12 +417,11 @@ describe('the steel line\'s pulse, from its crescents', () => {
   const radius = pulseRadiusL();
   const wave: WorldPainter = (it0, sink) => sink.picture('the-wave-of-before', it0.x, it0.y, 1, 1, 0, WHITE, 1);
   const pulse = (t: number, size = radius): WorldItem => item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 6, y: -4, size, t });
-  it('lays every crescent of the part about the knight\'s place, paint and no light, their farthest paint on the front, turned a quarter turn clockwise over the wave\'s life, and nothing in its first tenth', () => {
+  it('lays every crescent from impact, paint and no light, turning clockwise a quarter turn at the push radius', () => {
     const painter = steelPulse(book, bright, radius, wave);
     for (const t of SHARES) {
       for (const size of [radius, radius * 0.5]) {
         const laid = run(painter, pulse(t, size));
-        if (t < PULSE.leftOut) { expect(laid).toEqual([]); continue; }
         expect(laid.map((p) => p.frame)).toEqual(Array.from({ length: PULSE.crescents }, (_, i) => `${PULSE_PART}/crescent-${i + 1}`));
         for (const p of laid) {
           const f = book(p.frame)!;
@@ -439,7 +438,6 @@ describe('the steel line\'s pulse, from its crescents', () => {
       }
     }
     expect(PULSE.turn).toBe(0.25);
-    expect(PULSE.leftOut).toBe(0.1);
   });
   it('no pixel of a crescent, as the pack holds it, lies beyond the front: the farthest paint IS the front', () => {
     // the farthest corner of a frame's box is no measure of its paint; the cut script measured the paint (pieces/index.json, farthestPx)
@@ -458,16 +456,14 @@ describe('the steel line\'s pulse, from its crescents', () => {
   it('until the pack carries the part: the wave of before, on every picture', () => {
     for (const t of [0, 0.05, 0.5]) expect(run(steelPulse(bookBefore, bright, radius, wave), pulse(t)).map((p) => p.frame)).toEqual(['the-wave-of-before']);
   });
-  it('in the register: the rules\' circle of one tick is run out from FLASH.pulseFrom of its radius to the whole, and the crescents are on it', () => {
+  it('in the register: the crescents hold the full impact radius from the push until expiry', () => {
     const painter = mutationLines(book).find((l) => l.look === MUTATION_STEEL)!.painter;
     const it0 = item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 1, y: 1, size: radius, stateSince: 200, until: 200, t: 1 });
-    expect(run(painter, it0, 200)).toEqual([]);                       // the tick it is laid: t 0, the first tenth
-    const mid = run(painter, it0, 200 + LIFE - 1);
-    expect(mid.length).toBe(PULSE.crescents);
-    const t = (LIFE - 1) / LIFE, u = 1 - t;
-    const f = book(mid[0]!.frame)!;
-    expect(mid[0]!.sx).toBeCloseTo(f.wL * (FLASH.pulseFrom + (1 - FLASH.pulseFrom) * (1 - u * u * u)), 12);
-    expect(mid[0]!.sx).toBeLessThanOrEqual(f.wL + 1e-12);
+    for (let now = 200; now < 200 + LIFE; now++) {
+      const laid = run(painter, it0, now);
+      expect(laid.length).toBe(PULSE.crescents);
+      for (const p of laid) expect(p.sx).toBeCloseTo(book(p.frame)!.wL, 12);
+    }
     expect(run(painter, it0, 200 + LIFE)).toEqual([]);
   });
 });
