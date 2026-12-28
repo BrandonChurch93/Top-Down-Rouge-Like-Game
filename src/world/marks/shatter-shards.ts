@@ -57,13 +57,18 @@ export function shatterShards(it: WorldItem, sink: WorldSink): void {
   }
 }
 
+/** The weapon-clearance stencil follows the same rise as the painted disk. */
+export function shardHeight(flown: number): number {
+  const t = Math.min(1, Math.max(0, flown) / settingNumber('shot_settle_L'));
+  return settingNumber('shot_flight_height_L') * t*t*(3 - 2*t);
+}
+
 /** LR474 (8): the disk rises from the floor, not a shooter's muzzle.
  * Spin only the facets: neither the contact shadow nor the rims wobble. */
 function fly(it: WorldItem, sink: WorldSink, still: boolean): void {
   const { x, y, size: r, angle } = it;
   const d = Math.max(0, it.flown ?? Math.hypot(x - it.x2, y - it.y2));
-  const t = Math.min(1, d / settingNumber('shot_settle_L'));
-  const cy = y - settingNumber('shot_flight_height_L') * t*t*(3 - 2*t);
+  const cy = y - shardHeight(d);
   const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
   const ice = iceBlock();
   const feather = settingNumber('shot_shadow_feather_L');
