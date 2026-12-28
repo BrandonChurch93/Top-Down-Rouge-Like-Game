@@ -16,6 +16,9 @@ import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { clearedOf } from './g2/account';
+import { dressPreview } from './g2/loadout-rider';
+import { mountedFigure } from './g2/portraits';
+import { firstRide } from './g2/ride';
 import { columnBannered, columnForm } from './g2/column-banner';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
@@ -27,8 +30,9 @@ export const screens = ['store'] as const;
 export interface StoreView {
   /** The armour actually worn, not a pick on the Armour tab. Absent on a new save. */
   wornArmour?: string;
-  /** Only the equipped mount and dye dress a Horse Cloth preview. */
+  /** Horse Cloth changes only the cloth on the equipped ride. */
   wornMount?: string;
+  wornStarter?: string;
   wornDye?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
@@ -573,7 +577,18 @@ export const bind: Binder = (elements, ctx) => {
   }
   const well = elements.find(el => el.name.startsWith(TURNED.art) || el.name === TURNED.name);
   // Some locked cards deliberately have no such place.
-  if (well) dressWell(well, picked.id, turnOf(shown));
+  if (!well) return;
+  dressWell(well, picked.id, turnOf(shown));
+  if (tab === 'horse_cloth') {
+    const mount = shown.wornMount ?? firstRide().mount;
+    mountedFigure(well, mount, turnOf(shown));
+    Object.assign(well, { starter: shown.wornStarter ?? firstRide().starter });
+    well.wears = picked.id;
+    dressPreview(elements, well, mount, {
+      Armour: shown.wornArmour ?? 'armour_default',
+      Dyes: shown.wornDye ?? 'dye_default',
+    });
+  }
 };
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -596,7 +611,7 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
   return {
     ...(wornArmour === undefined ? {} : { wornArmour }),
     ...(wornDye === undefined ? {} : { wornDye }),
-    ...(account.loadout ? { wornMount: account.loadout.mount } : {}),
+    ...(account.loadout ? { wornMount: account.loadout.mount, wornStarter: account.loadout.starter } : {}),
     gold: account.gold,
     tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
     picked: was?.picked ?? null,

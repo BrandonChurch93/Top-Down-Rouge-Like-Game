@@ -141,7 +141,7 @@ export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpo
  * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
 export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown; darken?: number }, screen?: string): ArtLaid | null {
-  if ((screen === 'store' || screen === 'buy_confirm' || (screen === 'outfitter' && !el.name?.startsWith('worn rider '))) &&
+  if ((screen === 'buy_confirm' || ((screen === 'store' || screen === 'outfitter') && !el.name?.startsWith('worn rider '))) &&
       el.picture?.startsWith(COMPOSED_AT) && el.picture.endsWith(KIND)) {
     const id = el.picture.slice(COMPOSED_AT.length, -KIND.length).replace(CUT, '');
     if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
@@ -150,7 +150,7 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     const id = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)-head\.webp$/)?.[1];
     if (id && outfitIds.has(id)) return { address: 'assets/outfit/loadout/' + id + '-head.webp', fit: 'cover' };
   }
-  if (el.name?.startsWith('worn rider ') && (screen === 'loadout' || screen === 'outfitter' || screen === 'UI76' ||
+  if (el.name?.startsWith('worn rider ') && (screen === 'loadout' || screen === 'store' || screen === 'outfitter' || screen === 'UI76' ||
       screen === 'main_menu' || screen === 'resume_panel' || screen === 'abandon_confirm')) {
     const cut = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)(-helm)?(-left)?\.webp$/);
     if (cut && outfitIds.has(cut[1]!)) return { address: 'assets/outfit/loadout/' + cut[0].slice(COMPOSED_AT.length), fit: FIT_WHOLE };
