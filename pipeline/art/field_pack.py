@@ -5,7 +5,8 @@
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
 Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
-Regular _stride and _tell canvases share a sheet and use the standing frame's size and feet.
+Regular _stride and _tell canvases and both folders' _fall poses share a sheet
+and use the standing frame's size and feet.
 """
 import argparse
 import hashlib
@@ -27,7 +28,7 @@ PHASES = ("_phase2", "_phase3", "_tell")
 
 
 def sheet_suffix(key, folder):
-    if key.endswith("_stride") or (folder == "regular" and key.endswith("_tell")):
+    if key.endswith(("_stride", "_fall")) or (folder == "regular" and key.endswith("_tell")):
         return "-strides"
     return "-phases" if key.endswith(PHASES) else ""
 
@@ -84,6 +85,7 @@ def build(root, land):
     if pack["pack"] != land or pack["format"] != "webp":
         raise ValueError(f"unexpected pack: {meta}")
     dedicated = {r["look"] for r in pack["looks"] if r["kind"] == "enemy"}
+    deaths = {r["look"] for r in pack["looks"] if r["kind"] == "enemy" and r.get("sets", {}).get("death")}
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
@@ -93,12 +95,12 @@ def build(root, land):
             look = path.stem
             suffix = sheet_suffix(look, folder)
             if ((suffix == "-phases" and folder != "chiefs") or
-                    (suffix == "-strides" and folder != "regular")):
+                    (look.endswith("_stride") and folder != "regular")):
                 raise ValueError(f"wrong field pose folder: {path}")
             base = look.rsplit("_", 1)[0] if suffix else look
             if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
-            if not suffix and look in dedicated:
+            if (not suffix and look in dedicated) or (look.endswith("_fall") and base in deaths):
                 continue
             key = f"{part}/{look}"
             if key in batches[suffix]:
