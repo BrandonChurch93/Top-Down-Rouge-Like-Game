@@ -17,13 +17,13 @@ import type { FrameBook } from '../regular';
 import { deathTicks } from './big';
 import { CAPTAIN_PART, captainBody } from './captain';
 import { warchiefPainter } from './carried';
-import { GIANT_LANCER_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, chargerGiantBody } from './charger';
+import { GIANT_LANCER_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_JUGGERNAUT_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { BADGER_PART, badgerBody, strongerBadgerKey } from './badger';
 import { elitePainter } from './elite';
 import { FOX_PART, foxBody, saddleRiseL } from './fox';
-import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_GLOAM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_STALKER_PART, GIANT_HELLHOUND_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_ASH_PART, GIANT_DROWNED_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_GOLEM_PART, GIANT_KNIGHT_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import type { LayeredBody } from './layered';
@@ -87,6 +87,9 @@ const golemOnce = once(() => heavyGiantBody(GIANT_GOLEM_PART));
 const draugrOnce = once(() => giantBody(GIANT_DRAUGR_PART));
 const stalkerOnce = once(() => flankerGiantBody(GIANT_STALKER_PART));
 const ramOnce = once(() => chargerGiantBody(GIANT_RAM_PART));
+const ashOnce = once(() => giantBody(GIANT_ASH_PART));
+const hellhoundOnce = once(() => flankerGiantBody(GIANT_HELLHOUND_PART));
+const juggernautOnce = once(() => chargerGiantBody(GIANT_JUGGERNAUT_PART));
 
 let houndmaster: EliteBody | null = null;
 function houndmasterOnce(): EliteBody {
@@ -138,6 +141,9 @@ const GOLEM = partKeys(GIANT_GOLEM_PART);
 const DRAUGR = partKeys(GIANT_DRAUGR_PART);
 const STALKER = partKeys(GIANT_STALKER_PART);
 const RAM = partKeys(GIANT_RAM_PART);
+const ASH = partKeys(GIANT_ASH_PART);
+const HELLHOUND = partKeys(GIANT_HELLHOUND_PART);
+const JUGGERNAUT = partKeys(GIANT_JUGGERNAUT_PART);
 const QUARRELMASTER = partKeys(QUARRELMASTER_PART);
 const BADGER = partKeys(BADGER_PART);
 const WARCHIEF = partKeys(WARCHIEF_PART);
@@ -170,6 +176,9 @@ export const LINES: readonly BodyLine[] = [
   { pack: DRAUGR.pack, look: DRAUGR.look, form: DRAUGR.form, painter: (frames: FrameBook) => bigPainter(draugrOnce(), frames) },
   { pack: STALKER.pack, look: STALKER.look, form: STALKER.form, painter: (frames: FrameBook) => bigPainter(stalkerOnce(), frames) },
   { pack: RAM.pack, look: RAM.look, form: RAM.form, painter: (frames: FrameBook) => bigPainter(ramOnce(), frames) },
+  { pack: ASH.pack, look: ASH.look, form: ASH.form, painter: (frames: FrameBook) => bigPainter(ashOnce(), frames) },
+  { pack: HELLHOUND.pack, look: HELLHOUND.look, form: HELLHOUND.form, painter: (frames: FrameBook) => bigPainter(hellhoundOnce(), frames) },
+  { pack: JUGGERNAUT.pack, look: JUGGERNAUT.look, form: JUGGERNAUT.form, painter: (frames: FrameBook) => bigPainter(juggernautOnce(), frames) },
   { pack: QUARRELMASTER.pack, look: QUARRELMASTER.look, form: QUARRELMASTER.form, painter: (frames: FrameBook) => layeredPainter(quarrelmasterOnce(), frames) },
   { pack: BADGER.pack, look: BADGER.look, form: BADGER.form, painter: (frames: FrameBook) => bigPainter(badgerOnce(), frames) },
   { pack: WARCHIEF.pack, look: WARCHIEF.look, form: WARCHIEF.form, painter: (frames: FrameBook) => warchiefPainter(warchiefOnce(), standardOnce(), frames) },
@@ -245,6 +254,9 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_DRAUGR_PART, keys: DRAUGR, radiusL: () => draugrOnce().radiusL, deathTicks: () => deathTicks(draugrOnce().clips) },
   { part: GIANT_STALKER_PART, keys: STALKER, radiusL: () => stalkerOnce().radiusL, deathTicks: () => deathTicks(stalkerOnce().clips) },
   { part: GIANT_RAM_PART, keys: RAM, radiusL: () => ramOnce().radiusL, deathTicks: () => deathTicks(ramOnce().clips) },
+  { part: GIANT_ASH_PART, keys: ASH, radiusL: () => ashOnce().radiusL, deathTicks: () => deathTicks(ashOnce().clips) },
+  { part: GIANT_HELLHOUND_PART, keys: HELLHOUND, radiusL: () => hellhoundOnce().radiusL, deathTicks: () => deathTicks(hellhoundOnce().clips) },
+  { part: GIANT_JUGGERNAUT_PART, keys: JUGGERNAUT, radiusL: () => juggernautOnce().radiusL, deathTicks: () => deathTicks(juggernautOnce().clips) },
   {
     part: QUARRELMASTER_PART, keys: QUARRELMASTER, radiusL: () => quarrelmasterOnce().radiusL, deathTicks: () => deathTicks(quarrelmasterOnce().clips),
     topL: () => layeredTopL(quarrelmasterOnce().layers, partTopL(QUARRELMASTER_PART), codeMotionOfBig().squashShare),
@@ -351,7 +363,7 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART, GIANT_SKITTERER_PART, GIANT_DRAUGR_PART, GIANT_ASH_PART, GIANT_REDCAP_PART, GIANT_ACOLYTE_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
@@ -367,9 +379,9 @@ export { layeredPainter, layeredPoseAt, layeredTopL, aimOf, aimMarginRad, bowAt,
 export type { LayeredBody, LayeredPart, Layers, Laid, BowLay, BowLayer } from './layered';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART } from './flanker';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART, GIANT_JACKAL_PART, GIANT_STALKER_PART, GIANT_HELLHOUND_PART, GIANT_GLOAM_PART, GIANT_WHEEL_PART } from './flanker';
 export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_GOLEM_PART, GIANT_KNIGHT_PART } from './heavy';
-export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART } from './charger';
+export { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_JUGGERNAUT_PART, GIANT_LANCER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';

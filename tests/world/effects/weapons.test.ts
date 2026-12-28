@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
+import { lookFor, register, unregister } from '../../../src/world/index';
 import { curseLifeTicks, installEffects, mutationLines, shapeFacts, WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, DIM_IN_MARK, TELL, lightLeft, listed, shapeLines } from '../../../src/world/effects/weapons';
@@ -267,12 +268,37 @@ describe('R88: the looks that are held down inside a danger mark say so on their
     for (const [key, painter] of got) {
       const [kind, look, form] = key.split('|') as [string, string, string | undefined];
       if (kind === 'shape' && form === undefined) { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
-      else if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(true); }
+      else if (kind === 'shape') {
+        shapes++;
+        const family = Object.keys(weapons).find(id => weapons[id]!.armoury['Evolved ID'] === look);
+        if (family) {
+          expect(form).toBe('evolved');
+          expect(painter, look).toBe(got.get(`shape|${family}|evolved`) ?? got.get(`shape|${family}`));
+        } else expect(painter.dimInMark, key).toBe(true);
+      }
       else expect('dimInMark' in painter, key).toBe(false);
     }
     // a line: its painter for every form, and one more for each form it names a painter of its own for
     const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
-    expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
+    expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, Object.keys(weapons).length));
+  });
+  it('resolves each evolved cast by its own armoury line without redirecting base casts', () => {
+    const got = named();
+    for (const [family, data] of Object.entries(weapons)) {
+      const id = data.armoury['Evolved ID']!;
+      const evolved = got.get(`shape|${id}|evolved`)!;
+      expect(evolved, id).toBeDefined();
+      const base = got.get(`shape|${family}`)!;
+      register('shape', family, '*', base);
+      expect(lookFor('shape', family, 'evolved')).toBe(base);
+      // A distinct forwarding function proves the named line, not the family fallback, won.
+      const forward: WorldPainter = (item, sink) => evolved(item, sink);
+      register('shape', id, 'evolved', forward);
+      expect(lookFor('shape', family, 'evolved')).toBe(forward);
+      expect(lookFor('shape', family, 'base')).toBe(base);
+      unregister('shape', id, 'evolved');
+      unregister('shape', family, '*');
+    }
   });
   it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
     const got0 = named();

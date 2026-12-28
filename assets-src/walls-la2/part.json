@@ -1,0 +1,216 @@
+{
+  "part": "walls-la2",
+  "pack": "la2",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "assets-src/walls-la2/make.json px_to_one_L: working art at native pack density"
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "file": "blackwood/run_top.png",
+      "from": "original/rim_run_top_t1.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ]
+    },
+    {
+      "name": "run_top_foot",
+      "file": "blackwood/run_top_foot.png",
+      "from": "original/rim_run_top_t1.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_left",
+      "file": "blackwood/run_left.png",
+      "from": "original/rim_side_upright_t1.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ]
+    },
+    {
+      "name": "run_left_foot",
+      "file": "blackwood/run_left_foot.png",
+      "from": "original/rim_side_upright_t1.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right",
+      "file": "blackwood/run_right.png",
+      "from": "original/rim_side_right_t1.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right_foot",
+      "file": "blackwood/run_right_foot.png",
+      "from": "original/rim_side_right_t1.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ]
+    },
+    {
+      "name": "run_low",
+      "file": "blackwood/run_low.png",
+      "from": "original/rim_run_low_t2.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_low_foot",
+      "file": "blackwood/run_low_foot.png",
+      "from": "original/rim_run_low_t2.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ]
+    },
+    {
+      "name": "corner_ul",
+      "file": "blackwood/corner_ul.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        166,
+        166
+      ]
+    },
+    {
+      "name": "corner_ul_side",
+      "file": "blackwood/corner_ul_side.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ul_foot",
+      "file": "blackwood/corner_ul_foot.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur",
+      "file": "blackwood/corner_ur.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        202,
+        166
+      ]
+    },
+    {
+      "name": "corner_ur_side",
+      "file": "blackwood/corner_ur_side.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur_foot",
+      "file": "blackwood/corner_ur_foot.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll",
+      "file": "blackwood/corner_ll.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll_side",
+      "file": "blackwood/corner_ll_side.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        166,
+        202
+      ]
+    },
+    {
+      "name": "corner_ll_foot",
+      "file": "blackwood/corner_ll_foot.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr",
+      "file": "blackwood/corner_lr.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_lr_side",
+      "file": "blackwood/corner_lr_side.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr_foot",
+      "file": "blackwood/corner_lr_foot.png",
+      "from": "original/rim_corner_t1.png",
+      "anchor": [
+        202,
+        202
+      ]
+    },
+    {
+      "name": "gate",
+      "file": "blackwood/gate.png",
+      "from": [
+        "original/ring_gate_t1.png",
+        "original/rim_corner_t1.png"
+      ]
+    }
+  ]
+}

@@ -178,8 +178,8 @@
       ],
       "parts": 20,
       "by_state": {
-        "built": 1,
-        "stand-in": 18,
+        "built": 2,
+        "stand-in": 17,
         "fallback": 1
       }
     },
@@ -198,8 +198,8 @@
       ],
       "parts": 268,
       "by_state": {
-        "built": 44,
-        "stand-in": 222,
+        "built": 53,
+        "stand-in": 213,
         "fallback": 2
       }
     },
@@ -375,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 347,
-      "stand-in": 1943,
+      "built": 357,
+      "stand-in": 1933,
       "fallback": 13
     }
   },
@@ -415,9 +415,9 @@
     {"id":"enemy_la2_relic_stag","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la2_alpha_dire_wolf","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la2_elder_briar_witch","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la2_giant_briar_thrall","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la2_giant_dire_wolf","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la2_giant_barkskin_treant","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la2_giant_briar_thrall","kind":"body","row":"bodies","unit":"land-2","state":"built","file":null,"hash":null},
+    {"id":"enemy_la2_giant_dire_wolf","kind":"body","row":"bodies","unit":"land-2","state":"built","file":null,"hash":null},
+    {"id":"enemy_la2_giant_barkskin_treant","kind":"body","row":"bodies","unit":"land-2","state":"built","file":null,"hash":null},
     {"id":"enemy_la2_hollow_sentinel","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la2_briar_huntmistress","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la2_rotcap_sporemother","kind":"body","row":"bodies","unit":"land-2","state":"stand-in","file":null,"hash":null},
@@ -437,9 +437,9 @@
     {"id":"enemy_la3_sunken_peddler","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_bile_belly_troll","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_coven_mire_witch","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_bog_drowned","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_marsh_leech","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_mire_troll","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la3_giant_bog_drowned","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
+    {"id":"enemy_la3_giant_marsh_leech","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
+    {"id":"enemy_la3_giant_mire_troll","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
     {"id":"enemy_la3_drowned_colossus","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_fen_hydra_spawn","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_marsh_gas_ferryman","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
@@ -503,9 +503,9 @@
     {"id":"enemy_la6_ash_drake","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la6_dread_champion","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la6_brimstone_warlock","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la6_giant_ash_thrall","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la6_giant_hellhound","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la6_giant_iron_juggernaut","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la6_giant_ash_thrall","kind":"body","row":"bodies","unit":"land-6","state":"built","file":null,"hash":null},
+    {"id":"enemy_la6_giant_hellhound","kind":"body","row":"bodies","unit":"land-6","state":"built","file":null,"hash":null},
+    {"id":"enemy_la6_giant_iron_juggernaut","kind":"body","row":"bodies","unit":"land-6","state":"built","file":null,"hash":null},
     {"id":"enemy_la6_basalt_behemoth","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la6_ruin_arbalester","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la6_twin_forge_wardens","kind":"body","row":"bodies","unit":"land-6","state":"stand-in","file":null,"hash":null},
@@ -645,7 +645,7 @@
     {"id":"attack_la8_the_dawn_archon_hinge_line","kind":"attack","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"attack_la8_the_dawn_archon_a_terrace_apart","kind":"attack","row":"bodies","unit":"land-8","state":"stand-in","file":null,"hash":null},
     {"id":"LA1","kind":"land_ground","row":"ground","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
-    {"id":"LA2","kind":"land_ground","row":"ground","unit":"land-2","state":"stand-in","file":null,"hash":null},
+    {"id":"LA2","kind":"land_ground","row":"ground","unit":"land-2","state":"built","file":null,"hash":null},
     {"id":"LA3","kind":"land_ground","row":"ground","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"LA4","kind":"land_ground","row":"ground","unit":"land-4","state":"stand-in","file":null,"hash":null},
     {"id":"LA5","kind":"land_ground","row":"ground","unit":"land-5","state":"stand-in","file":null,"hash":null},
