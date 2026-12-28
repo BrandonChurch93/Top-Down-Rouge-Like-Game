@@ -205,7 +205,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
-  const shadow = frameInfo(SHADOW_FRAME);
+  // Mirror Court and Last Court copies share the Queen's look and form.
+  // The scene's pale wash is their only silhouette, not a grounded body.
+  const figure = 'pale' in item && item.pale !== undefined;
+  const shadow = figure ? null : frameInfo(SHADOW_FRAME);
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
@@ -216,7 +219,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const scale = length / Math.max(frame.h, frame.w / 1.3);
   const w = face * frame.w * scale, h = frame.h * scale * stretch;
   const x = item.x, y = item.y - lift * length, rot = face * lean;
-  if (elite && alpha === 1 && sink.shapeOf) {
+  if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
       const d = sink.pixelL ? line.px * sink.pixelL : line.l;
