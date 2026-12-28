@@ -6690,6 +6690,9 @@ export class SceneModel {
           it.x = rx; it.y = ry;
         } else if (it.shape === 'sector' && (it.look === 'greatsword' || it.look === 'frost_horn')) {
           it.x = it.x2 = rx; it.y = it.y2 = ry;
+        } else if (it.shape === 'ring' && it.look === MAELSTROM_LOOK) {
+          // Each band starts with a new shape id and no previous centre to interpolate.
+          it.x = it.x2 = rx; it.y = it.y2 = ry;
         }
       }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
