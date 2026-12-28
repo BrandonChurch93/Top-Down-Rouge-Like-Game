@@ -4144,6 +4144,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.gustLand = undefined;
     it.lingeringSector = undefined;
+    it.reaveLand = undefined;
     it.lordMark = undefined;
     it.huntEntry = undefined;
     it.hartHinge = undefined;
@@ -7072,6 +7073,11 @@ export class SceneModel {
     // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
     // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
     if (h.card !== undefined && h.card !== '') it.card = h.card;
+    // stampHazards adds W3 after startReave. The Horned Warden also has a W3.
+    if (!shot && h.owner === 'boss' && h.card === 'W3' && h.attack === 'Scimitar Reave' &&
+        h.phase === 'live' && !it.seen && s.kind === 'sector' && this.landCode !== 'LA1') {
+      it.reaveLand = this.landCode;
+    }
     if (drum) { it.card = ROC_ROLL; it.mark = 'lane'; }
     if (h.attack === 'Acid Glob and Puddle' && printed?.kind === 'patch') {
       it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
