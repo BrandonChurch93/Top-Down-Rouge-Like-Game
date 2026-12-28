@@ -35,6 +35,7 @@ import { installRider } from './rider/index';
 import { paintAcidBackwash } from './acid-backwash';
 import { paintBankBell } from './bank-bells';
 import { paintBellside } from './bellside';
+import { flatRoots } from './marks/flat-roots';
 import { CHARIOT_RAILS, paintChariotRails } from './chariot-rails';
 import { paintCommittedLanding } from './committed-landing';
 import { GREED_TURN, paintGreedTurn } from './greed-turn';
@@ -832,6 +833,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   register('prop', HERALD_STILTS, '', paintHeraldStilts);
   register('prop', GREED_TURN, '', paintGreedTurn);
   register('burst', 'bellside', '', paintBellside);
+  register('burst', 'warden.flatRoots', '', flatRoots);
   paint('la3', 'prop', 'bank-bell', ANY, paintBankBell);
   paint('la3', 'prop', 'acid-backwash', ANY, paintAcidBackwash);
   paint('la3', 'prop', 'committed-landing', ANY, paintCommittedLanding);
