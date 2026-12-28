@@ -48,6 +48,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
   const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
+  // The scene supplies BossFight.phase as picture for lords, including the fall.
+  // Resolve at draw time: neither the cached painter nor missing art pins a phase.
+  if (lord && (item.picture === 2 || item.picture === 3)) {
+    const phaseKey = key + '_phase' + item.picture;
+    const cut = frameInfo(phaseKey);
+    if (cut && cut.w > 0 && cut.h > 0) {
+      key = phaseKey;
+      frame = cut;
+    }
+  }
   const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
