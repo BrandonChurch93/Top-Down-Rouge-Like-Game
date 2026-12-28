@@ -1,0 +1,78 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const riseTicks = ticksOf(.3);
+function ease(t: number): number {
+  const u = Math.min(1, Math.max(0, t));
+  return u * u * (3 - 2 * u);
+}
+
+export function vulnerableLA7(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.kind !== 'enemy' || item.form !== 'boss' || !(item.flags & FLAG.open) ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      item.deadAt !== undefined || item.heldSince !== undefined || item.pale !== undefined || item.glamour ||
+      item.pose === 'air' || item.pose === 'out' || item.pose === 'under' || item.card ||
+      item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
+  const dread = key === 'field-la7-dread/' + item.look + '_open';
+  if (!dread && key !== 'field-la7/' + item.look + '_open') return;
+  const t = sink.now - item.stateSince, left = item.until - sink.now;
+  if (t < 0 || left <= 0) return;
+
+  // The role shifts both endpoints during Freeze. Use only this act's
+  // age and time left, never elapsed screen time or the previous act.
+  const fall = ease(t / ticksOf(.24));
+  const breath = Math.sin(t * 2 * Math.PI / ticksOf(.64));
+  const rise = ease(1 - left / Math.min(riseTicks, (t + left) / 3));
+  const hold = 1 - rise;
+  let from: number, to: number, x: number, y: number;
+  switch (item.look) {
+    case 'enemy_la7_briar_boggart': {
+      from = dread ? .34 : .28; to = .65;
+      // Plain goes straight into the haul, still open. Dread closes
+      // before Twin Charge even if its art fell back to the plain cut.
+      if (item.state === 'tantrum') {
+        const hammer = Math.sin(2 * Math.PI * t / (t + left)) ** 4;
+        x = -.055 * (1 - fall) + .073 * hammer;
+        y = -.073 * (1 - fall) + .123 * hammer + .016 * breath - (item.picture === 2 ? .116 * rise : 0);
+      } else if (item.state === 'opening') {
+        x = -.046 * breath * hold - .082 * rise;
+        y = (.029 * fall + .043 * breath) * hold - .115 * rise;
+      } else return;
+      break;
+    }
+    case 'enemy_la7_lantern_courtier':
+      if (item.state !== 'beat') return;
+      // Catch the slipping mask, then lift it clear of the kneeling gown.
+      from = .32; to = .64;
+      x = (-.105 + .158 * fall + .017 * breath) * hold - .048 * rise;
+      y = (.083 * fall + .018 * breath) * hold - .101 * rise;
+      break;
+    case 'enemy_la7_spore_duchess':
+      if (item.state !== 'beat') return;
+      // Fold the bell tiers below the drooping cap without lifting the rim.
+      from = .09; to = dread ? .34 : .42;
+      x = (.048 * (1 - fall) + .032 * breath) * hold;
+      y = (-.044 + .134 * fall + .021 * breath) * hold - .113 * rise;
+      break;
+    case 'enemy_la7_hollow_herald':
+      if (item.state !== 'beat') return;
+      // Pitch onto the standard, then push back up over the buckled knees.
+      from = .2; to = .54;
+      x = (.097 * fall + .014 * breath) * hold - .061 * rise;
+      y = (-.045 + .163 * fall + .022 * breath) * hold - .132 * rise;
+      break;
+    case 'enemy_la7_hob_horse_thief':
+      if (item.state !== 'shied') return;
+      // Brake, tug back across the saddle, then kick forward off the pin.
+      from = dread ? .33 : .27; to = .69;
+      x = (.098 - .184 * fall + .041 * breath) * hold + .121 * rise;
+      y = (.065 - .082 * fall + .031 * breath) * hold - .089 * rise;
+      break;
+    default: return;
+  }
+  const u = Math.sign(w) * h * x, v = h * y;
+  return { from: -from * h, to: -to * h,
+    dx: u * Math.cos(rot) - v * Math.sin(rot), dy: u * Math.sin(rot) + v * Math.cos(rot) };
+}
