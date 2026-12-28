@@ -34,6 +34,7 @@ import { burrowWakeOf } from '../../world/burrow-wake';
 import { hartSeeds } from '../../world/marks/hart-solid';
 import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
+import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
@@ -2132,6 +2133,8 @@ export class SceneModel {
     for (const d of state.departed) {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
+      const split = splitSource(state, d);
+      if (split) this.moments.split(split);
     }
     // THE CROWD CLEARED AT A BOSS'S WARNING (the lead's row of Dec 6, 2026, 2:14 PM MT; game-plan/
     // ENEMIES-bosses.md l.67: "every ordinary enemy on the screen dies at once ... each crumples and fades to
@@ -2163,7 +2166,7 @@ export class SceneModel {
     this.moments.partsFell(state.departed);
     // Whose missile each shot is (shot-by.ts): before the bodies' memory forgets the ones that went in this tick.
     this.shotBy.tick(state, this.sawBody);
-    this.moments.tick(state);
+    this.moments.tick(state, this.fieldClearedAt === now);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
     if (this.riderFaced !== 0 && faces !== this.riderFaced) {
@@ -4181,6 +4184,9 @@ export class SceneModel {
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.splitterAge = undefined;
+    it.splitSource = undefined;
+    it.lateBrood = undefined;
+    it.lateFoot = undefined;
     it.raiseRise = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
@@ -5075,6 +5081,11 @@ export class SceneModel {
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(look)) it.flags |= FLAG.reduceMotion;
       it.form = d.form;
       it.splitterAge = d.splitterAge;
+      it.splitSource = d.splitSource;
+      if (d.lateFoot) {
+        it.lateBrood = true;
+        it.lateFoot = d.lateFoot;
+      }
       it.facing = d.facing;
       it.speed = 0;
       it.since = d.since;
@@ -5176,6 +5187,7 @@ export class SceneModel {
     const layAsh = (b: AshBody): void => {
       const it = this.item('enemy', b.id, b.x, b.y, b.radius);
       it.splitterAge = b.splitterAge;
+      if (b.lateFoot) it.lateBrood = true;
       it.look = bodyLook(b.body).id;
       it.form = b.form;
       it.facing = b.facing;
@@ -5485,6 +5497,10 @@ export class SceneModel {
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
       it.splitterAge = splitterAge(e, now + a);
+      if (it.splitterAge !== undefined) {
+        it.lateFoot = this.moments.lateFootOf(e.id);
+        if (it.lateFoot) it.lateBrood = true;
+      }
       if (e.ai['summon']) it.raiseRise = riseFromRaise(e, now + (now < e.stunUntil ? 0 : a));
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;

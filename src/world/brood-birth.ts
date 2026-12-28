@@ -1,13 +1,17 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { behaviourAttackNumber } from '../data/index';
 import { enemyById, ticksOf, type State } from '../sim/contract/index';
 import { noteBody } from './bodies/ice';
 import { fieldPainter } from './bodies/field-motion';
 import { regularClipTable } from './bodies/plan';
 import { glamourCopy } from './bodies/glamour-copy';
 import { frozenOf } from './bodies/regular';
+import { splitWood } from './bodies/split-wood';
+import { splitForge } from './bodies/split-forge';
+import { splitLate } from './bodies/split-late';
+import { lateBrood } from './late-brood';
 import { warning } from './marks/paint';
 import { FLAG } from './sheets/words';
+import { isLateBirth, splitRiseTicks as riseTicks, splitFadeTicks } from './split-source';
 
 const offspring = new Map([
   ['enemy_la2_bramble_pod', 'seed'],
@@ -18,8 +22,8 @@ const offspring = new Map([
   ['enemy_la7_glamour_changeling', 'mirror'],
   ['enemy_la8_shattered_idol', 'idol'],
 ]);
-const riseTicks = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
 const fallTicks = ticksOf(regularClipTable().deathS);
+const residue = (age: number) => 1 - Math.min(1, Math.max(0, (age - riseTicks) / splitFadeTicks));
 
 // S4 opens from behind the shoulders, leaving the face and planted feet
 // of the local S3 cut intact. The two folds never leave the child.
@@ -69,20 +73,37 @@ function unfurl(it: WorldItem, sink: WorldSink, child: string, open: number): vo
 /** The pod and its Briarlings share a catalogue id and a regular form.
  * Identify them by the birth record, not size: a tougher child's radius
  * also fits an intact pod. No guessed births where the cap refused one. */
-export function broodBirth(it: WorldItem & { readonly lateBrood?: boolean | undefined }, sink: WorldSink, state: State): boolean {
+export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolean {
   if (it.kind === 'warning' && it.look === 'neutral' && it.form === 'tell' && it.shape === 'circle') {
     const h = state.hazards.find(mark => mark.id === it.id);
     if (h?.own['hand'] !== 'splitter.birth' || it.edges || it.line) return false;
     // The hand lays an effect:none circle with no printed mark. Give it
     // the existing spawn arcs, including their normal cuts at walls.
     warning({ ...it, mark: 'spot' }, sink);
-    if (it.t >= 2 / 3) sink.add('disc', it.x, it.y, it.size * 0.46, it.size * 0.23, 0, 0x1e130d, 0.72);
+    if (isLateBirth(h)) lateBrood(sink, it.x, it.y, it.size, it.t, 1, !!(it.flags & FLAG.reduceMotion));
+    else if (it.t >= 2 / 3) sink.add('disc', it.x, it.y, it.size * 0.46, it.size * 0.23, 0, 0x1e130d, 0.72);
     return true;
   }
-  if (it.kind !== 'enemy' || it.form !== 'regular') return false;
+  if (it.kind !== 'enemy') return false;
   const child = offspring.get(it.look);
   if (!child) return false;
   const now = sink.now ?? state.clock.tick;
+  const quiet = !!(it.flags & FLAG.reduceMotion);
+  const parent = it.splitSource;
+  if (parent) {
+    // This is the original dead body. Keep its authored fall under the burst,
+    // then only the husk remains. Never lay a second body at a birth point.
+    const { x, y, tellAt, liveAt, height, tough } = parent;
+    const t = Math.max(0, Math.min(1, (now - tellAt) / Math.max(1, liveAt - tellAt)));
+    const fade = residue(now - liveAt);
+    if (fade <= 0) return true;
+    if (now < liveAt) fieldPainter(it.look)?.(it, sink);
+    const split = it.look[8]! <= '3' ? splitWood : it.look[8]! <= '6' ? splitForge : splitLate;
+    const twitch = !quiet && parent.form === 'elite' && t > .75 ? .065 * Math.sin(4 * Math.PI * (t - .75)) : 0;
+    split(it.look, sink, x, y, height * (1 + twitch) * (quiet ? 1 : .58 + .42 * fade), quiet ? 1 : t, fade, tough);
+    return true;
+  }
+  if (it.form !== 'regular') return false;
   // The dead and the cleared have no live AI. Zero means killed at birth,
   // not an adult. The scene holds the rise age fixed during death and ash.
   let age = it.splitterAge;
@@ -92,8 +113,10 @@ export function broodBirth(it: WorldItem & { readonly lateBrood?: boolean | unde
         brood['child'] !== true || typeof brood['bornAt'] !== 'number') return false;
     age = Math.max(0, (it.deadAt ?? now) - brood['bornAt']);
   }
-  const quiet = !!(it.flags & FLAG.reduceMotion);
   const late = it.lateBrood === true;
+  const foot = it.lateFoot;
+  if (foot && !it.clearedAt && now >= foot.at)
+    lateBrood(sink, foot.x, foot.y, it.size, 1, residue(now - foot.at), quiet);
   const key = Math.floor((late ? 4 : 3) * age / riseTicks);
   const rise = key === 0 ? 0.44 : key === 1 ? 0.76 : 1;
   const fall = it.deadAt === undefined ? 0 : Math.max(0, now - it.deadAt) / fallTicks;

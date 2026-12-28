@@ -26,8 +26,10 @@ it('opens the late Briarling husk only in S4 and holds it still under reduced mo
   bed.step(duration, tick);
   const child = state.enemies.find(e => e.parent === pod.id && !first.has(e.id))!;
   const item = model.list(state, 0).find(o => o.kind === 'enemy' && o.id === child.id)!;
+  expect(item.lateBrood).toBe(true);
+  expect(item.lateFoot).toMatchObject({ x: item.x, y: item.y, at: tell.liveAt });
   const rise = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
-  const folds = (age: number, quiet = false, lateBrood = true) => {
+  const folds = (age: number, quiet = false, lateBrood = item.lateBrood) => {
     const rec = recorder();
     const row = { ...item, lateBrood, splitterAge: age, flags: item.flags | (quiet ? FLAG.reduceMotion : 0) };
     expect(broodBirth(row, rec.sink, state)).toBe(true);

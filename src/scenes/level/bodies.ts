@@ -7,6 +7,7 @@ import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
 import { bodyLook, STATUS_FROZEN } from './kinds';
+import { isLateBirth, splitFadeTicks, splitRiseTicks, type LateFoot, type SplitSource } from '../../world/split-source';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -293,6 +294,7 @@ export function splitterAge(e: Enemy, now: number): number | undefined {
 
 interface Memo {
   splitterAge?: number | undefined;
+  lateFoot?: LateFoot | undefined;
   /** The tick the body was last seen alive on the state's list. */
   seen: number;
   /** 0: not looked at yet (a body hit on the tick it was made). */
@@ -430,6 +432,8 @@ export const POSE_UNDER: EnemyPose = 'under';
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
   splitterAge?: number | undefined;
+  lateFoot?: LateFoot | undefined;
+  splitSource?: (SplitSource & { height: number }) | undefined;
   id: number;
   /** The tick it died, and the tick it leaves the list. */
   at: number;
@@ -541,6 +545,7 @@ export function ashListedTicks(): number {
  */
 export interface AshBody {
   splitterAge?: number | undefined;
+  lateFoot?: LateFoot | undefined;
   id: number;
   /** The tick of the clearing, and the tick it leaves the list. */
   at: number;
@@ -566,7 +571,7 @@ export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   // A child killed on its birth tick may never reach the living list. Only
   // an actual spawn at the promised place can claim a circle (caps can cancel it).
-  private readonly births: { at: number; body: string; x: number; y: number; radius: number; tougher: boolean; id?: number }[] = [];
+  private readonly births: { at: number; body: string; x: number; y: number; radius: number; tougher: boolean; id?: number; lateFoot?: LateFoot | undefined }[] = [];
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
   private readonly flinch = flinchTicks();
@@ -611,6 +616,7 @@ export class BodyMoments {
     for (const a of this.ashes) if (a.id === id) return null;
     const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
     kept.splitterAge = m.splitterAge;
+    kept.lateFoot = m.lateFoot;
     this.ashes.push(kept);
     return kept;
   }
@@ -652,9 +658,20 @@ export class BodyMoments {
     if (birth) birth.id = id;
   }
 
+  lateFootOf(id: number): LateFoot | undefined {
+    return this.memo.get(id)?.lateFoot;
+  }
+
+  split(source: SplitSource): void {
+    const dead = this.dead.find(d => d.id === source.id && d.at === source.tellAt);
+    if (!dead || dead.splitSource || dead.splitterAge !== undefined) return;
+    dead.splitSource = { ...source, height: drawnHeightL(dead.radius) };
+    dead.until = source.liveAt + splitRiseTicks + splitFadeTicks;
+  }
+
   killed(id: number, tick: number, x: number, y: number, body: Enemy | undefined, riderX: number): DeadBody | null {
     const m = this.memo.get(id);
-    const birth = !body && !m?.body ? this.births.find(b => b.id === id && b.at === tick) : undefined;
+    const birth = !m?.body ? this.births.find(b => b.id === id && b.at === tick) : undefined;
     const known = m && m.body !== '' ? m : birth && { ...birth, form: 'regular' as const, since: tick, splitterAge: 0 };
     if (!known && !body) return null;
     const facing = m && m.facing !== 0 ? m.facing : body ? facingAtFirst(body, riderX) : 1;
@@ -667,6 +684,7 @@ export class BodyMoments {
       // The word is written at the spawn alone: the state's own body says it where the list still holds it.
       tougher: body ? body.tougher === true : known!.tougher,
       splitterAge: (body && splitterAge(body, tick)) ?? known?.splitterAge,
+      lateFoot: known?.lateFoot,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
@@ -742,16 +760,9 @@ export class BodyMoments {
   }
 
   /** Once a tick, after the tick's events: every living body looked at, the others forgotten. */
-  tick(state: State): void {
+  tick(state: State, fieldCleared = false): void {
     const now = state.clock.tick;
     const rider = state.rider.pos;
-    this.births.length = 0;
-    for (const h of state.hazards) {
-      if (h.endAt !== now + 1 || h.own['hand'] !== 'splitter.birth' || h.shape.kind !== 'circle') continue;
-      const body = h.own['body'];
-      if (typeof body === 'string') this.births.push({ at: h.endAt, body, x: h.shape.x, y: h.shape.y,
-        radius: h.shape.r, tougher: h.own['tough'] === true });
-    }
     for (const e of state.enemies) {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
@@ -765,6 +776,8 @@ export class BodyMoments {
       m.form = e.form;
       m.tougher = e.tougher === true;
       m.splitterAge = splitterAge(e, now);
+      if (m.splitterAge === 0 && !m.lateFoot)
+        m.lateFoot = this.births.find(b => b.id === e.id && b.at === now)?.lateFoot;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;
@@ -906,8 +919,24 @@ export class BodyMoments {
       }
     }
     for (const [id, m] of this.memo) if (m.seen !== now) this.memo.delete(id);
+    // Bind the actual spawn IDs above before replacing last tick's reserved points.
+    this.births.length = 0;
+    if (!fieldCleared) for (const h of state.hazards) {
+      if (h.endAt !== now + 1 || h.phase !== 'tell' || h.own['hand'] !== 'splitter.birth' || h.shape.kind !== 'circle') continue;
+      const body = h.own['body'];
+      const { x, y, r } = h.shape;
+      if (typeof body === 'string') this.births.push({ at: h.endAt, body, x, y, radius: r,
+        tougher: h.own['tough'] === true, lateFoot: isLateBirth(h) ? { at: h.liveAt, x, y } : undefined });
+    }
     let kept = 0;
-    for (const d of this.dead) if (now < d.until) this.dead[kept++] = d;
+    for (const d of this.dead) {
+      if (now >= d.until) continue;
+      const split = d.splitSource;
+      if (split && (fieldCleared || (now < split.liveAt && !state.hazards.some(h =>
+        h.ownerId === split.id && h.phase === 'tell' && h.liveAt === split.liveAt &&
+        h.own['hand'] === 'splitter.birth' && h.shape.kind === 'circle' && h.shape.r > 0)))) continue;
+      this.dead[kept++] = d;
+    }
     this.dead.length = kept;
     kept = 0;
     for (const b of this.blasts) if (now < b.recoverUntil) this.blasts[kept++] = b;

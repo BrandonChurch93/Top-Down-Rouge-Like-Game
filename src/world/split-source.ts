@@ -1,4 +1,20 @@
-import type { DataId, Departure, EnemyForm, State } from '../sim/contract/index';
+import { behaviourAttackNumber } from '../data/index';
+import { ticksOf, type DataId, type Departure, type EnemyForm, type Hazard, type State } from '../sim/contract/index';
+
+export const splitRiseTicks = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
+// ENEMIES-behaviours.md, Split and Backlog Brood: 0.26 s of crumpling after the rise.
+export const splitFadeTicks = ticksOf(.26);
+const secondTell = ticksOf(behaviourAttackNumber('Backlog Brood, elite Splitter on death', 'secondTell_s'));
+
+export function isLateBirth(h: Hazard): boolean {
+  return h.own['hand'] === 'splitter.birth' && h.tellAt !== undefined && h.liveAt - h.tellAt === secondTell;
+}
+
+export interface LateFoot {
+  at: number;
+  x: number;
+  y: number;
+}
 
 export interface SplitSource {
   id: number;

@@ -17,11 +17,16 @@ import type { EmptyBanner } from '../world/empty-banner';
 import type { CutLoosePose } from '../world/cut-loose';
 import type { BloomCue } from '../world/backdraft-bloom';
 import type { GlamourCopy } from '../world/bodies/glamour-copy';
+import type { LateFoot, SplitSource } from '../world/split-source';
 
 /** Transient cues for the particular combatant on screen, never part of a save. */
 export interface BossCues {
   /** Splitter offspring only: ticks since the freeze-adjusted birth, held at death or clearing. */
   splitterAge?: number | undefined;
+  splitSource?: (SplitSource & { height: number }) | undefined;
+  lateBrood?: boolean | undefined;
+  /** Keep the residue at the locked footfall when the child starts to walk. */
+  lateFoot?: LateFoot | undefined;
   glamour?: GlamourCopy | undefined;
   /** Stance of a rallied regular, scaled about the planted foot. */
   rallyRise?: number | undefined;

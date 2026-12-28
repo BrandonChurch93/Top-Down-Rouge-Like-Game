@@ -60,6 +60,9 @@ it('LA1 Lord victory → equip reward → LA2 land failure → retry starts at z
   let online = false;
   const attempts: boolean[] = [];
   vi.stubGlobal('document', {});
+  // The actual sheet loader imports Pixi even for an empty manifest. Node 20
+  // has fetch but no navigator for Pixi's browser detection.
+  if (typeof navigator === 'undefined') vi.stubGlobal('navigator', { userAgent: '' });
   vi.stubGlobal('fetch', async (url: string) => {
     const pack = url.split('/').at(-2);
     if (pack === 'la2') {
