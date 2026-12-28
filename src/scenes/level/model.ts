@@ -2451,6 +2451,11 @@ export class SceneModel {
       const py = it.y;
       const heading = it.angle;
       shapeInto(it, sh);
+      if (sh.snared) {
+        // Only a real root can hold the iron. Boss slows and lethal hits leave the ordinary short fade.
+        const caught = sh.snared.filter(id => stillCaught(state, id));
+        if (caught.length) seen.caught = caught;
+      }
       // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
       if (first && isTrailStamp(it.look, it.shape)) this.countStamp(sh.id, seen);
       {
@@ -2525,6 +2530,11 @@ export class SceneModel {
       if (closest) closest.item.state = 'catch';
     }
     for (const [id, seen] of this.shapesSeen) {
+      if (seen.caught && seen.tick < now) {
+        if (seen.caught.some(body => stillCaught(state, body))) continue;
+        this.shapesSeen.delete(id);
+        continue;
+      }
       if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) { this.shapesSeen.delete(id); this.wing.swept.delete(id); }
       // What the world had stood when the shape left the rules' list: its kept time is counted from there.
       else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
@@ -6671,6 +6681,13 @@ export class SceneModel {
       if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape, seen.item.what, seen.item.state)) continue;
       if (this.isSweptBox(id)) continue;
       const from = seen.item;
+      if (seen.caught) {
+        // A standing trap, not a longer attack or a fade on the scene clock.
+        const iron = this.item('shape', id, from.x, from.y, from.size);
+        iron.look = from.look; iron.form = from.form; iron.shape = from.shape;
+        iron.state = 'held'; iron.value = from.value; iron.bounds = state.field.bounds;
+        continue;
+      }
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
       if (reach && from.state === SHAPE_TELL) continue;
       // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
@@ -8056,9 +8073,15 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
+function stillCaught(state: State, id: number): boolean {
+  const body = enemyById(state, id);
+  return !!body && !body.gone && body.hp > 0 && body.shown?.includes('root') === true;
+}
+
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   glaiveBearing?: number;
+  caught?: readonly number[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */

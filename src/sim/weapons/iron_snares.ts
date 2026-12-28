@@ -226,7 +226,10 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
     if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
     const stays = s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1;
     // For the scene: a sprung snare, live on its place until its last bite and its pull are through.
-    show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, { from: s.born, until: s.sprungAt + Math.max((bites - 1) * gap + live, pullTicks) - 1 });
+    show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, {
+      from: s.born, until: s.sprungAt + Math.max((bites - 1) * gap + live, pullTicks) - 1,
+      ...(!stays && !maw && f.id === 'iron_snares' && s.hit.length ? { snared: s.hit } : {}),
+    });
     if (stays) kept.push(s);
   }
   // The beat `end` (game-plan/SOUND.md l.305, "A snare that was not sprung vanishes after 6 s"); `last` is

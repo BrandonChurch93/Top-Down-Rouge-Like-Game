@@ -1,0 +1,91 @@
+import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { settingNumber } from '../../../src/data/index';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { sharedStatus, ticksOf, type Enemy } from '../../../src/sim/contract/index';
+import { taughtBodies } from '../../../src/sim/director/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { weaponLines } from '../../../src/world/effects/index';
+import { SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../src/world/effects/snares';
+import { BED_SEEDS, data, level, start } from '../../sim/integration/bed';
+
+it('keeps the sprung iron at the trap through the captured runner’s root, without extending the snap', () => {
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(name => pack.frames[name]).find(l => l.look === SNARE_LOOK)!.painter;
+  const model = new SceneModel();
+  const base = buildModules();
+  let runner: Enemy | undefined;
+  // Stage only the weapon and a survivor outside its trigger. Let the enemy walk into the armed trap.
+  const sim = createSim(start, BED_SEEDS[0], 'computer', {
+    ...base,
+    weapons: { ...base.weapons, init(s, c) {
+      base.weapons.init(s, c);
+      s.build.weapons[0]!.item = SNARE_LOOK;
+      base.weapons.rebuild(s, c);
+    } },
+    enemies: { ...base.enemies, move(s, c) {
+      const trap = s.shapes?.find(sh => sh.weapon === SNARE_LOOK && sh.phase === 'armed')?.shape;
+      if (!runner && trap?.kind === 'circle') {
+        const body = taughtBodies(data, level)[0]!.id;
+        runner = base.enemies.spawn(s, c, {
+          body, form: 'regular', pos: { x: trap.x - 1.2, y: trap.y }, hpMult: 1, hp: 100, slot: -1,
+        });
+      }
+      base.enemies.move(s, c);
+    } },
+  });
+  const state = sim.state;
+  const until = (check: () => boolean) => {
+    for (let i = 0; i < ticksOf(6) && !check(); i++) step();
+    expect(check()).toBe(true);
+  };
+  function step() {
+    const { events } = sim.step([]);
+    model.tick(state, events);
+  }
+  until(() => !!runner);
+  const foe = runner!;
+  const before = { ...foe.pos };
+  const trap = state.shapes!.find(sh => sh.weapon === SNARE_LOOK && sh.phase === 'armed')!;
+  if (trap.shape.kind !== 'circle') throw Error('expected an armed circle');
+  const picture = () => {
+    const pictures: number[][] = [];
+    let strokes = 0;
+    for (const item of model.list(state, 1)) {
+      if (item.kind !== 'shape' || item.id !== trap.id) continue;
+      paint(item, {
+        now: state.clock.tick,
+        add() { strokes++; },
+        picture(name, x, y, _w, h, _r, _t, alpha) {
+          if (name === SNARE_FRAME && alpha > 0) pictures.push([x, y, h]);
+        },
+      });
+    }
+    return { pictures, strokes };
+  };
+  const height = pack.frames[SNARE_FRAME].hL;
+  expect(picture().pictures).toEqual([[trap.shape.x, trap.shape.y, height]]);
+  until(() => !!foe.shown?.includes('root'));
+  const caught = { ...foe.pos };
+  expect(caught).not.toEqual(before);
+  const release = sharedStatus(foe).rootUntil!;
+  const sprung = state.clock.tick;
+  expect(release - sprung).toBe(ticksOf(settingNumber('snare_root_s')));
+  const snapped = picture();
+  expect(snapped.strokes).toBeGreaterThan(0);
+  expect(snapped.pictures).toEqual([[trap.shape.x, trap.shape.y, height * SNARES.shut]]);
+  const hitEnds = sprung + ticksOf(settingNumber('w_snares_hit_s'));
+  while (state.clock.tick < release) {
+    expect(foe.pos).toEqual(caught);
+    const held = picture();
+    expect(held.pictures, 'tick ' + state.clock.tick).toEqual(snapped.pictures);
+    if (state.clock.tick >= hitEnds) {
+      expect(state.shapes?.some(sh => sh.id === trap.id)).toBe(false);
+      expect(held.strokes).toBe(0);
+    }
+    step();
+  }
+  expect(foe.shown).not.toContain('root');
+  expect(picture().pictures).toHaveLength(0);
+  expect(foe.pos).not.toEqual(caught);
+});
