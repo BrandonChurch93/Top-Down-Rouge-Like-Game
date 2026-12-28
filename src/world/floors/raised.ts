@@ -286,13 +286,15 @@ const sinkhole: WorldPainter = (item, sink) => {
 };
 
 // Ice-Spike Box-In: a steady cyan core, not a pulse. Leave the rider visible until clear.
-const iceCluster: WorldPainter = (item, sink) => {
+export const iceCluster: WorldPainter = (item, sink) => {
   if (item.brokenAt !== undefined) return;
   const ice = 'body-ice/cluster-' + (1 + Math.abs(item.id) % 3);
   const frame = frameInfo(ice);
   if (!frame) return plainWall(item, sink);
   const width = 2 * item.size;
-  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  // Bo1 can land all three shells on one spot. Composite each matching
+  // layer to the same transparency as a single passable cluster.
+  const alpha = item.state !== RAISED.passing ? 1 : 1 - .65 ** (1 / (item.passingClusters ?? 1));
   const base = 'props-la5/small';
   if (frameInfo(base)) sink.picture(base, item.x, item.y, width, width * 0.55, 0, WHITE, alpha, 0.5, 0.5);
   sink.picture(ice, item.x, item.y + width * 0.16, width, width * frame.h / frame.w, 0,

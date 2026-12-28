@@ -3943,7 +3943,7 @@ export class SceneModel {
   }
 
   /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
-  private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
+  private solidItem(so: Solid, bounds: Bounds | undefined, barriers?: readonly Barrier[]): DrawItem {
     const sh = so.shape;
     const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
     it.look = so.class;
@@ -3993,6 +3993,14 @@ export class SceneModel {
       // tick he left and the hole as it last stood (gone-barriers.ts, passedOf), until the barrier ends.
       if (passesRider(so as Barrier)) {
         it.state = BARRIER_PASSING;
+        if (it.what === 'cluster' && barriers) {
+          let count = 0;
+          for (const b of barriers) {
+            if (b.what === 'cluster' && b.shape.x === sh.x && b.shape.y === sh.y &&
+                b.shape.r === sh.r && passesRider(b)) count++;
+          }
+          if (count > 1) it.passingClusters = count;
+        }
         it.hole = riderHole(this.drawnRider.x, this.drawnRider.y, this.riderR);
       } else {
         const passed = this.goneBarriers.passedOf(so.id);
@@ -4263,6 +4271,7 @@ export class SceneModel {
     it.backdraftBloom = undefined;
     it.smashLand = undefined;
     it.dropLand = undefined;
+    it.passingClusters = undefined;
     it.spillLand = undefined;
     it.swingLand = undefined;
     it.contactLand = undefined;
@@ -5324,7 +5333,7 @@ export class SceneModel {
     const layStanding = (k: number): void => {
       const st = standing[k]!;
       st.laid = true;
-      const it = this.solidItem(st.so, bounds);
+      const it = this.solidItem(st.so, bounds, barriers);
       // Where it gives way, or a part of it is laid after the knight: its item says so, and this one is the
       // solid in its own place (kinds.ts, DrawItem.gives, givePart).
       if (st.g.gives || st.g.covers) {
@@ -6200,7 +6209,7 @@ export class SceneModel {
     // own place, under him as every solid's does (R93).
     for (const st of standing) {
       if (!st.laid || !st.g.covers) continue;
-      const it = this.solidItem(st.so, bounds);
+      const it = this.solidItem(st.so, bounds, barriers);
       it.gives = st.g;
       it.givePart = 'over';
     }
