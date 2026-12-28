@@ -1,0 +1,66 @@
+import { expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { blankItem } from '../../../src/scenes/level/kinds';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import { drop, hold, PACKER, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
+import { FLAG } from '../../../src/world/sheets/words';
+
+function pack(frames: Record<string, FrameInfo>): PackJson {
+  return { pack: 'synthetic', packer: PACKER, format: 'webp', pxPerL: 100, sheets: [],
+    frames, parts: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0 };
+}
+
+const standing = { x: 0, y: 0, sheet: 0, w: 160, h: 200, wL: 1.6, hL: 2, ax: .48, ay: .96 };
+const look = 'enemy_la7_the_gloaming_queen';
+const base = 'field-la7/' + look;
+const lord = { ...blankItem(), kind: 'enemy' as const, look, form: 'boss', size: .72,
+  x: 4, y: 9, state: 'recovery', stateSince: 20, until: 80, flags: FLAG.open, facing: -1 as const };
+
+function draw(changes: Partial<WorldItem> = {}, now = 20) {
+  const calls: Parameters<WorldSink['picture']>[] = [];
+  fieldPainter(look)!({ ...lord, ...changes }, { now, add: () => {}, picture: (...args) => calls.push(args) });
+  return calls;
+}
+
+it.each([1, 2, 3])('plants the open lord on the phase %i anchor from the first recovery tick', picture => {
+  const key = base + (picture === 1 ? '' : '_phase' + picture);
+  const anchor = { ...standing, ax: .38 + picture / 20, ay: .95 - picture / 100 };
+  const cuts = pack({ [base]: standing, [key]: anchor, [key + '_strike']: standing });
+  const opening = pack({ [key + '_open']: { ...standing, ax: .1, ay: .2 } });
+  hold(cuts);
+  try {
+    expect(draw({ picture, flags: 0 })[0]![0]).toBe(key + '_strike');
+    const fallback = draw({ picture })[0]!;
+    expect(fallback[0]).toBe(key);
+    hold(opening);
+    const body = draw({ picture, speed: 3, flinchAt: 20 })[0]!;
+    expect(body).toEqual([key + '_open', ...fallback.slice(1)]);
+    expect(body.slice(1, 3)).toEqual([lord.x, lord.y]);
+    expect(body[3]).toBeLessThan(0);
+    expect(body[3] / body[4]).toBeCloseTo(-anchor.w / anchor.h);
+    expect(Math.abs(body[5])).toBe(0);
+    expect(body.slice(8, 10)).toEqual([anchor.ax, anchor.ay]);
+    expect(draw({ picture, flags: FLAG.open | FLAG.reduceMotion, hitAt: 62 }, 62)[0]).toEqual(body);
+    expect(draw({ picture, form: 'lord', flags: 0 }, 62)[0]![0]).toBe(key);
+    drop(opening);
+    expect(draw({ picture })[0]).toEqual(fallback);
+  } finally { drop(opening); drop(cuts); }
+});
+
+it('never borrows another phase, replaces a higher-priority pose or grounds a copy', () => {
+  const cuts = pack({ [base]: standing, [base + '_open']: standing, [base + '_phase2_open']: standing,
+    [base + '_fall']: standing, [SHADOW_FRAME]: standing });
+  hold(cuts);
+  try {
+    expect(draw({ form: 'lord' }).at(-1)![0]).toBe(base + '_open');
+    for (const changes of [{ picture: 2 }, { flags: FLAG.open | FLAG.stunned },
+      { flags: FLAG.open | FLAG.leaving }, { state: 'break' }, { state: 'wallStun' },
+      { flags: 0, state: 'opening' }, { form: 'regular', picture: 2 }, { form: 'boss', size: .4 }]) {
+      expect(draw(changes).at(-1)![0]).toBe(base);
+    }
+    expect(draw({ pale: .4 }, 40).map(p => p[0])).toEqual([base]);
+    expect(draw({ state: 'dying' }, 62).at(-1)![0]).toBe(base + '_fall');
+    expect(draw({ deadAt: 20 }).at(-1)![0]).toBe(base + '_fall');
+  } finally { drop(cuts); }
+});

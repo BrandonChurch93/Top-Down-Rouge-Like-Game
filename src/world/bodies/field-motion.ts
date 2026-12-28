@@ -77,9 +77,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // A missing standing phase must never borrow phase one's action or footprint.
   const canAct = !phasedLord || key !== baseKey;
+  const figure = 'pale' in item && item.pale !== undefined;
+  const openLord = lord && !figure && !dead && (item.flags & FLAG.open) !== 0 &&
+    !(item.flags & (FLAG.stunned | FLAG.leaving)) && item.state !== 'break' &&
+    item.state !== 'wallStun' && item.state !== 'dying';
   // Only 'tell' warns of an attack; 'entry' is the ring warning. The act
   // warns from its first tick (wind is still zero), including named veterans.
-  if (item.state === 'tell' && !dead && canAct) {
+  if (item.state === 'tell' && !dead && !openLord && canAct) {
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
       : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
@@ -135,6 +139,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - fall;
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (openLord) {
+    // The open window starts on recovery tick zero, before the usual release
+    // hold expires. These cuts share the standing phase's canvas and feet.
+    // A missing cut stays planted on that phase instead of replaying a hit.
+    const openKey = key + '_open';
+    const cut = canAct && frameInfo(openKey);
+    if (cut && cut.w > 0 && cut.h > 0) key = openKey;
+    lift = 0;
   } else if (!held) {
     const striking = item.state === 'strike' || item.state === 'charge' || item.state === 'slam';
     // A single-tick release can pass between draws, or go straight from tell to recovery.
@@ -207,7 +219,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
-  const figure = 'pale' in item && item.pale !== undefined;
   const shadow = figure ? null : frameInfo(SHADOW_FRAME);
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
