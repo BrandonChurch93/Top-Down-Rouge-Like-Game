@@ -9,7 +9,11 @@ import { hasWords } from './words';
 const LABEL_EM = 16;
 
 export function loadoutWait(file: LayoutFile, share: number, has: (key: string) => boolean = hasWords): LayoutFile | null {
-  const at = file.elements.findIndex(el => el.box !== undefined && controlId(el, 0) === RIDE_OUT);
+  return buttonWait(file, RIDE_OUT, share, has);
+}
+
+export function buttonWait(file: LayoutFile, control: string, share: number, has: (key: string) => boolean): LayoutFile | null {
+  const at = file.elements.findIndex(el => el.box !== undefined && controlId(el, 0) === control);
   if (at < 0) return null;
   const elements = file.elements.slice();
   const button = elements[at]!;
@@ -17,7 +21,7 @@ export function loadoutWait(file: LayoutFile, share: number, has: (key: string) 
   elements[at] = {
     ...button, state: 'pressed',
     ...(has(WAIT_WORDS) ? {
-      control: RIDE_OUT, text_key: WAIT_WORDS, vars: { pct: pctOf(share) },
+      control, text_key: WAIT_WORDS, vars: { pct: pctOf(share) },
       size: Math.min(button.size ?? size, size), lines: 1,
     } : {}),
   };
