@@ -19,7 +19,7 @@ import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { screens as REFUND_SCREENS } from '../../ui/binders/refund_confirm';
-import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
+import { CANCEL as DISCARD_CANCEL, RESUME, focusName, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
 import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
@@ -938,6 +938,11 @@ function sealIn(core: Core, screen: ScreenNow, id: string): number | null {
  * seal while its picture waits (row O3099): both stand as they stood.
  */
 function pickInFocus(core: Core, focus: Focus, screen: ScreenNow, id: string | null): void {
+  if (screen.id === RESUME_SCREENS[0] && screen.moment === 'boss_note' && core.layout().family === 'sideways_phone') {
+    const action = focusName(core.view() as ResumeView, id);
+    if (action) core.act(action);
+    return;
+  }
   const level = id === null ? null : sealIn(core, screen, id);
   if (level !== null && level !== (core.view() as LandView).level) { core.act(id!); return; }
   const tile = id === null ? null : tileIn(core, screen, id);

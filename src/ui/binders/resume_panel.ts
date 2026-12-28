@@ -59,8 +59,8 @@ export function resumeMoment(view: ResumeView, discarding = false, moments: read
 /**
  * The moment with a tile's name plate. Given the moments the family holds a layout of (the road's
  * `where.moments`), `resumeMoment` names it for a view with a tile named: the sideways phone alone holds it
- * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). STATED: the lists
- * composed no plate over the restart note (`boss_note`); a tile named there shows no name.
+ * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). The boss
+ * checkpoint borrows only the plate so it keeps its restart note.
  */
 export const TILE_NAME = 'tile_name';
 
@@ -399,7 +399,13 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
  * run's values leaves those values as the file holds them.
  */
 export const bind: Binder = walleted((elements, ctx) => {
-  show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
+  const view = viewIn<ResumeView>(ctx) ?? shownView();
+  if (view.named && view.run !== UNREADABLE && view.run.atBoss && ctx.file.shape === 'sideways_phone' && !tipOf(elements)) {
+    const sibling = ctx.sibling?.(TILE_NAME);
+    const plate = sibling && tipOf(sibling.elements);
+    if (plate) elements.push(structuredClone(plate.tip));
+  }
+  show(elements, view, ctx.file);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
@@ -417,6 +423,15 @@ export const ABANDON_CONFIRM = 'abandon_confirm';
 /** The ride's own screen in the composed lists: where a resumed run goes. */
 export const RIDE = 'hud';
 const STRIP_TILE = /^tile_(weapons|relics)_tile_\d+_(\w+)$/;
+const HIDE_NAME = 'resume.hide_name';
+
+/** Moving to a button clears the tooltip without pressing that button. */
+export function focusName(view: ResumeView | undefined, id: string | null): string | null {
+  if (!view) return null;
+  const item = STRIP_TILE.exec(id ?? '')?.[2];
+  if (item === view.named) return null;
+  return item ? id : view.named ? HIDE_NAME : null;
+}
 /**
  * A press on the Resume panel (src/ui/road.ts; game-plan/GAME-PLAN-exact-rules.md H9 for a run this build
  * cannot read). The X returns to the opener. RESUME asks the save for the run and goes to the ride. ABANDON
@@ -435,6 +450,7 @@ export function press(given: ResumeView, control: string): Step<ResumeView> | nu
     return null;
   }
   if (control === CLOSE) return { kind: 'back', view };
+  if (control === HIDE_NAME && was) return { kind: 'stay', view };
   if (control === RESUME && readable) return { kind: 'deed', view, deed: { type: 'resume' }, then: { screen: RIDE } };
   if (control === ABANDON && readable) return { kind: 'open', view, screen: ABANDON_CONFIRM, with: { road: 'resume' } };
   if (control === DISCARD && !readable) return { kind: 'stay', view: { ...view, discarding: true } };
