@@ -8,6 +8,7 @@
 // names.
 // The code that reads the key is the apps' builder's (the card's face). The fit: the data's reader judges no fit of
 // an addendum's word; the Room of the row is a marked pick until the kit's form of the mark is cut.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import textData from '../../src/data/text.json';
@@ -17,7 +18,7 @@ import { COUNT_WORDS, READS_CARRIED_FILES_MS } from './addendum-list';
 type At = { file: string; line: number; source?: string; heading?: string };
 const prov = textProvenance as unknown as Record<string, At | undefined>;
 const strings = (textData as unknown as { strings: Record<string, string> }).strings;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda-words.where.tsv';
 const DIR = 'kit/addenda';
 const NUMBER = '059';
@@ -57,7 +58,7 @@ describe('the mark on a partner\'s icon of a level-up card (addendum 059)', () =
       const named = /\baddendum (\d{3}), rule (\d+)\b/.exec(w.status);
       expect(named, `${w.key}: the Status names an addendum and its rule: ${w.status}`).not.toBeNull();
       expect(Number(named![1]), `${w.key}: the addendum named is an older one`).toBeLessThan(Number(NUMBER));
-      const files = readdirSync(new URL(`../../${DIR}/`, import.meta.url)).filter((n) => n.startsWith(`${named![1]}-`) && n.endsWith('.md'));
+      const files = readdirSync(new URL(`../../${sourcePath(DIR)}/`, import.meta.url)).filter((n) => n.startsWith(`${named![1]}-`) && n.endsWith('.md'));
       expect(files, `the one file of addendum ${named![1]}`).toHaveLength(1);
       const rule = lines(`${DIR}/${files[0]}`).filter((l) => l.startsWith(`${named![2]}. `));
       expect(rule, `${files[0]}: its rule ${named![2]}`).toHaveLength(1);

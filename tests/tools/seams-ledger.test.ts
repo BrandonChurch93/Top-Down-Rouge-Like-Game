@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { SEAMS, noteFaults, seamsTitled } from '../../tools/seams.mjs';
-import { seamsLedger } from '../../tools/lib/gate2.mjs';
+import { seamsLedger } from '../../tools/lib/game-data.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own

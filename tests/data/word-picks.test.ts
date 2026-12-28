@@ -3,6 +3,7 @@
 // working pick until Brandon's word; they go into the words' table"; taken as marked picks by the lead's word of
 // 5:51 PM MT). They are strings of text.json beside the plan's and are read as every string is. No key and no
 // word is typed here: both are the table's rows.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { strings } from '../../src/data/index';
@@ -16,7 +17,7 @@ const READS_CARRIED_FILES_MS = 60_000;
 const TABLE = 'pipeline/words.picks.tsv';
 const prov = textProvenance as unknown as Record<string, { file: string; line: number; source?: string; status?: string; fills?: string; pick?: string; filledFrom?: string; blanks?: { name: string; longest: string; file: string; line: number }[] } | undefined>;
 const held = strings as unknown as Record<string, string | undefined>;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 
 describe('the words laid as marked picks', () => {
   const [head, ...rows] = readFileSync(new URL(`../../${TABLE}`, import.meta.url), 'utf8').split('\n').filter((l) => l !== '');

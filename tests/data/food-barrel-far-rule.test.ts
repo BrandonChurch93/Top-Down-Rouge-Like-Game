@@ -4,6 +4,7 @@
 // the pair its first rule names are settings of the plan the data holds already, each a number. The rule itself
 // is the rider and field builder's, with its own failing test.
 // No name and no number is typed here: the pair's names are read from the addendum's first rule.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settings } from '../../src/data/index';
@@ -15,11 +16,11 @@ type At = { file: string; line: number; source?: string };
 const settingAt = settingsProvenance as unknown as Record<string, At | undefined>;
 const wordAt = textProvenance as unknown as Record<string, At | undefined>;
 const held = settings as unknown as Record<string, { kind: string; value: unknown } | undefined>;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const DIR = 'kit/addenda';
 const NUMBER = '061';
 const WHERES = ['pipeline/addenda.where.tsv', 'pipeline/addenda-words.where.tsv'];
-const files = (): string[] => readdirSync(new URL(`../../${DIR}/`, import.meta.url)).filter((n) => n.startsWith(`${NUMBER}-`) && n.endsWith('.md'));
+const files = (): string[] => readdirSync(new URL(`../../${sourcePath(DIR)}/`, import.meta.url)).filter((n) => n.startsWith(`${NUMBER}-`) && n.endsWith('.md'));
 /** The names a line of words gives in the form of a setting's name: small letters and figures joined by underscores. */
 const namesIn = (t: string): string[] => [...t.matchAll(/(?<![\w./-])[a-z][a-z0-9]*(?:_[A-Za-z0-9]+)+(?![\w/-])/g)].map((m) => m[0]);
 

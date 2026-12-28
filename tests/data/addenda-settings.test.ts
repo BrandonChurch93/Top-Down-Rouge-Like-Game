@@ -1,6 +1,7 @@
 // The settings an addendum of the kit lays (the lead's order of Dec 3, 2026, 9:30 AM MT; kit/addenda/012): each is
 // read by name as the plan's are, and each holds the number of its own line of the addendum, read here again from
 // the addendum's file. No name and no number is typed here: both come from the addendum's lines.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -69,7 +70,7 @@ describe('the settings of the kit\'s addenda', () => {
     expect(laid.length).toBeGreaterThan(0);
     let lines = 0;
     for (const file of files) {
-      const text = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+      const text = readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
       const heading = prov[laid.find((n) => prov[n]!.file === file)!]!.heading!;
       const start = text.findIndex((l) => l.trim() === heading);
       expect(start, `${file}: ${heading}`).toBeGreaterThanOrEqual(0);
@@ -98,7 +99,7 @@ describe('the settings of the kit\'s addenda', () => {
       const file = where.find((f) => f.endsWith(`/${name!}`));
       expect(file, `${name!}: a row of the where file, and no addendum of that name is read into the data`).toBeDefined();
       expect(files, name).toContain(file);
-      const text = readFileSync(new URL(`../../${file!}`, import.meta.url), 'utf8').split('\n');
+      const text = readFileSync(new URL(`../../${sourcePath(file!)}`, import.meta.url), 'utf8').split('\n');
       const start = text.findIndex((l) => l.trim() === heading);
       expect(start, `${name!}: ${heading!}`).toBeGreaterThanOrEqual(0);
       let lines = 0;
@@ -119,7 +120,7 @@ describe('the settings of the kit\'s addenda', () => {
   // field's view by a newer addendum. Neither a name nor a number is typed: the lines are the manifest's.
   it('holds, for a setting a newer addendum sets anew, the newer line\'s number at the older setting\'s kind and unit; the newer names the older in its words and the older line stands unedited', () => {
     expect(setAnew.length, 'the lines of an addendum that a newer addendum set anew').toBeGreaterThan(0);
-    const text = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+    const text = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
     // the line that stands for a setting today: the last that set it anew
     for (const name of new Set(setAnew.map((a) => a.name))) {
       const chain = setAnew.filter((a) => a.name === name);

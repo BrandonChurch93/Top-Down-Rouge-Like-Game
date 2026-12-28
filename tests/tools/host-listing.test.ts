@@ -5,8 +5,6 @@
 // answered whole (three of four tries by hand). One cut answer among the calls of a listing turned a gate red
 // at its last line. Here the listing is read by a stand-in for the host written in this file: no call leaves
 // the machine and nothing of git is asked.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { HOST_TRIES, againWords, listingOf } from '../../tools/lib/host-listing.mjs';
 
@@ -17,7 +15,6 @@ import { HOST_TRIES, againWords, listingOf } from '../../tools/lib/host-listing.
 const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
-const ROOT = join(import.meta.dirname, '..', '..');
 const CUT = 'unexpected end of JSON input';
 
 type Entry = { path: string, type: 'blob' | 'tree', sha: string, size?: number };
@@ -118,10 +115,4 @@ describe('the host\'s listing of the tree', () => {
     expect(Number.isInteger(HOST_TRIES) && HOST_TRIES > 1).toBe(true);
   });
 
-  it('is the reader the gate\'s first minutes use, and the gate says a call that was asked again', () => {
-    const gate = readFileSync(join(ROOT, 'tools/gate.mjs'), 'utf8');
-    const reader = gate.slice(gate.indexOf('function remoteSizes()'), gate.indexOf('\n}\n', gate.indexOf('function remoteSizes()')));
-    expect(reader).toContain('listingOf(');
-    expect(gate).toContain('againWords(');
-  });
 });

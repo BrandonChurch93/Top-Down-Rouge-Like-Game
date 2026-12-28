@@ -16,7 +16,7 @@ const ROOT = join(import.meta.dirname, '..', '..', '..');
 const readText = (rel: string): string => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '');
 const LIST = 'tests/app/hand-moment/settings-read.list.ts (SIGNS A\'s, cards_chests_builder: mail it the row)';
 /** The addenda that lay the moment's settings: 037 lays the moment, 044 the paint's times (two new, two of 037 set anew). */
-const ADDENDA: readonly string[] = ['kit/addenda/037-level-up-is-a-moment.md', 'kit/addenda/044-the-level-up-paint-keeps-time.md'];
+const ADDENDA: readonly string[] = ['archive/pre-mvp/kit/addenda/037-level-up-is-a-moment.md', 'archive/pre-mvp/kit/addenda/044-the-level-up-paint-keeps-time.md'];
 const ADDENDUM = ADDENDA.join(' and ');
 const OWN = 'level_up_';
 /** The moment's own folder, and the data: neither is the page. */

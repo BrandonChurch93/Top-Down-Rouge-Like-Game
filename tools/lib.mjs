@@ -21,7 +21,7 @@ export function exists(rel) {
   return existsSync(at(rel));
 }
 
-// Times are shown in Mountain Time (HOUSE-RULES 19).
+// Times are shown in Mountain Time.
 const MT = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Boise', month: 'short', day: 'numeric', year: 'numeric',
   hour: 'numeric', minute: '2-digit', hour12: true,
@@ -46,28 +46,4 @@ export function args(argv = process.argv.slice(2)) {
     } else out._.push(a);
   }
   return out;
-}
-
-// The time this machine started, in ms. A tick after a restart adds no time.
-export function bootMs() {
-  try {
-    const stat = readFileSync('/proc/stat', 'utf8');
-    const m = stat.match(/^btime\s+(\d+)/m);
-    if (m) return Number(m[1]) * 1000;
-  } catch { /* not Linux */ }
-  return 0;
-}
-
-// The units table of kit/PROGRESS.md: unit, state, rounds, score, lowest of the five.
-export function unitsTable() {
-  const text = readFileSync(at('kit/PROGRESS.md'), 'utf8');
-  const rows = [];
-  for (const line of text.split('\n')) {
-    const m = line.match(/^\|\s*`([a-z0-9-]+)`\s*\|(.*)\|\s*$/);
-    if (!m) continue;
-    const cells = m[2].split('|').map((c) => c.trim());
-    if (cells.length < 6) continue;
-    rows.push({ unit: m[1], state: cells[0], rounds: cells[1], score: cells[2], lowestOfFive: cells[3] });
-  }
-  return rows;
 }

@@ -45,7 +45,7 @@ type Card = string;
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 /** The addendum that first laid the sparks' wait, which addendum 044 set anew. */
-const OLDER = 'kit/addenda/037-level-up-is-a-moment.md';
+const OLDER = 'archive/pre-mvp/kit/addenda/037-level-up-is-a-moment.md';
 const SPARKS_FROM = 'level_up_sparks_from_s';
 
 /** The entrance whole, moving: every step to the step the gate opens. */

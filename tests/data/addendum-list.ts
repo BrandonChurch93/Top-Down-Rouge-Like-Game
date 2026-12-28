@@ -3,6 +3,7 @@
 // entry and source for each. Shared by the tests of the addenda's own settings (level-up-settings.test.ts for 037
 // and 038, bar-lift-and-marker-settings.test.ts for 039 and 041, results-settings.test.ts for 043, level-up-paint-settings.test.ts for 044, chest-show-ground.test.ts for 045). No name and no number of an addendum is typed
 // here: a test names the addendum by the number its file's name opens with, and reads the rest.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { expect } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -13,7 +14,7 @@ import manifest from '../../src/data/MANIFEST.json';
 export type At = { file: string; line: number; source: string; heading?: string; where?: { file: string; line: number } };
 export const prov = settingsProvenance as unknown as Record<string, At | undefined>;
 export const held = settings as unknown as Record<string, { kind: string; of?: string; raw: string; value: unknown; unit?: string; unitInValue?: string } | undefined>;
-export const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+export const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 export const WHERE = 'pipeline/addenda.where.tsv';
 export type Line = { name: string; written: string; line: number };
 /** The addendum of that number as its row of the where-file names it: its file, its heading, its list's lines. */

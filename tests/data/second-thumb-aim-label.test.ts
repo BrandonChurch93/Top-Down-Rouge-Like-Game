@@ -13,6 +13,7 @@
 // addendum's own list and against the keys of the data. Case 3 holds the addendum's sentence against the data.
 // The code that reads the key is the apps' builder's (the row of the Settings screen). The fit: the data's reader
 // judges no fit of an addendum's word. The word is a working word, Brandon's to change.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import textData from '../../src/data/text.json';
@@ -22,7 +23,7 @@ import { COUNT_WORDS, READS_CARRIED_FILES_MS, held } from './addendum-list';
 type At = { file: string; line: number; source?: string; heading?: string };
 const prov = textProvenance as unknown as Record<string, At | undefined>;
 const strings = (textData as unknown as { strings: Record<string, string> }).strings;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda-words.where.tsv';
 const DIR = 'kit/addenda';
 const NUMBER = '064';

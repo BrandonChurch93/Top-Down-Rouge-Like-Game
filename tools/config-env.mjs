@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameS
 import { dirname } from 'node:path';
 import { at, config, readJson } from './lib.mjs';
 import { approvedNotChecked, assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
-import { levelsOfData } from './lib/gate2.mjs';
+import { levelsOfData } from './lib/game-data.mjs';
 
 function git(...a) {
   try {

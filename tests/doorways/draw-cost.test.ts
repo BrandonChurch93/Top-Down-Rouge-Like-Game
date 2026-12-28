@@ -17,7 +17,7 @@ const picture = (step: number, calls: number, stepMs: number, drawMs: number, bo
 
 describe('the cost of the drawing before the packs ride (addendum 028, rule 4)', () => {
   it('the rule\'s numbers and its window are the addendum\'s own words', () => {
-    const rule = readFileSync(resolve(__dirname, '../../kit/addenda/028-the-largest-side-of-a-shipped-picture.md'), 'utf8').split('\n').find((l) => l.startsWith('4. '));
+    const rule = readFileSync(resolve(__dirname, '../../archive/pre-mvp/kit/addenda/028-the-largest-side-of-a-shipped-picture.md'), 'utf8').split('\n').find((l) => l.startsWith('4. '));
     expect(rule).toContain(`the frame's time at the 95th of ${RULE.hundred} on the iPad's window in the densest stored ride, beside today's`);
     expect(rule).toContain('Worse by more than a tenth');
     expect(RULE.tenth * 10).toBe(1);

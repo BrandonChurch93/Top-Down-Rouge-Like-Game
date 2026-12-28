@@ -5,6 +5,7 @@
 // still hold the value the override was written against.
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourcePath } from './source-path.mjs';
 
 // The numbers of the language from one to twelve, as words (a setting the plan writes as a word). Its own list:
 // this file uses none of the builder's.
@@ -16,7 +17,7 @@ export function verifyData(dataDir, root, overridesFile) {
   const load = (n) => JSON.parse(fs.readFileSync(path.join(dataDir, n), 'utf8'));
   const cache = new Map();
   const lineOf = (file, line) => {
-    if (!cache.has(file)) cache.set(file, fs.readFileSync(path.join(root, file), 'utf8').split('\n'));
+    if (!cache.has(file)) cache.set(file, fs.readFileSync(path.join(root, sourcePath(file)), 'utf8').split('\n'));
     return cache.get(file)[line - 1];
   };
   const differ = [];

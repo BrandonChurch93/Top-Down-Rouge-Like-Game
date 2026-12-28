@@ -16,6 +16,7 @@
 // which the rows are found.
 // The code that reads the start value at play is the apps' builder's (src/app/save/setting-rules.ts reads the
 // setting of the data, not the cell of the plan's table).
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { planTable, planTableNames, settingWord } from '../../src/data/index';
@@ -54,7 +55,7 @@ const col = (name: string): number => overrides.header.indexOf(name);
 
 /** The addendum as its file writes it: the one table in the columns of pipeline/OVERRIDES.tsv, and the rows of the plan it shows. */
 const addendum = () => {
-  const dir = new URL(`../../${DIR}/`, import.meta.url);
+  const dir = new URL(`../../${sourcePath(DIR)}/`, import.meta.url);
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.startsWith(`${NUMBER}-`)) : [];
   const none = { files, file: '', laid: [] as Table[], shown: [] as Shown[], count: null as RegExpExecArray | null };
   if (files.length !== 1) return none;

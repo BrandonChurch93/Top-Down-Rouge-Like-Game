@@ -15,7 +15,7 @@ import {
 } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 
-const ruling = readFileSync(new URL('../../game-plan/rulings/LR515.md', import.meta.url), 'utf8');
+const ruling = readFileSync(new URL('../../archive/pre-mvp/game-plan/rulings/LR515.md', import.meta.url), 'utf8');
 /** A number of the ruling, by the words round it. */
 function said(re: RegExp): number[] {
   const m = ruling.match(re);

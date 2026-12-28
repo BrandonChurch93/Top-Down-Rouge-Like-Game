@@ -13,6 +13,7 @@
 // by the lead before the landing, on the data builder's measure of 7:11 AM MT), and the last clause below holds
 // that line's two counts against the text file's model. The fit itself is held on real widths by the screens' own
 // test (the text file: the model "is the first gate, not the last").
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import textData from '../../src/data/text.json';
@@ -22,7 +23,7 @@ import { COUNT_WORDS, READS_CARRIED_FILES_MS } from './addendum-list';
 type At = { file: string; line: number; source?: string; heading?: string };
 const prov = textProvenance as unknown as Record<string, At | undefined>;
 const strings = (textData as unknown as { strings: Record<string, string> }).strings;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda-words.where.tsv';
 const NUMBER = '040';
 type Word = { key: string; words: string; room: string; fills: string; line: number };

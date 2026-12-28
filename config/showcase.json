@@ -2,43 +2,24 @@
   "name": "Dusk Knight",
   "slug": "dusk-knight",
   "pageTitle": "Dusk Knight",
-  "chatTitle": "Dusk Knight (Building)",
   "packageName": "dusk-knight",
   "kind": "game (also gets a showcase film)",
   "seed": 20261202,
-  "seedNote": "The root seed of the build's own streams (test scenes, fixed views until a unit sets its own). Picked by the kit's writer, a helper of Project Planner; any whole number serves. A run's seed is its own and is logged with its inputs.",
   "repo": {
     "url": "https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game",
     "branch": "main",
     "maxFileMb": 50,
-    "maxFileMbNote": "Every committed file is under this size. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. STATED, PERPLEXITY-FACTS.md: GitHub warns above 50 MiB and blocks above 100 MiB.",
     "visibility": "public",
-    "visibilityNote": "MEASURED, Dec 2, 2026, by Project Planner. The Builder measures it again in Phase 0.",
     "sparse": true,
-    "cloneCommand": "git clone --filter=blob:none --sparse https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game",
-    "neverEdit": [
-      "PLAN.md",
-      "game-plan/",
-      "references/",
-      "research/",
-      "prompts/"
-    ],
-    "neverEditNote": "The planning record. The Builder never changes, moves or removes a file the planning laid there. Its own pictures are new files in references/working/ and references/items/ (paths.workingKeys, paths.itemSheets), each with its recipe beside it. It never writes references/approved/: an approved picture is laid there by an addendum of Project Planner."
+    "cloneCommand": "git clone --filter=blob:none --sparse https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game"
   },
   "plan": {
     "commit": "540d55cd",
-    "commitNote": "The commit of main that holds the whole plan, the sound list included. Project Planner fills it at the lay.",
-    "quotesCheckedAt": "5cf695e2",
-    "quotesCheckedAtNote": "The commit at which the kit's quotes and paths were checked. Lines 1 to 1200 of PLAN.md are the same at both commits. The commit that plan.commit names adds one last section to PLAN.md: his words of the afternoon of Dec 2, 2026. Project Planner measures that at the lay.",
     "record": "PLAN.md",
     "door": "game-plan/README.md",
-    "rulings": "game-plan/LEAD-RULINGS.md",
-    "rulingsWhole": "game-plan/rulings/",
     "text": "game-plan/GAME-PLAN-text.md",
     "sound": "game-plan/SOUND.md",
-    "soundNote": "Laid by Project Planner on Dec 2, 2026, after commit 5cf695e2; it is in the commit that plan.commit names. It is the text for a reader.",
     "soundData": "game-plan/sound/",
-    "soundDataNote": "The lists that SOUND.md is made from: cues.tsv, music.tsv, coverage.tsv and the others its section 1 names.",
     "stores": "game-plan/STORES.md",
     "packs": "game-plan/PACKS.md",
     "model": "game-plan/model/",
@@ -56,13 +37,6 @@
   "paths": {
     "config": "config/showcase.json",
     "rules": "AGENTS.md",
-    "kit": "kit/",
-    "shared": "kit/shared/",
-    "addenda": "kit/addenda/",
-    "progress": "kit/PROGRESS.md",
-    "clock": "kit/CLOCK.json",
-    "faults": "kit/FAULTS.md",
-    "requests": "kit/REQUESTS.md",
     "parts": "parts/PARTS.json",
     "approved": "references/approved/",
     "manifest": "references/approved/MANIFEST.sha256",
@@ -83,41 +57,10 @@
     "data": "src/data/",
     "pipeline": "pipeline/",
     "bots": "bots/",
-    "review": "review/",
     "deliver": "deliver/",
     "out": "out/",
     "work": "out/work/"
   },
-  "phases": [
-    {
-      "id": 0,
-      "name": "Ground truth"
-    },
-    {
-      "id": 1,
-      "name": "The first playable run"
-    },
-    {
-      "id": 2,
-      "name": "Engine and blockout"
-    },
-    {
-      "id": 3,
-      "name": "The look sample (quality team)"
-    },
-    {
-      "id": 4,
-      "name": "The remaining units (build team)"
-    },
-    {
-      "id": 5,
-      "name": "The whole product"
-    },
-    {
-      "id": 6,
-      "name": "Quality finish and delivery"
-    }
-  ],
   "windows": {
     "wide": {
       "name": "wide screen",
@@ -138,14 +81,12 @@
       "name": "sideways phone",
       "width": 2556,
       "height": 1179
-    },
-    "note": "The four judged windows, as game-plan/SCREENS-run.md gives them. Which layout a real window gets is the window rule, LR515 in game-plan/LEAD-RULINGS.md."
+    }
   },
   "units": {
     "sample": {
       "name": "The look sample",
       "covers": "Borderland Keep, level 1, finished: the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets",
-      "builtInPhase": 3,
       "pictures": "the approved keys that it shows",
       "views": {
         "still1": {
@@ -189,13 +130,11 @@
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set sample`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 30efd75988 to 6d2623d046; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      }
     },
     "land-1": {
       "name": "Borderland Keep",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -239,13 +178,11 @@
           "lengthSeconds": 20,
           "replay": "judged/la1-5-none-seed-20261203-phone-upright.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 1abebc64bb, 30efd75988 to 6d2623d046; every view was found again by its rule where it stood. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261204, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      }
     },
     "land-2": {
       "name": "Blackwood Weald",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -253,32 +190,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-2` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-2` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-2` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-2` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -287,15 +220,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-2` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-3": {
       "name": "Blighted Mire",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -303,32 +234,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-3` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-3` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-3` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-3` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -337,15 +264,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-3` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-4": {
       "name": "Scorched Wastes",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -353,32 +278,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-4` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-4` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-4` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-4` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -387,15 +308,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-4` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-5": {
       "name": "Frostpeak Pass",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -403,32 +322,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-5` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-5` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-5` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-5` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -437,15 +352,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-5` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-6": {
       "name": "Ashen Citadel",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved",
       "views": {
         "still1": {
@@ -453,32 +366,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-6` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-6` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-6` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-6` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -487,15 +396,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-6` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-7": {
       "name": "Gloaming Glade",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "working pictures",
       "views": {
         "still1": {
@@ -503,32 +410,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-7` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-7` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-7` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-7` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -537,15 +440,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-7` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "land-8": {
       "name": "Highdawn Terrace",
       "covers": "The land whole: its floor and props, its regular enemies, named elites, giants and bosses, its lord, its levels. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "working pictures",
       "views": {
         "still1": {
@@ -553,32 +454,28 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-8` sets the view then from a ride of the land's middle level by the rule densestCrowd (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-8` sets the view then from a ride of the land's middle level by the rule firstBossMarks (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-8` sets the view then from a ride of the first of the land's levels that ends with its lord by the rule lordLaterPhase (tools/lib/judged-find.mjs), apart from the one seed with the rider `all`; the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the land's other views, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-8` sets the view then from a ride of the land's first level by the rule namedEliteChestDrop (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "second": null
         },
         "clip": {
           "window": null,
@@ -587,15 +484,13 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent, before the unit's first round (the lead's ruling of Dec 4, 2026, 3:27 PM MT) and when the land is built (his word of Dec 9, 2026, 1:48 AM MT): `node tools/judged.mjs --set land-8` sets the view then from a ride of the land's middle level by the rule firstBossWarning (tools/lib/judged-find.mjs); the plan is the first land's, read in this land (tools/judged.mjs, planOf), and the rider of the view, `expected`, is a pick ruled for good at that setting (his word of Dec 9, 2026, 1:06 AM MT)"
+          "replay": null
         }
       }
     },
     "rider": {
       "name": "The rider",
       "covers": "The knight, the mounts, the mutation lines and their stages, the armour looks and dyes. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved and working",
       "views": {
         "still1": {
@@ -636,8 +531,7 @@
           "shows": "wide screen: the drake in play in another land",
           "seed": null,
           "level": null,
-          "second": null,
-          "waitsOn": "a ride whose start holds the drake (RunStart.loadout.mount, mount_wingless_drake) in a level of another land that rides to its end: the four judged rides start on mount_destrier in LA1.1, the sample's level"
+          "second": null
         },
         "clip": {
           "window": "wide",
@@ -648,13 +542,11 @@
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set rider`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 30efd75988 to 6d2623d046; every view was found again by its rule where it stood. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds it and walked by `node tools/judged.mjs --check`: still2 on stable/stall_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
+      }
     },
     "arsenal": {
       "name": "The arsenal",
       "covers": "The weapons, their evolved forms, the fusions, the relics, pickups, statuses and every effect. The counts are the plan's: game-plan/README.md, The plan in brief",
-      "builtInPhase": 4,
       "pictures": "approved and working",
       "views": {
         "still1": {
@@ -698,13 +590,11 @@
           "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 30efd75988, 1abebc64bb to 6d2623d046; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261204, rider none) and still2 (seed 20261206, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      }
     },
     "screens-run": {
       "name": "The screens of a run",
       "covers": "HUD, Level up, Chest, Evolve, Boss, Lessons, Pause, Results",
-      "builtInPhase": 4,
       "pictures": "approved and working; the composed layouts",
       "views": {
         "still1": {
@@ -847,13 +737,11 @@
           "replay": "judged/la1-5-none-seed-20261205-phone-sideways.json",
           "afterEnd": 16
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 30efd75988, 1abebc64bb to 6d2623d046; every view was found again by its rule where it stood. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT (\"The four stills of the knight thrown (screens-run still11 to still14) ride APART\": each window's first seed whose ride of the middle level ends by death), still5 (seed 20261204, rider none) and still6 (seed 20261204, rider none) and still7 (seed 20261206, rider none) and still8 (seed 20261205, rider none) and still9 (seed 20261206, rider none) and still10 (seed 20261205, rider none) and still11 (seed 20261204, rider none) and still12 (seed 20261207, rider none) and still13 (seed 20261204, rider none) and still14 (seed 20261205, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      }
     },
     "screens-menus": {
       "name": "The menu screens",
       "covers": "Title and Main, World map, Land view, Loadout, Stable, Upgrades, Store, Codex, Settings, Saves, Ending",
-      "builtInPhase": 4,
       "pictures": "approved and working; the composed layouts",
       "views": {
         "still1": {
@@ -938,13 +826,11 @@
           "route": "returning",
           "ride": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is entered on the seed 20261203 of the ride the views name for it in phoneUpright, and ridden by the tape of judged/la1-1-none-seed-20261203-phone-upright.json. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds them and walked by `node tools/judged.mjs --check`: still1 on main_menu/saved (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page, the ride left midway, 1 press from the Title of the route returning); still2 on world_map/realm_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning); still3 on loadout/save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 4 presses from the Title of the route returning); still4 on store/weapons_found_none (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 3 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
+      }
     },
     "game": {
       "name": "The whole game",
       "covers": "The whole game in use: where the method says whole film",
-      "builtInPhase": 5,
       "pictures": "all",
       "views": {
         "still1": {
@@ -990,13 +876,11 @@
           "lengthSeconds": 120,
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
-      },
-      "viewsNote": "Set Dec 17, 2026, 7:51 PM MT on the data set 0b511210bc4c by `node tools/judged.mjs --set game`, recorded again: the data set moved from c5a2487a8bcd to 0b511210bc4c, the build moved from 30efd75988 to 6d2623d046; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      }
     },
     "film": {
       "name": "The showcase film",
       "covers": "The showcase film",
-      "builtInPhase": 6,
       "pictures": "set by the film addendum",
       "views": {
         "still1": null,
@@ -1004,11 +888,9 @@
         "still3": null,
         "still4": null,
         "clip": null
-      },
-      "viewsNote": "set by the film addendum"
+      }
     }
   },
-  "unitsNote": "The text of every view is a PROPOSAL of Project Planner. The Builder sets seed, level, second, window where it is null, the clip's length and its replay in the phase that first builds the unit, commits the replay, and does not move them after the unit's first round. No clip length is given because Brandon stated none.",
   "keys": [
     {
       "key": "KN1-1",
@@ -2043,7 +1925,6 @@
       "tier": "named"
     }
   ],
-  "keysNote": "The final approved set, compiled on Dec 2, 2026 (ruling APPROVED-1 of Project Planner). Each entry is one approved picture in references/approved/, pinned in MANIFEST.sha256: key, file, what, tier (named: his words name it by its id; set: one of a group his words approve). A key that ends in _m1, _m2 and so on is one moment of a strip. A picture that Brandon approves in the build chat is one more entry, added by the Builder on his word: key, file (its path where it lies, under references/working/ or references/items/), what, tier, sha256, hisWords, said, and state with the words: approved in the build chat, addendum asked. Startup checks the file of such an entry against its own sha256; the manifest covers references/approved/ alone. The addendum later lays the file in references/approved/ and changes the entry; the Builder does not.",
   "approved": {
     "folder": "references/approved/",
     "manifest": "references/approved/MANIFEST.sha256",
@@ -2058,7 +1939,6 @@
   },
   "export": {
     "resolutionToken": "<Resolution>",
-    "resolutionNote": "Not stated by Brandon. He is asked before the final render (kit/shared/HOUSE-RULES.md, rule 8). The token is replaced by the size of the file, as 1920x1080.",
     "files": {
       "filmWithPrompt": "Dusk Knight - With Prompt - <Resolution>",
       "filmWithoutPrompt": "Dusk Knight - Without Prompt - <Resolution>",
@@ -2069,83 +1949,14 @@
       "screenshot": "Dusk Knight - Screenshot <NN> - <Description> - <Resolution>",
       "storeCapture": "Dusk Knight - Store Capture <NN> - <Description> - <Resolution>"
     },
-    "filesNote": "House rules 11 to 15. portfolioVideo is made only when a separate 1080p film is made for the portfolio (rule 14). preview is rule 15. screenshot and storeCapture follow the pattern of rule 12 and are names picked by the kit's writer. <NN> is a number that never repeats; <Description> is a few plain words. No two exported files share a name.",
     "liveButtonText": "Play it"
-  },
-  "quality": {
-    "aim": 9,
-    "minimum": 7,
-    "hours": 36,
-    "pickedOn": "2026-12-02",
-    "hisWords": "We can go for 36 hours on the quality clock. And yes, I've given you my go on the kid days ago and starting this afternoon sounds fine",
-    "hisWordsReading": "kid = kit",
-    "said": "Dec 2, 2026, 10:48 AM MT",
-    "planLine": 1051,
-    "gameHours": 18,
-    "filmHours": 18,
-    "splitWhose": "kit/shared/HOUSE-RULES.md, rule 3, holds half of the quality hours back for the finished film; that the game takes the first half and the film the second is Partner's reading of Dec 2, 2026, and a different split is Brandon's to state.",
-    "splitNote": "The build team has finished when the freeze of Phase 5 is logged. The game's quality check comes when gameHours are used. The film's hours start with the film's own quality work, after Play review 3 approved is logged and the film addendum is in kit/addenda/; they are not spent on the game without his word. Hours he adds go to the work his answer was about (a reading of Project Planner)."
-  },
-  "reviews": {
-    "whose": "PROPOSAL of Project Planner, put to Brandon on Dec 2, 2026, about 10:58 AM MT. His words of Dec 2, 2026, 2:07 PM MT, name review checks and no number of them (AGENTS.md, Stop conditions, 3). The reading of Partner and of Project Planner: the review checks that need his eyes are the three play reviews. The three stay a PROPOSAL of Project Planner that he may change in the chat.",
-    "noAddressYet": "A play review whose live address does not exist yet is still delivered. The Builder publishes the private working copy for it (hosting.workingCopy) and gives its address in the block with screenshots, so that he can play. If it cannot publish one, the block carries screenshots and a short clip, says why and says that he can play when an address exists, and Partner gets one line. Partner's reading of Dec 2, 2026, 3:32 PM MT (research/round7/lead/mail/p196/PARTNER-KIT-CHECK-2.answer.txt, point 6); how it works is the reading of Project Planner, which Partner let stand at 3:40 PM MT.",
-    "blockCarries": "The live address, screenshots, and the save codes that open what that review covers: at the least a new save and a save with everything of that review open, one line each saying what it opens. The codes are taken in by the game's own import (game-plan/GAME-PLAN-exact-rules.md, H8). At Play review 1 the game is one level and a new save opens all of it. If the import is not built by then, the block says in one line that a new save opens everything the review covers, and carries no code. live holds nothing a visitor cannot see.",
-    "stops": [
-      {
-        "id": "play-review-1",
-        "shows": "The first playable run, on stand-in art",
-        "at": "the end of Phase 1",
-        "approvalLine": "Play review 1 approved",
-        "waits": "nothing: the build keeps working"
-      },
-      {
-        "id": "play-review-2",
-        "shows": "The first finished land, with its art, effects and sound",
-        "at": "in Phase 4, when land-1 is whole",
-        "approvalLine": "Play review 2 approved",
-        "waits": "nothing: the build keeps working. It is delivered with the sound that exists then and never waits for sound"
-      },
-      {
-        "id": "play-review-3",
-        "shows": "The whole game, before the showcase film is recorded",
-        "at": "the end of Phase 5",
-        "approvalLine": "Play review 3 approved",
-        "waits": "only the film"
-      }
-    ]
   },
   "sound": {
     "elevenLabsCredits": 0,
-    "note": "0 means no call, not even a test (kit/shared/HOUSE-RULES.md, rule 17). He states the number in the build chat (the Builder logs his words and the date, sets this value and says so in the next status), or to Project Planner (then it arrives as an addendum). Until one of the two, no call. The list of sounds and the proposed budget are game-plan/SOUND.md.",
-    "hisWords": "Yes, there will be an 11 labs budget on this that needs to be detailed in the plan",
-    "hisWordsReading": "11 labs = ElevenLabs",
-    "said": "Dec 2, 2026, 10:49 AM MT",
-    "planLine": 1052,
-    "test": {
-      "hisWords": "Of course I'd want to do a test first with a few tokens to get out some of the side effects to make sure they sound good before I approve the whole budget",
-      "hisWordsReading": "tokens = credits; side effects = sound effects",
-      "said": "Dec 2, 2026, 2:00 PM MT",
-      "source": "research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 2, its last sentence",
-      "note": "He wants a test first and states no number. The test is the first batch of game-plan/SOUND.md (28 calls, 2,560 credits at the published rate; the first number proposed for it is 3,000 credits, a PROPOSAL of Project Planner). The first status puts the list and the proposed budget to him plainly, as what he approves and what Project Planner recommends, from game-plan/SOUND.md, sections 3 and 9.5, and asks for the number of the test. elevenLabsCredits stays 0 until he states a number."
-    },
     "musicFiles": [],
-    "musicSaid": {
-      "hisWords": "I'll be supplying royalty, free music that is completely allowed for this product",
-      "said": "Dec 2, 2026, 2:03 PM MT",
-      "source": "research/round7/lead/mail/p196/HIS-DEC2-AFTERNOON.txt, message 3"
-    },
-    "musicPlan": {
-      "path": "game-plan/sound/MUSIC-PLAN.md",
-      "what": "Dusk Knight - Music Plan, version 2, by Partner with Project Planner: the one list of the places and of what each should sound like. A PROPOSAL; the picks are his.",
-      "sentToBrandon": "Dec 2, 2026, 2:30 PM MT, by Partner in Partner's chat. STATED by Partner in its mail to Project Planner.",
-      "note": "The file is a copy, word for word, of what he was sent. It comes in with the commit that plan.commit names."
-    },
-    "musicNote": "None supplied when this kit was written. The music is supplied by Brandon; supplied music is cleared (kit/shared/HOUSE-RULES.md, rule 16). No music is generated and no credit goes to music. He picks the tracks himself. The list of the places and of what each should sound like was put to him on Dec 2, 2026 (musicPlan). The route of his files: before the build chat exists he gives them to Project Planner, who lays them in the repo and names them in musicFiles; from the start of the build chat on he gives them to the build chat, and the Builder takes each in by the rule of kit/06-ASSETS.md, Music and sounds. No addendum is needed for a music file. An entry of musicFiles holds: the row (id), the place, his file name, the path of the original, the path of the copy, the sha256 of the original, its length in seconds (MEASURED), the start, the loop points or none, when he gave it, and his words if he said any. The places are the rows of game-plan/SOUND.md, section 7, and game-plan/sound/music.tsv. The stingers are music and come with the tracks: supplied, or cut on the build machine from the head or the end of a track (game-plan/SOUND.md, 5.6). The first status tells him which places still have no file of his and asks for them once. A place with no file is silent or falls back as the rule of kit/06-ASSETS.md, Music and sounds, says, the status says which, and music never holds a gate.",
-    "plan": "game-plan/SOUND.md",
-    "ledger": "kit/PROGRESS.md, Sound"
+    "plan": "game-plan/SOUND.md"
   },
   "film": {
-    "addendum": null,
     "cuts": null,
     "promptOpenerText": null,
     "musicFile": null,
@@ -2157,7 +1968,6 @@
     "shots": null,
     "card": null
   },
-  "filmNote": "Not stated by Brandon. Every value stays null until Project Planner settles the film with him in a film addendum in kit/addenda/, before Phase 6 records anything.",
   "formats": {
     "game": [
       "wide",
@@ -2165,18 +1975,15 @@
       "phoneUpright",
       "phoneSideways"
     ],
-    "gameNote": "The names are the keys of windows.",
     "filmFinal": null,
     "filmPreview": null,
     "portfolioLoop": null,
     "portfolioScreenshot": null,
-    "storeCaptures": null,
-    "filmNote": "Null until the film addendum. The store sizes are game-plan/STORES.md, section 9."
+    "storeCaptures": null
   },
   "tiers": {
     "preview": null,
-    "final": null,
-    "note": "Samples for a computed frame of the film. Null until the film addendum and the Builder's Phase 0 measurements."
+    "final": null
   },
   "modes": [
     "live",
@@ -2186,63 +1993,18 @@
   ],
   "build": {
     "packs": false,
-    "packsNote": "The build setting packs is off in the showcase build. The proof build with the pack pages on is made by the command packs and is not the showcase build (game-plan/PACKS.md).",
     "showcaseHoldsNoPurchaseCode": true,
     "showcaseHoldsNoAdCode": true
-  },
-  "commands": {
-    "template": [
-      "build",
-      "caps",
-      "budget",
-      "clock",
-      "look",
-      "status",
-      "still",
-      "crops",
-      "compare",
-      "sheet",
-      "seq",
-      "measure",
-      "pack",
-      "gate",
-      "determinism",
-      "audiomap",
-      "cut",
-      "mix",
-      "animatic",
-      "film",
-      "loop",
-      "stress",
-      "render:local",
-      "keep",
-      "review",
-      "hostcheck"
-    ],
-    "added": {
-      "data": "plan to data, with its test: data equals plan plus pipeline/OVERRIDES.tsv",
-      "bots": "the automated riders",
-      "replay": "play a logged run again and prove it equal",
-      "probe": "the measurement page for real phones",
-      "packs": "the proof build with the pack pages on"
-    }
   },
   "stack": {
     "language": "TypeScript",
     "buildTool": "Vite",
     "renderer": "PixiJS 8 on WebGL 2",
-    "rendererNote": "WebGL 2 is the one render path in every mode and on every machine. WebGPU is not built in this build. If the Builder measures that the stack must change, it changes for every mode alike, with the numbers logged, never one path for live and another for a computed frame.",
     "also": [
       "a test runner",
       "a headless browser driver on the workspace's own browser",
       "ffmpeg"
     ],
-    "notUsed": [
-      "a port to another engine",
-      "a video model for any shipped frame",
-      "anything under a GPL or AGPL licence in what ships"
-    ],
-    "note": "The working path that the planning measured. working value, PROPOSAL of Project Planner, the Builder may change it and logs why. Phase 0 pins every version and measures.",
     "pinned": {
       "pixi.js": "8.23.0",
       "typescript": "7.0.2",
@@ -2253,155 +2015,6 @@
       "node": "20.20.2",
       "npm": "10.8.2",
       "browser": "headless Chromium 159.0.8154.6, the workspace's own, never downloaded"
-    },
-    "pinnedNote": "Pinned by the Builder in Phase 0, Dec 2, 2026, in package.json and package-lock.json (exact versions, no range). MEASURED on the build machine with the test scene at the event cap of each window: kit/PROGRESS.md, Render budget. The stack holds; nothing was changed."
-  },
-  "working": {
-    "label": "working value, PROPOSAL of Project Planner, the Builder may change it and logs why. None is a limit of Brandon's. No gate passes and no unit counts as done because tries ran out. When a guard of working trips, the thing is logged as failed or open and shows in the next status.",
-    "tries": 3,
-    "fallbackTries": 3,
-    "fixAttempts": 3,
-    "toolRetries": 3,
-    "pushRetryMinutes": 60,
-    "pushRetryNote": "A push that fails does not stop the work: the Builder keeps working and committing on the build machine and tries the push again after every commit. When this many minutes have passed since the first failed push and no push has gone through, it sends Project Planner one line and stops with the blocker line of AGENTS.md, Stop conditions, 4. No paid call is made while a push is failing. A paid call here is an ElevenLabs call, the spend he budgets. Generated pictures and clips go on while a push fails; they are kept on the build machine and pushed when the push returns. That is a guard of Partner (Dec 2, 2026, 3:32 PM and 3:40 PM MT), not a limit of Brandon's. The minutes are a guard too, not a limit of Brandon's. Its reason: STATED by Partner, Dec 2, 2026: GitHub's sign-in has dropped for over 15 minutes twice.",
-    "overrunFactor": 2,
-    "agentMinutes": 90,
-    "agentPushMinutes": 30,
-    "statusMaxGapMinutes": 90,
-    "statusMinGapMinutes": 20,
-    "agentsAtOnce": 3,
-    "agentsAtOnceNote": "No cap: Brandon stated none. The Builder records in Phase 0 how many the workspace runs well. MEASURED, Dec 2, 2026: three sandbox agents, each on a machine of its own, ran at once from 5:07 PM MT and all three delivered. The number is a record, not a cap: it is raised when more have run at once and delivered (kit/PROGRESS.md, Workspace record).",
-    "renderProcessesPerMachine": 1,
-    "renderProcessesNote": "MEASURED in Phase 0, Dec 2, 2026, 6:05 PM MT, on the build machine (2 CPUs, software drawing), test scene, wide window, 40 pictures: one process draws a picture in 339.50 ms (mean). Of two started at once, one drew at 347.19 ms and the other ended after 6.2 s with no result; why is UNKNOWN (not looked into). So one render process a machine.",
-    "takes": null,
-    "tuningLooks": null,
-    "studySources": null,
-    "rounds": null,
-    "qaPasses": null,
-    "gauntletPasses": null,
-    "noCapNote": "Null means none stated: no cap. A loop ends by kit/shared/quality-bar.md, rules 16 and 17, by the quality clock, or, for sound, by his ElevenLabs budget."
-  },
-  "hosting": {
-    "liveAddress": null,
-    "workingReviewPage": null,
-    "publicReviewPage": null,
-    "host": "Vercel: a project of Brandon's. No other host stands in for it in anything a visitor is given, and no link of the game points to an address of Perplexity. Partner's reading of his words, Dec 2, 2026, 3:32 PM MT: they are about what a visitor is pointed to. Partner tells Brandon of this reading on Dec 2, 2026, so that he can say no; his word replaces it.",
-    "hisWords": "how much rather host the review pages and things like that myself on sale that includes the interactive sites, the review pages, and so on everything should point of our sale and nothing to perplexity",
-    "hisWordsReading": "sale = Vercel (Partner's reading); dictated",
-    "said": "Dec 2, 2026, 1:23 PM MT, to Partner",
-    "relayedBy": "Partner, Dec 2, 2026, 1:52 PM MT, under kit/shared/HOUSE-RULES.md, rule 23",
-    "source": "research/round7/lead/mail/p196/PARTNER-KIT-CHECK.answer.txt, the line that begins C. The host.",
-    "deploys": "Partner's reading, Dec 2, 2026: from repo.branch only, from the built dist/, at a gate and at a status that has new play. No build for an agent's branch. A .vercelignore keeps the planning record out of every deploy. A new Vercel project, a domain or any paid extra is a question of spend. It goes to Partner in one line (AGENTS.md, Who decides and who is asked, 3), and Partner brings Brandon what is his to pay. It holds nothing, and nothing is bought meanwhile (Partner, Dec 2, 2026, 3:32 PM MT).",
-    "deployStart": "UNKNOWN which way his account allows. The Builder chooses and proves it in Phase 0 (AGENTS.md, The live address).",
-    "workingCopy": {
-      "what": "Until his Vercel project exists, the Builder may publish a working copy of the game from the build chat, private to his organization, for his own play at the play reviews. It is the built dist/ of repo.branch, as a deploy would carry it.",
-      "when": "It is published for a play review whose live address does not exist yet. It may be refreshed where a deploy would be made: at a gate and at a status that has new play.",
-      "privateTest": "After publishing, it is opened signed out and must not open: a sign-in wall is right here. If it opens signed out, it is made private or taken down at once and the fault is logged.",
-      "addressRule": "Its address is given to him in the status only. It is in nothing delivered: no page, no README, no portfolio file, no post. Because the repo is public, its address is written in no file of the repo, and never in liveAddress or README.md. No key of this config holds it. kit/PROGRESS.md says only whether a working copy is up, since when, and when it was taken down.",
-      "takenDown": "The working copy of the game is taken down when the Vercel address exists.",
-      "notAGate": "It meets no gate line and is not the live address. Every gate line and every proof stays as written: the live address opened signed out, or the question to Brandon logged under rule 22, and the proof on the build machine's own server.",
-      "whose": "Partner's reading of his words on the host, Dec 2, 2026, 3:32 PM MT; Partner tells Brandon of it on Dec 2, 2026, so that he can say no, and his word replaces it. These parts are readings of Project Planner, which Partner let stand at 3:40 PM MT: the second sentence of what; when; privateTest; in addressRule, the sentences from Because the repo is public on; notAGate."
-    },
-    "publicReviewPageNote": "Where the film's review page is published is under Partner's audit (Dec 2, 2026). The kit keeps its source in review/ and follows the house rule in force when the film is done.",
-    "note": "No host is linked (MEASURED, Dec 2, 2026). The Builder proves the address signed out in Phase 0 and writes it here. A gate line that names the live address is met by the address opened signed out, or by the question to Brandon logged under rule 22. The working copy (workingCopy) meets no gate line and is not the live address. Until the address exists: while a working copy is up, a status gives its address with screenshots; with none up, a status carries screenshots and a short clip and says why. workingReviewPage holds an address only when that page is on his Vercel: until his Vercel project exists the page is published privately from the build chat, as the working copy of the game is and from Phase 0 on, and it stays so if keeping it private on his Vercel would cost anything; nothing is bought."
-  },
-  "settled": [
-    {
-      "id": "title",
-      "point": "The title word painted on some pictures is the old placeholder. The game's title is DUSK KNIGHT, set by code.",
-      "hisWords": "Regarding the rogue light game, I noticed that he's still looking at UI menus with the wrong game title on them. That's OK with me as long as he's aware that the game title has changed and he's accounting for that.",
-      "said": "Nov 30, 2026, about 10:10 AM MT",
-      "planLine": 677,
-      "appliesTo": "all",
-      "pictures": "UI5-1, UI17-1"
-    },
-    {
-      "id": "phone-boss-bar",
-      "point": "On the phone the boss's health bar is centred in the open space, or uses all of it.",
-      "hisWords": "on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there.",
-      "said": "Nov 28, 2026, about 5:20 PM MT",
-      "planLine": 449,
-      "appliesTo": "the HUD on the upright phone",
-      "pictures": "UI18-2"
-    },
-    {
-      "id": "main-menu",
-      "point": "The main menu: Resume stays, New Run becomes Level Select, Upgrades sits below it, the Settings button goes, a gold counter is added.",
-      "hisWords": "I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up",
-      "said": "Nov 28, 2026, about 12:50 PM MT",
-      "planLine": 305,
-      "appliesTo": "Main",
-      "pictures": "UI5-1"
-    },
-    {
-      "id": "danger-marks-filled",
-      "point": "A danger mark has a dark border and a lighter, more see-through fill, and it moves to show what is coming.",
-      "hisWords": "I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent",
-      "said": "Nov 28, 2026, about 12:50 PM MT",
-      "planLine": 290,
-      "appliesTo": "the danger marks",
-      "pictures": "SC1 to SC6"
-    },
-    {
-      "id": "which-attacks-get-a-mark",
-      "point": "Not every enemy's attack shows an outline on the ground. Elites and bosses do, and an attack that goes across the map. A swing in front of an enemy gets none, and a projectile gets none.",
-      "hisWords": "We should only do that for like elite and bosses or attacks aren't just a swing in front of them when it actually go across the map and aren't projectiles either things that happen fast you can't really predict",
-      "said": "Nov 30, 2026, about 2:15 PM MT",
-      "planLine": 725,
-      "appliesTo": "the danger marks",
-      "pictures": "FX6-1 to FX6-9, FX7-1, FX7-2"
-    },
-    {
-      "id": "achievements",
-      "point": "Achievements, not Deeds.",
-      "hisWords": "Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users.",
-      "said": "Nov 28, 2026, about 12:50 PM MT",
-      "planLine": 309,
-      "appliesTo": "the Codex and Main",
-      "pictures": "UI8-2"
-    },
-    {
-      "id": "mutation-names",
-      "point": "The mutation names come from the plan, not from a label on a picture. UI8-1 shows older names; they are placeholders.",
-      "hisWords": "But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore.",
-      "said": "Nov 28, 2026, about 5:20 PM MT",
-      "planLine": 433,
-      "appliesTo": "the mutations and every screen that names one",
-      "pictures": "MU5 to MU10, UI8-1"
-    },
-    {
-      "id": "round3-effects",
-      "point": "The finished views SC1 to SC6 show the weapon effects of Round 3. Those are not the effects of the game: the approved effects are FX4 and FX5.",
-      "hisWords": "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better.",
-      "said": "Nov 28, 2026, about 12:50 PM MT",
-      "planLine": 289,
-      "appliesTo": "the weapon effects",
-      "pictures": "SC1 to SC6"
     }
-  ],
-  "settledAll": [
-    "title"
-  ],
-  "settledNote": "Settled differences are Brandon's alone: only he adds a line. On a settled point the kit beats the approved picture; elsewhere the picture wins. settledAll names the ids that hold on every picture. planLine is the line of PLAN.md at commit 5cf695e2. pictures names the approved pictures the point touches, as the approved set's SETTLED-DIFFERENCES.md gives them.",
-  "workingPicks": {
-    "label": "PROPOSAL of Project Planner, each his to change. Not settled differences: a working pick never beats an approved picture.",
-    "typeface": "Every word is Vollkorn, Bold or Medium by its use, and Noto Sans only for a character Vollkorn lacks (LR232 as amended by LR487, point 6). A working pick, still his to choose.",
-    "groundView": "The ground is built flat to the screen as the working rule (LR230). Open for Brandon; not a settled difference. He had not said flat or tilted when this kit was written. The pair he is shown is the folder references/drafts/round-6/extra/ground/pair/.",
-    "groundViewPair": "references/drafts/round-6/extra/ground/pair/",
-    "groundViewPairNote": "The Flat picture, the Tilted picture, the board of both, and NOTE.md. Attached in the first status; the ground is built flat meanwhile. What changes if he says tilted is in LR230.",
-    "whiteHartPicture": "MO15-1 (LR233)",
-    "list": "game-plan/README.md, Working picks he can overrule; game-plan/GAME-PLAN-systems.md, section 14"
-  },
-  "contacts": {
-    "projectPlanner": "https://www.perplexity.ai/computer/tasks/145f5686-3531-413b-a454-e636ea548c81",
-    "partner": "https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1",
-    "note": "Who is mailed about what: AGENTS.md, Who decides and who is asked. A question about the game that the plan or the kit leaves open goes to Project Planner; a question about a house rule, another chat, an account, the host or a spend goes to Partner; a thing that would change the application itself goes to Brandon once, with a recommendation, through Partner. None stops the build and none is put to Brandon in the chat. Partner's ruling of Dec 2, 2026, 2:14 PM MT, under kit/shared/HOUSE-RULES.md, rule 23, on a proposal of Project Planner."
-  },
-  "kit": {
-    "commit": "291981f5",
-    "commitNote": "The first commit of the kit, written here and in kit/PROGRESS.md, Status, by Project Planner. The fixes after Partner's first check of Dec 2, 2026, are in the commit that follows the one plan.commit names, and the mends after its second check are in the commit after that.",
-    "sharedRulesCommit": "7921650",
-    "sharedRulesNote": "kit/shared/ is the copy of studio-workflow at that commit but for one paragraph and one sentence of PERPLEXITY-FACTS.md, under Vercel plan, cut on Partner's word of Dec 2, 2026, 4:02 PM MT and 4:15 PM MT, because this repo is public. The fresh copy of Phase 0 leaves both out as well: kit/08-BUILD-ORDER.md, Phase 0, step 2.",
-    "writtenOn": "2026-12-02"
   }
 }

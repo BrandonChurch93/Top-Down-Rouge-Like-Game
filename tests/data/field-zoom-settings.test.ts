@@ -5,6 +5,7 @@
 // addendum's own rules say of them (rules 1, 3, 4 and 5), so that a line mended into a number the rule cannot
 // stand on fails here by name before a ride is recorded on it.
 // The rule that reads them is the rider field builder's; no code reads them when they are laid.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../src/data/index';
@@ -15,7 +16,7 @@ import settingsProvenance from '../../src/data/provenance/settings.json';
 const FILE = /^kit\/addenda\/031-[^/]+\.md$/;
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; heading?: string } | undefined>;
 const held = settings as unknown as Record<string, { kind: string; raw: string; value: unknown; unit?: string; unitInValue?: string } | undefined>;
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 // The settings of the addendum: the names of its list's lines, read from its file. A line a NEWER addendum set anew
 // (step 2 of addendum 031: the start value; the lead's order of Dec 5, 2026, 10:01 PM MT) is still a setting of
 // this addendum's rule: the data then holds the newer line's number, and its provenance names the newer file.

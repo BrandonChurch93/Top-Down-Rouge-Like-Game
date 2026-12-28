@@ -10,6 +10,7 @@
 // plan names them.
 // The code that reads the setting is the scene builder's and the effects painter's (the addendum's rule 5), each
 // over this data; nothing of it is asked here.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
@@ -28,7 +29,7 @@ describe('the Censer\'s smoke outside a mark (addendum 049)', () => {
   // "It is the setting of addendum 022, set here."
   const olderNumber = (): string | undefined => /^It is the setting of addendum (\d+), set here\./.exec(under().find((l) => l.trim() !== '') ?? '')?.[1];
   /** The older addendum's file, by the number the sentence names: the one file of the kit's addenda that opens with it. */
-  const olderFile = (): string[] => readdirSync(new URL(`../../${DIR}`, import.meta.url)).filter((f) => f.startsWith(`${olderNumber()}-`)).map((f) => `${DIR}/${f}`);
+  const olderFile = (): string[] => readdirSync(new URL(`../../${sourcePath(DIR)}`, import.meta.url)).filter((f) => f.startsWith(`${olderNumber()}-`)).map((f) => `${sourcePath(DIR)}/${f}`);
   /** The numbered rule of an addendum that holds the words, as one line. */
   const rule = (text: string[], words: RegExp): string[] => text.filter((t) => /^\d+\. /.test(t) && words.test(t));
   const counts = manifest.counts as unknown as { addendaRead: string[] };

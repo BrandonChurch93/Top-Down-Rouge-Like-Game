@@ -3,6 +3,7 @@
 // Each is a string of src/data/text.json under the addendum's own key, read from the addendum's own row by the
 // plan's own reader of a table of words. No key and no word is typed here: both are read from the addendum's
 // table, and what is held of them is what the table's own cells say.
+import { sourcePath } from '../../pipeline/lib/source-path.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import manifest from '../../src/data/MANIFEST.json';
@@ -14,7 +15,7 @@ const prov = textProvenance as unknown as Record<string, At | undefined>;
 const strings = (textData as unknown as { strings: Record<string, string> }).strings;
 const rankCards = (textData as unknown as { rankCards: Record<string, unknown> }).rankCards;
 const counts = manifest.counts as unknown as { strings: number; stringsFromAddenda: number; addendaWordsRead: string[]; addendaWordsSetAnew: { key: string; file: string; line: number; by: { file: string; line: number } }[] };
-const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
+const lines = (file: string): string[] => readFileSync(new URL(`../../${sourcePath(file)}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda-words.where.tsv';
 const DIR = 'kit/addenda';
 /** The plan's file of words, whose tables' form an addendum's table of words takes (pipeline/README.md, "Where the build needs a line of words the plan does not give"). */
@@ -122,7 +123,7 @@ describe('the words of the kit\'s addenda', () => {
     expect(lines(PLAN_TEXT).some((l) => l.trim() === form), `${PLAN_TEXT} writes its tables of words under the same header`).toBe(true);
     const named = rows.map((r) => `${r.cells[0]}: ${r.cells[1]}`);
     const found: string[] = [];
-    for (const name of readdirSync(new URL(`../../${DIR}/`, import.meta.url)).filter((n) => ADDENDUM.test(n)).sort()) {
+    for (const name of readdirSync(new URL(`../../${sourcePath(DIR)}/`, import.meta.url)).filter((n) => ADDENDUM.test(n)).sort()) {
       const text = lines(`${DIR}/${name}`);
       text.forEach((l, i) => {
         if (l.trim() !== form) return;

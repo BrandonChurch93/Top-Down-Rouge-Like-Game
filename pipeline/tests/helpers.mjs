@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { sourcePath } from '../lib/source-path.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -15,7 +16,7 @@ const recordTexts = new Map();
 /** A file of the planning record: from the tree, or from the plan commit when this clone does not hold it (as the build reads it). */
 export function recordText(file) {
   if (!recordTexts.has(file)) {
-    const p = path.join(ROOT, file);
+    const p = path.join(ROOT, sourcePath(file));
     if (fs.existsSync(p)) recordTexts.set(file, fs.readFileSync(p, 'utf8'));
     else {
       const r = spawnSync('git', ['show', `${CONFIG.plan.commit}:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });

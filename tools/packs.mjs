@@ -31,7 +31,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { args, at, mt } from './lib.mjs';
 import { distSum } from './lib/dist-sum.mjs';
-import { PACKS_PROOF_DIST, testsOf } from './lib/gate2.mjs';
+import { PACKS_PROOF_DIST, testsOf } from './lib/game-data.mjs';
 
 export const PACKS = {
   env: 'DK_PACKS',
