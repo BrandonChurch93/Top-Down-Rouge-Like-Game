@@ -57,5 +57,21 @@ export function rangedLA4(item: WorldItem, sink: WorldSink, key: string, x: numb
       line(u, v, endX, endY, 5 + t * 4, tough ? 0x3c2319 : 0xb9440c);
       line(u, v, endX, endY, 2 + t * 3, tough ? 0xfffef3 : 0xffbf47);
     }
+    // EN16: the left seam bends at the fork and ends at the dome's heart.
+    // Plant with a full fuse, burn to the fork as the shell heats, then
+    // shorten the last leg into the centre. No pulse or separate ground mark.
+    const burn = Math.max(0, (t - .25) / .75);
+    const outer = Math.min(1, burn * 2), inner = Math.max(0, burn * 2 - 1);
+    const tipX = 55 + 26 * outer + 20 * inner, tipY = 102 - 3 * outer + 11 * inner;
+    const capped = sink.flashing === 'off' || sink.flashing === 'reduced';
+    const seam = (thick: number, colour: number) => {
+      if (outer < 1) line(tipX, tipY, 81, 99, thick, colour);
+      if (inner < 1) line(81 + 20 * inner, 99 + 11 * inner, 101, 110, thick, colour);
+    };
+    seam(9, INK);
+    seam(4, capped ? 0xdc8033 : 0xff962a);
+    line(tipX - 5, tipY + 5, tipX + 5, tipY - 5, 14, INK);
+    line(tipX - 4, tipY + 4, tipX + 4, tipY - 4, 10, 0xe8550e);
+    line(tipX - 3, tipY + 3, tipX + 3, tipY - 3, 7, capped ? 0xffbf47 : 0xffffcf);
   }
 }
