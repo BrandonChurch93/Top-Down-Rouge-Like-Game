@@ -3435,11 +3435,21 @@ export function createCore(options: CoreOptions): Core {
     } else {
       wentAway = null;
       if (saves !== null && ours && !ended) {
-        for (const event of report.events) if (event.type === 'checkpoint') {
-          // A close on the first live frame must not restore the unanswered
-          // prompt. Fall ends the run and is handled by settlement instead.
-          if (event.why === 'reviveChoice') void saves.leave(sim.saved(), event.why);
-          else void saves.checkpoint(sim.saved(), event.why);
+        // All causes in this step share one final state. A tab can freeze on
+        // the very frame that shows a choice, a reward or the end of a fight.
+        const checkpoint = report.checkpoints[report.checkpoints.length - 1];
+        if (checkpoint) {
+          const { why } = checkpoint;
+          switch (why) {
+            case 'beforeHand': case 'beforeChest': case 'afterPick': case 'afterCollect':
+            case 'afterTool': case 'afterRecipe': case 'discovery':
+            case 'bossWarning': case 'bossDeath': case 'runnerExit':
+            case 'revivePrompt': case 'reviveChoice':
+              void saves.leave(sim.saved(), why);
+              break;
+            default:
+              void saves.checkpoint(sim.saved(), why);
+          }
         }
       }
     }
