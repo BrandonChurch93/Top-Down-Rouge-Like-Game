@@ -3,6 +3,7 @@ import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { lineNumber } from './plan';
+import { bowedWakes } from './bowed-wakes';
 
 const base = 'field-la3/enemy_la3_the_drowned_baron';
 const breath = 'B3. Mire Breath, The Drowned Baron';
@@ -51,7 +52,8 @@ export function lordBendLA3(item: WorldItem, sink: WorldSink, key: string,
     const x = reach * Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
     return { from: -from * h, to: -to * h, dx: h * (x * c - drop * s), dy: h * (x * s + drop * c) };
   }
-  if (card !== 'B2' && card !== 'B3' && card !== 'B4' && card !== 'B6') return;
+  if (card === 'B4') return bowedWakes(item, key, w, h, rot, t, span);
+  if (card !== 'B2' && card !== 'B3' && card !== 'B6') return;
   const tell = item.state === 'tell';
   if (!tell && item.state !== 'strike') return;
   const phase = item.picture === 3 ? 3 : item.picture === 2 ? 2 : 1;
@@ -84,15 +86,6 @@ export function lordBendLA3(item: WorldItem, sink: WorldSink, key: string,
         reach = 0.17 - 0.13 * release;
         drop = -0.08 + 0.17 * release;
       }
-      break;
-    }
-    case 'B4': {
-      // Fold the cape to the boot line without moving the body anchor.
-      // The act ends at the later clipped wake, not the maximum travel time.
-      from = 0.055; to = 0.65;
-      const sinkIn = clamp(p / 0.65);
-      reach = tell ? -0.1 * clamp((p - 0.72) / 0.2) : 0.08 * (1 - p);
-      drop = tell ? 0.28 * sinkIn : 0.19 - 0.27 * clamp(p * 3) + 0.14 * clamp((p - 0.68) / 0.32);
       break;
     }
     case 'B6': {
