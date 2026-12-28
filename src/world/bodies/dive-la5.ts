@@ -2,18 +2,26 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const dive = 'Dive, Flier';
 const cut = 'enemy_la5_crag_wyvern';
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
 const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 
+// Lower canvas: reach, downstroke, bottom flex. Raised: sweep back,
+// lift, high pause. The tail and claws follow less than the wing tips.
+const orbit = [
+  [.055, .30], [.015, .21], [-.075, .18],
+  [-.095, .26], [-.025, .39], [.045, .38],
+] as const;
+
 /** EN19-4's 192 x 108 canvases share the boot anchor. The wings occupy the
  * top half; on the strike the jaws and tucked feet end about .27h above
  * the bottom. Bend the picture alone, never the drifting ground shadow. */
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' || item.look !== cut || item.deadAt !== undefined ||
+  if (item.look !== cut || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + cut;
   const now = sink.now;
@@ -26,11 +34,18 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
     return { from: from*h, to: -.86*h, dx: shear*Math.cos(rot), dy: shear*Math.sin(rot) - lift*h };
   }
   if (item.state === undefined && !item.card && (key === base || key === base + '_stride')) {
-    // Regular fliers carry no boss pose. The uncommitted orbit has no act.
-    const cycle = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / ticksOf(.72);
-    const beat = Math.sin(2*Math.PI*cycle + item.id);
-    return bend(-.03*beat, .29 + .085*beat, .56);
+    if (item.form !== 'regular' && item.form !== 'elite' && item.form !== 'event' && item.form !== 'helper') return;
+    const { cycle, arrival } = wingBeat(item, now);
+    const beat = cycle*orbit.length, i = Math.floor(beat), t = ease(beat - i);
+    const a = orbit[i % orbit.length]!, b = orbit[(i + 1) % orbit.length]!;
+    const turn = ease(arrival*1.6), settle = ease((arrival - .625)/.375);
+    const bank = (-.23 + .38*turn)*(1-settle) + (a[0] + (b[0]-a[0])*t)*settle;
+    const lift = a[1] + (b[1]-a[1])*t + .065*turn*(1-settle);
+    // Near spar at row 16 on the downstroke and row 5 on the high cut.
+    const low = key.endsWith('_stride');
+    return { ...bend(bank, lift, low ? .62 : .46), to: ((low ? 16 : 5)/108 - 1)*h };
   }
+  if (item.form !== 'regular') return;
   const end = item.until, start = item.stateSince;
   if (item.card !== dive || end === undefined || start === undefined || now < start || now >= end) return;
   // A hold extends until but not since. Count back from that shifted end,
