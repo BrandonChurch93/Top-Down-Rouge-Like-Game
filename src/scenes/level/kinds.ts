@@ -639,6 +639,7 @@ export interface DrawItem extends BossCues {
   reaveLand?: string | undefined;
   lordMark?: true | undefined;
   huntEntry?: number | undefined;
+  smashLand?: string | undefined;
   basinArm?: 'stem' | 'back' | 'forth' | undefined;
   liveBox?: BoardBox | undefined;
   undertowPiece?: number | undefined;

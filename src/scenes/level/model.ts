@@ -4157,6 +4157,7 @@ export class SceneModel {
     it.arbiterAngles = undefined;
     it.firstLightSpent = undefined;
     it.backdraftBloom = undefined;
+    it.smashLand = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.raiseRise = undefined;
@@ -4786,6 +4787,9 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
+      if (fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
+          h.card === 'B2' && h.attack === 'Overhead Smash' && h.shape.kind === 'circle' &&
+          h.phase === 'live' && !it.seen) it.smashLand = this.landCode;
       if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h, now + a);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
