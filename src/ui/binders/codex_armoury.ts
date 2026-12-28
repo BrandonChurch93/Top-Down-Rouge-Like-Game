@@ -41,13 +41,22 @@ export function shownView(): ArmouryView {
  * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
  * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
  * the section of the view it had stay, and nothing else of that view.
- * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
- * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
- * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
+ * A collected evolution is recorded by its base weapon; a fusion by its own id.
+ * Older receipts without chest evidence cannot establish a discovery.
  */
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  const made = new Set<string>();
+  for (const { evidence } of Object.values(account.receipts)) {
+    if (!evidence) continue;
+    for (const base of evidence.evolved) {
+      if (!Object.hasOwn(weapons, base)) continue;
+      const form = evolvedOf(base);
+      if (form) made.add(form);
+    }
+    for (const fusion of evidence.fused) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
+  }
   return {
-    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [...made], bought: [...account.unlocks.weapons],
     ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
   };
 }
@@ -466,6 +475,8 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
     }
     const link = LINK.exec(el.name);
     if (link !== null && el.hidden !== true) {
+      // Preview the result in colour, but don't offer a dead button before its first collection.
+      if (link[1] === 'evolve' && Number(link[3]) === FORM && !view.made.includes(evolvedOf(link[2]!))) delete el.role;
       const dark = linkDark(view, link[1] as Recipe['kind'], link[2]!, Number(link[3]));
       const sample = dark ? worn.dark : worn.lit;
       if (dark !== isDark(el) && sample !== null) wear(el, el.name.slice(TILE.length), sample);
