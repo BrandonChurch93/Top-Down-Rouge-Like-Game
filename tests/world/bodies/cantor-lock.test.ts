@@ -1,0 +1,56 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { layItem } from '../../../src/scenes/level/table';
+import { CHIME, shotPainter } from '../../../src/world/effects/shots';
+import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
+import type { WorldSink } from '../../../src/contracts/world';
+import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
+import { recorder } from '../marks/raster';
+
+it('joins the first live chime to the Cantor sceptre after a sidestep', () => {
+  const packs = ['la8', 'common'].map(p => JSON.parse(readFileSync('public/assets/'+p+'/pack.json', 'utf8')) as PackJson);
+  for (const pack of packs) hold(pack);
+  try {
+    const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.2');
+    const { state } = bed;
+    const model = new SceneModel();
+    const e = bed.put('enemy_la8_choir_cantor', 'regular', { x: 4, y: 0 });
+    const step = () => { bed.step(); model.tick(state, bed.events.splice(0)); };
+    for (let i = 0; i < bed.ctx.ticks(5) && !e.act; i++) step();
+    expect(e.act?.state).toBe('tell');
+    const { until, dir } = e.act!;
+    const locked = Math.atan2(dir.y, dir.x);
+    const origin = { ...e.pos };
+    state.rider.pos.x -= dir.y;
+    state.rider.pos.y += dir.x;
+    while (state.clock.tick < until - 1) step();
+    const warning = model.list(state, 1);
+    expect(warning.some(i => i.kind === 'shot')).toBe(false);
+    const last = warning.find(i => i.kind === 'enemy' && i.id === e.id)!;
+    const tell = recorder(.01, state.clock.tick);
+    tell.sink.picture = () => {};
+    layItem(last, tell.sink);
+    expect(tell.parts.at(-1)).toMatchObject({ shape: 'diamond', rot: locked });
+    step();
+    const { sink, parts } = recorder(.01, state.clock.tick);
+    const pictures: Parameters<WorldSink['picture']>[] = [];
+    sink.picture = (...args) => { pictures.push(args); };
+    const items = model.list(state, 0);
+    const body = items.find(i => i.kind === 'enemy' && i.id === e.id)!;
+    const shot = items.find(i => i.kind === 'shot')!;
+    expect(shot).toMatchObject({ by: e.body, from: origin, flown: 0, angle: locked });
+    layItem(body, sink);
+    const glint = parts.at(-1)!;
+    shotPainter(frameInfo)(asWorldItem(shot), sink);
+    const bolt = pictures.find(p => p[0] === CHIME)!;
+    expect(bolt[5]).toBeCloseTo(locked);
+    expect(glint.x).toBeCloseTo(bolt[1], 6);
+    expect(glint.y).toBeCloseTo(bolt[2], 6);
+    step();
+    const away = model.list(state, 1).find(i => i.kind === 'shot')!;
+    expect(away.flown).toBeGreaterThan(0);
+    expect((away.x - origin.x)*dir.y - (away.y - origin.y)*dir.x).toBeCloseTo(0);
+  } finally { for (const pack of packs) drop(pack); }
+});
