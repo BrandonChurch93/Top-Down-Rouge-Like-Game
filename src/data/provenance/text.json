@@ -7168,6 +7168,24 @@
     ],
     "status": "PROPOSAL"
   },
+  "menu.save.export_manual": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Instructions above the selectable profile code",
+    "line": 19,
+    "pick": "PICK: manual copy when the browser cannot write the account code to the clipboard (H8).",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.save.export_select": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Select the full profile code for manual copying",
+    "line": 20,
+    "pick": "PICK: manual copy when the browser cannot write the account code to the clipboard (H8).",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.save.export_none": {
     "file": "pipeline/words.picks.tsv",
     "fills": "The one sentence the full view of a save this build cannot read (the views of `menu.save.unreadable` and of `menu.save.incompatible`) says after a press on `menu.save.export_code` where nothing of the store reads and no code is made; one sentence on one line. Where a code was made the view says `menu.save.export_done`",

@@ -90,6 +90,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
+import { exportCodeHand } from './export-code';
 import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
@@ -414,12 +415,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     roleOf: (id) => roleAmong(composed?.controls ?? [], id),
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
-  // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
-  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
-  core.onExport = (code) => {
-    const copy = navigator.clipboard?.writeText(code);
-    if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
-  };
+  const exportHand = exportCodeHand(core);
+  core.onExport = exportHand.give;
   // The one action of the plate of a loop that threw in a ride (O1168; BUILD-55 2 (b): "back to the Title. That
   // Title is a fresh launch's: nothing of the thrown page's state is carried into it").
   // PICK (no line names how the page comes to a fresh launch's Title): the page is loaded again, at its own
@@ -2918,6 +2915,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
+    if (exportHand.active()) { pad.forget(); return; }
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
@@ -4797,6 +4795,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     destroy() {
       if (dead) return;
       dead = true;
+      exportHand.destroy();
       unwatch?.();
       unwatch = null;
       // No more frames can lay the first screen or start the rest of the kit.
