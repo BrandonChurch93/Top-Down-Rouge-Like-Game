@@ -1,0 +1,84 @@
+import { expect, it } from 'vitest';
+import { kitCardNumber } from '../../src/data/index';
+import { marksman, marksmanOwn } from '../../src/sim/boss/marksman';
+import { archesOf, followHerThrough } from '../../src/sim/boss/marksman-la7';
+import { rider } from '../../src/sim/rider/index';
+import { field } from '../../src/sim/field/index';
+import { courtierArches, courtierArchesOf } from '../../src/world/courtier-arches';
+import { rideTo, roleFixture, tick, ticks, until } from '../sim/boss/role-helpers';
+import { item, recorder } from './marks/raster';
+
+function standing(strong: boolean) {
+  const f = roleFixture(frame => marksman(frame, [followHerThrough()]), 'Marksman', strong, 7);
+  Object.assign(f.ctx.modules, { rider, field });
+  const read = () => courtierArchesOf(f.state, f.fight);
+  const paint = () => {
+    const { sink, parts } = recorder();
+    const row = read()!;
+    const actual = archesOf(f.state, f.ctx, f.fight, f.body)!;
+    expect([row.x, row.y, row.x2, row.y2]).toEqual([actual.near.x, actual.near.y, actual.far.x, actual.far.y]);
+    expect(row.path).toEqual(actual.exit ? [actual.exit] : []);
+    expect(row.until).toBe(actual.until);
+    courtierArches(item('warning', row), sink);
+    expect(parts.some(p => p.x === row.x - row.size)).toBe(true);
+    expect(parts.some(p => p.x === row.x2 + row.size)).toBe(true);
+    return parts.filter(p => p.shape === 'diamond').length;
+  };
+  expect(read()).toBeNull();
+  until(f, () => marksmanOwn(f.fight).phase === 'rest', 'first rest');
+  const { x, y } = f.fight.ring!;
+  const her = f.body.pos;
+  const t = kitCardNumber('M3', 'When', 'within_L') / (2 * Math.hypot(x-her.x,y-her.y));
+  rideTo(f, { x: her.x+(x-her.x)*t, y: her.y+(y-her.y)*t });
+  tick(f);
+  expect(read()?.state).toBe('grows');
+  expect(paint()).toBe(0);
+  rideTo(f, { x, y });
+  until(f, () => read()?.state === 'travels', 'Courtier travels');
+  expect(paint()).toBe(0);
+  until(f, () => read()?.state === 'stands', 'mouth opens');
+  expect(paint()).toBe(4);
+  return { f, read, paint };
+}
+
+it('the lit mouth carries to the shown hoof, keeps its destination and then wilts', () => {
+  const { f, read, paint } = standing(false);
+  const near = read()!;
+  rideTo(f, { x: near.x, y: near.y });
+  tick(f);
+  const pass = read()!;
+  expect(pass.state).toBe('passes');
+  expect(f.state.rider.carry?.to).toEqual(near.path[0]);
+  expect(pass.path).toEqual(near.path);
+  expect(pass.until).toBe(f.state.rider.carry?.at);
+  expect(paint()).toBe(0);
+  ticks(f, pass.until - f.state.clock.tick);
+  expect(read()?.state).toBe('wilts');
+  expect(read()?.path).toEqual([]);
+  expect(paint()).toBe(0);
+  ticks(f, read()!.until - f.state.clock.tick);
+  expect(read()).toBeNull();
+});
+
+it('the unused Dread crossing extinguishes its flowers on the exact closing tick', () => {
+  const { f, read, paint } = standing(true);
+  ticks(f, read()!.until - f.state.clock.tick - 1);
+  expect(paint()).toBe(4);
+  tick(f);
+  expect(read()?.state).toBe('wilts');
+  expect(paint()).toBe(0);
+  expect(f.state.rider.carry).toBeUndefined();
+});
+
+it('a blocked destination leaves no false landing print or lit invitation', () => {
+  const { f, read, paint } = standing(false);
+  const near = read()!;
+  // No point on the far side will fit inside these walls.
+  f.state.field.bounds = { x0: near.x-.75, x1: near.x+.75, y0: near.y-.75, y1: near.y+.75 };
+  expect(read()?.path).toEqual([]);
+  expect(paint()).toBe(0);
+  rideTo(f, { x: near.x, y: near.y });
+  tick(f);
+  expect(read()?.state).toBe('wilts');
+  expect(f.state.rider.carry).toBeUndefined();
+});

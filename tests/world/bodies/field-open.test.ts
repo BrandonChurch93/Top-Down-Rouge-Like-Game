@@ -69,6 +69,38 @@ const boss = { look: 'enemy_la5_breaker', size: .4 };
 const normal = 'field-la5/' + boss.look;
 const dread = 'field-la5-dread/' + boss.look;
 
+it.each([1, 2])('keeps each Forge-Warden in its own suit through live poses and removal (picture %i)', picture => {
+  const look = 'enemy_la6_twin_forge_wardens';
+  const shared = 'field-la6/' + look;
+  const frames: Record<string, FrameInfo> = { [shared]: { ...standing } };
+  for (const tier of ['field-la6/', 'field-la6-dread/']) {
+    for (const role of ['hammer', 'cannon']) {
+      for (const pose of ['', '_tell', '_strike', '_open', '_fall']) {
+        frames[tier + look + '_' + role + pose] = { ...standing, ax: role === 'hammer' ? .4 : .6 };
+      }
+    }
+  }
+  const cuts = pack(frames);
+  hold(cuts);
+  try {
+    const prefix = (picture === 2 ? 'field-la6-dread/' : 'field-la6/') + look + '_';
+    const pair = [{ id: 41, form: 'boss', role: 'cannon' }, { id: 59, form: 'part', role: 'hammer' }];
+    for (const { id, form, role } of pair) {
+      const item = { id, form, look, picture, size: .4, state: 'rest', flags: 0 };
+      const key = prefix + role;
+      const stand = draw(item)[0]!;
+      expect(stand[0]).toBe(key);
+      expect(stand[8]).toBe(role === 'hammer' ? .4 : .6);
+      for (const state of ['tell', 'strike']) expect(draw({ ...item, state })[0]![0]).toBe(key + '_' + state);
+      expect(draw({ ...item, flags: FLAG.open })[0]![0]).toBe(key + '_open');
+      expect(draw({ ...item, deadAt: 20, flags: FLAG.open }, 60)[0]![0]).toBe(key + '_fall');
+      // No sibling list or fight metadata remains on a lone draw.
+      const other = pair.find(p => p.id !== id)!;
+      expect(draw({ ...item, form: other.form, id: other.id }, 61)[0]![0]).toBe(prefix + other.role);
+    }
+  } finally { drop(cuts); }
+});
+
 it('opens grounded bosses on the flag, not a pose word, and keeps hit feedback', () => {
   const cuts = pack({ [normal]: { ...standing }, [normal + '_open']: { ...standing, ax: .2 },
     [normal + '_strike']: standing, [normal + '_tell']: standing, [normal + '_fall']: standing });

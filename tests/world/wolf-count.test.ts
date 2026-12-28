@@ -1,0 +1,44 @@
+import { expect, it } from 'vitest';
+import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
+import { BROKEN_HUNT_COUNT, brokenHuntCount } from '../../src/sim/boss/warlord-la2';
+import { paintWolfCount, wolfCount } from '../../src/world/wolf-count';
+import { roleFixture, standing, until } from '../sim/boss/role-helpers';
+import { item, recorder } from './marks/raster';
+
+it('marks the two actual Cut-in owners in sequence, with no count during the recovery gap', () => {
+  const f = roleFixture(frame => warlord(frame, [brokenHuntCount()]), 'Warlord', false, 2);
+  f.answer = () => true;
+  const lane = () => standing(f).find(h => h.attack === BROKEN_HUNT_COUNT);
+  const shown = () => f.state.enemies.flatMap(e => {
+    const count = wolfCount(f.state, e);
+    return count ? [[e.id, count]] : [];
+  });
+  // Two calls have left enough living wolves by the second loop.
+  until(f, () => warlordOwn(f.fight).loop === 1 && !!lane(), 'second loop wolf');
+  const first = lane()!.ownerId;
+  expect(shown()).toEqual([[first, 1]]);
+  until(f, () => lane()?.phase === 'live', 'first lunge');
+  expect(shown()).toEqual([[first, 1]]);
+  until(f, () => !lane(), 'first recovery');
+  expect(shown()).toEqual([]);
+  until(f, () => !!lane(), 'second wolf');
+  expect(lane()!.ownerId).not.toBe(first);
+  expect(shown()).toEqual([[lane()!.ownerId, 2]]);
+  until(f, () => !lane(), 'second recovery');
+  expect(shown()).toEqual([]);
+});
+
+it('draws distinct pale four-toed tracks on the trailing side of either facing', () => {
+  for (const facing of [-1, 1] as const) for (const count of [1, 2] as const) {
+    const { sink, parts } = recorder(.02);
+    const wolf = { ...item('enemy', { look: 'enemy_la2_dire_wolf', facing }), wolfCount: count };
+    paintWolfCount(wolf, sink, 1.2, .8);
+    const pale = parts.filter(p => p.colour === 0xfff1ce);
+    expect(pale).toHaveLength(5 * count);
+    expect(pale.filter(p => p.sx > p.sy)).toHaveLength(count);
+    expect(parts.every(p => p.x * facing + Math.max(p.sx, p.sy) < -.6)).toBe(true);
+    parts.length = 0;
+    paintWolfCount({ ...wolf, deadAt: 0 }, sink, 1.2, .8);
+    expect(parts).toEqual([]);
+  }
+});

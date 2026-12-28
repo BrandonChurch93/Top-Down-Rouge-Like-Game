@@ -1,0 +1,70 @@
+import type { WorldSink } from '../contracts/world';
+import { settingNumber, settingWord } from '../data/index';
+import { FALSE_MOORINGS_KEY, mooringsOwn, type Pocket } from '../sim/boss/bombardier-la3';
+import type { State } from '../sim/contract/index';
+import { NEUTRAL } from './marks/numbers';
+
+type Ground = Pick<WorldSink, 'add' | 'now' | 'pointL'>;
+const radius = settingNumber('ferryman.pocket_radius_L');
+const hz = settingNumber('sim_step_hz');
+const turn = Math.PI * 2;
+
+/** Harmless until the role lays a real warning. Leave the whole disk unfilled. */
+function bubbles(sink: Ground, p: Pocket, time: number, width: number): void {
+  for (let i = 0; i < 12; i++) {
+    const angle = turn * i / 12;
+    sink.add('sector', p.x, p.y, radius, radius, angle, NEUTRAL.outer, 0.91, 0.166, 1 - width / radius);
+    const r = radius - width * 0.3;
+    sink.add('sector', p.x, p.y, r, r, angle, NEUTRAL.inner, 0.94, 0.148, 1 - width * 0.4 / r);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = turn * i / 3 + 0.5;
+    const bob = Math.sin(time * 4 + a);
+    const x = p.x + Math.cos(a) * 0.23;
+    const y = p.y + Math.sin(a) * 0.16 - bob * 0.046;
+    const r = (i === 1 ? 0.16 : 0.105) * (1 + bob * 0.15);
+    sink.add('disc', x, y, r + width * 0.24, r + width * 0.24, 0, NEUTRAL.outer, 0.93);
+    sink.add('disc', x, y, r, r, 0, 0x719c81, 0.92);
+    sink.add('disc', x - 0.28 * r, y - 0.35 * r, r * 0.32, r * 0.32, 0, NEUTRAL.inner, 1);
+  }
+}
+
+/** False Moorings (LA3): draw on the arena floor, before hazards and bodies.
+ * The random turn and which lids still work belong to the fight, not the view. */
+export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock'>, sink: Ground): void {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.ring || !fight.own[FALSE_MOORINGS_KEY]) return;
+  const { pockets, link } = mooringsOwn(fight);
+  const now = sink.now ?? state.clock.tick;
+  const still = state.options?.reduceMotion ?? (settingWord('reduce_motion') === 'on');
+  const width = Math.min(0.15, Math.max(0.09, (sink.pointL ?? 0) * 4));
+  for (const p of pockets) {
+    if (p.state === 'fresh') bubbles(sink, p, still ? 0 : now / hz, width);
+  }
+  const a = pockets[link[0]!];
+  const b = pockets[link[1]!];
+  if (!a || !b) return;
+  // The role consumes own.puff in the very tick it sends the second warning.
+  // Read the recipient's recorded cause so two direct hits never show a chain.
+  const source = a.state === 'vented' ? a : b.state === 'vented' ? b : null;
+  const partner = source === a ? b : a;
+  if (source && (partner.by !== 'trench' || partner.state === 'vented')) return;
+  if (!source && a.state !== 'fresh' && b.state !== 'fresh') return;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = Math.hypot(dx, dy) - 2 * radius;
+  if (!(length > 0)) return;
+  const angle = Math.atan2(dy, dx);
+  const x = (a.x + b.x) / 2;
+  const y = (a.y + b.y) / 2;
+  sink.add('box', x, y, length, width * 1.65, angle, NEUTRAL.outer, 0.96);
+  sink.add('box', x, y, length, width * 0.69, angle, NEUTRAL.inner, 1);
+  if (!source || still) return;
+  const t = (now - source.liveAt) / Math.max(1, source.endAt - source.liveAt);
+  if (t < 0 || t >= 1) return;
+  const along = (source === a ? 1 : -1) * (t - 0.5) * (length - 2 * width);
+  const px = x + Math.cos(angle) * along;
+  const py = y + Math.sin(angle) * along;
+  sink.add('disc', px, py, width * 1.6, width * 1.6, 0, NEUTRAL.outer, 0.95);
+  sink.add('disc', px, py, width * 1.2, width * 1.2, 0, NEUTRAL.inner, 1);
+}
