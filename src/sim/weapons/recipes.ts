@@ -130,6 +130,11 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
   const keep = build.weapons[at[0]!]!;
   const own: Slot['own'] = {};
+  if (ready.into === 'cathedral_of_dawn') {
+    const ray = carried(build, 'saints_ray')!;
+    const sweeps = ray.own['sweeps'];
+    if (Array.isArray(sweeps) && sweeps.length) own['pendingRay'] = { form: ray.form, rank: ray.rank, sweeps };
+  }
   if (ready.into === 'comet_flail') {
     // Move only launched blasts, not the old cooldown or permission to cast again.
     const parent = carried(build, 'fireball')!;

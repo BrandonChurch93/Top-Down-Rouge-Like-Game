@@ -13,7 +13,7 @@ import { shapeBox } from '../contract/index';
 import type { JsonObject } from '../contract/index';
 import { cycle, DEG, facingAngle, flash, foes, hit, inCircle, LEFT, num, ownNumber, row, show, strikeProps } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
-import { inBeam } from './saints_ray';
+import { finishRay, inBeam } from './saints_ray';
 import { radial, sized } from './shapes';
 
 /** The smoke's tick: every foe inside the circle once, in stable id order, as the Censer's. */
@@ -86,6 +86,7 @@ function star(f: Fire): void {
 }
 
 function tick(f: Fire): void {
+  finishRay(f);
   smoke(f);
   star(f);
 }

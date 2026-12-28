@@ -47,14 +47,31 @@ function tick(f: Fire): void {
       taken: Array.from({ length: row(f, 'beams') }, () => []),
     });
   }
+  advance(f, sweeps, f);
+}
+
+/** Cathedral owns the slot, but only the original Ray row and per-pass hit lists finish this cast. */
+export function finishRay(f: Fire): void {
+  const pending = f.own['pendingRay'] as (JsonObject & { form: 'base' | 'evolved'; rank: number; sweeps: Sweep[] }) | undefined;
+  if (!pending) return;
+  const ray: Fire = {
+    ...f, id: saintsRay.id, key: saintsRay.key, prefix: 'w', own: pending,
+    sourceForm: pending.form, evolved: pending.form === 'evolved',
+  };
+  // Keep the real slot for shapes and beats; only the settings reader needs the consumed slot's form.
+  advance(ray, pending.sweeps, { ...ray, slot: { ...f.slot, form: pending.form, rank: pending.rank } });
+  if (!pending.sweeps.length) delete f.own['pendingRay'];
+}
+
+function advance(f: Fire, sweeps: Sweep[], source: Fire): void {
   const at = f.state.rider.pos;
   // Area scales the width and the length; the length is held to the Ray's own cap (l.859), never below the
   // row's own length.
-  const authored = row(f, 'length_L');
+  const authored = row(source, 'length_L');
   const length = Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_L')));
   const half = sized(f, num('w_ray_width_L')) / 2;
-  const damage = row(f, 'damage');
-  const smite = rowFlag(f, 'smite');
+  const damage = row(source, 'damage');
+  const smite = rowFlag(source, 'smite');
   for (const s of sweeps) {
     if (f.now < s.from) {
       // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
