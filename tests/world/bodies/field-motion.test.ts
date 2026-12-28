@@ -6,10 +6,58 @@ import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { regularClipTable } from '../../../src/world/bodies/plan';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { settingNumber } from '../../../src/data/settings';
 
 // Real cuts as single-frame sheets, independent of the atlas arrangement.
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
 const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
+
+it('grounds the Dire Wolf and phase-three Warden after impact, then fades their real fallen cuts', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const three = lordKey + '_phase3', wolfFall = key + '_fall', lordFall = lordKey + '_fall';
+  const falls = { ...pack, frames: { [wolfFall]: pack.frames[wolfFall]!, [lordFall]: pack.frames[lordFall]! } };
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look, form: 'regular', size: 0.24, x: 4, y: 7, facing: 1, deadAt: 0 });
+  function draw(now: number, quiet = false) {
+    item.flags = quiet ? FLAG.reduceMotion : 0;
+    const calls: Parameters<WorldSink['picture']>[] = [];
+    layItem(item, { now, add: () => { throw new Error('stand-in'); }, picture: (...args) => { calls.push(args); } });
+    return calls.at(-1);
+  }
+  hold(pack);
+  try {
+    const life = ticksOf(regularClipTable().deathS);
+    const hit = draw(0)!;
+    expect(hit[0]).toBe(key);
+    const settled = draw(Math.ceil(life * 0.65))!;
+    expect(settled.slice(0, 6)).toEqual([wolfFall, 4, 7, hit[3], hit[4], 0]);
+    expect(settled.slice(8, 10)).toEqual([0.5, 1]);
+    expect(draw(Math.ceil(life * 0.4), true)!.slice(0, 6)).toEqual(settled.slice(0, 6));
+    expect(draw(life - 1)![7]).toBeLessThan(settled[7]);
+    expect(draw(life)).toBeUndefined();
+
+    Object.assign(item, { look: lord, form: 'boss', size: 0.72, picture: 3,
+      state: 'dying', stateSince: 0, until: 100, deadAt: undefined });
+    expect(draw(0)![0]).toBe(three);
+    expect(draw(34)![0]).toBe(three);
+    const landed = draw(35)!;
+    expect(landed[0]).toBe(lordFall);
+    const still = draw(100)!;
+    expect(still.slice(0, 3)).toEqual([lordFall, 4, 7]);
+    expect(still[5]).toBe(0);
+    expect(landed[4]).toBeLessThan(still[4]);
+    expect(draw(35, true)).toEqual(still);
+    item.state = undefined; item.deadAt = 100;
+    expect(draw(100)).toEqual(still);
+    const end = 100 + ticksOf(settingNumber('boss_death_fall_s'));
+    expect(draw(end - 1)![7]).toBeLessThan(still[7]);
+    expect(draw(end)).toBeUndefined();
+    drop(falls);
+    expect(draw(100)![0]).toBe(three);
+  } finally { drop(pack); }
+});
 
 it('uses the live lord picture for the body, flash and fall, falling directly back to base when absent', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
