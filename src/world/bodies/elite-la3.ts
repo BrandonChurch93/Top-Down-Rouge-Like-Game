@@ -1,0 +1,66 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+const ink = 0x181411;
+
+// Both tiers use the same foot anchor. Work in the painted cut, not the
+// ground plane: even the veteran's two extra bells are NOT the casting bell.
+export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const strike = it.state === 'strike';
+  if ((!strike && it.state !== 'tell') || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving)) return;
+  const belch = it.card === 'Belly Belch, Bile-Belly Troll';
+  if (!belch && it.card !== 'Drowned Toll, Coven Mire-Witch') return;
+  const body = belch ? 'enemy_la3_bile_belly_troll' : 'enemy_la3_coven_mire_witch';
+  if (!key.endsWith('/' + body + (strike ? '_strike' : '_tell'))) return;
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  const start = it.stateSince ?? 0, span = (it.until ?? start) - start;
+  const t = span > 0 ? Math.max(0, Math.min(1, ((sink.now ?? start) - start) / span)) : .5;
+  const face = Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
+  function paint(u: number, v: number, a: number, b: number, colour: number,
+    tilt = 0, arc = 0, inner = 0, alpha = 1): void {
+    const dx = (u - .5) * w, dy = (v - 1) * h;
+    sink.add(arc ? 'sector' : 'disc', x + dx * c - dy * s, y + dy * c + dx * s,
+      a * h, b * h, rot + (face < 0 ? Math.PI - tilt : tilt), colour, alpha, arc, inner);
+  }
+
+  if (belch) {
+    // ENEMIES-elites 183: swell over the belt, hold taut, vent at the waist.
+    // Keep the buckle, jaw, and veteran barnacles clear of the pressure cloud.
+    const swell = quiet ? 1 : strike ? 1 - t : Math.min(1, t / .72);
+    const r = .068 + .064 * swell;
+    const u = strike ? .69 : .64;
+    paint(u, .592, r * 1.32, r * .66, ink, .37);
+    paint(u, .588, r * 1.24, r * .57, 0x71800f, .37);
+    paint(u, .58, r * 1.06, r * .42, 0xc4d625, .37);
+    paint(u - .019, .562, r * .55, r * .16, 0xfff49b, .37);
+    // The lock gives a slight bias to the rising mist, not a second aim mark.
+    const drift = quiet ? 0 : .034 * face * Math.cos(it.angle - rot);
+    for (let i = 0; i < 3; i++) {
+      const px = strike ? u + (i - 1) * (.13 + .09 * (1 - swell)) : u + .092 + i * .032 + drift;
+      const py = strike ? .624 - (i % 2) * .04 : .562 - i * .048 * swell;
+      const size = (strike ? .069 : .035) * (.6 + .4 * swell) * (i === 1 ? 1.2 : 1);
+      const alpha = strike && !quiet ? 1 - t : 1;
+      paint(px, py, size, size, ink, 0, 0, 0, alpha);
+      paint(px, py, size * .78, size * .78, 0xa0c11a, 0, 0, 0, alpha);
+      paint(px - .24 * size, py - .29 * size, size * .32, size * .22, 0xfffaac, -.5, 0, 0, alpha);
+    }
+    return;
+  }
+
+  // The painted bell mouth changes angle and height on the staff slam.
+  // Three swings during wind-up; reduced motion keeps the ringing silhouette.
+  const u = strike ? 254 / 280 : 235 / 280, v = strike ? 68 / 320 : 79 / 320;
+  const tilt = strike ? -.72 : -.21;
+  const swing = quiet ? 0 : strike ? 1 - t : Math.sin(3 * Math.PI * t);
+  const px = u + (strike ? .02 : .01) + swing * .042, py = v + .047 - .012 * Math.abs(swing);
+  paint(px, py, .039, .04, ink);
+  paint(px, py, .029, .03, 0xcda251);
+  paint(px - .006, py - .007, .016, .017, 0xffffc3);
+  for (const side of [-1, 1]) {
+    const angle = tilt + (side < 0 ? Math.PI : 0);
+    const r = .119 + .023 * side * swing;
+    paint(u, v, r, r, ink, angle, .62, .65);
+    paint(u, v, r - .009, r - .009, 0xe3ffb4, angle, .53, .81);
+  }
+}
