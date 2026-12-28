@@ -182,6 +182,7 @@ export interface DrawItem extends BossCues {
   gaitFrom: number | undefined;
   mountId?: string | undefined;
   starterId?: string | undefined;
+  swordSweep?: number | undefined;
   flailRider?: WorldItem | undefined;
   hitAt: number | undefined;
   /**
