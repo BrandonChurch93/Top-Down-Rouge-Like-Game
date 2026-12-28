@@ -5,15 +5,33 @@ import { FLAG } from '../sheets/words';
 
 const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
+const orbitBeat = ticksOf(.72);
 const ease = (t: number) => t*t*(3 - 2*t);
 
 /** Both signed cuts have the same wing roots, low jaw and claw rows.
  * Return a single transform for the picture and its hit silhouette. */
 export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== drake || item.card !== 'Dive, Flier' || item.deadAt !== undefined ||
+  if (item.look !== drake || item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const { state, stateSince, until } = item;
+  if (!item.card && state === undefined) {
+    // The scene reserves pose='air' for bosses. A regular Flier returns
+    // to its orbit the tick its grounded recovery releases the act.
+    if (item.kind !== 'enemy' || item.form !== 'regular' || item.pale !== undefined ||
+        item.glamour || sink.now === undefined || !(h > 0)) return;
+    const base = (key.startsWith('field-la6-tough/') ? 'field-la6-tough/' : 'field-la6/') + drake;
+    if (key !== base && key !== base + '_stride') return;
+    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
+    if (age < 0) return;
+    // EN21-5: the elbow swings above the plated back. The low jaws,
+    // hind claws and tail take only a fraction of the tips' upstroke.
+    const phase = 2*Math.PI*age/orbitBeat + item.id;
+    const reach = .035*w*Math.cos(phase);
+    return { from: .39*h, to: -.81*h, dx: reach*Math.cos(rot),
+      dy: reach*Math.sin(rot) - (.28 + .105*Math.sin(phase))*h };
+  }
+  if (item.card !== 'Dive, Flier') return;
   if ((state !== 'tell' && state !== 'strike') || !key.endsWith('/' + drake + '_' + state)) return;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
