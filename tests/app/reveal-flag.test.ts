@@ -198,6 +198,34 @@ describe('the reveal flag of a found weapon (exact-rules E3)', () => {
     expect(says(again, REVEALED_LINE)).toBe(false);
   });
 
+  it('keeps only the first discovery across the open-hand checkpoint, direct Resume and reopened Defeat', async () => {
+    const disk = new Map<string, string>();
+    let { core, saves } = await page(() => {}, disk);
+    const restart = async () => {
+      await saves.retry();
+      saves = createSaves({ door: memoryDoor(disk) });
+      await saves.open();
+      core = createCore({ window: windowOf('wide'), seed: SEED, saves, resultLeftOpen: true });
+    };
+    for (const first of [true, false]) {
+      rideNext(core);
+      stepTo(core, 'level_up');
+      expect(loanShown(core)).toBe(true);
+      await restart();
+      press(core, 'menu.title.resume');
+      expect(loanShown(core)).toBe(true);
+      endAfterHand(core);
+      expect(says(core, REVEALED_LINE)).toBe(first);
+      expect(says(core, PRICE_LINE)).toBe(first);
+      await restart();
+      expect(core.screen().id).toBe('defeat');
+      expect(says(core, REVEALED_LINE)).toBe(first);
+      expect(says(core, PRICE_LINE)).toBe(first);
+      expect(saves.account().revealed).toEqual([LENT.weapon]);
+      if (first) press(core, 'run.result.main_menu');
+    }
+  });
+
   it('a ride that lends nothing reveals nothing at its first hand', async () => {
     const { saves, core } = await page();
     expect(core.act('menu.title.ride')).toBe('screen');

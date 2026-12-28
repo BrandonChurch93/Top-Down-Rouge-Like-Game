@@ -265,7 +265,7 @@ export interface Saves {
    * ride read back (`run`) hands it again. It is copied here; told for no ride, it is kept for none. A ride
    * begun, settled or discarded holds no count; a ride read from the store holds its record's until told another.
    */
-  counted(tallies: RideTallies): void;
+  counted(tallies: RideTallies, revealedLoan?: boolean): void;
   /** Keep the rules' state of a checkpoint (the rules' Sim.saved()), with the reason the rules gave. */
   checkpoint(state: State, why: string): Promise<Saved>;
   /**
@@ -835,7 +835,7 @@ export function createSaves(options: SavesOptions): Saves {
   let runPending: string | null = null;
   let runClearPending = false;
   /** What the page counted of the ride under way (`counted`); undefined where it told none. */
-  let tallies: RideTallies | undefined;
+  let tallies: (RideTallies & { revealedLoan?: boolean }) | undefined;
   /** Keys under this page's name that hold a record of another ride than the account's: removed with the next commit (addendum 015, rule 8). */
   let runStrays: string[] = [];
   let devicePending = false;
@@ -1254,7 +1254,7 @@ export function createSaves(options: SavesOptions): Saves {
           run = ride.kept === null ? { kind: 'corrupt', why: 'the ride\'s record does not read whole' } : readRun(ride.kept.body, rules);
           runStrays = ride.strays;
           // The count the record holds is the ride's until the page tells another (`counted`).
-          if (run.kind === 'ready') tallies = run.tallies;
+          if (run.kind === 'ready') tallies = run.revealedLoan ? { ...run.tallies, revealedLoan: true } : run.tallies;
         }
       }
     } catch {
@@ -1479,10 +1479,11 @@ export function createSaves(options: SavesOptions): Saves {
       return queued(async () => ({ ...(await commitAll()), runId }));
     },
 
-    counted(told) {
+    counted(told, revealedLoan = false) {
       if (activeRun === null || refuses()) return;
       tallies = {
         slain: { ...told.slain },
+        revealedLoan,
         ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}),
         ...(told.evolved !== undefined && told.evolved.length > 0 ? { evolved: [...told.evolved] } : {}),
         ...(told.fused !== undefined && told.fused.length > 0 ? { fused: [...told.fused] } : {}),
@@ -1492,13 +1493,13 @@ export function createSaves(options: SavesOptions): Saves {
     checkpoint(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       // The text is made now: the state given may move on before a slow store answers.
-      runPending = runBody(activeRun, why, state, rules, tallies);
+      runPending = runBody(activeRun, why, state, rules, tallies, tallies?.revealedLoan);
       return queued(commitAll);
     },
 
     leave(state, why) {
       if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
-      const body = runBody(activeRun, why, state, rules, tallies);
+      const body = runBody(activeRun, why, state, rules, tallies, tallies?.revealedLoan);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
       // not that: it is written here, now.)
