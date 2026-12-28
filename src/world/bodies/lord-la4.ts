@@ -2,8 +2,10 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { lineNumber } from './plan';
 
 const pharaoh = 'enemy_la4_pharaoh_of_dust';
+const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
 const mouth = 'D4. Sarcophagus Mouth, Pharaoh of Dust';
 const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
 const glasses = 'D6. The Two Sand Glasses, Pharaoh of Dust';
@@ -22,21 +24,46 @@ export function lordBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, card, stateSince, until } = item;
   if (item.look !== pharaoh || item.deadAt !== undefined || item.pose === 'under' || item.pose === 'out' ||
-    item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
+    item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     stateSince === undefined || until === undefined || sink.now === undefined ||
     sink.now < stateSince || sink.now >= until) return;
   const phase = item.picture ?? 1;
   const base = 'field-la4/' + pharaoh + (phase === 1 ? '' : '_phase' + phase);
   const tell = state === 'tell', recovery = state === 'recover' || state === 'recovery';
-  if (!tell && !recovery && state !== 'strike') return;
-  if (recovery ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
+  const protectedPose = state === 'entry' || state === 'break';
+  if (protectedPose) {
+    if (!(item.flags & FLAG.untargetable) || card || key !== base || item.heldSince !== undefined ||
+      (state === 'entry' ? phase !== 1 : phase !== 2 && phase !== 3)) return;
+  } else {
+    if (item.flags & FLAG.untargetable || (!tell && !recovery && state !== 'strike')) return;
+    if (recovery ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
+  }
   const t = sink.now - stateSince, span = until - stateSince, p = t / span;
   const load = ease(p * 1.4), arc = Math.sin(Math.PI * p), settle = 1 - ease(p);
   // The three 320px strike cuts put the gold bands around rows 115,
   // 80 and 35. Hinge through the forearms, never the base of the funnel.
   let from = .37, to = tell ? .76 : phase === 1 ? .64 : phase === 2 ? .75 : .87;
   let x: number, y: number;
-  if (card === 'D2' && phase === 1) {
+  if (state === 'entry') {
+    // One low gust winds the round sand base up under the upright stones.
+    from = .1; to = .61;
+    x = -.13 * Math.sin(2 * Math.PI * p) * arc;
+    y = .23 * settle - .115 * arc;
+  } else if (state === 'break') {
+    // The new cut is already showing at the gate. Work up from the
+    // funnel point in II, then higher across the mask-height caps in III.
+    const rise = ease(t / gateKey), turn = ease((t - gateKey) / gateKey);
+    const rest = ease((t - 2 * gateKey) / (span - 2 * gateKey));
+    if (phase === 2) {
+      from = .09; to = .76;
+      x = -.075 + .13 * rise - .085 * turn + .03 * rest;
+      y = .14 - .29 * rise + .21 * turn - .06 * rest;
+    } else {
+      from = .3; to = .86;
+      x = .14 - .27 * rise + .17 * turn - .04 * rest;
+      y = .095 - .16 * rise + .035 * turn + .03 * rest;
+    }
+  } else if (card === 'D2' && phase === 1) {
     x = tell ? -.09 * arc + .095 * ease((p - .63) * 3) : recovery ? -.07 * arc : .14 * settle;
     y = tell ? -.105 * load + .045 * p : recovery ? .08 * settle : -.055 * arc + .085 * p;
   } else if (card === 'D3' && phase === 2) {
