@@ -64,6 +64,16 @@ const read = (): InLand[] => fallbacksByLand(text, lands);
 const at = (id: string, land: string) => `${keyOf(id)}${LAND_MARK}${land}`;
 
 describe('the parts register and a state by land', () => {
+  it('accepts a generated floor id only for its own later land and only when the scene includes those rows', () => {
+    const code = codes[1]!;
+    const id = 'level.ground.' + code;
+    const declaration = withList(line(code, id));
+    expect(fallbacksByLand(declaration, lands)).toEqual([{ key: keyOf(id), id, land: code }]);
+    expect(() => fallbacksByLand(withList(line(first, id)), lands)).toThrow(/level\.ground/);
+    expect(() => fallbacksByLand(withList(line(first, 'level.ground.' + first)), lands)).toThrow(/level\.ground/);
+    expect(() => fallbacksByLand(declaration.replace('...LAND_STAND_INS', ''), lands)).toThrow(/level\.ground/);
+  });
+
   it('reads the scene\'s own list by land: a land\'s code a line, the ids of that land', () => {
     expect(typeof fallbacksByLand, 'pipeline/parts.mjs exports fallbacksByLand').toBe('function');
     expect(free.length).toBeGreaterThan(1);

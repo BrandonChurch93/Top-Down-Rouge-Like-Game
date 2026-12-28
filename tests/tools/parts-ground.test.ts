@@ -13,7 +13,8 @@ import { LANDS, paintGround, registerFloors, unregisterFloors } from '../../src/
 import { PACK, PART } from '../../src/world/floors/layout';
 import { frameInfo, install, leave, lookFor, packOf, SHARED } from '../../src/world/index';
 import { holdSide, PACKS } from '../../src/world/sheets/load';
-import { FALLBACKS } from '../../src/scenes/level/standins';
+import { FALLBACKS, FALLBACKS_BY_LAND } from '../../src/scenes/level/standins';
+import { standInIdsLeft } from '../../src/scenes/level/table';
 
 // Only transport and the texture backend are substituted. The production install,
 // pack list, sheet data, frame book, painter dispatch and leave path are real.
@@ -26,7 +27,7 @@ vi.mock('pixi.js', () => ({
 const { REGISTER_FILE, PACKS_DIR, SOURCES_DIR, stateCommand } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
-type Part = { id: string; kind: string; state: string; gone?: true };
+type Part = { id: string; kind: string; state: string; by_land?: Record<string, string>; gone?: true };
 const register = JSON.parse(readFileSync(join(root, REGISTER_FILE), 'utf8')) as { parts: Part[] };
 const grounds = register.parts.filter((p) => !p.gone && p.kind === 'land_ground');
 
@@ -53,7 +54,9 @@ beforeAll(async () => {
       const source = json(join(root, SOURCES_DIR, part, 'part.json'));
       const names = packedFloor(pack, source, book, (file: string) => readFileSync(join(dir, file)));
       const level = code + '.' + levels[0]!.level;
+      const id = pack === PACK ? 'level.ground' : 'level.ground.' + code;
       expect(lookFor('ground', code, '')).toBeNull();
+      expect(standInIdsLeft(code).has(id), id).toBe(true);
       try {
         expect(await door.enter(level), door.faults().join('; ')).toBe(true);
         const painter = lookFor('ground', code, '');
@@ -70,10 +73,15 @@ beforeAll(async () => {
         } as unknown as WorldSink;
         painter({ kind: 'ground', look: code, form: '', x: 0, y: 0, x2: 24, y2: 18, size: 1 } as WorldItem, sink);
         expect(pictures.has(part + '/base'), code).toBe(true);
+        for (const row of levels) {
+          const scope = code + '.' + row.level;
+          expect(standInIdsLeft(scope).has(id), scope).toBe(false);
+        }
         proven.add(code);
       } finally {
         door.leave(level);
         expect(lookFor('ground', code, ''), code).toBeNull();
+        expect(standInIdsLeft(code).has(id), id).toBe(true);
       }
     }
   } finally {
@@ -120,8 +128,10 @@ describe('the parts register and the painted grounds', () => {
       const id = index === 0 ? 'level.ground' : 'level.ground.' + land.code;
       const row = register.parts.find(p => !p.gone && p.kind === 'scene_stand_in' && p.id === id);
       const fallback = FALLBACKS.includes(id);
-      if (fallback) expect(proven.has(land.code), id).toBe(true);
+      const local = FALLBACKS_BY_LAND[land.code]?.includes(id) ?? false;
+      if (fallback || local) expect(proven.has(land.code), id).toBe(true);
       expect(row?.state, id).toBe(fallback ? 'fallback' : 'stand-in');
+      expect(row?.by_land ?? {}, id).toEqual(local ? { [land.code]: 'fallback' } : {});
     }
   });
 

@@ -18,7 +18,7 @@
 // the level shows is held by level-list.test.ts and the sheets' own tests.
 // No number of the game is typed: the lands and the levels are read from the data.
 import { existsSync, readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldKind, WorldPainter } from '../../../src/contracts/world';
 import { levels } from '../../../src/data/index';
 import * as list from '../../../src/scenes/level/standins';
@@ -27,7 +27,9 @@ import { standInIdsLeft } from '../../../src/scenes/level/table';
 import { levelId } from '../../../src/sim/contract/index';
 import { installBodies } from '../../../src/world/bodies/index';
 import { installEffects } from '../../../src/world/effects/index';
-import { registerFloors, unregisterFloors } from '../../../src/world/floors/index';
+import { paintFloors, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
+import { PACK } from '../../../src/world/floors/layout';
+import * as world from '../../../src/world/index';
 import { ANY, SHARED, packOf, register, unregister } from '../../../src/world/index';
 import { installField, installMarks } from '../../../src/world/marks/index';
 import { installRider } from '../../../src/world/rider/index';
@@ -105,6 +107,12 @@ function nameLand(pack: string, json: PackJson): number {
     ANY,
   };
   installBodies(door);
+  // registerFloors above already names the first floor. Observe later ground
+  // lines at the production registration point; they aren't manifest looks.
+  const floorLines = vi.spyOn(world, 'paint').mockImplementation((of, kind, look, form, painter) => {
+    if (kind === 'ground' && of !== PACK) door.paint(of, kind, look, form, painter);
+  });
+  try { paintFloors(); } finally { floorLines.mockRestore(); }
   installEffects(door);
   installRider(door);
   for (const look of json.looks) {

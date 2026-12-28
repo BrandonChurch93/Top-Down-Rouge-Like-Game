@@ -415,7 +415,7 @@ export const SCREENS_NUMBERS = 'THE SCREENS, THREE NUMBERS, never one sum,';
 export const RULED = [
   { kind: 'body', table: `${PACKS_DIR}/<pack>/pack.json: the parts and the looks of each pack (paintedBodies)`, test: 'tests/tools/parts-painted.test.ts' },
   { kind: 'attack', table: 'src/world/bodies/big (a body\'s clips.attacks); src/world/bodies/lord.ts with src/sim/boss/lords/numbers.ts', test: 'tests/tools/parts-attacks.test.ts' },
-  { kind: 'land_ground', table: 'src/world/floors/index.ts, LANDS', test: 'tests/tools/parts-ground.test.ts' },
+  { kind: 'land_ground', table: 'src/world/floors/index.ts, paintFloors and the land’s own packed floor', test: 'tests/tools/parts-ground.test.ts' },
   { kind: 'mount', table: 'src/world/rider/index.ts, MOUNT, with the keys of src/world/rider/rig.json', test: RULE_TEST },
   { kind: 'weapon_effect', table: 'src/world/effects/weapons.ts, shapeLines: a line a weapon, by its id of the data', test: RULE_TEST },
   { kind: 'kit_piece', table: 'public/assets/ui/kit/register.json, parts (src/ui/kit-register.ts, COMMITTED and lay)', test: RULE_TEST },
@@ -557,13 +557,21 @@ export function fallbacksByLand(text, lands) {
   const where = `${SCENE_STAND_INS_FILE}: ${BY_LAND_LIST}`;
   const every = fallbacks(text).map((f) => f.id);
   const lines = text.split('\n');
+  // Unlike the literal stand-ins, later floors are generated in lands.ts and
+  // spread into STAND_INS. This permits a declaration, never a state change:
+  // parts-ground.test.ts requires an actual loaded floor, parts-lands.test.ts
+  // checks the separate, explicit register move for that one land.
+  const floors = /^export const STAND_INS\b[^\n]*\.\.\.LAND_STAND_INS\b/m.test(text);
   const by = new Map();
   for (const m of list[1].matchAll(/^\s*['"]?([^\s'":\[\]]+)['"]?\s*:\s*\[([^\]]*)\]/gm)) {
     const [land, ids] = [m[1], [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1])];
     if (!lands.some((l) => l.code === land)) throw new Error(`${where} names the land "${land}", which is no land of the data (${lands.map((l) => l.code).join(', ')})`);
     if (by.has(land)) throw new Error(`${where} names the land "${land}" twice`);
     for (const id of ids) {
-      if (!lines.some((l) => l.trimStart().startsWith(`{ id: '${id}',`))) throw new Error(`${where} names "${id}" in ${land}, which is no line of the file`);
+      const known = id.startsWith('level.ground.')
+        ? floors && land !== lands[0].code && id === `level.ground.${land}`
+        : lines.some((l) => l.trimStart().startsWith(`{ id: '${id}',`));
+      if (!known) throw new Error(`${where} names "${id}" in ${land}, which is no line of the file for that land`);
       if (every.includes(id)) throw new Error(`${where} names "${id}" in ${land}, and FALLBACKS names it: a fallback of every land needs no land`);
       if (ids.indexOf(id) !== ids.lastIndexOf(id)) throw new Error(`${where} names "${id}" twice in ${land}`);
     }
