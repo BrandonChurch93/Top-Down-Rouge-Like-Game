@@ -1,6 +1,7 @@
 import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
 import { drakeCloth } from './drake-cloth';
+import { loadPlate, mountedKnight, seatPlate } from './plates';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -92,8 +93,13 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
     }
   }
   for (let i = 0; i < data.length; i += 4) {
-    // Beyond the mounted knight's glove the right half is only the lance.
-    if (!data[i + 3] || (mounted && (i / 4) % width >= width / 2)) continue;
+    // Carry cuts have different widths. The narrow, taller bow curves
+    // back underneath the glove, so keep its limbs out of the dye pass.
+    if (!data[i + 3]) continue;
+    if (mounted) {
+      const x = (i / 4) % width, y = Math.floor(i / 4 / width) - (height-126)/2;
+      if (x >= 72 || (height > 126 && (y < 0 || (y > 66 && x >= 55)))) continue;
+    }
     if (fitted && !fitted((i / 4) % width, Math.floor(i / 4 / width))) continue;
     const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
     const gold = r > 60 && r > g * 1.07 && g > b * 1.45 && g > r * 0.55;
@@ -105,7 +111,7 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
       let finish = palette;
       if (edging && mounted) {
         const x = (i / 4) % width, y = Math.floor(i / 4 / width);
-        if (y < height * (x < width * 0.28 ? 0.40 : 0.36)) finish = edging;
+        if (y < (height-126)/2 + (x < 48 ? 50 : 45)) finish = edging;
       }
       if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
       else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, finish[0], g);
@@ -117,16 +123,19 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
 // Local to one level view. A frame is dressed once, never once per draw or
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
+  private helmet: ReturnType<typeof loadPlate>;
   private plate: Finish | undefined;
   private dye: Finish | undefined;
   private fabric: Finish | undefined;
-  private readonly copies = new Map<string, { original: Texture; dressed: Texture }>();
+  private readonly copies = new Map<string, { original: Texture; dressed: Texture; fitted: boolean }>();
 
   wear(look?: Look): void {
-    const plate = armour[look?.Armour ?? ''];
+    const id = look?.Armour ?? '';
+    const plate = armour[id];
     const dye = dyes[look?.Dyes ?? ''];
     const fabric = cloth[look?.['Horse Cloth'] ?? ''];
     if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric) this.clear();
+    if (this.plate !== plate) this.helmet = plate ? loadPlate(id) : undefined;
     this.plate = plate;
     this.dye = dye;
     this.fabric = fabric;
@@ -134,11 +143,13 @@ export class RiderOutfit {
 
   frame(name: string, original: Texture | null): Texture | null {
     if (!original || (!this.plate && !this.dye && !this.fabric)) return original;
-    const metal = name === 'rider/knight' || name.startsWith('rider/fall-');
+    const mounted = mountedKnight(name);
+    const metal = mounted || name.startsWith('rider/fall-');
     const palette = metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     if (!palette) return original;
     const cached = this.copies.get(name);
-    if (cached?.original === original) return cached.dressed;
+    const helmet = mounted && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
     const { x, y, width, height } = original.frame;
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -153,14 +164,15 @@ export class RiderOutfit {
       ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
     }
     const image = ctx.getImageData(0, 0, width, height);
-    finish(image, metal, palette, name === 'rider/knight', this.dye && this.plate, drakeCloth(name));
+    finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
     ctx.putImageData(image, 0, 0);
+    if (helmet) seatPlate(ctx, name, helmet);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
       label: name, defaultAnchor: original.defaultAnchor,
     });
     cached?.dressed.source.unload();
-    this.copies.set(name, { original, dressed });
+    this.copies.set(name, { original, dressed, fitted: !!helmet });
     return dressed;
   }
 
