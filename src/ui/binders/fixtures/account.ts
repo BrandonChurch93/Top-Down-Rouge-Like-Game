@@ -8,7 +8,11 @@ import accounts from './accounts.json';
 /** An item carried in a run, at its rank. */
 export interface Carried { id: string; rank: number }
 /** A run that was saved: where it stood, its wave clock in ticks, what it carried, in the order of its slots, and the gold an Abandon keeps of it (the save's reckoning: exact rules G6). */
-export interface SavedRun { land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[]; kept: number; mount?: string }
+export interface SavedRun {
+  land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[]; kept: number; mount?: string;
+  /** Presentation only: the same account look worn on resuming combat. */
+  look?: Readonly<Record<string, string>>;
+}
 /** What the menus read of an account. `run` is null where no run is saved. */
 export interface Account {
   wallet: number; open: { land: string; level: number }; run: SavedRun | null;

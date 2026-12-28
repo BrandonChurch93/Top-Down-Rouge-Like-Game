@@ -7,6 +7,8 @@ import { fusions, levels, relics, settingNumber, weapons } from '../../../src/da
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
+import { emptyKept, rideOf } from '../../../src/ui/binders/g2/account';
+import { artLaid } from '../../../src/ui/item-art';
 import type { SavedRun } from '../../../src/ui/binders/fixtures/account';
 import { KINDS, UNREADABLE, bind, cellsOf, pictureOf, resumeMoment, screens, show, shownId, shownView } from '../../../src/ui/binders/resume_panel';
 import type { Kind, ResumeView } from '../../../src/ui/binders/resume_panel';
@@ -29,6 +31,24 @@ await widths();
 
 const SCREEN = 'resume_panel';
 const files = everyFile(SCREEN);
+
+it('shows the equipped look with the saved mount and weapon, not the next loadout', () => {
+  const view = shownView();
+  if (view.run === UNREADABLE) throw new Error('Expected the saved ride fixture');
+  const saved = { ...view.run, mount: 'mount_giant_boar', weapons: [{ id: 'longbow', rank: 2 }] };
+  const run = rideOf({ ...emptyKept(), run: saved, loadout: { mount: 'mount_destrier', starter: 'greatsword' },
+    look: { Armour: 'armour_lion_knight', Dyes: 'dye_azure_and_gold' } })!;
+  const elements = structuredClone(fileOf(SCREEN, 'panel', 'computer').elements);
+  show(elements, { ...view, run });
+  expect(named(elements, 'rider layer (knight; Greatsword rider owed)')?.part).toBe('picture.mount_giant_boar');
+  for (const screen of ['main_menu', SCREEN]) {
+    const addresses = [...each(elements)].map(el => artLaid(el, screen)?.address);
+    expect(addresses).toContain('assets/outfit/loadout/armour_lion_knight-helm.webp');
+    expect(addresses).toContain('assets/outfit/loadout/dye_azure_and_gold.webp');
+    expect(addresses.filter(a => a === 'assets/items/longbow.webp')).toHaveLength(2);
+  }
+  expect(saved).not.toHaveProperty('look');
+});
 
 it('shows the saved species on Resume only when the run is readable', () => {
   const view = shownView();

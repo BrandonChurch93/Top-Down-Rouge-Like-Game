@@ -18,6 +18,7 @@ import type { Step } from '../road';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { mountedFigure } from './g2/portraits';
+import { dressPreview } from './g2/loadout-rider';
 
 export const screens = ['resume_panel'] as const;
 
@@ -372,7 +373,10 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
   // A run this build cannot read shows no value of the run (exact rules H9): the file's reason stands as it is.
   if (run === UNREADABLE) return;
   const rider = named(elements, 'rider layer (knight; Greatsword rider owed)');
-  if (rider && run.mount) mountedFigure(rider, run.mount);
+  if (rider && run.mount) {
+    mountedFigure(rider, run.mount);
+    if (run.look) dressPreview(elements, rider, run.mount, run.look);
+  }
   setVars(elements, 'menu.resume.land', { land: landOf(run.land) });
   setVars(elements, 'menu.resume.level', { level: run.level });
   setVars(elements, 'menu.resume.clock', { clock: clockText(run.clock) });
