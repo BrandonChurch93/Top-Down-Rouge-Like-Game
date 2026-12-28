@@ -62,7 +62,8 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
     sink.add('box', item.x, foot - .12, .042, .32, 0, 0x382f25, 1);
     sink.add('tri', item.x + .13, foot - .19, .24, .16, 0, colour, 1);
   }
-  if (mark.smoke) {
+  // Both dedicated opening cuts already paint the doused cloth and smoke.
+  if (mark.smoke && !key.endsWith('_open')) {
     // Follow the banner side of the mirrored field cut through its kneel.
     const u = w * .22, v = -h * .89;
     const sx = x + u * Math.cos(rot) - v * Math.sin(rot);

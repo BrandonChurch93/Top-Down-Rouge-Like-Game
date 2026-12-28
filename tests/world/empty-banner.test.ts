@@ -48,6 +48,12 @@ it('shows one Marshal aura through a real guard pull and smokes only on the earn
   guards.slice(1).forEach(guard => { guard.gone = true; });
   pull(4);
   expect(read()).toMatchObject({ aura: 'off', smoke: true });
+  const kneel = { ...item('enemy', {}), emptyBanner: read() };
+  const open = recorder();
+  paintEmptyBanner(kneel, open.sink, 'marshal_open', 0, 0, 2, 2, 0, .5, 1);
+  expect(open.parts).toHaveLength(0);
+  paintEmptyBanner(kneel, open.sink, 'marshal', 0, 0, 2, 2, 0, .5, 1);
+  expect(open.parts.some(p => p.shape === 'disc')).toBe(true);
   for (let n = 0; n < f.ctx.ticks(1.8); n++) pull(4);
   expect(read()).toBeUndefined();
 });
