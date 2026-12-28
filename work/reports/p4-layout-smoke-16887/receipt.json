@@ -1,0 +1,1153 @@
+{
+  "stock": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "packed": "963b543612d1d53adce3ae5391ba4025bbf65652",
+  "observations": [
+    {
+      "id": "stock1",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 190935963,
+      "sha256": "669aa18cea1a3110e52b8e42609e086aec7c5562c9b530fb0c19108858ef08a9",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 1128,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 667
+      },
+      "problems": [
+        [
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ],
+        [
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-0.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKnlszl_.js",
+        6,
+        227018
+      ],
+      "layoutRequests": 99,
+      "layoutBodyBytes": 12277091
+    },
+    {
+      "id": "packed1",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 130192037,
+      "sha256": "049631d39394b36e01a90735b79cbb8dcdfd19fd8d2d313ba6142cb8784d9504",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 924,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 773
+      },
+      "problems": [
+        [
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKNLM50q.js",
+        2,
+        40054
+      ],
+      "layoutRequests": 99,
+      "layoutBodyBytes": 2484426
+    },
+    {
+      "id": "stock2",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 190935963,
+      "sha256": "669aa18cea1a3110e52b8e42609e086aec7c5562c9b530fb0c19108858ef08a9",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 943,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 687
+      },
+      "problems": [
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKnlszl_.js",
+        3,
+        227018
+      ],
+      "layoutRequests": 99,
+      "layoutBodyBytes": 12277091
+    },
+    {
+      "id": "packed2",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 130192037,
+      "sha256": "049631d39394b36e01a90735b79cbb8dcdfd19fd8d2d313ba6142cb8784d9504",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 1026,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 819
+      },
+      "problems": [
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKNLM50q.js",
+        5,
+        40054
+      ],
+      "layoutRequests": 99,
+      "layoutBodyBytes": 2484426
+    },
+    {
+      "id": "stock3",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 190935963,
+      "sha256": "669aa18cea1a3110e52b8e42609e086aec7c5562c9b530fb0c19108858ef08a9",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 1059,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 747
+      },
+      "problems": [
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-5.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-2.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKnlszl_.js",
+        3,
+        227018
+      ],
+      "layoutRequests": 124,
+      "layoutBodyBytes": 15180437
+    },
+    {
+      "id": "packed3",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 130192037,
+      "sha256": "049631d39394b36e01a90735b79cbb8dcdfd19fd8d2d313ba6142cb8784d9504",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 958,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 744
+      },
+      "problems": [],
+      "settings": [
+        "layouts-computer-settings-DKNLM50q.js",
+        4,
+        40054
+      ],
+      "layoutRequests": 124,
+      "layoutBodyBytes": 3072983
+    },
+    {
+      "id": "stock4",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 190935963,
+      "sha256": "669aa18cea1a3110e52b8e42609e086aec7c5562c9b530fb0c19108858ef08a9",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 931,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 590,
+        "beforeRide": 1,
+        "pause": [
+          {
+            "id": "pause",
+            "moment": "pause_build"
+          },
+          12,
+          "LA1.1"
+        ],
+        "resumed": true,
+        "completed": [
+          "/assets/la1/pack.json",
+          "/assets/la1/la1-2.webp",
+          "/assets/la1/la1-5.webp",
+          "/assets/la1/la1-6.webp",
+          "/assets/la1/la1-17.webp",
+          "/assets/la1/la1-0.webp",
+          "/assets/la1/la1-18.webp",
+          "/assets/la1/la1-20.webp",
+          "/assets/la1/la1-23.webp",
+          "/assets/la1/la1-28.webp",
+          "/assets/la1/la1-1.webp",
+          "/assets/la1/la1-8.webp"
+        ]
+      },
+      "problems": [
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-7.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKnlszl_.js",
+        20,
+        227018
+      ],
+      "layoutRequests": 124,
+      "layoutBodyBytes": 15180437
+    },
+    {
+      "id": "packed4",
+      "version": "156.0.8078.159",
+      "drawing": "software (SwiftShader)",
+      "files": 1133,
+      "bytes": 130192037,
+      "sha256": "049631d39394b36e01a90735b79cbb8dcdfd19fd8d2d313ba6142cb8784d9504",
+      "controls": {
+        "title": {
+          "id": "title",
+          "moment": "first_ride"
+        },
+        "titleMs": 940,
+        "settings": {
+          "id": "settings",
+          "moment": "group_sound"
+        },
+        "settingsMs": 748,
+        "beforeRide": 2,
+        "pause": [
+          {
+            "id": "pause",
+            "moment": "pause_build"
+          },
+          11,
+          "LA1.1"
+        ],
+        "resumed": true,
+        "completed": [
+          "/assets/la1/pack.json",
+          "/assets/la1/la1-2.webp",
+          "/assets/la1/la1-5.webp",
+          "/assets/la1/la1-6.webp",
+          "/assets/la1/la1-17.webp",
+          "/assets/la1/la1-18.webp",
+          "/assets/la1/la1-20.webp",
+          "/assets/la1/la1-23.webp",
+          "/assets/la1/la1-28.webp",
+          "/assets/la1/la1-1.webp",
+          "/assets/la1/la1-0.webp",
+          "/assets/la1/la1-24.webp",
+          "/assets/la1/la1-22.webp"
+        ]
+      },
+      "problems": [
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-1.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-0.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-7.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-8.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-10.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-21.webp"
+        ],
+        [
+          "live",
+          "net::ERR_ABORTED",
+          "/assets/la1/la1-25.webp"
+        ]
+      ],
+      "settings": [
+        "layouts-computer-settings-DKNLM50q.js",
+        22,
+        40054
+      ],
+      "layoutRequests": 124,
+      "layoutBodyBytes": 3072983
+    }
+  ],
+  "pairs": [
+    {
+      "i": 1,
+      "name": "title",
+      "screen": {
+        "id": "title",
+        "moment": "first_ride"
+      },
+      "step": 0,
+      "tick": 0,
+      "hash": null,
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "995637b98efc603cdf0f8d7847c7eb865582ac159dcba5020492181bfcc78a99",
+      "diff": 0,
+      "firstMs": [
+        232,
+        206
+      ],
+      "warmMs": [
+        37,
+        32
+      ]
+    },
+    {
+      "i": 1,
+      "name": "ride",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 60,
+      "tick": 60,
+      "hash": "a78b867a7f557175",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "428c8476dd284368fc929c1e3547e73711556719ebb93fdceb90593ee070c055",
+      "diff": 0,
+      "firstMs": [
+        676,
+        685
+      ],
+      "warmMs": [
+        83,
+        83
+      ]
+    },
+    {
+      "i": 1,
+      "name": "pause",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 240,
+      "tick": 180,
+      "hash": "8c687fde761689b7",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        181,
+        149
+      ],
+      "warmMs": [
+        139,
+        144
+      ]
+    },
+    {
+      "i": 1,
+      "name": "hand",
+      "screen": {
+        "id": "level_up",
+        "moment": "hand_standard"
+      },
+      "step": 1018,
+      "tick": 1018,
+      "hash": "95aab98ef26bd35c",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "6b70af0fb8886dc5c36dcf8660549ad36bf139339934e5582c5b67b3c728746d",
+      "diff": 0,
+      "firstMs": [
+        155,
+        147
+      ],
+      "warmMs": [
+        149,
+        147
+      ]
+    },
+    {
+      "i": 1,
+      "name": "picked",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 1039,
+      "tick": 1019,
+      "hash": "e709386b0cf6a4ca",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "bd73d0a0c530a6f82203f0a1b196c10a820bcf9e7086daa2ae0a759c05227ac7",
+      "diff": 0,
+      "firstMs": [
+        91,
+        89
+      ],
+      "warmMs": [
+        79,
+        76
+      ]
+    },
+    {
+      "i": 1,
+      "name": "chest",
+      "screen": {
+        "id": "chest",
+        "moment": "chest_lands"
+      },
+      "step": 22528,
+      "tick": 22288,
+      "hash": "4add69c43257dec2",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "a78ab5d9217191857098625ee4438f869978c8f67fda122e497def40c560a20d",
+      "diff": 0,
+      "firstMs": [
+        132,
+        137
+      ],
+      "warmMs": [
+        125,
+        122
+      ]
+    },
+    {
+      "i": 2,
+      "name": "title",
+      "screen": {
+        "id": "title",
+        "moment": "first_ride"
+      },
+      "step": 0,
+      "tick": 0,
+      "hash": null,
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "995637b98efc603cdf0f8d7847c7eb865582ac159dcba5020492181bfcc78a99",
+      "diff": 0,
+      "firstMs": [
+        247,
+        210
+      ],
+      "warmMs": [
+        33,
+        38
+      ]
+    },
+    {
+      "i": 2,
+      "name": "ride",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 60,
+      "tick": 60,
+      "hash": "a78b867a7f557175",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "428c8476dd284368fc929c1e3547e73711556719ebb93fdceb90593ee070c055",
+      "diff": 0,
+      "firstMs": [
+        718,
+        659
+      ],
+      "warmMs": [
+        117,
+        89
+      ]
+    },
+    {
+      "i": 2,
+      "name": "pause",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 240,
+      "tick": 180,
+      "hash": "8c687fde761689b7",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        239,
+        176
+      ],
+      "warmMs": [
+        171,
+        143
+      ]
+    },
+    {
+      "i": 2,
+      "name": "hand",
+      "screen": {
+        "id": "level_up",
+        "moment": "hand_standard"
+      },
+      "step": 1018,
+      "tick": 1018,
+      "hash": "95aab98ef26bd35c",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "6b70af0fb8886dc5c36dcf8660549ad36bf139339934e5582c5b67b3c728746d",
+      "diff": 0,
+      "firstMs": [
+        158,
+        139
+      ],
+      "warmMs": [
+        140,
+        151
+      ]
+    },
+    {
+      "i": 2,
+      "name": "picked",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 1039,
+      "tick": 1019,
+      "hash": "e709386b0cf6a4ca",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "bd73d0a0c530a6f82203f0a1b196c10a820bcf9e7086daa2ae0a759c05227ac7",
+      "diff": 0,
+      "firstMs": [
+        89,
+        55
+      ],
+      "warmMs": [
+        95,
+        73
+      ]
+    },
+    {
+      "i": 3,
+      "name": "title",
+      "screen": {
+        "id": "title",
+        "moment": "first_ride"
+      },
+      "step": 0,
+      "tick": 0,
+      "hash": null,
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "995637b98efc603cdf0f8d7847c7eb865582ac159dcba5020492181bfcc78a99",
+      "diff": 0,
+      "firstMs": [
+        213,
+        194
+      ],
+      "warmMs": [
+        38,
+        32
+      ]
+    },
+    {
+      "i": 3,
+      "name": "ride",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 60,
+      "tick": 60,
+      "hash": "a78b867a7f557175",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "428c8476dd284368fc929c1e3547e73711556719ebb93fdceb90593ee070c055",
+      "diff": 0,
+      "firstMs": [
+        706,
+        671
+      ],
+      "warmMs": [
+        103,
+        105
+      ]
+    },
+    {
+      "i": 3,
+      "name": "pause",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 240,
+      "tick": 180,
+      "hash": "8c687fde761689b7",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        193,
+        178
+      ],
+      "warmMs": [
+        150,
+        168
+      ]
+    },
+    {
+      "i": 3,
+      "name": "upright",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 258,
+      "tick": 180,
+      "hash": "126798933664add0",
+      "family": "upright_phone",
+      "size": [
+        1179,
+        2556
+      ],
+      "text": 100,
+      "rgba": "7ab0483b455fb0c010c3fb5372add9cd556afa8329cedc819cfff22c599d407d",
+      "diff": 0,
+      "firstMs": [
+        606,
+        522
+      ],
+      "warmMs": [
+        625,
+        499
+      ]
+    },
+    {
+      "i": 3,
+      "name": "large",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 258,
+      "tick": 180,
+      "hash": "126798933664add0",
+      "family": "upright_phone",
+      "size": [
+        1179,
+        2556
+      ],
+      "text": 125,
+      "rgba": "660471ecbe0f18aa062089403d6b92fb7e14ca3874e37efa6e6412632cf02cd8",
+      "diff": 0,
+      "firstMs": [
+        811,
+        612
+      ],
+      "warmMs": [
+        306,
+        268
+      ]
+    },
+    {
+      "i": 3,
+      "name": "side",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 276,
+      "tick": 180,
+      "hash": "fb27d001a6aec874",
+      "family": "sideways_phone",
+      "size": [
+        2556,
+        1179
+      ],
+      "text": 125,
+      "rgba": "169200ac404210e6e5b63b24f856efc407ae21d97b2c6812a9f8d5cd7fdb40e2",
+      "diff": 0,
+      "firstMs": [
+        573,
+        535
+      ],
+      "warmMs": [
+        722,
+        721
+      ]
+    },
+    {
+      "i": 3,
+      "name": "back",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 294,
+      "tick": 180,
+      "hash": "f2152495735388fc",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        432,
+        485
+      ],
+      "warmMs": [
+        287,
+        300
+      ]
+    },
+    {
+      "i": 3,
+      "name": "hand",
+      "screen": {
+        "id": "level_up",
+        "moment": "hand_standard"
+      },
+      "step": 1018,
+      "tick": 1018,
+      "hash": "95aab98ef26bd35c",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "6b70af0fb8886dc5c36dcf8660549ad36bf139339934e5582c5b67b3c728746d",
+      "diff": 0,
+      "firstMs": [
+        167,
+        145
+      ],
+      "warmMs": [
+        146,
+        138
+      ]
+    },
+    {
+      "i": 3,
+      "name": "picked",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 1039,
+      "tick": 1019,
+      "hash": "e709386b0cf6a4ca",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "bd73d0a0c530a6f82203f0a1b196c10a820bcf9e7086daa2ae0a759c05227ac7",
+      "diff": 0,
+      "firstMs": [
+        89,
+        82
+      ],
+      "warmMs": [
+        78,
+        74
+      ]
+    },
+    {
+      "i": 4,
+      "name": "title",
+      "screen": {
+        "id": "title",
+        "moment": "first_ride"
+      },
+      "step": 0,
+      "tick": 0,
+      "hash": null,
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "995637b98efc603cdf0f8d7847c7eb865582ac159dcba5020492181bfcc78a99",
+      "diff": 0,
+      "firstMs": [
+        214,
+        190
+      ],
+      "warmMs": [
+        45,
+        32
+      ]
+    },
+    {
+      "i": 4,
+      "name": "ride",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 60,
+      "tick": 60,
+      "hash": "a78b867a7f557175",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "428c8476dd284368fc929c1e3547e73711556719ebb93fdceb90593ee070c055",
+      "diff": 0,
+      "firstMs": [
+        645,
+        648
+      ],
+      "warmMs": [
+        85,
+        53
+      ]
+    },
+    {
+      "i": 4,
+      "name": "pause",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 240,
+      "tick": 180,
+      "hash": "8c687fde761689b7",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        163,
+        194
+      ],
+      "warmMs": [
+        138,
+        113
+      ]
+    },
+    {
+      "i": 4,
+      "name": "upright",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 258,
+      "tick": 180,
+      "hash": "126798933664add0",
+      "family": "upright_phone",
+      "size": [
+        1179,
+        2556
+      ],
+      "text": 100,
+      "rgba": "7ab0483b455fb0c010c3fb5372add9cd556afa8329cedc819cfff22c599d407d",
+      "diff": 0,
+      "firstMs": [
+        475,
+        454
+      ],
+      "warmMs": [
+        550,
+        578
+      ]
+    },
+    {
+      "i": 4,
+      "name": "large",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 258,
+      "tick": 180,
+      "hash": "126798933664add0",
+      "family": "upright_phone",
+      "size": [
+        1179,
+        2556
+      ],
+      "text": 125,
+      "rgba": "660471ecbe0f18aa062089403d6b92fb7e14ca3874e37efa6e6412632cf02cd8",
+      "diff": 0,
+      "firstMs": [
+        609,
+        608
+      ],
+      "warmMs": [
+        242,
+        287
+      ]
+    },
+    {
+      "i": 4,
+      "name": "side",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 276,
+      "tick": 180,
+      "hash": "fb27d001a6aec874",
+      "family": "sideways_phone",
+      "size": [
+        2556,
+        1179
+      ],
+      "text": 125,
+      "rgba": "169200ac404210e6e5b63b24f856efc407ae21d97b2c6812a9f8d5cd7fdb40e2",
+      "diff": 0,
+      "firstMs": [
+        551,
+        603
+      ],
+      "warmMs": [
+        710,
+        670
+      ]
+    },
+    {
+      "i": 4,
+      "name": "back",
+      "screen": {
+        "id": "pause",
+        "moment": "pause_build"
+      },
+      "step": 294,
+      "tick": 180,
+      "hash": "f2152495735388fc",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "2984520074f207c5a42db7f2dbb70d6cb105ad3d72d2f5940d92a261c45a3650",
+      "diff": 0,
+      "firstMs": [
+        436,
+        488
+      ],
+      "warmMs": [
+        256,
+        340
+      ]
+    },
+    {
+      "i": 4,
+      "name": "hand",
+      "screen": {
+        "id": "level_up",
+        "moment": "hand_standard"
+      },
+      "step": 1018,
+      "tick": 1018,
+      "hash": "95aab98ef26bd35c",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "6b70af0fb8886dc5c36dcf8660549ad36bf139339934e5582c5b67b3c728746d",
+      "diff": 0,
+      "firstMs": [
+        142,
+        128
+      ],
+      "warmMs": [
+        138,
+        140
+      ]
+    },
+    {
+      "i": 4,
+      "name": "picked",
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "step": 1039,
+      "tick": 1019,
+      "hash": "e709386b0cf6a4ca",
+      "family": "computer",
+      "size": [
+        1920,
+        1080
+      ],
+      "text": 100,
+      "rgba": "bd73d0a0c530a6f82203f0a1b196c10a820bcf9e7086daa2ae0a759c05227ac7",
+      "diff": 0,
+      "firstMs": [
+        82,
+        96
+      ],
+      "warmMs": [
+        74,
+        77
+      ]
+    }
+  ]
+}
