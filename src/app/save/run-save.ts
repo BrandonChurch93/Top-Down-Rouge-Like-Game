@@ -43,7 +43,7 @@ import type { SaveRules } from './numbers';
  */
 export type RunRead =
   | { kind: 'none' }
-  | { kind: 'ready'; runId: string; why: string; state: State; tallies: RideTallies }
+  | { kind: 'ready'; runId: string; why: string; state: State; tallies: RideTallies; revealedLoan?: true }
   | { kind: 'newer' | 'corrupt' | 'otherData'; why: string };
 
 export { rideOf, runIdOf } from './run-id';
@@ -95,12 +95,12 @@ function talliesOf(value: Json | undefined): RideTallies | null {
 }
 
 /** The run's record body. The state is written as it stands (the rules' own order of keys). */
-export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies): string {
+export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies, revealedLoan = false): string {
   const kills = tallies?.kills !== undefined && tallies.kills > 0 ? { kills: tallies.kills } : {};
   const lists: { evolved?: string[]; fused?: string[] } = {};
   for (const key of LISTS) { const ids = tallies?.[key]; if (ids !== undefined && ids.length > 0) lists[key] = ids; }
   const counted = tallies !== undefined && (Object.keys(tallies.slain).length > 0 || Object.keys(kills).length > 0 || Object.keys(lists).length > 0);
-  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...kills, ...lists } } : {}), state });
+  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...kills, ...lists } } : {}), ...(revealedLoan ? { revealedLoan } : {}), state });
 }
 
 /** The id a record body names, when it can be read at all. */
@@ -129,5 +129,5 @@ export function readRun(body: string, rules: SaveRules): RunRead {
   if (o['data'] !== DATA_SET_HASH || state['meta']['dataHash'] !== DATA_SET_HASH) return { kind: 'otherData', why: `the ride was made on the data set ${String(o['data'])}; the data set here is ${DATA_SET_HASH}` };
   const tallies = talliesOf(o['tallies']);
   if (tallies === null) return { kind: 'corrupt', why: 'the ride\'s count of its kills is no table of whole counts' };
-  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State, tallies };
+  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State, tallies, ...(o['revealedLoan'] === true ? { revealedLoan: true } : {}) };
 }

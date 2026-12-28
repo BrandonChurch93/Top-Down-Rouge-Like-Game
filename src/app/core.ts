@@ -1827,8 +1827,8 @@ export function createCore(options: CoreOptions): Core {
    * one the result's own doors read (`settledRun`). A page that reads only or cannot save is given none by the
    * save and opens as before; so does a page with no save, and a core not given the word (CoreOptions.resultLeftOpen).
    * NOT DONE, said to their owners: the page is told of no run (`onRun` is the page's and is not yet set at the
-   * making, src/app/game.ts); the sounds are told of none; what the ride showed of the page's own (the weapon
-   * revealed in it, RunFacts.revealedNow) is not kept, so the result's moment is the one of the state alone.
+   * making, src/app/game.ts); the sounds are told of none. Only the first revealing ride names its loan:
+   * the account's permanent flag alone cannot distinguish it from a later offer (E3).
    */
   function openResult(): void {
     if (saves === null || readsOnly()) return;
@@ -1844,6 +1844,7 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow: capRow.name };
     ui = runUi();
+    if (kept.revealedLoan && start.loan && saves.account().revealed.includes(start.loan)) ui.revealedNow = start.loan;
     bar = { told: barKindAhead(data.level(start.level).fights, ended.state.boss === null ? null : ended.state.boss.fight, ended.state.fightsDone), owedSince: null };
     // The scene's count and the result's first picture, as the step that ended the ride lays them (`stepRules`).
     sinceEnd = 0;
@@ -4064,7 +4065,8 @@ export function createCore(options: CoreOptions): Core {
     // settlement moved is told apart of the account before its writes and after them, and laid on the ride's
     // view for the Results (src/ui/binders/g2/settled.ts). PICK (no line asks it of a page with no save, the
     // block above, nor of a page loaded anew on an ended ride): neither says a line. To undo: the two takes here.
-    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { const before = keptOf(draft); end.also?.(draft, receipt); settledRun = receipt.run_id; (ui as SettledUi).settled = settledBetween(before, keptOf(draft)); } });
+    const result = options.resultLeftOpen === true ? { state, revealedLoan: ui.revealedNow !== undefined } : {};
+    void saves.settle({ ...end, ...result, also: (draft, receipt) => { const before = keptOf(draft); end.also?.(draft, receipt); settledRun = receipt.run_id; (ui as SettledUi).settled = settledBetween(before, keptOf(draft)); } });
   }
 
   function afterEnd(route: string, banked: number): void {
