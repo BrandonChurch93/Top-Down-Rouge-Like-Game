@@ -6205,6 +6205,8 @@ export class SceneModel {
       it.x2 = leg.x2;
       it.y2 = leg.y2;
       it.look = FLICK_LEG_LOOK;
+      const thrower = fight && enemyById(state, fight.enemyId);
+      if (thrower) it.by = bodyLook(thrower.body).id;
       it.t = clamp01((now + a - leg.first) / this.flickLegs.legTicks());
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
