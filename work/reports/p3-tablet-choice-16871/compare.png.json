@@ -1,0 +1,74 @@
+{
+  "commit": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 28, 2026, 10:48 AM MT",
+  "frame": {
+    "file": "work/reports/p3-tablet-choice-16871/still3.png",
+    "sha256": "e5bb7d6fa0691d788fe60fe0f6009be14c6e32a4832b0fcc767f160d9d0d19d5",
+    "measures": {
+      "width": 2048,
+      "height": 1536,
+      "luminance": {
+        "mean": 0.1713,
+        "p5": 0.004,
+        "p95": 0.538,
+        "deviation": 0.2198
+      },
+      "colour": {
+        "red": 105.8,
+        "green": 84.9,
+        "blue": 45.1
+      },
+      "dark": 0.6767,
+      "light": 0.0009
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - UI3-1 - Level up screen - 1672x941.png",
+    "key": "UI3-1",
+    "sha256": "9d7668f8373de34785bd059b0bd18c7c2c444bb0e5d538a8312e14be4a025ca8",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.1002,
+        "p5": 0.006,
+        "p95": 0.435,
+        "deviation": 0.1653
+      },
+      "colour": {
+        "red": 80.6,
+        "green": 62.2,
+        "blue": 36.7
+      },
+      "dark": 0.761,
+      "light": 0.0052
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": 0.0711,
+      "p5": -0.002,
+      "p95": 0.103,
+      "deviation": 0.0545
+    },
+    "colour": {
+      "red": 25.2,
+      "green": 22.7,
+      "blue": 8.4
+    },
+    "dark": -0.0843,
+    "light": -0.0043
+  },
+  "sha256": "5c3a8a2fbf2af9262c95fced6fd6670ce71d3bdc09e163a73ff29b88ad09bce2",
+  "browser": "159.0.8154.6"
+}

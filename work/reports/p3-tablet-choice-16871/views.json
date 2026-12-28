@@ -1,0 +1,68 @@
+{
+  "commit": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 28, 2026, 10:48 AM MT",
+  "unit": "sample",
+  "from": "units.sample.views of config/showcase.json",
+  "trial": false,
+  "stepHz": 60,
+  "clipFps": 60,
+  "encoder": null,
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "pass": true,
+  "views": [
+    {
+      "name": "still3",
+      "kind": "still",
+      "window": "ipad",
+      "shows": "iPad: the Level up hand over the field",
+      "file": "work/reports/p3-tablet-choice-16871/still3.png",
+      "replay": "judged/la1-1-none-seed-20261203-ipad.json",
+      "replaySha256": "bf52ad5067397c3282664a40aeb8f55356ba0a5b1ab1ce6b7dabf26e33bc5f04",
+      "seed": 20261203,
+      "level": "LA1.1",
+      "second": 489.383,
+      "step": 29363,
+      "ownWindow": true,
+      "diagnostic": "none",
+      "flashing": null,
+      "interface": true,
+      "flashingTold": "on",
+      "run": {
+        "step": 29363,
+        "tick": 28607,
+        "wave": 27607,
+        "minute": 7,
+        "phase": "live",
+        "overlay": "hand",
+        "paused": false,
+        "frozen": false,
+        "end": null,
+        "hash": "e313abdd0cabfed6"
+      },
+      "screen": {
+        "id": "level_up",
+        "moment": "hand_standard"
+      },
+      "stateEqual": "checkpoints",
+      "checkpointsMet": 91,
+      "bytes": 6374742,
+      "sha256": "e5bb7d6fa0691d788fe60fe0f6009be14c6e32a4832b0fcc767f160d9d0d19d5",
+      "width": 2048,
+      "height": 1536,
+      "seconds": 30.332703981,
+      "openSeconds": 2.328185484,
+      "replayCommitted": true
+    }
+  ]
+}
