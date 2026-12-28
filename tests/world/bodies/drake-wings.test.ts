@@ -1,11 +1,36 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import * as clock from '../../../src/world/bodies/wing-clock';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { diveBendLA6 } from '../../../src/world/bodies/dive-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
-import { recorder } from '../marks/raster';
+import { item, recorder } from '../marks/raster';
+
+it('banks the crossing wing into orbit and keeps the lower stride beat at idle and in flight', () => {
+  const beat = vi.spyOn(clock, 'wingBeat');
+  try {
+    const look = 'enemy_la6_ash_drake';
+    function draw(cycle: number, arrival: number, speed = 0, w = 192) {
+      beat.mockReturnValue({ cycle, arrival });
+      const actor = item('enemy', { form: 'regular', look, speed, since: 0 });
+      const key = (w < 0 ? 'field-la6-tough/' : 'field-la6/') + look + (cycle < .5 ? '_stride' : '');
+      return diveBendLA6(actor, recorder(0, 8).sink, key, 0, 0, w, 107, 0)!;
+    }
+    const low = draw(.25, 1), high = draw(.75, 1);
+    expect(high.dy).toBeLessThan(low.dy - 10);
+    expect(high.from).toBeLessThan(0);
+    expect(high.to).toBeLessThan(high.from);
+    expect(draw(.25, 1, 3)).toEqual(low);
+    expect(draw(.25, 0).dx).toBeLessThan(low.dx);
+    expect(draw(.25, .5).dx).toBeGreaterThan(low.dx);
+    expect(draw(.25, .5, 3, -192).dx).toBeCloseTo(-draw(.25, .5).dx);
+    expect(draw(.25, .9999).dy).toBeCloseTo(low.dy, 4);
+  } finally {
+    beat.mockRestore();
+  }
+});
 
 it('rows the Ash Drake wings only between recovery and the next Dive on each tier', () => {
   for (const level of ['LA6.4', 'LA6.6'] as const) {
