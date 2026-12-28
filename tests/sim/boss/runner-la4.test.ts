@@ -406,6 +406,23 @@ describe('Sand-Plunge Collapse, through the role', () => {
     }, 'the next loop\'s dig');
   }
 
+  it('pauses the escape bar on the first submerged tick and resumes on the breach tick', () => {
+    const t = atDig();
+    const { fight, body, ctx } = t.f;
+    const dive = ctx.ticks(n(t.f, 'goldthief.dive_s'));
+    const digLeft = bag(t).until - t.f.state.clock.tick;
+    let submerged = 0;
+    for (let i = 0; i <= digLeft + dive; i++) {
+      const before = fight.escapeLeft!;
+      chase(t);
+      tick(t.f);
+      expect(fight.escapeLeft).toBe(body.targetable ? before - 1 : before);
+      if (!body.targetable) submerged++;
+    }
+    expect(submerged).toBe(dive);
+    expect(body.targetable).toBe(true);
+  });
+
   it('undisturbed: it goes under at the dig\'s end for goldthief.dive_s, no target and no touch, the escape clock standing; the ring fills its last part and breaches where it comes up; R3 follows with no rest', () => {
     for (const strong of [false, true]) {
       for (const loops of [0, 1]) {

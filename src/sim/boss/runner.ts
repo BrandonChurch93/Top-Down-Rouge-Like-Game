@@ -1616,6 +1616,13 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         raiseWall(state, ctx, body, own);
         landingClock(state, own);
         if (own.phase === 'gone') return;
+        // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
+        const frozen = own.phase !== 'start' && held(state, fight, body, own, committedOf(own));
+        // Sand-Plunge can take the body under at the dig's end or surface it at the breach.
+        // Count the targetability of this tick, not the last. Expiry still preempts a new dive.
+        const resolvesDive = own.phase === 'beat' && own.inter?.part === 'tell' && tick >= own.until &&
+          (own.inter.under != null || (own.inter.again && own.lived + 1 < ctx.ticks(kit.escapeS)));
+        if (resolvesDive) bt.step(state, ctx, fight, body);
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
         const lived = own.lived;
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
@@ -1637,15 +1644,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           own.helped = true;
           loose(state, ctx, fight, body);
         }
-        // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
+        if (frozen) return;
         // G2: a rise mid-exit pauses the ride, not the choice of gate or the way round a prop.
         if (own.phase === 'rest' && own.gate) {
           if (tick < own.until) return;
           phase(state, ctx, own, 'gate', 0);
         }
-        if (own.phase === 'beat') bt.step(state, ctx, fight, body);
-        else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
+        if (!resolvesDive) {
+          if (own.phase === 'beat') bt.step(state, ctx, fight, body);
+          else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
+        }
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
         if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight, body);
         // The land's signature may make it shy while it flees with no attack under way. "It never takes
