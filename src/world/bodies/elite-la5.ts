@@ -1,0 +1,94 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { eliteTrimNumber, eliteTrimOfCard } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const CLEAVE = 'Glacial Cleave, Frost Giant Jarl';
+const DRAG = 'Frost-Wake Drag, Frost Giant Jarl';
+const FAN = 'Crystal Hail Fan, Blizzard Caller';
+const DRIFT = 'Drift Summon, Blizzard Caller';
+const ink = 0x111626;
+const ice = 0x84dafa;
+const snow = 0xf2fcff;
+
+// Centres and long axes of the five painted needles in the 350 x 418 tell.
+// The veteran changes the staff, not the casting hand.
+const needles = [[261, 43, 0.15], [288, 57, 0.75], [302, 84, 1.32],
+  [299, 112, 1.98], [280, 136, 2.5]] as const;
+let secondTell: number | undefined;
+
+/** Field cuts share the standing cut's bottom-centre anchor. w already carries facing. */
+export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number): void {
+  const jarl = it.card === CLEAVE || it.card === DRAG;
+  if (!jarl && it.card !== FAN && it.card !== DRIFT) return;
+  const tell = it.state === 'tell';
+  if ((!tell && it.state !== 'strike') || it.deadAt !== undefined || it.pale !== undefined ||
+      it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const base = jarl ? '/enemy_la5_frost_giant_jarl' : '/enemy_la5_blizzard_caller';
+  if (!key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
+  const since = it.stateSince, until = it.until, now = sink.now;
+  if (since === undefined || until === undefined || now === undefined || now < since || now >= until) return;
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  const t = quiet ? 0.75 : (now - since) / (until - since);
+  const veteran = it.form === 'veteran' || (it.flags & FLAG.veteran) !== 0;
+  const c = Math.cos(rot), s = Math.sin(rot), sign = Math.sign(w);
+  const width = jarl ? 430 : 350, height = jarl ? 460 : 418;
+  const unit = h / height;
+
+  // Paint in source pixels, then apply exactly the cut's lean, stretch and mirror.
+  function facet(u: number, v: number, angle: number, length: number, breadth: number, colour: number) {
+    const dx = w * (u / width - 0.5), dy = h * (v / height - 1);
+    const px = x + c * dx - s * dy, py = y + s * dx + c * dy;
+    const a = rot + sign * angle;
+    sink.add('diamond', px, py, breadth * unit, length * unit, a, ink, 1);
+    sink.add('diamond', px, py, breadth * unit * 0.69, length * unit * 0.8, a, colour, 1);
+  }
+  if (jarl) {
+    // Glacial Cleave: both edges catch light at the high lock. No prediction
+    // of the separately gated splinters. Drag sheds ice only off the low blade.
+    const u = tell ? 310 : 311, v = tell ? 140 : 297;
+    if (it.card === CLEAVE) {
+      const size = tell ? 34 + 28 * t : 60 - 30 * t;
+      for (const [bx, by] of [[tell ? 258 : 335, tell ? 22 : 170], [u, v]] as const) {
+        facet(bx, by, 0.24, size, 25, ice);
+        facet(bx, by, 1.81, size * 0.8, 19, snow);
+      }
+    } else {
+      const reach = tell ? 9 + 6 * t : 12 + 29 * t;
+      for (let i = -1; i <= 1; i++) {
+        const a = it.angle + i * 0.54;
+        const shove = tell ? 0 : reach;
+        facet(u + i * 26 + sign * Math.cos(a - rot) * shove,
+          v + reach + Math.sin(a - rot) * shove, i * 0.38, i ? 33 : 46, 23, i ? ice : snow);
+      }
+    }
+    return;
+  }
+  if (tell) {
+    // Both veteran acts have the same heading and release duration. Only
+    // their tell durations distinguish the three alternating and two gap rays.
+    const split = veteran && it.card === FAN;
+    const second = split && until - since === (secondTell ??=
+      ticksOf(eliteTrimNumber(eliteTrimOfCard(FAN)!.name, 'trimWave2Tell_s')));
+    needles.forEach(([u, v, a], i) => {
+      if (it.card === DRIFT || (split && i % 2 !== Number(second))) {
+        facet(u, v, a, 52, 37, it.card === DRIFT ? 0xa9c6db : 0x394662);
+      } else {
+        // Keep the approved red outline and brighten just its core.
+        sink.add('diamond', x + c * w * (u / width - 0.5) - s * h * (v / height - 1),
+          y + s * w * (u / width - 0.5) + c * h * (v / height - 1),
+          13 * unit, (15 + t * 10) * unit, rot + sign * a, 0xffedf0, 1);
+      }
+    });
+  }
+  if (it.card !== DRIFT) return;
+  // Drift's tight snow gust follows the orb (or twin crescents), not a spawn site.
+  const cx = tell ? (veteran ? 82 : 101) : (veteran ? 294 : 272);
+  const cy = tell ? (veteran ? 56 : 69) : (veteran ? 188 : 209);
+  for (let i = 0; i < 5; i++) {
+    const a = 2 * Math.PI * (i / 5 + t * (tell ? 1 : 0.2));
+    const r = tell ? 54 : 51 - 19 * t;
+    facet(cx + r * Math.cos(a), cy + r * 0.65 * Math.sin(a), a, 36, 21, i % 2 ? ice : snow);
+  }
+}
