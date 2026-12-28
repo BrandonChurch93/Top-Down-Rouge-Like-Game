@@ -39,6 +39,7 @@ import { edgeAndShadow } from '../bodies/plan';
 import { flareShare, paintUnder } from './flare';
 import { PULSE_PART, WINGS } from './mutations';
 import { BULWARK, BULWARK_PART, bulwarkWave } from './open';
+import { LANCE } from './starters';
 import type { EffectSettings, FrameBook, SettingsOf } from './steel';
 import { CHARGE_ARMED, CHARGE_BLOCK, UNBROKEN_CHARGE, lightLeft } from './weapons';
 
@@ -46,6 +47,16 @@ export { CHARGE_ARMED, CHARGE_BLOCK };
 
 /** The look: the fusion's id of the data, as the rules name its shapes (src/sim/weapons/unbroken_charge.ts). */
 export const CHARGE_LOOK = UNBROKEN_CHARGE;
+
+/** The fusion hits the entire capsule immediately. Skip only the tip's travel,
+ * before the Lance's fade and afterimage begin. Leave ordinary Lance alone. */
+export function unbrokenLance(thrust: WorldPainter): WorldPainter {
+  return (item, sink) => {
+    if (item.look !== CHARGE_LOOK) return thrust(item, sink);
+    if (item.state === CHARGE_ARMED || item.state === 'tell') return;
+    thrust(item.t < LANCE.outBy ? { ...item, t: LANCE.outBy } : item, sink);
+  };
+}
 
 // PICKS of the wave, each with the plan's line (the sheet's U1 and U2):
 export const CHARGE_WAVE = {
@@ -148,10 +159,8 @@ export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: numb
 /**
  * The fusion's wave: a circle of the rules at the knight (x, y), `size` the WHOLE radius the wave reaches,
  * `t` the share of its hit span (unbroken_charge.ts lists the whole circle on every tick of the span).
- * U1 (BALANCE-weapons.md l.1239 "as Lance and Bulwark"): THE FRONT IS RUN OUT BY THE PAINTER, evenly over the
- * circle's listed life, from the Bulwark's own start (`fromL`: the data's `w_bulwark_wave_from_L`, as
- * src/sim/weapons/iron_bulwark.ts starts its wave) to the rules' circle; once the list let the circle go
- * (`endAt`) the ring stands on the whole circle and goes out with the shape's light (weapons.ts, lightLeft).
+ * Unlike Bulwark, the outer rim marks full reach immediately. Only the inner
+ * bronze ring travels from the sheet's start over the hit span.
  * The ring is the Bulwark's own painter on its own piece; the warm ring is the same piece again inside it.
  * `paintedL`: the radius the piece was painted for (the part's setting).
  */
@@ -169,7 +178,11 @@ export function unbrokenWave(book: FrameBook, settings: SettingsOf, paintedL: nu
     const t = clamp01(item.t);
     const start = Math.min(fromL > 0 ? fromL : 0, item.size);
     const front = item.endAt === undefined ? start + (item.size - start) * t : item.size;
-    ring({ ...item, size: front }, sink);
+    // A new shape has no previous position to interpolate. The scene gives
+    // circles the displayed rider in x2/y2; a retained ring stays behind.
+    const center = item.endAt === undefined && item.state === 'live'
+      ? { ...item, x: item.x2, y: item.y2 } : item;
+    ring(center, sink);
     const light = left * settings(sink).brightness;
     left = 1;
     const f = book(name);
@@ -179,8 +192,8 @@ export function unbrokenWave(book: FrameBook, settings: SettingsOf, paintedL: nu
     if (!(a > 0)) return;
     const k = (front * CHARGE_WAVE.warmAt) / paintedL;
     const share = flareShare(sink);
-    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, paintUnder(a * CHARGE_WAVE.warmBody, a * CHARGE_WAVE.warmGlow, share), f.ax, f.ay, false);
+    sink.picture(name, center.x, center.y, f.wL * k, f.hL * k, 0, WINGS.tint, paintUnder(a * CHARGE_WAVE.warmBody, a * CHARGE_WAVE.warmGlow, share), f.ax, f.ay, false);
     // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
-    if (share > 0) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE_WAVE.warmGlow * share, f.ax, f.ay, true);
+    if (share > 0) sink.picture(name, center.x, center.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE_WAVE.warmGlow * share, f.ax, f.ay, true);
   };
 }
