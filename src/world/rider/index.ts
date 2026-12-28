@@ -678,6 +678,10 @@ const mountNoses: Record<string, readonly (readonly [number, number])[]> = {
   mount_wingless_drake: [[295,219],[293,219],[298,237],[296,225],[298,210],[295,207],[289,193],[289,210],[240,117],[216,54]],
 };
 
+function mountNoseOf(mount: string | undefined, state: string): readonly [number, number] | undefined {
+  return mount ? mountNoses[mount]?.[muzzleKeys.indexOf(state)] : undefined;
+}
+
 /** The muzzle's point of the mount as it is drawn on a tick; see `muzzleAt`. */
 export interface Muzzle {
   /** Where the front of the horse's nose is laid, in the world's L (y down the screen, over his place on the ground). */
@@ -714,7 +718,7 @@ export interface Muzzle {
 export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
   if (item.form === SAFETY_RING) return null;
   const pose = poseAt(item, now, p, undefined, sinceEnd);
-  const nose = item.mountId ? mountNoses[item.mountId]?.[muzzleKeys.indexOf(pose.state)] : undefined;
+  const nose = mountNoseOf(item.mountId, pose.state);
   const own = nose ? [(nose[0] - 192) / 192, (nose[1] - 320) / 192] : muzzleOf(pose.state);
   if (!own) return null;
   const at = turnedAbout(own, pose.pivot, pose.turn);
@@ -1237,7 +1241,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
-      if (part === species && markLook) beastMarks(sink, part, key, markLook, baseFrame, xAt(at), yAt(at), w, rot);
+      if (part === species && markLook) {
+        beastMarks(sink, part, key, markLook, baseFrame, xAt(at), yAt(at), w, rot, frames, mountNoseOf(item.mountId, key));
+      }
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
         if (look.auraGlaze > 0) one(`${part}/rim-${key}`, at, rot, look.auraGlaze * left, p.aura.gold);

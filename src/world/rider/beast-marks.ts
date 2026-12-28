@@ -1,4 +1,13 @@
 import type { WorldSink } from '../../contracts/world';
+import { earnedBlight } from './earned-blight';
+import { earnedFire } from './earned-fire';
+import { earnedFrost } from './earned-frost';
+import { earnedStorm } from './earned-storm';
+import type { FrameBook } from './index';
+
+const paintings = new Map([
+  ['fire', earnedFire], ['frost', earnedFrost], ['storm', earnedStorm], ['blight', earnedBlight],
+]);
 
 // Local marks on each trimmed ride-mounts painting, not positions on a horse.
 // Pairs in reference pixels: brow, leading foot, trailing foot, haunch.
@@ -60,7 +69,7 @@ const ink = 0x100d18;
 type Frame = { wL: number; hL: number; ax: number; ay: number };
 
 export function beastMarks(sink: WorldSink, part: string, key: string, look: string, frame: Frame,
-  x: number, y: number, facing: number, turn: number): void {
+  x: number, y: number, facing: number, turn: number, frames: FrameBook, nose?: readonly [number, number]): void {
   const start = key.startsWith('gallop-') ? 0 : key.startsWith('halt-') ? 6 : 8;
   const marks = keys[part]?.[start + Number(key.slice(-1)) - 1];
   if (!marks || !facing) return;
@@ -68,6 +77,13 @@ export function beastMarks(sink: WorldSink, part: string, key: string, look: str
   const cos = Math.cos(turn), sin = Math.sin(turn), side = Math.sign(facing);
   // Use the same cropped anchor, turn and mirror as the painted base. These
   // are ordinary pooled scene parts; no pixel reads, new textures or clocks.
+  function picture(name: string, u: number, v: number, width: number, height: number, angle: number,
+    ax: number, ay: number, tint = 0xffffff, alpha = 1): void {
+    const dx = u / referencePixelsPerL - frame.ax * frame.wL;
+    const dy = v / referencePixelsPerL - frame.ay * frame.hL;
+    sink.picture(name, x + facing * (dx * cos - dy * sin), y + dx * sin + dy * cos,
+      width * facing / referencePixelsPerL, height / referencePixelsPerL, side * (turn + angle), tint, alpha, ax, ay);
+  }
   function stamp(shape: 'tri' | 'diamond' | 'disc', u: number, v: number, width: number, height: number, angle: number, colour: number): void {
     const dx = u / referencePixelsPerL - frame.ax * frame.wL;
     const dy = v / referencePixelsPerL - frame.ay * frame.hL;
@@ -78,6 +94,10 @@ export function beastMarks(sink: WorldSink, part: string, key: string, look: str
     const rank = Number(word.slice(-1));
     if (!(rank >= 1 && rank <= 3)) continue;
     const line = word.slice(0, -1);
+    const paint = paintings.get(line);
+    const pins = line === 'frost' && nose ? [...marks, ...nose] : marks;
+    if (paint?.(sink, frames, part, key, rank, pins, picture)) continue;
+    // Only this line falls back if its art isn't present in the active pack.
     for (let i = 0; i < rank; i++) {
       const offset = i - (rank - 1) / 2;
       if (line === 'fire') {
