@@ -856,7 +856,7 @@ Element words on a card: `card.element.<element>`. The values in the rank table 
 |---|---|---|---|---|
 | `card.fusion.unbroken_charge.desc` | `Shielded while you gallop. Each lance hit sends a shockwave.` | PROPOSAL | 250/13/3 | |
 | `card.fusion.stormward_snares.desc` | `Each snare that snaps calls lightning onto nearby foes.` | PROPOSAL | 250/13/3 | |
-| `card.fusion.frostfire_maelstrom.desc` | `The ring turns fire, then ice. Burning shatters frozen foes.` | PROPOSAL | 250/13/3 | |
+| `card.fusion.frostfire_maelstrom.desc` | `An ice ring strikes first. A fire ring shatters frozen foes.` | PROPOSAL | 250/13/3 | |
 | `card.fusion.the_wild_hunt.desc` | `Falcons mark the toughest foes. Arrows seek the marked.` | PROPOSAL | 250/13/3 | |
 | `card.fusion.cathedral_of_dawn.desc` | `Beams burst from the ground in a star round you.` | PROPOSAL | 250/13/3 | |
 | `card.fusion.comet_flail.desc` | `The ball becomes a burning comet. Each full turn hurls a fireball.` | PROPOSAL | 250/13/3 | |
