@@ -168,10 +168,15 @@ async function clockPage(quiet: boolean, saves: Saves) {
   return { game, c, frame, last, layer, tap, resize, key };
 }
 
-it('clock boot reopens a settled Defeat on its own land and accepts Main without paying twice', async () => {
+async function reopenDefeat() {
   const disk = new Map<string, string>();
   const first = createSaves({ door: memoryDoor(disk) });
   await first.open();
+  // A replay: the chosen level differs from both the first seal and the next uncleared level.
+  expect((await first.changeAccount(a => {
+    a.clears.LA1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    a.clears.LA2 = [1, 2, 3];
+  })).saved).toBe(true);
   const ride = createCore({ window: windowOf('wide'), seed: SEED, saves: first, resultLeftOpen: true });
   ride.rideAt('LA2.3');
   ride.step();
@@ -183,7 +188,11 @@ it('clock boot reopens a settled Defeat on its own land and accepts Main without
   const saves = createSaves({ door: memoryDoor(disk) });
   await saves.open();
   expect(saves.result()?.state.meta.start.level).toBe('LA2.3');
-  const { game, c, frame, layer, tap } = await clockPage(false, saves);
+  return { saves, paid, ...await clockPage(false, saves) };
+}
+
+it('clock boot reopens a settled Defeat on its own land and accepts Main without paying twice', async () => {
+  const { game, c, frame, layer, tap, saves, paid } = await reopenDefeat();
   try {
     await game.draw();
     frame();
@@ -201,6 +210,38 @@ it('clock boot reopens a settled Defeat on its own land and accepts Main without
     expect(saves.result()).toBeNull();
     expect(saves.account().receipts).toEqual(paid.receipts);
     expect(saves.account().gold).toBe(paid.gold);
+  } finally {
+    game.destroy();
+    sink.page = sink.shown = null;
+    vi.unstubAllGlobals();
+  }
+});
+
+it('Back from a reopened Retry focuses the replayed seal so Enter opens that Loadout again', async () => {
+  const { game, c, frame, tap, key } = await reopenDefeat();
+  async function show() {
+    frame();
+    await game.draw();
+    frame();
+  }
+  try {
+    await game.draw();
+    frame();
+    const settle = ticksOf(c.data.number('results_panel_s'));
+    for (let n = 0; n <= settle; n++) frame();
+    tap('run.result.retry');
+    await show();
+    expect(c.screen().id).toBe('loadout');
+    expect(c.view()).toMatchObject({ level: 'LA2.3' });
+    key('Escape');
+    await show();
+    expect(c.screen().id).toBe('land_view');
+    expect(c.view()).toMatchObject({ land: 'LA2', level: 3 });
+    expect(game.focus()).toBe('seal_3');
+    key('Enter');
+    await show();
+    expect(c.screen().id).toBe('loadout');
+    expect(c.view()).toMatchObject({ level: 'LA2.3' });
   } finally {
     game.destroy();
     sink.page = sink.shown = null;

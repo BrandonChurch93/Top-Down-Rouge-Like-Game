@@ -383,6 +383,10 @@ export class Focus {
     // for it. To undo: these two lines out.
     const land = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
     if (land !== undefined) return land.id;
+    // Retry and Next open Loadout without a Land view opener. Back must focus
+    // the panel's selected seal, not the first seal in layout order (I4).
+    const seal = LAND_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
+    if (seal !== undefined) return seal.id;
     // THE CHEST'S SUMMARY OPENS ON `COLLECT` (game-plan/GAME-PLAN-settings.md l.316: "reward screens default
     // focus to card 1 (Level-up) or `COLLECT` (Chest)"; game-plan/GAME-PLAN-exact-rules.md D7, of Skip: "It
     // never picks a transformation, redraws, or collects"; floor reader 7's fault 45 of Dec 11, 2026; the
