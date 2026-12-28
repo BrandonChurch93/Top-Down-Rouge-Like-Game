@@ -946,7 +946,7 @@ export const WING_LIGHT = {
   plumeFrom: [0.378, 0.083], plumeTo: [0.785, 0.961],
   plumeTurn: [20, 48, 74], plumeLong: [0.36, 0.3, 0.24],
   plume: { body: 0.3, glow: 0.42, alone: 0.5 },
-  /** On the hit's step the wing is this share of its length and its fan this share of its spread. */
+  /** The feathers unfold over an arm that already reaches the push limit. */
   foldLong: 0.42, foldTurn: 0.5,
   /** The shares of the light's life by which it is open to its whole length, and from which it thins evenly to nothing. */
   openBy: 0.3, fadeFrom: 0.4,
@@ -975,6 +975,9 @@ export function wingWords(item: WorldItem): { facing: 1 | -1; wayX: number; wayY
 function lightT(item: WorldItem, sink: Pick<WorldSink, 'now'>, facts: MutationFacts): number {
   if (item.endAt === undefined && item.keptUntil === undefined && item.stateSince !== undefined && item.until !== undefined) {
     const life = item.until - item.stateSince;
+    // Reduced/off lists the sim's one-tick box with inclusive endpoints.
+    // Its t is already 1, not the end of the retained light.
+    if (life === 0) return flashT(item, sink, facts);
     const own = Math.min(facts.flashLifeTicks, life);
     if (!(own > 0)) return -1;
     const age = clamp01(item.t) * life;
@@ -992,6 +995,20 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
   const featherName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys}`;
   const plumeName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys - 1}`;
   return (item, sink): void => {
+    // Radiant Glory is a direct smite. The circle is the chosen body's
+    // hurt radius at impact; x2/y2 belong to the rider, not the target.
+    if (item.shape === 'circle') {
+      if (item.state !== 'live' || !(item.size > 0)) return;
+      const t = flashT(item, sink, facts);
+      if (!(t >= 0 && t < 1)) return;
+      const glint = book('fx-steel/glint');
+      if (!glint || !(glint.wL > 0)) return;
+      const alpha = (1 - t) * Math.min(1, settings(sink).brightness);
+      const width = 2 * item.size;
+      if (alpha > 0) sink.picture('fx-steel/glint', item.x, item.y, width, width * glint.hL / glint.wL,
+        0, WINGS.tint, alpha, glint.ax, glint.ay, false);
+      return;
+    }
     const said = wingWords(item);
     if (!said || !featherName) return;
     const f = book(`${PULSE_PART}/streak`), wing = book(L.wingFrame), feather = book(featherName);
@@ -1040,7 +1057,9 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
         both(plumeName, rootX, rootY, plume.wL * k, plume.hL * k, Math.atan2(d.y, d.x) - own, alpha, L.plume, L.plumeFrom[0], L.plumeFrom[1]);
       }
     }
-    const arm = reach * unfold, high = reach * L.vane * unfold, outer = L.hang[0] ?? 1;
+    // The push has already reached the outermost body on this tick.
+    // Open the vanes, never grow the contact line after the push.
+    const arm = reach, high = reach * L.vane * unfold, outer = L.hang[0] ?? 1;
     const armWay = Math.atan2(wy, wx);
     streak(arm, high * L.armHigh * L.softWide, armWay, L.softShare * L.armShare, rootX, rootY);
     streak(arm, high * L.armHigh, armWay, L.coreShare * L.armShare, rootX, rootY);
@@ -1064,7 +1083,7 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
 /** The Holy line's shape: the spread wing (`light`) on a box that tells his way, and the look as it was built (`built`: the two crescents) on every other. */
 export function wingsAs(light: WorldPainter | null, built: WorldPainter): WorldPainter {
   return (item, sink): void => {
-    if (light && wingWords(item)) light(item, sink);
+    if (light && (item.shape === 'circle' || wingWords(item))) light(item, sink);
     else built(item, sink);
   };
 }
