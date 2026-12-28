@@ -151,6 +151,9 @@ export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: numb
 export const FLAIL = {
   /** The chain begins this share of the way from the knight to the ball (at his hand, not under his horse) and ends at the ball's iron. */
   chainFrom: 0.18,
+  /** The chain enters between spikes. The round iron is 181/214 of the
+   * hit radius in fx-flail; tuck the last link just under that rim. */
+  socket: 0.8,
   /** The ball's afterimages behind it on its circle: how many, each this share of a turn behind the one before, the first at `ghost` of the ball's alpha and each next at `ghostFall` of the one before. */
   ghosts: 3,
   ghostStep: 1 / 40,
@@ -179,7 +182,7 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
       // the chain: whole lengths of the painted piece, end to end, each a little longer or shorter than
       // painted so that they end on the ball's iron
       const ux = dx / reach, uy = dy / reach;
-      const from = reach * FLAIL.chainFrom, to = reach - item.size;
+      const from = reach * FLAIL.chainFrom, to = reach - item.size * FLAIL.socket;
       const span = to - from;
       if (span > 0) {
         const n = Math.max(1, Math.round(span / (chain.wL * k)));
