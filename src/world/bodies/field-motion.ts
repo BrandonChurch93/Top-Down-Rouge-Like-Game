@@ -49,12 +49,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
   const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
-  // Only 'tell' warns of an attack; 'entry' is the ring warning. Picture 2
-  // means a stronger ordinary boss, not a second phase, so it still uses the tell.
-  // Named veterans keep form namedElite. The act warns from its first tick
-  // (wind is still zero); pivots between lunges are recover, not a tell.
-  const canTell = lord ? item.picture === undefined || item.picture === 1
-    : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
+  // Picture 2 on an ordinary boss means stronger, not a second phase.
   let anchor = frame;
   const phasedLord = lord && (item.picture === 2 || item.picture === 3);
   if (phasedLord) {
@@ -65,12 +60,21 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       frame = cut;
       anchor = cut;
     }
-  } else if (canTell && !dead && item.state === 'tell') {
-    const tellKey = key + '_tell';
-    const cut = frameInfo(tellKey);
-    if (cut && cut.w > 0 && cut.h > 0) {
-      key = tellKey;
-      frame = cut;
+  }
+  // A missing standing phase must never borrow phase one's action or footprint.
+  const canAct = !phasedLord || key !== baseKey;
+  // Only 'tell' warns of an attack; 'entry' is the ring warning. The act
+  // warns from its first tick (wind is still zero), including named veterans.
+  if (item.state === 'tell' && !dead && canAct) {
+    const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
+      : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
+    if (canTell) {
+      const tellKey = key + '_tell';
+      const cut = frameInfo(tellKey);
+      if (cut && cut.w > 0 && cut.h > 0) {
+        key = tellKey;
+        frame = cut;
+      }
     }
   }
   const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
@@ -113,8 +117,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // A single-tick release can pass between draws, or go straight from tell to recovery.
     const release = (item.state === 'recover' || item.state === 'recovery')
       && item.stateSince !== undefined && elapsed >= 0 && elapsed < 6;
-    if ((striking || release) && !phasedLord && !(item.flags & FLAG.leaving)) {
-      const strikeKey = baseKey + '_strike';
+    if ((striking || release) && canAct && !(item.flags & FLAG.leaving)) {
+      const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
       if (cut && cut.w > 0 && cut.h > 0) {
         key = strikeKey;

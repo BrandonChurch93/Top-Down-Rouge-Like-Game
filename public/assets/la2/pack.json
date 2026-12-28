@@ -138,10 +138,10 @@
   },
   {
    "file": "field-la2-strikes.webp",
-   "width": 761,
-   "height": 1558,
-   "bytes": 1070238,
-   "sha256": "acd295867a091616125ce98f3619c95a4bd76b76a805f6d80b8e8e483d0ada79"
+   "width": 1087,
+   "height": 1387,
+   "bytes": 1385834,
+   "sha256": "c43fa691ccb1553b368a411a7b0102d366859645cba3daffdb0e95ee8197e22c"
   }
  ],
  "parts": {
@@ -7146,8 +7146,8 @@
   },
   "field-la2/enemy_la2_alpha_dire_wolf_strike": {
    "sheet": 17,
-   "x": 3,
-   "y": 835,
+   "x": 329,
+   "y": 813,
    "w": 320,
    "h": 198,
    "wL": 3.247595,
@@ -7160,8 +7160,8 @@
   },
   "field-la2/enemy_la2_barkskin_treant_strike": {
    "sheet": 17,
-   "x": 329,
-   "y": 1237,
+   "x": 884,
+   "y": 1042,
    "w": 192,
    "h": 165,
    "wL": 1.948557,
@@ -7174,8 +7174,8 @@
   },
   "field-la2/enemy_la2_bramble_pod_strike": {
    "sheet": 17,
-   "x": 329,
-   "y": 835,
+   "x": 655,
+   "y": 813,
    "w": 185,
    "h": 192,
    "wL": 1.877516,
@@ -7203,7 +7203,7 @@
   "field-la2/enemy_la2_briar_thrall_strike": {
    "sheet": 17,
    "x": 360,
-   "y": 1039,
+   "y": 1042,
    "w": 192,
    "h": 179,
    "wL": 1.948557,
@@ -7217,7 +7217,7 @@
   "field-la2/enemy_la2_coven_hexer_strike": {
    "sheet": 17,
    "x": 3,
-   "y": 1039,
+   "y": 1042,
    "w": 153,
    "h": 192,
    "wL": 1.552756,
@@ -7230,8 +7230,8 @@
   },
   "field-la2/enemy_la2_dire_wolf_strike": {
    "sheet": 17,
-   "x": 399,
-   "y": 1414,
+   "x": 597,
+   "y": 1240,
    "w": 192,
    "h": 115,
    "wL": 1.948557,
@@ -7244,8 +7244,8 @@
   },
   "field-la2/enemy_la2_elder_briar_witch_strike": {
    "sheet": 17,
-   "x": 3,
-   "y": 1237,
+   "x": 558,
+   "y": 1042,
    "w": 320,
    "h": 171,
    "wL": 3.247595,
@@ -7258,8 +7258,8 @@
   },
   "field-la2/enemy_la2_hollow_sentinel_strike": {
    "sheet": 17,
-   "x": 3,
-   "y": 329,
+   "x": 764,
+   "y": 3,
    "w": 320,
    "h": 260,
    "wL": 3.247595,
@@ -7272,8 +7272,8 @@
   },
   "field-la2/enemy_la2_hollowmoon_owl_strike": {
    "sheet": 17,
-   "x": 329,
-   "y": 595,
+   "x": 3,
+   "y": 813,
    "w": 320,
    "h": 223,
    "wL": 3.247595,
@@ -7286,8 +7286,8 @@
   },
   "field-la2/enemy_la2_night_owlkin_strike": {
    "sheet": 17,
-   "x": 3,
-   "y": 1414,
+   "x": 201,
+   "y": 1240,
    "w": 192,
    "h": 141,
    "wL": 1.948557,
@@ -7300,8 +7300,8 @@
   },
   "field-la2/enemy_la2_relic_stag_strike": {
    "sheet": 17,
-   "x": 527,
-   "y": 1237,
+   "x": 3,
+   "y": 1240,
    "w": 192,
    "h": 144,
    "wL": 1.948557,
@@ -7314,7 +7314,7 @@
   },
   "field-la2/enemy_la2_reliquary_hart_strike": {
    "sheet": 17,
-   "x": 329,
+   "x": 3,
    "y": 329,
    "w": 320,
    "h": 238,
@@ -7328,8 +7328,8 @@
   },
   "field-la2/enemy_la2_root_creeper_strike": {
    "sheet": 17,
-   "x": 201,
-   "y": 1414,
+   "x": 399,
+   "y": 1240,
    "w": 192,
    "h": 131,
    "wL": 1.948557,
@@ -7357,7 +7357,7 @@
   "field-la2/enemy_la2_spore_puff_strike": {
    "sheet": 17,
    "x": 162,
-   "y": 1039,
+   "y": 1042,
    "w": 192,
    "h": 188,
    "wL": 1.948557,
@@ -7370,8 +7370,8 @@
   },
   "field-la2/enemy_la2_the_horned_warden_strike": {
    "sheet": 17,
-   "x": 3,
-   "y": 595,
+   "x": 655,
+   "y": 573,
    "w": 320,
    "h": 234,
    "wL": 3.247595,
@@ -7384,8 +7384,8 @@
   },
   "field-la2/enemy_la2_thorn_archer_strike": {
    "sheet": 17,
-   "x": 520,
-   "y": 835,
+   "x": 846,
+   "y": 813,
    "w": 177,
    "h": 192,
    "wL": 1.796326,
@@ -7408,6 +7408,62 @@
    "ay": 1,
    "from": [
     "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase2_strike": {
+   "sheet": 17,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase2_tell": {
+   "sheet": 17,
+   "x": 655,
+   "y": 329,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_tell.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase3_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 573,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase3_tell": {
+   "sheet": 17,
+   "x": 329,
+   "y": 573,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_tell.png"
    ]
   }
  },
@@ -8152,7 +8208,11 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag_strike.png": "e6c90891234f9ac2715e386c1e5c814c68a3f771a6134b8e16665a3f8e801dec",
   "assets-src/field-la2/regular/enemy_la2_root_creeper_strike.png": "1e898406a80141cf271d0dacd5ea93538ee768d67e2215930158bbfd784e470f",
   "assets-src/field-la2/regular/enemy_la2_spore_puff_strike.png": "515cac972686279bb4654d5029ee37055eb89cdb256e02c54b12f2accc064ba0",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_strike.png": "06985ef6659704c8d477127cb0109def68a2ec7305c5d10b704aa6a48056b7c5",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_tell.png": "73565f429c3cea37da0bb1e737f302698d74a82ddf9b7ef9e143d83ca1319a6a",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_strike.png": "50cb2c61cf5eb902aa2d7b0b9dac7bff1bb7d545697f212481ace3daaed0b302",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_tell.png": "3eb6a8f398e0e42296534f8d5bbaced3f329dadbb51aaaa98731ab9481038585"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -8302,7 +8362,11 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag_strike.png": "e6c90891234f9ac2715e386c1e5c814c68a3f771a6134b8e16665a3f8e801dec",
   "assets-src/field-la2/regular/enemy_la2_root_creeper_strike.png": "1e898406a80141cf271d0dacd5ea93538ee768d67e2215930158bbfd784e470f",
   "assets-src/field-la2/regular/enemy_la2_spore_puff_strike.png": "515cac972686279bb4654d5029ee37055eb89cdb256e02c54b12f2accc064ba0",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_strike.png": "06985ef6659704c8d477127cb0109def68a2ec7305c5d10b704aa6a48056b7c5",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_tell.png": "73565f429c3cea37da0bb1e737f302698d74a82ddf9b7ef9e143d83ca1319a6a",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_strike.png": "50cb2c61cf5eb902aa2d7b0b9dac7bff1bb7d545697f212481ace3daaed0b302",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_tell.png": "3eb6a8f398e0e42296534f8d5bbaced3f329dadbb51aaaa98731ab9481038585"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -8333,5 +8397,5 @@
    "memoryBytes": 6494400
   }
  },
- "memoryBytes": 68176336
+ "memoryBytes": 69464460
 }

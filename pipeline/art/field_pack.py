@@ -6,8 +6,8 @@ With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
 Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
 Regular _stride and _tell canvases and both folders' _fall poses share a sheet.
-Both folders' _strike releases use a separate land sheet. Both sheets keep
-the standing frame's size and feet.
+Both folders' _strike releases and later lord phases' tells use a separate
+land sheet. These poses keep their own standing phase's size and feet.
 """
 import argparse
 import hashlib
@@ -26,10 +26,11 @@ LANDS = tuple(f"la{n}" for n in range(2, 9))
 CAPS = {"regular": 192, "chiefs": 320}
 PAD = 3
 PHASES = ("_phase2", "_phase3", "_tell")
+LORD_ACTIONS = ("_phase2_tell", "_phase2_strike", "_phase3_tell", "_phase3_strike")
 
 
 def sheet_suffix(key, folder):
-    if key.endswith("_strike"):
+    if key.endswith(LORD_ACTIONS) or key.endswith("_strike"):
         return "-strikes"
     if key.endswith(("_stride", "_fall")) or (folder == "regular" and key.endswith("_tell")):
         return "-strides"
@@ -99,10 +100,14 @@ def build(root, land):
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
             suffix = sheet_suffix(look, folder)
-            if ((suffix == "-phases" and folder != "chiefs") or
+            if (((suffix == "-phases" or look.endswith(LORD_ACTIONS)) and folder != "chiefs") or
                     (look.endswith("_stride") and folder != "regular")):
                 raise ValueError(f"wrong field pose folder: {path}")
+            # The catalogue knows the lord, while build_sheet needs the phase
+            # as the parent frame for both scale and anchor.
             base = look.rsplit("_", 1)[0] if suffix else look
+            if look.endswith(LORD_ACTIONS):
+                base = base.rsplit("_", 1)[0]
             if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
             if (not suffix and look in dedicated) or (look.endswith("_fall") and base in deaths):

@@ -19,7 +19,7 @@ import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
 import { faceMount, wearBodies } from './g2/portraits';
-import { dressPreview } from './g2/loadout-rider';
+import { dressPreview, stageSeats } from './g2/loadout-rider';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { pointed } from './g2/pointed';
@@ -148,28 +148,6 @@ type Loose = LayoutElement & Record<string, unknown>;
 const TILE = 'tile tile ';
 const ROW = 'row line ';
 const ART = 'mount art ';
-// The mutation plates include more space around the Destrier than its kit cut.
-// Glove x/y and glove-to-stirrup distance are in each plate's own pixels.
-const stageSeats: Record<string, [number, number, number]> = {
-  mutation_fire_ember_hooves: [432, 246, 126],
-  mutation_fire_blazing_hooves: [442, 242, 130],
-  mutation_fire_scorched_earth: [444, 240, 130],
-  mutation_storm_static_charge: [446, 204, 156],
-  mutation_storm_stormcrest: [442, 200, 160],
-  mutation_storm_living_lightning: [440, 196, 158],
-  mutation_steel_forged_plate: [432, 220, 134],
-  mutation_steel_war_barding: [432, 220, 136],
-  mutation_steel_ironclad: [434, 220, 136],
-  mutation_blight_blight_veins: [432, 244, 128],
-  mutation_blight_plague_hide: [428, 244, 128],
-  mutation_blight_blightborn: [434, 222, 138],
-  mutation_frost_frost_breath: [432, 244, 126],
-  mutation_frost_rime_horns: [440, 222, 138],
-  mutation_frost_winter_crown: [430, 218, 144],
-  mutation_holy_halo: [432, 242, 130],
-  mutation_holy_wings_of_light: [428, 240, 130],
-  mutation_holy_radiant_glory: [432, 230, 136],
-};
 const SELECTED = 'selected';
 const tail = (k: LayoutElement, word: string): boolean => k.name.endsWith(` ${word}`);
 const isTile = (el: LayoutElement): boolean => el.name.startsWith(TILE) && el.role === 'row';
@@ -271,6 +249,10 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
 
   // The horse cloth worn; its stepper stands at an end where the cloth worn is the first or the last the view may wear.
   const cloth = clothOf(view), cloths = clothsOf(view), at = cloths.indexOf(cloth ?? '');
+  if (art) {
+    if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') art.wears = cloth;
+    else delete art.wears;
+  }
   for (const el of each(elements)) {
     if (el.name_id !== undefined && cloth !== undefined && ITEMS.some((i) => i.id === el.name_id)) el.name_id = cloth;
     if (el.role !== 'stepper') continue;

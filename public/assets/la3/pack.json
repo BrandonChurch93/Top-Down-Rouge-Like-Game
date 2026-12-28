@@ -146,10 +146,10 @@
   },
   {
    "file": "field-la3-strikes.webp",
-   "width": 990,
-   "height": 1259,
-   "bytes": 1207572,
-   "sha256": "2929eac93a4b76a9cf26783f794fe3dfdb25e6822b9dec58444cc6383038589f"
+   "width": 2040,
+   "height": 753,
+   "bytes": 1522602,
+   "sha256": "6f7850a9bcccfdadfd8ce53cd10dc465345aeffab85ab139eabffc8498768edd"
   }
  ],
  "parts": {
@@ -5116,8 +5116,8 @@
   },
   "field-la3/enemy_la3_bile_belly_troll_strike": {
    "sheet": 18,
-   "x": 531,
-   "y": 329,
+   "x": 1391,
+   "y": 3,
    "w": 320,
    "h": 280,
    "wL": 3.247595,
@@ -5131,7 +5131,7 @@
   "field-la3/enemy_la3_bloat_corpse_strike": {
    "sheet": 18,
    "x": 193,
-   "y": 884,
+   "y": 558,
    "w": 182,
    "h": 192,
    "wL": 1.84707,
@@ -5144,8 +5144,8 @@
   },
   "field-la3/enemy_la3_bloodfen_mosquito_queen_strike": {
    "sheet": 18,
-   "x": 329,
-   "y": 655,
+   "x": 1307,
+   "y": 329,
    "w": 320,
    "h": 206,
    "wL": 3.247595,
@@ -5159,7 +5159,7 @@
   "field-la3/enemy_la3_bog_drowned_strike": {
    "sheet": 18,
    "x": 559,
-   "y": 884,
+   "y": 558,
    "w": 192,
    "h": 190,
    "wL": 1.948557,
@@ -5214,8 +5214,8 @@
   },
   "field-la3/enemy_la3_fen_hydra_spawn_strike": {
    "sheet": 18,
-   "x": 655,
-   "y": 655,
+   "x": 1633,
+   "y": 329,
    "w": 320,
    "h": 206,
    "wL": 3.247595,
@@ -5229,7 +5229,7 @@
   "field-la3/enemy_la3_leech_broodmother_strike": {
    "sheet": 18,
    "x": 381,
-   "y": 884,
+   "y": 558,
    "w": 172,
    "h": 192,
    "wL": 1.745582,
@@ -5242,8 +5242,8 @@
   },
   "field-la3/enemy_la3_marsh_gas_ferryman_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 329,
+   "x": 863,
+   "y": 3,
    "w": 196,
    "h": 320,
    "wL": 1.989152,
@@ -5256,8 +5256,8 @@
   },
   "field-la3/enemy_la3_marsh_leech_strike": {
    "sheet": 18,
-   "x": 795,
-   "y": 1082,
+   "x": 1747,
+   "y": 558,
    "w": 192,
    "h": 105,
    "wL": 1.948557,
@@ -5271,7 +5271,7 @@
   "field-la3/enemy_la3_mire_troll_strike": {
    "sheet": 18,
    "x": 757,
-   "y": 884,
+   "y": 558,
    "w": 192,
    "h": 177,
    "wL": 1.948557,
@@ -5284,8 +5284,8 @@
   },
   "field-la3/enemy_la3_mud_lurker_strike": {
    "sheet": 18,
-   "x": 597,
-   "y": 1082,
+   "x": 1549,
+   "y": 558,
    "w": 192,
    "h": 145,
    "wL": 1.948557,
@@ -5298,8 +5298,8 @@
   },
   "field-la3/enemy_la3_plague_mosquito_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 1082,
+   "x": 955,
+   "y": 558,
    "w": 192,
    "h": 174,
    "wL": 1.948557,
@@ -5313,7 +5313,7 @@
   "field-la3/enemy_la3_sunken_peddler_strike": {
    "sheet": 18,
    "x": 3,
-   "y": 884,
+   "y": 558,
    "w": 184,
    "h": 192,
    "wL": 1.867367,
@@ -5326,8 +5326,8 @@
   },
   "field-la3/enemy_la3_swamp_hag_strike": {
    "sheet": 18,
-   "x": 201,
-   "y": 1082,
+   "x": 1153,
+   "y": 558,
    "w": 192,
    "h": 174,
    "wL": 1.948557,
@@ -5340,8 +5340,8 @@
   },
   "field-la3/enemy_la3_the_drowned_baron_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 655,
+   "x": 981,
+   "y": 329,
    "w": 320,
    "h": 223,
    "wL": 3.247595,
@@ -5354,8 +5354,8 @@
   },
   "field-la3/enemy_la3_toadback_smuggler_strike": {
    "sheet": 18,
-   "x": 205,
-   "y": 329,
+   "x": 1065,
+   "y": 3,
    "w": 320,
    "h": 292,
    "wL": 3.247595,
@@ -5368,8 +5368,8 @@
   },
   "field-la3/enemy_la3_venom_toad_strike": {
    "sheet": 18,
-   "x": 399,
-   "y": 1082,
+   "x": 1351,
+   "y": 558,
    "w": 192,
    "h": 163,
    "wL": 1.948557,
@@ -5378,6 +5378,62 @@
    "ay": 1,
    "from": [
     "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_phase2_strike": {
+   "sheet": 18,
+   "x": 1717,
+   "y": 3,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_phase2_tell": {
+   "sheet": 18,
+   "x": 3,
+   "y": 329,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_tell.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_phase3_strike": {
+   "sheet": 18,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_phase3_tell": {
+   "sheet": 18,
+   "x": 655,
+   "y": 329,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_tell.png"
    ]
   }
  },
@@ -5976,7 +6032,11 @@
   "assets-src/field-la3/regular/enemy_la3_plague_mosquito_strike.png": "97807471aab8cb061dd8afbabb37e6da49b0e944ea168fd2e6517b637baced7f",
   "assets-src/field-la3/regular/enemy_la3_sunken_peddler_strike.png": "2b943134a7a19d0bb62358eb8a2a3f0324a8a628ff85ff00dbc7b6b3be2b95d6",
   "assets-src/field-la3/regular/enemy_la3_swamp_hag_strike.png": "df65c74bdfa7d80c304e4873dd7599fd4f7e28066020a886bfaa887f1e2205eb",
-  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30"
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_strike.png": "7bb8e40c33205195333fcc87af7a652c2a8c351c3cae5e4eefdf212159649f95",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_tell.png": "e61200dfb33198214cd3e530a5038ff7892f0afae76f4bd28d9d1b0da9351461",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_strike.png": "f71976f0532d2326d43214ea9c976926644c6929818cc172eb4efb5d3a7c7a20",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_tell.png": "e782be18339292960219205808d32832a95c87da617f765621a0b665a768afdc"
  },
  "originals": {
   "assets-src/body-la3-giant-bog-drowned/original/t1_cryrecovery.png": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
@@ -6107,7 +6167,11 @@
   "assets-src/field-la3/regular/enemy_la3_plague_mosquito_strike.png": "97807471aab8cb061dd8afbabb37e6da49b0e944ea168fd2e6517b637baced7f",
   "assets-src/field-la3/regular/enemy_la3_sunken_peddler_strike.png": "2b943134a7a19d0bb62358eb8a2a3f0324a8a628ff85ff00dbc7b6b3be2b95d6",
   "assets-src/field-la3/regular/enemy_la3_swamp_hag_strike.png": "df65c74bdfa7d80c304e4873dd7599fd4f7e28066020a886bfaa887f1e2205eb",
-  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30"
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_strike.png": "7bb8e40c33205195333fcc87af7a652c2a8c351c3cae5e4eefdf212159649f95",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2_tell.png": "e61200dfb33198214cd3e530a5038ff7892f0afae76f4bd28d9d1b0da9351461",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_strike.png": "f71976f0532d2326d43214ea9c976926644c6929818cc172eb4efb5d3a7c7a20",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_tell.png": "e782be18339292960219205808d32832a95c87da617f765621a0b665a768afdc"
  },
  "groups": {
   "body-la3-giant-bog-drowned": {
@@ -6138,5 +6202,5 @@
    "memoryBytes": 9600768
   }
  },
- "memoryBytes": 60524988
+ "memoryBytes": 61683828
 }

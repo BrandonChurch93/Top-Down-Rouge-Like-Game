@@ -145,10 +145,10 @@
   },
   {
    "file": "field-la4-strikes.webp",
-   "width": 652,
-   "height": 1814,
-   "bytes": 1211964,
-   "sha256": "0ef8fdaaa29c7e1f54e89d62aa486f561e1e718d3cce403ec5d5418be81d083a"
+   "width": 2024,
+   "height": 790,
+   "bytes": 1618002,
+   "sha256": "8faaaa98c68fff6ae100cb3a0f620790c5796c63205fd112ffdaa0535e0bf05a"
   }
  ],
  "parts": {
@@ -4892,8 +4892,8 @@
   },
   "field-la4/enemy_la4_cinder_dung_roller_strike": {
    "sheet": 18,
-   "x": 329,
-   "y": 655,
+   "x": 655,
+   "y": 329,
    "w": 320,
    "h": 235,
    "wL": 3.247595,
@@ -4906,8 +4906,8 @@
   },
   "field-la4/enemy_la4_cinder_scarab_strike": {
    "sheet": 18,
-   "x": 201,
-   "y": 1326,
+   "x": 399,
+   "y": 601,
    "w": 192,
    "h": 174,
    "wL": 1.948557,
@@ -4920,8 +4920,8 @@
   },
   "field-la4/enemy_la4_desert_roc_chick_strike": {
    "sheet": 18,
-   "x": 201,
-   "y": 1684,
+   "x": 1517,
+   "y": 601,
    "w": 192,
    "h": 123,
    "wL": 1.948557,
@@ -4934,8 +4934,8 @@
   },
   "field-la4/enemy_la4_dune_scorpion_strike": {
    "sheet": 18,
-   "x": 329,
-   "y": 1507,
+   "x": 1121,
+   "y": 601,
    "w": 192,
    "h": 164,
    "wL": 1.948557,
@@ -4948,8 +4948,8 @@
   },
   "field-la4/enemy_la4_dune_wyrmling_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 1128,
+   "x": 1633,
+   "y": 329,
    "w": 186,
    "h": 192,
    "wL": 1.887665,
@@ -4962,8 +4962,8 @@
   },
   "field-la4/enemy_la4_giant_dune_scorpion_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 655,
+   "x": 329,
+   "y": 329,
    "w": 320,
    "h": 243,
    "wL": 3.247595,
@@ -4976,8 +4976,8 @@
   },
   "field-la4/enemy_la4_gold_thief_on_a_sand_strider_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 904,
+   "x": 981,
+   "y": 329,
    "w": 320,
    "h": 218,
    "wL": 3.247595,
@@ -4990,8 +4990,8 @@
   },
   "field-la4/enemy_la4_great_roc_strike": {
    "sheet": 18,
-   "x": 329,
-   "y": 904,
+   "x": 1307,
+   "y": 329,
    "w": 320,
    "h": 209,
    "wL": 3.247595,
@@ -5004,8 +5004,8 @@
   },
   "field-la4/enemy_la4_jackal_raider_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 1684,
+   "x": 1319,
+   "y": 601,
    "w": 192,
    "h": 127,
    "wL": 1.948557,
@@ -5018,7 +5018,7 @@
   },
   "field-la4/enemy_la4_jackal_sun_archer_strike": {
    "sheet": 18,
-   "x": 261,
+   "x": 3,
    "y": 329,
    "w": 320,
    "h": 266,
@@ -5032,8 +5032,8 @@
   },
   "field-la4/enemy_la4_mirage_priest_strike": {
    "sheet": 18,
-   "x": 195,
-   "y": 1128,
+   "x": 1825,
+   "y": 329,
    "w": 176,
    "h": 192,
    "wL": 1.786177,
@@ -5046,8 +5046,8 @@
   },
   "field-la4/enemy_la4_obsidian_scarab_guard_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 1507,
+   "x": 795,
+   "y": 601,
    "w": 320,
    "h": 171,
    "wL": 3.247595,
@@ -5060,7 +5060,7 @@
   },
   "field-la4/enemy_la4_pharaoh_of_dust_strike": {
    "sheet": 18,
-   "x": 314,
+   "x": 1478,
    "y": 3,
    "w": 285,
    "h": 320,
@@ -5088,8 +5088,8 @@
   },
   "field-la4/enemy_la4_sand_skitterer_strike": {
    "sheet": 18,
-   "x": 399,
-   "y": 1684,
+   "x": 1715,
+   "y": 601,
    "w": 192,
    "h": 95,
    "wL": 1.948557,
@@ -5102,8 +5102,8 @@
   },
   "field-la4/enemy_la4_sand_wraith_strike": {
    "sheet": 18,
-   "x": 399,
-   "y": 1326,
+   "x": 597,
+   "y": 601,
    "w": 192,
    "h": 174,
    "wL": 1.948557,
@@ -5116,8 +5116,8 @@
   },
   "field-la4/enemy_la4_sandstone_golem_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 1326,
+   "x": 201,
+   "y": 601,
    "w": 192,
    "h": 175,
    "wL": 1.948557,
@@ -5130,8 +5130,8 @@
   },
   "field-la4/enemy_la4_sun_cult_archer_strike": {
    "sheet": 18,
-   "x": 377,
-   "y": 1128,
+   "x": 3,
+   "y": 601,
    "w": 192,
    "h": 186,
    "wL": 1.948557,
@@ -5144,8 +5144,8 @@
   },
   "field-la4/enemy_la4_sun_priestess_strike": {
    "sheet": 18,
-   "x": 3,
-   "y": 329,
+   "x": 1769,
+   "y": 3,
    "w": 252,
    "h": 320,
    "wL": 2.557481,
@@ -5154,6 +5154,62 @@
    "ay": 1,
    "from": [
     "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_strike.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase2_strike": {
+   "sheet": 18,
+   "x": 314,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_strike.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase2_tell": {
+   "sheet": 18,
+   "x": 605,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_tell.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase3_strike": {
+   "sheet": 18,
+   "x": 896,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase3_tell": {
+   "sheet": 18,
+   "x": 1187,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png"
    ]
   }
  },
@@ -5710,7 +5766,11 @@
   "assets-src/field-la4/regular/enemy_la4_sand_skitterer_strike.png": "8b321d4131f563b41fa5771c692100445b17ea12d527052bb8787f32f2211580",
   "assets-src/field-la4/regular/enemy_la4_sand_wraith_strike.png": "e23c65bda43c88bb96eb0fd4847e4a3600af23d84e334ec9f47643baf9a90c71",
   "assets-src/field-la4/regular/enemy_la4_sandstone_golem_strike.png": "9e0b4e152e3b9cc8a8802703b3a13e56349ab294b20b829a8565a55415a887d8",
-  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_strike.png": "7b88059b7263adb064ec446338823a9a32c2f7b3d424a6db6b3e21476ba62a03"
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_strike.png": "7b88059b7263adb064ec446338823a9a32c2f7b3d424a6db6b3e21476ba62a03",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_strike.png": "cc9b77bb7ccfd99344e10992e45c61ba7091293bec26785c9b97f74d0cbbb363",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_tell.png": "b15ec98193c5f848e484264c2ddeb46171c1eaefec1c1b8b85b53fea6eb32327",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -5849,7 +5909,11 @@
   "assets-src/field-la4/regular/enemy_la4_sand_skitterer_strike.png": "8b321d4131f563b41fa5771c692100445b17ea12d527052bb8787f32f2211580",
   "assets-src/field-la4/regular/enemy_la4_sand_wraith_strike.png": "e23c65bda43c88bb96eb0fd4847e4a3600af23d84e334ec9f47643baf9a90c71",
   "assets-src/field-la4/regular/enemy_la4_sandstone_golem_strike.png": "9e0b4e152e3b9cc8a8802703b3a13e56349ab294b20b829a8565a55415a887d8",
-  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_strike.png": "7b88059b7263adb064ec446338823a9a32c2f7b3d424a6db6b3e21476ba62a03"
+  "assets-src/field-la4/regular/enemy_la4_sun_cult_archer_strike.png": "7b88059b7263adb064ec446338823a9a32c2f7b3d424a6db6b3e21476ba62a03",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_strike.png": "cc9b77bb7ccfd99344e10992e45c61ba7091293bec26785c9b97f74d0cbbb363",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2_tell.png": "b15ec98193c5f848e484264c2ddeb46171c1eaefec1c1b8b85b53fea6eb32327",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -5880,5 +5944,5 @@
    "memoryBytes": 8659200
   }
  },
- "memoryBytes": 56101024
+ "memoryBytes": 57765952
 }

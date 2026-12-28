@@ -218,6 +218,37 @@ export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSin
   sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
 };
 
+// Only the two rooted endpoints block movement, never the vine between them.
+const thornStake: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const thorn = 'fx-thorn/thorn';
+  const fern = 'floor-la2/growth_7';
+  const width = 2 * item.size;
+  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, 0, alpha);
+  if (frameInfo(thorn)) {
+    sink.picture(thorn, item.x, item.y, width * 2.6, width, -Math.PI / 2, WHITE, alpha, 0.16, 0.5);
+  }
+  sink.picture(fern, item.x, item.y, width, width, 0, WHITE, alpha, 0.5, 0.8);
+};
+
+// Bellside Sinkhole is a harmless obstruction. Keep the spiral still and dark,
+// unlike the bright moving Mire effect, and keep the passable lip clear.
+const sinkhole: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const fen = 'fx-mire/fen';
+  const r = item.size;
+  const alpha = item.state === RAISED.passing ? 0.45 : 1;
+  if (!frameInfo(fen)) {
+    sink.add('disc', item.x, item.y, r, r, 0, 0x202820, alpha);
+    return;
+  }
+  sink.picture(fen, item.x, item.y, 2 * r, 2 * r, 0, 0x756483, alpha, 0.5, 0.5);
+  const rush = 'floor-la3/rush_3';
+  if (frameInfo(rush)) sink.picture(rush, item.x - 0.45 * r, item.y + 0.63 * r,
+    0.65 * r, 0.4 * r, 0, WHITE, alpha, 0.5, 0.5);
+};
+
 // Keep the full blocking footprint even while the sand settles at the two ends.
 const sandRidge: WorldPainter = (item, sink) => {
   if (item.brokenAt !== undefined) return;
@@ -320,6 +351,8 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
  * land's raised things take their own land's pictures (the lead's ruling of Dec 5, 2026, 9:02 AM MT, (7)).
  */
 export function paintRaisedSolids(): void {
+  paint('la2', 'solid', RAISED.look, 'stake', thornStake);
+  paint('la3', 'solid', RAISED.look, 'disk', sinkhole);
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
   paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);
   paint('la6', 'solid', RAISED.look, 'hot-slab', hotSlab);
