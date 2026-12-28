@@ -1381,6 +1381,23 @@ export function createSaves(options: SavesOptions): Saves {
     runClearPending = true;
   }
 
+  function shopChanged(before: Account, after: Account): boolean {
+    if (before.loadout?.starter !== after.loadout?.starter || before.loadout?.mount !== after.loadout?.mount ||
+        Object.keys(after.look).some(kind => after.look[kind] !== before.look[kind])) return true;
+
+    // A refund can clear the forge without adding gold at the wallet cap.
+    if (after.purchases.length < before.purchases.length ||
+        Object.keys(before.ranks).length > Object.keys(after.ranks).length) return true;
+
+    // An achievement can grant a cosmetic without a shop purchase.
+    return after.gold < before.gold && (
+      after.unlocks.weapons.length > before.unlocks.weapons.length ||
+      after.unlocks.cosmetics.length > before.unlocks.cosmetics.length ||
+      after.purchases.length > before.purchases.length ||
+      Object.entries(after.ranks).some(([id, rank]) => rank > (before.ranks[id] ?? 0))
+    );
+  }
+
   function changeAccount(change: (draft: Account) => void): Promise<Saved> {
     if (refuses()) return Promise.resolve({ saved: false });
     const draft = copy(account);
@@ -1388,13 +1405,12 @@ export function createSaves(options: SavesOptions): Saves {
     // The wallet stops at its bound: gold past it is not added (exact-rules l.137, H10).
     if (typeof draft.gold === 'number') draft.gold = Math.min(draft.gold, rules.walletMax);
     mustBeAccount(draft);
-    const boughtRank = draft.gold < account.gold &&
-      Object.entries(draft.ranks).some(([id, rank]) => rank > (account.ranks[id] ?? 0));
+    const confirmed = shopChanged(account, draft);
     account = draft;
     accountDirty = true;
-    // A tab can close at confirmation before the next lock reply. Bank the
-    // rank and its debit together under the same holder guard as a receipt.
-    if (boughtRank && status === 'saved' && !held) void commitAccount(true);
+    // A tab can close before the next lock reply. Bank the choice and any
+    // wallet change together under the same holder guard as a receipt.
+    if (confirmed && status === 'saved' && !held) void commitAccount(true);
     return queued(commitAll);
   }
 

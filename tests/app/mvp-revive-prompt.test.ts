@@ -1,0 +1,54 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { RESUME_CARD } from '../../src/ui/binders/main_menu';
+import { RESUME } from '../../src/ui/binders/resume_panel';
+import { FALL, RISE } from '../../src/ui/binders/revive_prompt';
+import { MAIN_MENU, RIDE } from '../../src/ui/binders/title';
+import { handLimit, presentHand, SEED, windowOf } from './helpers';
+import { reviveSingle } from './save/review-codes';
+import { browser, turn } from './save/web';
+
+it('a freeze on the first unanswered revive prompt restores the choice without spending a charge', async () => {
+  const web = browser(), tab = web.tab();
+  const store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  await saves.changeAccount(draft => { draft.purchases.push(reviveSingle()); });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  core.act(RIDE);
+  core.step();
+  await saves.retry(); // Only the initial ride has had time to finish saving.
+  const state = core.state()!;
+  const charges = state.rider.reviveLeft;
+  expect(charges).toBeGreaterThan(0);
+  state.rider.hp = 0;
+  for (let i = 0; !state.run.overlay && i < handLimit(); ++i) core.step();
+  expect(core.screen().id).toBe('revive_prompt');
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  expect(fresh.canResume()).toBe(true);
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh });
+  page.act(MAIN_MENU);
+  page.act(RESUME_CARD);
+  expect(page.act(RESUME)).toBe('screen');
+  const back = page.state()!;
+  const prompt = back.run.overlay;
+  expect(prompt?.kind).toBe('revive');
+  if (prompt?.kind !== 'revive') return;
+  for (let i = 0; back.run.gateTick < prompt.inputFrom && i < handLimit(); ++i) page.step();
+  expect(back.rider.reviveLeft).toBe(charges);
+  expect(back.stats.rises).toBe(0);
+  const controls = presentHand(page).controls;
+  for (const id of [RISE, FALL]) expect(controls.some(c => c.id === id && c.enabled)).toBe(true);
+  expect(page.act(RISE)).toBe('input');
+  page.step();
+  expect(back.rider.hp).toBeGreaterThan(0);
+  expect(back.rider.reviveLeft).toBe(charges - 1);
+});
