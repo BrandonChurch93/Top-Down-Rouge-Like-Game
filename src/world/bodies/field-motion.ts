@@ -23,8 +23,9 @@ import { baronAttack } from './baron-attack';
 import { cargoLA2 } from './cargo-la2';
 import { cargoLA3 } from './cargo-la3';
 import { cargoLA7 } from './cargo-la7';
-import { fieldBend, fieldPace } from './field-bends';
-import { paceCycle } from './pace-clock';
+import { fieldArrival, fieldBend, fieldPace } from './field-bends';
+import { isFlier, paceCycle } from './pace-clock';
+import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
 import { fuseLate } from './fuse-late';
 import { fuseWood } from './fuse-wood';
@@ -106,6 +107,7 @@ function styles() {
   return {
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
     normal: ticksOf(regularClipTable().deathS), elite: ticksOf(eliteClipTable().deathS),
+    arrival: ticksOf(settingNumber('arrival_grace_s')),
     stop: ticksOf(settingNumber('boss_death_hitstop_s')),
     finaleStep: ticksOf(settingNumber('lord_death_key_every_s')),
     fall: ticksOf(settingNumber('boss_death_fall_s')), lordRadius: bodyRadiusL('Lord'),
@@ -211,8 +213,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // outline, freeze box or six-tick release hold after detonation.
   if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
       liveBurst(item, sink, baseKey, length, phase)) return;
-  let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
-  let cycle: number | undefined, travelStride: number | undefined;
+  const roaming = item.kind === 'enemy' && (item.form === 'regular' || elite) &&
+    !dead && !figure && !item.glamour && !item.card && item.state === undefined &&
+    item.clearedAt === undefined && item.huntEntry === undefined && item.splitterAge === undefined &&
+    item.raiseRise === undefined && item.rallyRise === undefined &&
+    !(item.flags & (FLAG.leaving | FLAG.untargetable | FLAG.open));
+  const orbit = roaming && isFlier(item.look, elite);
+  const free = roaming && !held && !quiet && item.heldSince === undefined;
+  const flight = free && orbit ? wingBeat(item, now) : undefined;
+  let lean = 0, stretch = 1, lift = orbit ? .16 : air ? .42 : 0;
+  let cycle: number | undefined, travelStride: number | undefined, idleBeat: number | undefined;
   let finale = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
   if (dead || item.state === 'dying') {
@@ -298,18 +308,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
       lean = 0.11 * (1 - phase) - 0.12 * Math.sin(Math.PI * phase);
       stretch -= 0.08 * (1 - phase);
+    } else if (orbit) {
+      // The silhouette rises, but the shadow follows only the ground point.
+      if (flight) lift += .032 * Math.sin(2 * Math.PI * flight.cycle);
     } else if (speed > 0 && !entry && !crossing) {
       cycle = paceCycle(item, now);
-      if (cycle !== undefined && cycle < .5) {
-        const next = key + '_stride';
-        const cut = frameInfo(next);
-        if (cut && cut.w > 0 && cut.h > 0) key = next;
-      }
       travelStride = stride;
-    } else {
-      stretch += 0.018 * stride;
-      lean = 0.012 * Math.cos(beat);
-    }
+    } else if (!entry && !crossing) idleBeat = beat;
     if (crossing) {
       lean = crossing.lean;
       stretch = crossing.stretch;
@@ -331,7 +336,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (quiet) {
       lean *= 0.35;
       stretch = 1 + (stretch - 1) * 0.35;
-      lift = air ? 0.42 : 0;
+      lift = orbit ? .16 : air ? .42 : 0;
     }
   }
   if (!dead && !figure && chimeReforming(item)) {
@@ -340,6 +345,24 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       key = baseKey + '_strike';
       frame = cut;
     }
+  }
+  // A planted arrival owns the standing footprint until the real grace
+  // ends. Do not suppress a stride unless the regional pose actually exists.
+  const scale = length / Math.max(frame.h, frame.w / 1.3);
+  const w = face * frame.w * scale;
+  const age = item.since === undefined ? -1 : now - item.since - (item.heldTicks ?? 0);
+  const arrival = free && !air && !orbit && key === baseKey && age >= 0 && age < s.arrival
+    ? fieldArrival(item, key, w, frame.h * scale * stretch, face * lean, age / s.arrival) : undefined;
+  const stroke = flight?.cycle ?? cycle;
+  if (!arrival && stroke !== undefined && stroke < .5) {
+    const next = key + '_stride';
+    const cut = frameInfo(next);
+    if (cut && cut.w > 0 && cut.h > 0) key = next;
+  }
+  if (!arrival && idleBeat !== undefined) {
+    const amount = quiet ? .35 : 1;
+    stretch += .018 * Math.sin(idleBeat) * amount;
+    lean += .012 * Math.cos(idleBeat) * amount;
   }
   // The tier changes only the paint. Keep the resolved pose's footprint,
   // including its fall, even when only some tougher cuts are loaded.
@@ -362,14 +385,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
-  // Bound long horizontal silhouettes as well as vertical ones. The decoy
-  // borrows the carrier's pose but owns neither a shadow nor a hit shape.
-  const scale = length / Math.max(frame.h, frame.w / 1.3);
-  const w = face * frame.w * scale;
   // Both feet and shoulders use the same cycle. Keep the planted foot
   // grounded; only unsupported cuts need the old whole-body bob.
-  const pace = cycle === undefined ? undefined
-    : fieldPace(item, key, w, frame.h * scale * stretch, face * lean, cycle);
+  const pace = arrival ?? (cycle === undefined ? undefined
+    : fieldPace(item, key, w, frame.h * scale * stretch, face * lean, cycle));
   if (!pace && travelStride !== undefined) {
     const amount = quiet ? .35 : 1;
     lean += .045 * (1 + travelStride) * amount;
@@ -386,10 +405,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
-      0, s.edge.shadowRgb, alpha * (air ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
+      0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
   const land = item.look[8]!;
-  const bend = active && canAct
+  const bend = active && canAct && !(orbit && !flight)
     ? pace ?? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;

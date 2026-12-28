@@ -20,7 +20,7 @@ import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
-import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
@@ -1902,6 +1902,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (form !== null) danger.push(...dangerOnBorder(form, state, lay, barShown, row, (marker) => clearOfHud([marker], [...laid.elements, ...barParts], lay, state.view)[0]!, kit.register.parts, core.flashing()));
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
+      // The runner's coin is part of the event, independent of guide arrows.
+      const glint = runnerGlint(state, lay, laid.elements, row);
+      if (glint) gold.push(glint);
       if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
       if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
       edgeCuesNow = { cued: [...cued], markers: gold.map((el) => el.name) };

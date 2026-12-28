@@ -11,12 +11,13 @@ interface Pace {
   above: number;
 }
 
-const regular = new Map<string, Pace | null>();
-const elites = new Map<string, Pace | null>();
+type Gait = Pace | 'flight' | null;
+const regular = new Map<string, Gait>();
+const elites = new Map<string, Gait>();
 const rise = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
 
 // Do the roster lookup and convert poses/second to cycles/tick once per skin and tier.
-function readPace(look: string, elite: boolean): Pace | null {
+function readPace(look: string, elite: boolean): Gait {
   let body;
   try {
     body = bodyOfPlan(look, elite);
@@ -24,7 +25,7 @@ function readPace(look: string, elite: boolean): Pace | null {
     // Passive stand-ins have no roster gait.
     return null;
   }
-  if (body.flier) return null;
+  if (body.flier) return 'flight';
   // Size alone doesn't determine speed: the 1.4x Relic Stag runs and sprints.
   const table = elite ? eliteClipTable()
     : body.heavy && heavyClipTable().movePoseRate[body.gait] ? heavyClipTable() : regularClipTable();
@@ -38,6 +39,21 @@ function readPace(look: string, elite: boolean): Pace | null {
   };
 }
 
+function gaitOf(look: string, elite: boolean): Gait {
+  const cache = elite ? elites : regular;
+  let gait = cache.get(look);
+  if (gait === undefined) {
+    gait = readPace(look, elite);
+    cache.set(look, gait);
+  }
+  return gait;
+}
+
+/** The scene supplies a pose word only for bosses. Wave fliers use their roster role. */
+export function isFlier(look: string, elite: boolean): boolean {
+  return gaitOf(look, elite) === 'flight';
+}
+
 /** Near plant 0, passing .25, far plant .5, passing .75. Use _stride for [0, .5). */
 export function paceCycle(item: WorldItem, now: number): number | undefined {
   const speed = item.speed ?? 0;
@@ -49,13 +65,8 @@ export function paceCycle(item: WorldItem, now: number): number | undefined {
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   if (!elite && item.form !== 'regular' && item.form !== 'child' && item.form !== 'helper') return;
-  const cache = elite ? elites : regular;
-  let pace = cache.get(item.look);
-  if (pace === undefined) {
-    pace = readPace(item.look, elite);
-    cache.set(item.look, pace);
-  }
-  if (!pace) return;
+  const pace = gaitOf(item.look, elite);
+  if (!pace || pace === 'flight') return;
   const elapsed = Math.max(0, now - (item.since ?? 0) - (item.heldTicks ?? 0));
   const phase = (item.id * APART_SHARE) % 1 + elapsed * (speed > pace.above ? pace.burst : pace.normal);
   // Fractional frame times can land a few ulps before a plant (notably

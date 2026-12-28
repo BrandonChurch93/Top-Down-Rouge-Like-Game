@@ -6,7 +6,8 @@ import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
 import { drop, dropGroup, hold, type PackJson } from '../../../src/world/sheets/pack';
-import { regularClipTable } from '../../../src/world/bodies/plan';
+import { edgeAndShadow, regularClipTable } from '../../../src/world/bodies/plan';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { settingNumber } from '../../../src/data/settings';
 import { recorder } from '../marks/raster';
@@ -18,10 +19,75 @@ const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
 function fieldDraw(row: ReturnType<typeof blankItem>, now: number) {
   const { sink, parts } = recorder(0, now);
   const pictures: Parameters<WorldSink['picture']>[] = [];
+  const masks: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
   sink.picture = (...args) => { pictures.push(args); };
+  sink.shapeOf = (...args) => { masks.push(args); };
   layItem(row, sink);
-  return { body: pictures.at(-1)!, parts };
+  return { body: pictures.at(-1)!, parts, masks, pictures };
 }
+
+it('plants a wolf on entry until 24 live ticks, without stealing a tell or an unsupported gait', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const wolf = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'regular',
+    size: .24, id: 2, x: 6, y: 3, speed: 3, since: 100 });
+  hold(pack);
+  try {
+    const first = fieldDraw(wolf, 100).body;
+    expect(first[0]).toBe(key);
+    expect(first[2]).toBe(wolf.y);
+    expect(first[12]!.dy).toBeLessThan(0);
+    const plant = fieldDraw(wolf, 108).body;
+    expect(plant[12]!.dy).toBeGreaterThan(0);
+    expect(fieldDraw({ ...wolf, heldTicks: 32 }, 140).body).toEqual(plant);
+    expect(fieldDraw(wolf, 123).body[0]).toBe(key);
+    expect(fieldDraw(wolf, 124).body).toEqual(fieldDraw({ ...wolf, since: 0 }, 24).body);
+    expect(fieldDraw(wolf, 124).body[12]).not.toEqual(plant[12]);
+    expect(fieldDraw({ ...wolf, state: 'tell' }, 101).body[0]).toBe(key + '_tell');
+    expect(fieldDraw({ ...wolf, flags: FLAG.stunned }, 102).body[12]).toBeUndefined();
+    expect(fieldDraw({ ...wolf, flags: FLAG.reduceMotion }, 102).body[12]).toBeUndefined();
+    expect(fieldDraw({ ...wolf, form: 'child' }, 100).body[0]).toBe(key + '_stride');
+    const archer = { ...wolf, look: 'enemy_la2_thorn_archer' };
+    expect(fieldDraw(archer, 100).body[0]).toBe('field-la2/' + archer.look + '_stride');
+  } finally { drop(pack); }
+});
+
+it('keeps a hovering Owlkin above its shadow, with both elite rim and hit on the moving wings', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const owl = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_night_owlkin',
+    form: 'elite', id: 2, x: 6, y: 4, speed: 0, size: .4, since: 100, flags: FLAG.flash });
+  const base = 'field-la2/' + owl.look;
+  hold(pack); hold(common);
+  try {
+    const first = fieldDraw(owl, 100);
+    const shadow = first.pictures[0]!;
+    expect(shadow.slice(0, 3)).toEqual(['body-common/shadow', owl.x, owl.y]);
+    expect(shadow[7]).toBe(edgeAndShadow().aloftShadowAlpha);
+    expect(first.body[2]).toBeLessThan(owl.y);
+    expect(first.body[0]).toBe(base + '_stride');
+    expect(first.body[12]).toBeDefined();
+    expect(first.masks.length).toBeGreaterThan(1);
+    for (const mask of first.masks) {
+      expect(mask[0]).toBe(first.body[0]);
+      expect(mask[11]).toEqual(first.body[12]);
+    }
+    const hover = fieldDraw(owl, 110);
+    expect(hover.pictures[0]).toEqual(shadow);
+    expect(hover.body[0]).toBe(base + '_stride');
+    expect(hover.body[2]).not.toBe(first.body[2]);
+    expect(fieldDraw(owl, 113).body[0]).toBe(base);
+    expect(fieldDraw({ ...owl, speed: 3 }, 110).body[0]).toBe(base);
+    expect(fieldDraw({ ...owl, heldTicks: 20 }, 130).body).toEqual(hover.body);
+    expect(wingBeat(owl, 112).arrival).toBe(.5);
+    expect(wingBeat(owl, 124).arrival).toBe(1);
+    expect(wingBeat(owl, 145).cycle).toBeCloseTo(wingBeat(owl, 100).cycle);
+    for (const flags of [FLAG.stunned, FLAG.reduceMotion]) {
+      const still = { ...owl, flags };
+      expect(fieldDraw(still, 100).body).toEqual(fieldDraw(still, 113).body);
+      expect(fieldDraw(still, 100).body[12]).toBeUndefined();
+    }
+  } finally { drop(common); drop(pack); }
+});
 
 it('keeps the same single glint on the Stag’s coffer through a stride and a Back Kick, with or without a bonus coin', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
