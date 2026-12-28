@@ -1,16 +1,12 @@
-// The Title: its reducer, and a binder that lays the kit's pointed rule and nothing else. The Title shows no
-// wallet and no record (game-plan/GAME-PLAN-exact-rules.md l.141, I1; the composed lists: "Fresh profile, no
-// save, no wallet shown"), so a file of it stands as composed but for the rule under the game's name, which is
-// laid from the kit as Main lays the same rule (the keeper's row O2373; src/ui/binders/g2/pointed.ts); which
-// moment is shown is told by `momentOf`. Reads src/data and the road's types only: nothing of the rules is
-// loaded for the Title. A banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
+// I1: the returning Title keeps Main beside a usable ride's primary Resume.
+import rules from '../../data/ui/rules.json';
 import type { Binder } from '../bind';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { hasRun } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
-import { firstRide, rideStep } from './g2/ride';
+import { firstRide, rideStep, RIDE_SCREEN } from './g2/ride';
 import type { Banner } from './g2/trouble';
 
 export const screens = ['title'] as const;
@@ -27,6 +23,7 @@ export interface TitleView {
 
 export const RIDE = 'menu.title.ride';
 export const MAIN_MENU = 'menu.title.main_menu';
+export const RESUME = 'menu.title.resume';
 
 /** The trouble whose banner the Title is composed with (exact rules H7: the browser refuses storage at the first launch). */
 export const STORAGE: Banner = 'storage';
@@ -51,14 +48,22 @@ export function momentOf(view: TitleView): TitleMoment {
   return view.fresh ? 'first_ride' : 'returning_main';
 }
 
-/**
- * Nothing of the account is shown on the Title: the file stands as composed, its pointed rule laid from the kit.
- * PICK (rule 24 (1); the look sample's line of research/round7/compose/STAND-INS.md Part 2, order 2.11
- * `divider`; the lead's ruling s2p, "each binder calls it once"): the rule under the game's name is the same
- * rule on the Title and on Main, and Main lays the kit's, so the Title lays it too and the lettering does not
- * change its rule at the press of MAIN MENU.
- */
-export const bind: Binder = pointed(() => undefined);
+const canResume = (view: TitleView) => !view.fresh && view.run && view.trouble !== HELD;
+
+export const bind: Binder = pointed((elements, ctx) => {
+  const view = ctx.view as TitleView | undefined;
+  if (!view || !canResume(view)) return;
+  const main = elements.find(el => el.text_key === MAIN_MENU);
+  if (!main?.box) return;
+  const [x, y, w, h] = main.box;
+  const gap = rules.shapes[ctx.file.shape].gap_min;
+  // The upright painting anchors the action at the foot; all others
+  // anchor it just below the lettering. Keep the pair off the rider.
+  const top = ctx.file.shape === 'upright_phone' ? y! - h! - gap : y!;
+  elements.splice(elements.indexOf(main), 1,
+    { ...main, name: 'RESUME', text_key: RESUME, box: [x!, top, w!, h!] },
+    { ...main, role: 'secondary', part: 'button.iron', style: 'button_on_iron', box: [x!, top + h! + gap, w!, h!] });
+});
 
 /**
  * The view of an account. PICK (GAME-PLAN-exact-rules.md l.141, I1, names "a fresh profile" and "a returning
@@ -79,6 +84,7 @@ export function viewOf(account: Kept, was?: TitleView): TitleView {
  * Main there as without it, for Main is read-only under that banner and starts nothing.
  */
 export function press(view: TitleView, control: string): Step<TitleView> | null {
+  if (control === RESUME && canResume(view)) return { kind: 'deed', view, deed: { type: 'resume' }, then: { screen: RIDE_SCREEN } };
   if (control === RIDE) return view.fresh && view.trouble !== HELD ? rideStep(view, firstRide(), view.run) : null;
   if (control === MAIN_MENU) return view.fresh ? null : { kind: 'open', view, screen: OPENS.main };
   if (control === 'back') return { kind: 'stay', view };

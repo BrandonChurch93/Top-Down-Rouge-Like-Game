@@ -1519,6 +1519,17 @@ export function createCore(options: CoreOptions): Core {
       if (now !== null && menu.moment !== null && now !== menu.moment && menu.moment !== saveForm(true) && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
+    // Unlike the other menus, Title opens without a road view. Its direct
+    // Resume must follow the live save even when no banner has changed.
+    if (menu.id === 'title' && (returning() || menuView !== undefined)) {
+      const fresh = !returning();
+      const run = !fresh && saves.canResume();
+      const before = menuView as { fresh: boolean; run: boolean } | undefined;
+      if (!before || before.fresh !== fresh || before.run !== run || carried(before) !== troubleNow()) {
+        menuView = laid({ fresh, run }, troubleNow());
+      }
+      return;
+    }
     if (carried(menuView) === troubleNow()) return;
     const road = roads[menu.id]!;
     const view = seen(menu.id, road, menuView);
