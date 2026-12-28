@@ -88,7 +88,14 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const rot = Math.atan2(dy, dx);
     const ux = dx / lane, uy = dy / lane;
     // how far the point has gone, and how much of the thrust's light is left
-    const out = lanceOutL(item);
+    // The Knight's jab and couch hit the entire capsule on their first live
+    // tick. Pull the shaft back only in recovery, leaving the light at contact.
+    // The Charge has its own clock and still uses the original extension.
+    const liveLane = item.look === 'knight_lance' && item.state === 'live';
+    const reach = liveLane ? lane + item.size * LANCE.cap : lanceOutL(item);
+    const pull = liveLane && item.endAt !== undefined && item.keptUntil !== undefined
+      ? clamp01(((sink.now ?? item.endAt) - item.endAt) / Math.max(1, item.keptUntil - item.endAt)) : 0;
+    const out = reach * (1 - (1 - LANCE.from) * thrown(pull));
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
     const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
     const tipL = Math.min(tip.wL * k, out);
@@ -102,7 +109,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
       if (share > 0) sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow * share, f.ax, f.ay, true);
     };
     // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
-    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
+    lay(`${LANCE_PART}/after`, after, item.x + ux * reach, item.y + uy * reach, reach, late * LANCE.after * brightness);
     // the streak from the knight to where the point begins, stretched along the lane; then the point
     lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
     lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
