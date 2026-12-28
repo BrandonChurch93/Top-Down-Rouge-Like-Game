@@ -28,7 +28,8 @@ import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import type { Rect } from '../../../src/ui/window-rule';
-import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried } from './g2-kit';
+import { referenceSize } from '../../../src/ui/window-rule';
+import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, composedOf } from './g2-kit';
 
 const FIRST = 1;
 const SEED = 1;
@@ -82,6 +83,56 @@ const chestOf1 = (elements: LayoutElement[]): LayoutElement | null => elements.f
 describe('the binder lays the landing\'s box at a peak the show counts, for the look to draw the chest from', () => {
   let sim: Sim;
   beforeAll(async () => { await widths(); sim = opened(); }, G2_READS_FILES_MS);
+
+  it('keeps reward cards off the moving lid, not only its final box (upright sample still4)', () => {
+    const files = carried(SCREEN);
+    const faults: string[] = [];
+    const checked = new Set<string>();
+    for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+      const sibling = (moment: string) => files.find(c => c.family === family && c.size === size && c.moment === moment)?.file ?? null;
+      for (const n of counts()) {
+        const { state, overlay } = chestOfCount(sim, n);
+        const page = (part: ShowPart, step: number) => {
+          const file = sibling(showMoment(part, overlay))!;
+          const elements = structuredClone(file.elements);
+          const at: ChestShowShares = { part, step, steps: STEPS, place: part === LOCK ? n - 1 : null, count: n, sinceFlash: null, rays: false, steady: false };
+          bind(elements, { screen: SCREEN, state, ui: counted(part, n, at), file, sibling });
+          const ref = referenceSize(file.shape);
+          const places = chestShowPlaces(composedOf(file, elements).depths ?? [], { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt });
+          return { places, at };
+        };
+        const { places: scene, at } = page(PEAK, 0);
+        if (!scene.chest || !scene.from) continue;
+        expect(scene.items).toHaveLength(n);
+        checked.add(family);
+        const { chest, from } = scene;
+        const fit = Math.min(chest.width / from.width, chest.height / from.height);
+        const rect = { x: chest.x + (chest.width - from.width * fit) / HALF, y: chest.y + (chest.height - from.height * fit) / HALF, width: from.width * fit, height: from.height * fit };
+        const lock = page(LOCK, STEPS - 1);
+        const painted = (r: Rect, moves: ChestShowMove[], depth: string) => {
+          const m = moves.find(move => move.depth === depth);
+          if (!m) return r;
+          return { x: m.about.x + (r.x - m.about.x) * m.sx + m.dx, y: m.about.y + (r.y - m.about.y) * m.sy + m.dy, width: r.width * m.sx, height: r.height * m.sy };
+        };
+        const last = painted(lock.places.chest!, chestShowLook(lock.at, lock.places).moves, CHEST_SHOW_DEPTHS.chest);
+        for (let step = 0; step <= Math.ceil(LOOK.peak.draw * STEPS); step++) {
+          const { moves } = chestShowLook({ ...at, step }, scene);
+          const lid = painted(rect, moves, CHEST_SHOW_DEPTHS.chest);
+          if (step === 0) for (const key of ['x', 'y', 'width', 'height'] as const)
+            expect(lid[key], `${family}${size} x${n}: jump in ${key} from last lock to peak`).toBeCloseTo(last[key], 3);
+          for (const item of scene.items) {
+            const card = painted(item.rect, moves, CHEST_SHOW_DEPTHS.place(item.place));
+            expect(card).toEqual(item.rect);
+            const overlap = Math.min(card.x + card.width, lid.x + lid.width) - Math.max(card.x, lid.x);
+            if (overlap > NEAR && card.y + card.height > lid.y + NEAR && card.y < lid.y + lid.height - NEAR)
+              faults.push(`${family}${size} x${n} step ${step} card ${item.place}: bottom ${card.y + card.height}, lid ${lid.y}`);
+          }
+        }
+      }
+    }
+    expect([...checked]).toEqual([...FAMILIES]);
+    expect(faults, faults.slice(0, 12).join('\n')).toEqual([]);
+  }, G2_READS_FILES_MS);
 
   it('in every window at the three Text sizes, for every count: a peak whose chest is drawn holds one mark of no paint with the box the chest has on the part before it; a still, a peak with no chest and every part before the peak hold none', () => {
     const all = carried(SCREEN);

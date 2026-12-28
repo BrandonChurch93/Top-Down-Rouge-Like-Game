@@ -66,6 +66,8 @@ export const CHEST_SHOW_DEPTHS = {
   chest: 'chest.show.chest',
   /** A mark of no paint at a peak: where the chest stood on the parts before it, the landing's box (the binder lays it). */
   from: 'chest.show.from',
+  /** The same box at the end of the last lock and the start of the peak. */
+  meet: 'chest.show.meet',
   under: 'chest.show.under',
   mid: 'chest.show.mid',
   over: 'chest.show.over',
@@ -81,6 +83,7 @@ export interface ChestShowPlaces {
   chest: Rect | null;
   /** At a peak: where the chest stood on the parts before it (the landing's box); absent or null where none is named. */
   from?: Rect | null;
+  meet?: Rect;
   items: ChestShowItem[];
   coin: Rect | null;
   /** The window as drawn. */
@@ -98,7 +101,8 @@ export function chestShowPlaces(depths: readonly { name: string; rect: Rect }[],
   }
   items.sort((a, b) => a.place - b.place);
   const from = of(CHEST_SHOW_DEPTHS.from);
-  return { chest: of(CHEST_SHOW_DEPTHS.chest), ...(from === null ? {} : { from }), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
+  const meet = of(CHEST_SHOW_DEPTHS.meet);
+  return { chest: of(CHEST_SHOW_DEPTHS.chest), ...(from === null ? {} : { from }), ...(meet ? { meet } : {}), items, coin: of(CHEST_SHOW_DEPTHS.coin), window };
 }
 
 /**
@@ -320,7 +324,17 @@ export function chestShowLook(at: ChestShowShares, places: ChestShowPlaces): Che
   // move takes the peak's first share, `LOOK.peak.draw`.
   // PICK (the ruling: "under Reduce Motion your pick"): nothing is drawn moving; it stands in its box at once.
   const stood = ((): Rect => {
-    const from = part === 'peak' ? places.from ?? null : null;
+    // Move the piece and the light at its mouth together. The final lock reaches the
+    // handoff on its last drawn frame, before full-size cards replace the tiles.
+    const meet = places.meet;
+    if (moving && part === 'lock' && meet && chest.width > 0) {
+      const u = smooth(at.step / Math.max(1, steps - 1));
+      const scale = lerp(1, meet.width / chest.width, u);
+      const dx = (meet.x - chest.x) * u, dy = (meet.y - chest.y) * u;
+      moves.push({ depth: CHEST, about: { x: chest.x, y: chest.y }, sx: scale, sy: scale, dx, dy, alpha: 1 });
+      return { x: chest.x + dx, y: chest.y + dy, width: chest.width * scale, height: chest.height * scale };
+    }
+    const from = part === 'peak' ? meet ?? places.from ?? null : null;
     if (from === null || !(from.width > 0 && from.height > 0)) return chest;
     const fit = Math.min(chest.width / from.width, chest.height / from.height);
     const rest: Rect = { x: chest.x + (chest.width - from.width * fit) / 2, y: chest.y + (chest.height - from.height * fit) / 2, width: from.width * fit, height: from.height * fit };
