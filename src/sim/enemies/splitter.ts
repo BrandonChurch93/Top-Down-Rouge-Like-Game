@@ -2,16 +2,15 @@
 // does, snaps a short box in front of it, and breaks into children when it is killed. Its cards: Shell Snap
 // (the regular), Elite Shell Snap (the elite), Split (either, on death) and Backlog Brood (the elite's second
 // group). The snap's box asks Keep a way out (l.39) with the land's place (takePlace below).
-// NOT BUILT: "It needs the front box to read along an open route" (l.329) beyond that asking; the husk's
-// Recovery (l.344, l.355) is a picture with no rule of the game in it.
+// The husk's Recovery (l.344, l.355) is a picture with no rule of the game in it.
 import { atan2, cos, sin } from '../../core/math';
 import { rosterChild, splitterChildren } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { addHazard } from '../contract/index';
+import { addHazard, firstHit, solidsOf } from '../contract/index';
 import type { BoxShape, Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, bearing, cardBox, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, shapeTouches, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { leaveSnag } from './landrule';
 import { cardOf, classOf, marked, num, tierNum, tougher, unmarked } from './reads';
 
@@ -127,6 +126,23 @@ function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf
   return cardBox(e.pos.x, e.pos.y, e.pos.x + k.dx * len, e.pos.y + k.dy * len, num(heading, 'boxWidth_L') / 2);
 }
 
+// The whole fixed box needs open floor (l.329), not just the line to the rider.
+// A solid either crosses an edge or lies inside. A swept disk would wrongly
+// round the ends, blocking a snap with a wall just beyond its far face.
+function openBox(state: State, box: BoxShape, dir: Vec): boolean {
+  const solids = solidsOf(state);
+  if (!solids.length) return true;
+  const { x, y, hx, hy, w } = box;
+  const nx = -dir.y * w, ny = dir.x * w;
+  for (const sign of [-1, 1]) {
+    const ax = x + sign * nx, ay = y + sign * ny;
+    const bx = x + sign * hx, by = y + sign * hy;
+    if (firstHit(solids, ax - hx, ay - hy, ax + hx, ay + hy) ||
+        firstHit(solids, bx - nx, by - ny, bx + nx, by + ny)) return false;
+  }
+  return !solids.some(s => shapeTouches(box, s.shape, 0));
+}
+
 /**
  * The warning's clearing (ENEMIES-behaviours.md l.697, "Drop their active and pending hazards and close the
  * arena for the boss"; ENEMIES-bosses.md l.69, "every ordinary enemy on the screen dies at once"): a brood
@@ -235,6 +251,14 @@ export const splitter: Hand = {
       return 'busy';
     }
     const heading = headingOf(e);
+    // A barrier can rise after lock. Drop the bite rather than moving its
+    // warning or laying a snag on the other side of the obstruction.
+    if ((k.st === 'tell' || k.st === 'strike') && !openBox(state, boxOf(e, heading), { x: k.dx, y: k.dy })) {
+      const clamp = hazardBy(state, k.hz);
+      if (clamp) clamp.phase = 'spent';
+      enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+      return 'busy';
+    }
     if (k.st === 'tell') {
       e.vel = { x: 0, y: 0 };
       if (!over(state, e)) return 'busy';
@@ -276,7 +300,11 @@ export const splitter: Hand = {
     }
     // "Rider at most 0.75 L in front" (l.317): a body that walks faces the rider, so in front is in range.
     if (tick < k.cds[0]! || inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
-    const inRange = (): boolean => dist(e.pos, state.rider.pos) <= num(heading, 'range_L');
+    const inRange = (): boolean => {
+      if (dist(e.pos, state.rider.pos) > num(heading, 'range_L')) return false;
+      const dir = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+      return openBox(state, boxOf(e, heading, { dx: dir.x, dy: dir.y }), dir);
+    };
     // Keep a way out (l.39): the box where it would be locked, from the tell's end through the strike, read
     // from where the body stands when it is asked.
     const laid = (): Laid[] => {

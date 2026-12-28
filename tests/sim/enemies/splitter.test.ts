@@ -141,6 +141,57 @@ describe('Shell Snap, Splitter', () => {
   });
 });
 
+describe('Shell Snap needs an open front box', () => {
+  it.each(['regular', 'elite'] as const)('%s cannot bite across a solid but snaps once it clears', form => {
+    const heading = form === 'elite' ? ELITE_SNAP : SNAP;
+    const ahead = num(heading, 'range_L');
+    const { bed, e } = bedWith(form, ahead);
+    const tell = bed.ctx.ticks(num(heading, 'tell_s'));
+    bed.state.field.solids = [{ id: 1, class: 'wall', shape: { kind: 'capsule', x: ahead / 2, y: 0, hx: 0, hy: 2, r: 0.01 } }];
+    bed.step(tell + 1);
+    expect(bed.touches).toHaveLength(0);
+    expect(keysOf(e).st).toBe('move');
+    expect(bed.seen.size).toBe(0);
+    bed.state.field.solids = [];
+    bed.step(tell + 1);
+    expect(bed.touches).toHaveLength(1);
+  });
+
+  it('checks the outer seam, not just the aim ray, and spends a clamp blocked during its tell', () => {
+    const { bed, e } = bedWith('elite', num(ELITE_SNAP, 'range_L'));
+    const edge = num(ELITE_SNAP, 'boxWidth_L') / 2;
+    const post = { kind: 'circle' as const, x: 0.8, y: edge + 0.05, r: 0.1 };
+    bed.state.field.solids = [{ id: 1, class: 'pillar', shape: post }];
+    bed.step();
+    expect(keysOf(e).st).toBe('move');
+    post.y += post.r;
+    bed.step();
+    expect(bed.hazardsOf(e)[0]?.mark?.kind).toBe('clamp');
+    post.y -= post.r;
+    bed.step(bed.ctx.ticks(num(ELITE_SNAP, 'tell_s')));
+    expect(bed.touches).toHaveLength(0);
+    expect(bed.hazardsOf(e)).toHaveLength(0);
+  });
+
+  it('leaves the lateral exit open and does not round the locked front through a post', () => {
+    const length = num(ELITE_SNAP, 'boxLength_L');
+    const { bed, e } = bedWith('elite', length * 0.8);
+    const post = { kind: 'circle' as const, x: length / 2, y: 0, r: 0.05 };
+    bed.state.field.solids = [{ id: 1, class: 'small', shape: post }];
+    bed.step();
+    expect(keysOf(e).st).toBe('move');
+    post.x = length + num(ELITE_SNAP, 'boxWidth_L') / 3;
+    bed.step();
+    const clamp = bed.hazardsOf(e)[0]!;
+    expect(clamp.mark?.shape).toEqual(clamp.shape);
+    bed.rider({ x: length / 2, y: num(ELITE_SNAP, 'boxWidth_L') + bed.ctx.data.number('rider_hurt_radius_L') });
+    bed.step(bed.ctx.ticks(num(ELITE_SNAP, 'tell_s')));
+    expect(clamp.phase).toBe('live');
+    expect(clamp.shape).toEqual(clamp.mark?.shape);
+    expect(bed.touches).toHaveLength(0);
+  });
+});
+
 describe('Elite Shell Snap, elite Splitter', () => {
   it('lays its Clamp box for the tell, snaps a Hit in it, and cools down after its recovery', () => {
     const { bed, e } = bedWith('elite', (num(SNAP, 'range_L') + num(ELITE_SNAP, 'range_L')) / 2);
