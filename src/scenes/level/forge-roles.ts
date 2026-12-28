@@ -26,6 +26,8 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
   const acts = loop.attack === 'barrel' || (cannon ? loop.attack === 'lob'
     : loop.attack === 'roll' || loop.attack === 'ring');
   if (action && acts) {
+    // The ordinary turn hold can point away from a newly locked ring.
+    if (cannon && loop.attack === 'lob' && loop.phase === 'tell') it.facing = Math.cos(loop.aim) < 0 ? -1 : 1;
     it.state = loop.phase;
     it.card = loop.card;
     it.stateSince = loop.from;
