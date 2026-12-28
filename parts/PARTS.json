@@ -159,8 +159,7 @@
       ],
       "parts": 72,
       "by_state": {
-        "built": 70,
-        "stand-in": 1,
+        "built": 71,
         "fallback": 1
       }
     },
@@ -260,8 +259,8 @@
       ],
       "parts": 148,
       "by_state": {
-        "stand-in": 42,
-        "built": 106
+        "stand-in": 41,
+        "built": 107
       }
     },
     {
@@ -376,8 +375,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 346,
-      "stand-in": 1944,
+      "built": 347,
+      "stand-in": 1943,
       "fallback": 13
     }
   },
@@ -951,7 +950,7 @@
     {"id":"credits.78","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"level_up.132","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"campaign_ending.61","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"level_up.131","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"level_up.131","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"boss_bar.132","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"boss_bar.133","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"built","file":null,"hash":null,"sample":true},
     {"id":"credits.79","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
