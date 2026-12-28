@@ -36,6 +36,16 @@ export function loadPlate(id: string) {
 export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: NonNullable<ReturnType<typeof loadPlate>>): void {
   const [visor, top] = plate.fit;
   ctx.save();
+  // The two fall paintings already carry the trailing plume, cape and raised
+  // arms. Fit only the helm and gorget around the neck in each cut.
+  if (name === 'rider/fall-1' || name === 'rider/fall-2') {
+    const grounded = name === 'rider/fall-2';
+    ctx.translate(grounded ? 45 : 53, grounded ? 11 : 80);
+    ctx.rotate(grounded ? -1.07 : -.63);
+    ctx.drawImage(plate.image, visor - 54, 118, 96, 76, -18, -13, 34, 27);
+    ctx.restore();
+    return;
+  }
   // The bow has sixteen extra rows above the same 173 x 126 seat.
   if (name.endsWith('knight-longbow')) ctx.translate(0, 16);
   // Separate outline and rise-light cuts still trace the old plume.
