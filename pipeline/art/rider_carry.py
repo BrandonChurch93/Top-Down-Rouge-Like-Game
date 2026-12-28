@@ -73,6 +73,10 @@ def build():
             weapon = Image.open(path).convert("RGBA")
         if weapon.size != SIZE or not weapon.getbbox():
             raise ValueError(f"bad carry cut: {path}")
+        if name == "spiked_flail":
+            # The live orbit paints the chain and damaging ball. Keep only
+            # the grip through its end ring, before deriving edge and rim.
+            weapon.paste((0, 0, 0, 0), (130, 0, *SIZE))
         rel = path.relative_to(ROOT).as_posix()
         pack["sources"][rel] = pack["originals"][rel] = digest(path.read_bytes())
         for prefix, layer in layers(base, weapon, ink).items():
