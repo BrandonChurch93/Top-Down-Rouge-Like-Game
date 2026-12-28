@@ -3,11 +3,51 @@
 import type { WorldPainter } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
+import { ticksOf } from '../../sim/contract/ticks';
+import { lineNumber } from '../bodies/plan';
+import { FLAG } from '../sheets/words';
 import { frameInfo, lay } from '../sheets/pack';
 import { deckOf, keepShare } from './layout';
 
 const part = 'floor-la3/';
 const unit = (value: number): number => value / 0x100000000;
+const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
+
+// ENEMIES-lords:211,858. The phase changes before the flukes hit. Leave the
+// plug seated through the crown lift; the next key exposes the bed.
+const basin: WorldPainter = (item, sink) => {
+  if (!item.lordRing) return;
+  const { x, y } = item.lordRing;
+  let drain = item.picture === 3 ? 1 : 0;
+  if (drain && item.state === 'break' && item.stateSince !== undefined && sink.now !== undefined) {
+    const t = sink.now - item.stateSince;
+    drain = t < gateKey ? 0 : item.flags & FLAG.reduceMotion ? 1 : Math.min(1, (t - gateKey) / gateKey);
+  }
+  // Four short, equally worn channels, never the directional T of B6.
+  if (drain) for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2;
+    const u = Math.cos(a), v = Math.sin(a);
+    sink.add('box', x + u * 1.87, y + v * 1.87, 2.54, .44, a, 0x201f1a, .51 * drain);
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 4; j++) {
+        const along = 1 + j * .61, across = side * .18;
+        sink.add('box', x + u * along - v * across, y + v * along + u * across,
+          .57, .11, a, (i + j) % 2 ? 0x928b74 : 0x787664, .57 * drain);
+      }
+    }
+    sink.picture(part + 'pool_' + i, x + u * 1.8, y + v * 1.8, 2.5, .27, a, 0xbad4cd, .65 * drain, .5, .5);
+  }
+  sink.add('disc', x, y, .86, .86, 0, 0x191e1a, .73);
+  const split = Math.min(1, drain * 4);
+  for (let i = 0; i < 8; i++) {
+    const a = (i + .5) * Math.PI / 4;
+    const gap = split * (i % 2 ? .34 : .46);
+    const px = x + gap * Math.cos(a), py = y + gap * Math.sin(a);
+    sink.add('sector', px, py, .84, .84, a, i % 2 ? 0x716e5c : 0x84816d, .68, .37, gap);
+    sink.add('sector', px, py, .75, .75, a, 0x37382e, .61, .37, .91);
+  }
+  sink.picture(part + 'pool_2', x, y, 7.4 - 6 * drain, 5.4 - 4.3 * drain, 0, 0xbdd6cf, .83, .5, .5);
+};
 
 export const paintMire: WorldPainter = (item, sink) => {
   const tile = part + 'base';
@@ -39,9 +79,11 @@ export const paintMire: WorldPainter = (item, sink) => {
   }
   const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
   scatter(4.4, 3, 124, .82, (x, y, h) => {
+    if (ring && Math.hypot(x - ring.x, y - ring.y) < 5) return;
     lay(sink, part + 'pool_' + h % 4, x, y, .78 + .55 * unit(h), !!(h & 32));
   });
   if (!deck) scatter(6.4, 2.5, 327, .58, (x, y, h) => {
+    if (ring && Math.hypot(x - ring.x, y - ring.y) < 5) return;
     const angle = h & 16 ? .47 : -.53;
     lay(sink, part + 'boards_' + h % 4, x, y, 1, false, angle);
   });
@@ -49,6 +91,7 @@ export const paintMire: WorldPainter = (item, sink) => {
     if (ring && Math.hypot(x - ring.x, y - ring.y) <= ring.r + 1) return;
     lay(sink, part + 'rush_' + h % 8, x, y, .56 + .4 * unit(h), !!(h & 32));
   });
+  if (ring) basin(item, sink);
   // The bridge is open along x. Rails and gates are separate solid items.
   const board = frameInfo(part + 'deck');
   if (deck && board) {
