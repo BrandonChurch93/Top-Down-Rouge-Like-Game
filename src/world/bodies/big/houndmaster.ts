@@ -5,6 +5,7 @@
 // and its head, laid by the marks' painter) and the hounds he calls (bodies of their own).
 import type { Card } from '../../../sim/enemies/elites/index';
 import type { EliteBody } from './elite';
+import { lashChain } from '../../marks/lash-chain';
 import { namedEliteBody } from './named';
 import type { PartName } from './plan';
 
@@ -19,7 +20,20 @@ function prefixOf(card: Card): string | undefined {
   return card.form === 'summon' ? 'kennel' : card.form === 'lash' ? 'lash' : undefined;
 }
 
+// Gauntlet at the root of the three painted tethers, in each strike key's
+// own frame. Mirror, squash and rotate about the same anchor as the sprite.
+const grips = [[.69, .19], [.71, .21], [.76, .30], [.74, .42]] as const;
+const heldDetail: NonNullable<EliteBody['heldDetail']> = (sink, item, pose, frame, scale) => {
+  if (pose.clip !== 'lash-strike') return;
+  const [u, v] = grips[pose.key]!;
+  const x = (u - frame.ax) * frame.wL * item.facing * scale;
+  const y = (v - frame.ay) * frame.hL * (1 + pose.squash) * scale;
+  const a = pose.tilt * item.facing, c = Math.cos(a), s = Math.sin(a);
+  // Only the drop to the planted origin. The mark owns all travelling links.
+  lashChain(sink, item.x + x*c - y*s, item.y + x*s + y*c, item.x, item.y, .55 * scale);
+};
+
 /** His body of a part: the clips of its keys on the plan's times and his cards' (./named.ts). */
 export function houndmasterBody(part: PartName = HOUNDMASTER_PART): EliteBody {
-  return namedEliteBody(part, prefixOf);
+  return { ...namedEliteBody(part, prefixOf), heldDetail };
 }

@@ -20,7 +20,7 @@ import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import { noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
-import type { FrameBook, Line } from '../regular';
+import type { FrameBook, FrameFacts, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
 import { hitPulseRgb } from './plan';
@@ -271,6 +271,7 @@ const RING_ROUND: readonly (readonly [number, number])[] = Array.from({ length: 
 export const eliteRingSteps = RING_STEPS;
 
 export interface EliteBody {
+  readonly heldDetail?: (sink: WorldSink, item: WorldItem, pose: ElitePose, frame: FrameFacts, scale: number) => void;
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
   /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/rim-...` and, in a pack that still stores a key's white shape, `<part>/flash-...` (shape.ts). */
@@ -368,6 +369,7 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     // ONE picture and no `edge-` frame is asked of the book (the pack holds none of a baked part).
     if (f.baked !== true) lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
+    body.heldDetail?.(sink, item, pose, f, scale);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047); under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
