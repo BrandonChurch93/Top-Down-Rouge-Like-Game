@@ -1,17 +1,17 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { cos, hypot, sin } from '../core/math';
 import { settingNumber } from '../data/settings';
-import { RUNNER_KEY, runnerOwn } from '../sim/boss/runner';
-import { BRAMBLE_CUTOFF_KEY, cutoffOwn } from '../sim/boss/runner-la2';
+import type { RunnerOwn } from '../sim/boss/runner';
+import type { CutoffOwn } from '../sim/boss/runner-la2';
 import type { BossFight, Enemy, Vec } from '../sim/contract/index';
 
 export type HartHinge = 'latched' | 'ready' | 'open';
 
 export function hartHinge(fight: BossFight | null, body: Enemy, now: number, rider: Vec): HartHinge | undefined {
-  if (!fight?.ring || fight.enemyId !== body.id || body.gone ||
-    !fight.own[BRAMBLE_CUTOFF_KEY] || !fight.own[RUNNER_KEY]) return undefined;
-  const link = cutoffOwn(fight), runner = runnerOwn(fight);
-  if (runner.leaving || now < link.from || now >= link.until) return undefined;
+  if (!fight?.ring || fight.enemyId !== body.id || body.gone) return undefined;
+  const link = fight.own['runner.la2'] as unknown as Readonly<CutoffOwn> | undefined;
+  const runner = fight.own['runner'] as unknown as Readonly<RunnerOwn> | undefined;
+  if (!link || !runner || runner.leaving || now < link.from || now >= link.until) return undefined;
   if (link.hinge) return 'open';
   // Match the Runner's side test, not the sprite facing or the arrow at
   // the row's end. Only the hit seam can actually release the clasp.
