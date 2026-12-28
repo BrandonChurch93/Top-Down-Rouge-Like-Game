@@ -161,6 +161,25 @@ function walk(window: string, family: string) {
 }
 
 describe('Loadout mounted preview', () => {
+  it('returns from Outfitter with the worn helm and dyed plate on the chosen beast', async () => {
+    await widths();
+    const account = emptyKept();
+    const core = makeCore('wide', undefined, undefined, {
+      ...account, unlocks: { ...account.unlocks, mounts: [WON], cosmetics: ['armour_lion_knight', 'dye_azure_and_gold'] },
+    });
+    core.openScreen('title', 'returning_main');
+    for (const id of ['menu.title.main_menu', 'level_select', 'menu.map.enter', 'menu.land.start', mountTile(WON)]) expect(core.act(id)).not.toBe('none');
+    const before = composed(core).controls;
+    for (const id of [OUTFITTER, 'menu.outfitter.look.armour_lion_knight', 'menu.outfitter.equip', 'menu.store.tab_dyes',
+      'menu.outfitter.look.dye_azure_and_gold', 'menu.outfitter.equip', 'back']) expect(core.act(id)).not.toBe('none');
+    const page = composed(core);
+    expect(page.controls).toEqual(before);
+    expect(page.items.some(i => i.kind === 'rect' && i.piece?.part === 'picture.' + WON)).toBe(true);
+    expect(page.items.some(i => i.kind === 'text' && i.text === nameOf('armour_lion_knight'))).toBe(true);
+    const worn = pictures(page).map(p => p.art.address).filter(a => a.startsWith('assets/outfit/loadout/'));
+    expect(worn).toEqual(['dye_azure_and_gold', 'armour_lion_knight-helm', 'armour_lion_knight-head'].map(id => 'assets/outfit/loadout/' + id + '.webp'));
+  });
+
   it('keeps the equipped species on the stone through picks and returns', async () => {
     await widths();
     expect(STARTERS).toEqual([SWORD, LANCE, 'spiked_flail', BOW]);

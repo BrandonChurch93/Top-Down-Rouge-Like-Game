@@ -15,6 +15,7 @@ import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
 import { mountedFigure, wearPortraits } from './g2/portraits';
+import { dressPreview } from './g2/loadout-rider';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -131,6 +132,7 @@ export interface LoadoutView {
   /** The starter and the mount equipped: the ride's. */
   starter: string;
   mount: string;
+  look?: Kept['look'];
   /** The starters owned and the mounts won, by id. */
   starters: readonly string[];
   mounts: readonly string[];
@@ -228,9 +230,11 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
 }
 
 /** A locked tile can have focus, but only the equipped species belongs on the stone. */
-function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn'>): void {
+function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn' | 'look'>): void {
   const preview = named(elements, 'preview rider, mount and weapon');
-  if (preview !== null) mountedFigure(preview, view.mount, turnOf(view));
+  if (preview === null) return;
+  mountedFigure(preview, view.mount, turnOf(view));
+  if (view.look) dressPreview(elements, preview, view.mount, view.look);
 }
 
 /**
@@ -315,6 +319,7 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const revealed = account.revealed ?? [];
   const found = FOUND.filter((id) => revealed.includes(id) && !account.unlocks.weapons.includes(id));
   const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true, found };
+  if (account.look.Armour || account.look.Dyes) view.look = account.look;
   return was?.turn === undefined ? view : { ...view, turn: was.turn };
 }
 
