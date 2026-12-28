@@ -42,6 +42,7 @@ let style: ReturnType<typeof styles> | undefined;
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
+  const baseKey = key;
   const s = style ??= styles();
   const now = sink.now ?? 0;
   const dead = item.deadAt !== undefined;
@@ -90,9 +91,21 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (dead && age >= life) return;
     const stop = big && !lord ? s.stop : 0;
     const fall = !dead ? phase : lord ? 1 : clamp((age - stop) / Math.max(1, life - stop));
-    lean = quiet ? 0 : -0.95 * fall * fall;
-    stretch -= (quiet ? 0.12 : 0.57) * fall;
-    lift *= 1 - fall;
+    // Keep the struck pose through hitstop. All phases share a fallen cut
+    // on the original footprint. It is already folded, so settle it at the
+    // feet instead of flattening and rotating it a second time.
+    const landing = 0.35;
+    const down = fall >= landing ? frameInfo(baseKey + '_fall') : undefined;
+    if (down && down.w > 0 && down.h > 0) {
+      key = baseKey + '_fall';
+      frame = anchor = down;
+      lift = 0;
+      if (!quiet) stretch -= 0.08 * (1 - clamp((fall - landing) / 0.22));
+    } else {
+      lean = quiet ? 0 : -0.95 * fall * fall;
+      stretch -= (quiet ? 0.12 : 0.57) * fall;
+      lift *= 1 - fall;
+    }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
   } else if (!held) {
     const speed = item.speed ?? 0;
