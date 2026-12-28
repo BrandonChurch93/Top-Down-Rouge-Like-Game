@@ -181,6 +181,29 @@
    "height": 762,
    "bytes": 436712,
    "sha256": "31f20cc95b2469b0d08a29eac76f01bb5087937b6581d7b6320694b01370b2e6"
+  },
+  {
+   "file": "field-la2-open.webp",
+   "width": 326,
+   "height": 720,
+   "bytes": 244412,
+   "sha256": "6b1e0b7919bd8c0d4f953d8d6b219cdc524df49a17482a4af22aab1e394b611f",
+   "group": "lord-finale"
+  },
+  {
+   "file": "field-la2-boss-open.webp",
+   "width": 326,
+   "height": 1717,
+   "bytes": 475664,
+   "sha256": "b7cb8328fb6887641c4b289527ced324b6f6fb284cda856d89bc00fe8fc7928d"
+  },
+  {
+   "file": "field-la2-dread-boss-open.webp",
+   "width": 326,
+   "height": 1717,
+   "bytes": 491440,
+   "sha256": "e05ab8b88799199692224d3c9a6daf9d41125be27671d2aa153cc1246a966fc3",
+   "group": "field-dread"
   }
  ],
  "parts": {
@@ -9003,6 +9026,234 @@
     "pipeline/art/veteran_la2.py",
     "assets-src/field-la2/chiefs/enemy_la2_elder_briar_witch_tell.png"
    ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_open": {
+   "sheet": 23,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_open.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase2_open": {
+   "sheet": 23,
+   "x": 3,
+   "y": 243,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_open.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase3_open": {
+   "sheet": 23,
+   "x": 3,
+   "y": 483,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_open.png"
+   ]
+  },
+  "field-la2/enemy_la2_rotcap_sporemother_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother.png"
+   ]
+  },
+  "field-la2/enemy_la2_wolfmother_thane_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 329,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane.png"
+   ]
+  },
+  "field-la2/enemy_la2_briar_huntmistress_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress.png"
+   ]
+  },
+  "field-la2/enemy_la2_hollow_sentinel_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel.png"
+   ]
+  },
+  "field-la2/enemy_la2_reliquary_hart_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 1247,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart.png"
+   ]
+  },
+  "field-la2/enemy_la2_hollowmoon_owl_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 1491,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_rotcap_sporemother_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_wolfmother_thane_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 329,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_briar_huntmistress_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollow_sentinel_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_reliquary_hart_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 1247,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollowmoon_owl_open": {
+   "sheet": 25,
+   "x": 3,
+   "y": 1491,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/boss_open_la2.py",
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl.png"
+   ]
   }
  },
  "looks": [
@@ -9755,7 +10006,11 @@
   "pipeline/art/arena_la2.py": "1f7cb24dd710951c890b85ec4427bb94b6e135d934ee8caaf9915f48e39025fc",
   "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32",
   "pipeline/art/dread_la2.py": "24923fc8ef0d953009e6a174f8ab85041913e81edaa3a310a00e48bb0128a639",
-  "pipeline/art/veteran_la2.py": "f77d5ac36440a2f98b6edea7e20ec4aea2993a60c88cf248eec960ac5fd707ee"
+  "pipeline/art/veteran_la2.py": "f77d5ac36440a2f98b6edea7e20ec4aea2993a60c88cf248eec960ac5fd707ee",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_open.png": "8166ebf08d575a7dea6aa2ccac9c1e441b56bb990657a3fdfe1dbc1ff210ea60",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_open.png": "cbe836a5b55b4385afdfa8c3a30486731a71fbbc4f6548bbd2a94160faae1c70",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_open.png": "8d329cb1ad8c4f6e75652eef2168221d90cb81c8a48d5aeb7191ad0b746a8915",
+  "pipeline/art/boss_open_la2.py": "15a27863618750f26ce105b31caf51159b6caf08d3a79cc4fca201cae5b04e01"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -9914,7 +10169,11 @@
   "pipeline/art/arena_la2.py": "1f7cb24dd710951c890b85ec4427bb94b6e135d934ee8caaf9915f48e39025fc",
   "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32",
   "pipeline/art/dread_la2.py": "24923fc8ef0d953009e6a174f8ab85041913e81edaa3a310a00e48bb0128a639",
-  "pipeline/art/veteran_la2.py": "f77d5ac36440a2f98b6edea7e20ec4aea2993a60c88cf248eec960ac5fd707ee"
+  "pipeline/art/veteran_la2.py": "f77d5ac36440a2f98b6edea7e20ec4aea2993a60c88cf248eec960ac5fd707ee",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_open.png": "8166ebf08d575a7dea6aa2ccac9c1e441b56bb990657a3fdfe1dbc1ff210ea60",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2_open.png": "cbe836a5b55b4385afdfa8c3a30486731a71fbbc4f6548bbd2a94160faae1c70",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_open.png": "8d329cb1ad8c4f6e75652eef2168221d90cb81c8a48d5aeb7191ad0b746a8915",
+  "pipeline/art/boss_open_la2.py": "15a27863618750f26ce105b31caf51159b6caf08d3a79cc4fca201cae5b04e01"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -9958,18 +10217,20 @@
     "finale-la2"
    ],
    "sheets": [
-    20
+    20,
+    23
    ],
-   "memoryBytes": 1877760
+   "memoryBytes": 2816640
   },
   "field-dread": {
    "parts": [
     "field-la2-dread"
    ],
    "sheets": [
-    21
+    21,
+    25
    ],
-   "memoryBytes": 8709336
+   "memoryBytes": 10948304
   },
   "field-veteran": {
    "parts": [
@@ -9981,5 +10242,5 @@
    "memoryBytes": 1987296
   }
  },
- "memoryBytes": 88905996
+ "memoryBytes": 94322812
 }

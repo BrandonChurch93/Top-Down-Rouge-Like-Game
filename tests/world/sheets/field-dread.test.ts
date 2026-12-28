@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { buildData } from '../../../src/sim/contract/index';
+import { bodyId } from '../../../src/sim/enemies/bodies';
 import { groupsOf } from '../../../src/world/sheets/levels';
 import { drop, dropGroup, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
 
@@ -8,6 +10,7 @@ const packOf = (land: string): PackJson =>
   JSON.parse(readFileSync(`public/assets/${land}/pack.json`, 'utf8')) as PackJson;
 
 it('follows the first stronger fight in each land, not the regular tier threshold', () => {
+  const data = buildData();
   for (const n of [2, 3, 4, 5, 6, 7, 8]) {
     const land = 'la' + n;
     const pack = packOf(land);
@@ -17,7 +20,12 @@ it('follows the first stronger fight in each land, not the regular tier threshol
     expect(groups?.filter(g => g === dread)).toEqual([dread]);
     expect(groupsOf(pack, land + '.10')).toEqual(expect.arrayContaining([dread, 'lord-finale']));
     const keys = Object.keys(pack.frames).filter(k => k.startsWith('field-' + land + '-dread/'));
-    expect(keys).toHaveLength(24);
+    const roster = data.tables.levels.find(row => row.number === n)!.bosses;
+    const bosses = roster.map(row => bodyId(data, land.toUpperCase(), row['Name']!.raw.replace(/ \(WN\)$/, '')));
+    expect(new Set(bosses).size).toBe(6);
+    const expected = bosses.flatMap(id => ['', '_tell', '_strike', '_fall', '_open']
+      .map(pose => `field-${land}-dread/${id}${pose}`));
+    expect(keys.sort()).toEqual(expected.sort());
     hold(pack, groups);
     try {
       for (const key of keys) {
@@ -25,9 +33,18 @@ it('follows the first stronger fight in each land, not the regular tier threshol
         const { w, h, wL, hL, ax, ay } = plain;
         expect(frameInfo(key)).toMatchObject({ w, h, wL, hL, ax, ay });
       }
+      for (const id of bosses) {
+        for (const variant of ['', '-dread']) {
+          const base = `field-${land}${variant}/${id}`;
+          const { w, h, wL, hL, ax, ay } = frameInfo(base)!;
+          expect(frameInfo(base + '_open')).toMatchObject({ w, h, wL, hL, ax, ay });
+        }
+      }
       dropGroup(pack, dread);
-      expect(frameInfo(keys[0]!)).toBeNull();
-      expect(frameInfo(keys[0]!.replace('-dread/', '/'))).not.toBeNull();
+      for (const key of keys) {
+        expect(frameInfo(key)).toBeNull();
+        expect(frameInfo(key.replace('-dread/', '/'))).not.toBeNull();
+      }
     } finally { drop(pack); }
   }
 });
