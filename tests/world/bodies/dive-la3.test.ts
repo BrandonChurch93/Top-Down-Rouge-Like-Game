@@ -1,0 +1,56 @@
+import { expect, it } from 'vitest';
+import { bendWeight } from '../../../src/scenes/level/bend';
+import { sharedStatus } from '../../../src/sim/contract/index';
+import { bodyId } from '../../../src/sim/enemies/index';
+import { diveBendLA3 } from '../../../src/world/bodies/dive-la3';
+import { FLAG } from '../../../src/world/sheets/words';
+import { makeBed } from '../../sim/enemies/driver';
+import { item, recorder } from '../marks/raster';
+
+function cast(tough: boolean) {
+  const bed = makeBed(undefined, undefined, tough ? 'LA3.6' : 'LA3.4');
+  const rider = bed.state.rider.pos;
+  const face = tough ? -1 : 1;
+  const e = bed.put(bodyId(bed.data, 'LA3', 'Plague Mosquito'), 'regular', { x: rider.x - face*2.5, y: rider.y });
+  for (let i = 0; !e.act && i < bed.ctx.ticks(4); i++) bed.step();
+  expect(e.act?.state).toBe('tell');
+  const ring = bed.state.hazards.find(h => h.ownerId === e.id && h.mark?.kind === 'dive')!;
+  const draw = (flags = 0) => {
+    const a = e.act!;
+    const picture = item('enemy', { form: e.form, look: e.body, state: a.state, stateSince: a.since,
+      until: a.until, card: a.card, angle: Math.atan2(a.dir.y, a.dir.x), flags });
+    const key = 'field-la3' + (tough ? '-tough/' : '/') + e.body + (a.state === 'tell' ? '_tell' : '_strike');
+    return diveBendLA3(picture, recorder(0, bed.state.clock.tick).sink, key, 0, 0, face, 1, 0);
+  };
+  return { bed, e, face, ring, draw };
+}
+
+it.each([false, true])('keeps the painted needle airborne until the actual Dive landing tick (tough: %s)', tough => {
+  const { bed, e, face, ring, draw } = cast(tough);
+  bed.step(e.act!.until - bed.state.clock.tick - 1);
+  expect(draw()!.dx * face).toBeLessThan(0);
+  expect(draw(FLAG.reduceMotion)).toBeUndefined();
+  bed.step();
+  expect(e.act?.state).toBe('strike');
+  let height = Infinity;
+  while (bed.state.clock.tick < ring.liveAt) {
+    const b = draw()!;
+    const lift = -b.dy * bendWeight(b, 0);
+    expect(lift).toBeGreaterThan(0);
+    expect(lift).toBeLessThan(height);
+    height = lift;
+    bed.step();
+  }
+  expect(ring.phase).toBe('live');
+  expect(bendWeight(draw()!, 0)).toBe(0);
+});
+
+it('drops a cancelled swoop even when the field retains the strike cut', () => {
+  const { bed, e, ring, draw } = cast(false);
+  bed.step(e.act!.until - bed.state.clock.tick);
+  sharedStatus(e).rootUntil = ring.liveAt + 1;
+  bed.step();
+  expect(ring.phase).toBe('spent');
+  expect(e.act?.state).toBe('recover');
+  expect(draw()).toBeUndefined();
+});
