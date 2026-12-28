@@ -13,6 +13,27 @@ export function rakingPair(it: WorldItem, card: Card, sink: WorldSink): void {
   const { x, y, dir, half, r } = card;
   if (!(r > 0 && half > 0) || !Number.isFinite(x + y + dir + half + r)) return;
   const t = it.flags & REDUCE_MOTION_BIT ? .5 : Math.min(1, (now - liveAt) / (endAt - liveAt) * 1.4);
+  if (it.contactLand === 'LA2') {
+    // EN12: both gnarled hands rake inward on each lock. Keep the
+    // shorter outer talons behind the long, pale inner ones.
+    const open = (1-t)**2;
+    for (const side of [-1, 1]) {
+      const knuckle = dir + side*half*(.38 + .12*open);
+      const base = (.54 - .12*open)*r;
+      sink.add('sector', x, y, base, base, knuckle, 0x170f0c, 1, half*.32, .55);
+      sink.add('sector', x, y, base*.96, base*.96, knuckle, 0x865734, 1, half*.23, .65);
+      for (const outer of [false, true]) {
+        const turn = knuckle + side*half*(outer ? .17 : -.17);
+        const length = (outer ? .33 : .45)*r;
+        const width = Math.min(.135*r, base*.48*Math.min(half, .5));
+        const d = base*.84 + length/2;
+        const px = x + d*Math.cos(turn), py = y + d*Math.sin(turn);
+        sink.add('tri', px, py, length, width, turn, 0x170f0c, 1);
+        sink.add('tri', px, py, length*.73, width*.57, turn, outer ? 0xc09661 : 0xf2d6ae, 1);
+      }
+    }
+    return;
+  }
   const hand = pickWord('elite_boar_raider_weapon_hand') === 'right' ? 1 : -1;
   const side = Math.cos(dir) < 0 ? -hand : hand;
   const bearing = dir + side*half*.55*Math.cos(Math.PI*t);
