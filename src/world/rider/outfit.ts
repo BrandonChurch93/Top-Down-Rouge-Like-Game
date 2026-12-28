@@ -127,9 +127,10 @@ export class RiderOutfit {
     const fallback = feather ? null : original;
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
-    const helmet = (mounted || accent) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    const falling = name === 'rider/fall-1' || name === 'rider/fall-2';
+    const helmet = (mounted || accent || falling) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet && !split) return original;
-    const metal = mounted || name.startsWith('rider/fall-');
+    const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     if (!palette && !fabric && !feather && !split) return original;
