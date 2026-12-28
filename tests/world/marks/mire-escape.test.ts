@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STEER_GRID } from '../../../src/sim/contract/index';
-import { bileFade, lingeringBile } from '../../../src/world/marks/lingering-bile';
+import { lingeringBile } from '../../../src/world/marks/lingering-bile';
+import { warning } from '../../../src/world/marks/paint';
 import { start } from '../../sim/integration/bed';
 import { LOOP_MS, made, put, standOutStart, step } from '../../sim/weapons/made_loop';
 import { recorder } from './raster';
@@ -43,7 +44,7 @@ it('the War Wolf rides clear of a Marsh Leech landing and sees only draining bil
     expect(marks).toHaveLength(1);
     expect(marks[0]).toMatchObject({ kind: 'warning', look: 'neutral', x, y, endAt, keptUntil: endAt + duration });
     const rec = recorder(.01, state.clock.tick);
-    expect(bileFade(marks[0]!, { ...rec.sink, flashing: 'on' })).toBe(true);
+    warning(marks[0]!, { ...rec.sink, flashing: 'on' });
     expect(rec.parts.every(p => p.shape === 'disc' && Math.hypot(p.x-x, p.y-y) + Math.max(p.sx, p.sy) < r)).toBe(true);
     const wet = rec.parts.reduce((sum, p) => sum + p.sx * p.sy * p.alpha, 0);
     expect(wet).toBeGreaterThan(0);

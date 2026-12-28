@@ -16,7 +16,7 @@ import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
 import { cinderFall } from './cinder-fall';
 import { comingRidge } from './coming-ridge';
-import { lingeringBile } from './lingering-bile';
+import { bileFade, lingeringBile } from './lingering-bile';
 import { shatterShards } from './shatter-shards';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
@@ -1927,6 +1927,7 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
       entryMark(it, into, entry && ENTRY_BROAD.inGame);
       return;
     }
+    if (it.look === NEUTRAL_LOOK && bileFade(it, into)) return;
     if (it.look === NEUTRAL_LOOK && formationStep(it, into, rim.dark)) return;
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
