@@ -9,7 +9,7 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   const { liveBox, liveAt, endAt } = it;
   const now = sink.now;
   if (it.card !== ram || it.kind !== 'hazard' || it.form !== 'live' || it.mark !== 'lane' ||
-      it.seen || it.line || it.edges || it.lordMark || it.rushLand || it.contactLand ||
+      it.seen || it.line || it.edges || it.lordMark || it.rushLand || !it.contactLand ||
       !liveBox || card.kind !== 'lane' || !card.square ||
       liveAt === undefined || endAt === undefined || now === undefined || !(liveAt <= now && now < endAt)) return;
 
@@ -25,11 +25,58 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   const depth = short ? w : half, width = short ? half : w;
   const c = Math.cos(angle), s = Math.sin(angle);
   const ink = 0x23191a, iron = 0x867369, light = 0xffde9d;
-  // EN2-2's riveted wedge. Leave the centre wash and both rear corners exposed.
-  function plate(shape: 'tri' | 'box' | 'disc', u: number, v: number, du: number, dv: number, rgb: number) {
+  // Keep every piece in the contact frame, even when the depth is a sliver.
+  function plate(shape: 'tri' | 'box' | 'disc' | 'annulus', u: number, v: number, du: number, dv: number, rgb: number, hole = 0) {
     sink.add(shape, x + u*depth*c - v*width*s, y + u*depth*s + v*width*c,
-      du*depth, dv*width, angle, rgb, 1);
+      du*depth, dv*width, angle, rgb, 1, hole);
   }
+  if (it.contactLand === 'LA4') {
+    // Dune Scorpion: bronze shells taper into unequal, split obsidian claws.
+    for (const side of [-1, 1]) {
+      plate('disc', .26, side*.54, .32, .39, ink);
+      plate('disc', .25, side*.54, .24, .32, 0xb77539);
+      plate('tri', .63, side*.71, .70, .42, ink);
+      plate('tri', .60, side*.71, .53, .25, light);
+      plate('tri', .54, side*.38, .55, .37, ink);
+      plate('tri', .51, side*.38, .43, .19, 0xd69954);
+    }
+    return;
+  }
+  if (it.contactLand === 'LA5') {
+    // Glacial Ram: the two frost-blue curls turn in under their bronze bands.
+    for (const side of [-1, 1]) {
+      plate('annulus', .50, side*.50, .47, .44, 0x19202a, .32);
+      plate('annulus', .50, side*.50, .40, .37, 0x81bcd4, .52);
+      plate('tri', .42, side*.43, .51, .28, 0xe2fbff);
+      plate('box', .52, side*.78, .14, .26, 0x94613d);
+      plate('box', .50, side*.78, .04, .21, light);
+    }
+    return;
+  }
+  if (it.contactLand === 'LA6') {
+    // Iron Juggernaut: the fire shows between bars, under the projecting brow.
+    plate('box', .40, 0, .74, 1.59, ink);
+    for (const bar of [-2, -1, 0, 1, 2]) {
+      plate('box', .39, bar*.29, .51, .14, 0xd44917);
+      plate('box', .48, bar*.29, .28, .07, 0xffb337);
+    }
+    plate('tri', .79, 0, .39, 1.83, ink);
+    plate('tri', .77, 0, .27, 1.54, iron);
+    plate('tri', .75, -.23, .18, .78, light);
+    return;
+  }
+  if (it.contactLand === 'LA8') {
+    // Dawn Lancer: dark haft, square gold socket and a long faceted point.
+    plate('box', .02, 0, .91, .21, 0x15131e);
+    plate('tri', .53, 0, .92, .63, ink);
+    plate('tri', .51, 0, .78, .46, 0xb87930);
+    plate('tri', .48, -.045, .66, .16, light);
+    plate('box', .04, 0, .19, .54, ink);
+    plate('box', .04, 0, .10, .42, 0xe7ad53);
+    return;
+  }
+  if (it.contactLand !== 'LA1') return;
+  // EN2-2's riveted wedge. Leave the centre wash and both rear corners exposed.
   plate('tri', .56, 0, .84, 1.88, ink);
   plate('tri', .54, 0, .66, 1.55, iron);
   plate('tri', .53, -.12, .54, .66, light);
