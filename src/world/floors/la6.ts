@@ -2,7 +2,7 @@
 import type { WorldPainter } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
-import { ANY, frameInfo, lay, paint } from '../index';
+import { frameInfo, lay } from '../index';
 import { BASE_LAY, KEEP } from './look';
 
 const BASE = 'floor-la6/base';
@@ -56,8 +56,3 @@ export const paintAshGround: WorldPainter = (item, sink) => {
     lay(sink, fissure, x, y, SCALE, false, angle + Math.PI / 2, 0xffffff, 0.76);
   }
 };
-
-/** Called by paintFloors on integration. No fallback for another land and no permanent registration. */
-export function paintAshFloor(): void {
-  paint('la6', 'ground', 'LA6', ANY, paintAshGround);
-}

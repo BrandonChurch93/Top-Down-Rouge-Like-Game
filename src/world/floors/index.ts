@@ -8,13 +8,14 @@ import { paintBlackwood } from './blackwood';
 import { paintFrostpeak } from './frostpeak';
 import { paintGloaming } from './gloaming';
 import { paintHighdawn } from './highdawn';
-import { paintAshFloor } from './la6';
+import { paintAshGround } from './la6';
+import { paintMire } from './mire';
 import { paintScorched } from './scorched';
 import { PACK, TILE_L, UNDER, deckOf, feetOf, floor, type Deck, type Foot } from './layout';
 import { paintRaisedSolids } from './raised';
 import { paintRingWalls } from './ring-wall';
-import { paintSolids, pillarShadows } from './solids';
-import { paintThings } from './things';
+import { paintObstacles, paintSolids, pillarShadows } from './solids';
+import { paintBreakables, paintThings } from './things';
 
 const WHITE = 0xffffff;
 
@@ -68,12 +69,17 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
  */
 export function paintFloors(): void {
   for (const land of LANDS) paint(PACK, 'ground', land, ANY, paintGround);
-  paint('la2', 'ground', 'LA2', ANY, paintBlackwood);
-  paint('la4', 'ground', 'LA4', ANY, paintScorched);
-  paint('la5', 'ground', 'LA5', ANY, paintFrostpeak);
-  paintAshFloor();
-  paint('la7', 'ground', 'LA7', ANY, paintGloaming);
-  paint('la8', 'ground', 'LA8', ANY, paintHighdawn);
+  const grounds = { la2: paintBlackwood, la3: paintMire, la4: paintScorched, la5: paintFrostpeak,
+    la6: paintAshGround, la7: paintGloaming, la8: paintHighdawn };
+  for (const [pack, ground] of Object.entries(grounds)) {
+    paint(pack, 'ground', pack.toUpperCase(), ANY, (item, sink) => {
+      ground(item, sink);
+      const feet = feetOfGround(item);
+      if (feet) pillarShadows(sink, feet, item.x, item.y, item.x2, item.y2);
+    });
+    paintBreakables(pack);
+    paintObstacles(pack);
+  }
   // the things that lie on it (things.ts): the props, the gems, the gold
   paintThings();
   // the solid props that stand on it (solids.ts): the pillar, the tower, the wall

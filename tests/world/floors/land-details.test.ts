@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
+import { holdSide } from '../../../src/world/sheets/load';
+import { SHADOW_FRAME } from '../../../src/world/floors/things';
+
+// Enter successive shipped packs: finding a painter is not sufficient if it
+// still points to the previous land's frames, or its foot paints over danger.
+vi.mock('pixi.js', () => ({
+  Assets: { load: async () => ({ source: { autoGarbageCollect: true } }), unload: async () => undefined },
+  Rectangle: class {}, Texture: class { destroy(): void {} }, ImageSource: class {},
+}));
+
+function draw(kind: 'solid' | 'prop', look: string, form = '', extra: Partial<WorldItem> = {}) {
+  const pictures: string[] = [];
+  const sink = {
+    add: () => undefined,
+    picture(name: string, _x: number, _y: number, w: number, h: number, rot: number, _tint: number, a: number) {
+      expect(frameInfo(name), name).not.toBeNull();
+      if (look === 'long') expect(Math.abs(rot)).toBeCloseTo(Math.PI / 2);
+      if (w && h && a > 0) pictures.push(name);
+    },
+  } as unknown as WorldSink;
+  const paint = lookFor(kind, look, form);
+  expect(paint, look + '/' + form).not.toBeNull();
+  paint!({ kind, look, form, id: 7, x: 0, y: 0, x2: 0, y2: .8, size: 1, ...extra } as WorldItem, sink);
+  return pictures;
+}
+
+it('routes the stone, separate foot, and both break sequences to the current land', { timeout: 60_000 }, async () => {
+  vi.stubGlobal('document', {});
+  vi.stubGlobal('fetch', async (url: string) => ({
+    ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(import.meta.dirname, '../../../public', url), 'utf8')),
+  }));
+  holdSide(2048);
+  const door = install('/assets/');
+  try {
+    for (const n of [2, 3, 4, 5, 6, 7, 8]) {
+      const level = 'LA' + n + '.1';
+      const prefix = 'props-la' + n + '/';
+      try {
+        expect(await door.enter(level), door.faults().join('; ')).toBe(true);
+        for (const cls of ['small', 'medium', 'long', 'pillar']) {
+          expect(draw('solid', cls)).toEqual([prefix + cls]);
+          if (cls !== 'pillar') expect(draw('solid', cls, 'foot')).toEqual([SHADOW_FRAME]);
+        }
+        for (const [look, frame] of [['standard', 'crate'], ['food', 'food_barrel']] as const) {
+          expect(draw('prop', look)).toContain(prefix + frame);
+          for (const [i, t] of [0, .6].entries()) {
+            expect(draw('prop', look, '', { brokenAt: 1, t })).toContain(prefix + frame + '_break_' + i);
+          }
+        }
+      } finally {
+        door.leave(level);
+      }
+      expect(lookFor('solid', 'small', '')).toBeNull();
+      expect(lookFor('prop', 'food', '')).toBeNull();
+    }
+  } finally {
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
