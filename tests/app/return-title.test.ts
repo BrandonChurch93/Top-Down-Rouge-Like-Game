@@ -42,7 +42,19 @@ it('reopens a saved ride from Title with Main still available and no Resume in t
   expect(saves.canResume()).toBe(true);
   page.act('back');
   expect(page.screen().id).toBe('title');
+  // Cancel a slow load. Even a late successful answer must leave this save
+  // available until the player presses Resume again.
+  page.onLandAsk = (_level, control) => { expect(control).toBe(RESUME); };
   expect(page.act(resume.id)).toBe('screen');
+  expect(page.asking()).toBe(true);
+  expect(page.act('back')).toBe('screen');
+  page.landAnswer(true);
+  expect(page.state()).toBeNull();
+  expect(page.asking()).toBe(false);
+  expect(saves.canResume()).toBe(true);
+  expect(composed(page).controls.filter(c => c.enabled).map(c => c.id)).toEqual(expect.arrayContaining([RESUME, MAIN_MENU]));
+  expect(page.act(resume.id)).toBe('screen');
+  page.landAnswer(true);
   expect(page.state()?.clock.tick).toBe(start.state()!.clock.tick);
   expect(saves.rides()).toBe(first.rides());
 });

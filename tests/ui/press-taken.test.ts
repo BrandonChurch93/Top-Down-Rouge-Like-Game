@@ -12,7 +12,9 @@
 // number of the game.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import { RIDE } from '../../src/ui/binders/title';
+import { MAIN_MENU, RESUME, RIDE } from '../../src/ui/binders/title';
+import { bound } from '../../src/ui/bound';
+import { freshRunUi } from '../../src/ui/flow';
 import { BACK } from '../../src/app/core';
 import { compose, controlId, LINE_HEIGHT, SLIDER_FILL, SLIDER_TRACK } from '../../src/ui/compose';
 import type { Composed, Item } from '../../src/ui/compose';
@@ -106,9 +108,23 @@ describe('the share shown never goes backward', { timeout: READS_FILES_MS }, () 
 });
 
 describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
-  it('the press that is marked is the Title\'s RIDE, and the state is one the kit\'s styles hold', () => {
-    expect(MARKED).toEqual([RIDE]);
+  it('marks both ways into play from the title with the kit’s pressed state', () => {
+    expect(MARKED).toEqual([RIDE, RESUME]);
     expect(Object.keys(styles.states)).toContain(PRESSED);
+  });
+  it('shows progress and Back instead of Main Menu while a saved ride loads, without changing the title', () => {
+    const title = bound('title', layoutFile('title', 'returning_main', 'computer'), null, freshRunUi(), true,
+      undefined, { fresh: false, run: true });
+    const before = structuredClone(title);
+    const waiting = takenView(title, RESUME, 0.42)!;
+    expect(waiting.elements.find(el => el.text_key === RESUME)?.state).toBe(PRESSED);
+    expect(waiting.elements.find(el => el.name === TAKEN_BAR)?.children?.[0]?.amount).toBe(0.42);
+    expect(waiting.elements.find(el => el.name === TAKEN_WORD)?.vars).toEqual({ pct: 42 });
+    const during = controls(waiting, 'computer');
+    expect(during.some(c => c.id === BACK && c.enabled)).toBe(true);
+    expect(during.some(c => c.id === MAIN_MENU)).toBe(false);
+    expect(title).toEqual(before);
+    expect(controls(title, 'computer').map(c => c.id)).toEqual(expect.arrayContaining([RESUME, MAIN_MENU]));
   });
   for (const family of FAMILIES) for (const scale of textScales()) for (const moment of MOMENTS) {
     const file = layoutFile('title', moment, family, scale);

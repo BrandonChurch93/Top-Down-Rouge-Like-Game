@@ -14,7 +14,7 @@
 // ASK, MARKED (the ruling's own word): the text plan holds no word for this wait (src/data/text.json has no line
 // of loading), so the bar stands alone.
 import type { LayoutElement, LayoutFile } from './layouts';
-import { RIDE } from './binders/title';
+import { MAIN_MENU, RESUME, RIDE } from './binders/title';
 import { controlId, grooveHigh, LINE_HEIGHT, quietSize, SLIDER_FILL, SLIDER_TRACK } from './compose';
 import { designBox } from './window-rule';
 import { hasWords } from './words';
@@ -86,13 +86,8 @@ function wayBack(el: LayoutElement): LayoutElement | null {
   return el.role === 'iconbox' && el.icon === COG ? { ...el, name: TAKEN_BACK, icon: ARROW } : null;
 }
 
-/**
- * The controls whose press is marked. PICK (the ruling names the Title's RIDE, "the first press of a new
- * player"; every other press that starts a level, the Loadout's and a results screen's, waits the same way and
- * is not named): the Title's RIDE alone, whose four windows were looked at. To undo: name more here; the bar
- * lies under the control, so each needs a look at what stands under it.
- */
-export const MARKED: readonly string[] = [RIDE];
+/** Controls that can wait for a land before entering play. */
+export const MARKED: readonly string[] = [RIDE, RESUME];
 
 /** The share of the files come, of all the parts: none where nothing is asked. */
 export function shareCome(parts: readonly Tally[]): number {
@@ -162,5 +157,7 @@ export function takenView(file: LayoutFile, control: string, share: number, has:
   };
   const elements = file.elements.map((el) => wayBack(el) ?? el);
   elements.splice(at, 1, { ...file.elements[at]!, state: PRESSED }, bar, ...word);
-  return { ...file, elements };
+  // The returning title uses the space under Resume for Main Menu. Borrow it
+  // for progress until Back brings the unmodified title back.
+  return { ...file, elements: control === RESUME ? elements.filter(el => el.text_key !== MAIN_MENU) : elements };
 }
