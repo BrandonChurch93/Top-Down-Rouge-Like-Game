@@ -28,6 +28,8 @@ export interface BossCues {
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
   censerOut?: boolean | undefined;
+  /** LA8: the statue head belongs to the falling or landed obstacle, not the carrier. */
+  seraphHeadOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
   platformCrew?: CrewPose | undefined;

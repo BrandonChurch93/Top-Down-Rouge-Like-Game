@@ -5,6 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { unburdened } from '../chain-snag';
+import { paintEmptySeraph } from '../seraph-carry';
 import { paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
@@ -365,6 +366,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
   if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
   if ((item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
+      (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
       (item.card === 'D3' && paintPharaohSeam(item, sink, key, x, y, w, h, rot, tint, alpha))) {
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);

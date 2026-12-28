@@ -4,6 +4,7 @@ import { CLOCKWISE, rightOf, type BossFight } from '../sim/contract/index';
 import { rad } from '../sim/boss/kit';
 import { SKYLORD_KEY, skylordOwn } from '../sim/boss/skylord';
 import { KEEP_THE_HEAD_KEY, headOwn } from '../sim/boss/skylord-la8';
+import { paintMarbleHead } from './seraph-carry';
 
 type Spot = { x: number; y: number; r: number };
 export type SeraphHead = {
@@ -11,6 +12,14 @@ export type SeraphHead = {
   hand: number | null;
   head: (Spot & { guard: number }) | null;
 };
+
+/** At release the falling cut takes over. The block itself decides when
+ * the head is lifted or reforms, including a successful guard and a reset. */
+export function seraphHeadOut(fight: BossFight): boolean {
+  if (fight.stage !== 'fight' || !fight.own[KEEP_THE_HEAD_KEY] || !fight.own[SKYLORD_KEY]) return false;
+  const role = skylordOwn(fight);
+  return (role.attack === 'drop' && role.phase === 'strike') || role.blocks.length > 0;
+}
 
 /** The clock advances only on a flown dive. The block stays behind even
  * after a successful guard, but staying near it cannot earn a second reach. */
@@ -79,6 +88,16 @@ export function statueFace(sink: WorldSink, x: number, y: number, r: number,
     colour: number, angle = 0): void {
     sink.add(shape, x + r*(c*u - s*v), y + r*(s*u + c*v), r*w, r*h, tilt + angle, colour, alpha);
   }
+  if (!paintMarbleHead(sink, x, y, r, fall, alpha)) fallbackFace(cut);
+  if (cracked) {
+    cut('box', .46, -.48, .085, .39, INK, .68);
+    cut('box', .39, -.24, .08, .24, INK, -.47);
+    cut('box', .36, -.085, .065, .2, INK, .91);
+  }
+}
+
+function fallbackFace(cut: (shape: 'disc' | 'box' | 'tri', u: number, v: number, w: number,
+  h: number, colour: number, angle?: number) => void): void {
   cut('disc', 0, .02, .81, .98, INK);
   cut('disc', 0, .02, .73, .9, SHADE);
   cut('disc', .09, .09, .63, .81, MARBLE);
@@ -94,11 +113,5 @@ export function statueFace(sink: WorldSink, x: number, y: number, r: number,
   for (const [u, v, a] of [[-.28, -.56, -.63], [-.25, -.32, .48], [-.23, -.12, -.7]] as const) {
     cut('box', u, v, .13, .34, 0x75451e, a);
     cut('box', u, v, .075, .34, GOLD, a);
-  }
-  // The gold repair is original. A lane hit opens the opposite temple.
-  if (cracked) {
-    cut('box', .46, -.48, .085, .39, INK, .68);
-    cut('box', .39, -.24, .08, .24, INK, -.47);
-    cut('box', .36, -.085, .065, .2, INK, .91);
   }
 }
