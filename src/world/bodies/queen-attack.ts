@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
@@ -22,7 +22,7 @@ const sockets = [
 ] as const;
 
 export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const last = it.card === 'G8';
   if ((!last && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
@@ -39,7 +39,10 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   const unit = h / 320;
   function place([u, v]: Point): Point {
     const dx = (u / 206 - 0.5) * w, dy = (v - 320) * unit;
-    return [x + c * dx - s * dy, y + s * dx + c * dy];
+    // Sample the unturned row; the hit vector is already in world space.
+    const share = bend ? Math.max(0, Math.min(1, (dy - bend.from) / (bend.to - bend.from))) : 0;
+    return [x + c * dx - s * dy + share * (bend?.dx ?? 0),
+      y + s * dx + c * dy + share * (bend?.dy ?? 0)];
   }
   function stroke(a: Point, b: Point, width: number, colour: number) {
     const [ax, ay] = place(a), [bx, by] = place(b);
