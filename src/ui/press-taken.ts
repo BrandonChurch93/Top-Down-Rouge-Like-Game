@@ -15,9 +15,10 @@
 // of loading), so the bar stands alone.
 import type { LayoutElement, LayoutFile } from './layouts';
 import { RIDE_OUT } from './binders/loadout';
+import { CLOSE, RESUME as PANEL_RESUME } from './binders/resume_panel';
 import { MAIN_MENU, RESUME, RIDE } from './binders/title';
 import { controlId, grooveHigh, LINE_HEIGHT, quietSize, SLIDER_FILL, SLIDER_TRACK } from './compose';
-import { loadoutWait } from './loadout-wait';
+import { buttonWait, loadoutWait } from './loadout-wait';
 import { pctOf, WAIT_WORDS } from './wait-progress';
 import { designBox } from './window-rule';
 import { hasWords } from './words';
@@ -82,7 +83,7 @@ function wayBack(el: LayoutElement): LayoutElement | null {
 }
 
 /** Controls that can wait for a land before entering play. */
-export const MARKED: readonly string[] = [RIDE, RESUME, RIDE_OUT];
+export const MARKED: readonly string[] = [RIDE, RESUME, RIDE_OUT, PANEL_RESUME];
 
 /** The share of the files come, of all the parts: none where nothing is asked. */
 export function shareCome(parts: readonly Tally[]): number {
@@ -142,6 +143,16 @@ export function takenBox(file: LayoutFile, control: string): [number, number, nu
  */
 export function takenView(file: LayoutFile, control: string, share: number, has: (key: string) => boolean = hasWords): LayoutFile | null {
   if (control === RIDE_OUT) return loadoutWait(file, share, has);
+  if (control === PANEL_RESUME) {
+    const wait = buttonWait(file, control, share, has);
+    if (!wait) return null;
+    // The live wait only listens for Back. Keep the panel's X in its own
+    // hit box; the ordinary Close action returns with the original file.
+    wait.elements = wait.elements.map(el => el.name === 'panel' && el.children ? {
+      ...el, children: el.children.map(child => controlId(child, 0) === CLOSE ? { ...child, control: 'back' } : child),
+    } : el);
+    return wait;
+  }
   const box = takenBox(file, control);
   if (box === null) return null;
   const wordBox = has(WAIT_WORDS) ? takenWordBox(file, control) : null;
