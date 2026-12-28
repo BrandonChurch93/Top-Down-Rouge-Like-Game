@@ -5,17 +5,29 @@ import { FLAG } from '../sheets/words';
 export function travelBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, _rot: number): PictureBend | undefined {
   const { look, state, speed, stateSince } = item;
-  if (item.kind !== 'enemy' || item.form !== 'boss' || item.card || !(speed && speed > 0) ||
+  if (item.kind !== 'enemy' || item.form !== 'boss' || item.card ||
       item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined ||
       item.pose === 'out' || item.pose === 'under' || item.censerOut || item.glamour ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
       (key !== 'field-la8/'+look && key !== 'field-la8-dread/'+look) ||
       sink.now === undefined || stateSince === undefined || sink.now < stateSince) return;
 
-  // run, toPlace and the Arbiter's realignment have no timed end. Count
-  // moving keys on the body's clock, not the attack countdown or wall time.
+  // Some travel phases have no timed end. Count on the body's clock,
+  // not the attack countdown or wall time.
   const age = sink.now - (item.since ?? stateSince) - (item.heldTicks ?? 0);
   const seconds = age / stepHz();
+  if (item.pose === 'air') {
+    if (look !== 'enemy_la8_seraph_of_the_long_watch' ||
+        (state !== 'flight' && state !== 'rest' && state !== 'toMiddle')) return;
+    // Both standing cuts: the upper fans join the shoulders near row 88
+    // of 320. Leave the head in the hands and the lower wings below it.
+    // The downstroke is quicker than the return, even hovering at a stop.
+    const a = seconds * 2*Math.PI * 1.75;
+    const beat = a + .32*Math.sin(a);
+    return { from: -h*(1-88/320), to: -h*(1-12/320),
+      dx: Math.sign(w)*h*.032*Math.sin(beat), dy: -h*.092*Math.cos(beat) };
+  }
+  if (!(speed && speed > 0)) return;
   const weight = Math.min(1, speed / 1.8);
   function shift(base: number, grip: number, reach: number, drop: number): PictureBend {
     return { from: -base*h, to: -grip*h, dx: Math.sign(w)*h*weight*reach, dy: h*weight*drop };
