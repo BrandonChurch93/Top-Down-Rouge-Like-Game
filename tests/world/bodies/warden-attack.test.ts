@@ -5,7 +5,27 @@ import { wardenAttack } from '../../../src/world/bodies/warden-attack';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, lordFixture, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
-import { recorder } from '../marks/raster';
+import { item, recorder } from '../marks/raster';
+
+it('seats the rack at the bent brow without rotating or mirroring the world offset again', () => {
+  const look = 'enemy_la2_the_horned_warden';
+  for (const [card, state, suffix, width, brow] of [
+    ['W1', 'tell', '_tell', 320, 94],
+    ['W6', 'strike', '_phase3_strike', -320, 122],
+  ] as const) {
+    const row = item('enemy', { look, card, state, stateSince: 10, until: 40 });
+    const bent = recorder(0, 20), plain = recorder(0, 20);
+    const key = 'field-la2/' + look + suffix;
+    wardenAttack(row, plain.sink, key, 0, 234, width, 234, .47);
+    wardenAttack(row, bent.sink, key, 0, 234, width, 234, .47, { from: -80, to: -160, dx: 8, dy: -4 });
+    const share = (234 - brow - 80)/80;
+    expect(bent.parts.length).toBeGreaterThan(0);
+    bent.parts.forEach((part, i) => {
+      expect(part.x - plain.parts[i]!.x).toBeCloseTo(8*share);
+      expect(part.y - plain.parts[i]!.y).toBeCloseTo(-4*share);
+    });
+  }
+});
 
 function pose(row: WorldItem, t: number, w = 320) {
   const now = row.stateSince! + t * (row.until! - row.stateSince!);

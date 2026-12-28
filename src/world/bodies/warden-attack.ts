@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
@@ -11,7 +11,7 @@ const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 // Brow sockets in the approved 320 x 234 cuts, before facing and body lean.
 // Only the open cut turns the skull back over the planted axe.
 export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
-  w: number, h: number, rot: number): void {
+  w: number, h: number, rot: number, bend?: PictureBend): void {
   const { state, card, stateSince, until } = it;
   if (card !== 'W1' && card !== 'W6') return;
   if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
@@ -27,7 +27,10 @@ export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: num
   const by = open ? 158 : late ? (strike ? 122 : 112) : (strike ? 87 : 94);
   const face = Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
   const u = (bx / 320 - .5) * w, v = (by / 234 - 1) * h;
-  const ox = x + u * c - v * s, oy = y + u * s + v * c;
+  // Sample the unturned brow row; the combined displacement is already in world space.
+  const share = bend && bend.from !== bend.to ? clamp((v - bend.from) / (bend.to - bend.from)) : 0;
+  const ox = x + u * c - v * s + share * (bend?.dx ?? 0);
+  const oy = y + u * s + v * c + share * (bend?.dy ?? 0);
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const t = quiet ? .8 : (now - stateSince) / (until - stateSince);
   // Resolve the world bearing in the signed cut. A high/low aim foreshortens
