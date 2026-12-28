@@ -8,7 +8,7 @@ import { MAIN_MENU } from '../../src/ui/binders/title';
 import { handLimit, presentHand, SEED, toHand, windowOf } from './helpers';
 import { browser, turn } from './save/web';
 
-it('closing on the first confirmed Level Up pick keeps the card instead of reopening the hand', async () => {
+it.each(['complete', 'blur', 'hide'] as const)('keeps the first Level Up pick across close and Resume (%s)', async (exit) => {
   const web = browser(), tab = web.tab();
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
@@ -26,7 +26,20 @@ it('closing on the first confirmed Level Up pick keeps the card instead of reope
   expect(core.handRest(row)).toBe(true);
   expect(core.handLift()).toBe('tap');
   expect(core.act(row.id)).toBe('input');
-  for (let i = 0; i < handLimit() && !state.stats.cards; ++i) core.step();
+  if (exit === 'complete') {
+    for (let i = 0; i < handLimit() && !state.stats.cards; ++i) core.step();
+  } else {
+    core.step();
+    expect(core.ui().handMoment?.name).toBe('choice');
+    expect(state.stats.cards).toBe(0);
+    if (exit === 'blur') {
+      core.focusLost();
+      core.step();
+    } else {
+      const away = core.away()!;
+      void saves.leave(away.state, away.why);
+    }
+  }
   expect(state.stats.cards).toBe(1);
   expect(state.run.overlay).toBeNull();
   tab.freeze();
@@ -45,5 +58,12 @@ it('closing on the first confirmed Level Up pick keeps the card instead of reope
   expect(back.run.overlay?.kind).not.toBe('hand');
   expect(back.stats.cards).toBe(1);
   const picked = [...state.build.weapons, ...state.build.relics].find(slot => slot.item === item)!;
-  expect([...back.build.weapons, ...back.build.relics]).toContainEqual(expect.objectContaining({ item, rank: picked.rank }));
+  expect([...back.build.weapons, ...back.build.relics].filter(slot => slot.item === item))
+    .toMatchObject([{ item, rank: picked.rank }]);
+  expect(back.charges).toEqual(state.charges);
+  const tick = back.clock.tick;
+  if (back.run.pause) page.act('run.pause.resume');
+  for (let i = 0; i < handLimit() && back.clock.tick === tick; ++i) page.step();
+  expect(back.clock.tick).toBeGreaterThan(tick);
+  expect(back.stats.cards).toBe(1);
 });
