@@ -1,5 +1,5 @@
-// The binder of Mount won: the mount a lord's first fall gives, named in capitals over its painting. A menu:
-// no run is on hand (state is null). The painting, the land behind it and the rules beside the name are the
+// The binder of Mount won: the mount a lord's first fall gives, named in capitals over its painting.
+// The painting, the land behind it and the rules beside the name are the
 // composed moment's own (one moment a mount), so the app shows the moment of the mount won (momentOf) and the
 // binder says its name from the data. See src/ui/bind.ts for a binder's shape.
 import { dataTableIds, unlockOf } from '../../data/index';
@@ -14,11 +14,13 @@ import { viewIn } from './g2/view';
 import { lastAwarded } from './g2/account';
 import type { Kept } from './g2/account';
 import { pointed } from './g2/pointed';
+import { dressPreview } from './g2/loadout-rider';
+import { firstRide } from './g2/ride';
 
 export const screens = ['mount_won'] as const;
 
 /** What Mount won shows: the mount won, by its id in the Stable's table. */
-export interface MountWonView { mount: string }
+export interface MountWonView { mount: string; starter?: string; look?: Kept['look'] }
 
 /** The mounts in the Stable's order (the mounts' table of the data; game-plan/GAME-PLAN-catalogue.md, Stable). */
 export const MOUNTS: readonly string[] = dataTableIds('mounts');
@@ -58,6 +60,11 @@ export function show(elements: LayoutElement[], view: MountWonView): void {
   if (!figure || !MOUNTS.includes(view.mount)) return;
   figure.name = WON_MOUNT + view.mount;
   figure.picture = composedPicture(view.mount);
+  Object.assign(figure, { starter: view.starter ?? firstRide().starter });
+  const cloth = view.look?.['Horse Cloth'];
+  if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') figure.wears = cloth;
+  else delete figure.wears;
+  if (view.look) dressPreview(elements, figure, view.mount, view.look);
   const wash = find(elements, (el) => el.name.startsWith('PLACEHOLDER reveal painting'));
   if (wash) {
     wash.fill = 'radial-gradient(closest-side, rgba(255,211,115,.52), rgba(60,34,18,.22) 55%, rgba(14,9,6,.70))';
@@ -79,7 +86,10 @@ export function shownView(elements: LayoutElement[]): MountWonView | null {
 // The pointed rules are laid from the kit, once, after the binder's own hand (./g2/pointed.ts; row O2373).
 export const bind: Binder = pointed((elements, ctx) => {
   const view = viewIn<MountWonView>(ctx) ?? shownView(elements);
-  if (view !== null) show(elements, view);
+  if (!view) return;
+  // The first reveal still has the winning run; View Victory may not.
+  const starter = ctx.state?.meta.start.loadout.starter;
+  show(elements, starter ? { ...view, starter } : view);
 });
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -93,7 +103,10 @@ export const CONTINUE = 'menu.mount_won.continue';
  * receipts taken in the order they are kept, else the first a lord gives.
  */
 export function viewOf(account: Kept, was?: MountWonView): MountWonView {
-  return { mount: was?.mount ?? lastAwarded(account) ?? WON[0] ?? '' };
+  const view: MountWonView = { mount: was?.mount ?? lastAwarded(account) ?? WON[0] ?? '' };
+  if (account.loadout) view.starter = account.loadout.starter;
+  if (account.look.Armour || account.look.Dyes || account.look['Horse Cloth']) view.look = account.look;
+  return view;
 }
 
 /** A press: CONTINUE returns to the opener (the road goes on from there: GAME-PLAN-exact-rules.md l.89, F6). */
