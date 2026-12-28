@@ -1247,7 +1247,9 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.patches = own.patches.filter((p) => stays.includes(p.id));
       own.burst.cancelled = true;
       own.fellBack = false;
-      own.noFall = false;
+      // G2: Fall Back can replace an ordinary rest, not the protected
+      // rest after Rise. restNow clears this for the next ordinary rest.
+      own.noFall = true;
       seen(own, body);
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       bt.clear(state, fight);
