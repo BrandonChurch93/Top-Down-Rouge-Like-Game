@@ -15,6 +15,7 @@ it('takes the Ogre’s first live charge edge, not the locked lane or a spent pa
   const { x, y, hx, hy, w } = h.shape;
   expect(Math.hypot(hx, hy)).toBeLessThan(Math.hypot(lane.hx, lane.hy));
   expect(chargeContact(fight, h)).toEqual({ x, y, hx, hy, w });
+  expect(chargeContact(fight, { ...h, mark: { ...h.mark!, preview: true } })).toBeUndefined();
   expect(chargeContact(fight, { ...h, seen: 'spent' })).toBeUndefined();
   expect(chargeContact(fight, { ...h, ownerId: -1 })).toBeUndefined();
   expect(chargeContact({ ...fight, role: 'lord' }, h)).toBeUndefined();

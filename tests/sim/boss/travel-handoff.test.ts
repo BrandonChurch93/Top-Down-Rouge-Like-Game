@@ -28,6 +28,7 @@ function frame(scene: SceneModel, state: State, h: Hazard) {
 
 it('clears the Mire R3 box at Committed Landing and follows the next wheel', () => {
   const f = roleFixture(ctx => runner(ctx, [committedLanding()]), 'Runner', false, 3);
+  f.fight.role = 'boss';
   f.answer = () => true;
   const scene = new SceneModel();
   const wheel = () => {
@@ -56,6 +57,7 @@ it('clears the Mire R3 box at Committed Landing and follows the next wheel', () 
 
 it('transfers the Dread Ember Wyrm rush only when the second S4 crossing goes live', () => {
   const f = roleFixture(skylord, 'Skylord', true, 6);
+  f.fight.role = 'boss';
   f.answer = () => true;
   const scene = new SceneModel();
   untilPhase(f, 'tell', 'cross');

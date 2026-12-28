@@ -1262,6 +1262,13 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */
   readonly liveBox?: { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number } | undefined;
+  /** The path actually swept this tick. On takeoff both ends can coincide. */
+  readonly liveCapsule?: {
+    readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; readonly r: number;
+  } | undefined;
+  /** Local art for a boss or giant on the original ground pass only. */
+  readonly rushLand?: string | undefined;
+  readonly pounceAngle?: number | undefined;
   /** Piece along each of the Baron's curved wakes, starting at the fluke. */
   readonly undertowPiece?: number | undefined;
   /** Side facing the other arm of the Sovereign's joined ridges. */

@@ -1,10 +1,10 @@
-import type { Hazard } from '../../sim/contract/index';
+import { seenSpent, type Hazard } from '../../sim/contract/index';
 import { isWholeLine } from './footprint';
 
 /** Only the swept ground occupied by a charging body on this tick. */
 export function fieldContact(h: Hazard) {
   if (h.owner !== 'enemies' || h.ownerId < 0 || h.phase !== 'live' || !h.once ||
-      h.effect !== undefined || h.prev || h.mark?.preview) return;
+      h.effect !== undefined || h.prev || h.mark?.preview || seenSpent(h)) return;
   const kind = h.mark?.kind;
   if (kind !== 'lane' && kind !== 'chevrons') return;
   const hit = h.shape;

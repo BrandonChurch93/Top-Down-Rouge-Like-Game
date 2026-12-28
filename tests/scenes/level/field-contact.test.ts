@@ -21,6 +21,8 @@ it.each(['regular', 'elite'] as const)('follows the live %s charger, never its t
   expect(h.shape).not.toEqual(front);
   expect(fieldContact(h)).toBe(h.shape);
   expect(fieldContact({ ...h, phase: 'spent' })).toBeUndefined();
+  expect(fieldContact({ ...h, seen: 'spent' })).toBeUndefined();
+  expect(fieldContact({ ...h, mark: { ...h.mark!, preview: true } })).toBeUndefined();
   expect(fieldContact({ ...h, mark: { ...h.mark!, kind: 'none' } })).toBeUndefined();
   expect(fieldContact({ ...h, owner: 'boss' })).toBeUndefined();
 });

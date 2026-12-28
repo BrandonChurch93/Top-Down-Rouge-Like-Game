@@ -19,6 +19,10 @@ import {
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { setLordMark } from './lord-mark';
+import { chargeContact } from './charge-contact';
+import { fieldContact } from './field-contact';
+import { lungeContact, lungeFront } from './lunge-contact';
+import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
@@ -3994,6 +3998,8 @@ export class SceneModel {
     it.line = true;
     // Only the ground pass carries the attack itself, never either rim pass.
     it.spillLand = it.swingLand = it.contactLand = it.crestLand = undefined;
+    it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
+    if (!it.lordMark) it.liveBox = undefined;
     // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
@@ -4177,6 +4183,9 @@ export class SceneModel {
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
+    it.liveCapsule = undefined;
+    it.rushLand = undefined;
+    it.pounceAngle = undefined;
     it.undertowPiece = undefined;
     it.faultSide = undefined;
     it.mountId = undefined;
@@ -4804,9 +4813,18 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
+      if (h.owner === 'enemies' && !it.seen) {
+        const front = fieldContact(h);
+        if (front?.kind === 'box') it.liveBox = front;
+        else if (front) it.liveCapsule = front;
+      }
       if (fight && h.owner === 'boss' && h.ownerId === fight.enemyId && h.phase === 'live' && !it.seen) {
         const shape = wholeOf(h.shape).kind;
         if (fight.role === 'boss') {
+          if (shape === 'box') {
+            it.liveBox = chargeContact(fight, h) ?? travelContact(fight, h);
+            if (it.liveBox) it.rushLand = this.landCode;
+          }
           if (h.card === 'B2' && h.attack === 'Overhead Smash' && shape === 'circle') it.smashLand = this.landCode;
           if (h.card === 'R4' && h.attack === 'Cart Fishtail' && shape === 'sector' && this.landCode !== 'LA1') {
             it.swingLand = this.landCode;
@@ -4815,6 +4833,16 @@ export class SceneModel {
             it.crestLand = this.landCode;
           }
         } else if (fight.role === 'giant') {
+          const front = lungeFront(fight, h);
+          if (front?.kind === 'box') it.liveBox = front;
+          else if (front) {
+            it.liveCapsule = front;
+            const bite = lungeContact(fight, h);
+            if (bite) {
+              it.pounceAngle = bite.angle;
+              it.rushLand = this.landCode;
+            }
+          }
           if ((h.card === 'Giant Hook, inherited giant Swarmer move' && h.attack === 'Giant Hook' && shape === 'sector') ||
               (h.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move' && h.attack === 'Giant Shield Shove' && shape === 'sector') ||
               (h.card === 'G3' && h.attack === 'Wall Breaker' && shape === 'circle')) {

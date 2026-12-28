@@ -3,6 +3,7 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { contact } from '../../../src/world/marks/contact';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
+import { rush } from '../../../src/world/marks/rush';
 import type { Card } from '../../../src/world/marks/shapes';
 import { spill } from '../../../src/world/marks/spill';
 import { item, outside, outline, recorder, type Part } from './raster';
@@ -17,7 +18,8 @@ function paint(more: Partial<WorldItem>, card: Card, now: number, clip = false) 
   const { sink, parts } = recorder(.01, now);
   sink.picture = (_frame, x, y, sx, sy, rot, tint, alpha) => sink.add('box', x, y, sx, sy, rot, tint, alpha);
   const into = clip ? cutSink(sink, lessOf([[1, 0, 0]]), .001) : sink;
-  if (more.spillLand) spill(row, circle, into, (now - 30) / 20);
+  if (more.rushLand) rush(row, into);
+  else if (more.spillLand) spill(row, circle, into, (now - 30) / 20);
   else contact(row, card, into);
   return parts;
 }
@@ -78,12 +80,36 @@ it('leaves the hole and safe angles open as Warcry, Slam and split Quake advance
   }
 });
 
+const rushLane = { kind: 'lane', x: 7, y: 5, x2: -7, y2: -9, r: .7 } as const;
+const angle = -2.37, c = Math.cos(angle), s = Math.sin(angle);
+const liveCapsule = { x0: 2 - .6*c, y0: 1 - .6*s, x1: 2, y1: 1, r: .7 };
+
+it('keeps the claws on the cap and the charge, gore and swoop art inside even a clipped first step', () => {
+  for (const rushLand of ['LA1','LA2','LA3','LA4','LA5','LA6','LA7','LA8']) {
+    for (const tick of [30, 40, 49.9]) {
+      inside(paint({ rushLand, card: 'G2', liveCapsule, pounceAngle: angle }, rushLane, tick),
+        { kind: 'round', x: 2, y: 1, r: .7, hole: 0 });
+      for (const half of [.025, .5]) for (const card of ['B1', 'R3', 'S4']) {
+        const liveBox = { x: 2, y: 1, hx: half*c, hy: half*s, w: .7 };
+        const parts = paint({ rushLand, card, liveBox }, rushLane, tick);
+        expect(parts.length).toBeGreaterThan(0);
+        const ends = parts.flatMap(rim);
+        const what = rushLand + ' ' + card + ' at ' + tick;
+        expect(Math.max(...ends.map(p => Math.abs((p.x-2)*c + (p.y-1)*s))), what).toBeLessThan(half + 1e-7);
+        expect(Math.max(...ends.map(p => Math.abs((p.y-1)*c - (p.x-2)*s))), what).toBeLessThan(.7 + 1e-7);
+      }
+    }
+  }
+});
+
 it('paints only the live ground pass and stills the accents, not the simulation clock', () => {
   for (const [meta, card] of [
     [{ contactLand: 'LA1', card: hook }, cone],
     [{ spillLand: 'LA8', card: 'M3' }, circle],
     [{ crestLand: 'LA2', card: 'G1' }, circle],
     [{ swingLand: 'LA3', card: 'R4' }, { ...cone, half: Math.PI / 3 }],
+    [{ rushLand: 'LA1', card: 'G2', liveCapsule, pounceAngle: angle }, rushLane],
+    [{ rushLand: 'LA8', card: 'B4', liveBox: { x: 1, y: 3, hx: .2, hy: .4, w: .7 } }, rushLane],
   ] as const) {
     expect(paint(meta, card, 29)).toHaveLength(0);
     expect(paint(meta, card, 50)).toHaveLength(0);

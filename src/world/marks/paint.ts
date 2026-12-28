@@ -45,7 +45,8 @@ import { spill } from './spill';
 import { contact } from './contact';
 import { firstLightTicks } from './first-light-ticks';
 import { smash } from './smash';
-import { liveBoxFront } from './live-box';
+import { liveBoxFront, liveCapsuleFront } from './live-box';
+import { rush } from './rush';
 import { liveBandFront } from './live-band';
 import { anchorTell } from './tell-b1';
 import { faultsTell } from './tell-f5';
@@ -387,7 +388,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
   else if (!it || !(live
-    ? liveBoxFront(it, card, sink, n, w) || liveBandFront(it, card, sink, n, w)
+    ? liveBoxFront(it, card, sink, n, w) || liveCapsuleFront(it, card, sink, n, w) || liveBandFront(it, card, sink, n, w)
     : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   }
@@ -395,6 +396,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it?.lordMark) lordStrike(it, card, sink, n, w);
   if (live && it?.reaveLand) reave(it, card, sink, n);
   if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
+  if (live && it?.rushLand && card.kind === 'lane') rush(it, sink);
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
