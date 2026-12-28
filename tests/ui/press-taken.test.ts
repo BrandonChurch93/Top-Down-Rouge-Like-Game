@@ -12,6 +12,7 @@
 // number of the game.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { MAIN_MENU, RESUME, RIDE } from '../../src/ui/binders/title';
 import { bound } from '../../src/ui/bound';
 import { freshRunUi } from '../../src/ui/flow';
@@ -108,9 +109,13 @@ describe('the share shown never goes backward', { timeout: READS_FILES_MS }, () 
 });
 
 describe('the mark laid on the Title', { timeout: READS_FILES_MS }, () => {
-  it('marks both ways into play from the title with the kit’s pressed state', () => {
-    expect(MARKED).toEqual([RIDE, RESUME]);
+  it('marks both ways into play from the title and Ride Out from Loadout', () => {
+    expect(MARKED).toEqual([RIDE, RESUME, RIDE_OUT]);
     expect(Object.keys(styles.states)).toContain(PRESSED);
+    const deck = layoutFile('loadout', LOADOUT_MOMENT, 'computer');
+    const wait = takenView(deck, RIDE_OUT, 0.37)!;
+    expect(wait.elements.find(el => el.text_key === WAIT_WORDS)?.vars).toEqual({ pct: 37 });
+    expect(controls(wait, 'computer').some(c => c.id === BACK && c.enabled)).toBe(true);
   });
   it('shows progress and Back instead of Main Menu while a saved ride loads, without changing the title', () => {
     const title = bound('title', layoutFile('title', 'returning_main', 'computer'), null, freshRunUi(), true,

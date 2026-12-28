@@ -14,10 +14,15 @@
 // ASK, MARKED (the ruling's own word): the text plan holds no word for this wait (src/data/text.json has no line
 // of loading), so the bar stands alone.
 import type { LayoutElement, LayoutFile } from './layouts';
+import { RIDE_OUT } from './binders/loadout';
 import { MAIN_MENU, RESUME, RIDE } from './binders/title';
 import { controlId, grooveHigh, LINE_HEIGHT, quietSize, SLIDER_FILL, SLIDER_TRACK } from './compose';
+import { loadoutWait } from './loadout-wait';
+import { pctOf, WAIT_WORDS } from './wait-progress';
 import { designBox } from './window-rule';
 import { hasWords } from './words';
+
+export { pctOf, WAIT_WORDS };
 
 // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding: "In the
 // wait the Title is frozen, RIDE a shade darker, one thin bar, no word, no number, and NO press does anything
@@ -41,19 +46,9 @@ export const TAKEN_BACK = 'Back';
 /** The kit's icons of the cog and of the way back, as the carried files name them (the Title's Settings; every menu's Back). */
 const COG = 'icon.gear';
 const ARROW = 'icon.back';
-/**
- * THE WORD OF THE WAIT (the same ruling: "A line of words under the bar (the data builder gives the word on
- * your order; working wording 'Loading the land' with the share as a figure)"): the text's key, the data
- * builder's (src/data/text.json, his sha eacd2e13; a marked pick of his until Brandon's word), with the blank
- * `pct`: the share in whole hundredths, rounded down, so it reads the whole only when the bar is full.
- * Where the text holds no such key no word is laid, and the bar stands alone as before.
- */
-export const WAIT_WORDS = 'menu.wait.land';
 /** The word's name in the screen laid, and the style it is set in (src/data/ui/styles.json `small`: the display face, light). */
 export const TAKEN_WORD = 'press taken word';
 const QUIET = 'small';
-/** The share as the word's figure. */
-export const pctOf = (share: number): number => Math.floor(Math.max(0, Math.min(1, share)) * 100);
 
 /**
  * Where the word of the wait stands, in the layout's own units; null where the file holds no such control.
@@ -87,7 +82,7 @@ function wayBack(el: LayoutElement): LayoutElement | null {
 }
 
 /** Controls that can wait for a land before entering play. */
-export const MARKED: readonly string[] = [RIDE, RESUME];
+export const MARKED: readonly string[] = [RIDE, RESUME, RIDE_OUT];
 
 /** The share of the files come, of all the parts: none where nothing is asked. */
 export function shareCome(parts: readonly Tally[]): number {
@@ -146,6 +141,7 @@ export function takenBox(file: LayoutFile, control: string): [number, number, nu
  * The file given is not changed.
  */
 export function takenView(file: LayoutFile, control: string, share: number, has: (key: string) => boolean = hasWords): LayoutFile | null {
+  if (control === RIDE_OUT) return loadoutWait(file, share, has);
   const box = takenBox(file, control);
   if (box === null) return null;
   const wordBox = has(WAIT_WORDS) ? takenWordBox(file, control) : null;
