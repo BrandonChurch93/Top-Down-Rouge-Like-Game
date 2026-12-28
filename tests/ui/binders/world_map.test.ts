@@ -283,6 +283,19 @@ describe('the road of the World Map', () => {
     expect(isOpen(view, last.number)).toBe(false);
     expect(road.press({ ...view, picked: last.number }, road.ENTER)).toBeNull();
   });
+  it('keeps the equipped starter and cloth at the same flag and depth when another land is picked', () => {
+    const file = layout('realm_save_a');
+    const was = { ...newSaveView(), picked: 2 };
+    const account = { ...emptyKept(), loadout: { mount: 'mount_giant_boar', starter: 'longbow' },
+      look: { 'Horse Cloth': 'horse_cloth_pine_leaves' } };
+    const before = [...each(made(file, was))];
+    const after = [...each(made(file, road.viewOf(account, was)))];
+    const index = before.findIndex(el => el.name.startsWith('knight marker'));
+    expect(after.map(el => el.name)).toEqual(before.map(el => el.name));
+    expect(after[index]).toMatchObject({ box: before[index]!.box, part: 'picture.mount_giant_boar',
+      starter: 'longbow', wears: 'horse_cloth_pine_leaves' });
+  });
+
   it('the view of an account: its wallet and its clears; the knight on the land last ridden; the pick and the lifting kept', () => {
     const empty = emptyKept();
     expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold });

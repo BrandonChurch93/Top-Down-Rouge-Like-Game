@@ -32,6 +32,8 @@ export interface MapView {
   knight: number;
   /** The equipped mount, independent of the newest reward or the highlighted land. */
   mount?: string;
+  starter?: string;
+  cloth?: string;
   /** The land picked: under the halo, and told in the land tip (game-plan/SCREENS-menus.md l.517). */
   picked: number;
   /** The land whose fog is lifting now, after its neighbour's lord fell (GAME-PLAN-exact-rules.md l.89, F6); else null. */
@@ -314,7 +316,13 @@ function showLands(elements: LayoutElement[], view: MapView, shape: Family): voi
   // The knight: at the flag of his land, as far from it as the file stands him from his.
   const at = lands.find((l) => l.land.number === view.knight)?.parts.flag?.box;
   if (knight?.box && knightBy && at) knight.box = [at[0]! + knightBy[0]!, at[1]! + knightBy[1]!, knight.box[2]!, knight.box[3]!];
-  if (knight && view.mount) mountedFigure(knight, view.mount);
+  if (knight && view.mount) {
+    mountedFigure(knight, view.mount);
+    const { starter, cloth } = view;
+    Object.assign(knight, { starter });
+    if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') knight.wears = cloth;
+    else delete knight.wears;
+  }
 
   // The land tip: the land picked; its count and ENTER, or the lord to beat first and where he stands.
   const land = landOf(view.picked);
@@ -371,7 +379,8 @@ export function viewOf(account: Kept, was?: MapView): MapView {
   const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
   return {
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
-    ...(account.loadout?.mount ? { mount: account.loadout.mount } : {}),
+    ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
+    ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
   };
 }
 
