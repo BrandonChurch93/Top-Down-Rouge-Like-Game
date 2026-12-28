@@ -10,12 +10,13 @@
 // radius; the comet itself is not touched".
 import { addBurn, addRot, beat, densestSpot, num, nums, ownList, ownNumber, row, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import { asQuiver, blastsAt, burst, quiverSpots } from './fireball';
+import { asQuiver, blastsAt, burst, finishFireball, quiverSpots } from './fireball';
 import type { Blast } from './fireball';
 import { radial, sized } from './shapes';
 import { flailStep, swing } from './spiked_flail';
 
 function tick(f: Fire): void {
+  finishFireball(f);
   const period = row(f, 'period_s');
   // PICK (WPN l.1136, "keeps from the Flail: Rot"): the fusion's row sets no Rot time; it is the Flail's at
   // its last rank, with the ordinary Rot bonus. To undo: what `rotS` reads.
