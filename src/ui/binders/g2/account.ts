@@ -125,7 +125,8 @@ export function rideOf(account: Kept): SavedRun | undefined {
   const whole = typeof run.land === 'string' && typeof run.level === 'number' && typeof run.clock === 'number' && isCarried(run.weapons) && isCarried(run.relics);
   if (!whole) return undefined;
   const ride = run as SavedRun;
-  return ride.mount && (account.look.Armour || account.look.Dyes) ? { ...ride, look: account.look } : ride;
+  // The resumed field reads the current account look, not the ride's initial loadout.
+  return ride.mount && (account.look.Armour || account.look.Dyes || account.look['Horse Cloth']) ? { ...ride, look: account.look } : ride;
 }
 
 /**
