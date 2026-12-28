@@ -9,7 +9,7 @@ import { nameOf, words } from '../words';
 import { shownStart, show as showLoadout, showMount, showStarter, viewOf as loadoutOf } from './loadout';
 import type { LoadoutView } from './loadout';
 import { wearPortraits } from './g2/portraits';
-import { FOUND_TAB, ITEMS, LORD_TAB, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
+import { FOUND_TAB, ITEMS, LORD_TAB, bind as bindStore, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn, viewOf as storeOf } from './store';
 import type { StoreView } from './store';
 import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf, viewOf as forgeOf } from './upgrades';
 import type { ForgeView } from './upgrades';
@@ -196,7 +196,15 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
 
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<BuyView>(ctx), over = overOn(elements);
-  show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+  if (given?.over === 'store' && ['armour', 'dyes', 'horse_cloth'].includes(given.store.tab)) {
+    // The mounted study and its worn layers are added by the Store binder after
+    // showStore. Keep those insertions below the dim, not on the prompt's icon.
+    const layers = split(elements);
+    bindStore(layers.under, { screen: 'store', state: ctx.state, ui: ctx.ui, view: given.store,
+      file: { ...ctx.file, screen_id: 'store', elements: layers.under } });
+    showPrompt(layers.over, given);
+    elements.splice(0, elements.length, ...layers.under, ...layers.over);
+  } else show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
   // The rider's and the mounts' head portraits of the Loadout under the prompt, from the kit (./g2/portraits.ts).
   wearPortraits(elements);
 };
