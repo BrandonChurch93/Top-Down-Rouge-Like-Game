@@ -142,20 +142,29 @@ function boxToSpine(x0: number, y0: number, x1: number, y1: number, s: Stood): n
   return near;
 }
 
-/** The wall of a ring: nothing while the ring is neither locked nor dead, and nothing where no picture stands. */
-export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+interface Rim {
+  upright: string[];
+  broken: string[];
+}
+
+export const paintRingWall: WorldPainter = (item, sink) => drawRing(item, sink);
+
+/** The original palisade and the later rims share the same rise, solid holes and break. */
+function drawRing(item: WorldItem, sink: WorldSink, rim?: Rim): void {
   const dead = item.form === 'dead';
   if (!dead && (item.flags & FLAG.set) === 0) return;
   const t = clamp01(item.t);
   if (dead && t >= 1) return;
   const stakes: FrameInfo[] = [];
   let tall = 0, wide = 0;
-  for (let i = 0; i < RING_WALL.stakes; i++) {
-    const f = frameInfo(named(`${F.stake}${i}`));
+  const variants = rim?.upright.length ?? RING_WALL.stakes;
+  const stakeKey = (i: number): string => rim ? rim.upright[i]! : named(`${F.stake}${i}`);
+  for (let i = 0; i < variants; i++) {
+    const f = frameInfo(stakeKey(i));
     if (f === null) return;
     stakes.push(f);
     tall = Math.max(tall, f.hL);
-    wide += f.wL / RING_WALL.stakes;
+    wide += f.wL / variants;
   }
   const cx = item.x, cy = item.y, r = item.size;
   const bandL = proseNumber('boss_arena_band_L');
@@ -164,6 +173,14 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   /** The foot of a thing `h` tall at the place `a` of the ring (see 2). */
   const footOf = (a: number, h: number): { x: number; y: number } => {
     const s = Math.sin(a);
+    if (rim) {
+      // Project the inward corner of the upright sprite onto the radius.
+      // Even on the lower diagonals its top must not cover a warning.
+      const c = Math.cos(a);
+      const inset = Math.abs(c) * wide / 2 + Math.max(0, s) * h;
+      const d = Math.max(foot, r + inset + bandL * RING_WALL.tipInBand);
+      return { x: cx + c * d, y: cy + s * d };
+    }
     const d = s > 0 ? foot + (low + h - foot) * s : foot;
     return { x: cx + Math.cos(a) * d, y: cy + s * d };
   };
@@ -177,17 +194,17 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     before = at;
   }
   const whole = along[n]!;
-  const count = Math.max(1, Math.round(whole / (wide * RING_WALL.pitchShare)));
+  const count = Math.max(1, Math.round(whole / (wide * (rim ? 0.7 : RING_WALL.pitchShare))));
 
   // The gates, each read off its own angle: one nearer the top or the bottom than a side is the sheet's picture
   // there (LR277); one nearer a side is a SIDE gate (see 8).
   const gates = item.gates ?? [];
-  const barred = frameInfo(named(F.barred));
+  const barred = rim ? null : frameInfo(named(F.barred));
   const openLeft = frameInfo(named(F.openLeft));
   const openRight = frameInfo(named(F.openRight));
   const upDown = (dir: number): boolean => Math.abs(Math.sin(dir)) >= Math.abs(Math.cos(dir));
-  const gateTop = barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) < 0);
-  const gateBottom = barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) >= 0);
+  const gateTop = !rim && barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) < 0);
+  const gateBottom = !rim && barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) >= 0);
   const sideGates = gates.filter((g) => !upDown(g.dir));
   // A side gate's rows: the clear way and the coded gate's two posts, up and down the screen from the ring's middle.
   const sideHalf = RING_GATE.widthL / 2 + RING_GATE.post.alongL;
@@ -199,7 +216,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   };
   // How far to each side of a gate's middle no stake stands: half the clear way, a post, and a little.
   const post = barred === null ? 0 : (barred.wL - RING_GATE.widthL) / 2;
-  const free = RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
+  const free = rim ? sideHalf : RING_GATE.widthL / 2 + post + wide * RING_WALL.gateGap;
   // The solids of the map that stand in the band (see 7): any part of the foot between the ring's radius and the band's outer reach.
   const listed = item.solids;
   const stood = listed === undefined ? [] : listed.filter((s) => {
@@ -253,7 +270,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     while (j < n && along[j + 1]! < want) j++;
     const a = -TURN / 4 + ((j + (want - along[j]!) / Math.max(along[j + 1]! - along[j]!, 1e-9)) / n) * TURN;
     const which = mix32(k + 1) >>> 0;
-    const i = which % RING_WALL.stakes;
+    const i = which % variants;
     const f = stakes[i]!;
     const at = footOf(a, tall);
     if (inGate(at.x, f.wL, Math.sin(a) < 0)) continue;
@@ -271,8 +288,10 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     }
     if (dead && t > v * fall.by) {
       // Broken: the first of the three pictures, from the hash on, whose whole box lies outside the solid edge.
-      for (let b = 0; b < F.broken.length; b++) {
-        const frame = named(F.broken[(which + b) % F.broken.length]!);
+      const broken = rim?.broken ?? F.broken;
+      for (let b = 0; b < broken.length; b++) {
+        const key = broken[(which + b) % broken.length]!;
+        const frame = rim ? key : named(key);
         const bf = frameInfo(frame);
         if (bf === null || nearest(bf, at.x, y, cx, cy) < r) continue;
         // (the one that would lie without the solid, or none: nothing of the wall changes for a solid but what is left out)
@@ -285,11 +304,11 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
     // that much cut from the foot: the foot of what is drawn stands on the foot line. Sorted as it stands whole.
     const up = risen(a);
     const hidden = hiddenOf(f.hL, up, sunk);
-    if (up > 0 && hidden < f.hL) pieces.push({ frame: named(`${F.stake}${i}`), f, x: at.x, y: at.y + hidden, key: y, cut: hidden / f.hL, alpha: 1, shade: true, shadeY: at.y, up });
+    if (up > 0 && hidden < f.hL) pieces.push({ frame: stakeKey(i), f, x: at.x, y: at.y + hidden, key: y, cut: hidden / f.hL, alpha: 1, shade: true, shadeY: at.y, up });
   }
   // The banners: each with its spar on the tips' line at its place, laid after the stakes it hangs on; it
   // unrolls from the spar once its stakes are half up: it hangs where it hangs, what has not unrolled cut.
-  for (let b = 0; b < RING_WALL.bannerAt.length; b++) {
+  for (let b = 0; !rim && b < RING_WALL.bannerAt.length; b++) {
     const frame = named(`${F.blue}${b % RING_WALL.blues}`);
     const f = frameInfo(frame);
     if (f === null) continue;
@@ -336,6 +355,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   // The side gates (see 8), flat on the ground under every shade and stake: as strong as the wall stands at
   // their place while it rises, fading with what lies once the boss is dead.
   for (const g of sideGates) {
+    if (rim) break;
     const share = risen(g.dir) * lying;
     if (share <= 0) continue;
     const faded: Pick<WorldSink, 'add'> = share >= 1 ? sink : { add: (shape, x, y, sx, sy, rot, colour, alpha, ...more) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, ...more) };
@@ -345,16 +365,22 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   for (const p of pieces) if (p.shade) sink.add('disc', p.x, p.shadeY, wide * sh.wide, wide * sh.deep, 0, sh.colour, sh.alpha * p.up);
   // Every piece is its picture at its own size, always: what does not stand yet, and what is sunk, is cut from its foot.
   for (const p of pieces) sink.picture(p.frame, p.x, p.y, p.f.wL, p.f.hL, 0, WHITE, p.alpha, p.f.ax, p.f.ay, false, p.cut);
-};
+}
 
-// Bridge locks can put a Runner's exits on the sides. Later lands have their own
-// painted gate but no palisade: leave the arena band's gap and the rest of it alone.
-function sideGatePainter(pack: string): WorldPainter {
+// Paint the exits independently: a missing rim must not hide a Runner's gate.
+function landRingPainter(pack: string): WorldPainter {
+  const key = (i: number): string => 'arena-' + pack + '/rim_' + i;
+  const rim: Rim = {
+    upright: Array.from({ length: 8 }, (_, i) => key(i)),
+    broken: [8, 9, 10].map(key),
+  };
   const frame = 'walls-' + pack + '/gate';
   const width = RING_GATE.widthL;
   const band = proseNumber('boss_arena_band_L');
   return (item, sink) => {
-    if (!item.gates?.length || !(item.size > 0)) return;
+    if (!(item.size > 0)) return;
+    drawRing(item, sink, rim);
+    if (!item.gates?.length) return;
     const dead = item.form === 'dead';
     if (!dead && !(item.flags & FLAG.set)) return;
     const fade = RING_WALL.fall.fadeFrom;
@@ -362,7 +388,6 @@ function sideGatePainter(pack: string): WorldPainter {
     if (!alpha || !frameInfo(frame)) return;
     for (const gate of item.gates) {
       const dx = Math.cos(gate.dir), dy = Math.sin(gate.dir);
-      if (Math.abs(dx) <= Math.abs(dy)) continue;
       const mid = item.size + band / 2;
       if (!gate.open) {
         sink.picture(frame, item.x + mid * dx, item.y + mid * dy, width + 2 * RING_GATE.post.alongL,
@@ -388,7 +413,7 @@ function sideGatePainter(pack: string): WorldPainter {
 export function paintRingWalls(): void {
   for (const land of LANDS) paint(PACK, RING_WALL_KIND, land, ANY, paintRingWall);
   for (const pack of ['la2', 'la3', 'la4', 'la5', 'la6', 'la7', 'la8']) {
-    paint(pack, RING_WALL_KIND, '', ANY, sideGatePainter(pack));
+    paint(pack, RING_WALL_KIND, '', ANY, landRingPainter(pack));
   }
 }
 
