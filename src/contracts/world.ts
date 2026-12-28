@@ -1232,6 +1232,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly strikeBeat?: number | undefined;
   /** A Terrace Apart: the sector marked at lock to stay live into Hinge Line. */
   readonly lingeringSector?: true | undefined;
+  /** Warlord's live Scimitar Reave only; not the lord card named W3. */
+  readonly reaveLand?: string | undefined;
   /** Only on ground marks owned by the current lord, not on reused card codes. */
   readonly lordMark?: true | undefined;
   /** Fraction of the calling strike elapsed, only for the beasts it just summoned. */
