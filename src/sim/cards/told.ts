@@ -58,7 +58,7 @@ export interface MountTold {
  * weapon table in small letters (src/sim/weapons/mutation.ts reads its lines so too). A stage the table does
  * not hold is refused aloud: the rules told a stage no card can name.
  */
-function stageId(element: string, stage: number): string {
+export function stageId(element: string, stage: number): string {
   const line = element.toLowerCase();
   const found = dataTableHas('mutations', line) ? (dataTable('mutations').rows[line].stages ?? []).find((row) => row.stage === stage) : undefined;
   if (found === undefined) throw new Error(`The table mutations holds no stage ${stage} of a line "${line}" (src/sim/cards/told.ts)`);

@@ -4,10 +4,12 @@
 // data (the catalogue's evolved ids, the fusions' parents, the weapons' relics) and from the build as it stands.
 import { fusions, weapons } from '../../data/index';
 import { partnerRelic } from '../../sim/cards/pool';
+import { chestTold } from '../../sim/chests/told';
 import type { DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { composedPicture } from '../item-art';
 import { layLights } from '../change-light';
 import { layPlainRule, paintMiddle, PLAIN_RULE, PLAIN_RULE_PT } from '../plain-rule';
 import { layPointedRules, pointedParts } from '../pointed-rule';
@@ -105,6 +107,47 @@ function likeCard(cards: readonly LayoutElement[], change: Change | null): Layou
   return [...cards].reverse().find((card) => open(card) === open(last) && change !== null && keyed(card, KEY_BADGE) === `${KEY_BADGE}${change.kind}`) ?? last;
 }
 
+/** Preview only the recipe's first place, not ranks from the rest of the chest. The same
+ * read-only rule as Collect omits stages the mount has already earned on another weapon. */
+function bindMount(card: LayoutElement, change: Change, state: State): void {
+  const rows = kids(card);
+  const cue = rows.filter(isCue);
+  const label = cue.find(el => el.name === CUE);
+  const icons = cue.filter(el => el.picture !== undefined);
+  const first = icons[0];
+  const chest = chestOf(state);
+  if (!label?.box || !first?.box || !chest || chest.stage !== 'choice' || !chest.choices.includes(change.into)) return;
+  const [stages = []] = chestTold(state, { ...chest, places: [{ kind: change.kind, item: change.into, rank: 0, gold: 0 }] });
+  const [a, b] = stages;
+  if (!a) return;
+
+  // A fusion can occupy a one-icon sample card. Share its cue band without moving
+  // the description, closing line or any other card.
+  if (b && !icons[1]) {
+    const second = structuredClone(first);
+    second.name = CUE + ' cut-out 2';
+    const step = label.box[0]! - first.box[0]!;
+    const edge = label.box[0]! + label.box[2]!;
+    const margin = rows.find(el => el.name === 'what it closes or keeps')?.box?.[0] ?? first.box[0]!;
+    first.box[0] = Math.max(margin, first.box[0]! - step);
+    second.box![0] = first.box[0] + step;
+    label.box[0] = second.box![0] + step;
+    label.box[2] = edge - label.box[0];
+    rows.splice(rows.indexOf(first) + 1, 0, second);
+    icons.push(second);
+  }
+  for (const [index, stage] of stages.entries()) {
+    const icon = icons[index]!;
+    icon.hidden = false;
+    // Keep the cut marker so the composer loads the dedicated whole _cue painting.
+    icon.picture = composedPicture(stage.id);
+  }
+  label.hidden = false;
+  put(label, b
+    ? { key: 'run.chest.choice_mount_two', vars: { stage: nameOf(a.id), stage_b: nameOf(b.id) } }
+    : { key: 'run.chest.choice_mount_one', vars: { stage: nameOf(a.id) } });
+}
+
 /** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
 export function bindChange(card: LayoutElement, change: Change, state: State, choices: readonly DataId[]): void {
   const closes = closesLine(state, change, choices);
@@ -112,9 +155,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
   const parts = kids(card);
   parts.forEach((el, i) => {
     for (const inner of each([el])) {
-      // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
-      // no stage to come, so the sample's cue is taken off rather than shown as this change's.
-      if (inner.name.startsWith(CUE)) { inner.hidden = true; continue; }
+      if (isCue(inner)) { inner.hidden = true; continue; }
       // The picture of what is made, by the file's own way of naming it. Where the file cut the planning's
       // picture to fit a small box (its `crop`, counted in that picture's pixels; the sideways phone), the cut is
       // taken off: the site holds what is made as a file of its own, which is drawn whole in the same box, so the
@@ -135,6 +176,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       }
     }
   });
+  if (choices.includes(change.into)) bindMount(card, change, state);
 }
 
 const isCue = (el: LayoutElement): boolean => el.name.startsWith(CUE);
@@ -150,8 +192,7 @@ function dressSample(card: LayoutElement): void {
   layLights(card, (picture) => !isCue(picture));
 }
 
-// C8/C28, STAND-INS 146. Only the live choice has the vacant mount-cue band: use that
-// room for the dividers, never shrink text or move the card, badge, picture or closing line.
+// Use spare room for dividers only when the mount band is empty.
 // The other binders that borrow bindChange (the reveals) have different bands.
 const GOLD_SHARE = 0.6; // the composing file's rule_row, three fifths of the text measure
 const AIR = 1; // a point either side of each ornament
@@ -163,12 +204,13 @@ function separateRows(card: LayoutElement, wide: boolean): void {
   const uses = visible.find(el => el.name === 'what it uses')?.box;
   const effect = visible.find(el => el.name === 'what it does')?.box;
   const closing = visible.find(el => el.name === 'what it closes or keeps')?.box;
+  const cue = visible.find(isCue);
   const foot = (box: number[]) => box[1]! + box[3]!;
   const band = (box: number[], top: number, height: number) => {
     const width = box[2]! * GOLD_SHARE;
     return [box[0]! + (box[2]! - width) / 2, top, width, height];
   };
-  if (wide && name) {
+  if (wide && name && !cue) {
     const top = foot(name) + AIR;
     if (uses) uses[1] = Math.max(uses[1]!, top + STAR_HEIGHT + AIR);
     const box = band(name, top, STAR_HEIGHT);
@@ -178,7 +220,7 @@ function separateRows(card: LayoutElement, wide: boolean): void {
   }
   // Closed rows provide only the name. The split phone's separate detail pane has no name.
   if (!uses || !effect) return;
-  effect[1] = Math.max(effect[1]!, foot(uses) + PLAIN_RULE_PT + 2 * AIR);
+  if (!cue) effect[1] = Math.max(effect[1]!, foot(uses) + PLAIN_RULE_PT + 2 * AIR);
   const plain = (label: string, after: number[], before: number, existing?: LayoutElement) => {
     const centre = (foot(after) + before) / 2;
     const line = existing ?? { name: label, box: band(after, centre, PLAIN_RULE_PT), part: PLAIN_RULE };
@@ -186,6 +228,7 @@ function separateRows(card: LayoutElement, wide: boolean): void {
     if (!existing) rows.push(line);
   };
   plain('change uses divider', uses, effect[1]!);
+  if (cue) return; // The authored closing rule already sits below the mount.
   // Reuse the old visible closing rule, not the separator above the cost on compact phones.
   const end = visible.find(el => el.name === RULE && el.box![1]! > effect[1]!);
   plain('change effect divider', effect, closing?.[1] ?? card.box![3]!, end);
@@ -227,8 +270,8 @@ export const bind: Binder = (elements, { state, file }) => {
     bindChange(card, change, state, overlay.choices);
     separateRows(card, file.shape === 'computer' || file.shape === 'ipad');
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
-    // picture the card still shows, so not under a cue's that was taken off above.
-    layLights(card);
+    // weapon picture, never behind the mount paintings.
+    layLights(card, picture => !isCue(picture));
     card.control = `card:${at}`;
   }
   // The new names are given last, so that a file's own two names of one card were still told apart above.
