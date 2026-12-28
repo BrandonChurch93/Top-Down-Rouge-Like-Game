@@ -11,7 +11,7 @@ The scene dropped the Dire Wolf’s zero-based Pounce Chain lane. On a real LA2.
 
 ## Pack trial and sheet
 
-Local stock packer trial using only the three existing LA2 body folders and omitting their three passed exclusions in memory. No source pixels changed. The companion loader test belongs with the completed LA2 pack: before packing it fails on missing painters. It exercises the ordinary level door, frame table and painters, substituting local file reads for network and texture creation for the GPU. Both cards must emit body and edge frames through tell and strike, and unloading must remove the painter.
+Local stock packer trial using only the three existing LA2 body folders and omitting their three passed exclusions in memory. No source pixels changed. The companion `tests/world/bodies/big/blackwood-play.test.ts` belongs with the completed LA2 pack: without LA2 all three cases failed at level entry. They passed with the trial sheets. It exercises the ordinary level door, frame table and painters, substituting local file reads for network and texture stubs for the GPU. Synthetic items drive both cards through tell and strike. Each must emit body and edge frames, including all three wolf impacts, and unloading must remove the painter.
 
 | Encounter | Part suffix | Frames including edges | Trial WebP bytes | Cards shown by prefix |
 |---|---|---:|---:|---|
