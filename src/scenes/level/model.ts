@@ -41,7 +41,7 @@ import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
-import { chainSnagOf } from '../../world/chain-snag';
+import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
@@ -717,22 +717,9 @@ export class SceneModel {
   private readonly cinderFade = ticksOf(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
-  /**
-   * THE CENSER ON THE TICK OF ITS BURST (the keeper's row O2882, the ride of the real rules;
-   * tests/scenes/level/haul-censer-ride.test.ts). MEASURED on the Smoke-Chain Bearer's own role, 3 of 3
-   * loops: on the tick of the burst the lane's hazard is spent and the haul-back is laid one tick later, so
-   * for that one tick the rules hold nothing the censer is read from, and it was gone between the censer
-   * that rolled and the censer of the haul (kegs.ts, THE CENSER HAULED BACK: "a censer gone for the tell and
-   * back for the haul would read as a fault"). Kept here: the last tick his censer rolled, its hazard, his
-   * body, the lane's far end, the way back toward him and its half width.
-   * PICKS: (1) for ONE tick after the last it rolled, and only while his body stands and no haul of his is
-   * told, the censer is listed lying at the lane's far end, turned toward him, not hauled: as the haul's own
-   * item lies while told, so nothing moves when the haul is laid. To undo: `tick` never set (tick()).
-   * (2) Under the number it rolled by, since the haul's number is not yet given. (3) The Bearer alone, by the
-   * Bestiary's id (kegs.ts, HAUL_BOSS): a Fuse Roll's keg of another Bombardier bursts and is gone, as before.
-   * (4) No chain on that tick: the chain is listed with the haul's own hazard (kegs.ts, THE CHAIN).
-   */
-  private readonly censerRolled = { tick: -1, id: 0, owner: 0, x: 0, y: 0, half: 0, heading: 0 };
+  // Reuse the rolling prop's identity on the landing tick. Only the
+  // live burst decides whether and where to draw it (censerImpactOf).
+  private readonly censerRolled = { tick: -1, id: 0, owner: 0 };
   /** The rolling kegs of the picture being listed, the highest first (the array's objects are used again; how many are in use is the picture's own count). */
   private readonly rollsNow: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }[] = [];
   /**
@@ -2145,14 +2132,9 @@ export class SceneModel {
         kept.flown = roll.flown;
         kept.tick = now;
       } else kept.flown = roll.flown;
-      // The Bearer's censer (censerRolled): where it rolls to, kept for the tick of its burst; a haul of his ends it.
-      const last = this.censerRolled;
-      if (roll.hauled) {
-        if (h.ownerId === last.owner) last.tick = -1;
-      } else if (roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+      if (!roll.hauled && roll.rolls && enemyById(state, h.ownerId)?.body === HAUL_BOSS) {
+        const last = this.censerRolled;
         last.tick = now; last.id = h.id; last.owner = h.ownerId;
-        last.x = roll.x0 + roll.ux * roll.length; last.y = roll.y0 + roll.uy * roll.length;
-        last.half = roll.half; last.heading = Math.atan2(-roll.uy, -roll.ux);
       }
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
@@ -5460,9 +5442,14 @@ export class SceneModel {
         if (!seen(x, y, roll.half)) continue;
         putRoll(h.id, x, y, roll.half, roll.heading, flown, h.liveAt, h.endAt);
       }
-      // The Bearer's censer on the tick of its burst (censerRolled): lying at the lane's far end, toward him.
+      // The live fuse is authoritative, including a first picture on the
+      // impact tick. Keep the old roll's identity only when we saw it.
       const last = this.censerRolled;
-      if (last.tick === now - 1 && enemyById(state, last.owner) !== undefined && seen(last.x, last.y, last.half)) putRoll(last.id, last.x, last.y, last.half, last.heading, 0, now, now);
+      const impact = censerImpactOf(state.boss, now);
+      if (impact && state.boss && enemyById(state, state.boss.enemyId)?.gone === false && seen(impact.x, impact.y, impact.half)) {
+        const id = last.tick === now - 1 && last.owner === state.boss.enemyId ? last.id : impact.id;
+        putRoll(id, impact.x, impact.y, impact.half, impact.heading, 0, now, now);
+      }
     }
     // THE FIGURES OF A ROW (row-figures.ts; Hazard.figures; the lead's ruling of Dec 6, 2026, 3:19 PM MT:
     // "the guards of the land from bodies the pack holds, each in its own walk, washed pale and see-through,

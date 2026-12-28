@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import { kitCardNumber } from '../data/index';
 import type { PictureSink } from '../scenes/level/table';
 import type { BossFight } from '../sim/contract';
 import { bombardierOwn } from '../sim/boss/bombardier';
@@ -9,14 +10,23 @@ import { FLAG } from './sheets/words';
 const BEARER = 'enemy_la8_smoke_chain_bearer';
 const links = haulChain();
 
-// Bo2 alone. The roll's id is retired on the impact tick, one tick before
-// the reversed lane is listed. Keep the original root on that tick as well.
+// The lane retires one tick before the haul. Its scheduled end alone
+// doesn't prove a landing: an interrupt clears the fuse but keeps the clock.
+export function censerImpactOf(fight: BossFight | null, now: number) {
+  if (fight?.stage !== 'fight' || fight.own[SNAG_KEY] === undefined) return null;
+  const { roll, blasts } = bombardierOwn(fight);
+  if (now !== roll.endAt || !(roll.length > 0)) return null;
+  const hit = blasts.find(b => b.attack === 'roll' && b.lit && b.liveAt <= now && now < b.endAt);
+  return hit ? { id: hit.id, x: hit.x, y: hit.y, half: kitCardNumber('Bo2', 'Tell', 'wide_L') / 2,
+    heading: Math.atan2(roll.y0 - roll.y1, roll.x0 - roll.x1) } : null;
+}
+
 export function chainSnagOf(fight: BossFight | null, now: number) {
-  if (!fight || fight.own[SNAG_KEY] === undefined) return null;
+  if (fight?.stage !== 'fight' || fight.own[SNAG_KEY] === undefined) return null;
   const { roll, strong } = bombardierOwn(fight);
   const haul = chainOf(fight);
   const out = roll.length > 0 && now >= roll.liveAt && now <= roll.endAt &&
-    (roll.id >= 0 || now === roll.endAt);
+    (roll.id >= 0 || censerImpactOf(fight, now) !== null);
   if (!out && !haul) return null;
   const root = haul ?? roll;
   return { x2: root.x0, y2: root.y0, picture: strong ? 2 : 1,
