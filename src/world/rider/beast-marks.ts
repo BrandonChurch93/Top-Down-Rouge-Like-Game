@@ -2,10 +2,12 @@ import type { WorldSink } from '../../contracts/world';
 import { earnedBlight } from './earned-blight';
 import { earnedFire } from './earned-fire';
 import { earnedFrost } from './earned-frost';
+import { earnedSteel } from './earned-steel';
 import { earnedStorm } from './earned-storm';
 import type { FrameBook } from './index';
 
 const paintings = new Map([
+  ['steel', earnedSteel],
   ['fire', earnedFire], ['frost', earnedFrost], ['storm', earnedStorm], ['blight', earnedBlight],
 ]);
 

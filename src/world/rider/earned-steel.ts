@@ -1,0 +1,69 @@
+import type { WorldSink } from '../../contracts/world';
+import type { FrameBook } from './index';
+
+type Stamp = (name: string, u: number, v: number, width: number, height: number, angle: number,
+  ax: number, ay: number, tint?: number, alpha?: number) => void;
+
+// Centres of the haunch and breast on the trimmed ride-mounts paintings.
+// The hide mark can be a tail root or the fold of a wing, not a plate seat.
+// Gallop 1–6, halt 1–2, rear 1–2. Depth is independent of the back's length.
+type Seat = readonly [number, number, number, number];
+const seats: Record<string, { depth: number; poses: readonly Seat[] }> = {
+  'ride-mount_aurochs': { depth: .76, poses: [
+    [39,32,94,33], [33,33,85,33], [35,31,86,32], [33,34,84,32], [35,36,85,34], [41,36,96,35],
+    [27,46,77,37], [27,39,77,32], [38,84,76,53], [38,91,61,55],
+  ] },
+  'ride-mount_giant_boar': { depth: .81, poses: [
+    [32,43,86,37], [34,43,86,37], [36,43,87,37], [37,44,87,38], [36,45,88,39], [36,47,89,41],
+    [37,51,89,42], [36,46,87,37], [36,83,76,44], [35,95,61,43],
+  ] },
+  'ride-mount_gryphon': { depth: .76, poses: [
+    [44,37,98,35], [43,41,97,40], [43,41,97,40], [44,41,99,39], [40,39,94,37], [42,39,96,37],
+    [42,42,87,37], [42,43,88,38], [34,74,80,48], [34,91,63,49],
+  ] },
+  'ride-mount_ninth': { depth: .62, poses: [
+    [22,66,74,66], [21,69,72,69], [47,69,99,69], [41,68,93,68], [34,73,84,69], [22,70,74,70],
+    [24,82,73,72], [24,74,72,65], [23,110,69,91], [24,108,61,66],
+  ] },
+  'ride-mount_sabre_cat': { depth: .65, poses: [
+    [51,33,108,31], [44,37,101,33], [41,38,94,36], [38,38,94,36], [46,33,101,31], [54,34,109,32],
+    [44,41,96,38], [41,35,93,33], [47,85,86,45], [48,97,78,53],
+  ] },
+  'ride-mount_war_bear': { depth: .82, poses: [
+    [40,37,90,32], [36,38,86,33], [24,40,73,34], [23,42,71,34], [24,43,69,36], [40,39,88,34],
+    [23,44,64,34], [23,41,64,31], [26,77,57,45], [24,94,47,48],
+  ] },
+  'ride-mount_war_wolf': { depth: .68, poses: [
+    [44,35,91,34], [43,37,90,35], [45,37,93,35], [47,35,95,36], [44,37,92,36], [45,36,93,35],
+    [42,44,90,37], [42,39,90,33], [34,69,82,49], [33,87,67,50],
+  ] },
+  'ride-mount_wingless_drake': { depth: .66, poses: [
+    [56,36,97,34], [49,39,91,37], [54,40,95,37], [50,39,92,35], [54,41,96,37], [53,42,94,38],
+    [46,48,85,40], [47,44,86,37], [49,77,82,51], [48,92,65,49],
+  ] },
+};
+
+// Use the same neutral cut throughout: the two seats above, not the horse's
+// leg cycle, articulate it. MU5-1 has a breast alone; MU5-2 adds the cantle
+// and MU5-3 keeps the mail skirt below the same attachment points.
+const cuts = [
+  { w: 34, h: 41, front: 18, row: 23 },
+  { w: 103, h: 50, front: 86, row: 24 },
+  { w: 105, h: 58, front: 87, row: 25 },
+] as const;
+
+export function earnedSteel(_sink: WorldSink, frames: FrameBook, part: string, key: string,
+  rank: number, _marks: readonly number[], stamp: Stamp): boolean {
+  const cut = cuts[rank - 1];
+  const fit = seats[part];
+  if (!cut || !fit || !/^(gallop-[1-6]|halt-[12]|rear-[12])$/.test(key)) return false;
+  const first = key.startsWith('gallop') ? 0 : key.startsWith('halt') ? 6 : 8;
+  const [hip, flank, chest, breast] = fit.poses[first + Number(key.at(-1)) - 1]!;
+  const name = 'mount-destrier/steel-' + rank + '-horse-gallop-1';
+  if (!frames(name) || !frames(part + '/' + key)) return false;
+  const dx = chest - hip, dy = breast - flank;
+  const span = Math.hypot(dx, dy) / 69;
+  stamp(name, chest, breast, cut.w * span, cut.h * fit.depth, Math.atan2(dy, dx),
+    cut.front / cut.w, cut.row / cut.h);
+  return true;
+}

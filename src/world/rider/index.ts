@@ -1256,8 +1256,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         sink.picture(`${FEATHERS}/${baseKey}`, xAt(here), yAt(here), baseFrame.wL * w, baseFrame.hL,
           pose.turn * side, WHITE, strength + (1 - strength) * beat, baseFrame.ax, baseFrame.ay);
       }
-      if (part === species && markLook) {
-        beastMarks(sink, part, key, markLook, baseFrame, xAt(at), yAt(at), w, rot, frames, mountNoseOf(item.mountId, key));
+      if (part === species && item.look) {
+        beastMarks(sink, part, key, item.look, baseFrame, xAt(at), yAt(at), w, rot, frames, mountNoseOf(item.mountId, key));
       }
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
@@ -1282,16 +1282,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // These cropped overlays share the horse key's origin and pivot. Keep
     // veins under the plates, and hoof flames in front of the barding.
     const wear: string[] = [];
-    // The chest and rump plates follow the shared saddle. Veins and
-    // flames depend on the animal's own hide and foot positions.
-    let markLook = item.look;
-    for (const line of species ? ['steel'] : ['blight', 'steel', 'fire']) {
+    // Only the Destrier wears full-frame layers. The other mounts use
+    // their own shoulder, haunch and foot positions in beastMarks.
+    for (const line of species ? [] : ['blight', 'steel', 'fire']) {
       const rank = item.look.split(' ').find(word => word.startsWith(line))?.slice(line.length);
       if (!rank) continue;
       const name = `${line}-${rank}-horse-${pose.state}`;
       if (!frames(`${MOUNT}/${name}`)) continue;
       wear.push(name);
-      if (species) markLook = markLook.replace(line + rank, '');
     }
     // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
     // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
