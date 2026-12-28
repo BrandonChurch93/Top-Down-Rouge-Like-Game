@@ -18,7 +18,7 @@
 // WHICH PATCHES, with no word of a hazard's own bag read (Hazard.own is its maker's): a hazard of the ground
 // that hurts nobody and has an effect (kinds.ts, isPlainNeutral), prints a mark of the patch's family, and
 // whose `card` is a card of the land rules that names a Recovery in the data (views.landRuleAttacks, the
-// number `recovery_s`). Today that is the Briar Snag alone. No heading and no number is typed here.
+// number `recovery_s`). Lingering Bile instead ends a damaging disk; only the retained copy is neutral.
 // PICK (game-plan/ENEMIES-behaviours.md l.517: "Drop pending or live land effects on an arena boundary or
 // stage end"; no line says whether a dropped snag fades): a patch the rules take off BEFORE its `endAt` is
 // listed no more from that tick, with no fade: it did not run out, it was dropped. To undo: `ranOut` below.
@@ -27,13 +27,15 @@
 // listed to the end of its live time as before.
 import { markFamilyOf, ticksOf } from '../../sim/contract/index';
 import type { Hazard, State } from '../../sim/contract/index';
-import { landRuleAttack, views } from '../../data/index';
+import { enemyCardNumber, landRuleAttack, views } from '../../data/index';
 import type { LandRuleAttackCard } from '../../data/index';
 import { isGround, printedOf } from './footprint';
 import { MARK_PATCH, isPlainNeutral } from './kinds';
 
 /** The land rules' own cards, as the data orders them. */
 const CARDS: readonly string[] = views.landRuleAttacks.order;
+const bile = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
+const drain = ticksOf(enemyCardNumber(bile, 'Recovery', 'duration_s'));
 
 /**
  * How many ticks a hazard's patch is listed on after its live time: its card's Recovery (above), 0 for
@@ -41,6 +43,9 @@ const CARDS: readonly string[] = views.landRuleAttacks.order;
  */
 export function fadeTicksOf(h: Hazard): number {
   const card = h.card;
+  // The leech's reservation and site cooldown also name this card, but
+  // only a deposited pool that ran its live interval can leave a stain.
+  if (card === bile && h.phase === 'live' && h.mark?.kind === 'patch' && h.shape.kind === 'circle') return drain;
   if (card === undefined || !CARDS.includes(card) || !isPlainNeutral(h)) return 0;
   const printed = printedOf(h);
   if (printed === null || markFamilyOf(printed.kind) !== MARK_PATCH) return 0;
@@ -63,6 +68,9 @@ export interface PatchFade {
 /** The scene's own copy of a hazard: nothing of the state is held, so a state that moves on moves nothing here. */
 function copyOf(h: Hazard): Hazard {
   const kept: Hazard = { ...h, shape: { ...h.shape }, own: {} };
+  // The scene lists this copy only after expiry. Route it below live marks
+  // as a harmless warning, never as a lingering damage rim or edge.
+  if (h.card === bile) { kept.raw = 0; kept.effect = 'none'; }
   if (h.mark !== undefined) kept.mark = { ...h.mark, shape: { ...h.mark.shape } };
   return kept;
 }
