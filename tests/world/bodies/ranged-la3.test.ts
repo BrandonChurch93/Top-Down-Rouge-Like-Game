@@ -1,9 +1,47 @@
 import { expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { rangedBend, rangedLA3 } from '../../../src/world/bodies/ranged-la3';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
-import { item, recorder } from '../marks/raster';
+import { inPart, item, recorder } from '../marks/raster';
+
+it('joins the regular Toad jaw to the live spit only through launch', () => {
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA3.5', firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim, scene = new SceneModel();
+  state.build.weapons = [];
+  const e = ctx.modules.enemies.spawn(state, ctx, {
+    body: bodyId(data, 'LA3', 'Venom Toad'), form: 'regular', pos: { x: -3.5, y: 0 }, hpMult: 100, hp: null, slot: -1,
+  });
+  let joined = false, separated = false;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    scene.tick(state, sim.step([]).events);
+    const rows = scene.list(state, .5);
+    const body = rows.find(r => r.kind === 'enemy' && r.id === e.id)!;
+    const shot = rows.find(r => r.kind === 'shot' && r.by === e.body);
+    if (!shot || body.state !== 'strike') continue;
+    const { parts, sink } = recorder(0, state.clock.tick + .5);
+    const key = 'field-la3/' + e.body + '_strike';
+    const args = [body.x, body.y, 192 * body.facing / 163, 1, 0] as const;
+    rangedLA3(body, sink, key, ...args);
+    const bend = rangedBend(body, sink, key, ...args)!;
+    const jawX = body.x + body.facing * (173 - 96) / 163 + bend.dx;
+    const jawY = body.y - (163 - 32) / 163 + bend.dy;
+    const atJaw = parts.some(p => inPart(p, jawX, jawY));
+    if (shot.flown! < settingNumber('shot_settle_L') / 2) {
+      expect(atJaw).toBe(true);
+      expect(parts.some(p => inPart(p, shot.x, shot.y - settingNumber('shot_flight_height_L')))).toBe(true);
+      joined = true;
+    } else if (shot.flown! >= settingNumber('shot_settle_L')) {
+      expect(atJaw).toBe(false);
+      separated = true;
+    }
+  }
+  expect(joined && separated).toBe(true);
+});
 
 it.each(['Venom Toad', 'Bloat Corpse'])('primes the actual %s tell on both signed field cuts and ends it on time', name => {
   const toad = name === 'Venom Toad';

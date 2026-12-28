@@ -574,6 +574,7 @@ export interface DrawItem extends BossCues {
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;
+  spit?: WorldItem['spit'];
   /**
    * kind shot (src/contracts/world.ts, WorldItem.by; the lead's ct86 of Dec 10, 2026, 10:04 PM MT): whose
    * missile it is, the word its shooter's own item of the kind enemy says in `look`. Undefined where the

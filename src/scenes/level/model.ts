@@ -4243,6 +4243,7 @@ export class SceneModel {
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
+    it.spit = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
@@ -5644,6 +5645,15 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
+          // Follow the released capsule, never the rider or a predicted endpoint.
+          const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h));
+          const p = glob?.shape;
+          if (p?.kind === 'capsule' && glob?.flown !== undefined) {
+            it.spit = { x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
+              flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0) };
+          }
+        }
         // Only a break clears the Bell-Arc id during recovery. A freeze
         // can stretch an intact recall past the usual shatter duration.
         if (act.card === 'Resonant Chime-Staff, Chime Caller' && act.state === 'recover' && e.ai['hz'] === -1)
