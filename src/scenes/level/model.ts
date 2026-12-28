@@ -5093,7 +5093,7 @@ export class SceneModel {
       it.speed = 0;
       it.since = d.since;
       it.hitAt = d.hitAt;
-      if (d.form === BOSS_FORM) it.flinchAt = d.flinchAt;
+      if (showsBossFlinch(it)) it.flinchAt = d.flinchAt;
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
       // A body that died inside a Freeze (kit/REQUESTS.md R105; bodies.ts, DeadBody.frozen): its dead item
@@ -5537,9 +5537,7 @@ export class SceneModel {
       const stood = this.moments.heldTicksOf(e.id);
       it.heldTicks = stood > 0 ? stood : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
-      // THE HIT THAT BEGAN THE FLINCH IN COURSE (kinds.ts, DrawItem.flinchAt; the lead's order sc42 of Dec 9,
-      // 2026, 12:24 PM MT): on a boss's and a lord's item, the form `boss` alone.
-      if (e.form === BOSS_FORM) it.flinchAt = this.moments.flinchAtOf(e.id);
+      if (showsBossFlinch(it)) it.flinchAt = this.moments.flinchAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) {
         it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
         this.barBodies.set(e.id, it);
@@ -7853,6 +7851,11 @@ const NO_STAMP = -1;
  */
 function over(e: Enemy, now: number): number {
   return winds(e, now) !== 0 ? 2 : e.pose === POSE_ALOFT ? 1 : 0;
+}
+
+// Hammer is a second boss body, not an attachment. Its flinch belongs to the struck id, not the shared bar.
+function showsBossFlinch(it: DrawItem): boolean {
+  return it.form === BOSS_FORM || (it.form === PART_FORM && it.look === 'enemy_la6_twin_forge_wardens');
 }
 
 /**
