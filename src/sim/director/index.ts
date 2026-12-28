@@ -860,10 +860,9 @@ function ringAsk(state: State, ctx: Ctx, p: Pending, r: number, size: number): R
   const reach = ringReach(state, ctx, r);
   const gapL = ctx.data.number('ev_ring_gap_L');
   const obstacles = solidsOf(state).filter(s => stopsGround(s) && !stopsFlier(s));
-  // During a tell the rider can move closer to a pillar than half the gap.
-  // firstHit then reports contact at t=0 in every direction, so the planner
-  // falls back to the drawn gap even through stone. Permit peeling away
-  // from that pillar only; a straight ray can never approach it again.
+  // Keep the full clearance test when deciding whether to start an event.
+  // Once warned, the rider can back into a pillar's half-gap margin. A round
+  // start cap would then reject every exit at t=0, even one leading away.
   const beside = p.marks.length ? obstacles.filter(s => s.class === 'pillar' && s.shape.kind === 'circle' &&
     hypot(centre.x - s.shape.x, centre.y - s.shape.y) < s.shape.r + gapL / 2) : [];
   return {
@@ -871,8 +870,13 @@ function ringAsk(state: State, ctx: Ctx, p: Pending, r: number, size: number): R
     free: (place) => insideWalls(state, place, r) && freeAt(state, ctx, place, r),
     floor: (from, to, half) => insideWalls(state, from, half) && insideWalls(state, to, half),
     clear: (from, to, half) => {
-      const ahead = beside.length ? obstacles.filter(s => !beside.includes(s) ||
-        (s.shape.x - from.x) * (to.x - from.x) + (s.shape.y - from.y) * (to.y - from.y) > 0) : obstacles;
+      if (!beside.length) return firstHit(obstacles, from.x, from.y, to.x, to.y, half) === null;
+      // A tangent or outward ride can only increase the distance to a round
+      // pillar. Requiring the entire pillar to be behind the rider would
+      // rule out the safe tangent when a wall blocks the opposite side.
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const ahead = obstacles.filter(s => !beside.includes(s) ||
+        (s.shape.x - from.x) * dx + (s.shape.y - from.y) * dy > 0);
       return firstHit(ahead, from.x, from.y, to.x, to.y, half) === null;
     },
   };
