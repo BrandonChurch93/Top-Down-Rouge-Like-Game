@@ -3,6 +3,7 @@ import { SceneModel } from '../../src/scenes/level/model';
 import { sharedStatus } from '../../src/sim/contract/index';
 import { bodyId } from '../../src/sim/enemies/index';
 import { diveBendLA4 } from '../../src/world/bodies/dive-la4';
+import { wingBeat } from '../../src/world/bodies/wing-clock';
 import { FLAG } from '../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
 import { item, recorder } from './marks/raster';
@@ -32,9 +33,11 @@ it('beats above the claws on both free-flight cuts after the actual Dive ends', 
     const key = 'field-la4/' + row.look;
     const bend = (cut: string, w = 1, flags = row.flags) =>
       diveBendLA4({ ...row, flags }, recorder(0, now).sink, cut, 0, 0, w, 1, 0);
-    const pose = bend(key)!;
+    const cut = wingBeat(row, now).cycle < .5 ? '_stride' : '';
+    const pose = bend(key + cut)!;
     expect(pose.from).toBeLessThan(0);
-    expect(bend('field-la4-tough/' + row.look + '_stride', -1)).toEqual({ ...pose, dx: -pose.dx });
+    expect(bend('field-la4-tough/' + row.look + cut, -1)).toEqual({ ...pose, dx: -pose.dx });
+    expect(bend(key + '_stride')!.from).toBeGreaterThan(bend(key)!.from);
     expect(bend(key + '_strike')).toBeUndefined();
     expect(bend(key, 1, FLAG.reduceMotion)).toBeUndefined();
     expect(bend(key, 1, FLAG.stunned)).toBeUndefined();
@@ -42,6 +45,24 @@ it('beats above the claws on both free-flight cuts after the actual Dive ends', 
     if (strokes.length >= ctx.ticks(1)) break;
   }
   expect(Math.max(...strokes) - Math.min(...strokes)).toBeGreaterThan(.15);
+});
+
+it('trails across the edge, turns and keeps beating above the claws while hovering', () => {
+  const look = 'enemy_la4_desert_roc_chick';
+  const row = item('enemy', { look, form: 'regular', speed: 0, since: 10 });
+  const pose = (now: number) => {
+    const { cycle, arrival } = wingBeat(row, now);
+    const key = 'field-la4/' + look + (cycle < .5 ? '_stride' : '');
+    const bend = diveBendLA4(row, recorder(0, now).sink, key, 0, 0, 192, 123, 0)!;
+    return { ...bend, arrival, cycle };
+  };
+  expect(pose(10).dx).toBeLessThan(-14);
+  const frames = Array.from({ length: 360 }, (_, n) => pose(10 + n));
+  expect(frames.some(p => p.arrival > .4 && p.arrival < .7 && p.dx > 0)).toBe(true);
+  const hover = frames.filter(p => p.arrival === 1);
+  expect(hover.some(p => p.cycle < .5 && p.dy > 10)).toBe(true);
+  expect(hover.some(p => p.cycle >= .5 && p.dy < -10)).toBe(true);
+  expect(hover.every(p => p.from < -60 && p.to < p.from)).toBe(true);
 });
 
 it('banks both Roc cuts, seats the claws on the real live tick and skips a rooted descent', () => {
