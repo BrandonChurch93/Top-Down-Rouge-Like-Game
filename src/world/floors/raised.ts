@@ -38,6 +38,8 @@
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
+import { paintBramble } from '../hart-hinge';
+import { sunMirror } from './sun-mirror';
 import { PACK } from './layout';
 import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW, WALL_LOOK } from './look';
 import { plainWall } from './solids';
@@ -327,7 +329,7 @@ export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): voi
  * plain round is laid with no shadow, as it was). A block that is gone has no foot (its heaps are its kept item).
  */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (item.brokenAt !== undefined) return;
+  if (item.brokenAt !== undefined || item.what === 'mirror') return;
   if (!long(item)) {
     if (item.form !== RAISED.foot) return;
     if (item.state !== RAISED.falling) {
@@ -352,8 +354,10 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
  */
 export function paintRaisedSolids(): void {
   paint('la2', 'solid', RAISED.look, 'stake', thornStake);
+  paint('la2', 'solid', RAISED.look, 'bramble', paintBramble);
   paint('la3', 'solid', RAISED.look, 'disk', sinkhole);
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
+  paint('la4', 'solid', RAISED.look, 'mirror', sunMirror);
   paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);
   paint('la6', 'solid', RAISED.look, 'hot-slab', hotSlab);
   paint('la7', 'solid', RAISED.look, 'stone', breakerSolid);

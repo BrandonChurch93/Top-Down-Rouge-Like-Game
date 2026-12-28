@@ -162,7 +162,9 @@ export function plainLines(): BodyLine[] {
   // The Ember Wyrm's only part is the hit target of a fallen slab (skylord.ts, lieBlock).
   // The hot-slab solid already draws it. Claim the target so the field fallback can't draw a second Wyrm.
   const slabTarget: BodyLine = { pack: 'la6', look: 'enemy_la6_ember_wyrm', form: 'part', painter: () => () => {} };
-  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? []), slabTarget];
+  // The bell on the bank is drawn at the breach, not as a second Captain.
+  const bellTarget: BodyLine = { pack: 'la3', look: 'enemy_la3_drowned_bell_captain', form: 'part', painter: () => () => {} };
+  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? []), slabTarget, bellTarget];
 }
 
 /**

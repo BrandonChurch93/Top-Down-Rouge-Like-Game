@@ -8,6 +8,11 @@
 //   void ready.then(() => installField());   // once the shared pack stands: the field's numbers (field.ts)
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
+import { burrow } from '../burrow';
+import { paintBurrowWake } from '../burrow-wake';
+import { COURTIER_ARCHES_LOOK, courtierArches } from '../courtier-arches';
+import { PIN_SHADOW_LOOK, pinShadow } from '../pin-shadow';
+import { rocDowndraft } from '../roc-downdraft';
 import { FACING, FACING_KIND, facing } from './facing';
 import { fieldPictures, health, number } from './field';
 import { forkTrail } from './fork-trail';
@@ -93,6 +98,11 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // model.ts, fightGrounds: a ground is listed only where its look has a line of its own here; the look of
   // every warning does not count). It is no danger: where it throws nothing stands in its place.
   ['warning', FORK_TRAIL.look, guarded('warning', forkTrail, false)],
+  ['warning', PIN_SHADOW_LOOK, guarded('warning', pinShadow, false)],
+  ['warning', COURTIER_ARCHES_LOOK, guarded('warning', courtierArches, false)],
+  ['warning', 'burrow', guarded('warning', burrow, false)],
+  ['warning', 'burrowWake', guarded('warning', paintBurrowWake, false)],
+  ['warning', 'roc-downdraft', guarded('warning', rocDowndraft, false)],
   // THE SEAM OF CROSSED GRAFT (graft-seam.ts; the keeper's row O1835): the second of a fight's neutral grounds,
   // the look the role's word of it (src/sim/boss/breaker-la2.ts, SEAM_KIND). With this line the scene lists the
   // seam (model.ts, fightGrounds). It is no danger: where it throws nothing stands in its place.

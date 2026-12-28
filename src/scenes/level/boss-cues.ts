@@ -1,0 +1,132 @@
+import type { BossFight, Enemy, State } from '../../sim/contract/index';
+import { runnerOwn } from '../../sim/boss/runner';
+import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
+import { skylordOwn } from '../../sim/boss/skylord';
+import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
+import { lookFor } from '../../world/index';
+import { listAcidBackwash } from '../../world/acid-backwash';
+import { arbiterAngles } from '../../world/arbiter-angles';
+import { listBankBells } from '../../world/bank-bells';
+import { chariotRails } from '../../world/chariot-rails';
+import { cinderHuskOf } from '../../world/cinder-husk';
+import { courtierArchesOf } from '../../world/courtier-arches';
+import { cutLooseOf } from '../../world/cut-loose';
+import { emptyBanner } from '../../world/empty-banner';
+import { ettinSide } from '../../world/ettin-side';
+import { frostBreathStage } from '../../world/frost-throat';
+import { fusedGrooveState } from '../../world/fused-groove';
+import { hartHinge } from '../../world/hart-hinge';
+import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
+import { hostSquare } from '../../world/host-square';
+import { pinShadowOf } from '../../world/pin-shadow';
+import { platformPose } from '../../world/platform-crew';
+import { SPORE_BUD, sporeBuds } from '../../world/spore-buds';
+import { wolfCount } from '../../world/wolf-count';
+import { forgePose } from './forge-roles';
+import { FLAG, type DrawItem } from './kinds';
+
+/** Role timers are authoritative. No second clock or retained counter on the scene. */
+export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
+  if (fight.stage !== 'fight') return;
+  const now = state.clock.tick;
+  if (it.look === 'enemy_la6_twin_forge_wardens') forgePose(it, fight, e);
+  if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
+  if (it.look === 'enemy_la2_dire_wolf') it.wolfCount = wolfCount(state, e);
+  if (e.form === 'helper' && fight.own['bombardier.la4']) {
+    const t = cinderHuskOf(state, e.id, alpha);
+    if (t !== undefined) {
+      it.state = 'cinderHusk';
+      it.t = t;
+    }
+  }
+  if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
+  if (it.look === 'enemy_la5_mammoth_bull') it.platformCrew = platformPose(fight);
+  if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);
+  it.cutLoose = cutLooseOf(state, e.id, alpha);
+  it.groove = fusedGrooveState(fight, e.id);
+  it.arbiterAngles = arbiterAngles(fight, now);
+  const breath = frostBreathStage(fight, e.id);
+  if (breath) {
+    const role = skylordOwn(fight);
+    it.state = breath;
+    it.card = 'S3';
+    it.stateSince = role.from;
+    it.until = role.until;
+    it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+  }
+}
+
+type FloorItem = (kind: 'prop' | 'warning' | 'ring', id: number, x: number, y: number, size: number) => DrawItem;
+type Seen = (x: number, y: number, size: number) => boolean;
+
+function progress(tick: number, role: { from: number; until: number }): number {
+  return Math.max(0, Math.min(1, (tick - role.from) / Math.max(1, role.until - role.from)));
+}
+
+/** Neutral ground goes under real hazards. Use the role's locked positions, not the rider's current aim. */
+export function bossFloorCues(state: State, fight: BossFight, reduceMotion: boolean, seen: Seen, add: FloorItem): void {
+  const now = state.clock.tick;
+  const flags = reduceMotion ? FLAG.reduceMotion : 0;
+  const floor = hostSquare(fight, now) ?? chariotRails(state);
+  if (floor && lookFor('ring', floor.look, '')) {
+    Object.assign(add('ring', fight.fight, floor.x, floor.y, floor.size), floor, { flags });
+  }
+  const sign = pinShadowOf(state, fight) ?? courtierArchesOf(state, fight);
+  if (sign && lookFor('warning', sign.look, '')) {
+    Object.assign(add('warning', 0, sign.x, sign.y, sign.size), sign, { flags });
+  }
+  for (const bud of sporeBuds(fight, now)) {
+    if (!seen(bud.x, bud.y, bud.r)) continue;
+    const it = add('prop', -1, bud.x, bud.y, bud.r);
+    it.look = SPORE_BUD;
+    it.t = bud.grown;
+    it.flags = flags;
+  }
+  const legs = heraldStilts(fight);
+  if (legs) {
+    const { x0, y0, x1, y1, ready } = legs;
+    const it = add('prop', -1, x0, y0, Math.hypot(x1 - x0, y1 - y0));
+    it.look = HERALD_STILTS;
+    it.x2 = x1;
+    it.y2 = y1;
+    it.t = ready ? 1 : 0;
+    it.flags = flags;
+  }
+  if (state.meta.level.land === 3) {
+    const prop = (id: number, x: number, y: number, size: number) => add('prop', id, x, y, size);
+    listBankBells(state, prop, reduceMotion);
+    listAcidBackwash(state, prop);
+  }
+  if (fight.own[SAND_PLUNGE_COLLAPSE_KEY] !== undefined) {
+    const role = runnerOwn(fight), beat = role.inter;
+    if (beat?.name === SAND_PLUNGE_COLLAPSE && beat.part === 'tell') {
+      for (const shape of beat.neutral) {
+        if (shape.kind !== 'circle') continue;
+        const it = add('warning', 0, shape.x, shape.y, shape.r);
+        it.look = 'burrow';
+        it.shape = shape.kind;
+        it.t = progress(now, role);
+        it.flags = flags;
+      }
+    }
+  }
+  if (fight.own[BUCK_THE_DOWNDRAFT_KEY] !== undefined) {
+    const role = skylordOwn(fight), beat = role.inter, gust = downdraftOwn(fight);
+    if (beat?.name === BUCK_THE_DOWNDRAFT && gust.shown && !gust.bucked &&
+      (beat.part === 'tell' || beat.part === 'recovery')) {
+      for (const shape of beat.neutral) {
+        if (shape.kind !== 'sector') continue;
+        const it = add('warning', 0, shape.x, shape.y, shape.rOuter);
+        it.look = 'roc-downdraft';
+        it.shape = shape.kind;
+        it.size2 = shape.rInner;
+        it.angle = shape.dir;
+        it.arc = shape.halfAngle;
+        it.value = gust.outside ? 1 : 0;
+        it.t = beat.part === 'tell' ? 0 : progress(now, role);
+        it.flags = flags;
+      }
+    }
+  }
+}

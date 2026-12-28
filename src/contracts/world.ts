@@ -10,6 +10,25 @@
 // no clock of the machine (tests/no-clock.test.ts): what moves, moves by `sink.now`, so the same run gives
 // the same pictures at any picture rate, live or in a replay.
 import type { Texture } from 'pixi.js';
+import type { HartHinge } from '../world/hart-hinge';
+import type { CrewPose } from '../world/platform-crew';
+import type { EttinSide } from '../world/ettin-side';
+import type { EmptyBanner } from '../world/empty-banner';
+import type { CutLoosePose } from '../world/cut-loose';
+import type { BloomCue } from '../world/backdraft-bloom';
+
+/** Transient cues for the particular combatant on screen, never part of a save. */
+export interface BossCues {
+  hartHinge?: HartHinge | undefined;
+  wolfCount?: 1 | 2 | undefined;
+  platformCrew?: CrewPose | undefined;
+  ettinSide?: EttinSide | undefined;
+  emptyBanner?: EmptyBanner | undefined;
+  cutLoose?: CutLoosePose | undefined;
+  groove?: 'glow' | 'flare' | 'fused' | undefined;
+  arbiterAngles?: number | undefined;
+  backdraftBloom?: BloomCue | undefined;
+}
 
 /**
  * The forms of an item of kind rider (see WorldItem.form).
@@ -105,7 +124,7 @@ export interface WorldFlags {
  * the right, y down the screen). The fields a kind does not use are 0 or ''. A painter never writes it: the
  * scene uses the item again for the next thing.
  */
-export interface WorldItem {
+export interface WorldItem extends Readonly<BossCues> {
   readonly kind: WorldKind;
   /** The id the state gives the thing; the scene's own count for a mark of its own; 0 where there is one only. */
   readonly id: number;

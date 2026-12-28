@@ -32,6 +32,15 @@ import { evolvedLook, installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
 import { installField, installMarks } from './marks/index';
 import { installRider } from './rider/index';
+import { paintAcidBackwash } from './acid-backwash';
+import { paintBankBell } from './bank-bells';
+import { paintBellside } from './bellside';
+import { CHARIOT_RAILS, paintChariotRails } from './chariot-rails';
+import { paintCommittedLanding } from './committed-landing';
+import { GREED_TURN, paintGreedTurn } from './greed-turn';
+import { HERALD_STILTS, paintHeraldStilts } from './herald-stilts';
+import { HOST_SQUARE, paintHostSquare } from './host-square';
+import { SPORE_BUD, paintSporeBud } from './spore-buds';
 import { drop, dropGroup, framesOfGroup, groupOfLine, heldBy, hold, holdGroup, lookPainter } from './sheets/pack';
 
 export { frameInfo, lay, scaleFor } from './sheets/pack';
@@ -817,6 +826,15 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installRider();
   installBig();
   installMarks();
+  register('ring', HOST_SQUARE, '', paintHostSquare);
+  register('ring', CHARIOT_RAILS, '', paintChariotRails);
+  register('prop', SPORE_BUD, '', paintSporeBud);
+  register('prop', HERALD_STILTS, '', paintHeraldStilts);
+  register('prop', GREED_TURN, '', paintGreedTurn);
+  register('burst', 'bellside', '', paintBellside);
+  paint('la3', 'prop', 'bank-bell', ANY, paintBankBell);
+  paint('la3', 'prop', 'acid-backwash', ANY, paintAcidBackwash);
+  paint('la3', 'prop', 'committed-landing', ANY, paintCommittedLanding);
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
   const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> =>

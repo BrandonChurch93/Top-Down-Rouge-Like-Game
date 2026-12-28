@@ -9,6 +9,8 @@
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
+import { paintBackdraftBloom } from '../backdraft-bloom';
+import { paintCinderHusk } from '../cinder-husk';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
@@ -1543,6 +1545,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
+    if (it.backdraftBloom) paintBackdraftBloom(it, into);
     firstLightTicks(it, card, into, n, w);
     // R8's dotted inner ticks stay on the same side through the R7 handover.
     if (it.lingeringSector && !spent && card.kind === 'wedge' && card.hole > 0) {
@@ -1834,6 +1837,7 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
     return;
   }
   dangerOf(it, sink);
+  if (it.state === 'cinderBurst') paintCinderHusk(it, sink);
 }
 
 /**

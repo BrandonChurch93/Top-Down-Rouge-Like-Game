@@ -8,7 +8,7 @@ import { stepHz } from '../../sim/contract/ticks';
 import { eliteSlotBodies } from '../../sim/director/plan';
 import riderRig from '../../world/rider/rig.json';
 import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, Enemy, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
-import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
+import type { BossCues, WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
 
@@ -110,7 +110,7 @@ export const FLAG = {
  * One thing to draw. Places and sizes are in L, on the ground of the rules (x to the right, y down the
  * screen). The fields a kind does not use are 0 or ''.
  */
-export interface DrawItem {
+export interface DrawItem extends BossCues {
   kind: ItemKind;
   /** The id the state gives the thing; the scene's own count for a mark of its own; 0 where there is one only. */
   id: number;

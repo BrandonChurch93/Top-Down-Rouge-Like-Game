@@ -19,7 +19,15 @@ import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { extendGround, type HeldPicture } from './turn-ground';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
-import { layItem, standInIdsLeft } from './table';
+import { asWorldSink, layItem, standInIdsLeft } from './table';
+import { bareWing } from '../../world/bare-wing';
+import { feedingReach } from '../../world/feeding-reach';
+import { fusedBand } from '../../world/fused-groove';
+import { looseDrum, paintLooseDrum } from '../../world/loose-drum';
+import { marshCounter } from '../../world/marsh-counter';
+import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
+import { stepPlates } from '../../world/step-plates';
+import { venomTail } from '../../world/venom-tail';
 import { bendWeight, recoilBounds } from './bend';
 import { recoilChart, type RecoilChart } from './recoil';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
@@ -1294,6 +1302,27 @@ export class LevelView implements LevelScene {
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
       // In the view `light` every thing is its row's shape, in the light's tint.
       const painted = layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
+      // The live arena is below attacks and riders. Never repeat its cues on
+      // the retreating ring, the ghost layer, or the over-body edge pass.
+      if (layer === this.world && !this.litFlat && this.litState) {
+        if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
+          marshCounter(this.litState, sink);
+          stepPlates(this.litState, sink);
+          feedingReach(this.litState, sink);
+          fusedBand(this.litState, sink);
+          const fight = this.litState.boss;
+          if (fight) {
+            const head = seraphHead(fight);
+            if (head) paintSeraphHead(head, asWorldSink(sink));
+            const drum = looseDrum(fight);
+            if (drum) paintLooseDrum(drum, asWorldSink(sink));
+          }
+        } else if (it.look === 'enemy_la2_hollowmoon_owl') {
+          bareWing(it, this.litState.boss, sink);
+        } else if (!apart && it.kind === 'hazard' && !it.line && !it.edges) {
+          venomTail(this.litState, it.id, sink);
+        }
+      }
       if (i === 0 && layer === this.world && it.kind === 'ground' && !painted && !this.litFlat) this.drawnFloor = it.look;
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {

@@ -21,6 +21,14 @@ import { setLordMark } from './lord-mark';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
+import { bossBodyCues, bossFloorCues } from './boss-cues';
+import { bloomCue } from '../../world/backdraft-bloom';
+import { bellside } from '../../world/bellside';
+import { burrowWakeOf } from '../../world/burrow-wake';
+import { listCommittedLanding } from '../../world/committed-landing';
+import { GREED_TURN, greedTurn } from '../../world/greed-turn';
+import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
+import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox, PaintedBox } from './measure';
@@ -2334,6 +2342,9 @@ export class SceneModel {
       if (e.gone) continue;
       if (dreadStandard(e, state.boss)) this.strongerSeen.add(e.id);
       const look = bodyLook(e.body).id;
+      if (e.form === PART_FORM && state.boss?.stronger && look === 'enemy_la6_twin_forge_wardens') {
+        this.strongerSeen.add(e.id);
+      }
       let forms = this.worn.get(look);
       if (forms === undefined) {
         forms = new Map<string, number>();
@@ -3797,8 +3808,13 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
-      if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum')
+      if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum'
+        || it.what === 'bramble' || it.what === 'mirror')
         && lookFor('solid', BARRIER, it.what)) it.form = it.what;
+      if (it.form === 'mirror' && this.fightNow && this.fightNow.own[SUN_MIRROR_FLANK_KEY] !== undefined) {
+        const { mirrors, sight } = mirrorOwn(this.fightNow);
+        it.value = sight && mirrors[sight.mirror]?.solid === so.id ? 1 : 0;
+      }
       if (it.what === 'block' && lookFor('solid', BARRIER, 'hot-slab') !== lookFor('solid', BARRIER, '')) it.form = 'hot-slab';
       // The Mortarman can move after impact; the light is locked when the spikes rise.
       if (it.form === 'cluster' && this.fightNow && this.fightNow.own[ICE_SPIKE_BOX_IN_KEY] !== undefined) {
@@ -4074,6 +4090,15 @@ export class SceneModel {
     it.lingeringSector = undefined;
     it.lordMark = undefined;
     it.huntEntry = undefined;
+    it.hartHinge = undefined;
+    it.wolfCount = undefined;
+    it.platformCrew = undefined;
+    it.ettinSide = undefined;
+    it.emptyBanner = undefined;
+    it.cutLoose = undefined;
+    it.groove = undefined;
+    it.arbiterAngles = undefined;
+    it.backdraftBloom = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
     it.undertowPiece = undefined;
@@ -4237,7 +4262,7 @@ export class SceneModel {
     ground.bounds = state.field.bounds;
     // A lord's locked ring (kinds.ts, DrawItem.lordRing): the floor's painter keeps its rim's own things out of it.
     const lords = state.boss;
-    if (lords && lords.ring && lords.ring.locked && lords.stage !== 'dead' && lords.role === LORD_ROLE) {
+    if (lords?.ring?.locked && lords.stage !== 'dead' && (lords.role === LORD_ROLE || lords.own['marksman.la8'] !== undefined)) {
       const spot = this.ringDrawnAt(lords, now, a);
       const ring = this.lordRing;
       ring.x = spot.x;
@@ -4300,11 +4325,15 @@ export class SceneModel {
     // AM MT, (4): the band under a pike row "lies flat under every body"): the same habit, each live barrier
     // the picture reaches listed once more with the foot's form, here, where a painter of its own answers for
     // the foot. With none the list holds no foot, and the picture is as it was.
+    // The Seraph's marble head and guard are drawn together on the arena floor.
+    // Keep the real collision body, but not a second generic block or its shadow.
+    const seraph = state.boss?.own[KEEP_THE_HEAD_KEY] !== undefined;
     const fieldBarriers = state.field.barriers;
     if (fieldBarriers !== undefined && fieldBarriers.length > 0) {
       const footPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
       if (footPainter !== null && footPainter !== lookFor('solid', BARRIER, '')) {
         for (const b of fieldBarriers) {
+          if (seraph && b.what === 'block') continue;
           const sh = b.shape;
           const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
           if (seen(sh.x, sh.y, half + sh.r)) this.solidItem(b, undefined).form = BARRIER_FOOT_FORM;
@@ -4423,6 +4452,7 @@ export class SceneModel {
     const barriers = state.field.barriers;
     if (barriers !== undefined) {
       for (const b of barriers) {
+        if (seraph && b.what === 'block') continue;
         const sh = b.shape;
         const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
         if (seen(sh.x, sh.y, half + sh.r)) this.stand(b);
@@ -4437,6 +4467,7 @@ export class SceneModel {
     // PICK (the ruling names the sinking and not the place in the order): where it stood. To undo: `sinks`
     // gives false, and it lies flat with the others below.
     for (const b of this.goneBarriers.gone) {
+      if (seraph && b.what === 'block') continue;
       if (!sinks(b) || now + a >= b.at + BARRIER_SINK_TICKS || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
       if (lookFor('solid', BARRIER, '')) this.stand(b.solid);
     }
@@ -4450,6 +4481,7 @@ export class SceneModel {
     // where a cleared solid lies, under every mark and every body, and not among the bodies by an anchor.
     // To undo: stand it (this.stand) in place of the item.
     for (const b of this.goneBarriers.gone) {
+      if (seraph && b.what === 'block') continue;
       if (sinks(b) || now + a >= b.at + goneTicks(b) || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
       if (!lookFor('solid', BARRIER, '')) continue;
       const it = this.item('solid', b.id, b.x, b.y, b.r);
@@ -4558,11 +4590,18 @@ export class SceneModel {
     // shapes of the ground too, as dust of the floor itself: nothing that tells a player a thing is ever
     // veiled by it. To undo: move this one line.
     if (fight) this.foxTrail(state, fight, a);
+    if (fight?.stage === 'fight') {
+      const wake = burrowWakeOf(state, a);
+      if (wake) Object.assign(this.item('warning', TRAIL_ID, wake.x, wake.y, .32), wake);
+    }
     // The fight's neutral grounds (fightGrounds; src/sim/contract/types.ts, FightGround: "ground that is
     // shown and is no hazard"): with the trail, the first things listed over the floor.
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(fight, a < 1, now);
+    if (fight?.stage === 'fight') {
+      bossFloorCues(state, fight, this.reduceMotion, seen, (kind, id, x, y, size) => this.item(kind, id, x, y, size));
+    }
     // The Outriders' pennants, their gold ribbons to the Khan's standard, and a ribbon's snap (outrider.ts;
     // the keeper's row O3222; card LA4 l.157, l.160: harmless).
     // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
@@ -4636,6 +4675,7 @@ export class SceneModel {
       }
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
+      if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
       if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
@@ -4726,9 +4766,17 @@ export class SceneModel {
     // coins, pickups, chests and bodies"): the last thing before the gems.
     for (const fx of this.effects) if (isStrayCoinShown(fx)) this.effect(fx, flashNow, a, rx, ry);
 
+    if (fight) listCommittedLanding(state, (id, x, y, size) => this.item('prop', id, x, y, size));
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
+    }
+    if (fight) for (const cue of greedTurn(state)) {
+      const it = this.item('prop', -1, cue.x, cue.y, this.loose);
+      it.look = GREED_TURN;
+      it.t = cue.left;
+      it.value = cue.swept;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
     }
     for (const c of state.field.coins) {
       if (!seen(c.pos.x, c.pos.y, this.loose)) continue;
@@ -5355,6 +5403,7 @@ export class SceneModel {
         }
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
+      if (fight) bossBodyCues(it, state, fight, e, a);
       // His status marks (kit/REQUESTS.md R62): one item a fact he carries, right after him, so that each
       // lies over him and under the body in front of him, as the marks of his own picture did.
       // They are handed his bits less the option's (R212 names "a held living body's item" and no mark of
@@ -6026,6 +6075,14 @@ export class SceneModel {
     // PICK (R45 names no place in the order): with the leg, over every body. The lines of a tell are read
     // over the bodies in this game (the edges of a danger mark, above), and the knight rides to the gap the
     // arrow points at. To undo: move this block.
+    const lip = bellside(fight);
+    if (fight?.stage === 'fight' && lip && lookFor('burst', 'bellside', '')) {
+      const it = this.item('burst', fight.enemyId, lip.x, lip.y, lip.r);
+      it.look = 'bellside';
+      it.angle = lip.lip;
+      it.arc = lip.half;
+      it.state = lip.state;
+    }
     const arrow = this.cutoffArrows.shown(now);
     if (arrow !== null && lookFor(CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, '') !== null) {
       const it = this.item(CUTOFF_ARROW_KIND, arrow.fight, arrow.x, arrow.y, cutoffArrowSize());
@@ -6850,6 +6907,7 @@ export class SceneModel {
     // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
     // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
     if (h.card !== undefined && h.card !== '') it.card = h.card;
+    if (h.attack === 'Chain Blast') it.state = 'cinderBurst';
     // R8 chooses at lock, not from the rider's position later in the tell.
     if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
     let spawn = false;

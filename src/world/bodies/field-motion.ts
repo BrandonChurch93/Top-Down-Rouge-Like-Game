@@ -3,9 +3,26 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
+import { paintArbiterAngles } from '../arbiter-angles';
+import { paintCinderHusk } from '../cinder-husk';
+import { paintCutLoose } from '../cut-loose';
+import { paintEmptyBanner } from '../empty-banner';
+import { paintEttinSide } from '../ettin-side';
+import { frostThroat } from '../frost-throat';
+import { fusedGroove } from '../fused-groove';
+import { paintHartHinge } from '../hart-hinge';
+import { paintPlatformCrew } from '../platform-crew';
+import { paintWolfCount } from '../wolf-count';
 import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
+import { eliteLA2 } from './elite-la2';
+import { eliteLA3 } from './elite-la3';
+import { eliteLA4 } from './elite-la4';
+import { eliteLA5 } from './elite-la5';
+import { eliteLA6 } from './elite-la6';
+import { eliteLA7 } from './elite-la7';
+import { eliteLA8 } from './elite-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
 import {
@@ -13,9 +30,14 @@ import {
   hitLookOf, reducedHitTint, regularClipTable, stepHz,
 } from './plan';
 import { eliteLines, frozenOf, SHADOW_FRAME } from './regular';
+import { paintTreantSeam } from './treant-seam';
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 const painters = new WeakMap<FrameInfo, WorldPainter>();
+const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA2>>> = {
+  '2': eliteLA2, '3': eliteLA3, '4': eliteLA4, '5': eliteLA5,
+  '6': eliteLA6, '7': eliteLA7, '8': eliteLA8,
+};
 
 export function fieldPainter(look: string): WorldPainter | null {
   if (!/^enemy_la[2-8]_/.test(look)) return null;
@@ -68,6 +90,7 @@ function forgeStand(base: string, item: WorldItem) {
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
+  if (paintCinderHusk(item, sink)) return;
   const forge = forgeStand(key, item);
   if (forge) {
     key = forge.key;
@@ -263,6 +286,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
+  if (item.ettinSide) paintEttinSide(item, sink);
   const shadow = figure ? null : frameInfo(SHADOW_FRAME);
   if (shadow) {
     const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
@@ -284,7 +308,25 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       }
     }
   }
-  sink.picture(key, x, y, w, h, rot, frozenOf(item) ? iceTint() : 0xffffff, alpha, anchor.ax, anchor.ay);
+  const tint = frozenOf(item) ? iceTint() : 0xffffff;
+  if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
+  if (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) {
+    noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
+    return;
+  }
+  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay);
+  if (!dead && !figure) {
+    // The field painter admits enemy_laN_* only. Use its signed width so the
+    // drawn weapon and the attacking hand flip together on a left-facing cut.
+    if (elite && alpha === 1) eliteAttacks[item.look[8]!]?.(item, sink, key, x, y, w, h, rot);
+    if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot);
+    if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
+    if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
+    if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key);
+    if (item.arbiterAngles) paintArbiterAngles(item, sink, key, x, y, w, h, rot);
+    if (item.wolfCount) paintWolfCount(item, sink, Math.abs(w), h);
+    if (item.card === 'G4') paintTreantSeam(item, sink);
+  }
   if (!finale && item.flags & (FLAG.flash | FLAG.hitTint)) {
     const hit = hitLookOf(sink.flashing, item.form);
     const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;

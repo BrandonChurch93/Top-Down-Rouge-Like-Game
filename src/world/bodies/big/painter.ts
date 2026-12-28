@@ -13,6 +13,7 @@ import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
+import { paintTreantSeam } from '../treant-seam';
 import type { BigClips, BigMoment, BigPose } from './big';
 import { bigMomentOf, bigPoseAt, deathSprayShare } from './big';
 import { hitPulseRgb } from './plan';
@@ -141,6 +142,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const rim = frames(`${body.part}/edge-${over.frame}`);
       if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
     }
+    if (item.card === 'G4') paintTreantSeam(item, sink);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
     // here); under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
