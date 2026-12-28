@@ -141,7 +141,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
     a.hits -= 1;
     // For a guard: a direct hit from the arrow's place, the place it came from this tick, as the Longbow's
     // arrow (longbow.ts); it pierces when its pierce count is 1 or more, whatever gave it.
-    hit(f, e, a.damage, { local: a.share, gain: a.gain, from, pierces: a.pierces });
+    hit(f, e, a.damage, { local: a.share, gain: a.gain, from, pierces: a.pierces, arrowWay: a.heading });
     if (a.chill > 0) addChill(f, e, a.chill);
   }
   return a.hits > 0 && a.left > 0;
