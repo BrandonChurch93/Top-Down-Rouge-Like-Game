@@ -46,6 +46,7 @@ import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
+import { resumeSheet } from '../ui/menu-pictures';
 import { iconWidth } from '../ui/beside';
 import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -138,7 +139,7 @@ import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
 import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
-import { watchPageHidden } from './save/index';
+import { landCode, watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
 import { rideFetch } from './ride-fetch';
@@ -471,6 +472,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (id !== pagedOn) {
       // Title and Main share page rows, so moving between them need not trigger a new hold.
       if (pagedOn !== null && (id === 'title' || id === 'main_menu')) retryTitleArt(kit, core.layout().family);
+      // Start the single painting at the leave prompt, without holding up the prompt or Back.
+      // Only Main's actual saved ride can carry it across the change of kit.
+      const state = core.state();
+      const portrait = id === 'leave_prompt' && state ? landCode(state.meta.level.land)
+        : id === MAIN_MENU ? (core.view() as MainView | undefined)?.ride?.land : null;
+      kit.menuPicture?.(portrait ? resumeSheet(portrait) : null);
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
     }

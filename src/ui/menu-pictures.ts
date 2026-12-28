@@ -65,6 +65,11 @@ const found = import.meta.glob<unknown>('../../public/assets/pictures/pack.json'
 /** The rows of the menus' pack committed in the tree (none where the tree has no pack). */
 export const MENU_SHEETS: readonly MenuSheet[] = readSheets(Object.values(found)[0]);
 
+/** Resume paintings outside the kit. The kit already holds its own land thumbnails for Main. */
+export function resumeSheet(land: string): string | null {
+  return rowAddress(WHOLE_ROW + land, null, MENU_SHEETS);
+}
+
 /**
  * The places where a body is laid whole, by the names the carried layouts give them (READ on the files):
  * the Loadout's plinth (O1501: the figure `preview rider, mount and weapon`; game-plan/SCREENS-menus.md l.318:

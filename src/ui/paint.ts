@@ -119,6 +119,8 @@ export interface Kit {
   ask?(address: string): void;
   /** Ask for one picture and wait only if it is in flight. A fault must not block navigation. */
   takePicture?(address: string): Promise<void> | undefined;
+  /** A single menu picture to warm before leaving a ride and keep with the returning menu. */
+  menuPicture?(address: string | null): void;
   /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
   asked?(): Promise<void>;
   /**
@@ -875,7 +877,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         for (const address of list) if (!wanted.has(address)) wanted.set(address, load(io, address));
       }
       // A ride left asks for none of its single pictures any more: one still on its way is not held when it comes.
-      if (left) wanted.clear();
+      if (left) {
+        wanted.clear();
+        if (menuAddress !== null) wanted.set(menuAddress, textures.has(menuAddress) ? Promise.resolve() : load(io, menuAddress));
+      }
       const letGo = async (): Promise<void> => {
         const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
         if (gone.length === 0) return;
@@ -962,6 +967,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
   const wanted = new Map<string, Promise<void>>();
+  let menuAddress: string | null = null;
+  const menuPicture = (address: string | null): void => {
+    menuAddress = address;
+    // Warm only bytes. No extra decoded texture beside the field, no wait on a cancelled leave.
+    if (address && io?.keep) void io.keep(address).catch(() => undefined);
+  };
   // THE LATE ASKS (`Kit.late`): what a screen asked for inside a ride that the kit neither held nor had on its way.
   const late: string[] = [];
   // True while the painters draw the screen a ride is left from, its single pictures gone (`hold`).
@@ -1004,7 +1015,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
