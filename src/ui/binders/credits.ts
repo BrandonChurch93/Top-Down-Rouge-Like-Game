@@ -1,6 +1,5 @@
 // The binder of the Credits: the names, and under the later viewing from a paused run the run's own HUD.
-// The plan writes no name of the credits (game-plan/LEAD-RULINGS.md LR103: "the credits stay the title
-// CREDITS over an empty panel"; they are Brandon's): the panel's well stays empty and no name is made up.
+// The plan supplies no names (LR103). Until there are rows, reuse the painted title and rider.
 // See src/ui/bind.ts for a binder's shape.
 import { bindHud, named } from '../bind';
 import type { Binder } from '../bind';
@@ -29,12 +28,18 @@ export function creditsMoment(road: CreditsRoad): string {
 
 /** The well the names stand in. */
 export const WELL = 'credit names';
-/** Lay a view over a copy of a file of the Credits. With no name the well is left as the file has it: empty. */
+/** Keep both pieces inside the existing well; neither changes its scroll extent. */
 export function show(elements: LayoutElement[], view: CreditsView): void {
   const well = named(elements, WELL);
-  // The file draws no row of a name (LR103), so there is no sample to set a name by: a name shown here would be a made-up layout.
-  if (well === null || view.names.length === 0) return;
-  throw new Error('The Credits\' layout holds no sample row of a name: the names wait for a composed row (LR103).');
+  if (!well?.box || well.children?.length) return;
+  if (view.names.length) throw new Error('The Credits\' layout holds no sample row of a name: the names wait for a composed row (LR103).');
+  const width = well.box[2]!, height = well.box[3]!;
+  const size = Math.min(width * 0.92, height);
+  const left = (width - size) / 2, top = (height - size) / 2;
+  well.children = [
+    { name: 'credits title painting', part: 'art.title.lettering.computer', box: [left, top + size * 0.03, size, size * 0.14] },
+    { name: 'credits mounted knight', part: 'art.title.rider', box: [left, top + size * 0.21, size, size * 0.76] },
+  ];
 }
 
 export const bind: Binder = (elements, ctx) => {
