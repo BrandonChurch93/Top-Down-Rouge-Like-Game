@@ -30,6 +30,19 @@ await widths();
 const SCREEN = 'resume_panel';
 const files = everyFile(SCREEN);
 
+it('shows the saved species on Resume only when the run is readable', () => {
+  const view = shownView();
+  if (view.run === UNREADABLE) throw new Error('Expected the saved ride fixture');
+  const file = fileOf(SCREEN, 'panel', 'computer');
+  const rider = 'rider layer (knight; Greatsword rider owed)';
+  const elements = structuredClone(file.elements);
+  show(elements, { ...view, run: { ...view.run, mount: 'mount_war_bear' } });
+  expect(named(elements, rider)?.part).toBe('picture.mount_war_bear');
+  const unreadable = structuredClone(file.elements);
+  show(unreadable, { ...view, run: UNREADABLE });
+  expect(named(unreadable, rider)).toEqual(named(file.elements, rider));
+});
+
 /** KIT 85: expect the carried panel in full, with only its dark box's Close mark in light ink. */
 function withLightClose(file: LayoutFile): LayoutElement[] {
   const copy = structuredClone(file.elements);

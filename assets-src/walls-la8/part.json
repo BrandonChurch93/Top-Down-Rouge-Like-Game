@@ -1,0 +1,213 @@
+{
+  "part": "walls-la8",
+  "pack": "la8",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "Highdawn Terrace at native density (98.53444594169613 px per L); art cut from approved LA8, wall face and foot divided at the legal bound."
+  },
+  "frames": [
+    {
+      "name": "run_top",
+      "file": "highdawn/run_top.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        116
+      ]
+    },
+    {
+      "name": "run_top_foot",
+      "file": "highdawn/run_top_foot.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_left",
+      "file": "highdawn/run_left.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        184,
+        0
+      ]
+    },
+    {
+      "name": "run_left_foot",
+      "file": "highdawn/run_left_foot.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right",
+      "file": "highdawn/run_right.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_right_foot",
+      "file": "highdawn/run_right_foot.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "y",
+      "anchor": [
+        68,
+        0
+      ]
+    },
+    {
+      "name": "run_low",
+      "file": "highdawn/run_low.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "run_low_foot",
+      "file": "highdawn/run_low_foot.png",
+      "from": "original/highdawn.png",
+      "alone": true,
+      "repeat": "x",
+      "anchor": [
+        0,
+        121
+      ]
+    },
+    {
+      "name": "corner_ul",
+      "file": "highdawn/corner_ul.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        166,
+        166
+      ]
+    },
+    {
+      "name": "corner_ul_side",
+      "file": "highdawn/corner_ul_side.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ul_foot",
+      "file": "highdawn/corner_ul_foot.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur",
+      "file": "highdawn/corner_ur.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        202,
+        166
+      ]
+    },
+    {
+      "name": "corner_ur_side",
+      "file": "highdawn/corner_ur_side.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner_ur_foot",
+      "file": "highdawn/corner_ur_foot.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll",
+      "file": "highdawn/corner_ll.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        166,
+        0
+      ]
+    },
+    {
+      "name": "corner_ll_side",
+      "file": "highdawn/corner_ll_side.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        166,
+        202
+      ]
+    },
+    {
+      "name": "corner_ll_foot",
+      "file": "highdawn/corner_ll_foot.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr",
+      "file": "highdawn/corner_lr.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        202,
+        0
+      ]
+    },
+    {
+      "name": "corner_lr_side",
+      "file": "highdawn/corner_lr_side.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        0,
+        202
+      ]
+    },
+    {
+      "name": "corner_lr_foot",
+      "file": "highdawn/corner_lr_foot.png",
+      "from": "original/highdawn.png",
+      "anchor": [
+        202,
+        202
+      ]
+    },
+    {
+      "name": "gate",
+      "file": "highdawn/gate.png",
+      "from": "original/highdawn.png"
+    }
+  ]
+}

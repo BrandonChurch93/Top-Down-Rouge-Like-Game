@@ -226,40 +226,31 @@ const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (groundOf(item) !== null) mapWallFoot(item, sink);
 };
 
-/** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
-export function paintSolids(): void {
-  const mireRim = wallPainter('walls-la3', { side: sideOf });
-  paint('la3', 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
-    if (sideOf(item)) mireRim(item, sink);
+// Each gate follows its legal capsule, while interior walls that are not
+// a map boundary retain their shape rather than disappearing into the rim.
+function paintBoundary(pack: string, tint = WHITE): void {
+  const part = 'walls-' + pack;
+  const rim = wallPainter(part, { side: sideOf });
+  paint(pack, 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
+    if (sideOf(item)) rim(item, sink);
     else plainWall(item, sink);
   });
-  paint('la3', 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFootPainter('walls-la3', { side: sideOf }));
-  paint('la3', 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {
-    const frame = 'walls-la3/gate';
+  paint(pack, 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFootPainter(part, { side: sideOf }));
+  const frame = part + '/gate';
+  paint(pack, 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {
     const gate = frameInfo(frame);
     if (!gate) return;
     const width = Math.min((Math.hypot(item.x2, item.y2) + item.size) * 2, gate.wL);
     sink.picture(frame, item.x, item.y, width, Math.min(item.size * 2, gate.hL),
-      Math.atan2(item.y2, item.x2), 0xd7dbcc, 1, .5, .5);
+      Math.atan2(item.y2, item.x2), tint, 1, 0.5, 0.5);
   });
-  // The Weald runs carry no fixed gates. Place timber only where a gate
-  // actually exists, centred along the legal capsule and clear of play.
-  paint('la2', 'solid', MAP_GATE_CLASS, ANY, (item, sink) => {
-    const frame = 'walls-la2/gate';
-    const gate = frameInfo(frame);
-    if (!gate) return;
-    const spine = Math.hypot(item.x2, item.y2);
-    const depth = Math.min(item.size * 2, gate.hL);
-    const width = Math.min((spine + item.size) * 2, gate.wL);
-    sink.picture(frame, item.x, item.y, width, depth, Math.atan2(item.y2, item.x2), 0xd8e2ee, 1, 0.5, 0.5);
-  });
-  // A field obstacle is not an edge and must not disappear into this painter.
-  const rim = wallPainter('walls-la2', { side: sideOf });
-  paint('la2', 'solid', MAP_WALL_CLASS, ANY, (item, sink) => {
-    if (groundOf(item)) rim(item, sink);
-    else plainWall(item, sink);
-  });
-  paint('la2', 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFootPainter('walls-la2', { side: sideOf }));
+}
+
+/** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
+export function paintSolids(): void {
+  paintBoundary('la2', 0xd8e2ee);
+  paintBoundary('la3', 0xd7dbcc);
+  for (const pack of ['la4', 'la5', 'la6', 'la7', 'la8']) paintBoundary(pack);
   for (const [cls, painter] of painters()) paint(SOLIDS_PACK, 'solid', cls, ANY, painter);
   paint(SOLIDS_PACK, 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
   for (const [cls, foot] of feet()) paint(SOLIDS_PACK, 'solid', cls, STONE_FOOT, foot);

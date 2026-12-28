@@ -14,7 +14,7 @@ import type { Kept } from './g2/account';
 import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
-import { wearPortraits } from './g2/portraits';
+import { mountedFigure, wearPortraits } from './g2/portraits';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -227,15 +227,10 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
   return { key: MOUNT_LOCK, vars: { lord: mountOf(id)?.land?.lord?.name ?? NO_VALUE } };
 }
 
-/**
- * Phase 2 stand-in only (O1569; SCREENS-menus.md l.318, l.501, l.582). The one mounted picture
- * shows the Lance on the Destrier. Until the other poses are painted, show the equipped starter's
- * own picture in the same box rather than a different loadout. The turned stand-in has no such box name.
- */
-function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'starter' | 'mount'>): void {
-  if (view.starter === 'knight_lance' && view.mount === 'mount_destrier') return;
+/** A locked tile can have focus, but only the equipped species belongs on the stone. */
+function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn'>): void {
   const preview = named(elements, 'preview rider, mount and weapon');
-  if (preview !== null && STARTERS.includes(view.starter)) showItem(preview, view.starter);
+  if (preview !== null) mountedFigure(preview, view.mount, turnOf(view));
 }
 
 /**
@@ -245,16 +240,12 @@ function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'starter' 
  * PICK (the lead's ruling of 1:37 AM MT on a thing with no composed form: the Loadout is composed with one
  * starter equipped and three priced, none owned and not equipped): `Owned` stands on the line of
  * `Equipped`, the longer word of the same room (game-plan/GAME-PLAN-text.md l.550, l.551).
- * THE TURN (floor reader 1's red (d) of rev 278; game-plan/GAME-PLAN-settings.md l.249, l.295: the Loadout's
- * figure turns as the Store's): a figure turned from its front shows the build's composed stand-in (the moment
- * `ride_turned_not_approved`, not approved: no rider is painted turned) in its own box. With no sibling
- * at hand (the Loadout under a prompt, ./buy_confirm.ts) the angle stays as the file lays it.
- * Wherever the front remains or is restored, `showFront` binds the equipment that rides out.
+ * Restore the picture box from a legacy turned layout before choosing its facing.
  * THE FOUND WEAPONS for sale stand on the file's own tiles (`showFound`); `first` is the weapon a prompt over
  * the screen is buying.
  */
 export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null, first?: string): void {
-  standTurned(elements, turnOf(view), sibling, STANDS.loadout);
+  standTurned(elements, 0, sibling, STANDS.loadout);
   showFront(elements, view);
   showFound(elements, foundOf(view), first);
   setText(named(elements, 'wallet'), count(view.gold));
