@@ -4,12 +4,13 @@
 import '../../ui/fit/limit-loop';
 import type { Container, Texture } from 'pixi.js';
 import { expect, it, vi } from 'vitest';
-import { createSaves, memoryDoor } from '../../../src/app/save/index';
+import { createSaves, memoryDoor, type Saves } from '../../../src/app/save/index';
+import { createCore } from '../../../src/app/core';
 import { ticksOf } from '../../../src/sim/index';
 import { FALL } from '../../../src/ui/binders/revive_prompt';
 import { reviveSingle } from '../save/review-codes';
 import type { Composed } from '../../../src/ui/compose';
-import { handLimit, SEED } from '../helpers';
+import { handLimit, SEED, toDefeat, windowOf } from '../helpers';
 import { DIM_LAYER } from '../../../src/ui/compose';
 import { heldLayout, layoutPath, loadLayout } from '../../../src/ui/layouts';
 
@@ -92,9 +93,7 @@ it('cold Defeat starts at zero and settles from its first submit', () => run('or
 it('cold quiet Defeat starts at zero and fades without moving', () => run('quiet'));
 it('warm Defeat answers on its first submit and waits whole on departure', () => run('warm'));
 
-async function run(route: 'ordinary' | 'quiet' | 'warm') {
-  const quiet = route === 'quiet', cold = route !== 'warm';
-  const pct = quiet ? 125 : cold ? 100 : 150;
+async function clockPage(quiet: boolean, saves: Saves) {
   sink.frames = [];
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../../src/app/game');
@@ -118,9 +117,6 @@ async function run(route: 'ordinary' | 'quiet' | 'warm') {
   vi.stubGlobal('getComputedStyle', () => padding);
   vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { next = f; return 1; });
   vi.stubGlobal('cancelAnimationFrame', () => {});
-  const saves = createSaves({ door: memoryDoor(new Map()) });
-  await saves.open();
-  expect((await saves.changeAccount(draft => { draft.purchases.push(reviveSingle()); })).saved).toBe(true);
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -169,6 +165,56 @@ async function run(route: 'ordinary' | 'quiet' | 'warm') {
     for (const type of ['keydown', 'keyup'])
       win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code, repeat: false, shiftKey: false }));
   }
+  return { game, c, frame, last, layer, tap, resize, key };
+}
+
+it('clock boot reopens a settled Defeat on its own land and accepts Main without paying twice', async () => {
+  const disk = new Map<string, string>();
+  const first = createSaves({ door: memoryDoor(disk) });
+  await first.open();
+  const ride = createCore({ window: windowOf('wide'), seed: SEED, saves: first, resultLeftOpen: true });
+  ride.rideAt('LA2.3');
+  ride.step();
+  toDefeat(ride);
+  await first.retry();
+  const paid = first.account();
+  expect(Object.keys(paid.receipts)).toHaveLength(1);
+
+  const saves = createSaves({ door: memoryDoor(disk) });
+  await saves.open();
+  expect(saves.result()?.state.meta.start.level).toBe('LA2.3');
+  const { game, c, frame, layer, tap } = await clockPage(false, saves);
+  try {
+    await game.draw();
+    frame();
+    expect(c.screen().id).toBe('defeat');
+    expect(game.world()).toMatchObject({ level: 'LA2.3', painted: true, entering: false });
+    const settle = ticksOf(c.data.number('results_panel_s'));
+    for (let n = 0; n <= settle; n++) frame();
+    expect(layer().page.items.find(i => i.kind === 'rect' && i.piece?.part === 'panel.frame')?.alpha).toBe(1);
+    tap(main);
+    frame();
+    expect([c.screen().id, c.state()]).toEqual(['main_menu', null]);
+    await game.draw();
+    frame();
+    await saves.retry();
+    expect(saves.result()).toBeNull();
+    expect(saves.account().receipts).toEqual(paid.receipts);
+    expect(saves.account().gold).toBe(paid.gold);
+  } finally {
+    game.destroy();
+    sink.page = sink.shown = null;
+    vi.unstubAllGlobals();
+  }
+});
+
+async function run(route: 'ordinary' | 'quiet' | 'warm') {
+  const quiet = route === 'quiet', cold = route !== 'warm';
+  const pct = quiet ? 125 : cold ? 100 : 150;
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  await saves.open();
+  expect((await saves.changeAccount(draft => { draft.purchases.push(reviveSingle()); })).saved).toBe(true);
+  const { game, c, frame, last, layer, tap, resize, key } = await clockPage(quiet, saves);
   function read(page: Composed) {
     const panel = page.items.find(i => i.kind === 'rect' && i.piece?.part === 'panel.frame')!;
     const dim = page.items.find(i => i.kind === 'rect' && i[DIM_LAYER])!;
