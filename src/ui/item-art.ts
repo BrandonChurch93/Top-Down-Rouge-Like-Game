@@ -150,7 +150,8 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     const id = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)-head\.webp$/)?.[1];
     if (id && outfitIds.has(id)) return { address: 'assets/outfit/loadout/' + id + '-head.webp', fit: 'cover' };
   }
-  if ((screen === 'loadout' || screen === 'UI76') && el.name?.startsWith('worn rider ')) {
+  if (el.name?.startsWith('worn rider ') && (screen === 'loadout' || screen === 'UI76' ||
+      screen === 'main_menu' || screen === 'resume_panel' || screen === 'abandon_confirm')) {
     const cut = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)(-helm)?(-left)?\.webp$/);
     if (cut && outfitIds.has(cut[1]!)) return { address: 'assets/outfit/loadout/' + cut[0].slice(COMPOSED_AT.length), fit: FIT_WHOLE };
   }

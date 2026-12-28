@@ -123,7 +123,9 @@ export function rideOf(account: Kept): SavedRun | undefined {
   const run = account.run as Partial<SavedRun> | null | undefined;
   if (run === null || typeof run !== 'object') return undefined;
   const whole = typeof run.land === 'string' && typeof run.level === 'number' && typeof run.clock === 'number' && isCarried(run.weapons) && isCarried(run.relics);
-  return whole ? (run as SavedRun) : undefined;
+  if (!whole) return undefined;
+  const ride = run as SavedRun;
+  return ride.mount && (account.look.Armour || account.look.Dyes) ? { ...ride, look: account.look } : ride;
 }
 
 /**
