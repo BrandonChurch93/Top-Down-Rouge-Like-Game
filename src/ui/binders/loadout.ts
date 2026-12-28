@@ -235,6 +235,9 @@ function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 
   const preview = named(elements, 'preview rider, mount and weapon');
   if (preview === null) return;
   mountedFigure(preview, view.mount, turnOf(view));
+  const cloth = view.look?.['Horse Cloth'];
+  if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') preview.wears = cloth;
+  else delete preview.wears;
   if (view.look) dressPreview(elements, preview, view.mount, view.look);
 }
 
@@ -322,7 +325,7 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true, found };
   const owned = FOUND.filter(id => account.unlocks.weapons.includes(id)).length;
   if (owned) view.foundOwned = owned;
-  if (account.look.Armour || account.look.Dyes) view.look = account.look;
+  if (account.look.Armour || account.look.Dyes || account.look['Horse Cloth']) view.look = account.look;
   return was?.turn === undefined ? view : { ...view, turn: was.turn };
 }
 
