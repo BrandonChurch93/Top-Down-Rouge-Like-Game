@@ -162,9 +162,6 @@ export function fireballFlight(book: FrameBook, settings: SettingsOf, radiusL: n
 
 // PICKS of the Frost Horn's look: shares.
 export const HORN = {
-  /** The gust is this share of the cone's length on the first tick and whole at `outBy` of its life. */
-  from: 0.5,
-  outBy: 0.3,
   /** From this share of the life on the gust thins and the dying gust shows; what is left of the gust on the last tick. */
   fadeFrom: 0.5,
   fadeTo: 0.15,
@@ -196,8 +193,8 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     const wide = Math.tan(item.arc) / Math.tan((deg * Math.PI) / HALF_TURN_DEG / 2);
     const late = clamp01((t - HORN.fadeFrom) / (1 - HORN.fadeFrom));
     twice(sink, `${HORN_PART}/after-${deg}`, after, item.x, item.y, after.wL * k, after.hL * k * wide, item.angle, late * HORN.after * brightness, HORN.body, HORN.glow);
-    const s = k * (HORN.from + (1 - HORN.from) * thrown(t / HORN.outBy));
-    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * s, gust.hL * s * wide, item.angle, (1 - late * (1 - HORN.fadeTo)) * brightness, HORN.body, HORN.glow);
+    // Wind-up is a separate tell. Chill and Freeze both hit the entire moving sector from tick one.
+    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, (1 - late * (1 - HORN.fadeTo)) * brightness, HORN.body, HORN.glow);
   };
 }
 

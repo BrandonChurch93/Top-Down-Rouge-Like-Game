@@ -161,7 +161,7 @@ describe("the Frost Horn's gust", () => {
     expect(run(hornGust(() => null, bright, angles, L_HORN), item({ size: length, arc: half }))).toEqual([]);
   });
   it("lies with its point on the cone's point, along the cone's direction, with the piece of the cone's own angle", () => {
-    const l = gust({ t: HORN.outBy });
+    const l = gust({ t: 0 });
     const deg = settingNumbers('w_horn_angle_deg')[0]!;
     for (const p of l) { expect([p.x, p.y]).toEqual([2, 3]); expect(p.rot).toBe(0.7); expect(p.ax).toBe(0); expect(p.frame.endsWith(`-${deg}`)).toBe(true); }
     const g = of(l, `gust-${deg}`)[0]!;
@@ -174,10 +174,24 @@ describe("the Frost Horn's gust", () => {
     const l = gust({ arc: (wide * Math.PI) / 360, size: settingNumber('w_horn_length_L_evolved') });
     expect(l.every((p) => p.frame.endsWith(`-${wide}`))).toBe(true);
   });
-  it('goes out and stays in the cone: never longer than the length, at any moment', () => {
-    const whole = of(gust({ t: HORN.outBy }), 'gust-60')[0]!.sx;
-    for (let i = 0; i <= 20; i++) for (const p of gust({ t: i / 20 })) expect(p.sx).toBeLessThanOrEqual(whole + 1e-9);
-    expect(of(gust({ t: 0 }), 'gust-60')[0]!.sx).toBeCloseTo(whole * HORN.from, 12);
+  it.each([
+    ['Chill', length, half],
+    ['Freeze', L_HORN, settingNumber('w_horn_angle_deg_evolved') * Math.PI / 360],
+  ] as const)('%s reaches the live sector front from the first hit through a moving turn', (_, reach, arc) => {
+    // Use the untrimmed source frame: the cone ends at lengthPx, not the padded image edge.
+    const span = hornPieces.canvas * L_HORN / hornPieces.lengthPx;
+    const cast = hornGust(() => ({ wL: span, hL: span, ax: 0.5, ay: 0.5 }), bright, angles, L_HORN);
+    const size = reach * 1.15;
+    for (const t of [0, 0.1, 0.5, 1]) {
+      const x = 2 + t, y = 3 - t, angle = 0.7 + t * Math.PI;
+      const pieces = run(cast, item({ x, y, angle, arc, size, t }));
+      expect(pieces.length).toBeGreaterThan(0);
+      for (const p of pieces) {
+        expect([p.x, p.y, p.rot]).toEqual([x, y, angle]);
+        expect(p.sx * hornPieces.lengthPx / hornPieces.canvas).toBeCloseTo(size, 12);
+        expect(p.sy).toBeCloseTo(p.sx, 12);
+      }
+    }
   });
   it('shows its dying gust only late, under the gust, growing to the end', () => {
     expect(gust({ t: HORN.fadeFrom }).filter((p) => p.frame.includes('/after'))).toEqual([]);
