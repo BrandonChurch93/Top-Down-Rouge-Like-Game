@@ -1,10 +1,16 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
-import { stepSeconds, ticksOf } from '../../sim/contract/ticks';
+import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const ROC = 'enemy_la4_desert_roc_chick';
 const DIVE = 'Dive, Flier';
+
+// Near wing falls on _stride while the far tip rises behind the neck.
+// Reach, drive, bottom flex, sweep back, lift, high pause.
+const stroke = [[.048, -.032], [.023, .081], [-.018, .12],
+  [-.062, .034], [-.034, -.106], [.012, -.13]] as const;
 
 function smooth(t: number): number {
   const p = Math.min(1, Math.max(0, t));
@@ -20,15 +26,21 @@ export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   if (!item.card && item.state === undefined) {
     if (item.heldSince !== undefined || item.pale !== undefined || item.glamour ||
         item.since === undefined || (key !== base && key !== base + '_stride')) return;
-    const age = sink.now - item.since - (item.heldTicks ?? 0);
-    if (age < 0) return;
-    // Match field-motion's half-beat: the near wing is already down on
-    // _stride. Hinge through row 40, above the trailing feet on both cuts.
-    const speed = item.speed ?? 0;
-    const hz = speed > 0 ? Math.min(4, 1.6 + speed * .34) : 1.6;
-    const beat = age * stepSeconds() * 2 * Math.PI * hz + item.id * 2.4;
-    const dx = w * .045 * Math.cos(beat), dy = h * .13 * Math.sin(beat);
-    return { from: -.46*h, to: -.94*h,
+    if (sink.now < item.since + (item.heldTicks ?? 0)) return;
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    const phase = cycle * stroke.length, i = Math.floor(phase);
+    const a = stroke[i % stroke.length]!, b = stroke[(i + 1) % stroke.length]!;
+    const t = smooth(phase - i);
+    // Trail behind the edge, flare over the shoulder, then bank into orbit.
+    const trail = 1 - smooth(arrival / .54);
+    const bank = smooth(arrival / .54) - smooth((arrival - .54) / .46);
+    const reach = a[0] + (b[0] - a[0]) * t, lift = a[1] + (b[1] - a[1]) * t;
+    const dx = w * (reach * (1 - .6 * trail) - .112 * trail + .072 * bank);
+    const dy = h * (lift * (1 - .5 * trail) + .064 * trail - .078 * bank);
+    // 192 × 123: stop at the shoulder on the base and just behind the
+    // lowered coverts on stride. Neither stroke displaces the talons.
+    const stride = key !== base;
+    return { from: (stride ? 59 : 50) / 123 * h - h, to: (stride ? 9 : 5) / 123 * h - h,
       dx: dx * Math.cos(rot) - dy * Math.sin(rot),
       dy: dx * Math.sin(rot) + dy * Math.cos(rot) };
   }
