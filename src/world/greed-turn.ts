@@ -1,0 +1,52 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import { settingNumber } from '../data/index';
+import { RUNNER_KEY, runnerOwn } from '../sim/boss/runner';
+import { MOLTEN_TRAIL_KEY, moltenTrailOwn } from '../sim/boss/runner-la6';
+import type { State } from '../sim/contract/index';
+import { ticksOf } from '../sim/contract/ticks';
+
+export const GREED_TURN = 'greed-turn';
+type Cue = { x: number; y: number; swept: number; left: number };
+
+// One tally per spill, not per coin. Ordinary drops and cooled slag never
+// belong to a spill. A queued skid has already earned its opening.
+export function greedTurn(state: State): Cue[] {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.own[MOLTEN_TRAIL_KEY] || !fight.own[RUNNER_KEY]) return [];
+  const trail = moltenTrailOwn(fight);
+  const role = runnerOwn(fight);
+  if (role.leaving || trail.heard || trail.turned === role.loop || !trail.puddles.length) return [];
+  const span = ticksOf(settingNumber('tithe_rider.greed_window_s'));
+  const need = settingNumber('tithe_rider.greed_coins');
+  const cues: Cue[] = [];
+  for (const at of new Set(trail.puddles.map(p => p.at))) {
+    const age = state.clock.tick - at;
+    if (age < 0 || age > span) continue;
+    const spill = trail.puddles.filter(p => p.at === at);
+    if (spill.reduce((n, p) => n + p.laid, 0) < need) continue;
+    const swept = spill.reduce((n, p) => n + p.swept, 0);
+    if (swept >= need) continue;
+    // Anchor to a remaining pickup, including the cooling tick before
+    // the role first assigns ids. Never follow a taken coin.
+    const anchors = spill.filter(p => state.field.coins.some(c => p.looked
+      ? p.coins.includes(c.id) : Math.hypot(p.x - c.pos.x, p.y - c.pos.y) <= 1e-9));
+    const anchor = anchors[Math.floor(anchors.length / 2)];
+    if (anchor) cues.push({ x: anchor.x, y: anchor.y, swept, left: (span + 1 - age) / (span + 1) });
+  }
+  return cues;
+}
+
+export function paintGreedTurn(it: WorldItem, sink: WorldSink): void {
+  if (it.kind !== 'prop' || it.look !== GREED_TURN || !(it.t > 0)) return;
+  const need = settingNumber('tithe_rider.greed_coins');
+  const y = it.y - .36;
+  const ink = 0x241b1a, brass = 0xebbf70;
+  for (let i = 0; i < need; i++) {
+    const x = it.x + (i - (need - 1) / 2) * .16;
+    sink.add('diamond', x, y, .17, .17, 0, ink, 1);
+    sink.add('diamond', x, y, .12, .12, 0, brass, 1);
+    if (i >= it.value) sink.add('diamond', x, y, .074, .074, 0, ink, 1);
+  }
+  sink.add('box', it.x, y + .1, .49, .063, 0, ink, .92);
+  sink.add('box', it.x + .225 * (it.t - 1), y + .1, .45 * it.t, .032, 0, brass, 1);
+}
