@@ -2,7 +2,8 @@ import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { endingSeen } from '../../src/app/roads';
-import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { createSaves, memoryDoor, type SavesOptions } from '../../src/app/save/index';
+import { browser, turn } from './save/web';
 import { buildModules, levelId, ticksOf, type Modules } from '../../src/sim/index';
 import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
@@ -31,9 +32,9 @@ function finalFight(): Modules {
   } } };
 }
 
-async function firstClear() {
+async function archonWin(tabs?: SavesOptions['tabs']) {
   const store = new Map<string, string>();
-  const saves = createSaves({ door: memoryDoor(store) });
+  const saves = createSaves({ door: memoryDoor(store), ...(tabs ? { tabs } : {}) });
   await saves.open();
   const last = LANDS.at(-1)!;
   const level = last.levels.at(-1)!.level;
@@ -44,6 +45,7 @@ async function firstClear() {
   });
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: finalFight });
   core.rideAt(id, true);
+  if (tabs) await saves.retry(); // Only the ride start; no storage wait after the win.
   const state = core.state()!;
   const data = core.data.level(id);
   const index = data.fights.findIndex((fight) => fight.row.lord);
@@ -53,13 +55,45 @@ async function firstClear() {
   const lord = lordSection(core.data, last.number);
   expect(state.stats.lordKilled?.card).toBe(lord.name);
   expect(core.screen().id).toBe('victory');
+  return { core, saves, store, last, level, id, lord };
+}
+
+async function firstClear() {
+  const win = await archonWin();
+  const { core, saves, lord } = win;
   await saves.retry();
   expect(saves.account().pending).toMatchObject([{ mount: lord.mount, ending: true }]);
   expect(core.act(CONTINUE)).toBe('screen');
   expect(core.screen().id).toBe('mount_won');
   expect(core.act(REVEAL)).toBe('screen');
-  return { core, saves, store, last, level, id, lord };
+  return win;
 }
+
+it('LA8.10: closing at Victory before Continue or another lock reply keeps the first clear', async () => {
+  const web = browser();
+  const tab = web.tab();
+  const { store, last, level, lord, id } = await archonWin(tab.tabs);
+  // The browser answers a lock query in a later task. Snapshot at the first
+  // boundary, without waiting on the settlement queue or asking for a retry.
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  const saved = fresh.account();
+  expect(saved.clears[last.code]).toContain(level);
+  expect(saved.unlocks.mounts.filter(m => m === lord.mount)).toHaveLength(1);
+  expect(Object.values(saved.receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
+  expect(saved.pending).toMatchObject([{ mount: lord.mount, ending: true }]);
+  expect(fresh.canResume()).toBe(false);
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: finalFight });
+  expect(page.act(MAIN_MENU)).toBe('screen');
+  expect(page.act(VIEW_VICTORY)).toBe('screen');
+  expect(page.screen().id).toBe('mount_won');
+  expect(page.act(REVEAL)).toBe('screen');
+  expect(page.screen().id).toBe('campaign_ending');
+}, RIDES_LOOP_MS);
 
 it('LA8.10: the last lord grants the mount, shows the painted finale and saves campaign credit after Credits', async () => {
   const { core, saves, store, last, level, id, lord } = await firstClear();
