@@ -3,6 +3,7 @@
 // same thing, where the kit has cut one.
 import { COMMITTED, type KitRegister } from '../../kit-register';
 import type { LayoutElement } from '../../layouts';
+import { composedPicture } from '../../item-art';
 
 /** The first word of a head portrait's row of the kit (pipeline/art/ui_kit.mjs, `portrait.<id>`). */
 export const PORTRAIT = 'portrait.';
@@ -21,6 +22,20 @@ export function portraitOf(el: LayoutElement, register: KitRegister = COMMITTED)
 
 /** The first word of a body's row of the kit (pipeline/art/ui_kit.mjs, `picture.<id>`: the body whole). */
 export const BODY = 'picture.';
+
+/** Use the entire mounted painting, not the head crop from the selection tile. */
+export function mountedFigure(el: LayoutElement, mount: string, degrees = 0): void {
+  if (!mount.startsWith('mount_') || !COMMITTED.parts[BODY + mount]) return;
+  el.picture = composedPicture(mount);
+  wearBodies([el]);
+  faceMount(el, degrees);
+}
+
+/** The two broadside views share the same ink. Keep the painted body at every intermediate angle. */
+export function faceMount(el: LayoutElement, degrees: number): void {
+  if (degrees >= 90 && degrees < 270) el.flip = 'h';
+  else delete el.flip;
+}
 
 /**
  * The kit's body of the thing an element lays whole (a picture of the planning's cache with no cut), or null: a

@@ -189,7 +189,7 @@ describe('the binder of the Stable', () => {
             }
           }
           expect(find(out, (el) => el.text_key?.startsWith(TRIGGER) === true)!.text_key).toBe(`${TRIGGER}${line}`);
-          const art = stage > NONE ? namedStage(view, line)! : pickedOf(view)!.id;
+          const art = stage > NONE && pickedOf(view) === START ? namedStage(view, line)! : pickedOf(view)!.id;
           expect(find(out, (el) => el.name === `mount art ${art}`)!.picture, name).toContain(`/${art}`);
           if (formOf(view) === 'equipped') expect(momentOf(view)).toBe(stage > NONE ? 'mutation_preview' : find(file.elements, isStepper) === null ? 'stall_save_a' : 'horse_cloth_stepper');
         }
@@ -243,7 +243,7 @@ describe('the binder of the Stable', () => {
     }
   });
 
-  it('a mount turned from its front: the build\'s stand-in in the picture\'s own box and nothing else moved; its picture at the front; the file as it is with no stand-in at hand', () => {
+  it('turns the selected beast in its own box without replacing it with a label', () => {
     expect(STOOD.length).toBeGreaterThan(NONE);
     expect(STOOD).toHaveLength(FILES.filter((f) => f.moment === STAND.front).length);
     for (const of of FILES) {
@@ -252,15 +252,12 @@ describe('the binder of the Stable', () => {
       const art = find(front, isArt)!;
       const out = structuredClone(of.file.elements);
       show(out, turned, siblingOf(of));
-      const stand = find(out, isStand)!;
-      expect(find(out, isArt), of.name).toBeNull();
-      expect(stand.box, of.name).toEqual(art.box);
-      const laid = find(siblingOf(of)(STAND.turned)!.elements, isStand)!;
-      expect(kids(stand).map(said), of.name).toEqual(kids(laid).map(said));
-      // The stand-in's words keep their distance from its edges.
-      const [word, was] = [kids(stand)[0]!.box!, kids(laid)[0]!.box!];
-      expect(word.map((n, i) => (i < word.length / 2 ? n : stand.box![i]! - n)), of.name).toEqual(was.map((n, i) => (i < was.length / 2 ? n : laid.box![i]! - n)));
-      expect(without(out, isStand), of.name).toEqual(without(front, isArt));
+      expect(find(out, isStand), of.name).toBeNull();
+      expect(find(out, isArt), of.name).toEqual(art);
+      expect(without(out, isArt), of.name).toEqual(without(front, isArt));
+      const reverse = structuredClone(of.file.elements);
+      show(reverse, { ...view, turn: 180 }, siblingOf(of));
+      expect(find(reverse, isArt), of.name).toEqual({ ...art, flip: 'h' });
       // At the front, and with no stand-in carried, the file is the front's.
       const still = structuredClone(of.file.elements);
       show(still, view, siblingOf(of));
@@ -283,8 +280,8 @@ describe('the binder of the Stable', () => {
       expect(out, of.name).toEqual(shown(base.elements, view));
       const kept = structuredClone(of.file.elements);
       show(kept, { ...view, turn: turnStepDeg() }, siblingOf(of));
-      expect(find(kept, isStand), of.name).not.toBeNull();
-      expect(find(kept, isArt), of.name).toBeNull();
+      expect(find(kept, isStand), of.name).toBeNull();
+      expect(find(kept, isArt), of.name).toEqual(find(out, isArt));
     }
   });
 });

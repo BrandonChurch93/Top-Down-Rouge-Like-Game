@@ -1,7 +1,4 @@
-// O1569, Phase 2 ONLY. SCREENS-menus.md:318,501,582 asks for the equipped weapon on
-// the mounted knight. Until those paintings exist, show the starter itself rather
-// than a different loadout. Retire this stand-in check when the mounted-art check
-// can pass; this is NOT that check. We read composed pictures, not painted pixels.
+// The plinth keeps the equipped beast through starter changes, locked focus and turns.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { pressedAt } from '../../src/app/inputs/lists';
@@ -15,7 +12,6 @@ import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
 import { itemAddress } from '../../src/ui/item-art';
 import { addressOf, COMMITTED } from '../../src/ui/kit-register';
-import { MENU_SHEETS, PICTURES_AT } from '../../src/ui/menu-pictures';
 import { widths } from '../../src/ui/own-words';
 import { blockRect } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
@@ -26,7 +22,6 @@ const WINDOWS = { wide: 'computer', ipad: 'ipad', phoneUpright: 'upright_phone',
 const PREVIEW = 'preview rider, mount and weapon';
 const SWORD = 'greatsword', LANCE = 'knight_lance', BOW = 'longbow';
 const HORSE = 'mount_destrier', WON = 'mount_giant_boar', LOCKED = 'mount_war_wolf';
-const mounted = PICTURES_AT + 'knight.webp';
 const tile = (id: string) => tileControl('starter', id);
 const mountTile = (id: string) => tileControl('mount', id);
 const pictures = (page: Composed) => page.items.flatMap((i) =>
@@ -67,7 +62,9 @@ function walk(window: string, family: string) {
   const box = blockRect(lay, { x, y, width, height });
   const portrait = addressOf(COMMITTED.parts['portrait.knight']!.file);
   const head = (page: Composed) => pictures(page).filter((p) => p.art.address === portrait);
-  const stone = (page: Composed) => pictures(page).filter((p) => within(box, p.rect));
+  const stone = (page: Composed) => page.items.flatMap((i) =>
+    i.kind === 'rect' && i.alpha > 0 && i.piece?.part.startsWith('picture.mount_') && within(box, i.rect)
+      ? [{ rect: i.rect, part: i.piece.part, flip: i.flip }] : []);
 
   // Independent positions from the carried layout, not the first live frame:
   // even moving the head or a tile on every selection must fail.
@@ -79,12 +76,8 @@ function walk(window: string, family: string) {
   const scroll = pressedAt(tile(SWORD), sample.controls, {});
   if (window === 'phoneSideways') expect(scroll).not.toBeNull();
   const tray = scroll === null ? sample : compose(file, lay, { ...options, scroll });
-  const wrong: string[] = [];
-  function checkAddress(page: Composed, where: string, wanted: string) {
-    const shown = stone(page);
-    expect(shown, where).toMatchObject([{ rect: box, art: { fit: 'contain', darken: 0 } }]);
-    const got = shown[0]!.art.address;
-    if (got !== wanted) wrong.push(where + ': saw ' + got + ', wanted ' + wanted);
+  function checkMount(page: Composed, where: string, mount: string, turn = 0) {
+    expect(stone(page), where).toEqual([{ rect: box, part: 'picture.' + mount, flip: turn >= 90 && turn < 270 ? 'h' : undefined }]);
   }
 
   function inspect(starter: string, turn: number, mount = HORSE, focus: string | null = null) {
@@ -115,12 +108,8 @@ function walk(window: string, family: string) {
       expect(page.items.flatMap((i) => i.kind === 'text' && i.alpha > 0 && inTile(i) ? [i.text] : []), where)
         .toEqual([nameOf(id), words(id === starter ? 'menu.loadout.equipped' : 'menu.loadout.owned')]);
     }
-    // The real turned sibling is still owed art: require its visible word,
-    // not merely a missing front picture or a changed angle in the model.
-    const turned = top.items.filter((i) => i.kind === 'text' && i.alpha > 0 && i.text === 'TURNED' && within(box, i.rect));
-    expect(turned, where).toHaveLength(turn === 0 ? 0 : 1);
-    if (turn !== 0) expect(stone(top), where).toEqual([]);
-    else checkAddress(top, where, view.starter === LANCE && view.mount === HORSE ? mounted : itemAddress(view.starter));
+    expect(top.items.some((i) => i.kind === 'text' && i.text === 'TURNED' && within(box, i.rect)), where).toBe(false);
+    checkMount(top, where, mount, turn);
   }
 
   inspect(SWORD, 0);
@@ -132,6 +121,9 @@ function walk(window: string, family: string) {
   inspect(LANCE, 0, WON);
   press(TURN.right);
   inspect(LANCE, turnStepDeg(), WON);
+  press(TURN.right);
+  inspect(LANCE, turnStepDeg() * 2, WON);
+  press(TURN.left);
   press(TURN.left);
   inspect(LANCE, 0, WON);
   press(mountTile(HORSE));
@@ -161,23 +153,17 @@ function walk(window: string, family: string) {
   shop.press(tile(LANCE));
   expect(shop.core.screen().id).toBe('buy_confirm');
   expect(shop.core.view()).toMatchObject({ over: 'loadout', thing: LANCE, loadout: { starter: BOW, mount: HORSE } });
-  const under = pictures(composed(shop.core)).filter(({ rect: r }) =>
-    r.x === box.x && r.y === box.y && r.width === box.width && r.height === box.height);
-  expect(under, window + '/Buy').toMatchObject([{ art: { fit: 'contain' } }]);
-  if (under[0]!.art.address !== itemAddress(BOW)) wrong.push(window + '/Buy: saw ' + under[0]!.art.address + ' instead of Longbow');
+  checkMount(composed(shop.core), window + '/Buy', HORSE);
   shop.press(CANCEL);
   expect(shop.core.screen().id).toBe('loadout');
   expect(shop.core.view()).toMatchObject({ starter: BOW, mount: HORSE });
-  checkAddress(composed(shop.core), window + '/CANCEL', itemAddress(BOW));
-  return wrong;
+  checkMount(composed(shop.core), window + '/CANCEL', HORSE);
 }
 
-describe('O1569: temporary Loadout front while mounted art is owed', () => {
-  it('keeps the mounted Lance only on the Destrier with Lance equipped and otherwise shows the equipped starter through picks and returns', async () => {
+describe('Loadout mounted preview', () => {
+  it('keeps the equipped species on the stone through picks and returns', async () => {
     await widths();
     expect(STARTERS).toEqual([SWORD, LANCE, 'spiked_flail', BOW]);
-    expect(MENU_SHEETS.filter((s) => s.name === 'picture.knight')).toMatchObject([{ file: 'knight.webp' }]);
-    const wrong = Object.entries(WINDOWS).flatMap(([window, family]) => walk(window, family));
-    expect(wrong, 'wrong equipment pictured on the Loadout plinth').toEqual([]);
+    for (const [window, family] of Object.entries(WINDOWS)) walk(window, family);
   });
 });
