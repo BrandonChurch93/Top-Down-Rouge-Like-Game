@@ -2,27 +2,61 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { lineNumber } from './plan';
 
 const base = 'field-la3/enemy_la3_the_drowned_baron';
 const breath = 'B3. Mire Breath, The Drowned Baron';
 const nearEnd = ticksOf(lordNumber(breath, 'nearEnd_s'));
 const farAt = ticksOf(enemyCardNumber(breath, 'Keys', 'time_s'));
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
+const ease = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
 export function lordBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const card = item.card;
-  if (card !== 'B2' && card !== 'B3' && card !== 'B4' && card !== 'B6') return;
   if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.reduceMotion) ||
     sink.now === undefined || item.stateSince === undefined || item.until === undefined) return;
+  const t = sink.now - item.stateSince, span = item.until - item.stateSince;
+  if (t < 0 || t >= span) return;
+  const p = t / span;
+  if (!card && (item.state === 'entry' || item.state === 'break')) {
+    if (!(item.flags & FLAG.untargetable) || item.pale !== undefined || item.form !== 'boss') return;
+    let from: number, to: number, reach: number, drop: number;
+    if (item.state === 'entry') {
+      if (key !== base || (item.picture ?? 1) !== 1) return;
+      // Draw the shouldered iron out of the water and take its weight.
+      from = .15; to = .8;
+      const rise = ease(p / .52), seat = ease((p - .52) / .14), rest = ease((p - .66) / .34);
+      reach = -.09 * (1 - rise) + .04 * (seat - rest);
+      drop = .22 - .27 * rise + .13 * seat - .08 * rest;
+    } else {
+      // The new standing cut is already on screen at gate zero.
+      if ((item.picture !== 2 && item.picture !== 3) || key !== base + '_phase' + item.picture) return;
+      const first = ease(t / gateKey), second = ease((t - gateKey) / gateKey);
+      const settle = ease((t - 2 * gateKey) / (span - 2 * gateKey));
+      if (item.picture === 2) {
+        // Slip the long trailing arm down to the hips, then drag it back up.
+        from = .045; to = .59;
+        reach = .09 - .19 * first + .14 * second - .04 * settle;
+        drop = -.09 + .36 * first - .31 * second + .04 * settle;
+      } else {
+        // Brace over the low flukes as the seal gives, then straighten
+        // above the newly exposed knee. Never move the planted iron.
+        from = .31; to = .84;
+        reach = -.06 + .16 * first - .13 * second + .03 * settle;
+        drop = -.11 + .28 * first - .23 * second + .06 * settle;
+      }
+    }
+    const x = reach * Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
+    return { from: -from * h, to: -to * h, dx: h * (x * c - drop * s), dy: h * (x * s + drop * c) };
+  }
+  if (card !== 'B2' && card !== 'B3' && card !== 'B4' && card !== 'B6') return;
   const tell = item.state === 'tell';
   if (!tell && item.state !== 'strike') return;
   const phase = item.picture === 3 ? 3 : item.picture === 2 ? 2 : 1;
   if (card !== 'B3' && phase !== (card === 'B6' ? 3 : 2)) return;
   if (key !== base + (phase === 1 ? '' : '_phase' + phase) + '_' + item.state) return;
-  const t = sink.now - item.stateSince, span = item.until - item.stateSince;
-  if (t < 0 || t >= span) return;
-  const p = t / span;
   let from = 0.22, to = 0.59, reach: number, drop: number;
   switch (card) {
     case 'B2': {
