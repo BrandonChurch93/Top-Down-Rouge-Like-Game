@@ -5,8 +5,9 @@
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
 Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
-Regular _stride and _tell canvases and both folders' _fall poses share a sheet
-and use the standing frame's size and feet.
+Regular _stride and _tell canvases and both folders' _fall poses share a sheet.
+Both folders' _strike releases use a separate land sheet. Both sheets keep
+the standing frame's size and feet.
 """
 import argparse
 import hashlib
@@ -28,6 +29,8 @@ PHASES = ("_phase2", "_phase3", "_tell")
 
 
 def sheet_suffix(key, folder):
+    if key.endswith("_strike"):
+        return "-strikes"
     if key.endswith(("_stride", "_fall")) or (folder == "regular" and key.endswith("_tell")):
         return "-strides"
     return "-phases" if key.endswith(PHASES) else ""
@@ -84,12 +87,14 @@ def build(root, land):
     pack = json.loads(meta.read_text())
     if pack["pack"] != land or pack["format"] != "webp":
         raise ValueError(f"unexpected pack: {meta}")
-    dedicated = {r["look"] for r in pack["looks"] if r["kind"] == "enemy"}
+    # A summoned part (e.g. the Chime-Staff) does not replace its owner's body.
+    dedicated = {r["look"] for r in pack["looks"]
+                 if r["kind"] == "enemy" and r.get("form") != "part"}
     deaths = {r["look"] for r in pack["looks"] if r["kind"] == "enemy" and r.get("sets", {}).get("death")}
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
-    batches = {"": {}, "-phases": {}, "-strides": {}}
+    batches = {"": {}, "-phases": {}, "-strides": {}, "-strikes": {}}
     for folder, cap in CAPS.items():
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
@@ -128,9 +133,10 @@ def build(root, land):
 def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
     sheets = pack["sheets"]
     index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
-    # Sparse rebuilds may only have the recorded source path for a tell.
+    # Only repack the two pose folders. Separate prop sheets can share the part.
     old = {k: f for k, f in pack["frames"].items()
-           if k.startswith(part + "/") and sheet_suffix(k, Path(f["from"][0]).parent.name) == suffix}
+           if k.startswith(part + "/") and (folder := Path(f["from"][0]).parent.name) in CAPS
+           and sheet_suffix(k, folder) == suffix}
     if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
         raise ValueError(f"{target.name}: shared or mismatched sheet index")
     images, paths, hashes = {}, {}, {}
@@ -144,7 +150,7 @@ def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
         base = key.rsplit("_", 1)[0]
         if suffix and base not in pack["frames"]:
             raise ValueError(f"{key}: missing standing frame {base}")
-        if suffix == "-strides":
+        if suffix in ("-strides", "-strikes"):
             standing = pack["frames"][base]
             rgba = rgba.resize((standing["w"], standing["h"]), Image.Resampling.LANCZOS)
         # Tells match the standing canvas height even when a weapon extends sideways.

@@ -135,6 +135,13 @@
    "height": 1438,
    "bytes": 1575316,
    "sha256": "9f8ee27ca87c88eec100883a98da7ec5bb82815846ca6c743b5bf1d6847a6983"
+  },
+  {
+   "file": "field-la2-strikes.webp",
+   "width": 761,
+   "height": 1558,
+   "bytes": 1070238,
+   "sha256": "acd295867a091616125ce98f3619c95a4bd76b76a805f6d80b8e8e483d0ada79"
   }
  ],
  "parts": {
@@ -7136,6 +7143,272 @@
    "from": [
     "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_fall.png"
    ]
+  },
+  "field-la2/enemy_la2_alpha_dire_wolf_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 835,
+   "w": 320,
+   "h": 198,
+   "wL": 3.247595,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_alpha_dire_wolf_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_barkskin_treant_strike": {
+   "sheet": 17,
+   "x": 329,
+   "y": 1237,
+   "w": 192,
+   "h": 165,
+   "wL": 1.948557,
+   "hL": 1.674541,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_barkskin_treant_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_bramble_pod_strike": {
+   "sheet": 17,
+   "x": 329,
+   "y": 835,
+   "w": 185,
+   "h": 192,
+   "wL": 1.877516,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_bramble_pod_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_briar_huntmistress_strike": {
+   "sheet": 17,
+   "x": 559,
+   "y": 3,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_briar_thrall_strike": {
+   "sheet": 17,
+   "x": 360,
+   "y": 1039,
+   "w": 192,
+   "h": 179,
+   "wL": 1.948557,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_briar_thrall_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_coven_hexer_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1039,
+   "w": 153,
+   "h": 192,
+   "wL": 1.552756,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_coven_hexer_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_dire_wolf_strike": {
+   "sheet": 17,
+   "x": 399,
+   "y": 1414,
+   "w": 192,
+   "h": 115,
+   "wL": 1.948557,
+   "hL": 1.167105,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_dire_wolf_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_elder_briar_witch_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1237,
+   "w": 320,
+   "h": 171,
+   "wL": 3.247595,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_elder_briar_witch_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_hollow_sentinel_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 329,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_hollowmoon_owl_strike": {
+   "sheet": 17,
+   "x": 329,
+   "y": 595,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_night_owlkin_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 1414,
+   "w": 192,
+   "h": 141,
+   "wL": 1.948557,
+   "hL": 1.430972,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_night_owlkin_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_relic_stag_strike": {
+   "sheet": 17,
+   "x": 527,
+   "y": 1237,
+   "w": 192,
+   "h": 144,
+   "wL": 1.948557,
+   "hL": 1.461418,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_relic_stag_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_reliquary_hart_strike": {
+   "sheet": 17,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_root_creeper_strike": {
+   "sheet": 17,
+   "x": 201,
+   "y": 1414,
+   "w": 192,
+   "h": 131,
+   "wL": 1.948557,
+   "hL": 1.329484,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_root_creeper_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_rotcap_sporemother_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_spore_puff_strike": {
+   "sheet": 17,
+   "x": 162,
+   "y": 1039,
+   "w": 192,
+   "h": 188,
+   "wL": 1.948557,
+   "hL": 1.907962,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_spore_puff_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_strike": {
+   "sheet": 17,
+   "x": 3,
+   "y": 595,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_thorn_archer_strike": {
+   "sheet": 17,
+   "x": 520,
+   "y": 835,
+   "w": 177,
+   "h": 192,
+   "wL": 1.796326,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png"
+   ]
+  },
+  "field-la2/enemy_la2_wolfmother_thane_strike": {
+   "sheet": 17,
+   "x": 288,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_strike.png"
+   ]
   }
  },
  "looks": [
@@ -7860,7 +8133,26 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag_fall.png": "88604c0cddac94fe2293d1b0ea8377a4069f1d66fcef0dc5327944d743c4c665",
   "assets-src/field-la2/regular/enemy_la2_root_creeper_fall.png": "ec0516ded00062bbde4633e2db97775e5c2b44cb9b0dab26656432b5a6979686",
   "assets-src/field-la2/regular/enemy_la2_spore_puff_fall.png": "86de2c2ebd6847cd1bbfba3c582b747e851da2317f729f80c1c03e08fc691410",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer_fall.png": "5eb978b08d1b79b5df3a8a706e732b1d4b18aebe3cffcc033cd45ce333e24c4c"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_fall.png": "5eb978b08d1b79b5df3a8a706e732b1d4b18aebe3cffcc033cd45ce333e24c4c",
+  "assets-src/field-la2/chiefs/enemy_la2_alpha_dire_wolf_strike.png": "2eb4e8f1afb5f3f959e77876236dbb8b4c606dcf65415d2120a5bd8ee223f018",
+  "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_strike.png": "d4e4d7bbf6fa34d6841644d6748b386eb656e00c5a14a69aa64e9a4f946f8e0c",
+  "assets-src/field-la2/chiefs/enemy_la2_elder_briar_witch_strike.png": "33b911dbc9d9b9356b4864a1ecc495846287f571e224ac0693f3aa56034526dc",
+  "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_strike.png": "9b91d878bead1e5ced312bf92b9a610e474e9fa39cbc9e938321d68e0f20cffb",
+  "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_strike.png": "c620eae745d0d07f7365ac6bdfadae3421dd45b8632e02b1b705ee5ab24f7d0c",
+  "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_strike.png": "cb3b400d924eee2fa6beb65b6f60818648c25b462b306604c490fcc1971c8928",
+  "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_strike.png": "ea508d5aa2cab4805b2a8214a1d69c2f4dfd1196d57a217c5db3451fd22591d0",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_strike.png": "e3ee3f503b16e413e8f162b20b8c0a55cafcc15b82bc6481d142fbf217622530",
+  "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_strike.png": "a7ec831176ca9c8c5d0d67b5acca3dd36ccea3ddd0cce8ce34a9ada4f7d9b4e0",
+  "assets-src/field-la2/regular/enemy_la2_barkskin_treant_strike.png": "6fede82418352469db62197944a4b14bf7923925f55c14ae25d06847fca0c45d",
+  "assets-src/field-la2/regular/enemy_la2_bramble_pod_strike.png": "e00acfee41d7bcfbd8f7bec19861a1dde8304d2ca7e55ecbba5157dfed127e6c",
+  "assets-src/field-la2/regular/enemy_la2_briar_thrall_strike.png": "8171f2cbe548827aec9ce28b8f150659b7836447ea0d131323bca084500f1472",
+  "assets-src/field-la2/regular/enemy_la2_coven_hexer_strike.png": "54139ddb0fd78f900d23a2a5105250b8876be66fd6785ecb6a2b373cb9fc2d39",
+  "assets-src/field-la2/regular/enemy_la2_dire_wolf_strike.png": "7b159f3e48cebf14ed52f46474ec4cb0523851f2fa9ee2c0517e690850f7f500",
+  "assets-src/field-la2/regular/enemy_la2_night_owlkin_strike.png": "fafcb66f85d618af87972c66314d0737d4c54c5ba59fdaf8131cb38f5d68c9e6",
+  "assets-src/field-la2/regular/enemy_la2_relic_stag_strike.png": "e6c90891234f9ac2715e386c1e5c814c68a3f771a6134b8e16665a3f8e801dec",
+  "assets-src/field-la2/regular/enemy_la2_root_creeper_strike.png": "1e898406a80141cf271d0dacd5ea93538ee768d67e2215930158bbfd784e470f",
+  "assets-src/field-la2/regular/enemy_la2_spore_puff_strike.png": "515cac972686279bb4654d5029ee37055eb89cdb256e02c54b12f2accc064ba0",
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -7991,7 +8283,26 @@
   "assets-src/field-la2/regular/enemy_la2_relic_stag_fall.png": "88604c0cddac94fe2293d1b0ea8377a4069f1d66fcef0dc5327944d743c4c665",
   "assets-src/field-la2/regular/enemy_la2_root_creeper_fall.png": "ec0516ded00062bbde4633e2db97775e5c2b44cb9b0dab26656432b5a6979686",
   "assets-src/field-la2/regular/enemy_la2_spore_puff_fall.png": "86de2c2ebd6847cd1bbfba3c582b747e851da2317f729f80c1c03e08fc691410",
-  "assets-src/field-la2/regular/enemy_la2_thorn_archer_fall.png": "5eb978b08d1b79b5df3a8a706e732b1d4b18aebe3cffcc033cd45ce333e24c4c"
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_fall.png": "5eb978b08d1b79b5df3a8a706e732b1d4b18aebe3cffcc033cd45ce333e24c4c",
+  "assets-src/field-la2/chiefs/enemy_la2_alpha_dire_wolf_strike.png": "2eb4e8f1afb5f3f959e77876236dbb8b4c606dcf65415d2120a5bd8ee223f018",
+  "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_strike.png": "d4e4d7bbf6fa34d6841644d6748b386eb656e00c5a14a69aa64e9a4f946f8e0c",
+  "assets-src/field-la2/chiefs/enemy_la2_elder_briar_witch_strike.png": "33b911dbc9d9b9356b4864a1ecc495846287f571e224ac0693f3aa56034526dc",
+  "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_strike.png": "9b91d878bead1e5ced312bf92b9a610e474e9fa39cbc9e938321d68e0f20cffb",
+  "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_strike.png": "c620eae745d0d07f7365ac6bdfadae3421dd45b8632e02b1b705ee5ab24f7d0c",
+  "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_strike.png": "cb3b400d924eee2fa6beb65b6f60818648c25b462b306604c490fcc1971c8928",
+  "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_strike.png": "ea508d5aa2cab4805b2a8214a1d69c2f4dfd1196d57a217c5db3451fd22591d0",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_strike.png": "e3ee3f503b16e413e8f162b20b8c0a55cafcc15b82bc6481d142fbf217622530",
+  "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_strike.png": "a7ec831176ca9c8c5d0d67b5acca3dd36ccea3ddd0cce8ce34a9ada4f7d9b4e0",
+  "assets-src/field-la2/regular/enemy_la2_barkskin_treant_strike.png": "6fede82418352469db62197944a4b14bf7923925f55c14ae25d06847fca0c45d",
+  "assets-src/field-la2/regular/enemy_la2_bramble_pod_strike.png": "e00acfee41d7bcfbd8f7bec19861a1dde8304d2ca7e55ecbba5157dfed127e6c",
+  "assets-src/field-la2/regular/enemy_la2_briar_thrall_strike.png": "8171f2cbe548827aec9ce28b8f150659b7836447ea0d131323bca084500f1472",
+  "assets-src/field-la2/regular/enemy_la2_coven_hexer_strike.png": "54139ddb0fd78f900d23a2a5105250b8876be66fd6785ecb6a2b373cb9fc2d39",
+  "assets-src/field-la2/regular/enemy_la2_dire_wolf_strike.png": "7b159f3e48cebf14ed52f46474ec4cb0523851f2fa9ee2c0517e690850f7f500",
+  "assets-src/field-la2/regular/enemy_la2_night_owlkin_strike.png": "fafcb66f85d618af87972c66314d0737d4c54c5ba59fdaf8131cb38f5d68c9e6",
+  "assets-src/field-la2/regular/enemy_la2_relic_stag_strike.png": "e6c90891234f9ac2715e386c1e5c814c68a3f771a6134b8e16665a3f8e801dec",
+  "assets-src/field-la2/regular/enemy_la2_root_creeper_strike.png": "1e898406a80141cf271d0dacd5ea93538ee768d67e2215930158bbfd784e470f",
+  "assets-src/field-la2/regular/enemy_la2_spore_puff_strike.png": "515cac972686279bb4654d5029ee37055eb89cdb256e02c54b12f2accc064ba0",
+  "assets-src/field-la2/regular/enemy_la2_thorn_archer_strike.png": "68e29c29985832c80c765775ef04f21d519f2a2922d15d4d75bc280f6870c5fe"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -8022,5 +8333,5 @@
    "memoryBytes": 6494400
   }
  },
- "memoryBytes": 63433784
+ "memoryBytes": 68176336
 }
