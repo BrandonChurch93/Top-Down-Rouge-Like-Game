@@ -16,7 +16,7 @@ function ease(t: number) {
 
 export function shoveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== GOLEM || item.form !== 'regular' || item.card !== CARD ||
+  if (item.look !== GOLEM || (item.form !== 'regular' && item.form !== 'helper') || item.card !== CARD ||
     item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned | FLAG.open) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;

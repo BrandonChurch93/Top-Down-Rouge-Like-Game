@@ -21,7 +21,8 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   if (!jackal && item.look !== 'enemy_la4_sand_skitterer') return;
   const beat = jackal ? cut : hook;
   const state = item.state;
-  if (item.form !== 'regular' || item.card !== beat.card || item.deadAt !== undefined ||
+  if ((item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event') ||
+    item.card !== beat.card || item.deadAt !== undefined ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
     (state !== 'tell' && state !== 'strike' && state !== 'recover') ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
