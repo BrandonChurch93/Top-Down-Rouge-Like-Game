@@ -1,10 +1,42 @@
 import type { Hazard } from '../../sim/contract/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { enemyCardNumber, lordNumber } from '../../data/index';
 import { isWholeLine } from './footprint';
 import type { DrawItem } from './kinds';
 
+const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
+const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
+const door = 'D7. Pillars of the Last Door, Pharaoh of Dust';
+const sightAt = ticksOf(enemyCardNumber(sight, 'Keys', 'time_s'));
+const horizonsAt = ticksOf(enemyCardNumber(horizons, 'Keys', 'time_s'));
+const doorAt = ticksOf(lordNumber(door, 'secondAt_s'));
+const horizonsEnd = ticksOf(lordNumber(horizons, 'firstEnd_s'));
+const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
+
+// The hazard clock covers the entire cast, including the harmless pivot.
+// The warning and ignition accent belong to each individual beam instead.
+function beamClock(it: DrawItem, h: Hazard, now?: number): void {
+  if (h.mark?.kind !== 'boltLine') return;
+  if (h.strikeBeat === 1) {
+    if (h.card === 'D5') it.endAt = h.liveAt + horizonsEnd;
+    if (h.card === 'D7') it.endAt = h.liveAt + doorEnd;
+    return;
+  }
+  const delay = h.card === 'D1' ? sightAt :
+    h.strikeBeat === 2 && h.card === 'D5' ? horizonsAt :
+    h.strikeBeat === 2 && h.card === 'D7' ? doorAt : 0;
+  if (!delay) return;
+  it.liveAt = h.liveAt + delay;
+  if (h.phase === 'tell' && now !== undefined) {
+    const from = h.mark.from;
+    it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+  }
+}
+
 /** Read the same locked parts used by each strike. Never change the saved fight. */
-export function setLordMark(it: DrawItem, h: Hazard): void {
+export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   it.lordMark = true;
+  beamClock(it, h, now);
   const part = h.own['part'];
   if (it.strikeBeat === undefined) {
     switch (h.card) {
