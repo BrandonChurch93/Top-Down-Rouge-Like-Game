@@ -156,6 +156,18 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
   };
 }
 
+// These packs have one silhouette per class. The long frame is painted
+// horizontally; wornOf turns it along the actual collision capsule.
+export function paintObstacles(pack: string): void {
+  for (const cls of [...STONE_FOOT_CLASSES, PILLAR_CLASS]) {
+    const bodyL = SOLIDS.find(row => row.class === cls)!.bodyL;
+    const rows = [{ class: cls, frame: 'props-' + pack + '/' + cls, bodyL,
+      ...(cls === 'long' ? { angleDeg: 0 } : {}) }];
+    paint(pack, 'solid', cls, ANY, painterOf(rows));
+    if (cls !== PILLAR_CLASS) paint(pack, 'solid', cls, STONE_FOOT, footOf(rows));
+  }
+}
+
 function byClass(): ReadonlyMap<string, readonly SolidRow[]> {
   const out = new Map<string, SolidRow[]>();
   for (const s of SOLIDS) out.set(s.class, [...(out.get(s.class) ?? []), s]);
