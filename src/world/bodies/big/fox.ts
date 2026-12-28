@@ -37,7 +37,7 @@ import { drawnLengthL, hitLookOf, reducedHitTint, stepHz } from '../plan';
 // (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
 import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, bigTell, blowMoment, even, holds, recoiled, walkKept } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigMomentOf, bigPoseAt, bigTell, blowMoment, even, holds, recoiled, walkKept } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -93,6 +93,13 @@ const REST = 'rest';
 const OPENING = 'opening';
 const GATE = 'gate';
 const GONE = 'gone';
+
+// The escape removes the boss on the same tick he passes through the gate. GateLeavers
+// carries his previous act across the threshold, so the leaving flag is the wave's cue.
+export function foxMomentOf(item: WorldItem): BigMoment {
+  const at = bigMomentOf(item, FLAG.open, FLAG.stunned);
+  return (item.flags & FLAG.leaving) !== 0 ? { ...at, state: GONE } : at;
+}
 const GORED = 'gored';
 const SHIED = 'shied';
 const SPILLED = 'spilled';
@@ -160,6 +167,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     motion: m,
   };
   const sprint = even(n(mount), (n(mount) * stepHz()) / bossChargePoseRate(), true);
+  const launchTicks = Math.ceil(stepHz() / bossChargePoseRate());
   const fast = (kit.runLs + kit.sprintLs) / 2;
   for (let k = 1; k <= n(mount); k++) if (saddles.down[`${mount}-${k}`] === undefined) throw new Error(`saddles.json names no saddle for ${mount}-${k} of ${part}`);
   for (const frame of saddles.ride) {
@@ -235,12 +243,19 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       return bigPoseAt(clips, { ...at, state: OPENING }, now);
     }
     // THE ESCAPE (the card: "1, the fox points at the gate; 2, the boar's full Sprint; 3, through the gate, the
-    // fox waving its tail"). The rules give the ride to the gate no end beforehand (runner.ts: it rides until it
-    // is through). PICK: the first key stands one hold; then he gallops, the boar's eight keys under the riding
-    // clip, since one key carried across the ring would slide; the third key is the word `gone`, the tick he is
-    // through. The second key, "the boar's full Sprint", is the gallop itself and is not laid: named in the report.
+    // fox waving its tail"). Stretch out for one Sprint key, then cycle the legs for as long
+    // as the ride takes. The wave cuts in even on a gate close enough to interrupt the launch.
     if (word === GATE) {
       if (at.stateSince !== undefined && since < times.hold) return recoiled(clips, held('escape-1', 'escape', 0, since), at, now);
+      const launch = since - times.hold;
+      if (launch >= 0 && launch < launchTicks) {
+        const stretch = Math.sin(Math.PI * launch / launchTicks);
+        return recoiled(clips, {
+          ...held('escape-2', 'escape', 1, since),
+          squash: -m.squashShare * BIG_SHARES.breath * stretch,
+          tilt: LEAN * leanAt(at),
+        }, at, now);
+      }
       return thrown(riding(at, now, 'ride', 0, since), at, now);
     }
     if (word === GONE) return held(`escape-${escape}`, 'escape', escape - 1, since);

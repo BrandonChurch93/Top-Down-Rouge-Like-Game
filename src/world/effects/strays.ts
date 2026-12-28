@@ -13,9 +13,8 @@
 //   mail of 2:43 PM MT: "the ROOT is (x0, y0), one point for all three"; "the leg ENDS BY THE RELEASE (liveAt), in the
 //   wind-up's last ticks"; "the leg has none [no breadth] by the rules (it hurts nothing; no hazard)").
 //
-// A STAND-IN, SAID: the knife on its leg is the painted QUARREL the pack holds (fx-quarrel/quarrel, what flies in
-// the lane today) WITHOUT the shot's two lines (the lines say "this hurts"; the leg hurts nothing). A thrown knife
-// of its own is a take the lead has given leave for once the leg is green. The coin is the code's own paint in
+// The Fox uses the common pack's painted knife here and in flight (shots.ts, THROWN). Only the live shot
+// has the two danger lines. The quarrel is a fallback for a book missing the knife. The coin is the code's own paint in
 // three colours read off land 1's own coin (props-la1/coin): NO TAKE.
 //
 // THE TWO LOOKS are the scene's from its T50 on (kit/REQUESTS.md): on a tree before it no item carries them and
@@ -155,7 +154,7 @@ export const LEG = {
 /** The painted missile every pack holds (the part fx-quarrel): the leg's piece where a pack holds no knife. */
 export const LEG_PIECE = 'fx-quarrel/quarrel';
 
-/** The Runner's thrown knife (the part fx-knife, take 1): the leg's piece, the leg only (RULED by the lead, 4:01 PM MT, Dec 5, 2026; the lanes' shots stay the scene's). */
+/** The Fox's thrown knife (fx-knife, take 1), shared with the damaging shot. */
 export const LEG_KNIFE = 'fx-knife/knife';
 
 /** The piece the leg lays from this pack: the knife where the pack holds it, the quarrel where it holds none. */
