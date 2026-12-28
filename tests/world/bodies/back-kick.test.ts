@@ -1,0 +1,56 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { layItem } from '../../../src/scenes/level/table';
+import { bodyId } from '../../../src/sim/enemies/index';
+import { playOf } from '../../../src/sim/enemies/plunderer';
+import { backKickBend } from '../../../src/world/bodies/back-kick';
+import { hold } from '../../../src/world/sheets/pack';
+import { makeBed } from '../../sim/enemies/driver';
+import { recorder } from '../marks/raster';
+
+it.each([[2, 'Relic Stag', 1], [3, 'Sunken Peddler', -1], [7, 'Gilded Hob', 1]] as const)(
+  'LA%i %s holds its exit facing and kicks back after the rider crosses', (land, name, side) => {
+    for (const pack of ['common', 'la' + land]) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+    const bed = makeBed(4, undefined, `LA${land}.4`);
+    const { state } = bed;
+    const { x, y } = state.rider.pos;
+    const e = bed.put(bodyId(bed.data, 'LA' + land, name), 'regular', { x: x + side * .55, y: y + .23 });
+    playOf(e).restUntil = state.clock.tick + 180;
+    const scene = new SceneModel();
+    let lock: number | undefined;
+    let loaded = false;
+    let kicked = false;
+    for (let i = 0; i < 170; i++) {
+      if (!e.act) state.rider.pos = { x: e.pos.x - side * .5, y: e.pos.y - .23 };
+      bed.step();
+      scene.tick(state, bed.events.splice(0));
+      const q = scene.list(state, .5).find(row => row.kind === 'enemy' && row.id === e.id)!;
+      const { sink } = recorder(1 / 64, state.clock.tick);
+      if (!e.act) continue;
+      lock ??= Math.atan2(e.act.dir.y, e.act.dir.x);
+      expect(q.angle).toBeCloseTo(lock);
+      layItem(q, { ...sink, picture(key, px, py, w, h, rot) {
+        if (!key.includes(e.body)) return;
+        expect(Math.sign(w)).toBe(side);
+        const bend = backKickBend(q, sink, key, px, py, w, h, rot);
+        if (!bend) return;
+        expect(bend.from).toBe(0);
+        if (q.state === 'tell') {
+          loaded = bend.dx * side < 0 && bend.dy < 0;
+          return;
+        }
+        const cone = state.hazards.find(a => a.ownerId === e.id && a.phase === 'live')?.shape;
+        if (cone?.kind !== 'sector') throw Error('Missing live kick sector');
+        const dx = bend.dx - bend.to * Math.sin(rot);
+        const dy = bend.dy + bend.to * (Math.cos(rot) - 1);
+        expect(dx * side).toBeLessThan(0);
+        expect(Math.cos(Math.atan2(dy, dx) - cone.dir)).toBeGreaterThan(Math.cos(cone.halfAngle));
+        kicked = true;
+      } }, undefined, false, state);
+      if (e.act?.state === 'tell') state.rider.pos.x = e.pos.x + side * 2;
+      if (e.act?.state === 'strike') break;
+    }
+    expect(loaded).toBe(true);
+    expect(kicked).toBe(true);
+  });
