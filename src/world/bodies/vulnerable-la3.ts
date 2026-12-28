@@ -1,0 +1,51 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const brace = ticksOf(.3);
+const settle = ticksOf(.18);
+function ease(t: number): number {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+}
+
+export function vulnerableLA3(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.kind !== 'enemy' || item.form !== 'boss' || !(item.flags & FLAG.open) ||
+    item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+    item.deadAt !== undefined || item.heldSince !== undefined || item.pale !== undefined || item.glamour ||
+    item.pose === 'air' || item.pose === 'out' || item.pose === 'under' || item.state === 'dying' ||
+    sink.now === undefined || item.stateSince === undefined || item.until === undefined) return;
+  const cut = item.look + '_open';
+  if (key !== 'field-la3/' + cut && key !== 'field-la3-dread/' + cut) return;
+  const age = sink.now - item.stateSince, left = item.until - sink.now;
+  if (age < 0 || left <= 0) return;
+  // Bellside and Committed Landing can extend an opening already in progress.
+  // Only the last fraction of the actual remaining time lifts the guard.
+  const ready = ease(1 - left / Math.min(brace, (age + left) / 3));
+  const fold = Math.sin(Math.PI * Math.min(1, age / settle));
+  const breath = Math.sin((sink.now - (item.heldTicks ?? 0)) * 2 * Math.PI / ticksOf(.72));
+  const slack = 1 - ready;
+  const bend = (from: number, to: number, side: number, down: number): PictureBend => {
+    const x = side * Math.sign(w) * h, y = down * h;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return { from: -from * h, to: -to * h, dx: x * c - y * s, dy: x * s + y * c };
+  };
+  switch (item.look) {
+    case 'enemy_la3_drowned_colossus':
+      // Rock onto the free wrist, then pull away from the buried bell lip.
+      return bend(.26, .65, .085 * fold - .075 * ready, (.045 + .06 * fold + .017 * breath) * slack - .1 * ready);
+    case 'enemy_la3_fen_hydra_spawn':
+      // Cough over the flattened coil, then lift the frills together.
+      return bend(.24, .58, -.06 * fold + .045 * ready, (.04 + .048 * fold + .028 * breath) * slack - .15 * ready);
+    case 'enemy_la3_marsh_gas_ferryman':
+      // The rack kicks back above the planted pole and rolls upright.
+      return bend(.16, .73, -.11 * fold + .055 * ready, (.055 - .075 * fold + .02 * breath) * slack - .085 * ready);
+    case 'enemy_la3_drowned_bell_captain':
+      // Fold onto the hook and rock the lantern with the chest.
+      return bend(.2, .62, (.052 + .028 * breath) * slack - .06 * ready, (.05 + .08 * fold + .019 * breath) * slack - .09 * ready);
+    case 'enemy_la3_toadback_smuggler':
+      // Reach for the rear box, then pitch forward over the toad's throat.
+      return bend(.37, .68, (-.075 - .05 * fold) * slack + .105 * ready, (.046 + .028 * breath) * slack - .065 * ready);
+  }
+}
