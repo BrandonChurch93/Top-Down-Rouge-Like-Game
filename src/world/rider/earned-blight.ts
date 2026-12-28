@@ -1,0 +1,58 @@
+import type { WorldSink } from '../../contracts/world';
+import type { FrameBook } from './index';
+
+type Stamp = (name: string, u: number, v: number, width: number, height: number,
+  angle: number, ax: number, ay: number, tint?: number, alpha?: number) => void;
+
+// Centre of the exposed thigh relative to the haunch mark. As in beast-marks,
+// six gallops, two halts, two rears. The blanket lifts on the last two.
+type Offset = readonly [dx: number, dy: number];
+type Fit = readonly [span: number, slope: number];
+type Patch = readonly [stride: Fit, rear: Fit, offsets: readonly Offset[]];
+const flanks: Record<string, Patch> = {
+  'ride-mount_aurochs': [[19, 1.22], [18, 1.38],
+    [[3,6], [2,7], [2,6], [2,7], [0,8], [2,7], [0,9], [-1,7], [7,12], [7,12]]],
+  'ride-mount_giant_boar': [[24, 0.94], [25, 0.86],
+    [[5,8], [5,6], [8,10], [7,8], [5,8], [5,8], [6,7], [4,5], [11,11], [11,11]]],
+  'ride-mount_gryphon': [[16, 0.92], [19, 1.24],
+    [[9,10], [9,12], [9,12], [9,12], [8,12], [9,12], [9,12], [9,12], [8,12], [9,11]]],
+  'ride-mount_ninth': [[16, 1.23], [16, 0.93],
+    [[5,11], [5,12], [5,11], [5,9], [-10,6], [5,9], [5,9], [5,9], [3,11], [3,11]]],
+  'ride-mount_sabre_cat': [[20, 0.3], [19, 1.05],
+    [[13,3], [13,4], [9,3], [10,3], [10,3], [10,4], [9,3], [9,3], [7,6], [7,6]]],
+  'ride-mount_war_bear': [[23, 0.38], [22, 1.32],
+    [[7,6], [7,6], [6,4], [7,6], [6,4], [9,8], [7,6], [6,6], [10,7], [10,7]]],
+  'ride-mount_war_wolf': [[17, 1.06], [17, 0.98],
+    [[3,7], [3,7], [3,7], [3,7], [3,9], [3,8], [3,8], [3,7], [9,7], [9,7]]],
+  'ride-mount_wingless_drake': [[19, 0.83], [17, 1.26],
+    [[2,0], [-3,6], [-5,4], [-3,5], [-2,2], [0,2], [-1,3], [-2,6], [9,-9], [7,-2]]],
+};
+
+export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
+  rank: number, marks: readonly number[], stamp: Stamp): boolean {
+  const patches = flanks[part];
+  if (!patches || marks.length < 8 || !(rank === 1 || rank === 2 || rank === 3)) return false;
+  const name = `mount-destrier/blight-${rank}-horse-${key}`;
+  const frame = frames(name);
+  if (!frame) return false;
+
+  // MU7 is one transparent cut with two islands of painted skin. Turn the
+  // line between them along the thigh, not across the saddle. The rearing
+  // cuts stand nearly upright already; never use the horse's ground anchor.
+  const rear = key.startsWith('rear-');
+  const start = rear ? 8 : key.startsWith('halt-') ? 6 : 0;
+  const offset = patches[2][start + Number(key.slice(-1)) - 1];
+  if (!offset) return false;
+  const [dx, dy] = offset;
+  const [span, slope] = patches[rear ? 1 : 0];
+  const scale = span * (rank === 1 ? 1 : rank === 2 ? 1.15 : 1.28) / Math.hypot(frame.wL, frame.hL);
+  const angle = slope + Math.atan2(frame.hL, rear ? frame.wL * 0.75 : frame.wL);
+  const u = marks[6] + dx, v = marks[7] + dy;
+  const width = frame.wL * scale, height = frame.hL * scale;
+  // Let the coat grow inward between the two outer veins. Turn the inner
+  // fork back on itself so its cracks do not trace the same line twice.
+  if (rank > 1) stamp(name, u, v, width * 0.67, height * 0.67,
+    angle + Math.PI - 0.56, 0.5, 0.5, 0x89ffae);
+  stamp(name, u, v, width, height, angle, rear ? 0.55 : 0.5, 0.5, 0xb0ff96, rank === 1 ? 0.86 : 1);
+  return true;
+}
