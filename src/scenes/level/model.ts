@@ -25,6 +25,11 @@ import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf } from '../../world/burrow-wake';
+import { glamourCopies } from '../../world/bodies/glamour-copy';
+import { chainSnagOf } from '../../world/chain-snag';
+import { solarPause } from '../../world/effects/solar-orb';
+import { bossLane } from '../../world/effects/boss-flight';
+import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
 import { listCommittedLanding } from '../../world/committed-landing';
 import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
@@ -3776,7 +3781,11 @@ export class SceneModel {
       let y2 = roll.y0 + roll.uy * roll.length;
       const maker = makerOf(h);
       const he = maker === null ? undefined : enemyById(state, maker);
-      if (he) {
+      const root = chainSnagOf(state.boss, now);
+      if (root) {
+        x2 = root.x2;
+        y2 = root.y2;
+      } else if (he) {
         x2 = lerp(he.prev.x, he.pos.x, a);
         y2 = lerp(he.prev.y, he.pos.y, a);
       }
@@ -4099,6 +4108,8 @@ export class SceneModel {
     it.groove = undefined;
     it.arbiterAngles = undefined;
     it.backdraftBloom = undefined;
+    it.glamour = undefined;
+    it.censerOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
     it.undertowPiece = undefined;
@@ -4114,7 +4125,7 @@ export class SceneModel {
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.
-    if (this.reduceMotion && (kind === 'hazard' || kind === 'warning')) it.flags = FLAG.reduceMotion;
+    if (this.reduceMotion && (kind === 'hazard' || kind === 'warning' || kind === 'shot')) it.flags = FLAG.reduceMotion;
     this.out.push(it);
     return it;
   }
@@ -4564,9 +4575,12 @@ export class SceneModel {
     // that lands last is laid first, the one that lands soonest last, on top; a mark that is live has landed.
     // Two that land on one tick keep the order the rules made them in (the sort is a stable one).
     if (MARK_DRAW_ORDER !== 'soonest_on_top') throw new Error(`The scene has no rule for mark_draw_order "${MARK_DRAW_ORDER}"`);
+    const copies = glamourCopies(state, a);
     const marks = this.marks;
     marks.length = 0;
-    for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) marks.push(h);
+    for (const h of state.hazards) {
+      if (h.phase !== 'spent' && isGround(h, now) && copies?.get(h.ownerId)?.hazard !== h.id) marks.push(h);
+    }
     // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
     // mapper's row O1898): the scene's own copy of its hazard as it last stood, among the marks of this
     // tick, so in the place of the list it had while it lived (a mark that hurts nobody: under the others).
@@ -5105,6 +5119,7 @@ export class SceneModel {
     // THE ROLLING KEG (kegs.ts, rollOf): at its front point on the lane, between the front of the tick before
     // and this tick's, on the ground among the bodies by that point. Only where a painter of the look answers.
     // And the censer hauled back (kegs.ts, THE CENSER HAULED BACK): the same item; told, it lies at the lane's far end.
+    const bowl = chainSnagOf(state.boss, now);
     const rolls = this.rollsNow;
     let rollsCount = 0;
     const putRoll = (id: number, x: number, y: number, half: number, heading: number, flown: number, from: number, until: number): void => {
@@ -5196,6 +5211,7 @@ export class SceneModel {
     const layRoll = (r: { id: number; x: number; y: number; half: number; heading: number; flown: number; from: number; until: number }): void => {
       const it = this.item(KEG_KIND, r.id, r.x, r.y, r.half);
       it.look = KEG_ROLL;
+      if (bowl) Object.assign(it, bowl);
       it.angle = r.heading;
       it.flown = r.flown;
       it.t = r.until > r.from ? clamp01((now + a - r.from) / (r.until - r.from)) : 0;
@@ -5279,7 +5295,8 @@ export class SceneModel {
       // The sparks and the bursts this body lies over (ofBody, above).
       while (ofLaid < ofBody.length && (ofBody[ofLaid]!.level < level || (ofBody[ofLaid]!.level === level && ofBody[ofLaid]!.y < height))) layOf(ofBody[ofLaid++]!);
       layUpTo(level !== 0, height);
-      if (!seen(x, y, e.radius)) continue;
+      const copy = copies?.get(e.id);
+      if (!seen(x, y, e.radius) && !(copy && seen(copy.x, copy.y, e.radius))) continue;
       // His status marks that lie on the ground under him (kinds.ts, STATUS_UNDER; the lead's order of Dec 5,
       // 2026, 9:03 AM MT, (1)): listed right BEFORE him, as many as the facts he carries of them; each is
       // filled below, when his flags and his facing are known.
@@ -5288,6 +5305,7 @@ export class SceneModel {
       const underTo = this.out.length;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
+      it.glamour = copy;
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
@@ -5361,6 +5379,7 @@ export class SceneModel {
       // wrote it; the step is given for the ground too (the tick he came down, or the first the scene saw
       // him), so that a landing has its own first tick.
       if (e.form === BOSS_FORM) {
+        if (e.body === HAUL_BOSS) it.censerOut = !!bowl;
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
       }
@@ -6762,7 +6781,8 @@ export class SceneModel {
     // First Light keeps a full cone for the second pair's preview and tell.
     // Once either pair fires, only the floor the sweep has reached is live.
     const sweeping = h.owner === 'boss' && h.card === 'R6' && h.phase === 'live';
-    const printed = shot || sweeping ? null : printedOf(h);
+    const drum = rocRoll(this.fightNow, h);
+    const printed = shot || sweeping || drum ? null : printedOf(h);
     const s: AnyShape = printed ? printed.shape : wholeOf(h.shape);
     let it: DrawItem;
     let shape: Shape['kind'];
@@ -6907,6 +6927,10 @@ export class SceneModel {
     // row of it: a mark in its tell and its strike, a warning, a shot. Absent where he wrote none or '';
     // never read from his own bag (`own`). No `state`, `stateSince` or `until` comes with it.
     if (h.card !== undefined && h.card !== '') it.card = h.card;
+    if (drum) { it.card = ROC_ROLL; it.mark = 'lane'; }
+    if (h.attack === 'Acid Glob and Puddle' && printed?.kind === 'patch') {
+      it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
+    }
     if (h.attack === 'Chain Blast') it.state = 'cinderBurst';
     // R8 chooses at lock, not from the rider's position later in the tell.
     if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
@@ -7046,6 +7070,22 @@ export class SceneModel {
     }
     for (let i = 0; i < hazards.length; i++) {
       const h = hazards[i]!;
+      const lane = bossLane(h, now, a);
+      if (lane) {
+        const missile = this.item('shot', h.id, lane.x, lane.y, lane.size);
+        Object.assign(missile, lane);
+        missile.look = hazardLook('capsule', h.class);
+        continue;
+      }
+      const sun = solarPause(h);
+      if (sun) {
+        const orb = this.item('shot', h.id, sun.x, sun.y, sun.size);
+        orb.card = h.card;
+        orb.form = 'tell';
+        orb.angle = sun.angle;
+        orb.t = this.toldShare(h, null, now, a);
+        continue;
+      }
       if (h.phase === 'spent' || !isShot(h)) continue;
       if (!pieces || (h.pieceOf === undefined && !namedAfter(hazards, i))) this.hazard(h, now, a, true, state.enemies);
       else if (!flownBefore(hazards, i)) this.boltShot(hazards, i, now, a, state.enemies);

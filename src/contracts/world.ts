@@ -16,9 +16,12 @@ import type { EttinSide } from '../world/ettin-side';
 import type { EmptyBanner } from '../world/empty-banner';
 import type { CutLoosePose } from '../world/cut-loose';
 import type { BloomCue } from '../world/backdraft-bloom';
+import type { GlamourCopy } from '../world/bodies/glamour-copy';
 
 /** Transient cues for the particular combatant on screen, never part of a save. */
 export interface BossCues {
+  glamour?: GlamourCopy | undefined;
+  censerOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
   platformCrew?: CrewPose | undefined;

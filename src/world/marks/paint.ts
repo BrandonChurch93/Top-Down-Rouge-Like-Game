@@ -11,6 +11,13 @@
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { paintBackdraftBloom } from '../backdraft-bloom';
 import { paintCinderHusk } from '../cinder-husk';
+import { formationStep } from '../formation-step';
+import { paintRocRoll } from '../wastes-counter';
+import { briarSnag } from './briar-snag';
+import { cinderFall } from './cinder-fall';
+import { comingRidge } from './coming-ridge';
+import { lingeringBile } from './lingering-bile';
+import { shatterShards } from './shatter-shards';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
@@ -1546,6 +1553,10 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
     if (it.backdraftBloom) paintBackdraftBloom(it, into);
+    if (!spent) cinderFall(it, into);
+    lingeringBile(it, into);
+    shatterShards(it, into);
+    paintRocRoll(it, into);
     firstLightTicks(it, card, into, n, w);
     // R8's dotted inner ticks stay on the same side through the R7 handover.
     if (it.lingeringSector && !spent && card.kind === 'wedge' && card.hole > 0) {
@@ -1905,7 +1916,8 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     const entry = it.look === ENTRY_LOOK;
     const card = entry ? null : cardFor(it);
     const n = numbersFor(sink);
-    const tol = widths(n, sink.pointL, false, sink.pixelL).pale * STRIP.rimOff;
+    const rim = widths(n, sink.pointL, false, sink.pixelL);
+    const tol = rim.pale * STRIP.rimOff;
     // An entry mark drawn inward of its item's place is cut by the ring and by the walls' bodies alone: the
     // walls' shadow is told from the item's own place (wall-cut.ts, wedges), which is not the drawing's.
     const { walls, all } = cutsOf(it, card ? card.kind !== 'lane' : !ringNamed(it), n, tol);
@@ -1915,6 +1927,7 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
       entryMark(it, into, entry && ENTRY_BROAD.inGame);
       return;
     }
+    if (it.look === NEUTRAL_LOOK && formationStep(it, into, rim.dark)) return;
     const form = formOf(it, card);
     // The aura's pale inside is a word of its own in the data's picks (numbers.ts, PICK 33); every other form's is the cue's off-white.
     // Of the auras that say which they are, the howl's and the toll's are words of their own (PICK 86 (a)).
@@ -1922,6 +1935,8 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     const pale = it.look === SOLID_LOOK ? SOLID.tan : form === 'aura.howl' ? NEUTRAL.auraHowl : form === 'aura.toll' ? NEUTRAL.auraToll : aura ? NEUTRAL.aura : NEUTRAL.inner;
     // A neutral patch in its harmless fade (numbers.ts, FADE): the key of this tick, where the keys are asked.
     const key = fade && it.look === NEUTRAL_LOOK ? fadeKeyOf(it, sink.now) : -1;
+    comingRidge(it, into);
+    if (key < 0 && it.mark === 'patch') briarSnag(it, into);
     brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
     return;
   }

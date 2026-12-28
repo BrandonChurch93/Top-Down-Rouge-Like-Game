@@ -209,11 +209,17 @@ export type KegLobPart = 'both' | 'keg' | 'shadow';
  */
 export function kegLob(sink: WorldSink, book: FrameBook, k: KegLob, shadowAlpha: number, alone = false, part: KegLobPart = 'both'): boolean {
   const f = book(STAND);
-  if (!f) return false;
+  // The other lands carry their own payloads, not the Keep's painted keg.
+  // Their independently listed landing shadows still grow on the locked spot.
+  if (!f && part !== 'shadow') return false;
   const t = clamp01(k.share);
   const grow = mix(KEGS.shadowFrom, 1, t);
-  if (!alone && part !== 'keg') softDisc(sink, k.to.x, k.to.y, f.wL * KEGS.standShadow * grow, f.wL * KEGS.standShadow * KEGS.standFlat * grow, edgeAndShadow().shadowRgb, shadowAlpha * mix(KEGS.shadowAlphaFrom, KEGS.shadowAlphaTo, t));
-  if (part === 'shadow') return true;
+  if (!alone && part !== 'keg') {
+    const width = (f?.wL ?? k.ringL * .44) * KEGS.standShadow * grow;
+    softDisc(sink, k.to.x, k.to.y, width, width * KEGS.standFlat, edgeAndShadow().shadowRgb,
+      shadowAlpha * mix(KEGS.shadowAlphaFrom, KEGS.shadowAlphaTo, t));
+  }
+  if (!f || part === 'shadow') return true;
   const at = kegLobAt(k);
   // `standing` lifts the keg's FOOT over the ground point; the arc is the keg's middle's: its foot half its height lower
   return standing(sink, book, at.x, at.y + (f.ay - 0.5) * f.hL * at.scale, 0, at.rot, at.scale, alone);

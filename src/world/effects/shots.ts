@@ -36,6 +36,10 @@ import { paintNumbers } from '../marks/numbers';
 import { edgeAndShadow } from '../bodies/plan';
 import type { FrameBook } from './steel';
 import { LEG_KNIFE } from './strays';
+import { SHATTER_CARD, shatterShards } from '../marks/shatter-shards';
+import { marksmanFlight } from './marksman-flight';
+import { bossFlight, bossPiece } from './boss-flight';
+import { solarOrb } from './solar-orb';
 
 const TURN = Math.PI * 2;
 
@@ -715,11 +719,16 @@ export function roundShot(item: WorldItem, sink: WorldSink): void {
 export function shotPainter(book?: FrameBook): WorldPainter {
   let facts: QuarrelFacts | null = null;
   const arrow = quarrelPainter(() => facts, book, () => 'arrowed');
+  const flight = { drawnAt, layShadow, layTail, lineWidths, heldBack };
+  const missiles = { THORN, SPIT, JAVELIN, LEG_KNIFE, CHIME, CINDER };
   return (item, sink): void => {
+    if (item.card === SHATTER_CARD && item.form === 'live') return shatterShards(item, sink);
     facts = shotFacts(item);
+    if (solarOrb(item, sink, facts, flight)) return;
     if (!facts) { roundShot(item, sink); return; }
+    if (bossFlight(item, sink, facts, flight)) return;
     // WHOSE MISSILE (THROWN): the piece of the body the scene names in `by`, where the pack holds it; else the arrow
-    const name = thrownBy(item);
+    const name = bossPiece(item, missiles) ?? marksmanFlight(item, missiles) ?? thrownBy(item);
     const piece = name !== null && book ? book(name) : null;
     if (name !== null && piece && FIGURES[name]) thrownShot(item, sink, facts, name, piece, FIGURES[name]!);
     else arrow(item, sink);

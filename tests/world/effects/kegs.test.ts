@@ -55,6 +55,19 @@ const splinters = (p: Pic[]): Pic[] => p.filter((x) => x.frame.startsWith(`${KEG
 const key = (p: Pic[]): string => JSON.stringify(p.map((x) => [x.frame, Math.round(x.x * 1e4), Math.round(x.y * 1e4), Math.round(x.sx * 1e4), Math.round(x.rot * 1e4)]));
 
 describe('the keg in the air and the keg set on the ground', () => {
+  it('grows the landing shadow on the locked target without a Keep keg sprite', () => {
+    const at = (share: number) => {
+      const { sink, parts, pics } = sinkOf(0);
+      const lob = { id: 1, from: { x: 1, y: 2, up: .8 }, to: { x: 4, y: 3 }, ringL: RING, share };
+      expect(kegLob(sink, none, lob, SHADOW, false, 'shadow')).toBe(true);
+      expect(parts).toHaveLength(KEGS.shadowDiscs);
+      expect(parts.every(p => p.shape === 'disc' && p.x === 4 && p.y === 3 && p.alpha > 0)).toBe(true);
+      expect(pics).toHaveLength(0);
+      return Math.max(...parts.map(p => p.sx));
+    };
+    expect(at(.9)).toBeGreaterThan(at(.1));
+  });
+
   it('lays nothing and answers false while the pack holds no keg', () => {
     const { sink, parts, pics } = sinkOf(0);
     expect(kegLob(sink, none, { id: 1, from: { x: 0, y: 0, up: 1 }, to: { x: 3, y: 1 }, ringL: RING, share: 0.5 }, SHADOW)).toBe(false);
@@ -428,8 +441,13 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
     }
     // the other looks read no form: a keg set on the ground keeps its disc in its own call
     expect(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({ form: KEG_SHADOW_FORM } as never), s))).toBe(laid((s) => kegPainter('keg_set', held, () => FACTS)(item({}), s)));
-    // where the pack holds no keg, and alone (a sheet's measuring still), the shadow's item lays nothing
-    expect(laid((s) => kegPainter('keg_lob', none, () => FACTS)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
+    // Regional payloads own their picture but use this same shadow layer.
+    const regional = sinkOf(5);
+    kegPainter('keg_lob', none, () => FACTS)(item({ t: .5, form: KEG_SHADOW_FORM } as never), regional.sink);
+    expect(regional.parts).toHaveLength(KEGS.shadowDiscs);
+    expect(regional.parts.every(isShadow)).toBe(true);
+    expect(regional.pics).toHaveLength(0);
+    // A measuring still omits the shadow even when the pack is present.
     expect(laid((s) => kegPainter('keg_lob', held, () => FACTS, true)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
   });
 

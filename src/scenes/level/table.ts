@@ -5,10 +5,19 @@
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
 import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_HOOF_DUST, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
-import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
+import type { DamageClass, EnemyForm, SolidClass, State } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { frameInfo, lookFor } from '../../world/index';
+import { snagCenser } from '../../world/chain-snag';
+import { blackwoodBomb } from '../../world/blackwood-bomb';
+import { mireBomb } from '../../world/mire-bomb';
+import { wastesBomb } from '../../world/wastes-bomb';
+import { frostBomb } from '../../world/frost-counter';
+import { forgeBomb } from '../../world/forge-bomb';
+import { gladeBomb } from '../../world/glade-bomb';
+import { highdawnBomb } from '../../world/highdawn-bomb';
+import { isKegLook } from './kegs';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
@@ -1745,7 +1754,13 @@ function paleBy(s: PictureSink, strength: number): PictureSink {
  * `painting` is told when a painter begins and ends, so the view knows which parts are no stand-in. Gives
  * true where a painter laid it.
  */
-export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void, standIn = false): boolean {
+const landBomb: Readonly<Partial<Record<number, typeof frostBomb>>> = {
+  2: blackwoodBomb, 3: mireBomb, 4: wastesBomb, 5: frostBomb,
+  6: forgeBomb, 7: gladeBomb, 8: highdawnBomb,
+};
+
+export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void, standIn = false,
+  state?: State | null): boolean {
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   // `standIn`: the thing's row whatever painter stands for it (view.ts, the view `light`: a shape in the light's tint).
@@ -1774,6 +1789,10 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   if (it.thinIn !== undefined) s = thinInBox(s, it.thinIn);
   if (painting) painting(true);
   try {
+    if (it.kind === 'burst' && isKegLook(it.look)) {
+      if (it.look === 'keg_roll' && snagCenser(asWorldItem(it), s)) return true;
+      if (state && landBomb[state.meta.level.land]?.(state, it, asWorldSink(s))) return true;
+    }
     painter(asWorldItem(it), asWorldSink(s));
   } finally {
     if (painting) painting(false);

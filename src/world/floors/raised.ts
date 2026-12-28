@@ -39,6 +39,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { paintBramble } from '../hart-hinge';
+import { owlDrop } from '../owl-drop';
 import { sunMirror } from './sun-mirror';
 import { PACK } from './layout';
 import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW, WALL_LOOK } from './look';
@@ -204,6 +205,7 @@ const falls = (item: WorldItem): boolean => item.form === RAISED.falling || item
  * falls (another land's long block is owed with that land's wall).
  */
 export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (owlDrop(item, sink)) return;
   if (long(item)) return;
   const fall = FALLEN_BLOCK.fall;
   const t = Math.min(1, Math.max(0, item.t));
@@ -315,6 +317,7 @@ const breakerSolid: WorldPainter = (item, sink) => {
 
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (owlDrop(item, sink)) return;
   if (item.form === RAISED.foot || falls(item)) return;
   if (long(item)) row(item, sink); else blockOf(item, sink);
 };
@@ -329,6 +332,7 @@ export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): voi
  * plain round is laid with no shadow, as it was). A block that is gone has no foot (its heaps are its kept item).
  */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (owlDrop(item, sink)) return;
   if (item.brokenAt !== undefined || item.what === 'mirror') return;
   if (!long(item)) {
     if (item.form !== RAISED.foot) return;

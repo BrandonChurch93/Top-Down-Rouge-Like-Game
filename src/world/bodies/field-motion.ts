@@ -4,6 +4,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { paintArbiterAngles } from '../arbiter-angles';
+import { unburdened } from '../chain-snag';
 import { paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
@@ -16,6 +17,14 @@ import { paintWolfCount } from '../wolf-count';
 import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
+import { archonAttack } from './archon-attack';
+import { baronAttack, baronBend } from './baron-attack';
+import { glamourCopy } from './glamour-copy';
+import { monarchAttack } from './monarch-attack';
+import { pharaohAttack } from './pharaoh-attack';
+import { queenAttack } from './queen-attack';
+import { sovereignAttack } from './sovereign-attack';
+import { wardenAttack } from './warden-attack';
 import { eliteLA2 } from './elite-la2';
 import { eliteLA3 } from './elite-la3';
 import { eliteLA4 } from './elite-la4';
@@ -37,6 +46,10 @@ const painters = new WeakMap<FrameInfo, WorldPainter>();
 const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA2>>> = {
   '2': eliteLA2, '3': eliteLA3, '4': eliteLA4, '5': eliteLA5,
   '6': eliteLA6, '7': eliteLA7, '8': eliteLA8,
+};
+const lordAttacks: Readonly<Partial<Record<string, typeof wardenAttack>>> = {
+  '2': wardenAttack, '3': baronAttack, '4': pharaohAttack, '5': sovereignAttack,
+  '6': monarchAttack, '7': queenAttack, '8': archonAttack,
 };
 
 export function fieldPainter(look: string): WorldPainter | null {
@@ -284,6 +297,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
+  // Bound long horizontal silhouettes as well as vertical ones. The decoy
+  // borrows the carrier's pose but owns neither a shadow nor a hit shape.
+  const scale = length / Math.max(frame.h, frame.w / 1.3);
+  const w = face * frame.w * scale, h = frame.h * scale * stretch;
+  const x = item.x, y = item.y - lift * length, rot = face * lean;
+  if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
@@ -293,11 +312,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
-  // Bound long horizontal silhouettes as well as vertical ones. Preserve the
-  // original proportions before applying the small pose deformation.
-  const scale = length / Math.max(frame.h, frame.w / 1.3);
-  const w = face * frame.w * scale, h = frame.h * scale * stretch;
-  const x = item.x, y = item.y - lift * length, rot = face * lean;
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
@@ -310,15 +324,18 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
   if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
-  if (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) {
+  if ((item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
+      (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha))) {
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
   }
-  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay);
+  const bend = lord && !dead && !figure ? baronBend(item, sink, key, x, y, w, h, rot) : undefined;
+  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (!dead && !figure) {
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
     if (elite && alpha === 1) eliteAttacks[item.look[8]!]?.(item, sink, key, x, y, w, h, rot);
+    if (lord) lordAttacks[item.look[8]!]?.(item, sink, key, x, y, w, h, rot);
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
@@ -331,7 +348,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const hit = hitLookOf(sink.flashing, item.form);
     const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;
     if (hit !== 'none' && (!capped || item.hitAt === undefined || now - item.hitAt < s.hit.ticks)) {
-      sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), anchor.ax, anchor.ay);
+      sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), anchor.ax, anchor.ay, false, bend);
     }
   }
   // The scene's frozen/thawed status item owns the crystal around this box.

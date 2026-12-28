@@ -22,6 +22,10 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { asWorldSink, layItem, standInIdsLeft } from './table';
 import { bareWing } from '../../world/bare-wing';
 import { feedingReach } from '../../world/feeding-reach';
+import { frostCounter } from '../../world/frost-counter';
+import { queenCounter } from '../../world/queen-counter';
+import { thornString } from '../../world/thorn-string';
+import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
 import { looseDrum, paintLooseDrum } from '../../world/loose-drum';
 import { marshCounter } from '../../world/marsh-counter';
@@ -1301,7 +1305,8 @@ export class LevelView implements LevelScene {
       if (listed && !this.run) this.beginRun(layer, where);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
       // In the view `light` every thing is its row's shape, in the light's tint.
-      const painted = layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
+      const painted = layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink,
+        this.onPainter, this.litFlat, layer === this.world ? this.litState : null);
       // The live arena is below attacks and riders. Never repeat its cues on
       // the retreating ring, the ghost layer, or the over-body edge pass.
       if (layer === this.world && !this.litFlat && this.litState) {
@@ -1309,6 +1314,10 @@ export class LevelView implements LevelScene {
           marshCounter(this.litState, sink);
           stepPlates(this.litState, sink);
           feedingReach(this.litState, sink);
+          thornString(this.litState, sink);
+          queenCounter(this.litState, sink);
+          wyrmCounter(this.litState, sink);
+          frostCounter(this.litState, asWorldSink(sink));
           fusedBand(this.litState, sink);
           const fight = this.litState.boss;
           if (fight) {
