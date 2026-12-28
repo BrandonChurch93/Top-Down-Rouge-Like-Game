@@ -1897,7 +1897,7 @@ export function createCore(options: CoreOptions): Core {
     const carried = (slots: State['build']['weapons']): SavedRun['weapons'] => slots.map((slot) => ({ id: shownItem(slot), rank: slot.rank }));
     return {
       land, level: state.meta.level.level, clock: state.clock.wave, atBoss: BOSS_ON_HAND.includes(state.clock.held),
-      weapons: carried(state.build.weapons), relics: carried(state.build.relics),
+      weapons: carried(state.build.weapons), relics: carried(state.build.relics), mount: state.meta.start.loadout.mount,
       kept: Math.floor(state.gold.collected * data.number('gold_kept_on_death')),
     };
   }

@@ -5,10 +5,53 @@ import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 
 // Real cuts as single-frame sheets, independent of the atlas arrangement.
 const look = 'enemy_la2_dire_wolf', key = 'field-la2/' + look;
 const lord = 'enemy_la2_the_horned_warden', lordKey = 'field-la2/' + lord;
+
+it('uses the live lord picture for the body, flash and fall, falling directly back to base when absent', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const base = pack.frames[lordKey]!;
+  const two = lordKey + '_phase2', three = lordKey + '_phase3';
+  // Supply different trim and anchors without depending on the phase art landing first.
+  const initial = { ...pack, frames: { [lordKey]: base, [two]: { ...base, ax: 0.32, ay: 0.91, w: 100 } } };
+  const last = { ...pack, frames: { [three]: { ...base, ax: 0.64, ay: 0.95 } } };
+  hold(initial);
+  try {
+    const item = blankItem();
+    Object.assign(item, { kind: 'enemy', look: lord, form: 'boss', id: 21, size: 0.72, facing: 1, flags: FLAG.flash });
+    const draw = (picture: number, now = 20) => {
+      item.picture = picture;
+      const bodies: Parameters<WorldSink['picture']>[] = [];
+      const flashes: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
+      layItem(item, { now, add: () => { throw new Error('stand-in'); },
+        picture: (...args) => { bodies.push(args); }, shapeOf: (...args) => { flashes.push(args); } });
+      return { body: bodies.at(-1), flash: flashes.at(-1) };
+    };
+    expect(draw(1).body?.[0]).toBe(lordKey);
+    const changed = draw(2);
+    for (const call of [changed.body, changed.flash]) {
+      expect(call?.[0]).toBe(two);
+      expect(call?.slice(8, 10)).toEqual([0.32, 0.91]);
+    }
+    expect(draw(3).body?.[0]).toBe(lordKey);
+    hold(last);
+    expect(draw(3).body?.[0]).toBe(three);
+    item.size = 0.60; // A stronger non-lord boss also gets picture 2.
+    expect(draw(2).body?.[0]).toBe(lordKey);
+    item.size = 0.72;
+    item.state = 'dying'; item.stateSince = 0; item.until = 20; item.flags = 0;
+    const fallen = draw(3).body!;
+    expect(fallen[0]).toBe(three);
+    item.state = undefined; item.deadAt = 20;
+    expect(draw(3).body).toEqual(fallen);
+    expect(draw(3, 25).body![7]).toBeLessThan(fallen[7]);
+    drop(last);
+    expect(draw(3).body?.[0]).toBe(lordKey);
+  } finally { drop(last); drop(initial); }
+});
 
 vi.mock('pixi.js', () => ({
   Assets: {

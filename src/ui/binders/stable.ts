@@ -18,7 +18,7 @@ import { DEED } from './g2/deeds';
 import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
-import { wearBodies } from './g2/portraits';
+import { faceMount, wearBodies } from './g2/portraits';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { pointed } from './g2/pointed';
@@ -232,13 +232,13 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
 
   // The stall: the mount picked by name, and its picture; with a line previewed, the picture of the first such line's stage.
   for (const el of each(elements)) if (el.text_key === `${KEY}mount_name` && picked !== undefined) el.vars = { mount: nameOf(picked.id).toUpperCase() };
+  standTurned(elements, 0, sibling, STANDS.stable);
   const art = find(elements, (el) => el.name.startsWith(ART) && el.picture !== undefined);
   const previewed = rows.find(({ line }) => stageOf(view, line) > 0);
-  const shownArt = previewed === undefined ? picked?.id : namedStage(view, previewed.line);
+  // The stage paintings depict the Destrier. Do not change a different beast into a horse.
+  const shownArt = previewed === undefined || picked?.id !== 'mount_destrier' ? picked?.id : namedStage(view, previewed.line);
   if (art !== null && art.picture !== undefined && shownArt !== undefined) { art.picture = stem(art.picture, shownArt); art.name = `${ART}${shownArt}`; }
-  // The turn: a mount turned from its front shows the build's composed stand-in (not approved: no mount is painted turned) in its own box; at the front, its picture.
-  const back = standTurned(elements, turnOf(view), sibling, STANDS.stable);
-  if (back !== null && back.picture !== undefined && shownArt !== undefined) { back.picture = stem(back.picture, shownArt); back.name = `${ART}${shownArt}`; }
+  if (art !== null) faceMount(art, turnOf(view));
 
   // The horse cloth worn; its stepper stands at an end where the cloth worn is the first or the last the view may wear.
   const cloth = clothOf(view), cloths = clothsOf(view), at = cloths.indexOf(cloth ?? '');
