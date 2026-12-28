@@ -1650,6 +1650,9 @@ export function createSaves(options: SavesOptions): Saves {
       // GAME-PLAN-settings.md l.22: device-local settings belong to the device): the device's settings stay.
       if (refuses()) return Promise.resolve({ saved: false });
       replaceProfile(newAccount(rules));
+      // A close on Title may freeze the queue before the next lock reply.
+      // Commit the wipe now; removing old slots still requires the full guard.
+      if (status === 'saved') void commitAccount(true);
       return queued(async () => {
         const done = await commitAll();
         if (!done.saved) return done;
