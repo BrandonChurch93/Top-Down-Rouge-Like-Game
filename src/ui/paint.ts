@@ -299,7 +299,7 @@ const WHITE_LEVEL = 0xff;
 
 /** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
 export interface KitIo {
-  load(address: string): Promise<Texture>;
+  load(address: string, signal?: AbortSignal): Promise<Texture>;
   unload(address: string): Promise<void>;
   /** The bytes of a file alone, fetched and kept: no picture is made of them (`Kit.bring`). Absent on a loader that keeps no bytes. */
   keep?(address: string): Promise<void>;
@@ -307,10 +307,10 @@ export interface KitIo {
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
-export interface KitBytes { fetch(address: string): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+export interface KitBytes { fetch(address: string, signal?: AbortSignal): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
 const BROWSER: KitBytes = {
-  fetch: async (address) => {
-    const got = await fetch(address);
+  fetch: async (address, signal) => {
+    const got = await fetch(address, { signal });
     if (!got.ok) throw new Error(`${got.status} ${address}`);
     return got.blob();
   },
@@ -320,6 +320,30 @@ const BROWSER: KitBytes = {
 
 /** A loader that keeps the bytes of some files, with what it has fetched and what it keeps, for a test and the ledger. */
 export interface KeptIo extends KitIo { /** How many times each address was fetched. */ fetched(): ReadonlyMap<string, number>; /** The bytes kept, by address. */ kept(): ReadonlyMap<string, number> }
+
+// Match the land loader's slow-connection allowance. Abort the fetch, but
+// settle independently: Pixi, fonts and an image already decoding may not abort.
+function boundedKit<T>(start: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const controller = new AbortController();
+  return new Promise<T>((resolve, reject) => {
+    const request = start(controller.signal);
+    const timer = setTimeout(() => {
+      reject(new Error('Menu asset timed out'));
+      controller.abort();
+    }, 120_000);
+    void request.then(
+      value => { clearTimeout(timer); resolve(value); },
+      error => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
+
+function releasePicture(picture: Texture): void {
+  if (picture.destroyed) return;
+  const bitmap = picture.source.resource as { close?: () => void } | null;
+  picture.destroy(true);
+  bitmap?.close?.();
+}
 
 /**
  * A loader that fetches a file once (O732: after a ride the Main menu's first frame held none of the menus'
@@ -336,13 +360,13 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   const fetched = new Map<string, number>();
   // The files on their way, each once: bytes asked for again while they come (`keep`, then `load`) are that same coming.
   const fetching = new Map<string, Promise<Blob>>();
-  const packedOf = (address: string): Promise<Blob> => {
+  const packedOf = (address: string, signal?: AbortSignal): Promise<Blob> => {
     const packed = held.get(address);
     if (packed !== undefined) return Promise.resolve(packed);
     const going = fetching.get(address);
     if (going !== undefined) return going;
     fetched.set(address, (fetched.get(address) ?? 0) + 1);
-    const comes = bytes.fetch(address).then((got) => {
+    const comes = bytes.fetch(address, signal).then((got) => {
       fetching.delete(address);
       if (keep(address)) held.set(address, got);
       return got;
@@ -351,21 +375,29 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
     return comes;
   };
   return {
-    load: async (address) => {
-      const picture = await bytes.picture(await packedOf(address));
-      made.set(address, picture);
-      return picture;
+    load: async (address, signal) => {
+      const packed = await packedOf(address, signal);
+      // A retry needs fresh bytes if the previous decode stalled or failed.
+      const discard = () => { if (held.get(address) === packed) held.delete(address); };
+      signal?.addEventListener('abort', discard, { once: true });
+      try {
+        signal?.throwIfAborted();
+        const picture = await bytes.picture(packed);
+        // A late decode must not replace the picture held by a newer attempt.
+        if (signal?.aborted) { releasePicture(picture); throw signal.reason; }
+        made.set(address, picture);
+        return picture;
+      } catch (error) {
+        discard();
+        throw error;
+      } finally { signal?.removeEventListener('abort', discard); }
     },
     // THE BYTES ALONE (`Kit.bring`): a file `keep` names is fetched and kept, and no picture is made; one not named is not fetched (its bytes would be dropped).
     keep: (address) => (keep(address) ? packedOf(address).then(() => undefined) : Promise.resolve()),
     unload: (address) => {
       const picture = made.get(address);
       made.delete(address);
-      if (picture !== undefined && !picture.destroyed) {
-        const bitmap = picture.source.resource as { close?: () => void } | null;
-        picture.destroy(true);
-        bitmap?.close?.();
-      }
+      if (picture !== undefined) releasePicture(picture);
       return Promise.resolve();
     },
     fetched: () => fetched,
@@ -582,13 +614,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   if (register === COMMITTED && typeof Image !== 'undefined' && io !== null) {
     const sheet = new Image();
     sheet.src = new URL('./co7-borders.png', import.meta.url).href;
-    waits.push(sheet.decode().then(() => {
+    waits.push(boundedKit(() => sheet.decode()).then(() => {
       borders = new Texture({ source: new ImageSource({ resource: sheet }) });
       stamp += 1;
     }, () => { /* Keep the standard border if optional art is unavailable. */ }));
     const marks = new Image();
     marks.src = new URL('./stall-mutations.webp', import.meta.url).href;
-    waits.push(marks.decode().then(() => {
+    waits.push(boundedKit(() => marks.decode()).then(() => {
       mutations = marks;
       stamp += 1;
     }, () => { /* The mount and its equipment can still be shown. */ }));
@@ -613,7 +645,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const load = (from: KitIo, address: string): Promise<void> => {
     const going = coming.get(address);
     if (going !== undefined) return going;
-    const comes = from.load(address).then((texture) => {
+    const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
@@ -638,7 +670,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
       const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights, ...(display.features !== undefined ? { featureSettings: display.features } : {}) });
       faced = false;
-      faceComes = font.load().then((loaded) => {
+      faceComes = boundedKit(() => font.load()).then((loaded) => {
         document.fonts.add(loaded);
         face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
         stamp += 1;

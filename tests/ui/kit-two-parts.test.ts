@@ -16,7 +16,7 @@
 // - a kit not made `behind` is as before: every picture is asked for when it is made.
 // The register and the pictures are made up; no number of the game and no word of it is typed here.
 import './fit/limit-files';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { addressOf, addressesOf, heldIn, kinOf, readRegister, type Hold, type Piece } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
@@ -116,6 +116,38 @@ describe('the kit in two parts', () => {
     expect(net.asked.length).toBe(FIRST.length);
     expect(kit.tally()).toEqual({ asked: ALL.length, come: FIRST.length });
     expect(kit.whole()).toBe(false);
+  });
+
+  it('releases the first screen if one required image never answers', async () => {
+    vi.useFakeTimers();
+    try {
+      const stalled = FIRST[0]!, good = FIRST[1]!;
+      const bad = new Blob(['interrupted']);
+      let late!: (texture: ReturnType<typeof made>) => void;
+      let interrupted = true;
+      const io = paint.keptIo(() => true, {
+        fetch: async address => address === stalled && interrupted ? bad : new Blob(),
+        picture: bytes => bytes === bad ? new Promise(resolve => { late = resolve; }) : Promise.resolve(made()),
+      });
+      const kit = behind(io);
+      const shown = settled(kit.take(FIRST));
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(shown()).toBe(false);
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(shown()).toBe(true);
+      expect(kit.lacks(FIRST)).toEqual([]);
+      expect(kit.faults()).toEqual([stalled]);
+      expect(kit.texture(good)).toBeDefined();
+      expect(io.kept().has(stalled)).toBe(false);
+      interrupted = false;
+      const retry = await io.load(stalled);
+      const old = made();
+      late(old);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(old.destroyed).toBe(true);
+      await io.unload(stalled);
+      expect(retry.destroyed).toBe(true);
+    } finally { vi.useRealTimers(); }
   });
 
   it('a picture taken twice, and one held, is asked of the loader once; one that is no picture of the register is not asked', async () => {
