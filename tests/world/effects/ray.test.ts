@@ -102,7 +102,7 @@ describe('the Saint\'s Ray in the weapons\' register', () => {
   // looks inside your files ... do not wait for my word and do not mail me a step or a look." "(4) ... A question
   // of yours still open with me that lies inside your piece: your own pick stands, build on it." MY PICK (the
   // report's entry of Dec 9, 2026, 1:41 PM MT, (3)): the Saint's Ray leaves the list, base and evolved together,
-  // with the two cures below. It lays no frame of a pack: nothing of it waits on a packer.
+  // with the two cures below. This test measures the beam without its packed glint (see ray-cast).
   it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form): the game\'s register is handed the look\'s painter, and it lays what this file\'s clauses measure', () => {
     expect(WAITS_ON_A_LOOK).not.toContain(RAY_LOOK);
     const got = new Map<string, WorldPainter>();

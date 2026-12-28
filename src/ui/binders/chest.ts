@@ -1310,6 +1310,44 @@ function boxBefore({ file, sibling }: BindContext, peak: boolean): number[] | nu
   return oneBox(own, file, sibling);
 }
 
+// The cards stand at full size from the first peak frame. If the landing would put the
+// lid behind them, cover that part of the path during the final lock instead. Use the
+// same composed peak on both sides of the cut, before either page binds its rewards.
+function lockEnd(ctx: BindContext, peak: boolean, from: number[] | null): number[] | null {
+  const show = showAt(ctx.ui);
+  if (!show || show.steady || !ctx.sibling || !ctx.state) return null;
+  const overlay = chestOf(ctx.state);
+  if (!overlay || (!peak && (show.part !== 'lock' || show.place !== overlay.count - 1))) return null;
+  const name = peakOf(overlay);
+  const file = peak ? ctx.file : name && ctx.sibling(name);
+  if (!file) return null;
+  const stand = chestOn(file.elements);
+  if (!stand) return null;
+  const start = from ?? oneBox(stand, file, ctx.sibling);
+  const box = boxOf(stand.el);
+  const fit = Math.min(box[W]! / start[W]!, box[H]! / start[H]!);
+  const w = start[W]! * fit, h = start[H]! * fit;
+  const x = box[X]! + (box[W]! - w) / 2, y = box[Y]! + (box[H]! - h) / 2;
+  // Each edge moves linearly in the eased fraction. One separating edge per card
+  // suffices (outer cards can flank the chest). Leave half the composed gap on entry.
+  const entry = (before: number, after: number): number => {
+    if (after < 0) return 1;
+    if (before >= 0) return 0;
+    return (after / 2 - before) / (after - before);
+  };
+  let share = 0;
+  for (const card of rewardRows(file.elements)) {
+    const b = boxOf(card);
+    share = Math.max(share, Math.min(
+      entry(start[Y]! - bottom(card), y - bottom(card)),
+      entry(start[X]! - right(card), x - right(card)),
+      entry(b[X]! - start[X]! - start[W]!, b[X]! - x - w),
+      entry(b[Y]! - start[Y]! - start[H]!, b[Y]! - y - h),
+    ));
+  }
+  return share > 0 ? [x, y, w, h].map((v, i) => start[i]! + share * (v - start[i]!)) : null;
+}
+
 /**
  * The opened chest is drawn whole and clear, or not at all (research/round7/compose/look/chest/RULES.md l.125,
  * rule 21: "it is never drawn half hidden"). The cards may lie over the open top (the ruling's way B).
@@ -1617,10 +1655,14 @@ const bindChest: Binder = (elements, ctx) => {
   // (tests/ui/binders/chest-as-the-page-binds.test.ts).
   const peak = isPeak(ctx.file);
   const from = boxBefore(ctx, peak);
+  const meet = lockEnd(ctx, peak, from);
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
   if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx, peak);
   layDrawnFrom(elements, stand, from, ctx);
+  if (meet && stand && !stand.hidden && elements.includes(stand)) {
+    elements.splice(elements.indexOf(stand), 0, { ...mark(CHEST_SHOW_DEPTHS.meet), box: meet });
+  }
 };
 /**
  * THE POINTED RULE (the look sample's lines chest 281 and defeat 98; src/ui/pointed-rule.ts): after the tree is

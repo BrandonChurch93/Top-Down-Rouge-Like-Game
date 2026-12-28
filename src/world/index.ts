@@ -27,7 +27,7 @@ import { ticksOf } from '../sim/contract/ticks';
 import { ASSETS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
-import { installEffects } from './effects/index';
+import { evolvedLook, installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
 import { installField, installMarks } from './marks/index';
 import { installRider } from './rider/index';
@@ -73,7 +73,10 @@ export const lookFor: LookFor = (kind, look, form) => {
     if (looks) {
       const own = looks.get(look);
       const any = looks.get(ANY);
-      found = own?.get(form) ?? own?.get(ANY) ?? any?.get(form) ?? any?.get(ANY) ?? null;
+      // Only the picture changes id: scene items, ownership and streaming keep the family id.
+      const evolved = kind === 'shape' && form === 'evolved' ? evolvedLook(look) : undefined;
+      const named = evolved ? looks.get(evolved)?.get(form) : undefined;
+      found = named ?? own?.get(form) ?? own?.get(ANY) ?? any?.get(form) ?? any?.get(ANY) ?? null;
     }
   }
   // a thing with no painter whose line waits for its group's sheets: this asking is its sight (`sight`)
