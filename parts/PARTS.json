@@ -199,8 +199,8 @@
       ],
       "parts": 268,
       "by_state": {
-        "built": 44,
-        "stand-in": 222,
+        "built": 47,
+        "stand-in": 219,
         "fallback": 2
       }
     },
@@ -376,8 +376,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 326,
-      "stand-in": 1965,
+      "built": 329,
+      "stand-in": 1962,
       "fallback": 13
     }
   },
@@ -438,9 +438,9 @@
     {"id":"enemy_la3_sunken_peddler","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_bile_belly_troll","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_coven_mire_witch","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_bog_drowned","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_marsh_leech","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"enemy_la3_giant_mire_troll","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
+    {"id":"enemy_la3_giant_bog_drowned","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
+    {"id":"enemy_la3_giant_marsh_leech","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
+    {"id":"enemy_la3_giant_mire_troll","kind":"body","row":"bodies","unit":"land-3","state":"built","file":null,"hash":null},
     {"id":"enemy_la3_drowned_colossus","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_fen_hydra_spawn","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
     {"id":"enemy_la3_marsh_gas_ferryman","kind":"body","row":"bodies","unit":"land-3","state":"stand-in","file":null,"hash":null},
