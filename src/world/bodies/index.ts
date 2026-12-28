@@ -159,7 +159,10 @@ export function plainLines(): BodyLine[] {
   // THE BATTLEMENT GARGOYLE (battlement.ts: land 1's boss, a flier with a painter of its own; the lead's order of
   // Dec 5, 2026, 4:09 PM MT: "THIS BOSS INTO LAND 1S PACK").
   const fliers: BodyLine[] = [{ pack: BATTLEMENT.pack, look: BATTLEMENT.id, form: BATTLEMENT.form, painter: (frames) => battlementPainter(frames) }];
-  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? [])];
+  // The Ember Wyrm's only part is the hit target of a fallen slab (skylord.ts, lieBlock).
+  // The hot-slab solid already draws it. Claim the target so the field fallback can't draw a second Wyrm.
+  const slabTarget: BodyLine = { pack: 'la6', look: 'enemy_la6_ember_wyrm', form: 'part', painter: () => () => {} };
+  return [...own, ...lords, ...fliers, ...Object.values(BIG).flatMap((m) => m.BODIES ?? []), slabTarget];
 }
 
 /**

@@ -143,6 +143,13 @@
    "height": 1984,
    "bytes": 1777958,
    "sha256": "3cb3f8ba03af1c2000a008761db6befc5ad6bb048ecb4aca68da471678c83991"
+  },
+  {
+   "file": "field-la3-strikes.webp",
+   "width": 990,
+   "height": 1259,
+   "bytes": 1207572,
+   "sha256": "2929eac93a4b76a9cf26783f794fe3dfdb25e6822b9dec58444cc6383038589f"
   }
  ],
  "parts": {
@@ -5106,6 +5113,272 @@
    "from": [
     "assets-src/field-la3/regular/enemy_la3_venom_toad_fall.png"
    ]
+  },
+  "field-la3/enemy_la3_bile_belly_troll_strike": {
+   "sheet": 18,
+   "x": 531,
+   "y": 329,
+   "w": 320,
+   "h": 280,
+   "wL": 3.247595,
+   "hL": 2.841646,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_bile_belly_troll_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_bloat_corpse_strike": {
+   "sheet": 18,
+   "x": 193,
+   "y": 884,
+   "w": 182,
+   "h": 192,
+   "wL": 1.84707,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_bloat_corpse_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_bloodfen_mosquito_queen_strike": {
+   "sheet": 18,
+   "x": 329,
+   "y": 655,
+   "w": 320,
+   "h": 206,
+   "wL": 3.247595,
+   "hL": 2.090639,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_bloodfen_mosquito_queen_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_bog_drowned_strike": {
+   "sheet": 18,
+   "x": 559,
+   "y": 884,
+   "w": 192,
+   "h": 190,
+   "wL": 1.948557,
+   "hL": 1.92826,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_bog_drowned_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_coven_mire_witch_strike": {
+   "sheet": 18,
+   "x": 577,
+   "y": 3,
+   "w": 280,
+   "h": 320,
+   "wL": 2.841646,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_coven_mire_witch_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_drowned_bell_captain_strike": {
+   "sheet": 18,
+   "x": 3,
+   "y": 3,
+   "w": 281,
+   "h": 320,
+   "wL": 2.851795,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_drowned_bell_captain_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_drowned_colossus_strike": {
+   "sheet": 18,
+   "x": 290,
+   "y": 3,
+   "w": 281,
+   "h": 320,
+   "wL": 2.851795,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_drowned_colossus_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_fen_hydra_spawn_strike": {
+   "sheet": 18,
+   "x": 655,
+   "y": 655,
+   "w": 320,
+   "h": 206,
+   "wL": 3.247595,
+   "hL": 2.090639,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_fen_hydra_spawn_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_leech_broodmother_strike": {
+   "sheet": 18,
+   "x": 381,
+   "y": 884,
+   "w": 172,
+   "h": 192,
+   "wL": 1.745582,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_leech_broodmother_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_marsh_gas_ferryman_strike": {
+   "sheet": 18,
+   "x": 3,
+   "y": 329,
+   "w": 196,
+   "h": 320,
+   "wL": 1.989152,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_marsh_leech_strike": {
+   "sheet": 18,
+   "x": 795,
+   "y": 1082,
+   "w": 192,
+   "h": 105,
+   "wL": 1.948557,
+   "hL": 1.065617,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_marsh_leech_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_mire_troll_strike": {
+   "sheet": 18,
+   "x": 757,
+   "y": 884,
+   "w": 192,
+   "h": 177,
+   "wL": 1.948557,
+   "hL": 1.796326,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_mire_troll_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_mud_lurker_strike": {
+   "sheet": 18,
+   "x": 597,
+   "y": 1082,
+   "w": 192,
+   "h": 145,
+   "wL": 1.948557,
+   "hL": 1.471567,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_mud_lurker_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_plague_mosquito_strike": {
+   "sheet": 18,
+   "x": 3,
+   "y": 1082,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_plague_mosquito_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_sunken_peddler_strike": {
+   "sheet": 18,
+   "x": 3,
+   "y": 884,
+   "w": 184,
+   "h": 192,
+   "wL": 1.867367,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_sunken_peddler_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_swamp_hag_strike": {
+   "sheet": 18,
+   "x": 201,
+   "y": 1082,
+   "w": 192,
+   "h": 174,
+   "wL": 1.948557,
+   "hL": 1.76588,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_swamp_hag_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_strike": {
+   "sheet": 18,
+   "x": 3,
+   "y": 655,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_toadback_smuggler_strike": {
+   "sheet": 18,
+   "x": 205,
+   "y": 329,
+   "w": 320,
+   "h": 292,
+   "wL": 3.247595,
+   "hL": 2.963431,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_toadback_smuggler_strike.png"
+   ]
+  },
+  "field-la3/enemy_la3_venom_toad_strike": {
+   "sheet": 18,
+   "x": 399,
+   "y": 1082,
+   "w": 192,
+   "h": 163,
+   "wL": 1.948557,
+   "hL": 1.654244,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png"
+   ]
   }
  },
  "looks": [
@@ -5684,7 +5957,26 @@
   "assets-src/field-la3/regular/enemy_la3_plague_mosquito_fall.png": "b93dd5aa918a70956ede26a2069577694285f2ca0b69437c54400923049f009a",
   "assets-src/field-la3/regular/enemy_la3_sunken_peddler_fall.png": "f283d317db6de8153f924c3846993077967c8a35b5005a0c1e2ce61e3a6f27b7",
   "assets-src/field-la3/regular/enemy_la3_swamp_hag_fall.png": "dbde6ab723664d37bc725d054191b5ff183e9d86c8da95e9a022b45c2ecc403a",
-  "assets-src/field-la3/regular/enemy_la3_venom_toad_fall.png": "35e7092510afd180b081b74f1e0a9a10af36d88210b3710a0eb5579eef5162ef"
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_fall.png": "35e7092510afd180b081b74f1e0a9a10af36d88210b3710a0eb5579eef5162ef",
+  "assets-src/field-la3/chiefs/enemy_la3_bile_belly_troll_strike.png": "cde8422ae1e0d265f0a819c538ac10a7292cbfda3d6f86ac4cddb1eddde58d03",
+  "assets-src/field-la3/chiefs/enemy_la3_bloodfen_mosquito_queen_strike.png": "23fa65b8029480a06dd6e8983fede7242ec34bb7792f9e92aaed99ca1a92e17c",
+  "assets-src/field-la3/chiefs/enemy_la3_coven_mire_witch_strike.png": "d2bc9da5138462d65e895d70acccd61c2522075250604f41d4f352c2da5383e2",
+  "assets-src/field-la3/chiefs/enemy_la3_drowned_bell_captain_strike.png": "51edae4492fd8d49fe3173331764ab619fbe95c79bfb3b9f0fd6beda693ed801",
+  "assets-src/field-la3/chiefs/enemy_la3_drowned_colossus_strike.png": "457fa8a6b74f173ce89f5a2b22d6d019f00df907391e79333b77d76864580f9c",
+  "assets-src/field-la3/chiefs/enemy_la3_fen_hydra_spawn_strike.png": "e815203d1effbc7bdc81949d0588c09af0647d6715a03406ffc6a36ae9a206c6",
+  "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman_strike.png": "1ef417628c774dcf82a84a19aec90994df5d87f41b49c9f9fe1fcee70a201dfe",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_strike.png": "15e18b3331368afe5562d41959ed114ca2248a1137fbd523acc56a4afcb6862a",
+  "assets-src/field-la3/chiefs/enemy_la3_toadback_smuggler_strike.png": "7cba6cbd6143115d1dbecda6d52ad1db198f598b995d0d56edf19dd809996be3",
+  "assets-src/field-la3/regular/enemy_la3_bloat_corpse_strike.png": "9253906a6785718290c5f98faeb782de23b9c7a09fdde933c97801a6ec5dc324",
+  "assets-src/field-la3/regular/enemy_la3_bog_drowned_strike.png": "619f1f97447b188d5cff18224df0180bb9a424c7331c09995938a662595390bb",
+  "assets-src/field-la3/regular/enemy_la3_leech_broodmother_strike.png": "b965b88dd74334c68bcd9adaa20de14093022248956647054af848ca3c334a62",
+  "assets-src/field-la3/regular/enemy_la3_marsh_leech_strike.png": "48ff87c0bfc52735a31aacaeaa938250a0259967ea7175a4e76810af86f971e6",
+  "assets-src/field-la3/regular/enemy_la3_mire_troll_strike.png": "89cb94fdafca692baf208390d617a1932fe39ab9654021a5fa9f6591b9bc137e",
+  "assets-src/field-la3/regular/enemy_la3_mud_lurker_strike.png": "7ff719a2902515dce1be85513db32593c07a0ef131f1fc2b406321433d30fa31",
+  "assets-src/field-la3/regular/enemy_la3_plague_mosquito_strike.png": "97807471aab8cb061dd8afbabb37e6da49b0e944ea168fd2e6517b637baced7f",
+  "assets-src/field-la3/regular/enemy_la3_sunken_peddler_strike.png": "2b943134a7a19d0bb62358eb8a2a3f0324a8a628ff85ff00dbc7b6b3be2b95d6",
+  "assets-src/field-la3/regular/enemy_la3_swamp_hag_strike.png": "df65c74bdfa7d80c304e4873dd7599fd4f7e28066020a886bfaa887f1e2205eb",
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30"
  },
  "originals": {
   "assets-src/body-la3-giant-bog-drowned/original/t1_cryrecovery.png": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
@@ -5796,7 +6088,26 @@
   "assets-src/field-la3/regular/enemy_la3_plague_mosquito_fall.png": "b93dd5aa918a70956ede26a2069577694285f2ca0b69437c54400923049f009a",
   "assets-src/field-la3/regular/enemy_la3_sunken_peddler_fall.png": "f283d317db6de8153f924c3846993077967c8a35b5005a0c1e2ce61e3a6f27b7",
   "assets-src/field-la3/regular/enemy_la3_swamp_hag_fall.png": "dbde6ab723664d37bc725d054191b5ff183e9d86c8da95e9a022b45c2ecc403a",
-  "assets-src/field-la3/regular/enemy_la3_venom_toad_fall.png": "35e7092510afd180b081b74f1e0a9a10af36d88210b3710a0eb5579eef5162ef"
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_fall.png": "35e7092510afd180b081b74f1e0a9a10af36d88210b3710a0eb5579eef5162ef",
+  "assets-src/field-la3/chiefs/enemy_la3_bile_belly_troll_strike.png": "cde8422ae1e0d265f0a819c538ac10a7292cbfda3d6f86ac4cddb1eddde58d03",
+  "assets-src/field-la3/chiefs/enemy_la3_bloodfen_mosquito_queen_strike.png": "23fa65b8029480a06dd6e8983fede7242ec34bb7792f9e92aaed99ca1a92e17c",
+  "assets-src/field-la3/chiefs/enemy_la3_coven_mire_witch_strike.png": "d2bc9da5138462d65e895d70acccd61c2522075250604f41d4f352c2da5383e2",
+  "assets-src/field-la3/chiefs/enemy_la3_drowned_bell_captain_strike.png": "51edae4492fd8d49fe3173331764ab619fbe95c79bfb3b9f0fd6beda693ed801",
+  "assets-src/field-la3/chiefs/enemy_la3_drowned_colossus_strike.png": "457fa8a6b74f173ce89f5a2b22d6d019f00df907391e79333b77d76864580f9c",
+  "assets-src/field-la3/chiefs/enemy_la3_fen_hydra_spawn_strike.png": "e815203d1effbc7bdc81949d0588c09af0647d6715a03406ffc6a36ae9a206c6",
+  "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman_strike.png": "1ef417628c774dcf82a84a19aec90994df5d87f41b49c9f9fe1fcee70a201dfe",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_strike.png": "15e18b3331368afe5562d41959ed114ca2248a1137fbd523acc56a4afcb6862a",
+  "assets-src/field-la3/chiefs/enemy_la3_toadback_smuggler_strike.png": "7cba6cbd6143115d1dbecda6d52ad1db198f598b995d0d56edf19dd809996be3",
+  "assets-src/field-la3/regular/enemy_la3_bloat_corpse_strike.png": "9253906a6785718290c5f98faeb782de23b9c7a09fdde933c97801a6ec5dc324",
+  "assets-src/field-la3/regular/enemy_la3_bog_drowned_strike.png": "619f1f97447b188d5cff18224df0180bb9a424c7331c09995938a662595390bb",
+  "assets-src/field-la3/regular/enemy_la3_leech_broodmother_strike.png": "b965b88dd74334c68bcd9adaa20de14093022248956647054af848ca3c334a62",
+  "assets-src/field-la3/regular/enemy_la3_marsh_leech_strike.png": "48ff87c0bfc52735a31aacaeaa938250a0259967ea7175a4e76810af86f971e6",
+  "assets-src/field-la3/regular/enemy_la3_mire_troll_strike.png": "89cb94fdafca692baf208390d617a1932fe39ab9654021a5fa9f6591b9bc137e",
+  "assets-src/field-la3/regular/enemy_la3_mud_lurker_strike.png": "7ff719a2902515dce1be85513db32593c07a0ef131f1fc2b406321433d30fa31",
+  "assets-src/field-la3/regular/enemy_la3_plague_mosquito_strike.png": "97807471aab8cb061dd8afbabb37e6da49b0e944ea168fd2e6517b637baced7f",
+  "assets-src/field-la3/regular/enemy_la3_sunken_peddler_strike.png": "2b943134a7a19d0bb62358eb8a2a3f0324a8a628ff85ff00dbc7b6b3be2b95d6",
+  "assets-src/field-la3/regular/enemy_la3_swamp_hag_strike.png": "df65c74bdfa7d80c304e4873dd7599fd4f7e28066020a886bfaa887f1e2205eb",
+  "assets-src/field-la3/regular/enemy_la3_venom_toad_strike.png": "dcaa87e1826b6195ddc0e0afd4790e91b031970ec4d31bd53dfe26476108cc30"
  },
  "groups": {
   "body-la3-giant-bog-drowned": {
@@ -5827,5 +6138,5 @@
    "memoryBytes": 9600768
   }
  },
- "memoryBytes": 55539348
+ "memoryBytes": 60524988
 }

@@ -34,20 +34,24 @@ export interface WebStore {
  * the page goes to the background is in the store before the page's task ends; the answer still comes as
  * a promise, as from any other store. A store that throws (blocked, full) rejects.
  */
-export function webDoor(store: WebStore, prefix: string): SaveDoor {
+export function webDoor(source: WebStore | (() => WebStore | null), prefix: string): SaveDoor {
   const k = (key: string): string => prefix + key;
-  const answer = <T>(work: () => T): Promise<T> => {
+  const answer = <T>(work: (store: WebStore) => T): Promise<T> => {
     try {
-      return Promise.resolve(work());
+      // Access can be granted after a blocked launch. Retry must see the
+      // current store, including any profile it needs to protect.
+      const store = typeof source === 'function' ? source() : source;
+      if (!store) throw new Error('This page has no storage.');
+      return Promise.resolve(work(store));
     } catch (e) {
       return Promise.reject(e instanceof Error ? e : new Error(String(e)));
     }
   };
   return {
-    read: (key) => answer(() => store.getItem(k(key))),
-    write: (key, text) => answer(() => store.setItem(k(key), text)),
-    remove: (key) => answer(() => store.removeItem(k(key))),
-    names: () => answer(() => {
+    read: (key) => answer(store => store.getItem(k(key))),
+    write: (key, text) => answer(store => store.setItem(k(key), text)),
+    remove: (key) => answer(store => store.removeItem(k(key))),
+    names: () => answer(store => {
       const names: string[] = [];
       const count = store.key === undefined ? 0 : (store.length ?? 0);
       for (let i = 0; i < count; i++) {

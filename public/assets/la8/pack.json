@@ -142,6 +142,20 @@
    "height": 1183,
    "bytes": 1076084,
    "sha256": "88bb5befa1c8a886db44839a71bb33d577e9d4dde6c80ba1f4e2feabfdc10547"
+  },
+  {
+   "file": "field-la8-chime.webp",
+   "width": 64,
+   "height": 304,
+   "bytes": 13958,
+   "sha256": "5e237535ce635b36038832e4c42d543b44407ea05fe0a916eb700c19b42d596c"
+  },
+  {
+   "file": "field-la8-strikes.webp",
+   "width": 1259,
+   "height": 850,
+   "bytes": 986702,
+   "sha256": "1fbe0fc28dac9027a9073178f39cf35d2eb832220fbd8f9ba0e229f13d72438e"
   }
  ],
  "parts": {
@@ -4551,6 +4565,286 @@
    "from": [
     "assets-src/field-la8/regular/enemy_la8_winged_sentinel_fall.png"
    ]
+  },
+  "field-la8/chime_staff": {
+   "sheet": 18,
+   "x": 3,
+   "y": 2,
+   "w": 58,
+   "h": 300,
+   "wL": 0.251333,
+   "hL": 1.3,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/parts/chime_staff.png"
+   ]
+  },
+  "field-la8/enemy_la8_arbiter_of_rays_strike": {
+   "sheet": 19,
+   "x": 193,
+   "y": 329,
+   "w": 182,
+   "h": 320,
+   "wL": 1.84707,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_brazen_eye_wheel_strike": {
+   "sheet": 19,
+   "x": 179,
+   "y": 655,
+   "w": 153,
+   "h": 192,
+   "wL": 1.552756,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_chime_caller_strike": {
+   "sheet": 19,
+   "x": 381,
+   "y": 329,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_choir_cantor_strike": {
+   "sheet": 19,
+   "x": 801,
+   "y": 655,
+   "w": 59,
+   "h": 192,
+   "wL": 0.598775,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_choir_cantor_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_dawn_lancer_strike": {
+   "sheet": 19,
+   "x": 1064,
+   "y": 655,
+   "w": 192,
+   "h": 127,
+   "wL": 1.948557,
+   "hL": 1.288889,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_dawn_lancer_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_gate_prelate_strike": {
+   "sheet": 19,
+   "x": 485,
+   "y": 655,
+   "w": 124,
+   "h": 192,
+   "wL": 1.258443,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_gate_prelate_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_gold_seam_titan_strike": {
+   "sheet": 19,
+   "x": 305,
+   "y": 3,
+   "w": 253,
+   "h": 320,
+   "wL": 2.56763,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_hierarch_of_the_host_strike": {
+   "sheet": 19,
+   "x": 3,
+   "y": 329,
+   "w": 184,
+   "h": 320,
+   "wL": 1.867367,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_judicator_of_the_gate_strike": {
+   "sheet": 19,
+   "x": 564,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_marble_acolyte_strike": {
+   "sheet": 19,
+   "x": 615,
+   "y": 655,
+   "w": 88,
+   "h": 192,
+   "wL": 0.893089,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_marble_acolyte_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_marble_praetor_strike": {
+   "sheet": 19,
+   "x": 338,
+   "y": 655,
+   "w": 141,
+   "h": 192,
+   "wL": 1.430972,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_marble_praetor_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_seraph_of_the_long_watch_strike": {
+   "sheet": 19,
+   "x": 3,
+   "y": 3,
+   "w": 296,
+   "h": 320,
+   "wL": 3.004026,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_shattered_idol_strike": {
+   "sheet": 19,
+   "x": 709,
+   "y": 655,
+   "w": 86,
+   "h": 192,
+   "wL": 0.872791,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_shattered_idol_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_smoke_chain_bearer_strike": {
+   "sheet": 19,
+   "x": 798,
+   "y": 3,
+   "w": 198,
+   "h": 320,
+   "wL": 2.00945,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_standard_of_dawn_strike": {
+   "sheet": 19,
+   "x": 1033,
+   "y": 329,
+   "w": 174,
+   "h": 192,
+   "wL": 1.76588,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_standard_of_dawn_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_strike": {
+   "sheet": 19,
+   "x": 1002,
+   "y": 3,
+   "w": 189,
+   "h": 320,
+   "wL": 1.918111,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_treasury_chariot_strike": {
+   "sheet": 19,
+   "x": 707,
+   "y": 329,
+   "w": 320,
+   "h": 248,
+   "wL": 3.247595,
+   "hL": 2.516886,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_votive_censer_strike": {
+   "sheet": 19,
+   "x": 3,
+   "y": 655,
+   "w": 170,
+   "h": 192,
+   "wL": 1.725285,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_votive_censer_strike.png"
+   ]
+  },
+  "field-la8/enemy_la8_winged_sentinel_strike": {
+   "sheet": 19,
+   "x": 866,
+   "y": 655,
+   "w": 192,
+   "h": 129,
+   "wL": 1.948557,
+   "hL": 1.309187,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/regular/enemy_la8_winged_sentinel_strike.png"
+   ]
   }
  },
  "looks": [
@@ -4752,9 +5046,21 @@
      "body-la8-giant-marble-acolyte/hook-tell-3"
     ]
    }
+  },
+  {
+   "kind": "enemy",
+   "look": "enemy_la8_chime_caller",
+   "form": "part",
+   "part": "field-la8",
+   "sets": {
+    "walk": [
+     "field-la8/chime_staff"
+    ]
+   }
   }
  ],
  "sources": {
+  "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
   "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-1.png": "7a95cc201cfdff2309fd47adfd3d0ec817b4c47a618f9e0d582af001f675ff24",
   "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-2.png": "512185f4353b5e2cbe9c1dbee90e1c4b4ae117d1f315abdbb81a9b83f4921b9e",
   "assets-src/body-la8-giant-brazen-eye-wheel/edge/cutin-recovery-3.png": "f984b03a52b0c07b3f6694878e1bcc4cf6a35f01d9da02a91ce5df342f12d2b1",
@@ -5071,9 +5377,29 @@
   "assets-src/field-la8/regular/enemy_la8_shattered_idol_fall.png": "63f720b6de14f4291675c3b4baf86e8c803b8b2b2d5126c5cac4332f00fe57a2",
   "assets-src/field-la8/regular/enemy_la8_standard_of_dawn_fall.png": "d34e5c8196fddf994ecdae85035c1f746dca8efa284648b9cc94fede14cbdeec",
   "assets-src/field-la8/regular/enemy_la8_votive_censer_fall.png": "de8aac5a266f26c7e28c028132320c457505c169a0cbdfb26b4b8ce024d302a8",
-  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_fall.png": "f0a096c3b69c78a94e83136a80e613c1c887a3c4e0f73fde63f7d39735ff795a"
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_fall.png": "f0a096c3b69c78a94e83136a80e613c1c887a3c4e0f73fde63f7d39735ff795a",
+  "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_strike.png": "f24445e1a802ec0e1cee9e461a5be6da3d85092ae2cc72c36938ccb0a9affdd0",
+  "assets-src/field-la8/chiefs/enemy_la8_chime_caller_strike.png": "42a5f0e65290f29b8fa486ae38dbc253748ce6c3185ce6289a3f321dee0dc5c7",
+  "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_strike.png": "1bb454fa1c0741e8a5d94b080b4b5ddcf7d0c3beef07fc162a393022ff1c6224",
+  "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_strike.png": "a2c1d251fc22b03100660148c748212f44a964274af006665856f6b31fb900bb",
+  "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_strike.png": "73616eeea888679b7925efd7ddb78d89930c2e7d9cc3ee5d5a7499a0c3a819ff",
+  "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_strike.png": "e6e9dace1c729260b955ea0208532b7b0cf9b60c47c89b2ff0af259f81b704fb",
+  "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_strike.png": "338b43e85de01dfb9c0c3e325b676fb672711518650f27e41e58946bfb3470a3",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_strike.png": "f3703bcdfca7116604b22f542d96e9b9db17222d3dd61addb93a38414a0b076f",
+  "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_strike.png": "028113b472c7fdbe62da57e035d77cc0bfe22d2b61bb8095494636085adf2dd2",
+  "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel_strike.png": "1b106ef25bf73714f9a9e36644a858fc3597dd1375ccc0591e646863e1c1538b",
+  "assets-src/field-la8/regular/enemy_la8_choir_cantor_strike.png": "a3660d0c75937439900d9f88299ef713e665b7a154037c7677b7895fbce02583",
+  "assets-src/field-la8/regular/enemy_la8_dawn_lancer_strike.png": "459328f734c1588f24f9294112e4966787fd18e0662dddae203011f61648aa22",
+  "assets-src/field-la8/regular/enemy_la8_gate_prelate_strike.png": "3e34f30fd68b34cadb717bf97cf10ba52f24015a8ad1d0c22db536f971ca6d7b",
+  "assets-src/field-la8/regular/enemy_la8_marble_acolyte_strike.png": "99c5f3e5cd404c05b027c3faf81dc6f94c8151e3e688f5d3f64ed2ed6dece70f",
+  "assets-src/field-la8/regular/enemy_la8_marble_praetor_strike.png": "ca7f60c5a9d2705f719530ca98597a91cc72823e3ad34181bddef146f3c2323f",
+  "assets-src/field-la8/regular/enemy_la8_shattered_idol_strike.png": "88f1b0f4734ab9b6def82688520296e76e88616faab44c3c0b86c02411c818d7",
+  "assets-src/field-la8/regular/enemy_la8_standard_of_dawn_strike.png": "e11ab2d45fcacdc233ae92655b545f83ef654c7cc9faeb7588ff652143f1d81d",
+  "assets-src/field-la8/regular/enemy_la8_votive_censer_strike.png": "bd43df9bb0f60b626f0a283c52a1c96c4b496879a9d462ff18d5c73549beacc7",
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_strike.png": "020924df2120a7e1c54fbef776d1c74295eb98920e410182885abde58ffa2b94"
  },
  "originals": {
+  "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutintell.png": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df",
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_death.png": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940",
@@ -5183,7 +5509,26 @@
   "assets-src/field-la8/regular/enemy_la8_shattered_idol_fall.png": "63f720b6de14f4291675c3b4baf86e8c803b8b2b2d5126c5cac4332f00fe57a2",
   "assets-src/field-la8/regular/enemy_la8_standard_of_dawn_fall.png": "d34e5c8196fddf994ecdae85035c1f746dca8efa284648b9cc94fede14cbdeec",
   "assets-src/field-la8/regular/enemy_la8_votive_censer_fall.png": "de8aac5a266f26c7e28c028132320c457505c169a0cbdfb26b4b8ce024d302a8",
-  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_fall.png": "f0a096c3b69c78a94e83136a80e613c1c887a3c4e0f73fde63f7d39735ff795a"
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_fall.png": "f0a096c3b69c78a94e83136a80e613c1c887a3c4e0f73fde63f7d39735ff795a",
+  "assets-src/field-la8/chiefs/enemy_la8_arbiter_of_rays_strike.png": "f24445e1a802ec0e1cee9e461a5be6da3d85092ae2cc72c36938ccb0a9affdd0",
+  "assets-src/field-la8/chiefs/enemy_la8_chime_caller_strike.png": "42a5f0e65290f29b8fa486ae38dbc253748ce6c3185ce6289a3f321dee0dc5c7",
+  "assets-src/field-la8/chiefs/enemy_la8_gold_seam_titan_strike.png": "1bb454fa1c0741e8a5d94b080b4b5ddcf7d0c3beef07fc162a393022ff1c6224",
+  "assets-src/field-la8/chiefs/enemy_la8_hierarch_of_the_host_strike.png": "a2c1d251fc22b03100660148c748212f44a964274af006665856f6b31fb900bb",
+  "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_strike.png": "73616eeea888679b7925efd7ddb78d89930c2e7d9cc3ee5d5a7499a0c3a819ff",
+  "assets-src/field-la8/chiefs/enemy_la8_seraph_of_the_long_watch_strike.png": "e6e9dace1c729260b955ea0208532b7b0cf9b60c47c89b2ff0af259f81b704fb",
+  "assets-src/field-la8/chiefs/enemy_la8_smoke_chain_bearer_strike.png": "338b43e85de01dfb9c0c3e325b676fb672711518650f27e41e58946bfb3470a3",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_strike.png": "f3703bcdfca7116604b22f542d96e9b9db17222d3dd61addb93a38414a0b076f",
+  "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_strike.png": "028113b472c7fdbe62da57e035d77cc0bfe22d2b61bb8095494636085adf2dd2",
+  "assets-src/field-la8/regular/enemy_la8_brazen_eye_wheel_strike.png": "1b106ef25bf73714f9a9e36644a858fc3597dd1375ccc0591e646863e1c1538b",
+  "assets-src/field-la8/regular/enemy_la8_choir_cantor_strike.png": "a3660d0c75937439900d9f88299ef713e665b7a154037c7677b7895fbce02583",
+  "assets-src/field-la8/regular/enemy_la8_dawn_lancer_strike.png": "459328f734c1588f24f9294112e4966787fd18e0662dddae203011f61648aa22",
+  "assets-src/field-la8/regular/enemy_la8_gate_prelate_strike.png": "3e34f30fd68b34cadb717bf97cf10ba52f24015a8ad1d0c22db536f971ca6d7b",
+  "assets-src/field-la8/regular/enemy_la8_marble_acolyte_strike.png": "99c5f3e5cd404c05b027c3faf81dc6f94c8151e3e688f5d3f64ed2ed6dece70f",
+  "assets-src/field-la8/regular/enemy_la8_marble_praetor_strike.png": "ca7f60c5a9d2705f719530ca98597a91cc72823e3ad34181bddef146f3c2323f",
+  "assets-src/field-la8/regular/enemy_la8_shattered_idol_strike.png": "88f1b0f4734ab9b6def82688520296e76e88616faab44c3c0b86c02411c818d7",
+  "assets-src/field-la8/regular/enemy_la8_standard_of_dawn_strike.png": "e11ab2d45fcacdc233ae92655b545f83ef654c7cc9faeb7588ff652143f1d81d",
+  "assets-src/field-la8/regular/enemy_la8_votive_censer_strike.png": "bd43df9bb0f60b626f0a283c52a1c96c4b496879a9d462ff18d5c73549beacc7",
+  "assets-src/field-la8/regular/enemy_la8_winged_sentinel_strike.png": "020924df2120a7e1c54fbef776d1c74295eb98920e410182885abde58ffa2b94"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -5214,5 +5559,5 @@
    "memoryBytes": 5616384
   }
  },
- "memoryBytes": 48547900
+ "memoryBytes": 52906324
 }

@@ -72,7 +72,7 @@ function crimson(r: number, g: number, b: number): boolean {
   return r > 44 && r > 2.1 * g && r > 1.55 * b && b > g * 0.63;
 }
 
-function finish(image: ImageData, metal: boolean, palette: Finish, mounted: boolean): void {
+function finish(image: ImageData, metal: boolean, palette: Finish, mounted: boolean, edging?: Finish): void {
   const { data, width, height } = image;
   // Only gold touching the fitted red cloth is embroidery. Keep horns,
   // buckles and warm coats out of the cloth pass, even on the orange drake.
@@ -94,8 +94,16 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
     const gold = r > 60 && r > g * 1.07 && g > b * 1.45 && g > r * 0.55;
     if (metal) {
       // The steel and brass are separate from the crimson plume, cloak and lance shaft.
-      if (gold) shade(data, i, palette[1], (r + g) / 2);
-      else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, palette[0], g);
+      // The mounted painting is 173 × 126 before mirroring. Keep the helm
+      // and near pauldron in the armour finish; the dye owns the lower plate.
+      // Fall poses move those pieces, so keep just their brass in armour trim.
+      let finish = palette;
+      if (edging && mounted) {
+        const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+        if (y < height * (x < width * 0.28 ? 0.40 : 0.36)) finish = edging;
+      }
+      if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
+      else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, finish[0], g);
     } else if (crimson(r, g, b)) shade(data, i, palette[0], r * 0.73);
     else if (gold && stitching![i / 4]) shade(data, i, palette[1], (r + g) / 2);
   }
@@ -105,21 +113,24 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
   private plate: Finish | undefined;
+  private dye: Finish | undefined;
   private fabric: Finish | undefined;
   private readonly copies = new Map<string, { original: Texture; dressed: Texture }>();
 
   wear(look?: Look): void {
-    const plate = dyes[look?.Dyes ?? ''] ?? armour[look?.Armour ?? ''];
+    const plate = armour[look?.Armour ?? ''];
+    const dye = dyes[look?.Dyes ?? ''];
     const fabric = cloth[look?.['Horse Cloth'] ?? ''];
-    if (this.plate !== plate || this.fabric !== fabric) this.clear();
+    if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric) this.clear();
     this.plate = plate;
+    this.dye = dye;
     this.fabric = fabric;
   }
 
   frame(name: string, original: Texture | null): Texture | null {
-    if (!original || (!this.plate && !this.fabric)) return original;
+    if (!original || (!this.plate && !this.dye && !this.fabric)) return original;
     const metal = name === 'rider/knight' || name.startsWith('rider/fall-');
-    const palette = metal ? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
+    const palette = metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     if (!palette) return original;
     const cached = this.copies.get(name);
     if (cached?.original === original) return cached.dressed;
@@ -131,7 +142,7 @@ export class RiderOutfit {
     if (!ctx) return original;
     ctx.drawImage(original.source.resource, x, y, width, height, 0, 0, width, height);
     const image = ctx.getImageData(0, 0, width, height);
-    finish(image, metal, palette, name === 'rider/knight');
+    finish(image, metal, palette, name === 'rider/knight', this.dye && this.plate);
     ctx.putImageData(image, 0, 0);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
