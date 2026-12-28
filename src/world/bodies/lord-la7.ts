@@ -4,6 +4,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const queen = 'field-la7/enemy_la7_the_gloaming_queen';
+const march = settingNumber('lord_march_step_L') * settingNumber('sim_step_hz');
 const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 const dance = 'G3. Bad Ground for Dancing, The Gloaming Queen';
 const contact = ticksOf(lordNumber(dance, 'on_s'));
@@ -17,7 +18,8 @@ export function lordBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   // Pale figures have no phase or clock. Never give the carrier a
   // private bend on a copy card, even if a particular copy was omitted.
-  if (item.form !== 'boss' || item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
+  if ((item.form !== 'boss' && !(item.form === 'lord' && item.state === 'approach')) ||
+      item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
       item.deadAt !== undefined || item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const phase = item.picture ?? 1;
@@ -30,6 +32,22 @@ export function lordBendLA7(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from * h, to: -to * h, dx: u * Math.cos(rot) - v * Math.sin(rot),
       dy: u * Math.sin(rot) + v * Math.cos(rot) };
   };
+  if (item.state === 'approach') {
+    // G1 is the only range check. The fight reports an empty move card
+    // until the tell commits; a stopped or false Queen never marches.
+    const speed = item.speed ?? 0;
+    if (item.kind !== 'enemy' || item.look !== 'enemy_la7_the_gloaming_queen' || key !== base ||
+        item.card || speed <= 0 || item.flags & FLAG.untargetable ||
+        (phase !== 1 && phase !== 2 && phase !== 3)) return;
+    // Transfer across the rooted hem once per drawn step. The torn veil
+    // follows the hips; the wide final rosette carries the shift lower.
+    const angle = Math.PI * t * speed / march;
+    const weight = Math.cos(angle), follow = Math.sin(angle);
+    const load = .018 * Math.cos(2 * angle - .6);
+    if (phase === 1) return bend(.19, .58, .039 * weight + .012 * follow, load);
+    if (phase === 2) return bend(.15, .53, .044 * weight + .024 * follow, load - .009 * follow);
+    return bend(.11, .46, .032 * weight + .018 * follow, .72 * load + .008 * weight);
+  }
   if (item.flags & FLAG.untargetable) {
     if (item.card || key !== base || item.kind !== 'enemy') return;
     if (item.state === 'entry' && phase === 1) {
