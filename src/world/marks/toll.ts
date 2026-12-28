@@ -20,7 +20,10 @@
 //     the print, as broad as a dot and its surround on both sides, and on it pale dots a step apart along
 //     the stripe, one on the mark's own way, each whole inside the two edge lines. They do not move.
 // It reads no clock and no item: the share is handed in (paint.ts, tollOf). It never throws.
-import { TOLL_SIGNS } from './numbers';
+import type { WorldItem } from '../../contracts/world';
+import { lordNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
+import { chevronStep, REDUCE_MOTION_BIT, TOLL_SIGNS } from './numbers';
 import { arcLine, type Card, type Lay } from './shapes';
 
 const HALF = Math.PI / 2;
@@ -29,7 +32,19 @@ const HALF = Math.PI / 2;
 interface Lines { readonly dark: number; readonly pale: number; readonly surround: number }
 
 /** The signs at a moment: `run`, the share of the one stripe's run that is run (0 to 1); null where the stripe is not laid. */
-export interface TollAsk { readonly run: number | null }
+export interface TollAsk { readonly run: number | null; readonly drain?: number }
+
+const dropAt = ticksOf(lordNumber(TOLL_SIGNS.heading, 'outEnd_s'));
+const returnAt = ticksOf(lordNumber(TOLL_SIGNS.heading, 'backAt_s'));
+
+// During the harmless drop the hazard is a tell again, but its original
+// tell share is already spent. Follow the same two boundaries as the crest.
+export function tollDrop(it: WorldItem, elapsed: number): TollAsk {
+  if (!it.lordMark || it.mark !== 'cone.front' || it.form !== 'tell' ||
+      elapsed < dropAt || elapsed >= returnAt) return { run: null };
+  const t = (elapsed - dropAt) / (returnAt - dropAt);
+  return { run: null, drain: it.flags & REDUCE_MOTION_BIT ? chevronStep(t) : t };
+}
 
 /**
  * How a mark holds the signs: `rows`, the radius of each dotted stripe's middle, the outmost first; `from`
@@ -92,6 +107,25 @@ export function tollSigns(card: Card, ask: TollAsk, room: TollRoom, dark: Lay, p
   // (a line of the pale's breadth, a dot's: a broad dark's own pieces show their corners at true size).
   if (line !== null) arcLine(dark, x, y, line, dir - span(line), dir + span(line), w.pale + w.surround * 2, w.pale);
   for (const r of room.rows) arcLine(dark, x, y, r, dir - span(r), dir + span(r), dotL + w.surround * 2, dotL);
+  // A few beads peel off the inner dotted stripe in inward-pointing
+  // threes. Leave both rim stripes standing and never paint a live fill.
+  if (ask.drain !== undefined) {
+    const radius = room.stop - ask.drain * (room.stop - room.from);
+    const gap = 2 * card.half / 9;
+    const size = dotL / 2 + w.surround;
+    if (radius * Math.sin(gap / 2) > size + dotL) {
+      for (const lay of [dark, pale]) {
+        const q = lay === dark ? size : dotL / 2;
+        for (let i = -4; i <= 4; i++) {
+          const a = dir + i * gap, c = Math.cos(a), s = Math.sin(a);
+          for (let side = -1; side <= 1; side++) {
+            const r = radius + Math.abs(side) * dotL;
+            lay('disc', x + r*c - side*dotL*s, y + r*s + side*dotL*c, q, q, 0);
+          }
+        }
+      }
+    }
+  }
   // The pales: the one stripe's line, and the dots.
   if (line !== null) arcLine(pale, x, y, line, dir - span(line), dir + span(line), w.pale);
   for (const r of room.rows) {

@@ -37,7 +37,7 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
-import { tollRoom, tollSigns, type TollAsk } from './toll';
+import { tollDrop, tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { lordStrike } from './lord-strikes';
 import { reave } from './reave';
@@ -456,7 +456,8 @@ function ticksOf(it: WorldItem): TicksAsk | null {
 function tollOf(it: WorldItem, sink: WorldSink): TollAsk | null {
   if (it.kind !== 'hazard' || it.card !== TOLL_SIGNS.card) return null;
   const { liveAt } = it;
-  if (it.form === 'live' || (liveAt !== undefined && sink.now !== undefined && sink.now >= liveAt)) return { run: null };
+  if (it.form === 'live') return { run: null };
+  if (liveAt !== undefined && sink.now !== undefined && sink.now >= liveAt) return tollDrop(it, sink.now - liveAt);
   const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
   return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
 }
