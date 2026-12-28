@@ -221,6 +221,28 @@ describe('OWED O355, H8 l.133: CONTINUE has the save read the code', () => {
     expect(view(at.core).facts).not.toBeNull();
   });
 
+  it('a wrapped retry after a bad paste preserves the old profile until Import', async () => {
+    const at = await page();
+    await at.saves.changeAccount(a => { a.gold = GOLD + 1; });
+    const { code } = await early();
+    toImport(at.core);
+    const before = stored(at);
+    const wrap = (s: string) => s.match(/.{1,76}/g)!.join('\r\n');
+    at.core.paste(wrap(code.slice(0, -1)));
+    at.core.act(CONTINUE);
+    expect(view(at.core).refusal).toBe('invalid');
+    expect(at.core.act(IMPORT)).toBe('none');
+    at.core.paste(wrap(code));
+    at.core.act(CONTINUE);
+    expect(view(at.core).facts?.gold).toBe(GOLD);
+    await settled(at.saves);
+    expect(stored(at) === before).toBe(true);
+    expect(at.saves.account().gold).toBe(GOLD + 1);
+    at.core.act(IMPORT);
+    await settled(at.saves);
+    expect(at.saves.account().gold).toBe(GOLD);
+  });
+
   it('the preview takes no other code: what IMPORT brings is what was shown', async () => {
     const at = await page();
     const { code } = await early();
