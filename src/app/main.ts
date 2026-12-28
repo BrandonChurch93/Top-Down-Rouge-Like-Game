@@ -8,7 +8,7 @@ import { installFrameInterface } from '../capture/frame-interface';
 import type { ReplayFile } from '../sim/contract/index';
 import { bootPage, watchBoot } from './boot-mark';
 import type { AppGame } from './game';
-import type { SaveDoor, Saves } from './save/index';
+import type { Saves } from './save/index';
 import { parseAddress, parseGameAsk } from './mode';
 import type { Address, GameAsk } from './mode';
 
@@ -33,14 +33,10 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
   let saves: Saves | undefined;
   if (ask.save === true) {
     const { createSaves, pageStore, pageTabs, webDoor } = await import('./save/index');
-    const store = pageStore();
-    // A page with no storage plays in memory under the banner of H7: the doorway refuses, and the save says so.
-    const none = (): Promise<never> => Promise.reject(new Error('This page has no storage.'));
-    const refused: SaveDoor = { read: none, write: none, remove: none };
     // PICK (exact-rules l.119, H1, names the profile's place and no key): the keys of the store and the name of
     // the pages' shared claim begin with the project's slug (config/showcase.json).
     const tabs = pageTabs(config.slug);
-    saves = createSaves({ door: store !== null ? webDoor(store, `${config.slug}.`) : refused, ...(tabs === null ? {} : { tabs }) });
+    saves = createSaves({ door: webDoor(pageStore, `${config.slug}.`), ...(tabs === null ? {} : { tabs }) });
     await saves.open();
   }
   // THE REVIEW DOOR OF THE PLAY COPY (the lead's order of Dec 5, 2026, 12:07 AM MT; row O1357): "one word given
