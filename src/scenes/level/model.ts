@@ -8,6 +8,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
+import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
@@ -1300,6 +1301,7 @@ export class SceneModel {
   /** The word of the player's Damage numbers (setDamageNumbers); the setting's start until it is handed. */
   private numbers = damageNumbersWord();
   private readonly loose = pickupSize();
+  private readonly pull = new MagnetPull();
   private readonly riderR = riderRadius();
   /** The knight's places at a fight's seam from tick to tick (seam-roots.ts; WorldItem.roots). */
   private readonly seamRoots = new SeamRoots(this.riderR);
@@ -2677,6 +2679,7 @@ export class SceneModel {
         this.ring('level', e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'pickupCollected':
+        if (this.reduceMotion && state.run.phase === 'settling') break;
         this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false);
         break;
       case 'chestDropped':
@@ -4814,8 +4817,13 @@ export class SceneModel {
     for (const fx of this.effects) if (isStrayCoinShown(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     if (fight) listCommittedLanding(state, (id, x, y, size) => this.item('prop', id, x, y, size));
-    for (const g of state.field.gems) {
+    const settling = state.run.phase === 'settling';
+    const stillLoot = settling && this.reduceMotion;
+    this.pull.begin();
+    this.pull.track(state.field.own.flyGems);
+    if (!stillLoot) for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
+      if (this.pull.liftGem(g, settling)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
     }
     if (fight) for (const cue of greedTurn(state)) {
@@ -4825,8 +4833,10 @@ export class SceneModel {
       it.value = cue.swept;
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
     }
-    for (const c of state.field.coins) {
+    this.pull.track(state.field.own.flyCoins);
+    if (!stillLoot) for (const c of state.field.coins) {
       if (!seen(c.pos.x, c.pos.y, this.loose)) continue;
+      if (this.pull.liftCoin(c, settling)) continue;
       this.item('coin', c.id, c.pos.x, c.pos.y, this.loose).look = coinLook(c.gold);
     }
     for (const p of state.field.pickups) {
@@ -5700,6 +5710,7 @@ export class SceneModel {
     // The fallback of the lead's fx57 (b) (kinds.ts, SPARKS_LIE.underKnight; nothing of the game sets it): the
     // sparks and the death bursts of the foes here, over the shapes and under the rings of a take.
     if (this.sparksLie === SPARKS_LIE.underKnight) for (const fx of this.effects) if (isOfBody(fx)) this.effect(fx, flashNow, a, rx, ry);
+    this.pull.draw(state, stillLoot, rx, ry, (kind, id, x, y) => this.item(kind, id, x, y, this.loose));
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
