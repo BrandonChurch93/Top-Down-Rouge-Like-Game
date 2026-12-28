@@ -98,7 +98,7 @@ function painterOf(thing: Thing): WorldPainter {
       return;
     }
     shadowOf(sink, item.x, item.y, thing.wL, wide);
-    const up = thing.hovers ? hoverOf(item.id, sink.now ?? 0) : 0;
+    const up = thing.hovers && !(item.flags & FLAG.reduceMotion) ? hoverOf(item.id, sink.now ?? 0) : 0;
     // a chest the rider touched stands open until the rules open its screen and take it off the field
     const frame = thing.open && (item.flags & FLAG.set) ? thing.open : thing.frame;
     lay(sink, frame, item.x, item.y - up);
