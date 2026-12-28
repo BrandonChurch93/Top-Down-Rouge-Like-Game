@@ -34,6 +34,8 @@ import { planShadow } from '../../../src/world/effects/stones';
 import { DIM_IN_MARK, THE_WILD_HUNT } from '../../../src/world/effects/weapons';
 import { expectPaintStays, lightOver } from './flare-pairs';
 import { dangerPalette } from '../../../src/world/marks/numbers';
+import { solidCircle } from '../../../src/sim/contract/index';
+import { checkRows, rowSetting, run, still, weaponFixture } from '../../sim/weapons/helper';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -446,28 +448,64 @@ describe('the strike at the foe', () => {
     }
   });
 
-  it('let go by the rules it swoops on along its way and up, going out over the time the scene lists it on: never back, never brighter, and nothing after', () => {
-    const endAt = STRIKE_FROM + HIT - 1;
-    const gone = { endAt, keptUntil: endAt + KEPT };
-    const way = Math.atan2(FOE.y - KNIGHT.y, FOE.x - KNIGHT.x);
-    let far = 0, last = 1, up = HEIGHT * FALCONS.strikeLow;
-    let rise = 0;
-    for (let j = 1; j <= KEPT; j++) {
-      const p = bird(lay(strike(gone), endAt + j));
-      const along = (p.x - FOE.x) * Math.cos(way) + (p.y + up - FOE.y) * Math.sin(way);
-      expect(along).toBeGreaterThanOrEqual(far - 1e-9);
-      far = along;
-      // AND UP (row O4127): how far the bird stands over the place its swoop alone would give it; the swoop is read off its x, the way being no upright one
-      rise = FOE.y - up + Math.tan(way) * (p.x - FOE.x) - p.y;
-      expect(p.alpha).toBeLessThan(last);
-      expect(p.alpha).toBeGreaterThan(0);
-      last = p.alpha;
-    }
-    expect(far).toBeGreaterThan(0);
-    expect(far).toBeLessThanOrEqual(FALCONS.awayR * R + HEIGHT + 1e-9);
-    expect(rise).toBeGreaterThan(1e-9);
-    expect(lay(strike(gone), endAt + KEPT + 1).order).toEqual([]);
-  });
+  for (const row of checkRows(FALCON_LOOK).filter(r => r.rank === 1 || r.form === 'evolved')) {
+    it(`${row.label}: crosses a shot barrier, lands at the last seen point and turns home with the moving rider`, () => {
+      const fx = weaponFixture(FALCON_LOOK, row.rank, row.form);
+      const ORBIT = settingNumber('w_falcons_orbit_L');
+      const rider = fx.state.rider.pos;
+      const target = still(fx, ORBIT * 4, 0);
+      const contact = { ...target.pos };
+      const wall = rider.x + ORBIT * 2;
+      const limit = fx.ctx.ticks(rowSetting('w_falcons_dive_s', row));
+      fx.modules.field.raise!(fx.state, fx.ctx, {
+        shape: solidCircle(wall, rider.y, R), until: fx.state.clock.tick + limit, owner: 'enemies', stopsShots: true,
+      });
+      let id: number | undefined;
+      let through = false;
+      for (let step = 0; step < limit; step++) {
+        run(fx, 1);
+        const d = fx.state.shapes?.find(s => id === undefined ? s.flight : s.id === id);
+        if (!d || d.shape.kind !== 'circle') continue;
+        const { x, y, r } = d.shape;
+        const item = base({ id: d.id, x, y, x2: rider.x, y2: rider.y, size: r, form: d.form,
+          stateSince: d.from, until: d.until, arc: d.sinceTurn ?? 0 });
+        if (d.flight) {
+          if (id === undefined) {
+            id = d.id;
+            target.gone = true;
+            target.pos.y += ORBIT;
+          }
+          // On a fresh scene there is no prior sample for size2; arc still identifies a flight.
+          const air = lay(item, fx.state.clock.tick - 1);
+          expect(air.pics.some(p => p.frame === FALCON_STRIKE || p.frame === EAGLE_STRIKE)).toBe(false);
+          expect(bird(air).y).toBeCloseTo(y - HEIGHT);
+          if (bird(air).x > wall + R) through = true;
+          continue;
+        }
+        expect(through).toBe(true);
+        expect(x).toBeCloseTo(contact.x);
+        expect(y).toBeCloseTo(contact.y);
+        expect(fx.hits.some(h => h.enemyId === target.id)).toBe(false);
+        const home = { ...item, endAt: d.until, keptUntil: d.until + KEPT };
+        let lastX = x;
+        for (let j = 1; j <= KEPT; j++) {
+          const x2 = rider.x - j * R / KEPT;
+          const l = lay({ ...home, x2 }, d.until + j);
+          const p = bird(l);
+          expect(p.frame).toBe(row.form === 'evolved' ? EAGLE_FRAME : FALCON_FRAME);
+          expect(p.sy).toBeLessThan(0);
+          expect(p.x).toBeLessThan(lastX);
+          expect(p.x).toBeGreaterThanOrEqual(x2 - 1e-9);
+          expect(l.pics.find(q => q.frame === FALCON_STRIKE || q.frame === EAGLE_STRIKE)?.x).toBeCloseTo(x);
+          lastX = p.x;
+        }
+        expect(lastX).toBeCloseTo(rider.x - R);
+        expect(lay(home, d.until + KEPT + 1).order).toEqual([]);
+        return;
+      }
+      throw new Error('No dive reached contact');
+    });
+  }
 });
 
 describe('the Storm Eagles\' lightning (BALANCE-weapons.md l.770, l.780; SOUND.md l.320)', () => {
