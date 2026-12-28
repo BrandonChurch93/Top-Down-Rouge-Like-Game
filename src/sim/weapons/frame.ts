@@ -628,6 +628,8 @@ export function strikeProps(f: Fire, reaches: (b: Body) => boolean): void {
 // The hit: the outgoing order of BALANCE-build.md l.45
 
 export interface HitOptions {
+  /** The incoming Winter arrow's bearing, independent of the shooter and of the guard origin. */
+  arrowWay?: number;
   /** Attack-local factors, applied once (a charge, a Quiver share, a falloff). 1 when not given. */
   local?: number;
   /** True when the row marks this hit with Smite (it acts on elites, giants, bosses and lords only). */
@@ -839,6 +841,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     if (smote) amount *= 1 + num('status_smite_bonus');
   }
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
+  if (options.arrowWay !== undefined) sent.arrowWay = options.arrowWay;
   if (smote) {
     sent.smite = true;
     noteSmite(e);

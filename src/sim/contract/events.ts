@@ -110,7 +110,7 @@ export type SimEventBody =
    * that gives a cue for a blow gives none where the key stands. An event is logged and not hashed: no
    * state and no stored ride moves by it. hitKindStrays (hits.ts) names an event that carries another word.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status' }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status'; arrowWay?: number }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field

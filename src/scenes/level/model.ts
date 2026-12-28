@@ -2658,7 +2658,7 @@ export class SceneModel {
         if (!tickOfStatus) {
           const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
           const cameFrom = byEnemy && e.from !== undefined && (e.from.x !== e.pos.x || e.from.y !== e.pos.y) ? e.from : null;
-          spark.angle = cameFrom ? Math.atan2(e.pos.y - cameFrom.y, e.pos.x - cameFrom.x) : byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          spark.angle = e.arrowWay ?? (cameFrom ? Math.atan2(e.pos.y - cameFrom.y, e.pos.x - cameFrom.x) : byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y));
           // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
           // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
           // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the

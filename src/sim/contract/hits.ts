@@ -62,11 +62,12 @@ export function hitGuarded(state: State, hit: EnemyHit, body: Vec, fx: number, f
 /**
  * T51 (the event enemyHit, events.ts; game-plan/SOUND.md l.166): what the event carries of a request's
  * kind, to be spread into the event by whoever lands the hit: `{ kind: 'status' }` for a tick of a status,
- * and nothing at all for every blow and for a request that says no kind. The one reading for every sender,
- * so that none copies a blow's word and none forgets the tick's. An object of its own on every asking.
+ * and no kind for a blow. Carry the Winter arrow's bearing on its own hit so that even overlapping
+ * arrows in the same volley keep distinct directions for the scene.
  */
-export function hitKindTold(hit: Pick<EnemyHit, 'kind'>): { kind?: 'status' } {
-  return hit.kind === 'status' ? { kind: 'status' } : {};
+export function hitKindTold(hit: Pick<EnemyHit, 'kind' | 'arrowWay'>): { kind?: 'status'; arrowWay?: number } {
+  if (hit.kind === 'status') return { kind: 'status' };
+  return hit.arrowWay === undefined ? {} : { arrowWay: hit.arrowWay };
 }
 
 /**
