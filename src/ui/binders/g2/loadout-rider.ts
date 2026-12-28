@@ -19,12 +19,13 @@ const seats: Record<string, [number, number, number]> = {
   mount_wingless_drake: [308, 118, 124],
 };
 
-export function dressPreview(elements: LayoutElement[], preview: LayoutElement, mount: string, look: Kept['look']): void {
+export function dressPreview(elements: LayoutElement[], preview: LayoutElement, mount: string, look: Kept['look'],
+  stage?: { seat: [number, number, number]; size: [number, number] }): void {
   const armour = look.Armour !== 'armour_default' ? look.Armour : undefined;
   const dye = look.Dyes !== 'dye_default' ? look.Dyes : undefined;
   const body = dye ?? armour;
-  const seat = seats[mount];
-  const size = COMMITTED.parts['picture.' + mount]?.size;
+  const seat = stage?.seat ?? seats[mount];
+  const size = stage?.size ?? COMMITTED.parts['picture.' + mount]?.size;
   const index = elements.indexOf(preview);
   if (!body || !seat || !size || !preview.box || index < 0) return;
   const head = armour ?? body;
@@ -48,7 +49,8 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const left = x! + (w! - mw * scale) / 2;
   const top = y! + (h! - (mh + crown) * scale) / 2 + crown * scale;
   preview.box = [left, top, mw * scale, mh * scale];
-  const mirror = preview.flip === 'h';
+  // Only kit parts flip. Standalone mutation paintings stay in their original facing.
+  const mirror = !stage && preview.flip === 'h';
   const px = mirror ? mw - gx - 90 * ratio : gx - 150 * ratio;
   const cuts = dye && armour ? [body, armour + '-helm'] : [body];
   elements.splice(index + 1, 0, ...cuts.map(id => ({
