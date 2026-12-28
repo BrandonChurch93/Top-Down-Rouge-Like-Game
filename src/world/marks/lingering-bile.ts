@@ -1,0 +1,47 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { flashes, REDUCE_MOTION_BIT } from './numbers';
+
+const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
+const INK = 0x212711, OLIVE = 0x859927, FOAM = 0xd3df76;
+
+/** Only the liquid. The parent owns the inward tell, live stripes, timer and wall cuts. */
+export function lingeringBile(it: WorldItem, sink: WorldSink): void {
+  if (it.kind !== 'hazard' || it.card !== BILE || it.mark !== 'patch' || it.line || it.edges
+    || it.seen === 'spent' || (it.form !== 'tell' && it.form !== 'live')) return;
+  const { x, y, size: r, liveAt, endAt } = it;
+  const now = sink.now ?? liveAt ?? 0;
+  if (!(r > 0) || !Number.isFinite(x + y + r) || (endAt !== undefined && now >= endAt)) return;
+  const still = (it.flags & REDUCE_MOTION_BIT) !== 0 || !flashes(sink.flashing);
+  const oval = (u: number, v: number, w: number, h: number, colour: number, alpha = 1): void =>
+    sink.add('disc', x + u * r, y + v * r, w * r, h * r, 0, colour, alpha);
+  const bead = (u: number, v: number, radius: number): void => {
+    oval(u, v, radius, radius, INK);
+    oval(u, v, radius * .76, radius * .76, OLIVE);
+    oval(u - radius * .23, v - radius * .28, radius * .33, radius * .29, FOAM);
+  };
+
+  if (it.form === 'tell') {
+    // Leave the floor visible between the landing flecks until the pool actually hurts.
+    const key = still ? 1 : it.t < 1 / 3 ? 0 : it.t < 2 / 3 ? 1 : 2;
+    const drop = -.31 + key * .19;
+    oval(0, .23, .21 + .09 * key, .075 + .02 * key, INK, .65);
+    oval(0, drop - .2, .075, .14, INK);
+    bead(0, drop, .19);
+    bead(-.31 - key * .07, .08 - .09 * key, .09);
+    bead(.32 + key * .05, .04 - .13 * key, .11);
+    return;
+  }
+
+  // Unequal lobes and dark bubble silhouettes distinguish this from a plain striped patch
+  // even in greyscale. Keep the outer third free for the existing mark and its drain.
+  oval(-.07, .09, .55, .32, INK, .68);
+  oval(.29, -.08, .29, .24, INK, .68);
+  oval(-.07, .05, .5, .27, OLIVE, .8);
+  oval(.28, -.09, .25, .2, OLIVE, .8);
+  const age = !still && liveAt !== undefined && endAt !== undefined && endAt > liveAt
+    ? Math.max(0, (now - liveAt) / (endAt - liveAt)) : 0;
+  const lift = Math.sin(age * Math.PI * 6);
+  bead(-.28, -.06 - lift * .08, .15);
+  bead(.05, -.21 + lift * .09, .21);
+  bead(.3, .05 - lift * .04, .105);
+}
