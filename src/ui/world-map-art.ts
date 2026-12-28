@@ -37,7 +37,7 @@ function terrain(children: LayoutElement[], file: LayoutFile): LayoutElement[] {
       const reach = lip * Math.max(w / (size[0]! - lip), h / (size[1]! - lip));
       const box = [x - reach, y - reach, w + reach, h + reach];
       grounds.push({ x, y, art: code === 'LA1' ? { ...el, picture: 'assets/pictures/land1.webp' } :
-        { ...el, box, anchor: [0, 0], picture: AT + 'ground.' + code + '.webp' } });
+        { ...el, box, anchor: [0, 0], picture: AT + 'ground.land' + code.slice(2) + '.webp' } });
     } else if (el.name.startsWith(LOCKED)) {
       const tile = Object.keys(FLAGS).indexOf(el.name.slice(LOCKED.length));
       const spot = (tile * .618) % 1; // stagger the crops so adjacent clouds do not repeat
@@ -63,7 +63,7 @@ function standards(children: LayoutElement[]): LayoutElement[] {
     const scale = flag.box[2]! / piece.cloth;
     const box = [-piece.pole * scale, 0, ...piece.size.map(n => n * scale)];
     out[children.indexOf(pole)] = { name: 'standard ' + code, box: pole.box,
-      children: [{ name: 'painted standard ' + code, box, picture: AT + 'flag.' + code + '.webp' }] };
+      children: [{ name: 'painted standard ' + code, box, picture: AT + 'flag.land' + code.slice(2) + '.webp' }] };
     out[children.indexOf(flag)] = { ...flag, children: undefined };
   }
   return out;

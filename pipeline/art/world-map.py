@@ -17,6 +17,7 @@ CHECK = argparse.ArgumentParser(description=__doc__)
 CHECK.add_argument('--check', action='store_true')
 checking = CHECK.parse_args().check
 inputs, outputs = {}, {}
+originals, takes = {}, {}
 flags, roads = {}, {}
 
 
@@ -36,7 +37,16 @@ def write(path, data):
 def record(folder):
     path = KIT / folder / (folder + '.json')
     inputs[str(path.relative_to(ROOT))] = digest(path.read_bytes())
-    return json.loads(path.read_bytes())
+    info = json.loads(path.read_bytes())
+    rows = info['map']['lands'] if folder == 'grounds' else {folder: info}
+    for key, row in rows.items():
+        take = KIT / row['take']
+        name = str(take.relative_to(ROOT))
+        if digest(take.read_bytes()) != row['take_sha256']:
+            raise SystemExit(f'Original differs from {path}: {name}')
+        originals[name] = row['take_sha256']
+        takes[key] = name
+    return info
 
 
 def picture(folder, name, row):
@@ -139,11 +149,11 @@ def pack():
         t[np.minimum(x, y) == 0] = 0
         t[np.minimum(x, y) >= lip - 1] = 1
         image.putalpha(Image.fromarray(np.rint(255 * t*t * (3 - 2*t)).astype(np.uint8)))
-        emit(name.replace('map.', 'ground.'), image, [name, 'fog.layer.png'], 90)
+        emit(name.replace('map.LA', 'ground.land'), image, [name, 'fog.layer.png'], 90)
     for name, row in record('flags')['pieces'].items():
         image = picture('flags', name, row)
         flags[row['land']] = dict(pole=row['pole'][0], cloth=row['cloth_across'], size=image.size)
-        emit('flag.' + row['land'] + '.webp', image, name, 92)
+        emit('flag.land' + row['land'].removeprefix('LA') + '.webp', image, name, 92)
     row = record('fog')
     emit('fog.webp', cloud.resize((1097, 618), Image.Resampling.LANCZOS), row['layer'])
     # A square centre crop keeps the reveal visible in narrow upright boxes. The four directions
@@ -157,8 +167,18 @@ def pack():
         lifted.putalpha(Image.fromarray(np.rint(np.asarray(cloud.getchannel('A')) * mask).astype(np.uint8)))
         emit(f'lift.{angle}.webp', lifted, row['layer'])
     pack_roads()
+    # Bare LA<n> path components denote ride sheets to the ledger. These are ordinary menu pictures:
+    # retained through menu changes, released on a ride. No discount for window or current page.
+    sheets, frames = [], {}
+    for i, (name, item) in enumerate(sorted(outputs.items())):
+        kind = name.split('.')[0]
+        keys = [item['source'][0], 'fog'] if kind == 'ground' else [{'flag': 'flags', 'lift': 'fog'}.get(kind, kind)]
+        w, h = item['size']
+        sheets.append(dict(file=name, width=w, height=h, hold='menus', bytes=item['bytes'], sha256=item['sha256']))
+        frames['world-map/' + name] = dict(sheet=i, x=0, y=0, w=w, h=h, **{'from': [takes[key] for key in keys]})
     manifest = dict(status='working', recipe='pipeline/art/world-map.py', webp=features.version('webp'),
-                    inputs=inputs, outputs=outputs, bytes=sum(item['bytes'] for item in outputs.values()))
+                    packer='world-map', part='world-map', sources=inputs, originals=originals, frames=frames,
+                    sheets=sheets, outputs=outputs, bytes=sum(item['bytes'] for item in outputs.values()))
     for path, data in [(OUT / 'pack.json', manifest), (INDEX, dict(flags=flags, roads=roads, ground=ground))]:
         write(path, (json.dumps(data, indent=2, sort_keys=True) + '\n').encode())
     if set(OUT.glob('*.webp')) != {OUT / name for name in outputs}:

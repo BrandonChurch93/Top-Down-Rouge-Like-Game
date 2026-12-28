@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import { each } from '../../../src/ui/bind';
-import { LANDS, landControl, newSaveView } from '../../../src/ui/binders/world_map';
+import { ENTER, LANDS, isOpen, landControl, newSaveView, press, viewOf } from '../../../src/ui/binders/world_map';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
-import { NO_KIT } from '../../../src/ui/kit-register';
+import { COMMITTED, NO_KIT } from '../../../src/ui/kit-register';
 import { paintedMap } from '../../../src/ui/world-map-art';
 import { G2_READS_FILES_MS, carried, composedOf } from './g2-kit';
 
@@ -21,6 +22,45 @@ const afterLord = { ...fresh, cleared: { [first.number]: first.levels.length }, 
 const open = { ...fresh, cleared: Object.fromEntries(LANDS.map(l => [l.number, l.levels.length])) };
 const pictures = (out: ReturnType<typeof composedOf>) => out.items.flatMap(i => i.kind === 'rect' && i.art ? [i.art.address] : []);
 const regions = (out: ReturnType<typeof composedOf>) => out.controls.filter(c => controls.has(c.id)).map(c => [c.id, c.drawn, c.hit, c.enabled]);
+
+it('a new account cannot inherit an open map, clear counts or lifting flags; the kit drops map pictures on Ride', async () => {
+  if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+  const pixi = await import('pixi.js');
+  const { kitOf } = await import('../../../src/ui/paint');
+  const loaded: string[] = [];
+  const released: string[] = [];
+  const kit = kitOf(COMMITTED, {
+    load: async address => { loaded.push(address); return pixi.Texture.WHITE; },
+    unload: async address => { released.push(address); },
+  });
+  await kit.ready;
+  await kit.hold!('menus');
+  expect(loaded.filter(a => a.startsWith(pack))).toEqual([]);
+  const file = files.find(f => f.name === 'realm_save_a_computer.json')!.file;
+  const view = viewOf(emptyKept());
+  const shown = (v: typeof view) => pictures(composedOf(bound(map, file, null, freshRunUi(), true, undefined, v)));
+  shown(open);
+  const art = shown(view);
+  expect(view.cleared).toEqual({});
+  expect(view.lifting).toBeNull();
+  expect(art.filter(a => a.includes('/lift.'))).toEqual([]);
+  expect(art.filter(a => a === pack + 'fog.webp')).toHaveLength(LANDS.length - 1);
+  for (const land of LANDS.slice(1)) {
+    expect(isOpen(view, land.number)).toBe(false);
+    const pick = press(view, landControl(land.code));
+    expect(pick?.kind).toBe('stay');
+    if (pick?.kind === 'stay') expect(press(pick.view, ENTER)).toBeNull();
+  }
+  for (const address of art) kit.ask!(address);
+  await kit.asked!();
+  expect(kit.faults()).toEqual([]);
+  expect(loaded.filter(a => a.startsWith(pack)).sort()).toEqual([...new Set(art.filter(a => a.startsWith(pack)))].sort());
+  await kit.hold!('run', []);
+  for (const address of new Set(art.filter(a => a.startsWith(pack)))) {
+    expect(kit.texture(address)).toBeUndefined();
+    expect(released).toContain(address);
+  }
+});
 
 it('the normal binder paints every realm and road while keeping the carried plaque and flag press regions', () => {
   for (const of of files) {
@@ -45,8 +85,8 @@ it('the normal binder paints every realm and road while keeping the carried plaq
       const art = pictures(frame);
       expect(art.filter(a => a.startsWith(pack + 'road.')), name).toHaveLength(1);
       for (const a of art) seen.add(a);
-      for (const { code } of LANDS) {
-        const flag = frame.items.filter(i => i.kind === 'rect' && i.art?.address === pack + 'flag.' + code + '.webp');
+      for (const { code, number } of LANDS) {
+        const flag = frame.items.filter(i => i.kind === 'rect' && i.art?.address === pack + 'flag.land' + number + '.webp');
         expect(flag.length, name).toBeLessThanOrEqual(1);
         if (!flag.length) continue;
         const box = flag[0]!.rect;
@@ -60,8 +100,8 @@ it('the normal binder paints every realm and road while keeping the carried plaq
       }
     }
     expect(seen, name).toContain('assets/pictures/land1.webp');
-    for (const { code } of LANDS.slice(1)) expect(seen, name).toContain(pack + 'ground.' + code + '.webp');
-    for (const { code } of LANDS) expect(seen, name).toContain(pack + 'flag.' + code + '.webp');
+    for (const { number } of LANDS.slice(1)) expect(seen, name).toContain(pack + 'ground.land' + number + '.webp');
+    for (const { number } of LANDS) expect(seen, name).toContain(pack + 'flag.land' + number + '.webp');
   }
 });
 
@@ -122,6 +162,9 @@ it('each packed file is the measured working WebP, not the source PNG or a kit r
   expect(record.status).toBe('working');
   expect(Object.keys(record.outputs).length).toBeGreaterThan(LANDS.length);
   for (const [file, data] of Object.entries(record.outputs) as [string, { bytes: number; sha256: string }][]) {
+    const sheet = record.sheets.find((s: { file: string }) => s.file === file);
+    expect(sheet?.hold).toBe('menus');
+    expect(file.toLowerCase().split(/[._-]/).some(part => LANDS.some(land => part === land.code.toLowerCase()))).toBe(false);
     const bytes = readFileSync(path + file);
     expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
     expect(bytes.length).toBe(data.bytes);
