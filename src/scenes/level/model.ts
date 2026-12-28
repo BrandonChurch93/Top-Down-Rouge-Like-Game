@@ -3819,6 +3819,7 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
+      if (it.what === 'ridge' && this.reduceMotion) it.flags |= FLAG.reduceMotion;
       if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum'
         || it.what === 'bramble' || it.what === 'mirror')
         && lookFor('solid', BARRIER, it.what)) it.form = it.what;
@@ -4498,8 +4499,13 @@ export class SceneModel {
     for (const b of this.goneBarriers.gone) {
       if (seraph && b.what === 'block') continue;
       if (sinks(b) || now + a >= b.at + goneTicks(b) || !seen(b.x, b.y, Math.hypot(b.hx, b.hy) + b.r)) continue;
-      if (!lookFor('solid', BARRIER, '')) continue;
+      const ridge = b.what === 'ridge' && lookFor('solid', BARRIER, 'ridge');
+      if (!ridge && !lookFor('solid', BARRIER, '')) continue;
       const it = this.item('solid', b.id, b.x, b.y, b.r);
+      if (ridge) {
+        it.form = 'ridge';
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      }
       it.look = BARRIER;
       it.x2 = b.hx;
       it.y2 = b.hy;

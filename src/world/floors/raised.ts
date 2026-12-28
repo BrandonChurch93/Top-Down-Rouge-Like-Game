@@ -41,6 +41,7 @@ import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { paintBramble } from '../hart-hinge';
 import { owlDrop } from '../owl-drop';
 import { sunMirror } from './sun-mirror';
+import { sandRidge } from './sand-ridge';
 import { PACK } from './layout';
 import { FALLEN_BLOCK, PIKE_ROW, RAISED, SOLID_SHADOW, WALL_LOOK } from './look';
 import { plainWall } from './solids';
@@ -251,25 +252,6 @@ const sinkhole: WorldPainter = (item, sink) => {
   const rush = 'floor-la3/rush_3';
   if (frameInfo(rush)) sink.picture(rush, item.x - 0.45 * r, item.y + 0.63 * r,
     0.65 * r, 0.4 * r, 0, WHITE, alpha, 0.5, 0.5);
-};
-
-// Keep the full blocking footprint even while the sand settles at the two ends.
-const sandRidge: WorldPainter = (item, sink) => {
-  if (item.brokenAt !== undefined) return;
-  const crest = 'props-la4/long';
-  if (!frameInfo(crest)) return plainWall(item, sink);
-  const half = Math.hypot(item.x2, item.y2);
-  const r = item.size;
-  const angle = Math.atan2(item.y2, item.x2);
-  sink.picture(crest, item.x, item.y, 2 * (half + r), 2 * r, angle, WHITE, 1, 0.5, 0.5);
-  const age = Math.max(0, (sink.now ?? 0) - (item.since ?? 0));
-  const lift = Math.max(0, 1 - age / 12);
-  for (const side of [-1, 1]) {
-    const grit = side < 0 ? 'floor-la4/grit_0' : 'floor-la4/grit_1';
-    if (!frameInfo(grit)) continue;
-    sink.picture(grit, item.x + side * item.x2, item.y + side * item.y2 - lift * r,
-      3 * r, 2 * r, angle, WHITE, 1, 0.5, 0.5);
-  }
 };
 
 // Ice-Spike Box-In: a steady cyan core, not a pulse. Leave the rider visible until clear.
