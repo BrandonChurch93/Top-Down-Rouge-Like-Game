@@ -4,6 +4,25 @@ import { flashes, REDUCE_MOTION_BIT } from './numbers';
 const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const INK = 0x212711, OLIVE = 0x859927, FOAM = 0xd3df76;
 
+/** Take over the neutral patch only after cutoff: no stripes, rim or timer. */
+export function bileFade(it: WorldItem, sink: WorldSink): boolean {
+  if (it.kind !== 'warning' || it.card !== BILE || it.mark !== 'patch' || it.keptUntil === undefined) return false;
+  const { endAt, keptUntil, x, y, size: r } = it;
+  const now = sink.now;
+  if (now === undefined || endAt === undefined || now < endAt || now >= keptUntil || !(r > 0)) return true;
+  const p = (now - endAt) / (keptUntil - endAt);
+  const quiet = it.flags & REDUCE_MOTION_BIT || !flashes(sink.flashing);
+  const key = quiet ? 2 : Math.floor(p * 3);
+  // Pop the two largest bubbles, lower the surface, leave only dark wet ground.
+  sink.add('disc', x, y + .08*r, .55*r, (.28 - .07*key)*r, 0, INK, .62*(1-p));
+  if (key < 2) sink.add('disc', x, y + .05*r, .46*r, (.18 - .08*key)*r, 0, OLIVE, .56*(1-p));
+  if (key === 0) {
+    sink.add('disc', x - .28*r, y - .08*r, .12*r, .045*r, 0, FOAM, .7);
+    sink.add('disc', x + .05*r, y - .2*r, .18*r, .06*r, 0, FOAM, .7);
+  }
+  return true;
+}
+
 /** Only the liquid. The parent owns the inward tell, live stripes, timer and wall cuts. */
 export function lingeringBile(it: WorldItem, sink: WorldSink): void {
   if (it.kind !== 'hazard' || it.card !== BILE || it.mark !== 'patch' || it.line || it.edges
