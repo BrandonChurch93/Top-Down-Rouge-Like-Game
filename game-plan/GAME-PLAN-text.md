@@ -374,7 +374,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.save.import_gold` | `Gold` | PROPOSAL (SCREENS-menus) | 200/16/1 | |
 | `menu.save.import_mounts` | `Unlocked mounts` | PROPOSAL (SCREENS-menus) | 200/16/1 | |
 | `menu.save.import_weapons` | `Unlocked weapons` | PROPOSAL (SCREENS-menus) | 200/16/1 | |
-| `menu.save.import_warning` | `This replaces this profile and any saved run. It does not combine them.` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/3 | |
+| `menu.save.import_warning` | `Import replaces this profile and any saved run. No merge or run transfer.` | PROPOSAL (SCREENS-menus wrote ride) | 312/16/3 | |
 | `menu.save.import_btn` | `IMPORT` | PROPOSAL | 132/16/1 | |
 | `menu.save.import_invalid` | `This code could not be read. Your save has not changed.` | PROPOSAL (exact rules H8, LR85) | 312/16/3 | Code that fails the base64url or check step |
 | `menu.save.import_newer` | `This code is from a newer version of Dusk Knight. Update the game to use it. Your save has not changed.` | PROPOSAL (LR85) | 312/16/4 | Version above `account_schema_version` or `run_schema_version`. A no-break space (U+00A0) stands between Dusk and Knight, so the game's name never breaks across two lines (the lead's mail of 9:12 PM MT, Dec 1, 2026): copy this row, do not retype it |
@@ -683,7 +683,7 @@ Values and their order belong to `GAME-PLAN-settings.md` (LR77). Labels and choi
 | `menu.settings.save_ok` | `Saved on this device` | PROPOSAL | 312/16/1 | Save status value |
 | `menu.settings.save_browser` | `Saved in this browser` | PROPOSAL (LR460 (1) (words: LR396)) | 185/16/2 | Save status value, beside `menu.settings.save_ok`. LR396 named `menu.settings.save_status`, which is the row's label `Save status` and stays (LR460 (1)). Room: LR460 (6), LR512 P2C-61 (e). |
 | `menu.settings.save_version` | `Save version {version}` | PROPOSAL (LR396) | 311/14/1 | In the Save group; the words of `menu.save.import_version`. Room: LR460 (6), LR512 P2C-61 (e). |
-| `menu.settings.save_scope` | `This save stays on this device. Importing a code replaces it.` | PROPOSAL (LR396) | 312/14/2 | In the Save group |
+| `menu.settings.save_scope` | `Codes exclude saved runs. Import replaces this save.` | PROPOSAL (LR396) | 312/14/2 | In the Save group |
 | `menu.settings.not_in_run` | `Not during a run. Open Settings from the main menu.` | PROPOSAL (LR396) | 312/14/2 | Reason line under Import and Delete when Settings is opened from Pause |
 | `menu.settings.choice.on` | `On` | PROPOSAL (settings writer) | 100/16/1 | Every on and off setting shares these two |
 | `menu.settings.choice.off` | `Off` | PROPOSAL (settings writer) | 100/16/1 | |
