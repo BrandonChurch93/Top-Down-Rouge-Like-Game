@@ -1639,6 +1639,9 @@ export function createSaves(options: SavesOptions): Saves {
       // PICK (exact-rules l.135, H9: local data this build may not read "is not auto-replaced"): the player's
       // Confirm of an import is a replacement on purpose, as the explicit reset is, and takes its place.
       replaceProfile(read.account);
+      // Title can be the last frame before a tab freezes. Commit the imported
+      // account and its null active_run together before waiting for a lock reply.
+      if (status === 'saved') void commitAccount(true);
       return queued(async () => ({ ...(await commitAll()), ok: true }));
     },
 
