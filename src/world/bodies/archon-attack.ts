@@ -20,7 +20,7 @@ function ease(t: number) {
 export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, stateSince, until } = it;
-  if (it.card !== 'R6' || it.look !== 'enemy_la8_the_dawn_archon' || it.picture !== 3 ||
+  if (it.card !== 'R6' || it.firstLightSpent || it.look !== 'enemy_la8_the_dawn_archon' || it.picture !== 3 ||
       (state !== 'tell' && state !== 'strike') || key !== 'field-la8/'+it.look+'_phase3_'+state ||
       it.deadAt !== undefined || it.heldSince !== undefined || it.pale !== undefined ||
       it.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.reduceMotion) ||
@@ -51,7 +51,7 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
   const point = it.card === 'R1', tell = it.state === 'tell';
-  if ((!point && it.card !== 'R6') || (!tell && it.state !== 'strike') ||
+  if ((!point && it.card !== 'R6') || it.firstLightSpent || (!tell && it.state !== 'strike') ||
       it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
       it.stateSince === undefined || it.until === undefined) return;
   const cut = point ? '/enemy_la8_the_dawn_archon' : '/enemy_la8_the_dawn_archon_phase3';

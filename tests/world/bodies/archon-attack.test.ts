@@ -4,8 +4,37 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { archonAttack, firstLightBend } from '../../../src/world/bodies/archon-attack';
 import { FLAG } from '../../../src/world/sheets/words';
-import { at, enter, hazards, lordFixture, rideTo, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { at, enter, events, hazards, lordFixture, rideTo, tick, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('ends both First Light stamps when the first pair consumes the one hit', () => {
+  const f = lordFixture({ land: 8, rider: true }), scene = new SceneModel();
+  const actor = enter(f), ring = f.state.boss!.ring!;
+  const spot = at(ring, 0, 3.3);
+  rideTo(f, spot);
+  toPhase(f, 3);
+  until(f, () => {
+    f.state.rider.hp = f.state.rider.maxHp;
+    rideTo(f, spot);
+    return actor.act?.card === 'R6' && actor.act.state === 'strike';
+  }, 'First Light');
+  const first = hazards(f).find(h => h.strikeBeat === 1)!;
+  const second = hazards(f).find(h => h.strikeBeat === 2)!;
+  until(f, () => events(f, 'riderHit').some(e => e.attack === 'First Light'), 'first pair hits');
+  expect(f.state.clock.tick).toBeLessThan(first.endAt);
+  while (actor.act!.state === 'strike') {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(o => o.kind === 'enemy' && o.id === actor.id)!;
+    const key = 'field-la8/'+body.look+'_phase3_strike';
+    const { sink, parts } = recorder(0, f.state.clock.tick);
+    expect(firstLightBend(body, sink, key, 0, 0, 1, 1, 0)).toBeUndefined();
+    archonAttack(body, sink, key, 0, 0, 1, 1, 0);
+    expect(parts).toHaveLength(0);
+    tick(f);
+  }
+  expect(f.state.clock.tick).toBeGreaterThan(second.liveAt);
+  expect(events(f, 'riderHit').filter(e => e.attack === 'First Light')).toHaveLength(1);
+});
 
 it('releases the First Light lean between the actual sweeps while the rider shelters in the refuge', () => {
   const f = lordFixture({ land: 8 }), scene = new SceneModel();

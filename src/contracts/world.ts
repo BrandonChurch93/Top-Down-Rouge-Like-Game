@@ -36,6 +36,8 @@ export interface BossCues {
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
   arbiterAngles?: number | undefined;
+  /** The one-hit cap has cleared both pairs before First Light's strike ends. */
+  firstLightSpent?: true | undefined;
   backdraftBloom?: BloomCue | undefined;
 }
 

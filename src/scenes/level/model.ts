@@ -4131,6 +4131,7 @@ export class SceneModel {
     it.cutLoose = undefined;
     it.groove = undefined;
     it.arbiterAngles = undefined;
+    it.firstLightSpent = undefined;
     it.backdraftBloom = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
@@ -5462,6 +5463,12 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      // The Archon keeps his cast clock after a hit. Count the future
+      // pair too: during a normal handover neither pair is live.
+      if (it.look === 'enemy_la8_the_dawn_archon' && it.card === 'R6' && it.state === 'strike' &&
+          !state.hazards.some(h => h.ownerId === e.id && h.card === 'R6' && h.phase !== 'spent' && !seenSpent(h))) {
+        it.firstLightSpent = true;
+      }
       // His status marks (kit/REQUESTS.md R62): one item a fact he carries, right after him, so that each
       // lies over him and under the body in front of him, as the marks of his own picture did.
       // They are handed his bits less the option's (R212 names "a held living body's item" and no mark of
