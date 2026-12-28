@@ -764,6 +764,78 @@
   "assets-src/mount-destrier/halo/bright-halo.png": {
    "original": "assets-src/mount-destrier/original/t2_wing.png",
    "sha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "assets-src/mount-destrier/wear/storm-1-tail-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-1-tail-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-1-tail-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-1-mane-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-1-mane-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-1-mane-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-4.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512"
+  },
+  "assets-src/mount-destrier/wear/storm-2-tail-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-2-tail-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-2-tail-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-2-mane-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-2-mane-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-2-mane-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-5.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c"
+  },
+  "assets-src/mount-destrier/wear/storm-3-tail-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
+  },
+  "assets-src/mount-destrier/wear/storm-3-tail-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
+  },
+  "assets-src/mount-destrier/wear/storm-3-tail-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
+  },
+  "assets-src/mount-destrier/wear/storm-3-mane-1.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
+  },
+  "assets-src/mount-destrier/wear/storm-3-mane-2.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
+  },
+  "assets-src/mount-destrier/wear/storm-3-mane-3.png": {
+   "original": "assets-src/mount-destrier/original/mu7-6.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6"
   }
  }
 }

@@ -1225,6 +1225,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const here = turnedAbout([0, 0], pose.pivot, pose.turn);
     const poll = turnedAbout(join.poll, pose.pivot, pose.turn), dock = turnedAbout(join.dock, pose.pivot, pose.turn);
     const maneRot = join.maneRot + pose.turn;
+    // Each Storm cut replaces one hair key, never the horse. Its anchor is
+    // the root of that key. A missing cut must not leave a bald mount.
+    const storm = /(?:^| )storm(\d+)(?: |$)/.exec(item.look)?.[1];
+    const hair = (key: string) => {
+      if (!storm) return key;
+      const name = `storm-${storm}-${key}`;
+      return frames(`${MOUNT}/${name}`) ? name : key;
+    };
+    const tail = hair(pose.tail), mane = hair(pose.mane);
     // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
     // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
     // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
@@ -1317,10 +1326,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         }
       };
       if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
-      lay(MOUNT, pose.tail, dock, pose.tailRot);
+      lay(MOUNT, tail, dock, pose.tailRot);
       lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
-      lay(MOUNT, pose.mane, poll, maneRot);
+      lay(MOUNT, mane, poll, maneRot);
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
@@ -1359,11 +1368,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // pictures hold their own dark line
     if (farWing) rig.push([MOUNT, farWing[0], farWing[1], farWing[2], false]);
     rig.push(
-      [MOUNT, pose.tail, dock, pose.tailRot, true],
+      [MOUNT, tail, dock, pose.tailRot, tail === pose.tail],
       [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
     );
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
-    rig.push([MOUNT, pose.mane, poll, maneRot, true]);
+    rig.push([MOUNT, mane, poll, maneRot, mane === pose.mane]);
     if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
     if (nearWing) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false]);
     if (halo) rig.push([MOUNT, halo[0], halo[1], halo[2], false]);

@@ -1582,6 +1582,168 @@
         11.81
       ],
       "from": "original/t2_wing.png"
+    },
+    {
+      "name": "storm-1-tail-1",
+      "file": "wear/storm-1-tail-1.png",
+      "anchor": [
+        145,
+        46
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-tail-2",
+      "file": "wear/storm-1-tail-2.png",
+      "anchor": [
+        146,
+        36
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-tail-3",
+      "file": "wear/storm-1-tail-3.png",
+      "anchor": [
+        143,
+        26
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-1",
+      "file": "wear/storm-1-mane-1.png",
+      "anchor": [
+        130,
+        30
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-2",
+      "file": "wear/storm-1-mane-2.png",
+      "anchor": [
+        131,
+        29
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-1-mane-3",
+      "file": "wear/storm-1-mane-3.png",
+      "anchor": [
+        130,
+        30
+      ],
+      "from": "original/mu7-4.png"
+    },
+    {
+      "name": "storm-2-tail-1",
+      "file": "wear/storm-2-tail-1.png",
+      "anchor": [
+        170,
+        68
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-tail-2",
+      "file": "wear/storm-2-tail-2.png",
+      "anchor": [
+        172,
+        57
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-tail-3",
+      "file": "wear/storm-2-tail-3.png",
+      "anchor": [
+        171,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-1",
+      "file": "wear/storm-2-mane-1.png",
+      "anchor": [
+        139,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-2",
+      "file": "wear/storm-2-mane-2.png",
+      "anchor": [
+        140,
+        39
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-2-mane-3",
+      "file": "wear/storm-2-mane-3.png",
+      "anchor": [
+        139,
+        40
+      ],
+      "from": "original/mu7-5.png"
+    },
+    {
+      "name": "storm-3-tail-1",
+      "file": "wear/storm-3-tail-1.png",
+      "anchor": [
+        202,
+        84
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-tail-2",
+      "file": "wear/storm-3-tail-2.png",
+      "anchor": [
+        204,
+        69
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-tail-3",
+      "file": "wear/storm-3-tail-3.png",
+      "anchor": [
+        203,
+        51
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-1",
+      "file": "wear/storm-3-mane-1.png",
+      "anchor": [
+        149,
+        46
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-2",
+      "file": "wear/storm-3-mane-2.png",
+      "anchor": [
+        151,
+        46
+      ],
+      "from": "original/mu7-6.png"
+    },
+    {
+      "name": "storm-3-mane-3",
+      "file": "wear/storm-3-mane-3.png",
+      "anchor": [
+        150,
+        46
+      ],
+      "from": "original/mu7-6.png"
     }
   ]
 }

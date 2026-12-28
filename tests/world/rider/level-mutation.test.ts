@@ -28,6 +28,44 @@ const stage1 = proseNumber('mutation_carried_stage');
 const stage2 = proseNumber('mutation_ranked_stage');
 const stage3 = proseNumber('mutation_final_stage');
 
+/** Legal grants between moving world ticks; no look, mutation or pose writes. */
+function ridingLine(item: string, check: (stage: number, layers: ReturnType<typeof levelLayers>) => void) {
+  withCommon(() => {
+    const sim = createSim({ ...firstRideStart(), view }, 16897, 'computer', buildModules());
+    const { modules, state, ctx } = sim;
+    const model = new SceneModel();
+    const grant = (id: string) => modules.cards.grant(state, ctx, id);
+    const { element, relic, evolvedId } = factsOf(item)!;
+    const draw = (stage: number) => {
+      const before = state.rider.pos.x;
+      const report = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+      expect(state.rider.pos.x).toBeGreaterThan(before);
+      expect(state.build.mutation[element]).toBe(stage);
+      model.tick(state, report.events);
+      check(stage, levelLayers(model, state));
+    };
+    if (!state.build.weapons.some(s => s.item === item)) grant(item);
+    draw(stage1);
+    const slot = state.build.weapons.find(s => s.item === item)!;
+    for (let rank = slot.rank; rank < proseNumber('mutation_ranked_stage_rank'); rank++) grant(item);
+    draw(stage2);
+    for (let rank = slot.rank; rank < settingNumber('rank_cap'); rank++) grant(item);
+    grant(relic);
+    modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === evolvedId)!);
+    draw(stage3);
+  });
+}
+
+it('Thunder Bell equips the moving Destrier with one painted mane and tail of its exact Storm stage', () => {
+  ridingLine('thunder_bell', (stage, layers) => {
+    const hair = layers.filter(([key]) => /\/(?:storm-\d+-)?(?:tail|mane)-\d+$/.test(key));
+    expect(hair).toHaveLength(2);
+    expect(hair[0]![0]).toContain(MOUNT + '/storm-' + stage + '-tail-');
+    expect(hair[1]![0]).toContain(MOUNT + '/storm-' + stage + '-mane-');
+    for (const [name] of hair) expect(pack.frames[name]!.from).toEqual(['assets-src/mount-destrier/original/mu7-' + (stage + 3) + '.png']);
+  });
+}, FILE_MS);
+
 function withCommon(check: () => void) {
   hold(pack, []);
   try {

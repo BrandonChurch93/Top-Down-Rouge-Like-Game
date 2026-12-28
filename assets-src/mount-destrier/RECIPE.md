@@ -2,6 +2,14 @@
 
 Kept by knight_painter (Q4, P5 of `work/SAMPLE-MAP.md` 3.2). Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
+## Storm hair
+
+Run `python3 -B assets-src/mount-destrier/wearcut.py`, then pack common. The three tail and mane sets are cut from the painted Round 4 MU7 sheets in `assets-src/mutations/original`, fitted to the moving hair roots of the original Destrier. The local originals are exact copies:
+
+- MU7-4: 03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512
+- MU7-5: 69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c
+- MU7-6: 20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6
+
 ## Holy, the two plain rings (Y16897)
 
 The Holy row of `game-plan/GAME-PLAN-systems.md` §7 calls for a thin gold halo, a brighter halo with the folded wings, then a rayed ring. The first two now come from the plain ring on the right of the existing far wing sheet `original/t2_wing.png` (SHA256 `5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358`; the prompt and inputs are recorded below). No new generation. The third keeps its own cut.
