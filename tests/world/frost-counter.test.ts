@@ -2,8 +2,41 @@ import { expect, it } from 'vitest';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { boxInOwn, iceSpikeBoxIn } from '../../src/sim/boss/bombardier-la5';
 import { frostBomb, frostCounter } from '../../src/world/frost-counter';
-import { at, roleFixture } from '../sim/boss/role-helpers';
+import { burstOf, standingKegOf } from '../../src/scenes/level/kegs';
+import { at, NEAR, rideTo, roleFixture, untilPhase } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('stands the Dread Glacial Keg on its Bo4 spot, burns down three beads and retires its ice burst', () => {
+  const sign = iceSpikeBoxIn();
+  const make = (strong: boolean) => roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', strong, sign.land);
+  const f = make(true);
+  const ring = f.fight.ring!;
+  rideTo(f, ring);
+  f.body.pos = at(ring, Math.atan2(f.body.pos.y-ring.y, f.body.pos.x-ring.x), ring.r - f.kit.ring.awayL - NEAR);
+  untilPhase(f, 'tell', 'barrel');
+  const h = f.state.hazards.find(h => h.attack === f.kit.barrel.name && h.phase === 'tell')!;
+  if (h.shape.kind !== 'circle') throw Error('Bo4 must lock a circle');
+  const { x, y, r: size } = h.shape;
+  const keg = item('burst', { id: h.id, x, y, size, look: standingKegOf(h)! });
+  const burst = { ...keg, look: burstOf(h)! };
+  const draw = (look: string, t: number, reduceMotion = false) => {
+    const { sink, parts } = recorder();
+    expect(frostBomb({ ...f.state, options: { ...f.state.options, reduceMotion } }, { ...keg, look, t }, sink)).toBe(true);
+    return parts;
+  };
+  expect(draw(keg.look, .2)[0]).toMatchObject({ x, y, shape: 'disc' });
+  expect([0, 1/3, 2/3].map(t => draw(keg.look, t).filter(p => p.shape === 'diamond' && p.colour === 0xa9faff).length)).toEqual([3, 2, 1]);
+  const spray = draw(burst.look, .5);
+  expect(spray.some(p => p.shape === 'tri')).toBe(true);
+  expect(spray.every(p => p.alpha === .5 && Math.hypot(p.x-x, p.y-y) < size)).toBe(true);
+  expect(draw(burst.look, .1, true)[0]!.x).toBe(draw(burst.look, .9, true)[0]!.x);
+  expect(draw(burst.look, 1)).toEqual([]);
+  const regular = make(false);
+  const { parts, sink } = recorder();
+  expect(frostBomb(regular.state, keg, sink)).toBe(false);
+  expect(frostBomb(regular.state, burst, sink)).toBe(false);
+  expect(parts).toEqual([]);
+}, 60_000);
 
 it('glints only on the qualifying third impact and survives consumption of the box-in flag', () => {
   const sign = iceSpikeBoxIn();
