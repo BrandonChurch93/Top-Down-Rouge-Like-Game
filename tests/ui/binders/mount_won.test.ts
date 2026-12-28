@@ -46,6 +46,7 @@ describe('the binder of Mount won', () => {
     expect(artLaid(mount, file.screen_id)?.address).toBe(addressOf(COMMITTED.parts['picture.mount_giant_boar']!.file));
     const plate = file.elements[file.elements.indexOf(mount) + 1]!;
     expect(plate.picture).toBe('art/cache/armour_fae_court.webp');
+    expect(artLaid(plate, file.screen_id)).toEqual({ address: 'assets/outfit/loadout/armour_fae_court.webp', fit: 'contain' });
     // Compare the glove on the overlay against the boar painting's grip.
     const [x, y, w, h] = mount.box!;
     const [left, top, width, height] = plate.box!;
