@@ -20,7 +20,9 @@ import part from '../../../assets-src/fx-cathedral/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
-import { isGroundShape } from '../../../src/scenes/level/kinds';
+import { isGroundShape, isKnight } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { fusionRow, weaponFixture } from '../../sim/weapons/helper';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_CUT, CATHEDRAL_LOOK, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART, CATHEDRAL_PART_SETTING, CATHEDRAL_SMOKE, CATHEDRAL_TICK_SETTING } from '../../../src/world/effects/cathedral';
 import { PACK, WAITS_ON_A_LOOK, installEffects, cathedralPartRadiusL, cathedralTurnTicks, censerTurnTicks, weaponLines } from '../../../src/world/effects/index';
@@ -98,6 +100,33 @@ const line = (b: FrameBook = book) => {
 const lay = (it: WorldItem, now: number, over: Partial<WorldSink> = {}, b: FrameBook = book): Laid => { const s = sink(now, over); line(b).painter(it, s.sink); return s.laid; };
 const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
 const PALETTES = ['default', 'red_green', 'blue_yellow'];
+
+it('centres first-sighted Cathedral smoke on the moving mount between ticks of its six-beam flash', () => {
+  const row = fusionRow(CATHEDRAL_LOOK);
+  const fx = weaponFixture(CATHEDRAL_LOOK, row.rank, row.form, { start: { level: 'LA6.3' } });
+  const { state } = fx;
+  const rider = state.rider;
+  rider.prev = { x: rider.pos.x - .08, y: rider.pos.y + .04 };
+  fx.modules.weapons.fire(state, fx.ctx);
+  const scene = new SceneModel();
+  scene.tick(state, []);
+  for (const share of [.25, .75, 1]) {
+    const list = scene.list(state, share);
+    const knight = list.find(isKnight)!;
+    const cast = list.filter(it => it.kind === 'shape' && it.look === CATHEDRAL_LOOK && it.state === 'live');
+    const rays = cast.filter(it => it.shape === 'box');
+    expect(rays).toHaveLength(BEAMS);
+    const fog = cast.find(it => it.shape === 'circle')!;
+    const [pic] = lay(fog, state.clock.tick + share).pics;
+    expect(pic!.frame).toBe(CATHEDRAL_SMOKE);
+    expect(pic!.x).toBeCloseTo(knight.x, 8);
+    expect(pic!.y).toBeCloseTo(knight.y, 8);
+    if (share === 1) for (const ray of rays) {
+      expect(2*ray.x - ray.x2).toBeCloseTo(pic!.x, 8);
+      expect(2*ray.y - ray.y2).toBeCloseTo(pic!.y, 8);
+    }
+  }
+});
 /** A part of a beam along the beam's own way from the knight: where it begins and ends (u0, u1) and how far its side lies from the beam's line (v). */
 const along = (p: Part, it: WorldItem): { u0: number; u1: number; v: number } => {
   const a = it.angle ?? 0, dx = p.x - KNIGHT.x, dy = p.y - KNIGHT.y;

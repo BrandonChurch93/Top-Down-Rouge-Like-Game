@@ -92,7 +92,9 @@ export function cathedralSmoke(book: FrameBook, settings: SettingsOf, partRadius
     if (!(alpha > 0)) return;
     const k = item.size / partRadiusL;
     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
-    sink.picture(CATHEDRAL_SMOKE, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
+    // The smoke always belongs to the rider. Circle x2/y2 carry the displayed
+    // mount even on first sight, before shape history can interpolate x/y.
+    sink.picture(CATHEDRAL_SMOKE, item.x2, item.y2, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
   };
 }
 
