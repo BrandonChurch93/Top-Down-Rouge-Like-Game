@@ -24,7 +24,7 @@ import { paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
 import { FALCON_CUT, FALCON_STRIKE } from './falcons';
 import { flareShare, paintUnder } from './flare';
-import { LONGBOW_PART } from './starters';
+import { arrowFlight, LONGBOW_PART } from './starters';
 import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -77,6 +77,7 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
  * behind an arrow on its curve the trace's faint far end swings with the shaft (named in the look's faults).
  */
 export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: number): WorldPainter {
+  const shaftPicture = arrowFlight(book, arrowRadiusL);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
     const f = book(HUNT_ARROW);
@@ -99,7 +100,8 @@ export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: n
       sink.add('fade', mx, my, long, HUNT.traceWide * r * HUNT.traceCore, way + Math.PI, FALCON_CUT.pale, alpha);
     }
     // THE ARROW, as the Longbow's (starters.ts, arrowFlight)
-    sink.picture(HUNT_ARROW, item.x, item.y, f.wL * k, f.hL * k, way, WHITE, 1, f.ax, f.ay, false);
+    // Keep the Hunt's storm on the capsule, but use the bow's wall-aware steel point.
+    shaftPicture(item, sink);
     // THE CRACKLE: on the shaft behind the steel head (HUNT.sparkFrom) and no farther back than the tail of the
     // arrow's own picture, one in each share of that stretch; where and which way up is the shape's own and the beat's (a hash, not a clock)
     const c = book(HUNT_SPARK);

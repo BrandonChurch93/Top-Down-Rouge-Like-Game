@@ -27,6 +27,8 @@ import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { FLARE } from '../../../src/world/effects/flare';
 import { expectPaintStays, lightOver, raised } from './flare-pairs';
 import { dangerPalette } from '../../../src/world/marks/numbers';
+import { solidCircle } from '../../../src/sim/contract/index';
+import { fusionRow, run, still, weaponFixture } from '../../sim/weapons/helper';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -97,6 +99,54 @@ const PALETTES = ['default', 'red_green', 'blue_yellow'];
 /** Ticks of flight after which the trace is as long as it ever is. */
 const LONG = Math.ceil((HUNT.traceR * R) / STEP) + 1;
 const ARROW = packed(HUNT_ARROW)!;
+
+it('splits a Hunt volley at a shot barrier and a map face while the diving bird marks the shielded body', () => {
+  const row = fusionRow(HUNT_LOOK);
+  const fx = weaponFixture(HUNT_LOOK, row.rank, row.form);
+  const origin = fx.state.rider.pos;
+  const blocked = still(fx, 4, 0);
+  const clear = still(fx, 0, 3);
+  clear.hp /= 2;
+  blocked.hurtRadius = clear.hurtRadius = FALCON_R;
+  const bounds = { x0: null, x1: null, y0: null, y1: origin.y + 4 };
+  fx.state.field.bounds = bounds;
+  const stop = origin.x + 2;
+  fx.modules.field.raise!(fx.state, fx.ctx, {
+    shape: solidCircle(stop, origin.y, FALCON_R), owner: 'enemies', stopsShots: true, until: fx.state.clock.tick + HZ,
+  });
+  let barrier = false, wall = false, marked = false, landed = false;
+  for (let tick = 0; tick < HZ && !(barrier && wall && marked && landed); tick++) {
+    run(fx, 1);
+    const now = fx.state.clock.tick - 1;
+    for (const s of fx.state.shapes ?? []) {
+      if (s.phase !== 'live') continue;
+      const g = s.shape;
+      const common = { id: s.id, stateSince: s.from, until: s.until, what: s.what };
+      if (g.kind === 'capsule') {
+        const p = shaft(lay(base({ ...common, shape: g.kind, x: g.x0, y: g.y0, x2: g.x1, y2: g.y1, size: g.r, bounds }), now));
+        const head = (1 - p.ax!) * p.sx;
+        expect(p.y + Math.sin(p.rot) * head).toBeLessThanOrEqual(bounds.y1 + 1e-8);
+        if (near(g.y1, bounds.y1)) wall = true;
+        if (near(g.x1, stop - FALCON_R - g.r, 1e-6)) {
+          expect(p.x + Math.cos(p.rot) * head).toBeLessThanOrEqual(stop - FALCON_R);
+          barrier = true;
+        }
+      } else if (g.kind === 'circle' && !s.flight && near(g.x, blocked.pos.x)) {
+        const l = lay(base({ ...common, x: g.x, y: g.y, x2: origin.x, y2: origin.y, size: g.r }), now);
+        if (s.what === 'mark') {
+          expect(l.parts.find(p => p.shape === 'sector')).toMatchObject(blocked.pos);
+          marked = true;
+        } else {
+          expect(l.pics.find(p => p.frame === FALCON_FRAME)?.x).toBeCloseTo(blocked.pos.x);
+          landed = true;
+        }
+      }
+    }
+  }
+  expect({ barrier, wall, marked, landed }).toEqual({ barrier: true, wall: true, marked: true, landed: true });
+  expect(fx.hits.some(h => h.enemyId === clear.id && h.pierces)).toBe(true);
+  expect(fx.hits.some(h => h.enemyId === blocked.id && h.pierces)).toBe(false);
+});
 
 describe('The Wild Hunt in the weapons\' register', () => {
   it('has one line, named by the fusion\'s id of the data; the plan holds "all six fusions" down inside a danger mark (BALANCE-weapons.md l.1208), so the line says the word of a held look', () => {
