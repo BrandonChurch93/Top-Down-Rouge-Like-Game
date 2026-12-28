@@ -977,11 +977,15 @@ function fissureOf(it: WorldItem, card: Card): FissureAsk | null {
 }
 
 /**
- * The order notches an item's tell asks (notch.ts): so many as its `mark` says; 0 for every other item. A
+ * The order notches an item's tell asks (notch.ts): Ember Litany's beat or the count in its `mark`. A
  * mark that cannot hold them wears none (notch.ts, notchMarks).
  */
 function notchesOf(it: WorldItem): number {
-  return it.form === 'live' ? 0 : notchAsk(it.mark).count;
+  if (it.form === 'live') return 0;
+  // Ember Litany's rings share a tell clock, but the second pair lands later.
+  if (it.kind === 'hazard' && it.card === 'A5' && it.form === 'tell'
+    && (it.strikeBeat === 1 || it.strikeBeat === 2)) return it.strikeBeat;
+  return notchAsk(it.mark).count;
 }
 
 /**

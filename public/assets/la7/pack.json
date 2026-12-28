@@ -157,6 +157,13 @@
    "height": 1602,
    "bytes": 1166222,
    "sha256": "37830253131369a7da8e22ba881e6cc477b40ca47697ae1f4138c4a110b59a39"
+  },
+  {
+   "file": "arena-la7.webp",
+   "width": 54,
+   "height": 644,
+   "bytes": 63352,
+   "sha256": "e7f93a059534e7718adfbc0e9f9e38e6748fbf79755be43936ac099e6eb64334"
   }
  ],
  "parts": {
@@ -202,6 +209,11 @@
    "pxPerL": 98.534446
   },
   "field-la7-tough": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "arena-la7": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5824,6 +5836,160 @@
     "pipeline/art/tough_la7.py",
     "assets-src/field-la7/regular/enemy_la7_gorget_moth_tell.png"
    ]
+  },
+  "arena-la7/rim_0": {
+   "sheet": 20,
+   "x": 3,
+   "y": 3,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_1": {
+   "sheet": 20,
+   "x": 3,
+   "y": 73,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_2": {
+   "sheet": 20,
+   "x": 3,
+   "y": 143,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_3": {
+   "sheet": 20,
+   "x": 3,
+   "y": 213,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_4": {
+   "sheet": 20,
+   "x": 3,
+   "y": 283,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_5": {
+   "sheet": 20,
+   "x": 3,
+   "y": 353,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_6": {
+   "sheet": 20,
+   "x": 3,
+   "y": 423,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_7": {
+   "sheet": 20,
+   "x": 3,
+   "y": 493,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_8": {
+   "sheet": 20,
+   "x": 3,
+   "y": 591,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_9": {
+   "sheet": 20,
+   "x": 3,
+   "y": 619,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
+  },
+  "arena-la7/rim_10": {
+   "sheet": 20,
+   "x": 3,
+   "y": 563,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la7.py"
+   ]
   }
  },
  "looks": [
@@ -6375,7 +6541,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
-  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c"
+  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
+  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -6510,7 +6677,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2_tell.png": "5c4a77dacbf9c5a07907999e50b7dc286177e1b13b6d00fceb9e505a91f2b035",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
-  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c"
+  "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
+  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -6550,5 +6718,5 @@
    "memoryBytes": 6343920
   }
  },
- "memoryBytes": 61204932
+ "memoryBytes": 61344036
 }
