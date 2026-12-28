@@ -8,10 +8,34 @@ import * as stable from '../../../src/ui/binders/stable';
 import type { LayoutFile } from '../../../src/ui/layouts';
 import picker from '../../../src/ui/layouts/loadout/save_a_computer.json';
 import stall from '../../../src/ui/layouts/stable/locked_mount_computer.json';
+import plinth from '../../../src/ui/layouts/stable/stall_save_a_computer.json';
 import { composedOf } from './g2-kit';
 
 const boar = 'mount_giant_boar';
 const earned = () => ({ ...emptyKept(), unlocks: { weapons: [], mounts: [boar], cosmetics: [] } });
+
+it('Stable keeps the bow and every selected rank on the turned animal, not a solo horse painting', () => {
+  const bear = 'mount_war_bear';
+  const view = stable.viewOf({
+    ...emptyKept(), unlocks: { weapons: ['longbow'], mounts: [bear], cosmetics: [] },
+    loadout: { mount: bear, starter: 'longbow' }, look: { Armour: 'armour_lion_knight' },
+  });
+  const preview = { fire: 1, storm: 2, holy: 2 };
+  const draw = (turn: number) => {
+    const page = structuredClone(plinth) as LayoutFile;
+    stable.show(page.elements, { ...view, turn, preview });
+    wearBodies(page.elements);
+    const items = composedOf(page).items;
+    return items.filter(i => i.kind === 'rect' && (i.piece?.part === 'picture.' + bear || i.art?.address.includes('armour_lion_knight')));
+  };
+  const front = draw(0), turn = draw(45), left = draw(180);
+  expect(front[0]).toMatchObject({ piece: { part: 'picture.' + bear, starter: 'longbow', stages: preview } });
+  expect(turn[0]).not.toEqual(front[0]);
+  expect(turn[1]).not.toEqual(front[1]);
+  expect(left[0]).toMatchObject({ flip: 'h', piece: { starter: 'longbow', stages: preview } });
+  expect(left[1]).toMatchObject({ art: { address: 'assets/outfit/loadout/armour_lion_knight-left.webp' } });
+  expect(view.preview).toEqual({});
+});
 
 it('Loadout dims the locked portraits, then lights the earned Boar even before equipping it', () => {
   const page = structuredClone(picker) as LayoutFile;

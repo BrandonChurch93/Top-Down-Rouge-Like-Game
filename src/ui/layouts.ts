@@ -121,6 +121,9 @@ export interface LayoutElement {
    * (src/ui/binders/level_up.ts `wearFrame`); told on to the piece by src/ui/compose.ts.
    */
   wears?: string;
+  /** On the mounted figure only, never the catalogue tiles. */
+  starter?: string;
+  stages?: Readonly<Record<string, number>>;
   icon?: string;
   icon_h?: number;
   /** Where the icon stands by the words: left (the default), right or top (research/round7/compose/SCHEMA.md l.124). */

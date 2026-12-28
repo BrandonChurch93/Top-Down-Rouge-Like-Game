@@ -123,7 +123,9 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number]; wears?: string }
+export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages'> {
+  address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
+}
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -1760,7 +1762,12 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       const pt = scale * unitsPerPt(lay.family);
       const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
       let art: Art | null = null;
-      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...(el.wears !== undefined ? { wears: el.wears } : {}) };
+      const dress = {
+        ...(el.wears !== undefined ? { wears: el.wears } : {}),
+        ...(el.starter !== undefined ? { starter: el.starter } : {}),
+        ...(el.stages !== undefined ? { stages: el.stages } : {}),
+      };
+      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...dress };
       own = piece;
       if (stoodIn !== undefined) {
         // The piece alone, with no stand-in face and no rim under it: a clear face holds its place until the kit
@@ -1778,7 +1785,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
         const laid = artLaid(el, carried.screen_id);
-        if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...(el.wears !== undefined ? { wears: el.wears } : {}) };
+        if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
@@ -1824,7 +1831,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
         const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
         const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
-        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...((piece !== null || art !== null) && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...((piece !== null || art !== null) && flip !== null ? { flip } : {}), ...((piece !== null || art !== null) && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
         if (named !== undefined && part !== named) stoodAs.set(items[items.length - 1]!, named);
       }

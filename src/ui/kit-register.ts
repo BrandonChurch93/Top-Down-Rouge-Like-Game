@@ -573,10 +573,13 @@ export const COMMITTED_FAULTS: readonly string[] = read.faults;
  */
 /**
  * `wears`: the bought look the element says its part wears, by the look's data id (src/ui/layouts.ts
- * `LayoutElement.wears`; row O3262). Told and not drawn: `rowOf` and `lay` do not read it, and the part's own
- * row draws as before, until the kit holds the looks' pictures.
+ * `LayoutElement.wears`). Keep the mount's pose and fit independent of the
+ * selected cloth, carried weapon and mutation overlays drawn by the painter.
  */
-export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true; wears?: string }
+export interface Piece {
+  part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true;
+  wears?: string; starter?: string; stages?: Readonly<Record<string, number>>;
+}
 
 /**
  * How a part is put on the canvas. `slices`: the picture cut at `cut`, drawn `width` by `height` of its own

@@ -37,6 +37,16 @@ export function faceMount(el: LayoutElement, degrees: number): void {
   else delete el.flip;
 }
 
+/** Move the whole painting before fitting the rider's layers. Leave the
+ * foot line on the plinth and the portrait on its selection tile alone. */
+export function turnPlinth(el: LayoutElement, degrees: number): void {
+  if (!el.box || !degrees) return;
+  const [x, y, w, h] = el.box;
+  const yaw = degrees * Math.PI / 180;
+  const scale = 0.92 + 0.08 * Math.cos(yaw);
+  el.box = [x + w * ((1 - scale) / 2 + 0.035 * Math.sin(yaw)), y + h * (1 - scale), w * scale, h * scale];
+}
+
 /**
  * The kit's body of the thing an element lays whole (a picture of the planning's cache with no cut), or null: a
  * cut, a picture of another kind (an item's, a stage's of a mutation), or no such row of the register.

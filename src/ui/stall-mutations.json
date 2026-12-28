@@ -1,0 +1,152 @@
+{
+  "fx-trail/soft-ab": [
+    2,
+    2,
+    148,
+    155
+  ],
+  "fx-trail/front": [
+    152,
+    2,
+    148,
+    93
+  ],
+  "mount-destrier/blight-1-horse-halt-1": [
+    2,
+    159,
+    108,
+    87
+  ],
+  "mount-destrier/blight-2-horse-halt-1": [
+    112,
+    159,
+    108,
+    87
+  ],
+  "mount-destrier/blight-3-horse-halt-1": [
+    222,
+    159,
+    108,
+    87
+  ],
+  "mount-destrier/raised-wing": [
+    2,
+    248,
+    114,
+    64
+  ],
+  "mount-destrier/storm-3-mane-2": [
+    118,
+    248,
+    69,
+    59
+  ],
+  "mount-destrier/frost-3-horse-halt-1": [
+    189,
+    248,
+    34,
+    56
+  ],
+  "mount-destrier/storm-3-tail-2": [
+    225,
+    248,
+    82,
+    56
+  ],
+  "mount-destrier/far-wing": [
+    2,
+    314,
+    78,
+    56
+  ],
+  "mount-destrier/frost-2-horse-halt-1": [
+    82,
+    314,
+    23,
+    55
+  ],
+  "mount-destrier/steel-3-horse-halt-1:front": [
+    107,
+    314,
+    49,
+    54
+  ],
+  "mount-destrier/steel-3-horse-halt-1:rear": [
+    158,
+    314,
+    43,
+    54
+  ],
+  "mount-destrier/storm-2-mane-2": [
+    203,
+    314,
+    65,
+    51
+  ],
+  "mount-destrier/steel-2-horse-halt-1:rear": [
+    270,
+    314,
+    40,
+    49
+  ],
+  "mount-destrier/storm-2-tail-2": [
+    2,
+    372,
+    71,
+    45
+  ],
+  "mount-destrier/wing-folded-horse-halt-1": [
+    75,
+    372,
+    56,
+    45
+  ],
+  "mount-destrier/steel-2-horse-halt-1:front": [
+    133,
+    372,
+    36,
+    43
+  ],
+  "mount-destrier/storm-1-mane-2": [
+    171,
+    372,
+    58,
+    42
+  ],
+  "mount-destrier/steel-1-horse-halt-1": [
+    231,
+    372,
+    34,
+    41
+  ],
+  "mount-destrier/storm-1-tail-2": [
+    267,
+    372,
+    62,
+    32
+  ],
+  "mount-destrier/rayed-ring": [
+    2,
+    419,
+    53,
+    27
+  ],
+  "mount-destrier/frost-1-horse-halt-1": [
+    57,
+    419,
+    19,
+    24
+  ],
+  "mount-destrier/bright-halo": [
+    78,
+    419,
+    35,
+    9
+  ],
+  "mount-destrier/thin-halo": [
+    115,
+    419,
+    28,
+    7
+  ]
+}

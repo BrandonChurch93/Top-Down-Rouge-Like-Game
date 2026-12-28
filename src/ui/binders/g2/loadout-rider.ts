@@ -114,8 +114,7 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const left = x! + (w! - mw * scale) / 2;
   const top = y! + (h! - (mh + crown) * scale) / 2 + crown * scale;
   preview.box = [left, top, mw * scale, mh * scale];
-  // Only kit parts flip. Standalone mutation paintings stay in their original facing.
-  const mirror = !stage && preview.flip === 'h';
+  const mirror = preview.flip === 'h';
   const px = mirror ? mw - gx - 90 * ratio : gx - 150 * ratio;
   const cuts = dye && armour ? [body, armour + '-helm'] : [body];
   elements.splice(index + 1, 0, ...cuts.map(id => ({
