@@ -1,0 +1,1 @@
+Ivory War Bear, approved MO5-3 via `assets-src/ui-kit/lossless/kit/picture.mount_war_bear.webp`. Rider and lance removed; saddle, blanket and far paws reconstructed from the painted key. Paws articulated separately against `src/world/rider/rig.json`; 384×384 transparent RGBA at 192 px/L, origin (192,320), facing right.
