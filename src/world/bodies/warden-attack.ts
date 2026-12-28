@@ -1,0 +1,74 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { lordNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const RUSH = 'W1. Antler Rush, The Horned Warden';
+const liftTicks = () => ticksOf(lordNumber(RUSH, 'fork_L') * lordNumber(RUSH, 'pace_s') / lordNumber(RUSH, 'pace_L'));
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+
+// Brow sockets in the approved 320 x 234 cuts, before facing and body lean.
+// Only the open cut turns the skull back over the planted axe.
+export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number): void {
+  const { state, card, stateSince, until } = it;
+  if (card !== 'W1' && card !== 'W6') return;
+  if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  if (stateSince === undefined || until === undefined || !w || !h) return;
+  const now = sink.now ?? stateSince;
+  if (now < stateSince || now >= until) return;
+  const oak = card === 'W6', late = key.includes('_phase3');
+  const open = oak && state === 'recovery' && key.endsWith('_open');
+  const strike = state === 'strike';
+  if (!open && state !== 'tell' && !strike) return;
+  if (oak && !late) return;
+  const bx = open ? 202 : late ? (strike ? 218 : 200) : (strike ? 224 : 216);
+  const by = open ? 158 : late ? (strike ? 122 : 112) : (strike ? 87 : 94);
+  const face = Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
+  const u = (bx / 320 - .5) * w, v = (by / 234 - 1) * h;
+  const ox = x + u * c - v * s, oy = y + u * s + v * c;
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  const t = quiet ? .8 : (now - stateSince) / (until - stateSince);
+  // Resolve the world bearing in the signed cut. A high/low aim foreshortens
+  // the rack; its hinge stays on the skull even through the body's lean.
+  const pitch = Math.sin(it.angle - rot);
+  const forward = face * Math.cos(it.angle - rot);
+  let rake: number, spread: number, reach: number;
+  if (oak) {
+    const bow = ease((t - .23) / .62);
+    const lever = open ? ease((t - .52) / .48) : 0;
+    rake = open ? 1.85 - .94 * lever : strike ? 1.09 + .23 * ease(t * 3) : -.48 + 1.12 * bow;
+    rake += pitch * .19;
+    spread = .39;
+    reach = open ? 69 : strike ? 96 : 75 + 16 * bow;
+  } else {
+    // A wall can shorten the run. The fork is the last fixed travel time,
+    // not a fixed percentage of a full-length charge.
+    const lift = strike && !quiet ? ease(1 - (until - now) / liftTicks()) : 0;
+    const lower = strike ? 1 : ease((t - .22) / .62);
+    rake = -.97 + lower * .94 - lift * .62 + pitch * .55;
+    spread = .13 + lift * .16;
+    reach = 73 + 24 * lower;
+  }
+  // Sculpt each beam in the cut's own plane. Preserve the dark underside,
+  // the worn bronze ridge and narrow bone tips, including when mirrored.
+  function beam(a: number, b: number, d: number, e: number, r: number, tip = false) {
+    const dx = (d - a) * w / 320, dy = (e - b) * h / 234;
+    const mx = (a + d) * w / 640, my = (b + e) * h / 468;
+    const px = ox + c * mx - s * my, py = oy + s * mx + c * my;
+    const len = Math.hypot(dx, dy) / 2, angle = rot + Math.atan2(dy, dx);
+    const radius = r * h / 234;
+    sink.add('disc', px, py, len + radius, radius, angle, 0x21140f, 1);
+    sink.add('disc', px, py, len + radius * .55, radius * .68, angle, tip ? 0xd9ad69 : 0x87532a, 1);
+    sink.add('disc', px, py - radius * .28, len, radius * .19, angle, tip ? 0xffedc1 : 0xe7b767, 1);
+  }
+  for (const side of [-1, 1]) {
+    const a = rake + side * spread, ax = Math.cos(a), ay = Math.sin(a);
+    const length = reach * (side < 0 ? .91 : 1) * (.86 + .14 * forward);
+    const elbowX = ax * length * .54 - side * ay * 9, elbowY = ay * length * .54 + side * ax * 9;
+    beam(0, side * 4, elbowX, elbowY, 8);
+    beam(elbowX, elbowY, ax * length, ay * length, 5, true);
+    beam(elbowX, elbowY, elbowX + ax * 18 - side * ay * 21, elbowY + ay * 18 + side * ax * 21, 4, true);
+  }
+}

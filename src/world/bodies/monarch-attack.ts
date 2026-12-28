@@ -1,0 +1,87 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { lordNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const monarch = 'enemy_la6_the_ashen_monarch';
+const draught = 'A7. Last Draught, The Ashen Monarch';
+const firstOff = ticksOf(lordNumber(draught, 'firstOff_s'));
+const secondOn = ticksOf(lordNumber(draught, 'secondOn_s'));
+const sparks = ticksOf(lordNumber('A1. Furnace Lance, The Ashen Monarch', 'sparks_s'));
+const iron = 0x140f10;
+
+export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  if (it.look !== monarch || it.deadAt !== undefined || it.flags & (FLAG.open | FLAG.stunned | FLAG.leaving)) return;
+  const tell = it.state === 'tell';
+  if (!tell && it.state !== 'strike') return;
+  const lance = it.card === 'A1';
+  if (!lance && it.card !== 'A7') return;
+  if (!key.endsWith('/' + monarch + (lance ? '_' : '_phase3_') + it.state)) return;
+  const start = it.stateSince, end = it.until, now = sink.now ?? start;
+  if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
+  const t = now - start, phase = t / (end - start);
+  const quiet = !!(it.flags & FLAG.reduceMotion) || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const fire = quiet ? 0xf39843 : 0xffdb83;
+  // All four action canvases share a 508 x 264 footprint. Work inside the
+  // painted metal, with the same stretch, lean and signed width as the cut.
+  const sx = w/508, sy = h/264, scale = Math.min(Math.abs(sx), sy);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  function seam(px: number, py: number, length: number, depth: number, angle: number, colour: number) {
+    const u = (px - 254)*sx, v = (py - 264)*sy;
+    const a = Math.atan2(sy*Math.sin(angle), sx*Math.cos(angle));
+    sink.add('disc', x + c*u - s*v, y + s*u + c*v, length*scale, depth*scale, rot + a, colour, 1);
+  }
+
+  if (lance) {
+    // At a shortened rim stop the last sparks_s still belong to the censer.
+    if (!tell && end - now <= sparks) {
+      const aperture = quiet ? 1 : (end - now)/sparks;
+      for (let i = -1; i <= 1; i++) {
+        const px = 388 + i*9, py = 201 - i*3;
+        seam(px, py, 12, 5, 1.2, iron);
+        seam(px, py, 6 + 4*aperture, 3, 1.2, fire);
+      }
+      return;
+    }
+    // Successive spiral flutes catch fire from the gauntlet to the point.
+    const charge = quiet || !tell ? 1 : Math.min(1, phase*1.25);
+    const tip = tell ? 489 : 498, base = tell ? 202 : 313;
+    const height = tell ? 124 : 146;
+    const reach = (tip - base - 16)*charge + 16;
+    const mid = base + reach/2;
+    const row = height + (mid - base)*(tell ? 0.012 : 0.032);
+    seam(mid, row, reach/2, 4, tell ? 0.012 : 0.032, 0xc13a11);
+    seam(mid, row, reach/2, 2.4, tell ? 0.012 : 0.032, fire);
+    for (let i = 0; i < 7; i++) {
+      const px = base + (tip - base - 42)*i/7;
+      if (px >= base + reach) break;
+      const py = height + (px - base)*(tell ? 0.012 : 0.032);
+      seam(px, py, 9, 3.5, 0.94, iron);
+      seam(px + 2, py, 8, 2, 0.94, fire);
+    }
+    return;
+  }
+
+  // The cuirass is a split bellows. Its three pairs of overlapping plates
+  // lift from the waist up twice, then exhaust under one shoulder at a time.
+  // His left is canvas right before mirroring. Both banks shut in the pause.
+  const breath = quiet ? 1 : Math.sin(Math.PI * ((phase*2) % 1));
+  for (const side of [-1, 1]) {
+    const active = side === 1 ? t < firstOff : t >= secondOn;
+    const stroke = side === 1 ? t/firstOff : (t - secondOn)/Math.max(1, end - start - secondOn);
+    for (let i = 0; i < 3; i++) {
+      const lift = tell ? Math.max(0, Math.min(1, 1.5*breath - i*0.25))
+        : active ? (quiet ? 1 : 1 - stroke*0.65) : 0;
+      const px = 269 + side*(9 + i*1.8) - i*2;
+      const py = 103 - i*10 + side*2;
+      const tilt = -side*0.46;
+      seam(px, py, 11 + i*2, 6.4, tilt, iron);
+      if (lift > 0) {
+        seam(px, py, 9 + i*2, 4.5*lift, tilt, 0xf06519);
+        seam(px, py, 7 + i*2, 2.7*lift, tilt, fire);
+      }
+      seam(px, py - 4*lift, 10 + i*2, 1.7, tilt, 0x986347);
+    }
+  }
+}
