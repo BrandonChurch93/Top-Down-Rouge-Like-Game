@@ -12,11 +12,13 @@ const ease = (t: number) => t*t*(3 - 2*t);
  * Return a single transform for the picture and its hit silhouette. */
 export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== drake || item.deadAt !== undefined ||
-      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
+  if (item.kind !== 'enemy' || item.look !== drake || item.deadAt !== undefined ||
+      (item.form !== 'regular' && item.form !== 'elite' && !recruit) ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving)) return;
   const { state, stateSince, until } = item;
   if (!item.card && state === undefined) {
-    if (item.kind !== 'enemy' || item.pale !== undefined || item.heldSince !== undefined ||
+    if (item.flags & FLAG.untargetable || item.pale !== undefined || item.heldSince !== undefined ||
         item.glamour || sink.now === undefined || !w || !(h > 0)) return;
     const base = (key.startsWith('field-la6-tough/') ? 'field-la6-tough/' : 'field-la6/') + drake;
     if (key !== base && key !== base + '_stride') return;
@@ -39,6 +41,8 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
   const t = now - stateSince, duration = until - stateSince;
+  // The committed dive can lose targetability before the claws reach the disk.
+  if (item.flags & FLAG.untargetable && !(state === 'strike' && t < descent)) return;
   const c = Math.cos(rot), s = Math.sin(rot);
   if (state === 'tell') {
     // W1 lift the spars, W2 bank back, W3 hold the swept wing above
