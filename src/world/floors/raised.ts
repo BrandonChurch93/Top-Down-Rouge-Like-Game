@@ -218,6 +218,20 @@ export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSin
   sink.picture(frame, item.x, item.y - up, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
 };
 
+// Only the two rooted endpoints block movement, never the vine between them.
+const thornStake: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const thorn = 'fx-thorn/thorn';
+  const fern = 'floor-la2/growth_7';
+  const width = 2 * item.size;
+  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, 0, alpha);
+  if (frameInfo(thorn)) {
+    sink.picture(thorn, item.x, item.y, width * 2.6, width, -Math.PI / 2, WHITE, alpha, 0.16, 0.5);
+  }
+  sink.picture(fern, item.x, item.y, width, width, 0, WHITE, alpha, 0.5, 0.8);
+};
+
 // Bellside Sinkhole is a harmless obstruction. Keep the spiral still and dark,
 // unlike the bright moving Mire effect, and keep the passable lip clear.
 const sinkhole: WorldPainter = (item, sink) => {
@@ -337,6 +351,7 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
  * land's raised things take their own land's pictures (the lead's ruling of Dec 5, 2026, 9:02 AM MT, (7)).
  */
 export function paintRaisedSolids(): void {
+  paint('la2', 'solid', RAISED.look, 'stake', thornStake);
   paint('la3', 'solid', RAISED.look, 'disk', sinkhole);
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
   paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);

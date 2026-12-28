@@ -1415,8 +1415,8 @@ export const LOOKS = {
 
 /** The painter of src/world/ for a thing, or null: the scene then lays its stand-in. */
 export function painterOf(it: DrawItem): WorldPainter | null {
-  if (it.kind === 'solid' && it.look === BARRIER && it.form === '' && it.what === 'disk') {
-    return lookFor('solid', BARRIER, 'disk') ?? lookFor(it.kind, it.look, it.form);
+  if (it.kind === 'solid' && it.look === BARRIER && it.form === '' && (it.what === 'disk' || it.what === 'stake')) {
+    return lookFor('solid', BARRIER, it.what) ?? lookFor(it.kind, it.look, it.form);
   }
   return lookFor(it.kind, it.look, it.form);
 }
