@@ -1,0 +1,78 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { endingSeen } from '../../src/app/roads';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { buildModules, levelId, ticksOf, type Modules } from '../../src/sim/index';
+import { lordSection } from '../../src/sim/boss/lords/numbers';
+import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
+import { TO_MAP } from '../../src/ui/binders/credits';
+import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
+import { CONTINUE } from '../../src/ui/binders/results';
+import { LANDS } from '../../src/ui/binders/world_map';
+import { COMMITTED } from '../../src/ui/kit-register';
+import { composedOf } from '../ui/binders/g2-kit';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { layoutFile, SEED, windowOf } from './helpers';
+
+// Accelerate only the blows. The real boss module owns the phase gates, death,
+// lordKilled event and award. Do not inject a win, a receipt or a pending ending.
+function finalFight(): Modules {
+  const modules = buildModules();
+  const boss = modules.boss;
+  return { ...modules, boss: { ...boss, move(state, ctx) {
+    boss.move(state, ctx);
+    const fight = state.boss;
+    if (fight?.stage !== 'fight') return;
+    const body = state.enemies.find((e) => e.id === fight.enemyId && e.targetable && !e.gone);
+    if (body) boss.damage(state, ctx, body, { enemyId: body.id, amount: body.maxHp, weapon: state.meta.start.loadout.starter, crit: false });
+  } } };
+}
+
+it('LA8.10: the last lord grants the mount, shows the painted finale and saves campaign credit after Credits', async () => {
+  const store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store) });
+  await saves.open();
+  const last = LANDS.at(-1)!;
+  const level = last.levels.at(-1)!.level;
+  const id = levelId({ land: last.number, level });
+  expect(id).toBe('LA8.10');
+  await saves.changeAccount((draft) => {
+    for (const land of LANDS) draft.clears[land.code] = land.levels.map((row) => row.level).filter((n) => land !== last || n !== level);
+  });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: finalFight });
+  core.rideAt(id, true);
+  const state = core.state()!;
+  const data = core.data.level(id);
+  const index = data.fights.findIndex((fight) => fight.row.lord);
+  state.fightsDone = data.fights.slice(0, index).map((_, i) => i);
+  state.clock.wave = ticksOf(data.fights[index]!.atS) - 1;
+  for (let i = 0; !state.run.end && i < ticksOf(data.lengthS); ++i) if (!core.step()) break;
+  const lord = lordSection(core.data, last.number);
+  expect(state.stats.lordKilled?.card).toBe(lord.name);
+  expect(core.screen().id).toBe('victory');
+  await saves.retry();
+  expect(saves.account().pending).toMatchObject([{ mount: lord.mount, ending: true }]);
+  expect(core.act(CONTINUE)).toBe('screen');
+  expect(core.screen().id).toBe('mount_won');
+  expect(core.act(REVEAL)).toBe('screen');
+  for (const [screen, action] of [['campaign_ending', END], ['credits', TO_MAP]] as const) {
+    expect(core.screen().id).toBe(screen);
+    const file = layoutFile(screen, core.screen().moment!, core.layout().family);
+    const page = composedOf(file, file.elements, { overScene: core.state() !== null, cut: (part) => Object.hasOwn(COMMITTED.parts, part) });
+    const art = page.items.flatMap((item) => item.kind !== 'text' && item.piece?.part.startsWith('art.ending.') ? [item.piece.part] : []);
+    expect(art, screen).toEqual([`art.ending.${file.shape}`]);
+    expect(page.controls.some((c) => c.id === action && c.enabled)).toBe(true);
+    expect(core.act(action)).toBe('screen');
+  }
+  expect(core.screen().id).toBe('world_map');
+  await saves.retry();
+  const reopened = createSaves({ door: memoryDoor(store) });
+  await reopened.open();
+  const account = reopened.account();
+  expect(endingSeen(account)).toBe(true);
+  expect(account.pending).toEqual([]);
+  expect(account.clears[last.code]).toContain(level);
+  expect(account.unlocks.mounts).toContain(lord.mount);
+  expect(Object.values(account.receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
+}, RIDES_LOOP_MS);
