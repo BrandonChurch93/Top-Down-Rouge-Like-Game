@@ -13,6 +13,9 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { dressPreview } from './g2/loadout-rider';
+import { mountedFigure } from './g2/portraits';
+import { firstRide } from './g2/ride';
 import { layLines, topIn } from './g2/row-lines';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
@@ -23,6 +26,7 @@ export const screens = ['outfitter'] as const;
 
 /** What the Outfitter shows of the account. */
 export interface OutfitView {
+  loadout?: NonNullable<Kept['loadout']>;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
@@ -316,11 +320,25 @@ function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
   art.picture = picture(picked.id);
   art.fit = 'contain';
   // One painted profile per look. Foreshorten on the turn, keeping its feet on the plinth.
-  if (!art.box || !turnOf(view)) return;
-  const [x, y, w, h] = art.box;
-  const yaw = turnOf(view) * Math.PI / 180;
-  const scale = 0.91 + 0.09 * Math.cos(yaw);
-  art.box = [x + w * ((1 - scale) / 2 + 0.04 * Math.sin(yaw)), y + h * (1 - scale), w * scale, h * scale];
+  if (art.box && turnOf(view)) {
+    const [x, y, w, h] = art.box;
+    const yaw = turnOf(view) * Math.PI / 180;
+    const scale = 0.91 + 0.09 * Math.cos(yaw);
+    art.box = [x + w * ((1 - scale) / 2 + 0.04 * Math.sin(yaw)), y + h * (1 - scale), w * scale, h * scale];
+  }
+  // The catalogue tiles include a painted lance. On the plinth only,
+  // use the equipped mount and dress its rider without a second weapon.
+  const cloth = view.tab === 'horse_cloth';
+  if (view.tab === 'armour' || view.tab === 'dyes' || cloth) {
+    const { mount, starter } = view.loadout ?? firstRide();
+    mountedFigure(art, mount, turnOf(view));
+    Object.assign(art, { starter });
+    if (cloth) art.wears = picked.id;
+    dressPreview(elements, art, mount, {
+      Armour: view.tab === 'armour' ? picked.id : original,
+      Dyes: view.tab === 'dyes' ? picked.id : cloth ? wornOf(view, 'dyes')?.id ?? 'dye_default' : 'dye_default',
+    });
+  }
 }
 
 // A file is composed on one tab, so the new save is shown on the tab the file is composed on.
@@ -349,6 +367,7 @@ export function viewOf(account: Kept, was?: OutfitView): OutfitView {
   for (const tab of LOOK_TABS) { const id = account.look[kindOf(tab) ?? '']; if (id !== undefined) worn[tab] = id; }
   return {
     gold: account.gold,
+    ...(account.loadout && { loadout: account.loadout }),
     tab: was?.tab ?? LOOK_TABS[0] ?? '',
     picked: was?.picked ?? null,
     owned: [...account.unlocks.cosmetics],
