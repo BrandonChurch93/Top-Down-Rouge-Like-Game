@@ -7,10 +7,13 @@ import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { made, step } from '../sim/weapons/made_loop';
 import { recorder } from './marks/raster';
 
-it('rims the Thane’s guards individually as Counting Howl reaches them and clears on her death', () => {
-  const packs = ['common', 'la2'].map(p =>
+it.each([
+  { level: 'LA2.3', land: 'la2', boss: 'Thane' },
+  { level: 'LA7.4', land: 'la7', boss: 'Hollow Herald' },
+] as const)('rims the $boss’s guards individually as the gust reaches them and clears on death', ({ level, land }) => {
+  const packs = ['common', land].map(p =>
     JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);
-  const run = made('LA2.3', null);
+  const run = made(level, null);
   const { state, ctx } = run.sim;
   const scene = new SceneModel();
   state.due.bossWarning = 1;
