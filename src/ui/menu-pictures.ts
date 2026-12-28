@@ -99,6 +99,9 @@ const TILE = 'tile ';
 const GROUND = { screen: 'land_view', name: 'backdrop (painted art)' } as const;
 const WELL = { screen: 'UI76', head: 'mount art ' } as const;
 const WON_GROUND = { screen: 'UI81', head: 'scene: land painting ' } as const;
+// The reward binder requests one whole painting on demand. The Stable's kit pieces
+// have already been released by the time the lord falls.
+export const WON_MOUNT = 'mount reveal ';
 /**
  * The saved run's land on the Resume card and on the panel of the saved run (O1598; src/ui/binders/
  * resume_panel.ts `LAND_PICTURE` puts the saved run's own land in the picture's name): by the names the carried
@@ -108,7 +111,7 @@ const CARD = /^(?:saved run|Resume card) picture, /;
 const laidWhole = (name: string, screen: string | undefined): boolean =>
   name === PLINTH || name.startsWith(MARKER) || name.startsWith(TILE) || CARD.test(name)
   || (screen === GROUND.screen && name === GROUND.name) || (screen === WELL.screen && name.startsWith(WELL.head))
-  || (screen === WON_GROUND.screen && name.startsWith(WON_GROUND.head));
+  || (screen === WON_GROUND.screen && (name.startsWith(WON_GROUND.head) || name.startsWith(WON_MOUNT)));
 
 /**
  * The address of a row's file by the row's name: the menus' pack first, then the kit; null where neither holds it.

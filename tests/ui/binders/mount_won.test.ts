@@ -7,6 +7,8 @@ import { BUILT, LONGEST, MOUNTS, WON, bind, landOfMount, longestNamed, momentOf,
 import { find, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
+import { addressOf, COMMITTED } from '../../../src/ui/kit-register';
+import { artLaid } from '../../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/mount_won';
@@ -50,8 +52,11 @@ describe('the binder of Mount won', () => {
       expect(momentOf({ mount }, MOMENTS)).toBe(moment);
       const elements = boundOf(file);
       expect(said(named(elements, 'mount name word')!)).toBe(caps(mount));
-      // The composed words are the data's own: the binder changes nothing a file already says rightly.
-      expect(elements).toEqual(ruled(file.elements));
+      const figure = named(elements, `mount reveal ${mount}`)!;
+      expect(mountOn(elements)).toBe(mount);
+      expect(artLaid(figure, file.screen_id)).toEqual({ address: addressOf(COMMITTED.parts[`picture.${mount}`]!.file), fit: 'contain' });
+      const unchanged = (el: LayoutElement) => !el.name.startsWith('mount art ') && !el.name.startsWith('mount reveal ') && !el.name.startsWith('PLACEHOLDER reveal painting');
+      expect(elements.filter(unchanged)).toEqual(ruled(file.elements).filter(unchanged));
       expect(find(elements, (el) => el.name.startsWith('scene: land painting '))!.name.endsWith(` ${landOfMount(mount)}`)).toBe(true);
     }
   });
