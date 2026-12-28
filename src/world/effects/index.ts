@@ -51,6 +51,7 @@ import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK, outriderRibbon, outriderSnap } f
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
+import { stormwardJump } from './stormward';
 import { DUST_CLOUD_LOOK, dustCloud } from './cloud';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
@@ -389,6 +390,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     huntMark: (s) => huntMark(s, settingNumber('weapon_ground_alpha_max')),
     ice: (s) => iceRing(book, s),
     shatter: (s) => iceShatter(book, s, proseNumber('status_icon_L')),
+    stormwardJump: (s) => stormwardJump(book, s),
   }, effects, shapeFacts());
 }
 

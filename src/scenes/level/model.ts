@@ -875,13 +875,13 @@ export class SceneModel {
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
   /**
-   * The shatters of the Frostfire Maelstrom that show (kinds.ts, MAELSTROM_SHATTER): for each beat `shatter`
-   * of the weapon its tick by the marks' own count (stoodBefore), the rules' own tick of it, its place, its
+   * Fusion impacts without a hit shape: Frostfire shatters and Stormward jumps/returns share a bounded
+   * list. Keep the tick by the marks' own count (stoodBefore), the rules' own tick of it, its place, its
    * slot and the slot's form, and the id of its item; the oldest first. One whose life is spent is dropped
    * at the next beat; at the cap of the marks (EFFECT_CAP) the oldest gives way.
    */
-  private shatters: { born: number; tick: number; x: number; y: number; slot: number; form: string; id: number }[] = [];
-  private shatterCount = 0;
+  private fusionImpacts: { look: string; beat: string; life: number; born: number; tick: number; x: number; y: number; slot: number; form: string; id: number }[] = [];
+  private impactCount = 0;
   /**
    * THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the rules' tick of the
    * last event `weaponFired` of the Holy line (`fired`, -1: none), and the last SWEEP: its tick by the
@@ -1533,8 +1533,8 @@ export class SceneModel {
     this.gateAtWorldTick = 0;
     this.stoodBefore = 0;
     this.chargeBlock.born = -1;
-    this.shatters.length = 0;
-    this.shatterCount = 0;
+    this.fusionImpacts.length = 0;
+    this.impactCount = 0;
     this.wing.fired = -1;
     this.wing.born = -1;
     this.wing.tick = -1;
@@ -2696,17 +2696,18 @@ export class SceneModel {
           if (e.way !== undefined) fx.angle = e.way;
           break;
         }
-        // The Holy line fired (kinds.ts, WING_LOOK): whether it was a sweep of the wings is told by the
-        // shapes of the same tick (tick, wingSwept): the line fires at a Radiant Glory's flash too.
-        // A foe shattered by the Frostfire Maelstrom (kinds.ts, MAELSTROM_SHATTER): one show at the beat's
-        // place from this tick, for the scene's burst life.
-        if (e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) {
+        // A jump or lone-target return has a hit position but no strike circle of its own.
+        if ((e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
+            (e.weapon === 'stormward_snares' && e.beat === 'jump')) {
           const born = e.tick + this.stoodBefore;
-          while (this.shatters.length > 0 && (this.shatters[0]!.born + this.life.burst <= born || this.shatters.length >= EFFECT_CAP)) this.shatters.shift();
-          this.shatters.push({ born, tick: e.tick, x: e.pos.x, y: e.pos.y, slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.shatterCount });
-          this.shatterCount = (this.shatterCount + 1) % EFFECT_CAP;
+          const life = e.beat === 'jump' ? this.life.spark : this.life.burst;
+          const impacts = this.fusionImpacts;
+          while (impacts.length && (impacts[0]!.born + impacts[0]!.life <= born || impacts.length >= EFFECT_CAP)) impacts.shift();
+          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: e.pos.x, y: e.pos.y, slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.impactCount });
+          this.impactCount = (this.impactCount + 1) % EFFECT_CAP;
           break;
         }
+        // The Holy line fired: the shapes of the same tick distinguish a sweep from a Radiant Glory flash.
         if (e.weapon === WING_LOOK) { this.wing.fired = e.tick; break; }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
         const b = this.chargeBlock;
@@ -6164,23 +6165,21 @@ export class SceneModel {
       it.facing = 1;
       it.t = clamp01((blockAge + a) / this.life.spark);
     }
-    // THE SHATTERS OF THE FROSTFIRE MAELSTROM (kinds.ts, MAELSTROM_SHATTER): one item each, over the bodies and
-    // the knight as every other shape, by the marks' own count as the block is, and only where a painter
-    // answers the weapon's look.
+    // Show each fusion impact above the struck body, only where a painter answers the weapon's look.
     if (!reach && layer === SHAPE_LAYER.over) {
-      for (const s of this.shatters) {
+      for (const s of this.fusionImpacts) {
         const age = now + stood - s.born;
-        if (age < 0 || age >= this.life.burst || !lookFor('shape', MAELSTROM_LOOK, s.form)) continue;
+        if (age < 0 || age >= s.life || !lookFor('shape', s.look, s.form)) continue;
         const it = this.item('shape', s.id, s.x, s.y, 0);
         it.x2 = rx; it.y2 = ry;
-        it.look = MAELSTROM_LOOK;
+        it.look = s.look;
         it.form = s.form;
         it.value = s.slot;
         it.shape = MAELSTROM_SHATTER_SHAPE;
-        it.state = MAELSTROM_SHATTER;
+        it.state = s.beat;
         it.stateSince = s.tick;
         it.facing = 1;
-        it.t = clamp01((age + a) / this.life.burst);
+        it.t = clamp01((age + a) / s.life);
       }
     }
     // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
