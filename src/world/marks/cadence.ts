@@ -18,10 +18,14 @@ export function cadence(sink: WorldSink, x: number, y: number, r: number, t: num
     const px = x + ux * reach - uy * drift, py = y + uy * reach + ux * drift;
     const span = r * (.048 + .038 * Math.sin(Math.PI * u));
     const alpha = Math.min(1, (1 - t) * 4) * (t < lag ? .45 : 1);
-    // Highdawn inlay: bronze silhouette, two short gilt arms and a bone tip.
-    sink.add('diamond', px, py, .52 * span, span, 0, NEUTRAL.outer, alpha);
-    sink.add('diamond', px, py, .45 * span, .82 * span, Math.PI / 2, NEUTRAL.outer, alpha);
-    sink.add('diamond', px, py, .29 * span, .63 * span, Math.PI / 2, 0xffc05d, alpha);
-    sink.add('diamond', px, py, .32 * span, .78 * span, 0, NEUTRAL.aura, alpha);
+    cadenceStar(sink, px, py, span, alpha);
   }
+}
+
+/** The same Highdawn inlay on the eight faces and on the linked statues. */
+export function cadenceStar(sink: WorldSink, x: number, y: number, span: number, alpha: number): void {
+  sink.add('diamond', x, y, .52 * span, span, 0, NEUTRAL.outer, alpha);
+  sink.add('diamond', x, y, .45 * span, .82 * span, Math.PI / 2, NEUTRAL.outer, alpha);
+  sink.add('diamond', x, y, .29 * span, .63 * span, Math.PI / 2, 0xffc05d, alpha);
+  sink.add('diamond', x, y, .32 * span, .78 * span, 0, NEUTRAL.aura, alpha);
 }

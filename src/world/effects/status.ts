@@ -21,6 +21,7 @@ import type { FrameBook, FrameFacts } from './steel';
 import { BIG_FORMS } from './steel';
 import { settingWord } from '../../data/index';
 import { NEUTRAL, paintNumbers } from '../marks/numbers';
+import { cadenceStar } from '../marks/cadence';
 import { widths } from '../marks/paint';
 
 /** The scene's kind for the three (src/contracts/world.ts, WorldKind, from SCENE 29 on). */
@@ -354,6 +355,9 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
         sink.add('tri', from.x + (Math.cos(t.rot) * len) / 2, from.y + (Math.sin(t.rot) * len) / 2, len, tall, t.rot, inner ? cloth : NEUTRAL.outer, a);
       }
     }
+    // Cap the staff rather than covering the cloth or pointing at the floor.
+    if (item.card === 'Harmonic Cadence, Chime Caller')
+      cadenceStar(sink, fx, top - sizeL * .19, sizeL * .51, a);
     if (pulse < 0) return;
     // the pulse: bone lozenges over the staff's top, climbing and going out; nothing on the floor (RULED 6)
     const m = sizeL * p.mote;

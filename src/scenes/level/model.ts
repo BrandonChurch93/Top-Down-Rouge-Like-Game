@@ -5705,6 +5705,11 @@ export class SceneModel {
         st.form = e.form;
         st.until = e.rallyUntil;
         st.stateSince = e.rallyRefreshedAt;
+        // The link outlasts the cast. Its actual source, not distance to
+        // the old octagon, distinguishes Cadence from an ordinary Rally.
+        const by = e.ai['rallyBy'];
+        if (typeof by === 'number' && enemyById(state, by)?.body === 'enemy_la8_chime_caller')
+          st.card = 'Harmonic Cadence, Chime Caller';
       }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.
