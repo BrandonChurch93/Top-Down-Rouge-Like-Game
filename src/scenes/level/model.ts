@@ -25,8 +25,8 @@ import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
-import { CINDER_FALL } from '../../world/marks/cinder-fall';
-import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { CINDER_FALL } from '../../world/marks/cinder-card';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -78,6 +78,7 @@ import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
+import { kitCard } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST } from '../../world/marks/shatter-shards';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -4249,6 +4250,8 @@ export class SceneModel {
     it.swordFacing = undefined;
     it.swordAim = undefined;
     it.bowShot = undefined;
+    it.lanceAngle = undefined;
+    it.lanceRider = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
@@ -5944,6 +5947,19 @@ export class SceneModel {
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
     if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a);
+    if (r.starterId === 'knight_lance') {
+      r.lanceAngle = aimAngle(state);
+      for (let i = underKnight; i < endOfWeapons; i++) {
+        const lane = this.pool[i]!;
+        // Sunderlance keeps the starter id. Charge replaces it and may
+        // also list a waiting shield lane that isn't the thrust.
+        if ((lane.look !== 'knight_lance' && lane.look !== CHARGE_LOOK) || lane.shape !== 'capsule' ||
+            lane.endAt !== undefined || lane.state === CHARGE_ARMED) continue;
+        r.lanceAngle = Math.atan2(lane.y2 - lane.y, lane.x2 - lane.x);
+        if (lane.state === SHAPE_LIVE) lane.lanceRider = r;
+        break;
+      }
+    }
     // Follow only the current sector, never a lingering flash of a previous cut.
     if (r.starterId === 'greatsword') {
       for (const sh of state.shapes ?? NO_SHAPES) {
@@ -5966,7 +5982,9 @@ export class SceneModel {
     if (r.starterId === FLAIL_LOOK) {
       for (let i = underKnight; i < endOfWeapons; i++) {
         const it = this.pool[i]!;
-        if (it.look !== FLAIL_LOOK || it.shape !== 'circle') continue;
+        // Comet's thrown fireballs are circles too. Only the orbiting iron gets a chain.
+        if (it.shape !== 'circle' || it.endAt !== undefined) continue;
+        if (it.look !== FLAIL_LOOK && !(it.look === COMET_LOOK && it.size < num('f_comet_blast_radius_L'))) continue;
         it.flailRider = r;
         // An evolved pair turns one handle. Sample the first displayed ball, not a
         // separate attack clock or the sum of two opposing pulls.
@@ -7170,6 +7188,21 @@ export class SceneModel {
       else if (flight !== undefined) it.from = flight.mouth;
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
+      // On short Cinder Beads, boltOn turns the clipped end slice across
+      // the lane to keep its full width. Its ends are no longer a path.
+      // The locked capsule is symmetric about the mouth-to-wall midpoint.
+      if (it.by === 'enemy_la6_ruin_arbalester' && h.mouth && h.mark?.kind === 'boltLine' &&
+          h.mark.shape.kind === 'capsule' && h.attack === kitCard('M2').name) {
+        const line = h.mark.shape;
+        if (s.r < line.r || stepL === 0) {
+          const x = line.x0 + line.x1 - h.mouth.x, y = line.y0 + line.y1 - h.mouth.y;
+          it.angle = Math.atan2(y - h.mouth.y, x - h.mouth.x);
+          it.lineEnd = { x, y };
+          it.x = it.x2 = (s.x0 + s.x1) / 2;
+          it.y = it.y2 = (s.y0 + s.y1) / 2;
+          it.flown = h.flown;
+        }
+      }
       shape = s.kind;
     } else if (s.kind === 'box' && shot) {
       // A box that is a shot (footprint.ts, isShot: the front of a bolt line that travels; lent to the lords'

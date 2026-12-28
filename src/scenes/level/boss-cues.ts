@@ -1,5 +1,7 @@
 import type { BossFight, Enemy, State } from '../../sim/contract/index';
 import { runnerOwn } from '../../sim/boss/runner';
+import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
+import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
@@ -43,8 +45,40 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la2_briar_huntmistress' && it.card === 'M2' && fight.own.marksman &&
+      (it.state === 'tell' || it.state === 'strike')) {
+    // The act aims at the newest lock. At release the bow must recoil along
+    // the firing line instead, even when two later warnings already exist.
+    let firing: Shot | undefined;
+    for (const shot of marksmanOwn(fight).shots) {
+      if (shot.attack === 'burst' && shot.liveAt <= now && now < shot.endAt &&
+          (!firing || shot.liveAt > firing.liveAt)) firing = shot;
+    }
+    if (firing) it.angle = Math.atan2(firing.y1 - firing.y0, firing.x1 - firing.x0);
+    it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+  }
+  if (it.look === 'enemy_la7_lantern_courtier' && it.card === 'M2' && fight.own.marksman &&
+      (it.state === 'tell' || it.state === 'strike')) {
+    // Show the newest lock, then fire in lock order. Spent pieces leave the
+    // queue; every remaining piece still carries the original bow mouth.
+    const { shots, burst } = marksmanOwn(fight);
+    const shot = shots.find(s => s.attack === 'burst' && (it.state === 'strike' || s.nth === burst.shown - 1));
+    if (shot) {
+      const dx = (shot.bent?.mx ?? shot.x0) - e.pos.x;
+      const dy = (shot.bent?.my ?? shot.y0) - e.pos.y;
+      if (Math.abs(dx) > facingDeadShare() * Math.hypot(dx, dy)) it.facing = dx < 0 ? -1 : 1;
+      it.run = shot.nth;
+      it.arc = shot.bent ? (shot.nth % 2 ? -1 : 1) : 0;
+    }
+  }
   if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
     it.run = skylordOwn(fight).dive;
+  }
+  if (it.look === 'enemy_la3_bloodfen_mosquito_queen' && it.card === 'S4' &&
+      it.state === 'strike' && fight.own.skylord) {
+    // The act retains the first aim. Only a committed bank replaces the live lane.
+    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
+    it.angle = Math.atan2(y1 - y0, x1 - x0);
   }
   if (it.card === 'Bo1' && it.state === 'tell' && fight.own.bombardier) {
     it.lobThrown = bombardierOwn(fight).lob.thrown;

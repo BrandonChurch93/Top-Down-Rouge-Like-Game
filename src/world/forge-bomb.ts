@@ -1,10 +1,12 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { kitCardNumber, settingNumber } from '../data/index';
+import { kitCardNumber } from '../data/index';
+import { bombardierOwn } from '../sim/boss/bombardier';
+import { cannonMuzzle } from './bodies/release-la6';
 import { CROSSFIRE_KEY } from '../sim/boss/bombardier-la6';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
 
-type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const ink = 0x100e12, iron = 0x463439, brass = 0xbf7841, slag = 0xb43613, orange = 0xff7920, core = 0xffedac;
 
 /** A caged shot with the round furnace mouth of the Cannon Warden. */
@@ -54,9 +56,12 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const still = state.options?.reduceMotion;
   const t = Math.min(1, Math.max(0, it.t));
   if (look === 'keg_lob' && it.form !== 'shadow') {
-    const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
+    const first = bombardierOwn(fight).lob.began;
+    const lock = it.stateSince ?? first;
+    const phase = (lock - first) / Math.max(1, (it.until ?? lock) - lock);
+    const { dx, up } = cannonMuzzle(x < it.x2 ? -1 : 1, phase, !!still);
     const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: t });
-    shell(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot);
+    shell(sink, at.x + dx*(1-t), at.y, size*.22*at.scale, still ? 0 : at.rot);
   } else if (look === 'keg_roll') {
     // The scene gives the leading edge and lane half-width. Tumble the
     // square billet inside that width, without rotating its flight path.

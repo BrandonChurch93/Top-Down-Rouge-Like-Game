@@ -9,7 +9,7 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
-import { flailHand } from '../rider/index';
+import { flailHand, lanceGrip } from '../rider/index';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -100,7 +100,12 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
     const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
     const tipL = Math.min(tip.wL * k, out);
-    const px = item.x + ux * out, py = item.y + uy * out;
+    // Raise only the active steel to saddle height. The ground band and
+    // afterimage remain the actual lane and never follow the next aim.
+    const rider = item.lanceRider;
+    const seat = rider && book('rider/knight');
+    const grip = rider && seat && lanceGrip(rider, sink, seat);
+    const px = (grip?.x ?? item.x) + ux * out, py = (grip?.y ?? item.y) + uy * out;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
       if (alpha <= 0 || wL <= 0) return;
       const a = alpha > 1 ? 1 : alpha;
@@ -187,25 +192,7 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
     const reach = Math.hypot(dx, dy);
     const angle = reach > 0 ? Math.atan2(dy, dx) : item.angle;
     if (reach > 0) {
-      // the chain: whole lengths of the painted piece, end to end, each a little longer or shorter than
-      // painted so that they end on the ball's iron
-      // Move only the links. The orbit, ghosts and ball stay on the live shape.
-      const frame = item.flailRider && book('rider/knight-spiked_flail');
-      const grip = item.flailRider && frame && flailHand(item.flailRider, sink, frame);
-      const x = grip?.x ?? item.x2, y = grip?.y ?? item.y2;
-      const length = grip ? Math.hypot(item.x - x, item.y - y) : reach;
-      const from = grip ? 0 : reach * FLAIL.chainFrom, to = length - item.size * FLAIL.socket;
-      const span = to - from;
-      if (span > 0) {
-        const ux = (item.x - x) / length, uy = (item.y - y) / length;
-        const tilt = grip ? Math.atan2(item.y - y, item.x - x) : angle;
-        const n = Math.max(1, Math.round(span / (chain.wL * k)));
-        const each = span / n;
-        for (let i = 0; i < n; i++) {
-          const at = from + each * (i + 0.5);
-          sink.picture(`${FLAIL_PART}/chain`, x + ux * at, y + uy * at, each, chain.hL * k, tilt, WHITE, 1, chain.ax, chain.ay, false);
-        }
-      }
+      flailLinks(item, sink, book, chain, reach, angle, k, FLAIL.socket);
       // the afterimages, the farthest first
       for (let g = FLAIL.ghosts; g >= 1; g--) {
         const a = angle - g * FLAIL.ghostStep * TURN;
@@ -215,6 +202,28 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
     }
     sink.picture(`${FLAIL_PART}/ball`, item.x, item.y, ball.wL * k, ball.hL * k, angle, WHITE, 1, ball.ax, ball.ay, false);
   };
+}
+
+/** The starter and its fusion use one moving ring. Only the socket depth differs. */
+export function flailLinks(item: WorldItem, sink: WorldSink, book: FrameBook, chain: NonNullable<ReturnType<FrameBook>>,
+  reach: number, angle: number, k: number, socket: number): void {
+  // Move only the links. The orbit, ghosts and ball stay on the live shape.
+  const frame = item.flailRider && book('rider/knight-spiked_flail');
+  const grip = item.flailRider && frame && flailHand(item.flailRider, sink, frame);
+  const x = grip?.x ?? item.x2, y = grip?.y ?? item.y2;
+  const length = grip ? Math.hypot(item.x - x, item.y - y) : reach;
+  const from = grip ? 0 : reach * FLAIL.chainFrom, to = length - item.size * socket;
+  const span = to - from;
+  if (span > 0) {
+    const ux = (item.x - x) / length, uy = (item.y - y) / length;
+    const tilt = grip ? Math.atan2(item.y - y, item.x - x) : angle;
+    const n = Math.max(1, Math.round(span / (chain.wL * k)));
+    const each = span / n;
+    for (let i = 0; i < n; i++) {
+      const at = from + each * (i + 0.5);
+      sink.picture(`${FLAIL_PART}/chain`, x + ux * at, y + uy * at, each, chain.hL * k, tilt, WHITE, 1, chain.ax, chain.ay, false);
+    }
+  }
 }
 
 /**

@@ -1,5 +1,6 @@
 import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
+import { splitLance } from './lance-cut';
 import { frame } from '../index';
 import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
@@ -114,18 +115,24 @@ export class RiderOutfit {
   }
 
   frame(name: string, original: Texture | null): Texture | null {
+    // Virtual cuts share the base sheet and its lifetime. Cache them like
+    // armour so neither turning nor thrusting reads back pixels per frame.
+    const shaft = name.endsWith('/lance-shaft') || name === 'rider/edge-lance-shaft';
+    const split = shaft || name.endsWith('knight-grip');
+    const sourceKey = split ? name.replace(/(?:lance-shaft|knight-grip)$/, 'knight') : name;
+    if (split) original = frame(sourceKey);
     const feather = name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined;
     if (feather) original = frame(GRYPHON + '/' + feather);
-    if (!original || (!feather && !this.plate && !this.dye && !this.fabric)) return original;
+    if (!original || (!split && !feather && !this.plate && !this.dye && !this.fabric)) return original;
     const fallback = feather ? null : original;
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const helmet = (mounted || accent) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
-    if (accent && !helmet) return original;
+    if (accent && !helmet && !split) return original;
     const metal = mounted || name.startsWith('rider/fall-');
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!palette && !fabric && !feather) return original;
+    if (!palette && !fabric && !feather && !split) return original;
     const cached = this.copies.get(name);
     if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
     const { x, y, width, height } = original.frame;
@@ -141,14 +148,15 @@ export class RiderOutfit {
       if (!source || source.width < x + width || source.height < y + height) return fallback;
       ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
     }
-    if (!accent) {
+    if (!accent && (feather || fabric || palette)) {
       const image = ctx.getImageData(0, 0, width, height);
       if (feather) lightFeathers(image, feather);
       else if (fabric) embroider(image, name, fabric);
       else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
       ctx.putImageData(image, 0, 0);
     }
-    if (helmet) seatPlate(ctx, name, helmet);
+    if (helmet) seatPlate(ctx, sourceKey, helmet);
+    if (split) splitLance(ctx, sourceKey, shaft);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
       label: name, defaultAnchor: original.defaultAnchor,

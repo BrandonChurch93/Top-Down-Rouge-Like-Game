@@ -1,5 +1,5 @@
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
-import { SPENT, TOLL_SIGNS, type PaintNumbers } from './numbers';
+import { REDUCE_MOTION_BIT, SPENT, TOLL_SIGNS, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
 
@@ -18,20 +18,26 @@ export function shardsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
 
   if (it.card === 'F2') {
     if (card.kind !== 'round' || card.hole !== 0) return;
+    const { liveAt, endAt } = it;
+    const age = sink.now !== undefined && liveAt !== undefined && endAt !== undefined && endAt > liveAt
+      ? Math.min(1, Math.max(0, (sink.now - liveAt) / (endAt - liveAt))) : 0;
+    const broken = it.flags & REDUCE_MOTION_BIT ? 0 : age * age;
     // A single legal landing, never an inferred flank. Each flat shadow
     // sits under the downward point of its own two-ended crystal.
     function needle(x: number, y: number, h: number): void {
       if (covered(rider, x, y, .29 * h, .58 * h)) return;
       sink.add('disc', x, y + .49 * h, .29 * h, .085 * h, 0, n.edge, .65);
-      const shoulder = y - .24 * h;
+      // Keep each point planted while the shaft splinters down to its shadow.
+      const height = h * (1 - .86 * broken);
+      const shoulder = y + .5 * h - .74 * height;
       const face = (dx: number, width: number, top: number, bottom: number, colour: number) => {
         sink.add('tri', x + dx, shoulder - top / 2, top, width, -Math.PI / 2, colour, 1);
         sink.add('tri', x + dx, shoulder + bottom / 2, bottom, width, Math.PI / 2, colour, 1);
       };
-      face(0, .42 * h, .26 * h, .74 * h, n.edge);
-      face(0, .32 * h, .19 * h, .60 * h, slate);
-      face(-.04 * h, .21 * h, .14 * h, .43 * h, ice);
-      face(-.07 * h, .09 * h, .08 * h, .24 * h, snow);
+      face(0, .42 * h, .26 * height, .74 * height, n.edge);
+      face(0, .32 * h, .19 * height, .60 * height, slate);
+      face(-.04 * h, .21 * h, .14 * height, .43 * height, ice);
+      face(-.07 * h, .09 * h, .08 * height, .24 * height, snow);
     }
     needle(card.x - .48 * room, card.y + .10 * room, .64 * room);
     needle(card.x + .47 * room, card.y + .22 * room, .51 * room);

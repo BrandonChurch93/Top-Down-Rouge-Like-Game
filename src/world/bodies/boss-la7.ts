@@ -59,11 +59,13 @@ export function bossBendLA7(item: WorldItem, sink: WorldSink, key: string,
       return tell ? bend(.24, .59, -.104 * load, .065 * Math.sin(Math.PI * load) - .055 * load)
         : bend(.23, .53, .122 * release, -.042 * release);
     case 'M2': {
-      // One act covers the whole burst. Only the alternating wrist tilt
-      // follows the lure order; aim already points at the newest lock.
-      let n = 0;
-      while (n + 1 < releases.length && t >= releases[n + 1]!) n++;
-      const side = n % 2 ? -1 : 1, age = t - releases[n]!;
+      // A straight fallback still flicks but has no lateral curl. Between
+      // flights the bow can turn to the next lock before its release.
+      let n = item.run ?? 0;
+      if (item.run === undefined) while (n + 1 < releases.length && t >= releases[n + 1]!) n++;
+      const side = item.run === undefined ? (n % 2 ? -1 : 1) : item.arc;
+      const age = t - releases[n]!;
+      if (age < 0) return bend(.38, .76, -.065, 0);
       if (tell) return bend(.47, .81, -.07 * load + side * .065 * ease(age / flight), -.035 * load);
       const flick = 1 - ease(age / flight);
       return bend(.38, .76, -.065 + .174 * flick, side * (.09 * flick - .028));

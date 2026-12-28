@@ -186,6 +186,8 @@ export interface DrawItem extends BossCues {
   swordFacing?: 1 | -1 | undefined;
   swordAim?: { angle: number; reach: number } | undefined;
   bowShot?: { angle: number; pull: number } | undefined;
+  lanceAngle?: number | undefined;
+  lanceRider?: WorldItem | undefined;
   flailRider?: WorldItem | undefined;
   flailOrbit?: number | undefined;
   hitAt: number | undefined;

@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
 import { bombardierOwn } from '../../../src/sim/boss/bombardier';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { releaseBendLA3 } from '../../../src/world/bodies/release-la3';
@@ -59,6 +61,23 @@ it('keeps the Queen out during the offscreen lock and lands on the actual perch'
   expect(draw(0, lifted)!.dy).toBeCloseTo(0.42);
   tick(f);
   expect(draw(0, lifted)!.dy).toBeLessThan(0.42);
+});
+
+it('drives the Queen needle along each live Double-Whine lane, not the first aim twice', () => {
+  const f = bossFixture({ level: 'LA3.9' });
+  const e = enter(f, 1), fight = f.state.boss!, model = new SceneModel();
+  for (const dive of [1, 2]) {
+    until(f, () => fight.pose === 'strike' && e.act?.card === 'S4' &&
+      skylordOwn(fight).dive === dive, 'cross dive ' + dive);
+    model.tick(f.state, []);
+    const body = model.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+    const bend = releaseBendLA3(body, recorder(0, f.state.clock.tick).sink,
+      'field-la3-dread/' + e.body + '_strike', 0, 0, body.facing, 1, 0)!;
+    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
+    const length = Math.hypot(x1 - x0, y1 - y0);
+    expect(bend.dx).toBeCloseTo(0.17 * (x1 - x0) / length);
+    expect(bend.dy).toBeCloseTo(0.17 * 0.4 * (y1 - y0) / length);
+  }
 });
 
 it('reverses from crouch into the wheel lane and leaves the opening alone', () => {
