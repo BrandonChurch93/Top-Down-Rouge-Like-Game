@@ -264,6 +264,22 @@ const hotSlab: WorldPainter = (item, sink) => {
   if (frameInfo(seam)) sink.picture(seam, item.x, item.y, width * 0.8, width * 0.47, 0, WHITE, alpha, 0.5, 0.5);
 };
 
+// The Boggart plants his stone upright; the Titan's loose drum lies along the capsule, not its roll axis.
+const breakerSolid: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const drum = item.what === 'drum';
+  const key = drum ? 'props-la8/long' : 'props-la7/pillar';
+  const frame = frameInfo(key);
+  if (!frame) return plainWall(item, sink);
+  const across = 2 * item.size;
+  const width = drum ? across + 2 * Math.hypot(item.x2, item.y2) : across;
+  const height = drum ? across : width * frame.h / frame.w;
+  const angle = drum ? Math.atan2(item.y2, item.x2) : 0;
+  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, angle, alpha);
+  sink.picture(key, item.x, item.y, width, height, angle, WHITE, alpha, frame.ax, drum ? 0.5 : frame.ay);
+};
+
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (item.form === RAISED.foot || falls(item)) return;
@@ -307,6 +323,8 @@ export function paintRaisedSolids(): void {
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
   paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);
   paint('la6', 'solid', RAISED.look, 'hot-slab', hotSlab);
+  paint('la7', 'solid', RAISED.look, 'stone', breakerSolid);
+  paint('la8', 'solid', RAISED.look, 'drum', breakerSolid);
   paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
   paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
   paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
