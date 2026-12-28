@@ -34,6 +34,26 @@ const boundOf = (file: LayoutFile): LayoutElement[] => {
 const caps = (mount: string): string => words('menu.mount_won.name', { mount_caps: nameOf(mount).toUpperCase() });
 
 describe('the binder of Mount won', () => {
+  it('fits the equipped rider and cloth to the awarded animal, not the one still equipped', () => {
+    const file = layout('giant_boar');
+    const view = road.viewOf({
+      ...emptyKept(), loadout: { mount: 'mount_destrier', starter: 'longbow' },
+      look: { Armour: 'armour_fae_court', 'Horse Cloth': 'horse_cloth_pine_leaves' },
+    }, { mount: 'mount_giant_boar' });
+    bind(file.elements, { screen: 'mount_won', file, ui: freshRunUi(), state: null, view });
+    const mount = named(file.elements, 'mount reveal mount_giant_boar')!;
+    expect(mount).toMatchObject({ starter: 'longbow', wears: 'horse_cloth_pine_leaves' });
+    expect(artLaid(mount, file.screen_id)?.address).toBe(addressOf(COMMITTED.parts['picture.mount_giant_boar']!.file));
+    const plate = file.elements[file.elements.indexOf(mount) + 1]!;
+    expect(plate.picture).toBe('art/cache/armour_fae_court.webp');
+    // Compare the glove on the overlay against the boar painting's grip.
+    const [x, y, w, h] = mount.box!;
+    const [left, top, width, height] = plate.box!;
+    const [mw, mh] = COMMITTED.parts['picture.mount_giant_boar']!.size!;
+    expect(left! + width! * 150 / 240).toBeCloseTo(x! + w! * 274 / mw);
+    expect(top! + height! * 210 / 380).toBeCloseTo(y! + h! * 128 / mh);
+  });
+
   it('is found by its file; every land\'s lord gives one mount, the start\'s mount is given by none', () => {
     const ids = screens;
     expect(ids.length).toBeGreaterThan([].length);
