@@ -333,10 +333,11 @@ function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
     const { mount, starter } = view.loadout ?? firstRide();
     mountedFigure(art, mount, turnOf(view));
     Object.assign(art, { starter });
-    if (cloth) art.wears = picked.id;
+    const wears = cloth ? picked.id : wornOf(view, 'horse_cloth')?.id;
+    if (wears) art.wears = wears;
     dressPreview(elements, art, mount, {
       Armour: view.tab === 'armour' ? picked.id : original,
-      Dyes: view.tab === 'dyes' ? picked.id : cloth ? wornOf(view, 'dyes')?.id ?? 'dye_default' : 'dye_default',
+      Dyes: view.tab === 'dyes' ? picked.id : wornOf(view, 'dyes')?.id ?? 'dye_default',
     });
   }
 }
