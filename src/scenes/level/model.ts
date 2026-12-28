@@ -76,6 +76,7 @@ import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
+import { kitCard } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST } from '../../world/marks/shatter-shards';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -7101,6 +7102,21 @@ export class SceneModel {
       else if (flight !== undefined) it.from = flight.mouth;
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
+      // On short Cinder Beads, boltOn turns the clipped end slice across
+      // the lane to keep its full width. Its ends are no longer a path.
+      // The locked capsule is symmetric about the mouth-to-wall midpoint.
+      if (it.by === 'enemy_la6_ruin_arbalester' && h.mouth && h.mark?.kind === 'boltLine' &&
+          h.mark.shape.kind === 'capsule' && h.attack === kitCard('M2').name) {
+        const line = h.mark.shape;
+        if (s.r < line.r || stepL === 0) {
+          const x = line.x0 + line.x1 - h.mouth.x, y = line.y0 + line.y1 - h.mouth.y;
+          it.angle = Math.atan2(y - h.mouth.y, x - h.mouth.x);
+          it.lineEnd = { x, y };
+          it.x = it.x2 = (s.x0 + s.x1) / 2;
+          it.y = it.y2 = (s.y0 + s.y1) / 2;
+          it.flown = h.flown;
+        }
+      }
       shape = s.kind;
     } else if (s.kind === 'box' && shot) {
       // A box that is a shot (footprint.ts, isShot: the front of a bolt line that travels; lent to the lords'
