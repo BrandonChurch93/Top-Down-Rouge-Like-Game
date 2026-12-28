@@ -169,7 +169,11 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   // Back alone", so its WORLD MAP takes no press; LR455: "the Ending's painting stands under the Credits only
   // once the ending has been seen"). Which viewing it is stays the view's: a way back shows the same one.
   credits: {
-    view: (account, was): CreditsShown => ({ ...credits.shownView(), finale: (was as Partial<credits.CreditsRoad> | null | undefined)?.finale === true, endingSeen: endingSeen(account) }),
+    view: (account, was): CreditsShown => {
+      const finale = (was as Partial<credits.CreditsRoad> | null | undefined)?.finale === true;
+      const cloth = finale && account.look['Horse Cloth'];
+      return { ...credits.shownView(), finale, endingSeen: endingSeen(account), ...(cloth ? { cloth } : {}) };
+    },
     press: (view, control) => ((view as CreditsShown).finale ? credits.press(view as CreditsShown, control) : null),
     moment: (view, where) => credits.creditsMoment({ finale: (view as CreditsShown).finale, paused: where.paused, endingSeen: (view as CreditsShown).endingSeen }),
   },

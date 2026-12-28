@@ -3,6 +3,7 @@
 // See src/ui/bind.ts for a binder's shape.
 import { bindHud, named } from '../bind';
 import { composedPicture } from '../item-art';
+import { viewIn } from './g2/view';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
@@ -10,7 +11,7 @@ import type { Step } from '../road';
 export const screens = ['credits'] as const;
 
 /** What the Credits show: the names, in their order. */
-export interface CreditsView { names: readonly string[] }
+export interface CreditsView { names: readonly string[]; cloth?: string }
 /** The view shown today. PICK (game-plan/LEAD-RULINGS.md LR103; game-plan/SCREENS-menus.md l.41): no name is written, so none is shown. */
 export const shownView = (): CreditsView => ({ names: [] });
 
@@ -30,7 +31,7 @@ export function creditsMoment(road: CreditsRoad): string {
 /** The well the names stand in. */
 export const WELL = 'credit names';
 /** Keep both pieces inside the existing well; neither changes its scroll extent. */
-export function show(elements: LayoutElement[], view: CreditsView, rideMount?: string): void {
+export function show(elements: LayoutElement[], view: CreditsView, rideMount?: string, starter?: string): void {
   const well = named(elements, WELL);
   if (!well?.box || well.children?.length) return;
   if (view.names.length) throw new Error('The Credits\' layout holds no sample row of a name: the names wait for a composed row (LR103).');
@@ -47,6 +48,8 @@ export function show(elements: LayoutElement[], view: CreditsView, rideMount?: s
     // The plinth name requests the whole picture (menu-pictures.ts).
     // Draw it at the root so transparent pixels don't get a tile backing.
     elements.push({ name: 'preview rider, mount and weapon', picture: composedPicture(rideMount), fit: 'contain',
+      ...(starter ? { starter } : {}),
+      ...(view.cloth && view.cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: view.cloth } : {}),
       box: [well.box[0]! + left, well.box[1]! + top + size * 0.21, size, size * 0.76] });
     return;
   }
@@ -59,7 +62,9 @@ export function show(elements: LayoutElement[], view: CreditsView, rideMount?: s
 export const bind: Binder = (elements, ctx) => {
   // Over a paused run (from_settings_paused) the HUD under the dim is the run's own.
   if (ctx.state !== null) bindHud(elements, ctx.state);
-  show(elements, shownView(), ctx.state?.stats.lordKilled?.mount || ctx.state?.meta.start.loadout.mount);
+  const award = ctx.state?.stats.lordKilled?.mount;
+  const ride = ctx.state?.meta.start.loadout;
+  show(elements, viewIn<CreditsView>(ctx) ?? shownView(), award || ride?.mount, award ? ride?.starter : undefined);
 };
 
 /** The button of the first viewing, and where it leads. */
