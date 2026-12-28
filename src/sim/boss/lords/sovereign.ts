@@ -572,6 +572,12 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
       arrive(c);
       holdInRing(c.fight, c.body);
+      // A gate can cancel F3 before its own wait starts. Hold the last
+      // break pose, not a new gate or attack, until the rider fits inside.
+      if (own.phase > rimPhase && own.step === 'break' && tick >= own.until && ring.r > rim) {
+        own.until = tick + 1;
+        holdMend(c, F3_WAIT_HOLDS_MEND);
+      }
     },
     cards: {
       F1: borealSweep('F1', h['F1']!),

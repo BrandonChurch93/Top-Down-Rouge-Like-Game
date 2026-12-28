@@ -1,0 +1,68 @@
+import cuts from '../../stall-mutations.json';
+import { stallCloth } from './loadout-rider';
+import { stallFire } from './stall-fire';
+import { stallStorm } from './stall-storm';
+import { stallBlight } from './stall-blight';
+import { stallFrost } from './stall-frost';
+import { stallSteel } from './stall-steel';
+import { stallHoly } from './stall-holy';
+import { stallGryphon } from './stall-gryphon';
+import { eraseLance } from './erase-lance';
+import { starterSword } from './starter-sword';
+import { starterBow } from './starter-bow';
+import { starterFlail } from './starter-flail';
+
+export const starterPaint = new Map([
+  ['greatsword', starterSword], ['longbow', starterBow], ['spiked_flail', starterFlail],
+]);
+
+type Stages = Readonly<Record<string, number>>;
+const stagesInOrder = [
+  ['steel', stallSteel], ['blight', stallBlight], ['storm', stallStorm],
+  ['frost', stallFrost], ['holy', stallHoly], ['fire', stallFire],
+] as const;
+
+// All sockets use the original right-facing painting. Mirror the finished
+// preview as a unit, not the individual stamps or their attachment points.
+export function paintStages(ctx: CanvasRenderingContext2D, mount: string, ranks: Stages, sheet: CanvasImageSource): void {
+  const gryphon = mount === 'mount_gryphon';
+  if (gryphon) stallGryphon(ctx, ranks.holy ?? 0);
+  const stamp: Parameters<typeof stallHoly>[2] = (name, x, y, w, h, angle = 0, ax = .5, ay = .5) => {
+    if (gryphon && name.includes('wing')) return;
+    const cut = cuts[name as keyof typeof cuts];
+    if (!cut) return;
+    ctx.save();
+    if (name.endsWith('/far-wing')) ctx.globalCompositeOperation = 'destination-over';
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    if (w < 0) ctx.scale(-1, 1);
+    const width = Math.abs(w);
+    ctx.drawImage(sheet, cut[0]!, cut[1]!, cut[2]!, cut[3]!, -ax * width, -ay * h, width, h);
+    ctx.restore();
+  };
+  for (const [line, paint] of stagesInOrder) {
+    const rank = ranks[line];
+    if (rank) paint(mount, rank, stamp);
+  }
+}
+
+export function mountCanvas(original: CanvasImageSource, width: number, height: number, mount: string,
+  cloth?: string, ranks?: Stages, sheet?: CanvasImageSource, starter?: string, weapon?: CanvasImageSource): HTMLCanvasElement | null {
+  const base = cloth ? stallCloth(original, width, height, mount, cloth) : null;
+  const drawWeapon = starter && weapon ? starterPaint.get(starter) : undefined;
+  if ((!ranks || !sheet) && !drawWeapon) return base;
+  // Allow sparks and the tips of the sword or wings to extend beyond the
+  // original trim. The sprite grows by this same margin in layout pixels.
+  const pad = 24;
+  const canvas = document.createElement('canvas');
+  canvas.width = width + pad * 2;
+  canvas.height = height + pad * 2;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return base;
+  ctx.translate(pad, pad);
+  ctx.drawImage(base ?? original, 0, 0);
+  if (drawWeapon) eraseLance(ctx, mount);
+  if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);
+  if (drawWeapon && weapon) drawWeapon(ctx, mount, weapon);
+  return canvas;
+}

@@ -36,7 +36,8 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
-import { stallCloth } from './binders/g2/loadout-rider';
+import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
+import { itemAddress } from './item-art';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -59,6 +60,7 @@ export const STAND_IN_FACE = 'serif';
 export interface Kit {
   register: KitRegister;
   cardBorders?: () => Texture | undefined;
+  mutationSheet?: () => HTMLImageElement | undefined;
   texture(address: string): Texture | undefined;
   face(): string;
   stamp(): number;
@@ -576,6 +578,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let stamp = 0;
   const waits: Promise<void>[] = [];
   let borders: Texture | undefined;
+  let mutations: HTMLImageElement | undefined;
   if (register === COMMITTED && typeof Image !== 'undefined' && io !== null) {
     const sheet = new Image();
     sheet.src = new URL('./co7-borders.png', import.meta.url).href;
@@ -583,6 +586,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       borders = new Texture({ source: new ImageSource({ resource: sheet }) });
       stamp += 1;
     }, () => { /* Keep the standard border if optional art is unavailable. */ }));
+    const marks = new Image();
+    marks.src = new URL('./stall-mutations.webp', import.meta.url).href;
+    waits.push(marks.decode().then(() => {
+      mutations = marks;
+      stamp += 1;
+    }, () => { /* The mount and its equipment can still be shown. */ }));
   }
   const faults: string[] = [];
   const watchers = new Set<() => void>();
@@ -936,7 +945,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -1798,21 +1807,30 @@ export class ScreenPainter {
   /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
   private glows = new Map<string, Texture>();
   private glowsUsed = new Set<string>();
-  private stall?: { original: Texture; cloth: string; copy: Texture; used: boolean };
+  // The saved ride and today's equipped rider can stand on the same screen.
+  private readonly stalls = new Set<{ original: Texture; key: string; weapon?: Texture; sheet?: HTMLImageElement; copy: Texture; used: boolean }>();
 
-  private dressedMount(original: Texture, mount: string, cloth: string): Texture {
-    if (this.stall?.original === original && this.stall.cloth === cloth) {
-      this.stall.used = true;
-      return this.stall.copy;
+  private dressedMount(original: Texture, mount: string, cloth?: string, stages?: Piece['stages'], starter?: string): Texture {
+    const address = starter && starterPaint.has(starter) ? itemAddress(starter) : undefined;
+    const weapon = address ? this.kit.texture(address) : undefined;
+    if (address) {
+      if (weapon) this.arts.add(address);
+      else if (!this.quiet) this.kit.ask?.(address);
     }
-    // One mount in the stall. Never overwrite the shared kit texture.
-    if (this.stall?.used) return original;
+    const sheet = stages && this.kit.mutationSheet?.();
+    if (!cloth && !weapon && !sheet) return original;
+    const key = JSON.stringify([mount, cloth, stages, starter]);
+    for (const stall of this.stalls) {
+      if (stall.original !== original || stall.key !== key || stall.weapon !== weapon || stall.sheet !== sheet) continue;
+      stall.used = true;
+      return stall.copy;
+    }
     try {
-      const canvas = stallCloth(original.source.resource, original.width, original.height, mount, cloth);
+      const canvas = mountCanvas(original.source.resource, original.width, original.height, mount,
+        cloth, stages, sheet, starter, weapon?.source.resource);
       if (!canvas) return original;
       const copy = new Texture({ source: new ImageSource({ resource: canvas }) });
-      this.stall?.copy.destroy(true);
-      this.stall = { original, cloth, copy, used: true };
+      this.stalls.add({ original, key, weapon, sheet, copy, used: true });
       return copy;
     } catch {
       // Hosts without image readback keep the original painting.
@@ -2234,9 +2252,11 @@ export class ScreenPainter {
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
     // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
-    const painting = art.wears?.startsWith('horse_cloth_')
-      ? this.dressedMount(texture, art.address.split('/').pop()!.replace(/\.webp$/, ''), art.wears) : texture;
-    const drawn = artSprite(painting, item.rect, art.fit === 'cover', art.anchor);
+    const cloth = art.wears?.startsWith('horse_cloth_') ? art.wears : undefined;
+    const mount = (cloth || art.starter || art.stages) && art.address.match(/(?:^|\/)(?:picture\.)?((?:mount|mutation)_[a-z0-9_]+)\.webp$/)?.[1];
+    const painting = mount ? this.dressedMount(texture, mount, cloth, art.stages, art.starter) : texture;
+    const fitted = mount || (art.fit === 'contain' && art.address.startsWith('assets/outfit/loadout/'));
+    const drawn = artSprite(painting, item.rect, art.fit === 'cover', art.anchor, fitted ? texture : undefined);
     drawn.label = art.address;
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
@@ -2258,7 +2278,16 @@ export class ScreenPainter {
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
     const cloth = piece?.wears?.startsWith('horse_cloth_') ? piece.wears : undefined;
-    const painting = cloth ? this.dressedMount(texture, laid.part.slice('picture.'.length), cloth) : texture;
+    const painting = laid.kind === 'whole' && (cloth || piece?.starter || piece?.stages) && laid.part.startsWith('picture.mount_')
+      ? this.dressedMount(texture, laid.part.slice('picture.'.length), cloth, piece?.stages, piece?.starter) : texture;
+    if (laid.kind === 'whole' && painting.width !== texture.width) {
+      const dx = laid.width * (painting.width / texture.width - 1) / 2;
+      const dy = laid.height * (painting.height / texture.height - 1) / 2;
+      laid.x -= dx;
+      laid.y -= dy;
+      laid.width += 2 * dx;
+      laid.height += 2 * dy;
+    }
     const sheet = !cloth && piece?.wears && this.kit.cardBorders?.();
     const border = sheet && piece?.wears ? wornCard(laid, piece.wears) : null;
     const picture = (): Container => {
@@ -2463,11 +2492,11 @@ export class ScreenPainter {
   }
 
   private drain(): void {
-    if (this.stall && !this.stall.used) {
-      this.stall.copy.destroy(true);
-      this.stall = undefined;
+    for (const stall of this.stalls) {
+      if (stall.used) { stall.used = false; continue; }
+      stall.copy.destroy(true);
+      this.stalls.delete(stall);
     }
-    if (this.stall) this.stall.used = false;
     for (const [key, picture] of this.glows) {
       if (this.glowsUsed.has(key) || this.aheadGlows.has(key)) continue;
       picture.destroy(true);

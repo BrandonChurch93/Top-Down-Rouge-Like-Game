@@ -18,7 +18,8 @@ import { DEED } from './g2/deeds';
 import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
-import { faceMount, wearBodies } from './g2/portraits';
+import { faceMount, turnPlinth, wearBodies } from './g2/portraits';
+import { mountLock } from './g2/mount-lock';
 import { dressPreview, stageSeats } from './g2/loadout-rider';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -29,6 +30,7 @@ export const screens = ['stable'] as const;
 /** What the Stable shows of the account. */
 export interface StableView {
   look?: Kept['look'];
+  starter?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
@@ -232,15 +234,32 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
   const told = view.legend !== null && LINES[view.legend] !== undefined ? view.legend : rows[0]?.line;
   if (legend !== null && told !== undefined) legend.text_key = `${KEY}trigger_1_${told}`;
 
-  // The stall: the mount picked by name, and its picture; with a line previewed, the picture of the first such line's stage.
+  // The full stage paintings are solo Destriers. All other previews layer
+  // the chosen marks on the selected animal, one rank per active line.
   for (const el of each(elements)) if (el.text_key === `${KEY}mount_name` && picked !== undefined) el.vars = { mount: nameOf(picked.id).toUpperCase() };
   standTurned(elements, 0, sibling, STANDS.stable);
   const art = find(elements, (el) => el.name.startsWith(ART) && el.picture !== undefined);
-  const previewed = rows.find(({ line }) => stageOf(view, line) > 0);
-  // The stage paintings depict the Destrier. Do not change a different beast into a horse.
-  const shownArt = previewed === undefined || picked?.id !== 'mount_destrier' ? picked?.id : namedStage(view, previewed.line);
-  if (art !== null && art.picture !== undefined && shownArt !== undefined) { art.picture = stem(art.picture, shownArt); art.name = `${ART}${shownArt}`; }
-  if (art !== null) faceMount(art, turnOf(view));
+  const active = rows.filter(({ line }) => stageOf(view, line) > 0);
+  const canUsePlate = !view.starter || view.starter === 'knight_lance';
+  const plate = canUsePlate && active.length === 1 && picked?.id === 'mount_destrier' ? namedStage(view, active[0]!.line) : undefined;
+  const shownArt = plate ?? picked?.id;
+  if (art?.picture && shownArt) {
+    // A stage sheet has substantial transparent margins. Use the matching
+    // plain stall's box for a tight cut, not the oversized sheet's crop.
+    if (!plate && art.picture.includes('/mutation_')) {
+      const plain = sibling(clothsOf(view).length > 1 ? STEPPER : 'stall_save_a');
+      const box = plain && find(plain.elements, el => el.name.startsWith(ART))?.box;
+      if (box) art.box = [...box];
+    }
+    art.picture = stem(art.picture, shownArt);
+    art.name = `${ART}${shownArt}`;
+    if (!plate && view.starter) art.starter = view.starter;
+    else delete art.starter;
+    if (!plate && active.length) art.stages = Object.fromEntries(active.map(({ line }) => [line, stageOf(view, line)]));
+    else delete art.stages;
+    faceMount(art, turnOf(view));
+    turnPlinth(art, turnOf(view));
+  }
   if (art && shownArt && view.look) {
     const stall = named(elements, 'stall art');
     const seat = stageSeats[shownArt];
@@ -286,8 +305,11 @@ export function newSaveView(): StableView {
 
 const laid: Binder = (elements, ctx) => {
   show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+  const stall = named(elements, 'stall art');
+  if (stall?.children) stall.children = stall.children.filter(el => !el.name.startsWith('PLACEHOLDER storm layer'));
   // The mounts' bodies, from the kit, after the stall is set to the mount picked (./g2/portraits.ts).
   wearBodies(elements);
+  for (const tile of tilesOf(elements)) mountLock(tile, isLocked(tile));
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
@@ -314,6 +336,7 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     cleared: clearedOf(account),
     owned: [...account.unlocks.mounts],
     mount: account.loadout?.mount ?? null,
+    ...(account.loadout?.starter ? { starter: account.loadout.starter } : {}),
     picked: was?.picked ?? null,
     cloth: account.look[kindOf(CLOTH_TAB ?? '') ?? ''] ?? null,
     ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),

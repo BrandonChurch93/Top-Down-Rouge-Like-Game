@@ -14,7 +14,7 @@ import type { Kept } from './g2/account';
 import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
-import { mountedFigure, wearPortraits } from './g2/portraits';
+import { mountedFigure, turnPlinth, wearPortraits } from './g2/portraits';
 import { mountLock } from './g2/mount-lock';
 import { dressPreview } from './g2/loadout-rider';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
@@ -232,10 +232,12 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
 }
 
 /** A locked tile can have focus, but only the equipped species belongs on the stone. */
-function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'turn' | 'look'>): void {
+function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 'starter' | 'turn' | 'look'>): void {
   const preview = named(elements, 'preview rider, mount and weapon');
   if (preview === null) return;
   mountedFigure(preview, view.mount, turnOf(view));
+  turnPlinth(preview, turnOf(view));
+  preview.starter = view.starter;
   const cloth = view.look?.['Horse Cloth'];
   if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') preview.wears = cloth;
   else delete preview.wears;

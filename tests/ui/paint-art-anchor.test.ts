@@ -69,6 +69,23 @@ describe('the painter draws a picture that fills its box about the spot its item
   /** The picture `artSprite` makes of a file of this size in the box. */
   const made = (file: Size, fills: boolean, anchor?: Spot): number[] => read(fill.artSprite(textureOf(file), BOX, fills, anchor) as Drawn);
 
+  it('keeps the glove on the boar with a padded weapon even on a larger reward page', () => {
+    const beast = { width: 522, height: 409 };
+    const padded = textureOf({ width: beast.width + 48, height: beast.height + 48 });
+    const box = { x: 42, y: 30, width: 783, height: 613.5 };
+    const body = fill.artSprite(padded, box, false, undefined, beast);
+    const plate = textureOf({ width: 240, height: 380 });
+    const scale = 1.5, glove = scale * 154 / 140;
+    const armour = fill.artSprite(plate, {
+      x: box.x + 274 * scale - 150 * glove, y: box.y + 128 * scale - 210 * glove,
+      width: plate.width * glove, height: plate.height * glove,
+    }, false, undefined, plate);
+    expect(body.x + (274 + 24) * body.scale.x).toBeCloseTo(armour.x + 150 * armour.scale.x);
+    expect(body.y + (128 + 24) * body.scale.y).toBeCloseTo(armour.y + 210 * armour.scale.y);
+    expect(body.scale.x).toBeCloseTo(scale);
+    expect(body.scale.y).toBeCloseTo(scale);
+  });
+
   for (const [what, file] of FILES) {
     it(`a file ${what}: a spot at an end of the range is kept by the painter, and cuts another piece than the middle`, () => {
       let moved = 0;

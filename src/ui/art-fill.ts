@@ -79,8 +79,21 @@ function pieceOf(texture: Texture, cut: ArtRect): Texture {
  * `artLaid` of src/ui/item-art.ts tells it; a picture laid whole has none). The sprite stands where it is
  * drawn, at the size it is drawn.
  */
-export function artSprite(texture: Texture, box: ArtRect, fills: boolean, anchor?: readonly number[]): Sprite {
-  const laid = fills ? fillOf(box, texture, anchor) : wholeOf(box, texture);
+export function artSprite(texture: Texture, box: ArtRect, fills: boolean, anchor?: readonly number[], reference?: ArtSize): Sprite {
+  // Mounted layers share one fit, including on large reveal pages. Only the
+  // underlying cut sets the scale; extra canvas round a weapon is transparent.
+  if (reference && !fills && reference.width > 0 && reference.height > 0) {
+    const scale = Math.max(0, Math.min(box.width / reference.width, box.height / reference.height));
+    const drawn = new Sprite(texture);
+    drawn.setSize(texture.width * scale, texture.height * scale);
+    drawn.position.set(box.x + (box.width - texture.width * scale) / 2, box.y + (box.height - texture.height * scale) / 2);
+    return drawn;
+  }
+  const laid = fills ? fillOf(box, reference ?? texture, anchor) : wholeOf(box, texture);
+  if (fills && reference && laid !== NONE) {
+    laid.cut.x += (texture.width - reference.width) / 2;
+    laid.cut.y += (texture.height - reference.height) / 2;
+  }
   const drawn = new Sprite(pieceOf(texture, laid.cut));
   drawn.setSize(laid.drawn.width, laid.drawn.height);
   drawn.position.set(laid.drawn.x, laid.drawn.y);

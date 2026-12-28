@@ -14,7 +14,7 @@ import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
 import { dressPreview } from './g2/loadout-rider';
-import { mountedFigure } from './g2/portraits';
+import { mountedFigure, turnPlinth } from './g2/portraits';
 import { firstRide } from './g2/ride';
 import { layLines, topIn } from './g2/row-lines';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
@@ -319,20 +319,14 @@ function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
   art.name = STANDS.outfitter.art + picked.id;
   art.picture = picture(picked.id);
   art.fit = 'contain';
-  // One painted profile per look. Foreshorten on the turn, keeping its feet on the plinth.
-  if (art.box && turnOf(view)) {
-    const [x, y, w, h] = art.box;
-    const yaw = turnOf(view) * Math.PI / 180;
-    const scale = 0.91 + 0.09 * Math.cos(yaw);
-    art.box = [x + w * ((1 - scale) / 2 + 0.04 * Math.sin(yaw)), y + h * (1 - scale), w * scale, h * scale];
-  }
+  turnPlinth(art, turnOf(view));
   // The catalogue tiles include a painted lance. On the plinth only,
   // use the equipped mount and dress its rider without a second weapon.
   const cloth = view.tab === 'horse_cloth';
   if (view.tab === 'armour' || view.tab === 'dyes' || cloth) {
     const { mount, starter } = view.loadout ?? firstRide();
     mountedFigure(art, mount, turnOf(view));
-    Object.assign(art, { starter });
+    art.starter = starter;
     const wears = cloth ? picked.id : wornOf(view, 'horse_cloth')?.id;
     if (wears) art.wears = wears;
     dressPreview(elements, art, mount, {
