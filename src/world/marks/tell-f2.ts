@@ -1,0 +1,42 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { headSurround } from './dive';
+import { chevronStep, DIVE, REDUCE_MOTION_BIT, SPENT, type PaintNumbers } from './numbers';
+import type { Widths } from './paint';
+import type { Card, Lay } from './shapes';
+
+// A fixed, four-point sight on each actual landing. F5 may rule out either flank;
+// no other landing can be inferred from the centre one.
+const spokes = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+
+export function needlesTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+  if (it.form !== 'tell' || it.seen === SPENT.word || card.kind !== 'round' || card.hole !== 0) return false;
+  const { headLongL: length, headAcrossL: width } = DIVE;
+  const border = w.surround;
+  const line = w.pale;
+  // Leave the fixed rim alone. At the first frame even the far corners of
+  // the spokes and their ink must fit inside the unpadded impact circle.
+  const limit = Math.min(card.r, card.r + n.outsetL - w.dark - line) - border;
+  const stop = length + border;
+  if (!(limit > stop) || !(line > 0) || !(border > 0) || !Number.isFinite(card.x + card.y + limit)) return false;
+  const start = Math.min(limit - line / 2, Math.sqrt(limit * limit - width * width / 4));
+  if (!(start > stop + line)) return false;
+
+  const t = it.t > 0 ? Math.min(1, it.t) : 0;
+  const progress = t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t;
+  const radius = start + (stop - start) * progress;
+  const ring = (half: number, colour: number) => {
+    const r = radius + half;
+    sink.add('annulus', card.x, card.y, r, r, 0, colour, 1, Math.max(0, radius - half) / r);
+  };
+  const dark: Lay = (shape, x, y, sx, sy, rot) => sink.add(shape, x, y, sx, sy, rot, n.edge, 1);
+  const centres = spokes.map(angle => ({
+    x: card.x + Math.cos(angle) * (radius - length / 2),
+    y: card.y + Math.sin(angle) * (radius - length / 2),
+    way: angle + Math.PI,
+  }));
+  ring(line / 2 + border, n.edge);
+  for (const p of centres) headSurround(dark, p.x, p.y, p.way, length, width, border);
+  ring(line / 2, n.palette.bright);
+  for (const p of centres) sink.add('tri', p.x, p.y, length, width, p.way, n.palette.bright, 1);
+  return true;
+}
