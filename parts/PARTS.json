@@ -178,8 +178,8 @@
       ],
       "parts": 20,
       "by_state": {
-        "built": 2,
-        "stand-in": 17,
+        "built": 7,
+        "stand-in": 12,
         "fallback": 1
       }
     },
@@ -270,8 +270,8 @@
       ],
       "parts": 149,
       "by_state": {
-        "built": 33,
-        "stand-in": 116
+        "built": 38,
+        "stand-in": 111
       }
     },
     {
@@ -374,8 +374,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 395,
-      "stand-in": 1895,
+      "built": 405,
+      "stand-in": 1885,
       "fallback": 13
     }
   },
@@ -646,11 +646,11 @@
     {"id":"LA1","kind":"land_ground","row":"ground","unit":"land-1","state":"built","file":null,"hash":null,"sample":true},
     {"id":"LA2","kind":"land_ground","row":"ground","unit":"land-2","state":"built","file":null,"hash":null},
     {"id":"LA3","kind":"land_ground","row":"ground","unit":"land-3","state":"stand-in","file":null,"hash":null},
-    {"id":"LA4","kind":"land_ground","row":"ground","unit":"land-4","state":"stand-in","file":null,"hash":null},
-    {"id":"LA5","kind":"land_ground","row":"ground","unit":"land-5","state":"stand-in","file":null,"hash":null},
-    {"id":"LA6","kind":"land_ground","row":"ground","unit":"land-6","state":"stand-in","file":null,"hash":null},
-    {"id":"LA7","kind":"land_ground","row":"ground","unit":"land-7","state":"stand-in","file":null,"hash":null},
-    {"id":"LA8","kind":"land_ground","row":"ground","unit":"land-8","state":"stand-in","file":null,"hash":null},
+    {"id":"LA4","kind":"land_ground","row":"ground","unit":"land-4","state":"built","file":null,"hash":null},
+    {"id":"LA5","kind":"land_ground","row":"ground","unit":"land-5","state":"built","file":null,"hash":null},
+    {"id":"LA6","kind":"land_ground","row":"ground","unit":"land-6","state":"built","file":null,"hash":null},
+    {"id":"LA7","kind":"land_ground","row":"ground","unit":"land-7","state":"built","file":null,"hash":null},
+    {"id":"LA8","kind":"land_ground","row":"ground","unit":"land-8","state":"built","file":null,"hash":null},
     {"id":"blight_curse","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"censer","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
     {"id":"cinder_hatchets","kind":"weapon","row":"weapons","unit":"arsenal","state":"built","file":null,"hash":null},
@@ -1038,11 +1038,11 @@
     {"id":"title.101","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"title.102","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"world_map.180","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"world_map.181","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"world_map.182","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"world_map.183","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"world_map.184","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
-    {"id":"world_map.185","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
+    {"id":"world_map.181","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"world_map.182","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"world_map.183","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"world_map.184","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
+    {"id":"world_map.185","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null},
     {"id":"campaign_ending.62","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"main_menu.177","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"pack_page.87","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
