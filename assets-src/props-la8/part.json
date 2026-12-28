@@ -1,0 +1,103 @@
+{
+  "part": "props-la8",
+  "pack": "la8",
+  "alpha": "asis",
+  "size": {
+    "px": 64,
+    "L": 1,
+    "pick": "native field density"
+  },
+  "from": "original/LA8.png",
+  "frames": [
+    {
+      "name": "small",
+      "file": "small.png",
+      "anchor": [
+        35.0,
+        61.87
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "medium",
+      "file": "medium.png",
+      "anchor": [
+        69.78,
+        132.78
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "long",
+      "file": "long.png",
+      "anchor": [
+        83.0,
+        39.2
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "pillar",
+      "file": "pillar.png",
+      "anchor": [
+        35.0,
+        127.26
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "crate",
+      "file": "crate.png",
+      "anchor": [
+        35.49,
+        55.75
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "food_barrel",
+      "file": "food_barrel.png",
+      "anchor": [
+        35.51,
+        80.78
+      ],
+      "lies": "stands"
+    },
+    {
+      "name": "crate_break_0",
+      "file": "crate_break_0.png",
+      "anchor": [
+        43.66,
+        58.7
+      ],
+      "lies": "flat"
+    },
+    {
+      "name": "crate_break_1",
+      "file": "crate_break_1.png",
+      "anchor": [
+        44.54,
+        20.53
+      ],
+      "lies": "flat"
+    },
+    {
+      "name": "food_barrel_break_0",
+      "file": "food_barrel_break_0.png",
+      "anchor": [
+        46.41,
+        81.78
+      ],
+      "lies": "flat"
+    },
+    {
+      "name": "food_barrel_break_1",
+      "file": "food_barrel_break_1.png",
+      "anchor": [
+        55.0,
+        24.49
+      ],
+      "lies": "flat"
+    }
+  ]
+}
