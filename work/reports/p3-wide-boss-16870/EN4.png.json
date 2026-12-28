@@ -1,0 +1,74 @@
+{
+  "commit": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.12.94-123.192.amzn2023.x86_64",
+    "cpus": 32,
+    "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+    "memoryGb": 123.8
+  },
+  "node": "v26.15.1",
+  "made": "Dec 28, 2026, 10:47 AM MT",
+  "frame": {
+    "file": "out/work/p3-wide-boss-16870/pin/la1-1-none-seed-20261203-wide-sec636_65-wide.png",
+    "sha256": "25418efb68963893318b9f43c2679bd817177e10abbbcb1e65afe1fd357082ca",
+    "measures": {
+      "width": 1920,
+      "height": 1080,
+      "luminance": {
+        "mean": 0.2187,
+        "p5": 0.024,
+        "p95": 0.387,
+        "deviation": 0.1207
+      },
+      "colour": {
+        "red": 139.2,
+        "green": 120.4,
+        "blue": 54.7
+      },
+      "dark": 0.1105,
+      "light": 0.0011
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - EN4 - Borderland Keep bosses A - 1672x941.png",
+    "key": "EN4",
+    "sha256": "57064aef496fa8093422be428f426960a511b5e7d23ae6bae3b2663c8eb96ab5",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.0431,
+        "p5": 0,
+        "p95": 0.242,
+        "deviation": 0.1083
+      },
+      "colour": {
+        "red": 37.2,
+        "green": 26.1,
+        "blue": 19.1
+      },
+      "dark": 0.8673,
+      "light": 0.0017
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": 0.1756,
+      "p5": 0.024,
+      "p95": 0.145,
+      "deviation": 0.0124
+    },
+    "colour": {
+      "red": 102,
+      "green": 94.3,
+      "blue": 35.6
+    },
+    "dark": -0.7568,
+    "light": -0.0006
+  },
+  "sha256": "5c199cd2326bf29e35bb7179d94b8393e0de071f970332162daa6585dd8c226d",
+  "browser": "156.0.8078.159"
+}

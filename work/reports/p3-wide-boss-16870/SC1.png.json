@@ -1,0 +1,74 @@
+{
+  "commit": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.12.94-123.192.amzn2023.x86_64",
+    "cpus": 32,
+    "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+    "memoryGb": 123.8
+  },
+  "node": "v26.15.1",
+  "made": "Dec 28, 2026, 10:47 AM MT",
+  "frame": {
+    "file": "out/work/p3-wide-boss-16870/pin/la1-1-none-seed-20261203-wide-sec636_65-wide.png",
+    "sha256": "25418efb68963893318b9f43c2679bd817177e10abbbcb1e65afe1fd357082ca",
+    "measures": {
+      "width": 1920,
+      "height": 1080,
+      "luminance": {
+        "mean": 0.2187,
+        "p5": 0.024,
+        "p95": 0.387,
+        "deviation": 0.1207
+      },
+      "colour": {
+        "red": 139.2,
+        "green": 120.4,
+        "blue": 54.7
+      },
+      "dark": 0.1105,
+      "light": 0.0011
+    }
+  },
+  "picture": {
+    "file": "references/approved/Dusk Knight - Approved - SC1 - Finished game view Borderland Keep - 1672x941.png",
+    "key": "SC1",
+    "sha256": "ff6987221c93b34257c05a80945596e3167db226a45d7400ae613dd0bfe5bb42",
+    "measures": {
+      "width": 1672,
+      "height": 941,
+      "luminance": {
+        "mean": 0.2046,
+        "p5": 0.011,
+        "p95": 0.528,
+        "deviation": 0.1686
+      },
+      "colour": {
+        "red": 128.8,
+        "green": 109.7,
+        "blue": 52.4
+      },
+      "dark": 0.2991,
+      "light": 0.0065
+    }
+  },
+  "drift": {
+    "luminance": {
+      "mean": 0.0141,
+      "p5": 0.013,
+      "p95": -0.141,
+      "deviation": -0.0479
+    },
+    "colour": {
+      "red": 10.4,
+      "green": 10.7,
+      "blue": 2.3
+    },
+    "dark": -0.1886,
+    "light": -0.0054
+  },
+  "sha256": "f52b9bf9b422c7b75a9dca4f03b97ea72ff123d088353afbd522b893ebe95c6a",
+  "browser": "156.0.8078.159"
+}

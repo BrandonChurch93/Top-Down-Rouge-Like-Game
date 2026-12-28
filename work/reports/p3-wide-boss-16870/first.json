@@ -1,0 +1,81 @@
+{
+  "commit": "1ac669f1e848b70f1469d8f3e23cd1042a5eeeaf",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.12.94-123.192.amzn2023.x86_64",
+    "cpus": 32,
+    "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+    "memoryGb": 123.8
+  },
+  "node": "v26.15.1",
+  "made": "Dec 28, 2026, 10:46 AM MT",
+  "replay": "judged/la1-1-none-seed-20261203-wide.json",
+  "replayCommitted": true,
+  "seed": 20261203,
+  "level": "LA1.1",
+  "capRow": "computer",
+  "place": {
+    "tick": 0,
+    "clock": "step"
+  },
+  "stepHz": 60,
+  "clipSeconds": null,
+  "scroll": null,
+  "clipFps": null,
+  "diagnostic": "none",
+  "flashing": "on",
+  "interface": true,
+  "encoder": null,
+  "browser": "156.0.8078.159",
+  "drawing": "software (SwiftShader)",
+  "builtNow": false,
+  "buildSeconds": 1.700499267,
+  "wholeSeconds": 5.495927281,
+  "pass": true,
+  "files": [
+    {
+      "name": "la1-1-none-seed-20261203-wide-s0-wide.png",
+      "kind": "still",
+      "window": "wide",
+      "shows": null,
+      "file": "out/work/p3-wide-boss-16870/0/la1-1-none-seed-20261203-wide-s0-wide.png",
+      "replay": "judged/la1-1-none-seed-20261203-wide.json",
+      "replaySha256": "0021abd30039ba392da8b3d1f1400057e215e4ed572b939a7b85daaaf7fa3d6c",
+      "seed": 20261203,
+      "level": "LA1.1",
+      "second": 0,
+      "step": 0,
+      "ownWindow": true,
+      "diagnostic": "none",
+      "flashing": "on",
+      "interface": true,
+      "flashingTold": "on",
+      "run": {
+        "step": 0,
+        "tick": 0,
+        "wave": 0,
+        "minute": 0,
+        "phase": "live",
+        "overlay": null,
+        "paused": false,
+        "frozen": false,
+        "end": null,
+        "hash": "9a58db257b69ba6b"
+      },
+      "screen": {
+        "id": "hud",
+        "moment": "hud_wave"
+      },
+      "stateEqual": "checkpoints",
+      "checkpointsMet": 1,
+      "bytes": 5178808,
+      "sha256": "06d721e94b8c9b7daa4cea08835fbd13187cbea2f4978fef51ca0a4ec75e43bf",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 1.993853388,
+      "openSeconds": 1.553007656
+    }
+  ]
+}
