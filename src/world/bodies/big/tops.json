@@ -1142,7 +1142,7 @@
   "body-la1-fox-plunder-rider": {
    "look": "enemy_la1_fox_plunder_rider",
    "form": "boss",
-   "frames": 110,
+   "frames": 114,
    "topPx": 624,
    "topFrame": "edge-rider-knife-tell-3",
    "sidePx": 323,
@@ -1204,9 +1204,11 @@
     "death-1": [[1.729271, 0.930326]],
     "death-2": [[2.027543, 1.146929]],
     "death-3": [[2.034645, 1.02975]],
-    "death-4": [[1.114971, 1.0262]]
+    "death-4": [[1.114971, 1.0262]],
+    "cart-1": [[1.782534, 0.763436]],
+    "crown-1": [[1.249904, 0.134933]]
    },
-   "framesSha256": "ec21fa426e1552422008bbf47ae84a8d206802ae26e2e523ac548f08c7b6cf6f"
+   "framesSha256": "6ffe30f823b21ad2cb24110d1c70f38ca0fb5c9f38c08ea2ac8ed176964424e9"
   },
   "body-la7-giant-redcap-cutthroat": {
    "look": "enemy_la7_giant_redcap_cutthroat",
