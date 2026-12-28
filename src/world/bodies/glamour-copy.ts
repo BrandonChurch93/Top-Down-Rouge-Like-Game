@@ -75,7 +75,7 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     const formed = h.own['formedAt'];
     if (!e || e.gone || typeof formed !== 'number') continue;
     const giant = e.form === 'giant' && e.body === 'enemy_la7_giant_gloam_hound';
-    if (!giant && !(e.form === 'regular' && cuts[e.body])) continue;
+    if (!giant && !((e.form === 'regular' || e.form === 'elite') && cuts[e.body])) continue;
     // Freeze moves formedAt forward. Measuring from it, not tellAt, holds the same thread key.
     const remaining = (formed - state.clock.tick) / ticksOf(glamourMeasures().appear);
     const step = glamourStage(e) === 'step';

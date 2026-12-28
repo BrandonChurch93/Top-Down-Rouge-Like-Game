@@ -32,6 +32,7 @@ import { fuseLate } from './fuse-late';
 import { fuseWood } from './fuse-wood';
 import { liveBurst } from './live-burst';
 import { glamourCopy, glamourStep } from './glamour-copy';
+import { ambushSnap } from './shell-snap';
 import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
 import { paintPharaohSeam } from './pharaoh-seam';
@@ -227,7 +228,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // warns from its first tick (wind is still zero), including named veterans.
   if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
-      : boss || reinforcement || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
+      : boss || reinforcement || (targetable && ambushSnap(item)) ||
+        ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
       const tellKey = key + '_tell';
       const cut = frameInfo(tellKey);
