@@ -19,7 +19,8 @@
  * may be drawn smaller than the hit and the hit is still told, by the shadow.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingNumber } from '../../data/index';
+import { proseNumber, settingNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
 import { edgeAndShadow } from '../bodies/plan';
 import { flareShare, paintUnder } from './flare';
 import { BELL_PART } from './open';
@@ -282,6 +283,25 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
   }
 }
 
+const returnTicks = ticksOf(proseNumber('rune_stone_jump_gap_s'));
+
+// One confirmed return, not another flying shape. Turn out and back in
+// depth at the hit point itself. No shadow, onward trace or inferred
+// target: a vanished foe never emits the next return. The stone is paint
+// even with flashes off, and the quiet version stays over the contact.
+function layReturn(item: WorldItem, sink: WorldSink, book: FrameBook): void {
+  if (item.stateSince === undefined || sink.now === undefined) return;
+  const t = (sink.now-item.stateSince)/returnTicks;
+  if (!(t >= 0 && t < 1)) return;
+  const name = STONE_FRAMES[Math.abs(item.id) % STONE_FRAMES.length]!;
+  const f = book(name);
+  if (!f) return;
+  const up = (item.flags & REDUCE_MOTION) ? 0 : 4*t*(1-t);
+  const scale = STONES.share*(.7+.3*up);
+  sink.picture(name, item.x, item.y, f.wL*scale, f.hL*scale,
+    up*QUARTER, WHITE, 1-t*t, f.ax, f.ay, false);
+}
+
 /**
  * THE FLASH OF A BOUNCE AND THE TICK OF THE NEW WAY: the painter of the scene's ring of the look
  * `stoneBounce`. It reads: x, y = the bounce's place on the ground; stateSince = the bounce's tick, and where
@@ -306,6 +326,7 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
 export function stoneBounce(book: FrameBook, stoneRadiusL: number, lightRadiusL: number, brightness: BrightnessOf = WHOLE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(stoneRadiusL > 0) || !(lightRadiusL > 0)) return;
+    if (item.state === 'return' && item.size2 === 0) layReturn(item, sink, book);
     const strike = book(STONE_LIGHT_FRAMES.strike), bolt = book(STONE_LIGHT_FRAMES.bolt);
     if (!strike || !bolt) return;
     // how much of the flash is spent: by the rules' ticks from the bounce's tick where the ring tells one; where it tells none, by the share of its own life the scene tells
