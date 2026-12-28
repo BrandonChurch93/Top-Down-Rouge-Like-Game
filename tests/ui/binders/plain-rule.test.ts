@@ -108,7 +108,7 @@ describe('the plain rule over a card\'s closing line on the choice of a change',
     expect(rules).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 
-  it('IT STANDS WHERE THE FILE\'S HAIR LINE STOOD: from the same left, as wide, the middle of its paint on the hair line\'s middle, and as high as the look\'s least and no less', () => {
+  it('SAME LEFT, WIDTH AND HEIGHT: live closing rules centre between effect and closing text, all others keep the hair line centre', () => {
     // A file is bound with as many changes as it holds cards, and no more: with more ready than a file of a run
     // holds, the binder grows the run by a card a change (LR360; src/ui/binders/g2/card-run.ts), and a card laid
     // so stood in no file. The states are made once a count.
@@ -128,14 +128,33 @@ describe('the plain rule over a card\'s closing line on the choice of a change',
     for (const { moment, family, size, file } of everyFile(SCREEN)) {
       const at = `${moment} ${family}${size}`;
       const carried = rulesOf(structuredClone(file.elements));
-      const bound = rulesOf(boundBy(bind, SCREEN, file, stateOf(cardsOf(file.elements))));
+      const elements = boundBy(bind, SCREEN, file, stateOf(cardsOf(file.elements)));
+      const bound = rulesOf(elements);
+      const gaps = new Map<LayoutElement, [number, number]>();
+      function closingGaps(rows: LayoutElement[]): void {
+        const effect = rows.find(el => el.name === 'what it does' && !el.hidden);
+        rows.forEach((el, index) => {
+          const next = rows[index + 1];
+          if (effect && el.name === RULE && !el.hidden && next?.name === 'what it closes or keeps' && !next.hidden) {
+            gaps.set(el, [effect.box![1]! + effect.box![3]!, next.box![1]!]);
+          }
+          if (el.children) closingGaps(el.children);
+        });
+      }
+      closingGaps(elements);
       expect(bound.length, `${at}: as many rules as the file carries`).toBe(carried.length);
       bound.forEach((rule, i) => {
         const [was, is] = [carried[i]!.box!, rule.box!];
         expect(is[0], `${at}: left`).toBe(was[0]);
         expect(is[2], `${at}: width`).toBe(was[2]);
         expect(is[3], `${at}: height`).toBe(Math.max(was[3]!, PLAIN_RULE_PT));
-        expect(Math.abs(is[1]! + is[3]! * paintShare() - middle(was)), `${at}: the paint's middle on the hair line's`).toBeLessThan(HAIR);
+        const gap = gaps.get(rule);
+        if (gap) {
+          expect(is[1]!, at).toBeGreaterThan(gap[0]);
+          expect(is[1]! + is[3]!, at).toBeLessThan(gap[1]);
+        }
+        const target = gap ? (gap[0] + gap[1]) / HALF : middle(was);
+        expect(Math.abs(is[1]! + is[3]! * paintShare() - target), `${at}: paint centre`).toBeLessThan(HAIR);
         rules += 1;
       });
     }
