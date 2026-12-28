@@ -26,7 +26,7 @@ import { broodsCleared, promisedBrood } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { arenaOver, bileReplacesTouch, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
@@ -1757,7 +1757,7 @@ function touching(state: State, ctx: Ctx, e: Enemy): boolean {
  * for a body a Summoner added, the grace of its appearance too (ENEMIES-behaviours.md l.367).
  */
 function mayTouch(state: State, ctx: Ctx, e: Enemy): boolean {
-  return graceOver(state, ctx, e) && !inSummonGrace(state, e);
+  return graceOver(state, ctx, e) && !inSummonGrace(state, e) && !bileReplacesTouch(state, ctx, e);
 }
 
 /**

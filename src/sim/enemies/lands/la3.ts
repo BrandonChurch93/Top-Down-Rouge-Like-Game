@@ -3,7 +3,7 @@
 // (../skirmisher.ts, l.263) is the same rule's and counts under the same cap. The file of Land 3's rule (the
 // lead's en10 of Dec 9, 2026: a file a land); what every rule shares is ./shared.ts; ../landrule.ts hands
 // these names on under their old place.
-import { addHazard } from '../../contract/index';
+import { addHazard, clippedAt } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
 import { enemyCardNumber, landRuleAttackWord, landRuleCarriersOf } from '../../../data/index';
 import type { LandRuleCarrierRule } from '../../../data/index';
@@ -81,7 +81,6 @@ export function claimBile(state: State, ctx: Ctx, e: Enemy): Hazard | null {
  * key of the walls (Hazard.clip 'walls'; clip.ts), as Cinder Fall's and the Toad's pool are, so it neither
  * hurts nor is shown past a map's wall or a gate. To undo: the one line of the key, and another word of
  * Hazard.clip when the contract holds one.
- * NOT BUILT: "No contact double-count with the leech" (l.553) beyond the rider's own gate of hits.
  */
 export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, after: number, blocked: boolean): Hazard | null {
   const claim = claimOf(state, e);
@@ -89,6 +88,20 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
   claim.phase = 'spent';
   if (blocked) return null;
   return layPool(state, ctx, host, e, at, after);
+}
+
+// Cut-in grace can expire before the ring closes. At this landing the
+// warned pool owns the next Graze, not the recovering Leech (l.553).
+export function bileReplacesTouch(state: State, ctx: Ctx, e: Enemy): boolean {
+  if (e.role !== 'Pack Flanker') return false;
+  const { x, y } = state.rider.pos;
+  return state.hazards.some(h => {
+    if (h.ownerId !== e.id || h.own['hand'] !== BILE_POOL || h.phase === 'spent' || state.clock.tick >= h.endAt) return false;
+    const disk = h.shape;
+    if (disk.kind !== 'circle') return false;
+    const reach = disk.r + ctx.data.number('rider_hurt_radius_L');
+    return (x - disk.x) ** 2 + (y - disk.y) ** 2 <= reach ** 2 && !clippedAt(state, h, x, y);
+  });
 }
 
 /** The pool of leaveBile, for a body whose deposit is already asked: a carrier that held its claim, or the giant. */
