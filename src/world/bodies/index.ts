@@ -114,6 +114,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // In the three forms, as the Ogre-Knight (the rules form it as an event's body).
   // NOT THIS PAINTER'S: the Stampede lane and its arrowheads (marks of the ground).
   { id: 'enemy_la1_carrion_crow_swarm', pack: 'la1', part: 'body-la1-carrion-crow-swarm', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la2_briar_thrall', pack: 'la2', part: 'body-la2-briar-thrall', forms: ['regular', 'event', 'helper'] },
 ];
 
 /** One line of the register as a body's folder hands it over: the painter is made once the frames can be asked. */

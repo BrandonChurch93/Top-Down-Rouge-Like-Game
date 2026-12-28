@@ -1,6 +1,6 @@
 // The one number of each painted body's highest drawn top (src/world/bodies/top.ts; the lead's order of Dec 3,
 // 2026, 2:35 PM MT, for the scene's health bar): kept beside its sheet at assets-src/<part>/top.json, made here
-// from the frames of the packed sheet (public/assets/la1/pack.json, `npm run art`) and the painter's own poses,
+// from the frames of the packed sheet (its own land, `npm run art`) and the painter's own poses,
 // and held: the test fails where the kept number is under a frame of the sheet, under a pose the painter
 // draws, or parts from what it measures (BODIES_WRITE=1 writes it, and the run after it holds it: the name
 // reads the file as the module loads; BODIES_SAY=1 says the measures).
@@ -25,11 +25,20 @@ const STEPS = 4;
 const PLACES = 1e4;
 const roundUp = (l: number): number => Math.ceil(l * PLACES - 1e-9) / PLACES;
 
-const PACK = 'public/assets/la1/pack.json';
-const PACKED = existsSync(PACK) ? (JSON.parse(readFileSync(PACK, 'utf8')) as { frames: Record<string, FrameFacts>; parts?: Record<string, { edge?: string }> }) : { frames: {} };
-const FRAMES = PACKED.frames;
+const fileOf = (pack: string) => `public/assets/${pack}/pack.json`;
+type Sheet = { frames: Record<string, FrameFacts>; parts: Record<string, { edge?: string }> };
+const FRAMES: Sheet['frames'] = {};
+const PARTS: Sheet['parts'] = {};
+// A frame in another atlas cannot satisfy the current land's height check.
+for (const pack of new Set(PAINTED.map(b => b.pack))) {
+  if (!existsSync(fileOf(pack))) continue;
+  const sheet = JSON.parse(readFileSync(fileOf(pack), 'utf8')) as Sheet;
+  const mine = new Set(PAINTED.filter(b => b.pack === pack).map(b => b.part));
+  for (const [name, part] of Object.entries(sheet.parts)) if (mine.has(name)) PARTS[name] = part;
+  for (const [name, frame] of Object.entries(sheet.frames)) if (mine.has(name.split('/')[0]!)) FRAMES[name] = frame;
+}
 /** THE BAKED EDGE: the pack says the word of a part (pack.json, parts.<part>.edge), and the sheets say it of each of its frames (src/world/sheets/pack.ts, PackFrame.baked): so does this book. */
-const bakedPart = (name: string): boolean => PACKED.parts?.[name.slice(0, name.indexOf('/'))]?.edge === 'baked';
+const bakedPart = (name: string): boolean => PARTS[name.slice(0, name.indexOf('/'))]?.edge === 'baked';
 const book: FrameBook = (name) => { const f = FRAMES[name]; return f === undefined ? null : bakedPart(name) ? { ...f, baked: true } : f; };
 
 /** The four windows of the proofs (config/showcase.json) and the cap row of each (src/core/window.ts l.30): the windows of a proof, not numbers of the game. */
@@ -136,7 +145,7 @@ function highest(part: string): { name: string; topL: number } {
   return best;
 }
 
-describe.skipIf(!existsSync(PACK))('the one number of a painted body\'s highest drawn top', () => {
+describe.skipIf(!PAINTED.some(b => existsSync(fileOf(b.pack))))('the one number of a painted body\'s highest drawn top', () => {
   for (const B of PAINTED) {
     const FILE = `assets-src/${B.part}/top.json`;
     const form = B.forms[0]!;
@@ -144,7 +153,7 @@ describe.skipIf(!existsSync(PACK))('the one number of a painted body\'s highest 
     // the higher of the two: the highest frame as it is packed, and the highest pose the painter gives a frame
     // (the stretch and the lean lift a key; a key the painter shows only sunk stands lower than it is packed)
     const high = highest(B.part);
-    const made = { part: B.part, topL: roundUp(Math.max(seen.own, high.topL)), at: seen.own > high.topL ? seen.ownAt : `${high.name} as it is packed`, posesL: roundUp(seen.own), framesL: roundUp(high.topL), made: 'BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter\'s poses; never typed by hand' };
+    const made = { part: B.part, topL: roundUp(Math.max(seen.own, high.topL)), at: seen.own > high.topL ? seen.ownAt : `${high.name} as it is packed`, posesL: roundUp(seen.own), framesL: roundUp(high.topL), made: 'BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from ' + fileOf(B.pack) + ' (npm run art) and the painter\'s poses; never typed by hand' };
     if (process.env.BODIES_WRITE === '1') writeFileSync(FILE, `${JSON.stringify(made, null, 1)}\n`);
     const kept = JSON.parse(readFileSync(FILE, 'utf8')) as typeof made;
     const name = `${B.part} (${B.forms.join(', ')})`;
