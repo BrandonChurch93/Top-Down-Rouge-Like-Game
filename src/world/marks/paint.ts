@@ -18,6 +18,7 @@ import { CINDER_FALL, cinderFall } from './cinder-fall';
 import { comingRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
+import { trollBileTell } from './troll-bile';
 import { shatterShards } from './shatter-shards';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
@@ -390,6 +391,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   }
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   if (!live && it?.card === 'Fairy-ring Raise, LA7 Ring-Weaver') fairyRaise(it, card, sink);
+  if (!live && it?.card === 'Acid Stampede, Bile-Belly Troll' && it.form === 'tell' && it.mark === 'patch' &&
+      card.kind === 'round' && !card.hole) {
+    trollBileTell(sink, card.x, card.y, card.r, it.flags & REDUCE_MOTION_BIT || !flashes(sink.flashing) ? .5 : p);
+  }
   // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
@@ -1582,6 +1587,12 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const one = patch ? NO_CUT : oneOf(it, card, n.outsetL, spent);
   const bolt = spent || patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
+    // The hit removed the danger. Keep only its low splash under the other
+    // marks, through the same terrain cuts, without a live rim or fill.
+    if (spent && it.card === CINDER_FALL && it.form === 'live') {
+      cinderFall({ ...it, seen: undefined }, into);
+      return;
+    }
     if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);

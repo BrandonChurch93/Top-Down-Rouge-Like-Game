@@ -11,6 +11,7 @@ import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { aimable, animScale, nearest, num } from '../../sim/weapons/frame';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -24,6 +25,7 @@ import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
+import { CINDER_FALL } from '../../world/marks/cinder-fall';
 import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
@@ -706,6 +708,9 @@ export class SceneModel {
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }[] = [];
   /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
   private readonly patchFades = new PatchFades();
+  // One Cinder per corpse. Only the scene keeps a consumed impact; never
+  // extend its place in the rules' hazard list or the land's pulse cap.
+  private readonly cinders = new Map<number, Hazard>();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /**
@@ -748,6 +753,8 @@ export class SceneModel {
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
+  /** Centre line touched by a reflected stone on this tick, including a bounce on release. */
+  private readonly stoneRails = new Map<number, number>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
   /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
   private readonly stoneSpent = stoneSpentTicks();
@@ -1600,12 +1607,14 @@ export class SceneModel {
     this.kegRolls.clear();
     this.censerRolled.tick = -1;
     this.patchFades.reset();
+    this.cinders.clear();
     this.clips.clear();
     this.shadows.clear();
     this.firstWalls.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
+    this.stoneRails.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
     this.kickBefore = 0;
@@ -1936,6 +1945,7 @@ export class SceneModel {
     // True on the first telling of a tick of the rules: a held world tells the same tick again.
     const worldNew = now !== this.worldTickSeen;
     if (worldNew) {
+      this.stoneRails.clear();
       // What the world stood since the scene first saw its last tick: the gate's ticks that went by, less the
       // world's own (the gate counts one for each step, the world one for each step it is not held in).
       if (this.worldTickSeen >= 0) this.stoodBefore += Math.max(0, state.run.gateTick - this.gateAtWorldTick - (now - this.worldTickSeen));
@@ -2077,6 +2087,18 @@ export class SceneModel {
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
+    for (const [owner, h] of this.cinders) {
+      if (now >= h.endAt || state.run.end || events.some(e => e.type === 'fieldCleared' ||
+          e.type === 'ringLocked' || e.type === 'ringFell' || e.type === 'bossKilled' || e.type === 'revived')) {
+        this.cinders.delete(owner);
+      } else if (!seenSpent(h) && !hazardPresent(state.hazards, h.id)) {
+        // Cleanup removes even a first-tick hit before list(). A cancelled
+        // tell has no matching Graze and must never flash at the deadline.
+        if (now >= h.liveAt && events.some(e => e.type === 'riderHit' && e.from === owner && e.attack === h.attack)) {
+          this.cinders.set(owner, { ...h, phase: 'live', seen: 'spent' });
+        } else this.cinders.delete(owner);
+      }
+    }
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     for (const h of state.hazards) {
@@ -2087,6 +2109,9 @@ export class SceneModel {
         this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
       }
       if (h.shape.kind !== 'circle') continue;
+      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent' && !this.cinders.has(h.ownerId)) {
+        this.cinders.set(h.ownerId, { ...h });
+      }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
       const look = burstOf(h);
@@ -2460,7 +2485,8 @@ export class SceneModel {
         // at the knight's place and flies its first step in that same tick): its move since the tick before is
         // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
         // Every other shape seen for the first time stands, as before.
-        const born = newbornFromKnight(sh, it, state.rider.pos, now);
+        const born = newbornFromKnight(sh, it, state.rider.pos, now) ||
+          (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
       }
@@ -2764,7 +2790,12 @@ export class SceneModel {
         // which is the rules' own while the world runs): `stateSince` is the rules' tick of the event, as every
         // other `stateSince` of a thing of the rules is, and `t` goes on telling the ring's age. To undo: `born`.
         if (e.weapon === RUNE_STONES_LOOK && e.beat === RUNE_STONES_BOUNCE) {
-          const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          const rail = stoneRailContact(state, e);
+          if (rail && (rail.born === e.tick || this.shapesSeen.get(rail.id)?.tick === e.tick - 1)) {
+            this.stoneRails.set(rail.id, rail.y);
+          }
+          const at = rail ?? e.pos;
+          const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, at.x, at.y, 0, 0, this.loose, 0, 0, false);
           fx.since = e.tick;
           fx.wayTold = e.way !== undefined;
           if (e.way !== undefined) fx.angle = e.way;
@@ -4204,6 +4235,7 @@ export class SceneModel {
     it.mountId = undefined;
     it.starterId = undefined;
     it.swordSweep = undefined;
+    it.bowShot = undefined;
     it.flailRider = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -4725,6 +4757,10 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
+    for (const h of this.cinders.values()) {
+      if (seenSpent(h) && now >= h.liveAt && now < h.endAt && h.shape.kind === 'circle' &&
+          seen(h.shape.x, h.shape.y, h.shape.r)) this.hazard(h, now, a, false, state.enemies);
+    }
     for (const seed of hartSeeds(fight, now)) {
       if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
     }
@@ -5893,6 +5929,7 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a);
     // Follow only the current sector, never a lingering flash of a previous cut.
     if (r.starterId === 'greatsword') {
       for (const sh of state.shapes ?? NO_SHAPES) {
@@ -6426,6 +6463,14 @@ export class SceneModel {
           it.y -= seen.dy * back;
           it.x2 -= seen.dx * back;
           it.y2 -= seen.dy * back;
+          // Unfold the reflected endpoint across the rail, interpolate, then fold it
+          // back. A straight chord between the two interior points misses the wall.
+          const rail = sh.weapon === RUNE_STONES_LOOK ? this.stoneRails.get(sh.id) : undefined;
+          if (rail !== undefined && sh.shape.kind === 'circle') {
+            const end = sh.shape.y;
+            const unfolded = lerp(end - seen.dy, 2 * rail - end, a);
+            it.y = rail + Math.sign(end - rail) * Math.abs(unfolded - rail);
+          }
         }
         it.facing = seen.sense;
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
@@ -7821,6 +7866,28 @@ function isLineFlash(it: DrawItem): boolean {
 /** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
 const VOLLEY_LOOK = 'cinder_hatchets';
 
+export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot'] {
+  const own = state.build.weapons.find(w => w.item === 'longbow')?.own;
+  const start = own?.['startAt'], next = own?.['nextAt'];
+  if (!own || typeof start !== 'number' || start < 0 || typeof next !== 'number') return;
+  const now = state.clock.tick;
+  if (own['loosed'] === false) {
+    // The target isn't locked until release. Use the weapon's own ordering while tracking.
+    const at = state.rider.pos;
+    const target = nearest(aimable(state), at, num('aim_reach_nearest_L'));
+    if (!target) return;
+    const scale = animScale((next - start) * stepSeconds(), num('w_longbow_anim_s'));
+    const span = Math.max(1, ticksOf(num('w_longbow_windup_s') * scale));
+    const dx = target.pos.x - at.x, dy = target.pos.y - at.y;
+    return { angle: dx || dy ? Math.atan2(dy, dx) : aimAngle(state), pull: clamp01((now + alpha - start) / span) };
+  }
+  // A cancelled draw has no flight. Older volleys cannot release a later draw.
+  const arrow = state.shapes?.find(sh => sh.weapon === 'longbow' && sh.flight && sh.from >= start);
+  if (arrow?.shape.kind !== 'capsule' || now - arrow.from > 2) return;
+  const { x0, y0, x1, y1 } = arrow.shape;
+  return { angle: Math.atan2(y1 - y0, x1 - x0), pull: 0 };
+}
+
 function isArrowStep(sh: WeaponShape): boolean {
   return sh.flight === true && sh.shape.kind === 'capsule' && (sh.weapon === 'longbow' || sh.weapon === 'the_wild_hunt');
 }
@@ -7908,6 +7975,26 @@ const ARC_NOT_TOLD = -1;
  * PICK (no line of the plan names it): a millionth of L, far under a pixel at any view. To undo: this number.
  */
 const NEWBORN_WAY_SLACK_L = 1e-6;
+
+// The bounce beat names the end of the step, not the point where the rim
+// touched the parapet. Only undo the distance actually flown after that turn.
+// A foe hit, a return or a box turn away from the wall keeps its own marker.
+function stoneRailContact(state: State, e: Extract<SimEvent, { type: 'weaponFired' }>) {
+  const bounds = state.field.bounds;
+  if (!bounds || e.way === undefined) return;
+  const dy = Math.sin(e.way);
+  const wall = dy > 0 ? bounds.y0 : bounds.y1;
+  if (wall === null || dy === 0) return;
+  for (const sh of state.shapes ?? NO_SHAPES) {
+    if (sh.weapon !== e.weapon || sh.slot !== e.slot || !sh.flight || !sh.sinceTurn) continue;
+    const p = sh.shape;
+    if (p.kind !== 'circle' || p.x !== e.pos.x || p.y !== e.pos.y) continue;
+    const y = wall + Math.sign(dy) * p.r;
+    if (Math.abs(p.y - dy * sh.sinceTurn - y) <= NEWBORN_WAY_SLACK_L) {
+      return { id: sh.id, born: sh.from, x: p.x - Math.cos(e.way) * sh.sinceTurn, y };
+    }
+  }
+}
 /**
  * Whether a shape the scene sees for the first time is a Rune Stone BORN ON THIS TICK ONE STEP FROM THE
  * KNIGHT: it flies, its `from` is this tick, and the rules' own word of how far it has flown (`sinceTurn`) is

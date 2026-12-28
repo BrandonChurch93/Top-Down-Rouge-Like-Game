@@ -1229,30 +1229,38 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     }
     // All passes of the full-width seated key share one chart. A proof's narrow flip keeps
     // the row bend. The cape follows the collar separately; the saddle stays fixed.
-    const bend: PictureBend | undefined = pose.dx || pose.dy
-      ? { dx: pose.dx, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}) } : undefined;
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     // All seated passes use the same silhouette. The original key carries the lance.
     const starter = item.starterId;
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
+    const bow = !calm && !spent && !struck && seated === 'knight-longbow' && Math.abs(w) === 1 ? item.bowShot : undefined;
+    // The bow auto-aims independently of the mount. Only the seated knight and cape turn.
+    const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : side;
+    const upper = bow ? hand : w;
+    const brace = -hand * (bow?.pull ?? 0) * 0.04;
+    const bend: PictureBend | undefined = pose.dx || pose.dy || brace
+      ? { dx: pose.dx + brace, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
+          ...(bow ? { bowPull: bow.pull } : {}) } : undefined;
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
     const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
-    const lean = join.lean + side * swing * 0.28;
+    const lean = join.lean + side * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.
-    const xAt = (at: readonly number[]): number => item.x + at[0]! * w + (at === collar ? pose.dx * COLLAR_SHARE : 0);
+    const xAt = (at: readonly number[]): number => item.x + at[0]! * w + (at === collar
+      ? (pose.dx + brace) * COLLAR_SHARE + (at[0]! - seat[0]!) * (upper - w) : 0);
     const yAt = (at: readonly number[]): number => item.y + at[1]! + (at === collar ? pose.dy * COLLAR_SHARE : 0);
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
       if (!f) return;
       if (bend && at === seat) {
-        sink.picture(name, xAt(at), yAt(at), f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined, undefined, bend);
+        sink.picture(name, xAt(at), yAt(at), f.wL * upper, f.hL, rot * hand, tint, share, f.ax, f.ay, add ? true : undefined, undefined, bend);
       } else {
-        sink.picture(name, xAt(at), yAt(at), f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
+        const rider = at === seat || at === collar;
+        sink.picture(name, xAt(at), yAt(at), f.wL * (rider ? upper : w), f.hL, rot * (rider ? hand : side), tint, share, f.ax, f.ay, add ? true : undefined);
       }
     };
     // Part (a), HIS BODY, A LIGHT WITH A SIDE (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM
@@ -1389,9 +1397,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
         if (made && sink.shapeOf) {
           if (bend && part === KNIGHT && key === seated) {
-            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add, bend);
+            sink.shapeOf(`${part}/${key}`, x, y, made.wL * upper, made.hL, rot * hand, tint, share, made.ax, made.ay, add, bend);
           } else {
-            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
+            sink.shapeOf(`${part}/${key}`, x, y, made.wL * (part === KNIGHT ? upper : w), made.hL, rot * (part === KNIGHT ? hand : side), tint, share, made.ax, made.ay, add);
           }
         }
         return;
