@@ -1,0 +1,36 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+const ease = (t: number) => t*t*(3-2*t);
+
+/** Rock the Praetor's painted shield about the planted greaves. The cut
+ * already brings the star forward from 56% to 83% of its original width. */
+export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const tell = item.state === 'tell';
+  if (item.card !== 'Shield Shove, Heavy Shieldbearer' || (!tell && item.state !== 'strike') ||
+      !key.endsWith('/enemy_la8_marble_praetor' + (tell ? '_tell' : '_strike')) ||
+      item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+      item.stateSince === undefined || item.until === undefined) return;
+  const now = sink.now ?? item.stateSince;
+  if (now < item.stateSince || now >= item.until) return;
+  const t = (now-item.stateSince)/(item.until-item.stateSince);
+
+  // Lower the top edge, load the back heel, then hold across the chest.
+  // The shove lands on strike zero. Finish over the forward knee, not
+  // through the recovery frames that briefly reuse the strike picture.
+  const load = ease(Math.min(1, Math.max(0, (t-.18)/.5)));
+  const punch = ease(Math.min(1, t/.55));
+  const reach = tell ? -.126*load : .09 + .076*punch;
+  const sinkIn = tell ? .065*ease(Math.min(1, t/.2)) - .052*load : .042*t;
+
+  // Subtract the generic lean at the star's row. The locked angle is in
+  // world space, so a left-facing cut must not flip the attack a second time.
+  const row = tell ? .43 : .49;
+  const star = (tell ? .06 : .33)*w;
+  return {
+    from: -.19*h, to: -row*h,
+    dx: h*reach*Math.cos(item.angle) - row*h*Math.sin(rot) + star*(1-Math.cos(rot)),
+    dy: h*(sinkIn + reach*Math.sin(item.angle)) - star*Math.sin(rot) - row*h*(1-Math.cos(rot)),
+  };
+}

@@ -1,0 +1,55 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+// Foot lock, working row and reach on each painted parent. The coiled
+// leech bends lower than the raised fists of the Husk or the Idol's frame.
+const hinges: Record<string, [number, number, number]> = {
+  enemy_la2_bramble_pod: [0.23, 0.62, 0.21],
+  enemy_la3_leech_broodmother: [0.29, 0.78, 0.27],
+  enemy_la4_sand_wraith: [0.25, 0.66, 0.18],
+  enemy_la5_frost_revenant: [0.27, 0.7, 0.19],
+  enemy_la6_ember_husk: [0.32, 0.73, 0.24],
+  enemy_la7_glamour_changeling: [0.29, 0.64, 0.18],
+  enemy_la8_shattered_idol: [0.28, 0.69, 0.17],
+};
+const ease = (v: number) => {
+  const t = Math.min(1, Math.max(0, v));
+  return t * t * (3 - 2 * t);
+};
+
+/** Regular Shell Snap has no floor mark. Bend the tell/strike cuts, not
+ * the whole sprite, and use the act's bearing even after the rider dodges. */
+export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.card !== 'Shell Snap, Splitter' || item.form !== 'regular' || item.kind !== 'enemy' ||
+      item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+      item.stateSince === undefined || item.until === undefined || item.until <= item.stateSince ||
+      !key.includes('/' + item.look) || !w || !(h > 0)) return;
+  const hinge = hinges[item.look];
+  if (!hinge) return;
+  const [foot, working, reach] = hinge;
+  const t = ((sink.now ?? item.stateSince) - item.stateSince) / (item.until - item.stateSince);
+  let drive: number, lift: number;
+  if (item.state === 'tell') {
+    // Root brace, open, hold the loaded silhouette for the last third.
+    const brace = ease(t / 0.24), open = ease((t - 0.24) / 0.42);
+    drive = 0.19 * brace - 0.93 * open;
+    lift = 0.05 * brace - 0.12 * open;
+  } else if (item.state === 'strike') {
+    // The first live tick already hits. Close hard, then spring partway back.
+    const close = ease(t / 0.34), release = ease((t - 0.46) / 0.54);
+    drive = 0.77 + 0.23 * close - 0.66 * release;
+    lift = 0.04 + 0.035 * close - 0.02 * release;
+  } else if (item.state === 'recover') {
+    const centre = ease(t / 0.64);
+    drive = 0.34 * (1 - centre);
+    lift = 0.055 * (1 - ease((t - 0.25) / 0.75));
+  } else return;
+
+  // The field painter already leans around the toes. Remove that row's
+  // horizontal travel so vertical bites don't veer with sprite facing.
+  const push = h * reach * drive;
+  return { from: -foot * h, to: -working * h,
+    dx: push * Math.cos(item.angle) - Math.sin(rot) * working * h,
+    dy: push * Math.sin(item.angle) + lift * h };
+}
