@@ -47,7 +47,7 @@
 // account as the lines below leave it, and the ride's EVIDENCE for the deeds that count over all rides (the
 // forms made, the rises) is handed to the save for the receipt.
 //
-// NOT DONE here, owed with the screens that show it: the Runner's escape record (G4). The NEW mark of a mount
+// The NEW mark of a mount
 // won is written here (`fresh`); no screen shows it on a mount or takes it out yet (the Stable's, its binder's
 // owner's). The doors of Main earned are the core's (`earnDoors`).
 import { buildData, stepHz } from '../sim/contract/index';
@@ -78,6 +78,11 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
     if (knownIds().levels.has(name) && survived > (draft.records.longest[name] ?? 0)) draft.records.longest[name] = survived;
     for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
       if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
+    }
+    for (const [body, count] of Object.entries(tallies?.escaped ?? {})) {
+      if (!knownIds().bestiary.has(body) || count <= 0) continue;
+      const escaped = draft.records.escaped ??= {};
+      escaped[body] = (escaped[body] ?? 0) + count;
     }
     // The lord's best of a lost fight: the lesser share alone, a tie keeps (G7).
     if (lost !== null && land !== null && knownIds().lands.has(land) && lost < (draft.records.lord_best[land] ?? Infinity)) draft.records.lord_best[land] = lost;

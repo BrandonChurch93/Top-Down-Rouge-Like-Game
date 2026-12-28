@@ -119,7 +119,7 @@ export interface Account {
   unlocks: { levels: string[]; weapons: string[]; mounts: string[]; cosmetics: string[] };
   look: Record<string, string>;
   loadout: { starter: string; mount: string } | null;
-  records: { longest: Record<string, number>; lord_best: Record<string, number>; bestiary: Record<string, number>; achievements: Record<string, number> };
+  records: { longest: Record<string, number>; lord_best: Record<string, number>; bestiary: Record<string, number>; escaped?: Record<string, number>; achievements: Record<string, number> };
   ranks: Record<string, number>;
   purchases: string[];
   receipts: Record<string, Receipt>;
@@ -387,6 +387,7 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
         longest: (x) => mapFault('records.longest', x, (id) => known.levels.has(id), isAmount),
         lord_best: (x) => mapFault('records.lord_best', x, (id) => known.lands.has(id), isAmount),
         bestiary: (x) => mapFault('records.bestiary', x, (id) => known.bestiary.has(id), isCount),
+        ...(isObject(v) && 'escaped' in v ? { escaped: (x: unknown) => mapFault('records.escaped', x, (id) => known.bestiary.has(id), isCount) } : {}),
         achievements: (x) => mapFault('records.achievements', x, (id) => known.deeds.has(id), isAmount),
       }),
     },

@@ -5,6 +5,7 @@ import { frameStallPauseS } from '../data/index';
 import { boughtOf } from './bought';
 import { CODE_DEED, CODE_SCREEN, codeRead, laidIn } from './code-in';
 import { keepKeys, keptKeys } from './keys-kept';
+import { bodyIdOf } from '../sim/boss/kit';
 import { loanAt } from '../sim/cards/index';
 import { toolTold } from '../sim/cards/told';
 import type { ToolWord } from '../sim/cards/told';
@@ -1129,6 +1130,7 @@ export function createCore(options: CoreOptions): Core {
   let chestLessonStood = false;
   /** The ride's true kills by the body killed, as the rules told them (`slay`); a ride taken up begins with its record's. */
   let slain: Record<string, number> = {};
+  let escaped: Record<string, number> = {};
   /** The ride's every true kill, of whatever body (`slay`; OWED O2722); a ride taken up begins with its record's. */
   let kills = 0;
   /** The weapons evolved (each by its base weapon's id) and the fusions made in the ride, each once (`slay`; OWED O2722). */
@@ -1558,6 +1560,7 @@ export function createCore(options: CoreOptions): Core {
     riseSteps = null;
     chestLessonStood = false;
     slain = {};
+    escaped = {};
     kills = 0;
     evolved = [];
     fused = [];
@@ -1803,6 +1806,7 @@ export function createCore(options: CoreOptions): Core {
     if (read.revealedLoan && start.loan && saves.account().revealed.includes(start.loan)) ui.revealedNow = start.loan;
     // The kills of before the ride was left (OWED O354): the count its record holds.
     slain = { ...read.tallies.slain };
+    escaped = { ...read.tallies.escaped };
     // Every true kill of before (OWED O2722); a record of before that count holds its kills by body alone, and they stand for it.
     kills = read.tallies.kills ?? Object.values(slain).reduce((sum, count) => sum + count, 0);
     evolved = [...(read.tallies.evolved ?? [])];
@@ -3449,7 +3453,7 @@ export function createCore(options: CoreOptions): Core {
     earnDoors(report.events, stages);
     // The hand that first shows a loan can itself be the last checkpoint before Resume.
     revealLoan(state);
-    slay(report.events);
+    slay(state, report.events);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -3977,8 +3981,15 @@ export function createCore(options: CoreOptions): Core {
    * stands, before that checkpoint is written, so the record's count is its state's (l.121, H2) and a ride
    * taken up again begins with it (`takeUp`). NOT DONE, no line asks it: a page with no save tallies nothing.
    */
-  function slay(events: readonly SimEvent[]): void {
+  function slay(state: State, events: readonly SimEvent[]): void {
     for (const event of events) {
+      // G4: the Runner has left the field. Resolve its card as the boss spawner
+      // does, but never count it toward kills or mark the body slain.
+      if (event.type === 'bossEscaped') {
+        const body = bodyIdOf(data, state.meta.level.land, event.card);
+        escaped[body] = (escaped[body] ?? 0) + 1;
+        continue;
+      }
       // The forms made, as the rules tell them (the deeds' evidence, src/app/deeds.ts): each id once.
       if (event.type === 'evolved' && !evolved.includes(event.item)) evolved.push(event.item);
       if (event.type === 'fused' && !fused.includes(event.into)) fused.push(event.into);
@@ -3987,7 +3998,7 @@ export function createCore(options: CoreOptions): Core {
       if (knownIds().bestiary.has(event.body)) slain[event.body] = (slain[event.body] ?? 0) + 1;
     }
     if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) {
-      saves.counted({ slain, kills, evolved, fused }, ui.revealedNow !== undefined);
+      saves.counted({ slain, escaped, kills, evolved, fused }, ui.revealedNow !== undefined);
     }
   }
 
@@ -4054,7 +4065,7 @@ export function createCore(options: CoreOptions): Core {
     }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    const end = settlementOf(state, state.run.end, { slain, kills, evolved, fused });
+    const end = settlementOf(state, state.run.end, { slain, escaped, kills, evolved, fused });
     settledRun = null;
     settledUi = ui;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
