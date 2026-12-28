@@ -31,6 +31,20 @@ it('gives the court a fourth ready pose and hands off at the grace boundary', ()
   }
 });
 
+it('plants ordinary Glade recruits without replacing the Queen’s Hunt or a rise', () => {
+  for (const body of ['redcap_cutthroat', 'gloam_hound']) {
+    const regular = landing(body, 1/3);
+    expect(regular).toBeDefined();
+    for (const form of ['helper', 'event']) {
+      expect(landing(body, 1/3, { form })).toBeUndefined();
+      expect(landing(body, 1/3, { form, fieldRecruit: true })).toEqual(regular);
+    }
+  }
+  expect(landing('gloam_hound', .2, { form: 'boss', fieldRecruit: true })).toBeUndefined();
+  for (const cue of [{ huntEntry: 0 }, { raiseRise: 0 }, { rallyRise: 0 }, { splitterAge: 0 }])
+    expect(landing('gloam_hound', .2, { form: 'helper', fieldRecruit: true, ...cue })).toBeUndefined();
+});
+
 it('does not take over Hunt, Glamour, offspring, cards or motion-reduced arrivals', () => {
   const body = 'enemy_la7_gloam_hound';
   const glamour = { hazard: 4, body, x: 0, y: 0, stage: 1 as const, step: false };
