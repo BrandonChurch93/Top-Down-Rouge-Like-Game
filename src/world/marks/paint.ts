@@ -28,6 +28,7 @@ import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
 import { tollRoom, tollSigns, type TollAsk } from './toll';
+import { lordTell } from './lord-tells';
 import { clampAsk, laneClamp, type ClampAsk } from './clamp';
 import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
@@ -133,8 +134,10 @@ function laneCard(it: WorldItem): Card {
   // WorldItem.boltPath, "The path of a bolt of several pieces"; rulings/LR490.md (12) 2: the Bolt's "ends
   // are round"; numbers.ts, BOLT_ONE, PICK 85 (a)): the rules lay a bent bolt's pieces with no word.
   const bolt = it.mark === TRACK_BY_NAME || (it.mark === undefined && BOLT_ONE.inGame && it.boltPath !== undefined);
-  // Hinge Line is a printed box, not the capsule of an ordinary bolt.
-  const square = hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
+  // A lord's printed bolt rectangle ends at its vertices. Ordinary bolt
+  // capsules have no half-length and keep their rounded caps.
+  const lordBox = it.lordMark && it.mark === 'boltLine' && it.size2 > 0;
+  const square = lordBox || hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
@@ -335,7 +338,7 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `toll`: a disk with a notch wears the two signs of The Toll Returns in place of its growing fill, and its
  * strike the dotted stripes over its fill, asked so (tollOf; toll.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null, it?: WorldItem): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -349,7 +352,9 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
+  else if (live || !it || !lordTell(it, card, sink, n, w)) {
+    front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
+  }
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -1512,7 +1517,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink));
+    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
     // R8's dotted inner ticks stay on the same side through the R7 handover.
     if (it.lingeringSector && !spent && card.kind === 'wedge' && card.hole > 0) {
       const dot = TOLL_SIGNS.dotL / 2, rim = dot + w.surround;

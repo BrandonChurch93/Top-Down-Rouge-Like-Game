@@ -3,14 +3,12 @@ import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
 
-type BasinItem = WorldItem & { readonly basinArm?: 'stem' | 'back' | 'forth' | undefined };
-
 // Empty Basin: 5 L to the join, then 3 L down either branch. Keep the split
 // simultaneous even when a wall has shortened one of the three segments.
 const JOIN = 5 / (5 + 3);
 
 export function basinTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
-  const arm = (it as BasinItem).basinArm;
+  const arm = it.basinArm;
   if (card.kind !== 'lane' || !arm) return false;
   const { len, turn, reach } = laneFrame(card);
   const inset = Math.max(0, w.dark + w.pale - n.outsetL);

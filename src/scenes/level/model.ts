@@ -17,6 +17,7 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SPARKS_LIE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
+import { setLordMark } from './lord-mark';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
@@ -4071,6 +4072,8 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.lingeringSector = undefined;
+    it.lordMark = undefined;
+    it.basinArm = undefined;
     it.mountId = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -4629,6 +4632,7 @@ export class SceneModel {
       }
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
+      if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) setLordMark(it, h);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
@@ -6786,16 +6790,7 @@ export class SceneModel {
     // A missile has none (footprint.ts, isShot: a holed shape is no missile).
     if (!shot) it.hole = holeOf(h.shape);
     it.form = h.phase;
-    // THE BEAT THE MARK STRIKES ON (row O2229; src/contracts/world.ts, WorldItem.strikeBeat: "kinds hazard and
-    // warning ... The hazard's own number, unchanged, on every picture that lists the mark, from its tell to
-    // its end, and on the line of the mark"): on the mark's item of the ground, a mark or a notice, never on
-    // a shot's; its line and its edges carry it with every field of the first (lineOf). The rules' field
-    // (Hazard.strikeBeat) is the contract builder's and is not under this branch yet: read off the hazard by
-    // its name, a number or nothing.
-    if (!shot) {
-      const beat = (h as { strikeBeat?: unknown }).strikeBeat;
-      if (typeof beat === 'number') it.strikeBeat = beat;
-    }
+    if (!shot) it.strikeBeat = h.strikeBeat;
     // A strike seen and hurting no more (src/contracts/world.ts, WorldItem.seen; Hazard.seen, read by the ONE
     // reading, seenSpent): 'spent' on its item of the ground, a mark or a notice; never on a shot's, never 'hurting'.
     if (!shot && seenSpent(h)) it.seen = 'spent';

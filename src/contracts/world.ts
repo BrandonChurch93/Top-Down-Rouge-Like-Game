@@ -1202,6 +1202,12 @@ export interface WorldItem {
   readonly strikeBeat?: number | undefined;
   /** A Terrace Apart: the sector marked at lock to stay live into Hinge Line. */
   readonly lingeringSector?: true | undefined;
+  /** Only on ground marks owned by the current lord, not on reused card codes. */
+  readonly lordMark?: true | undefined;
+  /** Which way the water travels at the T junction of Empty Basin. */
+  readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
+  /** Wash strength of a false figure of the Queen. */
+  readonly pale?: number | undefined;
   /**
    * kind enemy, a living body that is held (the rules' Enemy.stunUntil past the picture's tick: a stun, a
    * Freeze), by the two ticks of its hold (kit/REQUESTS.md R212, the bodies' builder's ask of Dec 9, 2026,
