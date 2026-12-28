@@ -180,6 +180,14 @@
    "height": 1496,
    "bytes": 1680516,
    "sha256": "04bf86e0b65df37511d674743713d02e99a1b98262827509bd2c8017d02bba3c"
+  },
+  {
+   "file": "field-la7-veteran.webp",
+   "group": "field-veteran",
+   "width": 1212,
+   "height": 652,
+   "bytes": 542660,
+   "sha256": "ce92b6d928c82815386c7be99b7b74745f2731586b508ac9d1cfe58dc901852b"
   }
  ],
  "parts": {
@@ -240,6 +248,11 @@
    "edge": "baked"
   },
   "field-la7-dread": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la7-veteran": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6466,6 +6479,126 @@
     "pipeline/art/dread_la7.py",
     "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_tell.png"
    ]
+  },
+  "field-la7-veteran/enemy_la7_huntsman_of_the_glade": {
+   "sheet": 23,
+   "x": 3,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_huntsman_of_the_glade.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_huntsman_of_the_glade_fall": {
+   "sheet": 23,
+   "x": 306,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_huntsman_of_the_glade_fall.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_huntsman_of_the_glade_strike": {
+   "sheet": 23,
+   "x": 609,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_huntsman_of_the_glade_strike.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_huntsman_of_the_glade_tell": {
+   "sheet": 23,
+   "x": 912,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_huntsman_of_the_glade_tell.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_armillary_countess": {
+   "sheet": 23,
+   "x": 3,
+   "y": 329,
+   "w": 243,
+   "h": 320,
+   "wL": 2.466143,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_armillary_countess.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_armillary_countess_fall": {
+   "sheet": 23,
+   "x": 252,
+   "y": 329,
+   "w": 243,
+   "h": 320,
+   "wL": 2.466143,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_armillary_countess_fall.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_armillary_countess_strike": {
+   "sheet": 23,
+   "x": 501,
+   "y": 329,
+   "w": 243,
+   "h": 320,
+   "wL": 2.466143,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_armillary_countess_strike.png"
+   ]
+  },
+  "field-la7-veteran/enemy_la7_armillary_countess_tell": {
+   "sheet": 23,
+   "x": 750,
+   "y": 329,
+   "w": 243,
+   "h": 320,
+   "wL": 2.466143,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_armillary_countess_tell.png"
+   ]
   }
  },
  "looks": [
@@ -7020,7 +7153,8 @@
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
   "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
   "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03",
-  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8"
+  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8",
+  "pipeline/art/veteran_la7.py": "204c364d3a8f82c70bc506549878981292c8a45159738ae75df7c6aab8c40245"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -7158,7 +7292,8 @@
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
   "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
   "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03",
-  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8"
+  "pipeline/art/dread_la7.py": "5f54fb62680c428adbd9a11c78034f55eb68b695d5ccf7e87b81b2a6abf00af8",
+  "pipeline/art/veteran_la7.py": "204c364d3a8f82c70bc506549878981292c8a45159738ae75df7c6aab8c40245"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -7214,7 +7349,16 @@
     22
    ],
    "memoryBytes": 7803136
+  },
+  "field-veteran": {
+   "parts": [
+    "field-la7-veteran"
+   ],
+   "sheets": [
+    23
+   ],
+   "memoryBytes": 3160896
   }
  },
- "memoryBytes": 70805860
+ "memoryBytes": 73966756
 }
