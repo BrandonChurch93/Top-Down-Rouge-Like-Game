@@ -112,7 +112,7 @@ import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
-import { aimAt, muzzleAt } from '../../world/rider/index';
+import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
@@ -4238,6 +4238,7 @@ export class SceneModel {
     it.bowShot = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
+    it.hatchetGrip = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
@@ -6145,7 +6146,18 @@ export class SceneModel {
     // weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's spark and
     // the burst of its death lie with the bodies, ofBody above, and so under these shapes.) NOT over the
     // shots: that part of the pick went out by the lead's ruling of Dec 12, 2026, 9:12 PM MT (below).
+    const overStart = this.used;
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
+    for (let i = overStart; i < this.used; i++) {
+      const shot = this.pool[i]!;
+      if (shot.look !== VOLLEY_LOOK || shot.shape !== 'capsule' || shot.endAt !== undefined) continue;
+      const seen = this.shapesSeen.get(shot.id);
+      // No attachment to a moving rider after release. Keep one offset for the
+      // whole flight, including sparks emitted during the initial ease.
+      const grip = seen?.item.hatchetGrip ?? hatchetGrip(r, shot.stateSince ?? now);
+      if (seen) seen.item.hatchetGrip = grip;
+      shot.hatchetGrip = grip;
+    }
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
     // lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT, on game-plan/ENEMIES-lords.md l.31, "draw marks

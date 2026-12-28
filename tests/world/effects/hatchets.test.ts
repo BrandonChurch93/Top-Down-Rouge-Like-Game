@@ -16,10 +16,10 @@ import whole from '../../../assets-src/fx-hatchet/pieces/index.json';
 import hatchetPart from '../../../assets-src/fx-hatchet/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { weaponLines } from '../../../src/world/effects/index';
 import { settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import { HATCHETS, HATCHET_CUT, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, saddleOfTheRig } from '../../../src/world/effects/hatchets';
-import { weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import rig from '../../../src/world/rider/rig.json';
@@ -80,6 +80,22 @@ const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= e
 /** Ticks after which a hatchet has flown the ease and is on its lane. */
 const ON_LANE = Math.ceil(HATCHETS.easeL / STEP) + 1;
 const F = FRAMES.get(HATCHET_FRAME);
+
+it('releases the packed haft at one glove and leaves no copy there once on lane', () => {
+  for (const side of [-1, 1]) {
+    const grip = { x: 0.16 * side, y: -0.35 };
+    for (const spread of [-0.3, 0, 0.3]) {
+      const way = (side < 0 ? Math.PI : 0) + spread;
+      const over = { hatchetGrip: grip };
+      const p = body(lay(0, way, over));
+      const u = (55 - flight.middlePx[0]!) * R / flight.partRadiusPx;
+      const v = (256 - flight.middlePx[1]!) * R * side / flight.partRadiusPx;
+      expect(p.x + u * Math.cos(p.rot) - v * Math.sin(p.rot)).toBeCloseTo(AT.x + grip.x, 6);
+      expect(p.y + u * Math.sin(p.rot) + v * Math.cos(p.rot)).toBeCloseTo(AT.y + grip.y, 6);
+      expect(body(lay(ON_LANE, way, over))).toEqual(body(lay(ON_LANE, way)));
+    }
+  }
+});
 
 describe('the Cinder Hatchets in the weapons\' register', () => {
   it('has one line, named by the weapon\'s id of the data; the plan does not list it among the effects held down inside a danger mark (BALANCE-weapons.md l.1208)', () => {
