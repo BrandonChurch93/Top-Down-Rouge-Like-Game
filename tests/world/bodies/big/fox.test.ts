@@ -337,6 +337,14 @@ describe('the Fox Plunder-Rider\'s painter', () => {
     const beside = [...asked].filter((name) => !held.has(name));
     expect(beside.length).toBeGreaterThan(0);
     for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
+    // Only picture two owns the regalia. The ordinary states above must not ask for them.
+    const regalia = ['cart-1','edge-cart-1','crown-1','edge-crown-1'].map(k => `${P}/${k}`);
+    for (const name of regalia) expect(asked.has(name)).toBe(false);
+    lay(item({picture:2,state:'run'}),T0);
+    for (const name of regalia) {
+      expect(asked.has(name)).toBe(true);
+      expect(held.has(name)).toBe(true);
+    }
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
     expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual(NOT_LAID);
     for (const k of WAIT) expect(waiting.has(k), k).toBe(true);

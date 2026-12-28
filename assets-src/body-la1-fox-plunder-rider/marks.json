@@ -4,6 +4,18 @@
   "derive.py"
  ],
  "files": {
+  "assets-src/body-la1-fox-plunder-rider/keys/cart-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
+  },
+  "assets-src/body-la1-fox-plunder-rider/edge/cart-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
+  },
+  "assets-src/body-la1-fox-plunder-rider/flash/cart-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
+  },
   "assets-src/body-la1-fox-plunder-rider/keys/coin-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png",
    "sha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0"
@@ -15,6 +27,18 @@
   "assets-src/body-la1-fox-plunder-rider/flash/coin-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png",
    "sha256": "e1ee09187db95de493d2bc45b8a7178bee39762bb7aaa102d0271b9597ad3ad0"
+  },
+  "assets-src/body-la1-fox-plunder-rider/keys/crown-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
+  },
+  "assets-src/body-la1-fox-plunder-rider/edge/crown-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
+  },
+  "assets-src/body-la1-fox-plunder-rider/flash/crown-1.png": {
+   "original": "assets-src/body-la1-fox-plunder-rider/original/EN10-take-2.png",
+   "sha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf"
   },
   "assets-src/body-la1-fox-plunder-rider/keys/death-1.png": {
    "original": "assets-src/body-la1-fox-plunder-rider/original/t1_fall.png",
