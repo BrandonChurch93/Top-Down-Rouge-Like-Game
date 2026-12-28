@@ -165,6 +165,11 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
       own['pendingFalcons'] = { form: birds.form, dives, quiver: birds.own['quiver'] ?? [] };
     }
   }
+  if (ready.into === 'stormward_snares') {
+    const iron = carried(build, 'iron_snares')!;
+    const snares = iron.own['snares'];
+    if (Array.isArray(snares) && snares.length) own['pendingIron'] = { form: iron.form, snares };
+  }
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
