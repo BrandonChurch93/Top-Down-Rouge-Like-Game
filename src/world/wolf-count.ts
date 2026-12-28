@@ -1,0 +1,45 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import type { Enemy, State } from '../sim/contract/index';
+import { makerOf } from '../sim/contract/maker';
+import { BROKEN_HUNT_COUNT, BROKEN_HUNT_COUNT_KEY, huntOwn } from '../sim/boss/warlord-la2';
+
+type Count = 1 | 2;
+
+// A guard can die, have no room for its lane, or lose its turn when the
+// Thane is interrupted. Only a laid lane confirms the next counted wolf.
+export function wolfCount(state: State, wolf: Enemy): Count | undefined {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'fight' || !fight.own[BROKEN_HUNT_COUNT_KEY] ||
+      wolf.gone || wolf.hp <= 0) return;
+  const hunt = huntOwn(fight);
+  if (hunt.blank) return;
+  const index = hunt.counted.indexOf(wolf.id);
+  if (index !== 0 && index !== 1) return;
+  if (state.hazards.some(h => h.owner === 'boss' && h.attack === BROKEN_HUNT_COUNT &&
+      h.phase !== 'spent' && makerOf(h) === wolf.id)) return index === 0 ? 1 : 2;
+}
+
+// Four toes and one broad pad. Stagger a pair behind the shoulder,
+// clear of the feet and of the Cut-in lane projecting from them.
+export function paintWolfCount(item: WorldItem & { readonly wolfCount?: Count | undefined },
+  sink: WorldSink, width: number, height: number): void {
+  const count = item.wolfCount;
+  if (!count || item.look !== 'enemy_la2_dire_wolf' || item.deadAt !== undefined) return;
+  const unit = Math.max(.034, (sink.pointL ?? 0) * 1.5, (sink.pixelL ?? 0) * 1.5);
+  for (let i = 0; i < count; i++) {
+    const x = item.x - item.facing * (width / 2 + (i ? 13 : 4.5) * unit);
+    const y = item.y - height * .85 - i * 3 * unit;
+    for (const outline of [true, false]) {
+      const ink = outline ? 0x171115 : 0xfff1ce;
+      const edge = outline ? .66 : 0;
+      function pad(u: number, v: number, rx: number, ry: number, angle: number): void {
+        sink.add('disc', x + unit*u, y + unit*v, unit*(rx + edge), unit*(ry + edge), angle, ink, 1);
+      }
+      pad(0, 1.15, 2.15, 1.6, 0);
+      for (const side of [-1, 1]) {
+        pad(side * .96, -2.12, .76, 1.1, side * .16);
+        pad(side * 2.59, -.94, .72, 1, side * .52);
+      }
+    }
+  }
+}

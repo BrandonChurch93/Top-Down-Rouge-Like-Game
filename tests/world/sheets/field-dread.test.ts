@@ -23,7 +23,9 @@ it('follows the first stronger fight in each land, not the regular tier threshol
     const roster = data.tables.levels.find(row => row.number === n)!.bosses;
     const bosses = roster.map(row => bodyId(data, land.toUpperCase(), row['Name']!.raw.replace(/ \(WN\)$/, '')));
     expect(new Set(bosses).size).toBe(6);
-    const expected = bosses.flatMap(id => ['', '_tell', '_strike', '_fall', '_open']
+    const identities: string[] = [...bosses];
+    if (n === 6) identities.push('enemy_la6_twin_forge_wardens_hammer', 'enemy_la6_twin_forge_wardens_cannon');
+    const expected = identities.flatMap(id => ['', '_tell', '_strike', '_fall', '_open']
       .map(pose => `field-${land}-dread/${id}${pose}`));
     expect(keys.sort()).toEqual(expected.sort());
     hold(pack, groups);
@@ -33,10 +35,17 @@ it('follows the first stronger fight in each land, not the regular tier threshol
         const { w, h, wL, hL, ax, ay } = plain;
         expect(frameInfo(key)).toMatchObject({ w, h, wL, hL, ax, ay });
       }
-      for (const id of bosses) {
+      for (const id of identities) {
         for (const variant of ['', '-dread']) {
           const base = `field-${land}${variant}/${id}`;
-          const { w, h, wL, hL, ax, ay } = frameInfo(base)!;
+          const twin = id.startsWith('enemy_la6_twin_forge_wardens_');
+          const standing = twin ? base.replace(/_(hammer|cannon)$/, '') : base;
+          const { w, h, wL, hL, ax, ay } = frameInfo(standing)!;
+          if (twin) {
+            for (const suffix of ['', '_tell', '_strike', '_fall']) {
+              expect(frameInfo(base + suffix)).toMatchObject({ w, h, wL, hL, ax, ay });
+            }
+          }
           expect(frameInfo(base + '_open')).toMatchObject({ w, h, wL, hL, ax, ay });
         }
       }
