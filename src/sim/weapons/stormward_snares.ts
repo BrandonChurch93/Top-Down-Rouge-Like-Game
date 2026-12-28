@@ -11,7 +11,7 @@
 // Projectile speed and pierce do nothing. A crit rolls for each foe of each snap, each bolt and each jump.
 import { proseNumber } from '../../data/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addShock, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
+import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
@@ -133,10 +133,30 @@ function chain(f: Fire, b: Bolt): void {
   chain(f, b);
 }
 
+/** Placed iron keeps its original tell, bites and hit list. Only new Stormward traps call bolts. */
+function finishIron(f: Fire, fresh: Snare[]): void {
+  const old = f.own['pendingIron'] as { form: 'base' | 'evolved'; snares: Snare[] } | undefined;
+  if (!old) return;
+  const iron: Fire = { ...f, id: 'iron_snares', key: 'snares', prefix: 'w',
+    sourceForm: old.form, evolved: old.form === 'evolved' };
+  // All old traps predate the new line. Enforce the shared cap before
+  // testing contact, just as an ordinary drop does, never evicting a bite.
+  const waiting = (s: Snare) => s.sprungAt < 0;
+  const excess = old.snares.filter(waiting).length + fresh.filter(waiting).length - num('w_snares_max_alive');
+  for (let i = 0; i < excess; i++) {
+    const at = old.snares.findIndex(waiting);
+    const [removed] = old.snares.splice(at, 1);
+    beat(iron, 'end', removed!, old.snares.length === 0);
+  }
+  old.snares = spring(iron, old.snares, row(iron, 'damage'), row(iron, 'bleed_s'));
+  if (!old.snares.length) delete f.own['pendingIron'];
+}
+
 function tick(f: Fire): void {
   // The drop on its cooldown, at the end of the Snares' wind-up: the Snares' own, from this row's cooldown.
   const snares = ownList<Snare>(f.own, 'snares');
   dropOnCooldown(f, row(f, 'cooldown_s'), snares);
+  finishIron(f, snares);
   const bolts = ownList<Bolt>(f.own, 'bolts');
   // PICK (BALANCE-weapons.md l.1106, "Keeps from the Snares: ... Bleed"; the fusion's row sets no Bleed time,
   // as the Comet Flail's sets no Rot time): the Snares' at their last rank. To undo: what `bleedS` reads.

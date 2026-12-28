@@ -164,14 +164,17 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     if (Array.isArray(dives) && dives.length) {
       own['pendingFalcons'] = { form: birds.form, dives, quiver: birds.own['quiver'] ?? [] };
     }
-  }
-  if (ready.into === 'frostfire_maelstrom') {
+  } else if (ready.into === 'frostfire_maelstrom') {
     const pyre = carried(build, 'pyre_nova')!;
     const rings = pyre.own['rings'];
     if (Array.isArray(rings) && rings.length) own['pendingPyre'] = { form: pyre.form, rings };
     const horn = carried(build, 'frost_horn')!;
     const { startAt, gust } = horn.own;
     if (typeof startAt === 'number' && Array.isArray(gust)) own['pendingHorn'] = { form: horn.form, startAt, gust };
+  } else if (ready.into === 'stormward_snares') {
+    const iron = carried(build, 'iron_snares')!;
+    const snares = iron.own['snares'];
+    if (Array.isArray(snares) && snares.length) own['pendingIron'] = { form: iron.form, snares };
   }
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
