@@ -22,7 +22,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('enters the Weald with the ordinary Thrall group and paints every Hook phase from regular keys', { timeout: BODY_TEST_LIMIT_MS }, async () => {
+it.each([
+  ['enemy_la2_briar_thrall', 'body-la2-briar-thrall', 'Hook, Swarmer'],
+  ['enemy_la2_dire_wolf', 'body-la2-dire-wolf', 'Cut-in, Pack Flanker'],
+] as const)('%s: enters the Weald and paints every regular pose from %s, including %s', { timeout: BODY_TEST_LIMIT_MS }, async (look, part, expectedCard) => {
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', async (url: string) => ({
     ok: true, status: 200,
@@ -30,15 +33,14 @@ it('enters the Weald with the ordinary Thrall group and paints every Hook phase 
   }));
   holdSide(2048);
   const door = install('/assets/');
-  const look = 'enemy_la2_briar_thrall', part = 'body-la2-briar-thrall';
   const body = regularBody(look, part);
   expect(lookFor('enemy', look, 'regular')).toBeNull();
   expect(await door.enter('LA2.3'), door.faults().join('; ')).toBe(true);
   const draw = lookFor('enemy', look, 'regular');
   expect(draw).not.toBeNull();
-  // No Giant Briar Thrall spawns here. Loading only the giant's atlas, or
+  // Neither giant spawns here. Loading only the giant's atlas, or
   // registering a painter with no textures, must not pass as a painted crowd.
-  expect(frameInfo('body-la2-giant-briar-thrall/move-1')).toBeNull();
+  expect(frameInfo(part.replace('la2-', 'la2-giant-') + '/move-1')).toBeNull();
   const packed = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
   expect(packed.parts[part].sizeL).toBe(body.drawnL);
   const seen = new Set<string>();
@@ -61,7 +63,7 @@ it('enters the Weald with the ordinary Thrall group and paints every Hook phase 
     [clips.move, {}], [clips.idle, { speed: 0 }], [clips.arrival, { since: 0 }],
     [clips.hit, { hitAt: 0, flags: FLAG.flash }], [clips.death, { deadAt: 0 }],
   ] as const) for (let t = 0; t < clip.ticks; t++) pose(t, state);
-  expect(clips.attacks.size).toBe(1);
+  expect([...clips.attacks.keys()]).toEqual([expectedCard]);
   for (const [card, attack] of clips.attacks) {
     const { tell, strike, recovery } = attack.times;
     for (let t = 0; t < tell + strike + recovery; t++) {

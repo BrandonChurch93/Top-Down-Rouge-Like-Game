@@ -1,6 +1,6 @@
 {
  "made_by": [
-  "cut-keys.py",
+  "../../src/world/bodies/dev/blackwood-regular.py",
   "../body-la1-boar-raider/derive.py",
   "../body-common/bake.py"
  ],
