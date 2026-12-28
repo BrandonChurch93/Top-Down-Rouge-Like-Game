@@ -178,18 +178,23 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     const gone = item.endAt !== undefined;
     const share = gone ? 1 : now - Math.floor(now);
     const gx = item.x + dx * share, gy = item.y + dy * share;
-    const age = Math.max(0, (gone ? item.endAt! : now) - (item.stateSince ?? now));
+    // endAt is the tick of the final capsule. Its second end is reached
+    // one step later. The kept picture fades there; it is no longer flying.
+    const age = Math.max(0, (item.endAt ?? Math.floor(now)) - (item.stateSince ?? now) + share);
     const step = Math.max(long, stepL);
     const flying = cos < 0 ? -1 : 1;
     const lift = settingNumber('shot_flight_height_L') * HATCHETS.low;
     /** Where the hatchet is drawn `back` ticks before now, from its ground point then: born at the saddle, eased to its lane. */
     const drawnAt = (a: number): { x: number; y: number; on: number } => {
       const on = eased(HATCHETS.easeL > 0 ? (a * step) / HATCHETS.easeL : 1);
-      const bx = gx - cos * step * (age - a), by = gy - sin * step * (age - a);
+      // The last step can be shorter than the preceding ones. Trace old
+      // sparks back from its start rather than through the stopping crest.
+      const back = step * (age - a) - (step - long) * Math.min(share, age - a);
+      const bx = gx - cos * back, by = gy - sin * back;
       return { x: bx + seatX * flying * (1 - on), y: by + seatY * (1 - on) - lift * on, on };
     };
     const stand = (Math.abs(Math.trunc(item.id)) % HATCHETS.stands) * HATCHETS.apart;
-    const turns = Math.max(0, now - (item.stateSince ?? now)) / ticksASecond * HATCHETS.turnsASecond;
+    const turns = age / ticksASecond * HATCHETS.turnsASecond;
     // the edge leads over the top: with the clock flying right; flying left the picture is mirrored top to bottom and turns against it
     const rotAt = (turn: number): number => (flying > 0 ? way - HATCHET_CUT.ownRad + turn * TURN : way + HATCHET_CUT.ownRad - turn * TURN);
     const rot = rotAt((turns + stand) % 1);
@@ -198,7 +203,13 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
       const hx = HATCHET_CUT.heel[0] * r, hy = HATCHET_CUT.heel[1] * r * flying;
       return [hx * Math.cos(turnRot) - hy * Math.sin(turnRot), hx * Math.sin(turnRot) + hy * Math.cos(turnRot)];
     };
+    // Even a barrier inside the saddle ease ends the throw at the real
+    // contact. Settle over a clipped step, never past the capsule tip.
+    const landing = gone ? 1 : long < stepL - 1e-6 ? eased(share) : 0;
     const at = drawnAt(age);
+    at.x += (gx - at.x) * landing;
+    at.y += (gy - at.y) * landing;
+    at.on += (1 - at.on) * landing;
     layShotShadow(sink, gx, gy, r, left * at.on, shadow(), HATCHETS.shadowDiscs);
     const ball = book(HATCHET_TONGUE);
     if (ball && ball.wL > 0) {
@@ -207,7 +218,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
       for (let n = HATCHETS.sparks - 1; n >= 0; n--) {
         const born = (Math.floor(age / HATCHETS.sparkEvery) - n) * HATCHETS.sparkEvery;
         const old = age - born;
-        if (born < 1 || old >= life) continue;
+        if (born < 1 || old >= life || (gone && old === 0)) continue;
         // shed where the heel stood then; it stays there, falls a little and thins
         const then = drawnAt(born);
         const bornTurns = turns - old / ticksASecond * HATCHETS.turnsASecond;

@@ -16,6 +16,8 @@ import { describe, expect, it, vi } from 'vitest';
 import measured from '../../../assets-src/fx-ray/colours.json';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { firstHit, solidCircle, solidsOf } from '../../../src/sim/contract/index';
+import { checkRows, ridden, run, still, weaponFixture } from '../../sim/weapons/helper';
 import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { RAY, RAY_COLOURS, RAY_LOOK } from '../../../src/world/effects/ray';
 import type { FrameBook } from '../../../src/world/effects/steel';
@@ -76,7 +78,8 @@ const at = (turned: number, over: Partial<WorldItem> = {}, s: Partial<WorldSink>
 const near = (a: number, b: number, eps = 1e-9): boolean => Math.abs(a - b) <= eps;
 const turnOf = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 /** The parts of the beam itself, and of the light it leaves behind it. */
-const strips = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'box' || p.shape === 'fade');
+// The core layers share the final axis. The separate opening strip is checked against the sweep below.
+const strips = (l: Laid): Part[] => l.parts.filter(p => (p.shape === 'box' || p.shape === 'fade') && p.rot === l.parts.at(-1)?.rot);
 const glows = (l: Laid): Part[] => l.parts.filter((p) => p.shape === 'sector');
 /** A strip on the beam's own axis: how far from the root its two ends lie, and how far off the axis its middle. */
 const along = (p: Part, it: WorldItem): { from: number; to: number; off: number } => {
@@ -211,7 +214,7 @@ describe('the beam', () => {
     expect(near(Math.max(...s.map((p) => along(p, it).to)), LENGTH * 1.3)).toBe(true);
     expect(near(Math.min(...s.map((p) => p.sy)), 2 * HALF * 1.5 * RAY.core.wide)).toBe(true);
   });
-  it('KINDLES ("A narrow beam of light kindling", SOUND.md l.324): narrower and fainter on its first ticks, whole once it has turned the kindling\'s share of its circle, never narrower nor fainter on a later tick', () => {
+  it('kindles the core without hiding hits on the outer edge of the first tick', () => {
     let wide = 0, strong = 0;
     for (let t = 1; t <= WHOLE + 4; t++) {
       const s = strips(at(t));
@@ -221,88 +224,77 @@ describe('the beam', () => {
       wide = w; strong = a;
     }
     const first = strips(at(1));
-    expect(Math.max(...first.map((p) => p.sy))).toBeLessThan(2 * HALF);
-    expect(Math.max(...first.map((p) => p.sy))).toBeGreaterThanOrEqual(2 * HALF * RAY.kindle.from - 1e-9);
+    expect(Math.max(...first.map((p) => p.sy))).toBeCloseTo(2 * HALF);
     expect(Math.max(...first.map((p) => p.alpha))).toBeLessThan(RAY.core.alpha);
     expect(near(wide, 2 * HALF)).toBe(true);
     expect(near(strong, RAY.core.alpha)).toBe(true);
     // and whole for the rest of its circle
     for (const t of [WHOLE, Math.round(LIFE / 2), LIFE]) expect(near(Math.max(...strips(at(t)).map((p) => p.sy)), 2 * HALF), `tick ${t}`).toBe(true);
   });
-  it('GOES OUT ("the beam goes out", SOUND.md l.326): let go by the rules it stands where it ended and closes, narrower and fainter over the time the scene lists it on, never wider nor stronger, and nothing after', () => {
+  it('includes the last contact tick, but not the retained box after a sweep or early cancellation', () => {
     const endAt = FROM + LIFE - 1;
-    const kept = (now: number): Laid => lay(beam(LIFE, { endAt, keptUntil: endAt + KEPT }), now);
-    let wide = 2 * HALF, strong: number = RAY.core.alpha;
-    for (let k = 1; k <= KEPT; k++) {
-      const s = strips(kept(endAt + k));
-      expect(s.length, `kept ${k}`).toBeGreaterThan(0);
-      const w = Math.max(...s.map((p) => p.sy)), a = Math.max(...s.map((p) => p.alpha));
-      expect(w, `kept ${k}`).toBeLessThan(wide);
-      expect(a, `kept ${k}`).toBeLessThan(strong);
-      wide = w; strong = a;
-    }
-    expect(kept(endAt + KEPT + 1).parts).toEqual([]);
-    // a scene that names no length of its own for a kept shape: the weapons' common, and still nothing brighter
-    const s = strips(lay(beam(LIFE, { endAt }), endAt + 1));
-    expect(Math.max(...s.map((p) => p.alpha))).toBeLessThan(RAY.core.alpha);
+    expect(lay(beam(LIFE), endAt + .9).parts.length).toBeGreaterThan(0);
+    expect(lay(beam(LIFE), endAt + 1).parts).toEqual([]);
+    expect(lay(beam(WHOLE, { endAt: FROM + WHOLE, keptUntil: endAt }), FROM + WHOLE + 1).parts).toEqual([]);
   });
 });
 
-describe('the light the beam leaves behind it', () => {
-  // MY FAULT 2 OF REV 1 (the report, Dec 9, 2026, 7:03 AM MT): "the light behind the beam is three flat wedges:
-  // their steps show as bands".
-  it('FALLS AWAY BEHIND THE BEAM IN STEPS TOO FINE TO COUNT: twice as many steps as the beam has layers of gold or more, each of them alone laid at no more than its even share of the plan\'s cap of a ground look, each narrower step lying inside the wider', () => {
-    const g = glows(at(Math.round(LIFE / 2)));
-    expect(g.length).toBe(RAY.after.steps);
-    expect(g.length).toBeGreaterThanOrEqual(2 * RAY.glow.length);
-    const even = settingNumber('weapon_ground_alpha_max') / g.length;
-    for (const p of g) expect(p.alpha).toBeLessThanOrEqual(even);
-    const wide = g.map((p) => p.p0!).sort((a, b) => b - a);
-    for (let i = 1; i < wide.length; i++) expect(wide[i]!, `step ${i}`).toBeLessThan(wide[i - 1]!);
-  });
-  it('lies in the ground the beam has crossed and nowhere else: sectors about the knight, as long as the beam, from the beam BACK against its turn (clockwise: the angle grows on a ground whose y grows down), never ahead of it; pale (the pale of the icon: a gold light is lost on the grass and on the paving alike, seen on the stills of Dec 9, 2026), laid first, under the beam', () => {
-    const it = beam(Math.round(LIFE / 2));
-    const l = lay(it, FROM + Math.round(LIFE / 2) - 1);
-    const g = glows(l);
-    expect(g.length).toBe(RAY.after.steps);
-    expect(l.parts.slice(0, g.length)).toEqual(g);
-    const rx = 2 * it.x - it.x2!, ry = 2 * it.y - it.y2!;
-    for (const p of g) {
-      expect(near(p.x, rx) && near(p.y, ry)).toBe(true);
-      expect(near(p.sx, LENGTH) && near(p.sy, LENGTH)).toBe(true);
-      expect(p.colour).toBe(RAY_COLOURS.pale);
-      // its leading edge is the beam, its other edge behind it
-      expect(near(turnOf(p.rot + p.p0! - it.angle!), 0, 1e-9)).toBe(true);
-      expect(p.p0!).toBeGreaterThan(0);
-      // the knight is not painted over: no light inside the share the beam rises over
-      expect(near(p.p1!, RAY.root)).toBe(true);
-    }
-    // the widest is the pick's share of a turn, and they step down to the beam: more light nearer the beam
-    const spans = g.map((p) => 2 * p.p0!).sort((a, b) => b - a);
-    expect(near(spans[0]!, TURN * RAY.after.ofTurn)).toBe(true);
-    expect(new Set(spans.map((s) => s.toFixed(9))).size).toBe(spans.length);
-  });
-  it('is NEVER WIDER THAN THE BEAM HAS TURNED: none over ground it has not crossed on its first ticks, growing with the turn to the pick\'s share and no further', () => {
-    let wide = 0;
-    for (let t = 1; t <= LIFE; t++) {
-      const g = glows(at(t));
-      const span = g.length ? Math.max(...g.map((p) => 2 * p.p0!)) : 0;
-      expect(span, `tick ${t}`).toBeLessThanOrEqual((TURN * t) / LIFE + 1e-9);
-      expect(span, `tick ${t}`).toBeLessThanOrEqual(TURN * RAY.after.ofTurn + 1e-9);
-      expect(span, `tick ${t}`).toBeGreaterThanOrEqual(wide - 1e-9);
-      wide = span;
-    }
-    expect(near(wide, TURN * RAY.after.ofTurn)).toBe(true);
-  });
-  it('is faint: all its steps laid over each other stay under the plan\'s cap of a ground look (weapon_ground_alpha_max, BALANCE-weapons.md l.1211), and it goes out with the beam', () => {
-    const g = glows(at(Math.round(LIFE / 2)));
-    const all = 1 - g.reduce((left, p) => left * (1 - p.alpha), 1);
-    expect(all).toBeLessThanOrEqual(settingNumber('weapon_ground_alpha_max'));
-    const endAt = FROM + LIFE - 1;
-    const first = glows(lay(beam(LIFE, { endAt, keptUntil: endAt + KEPT }), endAt + 1));
-    const late = glows(lay(beam(LIFE, { endAt, keptUntil: endAt + KEPT }), endAt + KEPT));
-    expect(first[0]!.alpha).toBeLessThan(g[0]!.alpha);
-    expect(late[0]!.alpha).toBeLessThan(first[0]!.alpha);
+describe('one live sweep through a wall on LA6.3', () => {
+  const rows = checkRows(RAY_LOOK);
+  for (const row of [rows[0]!, rows.find(r => r.form === 'evolved')!]) it(row.form, () => {
+    const fx = weaponFixture(RAY_LOOK, row.rank, row.form, { start: { level: 'LA6.3' } });
+    const { state } = fx;
+    const live = () => state.shapes.filter(sh => sh.weapon === RAY_LOOK && sh.phase === 'live');
+    ridden(fx, 1, 0);
+    for (let i = 0; i < HZ && !live().length; i++) run(fx, 1);
+    expect(live()).toHaveLength(row.form === 'evolved' ? 2 : 1);
+    const root = state.rider.pos;
+    root.x += .35;
+    root.y -= .25;
+    ridden(fx, 0, -1);
+    const reach = row.form === 'evolved' ? LENGTH_EVOLVED : LENGTH;
+    const life = row.form === 'evolved' ? LIFE_EVOLVED : LIFE;
+    const step = TURN / life;
+    const targets = live().map((_, i) => {
+      const aim = step + i*Math.PI;
+      const c = Math.cos(aim), s = Math.sin(aim);
+      fx.modules.field.raise!(state, fx.ctx, { shape: solidCircle(root.x + 2*c, root.y + 2*s, .4),
+        until: state.clock.tick + 10, owner: 'enemies', stopsShots: true });
+      // Along the outside edge of the opening strip, not the final box.
+      const target = still(fx, (reach - .1)*c + .9*HALF*s, (reach - .1)*s - .9*HALF*c);
+      target.hurtRadius = .01;
+      const beyond = still(fx, (reach + .2)*c, (reach + .2)*s);
+      beyond.hurtRadius = .01;
+      return { target, beyond };
+    });
+    run(fx, 1);
+    expect(live()).toHaveLength(targets.length);
+    live().forEach((sh, i) => {
+      const { target, beyond } = targets[i]!;
+      expect(firstHit(solidsOf(state), root.x, root.y, target.pos.x, target.pos.y)).not.toBeNull();
+      expect(fx.hits.some(h => h.enemyId === target.id)).toBe(true);
+      expect(fx.hits.some(h => h.enemyId === beyond.id)).toBe(false);
+      const box = sh.shape;
+      if (box.kind !== 'box') throw new Error('missing live beam');
+      const it = beam(2, { form: row.form, x: box.x, y: box.y, x2: box.x + box.hx, y2: box.y + box.hy,
+        angle: Math.atan2(box.hy, box.hx), size: box.w, stateSince: sh.from, until: sh.until });
+      const laid = lay(it, state.clock.tick - 1);
+      const [arc] = glows(laid);
+      expect(glows(laid)).toHaveLength(1);
+      expect(arc!.x).toBeCloseTo(root.x);
+      expect(arc!.y).toBeCloseTo(root.y);
+      expect(arc!.sx).toBeCloseTo(reach);
+      expect(2*arc!.p0!).toBeCloseTo(step);
+      const start = step + i*Math.PI;
+      expect(turnOf(arc!.rot - arc!.p0! - start)).toBeCloseTo(0);
+      expect(turnOf(arc!.rot + arc!.p0! - it.angle)).toBeCloseTo(0);
+      const back = laid.parts.find(p => p.shape === 'box' && p.rot !== it.angle)!;
+      expect(turnOf(back.rot - start)).toBeCloseTo(0);
+      expect(back.sy).toBeCloseTo(2*HALF);
+      expect(back.sx).toBeCloseTo(reach);
+      expect(back.x - Math.cos(start)*reach/2).toBeCloseTo(root.x);
+      expect(back.y - Math.sin(start)*reach/2).toBeCloseTo(root.y);
+    });
   });
 });
 
@@ -326,13 +318,12 @@ describe('the Eye of Dawn (BALANCE-weapons.md l.847, l.869: "two beams opposite 
 });
 
 describe('the rules every look of a weapon holds', () => {
-  const endAt = FROM + LIFE - 1;
   const every: [string, WorldItem, number][] = [
     ['the first tick', beam(1), FROM],
     ['whole', beam(WHOLE, {}, 1.9), FROM + WHOLE - 1],
     ['half round', beam(Math.round(LIFE / 2), {}, -2.4), FROM + Math.round(LIFE / 2) - 1],
     ['evolved', beam(WHOLE + 5, { form: 'evolved' }, Math.PI, LENGTH_EVOLVED, LIFE_EVOLVED), FROM + WHOLE + 4],
-    ['kept', beam(LIFE, { endAt, keptUntil: endAt + KEPT }), endAt + 3],
+    ['last contact', beam(LIFE), FROM + LIFE - 1],
   ];
   it('NEVER THE DANGER COLOUR (BALANCE-weapons.md l.1212): every part is laid in the icon\'s gold or its pale, neither a colour of any of the three danger palettes; the gold is a yellow and no red (its green over half its red, where no red of a palette holds four tenths)', () => {
     const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });

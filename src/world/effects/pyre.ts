@@ -151,7 +151,9 @@ export function isOver(item: WorldItem): boolean {
  * (index.ts, trailBandL: the trail's own part.json). `embersPartL`: the radius the Fireball's part is cut for
  * (its part's setting, read by name by whoever names this painter).
  *
- * `twice` (R192): the scene lists this ring twice, and the ring is laid in two halves. On the item WITHOUT the
+ * SceneModel now lists a live ring once under the danger marks, including
+ * the kept fade. Paint both sides there. Only unphased two-pass callers
+ * still use the `twice` (R192) split described below. On the item WITHOUT the
  * word (under the bodies and the knight): the FAR half, the chords that stand up the screen from the ring's
  * middle or across its row, and the embers of the birth. On the item WITH the word (over them): the NEAR half,
  * the chords that lie wholly at or down the screen from the middle. So the knight and a body stand IN the ring: the far flame behind
@@ -176,7 +178,8 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
   const FRONT = `${TRAIL_PART}/front`, EMBERS = `${FIREBALL_PART}/embers`;
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'ring') return;
-    const near = twice && isOver(item);
+    const split = twice && item.state !== 'live';
+    const near = split && isOver(item);
     const outer = item.size, inner = item.size2 ?? 0, band = outer - inner;
     if (!(band > 0) || !(bandL > 0)) return;
     const f = book(FRONT);
@@ -224,7 +227,7 @@ export function pyreRing(book: FrameBook, settings: SettingsOf, bandL: number, e
         // R192: the near half on the item over the bodies, the others on the item under them (y grows down the screen: src/contracts/world.ts l.103).
         // A chord is of the near half where its WHOLE seam lies at or down the screen from the ring's middle: the seam runs along the ring, so it reaches
         // up the screen from its own middle by half its length times the cosine of its place.
-        if (twice && (Math.sin(th) * seam >= (long / 2) * Math.abs(Math.cos(th))) !== near) continue;
+        if (split && (Math.sin(th) * seam >= (long / 2) * Math.abs(Math.cos(th))) !== near) continue;
         const odd = i % 2 !== 0;
         const flip = odd ? -1 : 1, tall = high * PYRE.heights[i % PYRE.heights.length]!;
         // the picture's length along the ring, its upper side (the flame) away from the knight
