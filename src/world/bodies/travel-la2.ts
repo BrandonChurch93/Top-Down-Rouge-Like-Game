@@ -2,17 +2,35 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { stepHz } from './plan';
 
-/** Blackwood's grounded role bosses, on the same footfall as field-motion's lift. */
+/** Blackwood's free movement, after entry and release have taken their poses. */
 export function travelBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   const { look, speed, state } = item;
   if (item.form !== 'boss' || item.card || item.deadAt !== undefined || item.brokenAt !== undefined ||
     item.pale !== undefined || item.glamour || item.pose === 'out' || item.pose === 'under' ||
     item.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
-  if (state !== 'rest' && state !== 'run' && state !== 'move' && state !== undefined) return;
   if (key !== 'field-la2/'+look && key !== 'field-la2-dread/'+look) return;
-  if (sink.now === undefined || speed === undefined || !(speed > 0) || !(h > 0) || !w) return;
+  if (sink.now === undefined || speed === undefined || !(h > 0) || !w) return;
   const seconds = (sink.now - (item.since ?? 0) - (item.heldTicks ?? 0)) / stepHz();
+  if (look === 'enemy_la2_hollowmoon_owl') {
+    // 'flight' is the scripted S2 release; 'beat' is the grounded quill volley.
+    // toMiddle has no timer: the owner lands the instant it reaches the goal.
+    if (item.pose !== 'air' || (state !== 'rest' && state !== 'toMiddle')) return;
+    // Base and Dread: the high primaries span rows 0–85 of 223, the disc
+    // centres at 116. Let the wing lead while the talons and log stay fixed.
+    const phase = seconds * Math.PI * 4 + item.id * 2.4;
+    const stroke = Math.sin(phase) - .2*Math.sin(2*phase);
+    const bank = item.moveAngle === undefined ? 0 : Math.min(1, speed/h);
+    const direction = item.moveAngle ?? 0;
+    const dx = w*.043*Math.cos(phase) + Math.abs(w)*.057*bank*Math.cos(direction);
+    const dy = h*(.112*stroke + .047*bank*Math.sin(direction));
+    return {
+      from: -h*68/223, to: -h*175/223,
+      dx: Math.cos(rot)*dx - Math.sin(rot)*dy,
+      dy: Math.sin(rot)*dx + Math.cos(rot)*dy,
+    };
+  }
+  if (!(speed > 0) || (state !== 'rest' && state !== 'run' && state !== 'move' && state !== undefined)) return;
   const beat = seconds * Math.PI * 2 * Math.min(4, 1.6 + speed * .34) + item.id * 2.4;
   const swing = Math.cos(beat), plant = Math.max(0, -Math.sin(beat));
   const pace = Math.min(1, speed / h);
