@@ -89,8 +89,9 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
+import { asksAtLift, pasteHeard, pasteKeys } from './code-hand';
 import { exportCodeHand } from './export-code';
+import { importCodeHand } from './import-code';
 import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
@@ -416,6 +417,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   const exportHand = exportCodeHand(core);
+  const importHand = importCodeHand(core);
   core.onExport = exportHand.give;
   // The one action of the plate of a loop that threw in a ride (O1168; BUILD-55 2 (b): "back to the Title. That
   // Title is a fresh launch's: nothing of the thrown page's state is carried into it").
@@ -592,7 +594,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pressed = id === null ? null : { id, on: core.screen().id };
     // PICK, its undo at the function (src/app/code-hand.ts `boxPressed`): a press of the box of Import Save asks
     // the browser's clipboard for its words, in the press's own task; every press of every device passes here.
-    if (id !== null) void boxPressed(core, id, navigator.clipboard);
+    if (id !== null) void importHand.press(id, lastDevice === 'pointer' && fingerLast);
   };
   /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
   let openedOn = '';
@@ -2915,7 +2917,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
-    if (exportHand.active()) { pad.forget(); return; }
+    if (exportHand.active() || importHand.active()) { pad.forget(); return; }
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
@@ -4796,6 +4798,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (dead) return;
       dead = true;
       exportHand.destroy();
+      importHand.destroy();
       unwatch?.();
       unwatch = null;
       // No more frames can lay the first screen or start the rest of the kit.
