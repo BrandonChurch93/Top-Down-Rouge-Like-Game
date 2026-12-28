@@ -22,7 +22,9 @@ const orbit = [
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look !== cut || item.deadAt !== undefined ||
-      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving)) return;
+  // Once committed, the Dive clock sets touchdown, not targetability.
+  if ((item.flags & FLAG.untargetable) && item.state !== 'strike') return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + cut;
   const now = sink.now;
   if (now === undefined || !(h > 0)) return;

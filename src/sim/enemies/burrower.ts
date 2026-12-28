@@ -4,8 +4,7 @@
 // "If terrain blocks the strip, clip it before the tell" (l.467; l.478): a strip ends at a map's wall
 // (stripSpan), what hurts and what is painted both.
 // "Recheck ... route" of the second site (l.477) asks Keep a way out (l.39; Host.room, hasRoom below).
-// NOT BUILT: the dirt ripple of the trace (a picture); the second site's "visibility" (l.477) beyond the
-// site's own test (open).
+// The Dune Wyrmling also rechecks HUD visibility at the second site (Host.clear).
 import { CLOCKWISE, addHazard, clipWalls, firstHit } from '../contract/index';
 import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
@@ -225,11 +224,12 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   // when travel ends, pop up harmlessly with arrival grace rather than wait invulnerable"; the manager's
   // BUILD-31, item 7 (e)): the first break asks it with the strip it would lay, so that Keep a way out
   // (l.39) is asked with it, before its ring or its wind-up. The second break is of the place the first
-  // took (l.477, "Reserve one place across both") and asks its way out alone. With no place, or no way
-  // out, the warned break is given up for the harmless emergence.
+  // took (l.477, "Reserve one place across both"). That reservation doesn't guarantee the
+  // second seam is still visible after the camera follows the rider during the dig.
   const tell = state.clock.tick + ctx.ticks(num(heading, nth === 0 ? 'tell_s' : 'secondTell_s'));
   const laid = [{ shape: strip, from: tell, to: tell + ctx.ticks(num(heading, 'strike_s')) }];
-  if (nth === 0 ? !takePlace(host, e, () => laid) : !hasRoom(host, e, laid)) {
+  const hidden = nth !== 0 && e.body === 'enemy_la4_dune_wyrmling' && host.clear?.(e, laid) === false;
+  if (nth === 0 ? !takePlace(host, e, () => laid) : hidden || !hasRoom(host, e, laid)) {
     popUp(state, ctx, e);
     return;
   }
