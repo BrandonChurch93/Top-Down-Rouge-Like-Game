@@ -365,7 +365,7 @@ export function pulsedName(tick: number, id: number): string {
   return `${PUSHED}@${tick}#${id}`;
 }
 
-interface Piece { [key: string]: Json; x0: number; y0: number; x1: number; y1: number; half: number; until: number; hp: number; burn: number }
+interface Piece { [key: string]: Json; x0: number; y0: number; x1: number; y1: number; half: number; born: number; until: number; hp: number; burn: number }
 
 function fire(m: M, stage: number, own: JsonObject): void {
   const [width, life, hp, burnBasis] = tuple('fire', stage);
@@ -380,7 +380,7 @@ function fire(m: M, stage: number, own: JsonObject): void {
     if (m.now >= ownNumber(own, 'stampAt', m.now)) {
       own['stampAt'] = m.now + m.ctx.ticks(stampS!);
       const last = own['last'] as { x: number; y: number } | undefined;
-      pieces.push({ x0: last?.x ?? at.x, y0: last?.y ?? at.y, x1: at.x, y1: at.y, half: (width! * m.pw.G) / 2, until: m.now + m.ctx.ticks(life!), hp: hp! * m.pw.P, burn: burnBasis! * m.pw.P });
+      pieces.push({ x0: last?.x ?? at.x, y0: last?.y ?? at.y, x1: at.x, y1: at.y, half: (width! * m.pw.G) / 2, born: m.now, until: m.now + m.ctx.ticks(life!), hp: hp! * m.pw.P, burn: burnBasis! * m.pw.P });
       own['last'] = { x: at.x, y: at.y };
       beat(f, 'fire', at);
     }
@@ -389,7 +389,11 @@ function fire(m: M, stage: number, own: JsonObject): void {
     delete own['stampAt'];
   }
   // For the scene (contract 3, W1): every piece of the trail that stands, under the line's id and slot -1.
-  for (const p of pieces) show(f, `piece@${p.until}`, { kind: 'capsule', x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1, r: p.half }, { from: p.until - m.ctx.ticks(life!), until: p.until - 1 });
+  for (const p of pieces) {
+    // An upgrade lengthens new patches only. Backfill pre-existing saves once, before the next upgrade.
+    p.born ??= p.until - m.ctx.ticks(life!);
+    show(f, `piece@${p.until}`, { kind: 'capsule', x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1, r: p.half }, { from: p.born, until: p.until - 1 });
+  }
   own['trail'] = pieces as Json;
   // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage. To undo: a `tickAt` of its own for each piece.
   const due = every(m, own, 'tickAt', tickS!);
