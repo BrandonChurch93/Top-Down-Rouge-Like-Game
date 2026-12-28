@@ -1,0 +1,41 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { behaviourAttackNumber } from '../../data/views';
+import type { Card } from './shapes';
+
+const ram = 'Ram, Telegraphed Charger';
+
+/** The regular Charger's leading shoulder, not a second lane or a return tell. */
+export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
+  const { liveBox, liveAt, endAt } = it;
+  const now = sink.now;
+  if (it.card !== ram || it.kind !== 'hazard' || it.form !== 'live' || it.mark !== 'lane' ||
+      it.seen || it.line || it.edges || it.lordMark || it.rushLand || it.contactLand ||
+      !liveBox || card.kind !== 'lane' || !card.square ||
+      liveAt === undefined || endAt === undefined || now === undefined || !(liveAt <= now && now < endAt)) return;
+
+  const { x, y, hx, hy, w } = liveBox;
+  const half = Math.hypot(hx, hy);
+  if (!(half > 0 && w > 0) || !Number.isFinite(x + y + half + w)) return;
+  // cardBox stores the longer axis first. While the rear is clipped to
+  // the launch point that axis is across the lane, rotated clockwise.
+  // The card width identifies the axis only; both extents come from the hit.
+  const across = behaviourAttackNumber(ram, 'laneWidth_L') / 2;
+  const short = Math.abs(half - across) < Math.abs(w - across);
+  const angle = Math.atan2(hy, hx) - (short ? Math.PI / 2 : 0);
+  const depth = short ? w : half, width = short ? half : w;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const ink = 0x23191a, iron = 0x867369, light = 0xffde9d;
+  // EN2-2's riveted wedge. Leave the centre wash and both rear corners exposed.
+  function plate(shape: 'tri' | 'box' | 'disc', u: number, v: number, du: number, dv: number, rgb: number) {
+    sink.add(shape, x + u*depth*c - v*width*s, y + u*depth*s + v*width*c,
+      du*depth, dv*width, angle, rgb, 1);
+  }
+  plate('tri', .56, 0, .84, 1.88, ink);
+  plate('tri', .54, 0, .66, 1.55, iron);
+  plate('tri', .53, -.12, .54, .66, light);
+  for (const side of [-1, 1]) {
+    plate('box', .24, side*.76, .36, .36, ink);
+    plate('box', .24, side*.76, .22, .26, iron);
+    plate('disc', .25, side*.76, .068, .068, light);
+  }
+}
