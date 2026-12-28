@@ -140,8 +140,11 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     }
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
-  }
-  if (ready.into === 'comet_flail') {
+  } else if (ready.into === 'cathedral_of_dawn') {
+    const ray = carried(build, 'saints_ray')!;
+    const sweeps = ray.own['sweeps'];
+    if (Array.isArray(sweeps) && sweeps.length) own['pendingRay'] = { form: ray.form, rank: ray.rank, sweeps };
+  } else if (ready.into === 'comet_flail') {
     // Move only launched blasts, not the old cooldown or permission to cast again.
     const parent = carried(build, 'fireball')!;
     const blasts = parent.own['blasts'];
