@@ -1,4 +1,5 @@
 import { CanvasSource, Texture } from 'pixi.js';
+import { outfitSource } from './outfit-source';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -140,7 +141,13 @@ export class RiderOutfit {
     canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return original;
-    ctx.drawImage(original.source.resource, x, y, width, height, 0, 0, width, height);
+    const paint = outfitSource(original);
+    if (paint) ctx.drawImage(paint, 0, 0);
+    else {
+      const source = original.source.resource;
+      if (!source || source.width < x + width || source.height < y + height) return original;
+      ctx.drawImage(source, x, y, width, height, 0, 0, width, height);
+    }
     const image = ctx.getImageData(0, 0, width, height);
     finish(image, metal, palette, name === 'rider/knight', this.dye && this.plate);
     ctx.putImageData(image, 0, 0);

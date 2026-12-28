@@ -175,11 +175,11 @@ export function groupsOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string
   if (!json.groups) return null;
   const needs = needsOf(level);
   if (needs === null) return null;
-  return groupsFor(json, needs, shown);
+  return groupsFor(json, level, needs, shown);
 }
 
 /** The groups of a pack that hold a look some need names or a shown body draws from, in the pack's order of its looks (`groupsOf`'s words). */
-function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, needs: readonly Need[], shown: readonly Shown[] | null): string[] {
+function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, level: string, needs: readonly Need[], shown: readonly Shown[] | null): string[] {
   const parts = new Set<string>();
   for (const look of json.looks) {
     if (look.kind !== BODY_KIND) continue;
@@ -198,6 +198,15 @@ function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, needs: readonly Nee
   if (json.groups?.[tough] && !out.includes(tough) &&
       (needs.some(n => n.form === REGULAR && n.picture === TOUGHER) || shown?.some(usesToughField))) {
     out.push(tough);
+  }
+  // A lord uses the boss form in the scene. Match its catalogue ID, not
+  // picture 2 (also used by Dread bosses) or a hard-coded level number.
+  const finale = 'lord-finale';
+  if (json.groups?.[finale] && !out.includes(finale)) {
+    const code = levelOf(level)?.code;
+    const name = levels.find(land => land.code === code)?.lord?.name;
+    const lord = code && name ? idOf(code, name) : null;
+    if (lord && (needs.some(n => n.look === lord) || shown?.some(b => b.look === lord))) out.push(finale);
   }
   return out;
 }
@@ -254,7 +263,7 @@ export function stagesOf(json: Pick<PackJson, 'groups' | 'looks'>, level: string
   // what the level loads without the fights of these looks: a fight's need names every form of its look, and
   // a shown body of the look is the fight's own unless another need names that very form
   const without = (looks: ReadonlySet<string>): string[] => groupsFor(
-    json,
+    json, level,
     needs.filter((n) => !(n.form === null && looks.has(n.look))),
     (shown ?? []).filter((b) => !looks.has(b.look) || needs.some((n) => n.look === b.look && n.form === b.form)),
   );

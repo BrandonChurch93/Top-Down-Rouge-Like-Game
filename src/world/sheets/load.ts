@@ -2,6 +2,7 @@
 // PixiJS is asked for only here and only inside `loadPack`, when a page with a document calls it: the
 // tests and the bots import src/world/ and load no picture and no drawing code (kit/05-ARCHITECTURE.md).
 import type { Texture } from 'pixi.js';
+import { keepOutfitSource } from '../rider/outfit-source';
 import { overSide } from './pack';
 import type { PackJson } from './pack';
 import packsJson from './packs.json';
@@ -379,7 +380,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const mine = new Set(at);
     for (const [name, f] of Object.entries(json.frames)) {
       if (!mine.has(f.sheet)) continue;
-      textures.set(name, new Tex({ source: slots[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name }));
+      const frame = new Tex({ source: slots[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name });
+      keepOutfitSource(name, frame);
+      textures.set(name, frame);
     }
     whole.length = 0;
     for (const s of slots) if (s) whole.push(s);
