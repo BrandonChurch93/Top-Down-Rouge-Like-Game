@@ -3,8 +3,7 @@
 // "Cannot leave the playable world or cross an arena wall" (l.436) is the module's step: a body aloft is
 // stopped by the solids that stop a flier (index.ts, fliersSolids: a map's walls) and by a locked ring's
 // wall. The "route" of the second dive (l.451) asks Keep a way out (l.39; Host.room, hasRoom below).
-// NOT BUILT: the second dive's "visibility" (l.451) beyond its landing's own test (landing).
-import { addHazard } from '../contract/index';
+import { addHazard, hudOverGround } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, inProgress, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
@@ -57,6 +56,21 @@ export function landing(state: State, ctx: Ctx, e: Enemy): Vec | null {
   const free = ctx.modules.field.freePlace?.(state, ctx, p, e.radius) ?? p;
   if (free.x === p.x && free.y === p.y) return p;
   return dist(free, state.rider.pos) <= cap ? free : null;
+}
+
+// A reserved place doesn't guarantee the second landing is readable after
+// the camera moves. Host.clear checks the shadow, not the new painted rim.
+function ringVisible(state: State, ctx: Ctx, p: Vec, radius: number): boolean {
+  const v = state.view;
+  const r = radius + ctx.data.number('mark_paint_outset_L');
+  if (Math.abs(p.x - v.x) + r > v.w / 2 || p.y - r < v.y - v.h / 2 + v.base.hudTop * v.zoom ||
+      p.y + r > v.y + v.h / 2) return false;
+  for (const panel of hudOverGround(state)) {
+    const dx = Math.max(panel.x - p.x, p.x - panel.x - panel.w, 0);
+    const dy = Math.max(panel.y - p.y, p.y - panel.y - panel.h, 0);
+    if (dx * dx + dy * dy < r * r) return false;
+  }
+  return true;
 }
 
 /** True when the rider is in the dive's range of the body's ground shadow (l.440, l.451). */
@@ -210,9 +224,13 @@ export const flier: Hand = {
       // range, terrain ... fails".
       if (tierOf(e) === 'elite' && play.nth === 0 && inRange(state, e)) {
         const p = landing(state, ctx, e);
-        if (p && !onARing(state, e, p, ringRadius(state, ctx, e, 1)) && hasRoom(host, e, diveLaid(state, ctx, e, p, 1))) {
-          startDive(state, ctx, e, host, p, 1);
-          return 'busy';
+        const radius = ringRadius(state, ctx, e, 1);
+        if (p && !onARing(state, e, p, radius) && ringVisible(state, ctx, p, radius)) {
+          const laid = diveLaid(state, ctx, e, p, 1);
+          if (host.clear?.(e, laid) !== false && hasRoom(host, e, laid)) {
+            startDive(state, ctx, e, host, p, 1);
+            return 'busy';
+          }
         }
       }
       // PICK (ENEMIES-behaviours.md l.440 gives Dive's `cooldown_s` no start; l.451 gives the elite's "after
