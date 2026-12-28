@@ -5,8 +5,36 @@ import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { diveBendLA5 } from '../../../src/world/bodies/dive-la5';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
+import { recorder } from '../marks/raster';
+
+it.each([0, 2])('Wyvern at speed %i trails into orbit and flexes both packed wing cuts', speed => {
+  const row = { ...blankItem(), kind: 'enemy' as const, look: 'enemy_la5_crag_wyvern',
+    form: 'regular', since: 10, speed };
+  const base = (speed ? 'field-la5-tough/' : 'field-la5/') + row.look;
+  const draw = (now: number, face = 1) => {
+    const { cycle } = wingBeat(row, now);
+    return diveBendLA5(row, recorder(0, now).sink, base + (cycle < .5 ? '_stride' : ''), 0, 0, face*192, 108, 0)!;
+  };
+  const trailing = draw(row.since);
+  expect(trailing.dx).toBeLessThan(-.12*108);
+  expect(draw(row.since, -1).dx).toBeCloseTo(-trailing.dx);
+  const hinges = new Set<number>();
+  let turn = 0;
+  for (let now = row.since; now < row.since + 100; now++) {
+    const p = draw(now);
+    if (wingBeat(row, now).arrival < 1) turn = Math.max(turn, p.dx);
+    else {
+      hinges.add(p.to);
+      expect(p.dy).toBeLessThan(0);
+      expect(bendWeight(p, -96)).toBeGreaterThan(bendWeight(p, -45));
+    }
+  }
+  expect(turn).toBeGreaterThan(.08*108);
+  expect(hinges.size).toBe(2);
+});
 
 function wyvern(tough: boolean) {
   const bed = makeBed(), { state } = bed;
