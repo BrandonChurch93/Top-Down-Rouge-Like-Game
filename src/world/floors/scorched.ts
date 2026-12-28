@@ -5,6 +5,7 @@ import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
 import { frameInfo, lay } from '../sheets/pack';
 import { keepShare } from './layout';
+import { pharaohCourt } from './pharaoh-court';
 
 const part = 'floor-la4/';
 const tile = part + 'base';
@@ -36,23 +37,28 @@ export const paintScorched: WorldPainter = (item, sink) => {
       }
     }
   }
+  const ring = item.lordRing;
   // Short, interrupted runs of paving. Offset along the same axis as the
   // flags so missing stones open into the sand rather than a hard path edge.
   scatter(8.6, 6, 179, .79, (x, y, h) => {
     const angle = -.58 + .18 * unit(h);
+    if (ring && Math.hypot(x-ring.x, y-ring.y) <= ring.r + 2) return;
     lay(sink, part + 'flags_' + h%5, x, y, 1, false, angle);
     if (h & 16) {
-      lay(sink, part + 'flags_' + (h+2)%5, x+3.55*Math.cos(angle), y+3.55*Math.sin(angle), 1, false, angle);
+      const u = x+3.55*Math.cos(angle), v = y+3.55*Math.sin(angle);
+      if (!ring || Math.hypot(u-ring.x, v-ring.y) > ring.r + 2)
+        lay(sink, part + 'flags_' + (h+2)%5, u, v, 1, false, angle);
     }
   });
   scatter(4.1, 3, 61, .76, (x, y, h) => {
+    if (ring && Math.hypot(x-ring.x, y-ring.y) <= ring.r + 3) return;
     lay(sink, part + 'wind_' + h%3, x, y, .82 + .38*unit(h), false, -.28 + .19*unit(mix32(h)));
   });
-  const ring = item.lordRing;
   const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
   scatter(2.1, 1, 301, .48*keep, (x, y, h) => {
     if (ring && Math.hypot(x-ring.x, y-ring.y) <= ring.r + 1) return;
     const k = h%3 + (h & 8 ? 0 : 3);
     lay(sink, part + 'grit_' + k, x, y, .58 + .42*unit(h), !!(h & 64));
   });
+  if (ring) pharaohCourt(item, sink, ring);
 };
