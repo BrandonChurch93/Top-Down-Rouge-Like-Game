@@ -4810,6 +4810,7 @@ export class SceneModel {
       const look = bodyLook(d.body).id;
       const it = this.item('enemy', d.id, d.x, d.y, d.radius);
       it.look = look;
+      if (this.reduceMotion && /^enemy_la[2-8]_/.test(look)) it.flags |= FLAG.reduceMotion;
       it.form = d.form;
       it.facing = d.facing;
       it.speed = 0;
@@ -5218,6 +5219,8 @@ export class SceneModel {
       const underTo = this.out.length;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
+      // Field cuts use the motion option during a stride and attack, not only while held.
+      if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
       // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
       // AM MT, "hand the word on to the painter"): the rules' own word on a part's item, and on no other
