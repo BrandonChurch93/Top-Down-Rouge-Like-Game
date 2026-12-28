@@ -1,0 +1,56 @@
+import type { WorldSink } from '../contracts/world';
+import { settingNumber } from '../data/settings';
+import { sprayOwn, VENOM_SPRAY_KEY } from '../sim/boss/breaker-la4';
+import type { State } from '../sim/contract/index';
+
+type Ink = Pick<WorldSink, 'add'>;
+const black = 0x19141a;
+
+// EN24-3: bone hook buried at the lock, gold socket and swelling crimson sac.
+function pin(sink: Ink, x: number, y: number, fill: number): void {
+  const r = .14 + .07 * fill;
+  sink.add('tri', x, y - .13, .32, .22, Math.PI / 2, black, 1);
+  sink.add('tri', x, y - .14, .25, .13, Math.PI / 2, 0xffdf9a, 1);
+  sink.add('disc', x, y - .32, r + .06, r + .06, 0, black, 1);
+  sink.add('disc', x, y - .32, r + .03, r + .03, 0, 0xcc923c, 1);
+  sink.add('disc', x, y - .34, r, r, 0, 0xb10932, 1);
+  sink.add('disc', x - r * .17, y - .34 - r * .18, r * .74, r * .68, 0, 0xff2044, 1);
+  sink.add('disc', x - r * .36, y - .34 - r * .45, r * .33, r * .16, -.5, 0xffdfb7, 1);
+}
+
+// A gold horseshoe, not a second danger stripe. Leave the gap itself unfilled.
+function hoof(sink: Ink, x: number, y: number, angle: number): void {
+  sink.add('sector', x, y, .25, .25, angle, black, 1, 2.36, .32);
+  sink.add('sector', x, y, .21, .21, angle, 0xffdf8c, 1, 2.18, .56);
+}
+
+export function venomTail(state: State, hazardId: number, sink: Ink): void {
+  const fight = state.boss;
+  if (!fight?.ring || fight.stage !== 'fight' || !fight.own[VENOM_SPRAY_KEY]) return;
+  const spray = sprayOwn(fight);
+  const tick = state.clock.tick;
+  if (!spray.pinned || spray.wrench || tick < spray.from || tick >= spray.endAt
+    || spray.lines[0] !== hazardId) return;
+  const boss = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
+  if (!boss) return;
+  pin(sink, spray.x, spray.y, Math.min(1, (tick - spray.from) / (spray.liveAt - spray.from)));
+
+  // Bisect adjacent locked rays, never a new direction inferred from the rider.
+  // The wedge behind the body needs a longer ride than the two beside it.
+  const clear = settingNumber('scorpion.spray_clear_from_L');
+  const flank = settingNumber('scorpion.spray_flank_within_L');
+  const rider = settingNumber('rider_body_radius_L');
+  const rays = spray.lines.map(id => state.hazards.find(h => h.id === id)?.shape);
+  for (let i = 0; i < rays.length; i++) {
+    const a = rays[i], b = rays[(i + 1) % rays.length];
+    if (a?.kind !== 'capsule' || b?.kind !== 'capsule') continue;
+    const angle = Math.atan2(a.y1 + b.y1 - 2 * spray.y, a.x1 + b.x1 - 2 * spray.x);
+    const u = Math.cos(angle), v = Math.sin(angle);
+    const past = (boss.pos.x - spray.x) * u + (boss.pos.y - spray.y) * v;
+    const distance = Math.max(clear + .32, past + boss.radius + rider + .35);
+    const x = spray.x + distance * u, y = spray.y + distance * v;
+    if (Math.hypot(x - boss.pos.x, y - boss.pos.y) > boss.radius + flank - .25) continue;
+    if (Math.hypot(x - fight.ring.x, y - fight.ring.y) > fight.ring.r - rider) continue;
+    hoof(sink, x, y, Math.atan2(boss.pos.y - y, boss.pos.x - x));
+  }
+}
