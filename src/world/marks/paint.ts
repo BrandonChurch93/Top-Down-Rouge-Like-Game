@@ -408,6 +408,16 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
+  // A Sapper has one clock, not the Great Barrel's three burning cords.
+  if (!live && it?.card === 'Lit Fuse, Sapper' && it.form === 'tell' && !it.mark && card.kind === 'round' && !card.hole) {
+    const bead = Math.max(FUSE.beadMinL / 2, w.pale);
+    const rim = bead + w.surround;
+    const at = card.r + n.outsetL - Math.max(FUSE.insetL, w.dark + w.pale + rim);
+    const a = TURN * (it.flags & REDUCE_MOTION_BIT ? chevronStep(p) : p) - HALF;
+    const x = card.x + at*Math.cos(a), y = card.y + at*Math.sin(a);
+    sink.add('disc', x, y, rim, rim, 0, n.edge, 1);
+    sink.add('disc', x, y, bead, bead, 0, n.palette.bright, 1);
+  }
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
   edgeLines(card, sink, n, w, accent, turning);
