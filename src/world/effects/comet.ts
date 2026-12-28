@@ -42,7 +42,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FIREBALL, FIREBALL_PART_SETTING, fireballBlast } from './open';
-import { FLAIL, FLAIL_PART } from './starters';
+import { flailLinks, FLAIL_PART } from './starters';
 import type { FrameBook, SettingsOf } from './steel';
 
 export const COMET_LOOK = 'comet_flail';
@@ -159,18 +159,7 @@ export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFa
       }
     }
     if (reach > 0) {
-      // THE CHAIN: whole lengths of the Flail's painted piece, end to end, each a little longer or shorter than painted so that they end on the ball's circle
-      const kc = item.size / facts.ballRadiusL;
-      const ux = dx / reach, uy = dy / reach;
-      const from = reach * FLAIL.chainFrom, span = reach - item.size - from;
-      if (span > 0) {
-        const count = Math.max(1, Math.round(span / (chain.wL * kc)));
-        const each = span / count;
-        for (let i = 0; i < count; i++) {
-          const at = from + each * (i + 0.5);
-          sink.picture(`${FLAIL_PART}/chain`, item.x2 + ux * at, item.y2 + uy * at, each, chain.hL * kc, angle, WHITE, 1, chain.ax, chain.ay, false);
-        }
-      }
+      flailLinks(item, sink, book, chain, reach, angle, item.size / facts.ballRadiusL, 1);
     }
     if (brightness > 0) sink.picture(COMET_WREATH, item.x, item.y, wreath.wL * k, wreath.hL * k, angle, WHITE, brightness, wreath.ax, wreath.ay, false);
     sink.picture(COMET_BALL, item.x, item.y, ball.wL * k, ball.hL * k, angle, WHITE, 1, ball.ax, ball.ay, false);
