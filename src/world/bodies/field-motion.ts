@@ -248,6 +248,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
+  const digging = item.state === 'dig' && item.look === 'enemy_la3_mud_lurker' &&
+    !dead && !figure && !(item.flags & (FLAG.leaving | FLAG.untargetable));
   // The scene keeps a blast, not an attacker. It owns no shadow, live
   // outline, freeze box or six-tick release hold after detonation.
   if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
@@ -352,6 +354,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const cut = canAct && frameInfo(openKey);
     if (cut && cut.w > 0 && cut.h > 0) key = openKey;
     lift = 0;
+  } else if (digging) {
+    // Both claws stay at the ground point. Brace, fold the head down,
+    // then let the back bob once before the underground wake takes over.
+    const beat = phase * 3;
+    const dip = clamp(beat - 1);
+    const bob = clamp(beat - 2);
+    const depth = .12 * clamp(beat) + .34 * dip + .24 * bob - .12 * Math.sin(Math.PI * bob);
+    stretch = 1 - depth * (quiet ? .35 : 1);
   } else if (!held) {
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
@@ -498,6 +508,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   const land = item.look[8]!;
   let bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
+    : digging ? { from: -.22 * h, to: -.83 * h, dx: w * (1 - stretch) * .31, dy: h * (1 - stretch) * .32 }
     : active && canAct && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
   if (hitAge >= 0 && (free || bossBody)) {

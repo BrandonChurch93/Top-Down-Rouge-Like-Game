@@ -38,6 +38,7 @@ import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
+import { behaviourAttack } from '../../data/views';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -5642,6 +5643,18 @@ export class SceneModel {
       }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
+      // Dig precedes the attack. The hand shifts its end on every held tick,
+      // including a second dig that starts directly out of Double Break.
+      if (!act && e.body === 'enemy_la3_mud_lurker' && e.targetable && !e.gone) {
+        const play = e.ai['burrower'];
+        if (play && typeof play === 'object' && !Array.isArray(play) &&
+            play['ph'] === 1 && typeof play['until'] === 'number' && now < play['until']) {
+          const card = e.form === 'elite' ? 'Double Break, elite Burrower' : 'Erupt, Burrower';
+          it.state = 'dig';
+          it.until = play['until'];
+          it.stateSince = play['until'] - ticksOf(behaviourAttack(card).numbers.dig_s!);
+        }
+      }
       if (act) {
         it.state = act.state;
         it.stateSince = act.since;
