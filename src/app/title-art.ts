@@ -66,6 +66,7 @@ import { firstRide } from '../ui/binders/g2/ride';
 import { viewOf } from '../ui/binders/loadout';
 import { COMMITTED, lay } from '../ui/kit-register';
 import type { KitRegister } from '../ui/kit-register';
+import type { Kit } from '../ui/paint';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { FAMILIES } from '../ui/window-rule';
 
@@ -73,6 +74,9 @@ const shapes = rules.shapes as unknown as Record<string, { pt: readonly [number,
 /** The kit's row of a family's painting, and of the rider's layer (pipeline/art/ui_kit.mjs `TITLE_ROW`, `TITLE_RIDER`). */
 export const paintingOf = (family: string): string => `art.title.${family}`;
 export const RIDER_ROW = 'art.title.rider';
+export function retryTitleArt(kit: Kit, family: string): void {
+  kit.retryMenu?.([paintingOf(family), RIDER_ROW]);
+}
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window (the kit's `titlePaintingAt`; no size is typed here). */
 export const paintingAt = (family: string): string => {
   const [width, height] = shapes[family]!.pt;

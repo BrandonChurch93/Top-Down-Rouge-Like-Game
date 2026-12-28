@@ -68,6 +68,8 @@ export interface Kit {
   ready: Promise<void>;
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
+  /** Retry failed menu parts without putting the screen or the next ride on hold. */
+  retryMenu?(parts: readonly string[]): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
    * every picture a ride never draws while it goes or stands still (the rows of hold "menus" and "over");
@@ -610,6 +612,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
+  const retrying = new Set<string>();
   const load = (from: KitIo, address: string): Promise<void> => {
     const going = coming.get(address);
     if (going !== undefined) return going;
@@ -675,7 +678,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       void load(io, address).then(() => { going -= 1; next(); });
     }
     // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
-    if (going === 0 && reached >= queue.length) { const come = roundCome; void Promise.all([...coming.values()]).then(come); }
+    if (going === 0 && reached >= queue.length) {
+      const come = roundCome;
+      void Promise.all([...coming].filter(([address]) => !retrying.has(address)).map(([, wait]) => wait)).then(come);
+    }
   };
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
   const begin = (): void => {
@@ -867,7 +873,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
-      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map((address) => load(io, address)));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
@@ -899,6 +905,27 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       }
     });
     return last;
+  };
+  const retryMenu = (parts: readonly string[]): void => {
+    if (io === null || !faults.length) return;
+    for (const part of parts) {
+      const row = register.parts[part];
+      if (row?.hold !== MENUS) continue;
+      const address = addressOf(row.file);
+      if (!faults.includes(address) || coming.has(address)) continue;
+      retrying.add(address);
+      void load(io, address).then(() => {
+        retrying.delete(address);
+        if (!textures.has(address)) return;
+        // A ride or a window change may have already released the menu by the time the retry lands.
+        if ((at !== null && at !== MENUS) || !heldIn(register, MENUS, family(), land(), pageTold).includes(address)) {
+          textures.delete(address);
+          void io.unload(address).catch(() => undefined);
+          return;
+        }
+        for (const redraw of [...watchers]) redraw();
+      });
+    }
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
@@ -945,7 +972,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**

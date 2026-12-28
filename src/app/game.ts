@@ -81,7 +81,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
-import { overRide, withPaintings } from './title-art';
+import { overRide, retryTitleArt, withPaintings } from './title-art';
 import { underBanner } from './leave-banner';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
@@ -468,7 +468,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let pagedWord = '';
   const pagedNow = (): string => {
     const id = core.screen().id;
-    if (id !== pagedOn) { pagedOn = id; pagedWord = pageRows(kit.register, id).join('\n'); }
+    if (id !== pagedOn) {
+      // Title and Main share page rows, so moving between them need not trigger a new hold.
+      if (pagedOn !== null && (id === 'title' || id === 'main_menu')) retryTitleArt(kit, core.layout().family);
+      pagedOn = id;
+      pagedWord = pageRows(kit.register, id).join('\n');
+    }
     return pagedWord;
   };
   /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
