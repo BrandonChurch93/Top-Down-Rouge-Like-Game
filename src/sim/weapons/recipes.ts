@@ -135,6 +135,13 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const parent = carried(build, 'fireball')!;
     const blasts = parent.own['blasts'];
     if (Array.isArray(blasts) && blasts.length) own['pendingFireball'] = { form: parent.form, blasts };
+    // Continue the first ball's pass, not an evolved second ball or progress
+    // toward Comet's first full-circle cast.
+    const orbit = carried(build, 'spiked_flail')!.own;
+    if (typeof orbit['angle'] === 'number') {
+      own['angle'] = orbit['angle'];
+      if (orbit['gate']) own['gate'] = structuredClone(orbit['gate']);
+    }
   } else if (ready.into === 'the_wild_hunt') {
     const { arrows, quiver } = carried(build, 'longbow')!.own;
     if (Array.isArray(arrows) && arrows.length) own['pendingLongbow'] = { arrows, quiver: quiver ?? [] };
