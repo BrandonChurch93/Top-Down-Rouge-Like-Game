@@ -5938,7 +5938,10 @@ export class SceneModel {
       r.lanceAngle = aimAngle(state);
       for (let i = underKnight; i < endOfWeapons; i++) {
         const lane = this.pool[i]!;
-        if (lane.look !== 'knight_lance' || lane.shape !== 'capsule' || lane.endAt !== undefined) continue;
+        // Sunderlance keeps the starter id. Charge replaces it and may
+        // also list a waiting shield lane that isn't the thrust.
+        if ((lane.look !== 'knight_lance' && lane.look !== CHARGE_LOOK) || lane.shape !== 'capsule' ||
+            lane.endAt !== undefined || lane.state === CHARGE_ARMED) continue;
         r.lanceAngle = Math.atan2(lane.y2 - lane.y, lane.x2 - lane.x);
         if (lane.state === SHAPE_LIVE) lane.lanceRider = r;
         break;

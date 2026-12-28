@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { codeMotionOfRegular } from './plan';
 
 const queen = 'field-la7/enemy_la7_the_gloaming_queen';
 const march = settingNumber('lord_march_step_L') * settingNumber('sim_step_hz');
@@ -9,6 +10,9 @@ const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 const dance = 'G3. Bad Ground for Dancing, The Gloaming Queen';
 const contact = ticksOf(lordNumber(dance, 'on_s'));
 const wilt = ticksOf(lordNumber(dance, 'off_s'));
+const footfall = 'G7. Silver Footfall, The Gloaming Queen';
+const steps = lordNumber(footfall, 'windupKeys');
+const hz = settingNumber('sim_step_hz');
 const ease = (v: number): number => {
   const t = Math.max(0, Math.min(1, v));
   return t * t * (3 - 2 * t);
@@ -16,8 +20,7 @@ const ease = (v: number): number => {
 
 export function lordBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  // Pale figures have no phase or clock. Never give the carrier a
-  // private bend on a copy card, even if a particular copy was omitted.
+  // Pale figures have no phase or clock. Only the grounded Queen stamps.
   if ((item.form !== 'boss' && !(item.form === 'lord' && item.state === 'approach')) ||
       item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
       item.deadAt !== undefined || item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
@@ -73,6 +76,24 @@ export function lordBendLA7(item: WorldItem, sink: WorldSink, key: string,
       -.072 * a + .088 * b - .032 * c, .062 * a - .092 * b + .056 * c);
   }
   const hunt = item.card === 'G4', tell = item.state === 'tell';
+  if (item.card === 'G7' && phase === 3) {
+    // The fight moves the feet and the two reflections together. Keep
+    // the hem rooted there even on a zero-distance step at the wall.
+    if (tell && key === base + '_tell') {
+      const timing = codeMotionOfRegular();
+      const count = Math.max(steps, timing.tellKeysMin, Math.ceil(span / (hz * timing.tellKeyEveryS)));
+      const k = (p * (count - 1)) / timing.tellLastKeyShare;
+      const start = ease(k), swing = ease(k - 1), plant = ease(k - 2), lift = ease(k - 3);
+      return bend(.07, .44, -.039 + .094 * start - .098 * swing + .09 * plant - .074 * lift,
+        -.031 + .065 * start - .084 * swing + .068 * plant - .108 * lift);
+    }
+    if (item.state === 'strike' && key === base + '_strike') {
+      const open = ease(2 * p), shift = ease(2 * p - 1);
+      return bend(.07, .43 + .29 * open, .069 - .047 * open - .092 * shift,
+        .102 - .139 * open + .049 * shift);
+    }
+    return;
+  }
   if ((!hunt && item.card !== 'G3') || (hunt && phase !== 2) || (!tell && item.state !== 'strike')) return;
   if (key !== base + (tell ? '_tell' : '_strike')) return;
   if (hunt) {

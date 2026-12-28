@@ -1,10 +1,61 @@
 import { expect, it } from 'vitest';
 import type { LaidBox, WorldItem } from '../../../src/contracts/world';
 import { paintNumbers } from '../../../src/world/marks/numbers';
-import { cardOf, widths } from '../../../src/world/marks/paint';
+import { cardOf, hazard, strikesNow, widths } from '../../../src/world/marks/paint';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { enter, hazards, lordFixture, rideTo, tick, untilStep } from '../../sim/boss/lords/helpers';
+import { toTell } from '../../sim/boss/lords/lord-suite';
 import { shardsStrike } from '../../../src/world/marks/strike-shards';
 import { faultsTell } from '../../../src/world/marks/tell-f5';
-import { item, outline, recorder, sidesOf, type Part } from './raster';
+import { inPart, item, outline, recorder, sidesOf, type Part } from './raster';
+
+it('arms the clipped F2 ring on impact, not when the ice starts falling, then hits a rider crossing back in', () => {
+  const f = lordFixture({ land: 5, rider: true });
+  enter(f);
+  const { state, ctx } = f;
+  const ring = state.boss!.ring!;
+  const x = ring.x + ring.r - .5;
+  state.rider.steer.y = 1;
+  toTell(f, 'F2', () => rideTo(f, { x, y: ring.y }));
+  const disks = hazards(f).filter(h => h.card === 'F2');
+  expect(disks).toHaveLength(2);
+  const target = disks.find(h => h.shape.kind === 'circle' && h.shape.x === x)!;
+  rideTo(f, { x, y: ring.y - 1.4 });
+  untilStep(f, 'strike', 'F2');
+  const scene = new SceneModel();
+  const draw = () => {
+    scene.tick(state, ctx.takeEvents());
+    const row = scene.list(state, .5).find(i => i.kind === 'hazard' && i.id === target.id && !i.line && !i.edges)!;
+    const { sink, parts } = recorder(1 / 64, state.clock.tick + .5);
+    hazard(row, sink);
+    const points = recorder(1 / 64, sink.now);
+    shardsStrike(row, cardOf(row), points.sink, n, w);
+    const height = Math.max(0, ...points.parts.filter(p => p.shape === 'tri').map(p => p.sx));
+    return { row, accent: strikesNow(row, sink), height, core: parts.filter(p => p.colour === n.palette.core) };
+  };
+  const falling = draw();
+  expect(falling.row.form).toBe('tell');
+  expect(falling.accent).toBe(false);
+  expect(falling.core).toHaveLength(0);
+  for (let i = 0; i < ctx.ticks(.22); i++) tick(f);
+  const impact = draw();
+  expect(impact.row.form).toBe('live');
+  expect(impact.accent).toBe(true);
+  expect(impact.row.endAt).toBe(target.liveAt + ctx.ticks(.76));
+  expect(impact.core.some(p => inPart(p, x, ring.y))).toBe(true);
+  expect(impact.core.some(p => inPart(p, ring.x + ring.r + .15, ring.y))).toBe(false);
+  for (let i = 0; i < ctx.ticks(.32); i++) tick(f);
+  const breaking = draw();
+  expect(breaking.accent).toBe(false);
+  expect(breaking.height).toBeLessThan(impact.height);
+  expect(breaking.core.some(p => inPart(p, x, ring.y))).toBe(true);
+  for (let i = 0; i < 10; i++) {
+    state.rider.prev = { ...state.rider.pos };
+    state.rider.pos.y += .05;
+    tick(f);
+  }
+  expect(ctx.takeEvents().filter(e => e.type === 'riderHit' && e.attack === target.attack)).toHaveLength(1);
+});
 
 const n = paintNumbers(), w = widths(n, 1 / 24, true, 1 / 48);
 const disk = item('hazard', { card: 'F2', lordMark: true, form: 'live', look: 'circle.Hit', size: .85, x: 2, y: -1 });

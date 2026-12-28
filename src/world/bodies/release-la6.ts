@@ -2,12 +2,26 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { kitNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { drawnLengthL } from './plan';
 
 const rider = 'enemy_la6_ashen_tithe_rider';
 const wyrm = 'enemy_la6_ember_wyrm';
 const twins = 'enemy_la6_twin_forge_wardens';
 const gap = kitNumber('Bo1', 'Tell', 'gap_s');
 const throws = Array.from({ length: kitNumber('Bo1', 'Tell', 'count') }, (_, i) => ticksOf(i * gap));
+const recoil = { x: -.096, y: .054 };
+let cannonHeight: number | undefined;
+
+/** Packed Cannon tell: the four bores straddle (241,74), above the full-kick row.
+ * Resolve the planted pose at ring lock, never the current pose of a later throw. */
+export function cannonMuzzle(face: number, phase: number, quiet: boolean) {
+  const height = cannonHeight ??= drawnLengthL('Boss');
+  const load = Math.min(1, phase * 1.4) * (quiet ? .35 : 1);
+  const rot = face * -.16 * load;
+  const u = face * height * (81 + (quiet ? 0 : recoil.x * 320)) / 247;
+  const v = height * (1 - .12 * load) * (-173 / 247 + (quiet ? 0 : recoil.y));
+  return { dx: u*Math.cos(rot) - v*Math.sin(rot), up: -u*Math.sin(rot) - v*Math.cos(rot) };
+}
 
 function ease(t: number): number {
   const p = Math.min(1, Math.max(0, t));
@@ -47,7 +61,7 @@ export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number |
       const at = throws[(item.lobThrown ?? 0) - 1];
       if (at === undefined || age < at) return;
       const kick = 1 - ease((age - at) / ticksOf(gap * .62));
-      if (kick > 0) return pivot(-.096*kick, .054*kick, .24, .62);
+      if (kick > 0) return pivot(recoil.x*kick, recoil.y*kick, .24, .62);
       return;
     }
     // Bowl drives through the ingot; the vent slam seats the head low.

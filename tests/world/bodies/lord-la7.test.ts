@@ -1,10 +1,61 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA7 } from '../../../src/world/bodies/lord-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordBody, lordFixture, own, rideTo, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('stamps only the true Silver Footfall on the live tick as the rider crosses a reflection', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const f = lordFixture({ land: 7 }), scene = new SceneModel();
+  const queen = enter(f);
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'G7');
+  const disk = hazards(f).find(h => h.attack === 'Silver Footfall')!;
+  const point = disk.shape;
+  if (point.kind !== 'circle') throw new Error('missing landing disk');
+  const copy = f.state.boss!.figures![0]!;
+  rideTo(f, { x: copy.x, y: copy.y });
+  function draw() {
+    scene.tick(f.state, []);
+    const rows = scene.list(f.state, 1);
+    const bodies = rows.filter(v => v.kind === 'enemy' && v.look === queen.body);
+    expect(bodies.filter(v => v.pale !== undefined)).toHaveLength(2);
+    expect(rows.some(v => v.kind === 'hazard' && v.card === 'G7' && v.form === disk.phase)).toBe(true);
+    const load: number[] = [];
+    for (const body of bodies) {
+      const { sink } = recorder(0, f.state.clock.tick);
+      sink.picture = (frame, _x, _y, _w, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
+        if (!bend) return;
+        expect(body.pale).toBeUndefined();
+        expect(frame).toBe('field-la7/' + queen.body + '_phase3_' + body.state);
+        load.push(bend.dy * Math.cos(rot) - bend.dx * Math.sin(rot));
+      };
+      fieldPainter(body.look)!(body, sink);
+    }
+    expect(load).toHaveLength(1);
+    return load[0]!;
+  }
+  while (f.state.clock.tick < disk.liveAt - 1) tick(f);
+  expect(disk.phase).toBe('tell');
+  expect(draw()).toBeLessThan(0);
+  tick(f);
+  expect(disk.phase).toBe('live');
+  expect(queen.pos.x).toBeCloseTo(point.x);
+  expect(queen.pos.y).toBeCloseTo(point.y);
+  expect(draw()).toBeGreaterThan(0);
+  untilStep(f, 'tell', 'G1');
+  scene.tick(f.state, []);
+  const route = scene.list(f.state, 1).filter(v => v.kind === 'hazard');
+  expect(route.some(v => v.card === 'G7' && v.form === 'live')).toBe(true);
+  expect(route.some(v => v.card === 'G1' && v.form === 'tell')).toBe(true);
+});
 
 it('transfers weight across the standing train only while the real Queen walks into G1 range', () => {
   const f = lordFixture({ land: 7 });

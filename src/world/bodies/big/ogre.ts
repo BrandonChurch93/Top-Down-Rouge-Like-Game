@@ -7,7 +7,9 @@ import { stepHz } from '../plan';
 import type { BigAttack, BigClips } from './big';
 import { even } from './big';
 import { cardAttack, need } from './cards';
-import type { BigBody } from './painter';
+import type { Behind, BigBody } from './painter';
+import type { FrameBook } from '../regular';
+import { FLAG } from '../../sheets/words';
 import type { PartName } from './plan';
 import { bigTimes, bossChargePoseRate, bossMovePoseRate, bossShadowShare, codeMotionOfBig, kitOfLand, landOf, partKeys } from './plan';
 
@@ -91,6 +93,42 @@ function wallStun(keys: number, stunTicks: number, quick: number): Clip {
   return { ...even(keys, stunTicks), starts };
 }
 
+// EN4-1's wall keys contain the body only. Anchor the burst to the lane's
+// actual end, not to the club already recoiling over the Ogre's shoulder.
+function wallImpact(frames: FrameBook, stun: Clip): Behind {
+  return (item, sink, pose, scale, alpha) => {
+    if (item.state !== WALL_STUN || item.until === undefined || sink.now === undefined) return;
+    const age = stun.ticks - (item.until - sink.now);
+    const calm = (item.flags & FLAG.reduceMotion) !== 0;
+    if (age < 0 || age >= stun.ticks) return;
+    const burst = age / (stun.starts[2]! / 2);
+    if (burst < 1) {
+      const x = item.x + item.size * Math.cos(item.angle), y = item.y + item.size * Math.sin(item.angle);
+      const t = calm ? .35 : burst;
+      for (let i = 0; i < 6; i++) {
+        const key = 'fx-keg/splinter-' + (i + 1), chip = frames(key);
+        if (!chip) continue;
+        const a = i * Math.PI / 3, reach = (.16 + t * (.52 + .18 * (i % 2))) * scale;
+        sink.picture(key, x + Math.cos(a) * reach, y + Math.sin(a) * reach - (.45 + t * (1 - t)) * scale,
+          chip.wL * scale, chip.hL * scale, a + t * 3, 0xffffff, alpha * (1 - burst), chip.ax, chip.ay);
+      }
+    }
+    if (pose.frame !== 'wallstun-3') return;
+    // Three birds of dust above the bowed helm, each a pair of flapping wings.
+    const turn = calm ? 0 : (age - stun.starts[2]!) / (stun.starts[3]! - stun.starts[2]!);
+    for (let i = 0; i < 3; i++) {
+      const a = (turn + i / 3) * Math.PI * 2;
+      const x = item.x + (.43 * item.facing + .51 * Math.cos(a)) * scale;
+      const y = item.y + (-1.73 + .14 * Math.sin(a)) * scale;
+      const flap = .52 + .31 * Math.sin(a * 4);
+      for (const side of [-1, 1]) {
+        sink.picture('fx-steel/dust-1', x, y, side * .18 * scale, .095 * scale,
+          -side * flap, 0xffffff, alpha, 0, .5);
+      }
+    }
+  };
+}
+
 /** A Breaker's body of a part: the clips of its keys on the times of the kit of its land. */
 export function ogreBody(part: PartName = OGRE_PART): BigBody {
   const keys = partKeys(part), id = keys.look;
@@ -102,6 +140,7 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     strike: run.clip,
     strikeKeys: run.keys,
   };
+  const stun = wallStun(n('wallstun'), ticksOf(b.wallStunS), times.flinch / n('flinch'));
   const clips: BigClips = {
     entry: even(n('entry'), n('entry') * times.entryKey),
     move: even(n('move'), (n('move') * stepHz()) / bossMovePoseRate(), true),
@@ -111,7 +150,7 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     attacks: [charge, cardAttack(SMASH, 'smash', b.smash, n, times), cardAttack(QUAKE, 'quake', b.quake, n, times)],
     own: {
       // the card, l.42, orders the Wall Stun's four keys and times none: wallStun, above
-      [WALL_STUN]: { prefix: 'wallstun', clip: wallStun(n('wallstun'), ticksOf(b.wallStunS), times.flinch / n('flinch')) },
+      [WALL_STUN]: { prefix: 'wallstun', clip: stun },
       [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(settingNumber('ogre.wrongfoot_open_s')), ticksOf(settingNumber('boss_flinch_s'))) },
     },
     times,
@@ -119,5 +158,6 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
   };
   n('open');
   // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.27): "it crumbles into a short dark-red spray and dust"
-  return { id, part, clips, radiusL: b.bodyR, shadowShare: bossShadowShare(), spray: true };
+  return { id, part, clips, radiusL: b.bodyR, shadowShare: bossShadowShare(), spray: true,
+    behind: frames => wallImpact(frames, stun) };
 }
