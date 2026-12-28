@@ -21,6 +21,9 @@ import type { LateFoot, SplitSource } from '../world/split-source';
 
 /** Transient cues for the particular combatant on screen, never part of a save. */
 export interface BossCues {
+  /** Free field movement at the last living tick. Zero includes a hover; dead speed stays zero. */
+  lastMoveSpeed?: number | undefined;
+  lastMoveHeldTicks?: number | undefined;
   /** Splitter offspring only: ticks since the freeze-adjusted birth, held at death or clearing. */
   splitterAge?: number | undefined;
   splitSource?: (SplitSource & { height: number }) | undefined;
