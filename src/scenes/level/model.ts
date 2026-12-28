@@ -38,6 +38,7 @@ import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
+import { digProgress } from '../../sim/enemies/burrower';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -4222,6 +4223,7 @@ export class SceneModel {
     it.lateBrood = undefined;
     it.lateFoot = undefined;
     it.raiseRise = undefined;
+    it.digProgress = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
     it.censerOut = undefined;
@@ -5542,6 +5544,8 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      if (e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling' && e.targetable)
+        it.digProgress = digProgress(e, now + (now < e.stunUntil ? 0 : a));
       if (e.form === 'event' || e.form === 'helper') it.fieldRecruit = this.moments.fieldRecruitOf(e.id);
       it.splitterAge = splitterAge(e, now + a);
       if (it.splitterAge !== undefined) {
