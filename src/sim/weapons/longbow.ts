@@ -3,7 +3,7 @@
 // (Bow of the Long Winter): three arrows, one at each of the three nearest, a bonus on big targets, and its
 // hits Freeze outright. Everything of the build counts: Quiver adds arrows at quiver_extra_hit_share,
 // Fletching speed and pierce, Area the arrow's size (not its range).
-import { hypot } from '../../core/math';
+import { atan2, hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
@@ -132,7 +132,10 @@ function fly(frame: Fire, arrows: Arrow[]): void {
       // of the arrow's path this tick, the place it came from (the tick's start), so an arrow that has
       // flown through a body in one tick still comes from the side it flew in from. To undo: the `from` of this `hit`.
       // Remaining plus spent hits is the launch capacity, independent of the new weapon's row.
-      hit(f, e, a.damage, { local: a.share * big, gain: a.gain, from, pierces: a.hits + a.taken.length > 1 });
+      hit(f, e, a.damage, {
+        local: a.share * big, gain: a.gain, from, pierces: a.hits + a.taken.length > 1,
+        arrowWay: a.form === 'evolved' ? atan2(a.dy, a.dx) : undefined,
+      });
       // The row's Chill and Freeze, as the arrow took them at its release.
       if (a.chill > 0) addChill(f, e, a.chill);
       if (a.freeze) freeze(f, e);

@@ -103,6 +103,8 @@ export type HitKind = 'direct' | 'area' | 'status';
 /** A hit of a weapon on an enemy. */
 export interface EnemyHit {
   enemyId: number;
+  /** Flight bearing in radians for the Bow of the Long Winter's impact spark. */
+  arrowWay?: number;
   /** The damage after the build's stat order; the enemies and the boss apply what is theirs (an open boss). */
   amount: number;
   /**
