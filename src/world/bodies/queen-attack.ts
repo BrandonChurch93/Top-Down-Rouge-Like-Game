@@ -1,0 +1,104 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { lordNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const queen = 'field-la7/enemy_la7_the_gloaming_queen';
+const court = 'G8. Last Court, The Gloaming Queen';
+const firstOff = ticksOf(lordNumber(court, 'firstOff_s'));
+const secondOn = ticksOf(lordNumber(court, 'secondOn_s'));
+const ink = 0x100f19, silver = 0xe6d9c1, bronze = 0xbd8341, cloth = 0x22505a;
+type Point = readonly [number, number];
+
+// Grip, bud, mirror wrist and glass centre on the six field cuts, measured
+// on the same 206 x 320 canvas. The first veil's wand actually changes sides.
+const sockets = [
+  [[48, 204], [8, 253], [179, 162], [189, 151]],
+  [[157, 209], [190, 288], [171, 144], [185, 130]],
+  [[87, 114], [61, 49], [181, 87], [193, 70]],
+  [[60, 107], [24, 48], [179, 83], [191, 60]],
+  [[80, 99], [56, 43], [186, 90], [194, 57]],
+  [[69, 95], [82, 35], [182, 109], [195, 96]],
+] as const;
+
+export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const last = it.card === 'G8';
+  if ((!last && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
+      it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
+  const strike = it.state === 'strike';
+  if ((!strike && it.state !== 'tell') || it.stateSince === undefined || it.until === undefined) return;
+  const phase = it.picture === 3 ? 3 : it.picture === 2 ? 2 : 1;
+  if (last && phase !== 3) return;
+  if (key !== queen + (phase === 1 ? '' : '_phase' + phase) + (strike ? '_strike' : '_tell')) return;
+  const duration = it.until - it.stateSince, t = (sink.now ?? it.stateSince) - it.stateSince;
+  if (t < 0 || t >= duration) return;
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  const [grip, bud, wrist, glass] = sockets[2 * (phase - 1) + Number(strike)]!;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const unit = h / 320;
+  function place([u, v]: Point): Point {
+    const dx = (u / 206 - 0.5) * w, dy = (v - 320) * unit;
+    return [x + c * dx - s * dy, y + s * dx + c * dy];
+  }
+  function stroke(a: Point, b: Point, width: number, colour: number) {
+    const [ax, ay] = place(a), [bx, by] = place(b);
+    const len = Math.hypot(bx - ax, by - ay), angle = Math.atan2(by - ay, bx - ax);
+    sink.add('box', (ax + bx) / 2, (ay + by) / 2, len + 3 * unit, (width + 4) * unit, angle, ink, 1);
+    sink.add('box', (ax + bx) / 2, (ay + by) / 2, len + unit, width * unit, angle, colour, 1);
+  }
+  function leaf(p: Point, angle: number, length: number, width: number, colour: number) {
+    const [px, py] = place(p), turn = rot + Math.atan2(Math.sin(angle), Math.sign(w) * Math.cos(angle));
+    sink.add('diamond', px, py, (length + 9) * unit, (width + 5) * unit, turn, ink, 1);
+    sink.add('diamond', px, py, length * unit, width * unit, turn, colour, 1);
+  }
+
+  // The bud opens on the wand itself; no ground thorns or fan borrowed
+  // from the mark. The lower two sockets curl back up, clear of the feet.
+  function thorn(open: number) {
+    const [u, v] = bud;
+    const up = phase === 1 ? -1 : 1;
+    for (const side of [-1, 1]) {
+      const elbow: Point = [u + side * (9 + 14 * open), v + up * 9];
+      const tip: Point = [u + side * (6 + 27 * open), v - up * (9 + 8 * open)];
+      stroke(bud, elbow, 5, bronze);
+      stroke(elbow, tip, 3, silver);
+      leaf(tip, side * up * 0.92, 22, 8, bronze);
+    }
+    leaf(bud, -1.32, 30, 12, 0xffdda1);
+  }
+  if (!last) {
+    const pose = quiet ? 2 : Math.floor(4 * t / duration);
+    const open = (strike ? [1, 0.85, 0.48, 0.18] : [0.06, 0.23, 0.5, 0.78])[pose]!;
+    thorn(open);
+    if (!strike && pose > 0) leaf(glass, 0.08, 23, 6, silver);
+    return;
+  }
+
+  // Last Court: the real wrists lift pleated teal sleeves on silver birch
+  // threads. The axes belong to the rosette, NOT the body's act.dir.
+  function sleeve(hand: Point, side: number, lift: number) {
+    const fold: Point = [hand[0] + side * (9 + 36 * lift), hand[1] + 74 - 58 * lift];
+    const seam: Point = [hand[0] - side * 14, hand[1] + 33];
+    stroke(seam, fold, 15, cloth);
+    stroke(hand, fold, 3, silver);
+    leaf(fold, side * (0.4 + lift), 31, 13, silver);
+  }
+  if (!strike) {
+    const pose = quiet ? 5 : Math.floor(6 * t / duration);
+    sleeve(grip, -1, [0.15, 0.52, 0.85, 1, 0.55, 1][pose]!);
+    sleeve(wrist, 1, [0.15, 0.52, 0.85, 1, 1, 0.32][pose]!);
+    if (pose >= 4) leaf(glass, -1.34, 39, pose === 4 ? 6 : 14, silver);
+    if (pose === 5) thorn(0.66);
+    return;
+  }
+  // The gap is a folded sleeve, not another launch. Hold each beat still
+  // under Reduce Motion but never suppress the hand change or its cutoff.
+  const first = t < firstOff, second = t >= secondOn;
+  const share = first ? t / firstOff : second ? (t - secondOn) / (duration - secondOn) : 0;
+  const lift = quiet ? 1 : 1 - 0.73 * share * share;
+  sleeve(grip, -1, first ? lift : 0);
+  sleeve(wrist, 1, second ? lift : 0);
+  if (first) thorn(lift);
+  if (second) leaf(glass, -1.24, 44, 14 * lift, silver);
+}
