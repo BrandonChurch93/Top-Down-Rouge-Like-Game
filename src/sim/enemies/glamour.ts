@@ -453,9 +453,10 @@ function drop(state: State, e: Enemy, how: 'pop' | 'end' | 'used'): void {
  * tick the hazard goes live or the shot leaves"): it is sent so because the sound's key is so (the same
  * ruling).
  */
-function pop(state: State, ctx: Ctx, e: Enemy): void {
+export function popGlamour(state: State, ctx: Ctx, e: Enemy): void {
   const h = copyOf(state, e);
-  if (h) ctx.emit({ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: centre(h) });
+  if (!h) return;
+  ctx.emit({ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: centre(h) });
   drop(state, e, 'pop');
 }
 
@@ -497,9 +498,8 @@ function beside(state: State, e: Enemy): Vec {
  *  - "If the first parent tell begins without a completed step, this body cannot attempt another copy"
  *    (l.594): a body seen in a card with no step behind it has had its chance, copy or none.
  *  - "A landed rider-weapon hit on the real carrier also pops its copy" (l.597).
- *    PICK (a rule is told of no hit: the event is sent out of the rules, not to them): a body whose health
- *    is lower than when the rule last looked took a landed hit. A hit that takes no health pops nothing.
- *    To undo: a call of the frame's where a hit lands.
+ *    Field weapon hits pop in damage, after the rule's turn but before the picture. Keep the health
+ *    comparison for changes outside that path, including the boss-owned giant.
  *  - "Until the step, translate the copy by the carrier's actual movement with that same fixed offset.
  *    Check the swept copy on each update: a rider or weapon touch pops it, and crossing a solid, another
  *    copy, the visible boundary or an active warning edge ends it harmlessly" (l.594). The rider's body is
@@ -537,13 +537,13 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   // "source death" (l.598): a regular leaves the list at its death and the frame spends its hazards; a
   // giant is its fight's to end, and may stand in the list with no health left.
   if (e.hp <= 0 && isGiant(e)) return drop(state, e, 'end');
-  if (e.hp < hpWas) return pop(state, ctx, e);
+  if (e.hp < hpWas) return popGlamour(state, ctx, e);
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
-  if (weaponTouched(state, ctx, h, from, r)) return pop(state, ctx, e);
+  if (weaponTouched(state, ctx, h, from, r)) return popGlamour(state, ctx, e);
   const rider = state.rider;
-  if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return pop(state, ctx, e);
+  if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return popGlamour(state, ctx, e);
   if (wayOf(state, host, { ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
   if (!onFloor(state, ctx, to, r) || !wholeInView(state, to, r) || crowded(state, to, r, h.id)) return drop(state, e, 'end');
   h.shape = { kind: 'circle', x: to.x, y: to.y, r };

@@ -1,6 +1,4 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { enemyCardNumber } from '../../data/enemy-card-measures';
-import { ticksOf } from '../../sim/contract/ticks';
 import { boxHole, cutSink, lessOf, sidesOf } from './hole';
 import { REDUCE_MOTION_BIT, STRIP, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
@@ -8,7 +6,6 @@ import type { Card } from './shapes';
 
 // LA4 weathered stone, EN24 bronze fittings and the Pharaoh's blue-green inlay.
 const stone = 0xb58253, bronze = 0x825535, sand = 0xe2bf83, glass = 0x477e77;
-const farDelay = ticksOf(enemyCardNumber('D6. The Two Sand Glasses, Pharaoh of Dust', 'Keys', 'time_s'));
 
 export function cryptStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent' ||
@@ -18,10 +15,9 @@ export function cryptStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const unit = Math.min(card.r, card.r + n.outsetL - w.dark - w.pale);
   if (!(unit > 0) || !Number.isFinite(card.x + card.y + unit)) return;
 
-  // Both D6 marks carry the card's launch tick, including the delayed glass.
+  // The scene supplies each glass's own impact tick.
   // The live flag owns cutoff; a lingering second glass stays up without replay.
-  const delay = !jaw && it.strikeBeat === 2 ? farDelay : 0;
-  const age = sink.now === undefined || it.liveAt === undefined ? Infinity : sink.now - it.liveAt - delay;
+  const age = sink.now === undefined || it.liveAt === undefined ? Infinity : sink.now - it.liveAt;
   const phase = it.flags & REDUCE_MOTION_BIT ? 1 : Math.min(1, Math.max(0, age / 5));
   const rise = 1 - (1 - phase) ** 2;
   const rider = sink.riderBox?.();

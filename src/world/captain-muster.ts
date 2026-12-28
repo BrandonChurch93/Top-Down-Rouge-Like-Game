@@ -2,11 +2,12 @@ import type { State, Enemy } from '../sim/contract/index';
 import type { WarlordOwn } from '../sim/boss/warlord';
 import type { EmptyBanner } from './empty-banner';
 
-/** The planted hook protects nearby guards but isn't a target. Reuse the
- * Warlord guard contour, leaving the approach circle to the empty-bank bell. */
+/** The Thane and Captain protect guards near their planted standards.
+ * Both use the guard's own contour, never a second floor mark. */
 export function captainMuster(state: State, e: Enemy): EmptyBanner | undefined {
   const fight = state.boss;
-  if (state.meta.level.land !== 3 || fight?.stage !== 'fight' ||
+  const land = state.meta.level.land;
+  if ((land !== 2 && land !== 3) || fight?.stage !== 'fight' ||
       e.form !== 'helper' || e.gone || e.hp <= 0) return;
   const role = fight.own['warlord'] as WarlordOwn | undefined;
   if (!role?.guards.some(g => g.id === e.id)) return;

@@ -18,7 +18,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Hazard } from '../../../src/sim/contract/index';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { TOLL_SIGNS, paintNumbers } from '../../../src/world/marks/numbers';
+import { REDUCE_MOTION_BIT, TOLL_SIGNS, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
 import { hazards, lordFixture, own, tick, toGate, warn } from '../../sim/boss/lords/helpers';
 import type { LordFixture } from '../../sim/boss/lords/helpers';
@@ -119,6 +119,30 @@ describe('B5 The Toll Returns in a ride of the rules: the drop between its two b
   const seen = ride();
   /** The drop: in the card's strike the rules' mark stands in its tell again, at or past its own liveAt. */
   const drop = seen.filter((s) => s.rule.phase === 'tell' && s.at >= s.rule.liveAt);
+
+  it('points back toward the seal before the second crest without crossing the dry escape', () => {
+    function preview(s: typeof drop[number], quiet = false) {
+      const row = s.items[0]!;
+      const { dots } = front(quiet ? { ...row, flags: row.flags | REDUCE_MOTION_BIT } : row, s.at);
+      const radii = dots.map(p => Math.hypot(p.x - row.x, p.y - row.y));
+      expect(Math.max(...radii)).toBeGreaterThan(row.size - TOLL_SIGNS.rowGapL);
+      // The stationary rows extend into the painted outset. Check the
+      // moving tips themselves against the narrower, unpadded sector.
+      const tips = dots.filter((_, i) => radii[i]! < Math.max(...radii) - 1.5*TOLL_SIGNS.rowGapL);
+      expect(tips.length).toBeGreaterThan(0);
+      for (const p of tips) {
+        const a = Math.atan2(p.y - row.y, p.x - row.x) - row.angle;
+        const half = Math.asin(p.sx / Math.hypot(p.x - row.x, p.y - row.y));
+        expect(Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) + half).toBeLessThan(row.arc);
+      }
+      return Math.min(...radii);
+    }
+    const radii = drop.map(s => preview(s));
+    for (let i = 1; i < radii.length; i++) expect(radii[i]).toBeLessThan(radii[i - 1]!);
+    expect(radii.at(-1)!).toBeLessThan(radii[0]! / 2);
+    expect(preview(drop[0]!, true)).toEqual(preview(drop[1]!, true));
+    expect(preview(drop.at(-1)!, true)).toBeLessThan(preview(drop[0]!, true));
+  });
 
   it('a guard against a green for nothing: the card comes, its strike has ticks that hurt and, between them, ticks of the drop', () => {
     expect(seen.length).toBeGreaterThan(0);
