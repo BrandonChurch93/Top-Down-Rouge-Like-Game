@@ -1,0 +1,36 @@
+import { expect, it } from 'vitest';
+import { GOLD_EVENT, goldTimesS } from '../../src/sim/director/index';
+import { runnerGlint } from '../../src/ui/edge-marker';
+import { layoutFile, makeCore } from '../app/helpers';
+import { makeBed } from '../sim/director/driver';
+
+it('tracks only the live gold event beyond the viewport, never an ordinary gold carrier', () => {
+  const bed = makeBed({ start: { level: 'LA2.6' } });
+  const { state, sim } = bed;
+  const lay = makeCore('wide').layout();
+  const hud = layoutFile('hud', 'hud_wave', lay.family).elements;
+  const read = () => runnerGlint(state, lay, hud);
+  bed.steps(1);
+  const level = sim.data.level(state.meta.start.level);
+  const next = state.director.own['next'] as Record<string, number>;
+  for (const kind of Object.keys(next)) next[kind] = level.lengthS * 2;
+  state.clock.wave = sim.ctx.ticks(goldTimesS(level)[0]!) - 1;
+  expect(read()).toBeNull();
+  bed.steps(2);
+  expect(bed.events.some(e => e.type === 'eventStarted' && e.kind === GOLD_EVENT)).toBe(true);
+  const runner = state.enemies.find(e => e.role === 'Plunderer')!;
+  runner.carriesGold = false;
+  expect(read()?.part).toBe('icon.coin');
+  const { x, y, w } = state.view;
+  runner.pos = { x: x + w / 2, y };
+  expect(read()).toBeNull();
+  runner.pos = { x: x - w, y };
+  expect(read()?.name).toBe('gold runner glint, left');
+  runner.hp = 0;
+  expect(read()).toBeNull();
+  runner.hp = 1;
+  runner.gone = true;
+  expect(read()).toBeNull();
+  state.enemies = [{ ...runner, gone: false, id: runner.id + 1, carriesGold: true }];
+  expect(read()).toBeNull();
+});
