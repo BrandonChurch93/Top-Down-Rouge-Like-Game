@@ -71,6 +71,34 @@ interface Unpacked { close(): void }
  * A sheet decoded from kept bytes is one loader's own and is not counted.
  */
 const holders = new Map<string, number>();
+// A lost connection can leave the response body pending even after reconnect. Allow for
+// slow first rides; fail promptly on an offline event, with a backstop if none arrives.
+const DOWNLOAD_MS = 120_000;
+function bounded<T>(request: Promise<T>, stop: () => void): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const clear = (): void => {
+      clearTimeout(timer);
+      globalThis.removeEventListener?.('offline', lost);
+    };
+    const lost = (): void => {
+      clear();
+      reject(new Error('Asset download interrupted.'));
+      stop();
+    };
+    const timer = setTimeout(lost, DOWNLOAD_MS);
+    globalThis.addEventListener?.('offline', lost);
+    void request.then((value) => { clear(); resolve(value); }, (error) => { clear(); reject(error); });
+  });
+}
+
+function download<T>(url: string, read: (response: Response) => Promise<T>): Promise<T> {
+  const controller = new AbortController();
+  return bounded(fetch(url, { signal: controller.signal }).then(read), () => controller.abort());
+}
+
+// Pixi owns the fetch and shares its promise by URL. A timed-out attempt needs a
+// distinct successor: unloading the pending URL would itself wait for the download.
+const retries = new Map<string, number>();
 const holdSheet = (url: string): void => { holders.set(url, (holders.get(url) ?? 0) + 1); };
 /** One load lets a sheet go: true where no other holds it (the sheet is the engine's to unload). */
 const letSheet = (url: string): boolean => {
@@ -252,17 +280,18 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
 async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
-  const answer = await fetch(`${dir}pack.json`);
-  if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
-  // A site that answers its own page for a path it does not hold gives no JSON: the same fault, said the same way.
-  const json = (await answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); })) as PackJson;
+  const json = await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
+    if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
+    return answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
+  });
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
-  const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
+  const sources = urls.slice();
+  const alias = (src: string): string => mipmaps ? `${src}#mipmaps` : src;
   /** The sheets by their place in the pack; null where a sheet does not stand. */
   const slots: (Texture | null)[] = json.sheets.map(() => null);
   const textures = new Map<string, Texture>();
@@ -280,9 +309,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     // a sheet decoded from kept bytes is no one's but this loader's: it is destroyed with its source, and its bitmap closed
     if (sheet !== null && own.has(sheet)) { own.delete(sheet); sheet.destroy(true); shut(picture); return; }
     // another load holds the same sheet of the engine's loader (`holders`): it stays, picture and all
-    if (!letSheet(urls[i]!)) return;
+    if (!letSheet(sources[i]!)) return;
     const over = (): void => shut(picture);
-    void Promise.resolve(Assets.unload(names[i]!)).then(over, over);
+    void Promise.resolve(Assets.unload(alias(sources[i]!))).then(over, over);
   };
   let released = false;
   /** The groups whose files are kept packed (`keep`), the bytes held by the sheet's place, and the keepings on their way. */
@@ -347,10 +376,25 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const got = await Promise.allSettled(at.map((i) => {
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
       if (fromBytes(i)) return decode(i);
-      const run = Assets.load<Texture>({ alias: names[i]!, src: urls[i]!, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
+      const url = urls[i]!;
+      const attempt = retries.get(url) ?? 0;
+      const src = sources[i] = attempt ? `${url}?retry=${attempt}` : url;
+      const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
+      let interrupted = false;
+      const run = bounded(pending, () => {
+        interrupted = true;
+        if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
+      });
       // held from the asking; a sheet that does not come is held by this load no more (`holders`)
-      holdSheet(urls[i]!);
-      void run.then(undefined, () => { letSheet(urls[i]!); });
+      holdSheet(src);
+      void run.then(undefined, () => {
+        if (!letSheet(src) || !interrupted) return;
+        void pending.then((sheet) => {
+          const picture = sheet.source.resource;
+          const close = (): void => shut(picture);
+          void Assets.unload(alias(src)).then(close, close);
+        }, () => {});
+      });
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
       join(i, count);
@@ -416,7 +460,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const size = sizeOf(i);
     if (count) { count.asked += 1; if (count.bytes) { if (size === null) count.bytes.blind += 1; else count.bytes.asked += size; } }
     const over = (): void => { if (count) { count.come += 1; if (count.bytes && size !== null) count.bytes.come += size; } };
-    const run = fetch(urls[i]!).then((answer) => {
+    const run = download(urls[i]!, (answer) => {
       if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
       return answer.blob();
     });
@@ -562,7 +606,7 @@ function fetchOnce(url: string, once: Set<string> | null): void {
   const more = (n: number): void => { if (n > 0) { flow.got += n; for (const tell of [...flow.tell]) tell(); } };
   const lost = (): void => { once?.delete(url); if (flows.get(url) === flow) flows.delete(url); flow.tell.clear(); };
   try {
-    void fetch(url).then(async (answer) => {
+    void download(url, async (answer) => {
       if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
       // read as it comes and kept nowhere: the browser's own store holds the file, the door counts its bytes
       const reader = answer.body?.getReader();
@@ -607,8 +651,7 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
   if (!list) {
     let asked: Promise<PackJson | null>;
     try {
-      asked = fetch(`${dir}pack.json`)
-        .then((answer) => (answer.ok ? (answer.json() as Promise<PackJson | null>) : null))
+      asked = download(`${dir}pack.json`, async (answer) => (answer.ok ? (answer.json() as Promise<PackJson | null>) : null))
         .then((json) => (json !== null && typeof json === 'object' && Array.isArray(json.sheets) ? json : null), () => null);
     } catch { return; }
     list = asked;

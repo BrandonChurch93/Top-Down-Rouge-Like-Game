@@ -88,6 +88,32 @@ function page(json: object | null, ahead = false): void {
 const sourceOf = (t: unknown): Source => (t as { source: Source }).source;
 const isBlank = (s: Source): boolean => s.resource !== null && s.resource.of === BLANK;
 
+it('lets Try Again load after an interrupted sheet and a failed offline retry, even if the old sheet arrives late', async () => {
+  const base = '/reconnect/';
+  const url = base + 'land/land-0.webp';
+  page(listOf([sheet('land-0.webp', SOME)]));
+  const browser = new EventTarget();
+  vi.stubGlobal('addEventListener', browser.addEventListener.bind(browser));
+  vi.stubGlobal('removeEventListener', browser.removeEventListener.bind(browser));
+  hold.add(url); // Pixi keeps this URL pending across requests.
+  const first = loadPack('land', base);
+  await settled();
+  expect(loads).toHaveLength(1);
+  browser.dispatchEvent(new Event('offline'));
+  await expect(first).rejects.toThrow();
+  page(null);
+  await expect(loadPack('land', base)).rejects.toThrow();
+  page(listOf([sheet('land-0.webp', SOME)]));
+  const retry = await loadPack('land', base);
+  const live = sourceOf(retry.sheets[0]);
+  loads.shift()!.go();
+  await settled();
+  expect(unloaded).toEqual([url]);
+  expect(live.resource).toMatchObject({ closed: 0 });
+  retry.release();
+  expect(unloaded).toEqual([url, live.of]);
+});
+
 describe('the bytes a count is told of', () => {
   it('are the bytes the list names in whole numbers over none: a sheet whose list names none, a half or a word is counted blind', async () => {
     page(listOf([sheet('land-0.webp', ONE), sheet('land-1.webp', SOME), sheet('land-2.webp', NONE, 'odd'), sheet('land-3.webp', HALF, 'odd'), sheet('land-4.webp', WORD, 'odd')]));
