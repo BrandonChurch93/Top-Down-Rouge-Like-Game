@@ -705,11 +705,12 @@ describe('Fae Glamour: what pops the copy and what ends it', () => {
       const { bed, e, h } = whole();
       expect(words(bed), how).toEqual([]);
       const stood = at(h);
+      const popTick = bed.state.clock.tick + (how === 'touch' ? 1 : 0);
       if (how === 'touch') rideThrough(bed, stood, copyOffset(e) * 2);
       else enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 2, weapon: bed.state.meta.start.loadout.starter, crit: false });
       bed.step(1);
       expect(h.own['out'], how).toBe('pop');
-      expect(words(bed), how).toEqual([{ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: stood, tick: bed.state.clock.tick }]);
+      expect(words(bed), how).toEqual([{ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: stood, tick: popTick }]);
       expect(gap(stood, e.pos), how).toBeGreaterThan(e.radius);
       const said = words(bed)[0]!;
       const [body, attack, beat] = popLine();
@@ -1387,6 +1388,20 @@ describe('Fae Glamour: the step', () => {
     bed.step(1);
     expect(keysOf(e).st).toBe('move');
     expect(placeOf(e)).toBeUndefined();
+  });
+
+  it('stops a hit carrier mid-step and gives the real Cut-in its full warning from there', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(Math.floor(stepTicks(bed) / 2));
+    const feet = { ...e.pos };
+    expect(gap(feet, point)).toBeGreaterThan(0);
+    enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 2, weapon: 'longbow', crit: false });
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+    bed.step(1);
+    expect(e.pos).toEqual(feet);
+    expect(e.act?.state).toBe('tell');
+    expect(e.act?.until).toBe(bed.state.clock.tick + bed.ctx.ticks(bodyDef(bed.data, e.body, 'regular').cards[0]!.tellS));
   });
 
   it('lets the pop win over an arrival on the same tick (l.597)', () => {

@@ -19,7 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { glamourStage, markGlamourSpent } from './glamour';
+import { glamourStage, markGlamourSpent, popGlamour } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
@@ -3002,6 +3002,10 @@ export const enemies: EnemiesModule = {
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
+    else if (dealt > 0 && hit.source !== 'enemy' && hit.kind !== 'status' && hit.weapon !== null) {
+      // A death spends its own outline silently. A surviving carrier must show the hit, not the copy.
+      popGlamour(state, ctx, e);
+    }
     return { dealt, killed };
   },
 
