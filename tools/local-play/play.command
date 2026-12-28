@@ -15,6 +15,8 @@ die "Keep the Game folder beside this launcher.\n" unless -f "$root/index.html" 
 open my $page, '<:raw', "$root/index.html" or die "Cannot read the game page.\n";
 my $copy = Digest::SHA->new(256)->add($root, "\0")->addfile($page)->hexdigest;
 close $page;
+# Revalidate warm land requests within this launch, never across player upgrades.
+my $launch = Digest::SHA::sha256_hex($copy, $$, time, rand());
 $SIG{PIPE} = 'IGNORE';
 
 sub same_game {
@@ -68,8 +70,19 @@ sub serve {
     }
     return unless -f $file;
     open my $in, '<:raw', $file or return;
-    my $size = -s $in;
-    print $socket "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n",
+    my @info = stat $in or return;
+    my $size = $info[7];
+    my $validator = '';
+    if ($path =~ m{\A/assets/la[1-8]/}) {
+        # Same open file, identity, length, modification and change times.
+        my $tag = 'W/"' . Digest::SHA::sha256_hex(join ':', $launch, $path, @info[0,1,7,9,10]) . '"';
+        $validator = "ETag: $tag\r\n";
+        if ($request =~ /\r\nIf-None-Match: *\Q$tag\E\r\n/i) {
+            print $socket "HTTP/1.1 304 Not Modified\r\n$validator", "Cache-Control: no-cache\r\nConnection: close\r\n\r\n";
+            return 1;
+        }
+    }
+    print $socket "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n$validator",
         "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
     while (read($in, my $block, 65536)) { print $socket $block or last; }
     return 1;
