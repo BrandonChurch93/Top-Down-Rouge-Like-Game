@@ -69,6 +69,9 @@ function copyAt(c: CardCtx, code: string, at: Vec, until: number): boolean {
 const APPEAR = 'figuresAppear';
 const FOLD = 'figuresFold';
 const VANISH = 'figureVanishes';
+function glassBroken(c: CardCtx): boolean {
+  return c.own.card === 'G6' && typeof c.own.mem['hp'] === 'number' && c.body.hp < c.own.mem['hp'];
+}
 /**
  * The copies standing now, written for the scene as the contract's figures (contract 3, B14). The bag's
  * props stay what the cards move; this is their picture, written where the frame writes what the fight
@@ -77,6 +80,12 @@ const VANISH = 'figureVanishes';
  * PICK (B14 gives a figure a `facing` and no line says which way a copy looks): the way she looks herself.
  */
 function showFigures(c: CardCtx): void {
+  // Weapon hits can land after tend. Drop the picture on that same hit;
+  // the next tend still owns the prop and its single vanish event.
+  if (glassBroken(c)) {
+    delete c.fight.figures;
+    return;
+  }
   const facing = cos(c.own.face) < 0 ? -1 : 1;
   const now: BossFigure[] = (c.own.props.filter((p) => p.kind === COPY) as Copy[])
     .map((p) => ({ id: p.id, kind: COPY, body: c.body.body, x: (p.shape as { x: number }).x, y: (p.shape as { y: number }).y, facing, since: p.from, until: p.until }) satisfies BossFigure)
@@ -629,7 +638,7 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
         for (const p of c.own.props) if (p.kind === COPY) p.until = c.own.until;
       }
       // "It vanishes on the Queen's first hit" (G6, l.626): her health fell since the card locked.
-      if (c.own.card === 'G6' && typeof c.own.mem['hp'] === 'number' && c.body.hp < c.own.mem['hp']) {
+      if (glassBroken(c)) {
         for (const p of c.own.props) if (p.kind === COPY && p.card === 'G6' && p.sinks !== undefined) p.sinks = VANISH;
         fold(c, 'G6');
       }

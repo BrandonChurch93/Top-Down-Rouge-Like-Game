@@ -6,8 +6,43 @@ import { layItem, type PictureSink } from '../../../src/scenes/level/table';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { hold } from '../../../src/world/sheets/pack';
-import { at, enter, hazards, hit, lordFixture, rideTo, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { at, enter, hazards, hit, lordFixture, rideTo, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enemies } from '../../../src/sim/enemies/index';
 import { toTell } from '../../sim/boss/lords/lord-suite';
+
+it('drops the empty Thorn Through Glass torso on the hit, then clears the Hunt on the gate tick', () => {
+  for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+  const f = lordFixture({ land: 7 });
+  const queen = enter(f);
+  f.ctx.modules.enemies = enemies;
+  toPhase(f, 2);
+  const fight = f.state.boss!;
+  toTell(f, 'G6', () => rideTo(f, fight.ring!));
+  const scene = new SceneModel();
+  const draw = () => {
+    scene.tick(f.state, []);
+    return scene.list(f.state, 1);
+  };
+  const rows = draw();
+  const copy = rows.find(q => q.pale !== undefined && q.look === queen.body)!;
+  const hounds = f.state.enemies.filter(e => e.form === 'helper' && !e.gone);
+  expect(hounds).toHaveLength(2);
+  const parts: string[] = [];
+  layItem(copy, { now: f.state.clock.tick, add() {}, picture() { parts.push('whole'); },
+    part(_key, _x, y, _w, h, _rot, _tint, _alpha, _ax, _ay, _add, _left, _top, _right, bottom) {
+      expect(bottom).toBeLessThan(y - .4 * h);
+      parts.push('torso');
+    } }, undefined, false, f.state);
+  expect(hit(f, 1).dealt).toBeGreaterThan(0);
+  expect(fight.figures).toBeUndefined();
+  expect(new Set(parts)).toEqual(new Set(['torso']));
+  expect(hazards(f)).toHaveLength(1);
+  expect(queen.targetable).toBe(true);
+  toGate(f);
+  expect(queen.targetable).toBe(false);
+  expect(hounds.every(e => e.gone)).toBe(true);
+  expect(draw().some(q => q.pale !== undefined || q.card === 'G6')).toBe(false);
+});
 
 it('Last Court leaves both false feet clear through the real Queen’s opening', () => {
   for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
