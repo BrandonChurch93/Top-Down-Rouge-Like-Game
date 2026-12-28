@@ -5,6 +5,7 @@
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
+import { glamourStage } from '../../sim/enemies/glamour';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
 import { bodyLook, STATUS_FROZEN } from './kinds';
 import { isLateBirth, splitFadeTicks, splitRiseTicks, type LateFoot, type SplitSource } from '../../world/split-source';
@@ -910,6 +911,16 @@ export class BodyMoments {
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
       const act = e.act;
+      // Giant Gloam Hound P1: stepBegan aims at the copy while the feet are still.
+      // Lock that side through the crossing, without consuming the parent tell's turn.
+      if (act && e.body === 'enemy_la7_giant_gloam_hound' && glamourStage(e) === 'step') {
+        const side = aimSide(act, this.deadShare);
+        if (side !== 0 && side !== m.facing) {
+          m.facing = side;
+          m.turnedAt = now;
+        }
+        continue;
+      }
       // A pose of the fight that locks as a wind-up does (TURN_LOCKED_POSES), on the fight's own body.
       const posed = act !== undefined && fight !== null && fight.enemyId === e.id && fight.pose !== undefined && TURN_LOCKED_POSES.includes(fight.pose);
       if (act !== undefined && (posed || TURN_LOCKED_STATES.includes(act.state))) {

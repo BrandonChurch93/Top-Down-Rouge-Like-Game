@@ -22,7 +22,7 @@ import { flier, landed } from './flier';
 import { glamourStage, markGlamourSpent, popGlamour } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
-import { broodsCleared } from './splitter';
+import { broodsCleared, promisedBrood } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
@@ -382,9 +382,9 @@ function birthsOf(e: Enemy): number[] {
   return Array.isArray(at) ? at as number[] : [];
 }
 
-/** The births the casters on the field have promised, `but`'s own left out: a caster that is gone promises none. */
+/** Living casters' promises and the birth circles left by dead Splitters. */
 function promisedBirths(state: State, but: Enemy | null): number {
-  let n = 0;
+  let n = promisedBrood(state);
   for (const o of state.enemies) if (!o.gone && o !== but) n += birthsOf(o).length / PAIR;
   return n;
 }
@@ -399,8 +399,8 @@ function promisedBirths(state: State, but: Enemy | null): number {
  * director's warnings, by the contract's one reading of them (promisedBodies), as the ring's gap is read.
  * BUILD-53, point 10 (b): nor the room another cast has promised its births (Host.promise).
  */
-function birthRoom(state: State, but: Enemy | null): number {
-  const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
+function birthRoom(state: State, but: Enemy | null, dying?: Enemy): number {
+  const mine = state.enemies.filter((o) => o !== dying && o.owner === 'enemies' && !o.gone && !isPart(o));
   const taken = mine.length + promisedBirths(state, but);
   const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
   const warned = promisedBodies(state);
@@ -800,6 +800,15 @@ function rallied(state: State, ai: Ai): boolean {
   return state.clock.tick < ai.rallyUntil;
 }
 
+// Wolfmother's W2 (ENEMIES-bosses.md l.502) is speed only, up to Sprint.
+// Read the gust's one refreshed deadline, never leave a rally on the guard.
+function huntHaste(state: State, e: Enemy): boolean {
+  const fight = state.boss;
+  if (e.form !== 'helper' || state.meta.level.land !== 2 || fight?.stage !== 'fight') return false;
+  const roar = fight.own['warlord'] as { hasted: { id: number; until: number }[] } | undefined;
+  return !!roar?.hasted.some(h => h.id === e.id && state.clock.tick < h.until);
+}
+
 /**
  * The gait of a body in pursuit: its body's, a Small Child's Walk; a class up while a rally links it, and no
  * higher than Run ("1 speed class up: Slow to Walk, Walk to Run; Run stays Run", ENEMIES-elites.md l.25).
@@ -809,8 +818,10 @@ function rallied(state: State, ai: Ai): boolean {
 function gaitOf(state: State, ctx: Ctx, e: Enemy, gait: number): number {
   const ai = aiOf(e);
   const own = ai.small === 1 ? GAITS.indexOf('Walk') : gait;
-  if (!rallied(state, ai)) return own;
-  return Math.max(own, Math.min(own + ctx.data.number('rally_speed_classes_up'), GAITS.indexOf('Run')));
+  const roar = huntHaste(state, e);
+  if (!roar && !rallied(state, ai)) return own;
+  const cap = GAITS.indexOf(roar ? 'Sprint' : 'Run');
+  return Math.max(own, Math.min(own + ctx.data.number('rally_speed_classes_up'), cap));
 }
 
 function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
@@ -2094,6 +2105,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
+    broodRoom: dying => birthRoom(state, null, dying),
     spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null {
       // A Small Child is given its class by its own word (frame.ts, Host.spawnChild): the two together are a
       // caller's fault, and so is a class the data holds no health for; both are said before anything is born.
