@@ -49,6 +49,7 @@ import { HATCHET_PART_SETTING, cinderHatchet, hatchetBurst } from './hatchets';
 import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
 import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK, outriderRibbon, outriderSnap } from './outrider';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
+import { SHARD_DUST, shardDust } from '../marks/shatter-shards';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
 import { stormwardJump } from './stormward';
@@ -673,6 +674,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Named for the pack every land shares, as the kegs' lines are and for the same reason, although the frames lie in land 1's
   // (assets-src/fx-hoof/part.json): where a pack holds no frame of it the painter lays nothing.
   paint(PACK, 'ring', HOOF_DUST_LOOK, any, hoofDust(frameInfo));
+  paint(PACK, 'ring', SHARD_DUST, any, shardDust);
   // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
   // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the
@@ -722,7 +724,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
   const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, evolvedLines);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1 + 1;
 }
 
 /** A cast keeps its family's simulation id even after evolution. Fusions have their own look already. */

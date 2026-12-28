@@ -68,6 +68,8 @@ import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHA
 import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
+import { enemyCardNumber } from '../../data/enemy-card-measures';
+import { SHATTER_CARD, SHARD_DUST } from '../../world/marks/shatter-shards';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
@@ -1257,6 +1259,8 @@ export class SceneModel {
   private readonly skylordBlocks = new SkylordBlocks();
   private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
+  private readonly shardLife = ticksOf(enemyCardNumber(SHATTER_CARD, 'Recovery', 'time_s'));
+  private readonly shardStops: { id: number; at: number; x: number; y: number; r: number }[] = [];
   /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
   private readonly shotBy = new ShotBy();
   private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
@@ -1552,6 +1556,7 @@ export class SceneModel {
     this.skylordBlocks.reset();
     this.fightNow = null;
     this.shotFlights.reset();
+    this.shardStops.length = 0;
     this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
@@ -2065,7 +2070,14 @@ export class SceneModel {
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
+    while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     for (const h of state.hazards) {
+      // LA5: the last live sweep ends at the actual wall-clipped stop. A
+      // cancelled tell or a land-rule rest placeholder never lands a shard.
+      if (worldNew && h.card === SHATTER_CARD && h.phase === 'live' && h.endAt === now + 1 && h.shape.kind === 'capsule') {
+        const { x1, y1, r } = h.shape;
+        this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
+      }
       if (h.shape.kind !== 'circle') continue;
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
@@ -4713,6 +4725,13 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    for (const stop of this.shardStops) {
+      if (now < stop.at || !seen(stop.x, stop.y, 2 * stop.r)) continue;
+      const dust = this.item('ring', stop.id, stop.x, stop.y, stop.r);
+      dust.look = SHARD_DUST;
+      dust.t = clamp01((now - stop.at + a) / this.shardLife);
+      if (this.reduceMotion) dust.flags = FLAG.reduceMotion;
+    }
     // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; game-plan/boss-cards/LA7-gloaming-glade.md l.140, "the
     // cloud ... never hides a mark"): the clouds that hang, then a cloud fanned away, here, over the floor and
     // before the first mark's fill. Listed only where a painter is named for the look by a line of its own (as
