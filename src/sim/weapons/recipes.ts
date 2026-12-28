@@ -165,6 +165,14 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
       own['pendingFalcons'] = { form: birds.form, dives, quiver: birds.own['quiver'] ?? [] };
     }
   }
+  if (ready.into === 'frostfire_maelstrom') {
+    const pyre = carried(build, 'pyre_nova')!;
+    const rings = pyre.own['rings'];
+    if (Array.isArray(rings) && rings.length) own['pendingPyre'] = { form: pyre.form, rings };
+    const horn = carried(build, 'frost_horn')!;
+    const { startAt, gust } = horn.own;
+    if (typeof startAt === 'number' && Array.isArray(gust)) own['pendingHorn'] = { form: horn.form, startAt, gust };
+  }
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,

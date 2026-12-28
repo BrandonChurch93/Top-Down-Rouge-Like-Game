@@ -14,13 +14,18 @@ import { radial } from './shapes';
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   if (cycle(f, cooldown)) f.own['gust'] = [];
+  finishGust(f, cooldown);
+}
+
+/** Advance the current gust without recasting. Return whether it has another tick left. */
+export function finishGust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean {
   const startAt = ownNumber(f.own, 'startAt', -1);
-  if (startAt < 0) return;
+  if (startAt < 0) return false;
   const scale = animScale(periodS(f, cooldown), num('w_horn_anim_s'));
   const from = num('w_horn_windup_s') * scale;
   const hitFrom = startAt + f.ctx.ticks(from);
   const live = inWindow(f, startAt, from, from + num('w_horn_hit_s') * scale);
-  if (!live && f.now >= hitFrom) return;
+  if (!live && f.now >= hitFrom) return false;
   const at = f.state.rider.pos;
   const facing = facingAngle(f.state);
   // The cone is a rider-centred shape: its length takes the Area and the local cap (BALANCE-build.md l.36).
@@ -35,7 +40,7 @@ function tick(f: Fire): void {
     // before the hit span opens. A shape of its own beside the gust's (`tell@`, phase `tell` for its whole
     // life): no rule reads it and the gust keeps its start. To undo: this one `show`.
     show(f, `tell@${startAt}`, cone, { from: startAt, until: hitFrom - 1, phase: 'tell' });
-    return;
+    return true;
   }
   const damage = row(f, 'damage');
   const stacks = row(f, 'chill_stacks');
@@ -43,7 +48,8 @@ function tick(f: Fire): void {
   const taken = ownList<number>(f.own, 'gust');
   strikeProps(f, (b) => inSector(b, at.x, at.y, length, facing - half, facing + half));
   // For the scene (contract 3, W1): the cone for its window.
-  show(f, `gust@${startAt}`, cone, { from: hitFrom, until: startAt + f.ctx.ticks(from + num('w_horn_hit_s') * scale) - 1 });
+  const until = startAt + f.ctx.ticks(from + num('w_horn_hit_s') * scale) - 1;
+  show(f, `gust@${startAt}`, cone, { from: hitFrom, until });
   for (const e of foes(f.state)) {
     if (taken.includes(e.id) || !inSector(e, at.x, at.y, length, facing - half, facing + half)) continue;
     taken.push(e.id);
@@ -54,6 +60,7 @@ function tick(f: Fire): void {
     else if (stacks > 0) addChill(f, e, stacks);
   }
   f.own['gust'] = taken as Json;
+  return f.now < until;
 }
 
 export const frostHorn: WeaponDef = {

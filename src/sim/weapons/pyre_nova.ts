@@ -35,6 +35,12 @@ function tick(f: Fire): void {
     // after the one before it.
     for (let no = 0; no < count; no++) rings.push({ at: f.now + f.ctx.ticks(no * planWord('w_pyre_second_ring_after_s') * scale), no, hit: [] });
   }
+  finishRings(f, scale);
+}
+
+/** Advance only the rings already committed, including a delayed second ring. */
+export function finishRings(f: Fire, scale = animScale(periodS(f, row(f, 'cooldown_s')), num('w_pyre_anim_s'))): void {
+  const rings = ownList<Ring>(f.own, 'rings');
   const from = f.ctx.ticks(num('w_pyre_windup_s') * scale);
   const span = f.ctx.ticks(num('w_pyre_hit_s') * scale);
   const at = f.state.rider.pos;
