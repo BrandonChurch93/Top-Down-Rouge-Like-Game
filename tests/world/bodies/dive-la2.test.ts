@@ -6,6 +6,7 @@ import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA2 } from '../../../src/world/bodies/dive-la2';
 import { fieldBend } from '../../../src/world/bodies/field-bends';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
@@ -24,9 +25,7 @@ it('beats above and below the harness during a live Night Owlkin orbit, outside 
     const row = scene.list(state, 0).find(r => r.kind === 'enemy' && r.id === owl.id);
     if (!row || row.card || row.state || !row.speed) continue;
     const now = state.clock.tick;
-    const age = now - (row.since ?? 0) - (row.heldTicks ?? 0);
-    const beat = age / bed.data.stepHz * Math.PI * 2 * Math.min(4, 1.6 + row.speed*.34) + row.id*2.4;
-    const stride = Math.sin(beat) > 0;
+    const stride = wingBeat(row, now).cycle < .5;
     const cut = row.look + (stride ? '_stride' : '');
     const pose = (item: WorldItem = row, tier = 'field-la2/', w = 192/141, at = now) =>
       fieldBend(item, recorder(0, at).sink, tier+cut, 0, 0, w, 1, 0, false, false, false);
@@ -41,6 +40,25 @@ it('beats above and below the harness during a live Night Owlkin orbit, outside 
     seen.add(cut);
   }
   expect(seen.size).toBe(2);
+});
+
+it('trails the barred feathers at entry, then keeps both strokes alive at zero ground speed', () => {
+  const item: WorldItem = {
+    kind: 'enemy', look: 'enemy_la2_night_owlkin', form: 'regular', facing: 1, id: 4, speed: 0,
+    x: 0, y: 0, x2: 0, y2: 0, angle: 0, arc: 0, size: .4, size2: 0, t: 0, value: 0, flags: 0, since: 100,
+  };
+  const sample = (now: number) => {
+    const down = wingBeat(item, now).cycle < .5;
+    const key = 'field-la2/' + item.look + (down ? '_stride' : '');
+    const bend = diveBendLA2(item, recorder(0, now).sink, key, 0, 0, 1, 1, 0)!;
+    expect(bendWeight(bend, -60/141)).toBe(0);
+    return bend;
+  };
+  const edge = sample(100);
+  const hover = Array.from({ length: 60 }, (_, i) => sample(200+i));
+  expect(hover.every(b => b.dx > edge.dx)).toBe(true);
+  expect(hover.some(b => b.to > b.from && b.dy > 0)).toBe(true);
+  expect(hover.some(b => b.to < b.from && b.dy < 0)).toBe(true);
 });
 
 function dive(form: 'regular' | 'elite') {
