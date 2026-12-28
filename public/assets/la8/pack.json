@@ -128,6 +128,13 @@
    "bytes": 47304,
    "sha256": "e594bc5acd7b13bd0dd65d5b9995caa2989beb71482730fa0c9e4a54691dea16",
    "repeat": "x"
+  },
+  {
+   "file": "field-la8-phases.webp",
+   "width": 727,
+   "height": 326,
+   "bytes": 258642,
+   "sha256": "d4736ec6f03c8d9e4654da58f222027fe7d117c0fb1b43c9a11e016425a34a8d"
   }
  ],
  "parts": {
@@ -3837,6 +3844,34 @@
    "from": [
     "assets-src/walls-la8/original/highdawn.png"
    ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_phase2": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 318,
+   "h": 320,
+   "wL": 3.227298,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2.png"
+   ]
+  },
+  "field-la8/enemy_la8_the_dawn_archon_phase3": {
+   "sheet": 16,
+   "x": 327,
+   "y": 3,
+   "w": 397,
+   "h": 261,
+   "wL": 4.029048,
+   "hL": 2.64882,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -4307,7 +4342,9 @@
   "assets-src/walls-la8/highdawn/run_right_foot.png": "e93be17bc55b1c53be56360098a8688ccdd89fb2e1314aa4d052ebc39be52d19",
   "assets-src/walls-la8/highdawn/run_top.png": "e31c11840ddc8ad08b99d94a9bd56523eac09fca367ba3ef9b37053fb1535e01",
   "assets-src/walls-la8/highdawn/run_top_foot.png": "344519119c6fdf6dfa40bc089c73072a45e23b2c4aedaa1d0a9838c63c7ae6db",
-  "assets-src/walls-la8/part.json": "b3d5a4d15cae1fa8c7788bd87bf2772903e006c1e10f30a0138eb694ad589e11"
+  "assets-src/walls-la8/part.json": "b3d5a4d15cae1fa8c7788bd87bf2772903e006c1e10f30a0138eb694ad589e11",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2.png": "32207e4e5a8de8f2cc5f7907dc001484ce2037faeabd3c9da0e8f915b3980154",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3.png": "eb7f17eb6a937da26aabd4d29efc759e84c90e3957748933104aef7592a30307"
  },
  "originals": {
   "assets-src/body-la8-giant-brazen-eye-wheel/original/t1_cutinstrike.png": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",
@@ -4369,7 +4406,9 @@
   "assets-src/field-la8/regular/enemy_la8_votive_censer.png": "0d27e490818c45397695e8a32a0b04e4b91e2576fd3bc094aaba7f6b9fc95df9",
   "assets-src/field-la8/regular/enemy_la8_winged_sentinel.png": "722cd05ae309ea1e007b9ebe09a436a8740253aee700ed85f2150d9cc962d390",
   "assets-src/props-la8/original/LA8.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
-  "assets-src/walls-la8/original/highdawn.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59"
+  "assets-src/walls-la8/original/highdawn.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2.png": "32207e4e5a8de8f2cc5f7907dc001484ce2037faeabd3c9da0e8f915b3980154",
+  "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3.png": "eb7f17eb6a937da26aabd4d29efc759e84c90e3957748933104aef7592a30307"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -4400,5 +4439,5 @@
    "memoryBytes": 5616384
   }
  },
- "memoryBytes": 38039868
+ "memoryBytes": 38987876
 }

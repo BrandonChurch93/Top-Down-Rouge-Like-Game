@@ -121,6 +121,13 @@
    "height": 504,
    "bytes": 272402,
    "sha256": "50cec2dc455712c6a59418aff244edd79dc5355882d142abaf5eea831d9bd12e"
+  },
+  {
+   "file": "field-la2-phases.webp",
+   "width": 326,
+   "height": 480,
+   "bytes": 173098,
+   "sha256": "3e62c3c1bc47ab70a2800d1b5be0fe11e8472231494df1b3adf825c439346346"
   }
  ],
  "parts": {
@@ -6422,6 +6429,34 @@
     "assets-src/props-la2/original/right.png"
    ],
    "lies": "stands"
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase2": {
+   "sheet": 15,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2.png"
+   ]
+  },
+  "field-la2/enemy_la2_the_horned_warden_phase3": {
+   "sheet": 15,
+   "x": 3,
+   "y": 243,
+   "w": 320,
+   "h": 234,
+   "wL": 3.247595,
+   "hL": 2.374804,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -7096,7 +7131,9 @@
   "assets-src/props-la2/medium.png": "0e49aba70b49ac31fbd5f15f65593120f350fb0747974382ca988280c4e6453f",
   "assets-src/props-la2/part.json": "866c0b84659cc79860dfde3ae9efc6bd731cc313bdfeaa7a831f8356780b0204",
   "assets-src/props-la2/pillar.png": "1161d1558d4e8f90402f654d871252395d2da1d3c73302c40c7a9ecc182551da",
-  "assets-src/props-la2/small.png": "6ca66a2107416afcf12f4f408046507472e38867d1eebbc7f9b6c5d01a15c740"
+  "assets-src/props-la2/small.png": "6ca66a2107416afcf12f4f408046507472e38867d1eebbc7f9b6c5d01a15c740",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2.png": "35348a287f20e8146722deb666ab371d6a539e393d7909033c8cfc0d0ebcee47",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3.png": "f5654762b5d102b30e10c845ae34656bc385eae35da36786c84cb7979cf3a726"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -7177,7 +7214,9 @@
   "assets-src/props-la2/original/food_barrel_break_0.png": "6effb040de07ac38b76acd49125431558f536bca21308a54cc4e527a5bbf9178",
   "assets-src/props-la2/original/food_barrel_break_1.png": "b024ddf6a5439ad4b5e341a9efe7c2952451f03abf45561b45b2a05450754a0b",
   "assets-src/props-la2/original/left.png": "57c4fadaed889bfabb68dc5d72693308c7a94199480de54c305ef2ca29875c9e",
-  "assets-src/props-la2/original/right.png": "39bebfd710d34808d2186b30552ea78993aec79f38aa1d6e2ee3ab6c46f6aef2"
+  "assets-src/props-la2/original/right.png": "39bebfd710d34808d2186b30552ea78993aec79f38aa1d6e2ee3ab6c46f6aef2",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase2.png": "35348a287f20e8146722deb666ab371d6a539e393d7909033c8cfc0d0ebcee47",
+  "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3.png": "f5654762b5d102b30e10c845ae34656bc385eae35da36786c84cb7979cf3a726"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -7208,5 +7247,5 @@
    "memoryBytes": 6494400
   }
  },
- "memoryBytes": 52026024
+ "memoryBytes": 52651944
 }

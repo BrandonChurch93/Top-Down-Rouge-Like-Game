@@ -128,6 +128,13 @@
    "bytes": 48454,
    "sha256": "a17e5fcf9cb004263fb2b2602d2d138e8c3bbe2a7fc2131f0bf7d93afbbf6d27",
    "repeat": "x"
+  },
+  {
+   "file": "field-la4-phases.webp",
+   "width": 582,
+   "height": 326,
+   "bytes": 221764,
+   "sha256": "8f026f66530aad35765c5abbb1c008fec44a953a5944451e525380923efedfe1"
   }
  ],
  "parts": {
@@ -4168,6 +4175,34 @@
    "from": [
     "assets-src/walls-la4/original/scorched-wastes.png"
    ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase2": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2.png"
+   ]
+  },
+  "field-la4/enemy_la4_pharaoh_of_dust_phase3": {
+   "sheet": 16,
+   "x": 294,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -4654,7 +4689,9 @@
   "assets-src/walls-la4/wastes/run_right.png": "d74f0841fc6b5d9d970a66ac9641378941688f3bea96767dbb45e0ced9b02dee",
   "assets-src/walls-la4/wastes/run_right_foot.png": "ece230bb5f35edab4cf30e5967f813f428354ea8415d9cc01cf8d82b668cf537",
   "assets-src/walls-la4/wastes/run_top.png": "1bb18c4f407397d80dc024d8cbaaa9afcafb54b878507aef546628f9c59c42df",
-  "assets-src/walls-la4/wastes/run_top_foot.png": "c6666b5d0a778ef38ff57bdbb4dc83c7474dde81eba3fed7ad4c5a8c9697c631"
+  "assets-src/walls-la4/wastes/run_top_foot.png": "c6666b5d0a778ef38ff57bdbb4dc83c7474dde81eba3fed7ad4c5a8c9697c631",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2.png": "d4bdb9a8dea8b7e12f79a8908f28326382c9c63d5c13e21b257ce2e28d8c79c2",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png": "f162c2f172e610331a8ba5a1a07566d0539a03f069a9cc869be45800906eff0f"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -4724,7 +4761,9 @@
   "assets-src/props-la4/original/food_barrel.png": "8baf6e54dfc1fe5117e20d29371c0cfd991edd427e41158f8c5ddc00802d2075",
   "assets-src/props-la4/original/food_barrel_break_0.png": "c2f269a1cd135969e3d67c40700a9a0904f91e448929c82c9d3855197705d90f",
   "assets-src/props-la4/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a",
-  "assets-src/walls-la4/original/scorched-wastes.png": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35"
+  "assets-src/walls-la4/original/scorched-wastes.png": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase2.png": "d4bdb9a8dea8b7e12f79a8908f28326382c9c63d5c13e21b257ce2e28d8c79c2",
+  "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png": "f162c2f172e610331a8ba5a1a07566d0539a03f069a9cc869be45800906eff0f"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -4755,5 +4794,5 @@
    "memoryBytes": 8659200
   }
  },
- "memoryBytes": 39679392
+ "memoryBytes": 40438320
 }

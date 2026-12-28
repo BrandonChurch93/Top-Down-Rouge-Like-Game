@@ -128,6 +128,13 @@
    "bytes": 127608,
    "sha256": "ee5251aa113093aea088d1f3d42ccfdd7b9110b7aea3012e2c731b12a2e04d57",
    "repeat": "x"
+  },
+  {
+   "file": "field-la7-phases.webp",
+   "width": 424,
+   "height": 326,
+   "bytes": 146498,
+   "sha256": "1586edd2652680245872fb250c7e8abe5b9614d9ec2616ea294566d141c9707d"
   }
  ],
  "parts": {
@@ -4018,6 +4025,34 @@
    "from": [
     "assets-src/walls-la7/original/la7.png"
    ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase2": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2.png"
+   ]
+  },
+  "field-la7/enemy_la7_the_gloaming_queen_phase3": {
+   "sheet": 16,
+   "x": 215,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -4495,7 +4530,9 @@
   "assets-src/walls-la7/glade/run_right_foot.png": "b0822a62161f3b176d6d8a7227693132a70e29e622d90816f7648f3fe4eb5d29",
   "assets-src/walls-la7/glade/run_top.png": "c2e3d58196de19fbd73716b006db34d1e09e6d31960eca88c14193ba896a4ae3",
   "assets-src/walls-la7/glade/run_top_foot.png": "ea5a0ea3c9fd6da1940ea69b3417a14cd6b5c568aeade30730cdfdb822e452a7",
-  "assets-src/walls-la7/part.json": "73ce29dc6352abf2f7143baa1839d4632c1e6474e18e1af998cc90a3f0820918"
+  "assets-src/walls-la7/part.json": "73ce29dc6352abf2f7143baa1839d4632c1e6474e18e1af998cc90a3f0820918",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2.png": "568cebcac2d0cf3932cb3ec7c4e328b9ded719c76589a41c8d8a2f93e7a37797",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png": "efe0e8e0a00c774f3fd9cfd1de759c86ccdb59a1739fb7f1f81980022ffbc5f0"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -4556,7 +4593,9 @@
   "assets-src/field-la7/regular/enemy_la7_ring_weaver.png": "8d5351b9441c77be6c4e56bd04c06f2e2928f24e8d4c8287c055bcd48fd52fc4",
   "assets-src/field-la7/regular/enemy_la7_will_o_wisp.png": "22b59ebb491deead784496adbfe0c65332365a6269a0ccab084477c1f0b56202",
   "assets-src/props-la7/original/glade-wood.png": "a37e1e729971c7aa1a1ecba4c0a95870be634ecd231cf78a44d0c0660e9b611e",
-  "assets-src/walls-la7/original/la7.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b"
+  "assets-src/walls-la7/original/la7.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2.png": "568cebcac2d0cf3932cb3ec7c4e328b9ded719c76589a41c8d8a2f93e7a37797",
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png": "efe0e8e0a00c774f3fd9cfd1de759c86ccdb59a1739fb7f1f81980022ffbc5f0"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -4587,5 +4626,5 @@
    "memoryBytes": 7434240
   }
  },
- "memoryBytes": 38009104
+ "memoryBytes": 38562000
 }
