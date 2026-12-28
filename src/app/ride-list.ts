@@ -18,12 +18,14 @@
 // the list. Easiest to undo: one line below (every fusion of the data instead). A picture asked that is not on
 // the list is fetched all the same (src/ui/paint.ts `Kit.ask`: never a hole), and the helper's played check
 // (tests/ui/ride-list.test.ts) is what catches a list too narrow.
-import { fusions } from '../data/index';
+import { fusions, proseNumber } from '../data/index';
 import { poolOf } from '../sim/cards/hand';
+import { stageId } from '../sim/cards/told';
+import { factsOf } from '../sim/weapons/recipes';
 import { fusionParents, kindOf } from '../sim/cards/pool';
 import type { RunStart, Slot, State } from '../sim/contract/index';
 import { partnerItems } from '../ui/card-lines';
-import { itemAddress, shownItem } from '../ui/item-art';
+import { cueAddress, itemAddress, shownItem } from '../ui/item-art';
 
 /** The form of a weapon that has evolved (src/sim/contract/types.ts, `Slot.form`). */
 const EVOLVED = 'evolved' satisfies Slot['form'];
@@ -37,7 +39,11 @@ export function ridePictures(state: State): string[] {
   // A relic has no evolved form and is shown by itself; a weapon by its evolved form.
   const evolved = pool.map((item) => shownItem({ item, form: EVOLVED }));
   const fused = Object.keys(fusions).filter((id) => { const parents = fusionParents(id); return parents.length > 0 && parents.every((parent) => open.has(parent)); });
-  return [...new Set([...pool, ...partners, ...evolved, ...fused].map(itemAddress))].sort();
+  // Every pool weapon can evolve. A fusion can only show these same final stages.
+  const elements = new Set(pool.flatMap(item => factsOf(item)?.element ?? []));
+  const stage = proseNumber('mutation_final_stage');
+  const cues = [...elements].map(element => cueAddress(stageId(element, stage)));
+  return [...new Set([...pool, ...partners, ...evolved, ...fused].map(itemAddress).concat(cues))].sort();
 }
 
 /**

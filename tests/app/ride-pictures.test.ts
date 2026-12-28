@@ -13,7 +13,8 @@ import { describe, expect, it } from 'vitest';
 import { ridePictures } from '../../src/app/ride-list';
 import { noWorld, timeOf, WorldBoot } from '../../src/app/world';
 import type { Install } from '../../src/app/world';
-import { fusions, levels } from '../../src/data/index';
+import { dataTable, dataTableIds, fusions, levels, proseNumber } from '../../src/data/index';
+import { factsOf } from '../../src/sim/weapons/recipes';
 import { poolOf } from '../../src/sim/cards/hand';
 import { ALWAYS_OPEN, fusionParents, kindOf, REVEAL_SCHEDULE, WEAPON_IDS } from '../../src/sim/cards/pool';
 import type { Core } from '../../src/app/core';
@@ -21,7 +22,7 @@ import { firstRideStart } from '../../src/sim/contract/index';
 import type { State } from '../../src/sim/contract/index';
 import { partnerItems } from '../../src/ui/card-lines';
 import { LIVE_SCREENS } from '../../src/ui/flow';
-import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from '../../src/ui/item-art';
+import { cueAddress, ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from '../../src/ui/item-art';
 import { COMMITTED, type Hold } from '../../src/ui/kit-register';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { fallingModules } from '../ui/binders/run_screens_helpers';
@@ -30,6 +31,8 @@ import { composed, makeCore, pastDeathMoment, SEED, toHand, WINDOW_NAMES } from 
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const EVOLVED = 'evolved' as const;
+const finalCues = (lines: readonly string[]) => dataTableIds('mutations').filter(line => lines.includes(line)).map(line =>
+  cueAddress(dataTable('mutations').rows[line]!.stages!.find(s => s.stage === proseNumber('mutation_final_stage'))!.id));
 const WEAPON = 'weapon' satisfies ReturnType<typeof kindOf>;
 /** Pause, by the name of its control and of its screen. */
 const PAUSE = 'pause';
@@ -117,9 +120,12 @@ describe('the ride\'s list: every single picture this ride can show, from the po
       expect(list.includes(itemAddress(item)), item).toBe(shownBeside.has(item));
       expect(list, item).not.toContain(itemAddress(shownItem({ item, form: EVOLVED })));
     }
-    expect(list.length).toBeLessThan(ITEM_IDS.size);
+    const elements = [...new Set([...pool].filter(id => kindOf(id) === WEAPON).map(id => factsOf(id)!.element.toLowerCase()))];
+    expect(list.filter(address => !address.startsWith(ITEMS_AT))).toEqual(finalCues(elements).sort());
+    const items = list.filter(address => address.startsWith(ITEMS_AT));
+    expect(items.length).toBeLessThan(ITEM_IDS.size);
     const whole = new Set([...ITEM_IDS].map(itemAddress));
-    for (const address of list) { expect(address.startsWith(ITEMS_AT)).toBe(true); expect(whole.has(address), address).toBe(true); }
+    for (const address of items) expect(whole.has(address), address).toBe(true);
     expect(new Set(list).size).toBe(list.length);
     expect([...list].sort()).toEqual(list);
     console.log(`ride-pictures: a first ride with nothing bought and no loan: ${list.length} of the ${ITEM_IDS.size} single pictures; the first ride as the Title begins it: ${ridePictures(firstRide()).length}; every found weapon bought: ${ridePictures(allBought(firstRide())).length}`);
@@ -127,7 +133,7 @@ describe('the ride\'s list: every single picture this ride can show, from the po
 
   it('is the whole set where the save has bought every found weapon, and wider by the lent weapon\'s evolved form on the level that lends one', () => {
     const state = firstRide();
-    expect(new Set(ridePictures(allBought(state)))).toEqual(new Set([...ITEM_IDS].map(itemAddress)));
+    expect(new Set(ridePictures(allBought(state)))).toEqual(new Set([...ITEM_IDS].map(itemAddress).concat(finalCues(dataTableIds('mutations')))));
     const lent = REVEAL_SCHEDULE[0]!;
     const lending: State = { ...state, meta: { ...state.meta, start: { ...state.meta.start, loan: lent.weapon, poolUnlocks: [] } } };
     const more = ridePictures(lending).filter((address) => !ridePictures(noneBought(state)).includes(address));
