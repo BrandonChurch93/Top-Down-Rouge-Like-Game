@@ -23,7 +23,7 @@ import {
 import type { Fire, WeaponDef } from './frame';
 import { MARK } from './shape_hits';
 import { sized } from './shapes';
-import { flock } from './storm_falcons';
+import { finishFalcons, flock } from './storm_falcons';
 import { finishLongbow } from './longbow';
 
 /** A marked foe: its id, and the tick the mark ends. */
@@ -149,6 +149,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
 
 function tick(f: Fire): void {
   finishLongbow(f);
+  finishFalcons(f);
   // The marks that still stand: a mark ends at its time, or with its foe.
   const marks = ownList<Mark>(f.own, 'marks').filter((m) => m[1] > f.now && foes(f.state).some((e) => e.id === m[0]));
   // The falcons, on timers of their own (the flock's clock is not the volley's).

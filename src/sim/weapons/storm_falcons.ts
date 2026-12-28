@@ -177,6 +177,54 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
   return true;
 }
 
+/** Only the new flock may launch a dive or mark a foe. */
+export function finishFalcons(f: Fire): void {
+  const pending = f.own['pendingFalcons'];
+  if (!pending || typeof pending !== 'object' || Array.isArray(pending)) return;
+  const sourceForm = pending['form'] === 'evolved' ? 'evolved' : 'base';
+  const kept = resolveDives({ ...f, id: 'storm_falcons', sourceForm, own: pending },
+    ownList<Dive>(pending, 'dives'), ownList<[number, number]>(pending, 'quiver'));
+  if (kept.length) pending['dives'] = kept;
+  else delete f.own['pendingFalcons'];
+}
+
+function resolveDives(f: Fire, dives: Dive[], quiver: [number, number][], struck?: Flock['struck']): Dive[] {
+  const kept = dives.filter((d) => advance(f, d, quiver, struck));
+  // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
+  for (const d of kept) {
+    // WHAT A TURN IS FOR A DIVE (the lead's working pick of Dec 7, 2026, 9:40 AM MT, his pick for the glaive
+    // of 8:42 AM MT read on the dive; BALANCE-weapons.md l.137, "flies to the target", names no trace): a dive
+    // has NO turn. It flies toward its foe's place of each tick, and the bends of its way toward a foe that
+    // moves are no turns, since a word set to nought at every bend would take the trace away on the whole
+    // dive. So while it is a shot in flight its shape says the straight length from the perch it left to its
+    // place on this tick: one step on the first tick of the flight (it has flown that step when it is listed
+    // in flight), as the glaive on the tick of its throw (rime_glaive.ts). Rising (a tell) and striking it is
+    // no shot in flight and says none (shapes.ts, sinceTurnStrays: the word is a shape's in flight alone).
+    // To undo: say no `sinceTurn` here, and take `rx`, `ry` off the dive.
+    const flies = d.until < 0 && f.now >= d.flyAt;
+    show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
+      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: flies,
+      ...(flies ? { sinceTurn: hypot(d.x - d.rx, d.y - d.ry) } : {}),
+    });
+    // THE TELL AT THE FOE (the lead's row of Dec 6, 2026, 5:41 PM MT: "a show at the foe for the dives of the
+    // Falcons, Eagles and the Wild Hunt"; the shape as the weapons builder settled it, as the Lance has its
+    // tell, knight_lance.ts): a shape of its own beside the dive's (`tell...`, phase `tell` for its whole
+    // life), said on every tick from the one the dive begins to the one before its strike opens: a circle
+    // of the dive's own strike radius where the strike will open, at the foe as he stands on this tick. No
+    // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
+    // PICK (the row names no place for a foe that is gone; BALANCE-weapons.md l.137 and the PICK of `advance`: the dive goes on
+    // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
+    // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
+    // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
+    if (d.until < 0) {
+      const t = f.state.enemies.find((e) => e.id === d.target);
+      const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
+      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
+    }
+  }
+  return kept;
+}
+
 /** A flock's tick: its clock, the dive that is due, and every dive on the wing. Its timers stand in `f.own`. */
 export function flock(f: Fire, spec: Flock): void {
   const own = spec.count;
@@ -237,39 +285,7 @@ export function flock(f: Fire, spec: Flock): void {
   }
   // Quiver's hits on one foe in one round: pairs of round and foe, kept while a dive of that round may fly.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= round - 1);
-  const kept = dives.filter((d) => advance(f, d, quiver, spec.struck));
-  // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
-  for (const d of kept) {
-    // WHAT A TURN IS FOR A DIVE (the lead's working pick of Dec 7, 2026, 9:40 AM MT, his pick for the glaive
-    // of 8:42 AM MT read on the dive; BALANCE-weapons.md l.137, "flies to the target", names no trace): a dive
-    // has NO turn. It flies toward its foe's place of each tick, and the bends of its way toward a foe that
-    // moves are no turns, since a word set to nought at every bend would take the trace away on the whole
-    // dive. So while it is a shot in flight its shape says the straight length from the perch it left to its
-    // place on this tick: one step on the first tick of the flight (it has flown that step when it is listed
-    // in flight), as the glaive on the tick of its throw (rime_glaive.ts). Rising (a tell) and striking it is
-    // no shot in flight and says none (shapes.ts, sinceTurnStrays: the word is a shape's in flight alone).
-    // To undo: say no `sinceTurn` here, and take `rx`, `ry` off the dive.
-    const flies = d.until < 0 && f.now >= d.flyAt;
-    show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
-      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: flies,
-      ...(flies ? { sinceTurn: hypot(d.x - d.rx, d.y - d.ry) } : {}),
-    });
-    // THE TELL AT THE FOE (the lead's row of Dec 6, 2026, 5:41 PM MT: "a show at the foe for the dives of the
-    // Falcons, Eagles and the Wild Hunt"; the shape as the weapons builder settled it, as the Lance has its
-    // tell, knight_lance.ts): a shape of its own beside the dive's (`tell...`, phase `tell` for its whole
-    // life), said on every tick from the one the dive begins to the one before its strike opens: a circle
-    // of the dive's own strike radius where the strike will open, at the foe as he stands on this tick. No
-    // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
-    // PICK (the row names no place for a foe that is gone; BALANCE-weapons.md l.137 and the PICK of `advance`: the dive goes on
-    // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
-    // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
-    // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
-    if (d.until < 0) {
-      const t = f.state.enemies.find((e) => e.id === d.target);
-      const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
-      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
-    }
-  }
+  const kept = resolveDives(f, dives, quiver, spec.struck);
   // THE BIRDS THAT WAIT (the keeper's row O2951, its first thing; the lead's wb127 of Dec 13, 2026, 2:25 AM MT:
   // "the birds are drawn by nothing today"). For the scene: on every tick the flock is carried, one shape for
   // each bird that is not in a dive, a circle at its perch (`perch`, above: the place a dive's rise begins at;
