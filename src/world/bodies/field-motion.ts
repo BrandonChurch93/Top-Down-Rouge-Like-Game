@@ -50,6 +50,7 @@ import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
+import { rimeDraw } from './bolt-la5';
 import { rangedLA6 } from './ranged-la6';
 import { rangedLA7 } from './ranged-la7';
 import { rangedLA8 } from './ranged-la8';
@@ -387,7 +388,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lean = -0.15 * (1 - phase);
       stretch = 0.88 + 0.08 * phase;
     } else if (item.state === 'tell' || item.state === 'windup' || item.state === 'windUp') {
-      const load = Math.min(1, phase * 1.4);
+      const load = rimeDraw(item, key) ? 0 : Math.min(1, phase * 1.4);
       lean = -0.16 * load;
       stretch -= 0.12 * load;
     } else if (strike) {
@@ -539,7 +540,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
     if (regular || reinforcement) {
-      const socket = land === '8' && item.card === 'Single Bolt, Skirmisher' && item.state === 'strike' ? bend : undefined;
+      const socket = rimeDraw(item, key) ||
+        (land === '8' && item.card === 'Single Bolt, Skirmisher' && item.state === 'strike') ? bend : undefined;
       rangedAttacks[land]?.(item, sink, key, x + (socket?.dx ?? 0), y + (socket?.dy ?? 0), w, h, rot);
     }
     // A Plunderer always has a purse. Its optional extra coin is unrelated.
