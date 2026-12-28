@@ -66,7 +66,7 @@ export function baronBend(it: WorldItem, sink: WorldSink, key: string,
 }
 
 export function baronAttack(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, painted?: PictureBend): void {
   const b = beat(it, sink, key);
   if (!b || !b.strike) return;
   const { fall, t, span } = b;
@@ -75,14 +75,15 @@ export function baronAttack(it: WorldItem, sink: WorldSink, key: string,
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const age = fall ? (t - stamp) / (span - stamp) : back ? (t - torque) / (span - torque) : t / lift;
   const p = quiet ? .33 : age;
-  const bend = baronBend(it, sink, key, x, y, w, h, rot);
+  // The painted bend already includes the attack as well as any flinch.
+  const bend = painted ?? baronBend(it, sink, key, x, y, w, h, rot);
   const c = Math.cos(rot), s = Math.sin(rot);
   // Strike-cut fluke sockets, measured in the 320 x 223 canvases. The
   // Baron hoists the wet anchor on the return; reverse the shed droplets.
   for (const side of [-1, 1]) {
     const u = ((fall ? side < 0 ? 230 : 304 : side < 0 ? 100 : 190) / 320 - .5) * w;
     const v = ((fall ? 190 : 49) / 223 - 1) * h;
-    const weight = bend ? clamp((v - bend.from) / (bend.to - bend.from)) : 0;
+    const weight = bend && bend.from !== bend.to ? clamp((v - bend.from) / (bend.to - bend.from)) : 0;
     const fx = x + u * c - v * s + weight * (bend?.dx ?? 0);
     const fy = y + u * s + v * c + weight * (bend?.dy ?? 0);
     for (let i = 0; i < 3; i++) {
