@@ -3,6 +3,7 @@ import { behaviourAttackNumber } from '../data/index';
 import { enemyById, ticksOf, type State } from '../sim/contract/index';
 import { noteBody } from './bodies/ice';
 import { fieldPainter } from './bodies/field-motion';
+import { regularClipTable } from './bodies/plan';
 import { glamourCopy } from './bodies/glamour-copy';
 import { frozenOf } from './bodies/regular';
 import { warning } from './marks/paint';
@@ -18,11 +19,12 @@ const offspring = new Map([
   ['enemy_la8_shattered_idol', 'idol'],
 ]);
 const riseTicks = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
+const fallTicks = ticksOf(regularClipTable().deathS);
 
 /** The pod and its Briarlings share a catalogue id and a regular form.
  * Identify them by the birth record, not size: a tougher child's radius
  * also fits an intact pod. No guessed births where the cap refused one. */
-export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolean {
+export function broodBirth(it: WorldItem & { readonly splitterAge?: number | undefined }, sink: WorldSink, state: State): boolean {
   if (it.kind === 'warning' && it.look === 'neutral' && it.form === 'tell' && it.shape === 'circle') {
     const h = state.hazards.find(mark => mark.id === it.id);
     if (h?.own['hand'] !== 'splitter.birth' || it.edges || it.line) return false;
@@ -32,25 +34,36 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
     if (it.t >= 2 / 3) sink.add('disc', it.x, it.y, it.size * 0.46, it.size * 0.23, 0, 0x1e130d, 0.72);
     return true;
   }
-  if (it.kind !== 'enemy' || it.form !== 'regular' || it.deadAt !== undefined) return false;
+  if (it.kind !== 'enemy' || it.form !== 'regular') return false;
   const child = offspring.get(it.look);
   if (!child) return false;
-  const brood = enemyById(state, it.id)?.ai['splitter'];
-  if (!brood || typeof brood !== 'object' || Array.isArray(brood) ||
-      brood['child'] !== true || typeof brood['bornAt'] !== 'number') return false;
-  const age = Math.max(0, (sink.now ?? state.clock.tick) - brood['bornAt']);
+  const now = sink.now ?? state.clock.tick;
+  // The dead and the cleared have no live AI. Zero means killed at birth,
+  // not an adult. The scene holds the rise age fixed during death and ash.
+  let age = it.splitterAge;
+  if (age === undefined) {
+    const brood = enemyById(state, it.id)?.ai['splitter'];
+    if (!brood || typeof brood !== 'object' || Array.isArray(brood) ||
+        brood['child'] !== true || typeof brood['bornAt'] !== 'number') return false;
+    age = Math.max(0, (it.deadAt ?? now) - brood['bornAt']);
+  }
   const quiet = !!(it.flags & FLAG.reduceMotion);
   const key = Math.min(2, Math.floor(3 * age / riseTicks));
-  const reach = key === 0 ? 0.44 : key === 1 ? 0.76 : 1;
+  const rise = key === 0 ? 0.44 : key === 1 ? 0.76 : 1;
+  const fall = it.deadAt === undefined ? 0 : Math.max(0, now - it.deadAt) / fallTicks;
+  if (fall >= 1) return true;
   // Reuse both tiers and the real stride, hit and freeze keys where a
   // child has its own field cut. Shrink about the foot, not the centre.
   if (child.startsWith('enemy_')) {
     const paint = fieldPainter(child);
-    if (!paint) return false;
-    paint({ ...it, look: child, size: it.size * reach }, sink);
+    if (paint) paint({ ...it, look: child, size: it.size * rise }, sink);
     return true;
   }
-  const step = !quiet && age >= riseTicks && (it.speed ?? 0) > 0
+  // Match the regular field fall about the planted foot. On a field
+  // clear the scene already crumples and fades every part via ashBy.
+  const reach = rise * (1 - (quiet ? .12 : .57) * fall);
+  const alpha = Math.min(1, (1 - fall) / .6);
+  const step = it.deadAt === undefined && !quiet && age >= riseTicks && (it.speed ?? 0) > 0
     ? Math.sin((age - riseTicks) * Math.PI * 2 / riseTicks) : 0;
   const r = it.size, face = it.facing;
   const y = it.y - r * (reach + 0.1 * Math.abs(step));
@@ -60,18 +73,18 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
   const shell = iced ? 0x628090 : hit ? 0xd7995a : 0x97491e;
   const ridge = iced ? 0xc8e9ef : hit ? 0xffe6ab : 0xe49c50;
   const oval = (dx: number, dy: number, w: number, h: number, turn: number, rgb: number) =>
-    sink.add('disc', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, 1);
+    sink.add('disc', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, alpha);
 
   // The scene has already suppressed the copy's circle. Keep the hollow
   // carrier contour at its own point; never put a second child there.
   if (it.glamour) glamourCopy(it.glamour, sink, it.look, it.x, it.y, face * 2 * r, 2 * r * reach, 0, 0);
-  sink.add('disc', it.x, it.y, r, 0.42 * r, 0, 0x101112, 0.48);
-  noteBody(sink, it.id, it.x, y, 2 * r, 2 * r * reach, 1);
+  sink.add('disc', it.x, it.y, r, 0.42 * r, 0, 0x101112, 0.48 * alpha);
+  noteBody(sink, it.id, it.x, y, 2 * r, 2 * r * reach, alpha);
   if (child !== 'seed') {
     const dark = 0x141420;
     const glint = iced ? 0xbdefef : hit ? 0xffdec0 : 0xfff5d7;
     const facet = (dx: number, dy: number, w: number, h: number, turn: number, rgb: number) =>
-      sink.add('diamond', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, 1);
+      sink.add('diamond', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, alpha);
     if (child === 'shade') {
       // EN17-2: a pinch of spinning sand still wears the indigo hood.
       for (let i = 0; i < 4; i++) {
