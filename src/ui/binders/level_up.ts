@@ -30,7 +30,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { ITEMS, itemOf, kindOf } from './store';
-import { handDetail, handPane, handStrip } from './hand-detail';
+import { handDetail, handPane, handStrip, holdNotice } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { firstHandLesson, layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './teach_captions';
@@ -1239,6 +1239,10 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet, tools.reroll, laid);
   else if (carried?.shape === 'sideways_phone' || carried?.shape === 'upright_phone')
     phoneCaption(elements, carried, state, facts);
+  if (facts.holdReturn?.handNo === overlay.handNo && facts.handMode === 'pick' && overlay.banishAsk === null &&
+      rested === null && !(focus && 'tool' in focus)) {
+    holdNotice(elements, file, tools, nameOf(facts.holdReturn.item));
+  }
 }
 
 // The host, not the latest input device or focus, owns this path. A change

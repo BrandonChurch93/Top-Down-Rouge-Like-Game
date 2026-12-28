@@ -142,6 +142,8 @@ export interface RunFacts {
    * hand's binder counts the hand on show the first of those still owed.
    */
   handChain?: { from: number; to: number } | null;
+  /** A refunded reserve belongs only to the first hand after its release. */
+  holdReturn?: { item: string; handNo: number };
   /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
    * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
