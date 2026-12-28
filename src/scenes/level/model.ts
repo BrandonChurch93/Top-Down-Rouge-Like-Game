@@ -2484,8 +2484,9 @@ export class SceneModel {
         // facing the same way across both, but let a new tell choose again.
         if (sh.weapon === 'greatsword' && sh.shape.kind === 'sector' && roundAngle(sh) === undefined) {
           const held = sh.phase === SHAPE_TELL ? undefined : previous?.swordFacing;
-          const x = wayForward(state).x;
+          const { x, y } = wayForward(state);
           seen.swordFacing = held ?? (x === 0 ? state.rider.facing : x < 0 ? -1 : 1);
+          seen.swordAim = held === undefined ? Math.atan2(y, Math.abs(x)) : previous?.swordAim;
         }
       }
       // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
@@ -4279,6 +4280,7 @@ export class SceneModel {
     it.starterId = undefined;
     it.swordSweep = undefined;
     it.swordFacing = undefined;
+    it.swordAim = undefined;
     it.bowShot = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
@@ -6038,6 +6040,10 @@ export class SceneModel {
         // Draw back on the tell, pass through guard, then settle before the next tell.
         r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
           : t < 2 / 3 ? -Math.cos(t * 1.5 * Math.PI) : Math.sin((1 - t) * 1.5 * Math.PI));
+        if (seen?.swordAim !== undefined) {
+          const reach = sh.phase !== SHAPE_TELL && t < 2 / 3 ? 1 : Math.abs(r.swordSweep);
+          r.swordAim = { angle: seen.swordAim, reach };
+        }
         break;
       }
     }
@@ -8084,6 +8090,7 @@ interface SeenShape {
   caught?: readonly number[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
+  swordAim?: number | undefined;
   /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
   firstAngle: number | undefined;
   /**
