@@ -1,0 +1,14 @@
+# Working pictures, not look approval (052 §7). Every line names its holding test.
+# .131 stays open: standard ribbons now carry the ink horseshoe, but R209
+# does not settle the whole-hand fallback to dark pills (037 §4).
+level_up.132	built	tests/ui/level-strip-slot.test.ts
+# .133: the round buttons use the light copy on iron; 057 §4 leaves the old rail alone.
+level_up.133	built	tests/ui/p3-levelup-16850.test.ts
+level_up.134	built	tests/ui/level-up-head-rule.test.ts
+# .135: P2C-193 (o), (ak), look/level_up/RULES.md:18: ink horseshoe, no stage portrait.
+level_up.135	built	tests/ui/p3-levelup-16850.test.ts
+level_up.136	built	tests/ui/p3-levelup-16850.test.ts
+level_up.137	built	tests/ui/p3-levelup-16850.test.ts
+level_up.138	built	tests/ui/p3-levelup-16850.test.ts
+banish_confirm.78	built	tests/ui/binders/banish-rules.test.ts
+banish_confirm.79	built	tests/ui/p3-levelup-16850.test.ts
