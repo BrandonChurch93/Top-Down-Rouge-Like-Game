@@ -163,12 +163,33 @@ describe("the Spiked Flail's ball", () => {
     expect(l.length).toBeGreaterThan(0);
     const each = l[0]!.sx;
     expect(l[0]!.x - each / 2).toBeCloseTo(2 + chain * FLAIL.chainFrom, 12);
-    expect(l[l.length - 1]!.x + each / 2).toBeCloseTo(2 + chain - r, 12);
+    expect(l[l.length - 1]!.x + each / 2).toBeCloseTo(2 + chain - r * FLAIL.socket, 12);
     for (let i = 1; i < l.length; i++) expect(l[i]!.x - l[i - 1]!.x).toBeCloseTo(each, 12);
     // each length is near its painted length: stretched or squeezed by less than half
     expect(each / 0.9).toBeGreaterThan(0.5);
     expect(each / 0.9).toBeLessThan(1.5);
     expect(l.every((p) => !p.add && p.alpha === 1)).toBe(true);
+  });
+  it('joins the iron between spikes on each already-interpolated orbit of a moving knight', () => {
+    for (const evolved of [false, true]) {
+      const length = evolved ? settingNumber('w_flail_chain_L_evolved') : chain;
+      const count = evolved ? settingNumber('w_flail_balls_evolved') : 1;
+      for (let b = 0; b < count; b++) for (const t of [0, .35, 1]) {
+        const area = 1.28, size = r * area;
+        const angle = b * Math.PI - .05;
+        const x2 = 3 + t * .07, y2 = -1 - t * .04;
+        const x = x2 + length * area * ((1-t)*Math.cos(angle) + t*Math.cos(angle + .1));
+        const y = y2 + length * area * ((1-t)*Math.sin(angle) + t*Math.sin(angle + .1));
+        const laid = run(paint, item({ x, y, x2, y2, size, t, form: evolved ? 'evolved' : 'base' }));
+        const head = laid.at(-1)!, last = links(laid).at(-1)!;
+        expect([head.x, head.y, head.alpha]).toEqual([x, y, 1]);
+        const tipX = last.x + Math.cos(last.rot) * last.sx / 2;
+        const tipY = last.y + Math.sin(last.rot) * last.sx / 2;
+        const iron = size * flailPieces.ballRoundPx / flailPart.size.px;
+        expect(Math.hypot(tipX - x, tipY - y)).toBeLessThan(iron);
+        expect(last.rot).toBeCloseTo(Math.atan2(y-y2, x-x2), 12);
+      }
+    }
   });
   it('trails its afterimages behind it on its circle: the ball turns clockwise, so they lie at smaller angles, fainter the farther', () => {
     const l = balls(at(1));
