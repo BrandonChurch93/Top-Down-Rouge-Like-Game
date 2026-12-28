@@ -8,6 +8,39 @@ import { named } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
 import { layoutFile, SEED, windowOf } from './helpers';
 
+it.each<Record<string, string>>([
+  { 'Horse Cloth': 'horse_cloth_pine_leaves' },
+  { 'Horse Cloth': 'horse_cloth_midnight_chevrons', Armour: 'armour_winged_helm', Dyes: 'dye_frost' },
+])('shows the outfit worn on the first resumed frame after changing to %j', async look => {
+  const saves = createSaves({ door: memoryDoor() });
+  await saves.open();
+  const before = { 'Horse Cloth': 'horse_cloth_amber_steps', Armour: 'armour_raven_knight', Dyes: 'dye_fire' };
+  await saves.changeAccount(a => {
+    a.unlocks.cosmetics.push(...Object.values(before), ...Object.values(look));
+    a.look = before;
+  });
+  const sim = createSim(firstRideStart(), SEED, 'computer', buildModules());
+  await saves.beginRun(sim.saved());
+  expect((await saves.checkpoint(sim.saved(), 'background')).saved).toBe(true);
+  await saves.changeAccount(a => { a.look = look; });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  const cards = ['menu.title.main_menu', 'resume_card'].map(action => {
+    expect(core.act(action)).toBe('screen');
+    const { id, moment } = core.screen();
+    const file = layoutFile(id, moment!, core.layout().family);
+    return bound(id, file, null, core.ui(), true, undefined, core.view()).elements;
+  });
+  expect(core.act('menu.resume.resume')).toBe('screen');
+  expect(core.state()).not.toBeNull();
+  const worn = core.ui().look!;
+  expect(worn).toEqual(look);
+  for (const elements of cards) {
+    expect(named(elements, RIDER_AT)?.wears).toBe(worn['Horse Cloth']);
+    expect(elements.filter(e => e.name?.startsWith('worn rider ')).map(e => e.name)).toEqual(
+      worn.Dyes ? ['worn rider ' + worn.Dyes, 'worn rider ' + worn.Armour + '-helm'] : []);
+  }
+});
+
 it('keeps the initial starter on the saved rider after fusion and a different Loadout selection', async () => {
   const saves = createSaves({ door: memoryDoor() });
   await saves.open();
