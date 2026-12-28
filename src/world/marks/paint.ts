@@ -14,7 +14,7 @@ import { paintCinderHusk } from '../cinder-husk';
 import { formationStep } from '../formation-step';
 import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
-import { cinderFall } from './cinder-fall';
+import { CINDER_FALL, cinderFall } from './cinder-fall';
 import { comingRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
@@ -1085,6 +1085,11 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
+function diskHead(card: Card, r: number, dark: Lay, pale: Lay, w: Widths): void {
+  arcLine(dark, card.x, card.y, r - w.pale / 2, 0, TURN, w.pale + 2 * w.surround);
+  arcLine(pale, card.x, card.y, r - w.pale / 2, 0, TURN, w.pale);
+}
+
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
@@ -1175,8 +1180,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     const r = Math.min(most, diskShare(p) * painted);
     core('discBig', card.x, card.y, r, r, 0);
     roundGlow(card, r, 0, false, sink, n, w);
-    arcLine(dark, card.x, card.y, r - line / 2, 0, TURN, around);
-    arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
+    diskHead(card, r, dark, pale, w);
     return;
   }
   // A shockwave: a fill from the hole outward, and the arc at its head. On a ring (a round card whose hole
@@ -1809,6 +1813,16 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
+  // The killing weapon can still cover the floor for much of the short tell.
+  // Restore only the opaque moving edge and coals, never the wash or glow.
+  if (!spent && it.card === CINDER_FALL && it.form === 'tell' && card.kind === 'round') {
+    const by = [...cuts, ...boxFade(boxes, 0, 0)[0]!.cutters];
+    const into = by.length ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+    const outer = card.r + n.outsetL;
+    const r = Math.min(outer - w.dark - w.pale / 2, diskShare(it.t) * outer);
+    diskHead(card, r, layer(into, n.edge, 1), layer(into, n.palette.bright, 1), w);
+    cinderFall({ ...it, line: undefined, edges: undefined }, into);
+  }
   const accent = !spent && strikesNow(it, sink);
   const broken = spent ? null : (diveOf(it, card, sink)?.room ?? null);
   // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
