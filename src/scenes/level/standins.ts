@@ -131,6 +131,7 @@ export const FALLBACKS_NO_PACK: readonly string[] = [
  */
 export const FALLBACKS_BY_LAND: Readonly<Record<string, readonly string[]>> = {
   LA1: ['level.prop', 'level.gem', 'level.coin', 'level.pickup', 'level.chest', 'level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'],
+  LA2: ['level.ground.LA2'],
 };
 
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
