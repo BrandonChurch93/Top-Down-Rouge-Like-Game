@@ -30,6 +30,7 @@ import { shockTicks, ticksRoom } from './shock';
 import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { lordStrike } from './lord-strikes';
+import { firstLightTicks } from './first-light-ticks';
 import { liveBoxFront } from './live-box';
 import { liveBandFront } from './live-band';
 import { anchorTell } from './tell-b1';
@@ -1542,6 +1543,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
+    firstLightTicks(it, card, into, n, w);
     // R8's dotted inner ticks stay on the same side through the R7 handover.
     if (it.lingeringSector && !spent && card.kind === 'wedge' && card.hole > 0) {
       const dot = TOLL_SIGNS.dotL / 2, rim = dot + w.surround;
@@ -2279,16 +2281,40 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
   const outer = layer(sink, NEUTRAL.outer, 1);
   const inner = layer(sink, NEUTRAL.inner, 1);
   const half = (CUE.arcDeg * RAD) / 2;
-  // The inner line stops short of the arc's two ends by the outer's width.
-  const short = w.dark / r;
-  // The mark is turned in place by the item's angle (ENEMIES-lords.md l.119: "The arcs turn slowly in
-  // place"); an angle that is no number is nought, the fixture's bearings, and the scene hands nought today.
-  const turned = at.angle;
-  const thin = wide - w.dark * 2;
+  const line = { wide, dark: w.dark, outer, inner };
+  const hunt = it.lordMark && (it.card === 'W4' || it.card === 'G4');
+  const notch = hunt || (it.lordMark && it.card === 'V6');
   for (let i = 0; i < CUE.arcs; i++) {
-    const mid = turned + CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
-    arcLine(outer, at.x, at.y, r, mid - half, mid + half, wide);
-    arcLine(inner, at.x, at.y, r, mid - half + short, mid + half - short, thin);
+    const mid = at.angle + CUE.firstDeg * RAD + (TURN * i) / CUE.arcs + half;
+    if (i === 0 && notch) {
+      // Fold just this lip inward. The V is open to the ground, not a
+      // coloured pointer, and turns with the three arcs for the whole tell.
+      const fold = half * .41;
+      const apex = .69 * r;
+      const x = at.x + apex * Math.cos(mid), y = at.y + apex * Math.sin(mid);
+      cueArc(line, at.x, at.y, r, mid - half, mid - fold);
+      cueArc(line, at.x, at.y, r, mid + fold, mid + half);
+      for (const sign of [-1, 1]) {
+        const a = mid + sign * fold;
+        const dx = at.x + r * Math.cos(a) - x, dy = at.y + r * Math.sin(a) - y;
+        const len = Math.hypot(dx, dy);
+        cuePiece(line, x, y, dx / len, dy / len, -w.dark, len + w.dark, 0);
+      }
+    } else {
+      cueArc(line, at.x, at.y, r, mid - half, mid + half);
+      if (hunt) {
+        // A pad on each unbroken arc, toes towards the empty centre.
+        const c = Math.cos(mid), s = Math.sin(mid);
+        const pad = (along: number, side: number, size: number): void => {
+          const x = at.x + r * (along * c - side * s), y = at.y + r * (along * s + side * c);
+          const radius = size * r;
+          outer('disc', x, y, radius + w.surround, radius + w.surround, 0);
+          inner('disc', x, y, radius, radius, 0);
+        };
+        pad(.94, 0, .105);
+        for (const toe of [-3, -1, 1, 3]) pad(.70 + Math.abs(toe) * .036, toe * .073, .057);
+      }
+    }
   }
 }
 

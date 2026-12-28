@@ -57,6 +57,12 @@ it('draws both First Light sweeps only as far as their live front, with a safe h
     const { parts, sink } = recorder(.02, f.state.clock.tick);
     hazard(row, sink);
     expect(parts.some(p => p.colour === n.palette.fill)).toBe(false);
+    const notches = parts.filter(p => p.shape === 'annulus' && p.colour === n.palette.bright);
+    expect(new Set(notches.map(p => Math.round(1000 * Math.hypot(p.x - ring.x, p.y - ring.y)))).size).toBe(2);
+    for (const p of notches) {
+      expect(p.p0).toBeGreaterThan(0);
+      expect(parts.some(q => inPart(q, p.x, p.y))).toBe(false);
+    }
   }
   untilStep(f, 'strike', 'R6');
   const front = [0, 0];

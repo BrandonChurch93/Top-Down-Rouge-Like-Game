@@ -1204,6 +1204,8 @@ export interface WorldItem {
   readonly lingeringSector?: true | undefined;
   /** Only on ground marks owned by the current lord, not on reused card codes. */
   readonly lordMark?: true | undefined;
+  /** Fraction of the calling strike elapsed, only for the beasts it just summoned. */
+  readonly huntEntry?: number | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */

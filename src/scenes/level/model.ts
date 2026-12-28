@@ -4073,6 +4073,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.lingeringSector = undefined;
     it.lordMark = undefined;
+    it.huntEntry = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
     it.undertowPiece = undefined;
@@ -5242,6 +5243,14 @@ export class SceneModel {
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
+      if (e.form === 'helper' && fight?.own['kind'] === 'lord') {
+        const call = fight.own;
+        const until = call['until'];
+        if (call['step'] === 'strike' && (call['card'] === 'W4' || call['card'] === 'G4') &&
+            e.spawnTick === call['from'] && typeof until === 'number') {
+          it.huntEntry = (now + a - e.spawnTick) / Math.max(1, until - e.spawnTick);
+        }
+      }
       // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
       // AM MT, "hand the word on to the painter"): the rules' own word on a part's item, and on no other
       // body's (the contract: "absent on every body that is no part").

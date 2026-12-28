@@ -635,6 +635,7 @@ export interface DrawItem {
   strikeBeat: number | undefined;
   lingeringSector?: true | undefined;
   lordMark?: true | undefined;
+  huntEntry?: number | undefined;
   basinArm?: 'stem' | 'back' | 'forth' | undefined;
   liveBox?: BoardBox | undefined;
   undertowPiece?: number | undefined;

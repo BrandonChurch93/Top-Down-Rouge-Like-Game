@@ -2,7 +2,7 @@ import type { WorldItem } from '../../contracts/world';
 
 // Only the summoning strike supplies this share, measured from the real
 // spawn tick. A first sighting or a new gait must never replay the entry.
-export function huntEntry(item: WorldItem & { readonly huntEntry?: number | undefined }): { stretch: number; lean: number } | null {
+export function huntEntry(item: WorldItem): { stretch: number; lean: number } | null {
   const p = item.huntEntry;
   if (p === undefined || !(p >= 0 && p < 1) || item.kind !== 'enemy' || item.form !== 'helper') return null;
   if (item.deadAt !== undefined || item.pale !== undefined || item.state !== undefined) return null;

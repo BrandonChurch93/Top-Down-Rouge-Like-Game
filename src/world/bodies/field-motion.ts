@@ -7,6 +7,7 @@ import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { iceTint, noteBody } from './ice';
+import { huntEntry } from './hunt-entry';
 import {
   bodyRadiusL, drawnLengthL, edgeAndShadow, eliteClipTable, HIT_LOOK,
   hitLookOf, reducedHitTint, regularClipTable, stepHz,
@@ -194,6 +195,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     } else {
       stretch += 0.018 * stride;
       lean = 0.012 * Math.cos(beat);
+    }
+    const entry = huntEntry(item);
+    if (entry) {
+      stretch = entry.stretch;
+      lean = entry.lean;
+      lift = 0;
+      key = baseKey;
     }
     const hit = item.flinchAt ?? item.hitAt;
     if (hit !== undefined && hit <= now) {
