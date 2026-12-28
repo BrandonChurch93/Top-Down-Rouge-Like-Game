@@ -14,6 +14,7 @@ it('Thorn Courtesy paints the moving live thorns, not the ground left behind', (
   untilStep(f, 'strike', 'G1');
   const n = paintNumbers();
   let cleared = false;
+  let hooked = false;
   for (let i = 0; i < f.ctx.ticks(.85); i++) {
     const h = hazards(f)[0]!;
     model.tick(f.state, []);
@@ -22,6 +23,7 @@ it('Thorn Courtesy paints the moving live thorns, not the ground left behind', (
     if (!row || row.card !== 'G1' || live.kind !== 'sector') throw new Error('missing G1 front');
     const { sink, parts } = recorder(1 / 48, f.state.clock.tick);
     hazard(row, sink);
+    if (parts.some(p => p.shape === 'tri' && p.colour === 0xc8ac79)) hooked = true;
     const at = (r: number, angle = live.dir) => parts.some(p => p.colour === n.palette.core &&
       inPart(p, live.x + Math.cos(angle) * r, live.y + Math.sin(angle) * r));
     const mid = (live.rInner + live.rOuter) / 2;
@@ -38,4 +40,5 @@ it('Thorn Courtesy paints the moving live thorns, not the ground left behind', (
     tick(f);
   }
   expect(cleared).toBe(true);
+  expect(hooked).toBe(true);
 });
