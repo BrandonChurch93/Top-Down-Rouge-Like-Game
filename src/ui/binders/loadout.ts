@@ -15,6 +15,7 @@ import { clearedOf, hasRun, levelName, openLevel } from './g2/account';
 import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
 import { mountedFigure, wearPortraits } from './g2/portraits';
+import { mountLock } from './g2/mount-lock';
 import { dressPreview } from './g2/loadout-rider';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
@@ -266,7 +267,10 @@ export function show(elements: LayoutElement[], view: LoadoutView, sibling: (mom
   const open = openWell(wells.chosen, wells.locked);
   for (const tile of mountTiles) {
     const id = MOUNTS.find((m) => nameOf(m.id) === shownOn(tile, 'mount'))?.id;
-    if (id === undefined || id === view.mount || !view.mounts.includes(id)) continue;
+    if (id === undefined) continue;
+    const locked = !view.mounts.includes(id);
+    mountLock(tile, locked);
+    if (id === view.mount || locked) continue;
     tile.children = kids(tile).filter((k) => !tail(k, 'padlock'));
     if (tile.part !== undefined && open !== undefined) tile.part = open;
   }
