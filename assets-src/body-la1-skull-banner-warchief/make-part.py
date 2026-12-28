@@ -5,12 +5,8 @@ A key of a clip that stands on a canvas of its own (keys.json, `canvases`) whose
 canvas's foot as its frame's own `anchor` and the clip's name as its `canvas`; every other frame stands on the part's. The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
 table Enemy class, row Boss, column Drawn length (L).
 
-FURTHER.JSON (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS PACKED"): the frames and
-the sets of the stronger form (FURTHER_SETS) are written to further.json beside part.json, in part.json's own words,
-and part.json names none of them: the game's packer reads part.json alone, so they are in no pack before a scene
-draws them. Every tool of this folder and the code's own readers read the two files as
-one (src/world/bodies/big/whole-part.mjs). They move into part.json, by emptying FURTHER_SETS, in the round in
-which the scene shows the stronger form and the sheets' builder packs it."""
+The scene draws both forms. Keep the stronger frames and sets last, matching the
+former part.json + further.json order used by the painter's key and top tables."""
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SPEC = json.load(open(os.path.join(HERE, 'keys.json')))
 INDEX = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
 BODY_ID, FORM, CLASS = 'enemy_la1_skull_banner_warchief', 'boss', 'Boss'
-FURTHER_SETS = ('dreadentry', 'muster-tell', 'muster-strike')   # the stronger form's clips: written to further.json
+STRONGER_SETS = ('dreadentry', 'muster-tell', 'muster-strike')
 
 
 def drawn_length():
@@ -35,13 +31,12 @@ def drawn_length():
     raise SystemExit('the plan gives no drawn length for ' + CLASS)
 
 
-def further_set(clip):
-    """Whether a clip is of the stronger form: its frames stand in further.json, not in part.json."""
-    return clip in FURTHER_SETS
+def stronger_set(clip):
+    return clip in STRONGER_SETS
 
 
-def is_further(name):
-    return further_set((name[len('edge-'):] if name.startswith('edge-') else name).rsplit('-', 1)[0])
+def stronger_frame(frame):
+    return stronger_set(frame['name'].removeprefix('edge-').rsplit('-', 1)[0])
 
 
 def main():
@@ -77,27 +72,12 @@ def main():
         'frames': frames,
         'looks': [{'kind': 'enemy', 'look': BODY_ID, 'form': FORM, 'sets': sets}],
     }
-    # the stronger form's frames and sets stand aside, in the file the packer does not read
-    further = {
-        'note': 'MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json\'s own words. '
-                'The game\'s packer reads part.json alone, so these are in no pack (the lead\'s ruling of Dec 5, 2026, 8:48 PM MT: '
-                'nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.',
-        'part': part['part'],
-        'frames': [f for f in frames if is_further(f['name'])],
-        'sets': {clip: keys for clip, keys in sets.items() if further_set(clip)},
-    }
-    part['frames'] = [f for f in frames if not is_further(f['name'])]
-    part['looks'][0]['sets'] = {clip: keys for clip, keys in sets.items() if not further_set(clip)}
+    # Stable partition: do not change the order within either form.
+    part['frames'] = sorted(frames, key=stronger_frame)
+    part['looks'][0]['sets'] = {clip: sets[clip] for clip in sorted(sets, key=stronger_set)}
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
-    aside = os.path.join(HERE, 'further.json')
-    if further['frames']:
-        with open(aside, 'w') as f:
-            json.dump(further, f, indent=2)
-            f.write('\n')
-    elif os.path.exists(aside):
-        os.remove(aside)
     print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line)
 
 
