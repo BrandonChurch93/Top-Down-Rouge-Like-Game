@@ -48,8 +48,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
   const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
-  // The scene omits picture for phase one. A lord's entry warning is 'entry';
-  // only the attack telegraph is 'tell'. Keep the base foot pivot during it.
+  // Only 'tell' warns of an attack; 'entry' is the ring warning. Picture 2
+  // means a stronger ordinary boss, not a second phase, so it still uses the tell.
+  const canTell = lord ? item.picture === undefined || item.picture === 1 : item.form === 'boss';
   let anchor = frame;
   if (lord && (item.picture === 2 || item.picture === 3)) {
     const phaseKey = key + '_phase' + item.picture;
@@ -59,7 +60,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       frame = cut;
       anchor = cut;
     }
-  } else if (lord && !dead && item.state === 'tell' && (item.picture === undefined || item.picture === 1)) {
+  } else if (canTell && !dead && item.state === 'tell') {
     const tellKey = key + '_tell';
     const cut = frameInfo(tellKey);
     if (cut && cut.w > 0 && cut.h > 0) {
