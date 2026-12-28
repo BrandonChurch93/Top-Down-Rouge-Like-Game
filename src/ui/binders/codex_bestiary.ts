@@ -24,7 +24,7 @@ import { layPointedRules } from '../pointed-rule';
 export const screens = ['codex_bestiary'] as const;
 
 /** What the tab shows: the wallet, the bodies met, and how many of each were slain (none where no tally is known). */
-export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; opened?: string; land?: string }
+export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; escaped?: Readonly<Record<string, number>>; opened?: string; land?: string }
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.193, "header 5 of
@@ -44,10 +44,10 @@ export function shownView(): BestiaryView {
  * the Bestiary's own order.
  */
 export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
-  // STAND-IN: the menus' shared type names the achievements of `records` alone (src/ui/binders/g2/account.ts, `Kept`); the save keeps the Bestiary's tallies beside them.
-  const tallies = (account.records as { bestiary?: Readonly<Record<string, number>> }).bestiary ?? {};
+  const { bestiary: tallies = {}, escaped } = account.records;
   return {
-    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined), slain: { ...tallies },
+    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined && (tallies[id] !== 0 || !isRunner(id))), slain: { ...tallies },
+    ...(escaped === undefined ? {} : { escaped }),
     ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
   };
 }
@@ -74,6 +74,7 @@ const cellOf = (id: string, cell: string): string | null => {
 };
 /** The land of a body, by its code (the catalogue's cell). */
 export const landOf = (id: string): string | null => cellOf(id, LAND);
+const isRunner = (id: string): boolean => cellOf(id, KIND) === 'Boss: Runner';
 /** The kind of a body, as the catalogue's cell opens: Regular, Named elite, Giant, Boss or Lord. */
 export const kindOf = (id: string): string | null => cellOf(id, KIND)?.split(':')[0]!.trim() ?? null;
 const [REGULAR, ELITE, LORD] = ['enemy_la1_boar_raider', 'enemy_la1_ironclad_captain', 'enemy_la1_castellan_vane'].map((id) => kindOf(id)) as [string, string, string];
@@ -907,6 +908,19 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   const reopened = !locked && entry !== null && sample !== null && entry !== sample;
   if (reopened) retarget(elements, sample, entry);
   if (locked && sample !== null) veil(elements, entry);
+  const slain = named(elements, 'slain');
+  if (slain !== null && entry !== null) {
+    if (!locked) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
+    const escapes = view.escaped?.[entry] ?? 0;
+    if (escapes > 0 && isRunner(entry)) {
+      // G4: the lock's silhouette stays; only a true kill earns the portrait and lore.
+      const record = `ESCAPED ${count(escapes)}`;
+      const both = `${saidBy(slain)} · ${record}`;
+      const wraps = room && (wordWidth(slain, room, both) ?? 0) > slain.box![W]!;
+      setText(slain, locked ? record : wraps ? `${saidBy(slain)} ${record}` : both);
+      if (room) growOwnWords(elements, room, el => el === slain);
+    }
+  }
   if (room !== undefined && (reopened || relanded)) {
     if (reopened) settlePhases(elements, room);
     growOwnWords(elements, room, isOwn, composed);
@@ -920,8 +934,6 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   for (const [held, foot] of feet) if (typeof held.content_h === 'number') held.content_h += footIn(held) - foot;
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
-  const slain = named(elements, 'slain');
-  if (slain !== null && entry !== null && !locked) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
   return picked;
 }
 

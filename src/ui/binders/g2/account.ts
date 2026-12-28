@@ -24,7 +24,7 @@ export interface Kept {
    * land's code, each in the unit the save keeps it in), read by the Land view (../land_view.ts `viewOf`).
    * Optional as `bestiary` is.
    */
-  records: { achievements: Readonly<Account['records']['achievements']>; bestiary?: Readonly<Account['records']['bestiary']>; longest?: Readonly<Account['records']['longest']>; lord_best?: Readonly<Account['records']['lord_best']> };
+  records: { achievements: Readonly<Account['records']['achievements']>; bestiary?: Readonly<Account['records']['bestiary']>; escaped?: Readonly<Record<string, number>>; longest?: Readonly<Account['records']['longest']>; lord_best?: Readonly<Account['records']['lord_best']> };
   ranks: Readonly<Account['ranks']>;
   purchases: Readonly<Account['purchases']>;
   /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */
