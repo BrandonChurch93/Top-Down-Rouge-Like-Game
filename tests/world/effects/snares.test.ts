@@ -28,6 +28,10 @@ import { MAW_CUT, MAW_FORM, MAW_FRAME, MAW_PART, MAW_PART_SETTING, SNARES, SNARE
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { bodyId, enemies } from '../../../src/sim/enemies/index';
+import { weapons as combat } from '../../../src/sim/weapons/index';
+import { checkRows, ridden, runWhile, weaponFixture } from '../../sim/weapons/helper';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -245,7 +249,7 @@ describe('the Iron Snares in the game\'s register', () => {
 });
 
 describe('a waiting snare', () => {
-  it('IS THE TRAP ITSELF, on the rules\' place: one picture, the trap for the base form and the Maw\'s jaws evolved, as large as the pack holds it and never larger (the trap\'s iron stands inside the circle that springs it; the jaws inside the circle they bite in), and no coded shape', () => {
+  it('fits both painted irons to the trigger rather than the larger bite, with no coded shape', () => {
     for (const [form, frame] of [['base', SNARE_FRAME], [MAW_FORM, MAW_FRAME]] as const) {
       const l = lay(waiting(ARMED_AT + 30, { form }), ARMED_AT + 30);
       expect(l.parts, form).toEqual([]);
@@ -253,7 +257,9 @@ describe('a waiting snare', () => {
       const p = l.pics[0]!, whole = FRAMES.get(frame)!;
       expect(p.frame).toBe(frame);
       expect([p.x, p.y]).toEqual([AT.x, AT.y]);
-      expect(near(Math.abs(p.sx), whole.wL) && near(p.sy, whole.hL), form).toBe(true);
+      const scale = frame === MAW_FRAME ? TRIGGER/JAWS : 1;
+      expect(near(Math.abs(p.sx), whole.wL*scale) && near(p.sy, whole.hL*scale), form).toBe(true);
+      expect(radiusOf(p)).toBeLessThanOrEqual(TRIGGER);
       expect([p.ax, p.ay]).toEqual([whole.ax, whole.ay]);
       expect(p.rot).toBe(0);
       expect(p.tint).toBe(0xffffff);
@@ -308,12 +314,13 @@ describe('the snap', () => {
     expect(SNARES.shut).toBeLessThan(1);
     expect(SNARES.shut).toBeGreaterThan(0);
   });
-  it('THROWS AN OPEN BURST out of the trap to the circle that hits, and not past it: strokes of the trap\'s own iron from the circle that springs it outward, their reach growing over the live ticks to the snap\'s radius on the last (what is drawn is what hits; Area scales it with the circle)', () => {
+  it('shows the entire snap on every damaging tick while the iron splinters travel outward', () => {
     let last = 0;
     for (let k = 0; k < HIT; k++) {
       const l = lay(sprung(), SPRUNG + k);
       expect(l.parts.length, `${k}`).toBeGreaterThan(0);
-      const r = reach(l);
+      expect(l.parts.filter(p => p.shape === 'sector').map(p => p.sx)).toEqual(Array(SNARES.spokes).fill(SNAP));
+      const r = reach({ pics: [], parts: l.parts.filter(p => p.shape === 'fade') });
       expect(r, `${k}`).toBeGreaterThan(last);
       expect(r, `${k}`).toBeLessThanOrEqual(SNAP * 1.02);
       last = r;
@@ -367,7 +374,8 @@ describe('the Maw of the Pit', () => {
       const p = lay(maw(), SPRUNG + k).pics[0]!;
       expect(p.frame).toBe(MAW_FRAME);
       const biting = k % GAP < HIT && Math.floor(k / GAP) < BITES;
-      expect(near(p.sy, whole.hL * (biting ? SNARES.shut : 1)), `${k}`).toBe(true);
+      expect(near(p.sy, whole.hL * TRIGGER/JAWS * (biting ? SNARES.shut : 1)), `${k}`).toBe(true);
+      expect(lay(maw(), SPRUNG+k).parts.some(part => part.shape === 'sector')).toBe(biting);
       if (biting && !was) shuts++;
       was = biting;
     }
@@ -396,6 +404,54 @@ describe('the Maw of the Pit', () => {
     for (let k = PULL; k < MAW_SPAN; k++) expect(lay(maw(), SPRUNG + k).parts.filter((p) => p.shape === 'fade' && Math.hypot(p.x - AT.x, p.y - AT.y) > JAWS * 1.6), `${k}`).toEqual([]);
     expect(PULL_R).toBeGreaterThan(JAWS);
   });
+});
+
+it.each(['base', 'evolved'] as const)('LA2.3 %s: the clipped iron, real root and first hit agree at the wall', form => {
+  const row = checkRows(SNARE_LOOK).find(r => r.form === form)!;
+  const f = weaponFixture(SNARE_LOOK, row.rank, form, { start: { level: 'LA2.3' }, modules: { enemies } });
+  const { state, ctx } = f;
+  const wall = state.rider.pos.x - TRIGGER;
+  const bounds = { x0: wall, x1: null, y0: null, y1: null };
+  state.field.bounds = bounds;
+  ridden(f, 1, 0);
+  runWhile(f, () => !state.shapes.some(s => s.phase === 'armed'));
+  const trap = state.shapes.find(s => s.shape.kind === 'circle' && near(s.shape.x-wall, TRIGGER))!;
+  if (trap.shape.kind !== 'circle') throw new Error('missing wall trap');
+  const { x, y } = trap.shape;
+  const spawn = (dx: number) => enemies.spawn(state, ctx, {
+    body: bodyId(f.data, 'LA2', 'Briar Thrall'), form: 'regular', pos: { x: x+dx, y },
+    hpMult: 1, hp: 1000, slot: -1,
+  });
+  const victim = spawn(0);
+  victim.targetable = false;
+  const model = new SceneModel();
+  function fire() {
+    combat.fire(state, ctx);
+    model.tick(state, ctx.takeEvents());
+    const shape = model.list(state, 0).find(i => i.kind === 'shape' && i.id === trap.id)!;
+    return lay({ ...shape, bounds }, state.clock.tick);
+  }
+  const waiting = fire();
+  expect(waiting.parts).toHaveLength(0);
+  expect(radiusOf(waiting.pics[0]!)).toBeLessThanOrEqual(TRIGGER);
+  const before = victim.hp;
+  victim.targetable = true;
+  const radius = (form === 'base' ? SNAP : JAWS)*state.build.derived.areaMult;
+  const edge = spawn(radius+victim.hurtRadius-.01);
+  const hp = edge.hp;
+  state.clock.tick++;
+  const live = fire();
+  expect(victim.hp).toBeLessThan(before);
+  expect(victim.status['rootUntil']).toBeGreaterThan(state.clock.tick);
+  expect(edge.hp).toBeLessThan(hp);
+  expect(live.pics[0]!.sy).toBeCloseTo(waiting.pics[0]!.sy*SNARES.shut);
+  expect(Math.max(...live.parts.filter(p => p.shape === 'sector').map(p => p.sx))).toBeCloseTo(radius);
+  for (const p of live.parts) {
+    const left = p.shape === 'sector'
+      ? x - p.sx*Math.cos(Math.max(0, Math.acos(-Math.cos(p.rot))-p.p0!))
+      : p.x - (Math.abs(Math.cos(p.rot)*p.sx)+Math.abs(Math.sin(p.rot)*p.sy))/2;
+    expect(left).toBeGreaterThanOrEqual(wall-1e-8);
+  }
 });
 
 describe('the rules of the plan on every state of both forms', () => {

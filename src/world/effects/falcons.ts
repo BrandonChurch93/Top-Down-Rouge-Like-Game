@@ -20,8 +20,8 @@
  * language, LEAD-RULINGS l.377). IN FLIGHT: the plan's shadow of a shot on the ground point, a trace in the
  * bird's own violet and pale back along its way (never past the perch it left: `arc`), and the bird, beak
  * first, lifted as a shot flies; it comes out of the storm over its first lengths of flight. THE STRIKE: the
- * bird on the foe over a crackle of storm light no wider than the circle that hits. LET GO: it swoops on along
- * its way and up and goes out over the time the scene lists it on. THE EAGLES' LIGHTNING: the Thunder Bell's
+ * bird over a crackle of storm light no wider than the circle that hits. LET GO: it climbs back toward
+ * the moving knight over the time the scene lists it on. THE EAGLES' LIGHTNING: the Thunder Bell's
  * bolt from the sky with its foot on the place, and crackles of the storm inside the lightning's own radius.
  *
  * NOT LAID, AND WHY: THE BIRDS THAT CIRCLE (l.766; SOUND.md l.317). The rules list no shape for a falcon that is
@@ -123,8 +123,6 @@ export const FALCONS = {
   /** The crackle laid twice, as the Thunder Bell's strike (open.ts, BELL): as paint at `body`, then as light, added, at `glow`. */
   body: 0.75,
   glow: 0.6,
-  /** PICK: let go, the bird swoops on this many strike radii along its way, and up by the rest of the height a shot flies at, while it goes out. */
-  awayR: 1.5,
   /** PICK: the Eagles' bolt from the sky stands at this share of the size the pack holds the Thunder Bell's at (a share of a dive's hit, l.780; never larger than its file). */
   boltScale: 0.75,
   /**
@@ -234,8 +232,10 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     if (item.state === FALCON_WAITS) return;
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
     const bright = clamp01(settings(sink).brightness);
-    // THE EAGLES' LIGHTNING, read as the share of its shown life that is spent.
-    if (!(item.size2 > 0) && item.stateSince !== undefined && item.until === item.stateSince) {
+    // A newly observed flight has no previous sample for velocity. Its distance from
+    // release still distinguishes it from a strike, even over an obstacle.
+    const flying = item.size2 > 0 || item.arc > 0;
+    if (!flying && item.stateSince !== undefined && item.until === item.stateSince) {
       const t = boltShare(item, sink);
       if (t > 1) return;
       const sky = book(EAGLE_BOLT), round = book(EAGLE_STRIKE);
@@ -266,9 +266,9 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     const r = item.size;
     const k = r / facts.partRadiusL;
     const height = settingNumber('shot_flight_height_L');
-    if (item.size2 > 0) {
+    if (flying) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
-      const way = item.angle;
+      const way = item.size2 > 0 ? item.angle : Math.atan2(item.y - item.y2, item.x - item.x2);
       // THE WORD OF `arc` ON A FLOWN CIRCLE (src/contracts/world.ts at `shape`, T55, restated by kit/REQUESTS.md R228, Dec 10, 2026): 0 is NOUGHT,
       // the tick of a turn or of the release: it has flown nothing, so it stands at the start of its ease and lays no trace; BELOW 0 is NOT TOLD
       // (its shape says no `sinceTurn`), "and the trace is then drawn as before the word": the bird whole and the trace at its whole length (PICK:
@@ -277,7 +277,7 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
       const on = told ? eased(item.arc / (FALCONS.easeR * r)) : 1;
       const bx = item.x, by = item.y - height * FALCONS.low;
       layShotShadow(sink, item.x, item.y, r, left * on, shadow(), FALCONS.shadowDiscs);
-      const long = told ? Math.min(item.arc, FALCONS.traceR * r) : FALCONS.traceR * r;
+      const long = item.size2 <= 0 ? 0 : told ? Math.min(item.arc, FALCONS.traceR * r) : FALCONS.traceR * r;
       const alpha = FALCONS.traceAlpha * left * on * bright;
       if (long > 0 && alpha > 0) {
         // the shape `fade` falls from its near end to nothing at its far end: the near end on the bird, the far
@@ -290,21 +290,22 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
       if (left * on > 0) layBird(sink, w, bx, by, k, way, left * on);
       return;
     }
-    // THE STRIKE at the foe, and the bird let go after it. The way the dive came in is not told on a circle of
-    // no flight: PICK, the way from the knight's shown place to the strike's (the perch it left stands a
-    // short way from him), and the bird swoops on along it.
-    const way = Math.atan2(item.y - item.y2, item.x - item.x2);
+    // Strike where the weapon landed, even if the target died. Only the bird
+    // returns; kept circles still give the current rider position in x2/y2.
+    const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const gone = item.endAt !== undefined;
     const opened = (item.until ?? now) - facts.hitTicks + 1;
     const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((now - opened) / (facts.hitTicks - 1));
-    const away = gone && item.keptUntil !== undefined ? eased(clamp01((now - item.endAt!) / (item.keptUntil - item.endAt! + 1))) : 0;
+    const home = item.endAt !== undefined && item.keptUntil !== undefined
+      ? eased((now - item.endAt) / Math.max(1, item.keptUntil - item.endAt)) : 0;
     const sx = item.x, sy = item.y - height * FALCONS.strikeLow;
     const crackle = book(w.crackle);
     if (crackle && crackle.wL > 0) {
       const c = ((2 * r * FALCONS.burst) / crackle.wL) * (FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent);
       twice(sink, w.crackle, crackle, sx, sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
     }
-    const go = FALCONS.awayR * r * away;
-    layBird(sink, w, sx + Math.cos(way) * go, sy + Math.sin(way) * go - height * (1 - FALCONS.strikeLow) * away, k, way, left);
+    const way = home > 0 ? Math.atan2(dy, dx) : Math.atan2(-dy, -dx);
+    const lift = height * (FALCONS.low - FALCONS.strikeLow);
+    layBird(sink, w, sx + dx * home, sy + (dy - lift) * home, k, way, left);
   };
 }

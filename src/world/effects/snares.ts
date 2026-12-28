@@ -18,8 +18,8 @@
  *     read back from `until` by the ticks a sprung snare of its form is live (the rules' own sum, from the data).
  *
  * WHAT IS LAID. THE TRAP ITSELF, the weapon's own icon cut by script (assets-src/fx-snare; evolved, the Maw's
- * jaws, assets-src/fx-maw), on the rules' place, as large as the pack holds it: its iron stands inside the circle
- * that springs it, the Maw's jaws inside the circle they bite in. IT LANDS over the rules' tell (it comes down
+ * jaws, assets-src/fx-maw), on the rules' place. Both irons fit the trigger, not the larger area of the bite.
+ * IT LANDS over the rules' tell (it comes down
  * onto its place and stands fainter until it arms) and stands whole once armed. PICK: this tell IS drawn, where
  * every other weapon's is not (weapons.ts, notTell): what is laid is no shape on the floor before a blow, it is
  * the trap, a thing the knight dropped, and the sound of its landing is the plan's (W029).
@@ -74,7 +74,7 @@ export const SNARES = {
   /** PICK: the strokes of the burst, evenly round; each as wide as this share of the iron's radius. */
   spokes: 8,
   spokeWide: 0.16,
-  /** PICK: on the snap's first tick the burst reaches this share of the way from the iron to the circle that hits; on its last, the whole. */
+  /** Iron splinters follow the full-reach wedges over the ticks of a snap. */
   burstFrom: 0.4,
   /** PICK: a wedge of dark iron between two strokes: this share of the half angle between them, at this share of the strokes' strength. */
   wedge: 0.5,
@@ -113,6 +113,24 @@ function turnOf(id: number): number {
   return (v - Math.floor(v)) * TURN;
 }
 
+// Limit a radial stroke by the inner wall faces, allowing for its half
+// width. For a wedge, bound the outward projection of its whole arc.
+function reach(item: WorldItem, angle: number, radius: number, pad: number, half = 0): number {
+  const b = item.bounds;
+  if (!b) return radius;
+  const dx = Math.cos(angle), dy = Math.sin(angle);
+  const limit = (gap: number, dir: number) => {
+    if (gap >= radius+pad) return;
+    const outward = half ? Math.cos(Math.max(0, Math.acos(dir)-half)) : dir;
+    if (outward > 0) radius = Math.min(radius, (gap-pad)/outward);
+  };
+  if (b.x0 !== null) limit(item.x-b.x0, -dx);
+  if (b.x1 !== null) limit(b.x1-item.x, dx);
+  if (b.y0 !== null) limit(item.y-b.y0, -dy);
+  if (b.y1 !== null) limit(b.y1-item.y, dy);
+  return radius;
+}
+
 /**
  * The painter of the look's one circle. It reads the item and the sink and nothing else. `settings`: the
  * player's Effect brightness, which the burst and the pull answer to (an effect, BALANCE-weapons.md l.1209);
@@ -128,7 +146,8 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const frame = jaws ?? book(SNARE_FRAME);
     if (!frame) return;
     const name = jaws ? MAW_FRAME : SNARE_FRAME;
-    const ironR = jaws ? facts.mawRadiusL : facts.trapRadiusL;
+    const ironR = Math.min(item.size, facts.trapRadiusL);
+    const scale = ironR / (jaws ? facts.mawRadiusL : facts.trapRadiusL);
     const left = ringLeft(item, sink);
     if (!(left > 0) || !(most > 0)) return;
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
@@ -136,14 +155,16 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     // one trap lies the other way round than its neighbour (the picture mirrored about its own middle)
     const side = (Number(item.id) || 0) % 2 === 0 ? 1 : -1;
     const iron = (y: number, high: number, alpha: number): void => {
-      if (alpha > 0) sink.picture(name, item.x, y, frame.wL * side, frame.hL * high, 0, WHITE, alpha, frame.ax, frame.ay, false);
+      if (alpha > 0) sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
     };
 
     if (item.state === 'tell') {
       // LANDING: down onto its place out of nothing, then still and faint until it arms.
       const u = facts.armTicks > 1 ? clamp01((now - born) / (facts.armTicks - 1)) : 1;
       const down = SNARES.land > 0 ? eased(clamp01(u / SNARES.land)) : 1;
-      iron(item.y - ironR * SNARES.dropR * (1 - down), 1, most * SNARES.unarmed * Math.max(down, 1 / Math.max(1, facts.armTicks)) * left);
+      const top = item.bounds?.y0;
+      const y = item.y - ironR * SNARES.dropR * (1 - down);
+      iron(top == null ? y : Math.max(top + ironR, y), 1, most * SNARES.unarmed * Math.max(down, 1 / Math.max(1, facts.armTicks)) * left);
       return;
     }
     if (item.state === 'armed') {
@@ -166,22 +187,27 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const strength = most * bright * left;
     if (!(strength > 0)) return;
     const turn = turnOf(item.id);
-    // THE BURST: from the iron's circle out to the circle that hits, growing over the live ticks of the bite.
+    // The entire snap hurts on tick one. Only the loose splinters travel.
     const room = item.size - ironR;
     if (room > 0 && biting) {
       const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((into - bite * gap) / (facts.hitTicks - 1));
-      const long = room * (SNARES.burstFrom + (1 - SNARES.burstFrom) * spent);
-      const far = ironR + long;
+      const tip = ironR + room * (SNARES.burstFrom + (1 - SNARES.burstFrom) * spent);
+      const wide = ironR * SNARES.spokeWide;
       const between = TURN / SNARES.spokes;
+      const half = (between / 2) * SNARES.wedge;
       for (let k = 0; k < SNARES.spokes; k++) {
         const a = turn + k * between;
-        // the shape `fade` is strongest at its near end: on the iron's circle, and nothing at the far end
-        sink.add('fade', item.x + Math.cos(a) * (ironR + long / 2), item.y + Math.sin(a) * (ironR + long / 2), long, ironR * SNARES.spokeWide, a, SNARE_CUT.pale, strength);
-        sink.add('sector', item.x, item.y, far, far, a + between / 2, SNARE_CUT.dark, strength * SNARES.wedgeAlpha, (between / 2) * SNARES.wedge, ironR / far);
+        const edge = a + between/2;
+        const far = reach(item, edge, item.size, 0, half);
+        if (far > ironR) sink.add('sector', item.x, item.y, far, far, edge, k%2 ? SNARE_CUT.pale : SNARE_CUT.dark, strength * SNARES.wedgeAlpha, half, ironR / far);
+        // Leave the radial gaps for the inward pull on evolved bites.
+        if (maw) continue;
+        const long = reach(item, a, Math.sqrt(tip*tip-wide*wide/4), wide/2) - ironR;
+        if (long > 0) sink.add('fade', item.x + Math.cos(a) * (ironR + long / 2), item.y + Math.sin(a) * (ironR + long / 2), long, wide, a, SNARE_CUT.pale, strength);
       }
     }
     // THE MAW'S PULL: strokes running in from the pull's radius toward the jaws, for the ticks of the pull.
-    const way = facts.pullRadiusL - ironR;
+    const way = facts.pullRadiusL - facts.mawRadiusL;
     if (maw && !gone && way > 0 && facts.pullTicks > 1 && into < facts.pullTicks - 1) {
       const v = (into + 1) / facts.pullTicks;
       const head = facts.pullRadiusL - way * eased(v);
@@ -190,8 +216,10 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       if (long > 0 && thin > 0) {
         const between = TURN / SNARES.streaks;
         for (let k = 0; k < SNARES.streaks; k++) {
-          const a = turn + (k + 0.5) * between;
-          sink.add('fade', item.x + Math.cos(a) * (head + long / 2), item.y + Math.sin(a) * (head + long / 2), long, ironR * SNARES.streakWide, a, k % 2 === 0 ? SNARE_CUT.pale : SNARE_CUT.dark, thin);
+          const a = turn + k * between;
+          const wide = ironR * SNARES.streakWide;
+          const len = reach(item, a, head+long, wide/2)-head;
+          if (len > 0) sink.add('fade', item.x + Math.cos(a) * (head + len / 2), item.y + Math.sin(a) * (head + len / 2), len, wide, a, k % 2 === 0 ? SNARE_CUT.pale : SNARE_CUT.dark, thin);
         }
       }
     }

@@ -39,6 +39,9 @@
  * names none of it). No added light. This file reads no clock and keeps no memory.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FIREBALL, FIREBALL_PART_SETTING, fireballBlast } from './open';
 import { FLAIL, FLAIL_PART } from './starters';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -108,9 +111,19 @@ export function isCometBall(item: WorldItem, facts: CometFacts): boolean {
  * painters, as the look `fireball` is laid: weapons.ts).
  */
 export function cometFlail(book: FrameBook, settings: SettingsOf, facts: CometFacts, blast: WorldPainter): WorldPainter {
+  const hitTicks = ticksOf(settingNumber('w_fireball_hit_s'));
+  const impact = fireballBlast(book, settings, settingNumber(FIREBALL_PART_SETTING));
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0)) return;
-    if (!isCometBall(item, facts)) { blast(item, sink); return; }
+    if (!isCometBall(item, facts)) {
+      // burst() takes every foe inside this particular circle on landing,
+      // not as the flame expands. Start at full reach, then keep the usual fade.
+      if (item.state === 'live' && item.endAt === undefined && item.until !== undefined && sink.now !== undefined
+        && sink.now < item.until + 1 - hitTicks + hitTicks * FIREBALL.fullBy) {
+        impact({ ...item, t: FIREBALL.fullBy }, sink);
+      } else blast(item, sink);
+      return;
+    }
     // iron is where the rules say and nowhere after
     if (item.endAt !== undefined || !(facts.partRadiusL > 0) || !(facts.ballRadiusL > 0)) return;
     const ball = book(COMET_BALL), wreath = book(COMET_WREATH), chain = book(`${FLAIL_PART}/chain`);
