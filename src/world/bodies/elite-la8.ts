@@ -1,11 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import type { FrameBook } from './regular';
+import { eliteRim, HIT_LOOK, hitLookOf, reducedHitTint } from './plan';
 
 const march = 'Cardinal Bastion March, Judicator of the Gate';
 const cross = 'Judgement Halberd-Cross, Judicator of the Gate';
 const staff = 'Resonant Chime-Staff, Chime Caller';
 const cadence = 'Harmonic Cadence, Chime Caller';
+let staffRim: ReturnType<typeof eliteRim> | undefined;
+let staffTint: ReturnType<typeof reducedHitTint> | undefined;
 
 /** The part shares the Caller's look, not its silhouette or facing. */
 export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): void {
@@ -22,7 +25,25 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
     sink.add('box', x + dx/2, y - .81*h + dy/2, Math.hypot(dx, dy), .018,
       Math.atan2(dy, dx), 0xffdf90, .85);
   }
+  // The gold is in the cut. Trace just the dark rim around the shaft and
+  // both open bells, not around the Caller's body or its Bell-Arc.
+  if (sink.shapeOf) {
+    const rim = staffRim ??= eliteRim();
+    const d = sink.pixelL ? rim.darkPx * sink.pixelL : rim.darkL;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      sink.shapeOf(key, x + d*Math.cos(a), y + d*Math.sin(a), cut.wL, h, 0, rim.darkRgb, 1, cut.ax, cut.ay);
+    }
+  }
   sink.picture(key, x, y, cut.wL, h, 0, 0xffffff, 1, cut.ax, cut.ay);
+  if (sounding && !live && sink.shapeOf && (it.flags & (FLAG.flash | FLAG.hitTint))) {
+    const hit = hitLookOf(sink.flashing, it.form);
+    const tint = staffTint ??= reducedHitTint();
+    const capped = hit === 'tint' || (it.flags & (FLAG.reduceMotion | FLAG.hitTint)) !== 0;
+    if (hit !== 'none' && (!capped || it.hitAt === undefined || (sink.now ?? it.hitAt) - it.hitAt < tint.ticks)) {
+      sink.shapeOf(key, x, y, cut.wL, h, 0, tint.rgb, capped ? tint.alpha : HIT_LOOK.onAlpha, cut.ax, cut.ay);
+    }
+  }
   if (!sounding) return;
   const start = it.stateSince ?? 0;
   const t = it.flags & FLAG.reduceMotion ? .5 :
