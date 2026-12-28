@@ -164,6 +164,13 @@
    "height": 729,
    "bytes": 873868,
    "sha256": "6f1bb479b6d6341f6e8d1e67d34704f467a6573ee4dd0e72586b8092bd30c89b"
+  },
+  {
+   "file": "arena-la8.webp",
+   "width": 54,
+   "height": 644,
+   "bytes": 38372,
+   "sha256": "b9b20ef51c013a39bbd39cea2d61f29b13d7f94eac0da65ef4fcfb2ab06a66a8"
   }
  ],
  "parts": {
@@ -209,6 +216,11 @@
    "pxPerL": 98.534446
   },
   "field-la8-tough": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "arena-la8": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5664,6 +5676,160 @@
     "pipeline/art/tough_la8.py",
     "assets-src/field-la8/regular/enemy_la8_dawn_lancer_tell.png"
    ]
+  },
+  "arena-la8/rim_0": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 73,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_2": {
+   "sheet": 21,
+   "x": 3,
+   "y": 143,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_3": {
+   "sheet": 21,
+   "x": 3,
+   "y": 213,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_4": {
+   "sheet": 21,
+   "x": 3,
+   "y": 283,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_5": {
+   "sheet": 21,
+   "x": 3,
+   "y": 353,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_6": {
+   "sheet": 21,
+   "x": 3,
+   "y": 423,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_7": {
+   "sheet": 21,
+   "x": 3,
+   "y": 493,
+   "w": 48,
+   "h": 64,
+   "wL": 0.487139,
+   "hL": 0.649519,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_8": {
+   "sheet": 21,
+   "x": 3,
+   "y": 591,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_9": {
+   "sheet": 21,
+   "x": 3,
+   "y": 619,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
+  },
+  "arena-la8/rim_10": {
+   "sheet": 21,
+   "x": 3,
+   "y": 563,
+   "w": 40,
+   "h": 22,
+   "wL": 0.405949,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/arena_la8.py"
+   ]
   }
  },
  "looks": [
@@ -6220,7 +6386,8 @@
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_tell.png": "269391198d13711a6a2da62a2f1930e387d430c784230a3a2adc3175ca58f69c",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_strike.png": "5eca25af39f786a3ff5cc9e13c97bd95121388a9f928d73a46b4377482504370",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_tell.png": "ba26684c9f78cd21881b6ee86427e3d1a9855c478ccfa17fa49464088f457d4b",
-  "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f"
+  "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
+  "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756"
  },
  "originals": {
   "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
@@ -6357,7 +6524,8 @@
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase2_tell.png": "269391198d13711a6a2da62a2f1930e387d430c784230a3a2adc3175ca58f69c",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_strike.png": "5eca25af39f786a3ff5cc9e13c97bd95121388a9f928d73a46b4377482504370",
   "assets-src/field-la8/chiefs/enemy_la8_the_dawn_archon_phase3_tell.png": "ba26684c9f78cd21881b6ee86427e3d1a9855c478ccfa17fa49464088f457d4b",
-  "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f"
+  "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
+  "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -6397,5 +6565,5 @@
    "memoryBytes": 5374188
   }
  },
- "memoryBytes": 59973628
+ "memoryBytes": 60112732
 }
