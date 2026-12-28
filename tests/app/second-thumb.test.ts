@@ -295,6 +295,22 @@ describe('pr482 (1), WHO CAN RIDE: only a thumb that lands in the low part of th
 });
 
 describe('064 rule 4: which thumb rides, among the thumbs that can', () => {
+  it('Right: aim works from the edge before Left: ride lands', () => {
+    const t = new touch.Thumbs(REACH, on, () => WIDE);
+    const edge = WIDE - 1;
+    t.lands(AIMER, edge, LOW, HIGH);
+    t.step(REST);
+    t.moves(AIMER, edge - OUTSIDE, LOW);
+    t.step(REST);
+    still(t.steer());
+    told(t.aim(), -1, 0);
+    t.lands(RIDER, LEFT, LOW, HIGH);
+    t.moves(RIDER, LEFT + OUTSIDE, LOW);
+    t.step(REST);
+    expect(t.steer().x).toBeGreaterThan(0);
+    told(t.aim(), -1, 0);
+  });
+
   it('a resting right thumb landed first: the next low left thumb rides, even when both drag before the next reading', () => {
     const t = thumbs();
     t.lands(AIMER, RIGHT, LOW, HIGH);

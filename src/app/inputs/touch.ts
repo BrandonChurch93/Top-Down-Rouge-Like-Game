@@ -260,7 +260,9 @@ export class Thumbs {
   /** `at`: where the aim thumb is now, for its drawn knob (rule 7); the direction is not read from it. */
   private aimer: { id: number; anchor: Place; at: Place; dir: Place | null } | null = null;
   /** `reachPx`, `read`: as the stick's. `read` is asked the flag of the second thumb too, at each step. */
-  constructor(reachPx: number, private readonly read: ReadSetting) { this.stick = new TouchStick(reachPx, read); }
+  constructor(reachPx: number, private readonly read: ReadSetting, private readonly widthPx?: () => number) {
+    this.stick = new TouchStick(reachPx, read);
+  }
   /** The radius of the player's size of the stick, for both thumbs (rule 5: "Its dead zone and its size are those of the touch control"). */
   fit(pxPerPt: number): void { this.stick.fit(pxPerPt); }
   /**
@@ -270,6 +272,12 @@ export class Thumbs {
    * it is passed over from its landing on, and it rides if it is the one to ride, as it did.
    */
   lands(id: number, x: number, y: number, heightPx: number, onButton = false): void {
+    // “Left: ride / Right: aim” applies even before the riding thumb lands.
+    // Choose by the landing, not later moves across the middle of the glass.
+    if (!onButton && this.widthPx && x >= this.widthPx() / 2 && String(this.read(SECOND_THUMB)) === flagWords()[0]) {
+      if (!this.aimer) this.aimer = { id, anchor: { x, y }, at: { x, y }, dir: null };
+      return;
+    }
     this.laid.push({ id, x, y, landed: { x, y }, low: y >= stickZoneTop(heightPx), trail: [], passed: onButton });
   }
   moves(id: number, x: number, y: number, aim?: GlassAim): void {
@@ -321,7 +329,7 @@ export class Thumbs {
   step(restAt: Place): void {
     const on = String(this.read(SECOND_THUMB)) === flagWords()[0];
     if (!on) this.aimer = null;
-    if (on && this.provisional !== null && this.stick.pointer === this.provisional && this.laid.length) {
+    if (on && !this.aimer && this.provisional !== null && this.stick.pointer === this.provisional && this.laid.length) {
       const anchor = this.stick.middle(), at = this.stick.finger();
       if (anchor && at && this.laid.some(t => t.trail !== null && t.low && !t.passed && t.landed.x < anchor.x)) {
         // Both may have dragged since the last reading. Keep the right thumb's original anchor and

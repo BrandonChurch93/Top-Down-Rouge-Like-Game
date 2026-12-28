@@ -542,7 +542,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // that steps nothing (the lead's pr506 (2) of Dec 16, 2026: "one reading of the devices by the page, once a
   // picture, the idle picture too"). The 1 is the stick's radius before it is fitted, the figure `playerStick`
   // gave it (src/app/inputs/touch.ts); the fit follows where a finger lands and where the ride goes on.
-  const thumbs = new Thumbs(1, (name) => core.store.setting(name));
+  const thumbs = new Thumbs(1, (name) => core.store.setting(name), () => core.window().width);
   const stick = thumbs.stick;
   const thumbWire = new ThumbWire(thumbs, {
     rest: () => { restOfThumbs(); },
