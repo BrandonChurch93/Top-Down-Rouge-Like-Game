@@ -131,10 +131,10 @@
   },
   {
    "file": "field-la7-phases.webp",
-   "width": 636,
-   "height": 326,
-   "bytes": 204968,
-   "sha256": "e0f8da5fef6c20dd0e5fc8ed6d95a9fbf3bee2395a7c125cb11e5633c915f21d"
+   "width": 1131,
+   "height": 652,
+   "bytes": 647726,
+   "sha256": "e589d48885d169ebf6a5508948a5ac99bc4b5695ff258c48bc382ad37b243399"
   }
  ],
  "parts": {
@@ -4028,7 +4028,7 @@
   },
   "field-la7/enemy_la7_the_gloaming_queen_phase2": {
    "sheet": 16,
-   "x": 3,
+   "x": 274,
    "y": 3,
    "w": 206,
    "h": 320,
@@ -4042,7 +4042,7 @@
   },
   "field-la7/enemy_la7_the_gloaming_queen_phase3": {
    "sheet": 16,
-   "x": 215,
+   "x": 486,
    "y": 3,
    "w": 206,
    "h": 320,
@@ -4056,7 +4056,7 @@
   },
   "field-la7/enemy_la7_the_gloaming_queen_tell": {
    "sheet": 16,
-   "x": 427,
+   "x": 698,
    "y": 3,
    "w": 206,
    "h": 320,
@@ -4066,6 +4066,90 @@
    "ay": 1,
    "from": [
     "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_briar_boggart_tell": {
+   "sheet": 16,
+   "x": 156,
+   "y": 329,
+   "w": 320,
+   "h": 304,
+   "wL": 3.247595,
+   "hL": 3.085215,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_deaths_head_moth_tell": {
+   "sheet": 16,
+   "x": 808,
+   "y": 329,
+   "w": 320,
+   "h": 232,
+   "wL": 3.247595,
+   "hL": 2.354507,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_hob_horse_thief_tell": {
+   "sheet": 16,
+   "x": 482,
+   "y": 329,
+   "w": 320,
+   "h": 290,
+   "wL": 3.247595,
+   "hL": 2.943133,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_hollow_herald_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 329,
+   "w": 147,
+   "h": 320,
+   "wL": 1.491864,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_lantern_courtier_tell": {
+   "sheet": 16,
+   "x": 910,
+   "y": 3,
+   "w": 193,
+   "h": 320,
+   "wL": 1.958706,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_tell.png"
+   ]
+  },
+  "field-la7/enemy_la7_spore_duchess_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_tell.png"
    ]
   }
  },
@@ -4547,7 +4631,13 @@
   "assets-src/walls-la7/part.json": "73ce29dc6352abf2f7143baa1839d4632c1e6474e18e1af998cc90a3f0820918",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2.png": "568cebcac2d0cf3932cb3ec7c4e328b9ded719c76589a41c8d8a2f93e7a37797",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png": "efe0e8e0a00c774f3fd9cfd1de759c86ccdb59a1739fb7f1f81980022ffbc5f0",
-  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_tell.png": "0f0920c0538cadcb1fcbebeef5f29489237de7e77c1f7b993b1a47dcd781213f"
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_tell.png": "0f0920c0538cadcb1fcbebeef5f29489237de7e77c1f7b993b1a47dcd781213f",
+  "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_tell.png": "a3907a69caec45d9a7188f4f220f26fe522199d0f66372bc6bbb70c9a728a978",
+  "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_tell.png": "8eb9b069da7b38923acf55d144bed4207aac3176c9567fee5332c44e81794a1d",
+  "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_tell.png": "af2a61f157e59c148cdd5316daf2b36a934ea4fa7de6f0a73d667d8fadc0486a",
+  "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_tell.png": "bff9ae6568cf440debbd81482e8adaede2d391791924a13c710ec1965cb50c7c",
+  "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_tell.png": "af2d0d82a86b55ed7e3dfe1090ffe31ce8a613a014564fe84ec9c316e7e06a4d",
+  "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_tell.png": "079da1c2cb06f5def69b2c11c46e430b0cf3415bbf76803a94d5ddc16a46dd9e"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -4611,7 +4701,13 @@
   "assets-src/walls-la7/original/la7.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase2.png": "568cebcac2d0cf3932cb3ec7c4e328b9ded719c76589a41c8d8a2f93e7a37797",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png": "efe0e8e0a00c774f3fd9cfd1de759c86ccdb59a1739fb7f1f81980022ffbc5f0",
-  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_tell.png": "0f0920c0538cadcb1fcbebeef5f29489237de7e77c1f7b993b1a47dcd781213f"
+  "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_tell.png": "0f0920c0538cadcb1fcbebeef5f29489237de7e77c1f7b993b1a47dcd781213f",
+  "assets-src/field-la7/chiefs/enemy_la7_briar_boggart_tell.png": "a3907a69caec45d9a7188f4f220f26fe522199d0f66372bc6bbb70c9a728a978",
+  "assets-src/field-la7/chiefs/enemy_la7_deaths_head_moth_tell.png": "8eb9b069da7b38923acf55d144bed4207aac3176c9567fee5332c44e81794a1d",
+  "assets-src/field-la7/chiefs/enemy_la7_hob_horse_thief_tell.png": "af2a61f157e59c148cdd5316daf2b36a934ea4fa7de6f0a73d667d8fadc0486a",
+  "assets-src/field-la7/chiefs/enemy_la7_hollow_herald_tell.png": "bff9ae6568cf440debbd81482e8adaede2d391791924a13c710ec1965cb50c7c",
+  "assets-src/field-la7/chiefs/enemy_la7_lantern_courtier_tell.png": "af2d0d82a86b55ed7e3dfe1090ffe31ce8a613a014564fe84ec9c316e7e06a4d",
+  "assets-src/field-la7/chiefs/enemy_la7_spore_duchess_tell.png": "079da1c2cb06f5def69b2c11c46e430b0cf3415bbf76803a94d5ddc16a46dd9e"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -4642,5 +4738,5 @@
    "memoryBytes": 7434240
   }
  },
- "memoryBytes": 38838448
+ "memoryBytes": 40958752
 }

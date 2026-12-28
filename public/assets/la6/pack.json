@@ -131,10 +131,10 @@
   },
   {
    "file": "field-la6-phases.webp",
-   "width": 977,
-   "height": 172,
-   "bytes": 167098,
-   "sha256": "1810f5dee0b7ec48863ae155541138444fcff062a9ee35917086b535911d29ac"
+   "width": 978,
+   "height": 772,
+   "bytes": 750632,
+   "sha256": "b46fd646fed2bba0ab6e40e18bad5d2b3356ed01cedd24e72354e489a357b290"
   }
  ],
  "parts": {
@@ -3777,7 +3777,7 @@
   "field-la6/enemy_la6_the_ashen_monarch_phase2": {
    "sheet": 16,
    "x": 3,
-   "y": 3,
+   "y": 603,
    "w": 320,
    "h": 166,
    "wL": 3.247595,
@@ -3791,7 +3791,7 @@
   "field-la6/enemy_la6_the_ashen_monarch_phase3": {
    "sheet": 16,
    "x": 329,
-   "y": 3,
+   "y": 603,
    "w": 320,
    "h": 166,
    "wL": 3.247595,
@@ -3805,7 +3805,7 @@
   "field-la6/enemy_la6_the_ashen_monarch_tell": {
    "sheet": 16,
    "x": 655,
-   "y": 3,
+   "y": 603,
    "w": 319,
    "h": 166,
    "wL": 3.237447,
@@ -3814,6 +3814,90 @@
    "ay": 1,
    "from": [
     "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_ashen_tithe_rider_tell": {
+   "sheet": 16,
+   "x": 526,
+   "y": 3,
+   "w": 320,
+   "h": 273,
+   "wL": 3.247595,
+   "hL": 2.770605,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_basalt_behemoth_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_ember_wyrm_tell": {
+   "sheet": 16,
+   "x": 655,
+   "y": 329,
+   "w": 320,
+   "h": 213,
+   "wL": 3.247595,
+   "hL": 2.161681,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_marshal_of_ruin_tell": {
+   "sheet": 16,
+   "x": 306,
+   "y": 3,
+   "w": 214,
+   "h": 320,
+   "wL": 2.171829,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_ruin_arbalester_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 329,
+   "w": 320,
+   "h": 268,
+   "wL": 3.247595,
+   "hL": 2.719861,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_twin_forge_wardens_tell": {
+   "sheet": 16,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_tell.png"
    ]
   }
  },
@@ -4273,7 +4357,13 @@
   "assets-src/walls-la6/part.json": "3d207f3d09ccae9fc6779a50c61facb8a0983245c88cb7f89c6a60e075c7fc1f",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2.png": "645bba5c33ee042c1a3632be9e93502c412abd34d8512d3b27475582d04bbda8",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953",
-  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3"
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3",
+  "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_tell.png": "167555208d1372916b4aa2558f6860eaf6e8b5ee171524b3327cd480b5054ee8",
+  "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_tell.png": "a3358990855349da06562c48722bd09779ced296e07624547b5f8c8bda44a72a",
+  "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_tell.png": "d77a5744ddbdfb1a9f98f5a9ec775275169053bc159c0f84d45ed85a80d08ea9",
+  "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_tell.png": "396985890b4c74ca3fe7f5c73696a9e228128e0c68e253d035eaefafc17a39a2",
+  "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_tell.png": "239193e8794699d716d7b0fbbc453ada2bebdf70362c3096dd5102bca10f57d1",
+  "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_tell.png": "27e73bb3e2a8530df052c0dc35403843d0207a1fa674fb6032d8cccc7b146527"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -4344,7 +4434,13 @@
   "assets-src/walls-la6/original/citadel.png": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2.png": "645bba5c33ee042c1a3632be9e93502c412abd34d8512d3b27475582d04bbda8",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953",
-  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3"
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3",
+  "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_tell.png": "167555208d1372916b4aa2558f6860eaf6e8b5ee171524b3327cd480b5054ee8",
+  "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_tell.png": "a3358990855349da06562c48722bd09779ced296e07624547b5f8c8bda44a72a",
+  "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_tell.png": "d77a5744ddbdfb1a9f98f5a9ec775275169053bc159c0f84d45ed85a80d08ea9",
+  "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_tell.png": "396985890b4c74ca3fe7f5c73696a9e228128e0c68e253d035eaefafc17a39a2",
+  "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_tell.png": "239193e8794699d716d7b0fbbc453ada2bebdf70362c3096dd5102bca10f57d1",
+  "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_tell.png": "27e73bb3e2a8530df052c0dc35403843d0207a1fa674fb6032d8cccc7b146527"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -4375,5 +4471,5 @@
    "memoryBytes": 8816960
   }
  },
- "memoryBytes": 37598416
+ "memoryBytes": 39946304
 }
