@@ -207,22 +207,16 @@ describe('the Skull-Banner Warchief\'s painter', () => {
 });
 
 describe('his line, and his top', () => {
-  // The pack la1 of the T49 trial (06dea629, Dec 5, 2026) holds his part: he is the game's, and he waits no more.
-  // The keys his stronger form alone shows were painted after that pack: a further picture (FURTHER), laid only
-  // where the book holds it, which the pack does not owe.
-  it('is the game\'s: the pack on disk holds every frame of his part but his stronger form\'s, his line is one of BODIES and of TOPS, and he does not wait', () => {
+  it('ships both forms, stands in BODIES and TOPS, and does not wait', () => {
     const k = partKeys(P);
     const line = LINES.filter((l) => l.look === k.look && l.form === k.form);
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
     const part = (wholePart(P) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
-    const later = FURTHER.find((f) => f.look === k.look && f.form === k.form);
-    expect(later).toBeDefined();
-    const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));
-    expect(owed.length).toBeGreaterThan(0);
-    expect(owed.length).toBeLessThan(part.length);
-    expect(owed.filter((f) => !held.has(f))).toEqual([]);
+    expect(FURTHER.some((f) => f.look === k.look && f.form === k.form)).toBe(false);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
     expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(false);
     expect(BODIES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
     expect(TOPS.filter((t) => t.look === k.look && t.form === k.form)).toHaveLength(1);

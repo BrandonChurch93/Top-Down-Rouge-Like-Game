@@ -311,24 +311,16 @@ describe('the Powder-Badger\'s painter', () => {
 });
 
 describe('his line, and his top', () => {
-  // The pack la1 of agent/world-sheets-t51 f1b3788f (Dec 6, 2026, for T51) holds his part.json: he is the game's,
-  // and he waits no more. The keys his stronger form alone shows stand in further.json, which the packer does not
-  // read: a further picture (FURTHER), laid only where the book holds it, which the pack does not owe.
-  it('is the game\'s: the pack on disk holds every frame of his part but his stronger form\'s, his line is one of BODIES and of TOPS, and he does not wait', () => {
+  it('ships both forms, stands in BODIES and TOPS, and does not wait', () => {
     const k = partKeys(P);
     const line = LINES.filter((l) => l.look === k.look && l.form === k.form);
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(`public/assets/${line[0]!.pack}/pack.json`, 'utf8')) as { frames: Record<string, unknown> }).frames));
     const part = (wholePart(P) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
-    const later = FURTHER.find((f) => f.look === k.look && f.form === k.form);
-    expect(later).toBeDefined();
-    const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));
-    expect(owed.length).toBeGreaterThan(0);
-    expect(owed.length).toBeLessThan(part.length);
-    expect(owed.filter((f) => !held.has(f))).toEqual([]);
-    // the frames the packer reads are the owed ones, all of them and no other
-    expect(owed).toEqual((JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`));
+    expect(FURTHER.some((f) => f.look === k.look && f.form === k.form)).toBe(false);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
     expect(WAITING.some((w) => w.look === k.look && w.form === k.form)).toBe(false);
     expect(BODIES.filter((l) => l.look === k.look && l.form === k.form)).toHaveLength(1);
     expect(TOPS.filter((t) => t.look === k.look && t.form === k.form)).toHaveLength(1);

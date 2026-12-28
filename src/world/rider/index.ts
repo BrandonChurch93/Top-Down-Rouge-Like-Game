@@ -1259,15 +1259,22 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const open = wingOpen(swept);
     const up = pose.fall !== null ? 1 : wingRaised(pose.halted, pose.slack, item.gaitFrom, sink.now ?? 0);
     const lifted = pose.halted ? up - 1 : up;
+    // The two plain rings share the rayed ring's moving socket, not its art.
+    // The first is worn before there are wings; the brighter one accompanies
+    // the folded wing. All three sit behind the rider and turn with the horse.
     const lift = (name: string): [string, number[], number] | null => {
-      if (holy < high.fromStage || !frames(`${MOUNT}/${name}`) || !frames(`${MOUNT}/${high.near}`)) return null;
+      if (!holy) return null;
+      const early = holy < high.fromStage;
+      if (early && name !== high.ring) return null;
+      const frame = early ? (holy < RIG_WING.fromStage ? 'thin-halo' : 'bright-halo') : name;
+      if (!frames(`${MOUNT}/${frame}`) || (!early && !frames(`${MOUNT}/${high.near}`))) return null;
       const beat = proof.sweep ?? high;
       const at = high.at[pose.state], stop = high.stop[name], sweep = beat.sweep[pose.state], more = beat.sweepStop[name];
       if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
       const [x, y, rot] = at[name] as [number, number, number];
       const [sx, sy, srot] = sweep[name] as [number, number, number];
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
-      return [name, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
+      return [frame, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
     };
     const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
     let wing = '';

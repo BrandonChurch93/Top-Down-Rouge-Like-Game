@@ -1,0 +1,203 @@
+{
+  "flags": {
+    "LA1": {
+      "cloth": 241,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA2": {
+      "cloth": 237,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA3": {
+      "cloth": 239,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA4": {
+      "cloth": 242,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA5": {
+      "cloth": 243,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA6": {
+      "cloth": 240,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA7": {
+      "cloth": 244,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    },
+    "LA8": {
+      "cloth": 243,
+      "pole": 22,
+      "size": [
+        327,
+        439
+      ]
+    }
+  },
+  "ground": {
+    "lip": 76,
+    "size": [
+      773,
+      561
+    ]
+  },
+  "roads": {
+    "computer:1.25:525": {
+      "box": [
+        267,
+        452,
+        1550,
+        402
+      ],
+      "file": "road.computer-1.25-525.webp"
+    },
+    "computer:1.5:519": {
+      "box": [
+        254,
+        477,
+        1550,
+        396
+      ],
+      "file": "road.computer-1.5-519.webp"
+    },
+    "computer:1:525": {
+      "box": [
+        278,
+        406,
+        1550,
+        402
+      ],
+      "file": "road.computer-1-525.webp"
+    },
+    "ipad:1.25:397": {
+      "box": [
+        172,
+        367,
+        821,
+        283
+      ],
+      "file": "road.ipad-1.25-397.webp"
+    },
+    "ipad:1.5:410.5": {
+      "box": [
+        173,
+        380,
+        901,
+        300
+      ],
+      "file": "road.ipad-1.5-410.5.webp"
+    },
+    "ipad:1.5:413": {
+      "box": [
+        173,
+        383,
+        901,
+        299
+      ],
+      "file": "road.ipad-1.5-413.webp"
+    },
+    "ipad:1:367.5": {
+      "box": [
+        169,
+        337,
+        834,
+        263
+      ],
+      "file": "road.ipad-1-367.5.webp"
+    },
+    "ipad:1:375.5": {
+      "box": [
+        169,
+        345,
+        834,
+        271
+      ],
+      "file": "road.ipad-1-375.5.webp"
+    },
+    "sideways_phone:1.25:393": {
+      "box": [
+        172,
+        229,
+        1949,
+        32
+      ],
+      "file": "road.sideways_phone-1.25-393.webp"
+    },
+    "sideways_phone:1.5:393": {
+      "box": [
+        172,
+        239,
+        2221,
+        32
+      ],
+      "file": "road.sideways_phone-1.5-393.webp"
+    },
+    "sideways_phone:1:393": {
+      "box": [
+        172,
+        224,
+        1717,
+        32
+      ],
+      "file": "road.sideways_phone-1-393.webp"
+    },
+    "upright_phone:1.25:349": {
+      "box": [
+        134,
+        322,
+        62,
+        1393
+      ],
+      "file": "road.upright_phone-1.25-349.webp"
+    },
+    "upright_phone:1.5:392.5": {
+      "box": [
+        120,
+        365,
+        63,
+        1698
+      ],
+      "file": "road.upright_phone-1.5-392.5.webp"
+    },
+    "upright_phone:1:344": {
+      "box": [
+        156,
+        317,
+        63,
+        1358
+      ],
+      "file": "road.upright_phone-1-344.webp"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+"""Add the available field cutouts after the base/floor packer. Requires Pillow with WebP.
+
+    python3 pipeline/art/field_pack.py la2 la5
+
+With no arguments, visit la2 through la8. Missing sources are not deletions:
+keep their existing atlas pixels for sparse or staggered deliveries.
+"""
+import argparse
+import hashlib
+import io
+import json
+import math
+import os
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+
+ROOT = Path(__file__).resolve().parents[2]
+LANDS = tuple(f"la{n}" for n in range(2, 9))
+CAPS = {"regular": 192, "chiefs": 320}
+PAD = 3
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def replace(path, data):
+    if path.exists() and path.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+    os.replace(tmp.name, path)
+
+
+def atlas(images):
+    """Try shelf widths in 32px steps, minimizing actual decoded area."""
+    ordered = sorted(images, key=lambda k: (-images[k].height, -images[k].width, k))
+
+    def layout(limit):
+        x = y = width = height = 0
+        points = {}
+        for key in ordered:
+            w, h = images[key].size
+            if x + w + 2 * PAD > limit:
+                x, y = 0, height
+            points[key] = (x + PAD, y + PAD)
+            x += w + 2 * PAD
+            width = max(width, x)
+            height = max(height, y + h + 2 * PAD)
+        return width, height, points
+
+    start = max(im.width for im in images.values()) + 2 * PAD
+    fits = (layout(w) for w in range(math.ceil(start / 32) * 32, 2049, 32))
+    width, height, points = min((r for r in fits if r[1] <= 2048),
+                                key=lambda r: (r[0] * r[1], max(r[:2])))
+    sheet = Image.new("RGBA", (width, height))
+    for key, xy in points.items():
+        sheet.paste(images[key], xy)
+    data = io.BytesIO()
+    sheet.save(data, "WEBP", lossless=True, method=5)
+    return sheet.size, points, data.getvalue()
+
+
+def build(root, land):
+    if land not in LANDS:
+        raise ValueError(land)
+    part = f"field-{land}"
+    source = root / "assets-src" / part
+    dest = root / "public/assets" / land
+    meta = dest / "pack.json"
+    target = dest / (part + ".webp")
+    pack = json.loads(meta.read_text())
+    if pack["pack"] != land or pack["format"] != "webp":
+        raise ValueError(f"unexpected pack: {meta}")
+    sheets = pack["sheets"]
+    index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
+    old = {k: f for k, f in pack["frames"].items() if k.startswith(part + "/")}
+    if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
+        raise ValueError(f"{part}: shared or mismatched sheet index")
+    dedicated = {r["look"] for r in pack["looks"] if r["kind"] == "enemy"}
+    groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
+    known = {key for name, group in groups.items()
+             if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
+    images, paths, hashes = {}, {}, {}
+    for folder, cap in CAPS.items():
+        for path in sorted((source / folder).glob("*.png")):
+            look = path.stem
+            if look not in known:
+                raise ValueError(f"unknown {land} enemy: {look}")
+            if look in dedicated:
+                continue
+            key = f"{part}/{look}"
+            if key in images:
+                raise ValueError(f"duplicate field look: {look}")
+            data = path.read_bytes()
+            with Image.open(io.BytesIO(data), formats=["PNG"]) as img:
+                rgba = img.convert("RGBA")
+            alpha = rgba.getchannel("A")
+            if alpha.getextrema()[0] or not alpha.getbbox():
+                raise ValueError(f"expected transparent cutout: {path}")
+            # The source canvas defines the foot position. Never recenter a weapon or tail.
+            rgba.thumbnail((cap, cap), Image.Resampling.LANCZOS)
+            images[key] = rgba
+            paths[key] = path.relative_to(root).as_posix()
+            hashes[paths[key]] = digest(data)
+
+    missing = [k for k in old if k not in images and k.split("/")[1] not in dedicated]
+    if missing:
+        data = target.read_bytes()
+        if digest(data) != sheets[index]["sha256"]:
+            raise ValueError(f"cannot preserve missing sources: damaged {target}")
+        with Image.open(io.BytesIO(data)) as prev:
+            for key in missing:
+                f = old[key]
+                x, y = f["x"], f["y"]
+                images[key] = prev.crop((x, y, x + f["w"], y + f["h"])).convert("RGBA")
+                paths[key], = f["from"]
+                hashes[paths[key]] = pack["originals"][paths[key]]
+    if not images and not old:
+        return 0
+
+    for key, frame in old.items():
+        del pack["frames"][key]
+        for filename in frame["from"]:
+            for table in ("sources", "originals"):
+                pack[table].pop(filename, None)
+    if images:
+        (w, h), points, data = atlas(images)
+        px = pack["pxPerL"]
+        pack["parts"][part] = {"sizeL": 1, "pxPerL": px, "edge": "baked"}
+        for key in sorted(images):
+            x, y = points[key]
+            fw, fh = images[key].size
+            pack["frames"][key] = dict(sheet=index, x=x, y=y, w=fw, h=fh,
+                                       wL=round(fw / px, 6), hL=round(fh / px, 6),
+                                       ax=0.5, ay=1, **{"from": [paths[key]]})
+        for table in ("sources", "originals"):
+            pack[table].update(sorted(hashes.items()))
+        # No group or look row: hold with the land, let the field painter select by look.
+        sheets[index:index + 1] = [dict(file=target.name, width=w, height=h,
+                                        bytes=len(data), sha256=digest(data))]
+        replace(target, data)
+    else:
+        # Every prior fallback now has a dedicated painter. Preserve other sheet references.
+        del pack["parts"][part]
+        sheets.pop(index)
+        for f in pack["frames"].values():
+            if f["sheet"] > index:
+                f["sheet"] -= 1
+        for group in pack.get("groups", {}).values():
+            group["sheets"] = [i - (i > index) for i in group["sheets"]]
+    pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in sheets)
+    replace(meta, (json.dumps(pack, indent=1, ensure_ascii=False) + "\n").encode())
+    if not images:
+        target.unlink(missing_ok=True)
+    return len(images)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lands", nargs="*", metavar="laN")
+    for name in parser.parse_args().lands or LANDS:
+        print(f"{name}: {build(ROOT, name)} field frames")

@@ -113,6 +113,12 @@ function anew(it: DrawItem, kind: DrawItem['kind'], e: Enemy): DrawItem {
   return it;
 }
 
+/** The three-tier banner becomes a separate enemy when planted. It still belongs to the same Warchief. */
+export function dreadStandard(e: Enemy, fight: State['boss']): boolean {
+  return e.form === PART_FORM && e.owner === 'boss' && fight?.stronger === true && fight.role === BOSS_FORM &&
+    (e.parent === undefined || e.parent === fight.enemyId) && bodyLook(e.body).id === 'enemy_la1_skull_banner_warchief';
+}
+
 /** The body's item as the scene lists it of a state it holds no memory of (model.ts, the loop of `bodies`). */
 function bodyItem(state: State, e: Enemy): DrawItem {
   const now = state.clock.tick;
@@ -134,7 +140,7 @@ function bodyItem(state: State, e: Enemy): DrawItem {
   if (e.carriesGold) it.flags |= FLAG.carriesGold;
   if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
   if (fight && fight.openIds !== undefined && fight.openIds.includes(e.id)) it.flags |= FLAG.open;
-  if (e.tougher === true) it.picture = FURTHER_PICTURE;
+  if (e.tougher === true || dreadStandard(e, fight)) it.picture = FURTHER_PICTURE;
   else if (fight && fight.enemyId === e.id && fight.role === LORD_ROLE && fight.phase !== undefined && fight.phase > FIRST_PICTURE) it.picture = fight.phase;
   // A boss that is no lord, in its stronger form (kit/REQUESTS.md R164; model.ts, pictureOf).
   else if (fight && fight.enemyId === e.id && fight.role !== LORD_ROLE && fight.stronger === true) it.picture = FURTHER_PICTURE;

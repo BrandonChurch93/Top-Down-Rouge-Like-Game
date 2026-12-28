@@ -144,11 +144,11 @@
     627,
     177
    ],
-   "stance": -290.7,
+   "stance": 8.7,
    "canvas": {
     "width": 1700,
     "height": 1000,
-    "footX": 700,
+    "footX": 1000,
     "footY": 900
    }
   },

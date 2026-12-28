@@ -341,8 +341,8 @@ export function standardLieKey(body: StandardBody, strong = false): string {
  * frame holds: still drawn down. It is drawn UP from its frame wherever his ring is shown at more than 72.0 px a
  * L; the iPad and the phones are not ridden (UNKNOWN). The whole cure is the key cut again at the planted key's
  * scale, which the kept sheet holds the px for: then this function answers 1 of itself and nothing is drawn up.
- * NOT CURED BY THIS: the stronger form's toppled key (`dreadlie-1`, in no pack: further.json) lies off its foot
- * on its canvas and is to be cut again before a player sees it; the rule is asked of it all the same.
+ * The stronger form's toppled key and edge use their own canvas anchor at the foot of the painted pole.
+ * Their shorter cut still needs the scale correction; the plain key's unit-scale bound does not apply.
  * CUT AGAIN SINCE (Dec 6, 2026: `lie-1` of `original/t2_standard.png`, by the planted figure of its own sheet):
  * MEASURED on the key, it reaches 721 px from its foot, as the planted key stands over its own; the px and the
  * cost named above are of the key before it. What this function answers of the keys as cut is held to 1 by the
