@@ -11,6 +11,7 @@ function gait(name: string, cycle: number, width = 1, rot = 0) {
 
 it('keeps both plants grounded and mirrors the upper body through the stride change', () => {
   for (const name of ['sand_skitterer', 'jackal_raider', 'sandstone_golem', 'dune_scorpion',
+    'sun_cult_archer', 'cinder_scarab', 'sand_wraith', 'mirage_priest', 'dune_wyrmling',
     'obsidian_scarab_guard', 'sun_priestess']) {
     expect(gait(name, 1)).toEqual(gait(name, 0));
     const poses = [0, .25, .5, .75].map(t => {
@@ -36,6 +37,25 @@ it('bounds higher than the low scuttle, delays the shield and loads both elites 
       expect(gait(name, plant + 2 / 6).dy).toBeLessThan(0);
     }
   }
+});
+
+it('keeps the smoking shell rigid and swings the wraith across its funnel without a second footfall', () => {
+  expect(gait('cinder_scarab', .25).to).toBeGreaterThan(-.45);
+  expect(gait('sand_wraith', 0).dx).toBeLessThan(0);
+  expect(gait('sand_wraith', .5).dx).toBeGreaterThan(0);
+  expect(gait('sand_wraith', .75).dy).toBeGreaterThan(0);
+  expect(gait('mirage_priest', .25).from).toBeLessThan(-.15);
+  expect(gait('sun_cult_archer', .25).to).toBeGreaterThan(-.6);
+});
+
+it('only carries the Wyrmling neck above the claws when surfaced and between cards', () => {
+  const look = 'enemy_la4_dune_wyrmling', key = 'field-la4/' + look;
+  const body = item('enemy', { look });
+  expect(gait('dune_wyrmling', .25).from).toBeLessThan(-.3);
+  expect(paceLA4({ ...body, pose: 'under' }, key, 1, 1, 0, .25)).toBeUndefined();
+  expect(paceLA4({ ...body, card: 'Erupt, Burrower' }, key, 1, 1, 0, .25)).toBeUndefined();
+  const roc = 'enemy_la4_desert_roc_chick';
+  expect(paceLA4({ ...body, look: roc }, 'field-la4/' + roc, 1, 1, 0, .25)).toBeUndefined();
 });
 
 it('leaves air and action cuts alone', () => {
