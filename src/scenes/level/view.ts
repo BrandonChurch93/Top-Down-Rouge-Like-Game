@@ -36,6 +36,7 @@ import { bendWeight, recoilBounds } from './bend';
 import { recoilChart, type RecoilChart } from './recoil';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
+import { paintsHeadDrop } from '../../world/floors/raised';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
 import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
 import type { DrawItem } from './kinds';
@@ -1322,7 +1323,7 @@ export class LevelView implements LevelScene {
           const fight = this.litState.boss;
           if (fight) {
             const head = seraphHead(fight);
-            if (head) paintSeraphHead(head, asWorldSink(sink));
+            if (head) paintSeraphHead(head, asWorldSink(sink), !paintsHeadDrop(this.model.landInHand()));
             const drum = looseDrum(fight);
             if (drum) paintLooseDrum(drum, asWorldSink(sink));
           }

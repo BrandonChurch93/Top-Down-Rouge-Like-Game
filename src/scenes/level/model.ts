@@ -99,6 +99,7 @@ import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
+import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
@@ -3862,9 +3863,10 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
+      if (it.what === 'block') it.dropLand = this.landCode;
       if (it.what === 'ridge' && this.reduceMotion) it.flags |= FLAG.reduceMotion;
       if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum'
-        || it.what === 'bramble' || it.what === 'mirror')
+        || it.what === 'bramble' || it.what === 'mirror' || it.what === 'stake' || it.what === 'disk')
         && lookFor('solid', BARRIER, it.what)) it.form = it.what;
       if (it.form === 'mirror' && this.fightNow && this.fightNow.own[SUN_MIRROR_FLANK_KEY] !== undefined) {
         const { mirrors, sight } = mirrorOwn(this.fightNow);
@@ -4158,6 +4160,9 @@ export class SceneModel {
     it.firstLightSpent = undefined;
     it.backdraftBloom = undefined;
     it.smashLand = undefined;
+    it.dropLand = undefined;
+    it.spillLand = undefined;
+    it.swingLand = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.raiseRise = undefined;
@@ -4400,9 +4405,8 @@ export class SceneModel {
     // AM MT, (4): the band under a pike row "lies flat under every body"): the same habit, each live barrier
     // the picture reaches listed once more with the foot's form, here, where a painter of its own answers for
     // the foot. With none the list holds no foot, and the picture is as it was.
-    // The Seraph's marble head and guard are drawn together on the arena floor.
-    // Keep the real collision body, but not a second generic block or its shadow.
-    const seraph = state.boss?.own[KEEP_THE_HEAD_KEY] !== undefined;
+    // The arena substitutes for a missing head painter, never for the guard or clock hand.
+    const seraph = state.boss?.own[KEEP_THE_HEAD_KEY] !== undefined && !paintsHeadDrop(this.landCode);
     const fieldBarriers = state.field.barriers;
     if (fieldBarriers !== undefined && fieldBarriers.length > 0) {
       const footPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
@@ -4437,6 +4441,7 @@ export class SceneModel {
         const it = this.item('solid', d.id, d.x, d.y, d.r);
         it.look = BARRIER;
         it.form = BARRIER_FOOT_FORM;
+        it.dropLand = this.landCode;
         it.x2 = d.hx;
         it.y2 = d.hy;
         it.state = BARRIER_FALLING;
@@ -4572,6 +4577,7 @@ export class SceneModel {
       it.t = clamp01((now + a - b.at) / goneTicks(b));
       it.state = b.state;
       it.what = b.what;
+      if (b.what === 'block') it.dropLand = this.landCode;
       // A block of the Skylord: the bag's own word of its end stands over the scene's reading of the two
       // ticks (and under the rules' own word of the end, where the tick's events told one: gone-barriers.ts,
       // `told`), and the first tick a lane ended at it is carried on (skylord-blocks.ts).
@@ -5951,6 +5957,7 @@ export class SceneModel {
       const it = this.item('solid', falls.id, falls.x, falls.y, falls.r);
       it.look = BARRIER;
       it.form = BARRIER_FALLING;
+      it.dropLand = this.landCode;
       it.x2 = falls.hx;
       it.y2 = falls.hy;
       it.state = BARRIER_FALLING;

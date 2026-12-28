@@ -1244,6 +1244,12 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly huntEntry?: number | undefined;
   /** Land code of the Breaker's live Overhead Smash, not the Baron's B2. */
   readonly smashLand?: string | undefined;
+  /** Skylord obstacle, from its first shadow to the last falling chip. */
+  readonly dropLand?: string | undefined;
+  /** A Runner's live Caltrop Spill or a Marksman's live Fall Back patch. */
+  readonly spillLand?: string | undefined;
+  /** Only the strong Runner's live Cart Fishtail, never a lord's R4. */
+  readonly swingLand?: string | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */

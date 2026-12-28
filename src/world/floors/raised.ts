@@ -37,9 +37,15 @@
 // It reads the item and the moment of the rules (the sink's `now`) and changes nothing; it keeps nothing
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { ANY, frameInfo, paint, register, unregister } from '../index';
+import { ANY, frameInfo, lookFor, paint, register, unregister } from '../index';
 import { paintBramble } from '../hart-hinge';
 import { owlDrop } from '../owl-drop';
+import { dropLA3 } from './drop-la3';
+import { dropLA4 } from './drop-la4';
+import { dropLA5 } from './drop-la5';
+import { dropLA6 } from './drop-la6';
+import { dropLA7 } from './drop-la7';
+import { dropLA8 } from './drop-la8';
 import { sunMirror } from './sun-mirror';
 import { sandRidge } from './sand-ridge';
 import { PACK } from './layout';
@@ -199,6 +205,31 @@ const long = (item: WorldItem): boolean => item.x2 !== 0 || item.y2 !== 0;
 /** A block that still falls, by either word the scene hands (look.ts, RAISED.falling): never laid as one that stands. */
 const falls = (item: WorldItem): boolean => item.form === RAISED.falling || item.state === RAISED.falling;
 
+const drops: Record<string, typeof dropLA3 | undefined> = {
+  LA3: dropLA3, LA4: dropLA4, LA5: dropLA5, LA6: dropLA6, LA7: dropLA7, LA8: dropLA8,
+};
+
+/** With no active floor pack the arena inlay still supplies the Seraph's head. */
+export function paintsHeadDrop(land: string): boolean {
+  return land === 'LA8' && lookFor('solid', RAISED.look, '') === paintRaised;
+}
+
+function regionalDrop(item: WorldItem, sink: WorldSink): boolean {
+  const draw = item.dropLand && drops[item.dropLand];
+  if (!draw) return false;
+  const gone = item.brokenAt !== undefined;
+  const phase = gone ? (item.state === RAISED.shattered ? 'shattered' : 'spent')
+    : falls(item) ? 'fall' : 'rest';
+  const t = phase === 'rest' ? .5 : clamp01(item.t);
+  if (gone && t >= 1) return true;
+  const up = phase === 'fall' ? FALLEN_BLOCK.fall.fromL * (1 - t*t) : 0;
+  const alpha = gone && t > FALLEN_BLOCK.fadeFrom ? (1 - t) / (1 - FALLEN_BLOCK.fadeFrom)
+    : item.state === RAISED.passing ? .35 : 1;
+  const cracked = item.lanedAt !== undefined && (sink.now ?? 0) >= item.lanedAt;
+  draw(sink, item.x, item.y - up, item.size, phase, t, alpha, cracked);
+  return true;
+}
+
 /**
  * THE FALLING BLOCK (look.ts, FALLEN_BLOCK.fall): the whole block straight over the place it will lie, by the
  * share of the fall the scene hands (`t`, held to 0 and 1) and by nothing else, whole from the first tick. Its
@@ -206,8 +237,8 @@ const falls = (item: WorldItem): boolean => item.form === RAISED.falling || item
  * falls (another land's long block is owed with that land's wall).
  */
 export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (owlDrop(item, sink)) return;
-  if (long(item)) return;
+  if (item.dropLand === 'LA2' && owlDrop(item, sink)) return;
+  if (long(item) || regionalDrop(item, sink)) return;
   const fall = FALLEN_BLOCK.fall;
   const t = Math.min(1, Math.max(0, item.t));
   const up = fall.fromL * (1 - t * t);
@@ -270,6 +301,7 @@ const iceCluster: WorldPainter = (item, sink) => {
 
 // The Wyrm's slab stays cracked after the cardinal bolts have fired.
 const hotSlab: WorldPainter = (item, sink) => {
+  if (regionalDrop(item, sink)) return;
   if (item.brokenAt !== undefined) return;
   const rock = 'props-la6/medium';
   if (!frameInfo(rock)) return plainWall(item, sink);
@@ -299,8 +331,10 @@ const breakerSolid: WorldPainter = (item, sink) => {
 
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (owlDrop(item, sink)) return;
+  if (item.dropLand === 'LA2' && owlDrop(item, sink)) return;
   if (item.form === RAISED.foot || falls(item)) return;
+  if (regionalDrop(item, sink)) return;
+  if (item.brokenAt !== undefined && item.what && item.what !== 'block' && item.what !== 'pikes') return;
   if (long(item)) row(item, sink); else blockOf(item, sink);
 };
 
@@ -314,12 +348,14 @@ export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): voi
  * plain round is laid with no shadow, as it was). A block that is gone has no foot (its heaps are its kept item).
  */
 export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  if (owlDrop(item, sink)) return;
-  if (item.brokenAt !== undefined || item.what === 'mirror') return;
+  if (item.dropLand === 'LA2' && owlDrop(item, sink)) return;
+  if (item.brokenAt !== undefined || (item.what && item.what !== 'block' && item.what !== 'pikes')) return;
   if (!long(item)) {
     if (item.form !== RAISED.foot) return;
     if (item.state !== RAISED.falling) {
-      if (frameInfo(lyingFrame(item, sink.now ?? 0))) shadowOf(sink, item.x, item.y, item.size + item.size, SOLID_SHADOW.wide);
+      if (item.dropLand && drops[item.dropLand]) {
+        if (item.dropLand !== 'LA7') shadowOf(sink, item.x, item.y, 2 * item.size, SOLID_SHADOW.wide, 0, item.state === RAISED.passing ? .35 : 1);
+      } else if (frameInfo(lyingFrame(item, sink.now ?? 0))) shadowOf(sink, item.x, item.y, item.size + item.size, SOLID_SHADOW.wide);
       return;
     }
     const from = FALLEN_BLOCK.fall.shadowFrom;
@@ -334,10 +370,7 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
   bands(sink, clumpsOf(item), now, left);
 };
 
-/**
- * Name the painters of a raised solid for as long as land 1's pack stands (index.ts, paintFloors): another
- * land's raised things take their own land's pictures (the lead's ruling of Dec 5, 2026, 9:02 AM MT, (7)).
- */
+/** Only the current land is loaded. Its specific barrier forms beat the block fallback. */
 export function paintRaisedSolids(): void {
   paint('la2', 'solid', RAISED.look, 'stake', thornStake);
   paint('la2', 'solid', RAISED.look, 'bramble', paintBramble);
@@ -348,9 +381,11 @@ export function paintRaisedSolids(): void {
   paint('la6', 'solid', RAISED.look, 'hot-slab', hotSlab);
   paint('la7', 'solid', RAISED.look, 'stone', breakerSolid);
   paint('la8', 'solid', RAISED.look, 'drum', breakerSolid);
-  paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
-  paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
-  paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
+  for (const pack of [PACK, 'la2', 'la3', 'la4', 'la5', 'la6', 'la7', 'la8']) {
+    paint(pack, 'solid', RAISED.look, ANY, paintRaised);
+    paint(pack, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
+    paint(pack, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
+  }
 }
 
 /** Name them outright, with no pack (a test, a dev page). */
