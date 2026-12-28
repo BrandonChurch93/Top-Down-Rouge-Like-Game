@@ -5,7 +5,7 @@ import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { FLAG, frame, install, leave, lookFor, register, SHARED, unregister } from '../../../src/world/index';
 import type { WorldSink } from '../../../src/contracts/world';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, dropGroup, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { regularClipTable } from '../../../src/world/bodies/plan';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { settingNumber } from '../../../src/data/settings';
@@ -116,6 +116,8 @@ it('shows a live strike through six recovery ticks without requiring a rendered 
     Object.assign(item, { flags: 0, look: lord, form: 'boss', size: 0.72, picture: 1 });
     expect(draw('strike').body[0]).toBe(lordKey + '_strike');
     item.deadAt = 20;
+    expect(draw('strike').body[0]).toBe('finale-la2/' + lord + '_k6');
+    dropGroup(pack, 'lord-finale');
     expect(draw('strike').body[0]).toBe(lordKey + '_fall');
     item.deadAt = undefined;
     drop(poses);
