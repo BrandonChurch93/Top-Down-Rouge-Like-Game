@@ -2141,6 +2141,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
+      // View Victory can open before the map has ever loaded. Its single painting
+      // isn't a kit row, so keep the previous page inert until the ground settles.
+      if (screen.id === 'mount_won') {
+        const ground = next.items.find(item => item.kind !== 'text' && item.art?.fit === 'cover');
+        const loading = ground && ground.kind !== 'text' && ground.art && kit.takePicture?.(ground.art.address);
+        if (loading) {
+          lackingKey = key;
+          pending.add(loading);
+          void loading.finally(() => {
+            pending.delete(loading);
+            if (lackingKey === key) lackingKey = null;
+          });
+          stale = true;
+          return;
+        }
+      }
       if (mouseMotion && (!departing || (picture?.dense && lastDevice === 'pointer' && !core.options().reduceMotion))
           && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand')
         next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);

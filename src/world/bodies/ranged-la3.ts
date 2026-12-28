@@ -1,0 +1,63 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+function pressure(item: WorldItem, sink: WorldSink, key: string) {
+  if (item.form !== 'regular' || item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving)) return;
+  const toad = item.card === 'Acid Glob and Puddle, LA3 Venom Toad';
+  if (!toad && item.card !== 'Lit Fuse, Sapper') return;
+  // A Sapper leaves the living list at impact. Never prime the departure
+  // cut, a Dead Fuse, or the retained strike picture during recovery.
+  const release = toad && item.state === 'strike';
+  if (!release && item.state !== 'tell') return;
+  const body = toad ? 'venom_toad' : 'bloat_corpse';
+  if (!key.endsWith('/enemy_la3_' + body + (release ? '_strike' : '_tell'))) return;
+  if (item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
+  if (sink.now < item.stateSince || sink.now >= item.until) return;
+  const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+  const quiet = (item.flags & FLAG.reduceMotion) !== 0;
+  const swell = quiet ? (release ? 0 : 1) : release ? 1 - t : Math.min(1, t / .7);
+  return { toad, release, swell, t: quiet ? .65 : t };
+}
+
+// Stretch the painted skin between jaw and forefeet or between ribs and
+// belt. Both tough cuts keep the original shoulder height and foot anchor.
+export function rangedBend(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.flags & FLAG.reduceMotion) return;
+  const p = pressure(item, sink, key);
+  if (!p) return;
+  const dx = w * (p.toad ? .065 : .105) * (p.swell - .35);
+  const dy = h * (p.toad ? .17 : .12) * (.5 - p.swell);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { from: -.24*h, to: (p.toad ? -.81 : -.72)*h, dx: dx*c - dy*s, dy: dx*s + dy*c };
+}
+
+export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const p = pressure(item, sink, key);
+  if (!p) return;
+  const bend = rangedBend(item, sink, key, x, y, w, h, rot);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const u = w * (p.toad ? p.release ? .285 : .206 : .20);
+  const v = h * (p.toad ? p.release ? -.56 : -.54 : -.545);
+  const k = bend ? (v - bend.from) / (bend.to - bend.from) : 0;
+  const cx = x + u*c - v*s + k*(bend?.dx ?? 0);
+  const cy = y + u*s + v*c + k*(bend?.dy ?? 0);
+  const r = h * (.105 + .114*p.swell);
+  // Keep the original mottling under the pale, widening stress highlight.
+  sink.add('disc', cx, cy, r, r*(p.release ? .5 : .72), rot, 0xfff7cd, .29);
+  if (p.toad) {
+    sink.add('disc', cx - w*.045, cy - h*.053, r*.43, r*.18, rot - Math.sign(w)*.48, 0xffffee, .83);
+    return;
+  }
+  // The fuse burns down to the centre of the rope-bound belly. No new
+  // blast radius, flash or floor mark; the existing ring owns the deadline.
+  const len = h * (.035 + .18*(1 - p.t));
+  const dx = len * (Math.sign(w)*.6*c + .8*s), dy = len * (Math.sign(w)*.6*s - .8*c);
+  const a = Math.atan2(dy, dx);
+  sink.add('box', cx + dx/2, cy + dy/2, len, .049*h, a, 0x221910, 1);
+  sink.add('box', cx + dx/2, cy + dy/2, len, .022*h, a, 0xad7440, 1);
+  sink.add('disc', cx + dx, cy + dy, .063*h, .063*h, 0, 0x401b0e, 1);
+  sink.add('diamond', cx + dx, cy + dy, .135*h, .116*h, a, 0xff852e, 1);
+  sink.add('disc', cx + dx, cy + dy, .029*h, .029*h, 0, 0xfff4ae, 1);
+}

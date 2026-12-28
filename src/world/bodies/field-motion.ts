@@ -32,6 +32,13 @@ import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
 import { eliteLA8 } from './elite-la8';
+import { rangedLA2 } from './ranged-la2';
+import { rangedBend, rangedLA3 } from './ranged-la3';
+import { rangedLA4 } from './ranged-la4';
+import { rangedLA5 } from './ranged-la5';
+import { rangedLA6 } from './ranged-la6';
+import { rangedLA7 } from './ranged-la7';
+import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
 import {
@@ -43,6 +50,10 @@ import { paintTreantSeam } from './treant-seam';
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 const painters = new WeakMap<FrameInfo, WorldPainter>();
+const rangedAttacks: Readonly<Partial<Record<string, typeof rangedLA2>>> = {
+  '2': rangedLA2, '3': rangedLA3, '4': rangedLA4, '5': rangedLA5,
+  '6': rangedLA6, '7': rangedLA7, '8': rangedLA8,
+};
 const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA2>>> = {
   '2': eliteLA2, '3': eliteLA3, '4': eliteLA4, '5': eliteLA5,
   '6': eliteLA6, '7': eliteLA7, '8': eliteLA8,
@@ -329,13 +340,19 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
   }
-  const bend = lord && !dead && !figure ? baronBend(item, sink, key, x, y, w, h, rot) : undefined;
+  // A tell on only the real bearer would give away a Glamour copy.
+  const regular = !dead && !figure && item.form === 'regular' && !item.glamour &&
+    !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable));
+  const land = item.look[8]!;
+  const bend = lord && !dead && !figure ? baronBend(item, sink, key, x, y, w, h, rot)
+    : regular && land === '3' ? rangedBend(item, sink, key, x, y, w, h, rot) : undefined;
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (!dead && !figure) {
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
-    if (elite && alpha === 1) eliteAttacks[item.look[8]!]?.(item, sink, key, x, y, w, h, rot);
-    if (lord) lordAttacks[item.look[8]!]?.(item, sink, key, x, y, w, h, rot);
+    if (regular) rangedAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+    if (elite && alpha === 1) eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+    if (lord) lordAttacks[land]?.(item, sink, key, x, y, w, h, rot);
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
