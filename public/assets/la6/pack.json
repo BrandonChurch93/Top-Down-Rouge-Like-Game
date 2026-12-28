@@ -131,10 +131,10 @@
   },
   {
    "file": "field-la6-phases.webp",
-   "width": 326,
-   "height": 344,
-   "bytes": 104322,
-   "sha256": "6fd627031db4778b87604a9ceb6c7426157576cefa70eaec62bd38c011472807"
+   "width": 977,
+   "height": 172,
+   "bytes": 167098,
+   "sha256": "1810f5dee0b7ec48863ae155541138444fcff062a9ee35917086b535911d29ac"
   }
  ],
  "parts": {
@@ -3790,8 +3790,8 @@
   },
   "field-la6/enemy_la6_the_ashen_monarch_phase3": {
    "sheet": 16,
-   "x": 3,
-   "y": 175,
+   "x": 329,
+   "y": 3,
    "w": 320,
    "h": 166,
    "wL": 3.247595,
@@ -3800,6 +3800,20 @@
    "ay": 1,
    "from": [
     "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "field-la6/enemy_la6_the_ashen_monarch_tell": {
+   "sheet": 16,
+   "x": 655,
+   "y": 3,
+   "w": 319,
+   "h": 166,
+   "wL": 3.237447,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png"
    ]
   }
  },
@@ -4258,7 +4272,8 @@
   "assets-src/walls-la6/citadel/run_top_foot.png": "8a20f609984a78965360275de5f6567c9a590e98c00d005323a9787722717a3a",
   "assets-src/walls-la6/part.json": "3d207f3d09ccae9fc6779a50c61facb8a0983245c88cb7f89c6a60e075c7fc1f",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2.png": "645bba5c33ee042c1a3632be9e93502c412abd34d8512d3b27475582d04bbda8",
-  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953"
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -4328,7 +4343,8 @@
   "assets-src/props-la6/original/food_barrel_break_1.png": "14f1a7a78524664f5d0d9f8a8f256ffa6ff51508aba89725d6d549a9c3ac9b1a",
   "assets-src/walls-la6/original/citadel.png": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2.png": "645bba5c33ee042c1a3632be9e93502c412abd34d8512d3b27475582d04bbda8",
-  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953"
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png": "7de35a34a4aa89dae12ba24865c46e29faaec126133c90c022d6e9aff5df6953",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_tell.png": "cdcc65a9e758c2ebddbfd425fb0a046dd73b8b740fde7602a2e663d7f7ed35b3"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -4359,5 +4375,5 @@
    "memoryBytes": 8816960
   }
  },
- "memoryBytes": 37374816
+ "memoryBytes": 37598416
 }

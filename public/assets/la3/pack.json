@@ -132,10 +132,10 @@
   },
   {
    "file": "field-la3-phases.webp",
-   "width": 326,
-   "height": 458,
-   "bytes": 175758,
-   "sha256": "28b66687da615d2a690d35c6cd0960348d0f87afa1fb3feb98721a1bff83127a"
+   "width": 977,
+   "height": 229,
+   "bytes": 266416,
+   "sha256": "4060a7eee54ffb253a5fe351953ff969fcd1d3866507781019405bbf9bb0c01d"
   }
  ],
  "parts": {
@@ -4416,8 +4416,8 @@
   },
   "field-la3/enemy_la3_the_drowned_baron_phase3": {
    "sheet": 16,
-   "x": 3,
-   "y": 232,
+   "x": 329,
+   "y": 3,
    "w": 320,
    "h": 223,
    "wL": 3.247595,
@@ -4426,6 +4426,20 @@
    "ay": 1,
    "from": [
     "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "field-la3/enemy_la3_the_drowned_baron_tell": {
+   "sheet": 16,
+   "x": 655,
+   "y": 3,
+   "w": 319,
+   "h": 223,
+   "wL": 3.237447,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_tell.png"
    ]
   }
  },
@@ -4957,7 +4971,8 @@
   "assets-src/props-la3/pillar.png": "92f1191434aafb0bce23c644f194a7afeab58af090d8ba11c6b50dc54fd0ece3",
   "assets-src/props-la3/small.png": "d5842fbc17f415c777898508b624def6cb9603379df0d1e51c42e9a0f0e5541f",
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2.png": "89fbdc87a4f8ed64fd8e21cfb898b2031f36834e882b7d3fd97a9288bd6c4e47",
-  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png": "817718999e4bffb8039f41c93fd958262c960e348c3b8da1566b3a4227725d87"
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png": "817718999e4bffb8039f41c93fd958262c960e348c3b8da1566b3a4227725d87",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_tell.png": "2fa48af26acbdef1d3095ca7269e58b346ff3961b3d8b2affefa6dff83b2f90d"
  },
  "originals": {
   "assets-src/body-la3-giant-bog-drowned/original/t1_cryrecovery.png": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
@@ -5021,7 +5036,8 @@
   "assets-src/field-la3/regular/enemy_la3_venom_toad.png": "2b5be46ea97a468517fd4b9669e64f8498ae76c6ebb7937297dc9a53f86b5241",
   "assets-src/props-la3/original/contact-cuts.png": "9622bff796a30ee593bc0ae34333e3000beb6a9a25e32aa47bb027a3597367ca",
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase2.png": "89fbdc87a4f8ed64fd8e21cfb898b2031f36834e882b7d3fd97a9288bd6c4e47",
-  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png": "817718999e4bffb8039f41c93fd958262c960e348c3b8da1566b3a4227725d87"
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png": "817718999e4bffb8039f41c93fd958262c960e348c3b8da1566b3a4227725d87",
+  "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_tell.png": "2fa48af26acbdef1d3095ca7269e58b346ff3961b3d8b2affefa6dff83b2f90d"
  },
  "groups": {
   "body-la3-giant-bog-drowned": {
@@ -5052,5 +5068,5 @@
    "memoryBytes": 9600768
   }
  },
- "memoryBytes": 44477080
+ "memoryBytes": 44774780
 }

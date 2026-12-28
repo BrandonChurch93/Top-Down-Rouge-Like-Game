@@ -132,9 +132,9 @@
   {
    "file": "field-la5-phases.webp",
    "width": 326,
-   "height": 556,
-   "bytes": 185162,
-   "sha256": "5cd256004f3c957a21afcc6c31295c4b3c83ee13093a7b5b189591f8c7a0ebfd"
+   "height": 834,
+   "bytes": 272982,
+   "sha256": "d50c425a6c2af713a5f86562f8b78bd981ba20f6b5945ebce2e7862d3de26ced"
   }
  ],
  "parts": {
@@ -3753,6 +3753,20 @@
    "from": [
     "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
    ]
+  },
+  "field-la5/enemy_la5_the_winter_sovereign_tell": {
+   "sheet": 16,
+   "x": 3,
+   "y": 559,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png"
+   ]
   }
  },
  "looks": [
@@ -4213,7 +4227,8 @@
   "assets-src/walls-la5/frostpeak/run_top_foot.png": "f31e9b2fa2f88d17ff9359848435266c7490229d9466f36f9032a9f6112c9ffb",
   "assets-src/walls-la5/part.json": "1e62b2b90fb68bd3824991c7d2e6e0d666e3e8b626b872269bcd8b977dd24e95",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2.png": "71f3d679fddd8a29450230eea8ce62e6e2a54149203f2091f4dcda3d90318eb6",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -4284,7 +4299,8 @@
   "assets-src/walls-la5/original/EN18.png": "020908df8d5e75ef1bd42996a704beaf50aa58d364b04a839e95fe56eaa5f44b",
   "assets-src/walls-la5/original/LA5.png": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase2.png": "71f3d679fddd8a29450230eea8ce62e6e2a54149203f2091f4dcda3d90318eb6",
-  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97"
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png": "6c41f19c01eaada1a1779ae4e31443bb33703ed6c9e3e35f6a061c2f241f1a97",
+  "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_tell.png": "72de5d0f2b8a4e350632dff026ecc7bd43d48a8e993ce43b778a36e10c07baba"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -4315,5 +4331,5 @@
    "memoryBytes": 5424000
   }
  },
- "memoryBytes": 41020036
+ "memoryBytes": 41382548
 }
