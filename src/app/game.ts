@@ -2,7 +2,7 @@
 // screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
 // `driven`: nothing moves and nothing is drawn until the caller asks.
 import config from 'virtual:showcase-config';
-import { Container, Graphics, RenderTexture, Sprite } from 'pixi.js';
+import { Container, Graphics, RenderTexture, Sprite, type Texture } from 'pixi.js';
 import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
@@ -4490,7 +4490,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // names the switch is told as the played game is (row O3102: the check of what a player's page holds rides
     // the driven drive); a recording names none and keeps the ruling.
     world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven || dev.cardTold === true);
-    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
+    const sendKitPicture = (picture: Texture): void => { stage?.renderer.texture.initSource(picture.source); };
+    kit.card?.(sendKitPicture);
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
     // saved as for a page out of sight, and nothing steps until a press after the context is back
@@ -4504,8 +4505,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // world is not drawn until it (`world.returning`, in `paint`). A return a newer loss overtook ends nothing.
         // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
         // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
-        // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
-        if (event !== 'lost') { void world.back().then((newest) => { if (newest && !dead) core.contextBack(); }); return; }
+        // control; the screen over the world is drawn as it stands.
+        if (event !== 'lost') {
+          void world.back().then((newest) => {
+            if (!newest || dead) return;
+            // The pause need not draw every held picture. Send them again without changing the hold.
+            kit.card?.(sendKitPicture);
+            core.contextBack();
+          });
+          return;
+        }
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
