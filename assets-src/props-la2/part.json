@@ -1,0 +1,112 @@
+{
+  "part": "props-la2",
+  "pack": "la2",
+  "alpha": "asis",
+  "size": {
+    "px": 100,
+    "L": 1,
+    "pick": "native field density"
+  },
+  "frames": [
+    {
+      "name": "small",
+      "file": "small.png",
+      "anchor": [
+        55.0,
+        58.5
+      ],
+      "lies": "stands",
+      "from": "original/right.png"
+    },
+    {
+      "name": "pillar",
+      "file": "pillar.png",
+      "anchor": [
+        55.0,
+        172.48
+      ],
+      "lies": "stands",
+      "from": "original/left.png"
+    },
+    {
+      "name": "medium",
+      "file": "medium.png",
+      "anchor": [
+        100.0,
+        103.36
+      ],
+      "lies": "stands",
+      "from": "original/left.png"
+    },
+    {
+      "name": "long",
+      "file": "long.png",
+      "anchor": [
+        130.0,
+        67.0
+      ],
+      "lies": "stands",
+      "from": "original/right.png"
+    },
+    {
+      "name": "crate",
+      "file": "crate.png",
+      "anchor": [
+        55.5,
+        89.02
+      ],
+      "lies": "stands",
+      "from": "original/crate.png"
+    },
+    {
+      "name": "food_barrel",
+      "file": "food_barrel.png",
+      "anchor": [
+        55.5,
+        131.0
+      ],
+      "lies": "stands",
+      "from": "original/food_barrel.png"
+    },
+    {
+      "name": "crate_break_0",
+      "file": "crate_break_0.png",
+      "anchor": [
+        69.0,
+        94.22
+      ],
+      "lies": "flat",
+      "from": "original/crate_break_0.png"
+    },
+    {
+      "name": "crate_break_1",
+      "file": "crate_break_1.png",
+      "anchor": [
+        70.5,
+        30.54
+      ],
+      "lies": "flat",
+      "from": "original/crate_break_1.png"
+    },
+    {
+      "name": "food_barrel_break_0",
+      "file": "food_barrel_break_0.png",
+      "anchor": [
+        78.0,
+        132.68
+      ],
+      "lies": "flat",
+      "from": "original/food_barrel_break_0.png"
+    },
+    {
+      "name": "food_barrel_break_1",
+      "file": "food_barrel_break_1.png",
+      "anchor": [
+        88.0,
+        36.98
+      ],
+      "lies": "flat",
+      "from": "original/food_barrel_break_1.png"
+    }
+  ]
+}
