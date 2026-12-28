@@ -4,6 +4,23 @@ import { edgeAndShadow, iceBlock } from '../bodies/plan';
 import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 
 export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
+export const SHARD_DUST = 'shardDust';
+
+/** Harmless recovery: broken ice, never a closed rim or a lingering bolt. */
+export function shardDust(it: WorldItem, sink: WorldSink): void {
+  const { x, y, size: r, t } = it;
+  const ice = iceBlock();
+  const settle = it.flags & REDUCE_MOTION_BIT ? 1 : Math.min(1, t * 1.5);
+  const melt = Math.min(1, (1 - t) * 3);
+  for (const side of [-1, 0, 1]) {
+    const u = x + side * r * (.55 + .8 * settle);
+    const v = y + r * (.35 * side - (side ? .55 : 1) * (1 - settle));
+    const angle = side * .48 + (1 - settle) * 1.2;
+    const w = r * (side ? 1.1 : 1.5), h = r * (1.4 - .65 * settle);
+    sink.add('diamond', u, v, w, h, angle, ice.darkRgb, .78 * melt);
+    sink.add('diamond', u, v - .1 * r, .7 * w, .66 * h, angle, side ? ice.rgb : ice.lightRgb, melt);
+  }
+}
 
 /** One call per locked ray, not a fan inferred from a carrier. A wall can
  * shorten a ray or suppress it entirely. The Bolt already owns the clock. */
