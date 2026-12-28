@@ -5,6 +5,40 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { bossFixture, enter, rideRound, tick } from '../../sim/boss/helpers';
 import { recorder } from '../marks/raster';
 
+it('rows the Wyrm through free air, never through its swoop or grounded perch', () => {
+  const f = bossFixture({ level: 'LA6.4' });
+  const wyrm = enter(f, 1);
+  const model = new SceneModel();
+  const seen = new Set<string>();
+  const flight: number[] = [];
+  for (let i = 0; i < f.ctx.ticks(25); i++) {
+    tick(f);
+    model.tick(f.state, f.ctx.takeEvents());
+    const row = model.list(f.state, .5).find(r => r.kind === 'enemy' && r.id === wyrm.id);
+    if (!row) continue;
+    const { sink } = recorder(0, f.state.clock.tick + .5);
+    const bend = (actor = row, width = 320) => travelBendLA6(actor, sink,
+      (actor.picture === 2 ? 'field-la6-dread/' : 'field-la6/') + actor.look, 0, 0, width, 213, 0);
+    const step = bend();
+    seen.add(row.state!);
+    if (row.pose !== 'air' || !['flight', 'rest', 'toMiddle'].includes(row.state!)) {
+      expect(step, row.state).toBeUndefined();
+      if (row.state === 'opening') break;
+      continue;
+    }
+    expect(step, row.state).toBeDefined();
+    if (row.state === 'flight') flight.push(step!.dy);
+    expect(bend({ ...row, speed: 0 })).toEqual(step);
+    expect(bend({ ...row, picture: 2 }, -320)).toEqual({ ...step, dx: -step!.dx });
+    expect(bend({ ...row, flags: FLAG.stunned })).toBeUndefined();
+    expect(bend({ ...row, flags: FLAG.reduceMotion })).toBeUndefined();
+    expect(bend({ ...row, deadAt: f.state.clock.tick })).toBeUndefined();
+  }
+  expect([...seen]).toEqual(expect.arrayContaining(['flight', 'strike', 'perch', 'rest', 'toMiddle', 'opening']));
+  expect(Math.min(...flight)).toBeLessThan(0);
+  expect(Math.max(...flight)).toBeGreaterThan(0);
+});
+
 it('gives only travelling Citadel cuts a stride, including the separately moving Forge twins', () => {
   const walked = new Set<string>();
   for (const [level, index] of [['LA6.7', 0], ['LA6.2', 1], ['LA6.3', 0], ['LA6.3', 1], ['LA6.3', 2]] as const) {
