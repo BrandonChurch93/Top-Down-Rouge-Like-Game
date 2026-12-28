@@ -145,6 +145,11 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   } else if (ready.into === 'the_wild_hunt') {
     const { arrows, quiver } = carried(build, 'longbow')!.own;
     if (Array.isArray(arrows) && arrows.length) own['pendingLongbow'] = { arrows, quiver: quiver ?? [] };
+    const birds = carried(build, 'storm_falcons')!;
+    const dives = birds.own['dives'];
+    if (Array.isArray(dives) && dives.length) {
+      own['pendingFalcons'] = { form: birds.form, dives, quiver: birds.own['quiver'] ?? [] };
+    }
   }
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
