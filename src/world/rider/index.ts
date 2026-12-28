@@ -1246,9 +1246,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
     const bow = !calm && !spent && !struck && seated === 'knight-longbow' && Math.abs(w) === 1 ? item.bowShot : undefined;
-    // The bow auto-aims independently of the mount. Only the seated knight and cape turn.
-    const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : side;
-    const upper = bow ? hand : w;
+    // The bow auto-aims and the sword holds its cut independently of the mount.
+    const sword = seated === 'knight-greatsword' && !spent && Math.abs(w) === 1 ? item.swordFacing : undefined;
+    const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
+    const upper = bow || sword !== undefined ? hand : w;
     const brace = -hand * (bow?.pull ?? 0) * 0.04;
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace
       ? { dx: pose.dx + brace, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
@@ -1256,7 +1257,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
     const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
-    const lean = join.lean + side * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0) + flailLean(item, w);
+    const lean = join.lean + hand * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0) + flailLean(item, w);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.
