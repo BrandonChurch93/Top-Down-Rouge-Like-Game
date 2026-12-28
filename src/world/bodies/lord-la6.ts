@@ -1,0 +1,95 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { lordNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const monarch = 'enemy_la6_the_ashen_monarch';
+const bellows = 'A3. Bellows Close, The Ashen Monarch';
+const litany = 'A5. Ember Litany, The Ashen Monarch';
+const chain = 'A6. Hung Chain, The Ashen Monarch';
+const outerOff = ticksOf(lordNumber(bellows, 'outerOff_s'));
+const innerOn = ticksOf(lordNumber(bellows, 'innerOn_s'));
+const firstOff = ticksOf(lordNumber(litany, 'firstOff_s'));
+const secondOn = ticksOf(lordNumber(litany, 'secondOn_s'));
+const diskOff = ticksOf(lordNumber(chain, 'diskOff_s'));
+const sweepOn = ticksOf(lordNumber(chain, 'sweepOn_s'));
+
+function ease(t: number): number {
+  const p = Math.min(1, Math.max(0, t));
+  return p*p*(3 - 2*p);
+}
+
+export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { card, state, stateSince, until } = item;
+  if (item.look !== monarch || item.deadAt !== undefined ||
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
+  if (state !== 'tell' && state !== 'strike') return;
+  const phase = item.picture ?? 1;
+  if (phase !== 1 && phase !== 2 && phase !== 3) return;
+  const cut = monarch + (phase === 1 ? '' : '_phase' + phase);
+  if (!key.endsWith('/' + cut + '_' + state)) return;
+  const now = sink.now;
+  if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const t = now - stateSince, span = until - stateSince, tell = state === 'tell';
+  const load = ease(t / span * 1.3);
+  // The sweep heads reach the far edge on the final live tick, not at recovery.
+  const cross = (start: number) => Math.min(1, (t - start) / Math.max(1, span - 1 - start));
+  // Rows measured on the approved 508 x 264 cuts. The raised phase-II
+  // cage drops from row 84 to 150; the other two hang near the greaves.
+  const cage = phase === 2 ? (tell ? 84 : 150) : phase === 1 ? 197 : (tell ? 200 : 179);
+  const grip = phase === 2 ? (tell ? 43 : 113) : (tell ? 109 : 143);
+  function bend(row: number, right: number, down: number): PictureBend {
+    const dx = right*w/508, dy = down*h/264, c = Math.cos(rot), s = Math.sin(rot);
+    return { dx: c*dx - s*dy, dy: s*dx + c*dy, from: -h*30/264, to: -h*(264 - row)/264 };
+  }
+
+  switch (card) {
+    case 'A2': {
+      if (phase === 3) return;
+      if (tell) return bend(cage, -27*load, 9*load);
+      const across = cross(0);
+      return bend(cage, 60*across - 28, 6 - 20*Math.sin(Math.PI*across));
+    }
+    case 'A3': {
+      if (phase !== 2) return;
+      if (tell) return bend(cage, -21*load, 13*load);
+      // Set the weight over the boot, then pull the wrist clear between fronts.
+      if (t < outerOff) return bend(171, 0, 26 - 18*ease(t/outerOff));
+      if (t < innerOn) {
+        const pull = ease((t - outerOff)/(innerOn - outerOff));
+        return bend(grip, -21*pull, 8 - 24*pull);
+      }
+      const snap = 1 - ease(cross(innerOn));
+      return bend(grip, 26*snap, 15*snap);
+    }
+    case 'A4': {
+      if (tell) return bend(cage, 25*load, (phase === 2 ? 25 : 9)*load);
+      // One uninterrupted pull with the running head, even on a clipped line.
+      const drag = Math.min(1, (t + 1)/span);
+      return bend(cage, 18 - 52*drag, 11 - 20*ease(drag));
+    }
+    case 'A5': {
+      if (phase !== 3) return;
+      if (tell) return bend(grip, -12*load, -23*load);
+      if (t < firstOff) return bend(grip, 17, 23 - 11*ease(t/firstOff));
+      if (t < secondOn) {
+        const roll = ease((t - firstOff)/(secondOn - firstOff));
+        return bend(grip, 17 - 39*roll, 12 - 17*roll);
+      }
+      return bend(grip, 32 - 22*ease(cross(secondOn)), 18);
+    }
+    case 'A6': {
+      if (phase === 1) return;
+      if (tell) return bend(cage, 12*load, (phase === 2 ? -16 : -28)*load);
+      if (t < diskOff) return bend(cage, 8, 27 - 14*ease(t/diskOff));
+      if (t < sweepOn) {
+        const heel = ease((t - diskOff)/(sweepOn - diskOff));
+        return bend(grip, 8 + 19*heel, -8 - 9*heel);
+      }
+      // The return is the lance behind his hip, not a second censer drop.
+      const back = cross(sweepOn);
+      return bend(grip, 14 - 54*back, 8 + 9*Math.sin(Math.PI*back));
+    }
+  }
+}
