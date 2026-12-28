@@ -1,9 +1,19 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
+import { reaveLA2 } from './reave-la2';
+import { reaveLA3 } from './reave-la3';
+import { reaveLA4 } from './reave-la4';
+import { reaveLA5 } from './reave-la5';
+import { reaveLA6 } from './reave-la6';
+import { reaveLA7 } from './reave-la7';
+import { reaveLA8 } from './reave-la8';
 import type { Card } from './shapes';
 
 export type ReaveArtist = (sink: WorldSink, x: number, y: number, angle: number, span: number, t: number) => void;
-export const reaveArtists: Record<string, ReaveArtist | undefined> = {};
+export const reaveArtists: Record<string, ReaveArtist | undefined> = {
+  LA2: reaveLA2, LA3: reaveLA3, LA4: reaveLA4, LA5: reaveLA5,
+  LA6: reaveLA6, LA7: reaveLA7, LA8: reaveLA8,
+};
 
 // Keep the entire artist's disc inside both radial edges, including at onset.
 const reach = .76, diameter = .38;
@@ -18,8 +28,8 @@ export function reave(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumber
 
   // The full sector hurts immediately. This short trailing cut is contact,
   // never a travelling boundary or a second pulse of damage.
-  const t = (now - liveAt) / (endAt - liveAt);
-  const angle = card.dir + (it.flags & REDUCE_MOTION_BIT ? 0 : (2*t - 1) * (card.half - margin));
+  const t = it.flags & REDUCE_MOTION_BIT ? .5 : (now - liveAt) / (endAt - liveAt);
+  const angle = card.dir + (2*t - 1) * (card.half - margin);
   const tail = Math.min(.48, angle - (card.dir - card.half) - .04);
   const { x, y, r } = card;
   sink.add('sector', x, y, .79*r, .79*r, angle - tail/2, n.edge, 1, tail/2, .72/.79);

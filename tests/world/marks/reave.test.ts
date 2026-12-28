@@ -23,10 +23,11 @@ it('sweeps one contact inside the full Warlord sector, stationary under Reduce M
   if (shape.kind !== 'sector') throw new Error('Reave must be a sector');
   const previous = reaveArtists.LA2;
   const angles: number[] = [];
+  const progress: number[] = [];
   try {
-    reaveArtists.LA2 = (sink, x, y, angle, span, t) => {
+    reaveArtists.LA2 = (_sink, x, y, angle, span, t) => {
       angles.push(angle);
-      expect(t).toBeCloseTo((sink.now! - h.liveAt) / (h.endAt - h.liveAt));
+      progress.push(t);
       const distance = Math.hypot(x - shape.x, y - shape.y);
       expect(distance).toBeCloseTo(.76 * shape.rOuter);
       expect(span).toBeCloseTo(.38 * shape.rOuter);
@@ -41,11 +42,14 @@ it('sweeps one contact inside the full Warlord sector, stationary under Reduce M
       expect(ground.reaveLand).toBe('LA2');
       expect(ground.card).toBe('W3');
       angles.length = 0;
+      progress.length = 0;
       for (const now of [h.liveAt-1, h.liveAt, (h.liveAt+h.endAt)/2, h.endAt-1, h.endAt]) {
         const { sink } = recorder(.01, now);
         for (const item of items) hazard(item, sink);
       }
       expect(angles).toHaveLength(3);
+      const duration = h.endAt - h.liveAt;
+      expect(progress).toEqual(quiet ? [.5, .5, .5] : [0, .5, (duration - 1) / duration]);
       expect(angles[1]).toBeCloseTo(shape.dir);
       if (quiet) expect(new Set(angles).size).toBe(1);
       else {
