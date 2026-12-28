@@ -18,6 +18,7 @@ const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
 const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
 const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
+const faultRise = ticksOf(lordNumber('F5. Glass Faults, The Winter Sovereign', 'live_s'));
 
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
@@ -57,6 +58,9 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
     it.liveAt = h.liveAt + needleHit;
     it.endAt = h.liveAt + needleEnd;
   }
+  // The staff tap ends the tell, but both ridges ignite only at breakthrough.
+  // Keep the actual endAt: the live hold carries across the next F2 warning.
+  if (h.card === 'F5' && h.shape.kind === 'box') it.liveAt = h.liveAt + faultRise;
   if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
   pharaohClock(it, h, now);
   const part = h.own['part'];
