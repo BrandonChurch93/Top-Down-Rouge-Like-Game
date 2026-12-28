@@ -39,6 +39,7 @@ import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
 import { listCommittedLanding } from '../../world/committed-landing';
 import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
+import { seraphHeadOut } from '../../world/seraph-head';
 import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
@@ -4168,6 +4169,7 @@ export class SceneModel {
     it.raiseRise = undefined;
     it.lobThrown = undefined;
     it.censerOut = undefined;
+    it.seraphHeadOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
     it.undertowPiece = undefined;
@@ -5489,6 +5491,7 @@ export class SceneModel {
       // him), so that a landing has its own first tick.
       if (e.form === BOSS_FORM) {
         if (e.body === HAUL_BOSS) it.censerOut = !!bowl;
+        if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = seraphHeadOut(fight);
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
       }

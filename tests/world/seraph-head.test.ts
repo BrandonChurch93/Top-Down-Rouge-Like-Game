@@ -1,7 +1,11 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../src/contracts/world';
+import * as pack from '../../src/world/sheets/pack';
+import { paintEmptySeraph } from '../../src/world/seraph-carry';
+import { dropLA8 } from '../../src/world/floors/drop-la8';
 import { skylord, skylordOwn } from '../../src/sim/boss/skylord';
 import { diameter, headOwn, keepTheHead } from '../../src/sim/boss/skylord-la8';
-import { paintSeraphHead, seraphHead } from '../../src/world/seraph-head';
+import { paintSeraphHead, seraphHead, seraphHeadOut } from '../../src/world/seraph-head';
 import { rideTo, until, untilPhase } from '../sim/boss/role-helpers';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { recorder } from './marks/raster';
@@ -29,8 +33,12 @@ it.each([true, false])('shows the guard only until the reach (guarded: %s)', gua
   const x = ring.x + ring.r*.4, y = ring.y;
   rideTo(f, { x, y });
   untilPhase(f, 'tell', 'drop');
+  expect(seraphHeadOut(f.fight)).toBe(false);
   rideTo(f, { x: ring.x - ring.r*.4, y });
+  untilPhase(f, 'strike', 'drop');
+  expect(seraphHeadOut(f.fight)).toBe(true);
   untilPhase(f, 'flight');
+  expect(seraphHeadOut(f.fight)).toBe(true);
   const cue = seraphHead(f.fight)!;
   expect(cue.head).toMatchObject({ x, y, guard: f.data.number('seraph.guard_range_L') });
   const { sink, parts } = recorder();
@@ -43,4 +51,32 @@ it.each([true, false])('shows the guard only until the reach (guarded: %s)', gua
     until(f, () => f.fight.open, 'the counter window');
     expect(seraphHead(f.fight)?.head).toMatchObject({ x, y, guard: 0 });
   } else expect(seraphHead(f.fight)?.head ?? null).toBeNull();
+  expect(seraphHeadOut(f.fight)).toBe(guarded);
+});
+
+it('cuts the marble face out of either signed pose and lands it without a second drawn face', () => {
+  const part = vi.fn(), add = vi.fn();
+  const sink = { part, add } as unknown as WorldSink;
+  const info = vi.spyOn(pack, 'frameInfo').mockReturnValue({ w: 296, h: 320 } as pack.FrameInfo);
+  try {
+    for (const picture of [1, 2]) for (const w of [-296, 296]) {
+      const body = { look: 'enemy_la8_seraph_of_the_long_watch', picture, seraphHeadOut: true } as WorldItem;
+      part.mockClear();
+      expect(paintEmptySeraph(body, sink, 0, 320, w, 320, 0, 0xffffff, 1)).toBe(true);
+      expect(part).toHaveBeenCalledTimes(2);
+      const faceX = Math.sign(w) * (255 - 148);
+      for (const c of part.mock.calls) {
+        expect(c[11]).toBeLessThan(c[13]);
+        expect(c[11] > faceX || c[13] < faceX || c[14] < 280).toBe(true);
+      }
+    }
+    part.mockClear();
+    dropLA8(sink, 2, 3, .5, 'fall', 1, 1, false);
+    dropLA8(sink, 2, 3, .5, 'rest', .5, 1, false);
+    expect(part).toHaveBeenCalledTimes(2);
+    expect(part.mock.calls[0]).toEqual(part.mock.calls[1]);
+    expect(add).not.toHaveBeenCalled();
+    dropLA8(sink, 2, 3, .5, 'rest', .5, 1, true);
+    expect(add).toHaveBeenCalledTimes(3);
+  } finally { info.mockRestore(); }
 });
