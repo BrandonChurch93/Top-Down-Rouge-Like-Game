@@ -1,6 +1,15 @@
-import { Texture } from 'pixi.js';
-import { expect, it } from 'vitest';
-import { kitOf } from '../../src/ui/paint';
+import type { Texture } from 'pixi.js';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+
+let kitOf: typeof import('../../src/ui/paint').kitOf;
+let empty: Texture;
+beforeAll(async () => {
+  // Pixi checks the browser name as it loads, before any texture is requested.
+  if (typeof navigator === 'undefined') vi.stubGlobal('navigator', { userAgent: '' });
+  empty = (await import('pixi.js')).Texture.EMPTY;
+  ({ kitOf } = await import('../../src/ui/paint'));
+});
+afterAll(() => vi.unstubAllGlobals());
 
 const ground = 'assets/ui/world-map/ground.land5.webp';
 
@@ -19,9 +28,9 @@ it('waits for the cold award ground alone, sharing its request and releasing the
   expect(wait).toBeDefined();
   expect(kit.takePicture!(ground)).toBe(wait);
   expect(requests).toEqual(['other.webp', ground]);
-  finish(Texture.EMPTY);
+  finish(empty);
   await wait;
-  expect(kit.texture(ground)).toBe(Texture.EMPTY);
+  expect(kit.texture(ground)).toBe(empty);
   expect(kit.takePicture!(ground)).toBeUndefined();
 });
 
