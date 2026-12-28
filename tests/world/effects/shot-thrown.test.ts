@@ -120,18 +120,38 @@ const half = (p: Part): number => (p.shape === 'disc' ? p.sx : p.sx / 2);
 /** A part's whole breadth across the shot's way. */
 const broad = (p: Part): number => (p.shape === 'disc' ? p.sy * 2 : p.sy);
 
-describe('whose missile a shot is: the seven bodies that loose no quarrel (src/contracts/world.ts, WorldItem.by)', () => {
-  it('names a piece of its own for the Thorn Archer, the Elder Briar Witch, the Venom Toad, the Rime Javelineer, the Cinder Acolyte, the Will-o\'-Wisp and the Choir Cantor, each a body of the data, beside the Runner\'s knife, and no two the same piece (RED before each build: the list named the Runner alone, then the Runner and the three)', () => {
+const SHARED = [
+  ['enemy_la5_frost_giant_jarl', JAVELIN],
+  ['enemy_la5_blizzard_caller', JAVELIN],
+  ['enemy_la6_brimstone_warlock', CINDER],
+  ['enemy_la7_armillary_countess', WISPBOLT],
+  ['enemy_la8_arbiter_of_rays', CHIME],
+] as const;
+
+describe('whose missile a shot is (WorldItem.by)', () => {
+  it('keeps the original cuts distinct and names only known shooters for shared cuts', () => {
     const ids = JSON.stringify(catalogue);
-    expect(Object.keys(THROWN).sort()).toEqual([FOX, ...MISSILES.map((m) => m.by)].sort());
+    expect(Object.keys(THROWN).sort()).toEqual([FOX, ...MISSILES.map((m) => m.by), ...SHARED.map(([by]) => by)].sort());
+    for (const [by] of SHARED) expect(ids).toContain(`"${by}"`);
     expect(THROWN[FOX]).toBe(LEG_KNIFE);
     for (const m of MISSILES) {
       expect(THROWN[m.by]).toBe(m.frame);
       expect(ids).toContain(`"${m.by}"`);
       expect(m.frame.startsWith(`${m.part}/`)).toBe(true);
     }
-    expect(new Set(Object.values(THROWN)).size).toBe(Object.keys(THROWN).length);
+    expect(new Set([THROWN[FOX], ...MISSILES.map(m => THROWN[m.by])]).size).toBe(MISSILES.length + 1);
     expect(Object.values(THROWN)).not.toContain(PAINTED);
+  });
+
+  it.each([
+    ...SHARED,
+    ['enemy_la5_frostbow_draugr', PAINTED],
+    ['enemy_la6_ruin_arbalester', PAINTED],
+    ['enemy_la7_lantern_courtier', PAINTED],
+  ] as const)('paints the in-flight missile from %s without changing bow shots', (by, expected) => {
+    const { sink, pics } = sinkOf();
+    shotPainter(all)(shot(0.125, { by }), sink);
+    expect(pics.map(p => p.frame)).toEqual([expected]);
   });
 
   for (const m of MISSILES) {
