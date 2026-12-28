@@ -6,6 +6,8 @@ import { dataTableIds, unlockOf } from '../../data/index';
 import { find, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { composedPicture } from '../item-art';
+import { WON_MOUNT } from '../menu-pictures';
 import { nameOf } from '../words';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
@@ -28,8 +30,8 @@ export const WON: readonly string[] = MOUNTS.filter((m) => landOfMount(m) !== nu
 const ART = 'mount art ';
 /** The mount a file is composed for: the id its painting is named by. */
 export function mountOn(elements: LayoutElement[]): string | null {
-  const art = find(elements, (el) => el.name.startsWith(ART));
-  return art === null ? null : art.name.slice(ART.length);
+  const art = find(elements, (el) => el.name.startsWith(ART) || el.name.startsWith(WON_MOUNT));
+  return art === null ? null : art.name.slice(art.name.startsWith(ART) ? ART.length : WON_MOUNT.length);
 }
 
 const snake = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
@@ -49,9 +51,19 @@ export function momentOf(view: MountWonView, moments: readonly string[]): string
   return view.mount === longestNamed() && moments.includes(LONGEST) ? LONGEST : null;
 }
 
-/** Show the mount won on a file's elements, in place: its name, in capitals. */
+/** Use the Stable's whole painted mount in the reveal's slot, not the cropped loadout portrait. */
 export function show(elements: LayoutElement[], view: MountWonView): void {
   setVars(elements, 'menu.mount_won.name', { mount_caps: nameOf(view.mount).toUpperCase() });
+  const figure = find(elements, (el) => el.name.startsWith(ART) || el.name.startsWith(WON_MOUNT));
+  if (!figure || !MOUNTS.includes(view.mount)) return;
+  figure.name = WON_MOUNT + view.mount;
+  figure.picture = composedPicture(view.mount);
+  const wash = find(elements, (el) => el.name.startsWith('PLACEHOLDER reveal painting'));
+  if (wash) {
+    wash.fill = 'radial-gradient(closest-side, rgba(255,211,115,.52), rgba(60,34,18,.22) 55%, rgba(14,9,6,.70))';
+    delete wash.stroke;
+    delete wash.stroke_w;
+  }
 }
 
 /**
