@@ -6693,7 +6693,10 @@ export class SceneModel {
    * by tests/scenes/level/quake-hole.test.ts.
    */
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean, enemies: readonly Enemy[]): DrawItem {
-    const printed = shot ? null : printedOf(h);
+    // First Light keeps a full cone for the second pair's preview and tell.
+    // Once either pair fires, only the floor the sweep has reached is live.
+    const sweeping = h.owner === 'boss' && h.card === 'R6' && h.phase === 'live';
+    const printed = shot || sweeping ? null : printedOf(h);
     const s: AnyShape = printed ? printed.shape : wholeOf(h.shape);
     let it: DrawItem;
     let shape: Shape['kind'];
