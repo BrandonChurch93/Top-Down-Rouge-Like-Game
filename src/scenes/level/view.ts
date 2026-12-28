@@ -1075,7 +1075,7 @@ export class LevelView implements LevelScene {
   }
 
   draw(state: State, alpha: number, outfit?: Readonly<Record<string, string>>): void {
-    this.outfit.wear(outfit);
+    this.outfit.wear(outfit, state.meta.start.loadout.starter);
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // A context made again since the last picture: the cap's program is gone with the old one (warmCap).
     const contexts = contextsTold();

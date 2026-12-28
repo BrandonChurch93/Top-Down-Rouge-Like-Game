@@ -1,6 +1,7 @@
 import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
 import { splitLance } from './lance-cut';
+import { dropStarter, loadDrop } from './fall-weapon';
 import { frame } from '../index';
 import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
@@ -96,18 +97,22 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
 // Local to one level view. A frame is dressed once, never once per draw or
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
+  private starter: string | undefined;
+  private drop: ReturnType<typeof loadDrop>;
   private helmet: ReturnType<typeof loadPlate>;
   private plate: Finish | undefined;
   private dye: Finish | undefined;
   private fabric: string | undefined;
-  private readonly copies = new Map<string, { original: Texture; dressed: Texture; fitted: boolean }>();
+  private readonly copies = new Map<string, { original: Texture; dressed: Texture; fitted: boolean; dropped: boolean }>();
 
-  wear(look?: Look): void {
+  wear(look?: Look, starter?: string): void {
     const id = look?.Armour ?? '';
     const plate = armour[id];
     const dye = dyes[look?.Dyes ?? ''];
     const fabric = ridingFabric(look?.['Horse Cloth']);
-    if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric) this.clear();
+    if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric || this.starter !== starter) this.clear();
+    if (this.starter !== starter) this.drop = loadDrop(starter);
+    this.starter = starter;
     if (this.plate !== plate) this.helmet = plate ? loadPlate(id) : undefined;
     this.plate = plate;
     this.dye = dye;
@@ -123,7 +128,8 @@ export class RiderOutfit {
     if (split) original = frame(sourceKey);
     const feather = name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined;
     if (feather) original = frame(GRYPHON + '/' + feather);
-    if (!original || (!split && !feather && !this.plate && !this.dye && !this.fabric)) return original;
+    const drop = this.drop && /^rider\/(?:edge-|rim-)?fall-[12]$/.test(name) ? this.drop : undefined;
+    if (!original || (!drop && !split && !feather && !this.plate && !this.dye && !this.fabric)) return original;
     const fallback = feather ? null : original;
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
@@ -133,9 +139,10 @@ export class RiderOutfit {
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!palette && !fabric && !feather && !split) return original;
+    if (!drop && !palette && !fabric && !feather && !split) return original;
     const cached = this.copies.get(name);
-    if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
+    const dropped = !!drop?.image.naturalWidth && drop.image.complete;
+    if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
     const { x, y, width, height } = original.frame;
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -157,13 +164,14 @@ export class RiderOutfit {
       ctx.putImageData(image, 0, 0);
     }
     if (helmet) seatPlate(ctx, sourceKey, helmet);
+    if (drop) dropStarter(ctx, name, drop);
     if (split) splitLance(ctx, sourceKey, shaft);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
       label: name, defaultAnchor: original.defaultAnchor,
     });
     cached?.dressed.source.unload();
-    this.copies.set(name, { original, dressed, fitted: !!helmet });
+    this.copies.set(name, { original, dressed, fitted: !!helmet, dropped });
     return dressed;
   }
 
