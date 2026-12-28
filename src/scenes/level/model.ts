@@ -27,6 +27,7 @@ import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf } from '../../world/burrow-wake';
+import { hartSeeds } from '../../world/marks/hart-solid';
 import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
@@ -4695,6 +4696,9 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
+    for (const seed of hartSeeds(fight, now)) {
+      if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
+    }
     // Spent W3 is no longer a hazard. Only the same living strike can
     // leave the flattened roots, below all warnings and moving bodies.
     const roots = this.rootLock;
