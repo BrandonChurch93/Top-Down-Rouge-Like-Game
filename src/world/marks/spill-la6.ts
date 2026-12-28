@@ -1,0 +1,24 @@
+import type { WorldSink } from '../../contracts/world';
+
+// One uneven pour, with a lip on the left and a short tongue on the right.
+const pool = [[-.04, .025, .42, .245, -.15], [-.30, -.11, .22, .135, .38],
+  [.28, .085, .25, .145, -.31]] as const;
+
+/** R1 live Graze only. Leave the striped perimeter and the eventual coin or slag to their owners. */
+export function spillLA6(sink: WorldSink, x: number, y: number, r: number, t: number, still: boolean): void {
+  if (!(r > 0)) return;
+  const age = still ? .5 : Math.min(1, Math.max(0, t));
+  const heat = 1 - age * age;
+  // The ink follows the whole spill, not each lobe separately.
+  for (const [dx, dy, w, h, turn] of pool) {
+    sink.add('disc', x + dx * r, y + dy * r, w * r, h * r, turn, 0x2a1916, .89);
+  }
+  for (const [dx, dy, w, h, turn] of pool) {
+    sink.add('disc', x + dx * r, y + dy * r, (w - .045) * r, (h - .045) * r, turn, 0xad6426, .94);
+  }
+  // Brass crust advances inward; the last liquid streak narrows without pulsing.
+  sink.add('disc', x - .04 * r, y, (.19 + .18 * heat) * r, (.055 + .11 * heat) * r,
+    -.15, 0xffac24, .38 + .59 * heat);
+  sink.add('disc', x - .11 * r, y - .045 * r, (.08 + .13 * heat) * r, .048 * r,
+    -.19, 0xffed9c, .9 * heat);
+}
