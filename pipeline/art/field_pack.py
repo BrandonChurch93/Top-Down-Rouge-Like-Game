@@ -5,7 +5,8 @@
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
 Chiefs ending in _phase2, _phase3 or _tell share their base look's anchor, not its sheet.
-Regular _stride canvases use their standing frame's size and feet on a separate sheet.
+Regular _stride and _tell canvases and both folders' _fall poses share a sheet
+and use the standing frame's size and feet.
 """
 import argparse
 import hashlib
@@ -26,8 +27,8 @@ PAD = 3
 PHASES = ("_phase2", "_phase3", "_tell")
 
 
-def sheet_suffix(key):
-    if key.endswith("_stride"):
+def sheet_suffix(key, folder):
+    if key.endswith(("_stride", "_fall")) or (folder == "regular" and key.endswith("_tell")):
         return "-strides"
     return "-phases" if key.endswith(PHASES) else ""
 
@@ -84,6 +85,7 @@ def build(root, land):
     if pack["pack"] != land or pack["format"] != "webp":
         raise ValueError(f"unexpected pack: {meta}")
     dedicated = {r["look"] for r in pack["looks"] if r["kind"] == "enemy"}
+    deaths = {r["look"] for r in pack["looks"] if r["kind"] == "enemy" and r.get("sets", {}).get("death")}
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
@@ -91,14 +93,14 @@ def build(root, land):
     for folder, cap in CAPS.items():
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
-            suffix = sheet_suffix(look)
+            suffix = sheet_suffix(look, folder)
             if ((suffix == "-phases" and folder != "chiefs") or
-                    (suffix == "-strides" and folder != "regular")):
+                    (look.endswith("_stride") and folder != "regular")):
                 raise ValueError(f"wrong field pose folder: {path}")
             base = look.rsplit("_", 1)[0] if suffix else look
             if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
-            if not suffix and look in dedicated:
+            if (not suffix and look in dedicated) or (look.endswith("_fall") and base in deaths):
                 continue
             key = f"{part}/{look}"
             if key in batches[suffix]:
@@ -126,8 +128,9 @@ def build(root, land):
 def build_sheet(root, pack, part, target, inputs, suffix, dedicated, writes):
     sheets = pack["sheets"]
     index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
+    # Sparse rebuilds may only have the recorded source path for a tell.
     old = {k: f for k, f in pack["frames"].items()
-           if k.startswith(part + "/") and sheet_suffix(k) == suffix}
+           if k.startswith(part + "/") and sheet_suffix(k, Path(f["from"][0]).parent.name) == suffix}
     if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
         raise ValueError(f"{target.name}: shared or mismatched sheet index")
     images, paths, hashes = {}, {}, {}
