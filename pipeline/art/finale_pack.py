@@ -28,6 +28,10 @@ def build(land):
 
     painter = importlib.import_module(f"finale_{land}")
     script = Path(painter.__file__).relative_to(ROOT).as_posix()
+    sources = [script, source]
+    if land == "la8":
+        for suffix in ("_tell", "_strike"):
+            sources.extend(frames[phase + suffix]["from"])
     images = {}
     for i in range(6):
         key = f"{part}/{look}_k{i + 1}"
@@ -48,7 +52,7 @@ def build(land):
     pack["parts"][part] = pack["parts"][field].copy()
     pack["groups"][GROUP] = dict(parts=[part], sheets=[index], memoryBytes=4 * width * height)
     for key, (x, y) in points.items():
-        frames[key] = {**standing, "sheet": index, "x": x, "y": y, "from": [script, source]}
+        frames[key] = {**standing, "sheet": index, "x": x, "y": y, "from": sources}
     for table in ("sources", "originals"):
         pack[table][script] = digest((ROOT / script).read_bytes())
     pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in sheets)

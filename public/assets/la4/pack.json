@@ -164,6 +164,14 @@
    "height": 644,
    "bytes": 63862,
    "sha256": "71ccc9471ab5a7f65ee3a36405c3eab797eb9a99e85fc580a1500ea29afa19b4"
+  },
+  {
+   "file": "finale-la4.webp",
+   "group": "lord-finale",
+   "width": 873,
+   "height": 652,
+   "bytes": 560230,
+   "sha256": "f7a449468bd8547fe8649968bc7c5d612e637719b73f16193cdfa9c32ad11136"
   }
  ],
  "parts": {
@@ -214,6 +222,11 @@
    "edge": "baked"
   },
   "arena-la4": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "finale-la4": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6140,6 +6153,96 @@
    "from": [
     "pipeline/art/arena_la4.py"
    ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k2": {
+   "sheet": 21,
+   "x": 294,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k3": {
+   "sheet": 21,
+   "x": 585,
+   "y": 3,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k4": {
+   "sheet": 21,
+   "x": 3,
+   "y": 329,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k5": {
+   "sheet": 21,
+   "x": 294,
+   "y": 329,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
+  },
+  "finale-la4/enemy_la4_pharaoh_of_dust_k6": {
+   "sheet": 21,
+   "x": 585,
+   "y": 329,
+   "w": 285,
+   "h": 320,
+   "wL": 2.89239,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -6701,7 +6804,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
-  "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4"
+  "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
+  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -6846,7 +6950,8 @@
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_strike.png": "e398a4028fbb9d9f70fbb5751f318057f52ef382ae729c4cd2e0a89f8f441b50",
   "assets-src/field-la4/chiefs/enemy_la4_pharaoh_of_dust_phase3_tell.png": "fcc36c22d299e7b1ba976b75c9305d81db902a4071d8da1beece0e59863a0c56",
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
-  "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4"
+  "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
+  "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -6884,7 +6989,16 @@
     19
    ],
    "memoryBytes": 6581520
+  },
+  "lord-finale": {
+   "parts": [
+    "finale-la4"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 2276784
   }
  },
- "memoryBytes": 64486576
+ "memoryBytes": 66763360
 }

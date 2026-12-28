@@ -164,6 +164,14 @@
    "height": 644,
    "bytes": 63352,
    "sha256": "e7f93a059534e7718adfbc0e9f9e38e6748fbf79755be43936ac099e6eb64334"
+  },
+  {
+   "file": "finale-la7.webp",
+   "group": "lord-finale",
+   "width": 636,
+   "height": 652,
+   "bytes": 326360,
+   "sha256": "dce8230707360ee6e7f45bb12df4442646d7baba2c6f647f0e2c9c7be34b1342"
   }
  ],
  "parts": {
@@ -214,6 +222,11 @@
    "edge": "baked"
   },
   "arena-la7": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "finale-la7": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5990,6 +6003,96 @@
    "from": [
     "pipeline/art/arena_la7.py"
    ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k2": {
+   "sheet": 21,
+   "x": 215,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k3": {
+   "sheet": 21,
+   "x": 427,
+   "y": 3,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k4": {
+   "sheet": 21,
+   "x": 3,
+   "y": 329,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k5": {
+   "sheet": 21,
+   "x": 215,
+   "y": 329,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
+  },
+  "finale-la7/enemy_la7_the_gloaming_queen_k6": {
+   "sheet": 21,
+   "x": 427,
+   "y": 329,
+   "w": 206,
+   "h": 320,
+   "wL": 2.090639,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la7.py",
+    "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -6542,7 +6645,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
-  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601"
+  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
+  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03"
  },
  "originals": {
   "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
@@ -6678,7 +6782,8 @@
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_strike.png": "0462f33343ac8dde9827626f58c6dec9c8aafaec3ba2bbbdd57a0daf228d3e24",
   "assets-src/field-la7/chiefs/enemy_la7_the_gloaming_queen_phase3_tell.png": "8fa2f67917a69aca0e46561ecbd1c9b49b6a3cb34ec8a141164d7ffb535e3ac4",
   "pipeline/art/tough_la7.py": "ee9c4906c71c5d0bd370f1e5d571b0dba4b697f7371c935a414855c9eef7887c",
-  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601"
+  "pipeline/art/arena_la7.py": "24dfab4c1e39ab6af2bddabf0bfe51be6bb4ca72e6458339e26df4c750adf601",
+  "pipeline/art/finale_la7.py": "1a754fe60d87a4dcf35e9c1e4952089c23125c836438efc287a82a2bd193ac03"
  },
  "groups": {
   "body-la7-giant-blackthorn-knight": {
@@ -6716,7 +6821,16 @@
     19
    ],
    "memoryBytes": 6343920
+  },
+  "lord-finale": {
+   "parts": [
+    "finale-la7"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 1658688
   }
  },
- "memoryBytes": 61344036
+ "memoryBytes": 63002724
 }

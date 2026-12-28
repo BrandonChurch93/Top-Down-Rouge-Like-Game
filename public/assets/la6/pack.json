@@ -164,6 +164,14 @@
    "height": 644,
    "bytes": 42226,
    "sha256": "7ea9bd29df73ec61bb39037434440fbeb74320f6bad3f578a347f8f49504b816"
+  },
+  {
+   "file": "finale-la6.webp",
+   "group": "lord-finale",
+   "width": 652,
+   "height": 516,
+   "bytes": 242964,
+   "sha256": "825963dbe68669540fedd1185d8451279c302847767ff4d62e77c5a87c473d07"
   }
  ],
  "parts": {
@@ -214,6 +222,11 @@
    "edge": "baked"
   },
   "arena-la6": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "finale-la6": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5738,6 +5751,96 @@
    "from": [
     "pipeline/art/arena_la6.py"
    ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k2": {
+   "sheet": 21,
+   "x": 329,
+   "y": 3,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k3": {
+   "sheet": 21,
+   "x": 3,
+   "y": 175,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k4": {
+   "sheet": 21,
+   "x": 329,
+   "y": 175,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k5": {
+   "sheet": 21,
+   "x": 3,
+   "y": 347,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
+  },
+  "finale-la6/enemy_la6_the_ashen_monarch_k6": {
+   "sheet": 21,
+   "x": 329,
+   "y": 347,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -6268,7 +6371,8 @@
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_strike.png": "bc528808e196ffb835fe2c7d79fda684c9b12e799deee447810b575b94d0bbc8",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_tell.png": "c71f45a6f88d12d1119b9122b1ecb13b9ebb6410914be79d2c3961adf17e86d2",
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
-  "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974"
+  "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
+  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -6411,7 +6515,8 @@
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_strike.png": "bc528808e196ffb835fe2c7d79fda684c9b12e799deee447810b575b94d0bbc8",
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_tell.png": "c71f45a6f88d12d1119b9122b1ecb13b9ebb6410914be79d2c3961adf17e86d2",
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
-  "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974"
+  "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
+  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -6449,7 +6554,16 @@
     19
    ],
    "memoryBytes": 6902280
+  },
+  "lord-finale": {
+   "parts": [
+    "finale-la6"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 1345728
   }
  },
- "memoryBytes": 61202832
+ "memoryBytes": 62548560
 }
