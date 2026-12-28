@@ -188,6 +188,14 @@
    "height": 920,
    "bytes": 427810,
    "sha256": "0e5b13f67de1a202b7274287b474e33e8b357526c6dc5ee97a9fe308dc5c6cc8"
+  },
+  {
+   "file": "field-la6-open.webp",
+   "width": 326,
+   "height": 516,
+   "bytes": 151680,
+   "sha256": "6007ee414f31230499a448c530813bf60f06813c7d2fa7a0b4b491c3f6815754",
+   "group": "lord-finale"
   }
  ],
  "parts": {
@@ -6347,6 +6355,48 @@
     "pipeline/art/veteran_la6.py",
     "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png"
    ]
+  },
+  "field-la6/enemy_la6_the_ashen_monarch_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_open.png"
+   ]
+  },
+  "field-la6/enemy_la6_the_ashen_monarch_phase2_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 175,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2_open.png"
+   ]
+  },
+  "field-la6/enemy_la6_the_ashen_monarch_phase3_open": {
+   "sheet": 24,
+   "x": 3,
+   "y": 347,
+   "w": 320,
+   "h": 166,
+   "wL": 3.247595,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_open.png"
+   ]
   }
  },
  "looks": [
@@ -6880,7 +6930,10 @@
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
   "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
   "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a",
-  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b"
+  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_open.png": "149fb26530799c6a33b47258595ae9df426d724b12e0aba12ec808bd6c64854d",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2_open.png": "fad60b31b4841acc9e0033c26b11945368378ae83978ed20fcc03e64e7dde24b",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_open.png": "c4f03f83fcfa7c18dfcd6a92d07935c0c2e243a11d20f0727a9ace9c701a97ac"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -7026,7 +7079,10 @@
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
   "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
   "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a",
-  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b"
+  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_open.png": "149fb26530799c6a33b47258595ae9df426d724b12e0aba12ec808bd6c64854d",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase2_open.png": "fad60b31b4841acc9e0033c26b11945368378ae83978ed20fcc03e64e7dde24b",
+  "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_open.png": "c4f03f83fcfa7c18dfcd6a92d07935c0c2e243a11d20f0727a9ace9c701a97ac"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -7070,9 +7126,10 @@
     "finale-la6"
    ],
    "sheets": [
-    21
+    21,
+    24
    ],
-   "memoryBytes": 1345728
+   "memoryBytes": 2018592
   },
   "field-dread": {
    "parts": [
@@ -7093,5 +7150,5 @@
    "memoryBytes": 2399360
   }
  },
- "memoryBytes": 73695152
+ "memoryBytes": 74368016
 }
