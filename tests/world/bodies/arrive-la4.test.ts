@@ -6,6 +6,24 @@ import { item } from '../marks/raster';
 
 const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
 
+it('plants only opted-in Desert event fighters and free helpers like their wave bodies', () => {
+  for (const [form, name] of [['event', 'jackal_raider'], ['event', 'sand_skitterer'],
+    ['helper', 'sandstone_golem']] as const) {
+    const look = 'enemy_la4_' + name;
+    const key = 'field-la4/' + look;
+    const { w, h } = pack.frames[key]!;
+    const wave = item('enemy', { look, form: 'regular' });
+    const draw = (body: typeof wave) => arriveLA4(body, key, w, h, 0, 1/3);
+    const recruit = { ...wave, form, fieldRecruit: true };
+    expect(draw(wave)!.dy).toBeGreaterThan(0);
+    expect(draw(recruit)).toEqual(draw(wave));
+    expect(draw({ ...wave, form })).toBeUndefined();
+    for (const extra of [{ form: 'child' }, { heldSince: 0 }, { pose: 'under' }, { raiseRise: 0 },
+      { splitterAge: 0 }, { huntEntry: 0 }, { rallyRise: 0 }, { state: 'tell' }])
+      expect(draw({ ...recruit, ...extra })).toBeUndefined();
+  }
+});
+
 it('plants on the packed feet, loads and opens before handing off to pursuit', () => {
   for (const name of ['sand_skitterer', 'jackal_raider', 'sandstone_golem', 'sun_cult_archer',
     'cinder_scarab', 'dune_scorpion', 'sand_wraith', 'mirage_priest', 'dune_wyrmling',

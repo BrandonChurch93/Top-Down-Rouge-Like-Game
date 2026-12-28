@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem } from '../../contracts/world';
+import { freeSandRecruit } from './arrive-la4';
 
 // Match the planted rows of the walking cut. Pull is a share of signed
 // width; dip is the weight that catches up after the shoulders recoil.
@@ -26,7 +27,7 @@ export function hitLA4(item: WorldItem, key: string, w: number, h: number, rot: 
   progress: number): PictureBend | undefined {
   const { look, form } = item;
   const elite = form === 'elite' || form === 'namedElite' || form === 'veteran';
-  if (item.kind !== 'enemy' || (form !== 'regular' && !elite) || item.card || item.state ||
+  if (item.kind !== 'enemy' || (form !== 'regular' && !elite && !freeSandRecruit(item)) || item.card || item.state ||
     item.deadAt !== undefined || !(progress >= 0 && progress < 1)) return;
   const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + look
     : key.startsWith('field-la4-veteran/') ? 'field-la4-veteran/' + look : 'field-la4/' + look;
