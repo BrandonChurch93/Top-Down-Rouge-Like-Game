@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
+import { bombardierOwn } from '../sim/boss/bombardier';
 import { FALSE_MOORINGS_KEY } from '../sim/boss/bombardier-la3';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
@@ -49,11 +50,40 @@ function bladder(s: WorldSink, x: number, y: number, r: number, turn: number): v
   s.add('disc', x - .4*r, y - .42*tall, r*.19, r*.09, -.75, glint, 1);
 }
 
+// The Dread rack has three paired shelves. Keep the cage planted as each
+// fuse expires; the scene already holds it back until the pole sets it down.
+function cage(s: WorldSink, x: number, y: number, r: number, t: number): void {
+  const spent = Math.min(2, Math.floor(3*t));
+  s.add('disc', x, y, r*1.1, r*.33, 0, edge, .5);
+  s.add('annulus', x, y - 2.32*r, .34*r, .34*r, 0, edge, 1, .46);
+  s.add('annulus', x, y - 2.32*r, .29*r, .29*r, 0, brass, 1, .72);
+  s.add('box', x, y - 1.15*r, 1.68*r, 2.4*r, 0, edge, 1);
+  for (let row = 0; row < 3; row++) {
+    const cy = y - (1.9 - row*.73)*r;
+    for (const side of [-1, 1]) {
+      const cx = x + side*.365*r;
+      s.add('box', cx, cy, .53*r, .54*r, 0, glass, 1);
+      s.add('box', cx, cy - .29*r, .38*r, .09*r, 0, bronze, 1);
+      if (row < spent) continue;
+      s.add('disc', cx, cy + .04*r, .22*r, .21*r, 0, gas, 1);
+      s.add('disc', cx - .08*r, cy - .03*r, .075*r, .075*r, 0, glint, 1);
+    }
+  }
+  for (const side of [-1, 0, 1]) s.add('box', x + side*.737*r, y - 1.15*r, .09*r, 2.25*r, 0, bronze, 1);
+  for (let i = 0; i <= 3; i++) {
+    const cy = y - (.08 + .73*i)*r;
+    s.add('box', x, cy, 1.73*r, .12*r, 0, bronze, 1);
+    s.add('box', x, cy - .04*r, 1.62*r, .04*r, 0, brass, 1);
+  }
+}
+
 export function mireBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const fight = state.boss;
   if (it.kind !== 'burst' || fight?.stage !== 'fight' || !fight.own[FALSE_MOORINGS_KEY]) return false;
   const { x, y, size, angle } = it;
   if (!(size > 0) || it.form === 'shadow') return false;
+  const great = it.look === 'great_barrel' || it.look === 'great_burst';
+  if (great && !bombardierOwn(fight).strong) return false;
   const still = state.options?.reduceMotion;
   switch (it.look) {
     case 'keg_lob': {
@@ -74,15 +104,25 @@ export function mireBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       jar(sink, x, y - .86*r, r, 0, 0);
       break;
     }
+    case 'great_barrel':
+      cage(sink, x, y, size*.21, Math.max(0, it.t));
+      break;
+    case 'great_burst':
     case 'keg_blast': {
       // Shared gas release for glass and skin. Leave the rim and the
       // separate False Moorings trench and pressure lids unobstructed.
       const t = Math.max(0, Math.min(1, it.t));
+      if (t === 1) break;
       const p = still ? .5 : Math.sqrt(t);
       for (let i = 0; i < 7; i++) {
         const a = (i + it.id*.17)*Math.PI*2/7;
         const d = size*(.1 + .55*p), r = size*(i % 2 ? .13 : .18);
         const cx = x + Math.cos(a)*d, cy = y + Math.sin(a)*d - .11*p*size;
+        if (great) {
+          const dx = Math.cos(a)*r, dy = Math.sin(a)*r;
+          sink.add('box', cx + dx, cy + dy, r*1.4, .46*r, a, edge, 1-t);
+          sink.add('box', cx + dx, cy + dy, r*1.3, .26*r, a, brass, 1-t);
+        }
         sink.add('disc', cx, cy, r, r, 0, glass, .82*(1-t));
         sink.add('disc', cx, cy - .11*r, .78*r, .77*r, 0, gas, .85*(1-t));
         sink.add('disc', cx - .28*r, cy - .44*r, .32*r, .18*r, -.5, glint, 1-t);

@@ -1,11 +1,15 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import { kitCardNumber } from '../data/kit-cards';
 import { settingNumber } from '../data/settings';
+import type { BombardierOwn } from '../sim/boss/bombardier';
 import { BACKDRAFT_BLOOM_KEY } from '../sim/boss/bombardier-la2';
 import type { State } from '../sim/contract/index';
+import { ticksOf } from '../sim/contract/ticks';
 import { kegLobAt, KEGS } from './effects/kegs';
 
-type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const bark = 0x351d11, rind = 0xcf5417, flesh = 0xffce73, moss = 0x737127;
+const gold = 0xffc32e;
 
 // The Rotcap's held bulb has two ochre cheeks divided by a bark seam.
 // Rotate the seam and freckles with the skin, not the light on the cap.
@@ -29,6 +33,8 @@ export function blackwoodBomb(state: State, it: Bomb, sink: WorldSink): boolean 
   if (it.kind !== 'burst' || it.form === 'shadow' || fight?.stage !== 'fight' || !fight.own[BACKDRAFT_BLOOM_KEY]) return false;
   const { x, y, size, angle } = it;
   const still = state.options?.reduceMotion;
+  const great = it.look === 'great_barrel' || it.look === 'great_burst';
+  if (great && !(fight.own['bombardier'] as unknown as BombardierOwn | undefined)?.strong) return false;
   if (it.look === 'keg_lob') {
     const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
     const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
@@ -46,16 +52,36 @@ export function blackwoodBomb(state: State, it: Bomb, sink: WorldSink): boolean 
       sink.add('disc', x + side*r*.79, y, r*.58, r*.14, side*.28, moss, 1);
     }
     bulb(sink, x, y - r*.62, r, 0);
-  } else if (it.look === 'keg_blast') {
+  } else if (it.look === 'great_barrel') {
+    // The full tell includes the hand-off. Count back from impact like
+    // the three rim ticks; do not paint another countdown on the floor.
+    if (it.t >= 1) return true;
+    const each = ticksOf(kitCardNumber('Bo4', 'Tell', 'time_s'));
+    const span = it.until !== undefined && it.stateSince !== undefined ? it.until - it.stateSince : each*3;
+    const fill = Math.max(0, 3 - (1-it.t)*span/each);
+    const r = size*(.195 + .052*(still ? 1 : Math.max(0, fill-2)));
+    const cy = y - .84*r;
+    sink.add('disc', x, y, 1.14*r, .36*r, 0, bark, .45);
+    sink.add('disc', x, cy, r, r, 0, bark, 1);
+    sink.add('disc', x, cy, .88*r, .91*r, 0, gold, 1);
+    const gap = still ? .21 : .07 + .16*Math.min(1, fill);
+    sink.add('disc', x, cy, gap*r, .94*r, -.35, bark, 1);
+    for (const side of [-1, 1]) {
+      sink.add('disc', x + side*.49*r, cy - side*.16*r, .29*r, .62*r, -.35, 0xd78114, 1);
+      sink.add('disc', x + side*.46*r, cy - (.27 + side*.16)*r, .18*r, .31*r, -.35, 0xffeda2, 1);
+    }
+    sink.add('disc', x, cy, gap*.57*r, .7*r, -.35, 0xfff4bb, 1);
+  } else if (it.look === 'keg_blast' || it.look === 'great_burst') {
     // No lingering haze or rim: the independent Bloom hazard owns both.
     const t = Math.max(0, Math.min(1, it.t));
     if (t === 1) return true;
-    for (let i = 0; i < 6; i++) {
-      const a = (i + it.id*.17)*Math.PI/3;
+    const count = great ? 9 : 6;
+    for (let i = 0; i < count; i++) {
+      const a = (i + it.id*.17)*2*Math.PI/count;
       const d = size*(still ? .5 : .12 + .56*Math.sqrt(t));
       const u = x + Math.cos(a)*d, v = y + Math.sin(a)*d;
       sink.add('tri', u, v, size*.33, size*.16, a, bark, 1-t);
-      sink.add('tri', u, v, size*.24, size*.09, a, i%2 ? rind : flesh, 1-t);
+      sink.add('tri', u, v, size*.24, size*.09, a, great ? gold : i%2 ? rind : flesh, 1-t);
       const r = size*(i%2 ? .049 : .077);
       sink.add('disc', x + Math.cos(a+.45)*d*.79, y + Math.sin(a+.45)*d*.79, r, r, 0, 0xc18bd9, 1-t);
     }

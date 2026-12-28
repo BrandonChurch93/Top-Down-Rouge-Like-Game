@@ -1,9 +1,37 @@
 import { expect, it } from 'vitest';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { backdraftBloom } from '../../src/sim/boss/bombardier-la2';
+import { ticksOf } from '../../src/sim/contract/ticks';
 import { blackwoodBomb } from '../../src/world/blackwood-bomb';
 import { roleFixture } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('peels the Dread Bellows Sack before its last swell, then replaces it with gold splinters', () => {
+  const make = (strong: boolean) => roleFixture(frame => bombardier(frame, [backdraftBloom()]), 'Bombardier', strong, 2);
+  const { state, kit } = make(true);
+  const each = ticksOf(kit.barrel.markS), until = 3*each + ticksOf(kit.barrel.windupS);
+  const bulb = item('burst', { look: 'great_barrel', size: kit.barrel.radiusL, stateSince: 0, until });
+  const { sink, parts } = recorder();
+  expect(blackwoodBomb(make(false).state, bulb, sink)).toBe(false);
+  function draw(left: number) {
+    parts.length = 0;
+    expect(blackwoodBomb(state, { ...bulb, t: 1-left*each/until }, sink)).toBe(true);
+    return { skin: parts.find(p => p.colour === 0xffc32e), seam: parts.find(p => p.colour === 0xfff4bb) };
+  }
+  const early = draw(2.5);
+  const peeled = draw(1.5);
+  expect(peeled.seam!.sx).toBeGreaterThan(early.seam!.sx);
+  expect(peeled.skin!.sx).toBeCloseTo(early.skin!.sx);
+  expect(draw(.1).skin!.sx).toBeGreaterThan(early.skin!.sx);
+  draw(0);
+  expect(parts).toEqual([]);
+  const burst = { ...bulb, look: 'great_burst' };
+  expect(blackwoodBomb(state, burst, sink)).toBe(true);
+  expect(parts.some(p => p.shape === 'tri' && p.colour === early.skin!.colour)).toBe(true);
+  parts.length = 0;
+  expect(blackwoodBomb(state, { ...burst, t: 1 }, sink)).toBe(true);
+  expect(parts).toEqual([]);
+});
 
 it('lands the Rotcap bulb on its lock, rolls from the leading edge and leaves only brief splinters and spores', () => {
   const { state, kit } = roleFixture(frame => bombardier(frame, [backdraftBloom()]), 'Bombardier', false, 2);
