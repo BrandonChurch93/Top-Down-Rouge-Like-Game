@@ -12,6 +12,12 @@ import { MAIN_MENU } from '../../src/ui/binders/title';
 import { ENTER } from '../../src/ui/binders/world_map';
 import { composed, layoutFile, makeCore } from './helpers';
 
+function plinth(core: ReturnType<typeof makeCore>) {
+  const file = (moment: string) => layoutFile('outfitter', moment, core.layout().family);
+  const elements = bound('outfitter', file(core.screen().moment!), null, core.ui(), true, file, core.view()).elements;
+  return elements.find(e => e.name.startsWith('preview art '));
+}
+
 it('carries the Loadout starter through Armour, Dyes and a turned Outfitter preview', () => {
   for (const starter of ['greatsword', 'longbow']) {
     const account = emptyKept();
@@ -22,10 +28,7 @@ it('carries the Loadout starter through Armour, Dyes and a turned Outfitter prev
     if (starter === 'longbow') expect(core.act(tileControl('starter', starter))).toBe('screen');
     expect(core.act(OUTFITTER)).toBe('screen');
     function preview() {
-      const screen = core.screen();
-      const file = (moment: string) => layoutFile('outfitter', moment, core.layout().family);
-      const elements = bound('outfitter', file(screen.moment!), null, core.ui(), true, file, core.view()).elements;
-      expect(elements.find(e => e.name.startsWith('preview art '))).toMatchObject({
+      expect(plinth(core)).toMatchObject({
         part: 'picture.mount_destrier', starter,
       });
       return composed(core).items.flatMap(i => i.kind !== 'text' && i.art ? [i.art.address] : []);
@@ -39,5 +42,23 @@ it('carries the Loadout starter through Armour, Dyes and a turned Outfitter prev
     core.act(TURN.right);
     core.act(TURN.right);
     expect(preview()).toContain('assets/outfit/loadout/dye_azure_and_gold-left.webp');
+  }
+});
+
+it('previews cloth on the chosen Giant Boar with the worn rider rather than the catalogue horse', () => {
+  const account = emptyKept();
+  account.unlocks = { weapons: [], mounts: ['mount_giant_boar'], cosmetics: ['dye_azure_and_gold'] };
+  account.look = { Dyes: 'dye_azure_and_gold' };
+  const core = makeCore('wide', undefined, undefined, account);
+  core.openScreen('title', 'returning_main');
+  for (const id of [MAIN_MENU, LEVEL_SELECT, ENTER, START, tileControl('mount', 'mount_giant_boar'), OUTFITTER,
+    tabControl('horse_cloth')]) expect(core.act(id)).toBe('screen');
+  for (const wears of ['horse_cloth_midnight_chevrons', 'horse_cloth_crimson_sunbursts']) {
+    core.act(lookControl(wears));
+    expect(plinth(core)).toMatchObject({ part: 'picture.mount_giant_boar', starter: 'greatsword', wears });
+    const items = composed(core).items;
+    expect(items.some(i => i.kind !== 'text' && i.piece?.part === 'picture.mount_giant_boar' &&
+      i.piece.wears === wears)).toBe(true);
+    expect(items.some(i => i.kind !== 'text' && i.art?.address === 'assets/outfit/loadout/dye_azure_and_gold.webp')).toBe(true);
   }
 });

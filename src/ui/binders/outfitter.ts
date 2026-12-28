@@ -328,13 +328,15 @@ function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
   }
   // The catalogue tiles include a painted lance. On the plinth only,
   // use the equipped mount and dress its rider without a second weapon.
-  if (view.tab === 'armour' || view.tab === 'dyes') {
+  const cloth = view.tab === 'horse_cloth';
+  if (view.tab === 'armour' || view.tab === 'dyes' || cloth) {
     const { mount, starter } = view.loadout ?? firstRide();
     mountedFigure(art, mount, turnOf(view));
     Object.assign(art, { starter });
+    if (cloth) art.wears = picked.id;
     dressPreview(elements, art, mount, {
       Armour: view.tab === 'armour' ? picked.id : original,
-      Dyes: view.tab === 'dyes' ? picked.id : 'dye_default',
+      Dyes: view.tab === 'dyes' ? picked.id : cloth ? wornOf(view, 'dyes')?.id ?? 'dye_default' : 'dye_default',
     });
   }
 }
