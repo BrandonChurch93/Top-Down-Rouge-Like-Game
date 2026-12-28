@@ -20,7 +20,7 @@ import { FLAG } from '../sheets/words';
 import { archonAttack } from './archon-attack';
 import { baronAttack } from './baron-attack';
 import { fieldBend } from './field-bends';
-import { glamourCopy } from './glamour-copy';
+import { glamourCopy, glamourStep } from './glamour-copy';
 import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
 import { queenAttack } from './queen-attack';
@@ -178,7 +178,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
-  const face = item.facing;
+  const crossing = item.glamour?.step && !dead && !held && !quiet && !item.state
+    ? glamourStep(item.glamour, item.x, item.y, item.facing) : undefined;
+  const face = crossing?.face ?? item.facing;
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
@@ -281,6 +283,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     } else {
       stretch += 0.018 * stride;
       lean = 0.012 * Math.cos(beat);
+    }
+    if (crossing) {
+      lean = crossing.lean;
+      stretch = crossing.stretch;
+      lift = 0;
+      key = baseKey;
     }
     const entry = huntEntry(item);
     if (entry) {

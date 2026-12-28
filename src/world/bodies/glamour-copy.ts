@@ -2,7 +2,7 @@ import type { WorldSink } from '../../contracts/world';
 import { enemyById } from '../../sim/contract/state';
 import { ticksOf } from '../../sim/contract/ticks';
 import type { State } from '../../sim/contract/types';
-import { COPY, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
+import { COPY, copyOffset, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
 
 // Exterior alpha traces of the approved LA7 field cuts, in unmirrored source pixels.
 // Preserve the open space inside each contour: a tinted sprite would hide the real carrier.
@@ -62,6 +62,7 @@ export interface GlamourCopy {
   y: number;
   stage: 1 | 2 | 3;
   step: boolean;
+  stepLength?: number;
 }
 
 /** Only suppress the neutral circle when its regular carrier has a matching contour. */
@@ -79,11 +80,25 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     const lag = step ? 0 : 1 - a;
     copies ??= new Map();
     copies.set(e.id, {
-      hazard: h.id, body: e.body, step, stage: remaining > 2 / 3 ? 1 : remaining > 1 / 3 ? 2 : 3,
+      hazard: h.id, body: e.body, step, ...(step ? { stepLength: copyOffset(e) } : {}),
+      stage: remaining > 2 / 3 ? 1 : remaining > 1 / 3 ? 2 : 3,
       x: h.shape.x + lag * (e.prev.x - e.pos.x), y: h.shape.y + lag * (e.prev.y - e.pos.y),
     });
   }
   return copies;
+}
+
+// Read the swept distance, not the gait clock. At the lock the real body
+// plants; halfway to the outline it drives its shoulders into the threads.
+// At arrival the sim removes the copy and the ordinary full tell takes over.
+export function glamourStep(copy: GlamourCopy, x: number, y: number, facing: number) {
+  if (!copy.step || !copy.stepLength) return;
+  const dx = copy.x - x, dy = copy.y - y;
+  const left = Math.min(1, Math.hypot(dx, dy) / copy.stepLength);
+  const cross = Math.sin(Math.PI * left);
+  const face = Math.abs(dx) > .001 ? Math.sign(dx) : facing;
+  return { face, lean: face * (.158 * cross - .095 * left),
+    stretch: 1 - .14 * left + .129 * cross - .055 * (1 - left) };
 }
 
 /** Run before the carrier's shadow. No second body, shadow, hit tint, health or targeting entry. */
@@ -101,7 +116,8 @@ export function glamourCopy(copy: GlamourCopy, sink: Pick<WorldSink, 'add' | 'pi
   const foot = copy.y + lift;
   if (copy.step) {
     for (const shoulder of [0.53, 0.64]) {
-      line(x, y + lift - h * shoulder, copy.x, foot - h * shoulder, 0x7be3da, 0.84);
+      const sx = v * h * shoulder, sy = u * h * shoulder;
+      line(x + sx, y + lift - sy, copy.x + sx, foot - sy, 0x7be3da, 0.84);
     }
   }
   // Clip the stroke from the feet upward. Do not connect its two cut ends across the empty body.
