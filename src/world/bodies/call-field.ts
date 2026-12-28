@@ -6,10 +6,12 @@ import { FLAG } from '../sheets/words';
 export function callBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { card, state, stateSince, until, look } = item;
-  if ((state !== 'tell' && state !== 'strike') || !card || item.glamour || item.deadAt !== undefined ||
+  const lowerPipes = state === 'recover' && card === 'Rally, War Banner' && item.form === 'regular' &&
+    look === 'enemy_la7_gloom_piper' && (key.endsWith('/' + look) || key.endsWith('/' + look + '_strike'));
+  if ((!lowerPipes && state !== 'tell' && state !== 'strike') || !card || item.glamour || item.deadAt !== undefined ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
     !w || !h || stateSince === undefined || until === undefined || sink.now === undefined ||
-    sink.now < stateSince || sink.now >= until || !key.endsWith('/' + look + '_' + state)) return;
+    sink.now < stateSince || sink.now >= until || (!lowerPipes && !key.endsWith('/' + look + '_' + state))) return;
 
   const t = (sink.now - stateSince) / (until - stateSince);
   const tell = state === 'tell';
@@ -18,6 +20,13 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
   function bend(base: number, top: number, u: number, v: number): PictureBend {
     const c = Math.cos(rot), s = Math.sin(rot);
     return { from: -base*h, to: -top*h, dx: c*u*w - s*v*h, dy: s*u*w + c*v*h };
+  }
+  if (lowerPipes) {
+    // The held release and standing cut share one lowering motion.
+    // Settle the pipes into the mantle without repeating the trill.
+    const dip = Math.sin(Math.PI * Math.min(1, t / .68)) ** 2;
+    const settle = Math.sin(Math.PI * t) ** 2;
+    return bend(.15, .43, .055 * dip - .044 * settle, .088 * dip + .019 * settle);
   }
   // Named rallies share cuts with damaging attacks. Leave their existing
   // muzzle, sun-wheel and gauntlet accents close to the painted anchors.

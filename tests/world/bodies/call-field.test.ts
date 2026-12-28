@@ -1,11 +1,50 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { stepHz, ticksOf } from '../../../src/sim/contract/ticks';
 import { eliteCards } from '../../../src/sim/enemies/elites/cards';
-import { bodyId } from '../../../src/sim/enemies/index';
+import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { callBend } from '../../../src/world/bodies/call-field';
 import { FLAG } from '../../../src/world/sheets/words';
-import { makeBed } from '../../sim/enemies/driver';
+import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it('lowers the Gloom Piper’s pipes across the release cut without renewing the Knight’s Rally', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(0, VIEW_OF_ONE, 'LA7.4'), scene = new SceneModel();
+  const { x, y } = bed.state.rider.pos;
+  const piper = bed.put(bodyId(bed.data, 'LA7', 'Gloom Piper'), 'regular', { x: x + 3, y });
+  const knight = bed.put(bodyId(bed.data, 'LA7', 'Blackthorn Knight'), 'regular', { x: x + 3, y: y + 1 });
+  const lower = new Map<string, number>();
+  let expiry: number | undefined;
+  for (let i = 0; i < bed.ctx.ticks(4); i++) {
+    bed.step();
+    scene.tick(bed.state, []);
+    const rows = scene.list(bed.state, 1);
+    const q = rows.find(v => v.kind === 'enemy' && v.id === piper.id)!;
+    if (q.state === 'tell') expect(knight.rallyUntil).toBeUndefined();
+    if (q.state === 'strike') expiry ??= knight.rallyUntil;
+    if (q.state !== 'recover') continue;
+    expect(expiry).toBeGreaterThan(bed.state.clock.tick);
+    expect(knight.rallyUntil).toBe(expiry);
+    const { sink } = recorder(0, bed.state.clock.tick);
+    sink.picture = (key, _x, _y, _w, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
+      if (!key.includes(piper.body) || !bend) return;
+      lower.set(key, bend.dy * Math.cos(rot) - bend.dx * Math.sin(rot));
+    };
+    fieldPainter(q.look)!(q, sink);
+    if (lower.size === 2) break;
+  }
+  const base = 'field-la7/' + piper.body;
+  expect(lower.get(base + '_strike')).toBeGreaterThan(0);
+  expect(lower.get(base)).toBeGreaterThan(0);
+  enemies.kill(bed.state, bed.ctx, piper.id, null);
+  expect(knight.rallyUntil).toBeUndefined();
+});
 
 it.each([
   ['LA3', 'Swamp Hag'], ['LA5', 'Runecarver'], ['LA6', 'Banner of Ruin'],
