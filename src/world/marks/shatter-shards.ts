@@ -1,0 +1,78 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
+import { edgeAndShadow, iceBlock } from '../bodies/plan';
+import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
+
+export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
+
+/** One call per locked ray, not a fan inferred from a carrier. A wall can
+ * shorten a ray or suppress it entirely. The Bolt already owns the clock. */
+export function shatterShards(it: WorldItem, sink: WorldSink): void {
+  if (it.card !== SHATTER_CARD || it.seen === 'spent' || !(it.size > 0)) return;
+  const still = !!(it.flags & REDUCE_MOTION_BIT);
+  if (it.kind === 'shot' && it.form === 'live') return fly(it, sink, still);
+  if (it.kind !== 'hazard' || it.mark !== 'boltLine' || it.form !== 'tell') return;
+  const dx = it.x2 - it.x, dy = it.y2 - it.y;
+  const length = Math.hypot(dx, dy);
+  const r = Math.min(it.size, length / 6);
+  if (!(r > 0)) return;
+  const a = Math.atan2(dy, dx), u = dx / length, v = dy / length;
+  const ice = iceBlock();
+  const key = it.t < 1/3 ? 0 : it.t < 2/3 ? 1 : 2;
+  // White fault at the foot, then a pointed nub and finally a long
+  // split-face crystal. Keep even the outer ink inside the ungrown ray.
+  for (const side of [-1, 1]) {
+    const x = it.x + r * (u * (2 + side) - .12 * v);
+    const y = it.y + r * (v * (2 + side) + .12 * u);
+    sink.add('box', x, y, 2.2*r, .66*r, a - side*.31, ice.darkRgb, 1);
+    sink.add('box', x, y, 2*r, .29*r, a - side*.31, ice.lightRgb, 1);
+  }
+  if (!key) return;
+  const span = (key === 1 ? 2.6 : 4.6) * r;
+  const x = it.x + u * (.7*r + span/2), y = it.y + v * (.7*r + span/2);
+  sink.add('tri', x, y, span, 1.8*r, a, ice.darkRgb, 1);
+  sink.add('tri', x - .16*r*u, y - .16*r*v, span*.72, 1.16*r, a, ice.rgb, 1);
+  sink.add('tri', x - .16*r*u + .26*r*v, y - .16*r*v - .26*r*u, span*.72, .48*r, a, ice.lightRgb, 1);
+  if (key === 2 && !still) {
+    const alpha = .65 * Math.sin((Math.min(1, it.t) * 3 - 2) * Math.PI);
+    for (const turn of [a, a + Math.PI/2])
+      sink.add('box', x, y, 1.42*r, .24*r, turn, 0xffffff, alpha);
+  }
+}
+
+/** LR474 (8): the disk rises from the floor, not a shooter's muzzle.
+ * Spin only the facets: neither the contact shadow nor the rims wobble. */
+function fly(it: WorldItem, sink: WorldSink, still: boolean): void {
+  const { x, y, size: r, angle } = it;
+  const d = Math.max(0, it.flown ?? Math.hypot(x - it.x2, y - it.y2));
+  const t = Math.min(1, d / settingNumber('shot_settle_L'));
+  const cy = y - settingNumber('shot_flight_height_L') * t*t*(3 - 2*t);
+  const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
+  const ice = iceBlock();
+  const feather = settingNumber('shot_shadow_feather_L');
+  const opacity = 1 - Math.sqrt(1 - settingNumber('shot_shadow_alpha'));
+  const sw = r * settingNumber('shot_shadow_w_share'), sh = r * settingNumber('shot_shadow_h_share');
+  const shadow = edgeAndShadow().shadowRgb;
+  for (const pad of [-feather/2, feather/2])
+    sink.add('disc', x, y, sw + pad, sh + pad, 0, shadow, opacity);
+  const tail = Math.min(settingNumber('shot_tail_len_L'), d - r);
+  if (tail > 0) {
+    const alpha = settingNumber('shot_tail_alpha');
+    for (let i = 0; i < 6; i++) {
+      const f = (i + .5)/6, back = r + tail*f;
+      sink.add('box', x - Math.cos(angle)*back, cy - Math.sin(angle)*back, tail/6, 2*r*(1 - 2*f/3),
+        angle, n.palette.core, alpha*(1 - f));
+    }
+  }
+  const px = sink.pixelL ?? 0;
+  const dark = Math.max(2*px, settingNumber('shot_rim_dark_L') * (n.highlight ? 2 : 1));
+  const bright = Math.max(2*px, settingNumber('shot_rim_bright_L'));
+  sink.add('disc', x, cy, r + dark + bright, r + dark + bright, 0, n.palette.rim, 1);
+  sink.add('disc', x, cy, r + bright, r + bright, 0, n.palette.bright, 1);
+  sink.add('disc', x, cy, r, r, 0, ice.darkRgb, 1);
+  const spin = angle + (still ? 0 : d * Math.PI);
+  for (const side of [-1, 1]) {
+    sink.add('tri', x + Math.cos(spin)*side*.41*r, cy + Math.sin(spin)*side*.41*r,
+      .84*r, 1.38*r, spin + (side < 0 ? Math.PI : 0), side < 0 ? ice.rgb : ice.lightRgb, 1);
+  }
+}

@@ -1,0 +1,57 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
+import { widths } from './paint';
+
+const card = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
+
+/** LA6 corpse pulse. The landing mark owns the fill, timer, both rims and
+ * terrain cuts. Only the three coals and their low impact go into its sink. */
+export function cinderFall(it: WorldItem, sink: WorldSink): void {
+  if (it.kind !== 'hazard' || it.card !== card || it.seen === 'spent' || it.line || it.edges ||
+      (it.form !== 'tell' && it.form !== 'live')) return;
+  const { x, y, size, liveAt, endAt } = it;
+  const live = it.form === 'live';
+  const now = sink.now;
+  if (liveAt === undefined || endAt === undefined || !(endAt > liveAt) ||
+      (now !== undefined && (now >= endAt || live !== (now >= liveAt)))) return;
+  const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  const s = Math.min(size, size + n.outsetL - w.dark - w.pale - w.surround);
+  if (!(s > 0)) return;
+  const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
+  const bright = n.palette.bright;
+  const ember = 0xff9b39;
+  if (!live) {
+    const t = Math.min(1, Math.max(0, it.t));
+    const p = still && t < 1 ? chevronStep(t) : t;
+    for (let i = -1; i <= 1; i++) {
+      // A tall middle coal and two shorter ones converge on the actual feet.
+      const side = Math.abs(i);
+      const dx = i * (.49 - .24 * p);
+      const dy = -.46 + side * .34 + (.47 + .12 * i) * p * p;
+      const cx = x + dx * s, cy = y + dy * s;
+      const r = s * (.15 - .035 * side);
+      const lean = -Math.PI / 2 + i * .32;
+      const tail = 1 - .65 * p;
+      const tx = cx + Math.cos(lean) * r * tail, ty = cy + Math.sin(lean) * r * tail;
+      sink.add('tri', tx, ty, 2.9 * r * tail, 1.87 * r, lean, n.edge, 1);
+      sink.add('disc', cx, cy, r, r, 0, n.edge, 1);
+      sink.add('tri', tx, ty, 2 * r * tail, 1.13 * r, lean, ember, 1);
+      sink.add('disc', cx, cy, .67 * r, .67 * r, 0, bright, 1);
+    }
+    return;
+  }
+
+  // One flat splash, not another ring. Never repeat or leave a fire pool.
+  const age = still ? 0 : ((now ?? liveAt) - liveAt) / (endAt - liveAt);
+  const heat = 1 - age;
+  const reach = s * (.57 + .23 * age);
+  sink.add('disc', x, y, reach, .22 * s, 0, n.edge, heat);
+  sink.add('disc', x, y, .88 * reach, .15 * s, 0, ember, heat);
+  sink.add('disc', x, y, .65 * reach, .085 * s, 0, bright, heat);
+  for (const i of [-1, 1]) {
+    const cx = x + i * reach * .69, cy = y - s * .23;
+    sink.add('tri', cx, cy, .55 * s, .23 * s, -Math.PI / 2 + i * .98, n.edge, heat);
+    sink.add('tri', cx, cy, .36 * s, .12 * s, -Math.PI / 2 + i * .98, bright, heat);
+  }
+}
