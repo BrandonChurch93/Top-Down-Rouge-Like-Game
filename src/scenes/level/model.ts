@@ -748,6 +748,8 @@ export class SceneModel {
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
+  /** Centre line touched by a reflected stone on this tick, including a bounce on release. */
+  private readonly stoneRails = new Map<number, number>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
   /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
   private readonly stoneSpent = stoneSpentTicks();
@@ -1606,6 +1608,7 @@ export class SceneModel {
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
+    this.stoneRails.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
     this.kickBefore = 0;
@@ -1936,6 +1939,7 @@ export class SceneModel {
     // True on the first telling of a tick of the rules: a held world tells the same tick again.
     const worldNew = now !== this.worldTickSeen;
     if (worldNew) {
+      this.stoneRails.clear();
       // What the world stood since the scene first saw its last tick: the gate's ticks that went by, less the
       // world's own (the gate counts one for each step, the world one for each step it is not held in).
       if (this.worldTickSeen >= 0) this.stoodBefore += Math.max(0, state.run.gateTick - this.gateAtWorldTick - (now - this.worldTickSeen));
@@ -2460,7 +2464,8 @@ export class SceneModel {
         // at the knight's place and flies its first step in that same tick): its move since the tick before is
         // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
         // Every other shape seen for the first time stands, as before.
-        const born = newbornFromKnight(sh, it, state.rider.pos, now);
+        const born = newbornFromKnight(sh, it, state.rider.pos, now) ||
+          (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
       }
@@ -2764,7 +2769,12 @@ export class SceneModel {
         // which is the rules' own while the world runs): `stateSince` is the rules' tick of the event, as every
         // other `stateSince` of a thing of the rules is, and `t` goes on telling the ring's age. To undo: `born`.
         if (e.weapon === RUNE_STONES_LOOK && e.beat === RUNE_STONES_BOUNCE) {
-          const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+          const rail = stoneRailContact(state, e);
+          if (rail && (rail.born === e.tick || this.shapesSeen.get(rail.id)?.tick === e.tick - 1)) {
+            this.stoneRails.set(rail.id, rail.y);
+          }
+          const at = rail ?? e.pos;
+          const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, at.x, at.y, 0, 0, this.loose, 0, 0, false);
           fx.since = e.tick;
           fx.wayTold = e.way !== undefined;
           if (e.way !== undefined) fx.angle = e.way;
@@ -6426,6 +6436,14 @@ export class SceneModel {
           it.y -= seen.dy * back;
           it.x2 -= seen.dx * back;
           it.y2 -= seen.dy * back;
+          // Unfold the reflected endpoint across the rail, interpolate, then fold it
+          // back. A straight chord between the two interior points misses the wall.
+          const rail = sh.weapon === RUNE_STONES_LOOK ? this.stoneRails.get(sh.id) : undefined;
+          if (rail !== undefined && sh.shape.kind === 'circle') {
+            const end = sh.shape.y;
+            const unfolded = lerp(end - seen.dy, 2 * rail - end, a);
+            it.y = rail + Math.sign(end - rail) * Math.abs(unfolded - rail);
+          }
         }
         it.facing = seen.sense;
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
@@ -7908,6 +7926,26 @@ const ARC_NOT_TOLD = -1;
  * PICK (no line of the plan names it): a millionth of L, far under a pixel at any view. To undo: this number.
  */
 const NEWBORN_WAY_SLACK_L = 1e-6;
+
+// The bounce beat names the end of the step, not the point where the rim
+// touched the parapet. Only undo the distance actually flown after that turn.
+// A foe hit, a return or a box turn away from the wall keeps its own marker.
+function stoneRailContact(state: State, e: Extract<SimEvent, { type: 'weaponFired' }>) {
+  const bounds = state.field.bounds;
+  if (!bounds || e.way === undefined) return;
+  const dy = Math.sin(e.way);
+  const wall = dy > 0 ? bounds.y0 : bounds.y1;
+  if (wall === null || dy === 0) return;
+  for (const sh of state.shapes ?? NO_SHAPES) {
+    if (sh.weapon !== e.weapon || sh.slot !== e.slot || !sh.flight || !sh.sinceTurn) continue;
+    const p = sh.shape;
+    if (p.kind !== 'circle' || p.x !== e.pos.x || p.y !== e.pos.y) continue;
+    const y = wall + Math.sign(dy) * p.r;
+    if (Math.abs(p.y - dy * sh.sinceTurn - y) <= NEWBORN_WAY_SLACK_L) {
+      return { id: sh.id, born: sh.from, x: p.x - Math.cos(e.way) * sh.sinceTurn, y };
+    }
+  }
+}
 /**
  * Whether a shape the scene sees for the first time is a Rune Stone BORN ON THIS TICK ONE STEP FROM THE
  * KNIGHT: it flies, its `from` is this tick, and the rules' own word of how far it has flown (`sinceTurn`) is
