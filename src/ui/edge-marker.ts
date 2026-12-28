@@ -423,6 +423,28 @@ export function inSight(view: State['view'], stripL: number = view.base.hudTop):
   return { left: view.x - view.w / HALF, right: view.x + view.w / HALF, top: view.y - view.h / HALF + stripL * view.zoom, bottom: view.y + view.h / HALF };
 }
 
+/** BALANCE, Gold runner: an event glint, not a threat or a guide arrow.
+ * sendGold records the actual body's id; carriesGold is a separate random drop. */
+export function runnerGlint(state: State, lay: WindowLayout, hud: readonly LayoutElement[], stripShare?: number): LayoutElement | null {
+  const book = state.director.own['gold'];
+  if (!book || typeof book !== 'object' || Array.isArray(book)) return null;
+  const id = book['id'];
+  if (typeof id !== 'number' || id < 0) return null;
+  const body = enemyById(state, id);
+  if (!body || body.gone || body.hp <= 0 || body.form !== 'regular' || body.role !== 'Plunderer') return null;
+  const view = state.view;
+  const strip = stripShare === undefined ? view.base.hudTop : stripShare * view.base.h;
+  if (overlap(pictureBox(body), inSight(view, strip))) return null;
+  const safe = hudSafe(view, strip);
+  const pin = pinOnBorder(safe, body.pos);
+  // Reuse the live HUD's painted coins at their composed device scale.
+  // The picture stays upright on every side, unlike a directional arrow.
+  const coin = hud.find(el => el.part === 'icon.coin');
+  if (!pin || !coin?.box) return null;
+  const form = { name: 'gold runner glint', role: 'read', part: coin.part, box: coin.box };
+  return place(form, form.name + ', ' + pin.side, pin, 'right', view, lay, () => true, safe);
+}
+
 /**
  * The arrows to the chests and the elites out of view, as elements to lay over the HUD: one for each whose
  * centre is off the screen (the PICK above), pinned on the HUD-safe rectangle's border and pointing off the
