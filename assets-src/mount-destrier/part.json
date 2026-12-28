@@ -1564,6 +1564,24 @@
         37.84
       ],
       "from": "original/t3_halo.png"
+    },
+    {
+      "name": "thin-halo",
+      "file": "halo/thin-halo.png",
+      "anchor": [
+        36.5,
+        9.44
+      ],
+      "from": "original/t2_wing.png"
+    },
+    {
+      "name": "bright-halo",
+      "file": "halo/bright-halo.png",
+      "anchor": [
+        45.5,
+        11.81
+      ],
+      "from": "original/t2_wing.png"
     }
   ]
 }
