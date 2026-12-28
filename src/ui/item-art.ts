@@ -135,7 +135,11 @@ export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpo
  * A picture that fills its box is told with the spot its element names (`anchor`, row O2806); one laid whole
  * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
-export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown }, screen?: string): ArtLaid | null {
+export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown; darken?: number }, screen?: string): ArtLaid | null {
+  // The Bestiary binder keeps the real picture id even on locked tiles and veiled detail pages.
+  // Do not give the painter an address to request for either of those.
+  const enemy = screen === 'codex_bestiary' && el.picture?.match(/^art\/cache\/(enemy_la[1-8]_[a-z0-9_]+)(\.phase[23])?\.webp$/);
+  if (enemy && (el.darken || el.name?.startsWith('unmet '))) return null;
   // Only the World Map binder supplies these already-packed addresses. Neither the menu rows nor the
   // save-card thumbnails serve the realm; all other layouts keep the ordinary picture lookup below.
   if (screen === 'world_map' && el.picture !== undefined &&
@@ -146,6 +150,12 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
   const fit = fitOf(el);
   if (fit === null) return null;
   const address = fit === FIT_WHOLE ? artAddress(el, screen) : menuFilling(el, screen);
+  if (address === null && enemy) {
+    // Use a dedicated portrait first. Only Vane has individual field paintings for his phases.
+    const id = enemy[1]!;
+    const phase = id === 'enemy_la1_castellan_vane' ? enemy[2] ?? '' : '';
+    return { address: `assets/bestiary/${id}${phase}.webp`, fit: FIT_WHOLE };
+  }
   if (address === null) return null;
   const anchor = fit === FIT_WHOLE ? null : spotOf(el.anchor);
   return anchor === null ? { address, fit } : { address, fit, anchor };
