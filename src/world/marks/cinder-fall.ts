@@ -3,6 +3,20 @@ import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
 import { CINDER_FALL } from './cinder-card';
 
+/** Harmless ash below all marks. Never repeat the hot splash or its rim. */
+export function cinderAsh(it: WorldItem, sink: WorldSink): void {
+  const { endAt, keptUntil, x, y, size } = it;
+  const now = sink.now;
+  if (now === undefined || endAt === undefined || keptUntil === undefined || now < endAt || now >= keptUntil) return;
+  const t = (now - endAt) / (keptUntil - endAt);
+  const key = it.flags & REDUCE_MOTION_BIT ? 2 : Math.floor(t * 3);
+  for (const i of [-1, 0, 1]) {
+    const dx = i * (.39 - .06 * key), dy = (.1 * key - .2) * (i ? 1 : .5);
+    sink.add('diamond', x + dx * size, y + dy * size, .08 * size, .13 * size,
+      i * .5, key ? 0x82746b : 0xb26f42, .7 * (1 - t));
+  }
+}
+
 /** LA6 corpse pulse. The landing mark owns the fill, timer, both rims and
  * terrain cuts. Only the three coals and their low impact go into its sink. */
 export function cinderFall(it: WorldItem, sink: WorldSink): void {

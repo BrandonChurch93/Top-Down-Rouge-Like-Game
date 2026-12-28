@@ -713,6 +713,7 @@ export class SceneModel {
   // One Cinder per corpse. Only the scene keeps a consumed impact; never
   // extend its place in the rules' hazard list or the land's pulse cap.
   private readonly cinders = new Map<number, Hazard>();
+  private readonly cinderFade = ticksOf(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /**
@@ -2090,9 +2091,13 @@ export class SceneModel {
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
     for (const [owner, h] of this.cinders) {
-      if (now >= h.endAt || state.run.end || events.some(e => e.type === 'fieldCleared' ||
+      if (now >= h.endAt + this.cinderFade || state.run.end || events.some(e => e.type === 'fieldCleared' ||
           e.type === 'ringLocked' || e.type === 'ringFell' || e.type === 'bossKilled' || e.type === 'revived')) {
         this.cinders.delete(owner);
+      } else if (now >= h.endAt) {
+        // Only an observed impact can cool. This copy is never a sim hazard.
+        if (h.phase !== 'live') this.cinders.delete(owner);
+        else if (!h.effect) this.cinders.set(owner, { ...h, effect: 'none', raw: 0 });
       } else if (!seenSpent(h) && !hazardPresent(state.hazards, h.id)) {
         // Cleanup removes even a first-tick hit before list(). A cancelled
         // tell has no matching Graze and must never flash at the deadline.
@@ -2111,8 +2116,8 @@ export class SceneModel {
         this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
       }
       if (h.shape.kind !== 'circle') continue;
-      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent' && !this.cinders.has(h.ownerId)) {
-        this.cinders.set(h.ownerId, { ...h });
+      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent') {
+        if (this.cinders.get(h.ownerId)?.phase !== h.phase) this.cinders.set(h.ownerId, { ...h });
       }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
@@ -4752,6 +4757,8 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) {
+      // The zero-radius site reservation is not another Cinder warning.
+      if (h.card === CINDER_FALL && h.effect === 'none' && h.own['rest'] === true) continue;
       if (h.phase !== 'spent' && isGround(h, now) && copies?.get(h.ownerId)?.hazard !== h.id) marks.push(h);
     }
     // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
@@ -4793,8 +4800,10 @@ export class SceneModel {
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
     for (const h of this.cinders.values()) {
-      if (seenSpent(h) && now >= h.liveAt && now < h.endAt && h.shape.kind === 'circle' &&
-          seen(h.shape.x, h.shape.y, h.shape.r)) this.hazard(h, now, a, false, state.enemies);
+      if (h.shape.kind !== 'circle' || !seen(h.shape.x, h.shape.y, h.shape.r)) continue;
+      if (h.effect === 'none') {
+        this.hazard(h, now, a, false, state.enemies).keptUntil = h.endAt + this.cinderFade;
+      } else if (seenSpent(h) && now >= h.liveAt && now < h.endAt) this.hazard(h, now, a, false, state.enemies);
     }
     for (const seed of hartSeeds(fight, now)) {
       if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
