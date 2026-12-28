@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
+import { bombardierOwn } from '../sim/boss/bombardier';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../sim/boss/bombardier-la5';
 import { enemyById, type State } from '../sim/contract/index';
 import { iceBlock } from './bodies/plan';
@@ -68,14 +69,52 @@ function sphere(s: WorldSink, x: number, y: number, r: number, a: number, mine: 
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
 
+/** Bo4 stands at the locked ring centre after release. The scene's share
+ * still runs from the original tell, not from when the barrel appeared. */
+function glacialKeg(s: WorldSink, x: number, y: number, r: number, t: number): void {
+  const ice = iceBlock();
+  s.add('disc', x, y, 1.08*r, .38*r, 0, 0x101112, .5);
+  s.add('box', x, y - .84*r, 1.72*r, 1.63*r, 0, ice.darkRgb, 1);
+  s.add('box', x, y - .84*r, 1.48*r, 1.49*r, 0, ice.rgb, 1);
+  for (const side of [-1, 1]) {
+    s.add('box', x + side*.55*r, y - .84*r, .12*r, 1.48*r, 0, iron, 1);
+  }
+  for (const band of [.26, 1.34]) {
+    s.add('box', x, y - band*r, 1.87*r, .28*r, 0, ice.darkRgb, 1);
+    s.add('box', x, y - band*r, 1.74*r, .14*r, 0, iron, 1);
+  }
+  s.add('disc', x, y - 1.62*r, .88*r, .28*r, 0, ice.darkRgb, 1);
+  s.add('disc', x, y - 1.62*r, .73*r, .17*r, 0, ice.rgb, 1);
+  const burned = Math.min(2, Math.floor(t*3));
+  for (let i = 0; i < 3; i++) {
+    const px = x + (i-1)*.42*r;
+    s.add('diamond', px, y - .81*r, .59*r, .78*r, 0, ice.darkRgb, 1);
+    if (i >= burned) s.add('diamond', px, y - .81*r, .39*r, .55*r, 0, frost, 1);
+  }
+}
+
 /** Replace the shared keg only for this signature. Leave its separate
- * growing landing shadow, the actual danger marks and Dread's Bo4 alone. */
+ * growing landing shadow and the actual danger marks alone. */
 export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const fight = state.boss;
   if (it.kind !== 'burst' || fight?.stage !== 'fight' || !fight.own[ICE_SPIKE_BOX_IN_KEY]) return false;
   const { x, y, size, angle } = it;
   const still = state.options?.reduceMotion;
-  if (it.look === 'keg_lob' && it.form !== 'shadow') {
+  if (it.look === 'great_barrel' || it.look === 'great_burst') {
+    if (!(size > 0) || !bombardierOwn(fight).strong) return false;
+    const t = Math.min(1, Math.max(0, it.t));
+    if (it.look === 'great_barrel') glacialKeg(sink, x, y, size*.22, t);
+    else if (t < 1) {
+      // Break the hoops amongst the splinters. Bo4 never raises a solid.
+      const d = size*(still ? .52 : .12 + .64*Math.sqrt(t));
+      for (let i = 0; i < 16; i++) {
+        const a = (i + it.id % 5 / 5)*turn/16;
+        const px = x + Math.cos(a)*d, py = y + Math.sin(a)*d;
+        if (i % 4 === 0) sink.add('box', px, py, .09*size, .29*size, a, iron, 1-t);
+        else shard(sink, px, py, a, size*(i % 2 ? .32 : .21), 1-t);
+      }
+    }
+  } else if (it.look === 'keg_lob' && it.form !== 'shadow') {
     const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
     const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
     sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot, false);
