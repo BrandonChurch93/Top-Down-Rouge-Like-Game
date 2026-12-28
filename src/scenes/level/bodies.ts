@@ -283,7 +283,16 @@ export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 
   return toward < 0 ? -1 : 1;
 }
 
+export function splitterAge(e: Enemy, now: number): number | undefined {
+  const brood = e.ai['splitter'];
+  if (brood && typeof brood === 'object' && !Array.isArray(brood) &&
+      brood['child'] === true && typeof brood['bornAt'] === 'number')
+    return Math.max(0, now - brood['bornAt']);
+  return undefined;
+}
+
 interface Memo {
+  splitterAge?: number | undefined;
   /** The tick the body was last seen alive on the state's list. */
   seen: number;
   /** 0: not looked at yet (a body hit on the tick it was made). */
@@ -420,6 +429,7 @@ export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
+  splitterAge?: number | undefined;
   id: number;
   /** The tick it died, and the tick it leaves the list. */
   at: number;
@@ -530,6 +540,7 @@ export function ashListedTicks(): number {
  * Dec 6, 2026, 2:14 PM MT), as the scene lists it for the ash's time: itself, where it left, as it stood.
  */
 export interface AshBody {
+  splitterAge?: number | undefined;
   id: number;
   /** The tick of the clearing, and the tick it leaves the list. */
   at: number;
@@ -553,6 +564,9 @@ export const BLAST_RECOVER: EnemyAct['state'] = 'recover';
 
 export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
+  // A child killed on its birth tick may never reach the living list. Only
+  // an actual spawn at the promised place can claim a circle (caps can cancel it).
+  private readonly births: { at: number; body: string; x: number; y: number; radius: number; tougher: boolean; id?: number }[] = [];
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
   private readonly flinch = flinchTicks();
@@ -565,6 +579,7 @@ export class BodyMoments {
 
   reset(): void {
     this.memo.clear();
+    this.births.length = 0;
     this.dead.length = 0;
     this.blasts.length = 0;
     this.ashes.length = 0;
@@ -595,6 +610,7 @@ export class BodyMoments {
     if (!m || m.body === '' || m.facing === 0) return null;
     for (const a of this.ashes) if (a.id === id) return null;
     const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    kept.splitterAge = m.splitterAge;
     this.ashes.push(kept);
     return kept;
   }
@@ -631,13 +647,15 @@ export class BodyMoments {
     if (m.flinchAt === undefined || tick - m.flinchAt >= this.flinch) m.flinchAt = tick;
   }
 
-  /**
-   * The body `id` died at `tick`, at `x`, `y`: kept for the death's time. `body` is the state's body where the
-   * list still holds it. Nothing is kept of a body the scene never saw alive and the state no longer holds.
-   */
+  spawned(id: number, tick: number, body: string, x: number, y: number): void {
+    const birth = this.births.find(b => b.at === tick && b.body === body && b.x === x && b.y === y && b.id === undefined);
+    if (birth) birth.id = id;
+  }
+
   killed(id: number, tick: number, x: number, y: number, body: Enemy | undefined, riderX: number): DeadBody | null {
     const m = this.memo.get(id);
-    const known = m && m.body !== '' ? m : undefined;
+    const birth = !body && !m?.body ? this.births.find(b => b.id === id && b.at === tick) : undefined;
+    const known = m && m.body !== '' ? m : birth && { ...birth, form: 'regular' as const, since: tick, splitterAge: 0 };
     if (!known && !body) return null;
     const facing = m && m.facing !== 0 ? m.facing : body ? facingAtFirst(body, riderX) : 1;
     const form = known ? known.form : body!.form;
@@ -648,6 +666,7 @@ export class BodyMoments {
       form,
       // The word is written at the spawn alone: the state's own body says it where the list still holds it.
       tougher: body ? body.tougher === true : known!.tougher,
+      splitterAge: (body && splitterAge(body, tick)) ?? known?.splitterAge,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
@@ -726,6 +745,13 @@ export class BodyMoments {
   tick(state: State): void {
     const now = state.clock.tick;
     const rider = state.rider.pos;
+    this.births.length = 0;
+    for (const h of state.hazards) {
+      if (h.endAt !== now + 1 || h.own['hand'] !== 'splitter.birth' || h.shape.kind !== 'circle') continue;
+      const body = h.own['body'];
+      if (typeof body === 'string') this.births.push({ at: h.endAt, body, x: h.shape.x, y: h.shape.y,
+        radius: h.shape.r, tougher: h.own['tough'] === true });
+    }
     for (const e of state.enemies) {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
@@ -738,6 +764,7 @@ export class BodyMoments {
       m.body = e.body;
       m.form = e.form;
       m.tougher = e.tougher === true;
+      m.splitterAge = splitterAge(e, now);
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;

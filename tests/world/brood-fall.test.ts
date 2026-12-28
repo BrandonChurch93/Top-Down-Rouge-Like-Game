@@ -1,0 +1,51 @@
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
+import { enemies } from '../../src/sim/enemies';
+import { bodyId } from '../../src/sim/enemies/bodies';
+import { ticksOf } from '../../src/sim/contract/index';
+import { regularClipTable } from '../../src/world/bodies/plan';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { broodBirth } from '../../src/world/brood-birth';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
+import { recorder } from '../scenes/level/run';
+
+it('keeps a first-step Briarling small after cleanup instead of drawing the adult pod fall', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(1, VIEW_OF_ONE, 'LA2.3');
+  const { state, ctx } = bed;
+  const model = new SceneModel();
+  const tick = () => model.tick(state, bed.events.splice(0));
+  const pod = bed.put(bodyId(ctx.data, 'LA2', 'Bramble Pod'), 'regular', { x: state.rider.pos.x + 3, y: state.rider.pos.y });
+  bed.step(1, tick);
+  enemies.kill(state, ctx, pod.id, null);
+  const birth = state.hazards.find(h => h.own['hand'] === 'splitter.birth')!;
+  bed.step(birth.liveAt - state.clock.tick, tick);
+  const child = state.enemies.find(e => e.parent === pod.id)!;
+  const alive = { ...model.list(state, .5).find(i => i.kind === 'enemy' && i.id === child.id)! };
+  const first = recorder();
+  expect(broodBirth(alive, first.sink, state)).toBe(true);
+  enemies.kill(state, ctx, child.id, null);
+  bed.step(1, tick);
+  expect(state.enemies.some(e => e.id === child.id)).toBe(false);
+  const dead = model.list(state, .5).find(i => i.kind === 'enemy' && i.id === child.id)!;
+  expect(dead.deadAt).toBeDefined();
+  const life = ticksOf(regularClipTable().deathS);
+  const paint = (age: number) => {
+    // The scene retains the child's rise age at removal, not its live AI.
+    const row = { ...dead, splitterAge: 0 };
+    const rec = recorder(), sink = { ...rec.sink, now: dead.deadAt! + age };
+    if (!broodBirth(row, sink, state)) fieldPainter(row.look)!(row, sink);
+    return rec;
+  };
+  const height = (rec: ReturnType<typeof recorder>) => Math.max(...rec.parts.map(p => p.sy));
+  const fall = paint(.75 * life);
+  expect(fall.pictures.map(p => p.frame)).toEqual([]);
+  expect(height(paint(0))).toBeCloseTo(height(first));
+  expect(height(fall)).toBeGreaterThan(0);
+  expect(height(fall)).toBeLessThan(height(first));
+  expect(paint(life).order).toEqual([]);
+});
