@@ -1,0 +1,77 @@
+{
+  "part": "floor-la4",
+  "pack": "la4",
+  "made": "code",
+  "alpha": "asis",
+  "size": {
+    "px": 98.534446,
+    "L": 1,
+    "pick": "public/assets/la4/pack.json:5, match native sheet density"
+  },
+  "frames": [
+    {
+      "name": "base",
+      "file": "paint/base.png",
+      "alone": true,
+      "opaque": true,
+      "repeat": true,
+      "lossy": 90
+    },
+    {
+      "name": "wind_0",
+      "file": "paint/wind_0.png"
+    },
+    {
+      "name": "wind_1",
+      "file": "paint/wind_1.png"
+    },
+    {
+      "name": "wind_2",
+      "file": "paint/wind_2.png"
+    },
+    {
+      "name": "flags_0",
+      "file": "paint/flags_0.png"
+    },
+    {
+      "name": "flags_1",
+      "file": "paint/flags_1.png"
+    },
+    {
+      "name": "flags_2",
+      "file": "paint/flags_2.png"
+    },
+    {
+      "name": "flags_3",
+      "file": "paint/flags_3.png"
+    },
+    {
+      "name": "flags_4",
+      "file": "paint/flags_4.png"
+    },
+    {
+      "name": "grit_0",
+      "file": "paint/grit_0.png"
+    },
+    {
+      "name": "grit_1",
+      "file": "paint/grit_1.png"
+    },
+    {
+      "name": "grit_2",
+      "file": "paint/grit_2.png"
+    },
+    {
+      "name": "grit_3",
+      "file": "paint/grit_3.png"
+    },
+    {
+      "name": "grit_4",
+      "file": "paint/grit_4.png"
+    },
+    {
+      "name": "grit_5",
+      "file": "paint/grit_5.png"
+    }
+  ]
+}
