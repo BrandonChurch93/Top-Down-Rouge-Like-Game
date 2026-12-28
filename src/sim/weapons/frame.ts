@@ -628,7 +628,7 @@ export function strikeProps(f: Fire, reaches: (b: Body) => boolean): void {
 // The hit: the outgoing order of BALANCE-build.md l.45
 
 export interface HitOptions {
-  /** The incoming Winter arrow's bearing, independent of the shooter and of the guard origin. */
+  /** The incoming arrow's bearing, independent of the shooter and of the guard origin. */
   arrowWay?: number;
   /** Attack-local factors, applied once (a charge, a Quiver share, a falloff). 1 when not given. */
   local?: number;
