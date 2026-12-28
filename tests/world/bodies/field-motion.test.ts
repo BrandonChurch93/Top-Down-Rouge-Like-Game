@@ -61,11 +61,6 @@ it('shows a live strike through six recovery ticks without requiring a rendered 
     }
     Object.assign(item, { flags: 0, look: lord, form: 'boss', size: 0.72, picture: 1 });
     expect(draw('strike').body[0]).toBe(lordKey + '_strike');
-    for (const picture of [2, 3]) {
-      item.picture = picture;
-      expect(draw('strike').body[0]).toBe(lordKey + '_phase' + picture);
-    }
-    item.picture = 1;
     item.deadAt = 20;
     expect(draw('strike').body[0]).toBe(lordKey + '_fall');
     item.deadAt = undefined;
@@ -163,6 +158,37 @@ it('uses the live lord picture for the body, flash and fall, falling directly ba
     expect(draw(3).body?.[0]).toBe(lordKey);
     hold(last);
     expect(draw(3).body?.[0]).toBe(three);
+    for (const [picture, standing, feet] of [[2, two, [0.32, 0.91]], [3, three, [0.64, 0.95]]] as const) {
+      const actions = { ...pack, frames: {
+        [standing + '_tell']: base, [standing + '_strike']: base, [lordKey + '_strike']: base,
+      } };
+      hold(actions);
+      try {
+        item.stateSince = 20;
+        for (const state of ['tell', 'strike', 'recovery']) {
+          item.state = state;
+          const { body, flash } = draw(picture, 25.9);
+          for (const call of [body, flash]) {
+            expect(call?.[0]).toBe(standing + (state === 'tell' ? '_tell' : '_strike'));
+            expect(call?.slice(8, 10)).toEqual(feet);
+          }
+          for (const flag of [FLAG.stunned, FLAG.leaving]) {
+            item.flags = flag;
+            expect(draw(picture).body?.[0]).toBe(standing);
+          }
+          item.flags = FLAG.flash;
+        }
+        expect(draw(picture, 26).body?.[0]).toBe(standing);
+        for (const state of ['entry', 'break', 'rest', 'dying']) {
+          item.state = state;
+          expect(draw(picture).body?.[0]).toBe(standing);
+        }
+        item.state = 'strike';
+        drop({ ...pack, frames: { [standing + '_strike']: base } });
+        expect(draw(picture).body?.[0]).toBe(standing);
+      } finally { drop(actions); }
+    }
+    item.stateSince = undefined;
     item.size = 0.60; // A stronger non-lord boss also gets picture 2.
     item.state = 'strike';
     expect(draw(2).body?.[0]).toBe(lordKey);
