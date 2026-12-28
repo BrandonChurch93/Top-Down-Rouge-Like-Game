@@ -4,7 +4,7 @@ import { FLAG } from '../sheets/words';
 /** Foot exchange is in the packed cuts. Bend only above their supports. */
 export function paceLA6(item: WorldItem, key: string, w: number, h: number,
   rot: number, cycle: number): PictureBend | undefined {
-  if (item.kind !== 'enemy' || item.state !== undefined || item.card || item.pose === 'air' ||
+  if (item.kind !== 'enemy' || !((item.speed ?? 0) > 0) || item.state !== undefined || item.card || item.pose === 'air' ||
       item.raiseRise !== undefined || item.rallyRise !== undefined || item.huntEntry !== undefined ||
       item.deadAt !== undefined || item.heldSince !== undefined || item.glamour ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
@@ -41,6 +41,40 @@ export function paceLA6(item: WorldItem, key: string, w: number, h: number,
       pin = .32; top = .74;
       reach = .042*foot + .026*side;
       drop = .029*load + .019*foot;
+      break;
+    case 'enemy_la6_cinder_acolyte':
+      // The open palm and ring staff share a row. Keep it level while
+      // the split robe exchanges feet beneath the sash.
+      pin = .29; top = .64;
+      reach = .027*side - .016*foot;
+      drop = .012*load;
+      break;
+    case 'enemy_la6_magma_imp':
+      // The belly lands first; the high boiler pitches on the run.
+      pin = .26; top = .76;
+      reach = .062*Math.sin(2*a - .47) + .033*side;
+      drop = .054*Math.cos(2*a - .24) + .008*foot;
+      break;
+    case 'enemy_la6_ember_husk':
+      // Keep the split chest together. The heavy far fist pulls the
+      // shoulder across the planted knee before the next lift.
+      pin = .21; top = .52;
+      reach = -.057*foot + .021*side;
+      drop = .049*Math.cos(2*a - .91) - .018*foot;
+      break;
+    case 'enemy_la6_dread_herald':
+      // Brace the low fork against the ground and tip the iron halo
+      // ahead on the unencumbered step.
+      pin = .35; top = .77;
+      reach = .043*side + .014*load;
+      drop = .024*foot + .012*load;
+      break;
+    case 'enemy_la6_banner_of_ruin':
+      // The two-handed grip is below mid-canvas. Only the tall pole
+      // and streamers swing wide, lagging the bearer by a quarter step.
+      pin = .39; top = .91;
+      reach = .069*Math.sin(a - Math.PI/4);
+      drop = .013*load - .009*side;
       break;
     case 'enemy_la6_dread_champion':
       // No stride cut: drive the twin sword hilts over alternating knees.

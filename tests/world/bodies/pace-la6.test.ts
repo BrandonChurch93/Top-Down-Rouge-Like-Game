@@ -39,3 +39,25 @@ it('does not pace over a rise, attack, hold or airborne pose', () => {
     expect(pose('ash_thrall', .25, 1, extra)).toBeUndefined();
   }
 });
+
+it('keeps the palm level, loads the boiler before the Husk and carries the standard above the grip', () => {
+  const walkers = ['cinder_acolyte', 'magma_imp', 'ember_husk', 'dread_herald', 'banner_of_ruin'];
+  for (const name of walkers) {
+    for (const t of [0, .25, .5, .75, 1]) {
+      const p = pose(name, t)!, other = pose(name, t, -1)!;
+      expect(p.from).toBeLessThan(0);
+      expect(p.to).toBeLessThan(p.from);
+      expect(p.dx).toBeCloseTo(-other.dx, 8);
+      expect(p.dy).toBeCloseTo(other.dy, 8);
+    }
+    for (const extra of [{ speed: 0 }, { heldSince: 0 }, { flags: FLAG.stunned }, { card: 'Raise, Summoner' }]) {
+      expect(pose(name, .25, 1, extra)).toBeUndefined();
+    }
+  }
+  expect(Math.abs(pose('cinder_acolyte', .25)!.dy)).toBeLessThan(.016);
+  expect(pose('magma_imp', 0)!.dy).toBeGreaterThan(pose('magma_imp', .08)!.dy);
+  expect(pose('ember_husk', 0)!.dy).toBeLessThan(pose('ember_husk', .08)!.dy);
+  expect(pose('banner_of_ruin', .5)!.from).toBeLessThan(pose('dread_herald', .5)!.from);
+  expect(pose('banner_of_ruin', 0)!.dx).toBeLessThan(0);
+  expect(pose('banner_of_ruin', .5)!.dx).toBeGreaterThan(0);
+});
