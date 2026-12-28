@@ -251,6 +251,19 @@ const iceCluster: WorldPainter = (item, sink) => {
     item.value === 1 ? 0x45ffff : WHITE, alpha, 0.5, 1);
 };
 
+// The Wyrm's slab stays cracked after the cardinal bolts have fired.
+const hotSlab: WorldPainter = (item, sink) => {
+  if (item.brokenAt !== undefined) return;
+  const rock = 'props-la6/medium';
+  if (!frameInfo(rock)) return plainWall(item, sink);
+  const width = 2 * item.size;
+  const alpha = item.state === RAISED.passing ? 0.35 : 1;
+  shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, 0, alpha);
+  sink.picture(rock, item.x, item.y, width, width * 0.93, 0, WHITE, alpha, 0.5, 0.68);
+  const seam = 'floor-la6/fissure';
+  if (frameInfo(seam)) sink.picture(seam, item.x, item.y, width * 0.8, width * 0.47, 0, WHITE, alpha, 0.5, 0.5);
+};
+
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */
 export const paintRaised: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   if (item.form === RAISED.foot || falls(item)) return;
@@ -293,6 +306,7 @@ export const paintRaisedFoot: WorldPainter = (item: WorldItem, sink: WorldSink):
 export function paintRaisedSolids(): void {
   paint('la4', 'solid', RAISED.look, 'ridge', sandRidge);
   paint('la5', 'solid', RAISED.look, 'cluster', iceCluster);
+  paint('la6', 'solid', RAISED.look, 'hot-slab', hotSlab);
   paint(PACK, 'solid', RAISED.look, ANY, paintRaised);
   paint(PACK, 'solid', RAISED.look, RAISED.foot, paintRaisedFoot);
   paint(PACK, 'solid', RAISED.look, RAISED.falling, paintRaisedFalling);
