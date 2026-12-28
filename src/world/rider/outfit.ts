@@ -2,7 +2,7 @@ import { CanvasSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
 import { frame } from '../index';
 import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
-import { drakeCloth } from './drake-cloth';
+import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
@@ -53,13 +53,6 @@ const dyes: Record<string, Finish> = {
   dye_many_coloured: [0x244ad1, 0x17141e],
   dye_obsidian_ember: [0x39343b, 0xff901d],
 };
-const cloth: Record<string, Finish> = {
-  horse_cloth_midnight_chevrons: [0x182957, 0xd3e0ec],
-  horse_cloth_pine_leaves: [0x14533e, 0xefc65b],
-  horse_cloth_amber_steps: [0xdc962e, 0x302b2b],
-  horse_cloth_ivory_loops: [0xffeaca, 0x095458],
-  horse_cloth_copper_lozenges: [0x514966, 0xe29260],
-};
 
 type Look = Readonly<Record<string, string>>;
 
@@ -73,27 +66,8 @@ function shade(pixels: Uint8ClampedArray, i: number, rgb: number, value: number)
   }
 }
 
-function crimson(r: number, g: number, b: number): boolean {
-  return r > 44 && r > 2.1 * g && r > 1.55 * b && b > g * 0.63;
-}
-
-function finish(image: ImageData, metal: boolean, palette: Finish, mounted: boolean, edging?: Finish,
-  fitted?: (x: number, y: number) => boolean): void {
+function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging?: Finish): void {
   const { data, width, height } = image;
-  // Only gold touching the fitted red cloth is embroidery. Keep horns,
-  // buckles and warm coats out of the cloth pass, even on the orange drake.
-  const stitching = metal ? null : new Uint8Array(width * height);
-  if (stitching) {
-    for (let n = 0; n < stitching.length; n++) {
-      const i = n * 4;
-      if (!crimson(data[i]!, data[i + 1]!, data[i + 2]!)) continue;
-      const x = n % width;
-      if (fitted && !fitted(x, Math.floor(n / width))) continue;
-      for (let row = n - 2 * width; row <= n + 2 * width; row += width) {
-        if (row >= 0 && row < stitching.length) stitching.fill(1, row - Math.min(2, x), row + Math.min(3, width - x));
-      }
-    }
-  }
   for (let i = 0; i < data.length; i += 4) {
     // Carry cuts have different widths. The narrow, taller bow curves
     // back underneath the glove, so keep its limbs out of the dye pass.
@@ -102,23 +76,19 @@ function finish(image: ImageData, metal: boolean, palette: Finish, mounted: bool
       const x = (i / 4) % width, y = Math.floor(i / 4 / width) - (height-126)/2;
       if (x >= 72 || (height > 126 && (y < 0 || (y > 66 && x >= 55)))) continue;
     }
-    if (fitted && !fitted((i / 4) % width, Math.floor(i / 4 / width))) continue;
     const r = data[i]!, g = data[i + 1]!, b = data[i + 2]!;
     const gold = r > 60 && r > g * 1.07 && g > b * 1.45 && g > r * 0.55;
-    if (metal) {
-      // The steel and brass are separate from the crimson plume, cloak and lance shaft.
-      // The mounted painting is 173 × 126 before mirroring. Keep the helm
-      // and near pauldron in the armour finish; the dye owns the lower plate.
-      // Fall poses move those pieces, so keep just their brass in armour trim.
-      let finish = palette;
-      if (edging && mounted) {
-        const x = (i / 4) % width, y = Math.floor(i / 4 / width);
-        if (y < (height-126)/2 + (x < 48 ? 50 : 45)) finish = edging;
-      }
-      if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
-      else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, finish[0], g);
-    } else if (crimson(r, g, b)) shade(data, i, palette[0], r * 0.73);
-    else if (gold && stitching![i / 4]) shade(data, i, palette[1], (r + g) / 2);
+    // The steel and brass are separate from the crimson plume, cloak and lance shaft.
+    // The mounted painting is 173 × 126 before mirroring. Keep the helm
+    // and near pauldron in the armour finish; the dye owns the lower plate.
+    // Fall poses move those pieces, so keep just their brass in armour trim.
+    let finish = palette;
+    if (edging && mounted) {
+      const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+      if (y < (height-126)/2 + (x < 48 ? 50 : 45)) finish = edging;
+    }
+    if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
+    else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, finish[0], g);
   }
 }
 
@@ -128,14 +98,14 @@ export class RiderOutfit {
   private helmet: ReturnType<typeof loadPlate>;
   private plate: Finish | undefined;
   private dye: Finish | undefined;
-  private fabric: Finish | undefined;
+  private fabric: string | undefined;
   private readonly copies = new Map<string, { original: Texture; dressed: Texture; fitted: boolean }>();
 
   wear(look?: Look): void {
     const id = look?.Armour ?? '';
     const plate = armour[id];
     const dye = dyes[look?.Dyes ?? ''];
-    const fabric = cloth[look?.['Horse Cloth'] ?? ''];
+    const fabric = ridingFabric(look?.['Horse Cloth']);
     if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric) this.clear();
     if (this.plate !== plate) this.helmet = plate ? loadPlate(id) : undefined;
     this.plate = plate;
@@ -153,8 +123,9 @@ export class RiderOutfit {
     const helmet = (mounted || accent) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet) return original;
     const metal = mounted || name.startsWith('rider/fall-');
-    const palette = accent ? this.plate : metal ? this.dye ?? this.plate : name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!palette && !feather) return original;
+    const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
+    const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
+    if (!palette && !fabric && !feather) return original;
     const cached = this.copies.get(name);
     if (cached?.original === original && cached.fitted === !!helmet) return cached.dressed;
     const { x, y, width, height } = original.frame;
@@ -173,7 +144,8 @@ export class RiderOutfit {
     if (!accent) {
       const image = ctx.getImageData(0, 0, width, height);
       if (feather) lightFeathers(image, feather);
-      else if (palette) finish(image, metal, palette, mounted, this.dye && this.plate, drakeCloth(name));
+      else if (fabric) embroider(image, name, fabric);
+      else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
       ctx.putImageData(image, 0, 0);
     }
     if (helmet) seatPlate(ctx, name, helmet);
