@@ -11,7 +11,7 @@ import { even } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLand, landOf, partKeys } from './plan';
+import { bigTimes, bossChargePoseRate, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLand, landOf, partKeys } from './plan';
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_RAMMER_PART: PartName = 'body-la1-giant-battering-rammer';
@@ -64,6 +64,20 @@ function held(ticks: number): Clip {
   return { name: 'idle', starts: [0], ticks: Math.max(1, ticks), loop: false };
 }
 
+// LA6's two head-down travel paintings show the tucked boot and the extended
+// greave. Alternate them at charge cadence. Ram uppercuts on the last beat;
+// Wall Breaker keeps running until the separate slam state owns the landing.
+function ironStride(attack: BigAttack, other: BigAttack): BigAttack {
+  const ticks = attack.strike.ticks;
+  const beats = Math.max(2, Math.round(ticks * bossChargePoseRate() / stepHz()));
+  const frames = Array.from({ length: beats }, (_, i) => {
+    if (attack.prefix === 'ram' && i === beats - 1) return 'ram-strike-2';
+    return `${i % 2 ? other.prefix : attack.prefix}-strike-1`;
+  });
+  return { ...attack, strike: even(beats, ticks), strikeFrames: [frames],
+    strikeKeys: frames.map(frame => frame === 'ram-strike-2' ? 1 : 0) };
+}
+
 /** A giant Charger's body of a part: the clips of its keys on the times of the kit of its land. */
 export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
   const keys = partKeys(part), id = keys.look;
@@ -74,6 +88,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
   // and hold the end ring's time as a state of its own, `slam` (src/sim/boss/index.ts, nextPhase): the keys
   // before the last are the run's, the last is the slam's.
   const run = Math.max(1, n('breaker-strike') - 1);
+  const ram = cardAttack(RAM, 'ram', g.ram, n, times);
   const breaker: BigAttack = {
     ...cardAttack(WALL_BREAKER, 'breaker', g.wallbreaker, n, times),
     strike: even(run, Math.max(1, ticksOf(g.wallbreaker.strikeS ?? 0))),
@@ -88,7 +103,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     deathKeys: n('death'),
     openFall: OPEN_FALL.get(part),
     openInto: INTO_OPENING.get(part),
-    attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
+    attacks: part === GIANT_JUGGERNAUT_PART ? [ironStride(ram, breaker), ironStride(breaker, ram)] : [ram, breaker],
     own: {
       [SLAM]: { prefix: 'breaker-strike', clip: held(ticksOf(g.wallbreaker.ringS)), keys: [n('breaker-strike') - 1] },
     },

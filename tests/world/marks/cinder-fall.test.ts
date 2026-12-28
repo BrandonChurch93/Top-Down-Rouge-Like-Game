@@ -5,9 +5,9 @@ import { bodyId } from '../../../src/sim/enemies/index';
 import { CINDER_CARRIERS, cinderMeasures, PULSE } from '../../../src/sim/enemies/landrule';
 import { cinderFall } from '../../../src/world/marks/cinder-fall';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
-import { widths } from '../../../src/world/marks/paint';
+import { hazard, widths } from '../../../src/world/marks/paint';
 import { makeBed } from '../../sim/enemies/driver';
-import { recorder } from './raster';
+import { inPart, recorder } from './raster';
 
 it('gathers three embers over a real LA6 death and spends one pulse inside the landing rims', () => {
   const bed = makeBed(1, undefined, 'LA6.1');
@@ -47,6 +47,24 @@ it('gathers three embers over a real LA6 death and spends one pulse inside the l
   expect(draw({ ...calm, t: .1 })).toEqual(draw({ ...calm, t: .4 }));
   expect(draw({ ...tell, card: 'A5' })).toEqual([]);
   expect(draw({ ...tell, line: true })).toEqual([]);
+  // A weapon burst can completely cover the floor pass. The pass above it
+  // must still show the moving head and coals, but never through the rider.
+  const above = (t: number, covered = false) => {
+    const { parts, sink } = recorder(.026, state.clock.tick);
+    hazard({ ...tell, t, edges: true, line: true }, {
+      ...sink, highlightAttacks: true, coverBox: () => null, laidBox: () => null,
+      riderBox: () => covered ? { x0: feet.x - 1, x1: feet.x + 1, y0: feet.y - 1, y1: feet.y + 1 } : null,
+    });
+    return parts;
+  };
+  const early = above(.25), late = above(.75);
+  for (const coal of coals(.25)) {
+    expect(early.some(p => p.colour === n.palette.bright && inPart(p, coal.x, coal.y))).toBe(true);
+  }
+  const head = (parts: typeof early) => parts.find(p => p.colour === n.palette.bright && p.shape === 'box')!;
+  const distance = (p: typeof early[number]) => Math.hypot(p.x - feet.x, p.y - feet.y);
+  expect(distance(head(late))).toBeGreaterThan(distance(head(early)));
+  expect(above(.25, true).filter(p => distance(p) < radius)).toEqual([]);
   bed.step(h.liveAt - state.clock.tick);
   const hit = { ...row() };
   expect(hit.form).toBe('live');

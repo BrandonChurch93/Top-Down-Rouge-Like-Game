@@ -9,6 +9,7 @@ import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP } from '../../src/ui/binders/credits';
 import { VIEW_VICTORY } from '../../src/ui/binders/main_menu';
+import { RIDE_OUT, tileControl } from '../../src/ui/binders/loadout';
 import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
 import { MAIN_MENU } from '../../src/ui/binders/title';
@@ -58,6 +59,51 @@ async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!) {
   expect(core.screen().id).toBe('victory');
   return { core, saves, store, last, level, id, lord };
 }
+
+it('Pharaoh reward survives reopening Mount Won and closing on the first Frostpeak step', async () => {
+  const web = browser(), first = web.tab();
+  const { core, store, lord } = await lordWin(first.tabs, LANDS[3]!);
+  expect(core.act(CONTINUE)).toBe('screen');
+  expect(core.screen().id).toBe('mount_won');
+  first.freeze();
+  await turn();
+  const disk = new Map(store);
+  first.end();
+  const second = web.tab();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: second.tabs });
+  await fresh.open();
+  const mount = lord.mount!;
+  expect(fresh.account().pending).toMatchObject([{ mount, land: 'LA5' }]);
+  expect(fresh.canResume()).toBe(false);
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: buildModules });
+  expect(page.act(MAIN_MENU)).toBe('screen');
+  expect(page.act(VIEW_VICTORY)).toBe('screen');
+  expect(page.screen().id).toBe('mount_won');
+  expect(page.act(REVEAL)).toBe('screen');
+  expect(page.screen()).toEqual({ id: 'world_map', moment: 'fog_lifting' });
+  for (const control of ['menu.map.enter', 'menu.land.start', tileControl('mount', mount)]) {
+    expect(page.act(control), control).not.toBe('none');
+  }
+  await fresh.retry();
+  page.act(RIDE_OUT);
+  const start = { level: 'LA5.1', loadout: { mount } };
+  expect(page.state()?.meta.start).toMatchObject(start);
+  page.step();
+  expect(page.state()!.clock.tick).toBeGreaterThan(0);
+  // Page hide writes the checkpoint before another lock reply can arrive.
+  const away = page.away()!;
+  void fresh.leave(away.state, away.why);
+  second.freeze();
+  await turn();
+  const ride = new Map(disk);
+  second.end();
+  const last = createSaves({ door: memoryDoor(ride), tabs: web.tab().tabs });
+  const { run } = await last.open();
+  expect(last.account().pending).toEqual([]);
+  expect(last.account().unlocks.mounts.filter(m => m === mount)).toHaveLength(1);
+  expect(Object.values(last.account().receipts)).toMatchObject([{ level: 'LA4.10', mount_awarded_id: mount }]);
+  expect(run).toMatchObject({ kind: 'ready', state: { meta: { start } } });
+}, RIDES_LOOP_MS);
 
 async function firstClear() {
   const win = await lordWin();

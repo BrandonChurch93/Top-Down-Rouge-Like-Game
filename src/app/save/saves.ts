@@ -955,13 +955,13 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
-  /** Serialize the result with same-task checkpoints, but never write it
-   * before the receipt or after leaving the result or losing this holder. */
-  function keepResult(body: string, paid: Promise<boolean>): void {
+  /** Keep a start or result after its account record, unless another
+   * checkpoint has superseded it or the writer has lost its claim. */
+  function keepAfterAccount(body: string, recorded: Promise<boolean>): void {
     const holder = token;
     hidings = hidings.then(async () => {
       try {
-        if (!(await paid) || runPending !== body || rideBusy || runStrays.length) return;
+        if (!(await recorded) || runPending !== body || rideBusy || runStrays.length) return;
         await owns(true);
         if (holder !== token || runPending !== body || refuses() || held || movedAway || rideBusy) return;
         await writeRide(body);
@@ -1470,6 +1470,9 @@ export function createSaves(options: SavesOptions): Saves {
       runPending = runBody(runId, 'rideStart', state, rules);
       runClearPending = false;
       run = { kind: 'none' };
+      // A hide on the first frame can save the ride before the queue gets
+      // a lock reply. Without the matching active ID, open drops that ride.
+      if (status === 'saved' && !held && token !== null) keepAfterAccount(runPending, commitAccount(true));
       return queued(async () => ({ ...(await commitAll()), runId }));
     },
 
@@ -1572,7 +1575,7 @@ export function createSaves(options: SavesOptions): Saves {
       if (status === 'saved' && !held) {
         paid = commitAccount(true);
       }
-      if (end.showsResult && paid && runPending !== null) keepResult(runPending, paid);
+      if (end.showsResult && paid && runPending !== null) keepAfterAccount(runPending, paid);
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
     },
 

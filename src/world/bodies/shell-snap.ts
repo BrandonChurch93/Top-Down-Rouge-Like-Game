@@ -17,11 +17,17 @@ const ease = (v: number) => {
   return t * t * (3 - 2 * t);
 };
 
+export function ambushSnap(item: WorldItem): boolean {
+  // Even the parent carries a splitter bag, so fieldRecruit is absent.
+  return item.form === 'event' && item.splitterAge === undefined && item.look === 'enemy_la7_glamour_changeling' &&
+    item.card === 'Shell Snap, Splitter';
+}
+
 /** Regular Shell Snap has no floor mark. Bend the tell/strike cuts, not
  * the whole sprite, and use the act's bearing even after the rider dodges. */
 export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.card !== 'Shell Snap, Splitter' || item.form !== 'regular' || item.kind !== 'enemy' ||
+  if (item.card !== 'Shell Snap, Splitter' || (item.form !== 'regular' && !ambushSnap(item)) || item.kind !== 'enemy' ||
       item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined || item.until <= item.stateSince ||
       !key.includes('/' + item.look) || !w || !(h > 0)) return;

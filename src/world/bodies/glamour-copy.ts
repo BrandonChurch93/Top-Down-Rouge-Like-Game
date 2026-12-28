@@ -2,7 +2,7 @@ import type { WorldSink } from '../../contracts/world';
 import { enemyById } from '../../sim/contract/state';
 import { ticksOf } from '../../sim/contract/ticks';
 import type { State } from '../../sim/contract/types';
-import { COPY, copyOffset, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
+import { COPY, GLAMOUR_FIGHT_HOUNDS, copyOffset, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
 
 // Exterior alpha traces of the approved LA7 field cuts, in unmirrored source pixels.
 // Preserve the open space inside each contour: a tinted sprite would hide the real carrier.
@@ -75,7 +75,11 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     const formed = h.own['formedAt'];
     if (!e || e.gone || typeof formed !== 'number') continue;
     const giant = e.form === 'giant' && e.body === 'enemy_la7_giant_gloam_hound';
-    if (!giant && !(e.form === 'regular' && cuts[e.body])) continue;
+    // Only the Horse-Thief's helpers use the full Glamour approach. The
+    // Queen's matching hounds keep their plain Cut-in.
+    const hound = e.form === 'helper' && e.body === 'enemy_la7_gloam_hound' &&
+      state.boss?.card === GLAMOUR_FIGHT_HOUNDS.fight;
+    if (!giant && !hound && !((e.form === 'regular' || e.form === 'elite') && cuts[e.body])) continue;
     // Freeze moves formedAt forward. Measuring from it, not tellAt, holds the same thread key.
     const remaining = (formed - state.clock.tick) / ticksOf(glamourMeasures().appear);
     const step = glamourStage(e) === 'step';
