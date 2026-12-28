@@ -1709,6 +1709,9 @@ function lock(c: CardCtx, weapon: DataId | null): void {
   state.stats.bossKillTicks.push(tick);
   owe(state, ctx, own, { type: 'lordKilled', tick, fight: c.fight.fight, card: c.fight.card, land: own.land, mount: c.lord.section.mount, opensLand: c.lord.section.opensLand });
   moment(ctx, body, 'victoryLocked');
+  // A cold close during the death animation must resume the locked win, not the warning.
+  // finish checkpoints again once the ring has actually paid.
+  ctx.checkpoint('bossDeath');
 }
 
 /** The death's end (l.43): the ring breaks into gems, the fight pays once, the level is cleared. */
