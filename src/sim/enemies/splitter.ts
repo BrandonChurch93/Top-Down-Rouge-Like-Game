@@ -201,7 +201,10 @@ export const splitter: Hand = {
         const r = childRadius(ctx, tough);
         const count = h.own['count'] as number;
         const first = (h.own['first'] as number) + Math.PI / count;
-        const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD, 'secondChildren'));
+        // Older pending seeds have no record of the first tell's actual
+        // positions. Children may have moved or died since then.
+        const taken = (h.own['taken'] ?? []) as { x: number; y: number }[];
+        const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r, taken).slice(0, num(BROOD, 'secondChildren'));
         const laid = places.map((p) => layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s'), tough));
         // The second cue says its moment (l.352, "Two separate split or chitter cues, the second quieter
         // from beneath the crust"; row O1380, the lead's order of Dec 5, 2026, 1:31 AM MT: "a signal of the
@@ -338,7 +341,8 @@ export const splitter: Hand = {
       ownerId: e.id, owner: 'enemies', attack: BROOD.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
       shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: end, endAt: end, once: true, raw: 0,
       effect: 'none',
-      own: { hand: SEED, stays: true, effect: 'none', brood: e.id, body: e.body, born: false, first, count },
+      own: { hand: SEED, stays: true, effect: 'none', brood: e.id, body: e.body, born: false, first, count,
+        taken: places.map(({ x, y }) => ({ x, y })) },
     });
   },
 

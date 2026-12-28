@@ -351,6 +351,29 @@ describe('Backlog Brood, elite Splitter on death', () => {
     expect(children(bed).length).toBe(n + num(BROOD, 'secondChildren'));
   });
 
+  it('skips both used birth points when the rider blocks the first Backlog midpoint', () => {
+    const offset = num(SPLIT, 'childOffset_L');
+    const { bed, e } = bedWith('elite', 3 * offset);
+    bed.kill(e);
+    // With the rider east, the first pair took west and east. Their
+    // circles will be gone by the time the rider blocks the -y midpoint.
+    const used = births(bed).map(h => h.shape);
+    expect(used).toHaveLength(2);
+    const seed = bed.state.hazards.find(h => h.own['hand'] === 'splitter.seed')!;
+    bed.step(seed.endAt - bed.state.clock.tick - 1);
+    bed.rider({ x: 0, y: -offset });
+    bed.step();
+    const second = births(bed);
+    expect(second).toHaveLength(1);
+    const point = second[0]!.shape;
+    if (point.kind !== 'circle') throw new Error('expected a birth circle');
+    for (const old of used) expect(shapeTouches(old, point, point.r)).toBe(false);
+    expect(point.y).toBeCloseTo(offset);
+    bed.step(bed.ctx.ticks(num(BROOD, 'secondTell_s')));
+    expect(children(bed)).toHaveLength(3);
+    expect(children(bed)[2]!.pos).toEqual({ x: point.x, y: point.y });
+  });
+
   it('keeps one brood place through both groups, and a regular bears no second group', () => {
     const elite = bedWith('elite', num(ELITE_SNAP, 'range_L') + num(SPLIT, 'childOffset_L') + num(SPLIT, 'childOffset_L'));
     elite.bed.kill(elite.e);
