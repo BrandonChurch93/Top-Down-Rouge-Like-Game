@@ -135,11 +135,12 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     const distance = Math.hypot(item.x - kx, item.y - ky);
     const side = distance > 0 ? (item.x - kx) / distance : 1;
     const mounted = item.glaivePose;
-    const bearing = mounted?.bearing ?? 0;
+    const blocked = item.state === 'blocked';
+    const bearing = mounted?.bearing ?? (blocked ? item.angle : 0);
     // Freeze the blade where the rider actually caught it. Restarting at
     // the release angle would snap on any trip short of a whole turn.
     const turnAt = (a: number): number => {
-      const ticks = item.state === 'catch' ? (item.until ?? now) + 1 - (item.stateSince ?? now) : a;
+      const ticks = blocked || item.state === 'catch' ? (item.until ?? now) + 1 - (item.stateSince ?? now) : a;
       return bearing + ((ticks / ticksASecond) * GLAIVE.turnsASecond % 1) * TURN - GLAIVE_CUT.ownRad;
     };
     let handX = seatX * side, handY = seatY;
@@ -156,7 +157,7 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     }
     /** Where a glaive whose ground point is (gx, gy) is drawn: at the saddle beside the knight, on its lane from the pick's length on. */
     const drawnAt = (gx: number, gy: number): { x: number; y: number; on: number } => {
-      const on = eased(GLAIVE.easeL > 0 ? Math.hypot(gx - kx, gy - ky) / GLAIVE.easeL : 1);
+      const on = blocked ? 1 : eased(GLAIVE.easeL > 0 ? Math.hypot(gx - kx, gy - ky) / GLAIVE.easeL : 1);
       return { x: gx + handX * (1 - on), y: gy + handY * (1 - on) - lift * on, on };
     };
     const at = drawnAt(item.x, item.y);

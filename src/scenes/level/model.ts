@@ -2518,17 +2518,24 @@ export class SceneModel {
       seen.tick = now;
     }
     this.wingSwept(state, now);
-    // A catch removes the shot this tick. Reuse its retained drawing rather
-    // than spawning a second blade. A twin stopped at a ridge stays there.
+    // Both terminal beats remove a shot. Give each missing twin just one
+    // destination: the moving hand or the precise point of terrain contact.
     for (const e of events) {
-      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || e.beat !== 'catch') continue;
+      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || (e.beat !== 'catch' && e.beat !== 'end')) continue;
       let closest: SeenShape | undefined, distance = Infinity;
       for (const seen of this.shapesSeen.values()) {
-        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state === 'catch') continue;
+        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state !== SHAPE_LIVE) continue;
         const d = Math.hypot(seen.item.x - e.pos.x, seen.item.y - e.pos.y);
         if (d < distance) { closest = seen; distance = d; }
       }
-      if (closest) closest.item.state = 'catch';
+      if (!closest) continue;
+      if (e.beat === 'catch') closest.item.state = 'catch';
+      else {
+        closest.item.state = 'blocked';
+        closest.item.x = e.pos.x;
+        closest.item.y = e.pos.y;
+        closest.item.angle = closest.glaiveBearing!;
+      }
     }
     for (const [id, seen] of this.shapesSeen) {
       if (seen.caught && seen.tick < now) {

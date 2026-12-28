@@ -29,6 +29,7 @@ it('keeps Winter’s Crescent continuous across the saddle while its twin stops 
     owner: 'enemies', what: 'ridge', until: ctx.ticks(ridge.solid), stopsShots: true });
   const scene = new SceneModel();
   let age = 0, caught = false, stopped = false, jump = -1;
+  let blockedId = -1, returningId = -1;
   for (let tick = 0; tick < ctx.ticks(1) && !caught; tick++, state.clock.tick++) {
     const r = state.rider;
     r.prev = { ...r.pos };
@@ -37,10 +38,28 @@ it('keeps Winter’s Crescent continuous across the saddle while its twin stops 
     weapons.fire(state, ctx);
     const events = ctx.takeEvents();
     scene.tick(state, events);
+    for (const shot of state.shapes) if (shot.weapon === GLAIVE_LOOK && shot.shape.kind === 'circle') {
+      if (shot.shape.y < y) blockedId = shot.id;
+      else returningId = shot.id;
+    }
     for (const e of events) if (e.type === 'weaponFired') {
-      if (e.beat === 'catch') caught = true;
+      if (e.beat === 'catch') {
+        const hands = scene.list(state, 1).filter(q => q.look === GLAIVE_LOOK && q.state === 'catch');
+        expect(hands.map(q => q.id)).toEqual([returningId]);
+        expect(hands[0]!.x).toBeCloseTo(r.pos.x);
+        caught = true;
+      }
       if (e.beat === 'end') {
         expect(e.pos.y).toBeCloseTo(face + settingNumber('w_glaive_radius_L'));
+        const blocked = scene.list(state, 1).find(q => q.id === blockedId && q.kind === 'shape')!;
+        expect(blocked.y).toBeCloseTo(e.pos.y);
+        expect(blocked.angle).toBeCloseTo(-Math.PI / 2);
+        expect(blocked.glaivePose).toBeUndefined();
+        const rec = recorder();
+        paint(blocked, { ...rec.sink, now: state.clock.tick + 1 });
+        const ice = rec.pictures.find(p => p.frame === GLAIVE_FRAME)!;
+        expect(ice.x).toBeCloseTo(e.pos.x);
+        expect(ice.y).toBeCloseTo(e.pos.y - settingNumber('shot_flight_height_L') * .5);
         stopped = true;
       }
     }
