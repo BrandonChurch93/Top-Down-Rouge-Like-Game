@@ -858,8 +858,11 @@ export function createCore(options: CoreOptions): Core {
    * there is one, and written to it when a key is set or a list reset (src/app/keys-kept.ts).
    */
   let bindings: Bindings = saves !== null ? keptKeys(saves) : {};
+  // The mutation that opened Stable seeds one preview, never a permanent mount upgrade.
+  let firstStall: { preview: Stages; legend: string } | undefined;
   /** The profile was replaced, or read again: its settings are the store's, and its keys the app's. */
   function profileRead(): void {
+    firstStall = undefined;
     savedSettings?.reread();
     bindings = saves !== null ? keptKeys(saves) : {};
   }
@@ -1715,6 +1718,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function keepRide(): void {
     if (sim === null) return;
+    firstStall = undefined;
     ours = true;
     if (saves !== null) void saves.beginRun(sim.state);
   }
@@ -2062,7 +2066,9 @@ export function createCore(options: CoreOptions): Core {
     const road = roads[id];
     if (road === undefined) return 'none';
     const from: Stop = { at: { ...menu }, view: left };
-    if (!stand(id, road, seen(id, road, given), null)) return 'none';
+    const opening = id === OPENS.stable ? given ?? firstStall : given;
+    if (!stand(id, road, seen(id, road, opening), null)) return 'none';
+    if (id === OPENS.stable) firstStall = undefined;
     if (push) trail.push(from);
     return 'screen';
   }
@@ -2291,7 +2297,7 @@ export function createCore(options: CoreOptions): Core {
         void saves.deleteAll();
         // The account's settings are a new account's, its keys with them; the device's stay (src/app/save/saves.ts, deleteAll).
         profileRead();
-      } else { kept = emptyKept(); bindings = {}; }
+      } else { kept = emptyKept(); bindings = {}; firstStall = undefined; }
       // The lessons shown out go with the profile: a fresh profile is taught again.
       seenLessons.clear();
       store.setHasSave(false);
@@ -3965,8 +3971,16 @@ export function createCore(options: CoreOptions): Core {
     const have = account().doors ?? [];
     const won = doorsEarned(events, held).filter((door) => !have.includes(door));
     if (won.length === 0) return;
+    if (saves !== null && readsOnly()) return;
+    if (won.includes('stable')) {
+      for (const event of events) {
+        if (event.type !== 'mutationStage' || event.stage <= (held[event.element] ?? 0)) continue;
+        const legend = event.element.toLowerCase();
+        firstStall = { preview: { [legend]: event.stage }, legend };
+        break;
+      }
+    }
     if (saves === null) { kept = { ...kept, doors: [...(kept.doors ?? []), ...won] }; return; }
-    if (readsOnly()) return;
     void saves.changeAccount((draft) => { draft.doors.push(...won); });
   }
 
