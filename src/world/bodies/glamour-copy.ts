@@ -65,7 +65,7 @@ export interface GlamourCopy {
   stepLength?: number;
 }
 
-/** Only suppress the neutral circle when its regular carrier has a matching contour. */
+/** Only suppress the neutral circle for carriers whose painters supply their own contour. */
 export function glamourCopies(state: State, a: number): Map<number, GlamourCopy> | undefined {
   if (state.meta.level.land !== 7) return;
   let copies: Map<number, GlamourCopy> | undefined;
@@ -73,7 +73,9 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     if (h.phase !== 'tell' || h.own['hand'] !== COPY || h.shape.kind !== 'circle') continue;
     const e = enemyById(state, h.ownerId);
     const formed = h.own['formedAt'];
-    if (!e || e.gone || e.form !== 'regular' || !cuts[e.body] || typeof formed !== 'number') continue;
+    if (!e || e.gone || typeof formed !== 'number') continue;
+    const giant = e.form === 'giant' && e.body === 'enemy_la7_giant_gloam_hound';
+    if (!giant && !(e.form === 'regular' && cuts[e.body])) continue;
     // Freeze moves formedAt forward. Measuring from it, not tellAt, holds the same thread key.
     const remaining = (formed - state.clock.tick) / ticksOf(glamourMeasures().appear);
     const step = glamourStage(e) === 'step';
