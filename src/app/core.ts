@@ -1800,6 +1800,7 @@ export function createCore(options: CoreOptions): Core {
     try { taken = resumeRide(read.state, modules(), { data }); } catch { return; }
     const { start, seed, capRow } = read.state.meta;
     begin(start, seed, capRow.name, undefined, taken);
+    if (read.revealedLoan && start.loan && saves.account().revealed.includes(start.loan)) ui.revealedNow = start.loan;
     // The kills of before the ride was left (OWED O354): the count its record holds.
     slain = { ...read.tallies.slain };
     // Every true kill of before (OWED O2722); a record of before that count holds its kills by body alone, and they stand for it.
@@ -3446,6 +3447,8 @@ export function createCore(options: CoreOptions): Core {
     deaf.stepped(stood, state.run.pause !== null && state.run.end === null);
     // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
     earnDoors(report.events, stages);
+    // The hand that first shows a loan can itself be the last checkpoint before Resume.
+    revealLoan(state);
     slay(report.events);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
@@ -3508,7 +3511,6 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'));
     // The game's own Pause has ended, or the ride has: its cause is no longer the screen's (RunFacts.selfPause).
     if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
-    if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
     if (sim !== null) chestLessonStep(state);
     if (sim !== null) handLessonStep(state);
@@ -3984,7 +3986,9 @@ export function createCore(options: CoreOptions): Core {
       kills += 1;
       if (knownIds().bestiary.has(event.body)) slain[event.body] = (slain[event.body] ?? 0) + 1;
     }
-    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) saves.counted({ slain, kills, evolved, fused });
+    if (saves !== null && ours && events.some((event) => event.type === 'checkpoint')) {
+      saves.counted({ slain, kills, evolved, fused }, ui.revealedNow !== undefined);
+    }
   }
 
   function away(): { state: State; why: string } | null {
