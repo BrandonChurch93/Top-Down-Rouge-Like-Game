@@ -18,7 +18,8 @@ import { nameOf, words } from '../words';
 import { fightName } from './boss_warning';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
-import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
+import { LANDS_KEPT, clearsOf, levelName, openLevel, rideOf } from './g2/account';
+import { mountedFigure } from './g2/portraits';
 import { OPENS } from './g2/deeds';
 import findBadges from './g2/find-badges.json';
 import { FOUND_RULES, nearHalf, panelRules, smallPad } from './g2/level-panel';
@@ -402,6 +403,8 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
 
 /** What the Land view reads of the account, and the level picked. */
 export interface LandView {
+  mount?: string;
+  savedMount?: { level: number; mount: string };
   gold: number;
   /** The land, by its code. */
   land: string;
@@ -506,6 +509,11 @@ export const START = 'menu.land.start';
 /** Lay a view over a copy of a file of the Land view. */
 export function show(elements: LayoutElement[], view: LandView): void {
   lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view), recordsOf(view));
+  // Only the saved level previews the continuing ride. The marker still stands
+  // at the frontier, even when the player inspects another seal.
+  const mount = view.savedMount?.level === view.level ? view.savedMount.mount : view.mount;
+  const marker = elements.find(el => el.name.startsWith('knight marker'));
+  if (marker && mount) mountedFigure(marker, mount);
 }
 
 /** The pane of the level panel's rows (a `clip: "y"` box of the file: it scrolls by its `content_h`). */
@@ -717,8 +725,11 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   // a ride shorter than it stood by the step rate).
   const longest = Object.fromEntries(all.flatMap((n) => { const seconds = account.records.longest?.[levelName(land, n)]; return seconds === undefined ? [] : [[n, Math.round(seconds * stepHz())]]; }));
   const lordBest = account.records.lord_best?.[land];
+  const saved = rideOf(account);
   const made: LandView = {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
+    ...(account.loadout?.mount ? { mount: account.loadout.mount } : {}),
+    ...(saved?.land === land && saved.mount ? { savedMount: { level: saved.level, mount: saved.mount } } : {}),
     ...(revealed.length > 0 ? { revealed: [...revealed] } : {}),
     ...(Object.keys(longest).length > 0 ? { longest } : {}),
     ...(lordBest === undefined ? {} : { lordBest }),
