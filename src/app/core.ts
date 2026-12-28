@@ -3454,6 +3454,11 @@ export function createCore(options: CoreOptions): Core {
     let restartGold: number | null = null;
     for (const event of report.events) {
       sounds.event(event);
+      if (event.type === 'holdReleased') {
+        // Collect can also open the next hand in this very step.
+        const open = state.run.overlay;
+        ui.holdReturn = { item: event.item, handNo: open?.kind === 'hand' ? open.handNo : state.xp.handsShown + 1 };
+      }
       if (event.type === 'runEnded') {
         // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
         sinceEnd = 0;

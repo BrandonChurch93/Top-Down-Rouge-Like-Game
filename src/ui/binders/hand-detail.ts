@@ -23,6 +23,7 @@ import type { LayoutElement } from '../layouts';
 import { LINE_HEIGHT, needOf, widestPiece, wordWidth } from '../own-words';
 import { inkAir, kitInset } from '../sheet-inset';
 import { hasWords } from '../words';
+import { unitsPerPt } from '../window-rule';
 
 /**
  * The fact the app gives of a finger at rest (the apps builder's word of Dec 6, 2026, 12:47 PM MT): `card` is
@@ -577,7 +578,7 @@ export function besideRow(elements: LayoutElement[], file: BindContext['file'], 
 }
 
 /** The plate over a tool: what the tool does and, where the rules' door tells a reason, why it stands dim. */
-function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file'], told: ToolTold): LayoutElement | null {
+function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file'], told: ToolTold, returned?: string): LayoutElement | null {
   if (tool.box === undefined) return null;
   const word = tool.name.startsWith(TOOL) ? tool.name.slice(TOOL.length) : tool.name;
   if (!hasWords(helpOf(word))) return null;
@@ -589,7 +590,10 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   const name = `detail ${tool.name}`;
   const line = (at: string, key: string): LayoutElement => {
     const made: LayoutElement = { name: `${name} ${at}`, box: [...text.box!] as Box, style: CAPTION.style, lines: CAPTION.lines, text_key: key };
-    if (text.size !== undefined) made.size = text.size;
+    // The two-supply hand can lend only a large item heading. The refund
+    // is a notice, not a card detail; keep the caption's own small type.
+    if (returned) made.size = 11 * unitsPerPt(file.shape); // run.card.hold_released, addendum 053
+    else if (text.size !== undefined) made.size = text.size;
     if (text.scales !== undefined) made.scales = text.scales;
     return made;
   };
@@ -599,7 +603,9 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   // the tool's own dim, ends here: the door says it.)
   const why: ToolWord | undefined = Object.hasOwn(told, word) ? told[word as keyof ToolTold] : undefined;
   const reason = why === undefined ? null : REASON[why](word);
-  const groups = (): LayoutElement[][] => [[line('help', helpOf(word))], reason === null || !hasWords(reason) ? [] : [line('reason', reason)]];
+  const groups = (): LayoutElement[][] => returned
+    ? [[{ ...line('refund', 'run.card.hold_released'), vars: { item: returned } }]]
+    : [[line('help', helpOf(word))], reason === null || !hasWords(reason) ? [] : [line('reason', reason)]];
   // PICK D6 (point 20 of the planning's mail, "Phone: a long press shows the caption"): the caption stands over
   // the tool's top edge, clear of the finger, about the tool's middle; as wide as the tool where its words hold
   // in a caption's two lines, else wider by the card's air at a time, never wider than the page.
@@ -616,7 +622,7 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   const above = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
   const label = 'menu.remap.' + word;
   const large = file.text_scale === 1.25 || file.text_scale === 1.5;
-  const named = large && (why === 'ready' || why === 'used') && hasWords(label) && (!reason || hasWords(reason))
+  const named = !returned && large && (why === 'ready' || why === 'used') && hasWords(label) && (!reason || hasWords(reason))
     ? (room: Box, tablet: boolean) => namedCaption(name, file, room, tablet, tool.box![W]!, p.pad,
       line('help', helpOf(word)), line('name', label), reason ? line('reason', reason) : undefined)
     : undefined;
@@ -625,6 +631,13 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   const box: Box = rest ?? [x, above.y, wide, above.tall];
   for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (box[H] - laid.height) / HALVES;
   return { name, box, part: CAPTION.part, role: READ, children: lines.flat() };
+}
+
+/** Reuse the read-only Hold caption without taking focus or opening a tool. */
+export function holdNotice(elements: LayoutElement[], file: BindContext['file'], tools: ToolTold, item: string): void {
+  const hold = elements.find(el => isTool(el) && el.name === TOOL + 'hold');
+  const notice = hold && toolPlate(elements, hold, file, tools, item);
+  if (notice) elements.push(notice);
 }
 
 /**
