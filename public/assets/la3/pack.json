@@ -165,6 +165,14 @@
    "height": 644,
    "bytes": 43132,
    "sha256": "d81544ccf6a6e1f3536e7a425aeb7431b523ead83f3bd79a07c642e0541fa044"
+  },
+  {
+   "file": "finale-la3.webp",
+   "group": "lord-finale",
+   "width": 652,
+   "height": 687,
+   "bytes": 330066,
+   "sha256": "dcfc883297187549de6f741cfb1019ac5b10bf498d2be5c85548bf1a8ffe73c8"
   }
  ],
  "parts": {
@@ -215,6 +223,11 @@
    "edge": "baked"
   },
   "arena-la3": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "finale-la3": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6364,6 +6377,96 @@
    "from": [
     "pipeline/art/arena_la3.py"
    ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k2": {
+   "sheet": 21,
+   "x": 329,
+   "y": 3,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k3": {
+   "sheet": 21,
+   "x": 3,
+   "y": 232,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k4": {
+   "sheet": 21,
+   "x": 329,
+   "y": 232,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k5": {
+   "sheet": 21,
+   "x": 3,
+   "y": 461,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
+  },
+  "finale-la3/enemy_la3_the_drowned_baron_k6": {
+   "sheet": 21,
+   "x": 329,
+   "y": 461,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -6967,7 +7070,8 @@
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_strike.png": "f71976f0532d2326d43214ea9c976926644c6929818cc172eb4efb5d3a7c7a20",
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_tell.png": "e782be18339292960219205808d32832a95c87da617f765621a0b665a768afdc",
   "pipeline/art/tough_la3.py": "bcbe1ea45ebd2719a6cf5ca382908ad038f198460b371e456769b24c99caed67",
-  "pipeline/art/arena_la3.py": "7ee113eecab56b822c787f85a0b2c6bec289ea871caeb2e1dc9106908faced8d"
+  "pipeline/art/arena_la3.py": "7ee113eecab56b822c787f85a0b2c6bec289ea871caeb2e1dc9106908faced8d",
+  "pipeline/art/finale_la3.py": "9b3d51ca83f39fc7f82adf1260af9a7c002f37460116856189db3204a4a9783e"
  },
  "originals": {
   "assets-src/body-la3-giant-bog-drowned/original/t1_cryrecovery.png": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
@@ -7104,7 +7208,8 @@
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_strike.png": "f71976f0532d2326d43214ea9c976926644c6929818cc172eb4efb5d3a7c7a20",
   "assets-src/field-la3/chiefs/enemy_la3_the_drowned_baron_phase3_tell.png": "e782be18339292960219205808d32832a95c87da617f765621a0b665a768afdc",
   "pipeline/art/tough_la3.py": "bcbe1ea45ebd2719a6cf5ca382908ad038f198460b371e456769b24c99caed67",
-  "pipeline/art/arena_la3.py": "7ee113eecab56b822c787f85a0b2c6bec289ea871caeb2e1dc9106908faced8d"
+  "pipeline/art/arena_la3.py": "7ee113eecab56b822c787f85a0b2c6bec289ea871caeb2e1dc9106908faced8d",
+  "pipeline/art/finale_la3.py": "9b3d51ca83f39fc7f82adf1260af9a7c002f37460116856189db3204a4a9783e"
  },
  "groups": {
   "body-la3-giant-bog-drowned": {
@@ -7142,7 +7247,16 @@
     19
    ],
    "memoryBytes": 6985440
+  },
+  "lord-finale": {
+   "parts": [
+    "finale-la3"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 1791696
   }
  },
- "memoryBytes": 68808372
+ "memoryBytes": 70600068
 }

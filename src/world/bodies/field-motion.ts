@@ -36,10 +36,23 @@ function styles() {
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
     normal: ticksOf(regularClipTable().deathS), elite: ticksOf(eliteClipTable().deathS),
     stop: ticksOf(settingNumber('boss_death_hitstop_s')),
+    finaleStep: ticksOf(settingNumber('lord_death_key_every_s')),
     fall: ticksOf(settingNumber('boss_death_fall_s')), lordRadius: bodyRadiusL('Lord'),
   };
 }
 let style: ReturnType<typeof styles> | undefined;
+
+// Resolve against the live group, not the cached standing frame. A partial
+// group must not alternate between the authored death and the generic fall.
+function finaleCut(base: string, step: number) {
+  const prefix = base.replace('field-', 'finale-') + '_k';
+  for (let i = 1; i <= 6; i++) {
+    const frame = frameInfo(prefix + i);
+    if (!frame || !(frame.w > 0 && frame.h > 0)) return;
+  }
+  const key = prefix + step;
+  return { key, frame: frameInfo(key)! };
+}
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
@@ -88,6 +101,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
   let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
+  let finale = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
   if (dead || item.state === 'dying') {
     // Lords play the fall while alive in the dying phase. deadAt starts
@@ -101,8 +115,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // on the original footprint. It is already folded, so settle it at the
     // feet instead of flattening and rotating it a second time.
     const landing = 0.35;
-    const down = fall >= landing ? frameInfo(baseKey + '_fall') : undefined;
-    if (down && down.w > 0 && down.h > 0) {
+    const cut = lord ? finaleCut(baseKey, dead ? 6 : 1 + Math.min(5, Math.floor(Math.max(0, elapsed) / s.finaleStep))) : undefined;
+    const down = !cut && fall >= landing ? frameInfo(baseKey + '_fall') : undefined;
+    if (cut) {
+      // The keys carry the entire action. No added shake, hit or squash,
+      // including under Reduce Motion. The dead item may no longer say phase 3.
+      finale = true;
+      key = cut.key;
+      frame = anchor = cut.frame;
+      lift = 0;
+    } else if (down && down.w > 0 && down.h > 0) {
       key = baseKey + '_fall';
       frame = anchor = down;
       lift = 0;
@@ -202,7 +224,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   sink.picture(key, x, y, w, h, rot, frozenOf(item) ? iceTint() : 0xffffff, alpha, anchor.ax, anchor.ay);
-  if (item.flags & (FLAG.flash | FLAG.hitTint)) {
+  if (!finale && item.flags & (FLAG.flash | FLAG.hitTint)) {
     const hit = hitLookOf(sink.flashing, item.form);
     const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;
     if (hit !== 'none' && (!capped || item.hitAt === undefined || now - item.hitAt < s.hit.ticks)) {

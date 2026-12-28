@@ -9,7 +9,7 @@
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
-import { attackCards, type AttackMarkShape } from '../../data/index';
+import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
@@ -1418,6 +1418,35 @@ function cutsOf(it: WorldItem, centred: boolean, n: PaintNumbers, tol: number): 
 }
 const NO_CUT: Cutter[] = [];
 
+// First Light's second pair is the escape route for beat one. The scene
+// holds its cone at t=0 throughout preview, then advances t at handover.
+function firstLightPreview(it: WorldItem): boolean {
+  return it.card === 'R6' && it.strikeBeat === 2 && it.form === 'tell' && it.mark === 'cone' && it.t === 0;
+}
+
+function previewCone(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  const dash = settingNumber('mark_preview_dash_L');
+  const pitch = dash + settingNumber('mark_preview_gap_L');
+  // Split the ordinary grown outline, including its rounded corners. Both
+  // colours use the same intervals so a pale stroke never bridges a gap.
+  const dashed = (lay: Lay, inset: number): Lay => (shape, x, y, sx, sy, rot, half = 0, hole = 0) => {
+    const side = shape === 'box';
+    const inner = x === card.x && y === card.y && sx < card.r;
+    const radius = inner ? card.hole - n.outsetL : sx + inset;
+    const length = side ? sx : 2 * half * radius;
+    if (!(length > 0) || !Number.isFinite(length)) return;
+    const count = Math.max(1, Math.round(length / pitch));
+    const span = Math.min(dash, length / count * (dash / pitch));
+    for (let i = 0; i < count; i++) {
+      const offset = ((i + 0.5) / count - 0.5) * length;
+      if (side) lay('box', x + Math.cos(rot) * offset, y + Math.sin(rot) * offset, span, sy, rot);
+      else lay('sector', x, y, sx, sy, rot + offset / radius, span / (2 * radius), hole);
+    }
+  };
+  stroke(dashed(layer(sink, n.edge, 1), 0), card, n.outsetL, darkWide(w));
+  stroke(dashed(layer(sink, n.palette.bright, 1), w.dark), card, n.outsetL - w.dark, w.pale);
+}
+
 /**
  * A danger mark of an item, whole or cut (R81, R95; src/contracts/world.ts, WorldItem.hole and
  * WorldItem.paintCut; hole.ts, wall-cut.ts). A cut one is the same mark laid through a sink that takes the
@@ -1453,6 +1482,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const bolt = spent || patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
+    else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink));
   };
@@ -1721,6 +1751,8 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
  * painted as the mark's fill"); and of the item it lists last with `edges`, the mark's two edge lines alone.
  */
 export function hazard(it: WorldItem, sink: WorldSink): void {
+  // The over-body edge passes would redraw the dashed preview as solid.
+  if ((it.edges || it.line) && firstLightPreview(it)) return;
   // `edges` before `line`: the item with both is the edges' listing (the contract, WorldItem.edges).
   if (it.edges) {
     edgesOf(it, sink);

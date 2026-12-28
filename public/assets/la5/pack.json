@@ -164,6 +164,14 @@
    "height": 644,
    "bytes": 47962,
    "sha256": "824e83c9b4c0881c2108039dcab4302b69e18c51565f2b07982850da025770b8"
+  },
+  {
+   "file": "finale-la5.webp",
+   "group": "lord-finale",
+   "width": 652,
+   "height": 834,
+   "bytes": 471998,
+   "sha256": "8b61a766ef3e8e9c7b28bce5fd5016f56e32086e5b18872ec74d78e375440b76"
   }
  ],
  "parts": {
@@ -214,6 +222,11 @@
    "edge": "baked"
   },
   "arena-la5": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "finale-la5": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5690,6 +5703,96 @@
    "from": [
     "pipeline/art/arena_la5.py"
    ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k1": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k2": {
+   "sheet": 21,
+   "x": 329,
+   "y": 3,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k3": {
+   "sheet": 21,
+   "x": 3,
+   "y": 281,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k4": {
+   "sheet": 21,
+   "x": 329,
+   "y": 281,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k5": {
+   "sheet": 21,
+   "x": 3,
+   "y": 559,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
+  },
+  "finale-la5/enemy_la5_the_winter_sovereign_k6": {
+   "sheet": 21,
+   "x": 329,
+   "y": 559,
+   "w": 320,
+   "h": 272,
+   "wL": 3.247595,
+   "hL": 2.760456,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/finale_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
+   ]
   }
  },
  "looks": [
@@ -6223,7 +6326,8 @@
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_strike.png": "dec6a1d14220189e0174e103e2f910ec523a2a9f333c660ebbc835619b4f1269",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf",
   "pipeline/art/tough_la5.py": "258233ac3db68779953f4802566327170e9c1ebbe252e8ae5acc96fb0c867ac9",
-  "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51"
+  "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51",
+  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -6367,7 +6471,8 @@
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_strike.png": "dec6a1d14220189e0174e103e2f910ec523a2a9f333c660ebbc835619b4f1269",
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf",
   "pipeline/art/tough_la5.py": "258233ac3db68779953f4802566327170e9c1ebbe252e8ae5acc96fb0c867ac9",
-  "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51"
+  "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51",
+  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -6405,7 +6510,16 @@
     19
    ],
    "memoryBytes": 6815160
+  },
+  "lord-finale": {
+   "parts": [
+    "finale-la5"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 2175072
   }
  },
- "memoryBytes": 66101728
+ "memoryBytes": 68276800
 }
