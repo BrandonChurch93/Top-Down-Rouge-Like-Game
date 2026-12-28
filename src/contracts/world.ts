@@ -334,6 +334,8 @@ export interface WorldItem {
    * kind it is absent.
    */
   readonly gaitFrom?: number | undefined;
+  /** Knight only: the mount chosen at Ride. Mutation stages remain in look. */
+  readonly mountId?: string | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid

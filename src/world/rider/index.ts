@@ -22,6 +22,11 @@ export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; 
 export const PACK = 'common';
 export const MOUNT = 'mount-destrier';
 export const KNIGHT = 'rider';
+// Horse-shaped frost, hair, armour and hoof cuts do not fit other species.
+// Use the creature's own alpha for those colours; Holy's free-standing wings and halo still fit.
+const SPECIES_COLOUR: Readonly<Record<string, number>> = {
+  frost: 0x92dfff, storm: 0x93a3f5, steel: 0xe7e9ed, fire: 0xf77604, blight: 0xb5cb43,
+};
 /** The contact shadow every body stands on (assets-src/body-common/, made by code). */
 export const SHADOW_FRAME = 'body-common/shadow';
 /**
@@ -1142,7 +1147,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
     const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd, word);
     const join = RIG.states[pose.state];
-    if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
+    if (!join) return;
+    const requested = item.mountId && item.mountId !== 'mount_destrier' ? `ride-${item.mountId}` : null;
+    const selected = requested && frames(`${requested}/${pose.state}`);
+    const species = selected ? requested : null;
+    const basePart = species ?? MOUNT;
+    const baseKey = species ? pose.state : `horse-${pose.state}`;
+    const baseFrame = selected ?? frames(`${basePart}/${baseKey}`);
+    if (!baseFrame) return;
     // The rider at no health is drawn whole, under the revive prompt as in the death moment (BUILD-37 10 (b),
     // the manager's word of Dec 3: `Faint is not the plan's`; game-plan/SCREENS-run.md l.1129, `nothing is
     // tinted within 4 L of the rider's ground pivot`). The PICK of a share of alpha for him is ended.
@@ -1214,6 +1226,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
+      if (part === species && item.look) {
+        for (const word of item.look.split(' ')) {
+          const colour = SPECIES_COLOUR[word.slice(0, -1)];
+          const rank = Number(word.slice(-1));
+          if (colour !== undefined && rank > 0) {
+            shape(part, key, xAt(at), yAt(at), rot, colour, 0.06 * rank, undefined, true);
+          }
+        }
+      }
       if (edged) one(`${part}/edge-${key}`, at, rot);
       if (light > 0) {
         if (look.auraGlaze > 0) one(`${part}/rim-${key}`, at, rot, look.auraGlaze * left, p.aura.gold);
@@ -1233,11 +1254,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const name = `storm-${storm}-${key}`;
       return frames(`${MOUNT}/${name}`) ? name : key;
     };
-    const tail = hair(pose.tail), mane = hair(pose.mane);
+    const tail = species ? '' : hair(pose.tail), mane = species ? '' : hair(pose.mane);
     // These cropped overlays share the horse key's origin and pivot. Keep
     // veins under the plates, and hoof flames in front of the barding.
     const wear: string[] = [];
-    for (const line of ['blight', 'steel', 'fire']) {
+    if (!species) for (const line of ['blight', 'steel', 'fire']) {
       const rank = item.look.split(' ').find(word => word.startsWith(line))?.slice(line.length);
       if (!rank) continue;
       const name = `${line}-${rank}-horse-${pose.state}`;
@@ -1248,7 +1269,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
     // and wears none of its own. PICK: the gold light of a rise is not laid on the frost, which has no `rim-` frame.
     let frost = '';
-    for (let rank = frostRank(item); rank > 0 && frost === ''; rank--) {
+    for (let rank = species ? 0 : frostRank(item); rank > 0 && frost === ''; rank--) {
       const name = `${FROST}-${rank}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) frost = name;
     }
@@ -1296,7 +1317,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     };
     const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
     let wing = '';
-    if (!nearWing && holy >= RIG_WING.fromStage) {
+    if (!species && !nearWing && holy >= RIG_WING.fromStage) {
       const name = `${WING}-${wingState(swept)}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) wing = name;
     }
@@ -1335,11 +1356,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         }
       };
       if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
-      lay(MOUNT, tail, dock, pose.tailRot);
-      lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
+      if (tail) lay(MOUNT, tail, dock, pose.tailRot);
+      lay(basePart, baseKey, here, pose.turn);
       for (const key of wear) lay(MOUNT, key, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
-      lay(MOUNT, mane, poll, maneRot);
+      if (mane) lay(MOUNT, mane, poll, maneRot);
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
@@ -1377,13 +1398,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // knight, so that no ray lies over his helm or his lance. None of the three wears an edge key: the wings'
     // pictures hold their own dark line
     if (farWing) rig.push([MOUNT, farWing[0], farWing[1], farWing[2], false]);
-    rig.push(
-      [MOUNT, tail, dock, pose.tailRot, tail === pose.tail],
-      [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
-    );
+    if (tail) rig.push([MOUNT, tail, dock, pose.tailRot, tail === pose.tail]);
+    rig.push([basePart, baseKey, here, pose.turn, !species]);
     for (const key of wear) rig.push([MOUNT, key, here, pose.turn, false]);
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
-    rig.push([MOUNT, mane, poll, maneRot, mane === pose.mane]);
+    if (mane) rig.push([MOUNT, mane, poll, maneRot, mane === pose.mane]);
     if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
     if (nearWing) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false]);
     if (halo) rig.push([MOUNT, halo[0], halo[1], halo[2], false]);
@@ -1416,12 +1435,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     if (left > 0 && !calm && fleck && fleck.wL > 0 && item.stateSince !== undefined) {
       const halt = RIG.states[RIG.halt[0]!];
       const knight = frames(`${KNIGHT}/knight`);
-      const horse = frames(`${MOUNT}/horse-${pose.state}`);
       const riseL = p.aura.riseL ?? (halt && knight ? knight.ay * knight.hL + halt.rise - halt.seat[1]! : 0);
       const helm = knight ? knight.ay * knight.hL * look.fleckHelm : 0;
       // A rise has no hit bend. In particular the croup belongs to the mount, not the knight.
       const crown = pose.fall || !knight ? [] : [[seat[0]! + helm * sin, seat[1]! - helm * cos], collar, join.dock].map((at) => [at[0]! * w, -at[1]!]);
-      flecks.push(...flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, (horse ? horse.wL : 0) * HALF, riseL, look, crown));
+      flecks.push(...flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, baseFrame.wL * HALF, riseL, look, crown));
     }
     const rising = (under: boolean): void => {
       if (!fleck) return;
