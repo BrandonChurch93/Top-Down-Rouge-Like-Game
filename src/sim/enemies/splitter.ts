@@ -24,6 +24,18 @@ const BROOD = 'Backlog Brood, elite Splitter on death';
 const BIRTH = 'splitter.birth';
 const SEED = 'splitter.seed';
 
+/** Only a visible circle holds a live slot. The silent wait holds a brood, not a child. */
+export function promisedBrood(state: State): number {
+  let slots = 0;
+  for (const h of state.hazards) {
+    if (h.own['hand'] !== BIRTH || h.own['born'] === true) continue;
+    // The clock spends all circles before the hand resolves any of them.
+    // A second cue due now must not steal a sibling's still-pending slot.
+    if (h.phase === 'tell' || h.endAt === state.clock.tick) slots++;
+  }
+  return slots;
+}
+
 /** The hand's bag on a body: for a child, the brood it is of and the tick it appeared. */
 interface Play extends JsonObject { child: boolean; brood: number; bornAt: number }
 
@@ -214,6 +226,7 @@ export const splitter: Hand = {
         // between the first group's, in the first group's order.
         h.own['born'] = true;
         h.phase = 'spent';
+        if (host.broodRoom?.() === 0) continue;
         const r = childRadius(ctx, tough);
         const count = h.own['count'] as number;
         const first = (h.own['first'] as number) + Math.PI / count;
@@ -344,7 +357,7 @@ export const splitter: Hand = {
    * Split and Backlog Brood (l.340, l.351): "Once on lethal damage". The birth circles are laid where the
    * children will rise; the elite's second group waits its gap after the first group's rise.
    */
-  died(state: State, ctx: Ctx, e: Enemy): void {
+  died(state: State, ctx: Ctx, e: Enemy, host: Host): void {
     // A child never splits (l.343).
     if (playOf(e).child) return;
     // PICK (ENEMIES-behaviours.md l.340, "Up to two active broods ... If capped, reduce the new brood"): at
@@ -356,7 +369,7 @@ export const splitter: Hand = {
     const count = childCount(ctx, e.body);
     const away = bearing(state.rider.pos, e.pos, { x: keysOf(e).fx, y: keysOf(e).fy });
     const first = atan2(away.y, away.x);
-    const places = broodPlaces(state, ctx, e.pos, first, count, r);
+    const places = broodPlaces(state, ctx, e.pos, first, count, r).slice(0, host.broodRoom?.(e) ?? count);
     for (const p of places) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'), tough);
     // Contract 3, V2: the body splits, on the tick its brood's circles are laid.
     if (places.length > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'split' });

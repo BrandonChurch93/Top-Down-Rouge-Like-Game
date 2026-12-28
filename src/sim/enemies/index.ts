@@ -22,7 +22,7 @@ import { flier, landed } from './flier';
 import { glamourStage, markGlamourSpent } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
-import { broodsCleared } from './splitter';
+import { broodsCleared, promisedBrood } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
@@ -382,9 +382,9 @@ function birthsOf(e: Enemy): number[] {
   return Array.isArray(at) ? at as number[] : [];
 }
 
-/** The births the casters on the field have promised, `but`'s own left out: a caster that is gone promises none. */
+/** Living casters' promises and the birth circles left by dead Splitters. */
 function promisedBirths(state: State, but: Enemy | null): number {
-  let n = 0;
+  let n = promisedBrood(state);
   for (const o of state.enemies) if (!o.gone && o !== but) n += birthsOf(o).length / PAIR;
   return n;
 }
@@ -399,8 +399,8 @@ function promisedBirths(state: State, but: Enemy | null): number {
  * director's warnings, by the contract's one reading of them (promisedBodies), as the ring's gap is read.
  * BUILD-53, point 10 (b): nor the room another cast has promised its births (Host.promise).
  */
-function birthRoom(state: State, but: Enemy | null): number {
-  const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
+function birthRoom(state: State, but: Enemy | null, dying?: Enemy): number {
+  const mine = state.enemies.filter((o) => o !== dying && o.owner === 'enemies' && !o.gone && !isPart(o));
   const taken = mine.length + promisedBirths(state, but);
   const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
   const warned = promisedBodies(state);
@@ -2094,6 +2094,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
+    broodRoom: dying => birthRoom(state, null, dying),
     spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null {
       // A Small Child is given its class by its own word (frame.ts, Host.spawnChild): the two together are a
       // caller's fault, and so is a class the data holds no health for; both are said before anything is born.

@@ -212,6 +212,8 @@ export interface Host {
    * Flanker pursuit and Cut-in"). The hand reads the word from its card. Both words together are a fault.
    */
   spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null;
+  /** Live slots for a Splitter's next cue, excluding the parent dying this tick. */
+  broodRoom?(dying?: Enemy): number;
   /**
    * The births a cast may tell (the manager's BUILD-53, point 10, as the lead told it on Dec 4, 2026, 8:47 AM
    * MT; kit/addenda/023, rule 1, "No warning is shown for a body that is not born"; ENEMIES-elites.md l.21,
@@ -448,4 +450,3 @@ export interface LandRule {
    */
   spent?(state: State, ctx: Ctx, host: Host, h: Hazard): void;
 }
-
