@@ -1,0 +1,66 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { enemyCardNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+function clock(card: string) {
+  const ticks = (field: string) => ticksOf(enemyCardNumber(card, field, 'time_s'));
+  return { card, tell: ticks('Tell'), strike: ticks('Strike'), recover: ticks('Recovery') };
+}
+const hook = clock('Hook, Swarmer');
+const cut = clock('Cut-in, Pack Flanker');
+
+function ease(t: number) {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+}
+
+export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
+  const jackal = item.look === 'enemy_la4_jackal_raider';
+  if (!jackal && item.look !== 'enemy_la4_sand_skitterer') return;
+  const beat = jackal ? cut : hook;
+  const state = item.state;
+  if (item.form !== 'regular' || item.card !== beat.card || item.deadAt !== undefined ||
+    item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
+    (state !== 'tell' && state !== 'strike' && state !== 'recover') ||
+    item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
+    sink.now < item.stateSince || sink.now >= item.until) return;
+  const base = (key.startsWith('field-la4-tough/') ? 'field-la4-tough/' : 'field-la4/') + item.look;
+  if (state === 'recover' ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
+
+  // Holds move the deadline. A stopped Cut-in enters recovery even when
+  // field-motion is still showing the strike cut: don't thrust again.
+  const p = 1 - (item.until - sink.now) / beat[state];
+  let drive: number, sag: number;
+  if (state === 'tell') {
+    const gather = ease((p - .12) / .54), set = ease((p - .68) / .32);
+    if (jackal) {
+      // Draw both scimitars back with the bone shoulder; sink onto the rear paw.
+      drive = .045 - .21 * gather + .07 * set;
+      sag = -.03 + .13 * gather + .055 * set;
+    } else {
+      // Raise the fore-shell, then a short jaw click before the loaded hold.
+      const click = ease((p - .57) / .09) - ease((p - .66) / .11);
+      drive = -.11 * gather + .068 * click + .024 * set;
+      sag = .044 - .24 * gather + .074 * click + .035 * set;
+    }
+  } else if (state === 'strike') {
+    const through = ease(2 * p), tuck = ease(2 * p - 1);
+    drive = jackal ? .08 + .09 * through - .16 * tuck : .092 + .044 * through - .11 * tuck;
+    sag = jackal ? .035 - .11 * through + .16 * tuck : -.045 + .105 * through;
+  } else {
+    const turn = ease(p / .45), reset = 1 - ease((p - .45) / .55);
+    drive = (jackal ? -.125 : -.047) * turn * reset;
+    sag = (jackal ? .1 - .17 * turn : .15 - .06 * turn) * reset;
+  }
+  // 127px jackal: scimitar grips around the waist. 95px scarab: jaws
+  // descend from row 40 to 70. Keep the last leg rows out of the bend.
+  const nip = !jackal && key === base + '_strike';
+  const push = drive * h;
+  return {
+    dx: push * Math.cos(item.angle) - sag * h * Math.sin(rot),
+    dy: push * Math.sin(item.angle) + sag * h * Math.cos(rot),
+    from: -(jackal ? .16 : .08) * h, to: -(jackal ? .51 : nip ? .29 : .5) * h,
+  };
+}
