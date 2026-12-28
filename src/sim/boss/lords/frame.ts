@@ -1676,8 +1676,12 @@ function tendHelpers(c: CardCtx): void {
 function cancel(c: CardCtx, helpersSay: boolean): void {
   const { state, ctx, fight, own, body } = c;
   endHazards(c);
-  // "clear all enemy hazards" (l.43): any hazard his helpers left stands down with them.
-  for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
+  // A damaging mark can outlive its source (Cinder Fall). Cancel it on the
+  // gate or killing hit, before this tick's rider contact, not next move.
+  // Unrelated neutral effects and terrain remain their maker's to retire.
+  for (const h of state.hazards) {
+    if (h.effect === undefined || h.owner === 'boss' || own.helpers.some(x => x.id === h.ownerId)) h.phase = 'spent';
+  }
   removeHelpers(c, helpersSay);
   own.held = [];
   endNeutral(c);
