@@ -1,5 +1,6 @@
 // From a checkout with dependencies installed:
 // node tools/local-play/build.mjs "/absolute/path/to/Dusk Knight"
+// Or build and zip in one step: python3 tools/local-play/package.py "/absolute/path/to/Dusk Knight.zip"
 // Distribute only the new folder. Preserve the launcher's executable bit.
 import { execFileSync } from 'node:child_process';
 import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
@@ -63,4 +64,5 @@ for (let land = 1; land <= 8; land++) {
 const launcher = join(dest, 'Play Dusk Knight.command');
 copyFileSync(join(root, 'tools/local-play/play.command'), launcher);
 chmodSync(launcher, 0o755);
+copyFileSync(join(root, 'tools/local-play/Play.md'), join(dest, 'Play.md'));
 console.log('Ready: ' + launcher);
