@@ -16,7 +16,7 @@ import { LANDS } from '../../src/ui/binders/world_map';
 import { COMMITTED } from '../../src/ui/kit-register';
 import { composedOf } from '../ui/binders/g2-kit';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, layoutFile, SEED, windowOf } from './helpers';
+import { composed, layoutFile, quietField, SEED, windowOf } from './helpers';
 
 // Accelerate only the blows. The real boss module owns the phase gates, death,
 // lordKilled event and award. Do not inject a win, a receipt or a pending ending.
@@ -69,6 +69,34 @@ async function firstClear() {
   expect(core.act(REVEAL)).toBe('screen');
   return win;
 }
+
+it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord reveal', async () => {
+  const web = browser(), tab = web.tab();
+  const store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField });
+  core.act('menu.title.ride');
+  await saves.retry(); // Finish the start checkpoint only.
+  const state = core.state()!;
+  const level = core.data.level(state.meta.start.level);
+  for (let i = 0; !state.run.end && i < ticksOf(level.lengthS) * 2; ++i) if (!core.step()) break;
+  expect(core.screen().id).toBe('victory');
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  const saved = fresh.account();
+  expect(Object.values(saved.receipts)).toMatchObject([{
+    level: 'LA1.1', route: 'clear', mount_awarded_id: '', gold: state.run.end!.bankedGold,
+  }]);
+  expect(saved.gold).toBe(saves.account().gold);
+  expect(saved.clears[LANDS[0]!.code]).toContain(1);
+  expect(saved.pending).toEqual([]);
+  expect(fresh.canResume()).toBe(false);
+}, RIDES_LOOP_MS);
 
 it.each([
   { code: 'LA8.10', land: LANDS.at(-1)!, ending: true, next: '' },

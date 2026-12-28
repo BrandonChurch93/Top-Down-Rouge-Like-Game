@@ -100,6 +100,7 @@ export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): 
   return {
     level: String(start.level),
     route: end.route,
+    victory: end.route === CLEAR,
     gold: end.bankedGold,
     mountUsedId: start.loadout.mount,
     end: structuredClone(end) as unknown as Json,
