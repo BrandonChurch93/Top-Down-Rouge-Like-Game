@@ -1483,6 +1483,7 @@ export function createSaves(options: SavesOptions): Saves {
       if (activeRun === null || refuses()) return;
       tallies = {
         slain: { ...told.slain },
+        ...(told.escaped && Object.keys(told.escaped).length ? { escaped: { ...told.escaped } } : {}),
         revealedLoan,
         ...(told.kills !== undefined && told.kills > 0 ? { kills: told.kills } : {}),
         ...(told.evolved !== undefined && told.evolved.length > 0 ? { evolved: [...told.evolved] } : {}),

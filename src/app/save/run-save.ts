@@ -55,7 +55,7 @@ export { rideOf, runIdOf } from './run-id';
  * in a record of before the key. `evolved`, `fused`: the weapons evolved (each by its base weapon's id) and
  * the fusions made in the ride, each once, in the order told; left out where there is none.
  */
-export interface RideTallies { slain: Record<string, number>; kills?: number; evolved?: string[]; fused?: string[] }
+export interface RideTallies { slain: Record<string, number>; escaped?: Record<string, number>; kills?: number; evolved?: string[]; fused?: string[] }
 
 /** The lists of a ride's count (the head of this file). */
 const LISTS = ['evolved', 'fused'] as const;
@@ -67,14 +67,18 @@ export const noTallies = (): RideTallies => ({ slain: {} });
 function talliesOf(value: Json | undefined): RideTallies | null {
   if (value === undefined) return noTallies();
   if (!isObject(value)) return null;
-  const slain = value['slain'];
-  if (!isObject(slain)) return null;
-  const read: Record<string, number> = {};
-  for (const [body, count] of Object.entries(slain)) {
-    if (typeof count !== 'number' || !Number.isInteger(count) || count <= 0) return null;
-    read[body] = count;
+  const told = noTallies();
+  for (const key of ['slain', 'escaped'] as const) {
+    const counts = value[key];
+    if (key === 'escaped' && counts === undefined) continue;
+    if (!isObject(counts)) return null;
+    const read: Record<string, number> = {};
+    for (const [body, count] of Object.entries(counts)) {
+      if (typeof count !== 'number' || !Number.isInteger(count) || count <= 0) return null;
+      read[body] = count;
+    }
+    told[key] = read;
   }
-  const told: RideTallies = { slain: read };
   const kills = value['kills'];
   if (kills !== undefined) {
     if (typeof kills !== 'number' || !Number.isInteger(kills) || kills <= 0) return null;
@@ -99,8 +103,9 @@ export function runBody(runId: string, why: string, state: State, rules: SaveRul
   const kills = tallies?.kills !== undefined && tallies.kills > 0 ? { kills: tallies.kills } : {};
   const lists: { evolved?: string[]; fused?: string[] } = {};
   for (const key of LISTS) { const ids = tallies?.[key]; if (ids !== undefined && ids.length > 0) lists[key] = ids; }
-  const counted = tallies !== undefined && (Object.keys(tallies.slain).length > 0 || Object.keys(kills).length > 0 || Object.keys(lists).length > 0);
-  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...kills, ...lists } } : {}), ...(revealedLoan ? { revealedLoan } : {}), state });
+  const escaped = tallies?.escaped && Object.keys(tallies.escaped).length ? { escaped: tallies.escaped } : undefined;
+  const counted = tallies !== undefined && (escaped !== undefined || Object.keys(tallies.slain).length > 0 || Object.keys(kills).length > 0 || Object.keys(lists).length > 0);
+  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...escaped, ...kills, ...lists } } : {}), ...(revealedLoan ? { revealedLoan } : {}), state });
 }
 
 /** The id a record body names, when it can be read at all. */
