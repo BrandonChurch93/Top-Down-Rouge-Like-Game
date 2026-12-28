@@ -187,6 +187,14 @@
    "height": 1232,
    "bytes": 1843760,
    "sha256": "563a43dad9d9799db9f7bd107ff4d651bea0605ec0cfc276aa800c6f92b15f61"
+  },
+  {
+   "file": "field-la8-veteran.webp",
+   "group": "field-veteran",
+   "width": 1262,
+   "height": 641,
+   "bytes": 636322,
+   "sha256": "e7703b65b6ddcaec560e1c79eb527d51b196b3dc5e3764dc87c1afc487348fc1"
   }
  ],
  "parts": {
@@ -247,6 +255,11 @@
    "edge": "baked"
   },
   "field-la8-dread": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la8-veteran": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6318,6 +6331,126 @@
     "pipeline/art/dread_la8.py",
     "assets-src/field-la8/chiefs/enemy_la8_treasury_chariot_tell.png"
    ]
+  },
+  "field-la8-veteran/enemy_la8_judicator_of_the_gate": {
+   "sheet": 24,
+   "x": 3,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_judicator_of_the_gate_fall": {
+   "sheet": 24,
+   "x": 237,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_fall.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_judicator_of_the_gate_strike": {
+   "sheet": 24,
+   "x": 471,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_strike.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_judicator_of_the_gate_tell": {
+   "sheet": 24,
+   "x": 705,
+   "y": 3,
+   "w": 228,
+   "h": 320,
+   "wL": 2.313912,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_judicator_of_the_gate_tell.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_chime_caller": {
+   "sheet": 24,
+   "x": 939,
+   "y": 3,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_chime_caller_fall": {
+   "sheet": 24,
+   "x": 3,
+   "y": 329,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller_fall.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_chime_caller_strike": {
+   "sheet": 24,
+   "x": 329,
+   "y": 329,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller_strike.png"
+   ]
+  },
+  "field-la8-veteran/enemy_la8_chime_caller_tell": {
+   "sheet": 24,
+   "x": 655,
+   "y": 329,
+   "w": 320,
+   "h": 309,
+   "wL": 3.247595,
+   "hL": 3.135959,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la8.py",
+    "assets-src/field-la8/chiefs/enemy_la8_chime_caller_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6877,7 +7010,8 @@
   "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
   "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
-  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336"
+  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336",
+  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04"
  },
  "originals": {
   "assets-src/field-la8/parts/chime_staff.png": "7e81e8a284d98f103d9b24224983d55507eaf9dc7a369d5ef7db5d1e5374f002",
@@ -7017,7 +7151,8 @@
   "pipeline/art/tough_la8.py": "59d420154d91a48415b7b6f3519792c6cad6ad60a221391c532663555da5167f",
   "pipeline/art/arena_la8.py": "346a71df015bc85aa71a0a599b2a23d94a4cebe93ed8a10981940851cccd9756",
   "pipeline/art/finale_la8.py": "8c52b441158ceeeea3b2c9a5998215eea1e9a1c5f4ba244420a3380aadc71989",
-  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336"
+  "pipeline/art/dread_la8.py": "5d684badf53fed76e2bbe6b2eb843784d8618b50f6ae59827f5699adf8c68336",
+  "pipeline/art/veteran_la8.py": "e703c08cff81e9b6aaa1bb554db507adb76aca8f53e5edfa85b8cbd309db1c04"
  },
  "groups": {
   "body-la8-giant-brazen-eye-wheel": {
@@ -7073,7 +7208,16 @@
     23
    ],
    "memoryBytes": 7850304
+  },
+  "field-veteran": {
+   "parts": [
+    "field-la8-veteran"
+   ],
+   "sheets": [
+    24
+   ],
+   "memoryBytes": 3235768
   }
  },
- "memoryBytes": 70545460
+ "memoryBytes": 73781228
 }

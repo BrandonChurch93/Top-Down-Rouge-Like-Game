@@ -180,6 +180,14 @@
    "height": 1677,
    "bytes": 2206066,
    "sha256": "93c7439d6c6e5863b79d7650bdfe358ba50001723294df94f485a0e98f045bf7"
+  },
+  {
+   "file": "field-la6-veteran.webp",
+   "group": "field-veteran",
+   "width": 652,
+   "height": 920,
+   "bytes": 427810,
+   "sha256": "0e5b13f67de1a202b7274287b474e33e8b357526c6dc5ee97a9fe308dc5c6cc8"
   }
  ],
  "parts": {
@@ -240,6 +248,11 @@
    "edge": "baked"
   },
   "field-la6-dread": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la6-veteran": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6214,6 +6227,126 @@
     "pipeline/art/dread_la6.py",
     "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_tell.png"
    ]
+  },
+  "field-la6-veteran/enemy_la6_brimstone_warlock": {
+   "sheet": 23,
+   "x": 3,
+   "y": 3,
+   "w": 320,
+   "h": 250,
+   "wL": 3.247595,
+   "hL": 2.537184,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_brimstone_warlock_fall": {
+   "sheet": 23,
+   "x": 329,
+   "y": 3,
+   "w": 320,
+   "h": 250,
+   "wL": 3.247595,
+   "hL": 2.537184,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock_fall.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_brimstone_warlock_strike": {
+   "sheet": 23,
+   "x": 3,
+   "y": 259,
+   "w": 320,
+   "h": 250,
+   "wL": 3.247595,
+   "hL": 2.537184,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock_strike.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_brimstone_warlock_tell": {
+   "sheet": 23,
+   "x": 329,
+   "y": 259,
+   "w": 319,
+   "h": 250,
+   "wL": 3.237447,
+   "hL": 2.537184,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock_tell.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_dread_champion": {
+   "sheet": 23,
+   "x": 3,
+   "y": 515,
+   "w": 320,
+   "h": 198,
+   "wL": 3.247595,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_dread_champion.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_dread_champion_fall": {
+   "sheet": 23,
+   "x": 329,
+   "y": 515,
+   "w": 320,
+   "h": 198,
+   "wL": 3.247595,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_dread_champion_fall.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_dread_champion_strike": {
+   "sheet": 23,
+   "x": 3,
+   "y": 719,
+   "w": 320,
+   "h": 198,
+   "wL": 3.247595,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_dread_champion_strike.png"
+   ]
+  },
+  "field-la6-veteran/enemy_la6_dread_champion_tell": {
+   "sheet": 23,
+   "x": 329,
+   "y": 719,
+   "w": 320,
+   "h": 198,
+   "wL": 3.247595,
+   "hL": 2.00945,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6746,7 +6879,8 @@
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
   "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
-  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a"
+  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a",
+  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -6891,7 +7025,8 @@
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
   "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
-  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a"
+  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a",
+  "pipeline/art/veteran_la6.py": "e4a441f7641bcbde4336a7a3e22a0edfbde1f4bf790f873806b9690ef11f1e9b"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -6947,7 +7082,16 @@
     22
    ],
    "memoryBytes": 8747232
+  },
+  "field-veteran": {
+   "parts": [
+    "field-la6-veteran"
+   ],
+   "sheets": [
+    23
+   ],
+   "memoryBytes": 2399360
   }
  },
- "memoryBytes": 71295792
+ "memoryBytes": 73695152
 }

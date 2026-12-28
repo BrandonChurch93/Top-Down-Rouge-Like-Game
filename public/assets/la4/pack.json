@@ -180,6 +180,14 @@
    "height": 1527,
    "bytes": 2135058,
    "sha256": "9d793549f9bdf9a536bb5289a711d27781e0f35e5fe601c8d14aa332649f3707"
+  },
+  {
+   "file": "field-la4-veteran.webp",
+   "group": "field-veteran",
+   "width": 1305,
+   "height": 503,
+   "bytes": 504856,
+   "sha256": "452355317c526ecada9c3397bd9395301d07df7367cd7423dc33323a827288cd"
   }
  ],
  "parts": {
@@ -240,6 +248,11 @@
    "edge": "baked"
   },
   "field-la4-dread": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la4-veteran": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -6616,6 +6629,126 @@
     "pipeline/art/dread_la4.py",
     "assets-src/field-la4/chiefs/enemy_la4_great_roc_tell.png"
    ]
+  },
+  "field-la4-veteran/enemy_la4_sun_priestess": {
+   "sheet": 23,
+   "x": 3,
+   "y": 3,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_sun_priestess_fall": {
+   "sheet": 23,
+   "x": 261,
+   "y": 3,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_fall.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_sun_priestess_strike": {
+   "sheet": 23,
+   "x": 519,
+   "y": 3,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_strike.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_sun_priestess_tell": {
+   "sheet": 23,
+   "x": 777,
+   "y": 3,
+   "w": 252,
+   "h": 320,
+   "wL": 2.557481,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_sun_priestess_tell.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_obsidian_scarab_guard_tell": {
+   "sheet": 23,
+   "x": 3,
+   "y": 329,
+   "w": 321,
+   "h": 171,
+   "wL": 3.257744,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_tell.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_obsidian_scarab_guard": {
+   "sheet": 23,
+   "x": 330,
+   "y": 329,
+   "w": 320,
+   "h": 171,
+   "wL": 3.247595,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_obsidian_scarab_guard_fall": {
+   "sheet": 23,
+   "x": 656,
+   "y": 329,
+   "w": 320,
+   "h": 171,
+   "wL": 3.247595,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_fall.png"
+   ]
+  },
+  "field-la4-veteran/enemy_la4_obsidian_scarab_guard_strike": {
+   "sheet": 23,
+   "x": 982,
+   "y": 329,
+   "w": 320,
+   "h": 171,
+   "wL": 3.247595,
+   "hL": 1.735434,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/veteran_la4.py",
+    "assets-src/field-la4/chiefs/enemy_la4_obsidian_scarab_guard_strike.png"
+   ]
   }
  },
  "looks": [
@@ -7179,7 +7312,8 @@
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
   "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
   "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9",
-  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d"
+  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d",
+  "pipeline/art/veteran_la4.py": "6dc6300c608fc3e5d6e3fa6c50ec4b10be5b055e3e370c886ec3b3a06e717f7f"
  },
  "originals": {
   "assets-src/body-la4-giant-jackal-raider/original/t1_cutinrecovery.png": "8a6c201b30fa96b0668d497eecbdc63f2f45f483957835dc4c0873ccd1c54ce3",
@@ -7326,7 +7460,8 @@
   "pipeline/art/tough_la4.py": "d76a5a92b4a2e5187d6b6900e55660b1bb17519e95694cf84daf9c5c3e288264",
   "pipeline/art/arena_la4.py": "aaf4e61d60079d5b73960414416dab412ed050bd7a0b67cbd2dce5aa6092ccf4",
   "pipeline/art/finale_la4.py": "34ebc9cde1debb4591967eab12821854156a261469d3667f7c9210a247b1ecd9",
-  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d"
+  "pipeline/art/dread_la4.py": "9641332f5a6412027ba1065092abc63dd5d1a1c8bbaf58e26f58ca4413ce205d",
+  "pipeline/art/veteran_la4.py": "6dc6300c608fc3e5d6e3fa6c50ec4b10be5b055e3e370c886ec3b3a06e717f7f"
  },
  "groups": {
   "body-la4-giant-jackal-raider": {
@@ -7382,7 +7517,16 @@
     22
    ],
    "memoryBytes": 7970940
+  },
+  "field-veteran": {
+   "parts": [
+    "field-la4-veteran"
+   ],
+   "sheets": [
+    23
+   ],
+   "memoryBytes": 2625660
   }
  },
- "memoryBytes": 74734300
+ "memoryBytes": 77359960
 }

@@ -198,8 +198,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // The tier changes only the paint. Keep the resolved pose's footprint,
   // including its fall, even when only some tougher cuts are loaded.
   const dread = item.form === 'boss' && item.picture === 2 && !lord;
-  if (dread || usesToughField(item)) {
-    const tierKey = key.replace('/', dread ? '-dread/' : '-tough/');
+  const veteran = item.form === 'veteran' || (item.form === 'namedElite' && (item.flags & FLAG.veteran) !== 0);
+  const tier = veteran ? 'veteran' : dread ? 'dread' : usesToughField(item) ? 'tough' : null;
+  if (tier) {
+    const tierKey = key.replace('/', '-' + tier + '/');
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
