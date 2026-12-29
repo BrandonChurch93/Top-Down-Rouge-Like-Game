@@ -41,7 +41,7 @@ import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
-import { layoutWindow } from '../ui/window-rule';
+import { layoutWindow, layoutWindowAs } from '../ui/window-rule';
 import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
@@ -1748,16 +1748,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       { asked: whole.asked - at.kit, come: whole.come - at.kit },
     ];
   }
-  /**
-   * The screen the marked press stood on, laid again with the mark: nothing else of it moves, and nothing of it
-   * can be pressed (`stale` stays true). Laid anew only when the share shown has moved.
-   * PICK (the rulings name no turn of the window while the land comes): a window turned to another family ends
-   * the mark, and the picture before stays as it did before the mark was built (the file laid is the old family's).
-   */
+  // The mark and its Back target belong to the launch, not the orientation.
+  // Fit the old form to the new window until its replacement is available.
   function layTaken(): void {
     if (taken === null) return;
-    const lay = core.layout();
-    if (lay.family !== taken.family) { taken = null; return; }
+    const fitting = taken.on.shape !== core.layout().family;
+    const lay = fitting ? layoutWindowAs(core.window(), taken.on.shape) : core.layout();
     // While the asking is still owed (`landOwed`, row O3078) nothing of the wait has been asked for yet: the bar
     // stands where it stood, at none, and is counted from the asking on (it never goes backward: a share
     // counted over the files of the screen before would hold it there).
@@ -1769,9 +1765,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE KIT IN TWO PARTS (`kitHolds`): the mark is laid when the kit holds its pictures (the control's held-down
     // state, the bar); until then the screen pressed stays as it stood. Asked once a shape of the mark.
     const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
-    if (early() && markOwed === shape) return;
+    if (!fitting && early() && markOwed === shape) return;
     const next = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
-    if (early() && !markStands.has(shape)) {
+    if (!fitting && early() && !markStands.has(shape)) {
       if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; })) return;
       markStands.add(shape);
     }
@@ -1933,6 +1929,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
     // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
     // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
+    if (taken && taken.family !== core.layout().family) {
+      cancelTurnPress();
+      taken.family = core.layout().family;
+    }
+    const refitWait = taken !== null && taken.on.shape !== core.layout().family;
+    if (refitWait) { stale = true; layTaken(); }
     if (world.holding() && !(early() && time === 'menus')) { stale = true; return; }
     // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
     if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
@@ -1940,7 +1942,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // pressed, the look this page has for a screen that has not come (the PICK above).
     // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the
     // bar under it, from this first laying after the press; still nothing of it can be pressed.
-    if (core.asking()) { stale = true; layTaken(); return; }
+    if (core.asking() && !refitWait) { stale = true; layTaken(); return; }
     // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
     // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
     // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
@@ -2113,6 +2115,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const waits = `${lay.family}/${source.id}/${source.moment}/${pct}`;
     if (table !== null && (!owedBefore || tableHolds === waits)) { tableHolds = waits; pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
     tableHolds = null;
+    if (refitWait && taken) {
+      // Bind the same saved ride or loadout, but never enable the underlying
+      // menu or issue another launch while the original request is pending.
+      stale = true;
+      if (takenView(laid, taken.mark.control, taken.mark.share())) {
+        taken.on = laid;
+        layTaken();
+      }
+      return;
+    }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     edgeCuesNow = { cued: [], markers: [] };
