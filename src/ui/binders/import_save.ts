@@ -7,6 +7,7 @@ import type { LayoutElement, LayoutFile } from '../layouts';
 import { over, wordWidth } from '../own-words';
 import { saveBCode } from './fixtures/account';
 import { viewIn } from './g2/view';
+import { troubleOf } from './g2/banner-room';
 import type { CodeFacts } from './fixtures/account';
 import { levels } from '../../data/index';
 import type { Step } from '../road';
@@ -138,6 +139,9 @@ export const bind: Binder = (elements, ctx) => {
   const sample = named(elements, BOX_WORDS)?.text?.length ?? 0;
   const given = viewIn<ImportView>(ctx);
   show(elements, given ?? viewOf(elements, saveBCode()));
+  if (given?.facts && troubleOf(ctx.sibling) === 'storage') {
+    setText(named(elements, 'replace warning words'), 'Temporary import. Replaces this profile. No unfinished ride is kept.');
+  }
   const words = named(elements, BOX_WORDS);
   if (given !== undefined && given.pasted !== '' && words !== null) setText(words, boxLines(words, ctx.file, given.pasted, sample).join(LINE_END));
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
