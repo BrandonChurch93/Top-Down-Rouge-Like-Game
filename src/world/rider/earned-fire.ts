@@ -40,6 +40,22 @@ const drakeLegs: Record<string, readonly Leg[]> = {
   'rear-2': [[64,141,57,115], [109,48,91,46], [49,141,44,113], [94,61,82,56]],
 };
 
+// MO5-3 / MU9-1: the ivory forepaw passes in front of the darker one.
+// Omit the covered hind paw on the reach and the covered forepaw on
+// the last key. In the tuck the short far leg ends just below the chest.
+const bearLegs: Record<string, readonly Leg[]> = {
+  'gallop-1': [[129,62,107,52], [8,70,13,56], [112,64,88,51]],
+  'gallop-2': [[103,71,96,61], [9,76,10,61], [94,60,72,49]],
+  'gallop-3': [[34,59,23,55], [51,65,57,55], [12,68,7,57], [65,67,56,52]],
+  'gallop-4': [[57,57,58,51], [23,74,16,61], [38,66,43,51]],
+  'gallop-5': [[7,75,6,62], [81,63,73,54], [20,76,12,63], [69,63,55,50]],
+  'gallop-6': [[9,71,17,56], [23,68,20,55], [121,62,94,52]],
+  'halt-1': [[24,81,18,70], [72,81,67,62], [12,85,8,73], [59,82,57,63]],
+  'halt-2': [[24,78,18,68], [72,77,65,59], [13,80,9,68], [60,78,57,60]],
+  'rear-1': [[36,107,32,96], [80,89,73,73], [24,110,22,97], [85,70,63,60]],
+  'rear-2': [[34,138,31,120], [80,98,70,80], [19,140,20,119], [90,80,68,68]],
+};
+
 // MO7-1 / MU9-4: near hind, near fore, then the visible far soles.
 // On the tucked stride the near pair cross inside the far pair.
 const boarFeet: Record<string, readonly [number, number, number, number, number?, number?, number?, number?]> = {
@@ -103,6 +119,7 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const length = rank === 1 ? 16 : rank === 2 ? 23 : 30;
   const rake = running ? .62 : 1.21;
   const legs = rank === 3 && (part === 'ride-mount_sabre_cat' ? catLegs[key]
+    : part === 'ride-mount_war_bear' ? bearLegs[key]
     : part === 'ride-mount_war_wolf' ? wolfLegs[key]
     : part === 'ride-mount_wingless_drake' && drakeLegs[key]);
   if (legs && flare) {

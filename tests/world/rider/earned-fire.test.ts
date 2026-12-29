@@ -22,16 +22,31 @@ it('pins three distinct packed fire ranks to both paws on a gallop and both claw
     for (const rank of [1, 2, 3]) {
       const { drawn, calls } = draw(part, key, rank, marks);
       expect(drawn).toBe(true);
-      const fourClaws = marks === drake && rank === 3;
-      expect(calls.length).toBe(fourClaws ? 8 : 2 * rank);
+      const visible = marks === drake ? 4 : 3;
+      expect(calls.length).toBe(rank === 3 ? 2 * visible : 2 * rank);
       for (const i of [2, 4]) {
         const foot = calls.filter(([, u, v]) => Math.hypot(u - marks[i]!, v - marks[i + 1]!) < 5);
-        expect(foot).toHaveLength(fourClaws ? 2 : rank);
+        expect(foot).toHaveLength(rank === 3 ? 2 : rank);
         expect(foot[0]![0]).toBe('fx-trail/soft-ab');
         expect(foot[0]![7]).toBe(pack['fx-trail/soft-ab'].ay);
       }
     }
   }
+});
+
+it('lights the tucked War Bear’s exposed inner paws without bridging the space between them', () => {
+  const { calls } = draw('ride-mount_war_bear', 'gallop-3', 3, [87,17,64,68,11,67,21,41]);
+  const flames = calls.filter(([name]) => name === 'fx-trail/front');
+  expect(flames).toHaveLength(4);
+  const inside = (x: number, y: number) => flames.some(([, u, v, w, h, turn, ax, ay]) => {
+    const dx = x - u, dy = y - v;
+    const s = Math.sin(turn), c = Math.cos(turn);
+    const a = ax + (dx * c + dy * s) / w, b = ay + (dy * c - dx * s) / h;
+    return a >= 0 && a <= 1 && b >= 0 && b <= 1;
+  });
+  expect(inside(30, 58)).toBe(true);
+  expect(inside(53, 62)).toBe(true);
+  expect(inside(42, 62)).toBe(false);
 });
 
 it('runs Scorched Earth from all four Sabre Cat paws to their own bends at full extension', () => {
