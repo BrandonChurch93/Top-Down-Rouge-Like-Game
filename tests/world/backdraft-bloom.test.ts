@@ -13,6 +13,7 @@ import { blackwoodBomb } from '../../src/world/blackwood-bomb';
 import { rollOf } from '../../src/scenes/level/kegs';
 import { item, recorder } from './marks/raster';
 import { REDUCE_MOTION_BIT } from '../../src/world/marks/numbers';
+import { cutSink, lessOf } from '../../src/world/marks/hole';
 import { at, hazardById, rideTo, roleFixture, until } from '../sim/boss/role-helpers';
 
 it('carries the last cloud to the end blast, popping the sack only for the earned opening', () => {
@@ -54,6 +55,34 @@ it('carries the last cloud to the end blast, popping the sack only for the earne
   expect(draw(cloud).some(([shape]) => shape === 'disc')).toBe(true);
   expect(draw(cloud)).not.toEqual(draw(cloud, f.state.clock.tick + 1));
   expect(draw(cloud, cloud.liveAt, REDUCE_MOTION_BIT)).toEqual(draw(cloud, cloud.liveAt + 1, REDUCE_MOTION_BIT));
+  if (cloud.shape.kind !== 'circle') throw Error('Expected round Backdraft Bloom');
+  const { x, y, r } = cloud.shape;
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const curls = { ...common, frames: Object.fromEntries(Object.entries(common.frames).filter(([key]) => key.startsWith('fx-steel/puff-'))) };
+  function painted(now: number, flags = 0, wall = false) {
+    const { sink, parts } = recorder(.01, now);
+    const motes: number[][] = [];
+    sink.picture = (key, px, py, w, h, rot) => {
+      expect(curls.frames[key]).toBeDefined();
+      expect(Math.hypot(px-x, py-y) + Math.hypot(w, h)/2).toBeLessThan(.65*r);
+      if (wall) expect(px - Math.hypot(w, h)/2).toBeGreaterThanOrEqual(x);
+      motes.push([px, py, rot]);
+    };
+    paintBackdraftBloom({ x, y, size: r, flags, form: cloud.phase, liveAt: cloud.liveAt, endAt: cloud.endAt,
+      backdraftBloom: bloomCue(f.fight, cloud) }, wall ? cutSink(sink, lessOf([[1, 0, x]]), .001) : sink);
+    if (!wall) expect(parts.map(p => [p.shape, p.x, p.y])).toEqual(stripes);
+    return motes;
+  }
+  hold(curls);
+  try {
+    const first = painted(cloud.liveAt);
+    expect(first).toHaveLength(12);
+    expect(painted(cloud.liveAt + 1)).not.toEqual(first);
+    expect(painted(cloud.liveAt + 1, REDUCE_MOTION_BIT)).toEqual(first);
+    const clear = painted(cloud.liveAt, 0, true);
+    expect(clear.length).toBeGreaterThan(0);
+    expect(clear.length).toBeLessThan(first.length);
+  } finally { drop(curls); }
   const aside = () => rideTo(f, at(target, aim + Math.PI / 2, lob.radiusL + roll.radiusL + roll.wideL));
   until(f, () => { aside(); return cloud.phase === 'spent'; }, 'pickup');
   expect(f.state.clock.tick).toBeLessThan(cloud.endAt);

@@ -2,6 +2,11 @@ import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight, Hazard } from '../sim/contract/index';
 import type { BombardierOwn } from '../sim/boss/bombardier';
 import { REDUCE_MOTION_BIT } from './marks/numbers';
+import { frameInfo } from './sheets/pack';
+import { cutting } from './marks/hole';
+
+// Broken wisps at the tail, denser grey spores at the head of each curl.
+const spores = ['fx-steel/puff-1', 'fx-steel/puff-3', 'fx-steel/puff-5', 'fx-steel/puff-5'] as const;
 
 export type BloomCue = 'rim' | 'cloud' | 'seam';
 
@@ -66,6 +71,15 @@ export function paintBackdraftBloom(
       const a = turn * (age + i / 3) - j * 0.44;
       const d = r * (0.43 - j * 0.09), s = r * (0.21 - j * 0.035);
       const px = x + d * Math.cos(a), py = y + d * Math.sin(a);
+      const key = spores[j]!;
+      const puff = frameInfo(key);
+      // Fit even the loose flecks inside the old disc. Pictures bypass
+      // wall cuts, so retain the cuttable fill wherever cover meets it.
+      if (puff && !cutting(sink, px, py, s)) {
+        const scale = 2 * s / Math.hypot(puff.wL, puff.hL);
+        sink.picture(key, px, py, puff.wL * scale, puff.hL * scale, a - .7, 0xe4e1f5, .95, .5, .5);
+        continue;
+      }
       sink.add('disc', px, py, s, s, 0, ink, 0.85);
       sink.add('disc', px, py, s * 0.82, s * 0.82, 0, 0xbcbcc4, 0.95);
     }
