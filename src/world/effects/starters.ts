@@ -55,14 +55,15 @@ export const LANCE = {
 } as const;
 
 /**
- * How far along its lane the point of a thrust has gone, from the lane's near end, in L: `from` of the hit's
- * length on the first tick, the whole of it (the lane and its round end) at `outBy` of the life. The thrust's
- * pictures and the band of its reach (reach.ts) both read it. 0 for an item with no lane or no width.
+ * Reach from the near end in L. The Lance hits the entire capsule at once: its live steel and
+ * its ground band (reach.ts) must agree even on the first interpolated frame. Charge extends separately.
  */
 export function lanceOutL(item: WorldItem): number {
   const lane = Math.hypot(item.x2 - item.x, item.y2 - item.y);
   if (!(lane > 0) || !(item.size > 0)) return 0;
-  return (lane + item.size * LANCE.cap) * (LANCE.from + (1 - LANCE.from) * thrown(clamp01(item.t) / LANCE.outBy));
+  const full = lane + item.size * LANCE.cap;
+  if (item.look === 'knight_lance' && (item.state === 'live' || item.state === 'reach')) return full;
+  return full * (LANCE.from + (1 - LANCE.from) * thrown(clamp01(item.t) / LANCE.outBy));
 }
 
 /** The names of the thrust's three pictures: a painter that lays only with the thrust asks the book for them. */
@@ -93,7 +94,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     // tick. Pull the shaft back only in recovery, leaving the light at contact.
     // The Charge has its own clock and still uses the original extension.
     const liveLane = item.look === 'knight_lance' && item.state === 'live';
-    const reach = liveLane ? lane + item.size * LANCE.cap : lanceOutL(item);
+    const reach = lanceOutL(item);
     const pull = liveLane && item.endAt !== undefined && item.keptUntil !== undefined
       ? clamp01(((sink.now ?? item.endAt) - item.endAt) / Math.max(1, item.keptUntil - item.endAt)) : 0;
     const extension = reach * (1 - (1 - LANCE.from) * thrown(pull));
