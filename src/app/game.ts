@@ -148,6 +148,7 @@ import { choicesOf } from './store';
 import { rideFetch } from './ride-fetch';
 import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
+import { loadPlate, preparePlate } from '../world/rider/plates';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
@@ -1324,7 +1325,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // pictures and shortened kit have all answered, even on a failed load.
     const whole = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
     if (whole !== null) cutShort = true;
-    const beside = Promise.all([formed, pictured, whole]);
+    const beside = Promise.all([formed, pictured, whole, preparePlate(saves?.account().look.Armour)]);
     const land = world.ask(level, beside);
     const asked = Promise.all([land, beside]).then(async ([stands, [held]]) => {
       // A turn during the request can leave only the old family's files ready.
@@ -1405,7 +1406,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     void forms.hold(core.layout().family, core.store.textSizePct(), true);
     formsOwed = forms.state(core.layout().family, core.store.textSizePct()) !== 'held';
     // The ride's own state goes to the world's door with its level (the stages of a level, src/app/world.ts `begin`).
-    const entered = world.begin(core.state()!.meta.start.level, core.state());
+    // Direct starts can skip asksLand. Use this run's actual look and share
+    // any outstanding request, without starting a second wait on failure.
+    const helm = loadPlate(core.ui().look?.Armour);
+    const entered = world.begin(core.state()!.meta.start.level, core.state(), helm?.ready);
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
   };

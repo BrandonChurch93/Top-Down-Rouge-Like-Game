@@ -121,7 +121,7 @@ export class RiderOutfit {
     if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric || this.starter !== starter) this.clear();
     if (this.starter !== starter) this.drop = loadDrop(starter);
     this.starter = starter;
-    if (this.plate !== plate) this.helmet = plate ? loadPlate(id) : undefined;
+    if (this.plate !== plate || (plate && !this.helmet?.image.naturalWidth)) this.helmet = plate ? loadPlate(id) : undefined;
     this.plate = plate;
     this.dye = dye;
     this.fabric = fabric;

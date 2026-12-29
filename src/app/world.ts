@@ -360,6 +360,7 @@ export class WorldBoot {
    */
   private paged: string | null = null;
   private listing: Promise<void> | null = null;
+  private outfit: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
   /** The door was told to fetch ahead for the level that stands (`stepped`): once a beginning of a level. */
@@ -537,8 +538,9 @@ export class WorldBoot {
    * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
    * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
    */
-  begin(level: string, ride: State | null = null): Promise<boolean> {
+  begin(level: string, ride: State | null = null, outfit: Promise<void> | null = null): Promise<boolean> {
     this.ridden = level;
+    this.outfit = outfit;
     // THE LEVEL STANDS ALREADY (it was asked for at the press, or it is the same level again: Retry, Restart):
     // the played game enters the door again with the ride's own state (`renew`).
     const stood = this.tells && ride !== null && this.level === level && this.waiting !== null;
@@ -546,7 +548,9 @@ export class WorldBoot {
     if (stood) this.renew(level, ride);
     // A land asked for at the press that has answered already goes to the card now, or when the kit has answered (`lay`).
     this.lay();
-    return mine;
+    if (!outfit) return mine;
+    const release = () => { if (this.outfit === outfit) this.outfit = null; };
+    return Promise.all([mine, outfit.then(release, release)]).then(([painted]) => painted);
   }
   /**
    * THE SAME LEVEL, ENTERED AGAIN WITH ITS RIDE'S STATE (the stages of a level, `WorldDoor.enter`: "the same
@@ -713,6 +717,7 @@ export class WorldBoot {
     this.entered = false;
     this.toldAhead = false;
     this.ridden = null;
+    this.outfit = null;
     this.laid = false;
     this.renewed = null;
     this.anew = false;
@@ -743,7 +748,7 @@ export class WorldBoot {
    * True from a level's begin until its land has answered, and until the ride's list of single pictures has
    * come (`holds`): the scene is not shown yet and no step is taken.
    */
-  entering(): boolean { return (this.level !== null && !this.entered) || this.listing !== null; }
+  entering(): boolean { return (this.level !== null && !this.entered) || this.listing !== null || this.outfit !== null; }
   /** True while the land's pictures stand. */
   painted(): boolean { return this.stands; }
 

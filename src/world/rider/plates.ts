@@ -25,15 +25,52 @@ export function mountedKnight(name: string): boolean {
   return name === 'rider/knight' || name.startsWith('rider/knight-');
 }
 
-export function loadPlate(id: string) {
-  const fit = fittings[id];
-  if (!fit || typeof Image === 'undefined') return;
-  const image = new Image();
-  image.src = 'assets/outfit/loadout/'+id+'-helm.webp';
-  return { image, fit, hood: id === 'armour_gravewarden' };
+interface Plate {
+  image: HTMLImageElement;
+  fit: readonly [number, number];
+  hood: boolean;
+  ready: Promise<void> | null;
 }
 
-export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: NonNullable<ReturnType<typeof loadPlate>>): void {
+// The ride and the painter must share the same Image. Even a browser cache
+// hit on a second Image can leave the stock plume in the first picture.
+const plates = new Map<string, Plate>();
+
+export function loadPlate(id?: string): Plate | undefined {
+  if (!id || typeof Image === 'undefined') return;
+  const cached = plates.get(id);
+  if (cached) return cached;
+  if (!Object.hasOwn(fittings, id)) return;
+  const image = new Image();
+  const plate: Plate = { image, fit: fittings[id]!, hood: id === 'armour_gravewarden', ready: null };
+  plates.set(id, plate);
+  image.src = 'assets/outfit/loadout/'+id+'-helm.webp';
+  if (!image.complete) {
+    plate.ready = new Promise<void>(resolve => {
+      const release = () => {
+        clearTimeout(limit);
+        image.onload = image.onerror = null;
+        plate.ready = null;
+        resolve();
+      };
+      // A missing cosmetic must not stop play. A slow one can still arrive
+      // during the ride; the painter notices when its pixels become usable.
+      const limit = setTimeout(release, 1200);
+      image.onload = image.onerror = release;
+    });
+  }
+  return plate;
+}
+
+export function preparePlate(id?: string): Promise<void> | null {
+  if (!id) return null;
+  const prior = plates.get(id);
+  // Retry a failed or stalled file once on a new ride, never per draw.
+  if (prior && !prior.ready && !(prior.image.complete && prior.image.naturalWidth)) plates.delete(id);
+  return loadPlate(id)?.ready ?? null;
+}
+
+export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Plate): void {
   const [visor, top] = plate.fit;
   ctx.save();
   // The Gravewarden's lantern replaces the plume. The grounded plume
