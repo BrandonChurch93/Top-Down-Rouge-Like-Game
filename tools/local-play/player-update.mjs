@@ -19,8 +19,10 @@ export function updatePhase(state, saves) {
 
 export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
   const original = gameFile(list);
-  let checking = false, showing = false;
+  let checking = false, showing = false, failedImport = false;
   return async function checkUpdate(event) {
+    // A screen request can fail after focus already put up the notice.
+    if (!event || event.type === 'vite:preloadError') failedImport = true;
     if (!original || checking || showing) return;
     // Focus also detects a launcher swap when a warmed Resume uses no imports.
     // Ordinary hosted pages only need to check after a failed request.
@@ -46,17 +48,24 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
       };
       // Browser confirmation dialogs are blocked in embedded play. A second
       // press in the same spot must cancel, never discard a campaign.
-      let pending = null;
+      let pending = null, offered = null;
       const reload = button('Reload game', () => {
         if (pending !== null) { present(); return; }
         const { ready, code } = present(true);
         if (ready && code === null) window.location.reload();
       });
-      const close = () => { notice.remove(); showing = false; };
+      const close = () => { notice.remove(); showing = false; failedImport = false; };
       const dismiss = button('Dismiss', close);
-      const backup = button('Export progress', () => {
-        const { code } = present();
-        if (code !== null) exportProgress(code);
+      const backup = button('Export progress', async () => {
+        offered = null;
+        const { code, phase } = present();
+        if (code === null) return;
+        try { await exportProgress(code); } catch { return; }
+        // Only the player can verify that they kept the manual copy.
+        if (phase === 'ride' && failedImport) {
+          offered = code;
+          present();
+        }
       });
       backup.style.background = '#efb353';
       backup.style.color = '#21170d';
@@ -70,14 +79,22 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
         // Even a completed campaign may exist only in memory. Recheck both
         // the ride and the exact campaign at the moment of the decision.
         const phase = phaseNow(), code = unsaved();
-        const ready = phase === 'menu' || phase === 'result';
+        if (phase !== 'ride' || offered !== code) offered = null;
+        const stranded = phase === 'ride' && failedImport && code !== null;
+        const ready = phase === 'menu' || phase === 'result' || (stranded && offered !== null);
         pending = ready && ask && code !== null ? { code, phase } : null;
         reload.textContent = pending === null ? 'Reload game' : 'Cancel';
         dismiss.hidden = pending !== null;
         backup.hidden = code === null;
         discard.hidden = pending === null;
+        discard.textContent = stranded ? 'I kept my code. Leave ride and reload' : 'Discard and reload';
         if (phase === 'saving') advice.textContent = 'Dusk Knight has changed. Saving progress… Try Reload game again in a moment.';
         else if (phase === 'starting') advice.textContent = 'Dusk Knight has changed. Wait for the game to open before reloading.';
+        else if (stranded) advice.textContent = pending !== null
+          ? 'You will lose the active ride and its unbanked rewards. Only leave if you kept the code to import your campaign after reloading.'
+          : offered !== null
+            ? 'Keep your campaign code somewhere safe. If you cannot finish, choose Reload game to review leaving without this ride.'
+            : 'Finish your ride if possible. If a screen will not load, choose Export progress and keep the code before reloading. It preserves your campaign, not this ride.';
         else if (!ready) advice.textContent = code === null
           ? 'Dusk Knight has changed. Use Save and Leave before reloading, then choose Resume.'
           : 'Finish your ride before reloading. Export progress keeps your campaign, not the active ride.';
