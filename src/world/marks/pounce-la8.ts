@@ -1,12 +1,31 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const strike = 'body-la8-giant-brazen-eye-wheel/cutin-strike-3';
 
 /** Brazen Eye-Wheel: just the teeth biting into the charge, never the hub. */
-export function pounceLA8(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
+export function pounceLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
   if (!(span > 0 && t >= 0 && t < 1)) return;
   const ink = 0x000000, fade = Math.min(1, (1 - t) * 5);
   // A short turn through the bite, settling as the wheel skids.
   const a = angle + 0.46 * (t * (2 - t) - 0.65);
   const dx = Math.cos(a) * span, dy = Math.sin(a) * span;
+  const art = sink.part && frameInfo(strike);
+  if (sink.part && art && art.w === 143 && art.h === 174 && !cutting(sink, x, y, span / 2)) {
+    // Top blade and its rim, (46,0)..(94,47). Pivot at the brass
+    // socket so the two short blades meet the long one at the root.
+    for (const i of [-1, 1, 0]) {
+      const bx = x - .12 * dx - i * .205 * dy, by = y - .12 * dy + i * .205 * dx;
+      const half = span * (i === 0 ? .175 : .14);
+      const length = span * (i === 0 ? .49 : .33);
+      sink.part(strike, bx, by, art.w * half / 24, art.h * length / 47,
+        a + Math.PI / 2 + i * .2, 0xffffff, fade, 70 / art.w, 47 / art.h, false,
+        bx - half, by - length, bx + half, by);
+    }
+    return;
+  }
   for (let i = -1; i <= 1; i++) {
     const reach = i === 0 ? 0.56 : 0.39;
     const rake = a + 0.24 * i - 0.24;
