@@ -25,7 +25,10 @@
 // side. A tooth still so low that its innermost leaf would be no shape is one `tri` a colour.
 // It never throws.
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { FACING, leaf, leafFits } from './facing';
+import { cutting } from './hole';
 import { TEETH, chevronStep } from './numbers';
 import { laneFrame, type Card, type Lay } from './shapes';
 
@@ -33,7 +36,7 @@ import { laneFrame, type Card, type Lay } from './shapes';
 export interface TeethAsk { readonly stepped: boolean }
 
 /** Where the teeth are laid with a soft edge: the sink (it names its px), and the two colours as 0xRRGGBB. */
-export interface TeethSoft { readonly sink: WorldSink; readonly dark: number; readonly pale: number }
+export interface TeethSoft { readonly sink: WorldSink & Pick<PictureSink, 'part'>; readonly dark: number; readonly pale: number }
 
 /** How the word of an item's `mark` asks the teeth, or null where it asks none (a word with a part after it that is not known asks none). */
 export function teethAsk(mark: string | undefined, reduce: boolean): TeethAsk | null {
@@ -41,6 +44,7 @@ export function teethAsk(mark: string | undefined, reduce: boolean): TeethAsk | 
 }
 
 const UP = -Math.PI / 2;
+const PIKE = 'body-la1-castellan-vane-pikes/stand-1';
 // How near a whole number a count of steps may fall short and still be that number: the rounding of a quotient.
 const COUNT_SLACK = 1e-9;
 
@@ -106,6 +110,8 @@ export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark
   // A tooth begins once the head's line with its surround is past the whole tooth with its own; sooner
   // where the head's travel past the last tooth is too short for that and the rise: all stand whole at the end.
   const lag = Math.max(0, Math.min(behind + ahead, len + out - step * (count - 0.5) - rise));
+  const sink = soft?.sink;
+  const iron = sink?.part && frameInfo(PIKE);
   for (let i = 0; i < count; i++) {
     const at = step * (i + 0.5);
     const up = (head - lag - at) / rise;
@@ -125,6 +131,18 @@ export function laneTeeth(card: Extract<Card, { kind: 'lane' }>, p: number, dark
     } else {
       dark('tri', mx, foot + surround - tall / 2, tall, high * base * scale, UP);
       pale('tri', mx, foot - high / 2, high, high * base, UP);
+    }
+    // Only the centre iron of Vane's five-pike row. Step the crop at the
+    // shoulder: the pale tooth is 5.5 units wide at depth 11, 9.5 at 19.
+    if (sink?.part && iron?.w === 51 && iron.h === 123) {
+      const u = high / 30;
+      const cy = foot - 11*u;
+      if (u >= .7*(px ?? 0) && !cutting(sink, mx, cy, 9*u)) {
+        sink.part(PIKE, mx, cy, iron.w*u, iron.h*u, 0, 0xffffff, 1, 25/iron.w, 10/iron.h,
+          false, mx-2*u, cy-8*u, mx+2*u, cy);
+        sink.part(PIKE, mx, cy, iron.w*u, iron.h*u, 0, 0xffffff, 1, 25/iron.w, 10/iron.h,
+          false, mx-4*u, cy, mx+4*u, cy+8*u);
+      }
     }
   }
   return true;

@@ -4,6 +4,8 @@ import type { RunnerOwn } from '../../sim/boss/runner';
 import type { CutoffOwn } from '../../sim/boss/runner-la2';
 import { ticksOf } from '../../sim/contract/ticks';
 import type { BossFight } from '../../sim/contract/types';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 const LINK = 'Bramble Cutoff';
 
@@ -31,6 +33,18 @@ export function hartHusk(it: WorldItem, sink: WorldSink): void {
   const r = it.size;
   for (let i = 0; i < 5; i++) {
     const a = i * Math.PI * .4 + it.id * 1.3;
+    // Uncurl the same thorn tips as the raised wall. Each sprig fits
+    // inside a quarter-radius about its root cluster, clear of both rims.
+    const frame = 'arena-la2/rim_' + ((it.id + 3 * i) & 7);
+    if (frameInfo(frame)) {
+      const reach = r * (open ? .5 : .34);
+      const px = it.x + reach * Math.cos(a), py = it.y + reach * Math.sin(a);
+      if (!cutting(sink, px, py, r * .25)) {
+        sink.picture(frame, px, py, r * .3, r * .4, a + Math.PI / 2 + (open ? .12 : .85),
+          0xffffff, 1, .5, .5);
+        continue;
+      }
+    }
     const d = r * (open ? .39 : .18);
     const x = it.x + d * Math.cos(a), y = it.y + d * Math.sin(a);
     const turn = a + (open ? .45 : 1.15);

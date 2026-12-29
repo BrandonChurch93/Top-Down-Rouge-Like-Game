@@ -1,4 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { NEUTRAL } from './numbers';
 
 // F3 Glacier Draws In: the prop spans the future wall (size2) to the
@@ -58,6 +60,19 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
       sink.add('sector', it.x, it.y, outer, outer, centre, NEUTRAL.outer, alpha, run, r / outer);
       const pale = outer - width * 0.24;
       sink.add('sector', it.x, it.y, pale, pale, centre, NEUTRAL.inner, alpha, run - width * 0.24 / pale, (r + width * 0.24) / pale);
+      // A single low ice foot inside an intact dash, never the upright
+      // spires of the closed wall. Leave the doorway's cut ends bare.
+      if (!cut && width >= .5 * stroke) {
+        const key = 'arena-la5/rim_' + (8 + i % 3);
+        const ice = frameInfo(key);
+        const h = .78 * width, w = h * 40 / 22;
+        const near = r + (width-h)/2, mid = r + width/2;
+        const x = it.x + mid*Math.cos(a), y = it.y + mid*Math.sin(a);
+        if (ice && Math.hypot(near+h, w/2) < outer && w/2 < near*Math.tan(run) &&
+            !cutting(sink, x, y, Math.hypot(w,h)/2)) {
+          sink.picture(key, x, y, w, h, a+Math.PI/2, 0xffffff, alpha, .5, .5);
+        }
+      }
     }
     if (Math.abs(offset) > gate + clearance) bracket(a, false);
   }
