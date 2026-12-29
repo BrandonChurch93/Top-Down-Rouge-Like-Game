@@ -5,6 +5,7 @@ import { FLAG } from '../sheets/words';
 
 const monarch = 'enemy_la6_the_ashen_monarch';
 const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+const sparks = ticksOf(lordNumber('A1. Furnace Lance, The Ashen Monarch', 'sparks_s'));
 const space = 'Fight, space and warnings';
 const marchStep = settingNumber('lord_march_step_L');
 const hz = settingNumber('sim_step_hz');
@@ -83,6 +84,31 @@ export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return bend(116 - 86*pull, (-6 - 12*rise + 22*pull)*hold, (-12 + 30*rise - 26*pull)*hold);
   }
   if (state !== 'tell' && state !== 'strike') return;
+  if (phase === 1 && card === 'A1' && key === 'field-la6/' + monarch && w && h) {
+    // Resume can replay A1 before either action cut arrives. Turn the
+    // standing shaft about the glove, cancelling the generic torso lean.
+    // The final sparks belong to the actual stop, even at a shortened rim.
+    const brake = tell ? 0 : ease(1 - (span-t)/sparks);
+    const lower = tell ? ease((t/span-.15)/.62) : 1;
+    const level = Math.atan2(50*h/264, 299*Math.abs(w)/508);
+    const angle = lower*(Math.sign(w)*(level + .06*brake) - rot);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const points = [];
+    // Keep the spiral rigid through the point. Blend into the sleeve
+    // above it and leave the low censer and both boots planted.
+    for (const edge of [-2, -1, 1, 2, 3]) {
+      for (const px of [0, 146, 202, 300, 370, 508]) {
+        const shaft = 123 - (px-202)*50/299;
+        const py = edge === -2 ? 0 : edge === 3 ? 264 :
+          edge === 2 ? (px === 508 ? 224 : 176) : shaft + edge*14;
+        const weight = Math.abs(edge) === 1 && px > 146 ? 1 : 0;
+        const a = (px-202)*w/508, b = (py-123)*h/264;
+        points.push({ u: px/508, v: py/264, du: weight*(a*(c-1)-b*s)/w,
+          dv: weight*(a*s+b*(c-1))/h });
+      }
+    }
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+  }
   if (!key.endsWith('/' + cut + '_' + state)) return;
   const load = ease(t / span * 1.3);
   // The sweep heads reach the far edge on the final live tick, not at recovery.
