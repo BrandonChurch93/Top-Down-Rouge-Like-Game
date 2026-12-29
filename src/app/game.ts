@@ -1211,6 +1211,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let markOwed: string | null = null;
   let firstLaid = false;
   let titleMenusDeferred = false;
+  let rideFormsWarmed = false;
   // Title may see a different record after stage setup. Only re-read the
   // in-memory ride if it changed; never guess its land from campaign progress.
   let warmedRun: number | null = null;
@@ -1252,6 +1253,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     if (early() && !takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
+    // The local Loadout can already warm its land. Once it is shown, give
+    // the current window's ride layouts the same head start. Ride Out still
+    // joins outstanding requests and retries failures in asksLand.
+    if (import.meta.env.LOCAL_PLAY && !driven && !rideFormsWarmed && core.screen().id === 'loadout') {
+      rideFormsWarmed = true;
+      requestAnimationFrame(() => {
+        if (!dead && core.screen().id === 'loadout' && !core.asking()) void forms.hold(core.layout().family, core.store.textSizePct());
+      });
+    }
     if (!firstLaid) {
       if (homePictures && (core.screen().id === 'title' || core.screen().id === MAIN_MENU)) return false;
       firstLaid = true;
