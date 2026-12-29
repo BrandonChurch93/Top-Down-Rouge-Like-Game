@@ -184,7 +184,7 @@ const APART = 0.6180339887498949;
  * size at the beat's place, `t` the share of its life gone by the scene's own clock, an id of its own).
  * `iconL` is the status mark's size in L, by name from the data.
  */
-export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number): WorldPainter {
+export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number, clipShare = 1): WorldPainter {
   const a = `${HORN_PART}/${ICE.frames[0]}`, b = `${HORN_PART}/${ICE.frames[1]}`;
   // Every frozen foe uses the same ragged pattern. Only its rotation and
   // expansion change, so rotate these unit offsets once per burst.
@@ -197,8 +197,9 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number)
     };
   });
   return (item: WorldItem, sink: WorldSink): void => {
-    if (item.shape !== 'circle' || item.state !== MAELSTROM_SHATTER) return;
-    const t = Math.max(0, item.t ?? 0);
+    const death = item.kind === 'burst' && item.state === 'frost';
+    if (!death && (item.shape !== 'circle' || item.state !== MAELSTROM_SHATTER)) return;
+    const t = Math.max(0, item.t ?? 0) / clipShare;
     if (!(t < 1)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;

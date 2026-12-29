@@ -14,6 +14,7 @@ import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemy
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
 import { huntRise } from '../../sim/weapons/storm_falcons';
+import { factsOf } from '../../sim/weapons/recipes';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
 import {
@@ -3076,6 +3077,9 @@ export class SceneModel {
         if (line !== undefined) fx.line = line;
         // Keep a lethal Curse distinct from a mutation spread or a scripted clear.
         if (e.credit && !e.burning && e.weapon === CURSE_LOOK) fx.said = CURSE_LOOK;
+        // The killing element decides the fall, not a stun. Burn takes priority;
+        // Maelstrom already supplies its own shatter beat for the fire ring.
+        if (e.credit && !e.burning && e.weapon && factsOf(e.weapon)?.element === 'Frost') fx.said = 'frost';
         break;
       }
       case 'riderHit': {
