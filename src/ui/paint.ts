@@ -128,6 +128,8 @@ export interface Kit {
   ask?(address: string): void;
   /** Ask for one picture and wait only if it is in flight. A fault must not block navigation. */
   takePicture?(address: string): Promise<void> | undefined;
+  /** Keep the reveal interactive on its portrait until the next ride. */
+  rewardMount?(mount: string | null): void;
   /** Warm the portrait before leaving a ride; keep only the saved strip's gear alongside it on return. */
   menuPicture?(address: string | null, gear: readonly string[]): void;
   /** Stills await everything. Live launch can show named gear before its optional tile arrives. */
@@ -652,6 +654,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
+  let rewardBody: string | undefined;
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address)
@@ -717,8 +720,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
-      if ((scenery.has(address) || sidePaintings.has(address)) &&
-          (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
+      const lateReward = rewardBody === address && at === RIDE;
+      if (lateReward || ((scenery.has(address) || sidePaintings.has(address)) &&
+          (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)))) {
         void from.unload(address).catch(() => undefined);
         return;
       }
@@ -1239,6 +1243,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
   };
+  const rewardMount = (mount: string | null): void => {
+    if (!behind || !pages || !io) return;
+    if (rewardBody) optionalArt.delete(rewardBody);
+    const body = mount && register.parts['picture.' + mount];
+    const portrait = mount && register.parts['portrait.' + mount];
+    rewardBody = body && portrait ? addressOf(body.file) : undefined;
+    if (!rewardBody || !portrait) return;
+    optionalArt.add(rewardBody);
+    for (const address of [addressOf(portrait.file), rewardBody]) {
+      if (!textures.has(address) && !faults.includes(address)) void load(io, address);
+    }
+  };
   const takePicture = (address: string): Promise<void> | undefined => {
     if (textures.has(address) || faults.includes(address)) return;
     ask(address);
@@ -1301,7 +1317,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     return textures.get(fallback);
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
