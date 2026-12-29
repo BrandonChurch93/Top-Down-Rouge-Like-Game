@@ -2797,6 +2797,23 @@ export class ScreenPainter {
     }
     if (texture === undefined) {
       if (!this.quiet) this.kit.ask?.(art.address, art.outfitTile);
+      // Borrow Main's Codex seal only if resident. The read-only pass
+      // (asksOf) must never turn it into another loading requirement.
+      if (art.bestiaryDetail && this.kit.ask) {
+        const book = this.kit.register.parts['icon.book'];
+        const address = book && addressOf(book.file);
+        const icon = address && this.kit.texture(address);
+        if (address && icon) {
+          const { x, y, width, height } = item.rect;
+          const side = Math.min(width, height) * .56;
+          const preview = artSprite(icon, {
+            x: x + (width - side) / 2, y: y + (height - side) / 2, width: side, height: side,
+          }, false);
+          preview.label = address;
+          preview.alpha = item.alpha;
+          return preview;
+        }
+      }
       // Borrow the familiar rider, never another land. The real painting
       // replaces it on the kit's next stamp without changing the hit area.
       if (this.kit.resumeCard?.(art.address)) {

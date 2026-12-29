@@ -172,11 +172,16 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const iron = (y: number, high: number, alpha: number): void => {
       if (!(alpha > 0)) return;
       if (name === SNARE_FRAME || name === MAW_FRAME) {
-        sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
+        // The Maw bites down toward its planted lower jaw. Keep the bottom
+        // edge at the same world Y through all three bites and the hold.
+        const ay = maw && high < 1 ? 1 - (1 - frame.ay) / high : frame.ay;
+        sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, ay, false);
         return;
       }
       // Two painted iron rails with inward teeth when neither jaw cut stands.
       const rise = ironR * high;
+      // Match the lower edge of the resident rail (.52 offset + half its height).
+      if (maw) y += (.52 + .34 / 2) * (ironR - rise);
       for (const jaw of [-1, 1]) {
         const dir = name === 'fx-knife/knife' ? jaw : 1;
         sink.picture(name, item.x, y + jaw * .52 * rise, dir * 1.4 * ironR, .34 * rise, 0, WHITE, alpha, frame.ax, frame.ay, false);
@@ -222,10 +227,16 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       const wire = item.snareCatches && book('fx-flail/chain');
       for (const foot of item.snareCatches ?? []) {
         const dx = foot.x - item.x, dy = foot.y - item.y;
-        const length = Math.hypot(dx, dy);
-        if (length <= ironR * SNARES.shut) continue;
+        // The closed jaws already cover this hub. Running every chain
+        // through it stacks full-strength strips over the same patch of
+        // telegraph and Mire. Start at the hub and keep the foot fixed.
+        const distance = Math.hypot(dx, dy);
+        const hub = ironR * SNARES.shut;
+        if (distance <= hub) continue;
+        const length = distance - hub;
         const angle = Math.atan2(dy, dx);
-        const x = item.x + dx / 2, y = item.y + dy / 2;
+        const mid = .5 * (1 + hub / distance);
+        const x = item.x + dx * mid, y = item.y + dy * mid;
         if (wire) {
           sink.picture('fx-flail/chain', x, y, length, wire.hL, angle, WHITE, most, wire.ax, wire.ay, false);
           continue;
@@ -234,7 +245,7 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
         sink.add('box', x, y, length, LINK_HEIGHT, angle, SNARE_CUT.dark, most);
         const links = Math.max(1, Math.round(length / LINK_HEIGHT));
         for (let i = 0; i < links; i++) {
-          const t = (i + .5) / links;
+          const t = (hub + length * (i + .5) / links) / distance;
           sink.add('box', item.x + dx * t, item.y + dy * t, length / links * .35,
             LINK_HEIGHT * (i % 2 ? .45 : .85), angle, SNARE_CUT.pale, most);
         }

@@ -801,16 +801,17 @@ function seatedMotion(rider: WorldItem, pose: RiderPose, seated: string, base: n
   // A drawn bow aims independently, and a committed cut keeps its side even
   // if the mount turns. Use that same gauntlet when a hatchet leaves it.
   const sword = seated === 'knight-greatsword' && !pose.fall && Math.abs(w) === 1 ? rider.swordFacing : undefined;
-  const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
+  const flail = moving && seated === 'knight-spiked_flail' && Math.abs(w) === 1 ? rider.flailFacing : undefined;
+  const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? flail ?? side;
   const swing = moving && seated === 'knight-greatsword' ? rider.swordSweep ?? 0 : 0;
   const swordLean = hand * swing * 0.28;
-  const lean = base + flailLean(rider, w) + swordLean + (bow ? Math.sin(bow.angle) * 0.32 : 0);
+  const lean = base + flailLean(rider, flail ?? w) + swordLean + (bow ? Math.sin(bow.angle) * 0.32 : 0);
   // Project from the raised grip to chest height and remove the key's uphill rake.
   const aim = moving && sword !== undefined ? rider.swordAim : undefined;
   // The trail already supplies the sweep. Don't turn the steel a second time with the shoulder.
   const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach - swordLean;
   const reach = .09 * (aim?.reach ?? 0);
-  return { bow, hand, upper: bow || sword !== undefined ? hand : w, brace: -hand * (bow?.pull ?? 0) * 0.04, lean, turn, reach };
+  return { bow, hand, upper: bow || sword !== undefined || flail !== undefined ? hand : w, brace: -hand * (bow?.pull ?? 0) * 0.04, lean, turn, reach };
 }
 
 /** Centre of the forward gauntlet on the seated carry paintings, relative to
@@ -842,9 +843,9 @@ export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<
     return glove && { x: rider.x + glove.x, y: rider.y + glove.y };
   }
   const w = pose.width;
-  const lean = join.lean + flailLean(rider, w);
-  const c = Math.cos(lean), s = Math.sin(lean) * (w < 0 ? -1 : 1);
-  const u = (111 / 114 - frame.ax) * frame.wL * w;
+  const { lean, upper } = seatedMotion(rider, pose, 'knight-spiked_flail', join.lean);
+  const c = Math.cos(lean), s = Math.sin(lean) * (upper < 0 ? -1 : 1);
+  const u = (111 / 114 - frame.ax) * frame.wL * upper;
   const v = (55 / 126 - frame.ay) * frame.hL;
   // A full-width seated weapon recoils as one piece. A narrow turn bends by row.
   const share = Math.abs(w) === 1 ? LANCE_SHARE : flinchShare(v);
@@ -1356,7 +1357,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const { bow, hand, upper, brace, lean, turn, reach } = seatedMotion(item, pose, seated, join.lean);
     // A galloping mount can turn under a committed cut. Lift the streaming
     // cape clear of its brow so the two facings remain readable.
-    const offsideCut = !pose.halted && seated === 'knight-greatsword' && upper * w < 0;
+    const offsideCut = !pose.halted && (seated === 'knight-greatsword' || seated === 'knight-spiked_flail') && upper * w < 0;
     const capeRot = pose.capeRot + (offsideCut ? .32 : 0);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace || reach

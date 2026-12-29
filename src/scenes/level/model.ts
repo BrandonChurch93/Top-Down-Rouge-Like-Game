@@ -1207,7 +1207,8 @@ export class SceneModel {
   private readonly parts: FrontPart[][] = PART_KEYS.map(() => []);
   private readonly partsUsed: number[] = PART_KEYS.map(() => 0);
   private out: DrawItem[] = [];
-  private readonly bodies: Enemy[] = [];
+  private readonly bodies: { enemy: Enemy; x: number; y: number; level: number }[] = [];
+  private readonly bodyPool: typeof this.bodies = [];
   /** The sparks and the death bursts of the picture being listed that lie with their bodies (list), in their order; the records are kept from picture to picture. */
   private readonly ofBody: OfBody[] = [];
   private readonly ofBodyPool: OfBody[] = [];
@@ -2824,6 +2825,13 @@ export class SceneModel {
           seen.stone = (stones as { n: number; x: number; y: number }[]).find(
             s => ids[`rune_stones|stone${s.n}`] === sh.id);
         }
+      }
+      // Keep the visible chain on one side through a turn. Change hands
+      // behind the saddle at glove height, where the two chain lines overlap.
+      if (sh.weapon === FLAIL_LOOK && sh.form === 'base' && sh.shape.kind === 'circle' &&
+          state.meta.start.loadout.starter === FLAIL_LOOK) {
+        if ((!follows && !again) || sh.shape.y < state.rider.pos.y - .85 || !seen.flailHand)
+          seen.flailHand = state.rider.facing;
       }
       if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule') {
         // Only the first arc leaves the mane. A jump may start at a foe right under it.
@@ -5175,6 +5183,7 @@ export class SceneModel {
     it.mirrorLaunch = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
+    it.flailFacing = undefined;
     it.flailNear = undefined;
     it.hatchetGrip = undefined;
     it.rearReveal = undefined;
@@ -5495,6 +5504,7 @@ export class SceneModel {
         const it = this.item('warning', FACING_MARK_ID, rx, ry, this.riderR);
         it.look = FACING_MARK_LOOK;
         it.angle = aimAngle(state);
+        if (state.field.bounds?.x0 === null && state.field.bounds.x1 === null) it.bounds = state.field.bounds;
         this.facingMarkAngle = it.angle;
         it.flags = 0;
       }
@@ -6525,7 +6535,18 @@ export class SceneModel {
     let snappedLanding = false;
     for (const e of state.enemies) {
       if (e.gone || sandBelow(e) || (inTransit && e.id === fight?.enemyId)) continue;
-      bodies.push(e);
+      // Project once for this picture. Sorting a dense pack otherwise
+      // re-reads the action and interpolates height on every comparison.
+      let projected = this.bodyPool[bodies.length];
+      if (!projected) {
+        projected = { enemy: e, x: 0, y: 0, level: 0 };
+        this.bodyPool.push(projected);
+      }
+      projected.enemy = e;
+      projected.x = lerp(e.prev.x, e.pos.x, a);
+      projected.y = lerp(e.prev.y, e.pos.y, a);
+      projected.level = over(e, now);
+      bodies.push(projected);
       if (e.act?.state === 'tell' && e.act.since === now &&
           (e.body === 'enemy_la7_giant_gloam_hound' || this.glamourSteps.get(e.id) === now - 1)) snappedLanding = true;
       if (e.form !== PART_FORM || e.owner !== 'boss') continue;
@@ -6677,19 +6698,19 @@ export class SceneModel {
       !barrels.length && !rollsCount && !figuresCount;
     if (visiblePack) {
       let kept = 0;
-      for (const e of bodies) {
-        if (seen(lerp(e.prev.x, e.pos.x, a), lerp(e.prev.y, e.pos.y, a), e.radius)) bodies[kept++] = e;
+      for (const b of bodies) {
+        if (seen(b.x, b.y, b.enemy.radius)) bodies[kept++] = b;
       }
       bodies.length = kept;
     }
-    if (heldParts.size === 0) bodies.sort((p, q) => over(p, now) - over(q, now) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    if (heldParts.size === 0) bodies.sort((p, q) => p.level - q.level || p.y - q.y || p.enemy.id - q.enemy.id);
     else {
       // The same three keys, a held part's two last being its boss's: his height, and his id before his own.
       const heightOf = (e: Enemy): number => {
         const by = heldParts.get(e.id) ?? e;
         return lerp(by.prev.y, by.pos.y, a);
       };
-      bodies.sort((p, q) => {
+      bodies.sort(({enemy: p}, {enemy: q}) => {
         const bp = heldParts.get(p.id);
         const bq = heldParts.get(q.id);
         return over(p, now) - over(q, now) || heightOf(p) - heightOf(q) || (bp ?? p).id - (bq ?? q).id || (bp ? 0 : 1) - (bq ? 0 : 1) || p.id - q.id;
@@ -6796,17 +6817,18 @@ export class SceneModel {
     const mireHook = (b: DrawItem, dy: number) => mireRail && b.look === 'enemy_la3_bog_drowned' &&
       b.form === 'regular' && dy < 0 && Math.hypot(b.x - rx, b.y - ry) <= this.riderR * 3;
     let rearContact: DrawItem | undefined;
-    for (const e of bodies) {
+    for (const projected of bodies) {
+      const e = projected.enemy;
       // When the outline disappears, the regular's body is the only
       // warning. Plant it at the real stop even if the step was cut short.
       const landed = e.act?.state === 'tell' && e.act.since === now &&
         (e.body === 'enemy_la7_giant_gloam_hound' || this.glamourSteps.get(e.id) === now - 1);
-      const x = landed ? e.pos.x : lerp(e.prev.x, e.pos.x, a);
-      const y = landed ? e.pos.y : lerp(e.prev.y, e.pos.y, a);
+      const x = landed ? e.pos.x : projected.x;
+      const y = landed ? e.pos.y : projected.y;
       // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part
       // laid by its boss (heldParts) stands in the order at his height, so nothing comes between the two.
       const holder = heldParts.get(e.id);
-      const level = over(e, now);
+      const level = projected.level;
       const height = holder ? lerp(holder.prev.y, holder.pos.y, a) : y;
       // The sparks and the bursts this body lies over (ofBody, above).
       while (ofLaid < ofBody.length && (ofBody[ofLaid]!.level < level || (ofBody[ofLaid]!.level === level && ofBody[ofLaid]!.y < height))) layOf(ofBody[ofLaid++]!);
@@ -7421,11 +7443,9 @@ export class SceneModel {
     const barsHidden = state.run.overlay !== null && state.run.overlay.kind === OVERLAY_REVIVE;
     // A device pixel of this picture in L, as the view hands it to every painter (view.ts, `sink.pixelL`); 0 for no screen.
     const pixelL = this.pointLOf(cam) / this.screenPxPerPt;
-    for (const e of bodies) {
+    for (const { enemy: e, x, y } of bodies) {
       if (barsHidden) break;
       if (!hasBar(e) || barAtTopShows(state, e.id)) continue;
-      const x = lerp(e.prev.x, e.pos.x, a);
-      const y = lerp(e.prev.y, e.pos.y, a);
       if (!visiblePack && !seen(x, y, e.radius)) continue;
       const look = bodyLook(e.body).id;
       // HOW HIGH (the lead's ruling of Dec 6, 2026, 12:57 AM MT, point 3; healthLift): at its rest the mark is
@@ -7501,13 +7521,11 @@ export class SceneModel {
     // pick of 9:42 AM MT), and the row came down its mark's height in one step and went up again.
     // PICK (the order says "a living body" and no more; one condition, easy to undo): none for a body under
     // ground, where no body shows (as the ice: the mapper's row O1217).
-    for (const e of bodies) {
+    for (const { enemy: e, x, y } of bodies) {
       if (barsHidden) break;
       const row = statusRowLook(e.shown);
       if (row === '' || e.pose === POSE_UNDER || barAtTopShows(state, e.id)) continue;
       if (lookFor('status', row, e.form) === null) continue;
-      const x = lerp(e.prev.x, e.pos.x, a);
-      const y = lerp(e.prev.y, e.pos.y, a);
       if (!visiblePack && !seen(x, y, e.radius)) continue;
       const top = this.markTops.get(e.id) ?? bodyRestTop(bodyLook(e.body).id, e.form, e.radius);
       const it = this.item('status', e.id, x, y - top, e.radius);
@@ -7579,6 +7597,7 @@ export class SceneModel {
       }
       // An evolved pair turns one handle.
       r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
+      if (it.look === FLAIL_LOOK && it.form === 'base') r.flailFacing = this.shapesSeen.get(it.id)?.flailHand;
     }
     // A live thrust keeps its grip. A cut can overlap a bow draw, but the
     // brief loose must show the same glove we captured for the arrow.
@@ -10173,6 +10192,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  flailHand?: 1 | -1;
   breathReleased?: boolean;
   thread?: WeaponShape['thread'];
   crestArc?: boolean;

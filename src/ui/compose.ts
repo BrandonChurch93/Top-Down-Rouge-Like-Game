@@ -129,6 +129,7 @@ export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' 
   mountHead?: { part: string; crop: Rect };
   mapThumbnail?: string;
   weaponDiscovery?: true;
+  bestiaryDetail?: true;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }
@@ -1801,6 +1802,8 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
         if (art && el.outfitTile) art.outfitTile = el.outfitTile;
         if (art && el.name === 'revealed weapon picture') art.weaponDiscovery = true;
+        if (art && carried.screen_id === 'codex_bestiary' && !art.darken && el.name.endsWith(' picture picture')
+          && art.address.startsWith('assets/bestiary/')) art.bestiaryDetail = true;
         if (art && carried.screen_id === 'loadout' && el.crop?.length === 4) {
           const mount = /^art\/cache\/(mount_[a-z0-9_]+)\.webp$/.exec(el.picture)?.[1];
           if (mount) {
