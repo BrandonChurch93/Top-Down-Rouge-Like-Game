@@ -1,4 +1,6 @@
 import type { WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
+import { frameInfo } from './sheets/pack';
 import { hypot } from '../core/math';
 import { settingNumber, settingWord } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
@@ -6,7 +8,8 @@ import { FALSE_MOORINGS_KEY, mooringsOwn, type Pocket } from '../sim/boss/bombar
 import type { State } from '../sim/contract/index';
 import { NEUTRAL } from './marks/numbers';
 
-type Ground = Pick<WorldSink, 'add' | 'now' | 'pointL'>;
+type Ground = Pick<WorldSink, 'add' | 'now' | 'pointL'> & Pick<PictureSink, 'part'>;
+const smoke = 'fx-censer/curls-inked';
 const radius = settingNumber('ferryman.pocket_radius_L');
 const outset = settingNumber('mark_paint_outset_L');
 const hz = settingNumber('sim_step_hz');
@@ -44,11 +47,20 @@ export function marshVent(state: Pick<State, 'boss' | 'options' | 'clock'>, id: 
   const still = state.options?.reduceMotion ?? (settingWord('reduce_motion') === 'on');
   const t = still ? .45 : (now - p.liveAt) / (p.endAt - p.liveAt);
   const alpha = 1 - t ** 3;
+  const art = sink.part && frameInfo(smoke);
   // Lift the jar gas in a short curling column inside the danger rim.
   for (const side of [-1, 1, 0]) {
     const x = p.x + side * radius * (.23 + .13 * t);
     const y = p.y - radius * (side ? .17 * t : .12 + .43 * t);
     const r = radius * (side ? .21 : .27) * (1 - .28 * t);
+    if (sink.part && art && art.w === 334 && art.h === 333) {
+      // Only the top curl of the common smoke wheel, never a second ring.
+      const px = 2 * r / 90;
+      sink.part(smoke, x, y, art.w * px, art.h * px, side * .48 - .16,
+        side ? 0x90c05f : 0xc2ef62, alpha, .5, 34.5 / art.h, false,
+        x - r, y - 34.5 * px, x + r, y + 34.5 * px);
+      continue;
+    }
     sink.add('disc', x, y, r, r, 0, 0x161312, alpha);
     sink.add('disc', x, y, r*.88, r*.88, 0, 0x405543, alpha);
     sink.add('disc', x, y - .12*r, r*.75, r*.72, 0, 0xb3de4c, alpha);
