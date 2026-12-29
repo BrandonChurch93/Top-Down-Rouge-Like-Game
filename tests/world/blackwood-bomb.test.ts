@@ -1,10 +1,53 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import type { PictureSink } from '../../src/scenes/level/table';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { backdraftBloom } from '../../src/sim/boss/bombardier-la2';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { blackwoodBomb } from '../../src/world/blackwood-bomb';
 import { roleFixture } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('keeps the painted bulb on its moving body and sheds only fading rind at detonation', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const { state, kit } = roleFixture(frame => bombardier(frame, [backdraftBloom()]), 'Bombardier', true, 2);
+  const base = item('burst', { x: 3, y: 2, size: kit.lob.radiusL });
+  function draw(look: string, t: number, size = base.size) {
+    const { sink, parts } = recorder();
+    const cuts: Parameters<NonNullable<PictureSink['part']>>[] = [];
+    blackwoodBomb(state, { ...base, look, t, size, flown: size }, {
+      ...sink, part(...args) { cuts.push(args); },
+    });
+    return { cuts, parts };
+  }
+  hold(pack);
+  try {
+    for (const look of ['keg_lob', 'keg_roll', 'keg_set', 'great_barrel']) {
+      const { cuts, parts } = draw(look, .5);
+      const body = parts.find(p => p.sx === p.sy && p.colour === 0x351d11)!;
+      expect(cuts.length).toBeGreaterThan(0);
+      for (const [key,x,y,,,turn,,,,,,left,top,right,bottom] of cuts) {
+        expect(key).toBe(look === 'great_barrel' ? 'field-la2-dread/enemy_la2_rotcap_sporemother'
+          : 'field-la2/enemy_la2_rotcap_sporemother_tell');
+        expect([x,y]).toEqual([body.x,body.y]);
+        if (look === 'keg_roll') expect(turn).toBeCloseTo(1);
+        expect(Math.hypot(Math.max(x-left,right-x), Math.max(y-top,bottom-y))).toBeLessThan(body.sx);
+      }
+    }
+    const sack = (t: number) => draw('great_barrel', t, kit.barrel.radiusL);
+    const seam = (t: number) => sack(t).parts.find(p => p.colour === 0xfff4bb)!.sx;
+    expect(seam(.5)).toBeGreaterThan(seam(0));
+    expect(sack(.95).cuts[0]![3]).toBeGreaterThan(sack(.5).cuts[0]![3]);
+    expect(sack(1).cuts).toEqual([]);
+    for (const look of ['keg_blast', 'great_burst']) {
+      const { cuts } = draw(look, .75);
+      expect(cuts).toHaveLength(look === 'keg_blast' ? 6 : 9);
+      expect(cuts.every(c => c[7] === .25)).toBe(true);
+      expect(draw(look, 1).cuts).toEqual([]);
+    }
+  } finally { drop(pack); }
+});
 
 it('peels the Dread Bellows Sack before its last swell, then replaces it with gold splinters', () => {
   const make = (strong: boolean) => roleFixture(frame => bombardier(frame, [backdraftBloom()]), 'Bombardier', strong, 2);
