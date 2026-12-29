@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { liveBandFront } from '../../../src/world/marks/live-band';
-import { paintNumbers } from '../../../src/world/marks/numbers';
+import { paintNumbers, TOLL_SIGNS } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
 import { hazards, lordFixture, own, tick, toGate, warn } from '../../sim/boss/lords/helpers';
 import { inPart, recorder } from './raster';
@@ -33,6 +33,7 @@ it('B5 lights only the damaging crest on both passes, leaving the notch and harm
       expect(parts).toHaveLength(0);
       continue;
     }
+    const firstReturn = drop && !returning;
     if (drop) returning = true;
     else outward = true;
     expect(drawn).toBe(true);
@@ -41,6 +42,15 @@ it('B5 lights only the damaging crest on both passes, leaving the notch and harm
     const core = parts.filter(p => p.colour === n.palette.core);
     const at = (r: number, a: number) => core.some(p => inPart(p, s.x + r * Math.cos(a), s.y + r * Math.sin(a)));
     const mid = (s.rInner + s.rOuter) / 2;
+    if (firstReturn) {
+      // The first inward hit fits entirely under the outer stripe's bed.
+      // Check what remains visible between its beads, not just the geometry.
+      const radius = s.rOuter - TOLL_SIGNS.dotL / 2 - w.surround;
+      const visible = (a: number) => parts.filter(p =>
+        inPart(p, s.x + radius * Math.cos(a), s.y + radius * Math.sin(a))).at(-1)?.colour;
+      expect(visible(s.dir)).toBe(n.palette.bright);
+      expect(visible(s.dir + TOLL_SIGNS.stepL / (2 * radius))).toBe(n.palette.core);
+    }
     expect(at(mid, s.dir)).toBe(true);
     expect(at(mid, s.dir + Math.PI)).toBe(false);
     if (s.rInner > .01) expect(at(s.rInner - .01, s.dir)).toBe(false);

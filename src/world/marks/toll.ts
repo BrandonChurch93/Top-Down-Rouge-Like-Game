@@ -95,7 +95,8 @@ function beyond(card: Extract<Card, { kind: 'wedge' }>, x: number, y: number): n
  * one is handed, and the dotted stripes. `under`: how far outside the card's own sides the print's paint
  * runs under its edge lines (paint.ts: the middle of the pale edge); a stripe ends there.
  */
-export function tollSigns(card: Card, ask: TollAsk, room: TollRoom, dark: Lay, pale: Lay, under: number, w: Lines): void {
+export function tollSigns(card: Card, ask: TollAsk, room: TollRoom, dark: Lay, pale: Lay,
+  under: number, w: Lines, crest?: () => void): void {
   if (card.kind !== 'wedge') return;
   const { x, y, dir } = card;
   const { dotL, stepL } = TOLL_SIGNS;
@@ -126,6 +127,9 @@ export function tollSigns(card: Card, ask: TollAsk, room: TollRoom, dark: Lay, p
       }
     }
   }
+  // The first inward crest is thinner than the outer stripe's dark bed.
+  // Let the moving hit show between the dots without tinting the dots.
+  crest?.();
   // The pales: the one stripe's line, and the dots.
   if (line !== null) arcLine(pale, x, y, line, dir - span(line), dir + span(line), w.pale);
   for (const r of room.rows) {
