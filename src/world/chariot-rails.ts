@@ -1,6 +1,7 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/index';
 import { footingOf } from '../sim/boss/role';
+import { runnerOwn } from '../sim/boss/runner';
 import { laid, RAILS_KEY, type Leg, type RailsOwn } from '../sim/boss/runner-la8';
 import type { State } from '../sim/contract/index';
 
@@ -35,6 +36,10 @@ export function chariotRails(state: State) {
   const floor = { look: CHARIOT_RAILS, x, y, size: outer, size2: inner, value, t: 0 };
   const next = own.glint;
   if (!own.on || !own.leg || !next || !(value & bit(next))) return floor;
+  // The wheels still touch the rail throughout Leap's tell and on the
+  // first step towards the gate. Neither route takes the promised turn.
+  const route = runnerOwn(fight);
+  if (route.attack === 'gore' || route.leaving) return floor;
 
   // The role alone locks the branch and starts/ends its glint. Drive the
   // highlight by approach distance so it holds still during a stopped tell.
