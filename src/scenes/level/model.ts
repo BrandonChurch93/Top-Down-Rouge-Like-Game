@@ -2130,6 +2130,20 @@ export class SceneModel {
     while (this.budPuffs.length && (state.boss?.stage !== 'fight' || state.boss.enemyId !== this.budPuffs[0]!.owner ||
         this.budPuffs[0]!.at + this.budPuffLife <= now)) this.budPuffs.shift();
     for (const h of state.hazards) {
+      // LA4: on the last swept step, kick sand back toward the shooter. A
+      // bracket, a crumbled ridge or a shot ending on a wall raises no dust.
+      if (worldNew && h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
+          h.own['stopped'] === true && h.shape.kind === 'capsule') {
+        const { x0, y0, x1, y1, r } = h.shape;
+        const crest = state.field.barriers?.find(b => b.what === 'ridge' && solidGap(b.shape, x1, y1, r) <= 1e-7);
+        if (crest) {
+          const dust = this.add('ring', RING_SHUFFLE_DUST, now + this.stoodBefore, this.dustLife,
+            x1, y1, 0, 0, crest.shape.r, 0, 0, false);
+          dust.since = now;
+          dust.angle = atan2(x1 - x0, y0 - y1);
+          dust.way = 1;
+        }
+      }
       // LA5: the last live sweep ends at the actual wall-clipped stop. A
       // cancelled tell or a land-rule rest placeholder never lands a shard.
       if (worldNew && h.card === SHATTER_CARD && h.phase === 'live' && h.endAt === now + 1 && h.shape.kind === 'capsule') {
