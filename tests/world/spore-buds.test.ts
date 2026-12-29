@@ -1,10 +1,51 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { SceneModel } from '../../src/scenes/level/model';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { trampleOwn, trampleTheBuds } from '../../src/sim/boss/bombardier-la7';
 import { paintSporeBud, sporeBuds, SPORE_BUD } from '../../src/world/spore-buds';
 import { rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { inPart, item, recorder } from './marks/raster';
+
+it('grows just the Duchess hand cap within the trample dots and removes it for every outcome', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  const key = 'field-la7/enemy_la7_spore_duchess';
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const bud = item('prop', { look: SPORE_BUD, x: 2, y: 3, size: .6, t: .2 });
+  const { sink, parts } = recorder();
+  const sizes: number[] = [];
+  sink.picture = (name, x, y, w, h, _rot, tint, _alpha, _ax, _ay, _add, _foot, bend) => {
+    expect(name).toBe(key);
+    expect(bend?.pins?.columns).toBe(2);
+    for (const p of bend!.pins!.points) {
+      expect(p.u * 265).toBeGreaterThanOrEqual(243);
+      expect(p.v * 320).toBeLessThanOrEqual(80);
+      const dx = x - bud.x + (p.u + p.du - .5)*w, dy = y - bud.y + (p.v + p.dv - .5)*h;
+      expect(Math.hypot(dx, dy)).toBeLessThan(.8 * bud.size);
+    }
+    if (tint === 0xffffff) sizes.push(w);
+  };
+  hold(cut);
+  try {
+    for (const t of [0, .5, .99]) {
+      parts.length = 0;
+      paintSporeBud({ ...bud, t }, sink);
+      expect(parts.filter(p => p.colour === 0xc1aabd)).toHaveLength(16);
+      expect(parts.some(p => p.shape === 'tri')).toBe(t > .66);
+      expect(parts.some(p => p.colour === 0xdea340)).toBe(false);
+    }
+    expect(sizes).toHaveLength(3);
+    expect(sizes[0]!).toBeLessThan(sizes[1]!);
+    expect(sizes[1]!).toBeLessThan(sizes[2]!);
+    sink.picture = () => { throw Error('bud remained after removal'); };
+    for (const state of ['crushed', 'withered', 'bloom', 'fallen']) paintSporeBud({ ...bud, state }, sink);
+    paintSporeBud({ ...bud, t: 1 }, sink);
+  } finally { drop(cut); }
+  parts.length = 0;
+  paintSporeBud(bud, sink);
+  expect(parts.some(p => p.colour === 0xdea340)).toBe(true);
+});
 
 it('trampling the missed volley trades its dots for harmless puffs, then clears on defeat', () => {
   const f = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', false, 7);
