@@ -371,6 +371,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   let fallProgress: number | undefined, lastStroke: number | undefined;
   let tierResolved = false;
   let finale = false;
+  let floatingCape = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
   if (dead || item.state === 'dying') {
     // Lords play the fall while alive in the dying phase. deadAt starts
@@ -393,6 +394,18 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       key = cut.key;
       frame = anchor = cut.frame;
       lift = 0;
+      if (item.look === 'enemy_la3_the_drowned_baron') {
+        // The last two cuts are cloth on the surface, then only bubbles.
+        // Clear the wake before the gems sweep in, not again on deadAt.
+        if (dead) return;
+        const bubbles = key.endsWith('_k6');
+        floatingCape = bubbles || key.endsWith('_k5');
+        if (bubbles) {
+          const rise = clamp(elapsed / s.finaleStep - 5);
+          if (!quiet) lift = .045 * rise;
+          alpha *= 1 - rise * rise * (3 - 2 * rise);
+        }
+      }
     } else if (down && down.w > 0 && down.h > 0) {
       key = baseKey + '_fall';
       frame = anchor = down;
@@ -664,7 +677,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
-  const shadow = figure ? null : frameInfo(SHADOW_FRAME);
+  const shadow = figure || floatingCape ? null : frameInfo(SHADOW_FRAME);
   // Follow the locked lane even when the sprite faces across it. The
   // recovery starts at the actual stop, including a shortened rush.
   if (regular && !quiet && item.look === 'enemy_la4_dune_scorpion' &&
