@@ -20,7 +20,7 @@ export function pinShadowOf(state: State, fight: BossFight) {
   const size = settingNumber('horsethief.shadow_head_L') / 2;
   const mid = settingNumber('horsethief.shadow_length_L') - size;
   return {
-    look: PIN_SHADOW_LOOK, size,
+    look: PIN_SHADOW_LOOK, size, t: shadowOwn(fight).pinned ? 1 : 0,
     x: body.pos.x + back.x * mid, y: body.pos.y + back.y * mid,
     x2: body.pos.x, y2: body.pos.y,
   };
@@ -50,7 +50,16 @@ export const pinShadow: WorldPainter = (it, sink) => {
     const ear = turn + side * 1.19;
     sink.add('tri', x(.1,.95*side), y(.1,.95*side), 1.06*r, .58*r, ear, CHARCOAL, 1);
     sink.add('tri', x(.16,.95*side), y(.16,.95*side), .57*r, .13*r, ear, PLUM, 1);
-    sink.add('diamond', x(.37,1.33*side), y(.37,1.33*side), .3*r, .13*r, ear, SILVER, 1);
+    if (it.t === 1) {
+      // The shadow still stretches during the opening, but its head
+      // cannot be caught twice. Bind the two glints at the pin point.
+      const tie = turn + side * .78;
+      sink.add('diamond', it.x, it.y, 1.43*r, .4*r, tie, CHARCOAL, 1);
+      sink.add('diamond', it.x, it.y, 1.23*r, .24*r, tie, SILVER, 1);
+    } else {
+      sink.add('diamond', x(.37,1.33*side), y(.37,1.33*side), .46*r, .21*r, ear, SILVER, 1);
+    }
   }
-  sink.add('diamond', x(.96,-.12), y(.96,-.12), .38*r, .16*r, turn + Math.PI/2, SILVER, 1);
+  if (it.t === 1) sink.add('diamond', it.x, it.y, .42*r, .42*r, turn, SILVER, 1);
+  else sink.add('diamond', x(.96,-.12), y(.96,-.12), .46*r, .21*r, turn + Math.PI/2, SILVER, 1);
 };
