@@ -1082,8 +1082,31 @@ export function shipsLossless(file, hold) {
 export const LEFT_AS_PNG = {
   'icon/icon-any-512.png': 'the app\'s icon: the page\'s manifest names this file by its path and its type (public/manifest.webmanifest, "image/png"), and it is an export of assets-src/ui-kit/icon/make.py held to that record byte for byte',
 };
-/** The PNG bytes of a picture as the kit cut it, where it ships as a lossless WebP; else the file as it ships. For a reader of pixels that reads PNG alone. */
-export const cutOf = (made, file) => made.asCut?.get(file) ?? made.files.get(file);
+/** Return the source cut for a re-encoded picture. Only the PNG conversions belong to asCut's rename map. */
+export const cutOf = (made, file) => made.asCut?.get(file) ?? made.floorCuts?.get(file) ?? made.files.get(file);
+
+// Only these two opaque grounds. Keep their original trace and the exact
+// crop sizes; ordinary kit checks need neither Pillow nor a new encode.
+export function shipCardFloors(root, files, faults) {
+  const dir = join(root, SRC, 'floors');
+  const index = readJson(join(dir, 'encoded.json'));
+  const cuts = new Map();
+  for (const name of ['floor.iron', 'floor.parchment']) {
+    const file = `kit/${name}.webp`;
+    const cut = files.get(file);
+    if (!cut) continue;
+    const row = index.files[name];
+    const encoded = readFileSync(join(dir, `${name}.webp`));
+    if (row?.from_sha256 !== sha256(cut) || row.sha256 !== sha256(encoded) ||
+        sizeOf(cut).join() !== sizeOf(encoded).join()) {
+      faults.push(`${file}: stale card floor; run python3 ${SRC}/floors/encode.py`);
+      continue;
+    }
+    cuts.set(file, cut);
+    files.set(file, encoded);
+  }
+  return cuts;
+}
 /**
  * THE PICTURES WRITTEN AS THE STRIPS OF THEIR BAND (KIT 181; kit/REQUESTS.md R210, line 1, the kit's half; the lead's
  * ruling kt90 of Dec 12, 2026, 6:27 AM MT: "YES TO THE KITS HALF [...] as a working look under the guard: the two page
@@ -2170,7 +2193,7 @@ export function holdsOf(root, parts) {
 
 /**
  * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
- * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number, asCut: Map<string, Uint8Array>, was: Map<string, string> }}
+ * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number, asCut: Map<string, Uint8Array>, floorCuts: Map<string, Uint8Array>, was: Map<string, string> }}
  * `asCut`: the PNG of every picture that ships as its lossless WebP (LOSSLESS), by the file it ships as; `was`: that PNG's name as the kit cuts it, by the same.
  */
 export function build(root = ROOT, given = {}) {
@@ -2725,6 +2748,7 @@ export function build(root = ROOT, given = {}) {
   const asCut = new Map();
   const wasOf = new Map();
   const whole = Object.keys(given).every((word) => word === 'lossless' || word === 'strips');
+  const floorCuts = whole && given.lossless !== false ? shipCardFloors(root, files, faults) : new Map();
   if (given.lossless ?? whole) {
     const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
     const again = 'run node pipeline/art/ui_kit.lossless.mjs';
@@ -2877,7 +2901,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes, sources, asCut, was: wasOf, whole: wholeOf };
+  return { register, files, faults, bytes, sources, asCut, floorCuts, was: wasOf, whole: wholeOf };
 }
 
 // Ship the existing family cuts intact. The forge can also open from Defeat;
