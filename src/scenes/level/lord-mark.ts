@@ -19,6 +19,12 @@ const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
 const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
 const faultRise = ticksOf(lordNumber('F5. Glass Faults, The Winter Sovereign', 'live_s'));
+const draught = 'A7. Last Draught, The Ashen Monarch';
+const firstVent = ticksOf(lordNumber(draught, 'firstOff_s'));
+const secondInhale = ticksOf(lordNumber(draught, 'secondOn_s'));
+const bellows = 'A3. Bellows Close, The Ashen Monarch';
+const outerOff = ticksOf(lordNumber(bellows, 'outerOff_s'));
+const innerOn = ticksOf(lordNumber(bellows, 'innerOn_s'));
 
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
@@ -62,6 +68,17 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   // Keep the actual endAt: the live hold carries across the next F2 warning.
   if (h.card === 'F5' && h.shape.kind === 'box') it.liveAt = h.liveAt + faultRise;
   if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
+  // Each pair locks together, but the fronts have separate ignitions and cutoffs.
+  if ((h.card === 'A7' && h.mark?.kind === 'cone.front') || (h.card === 'A3' && h.mark?.kind === 'ring.front')) {
+    if (h.strikeBeat === 1) it.endAt = h.liveAt + (h.card === 'A3' ? outerOff : firstVent);
+    if (h.strikeBeat === 2) {
+      it.liveAt = h.liveAt + (h.card === 'A3' ? innerOn : secondInhale);
+      if (h.phase === 'tell' && now !== undefined) {
+        const from = h.mark.from;
+        it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+      }
+    }
+  }
   pharaohClock(it, h, now);
   const part = h.own['part'];
   if (it.strikeBeat === undefined) {
