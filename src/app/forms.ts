@@ -1,3 +1,4 @@
+// Live play defers stopped screens (STOPPED below); driven pages keep the full hold.
 // THE LAYOUTS A RIDE CAN SHOW ARE HELD BEFORE ITS FIRST STEP (row O1392; the lead's order of Dec 5, 2026,
 // 2:05 AM MT): "with the net gone inside a ride the level-up hand is never laid and the ride is dead ... BUILD:
 // (1) before a ride's first step every layout a ride can show for the window's family, and the widths' table,
@@ -66,6 +67,10 @@ export function rideForms(family: Family, textPct: number): readonly (readonly [
 }
 /** The lists made, by family and Text size: the files of the built game do not change while the page stands. */
 const lists = new Map<string, readonly (readonly [string, string])[]>();
+
+// None of these can be drawn over a moving field. Pause itself and its
+// confirmations, the hand, and the revive prompt still gate the first step.
+const STOPPED = new Set(['victory', 'defeat', SETTINGS_SCREEN, 'remap_keys', 'credits']);
 /**
  * THE ROOM OF TEXT 100 (row O2673; PICK H6 of src/ui/binders/first-hand-lesson.ts, the owner's word of Dec 10,
  * 2026, 11:09 AM MT: "the page holds teach_first_hand_* and teach_second_hand_* of Text 100 beside its own
@@ -102,6 +107,8 @@ export interface FormsIo {
 }
 
 export interface Forms {
+  /** Warm stopped screens after control. Drawing still waits on get() for the actual moment and its siblings. */
+  warmStopped(family: Family, textPct: number): void;
   /** The layout where it is held; else null, and it is asked for unless it is on its way or waits on its clock. */
   get(id: string, moment: string, family: Family, textPct: number): LayoutFile | null;
   /**
@@ -138,10 +145,15 @@ const TABLE = 'the widths\' table';
 const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
 
 /** The door to the layouts. `io` is the files' own in the game; a test gives one that fails. */
-export function formsOf(given: Partial<FormsIo> = {}): Forms {
+export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): Forms {
   const io: FormsIo = { ...browserIo, ...given };
   const asks = new Map<string, Ask>();
   let tableHeld = false;
+  const required = (family: Family, pct: number) => {
+    const all = heldForms(family, pct);
+    return deferStopped ? all.filter(([id]) => !STOPPED.has(id)) : all;
+  };
+  const warmed = new Set<string>();
 
   /** Ask for one thing by its name, unless it is on its way or (not `now`) waits on its clock. Null: nothing was asked. */
   function ask(name: string, load: () => Promise<unknown>, now: boolean): Promise<boolean> | null {
@@ -172,11 +184,27 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
       return false;
     };
     let coming = read(TABLE, tableHeld);
-    for (const [id, moment, pct] of heldForms(family, textPct)) coming = read(layoutPath(id, moment, family, pct), io.loaded(id, moment, family, pct) !== null) || coming;
+    for (const [id, moment, pct] of required(family, textPct)) coming = read(layoutPath(id, moment, family, pct), io.loaded(id, moment, family, pct) !== null) || coming;
     return coming ? 'coming' : owed ? 'owed' : 'held';
   }
 
   return {
+    warmStopped(family, textPct) {
+      const key = family + '/' + textPct;
+      if (!deferStopped || warmed.has(key)) return;
+      warmed.add(key);
+      // Don't flood the first playable frame with imports. A screen opened
+      // early jumps the queue via get(), sharing requests and failure clocks.
+      const queue = rideForms(family, textPct).filter(([id]) => STOPPED.has(id)).values();
+      const next = async () => {
+        for (const [id, moment] of queue) {
+          if (io.loaded(id, moment, family, textPct) === null)
+            await askForm(id, moment, family, textPct, false);
+        }
+      };
+      void next();
+      void next();
+    },
     get(id, moment, family, textPct) {
       const held = io.loaded(id, moment, family, textPct);
       if (held === null) void askForm(id, moment, family, textPct, false);
@@ -184,7 +212,7 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
     },
     hold(family, textPct, now = false) {
       const coming: Promise<boolean>[] = [];
-      for (const [id, moment, pct] of heldForms(family, textPct)) {
+      for (const [id, moment, pct] of required(family, textPct)) {
         if (io.loaded(id, moment, family, pct) !== null) continue;
         const one = askForm(id, moment, family, pct, now);
         if (one !== null) coming.push(one);
@@ -197,7 +225,7 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
     },
     state,
     tally(family, textPct) {
-      const forms = heldForms(family, textPct);
+      const forms = required(family, textPct);
       const held = forms.filter(([id, moment, pct]) => io.loaded(id, moment, family, pct) !== null).length;
       return { asked: forms.length + 1, come: held + (tableHeld ? 1 : 0) };
     },
