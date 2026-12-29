@@ -18,6 +18,7 @@ it('holds the original Longbow release through Collect and the last pierce of a 
   for (let i = 1; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, bow);
   modules.cards.grant(state, ctx, partnerRelic(bow));
   const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
   const step = (inputs: InputBody[] = []) => {
     const { events } = sim.step(inputs);
     scene.tick(state, events);
@@ -46,6 +47,10 @@ it('holds the original Longbow release through Collect and the last pierce of a 
   const hits = step([{ type: 'prompt', prompt: 'chestCollect' }]);
   expect(state.build.weapons[0]!.form).toBe('evolved');
   expect(hits).toMatchObject(targets.slice(0, 3).map(e => ({ id: e.id, amount: 24 })));
+  expect(targets[0]!.status['chill']).toHaveLength(2);
+  expect(targets[0]!.status['frozenUntil']).toBeUndefined();
+  expect(scene.list(state, 1).filter(q => q.kind === 'number')).toHaveLength(0);
+  expect(hits).toMatchObject(targets.slice(0, 3).map(() => ({ castForm: 'base' })));
   expect(state.shapes.filter(s => s.weapon === bow)).toMatchObject([{ form: 'base', from: release }]);
   const shaft = scene.list(state, 1).find(i => i.look === bow && i.shape === 'capsule')!;
   expect(shaft.form).toBe('base');
@@ -61,6 +66,16 @@ it('holds the original Longbow release through Collect and the last pierce of a 
   expect(scene.list(state, 1).find(i => i.kind === 'rider')?.bowShot?.angle).toBeCloseTo(angles[0]!);
   step();
   expect(scene.list(state, 1).find(i => i.kind === 'rider')?.bowShot).toBeUndefined();
+  // The next volley belongs to Winter, not to the piercing shaft that just expired.
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    const fresh = step();
+    if (!fresh.length) continue;
+    expect(state.shapes.filter(s => s.weapon === bow && s.form === 'evolved')).toHaveLength(3);
+    expect(scene.list(state, 1).some(q => q.kind === 'number')).toBe(true);
+    expect([first, ...targets].some(e => Number(e.status['frozenUntil']) > state.clock.tick)).toBe(true);
+    return;
+  }
+  throw Error('missing Winter volley');
 });
 
 it('Winter arrows finish against close cover instead of carrying the glove offset through it', () => {
