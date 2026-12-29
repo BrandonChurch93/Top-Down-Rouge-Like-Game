@@ -21,11 +21,17 @@ export function packedRidge(it: WorldItem, sink: WorldSink): boolean {
   const dx = it.x2 - it.x, dy = it.y2 - it.y;
   const length = Math.hypot(dx, dy), r = it.size;
   if (!(length > 0 && r > 0)) return false;
+  packSand(sink, it.x, it.y, dx, dy, length, r);
+  return true;
+}
+
+/** Same rounded crest for the warning underlay and the live barrier during sheet recovery. */
+export function packSand(sink: WorldSink, x0: number, y0: number, dx: number, dy: number, length: number, r: number): void {
   const angle = Math.atan2(dy, dx);
   // Keep the lit edge on the upper side for either direction of the spine.
   const up = dx < 0 ? -1 : 1;
   function layer(radius: number, lift: number, colour: number) {
-    const x = it.x + up * lift * dy / length, y = it.y - up * lift * dx / length;
+    const x = x0 + up * lift * dy / length, y = y0 - up * lift * dx / length;
     sink.add('box', x + dx / 2, y + dy / 2, length, 2 * radius, angle, colour, 1);
     sink.add('disc', x, y, radius, radius, 0, colour, 1);
     sink.add('disc', x + dx, y + dy, radius, radius, 0, colour, 1);
@@ -34,7 +40,6 @@ export function packedRidge(it: WorldItem, sink: WorldSink): boolean {
   layer(.8*r, .09*r, 0xad6734);
   layer(.5*r, .26*r, 0xe3a35d);
   layer(.16*r, .37*r, 0xffda98);
-  return true;
 }
 
 /** Inside the stationary broken bracket only. The two capsule centres,
