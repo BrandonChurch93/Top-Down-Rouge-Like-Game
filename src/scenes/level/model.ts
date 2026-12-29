@@ -9609,10 +9609,11 @@ export class SceneModel {
   private lordProps(state: State, fight: BossFight, alpha: number): void {
     const props = lordProps(fight);
     if (props.length === 0) {
-      // The phase hit cancels F3's prop one tick before the Sovereign
+      // A phase hit or revive cancels F3's prop one tick before the Sovereign
       // refreshes it. The closing wall still owns the inward route.
       const ring = fight.ring;
-      if (fight.stage === 'break' && ring?.next && ring.next.r < ring.r) {
+      const resting = fight.stage === 'fight' && fight.own['step'] === 'rest';
+      if ((fight.stage === 'break' || resting) && ring?.next && ring.next.r < ring.r) {
         const rim = this.item('warning', -1, ring.x, ring.y, ring.r);
         rim.look = WARNING_NEUTRAL;
         rim.shape = 'ring';

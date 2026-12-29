@@ -25,6 +25,29 @@ it('F3 marks the future wall in separate runs with open arms pointing into safe 
   expect(parts).toHaveLength(0);
 });
 
+it('keeps the inward route on the revive frame while the rider is outside the closing wall', () => {
+  const f = lordFixture({ land: 5 }), scene = new SceneModel();
+  const body = enter(f), ring = f.state.boss!.ring!;
+  toPhase(f, 2);
+  const rim = ring.next!.r;
+  rideTo(f, { x: ring.x, y: ring.y + rim + .5 });
+  untilStep(f, 'strike', 'F3');
+  ticks(f, body.act!.until - f.state.clock.tick + 2);
+  const guides = () => {
+    scene.tick(f.state, f.ctx.takeEvents());
+    return scene.list(f.state, .5).filter(row =>
+      row.kind === 'warning' && row.shape === 'ring' && row.state === 'inward');
+  };
+  expect(guides()).toHaveLength(1);
+  f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+  expect(guides()).toMatchObject([{ size2: rim, angle: Math.PI / 2 }]);
+  tick(f);
+  expect(guides()).toHaveLength(1);
+  rideTo(f, ring);
+  tick(f);
+  expect(guides()).toHaveLength(0);
+});
+
 it('keeps inward arms legible through a late F3 wait until the entire rider clears the rim', () => {
   const f = lordFixture({ land: 5 }), scene = new SceneModel();
   const body = enter(f), ring = f.state.boss!.ring!;
