@@ -1,11 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { headSurround } from './dive';
 import { chevronStep, REDUCE_MOTION_BIT, SHOCK_TICKS, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card, Lay } from './shapes';
 
 /** Bellows Close: both beats are legible at lock, even when the arrows stand still. */
-export function bellowsTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function bellowsTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   const rows = it.strikeBeat;
   if (it.card !== 'A3' || it.form !== 'tell' || card.kind !== 'round' || !(card.hole > 0)
     || (rows !== 1 && rows !== 2) || !Number.isFinite(card.x + card.y + card.r + card.hole + it.t)) return false;
@@ -27,6 +30,24 @@ export function bellowsTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const count = Math.floor(2 * Math.PI / minStep);
   if (count < 3) return false;
   const step = 2 * Math.PI / count;
+  // The live smelter's lower fork, dim beneath the countdown. Use the
+  // leading stripe only; never join the two rows into a solid ring.
+  const fire = 'fx-steel/spark-1';
+  const art = sink.part && frameInfo(fire);
+  if (sink.part && art?.w === 163 && art.h === 139) {
+    const lead = radius - (rows - 1) * gap / 2;
+    const size = Math.min(pad - (rows - 1) * gap / 2, lead * Math.sin(step / 4));
+    const rider = sink.riderBox?.();
+    for (let i = 0; i < count; i++) {
+      const a = (i + .5) * step - Math.PI / 2;
+      const x = card.x + lead * Math.cos(a), y = card.y + lead * Math.sin(a);
+      if (rider && x+size >= rider.x0 && x-size <= rider.x1 && y+size >= rider.y0 && y-size <= rider.y1) continue;
+      if (cutting(sink, x, y, size)) continue;
+      const lean = i % 2 ? -1 : 1, scale = size / 37;
+      sink.part(fire, x, y, art.w*scale, lean*art.h*scale, a + lean*.56, 0xffffff, .68,
+        28/art.w, 100/art.h, false, x-28*scale, y-23*scale, x+28*scale, y+23*scale);
+    }
+  }
   const dark: Lay = (shape, x, y, sx, sy, rot) => sink.add(shape, x, y, sx, sy, rot, n.edge, 1);
   for (let i = 0; i < count; i++) {
     const a = i * step - Math.PI / 2;
