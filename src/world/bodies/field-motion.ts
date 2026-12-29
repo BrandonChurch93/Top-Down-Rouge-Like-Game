@@ -160,9 +160,15 @@ function lethalAttack(item: WorldItem, base: string): string | undefined {
   if (deadAt === undefined || !diedIn || (stateSince !== undefined && deadAt < stateSince) ||
       (until !== undefined && deadAt > until)) return;
   if (diedIn === 'tell') return base + '_tell';
-  if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(diedIn, stateSince, deadAt))) {
+  if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(diedIn, stateSince, deadAt) || plantedCross(item, diedIn))) {
     return base + '_strike';
   }
+}
+
+// The shield stays down until the whole counter window ends, not just
+// the six ticks of release shared by ordinary attacks.
+function plantedCross(item: WorldItem, state: string | undefined): boolean {
+  return state === 'recover' && item.card === 'Judgement Halberd-Cross, Judicator of the Gate';
 }
 
 /** Keep the moving cut's hinge, even when a wing changes from upstroke to
@@ -378,7 +384,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   } else if (!held) {
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
-    const release = releasing(item.state, item.stateSince, now);
+    const release = releasing(item.state, item.stateSince, now) || plantedCross(item, item.state);
     if ((strike || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
