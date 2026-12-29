@@ -4,6 +4,44 @@ import { hazard } from '../../../src/world/marks/paint';
 import { paintNumbers } from '../../../src/world/marks/numbers';
 import { at, enter, hazards, lordFixture, rideTo, tick, toPhase, untilStep, view } from '../../sim/boss/lords/helpers';
 import { inPart, recorder } from './raster';
+import { STEER_GRID } from '../../../src/sim/contract/index';
+
+it('does not lead the live Hinge Line at the end of a frame while crossing after Terrace Apart', () => {
+  const f = lordFixture({ land: 8, rider: true });
+  enter(f);
+  const ring = f.state.boss!.ring!, axis = view(f).gate;
+  rideTo(f, at(ring, axis, 5));
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'R8');
+  rideTo(f, at(ring, axis + Math.PI / 2, 5));
+  untilStep(f, 'tell', 'R7');
+  const dotted = hazards(f).find(h => h.card === 'R8' && h.own['dotted'])!;
+  expect(dotted.phase).toBe('live');
+  const h = hazards(f).find(h => h.card === 'R7')!, lane = h.shape;
+  if (lane.kind !== 'box') throw new Error('missing Hinge Line');
+  const half = Math.hypot(lane.hx, lane.hy), u = lane.hx / half, v = lane.hy / half;
+  untilStep(f, 'strike', 'R7');
+  const model = new SceneModel();
+  const hp = f.state.rider.hp;
+  rideTo(f, { x: lane.x - v * 1.6, y: lane.y + u * 1.6 });
+  f.modules.rider.steer(f.state, f.ctx, { type: 'steer', tick: f.state.clock.tick,
+    x: Math.round(v * STEER_GRID), y: Math.round(-u * STEER_GRID) });
+  const errors: number[] = [];
+  while (f.state.clock.tick < h.endAt && f.state.rider.hp === hp) {
+    model.tick(f.state, []);
+    const row = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === h.id && !i.line && !i.edges)!;
+    const { parts, sink } = recorder(.01, f.state.clock.tick + 1);
+    hazard(row, sink);
+    const box = row.liveBox!;
+    const core = parts.find(p => p.shape === 'box' && p.colour === paintNumbers().palette.core && p.sy > 2 * box.w)!;
+    errors.push(Math.hypot(core.x - box.x, core.y - box.y));
+    f.modules.rider.move(f.state, f.ctx);
+    tick(f);
+  }
+  expect(f.ctx.takeEvents()).toContainEqual(expect.objectContaining({ type: 'riderHit', attack: h.attack }));
+  expect(f.state.rider.hp).toBeLessThan(hp);
+  expect(Math.max(...errors)).toBeCloseTo(0, 6);
+});
 
 it.each([0, Math.PI / 2])('matches Hinge Line after R8 at axis offset %s', offset => {
   const f = lordFixture({ land: 8 });
