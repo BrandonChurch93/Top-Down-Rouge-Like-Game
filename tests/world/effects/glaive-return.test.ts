@@ -8,7 +8,7 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { weapons } from '../../../src/sim/weapons/index';
-import { GLAIVE_FRAME, GLAIVE_LOOK } from '../../../src/world/effects/glaive';
+import { GLAIVE_CUT, GLAIVE_FRAME, GLAIVE_LOOK } from '../../../src/world/effects/glaive';
 import { weaponLines } from '../../../src/world/effects/index';
 import { recorder } from '../../scenes/level/run';
 import { checkRows, ridden } from '../../sim/weapons/helper';
@@ -17,6 +17,40 @@ import { fixtureOn, stand, stillAt, walledLevels } from '../../sim/weapons/wall_
 const rows = checkRows(GLAIVE_LOOK);
 const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
 const paint = weaponLines(key => pack.frames[key] ?? null).find(line => line.look === GLAIVE_LOOK)!.painter;
+
+it('sheds Winter ice on the return hit even when the War Wolf has outrun the throw radius', () => {
+  const start = firstRideStart(), item = GLAIVE_LOOK;
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [item],
+    loadout: { ...start.loadout, mount: 'mount_war_wolf' } }, 1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  const facts = factsOf(item)!;
+  for (let i = 0; i < ctx.data.number('rank_cap'); i++) modules.cards.grant(state, ctx, item);
+  modules.cards.grant(state, ctx, facts.relic);
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    hp: 500, hpMult: 1, slot: -1, pos: { x: -2.1, y: 0 } });
+  foe.spawnTick = foe.onScreenTick = -100;
+  foe.stunUntil = ctx.ticks(3);
+  const scene = new SceneModel();
+  let hits = 0;
+  for (let n = 0; n < ctx.ticks(1.3); n++) {
+    const { events } = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+    scene.tick(state, events);
+    const hit = events.find(e => e.type === 'enemyHit' && e.weapon === item && e.id === foe.id);
+    if (hit?.type !== 'enemyHit') continue;
+    expect(hit.arrowWay).toBeCloseTo(hits++ ? 0 : Math.PI);
+    if (hits < 2) continue;
+    const blade = scene.list(state, 1).find(q => q.look === item && q.form === 'evolved' && q.x < 0)!;
+    expect(blade.x2 - blade.x).toBeGreaterThan(settingNumber('w_glaive_throw_L_evolved'));
+    const chips: number[] = [];
+    paint(blade, { now: state.clock.tick + 1, picture() {}, add(shape, x, _y, _w, _h, _angle, colour) {
+      if (shape === 'tri' && colour === GLAIVE_CUT.cyan) chips.push(x);
+    } });
+    expect(chips.length).toBeGreaterThan(0);
+    return;
+  }
+  throw Error('Missing second pass');
+});
 
 it('returns the backward Rime throw to the moving hand through Winter Collect', () => {
   const start = firstRideStart(), item = GLAIVE_LOOK;

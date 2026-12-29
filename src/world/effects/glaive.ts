@@ -116,7 +116,7 @@ export function glaiveStepL(): number {
  */
 export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: number, stepL: number, shadow: () => StoneShadow = planShadow): WorldPainter {
   const [seatX, seatY] = saddleOfTheRig();
-  // no chip is laid where the glaive cannot have been: past the longest throw of the data
+  // Only a preview without flight history needs a fallback throw limit.
   const longest = Math.max(0, ...settingNumbers('w_glaive_throw_L'));
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(partRadiusL > 0) || !(ticksASecond > 0)) return;
@@ -209,7 +209,9 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
           const old = age - born;
           if (old < 0 || old >= GLAIVE.chipTicks || old * stepNow > history) continue;
           const g = groundAt(old);
-          if (Math.hypot(g[0] - kx, g[1] - ky) > longest) continue;
+          // The rider can gallop away from the turn. The blade's history
+          // above, not distance to the moving hand, bounds the return.
+          if (!tracked && Math.hypot(g[0] - kx, g[1] - ky) > longest) continue;
           const then = drawnAt(g[0], g[1]);
           const rot = turnAt(born);
           const tx = GLAIVE_CUT.tip[0] * r, ty = GLAIVE_CUT.tip[1] * r;
