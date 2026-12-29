@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { PictureSink } from '../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import type { WorldItem } from '../../src/contracts/world';
 import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
 import { bankPlaces, clapperOwn, emptyBankClapper } from '../../src/sim/boss/warlord-la3';
@@ -54,7 +57,7 @@ it('follows both actual guard destinations but only opens the left clapper on th
   expect(bells().flatMap(draw).some(p => p.shape === 'sector')).toBe(false);
 });
 
-it('drops the approach circle on the inside hit, without pointing to a second bank', () => {
+it('drops the approach circle and swings the struck bell back to rest on the inside hit', () => {
   const { f, bells, sign, bag } = captain();
   until(f, () => sign.window > f.state.clock.tick, 'targetable');
   const part = f.state.enemies.find(e => e.id === bag.clapper)!;
@@ -64,6 +67,32 @@ it('drops the approach circle on the inside hit, without pointing to a second ba
   expect(sign.rung).toBe(true);
   expect(bells().map(b => b.form)).toEqual(['rung', 'idle']);
   expect(bells().flatMap(draw).some(p => p.shape === 'sector')).toBe(false);
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const offset = (still = false) => {
+    const bell = bells(still)[0]!;
+    expect(bell.form).toBe('rung');
+    const points: number[] = [];
+    const part: NonNullable<PictureSink['part']> = (key, x, y) => {
+      if (!key.endsWith('/enemy_la3_drowned_colossus_strike')) return;
+      expect(Math.hypot(x - bell.x, y - bell.y + 1.37 * bell.size)).toBeCloseTo(1.37 * bell.size);
+      points.push(x - bell.x);
+    };
+    const sink = { ...recorder().sink, part };
+    paintBankBell(bell, sink);
+    expect(points).toHaveLength(1);
+    return points[0]!;
+  };
+  hold(pack);
+  try {
+    const contact = offset(), quiet = offset(true);
+    until(f, () => bells()[0]!.t >= .07, 'bell kicks clear');
+    expect(offset()).toBeLessThan(contact);
+    until(f, () => bells()[0]!.t >= .28, 'bell returns');
+    expect(offset()).toBeGreaterThan(0);
+    until(f, () => bells()[0]!.t >= .8, 'bell settles');
+    expect(offset()).toBeCloseTo(0);
+    expect(offset(true)).toBe(quiet);
+  } finally { drop(pack); }
   f.fight.stage = 'dead';
   expect(bells()).toEqual([]);
 });
