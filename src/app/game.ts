@@ -1008,6 +1008,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
+  let padHasRightStick = false;
   /** The attached controller's own word (W3C Gamepad `id`), where the browser gives one. */
   let padId: string | undefined;
   /** Its place in the list of the controllers read (W3C `getGamepads`); -1: none is attached. One of the same word at another place is another controller. */
@@ -3013,7 +3014,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     plinth.frame(pictureAt, found?.axes[PAD_AXES.rightX]);
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     // Which controller it is goes with it (its own word, W3C Gamepad `id`): the caps' family is read off it where the player's setting leaves it to the controller (src/app/inputs/gamepad.ts `promptsFamily`).
-    if ((found !== undefined) !== padThere || (found !== undefined && found.id !== padId)) {
+    // Don't advertise aim on a movement-only pad or assume an unmapped axis is a stick.
+    const rightStick = !!found && pads[slot]?.mapping === 'standard'
+      && Number.isFinite(found.axes[PAD_AXES.rightX]) && Number.isFinite(found.axes[PAD_AXES.rightY]);
+    const padChanged = (found !== undefined) !== padThere || (found !== undefined && found.id !== padId);
+    if (padChanged) {
       // A CONTROLLER THAT WAS THERE IS GONE (row O4507): what it held is held no more, and what is held when one
       // comes back is no press until it was let go (src/app/inputs/gamepad.ts `PadReader.forget`), whether or not
       // its going is told below. One that was never there is not forgotten: its first buttons are presses.
@@ -3021,7 +3026,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       rideContact = null;
       padThere = found !== undefined;
       padId = found?.id;
-      core.setAttached({ controller: padThere, ...(found?.id !== undefined ? { pad: found.id } : {}) });
+    }
+    if (padChanged || rightStick !== padHasRightStick) {
+      padHasRightStick = rightStick;
+      core.setAttached({ controller: padThere, rightStick, ...(found?.id !== undefined ? { pad: found.id } : {}) });
     }
     if (!found) {
       padAim = null;

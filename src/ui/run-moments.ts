@@ -213,11 +213,12 @@ export class LiveLesson {
   declare readonly device: Lesson['device'];
   declare readonly secondThumb?: boolean;
   declare readonly mouseAim?: boolean;
+  declare readonly stickAim?: boolean;
   declare readonly paletteDefault: boolean;
   declare readonly holds: NonNullable<Lesson['holds']>;
   readonly #read: ReadHand;
 
-  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>> & Pick<Lesson, 'secondThumb' | 'mouseAim'>, read: ReadHand) {
+  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>> & Pick<Lesson, 'secondThumb' | 'mouseAim' | 'stickAim'>, read: ReadHand) {
     Object.defineProperties(this, Object.getOwnPropertyDescriptors(facts));
     this.#read = read;
   }
