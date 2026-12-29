@@ -4,7 +4,7 @@
 // Evolved (Sunderlance): the couched line is 12 L, w_lance_far_share_evolved past the old reach, and ends
 // in a burst. Area scales the lanes' length and width, not Sunderlance's line.
 import { proseNumber } from '../../data/index';
-import { atan2 } from '../../core/math';
+import { atan2, hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
@@ -87,8 +87,17 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
   if (!live && f.now >= hitFrom) return false;
 
-  // The facing (frame.ts, wayForward): the lane lies on the direction last ridden, not on one of two sides.
-  const way = wayForward(f.state);
+  // Collect leaves the unfinished base cast on its previous bearing. Its
+  // origin still rides with the mount; fresh aim belongs to Sunderlance.
+  let way = wayForward(f.state);
+  if (f.own['baseThrust']) {
+    const lane = f.state.shapes.find(s => s.weapon === 'knight_lance' && s.shape.kind === 'capsule')?.shape;
+    if (lane?.kind === 'capsule') {
+      const dx = lane.x1 - lane.x0, dy = lane.y1 - lane.y0;
+      const span = hypot(dx, dy);
+      if (span > 0) way = { x: dx / span, y: dy / span };
+    }
+  }
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   let length = sized(f, row(f, couched ? 'couch_length_L' : 'jab_length_L'));
