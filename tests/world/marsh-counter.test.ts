@@ -1,17 +1,59 @@
 import { expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { falseMoorings, mooringsOwn } from '../../src/sim/boss/bombardier-la3';
-import { marshCounter } from '../../src/world/marsh-counter';
+import { marshCounter, marshVent } from '../../src/world/marsh-counter';
 import { NEUTRAL } from '../../src/world/marks/numbers';
 import { roleFixture } from '../sim/boss/role-helpers';
 import { recorder } from './marks/raster';
+
+it('keeps the gas curl but not the damage ring when a rider takes the first vent', () => {
+  const sim = createSim({ ...firstRideStart(), level: 'LA3.1', firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const fights = ctx.data.level('LA3.1').fights;
+  state.fightsDone = fights.slice(0, -1).map((_, index) => index);
+  state.clock.wave = ctx.ticks(fights.at(-1)!.atS) - 1;
+  for (let i = 0; i < 400 && !state.boss?.ring?.locked; i++) sim.step([]);
+  const own = mooringsOwn(state.boss!);
+  const pocket = own.pockets[own.link[0]!]!;
+  const partner = own.pockets[own.link[1]!]!;
+  const hits: number[] = [];
+  const ride = (x: number, y: number) => {
+    const pos = state.rider.pos;
+    const a = Math.atan2(y - pos.y, x - pos.x);
+    for (const event of sim.step([{ type: 'steer', x: Math.round(1000 * Math.cos(a)), y: Math.round(1000 * Math.sin(a)) }]).events) {
+      if (event.type === 'riderHit' && event.attack === 'False Moorings') hits.push(event.taken);
+    }
+  };
+  // Draw the three jars to the rim, then double back onto the linked pocket.
+  for (let i = 0; i < 200 && state.hazards.filter(h => h.card === 'Bo1').length < 3; i++) ride(-2.12, 5.07);
+  for (let i = 0; i < 160 && !hits.length; i++) ride(pocket.x, pocket.y);
+  expect(hits).toHaveLength(1);
+  expect(partner.by).toBe('trench');
+  expect(state.hazards.some(h => h.id === pocket.id)).toBe(false);
+  const paint = () => {
+    const { sink, parts } = recorder(1 / 96, state.clock.tick);
+    marshCounter(state, sink);
+    return parts.filter(p => p.colour === 0xb3de4c);
+  };
+  expect(paint().some(p => p.x === pocket.x && p.y < pocket.y)).toBe(true);
+  for (let t = state.clock.tick; t < pocket.endAt; t++) ride(pocket.x, pocket.y);
+  expect(paint()).toEqual([]);
+  for (let t = state.clock.tick; t < partner.liveAt; t++) ride(pocket.x, pocket.y);
+  expect(state.hazards.some(h => h.id === partner.id && h.phase === 'live')).toBe(true);
+  expect(paint()).toEqual([]);
+  const { sink, parts } = recorder(1 / 96, state.clock.tick);
+  marshVent(state, partner.id, sink);
+  expect(parts.some(p => p.x === partner.x && p.colour === 0xb3de4c)).toBe(true);
+  expect(hits).toHaveLength(1);
+});
 
 function ferryman() {
   const f = roleFixture(frame => bombardier(frame, [falseMoorings()]), 'Bombardier', false, 3);
   const draw = (now: number, reduceMotion?: boolean) => {
     const { sink, parts } = recorder(1 / 96, now);
-    marshCounter({ boss: f.fight, clock: f.state.clock, options: reduceMotion === undefined ? {} : { reduceMotion } }, sink);
+    marshCounter({ boss: f.fight, clock: f.state.clock, hazards: f.state.hazards, options: reduceMotion === undefined ? {} : { reduceMotion } }, sink);
     return parts;
   };
   return { draw, fight: f.fight, own: mooringsOwn(f.fight) };
