@@ -1151,6 +1151,17 @@ export class SceneModel {
   private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
   private used = 0;
+  // Ground loot and the under-rider sweep share only these slots, never a
+  // combat item. Both callers set look; only the sweep adds flight fields.
+  private readonly lootPool: DrawItem[] = [];
+  private lootUsed = 0;
+  private readonly stampLoot = (kind: 'gem' | 'coin', id: number, x: number, y: number): DrawItem => {
+    const it = this.lootPool[this.lootUsed++] ??= blankItem();
+    it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = this.loose;
+    it.state = undefined; it.angle = 0; it.flags = 0;
+    this.out.push(it);
+    return it;
+  };
   /** The parts of the swept fans of a picture (DrawItem.part), used again at the next: `partsUsed` of them are in this one. */
   /**
    * The parts handed on in a picture (frontPart), kept by the keys they carry so that "A key that is not
@@ -5591,12 +5602,19 @@ export class SceneModel {
     if (fight) listCommittedLanding(state, (id, x, y, size) => this.item('prop', id, x, y, size));
     const settling = state.run.phase === 'settling';
     const stillLoot = settling && this.reduceMotion;
+    this.lootUsed = 0;
     this.pull.begin();
-    const allFlying = this.pull.trackGems(state.field, settling);
+    // Don't index flight IDs for an empty or entirely culled layer.
+    const gemIds = state.field.own.flyGems;
+    const movingGems = settling || (Array.isArray(gemIds) && gemIds.length > 0);
+    let allFlying: boolean | undefined;
     if (!stillLoot) for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
-      if (this.pull.liftGem(g, allFlying)) continue;
-      this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
+      if (movingGems) {
+        allFlying ??= this.pull.trackGems(state.field, settling);
+        if (this.pull.liftGem(g, allFlying)) continue;
+      }
+      this.stampLoot('gem', g.id, g.pos.x, g.pos.y).look = gemLook(g.tier);
     }
     if (fight) for (const cue of greedTurn(state)) {
       const it = this.item('prop', -1, cue.x, cue.y, this.loose);
@@ -5605,11 +5623,19 @@ export class SceneModel {
       it.value = cue.swept;
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
     }
-    this.pull.track(state.field.own.flyCoins);
+    const coinIds = state.field.own.flyCoins;
+    const movingCoins = settling || (Array.isArray(coinIds) && coinIds.length > 0);
+    let trackedCoins = false;
     if (!stillLoot) for (const c of state.field.coins) {
       if (!seen(c.pos.x, c.pos.y, this.loose)) continue;
-      if (this.pull.liftCoin(c, settling)) continue;
-      this.item('coin', c.id, c.pos.x, c.pos.y, this.loose).look = coinLook(c.gold);
+      if (movingCoins) {
+        if (!settling && !trackedCoins) {
+          this.pull.track(coinIds);
+          trackedCoins = true;
+        }
+        if (this.pull.liftCoin(c, settling)) continue;
+      }
+      this.stampLoot('coin', c.id, c.pos.x, c.pos.y).look = coinLook(c.gold);
     }
     for (const p of state.field.pickups) {
       if (!seen(p.pos.x, p.pos.y, this.loose)) continue;
@@ -6764,7 +6790,7 @@ export class SceneModel {
     // The fallback of the lead's fx57 (b) (kinds.ts, SPARKS_LIE.underKnight; nothing of the game sets it): the
     // sparks and the death bursts of the foes here, over the shapes and under the rings of a take.
     if (this.sparksLie === SPARKS_LIE.underKnight) for (const fx of this.effects) if (isOfBody(fx)) this.effect(fx, flashNow, a, rx, ry);
-    this.pull.draw(state, stillLoot, rx, ry, (kind, id, x, y) => this.item(kind, id, x, y, this.loose));
+    this.pull.draw(state, stillLoot, rx, ry, this.stampLoot);
     for (const fx of this.effects) if (isTakeRing(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     const r = this.item('rider', 0, rx, ry, this.riderR);
