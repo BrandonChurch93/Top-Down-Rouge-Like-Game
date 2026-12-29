@@ -18,6 +18,30 @@ function ease(t: number): number {
  * original cone axis. The low mace and the stance are not a second attack. */
 export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.form === 'giant' && item.look === 'enemy_la5_giant_glacial_ram' &&
+      item.card === 'Giant Ram, inherited giant Telegraphed Charger move' &&
+      key === 'field-la5/enemy_la5_glacial_ram') {
+    const { state, stateSince, until } = item;
+    if ((state !== 'tell' && state !== 'strike') || item.deadAt !== undefined || item.pale !== undefined ||
+        item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable) ||
+        sink.now === undefined || stateSince === undefined || until === undefined ||
+        sink.now < stateSince || sink.now >= until || !(h > 0)) return;
+    // The standing cut's outer horn (182,76) pitches down even on an
+    // uphill charge. Undo the generic rotation and stretch at the horn,
+    // then brace and drive along the locked lane, not toward the rider.
+    const t = (sink.now - stateSince) / (until - stateSince);
+    const load = ease(1.5*t);
+    const reach = state === 'tell' ? -.075*load : .105;
+    const drop = state === 'tell' ? .055*load : .055 - .12*ease(5*t - 4);
+    const length = Math.abs(w)*149/192;
+    const u = (182/192 - .5)*w, v = (76/149 - 1)*h;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return {
+      from: -.14*h, to: -.48*h,
+      dx: u*(1-c) + v*s + length*reach*Math.cos(item.angle),
+      dy: length*(76/149 - 1 + drop + reach*Math.sin(item.angle)) - u*s - v*c,
+    };
+  }
   if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
   if (item.look !== look || item.card !== shove ||
       item.deadAt !== undefined || item.pale !== undefined ||
