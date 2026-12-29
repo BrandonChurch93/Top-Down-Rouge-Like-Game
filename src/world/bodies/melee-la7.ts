@@ -1,24 +1,57 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { settingNumber } from '../../data/settings';
 
 const ease = (v: number): number => {
   const t = Math.max(0, Math.min(1, v));
   return t * t * (3 - 2 * t);
 };
 
+// On the standing 169 × 192 cut the fist is at (73,108), the hooked
+// point at (162,117). Move the point through the locked fan from the
+// first damage tick; the shoe below the shaft stays on its support row.
+function giantHook(item: WorldItem, p: number, x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const tell = item.state === 'tell', strike = item.state === 'strike';
+  if ((!tell && !strike && item.state !== 'recovery') || !w || !h) return;
+  const face = Math.sign(w);
+  const sweep = strike ? ease(p * 1.2) : 1;
+  const bearing = item.angle + face * (.6 * sweep - .3);
+  const front = settingNumber('enemy_giant_hurt_radius_L');
+  const reach = h * (.25 + .055 * Math.sin(Math.PI * sweep));
+  const weight = strike ? 1 : tell ? ease(p * 1.6) : 1 - ease(p * 1.6);
+  const dx = tell ? -.12 * h * Math.cos(item.angle) : item.x - x + front * Math.cos(item.angle) + reach * Math.cos(bearing);
+  const dy = tell ? -.12 * h * Math.sin(item.angle) : item.y - y + front * Math.sin(item.angle) + reach * Math.sin(bearing);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const du = ((dx*c + dy*s)/w - (tell ? 0 : 162/169 - .5)) * weight;
+  const dv = ((dy*c - dx*s)/h - (tell ? 0 : 117/192 - 1)) * weight;
+  const points = [];
+  for (const py of [0, 52, 78, 100, 117, 142, 162, 192]) {
+    for (const px of [0, 35, 73, 112, 142, 151, 162, 169]) {
+      const arm = ease((px - 35)/127);
+      const blade = ease((px - 142)/9);
+      const share = arm * ease((py - 52)/26) * (1 - ease((py - 117)/45) * (1 - blade));
+      points.push({ u: px/169, v: py/192, du: du*share, dv: dv*share });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 8, points } };
+}
+
 export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
-  _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
+  x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.card === 'Cut-in, Pack Flanker';
   // A helper Ring-Weaver's Redcaps inherit its form, not the wave's.
   const body = dog ? 'enemy_la7_gloam_hound' : 'enemy_la7_redcap_cutthroat';
   const reinforcement = (item.form === 'helper' || item.form === 'event') && item.look === body;
-  if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !reinforcement) ||
-      item.glamour || item.pale !== undefined || item.deadAt !== undefined ||
+  if (item.glamour || item.pale !== undefined || item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
       item.until <= item.stateSince) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);
   if (p < 0 || p >= 1) return;
+  if (item.form === 'giant' && item.look === 'enemy_la7_giant_redcap_cutthroat' &&
+      item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la7/enemy_la7_redcap_cutthroat')
+    return giantHook(item, p, x, y, w, h, rot);
+  if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !reinforcement)) return;
   const base = (key.startsWith('field-la7-tough/') ? 'field-la7-tough/' : 'field-la7/') + body;
   const tell = item.state === 'tell', strike = item.state === 'strike';
   const paleHunt = dog && item.form === 'helper' && key === base;
