@@ -701,7 +701,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       sink.add('diamond', cx, cy, span * .76, radius * .077, tangent, 0xffedbf, .95);
     }
   }
-  if (regular && item.look === 'enemy_la7_gorget_moth') mothDust(item, sink, elapsed, duration);
+  // Rookery helpers spend their landing disk on a hit just like wave moths.
+  if (item.look === 'enemy_la7_gorget_moth' && (regular || (item.form === 'helper' && reinforcement)))
+    mothDust(item, sink, elapsed, duration);
   if (item.look === 'enemy_la8_treasury_chariot' && item.state === 'gate' && !dead && !figure &&
       item.moveAngle !== undefined && item.speed && !quiet && frameInfo('fx-pulse/streak')) {
     // The attack angle can still be the last throw. Trail the actual
