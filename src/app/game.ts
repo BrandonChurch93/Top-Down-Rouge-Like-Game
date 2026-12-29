@@ -2980,7 +2980,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const musicBox = back && { ...back, x: canvas.width - back.x - back.width };
     const withMusic = musicBox && plate && painted ? { ...painted, items: [...painted.items, { ...plate, rect: musicBox }] } : painted;
     const shownRing = picking && musicBox ? ringAt(musicBox, core.layout().pxPerUnit) : ring;
-    painter.show(withMusic, shownRing?.rect ?? null, shownRing === null ? null : { color: ringColor, width: shownRing.width }, picking ? undefined : on?.over);
+    const leavingHand = face === HAND_SCREEN && core.ui().handMoment?.name === 'choice';
+    painter.show(withMusic, shownRing?.rect ?? null, shownRing === null ? null : { color: ringColor, width: shownRing.width }, picking ? undefined : on?.over, leavingHand);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({

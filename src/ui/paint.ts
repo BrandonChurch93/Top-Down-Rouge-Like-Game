@@ -2342,7 +2342,9 @@ export class ScreenPainter {
   private oneLine = new WeakSet<Text>();
 
   /** What was shown last, kept so the screen can be drawn again when the kit lets pictures go (`Kit.watch`). */
-  private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[]] | null = null;
+  private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[], boolean] | null = null;
+  // Keep only the fallback names, never the outgoing hand or its textures.
+  private readonly plainTrim = new Set<string>();
   private readonly unwatch: (() => void) | undefined;
 
   /** The turn of the kit's holding this painter last let its idle words go at, and the screen it last laid (without the kit's count). */
@@ -2529,12 +2531,13 @@ export class ScreenPainter {
    * the ring where a control's tags stand on its edge; game-plan/SCREENS-run.md l.1282, the ring's picture
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
-  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean; /** The control in focus has cut corners: its cut, in the units of `focus` (`ringLines`). */ cut?: number } | null, over: readonly Item[] = []): void {
-    this.shown = [composed, focus, ring, over];
+  show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number; /** The control in focus is a round one: the ring is round (`ringLines`). */ round?: boolean; /** The control in focus has cut corners: its cut, in the units of `focus` (`ringLines`). */ cut?: number } | null, over: readonly Item[] = [], leavingHand = false): void {
+    this.shown = [composed, focus, ring, over, leavingHand];
     const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
     // What the page says of the ring is a part of the drawing: another width, or none, round the same control is drawn again.
-    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null]);
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp(), focus === null ? null : ring, composed.depths ?? null, leavingHand]);
     if (key === this.key) { this.tell(); return; }
+    if (!leavingHand) this.plainTrim.clear();
     this.key = key;
     const put = (child: Container): void => {
       // A lit word's two words go back to the pool; its holder and the holder's two masks are let go.
@@ -2929,12 +2932,14 @@ export class ScreenPainter {
     const piece = pieceOf(item);
     const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
-    const texture = this.kit.texture(laid.address);
+    // Late trim should not flash gold on an already departing, fading card.
+    const texture = this.plainTrim.has(laid.part) ? undefined : this.kit.texture(laid.address);
     // Keep the seal and divider star without black rectangles beside them.
     if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
     if (!texture && laid.part === 'floor.parchment') return this.palePaper(item.rect, item.alpha);
     // A late gold outline must not take the reading surface with it.
     if (!texture && laid.part === 'card.frame.default') {
+      this.plainTrim.add(laid.part);
       const paper = this.floor(item, piece);
       return paper.length ? paper : null;
     }
@@ -2950,6 +2955,7 @@ export class ScreenPainter {
         if (plate.kind === 'slices') {
           const tag = this.kit.texture(plate.address);
           if (tag) {
+            this.plainTrim.add(laid.part);
             const drawn = pictureOf(plate, tag);
             drawn.alpha = item.alpha;
             return [drawn];
