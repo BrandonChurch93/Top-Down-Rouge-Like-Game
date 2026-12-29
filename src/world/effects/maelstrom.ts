@@ -185,16 +185,25 @@ const APART = 0.6180339887498949;
  * `iconL` is the status mark's size in L, by name from the data.
  */
 export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number): WorldPainter {
-  const NAMES = ICE.frames.map((n) => `${HORN_PART}/${n}`);
+  const a = `${HORN_PART}/${ICE.frames[0]}`, b = `${HORN_PART}/${ICE.frames[1]}`;
+  // Every frozen foe uses the same ragged pattern. Only its rotation and
+  // expansion change, so rotate these unit offsets once per burst.
+  const shards = Array.from({ length: SHATTER.chords }, (_, i) => {
+    const angle = (i * TURN) / SHATTER.chords;
+    return {
+      angle, dx: Math.cos(angle), dy: Math.sin(angle),
+      name: i % 2 === 0 ? a : b, flip: i % 4 < 2 ? 1 : -1,
+      height: SHATTER.low + (1 - SHATTER.low) * ((i * APART) % 1),
+    };
+  });
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || item.state !== MAELSTROM_SHATTER) return;
-    const frames = NAMES.map((n) => book(n));
-    const f = frames[0];
-    if (!f || frames.some((x) => !x)) return;
     const t = Math.max(0, item.t ?? 0);
     if (!(t < 1)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
+    const f = book(a), second = book(b);
+    if (!f || !second) return;
     const left = 1 - clamp01((t - SHATTER.fadeFrom) / (1 - SHATTER.fadeFrom));
     if (!(left > 0)) return;
     // flying apart: fast at first, slowing
@@ -206,16 +215,18 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number)
     const turn = (((item.id * APART) % 1) + 1) % 1 * TURN;
     const lightShare = flareShare(sink);
     const glint = lightShare > 0 ? ICE.glow * (1 - clamp01(t / SHATTER.glintGone)) * bright : 0;
-    for (let i = 0; i < SHATTER.chords; i++) {
-      const th = turn + (i * TURN) / SHATTER.chords;
-      const x = item.x + Math.cos(th) * r, y = item.y + Math.sin(th) * r;
-      const name = NAMES[i % NAMES.length]!, fr = frames[i % NAMES.length]!;
-      const flip = Math.floor(i / NAMES.length) % 2 === 0 ? 1 : -1;
-      const tall = high * (SHATTER.low + (1 - SHATTER.low) * ((i * APART) % 1));
+    const body = paintUnder(left * bright * ICE.body, glint, lightShare);
+    const glow = glint * lightShare;
+    const u = Math.cos(turn) * r, v = Math.sin(turn) * r;
+    for (let i = 0; i < shards.length; i++) {
+      const { angle, dx, dy, name, flip, height } = shards[i]!;
+      const x = item.x + (dx * u - dy * v), y = item.y + (dy * u + dx * v);
+      const fr = i % 2 === 0 ? f : second;
+      const tall = high * height, rotation = turn + angle + Math.PI / 2;
       // the picture's foot toward the foe, its upper side (the shards) away from it: as the ring's chords stand to the knight
-      sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, paintUnder(left * bright * ICE.body, glint, lightShare), fr.ax, fr.ay, false);
+      sink.picture(name, x, y, flip * long, tall, rotation, WHITE, body, fr.ax, fr.ay, false);
       // (not laid under `flashing` reduced or off: flare.ts; the paint above stays as it is there; with `on` the glint at its share and the paint raised by what it gave up)
-      if (glint > 0) sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, glint * lightShare, fr.ax, fr.ay, true);
+      if (glint > 0) sink.picture(name, x, y, flip * long, tall, rotation, WHITE, glow, fr.ax, fr.ay, true);
     }
   };
 }
