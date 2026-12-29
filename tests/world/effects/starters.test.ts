@@ -264,14 +264,11 @@ describe("the Sunder's burst (the evolved Lance)", () => {
     expect(l[0]!.alpha).toBeCloseTo(raised(SUNDER.body, SUNDER.glow));
     expect(l[1]!.alpha).toBeCloseTo(SUNDER.glow * FLARE.share);
   });
-  it('is thrown open to the circle that hurts and never past it: the rim lies on it from the share the picks name', () => {
+  it('covers the whole one-tick hit on contact and stays on that rim as the light fades', () => {
     // the book's canvas is three radii across: the rim is at a third of the width from the middle
     const rim = (t: number): number => burst({ t })[0]!.sx / 3;
-    expect(rim(0)).toBeCloseTo(BURST * SUNDER.from);
-    let before = 0;
-    for (let t = 0; t < 1; t += 0.05) { const r = rim(t); expect(r).toBeGreaterThanOrEqual(before - 1e-9); expect(r).toBeLessThanOrEqual(BURST + 1e-9); before = r; }
-    expect(rim(SUNDER.outBy)).toBeCloseTo(BURST);
-    expect(rim(0.9)).toBeCloseTo(BURST);
+    for (let t = 0; t < 1; t += 0.05) expect(rim(t)).toBeCloseTo(BURST);
+    expect(burst({ t: 0, size: BURST * 1.5 })[0]!.sx / 3).toBeCloseTo(BURST * 1.5);
   });
   it('is whole until its fade begins, then goes out, and is gone on its last tick', () => {
     expect(burst({ t: SUNDER.fadeFrom })[0]!.alpha).toBeCloseTo(raised(SUNDER.body, SUNDER.glow));

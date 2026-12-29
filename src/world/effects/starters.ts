@@ -100,9 +100,6 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
 
 // PICKS of the Sunder's burst (the evolved Lance), every one a share of its life or of its radius.
 export const SUNDER = {
-  /** The burst's rim is at this share of the circle that hurts on its first tick and on the circle at `outBy` of its life: thrown open, then standing. */
-  from: 0.5,
-  outBy: 0.45,
   /** From this share of the life on its light goes out, by the square of what is left: gone on the last tick. */
   fadeFrom: 0.3,
   /** Laid twice, as the Lance's thrust is: as paint at `body` of its alpha, then as light, added, at `glow`. */
@@ -116,7 +113,7 @@ export const SUNDER = {
  * angle = the line's direction; t = the share of the burst's life. The rules lay its circle for one tick: the
  * life is the fit's to give (weapons.ts; index.ts, `sunderLifeTicks`), counted from the tick it was laid.
  * `radiusL`: the radius the piece's rim was laid for (the setting part.json names). The rim lies on the
- * circle that hurts once the burst is open, and never past it.
+ * circle that hurts on contact. Only the light persists after the single hit tick.
  */
 export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -127,7 +124,7 @@ export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: numb
     const left = 1 - clamp01((u - SUNDER.fadeFrom) / (1 - SUNDER.fadeFrom));
     const alpha = Math.min(1, left * left * settings(sink).brightness);
     if (alpha <= 0) return;
-    const k = (item.size / radiusL) * (SUNDER.from + (1 - SUNDER.from) * thrown(u / SUNDER.outBy));
+    const k = item.size / radiusL;
     const name = `${SUNDER_PART}/burst`;
     const share = flareShare(sink);
     sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, paintUnder(alpha * SUNDER.body, alpha * SUNDER.glow, share), f.ax, f.ay, false);
