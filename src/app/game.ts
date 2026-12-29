@@ -2328,7 +2328,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // key and submit route stand unchanged when there is no measured bay.
     if (screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 100 && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay
-      && table === null && pick === null && answer === null) {
+      // Reroll waits for mouse-up. Keep its measured tooltip clear of the
+      // first-hand lesson while held; the bay never moves a hit target.
+      && table === null && (pick === null || pick.id === 'run.card.tool_reroll') && answer === null) {
       const ui = facts as RunUiFacts;
       const demand = ui.handDetail ?? ui.handFocus;
       if (demand && 'tool' in demand && ui.handMoment?.name === 'rest') {
