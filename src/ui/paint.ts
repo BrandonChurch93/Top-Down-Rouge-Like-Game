@@ -40,6 +40,7 @@ import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
 import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from './item-art';
 import { fetchPicture } from './fetch-picture';
+import { titlePreview } from './title-preview';
 import { nameOf } from './words';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
@@ -636,6 +637,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
   const textures = new Map<string, Texture>();
+  // Only the opening ground has an embedded substitute. Keep it outside
+  // textures so normal loading, retries and the full-size cache stay intact.
+  const opening = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register === COMMITTED
+    && typeof createImageBitmap === 'function' ? family() : null;
+  const ground = opening && register.parts[`art.title.${opening}`];
+  const groundAddress = ground && addressOf(ground.file);
+  let preview: Texture | undefined;
   let face = STAND_IN_FACE;
   let stamp = 0;
   const waits: Promise<void>[] = [];
@@ -682,6 +690,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
+      // A preview may already have let the player leave the menu.
+      if (address === groundAddress && preview && ((at !== null && at !== MENUS) || family() !== opening)) {
+        void from.unload(address).catch(() => undefined);
+        return;
+      }
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
       // Nor is a row of a land or of a page the screen left while it was on its way (`LandTeller`, `ScreenTeller`: one land's rows alone, one page's).
@@ -696,8 +709,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { toCard?.(texture); } catch { /* resent on restoration */ }
       }
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
-    coming.set(address, comes);
-    return comes;
+    let shown = comes;
+    if (opening && address === groundAddress && pageTold === 'title' && !retrying.has(address)) {
+      // Join the same first usable picture from take(), short() and hold().
+      // A failed decode never counts as a painted ground.
+      const small = preview ? Promise.resolve() : Promise.resolve().then(() => BROWSER.picture(titlePreview(opening)))
+        .then(picture => { preview = picture; stamp += 1; }, () => comes);
+      shown = Promise.race([small, comes.then(() => textures.has(address) ? undefined : small)]);
+    }
+    coming.set(address, shown);
+    return shown;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
   if (io !== null && !behind) for (const address of addressesOf(register, family(), land(), pageTold)) waits.push(load(io, address));
@@ -862,7 +883,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const lacks = (addresses: readonly string[]): string[] => {
     if (io === null) return [];
     const open = landed();
-    return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address));
+    return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
+      && !(address === groundAddress && preview && coming.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
     let asked = 0, come = 0;
@@ -1199,7 +1221,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const texture = (address: string): Texture | undefined => {
     const fallback = deferred.get(address);
-    if (!io || !fallback) return textures.get(address);
+    if (!io || !fallback) return textures.get(address) ?? (address === groundAddress ? preview : undefined);
     // Promote on the first painting, even before the first live step.
     // Never hold input for a slow or missing frame. A successful load
     // changes the stamp, replacing the fallback on the next draw.
