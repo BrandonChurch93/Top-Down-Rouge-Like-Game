@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { direWolfLane } from './dire-wolf-lane';
 
 function ease(t: number) {
   const u = Math.max(0, Math.min(1, t));
@@ -62,6 +63,7 @@ function giantClaws(state: string, t: number) {
 
 export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look === 'enemy_la2_giant_dire_wolf') return direWolfLane(item, sink.now, key, _x, _y, w, h, rot);
   const wolf = item.look === 'enemy_la2_dire_wolf';
   const giant = item.form === 'giant' && item.look === 'enemy_la2_giant_briar_thrall' &&
     item.card === 'Giant Hook, inherited giant Swarmer move';
