@@ -244,6 +244,13 @@ export interface Handed {
 
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
+
+/** The same play package can be served by the Mac launcher or a remote host. */
+export function onLoopback(): boolean {
+  if (typeof location === 'undefined') return false;
+  const host = location.hostname;
+  return host === 'localhost' || host === '[::1]' || /^127(?:\.\d{1,3}){3}$/.test(host);
+}
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
 /** The word of the menus: everything outside a ride. */
@@ -779,13 +786,17 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
     const taken = Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
-    // Queue Title first. On loopback the ride's required UI can decode
-    // alongside it, without making Title wait for those images. rest()
-    // joins these same loads, including any still in flight at Enter.
+    // On a remote host leave the connection to Title until its art and face
+    // settle. A quick Ride can start the normal queue first and take over.
     if (import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && queue === null) {
-      for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {
-        if (!textures.has(address) && !faults.includes(address)) void load(io, address);
-      }
+      const warmRide = (): void => {
+        if (pageTold !== 'title' || queue !== null) return;
+        for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {
+          if (!textures.has(address) && !faults.includes(address)) void load(io, address);
+        }
+      };
+      if (onLoopback()) warmRide();
+      else void taken.then(warmRide);
     }
     return taken;
   };

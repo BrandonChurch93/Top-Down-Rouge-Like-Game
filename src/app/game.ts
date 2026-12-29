@@ -46,7 +46,7 @@ import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block'
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
-import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { asksOf, committedKit, onLoopback, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
@@ -5110,8 +5110,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
-    // Overlap the local Title's Resume or first Ride with stage setup.
-    if (import.meta.env.LOCAL_PLAY && !driven && core.screen().id === 'title' && saves) {
+    // Only loopback can overlap stage setup. Elsewhere kitHolds warms the
+    // selected land once Title stands, without competing for its requests.
+    if (import.meta.env.LOCAL_PLAY && onLoopback() && !driven && core.screen().id === 'title' && saves) {
       if (saves.canResume()) warmResume();
       else if (saves.account().rides === 0) world.warm(firstRideStart(core.data).level);
     }
