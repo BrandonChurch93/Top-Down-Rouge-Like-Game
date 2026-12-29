@@ -24,6 +24,7 @@ import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
+import { EMPTY_BANK_CLAPPER_KEY } from './warlord-la3';
 import { OUTRIDER_FORK_KEY, showForkEntries } from './warlord-la4';
 import { PLATFORM_CREW_KEY, PLATFORM_CREW_SIZE } from './warlord-la5';
 import { BETWEEN_THE_STILTS_KEY } from './warlord-la7';
@@ -4417,7 +4418,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     own.phase = 'role';
     role.move(state, ctx, fight, boss);
     const reserved = fight.own[PLATFORM_CREW_KEY] ? PLATFORM_CREW_SIZE : 0;
-    const entries = reserved || fight.own[BETWEEN_THE_STILTS_KEY] || fight.own[BREAK_THE_SQUARE_KEY] ? showGuardEntries :
+    const entries = reserved || fight.own[EMPTY_BANK_CLAPPER_KEY] ||
+      fight.own[BETWEEN_THE_STILTS_KEY] || fight.own[BREAK_THE_SQUARE_KEY] ? showGuardEntries :
       fight.entryMarks && fight.own[OUTRIDER_FORK_KEY] ? showForkEntries : null;
     if (entries) {
       entries(state, ctx, fight, (kind, mark) => {
