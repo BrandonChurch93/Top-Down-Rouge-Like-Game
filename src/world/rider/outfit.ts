@@ -1,4 +1,5 @@
 import { CanvasSource, ImageSource, Texture } from 'pixi.js';
+import { textureImage } from '../../core/texture-image';
 import { outfitSource } from './outfit-source';
 import { splitLance } from './lance-cut';
 import { dropStarter, loadDrop } from './fall-weapon';
@@ -138,9 +139,8 @@ export class RiderOutfit {
     | 'frost_horn' | 'evolved_horn_of_the_long_winter'): void {
     const name = 'rider/' + id;
     if (this.items.has(name) || typeof Image === 'undefined') return;
-    const image = new Image();
+    const image = textureImage('assets/items/' + id + '.webp');
     this.items.set(name, { image });
-    image.src = 'assets/items/' + id + '.webp';
   }
 
   frame(name: string, original: Texture | null): Texture | null {

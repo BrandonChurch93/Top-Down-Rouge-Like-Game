@@ -33,6 +33,7 @@
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
+import { textureImage } from '../core/texture-image';
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
@@ -641,14 +642,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let borders: Texture | undefined;
   let mutations: HTMLImageElement | undefined;
   if (register === COMMITTED && typeof Image !== 'undefined' && io !== null) {
-    const sheet = new Image();
-    sheet.src = new URL('./co7-borders.png', import.meta.url).href;
+    const sheet = textureImage(new URL('./co7-borders.png', import.meta.url).href);
     waits.push(boundedKit(() => sheet.decode()).then(() => {
       borders = new Texture({ source: new ImageSource({ resource: sheet }) });
       stamp += 1;
     }, () => { /* Keep the standard border if optional art is unavailable. */ }));
-    const marks = new Image();
-    marks.src = new URL('./stall-mutations.webp', import.meta.url).href;
+    const marks = textureImage(new URL('./stall-mutations.webp', import.meta.url).href);
     waits.push(boundedKit(() => marks.decode()).then(() => {
       mutations = marks;
       stamp += 1;

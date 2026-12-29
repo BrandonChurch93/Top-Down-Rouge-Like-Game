@@ -1,3 +1,5 @@
+import { textureImage } from '../../core/texture-image';
+
 // The loadout painter already isolates the helm and both pauldrons.
 // [visor centre, highest painted row] in its right-facing 240 x 380 cut.
 const fittings: Record<string, readonly [number, number]> = {
@@ -42,11 +44,10 @@ export function loadPlate(id?: string): Plate | undefined {
   const cached = plates.get(id);
   if (cached) return cached;
   if (!Object.hasOwn(fittings, id)) return;
-  const image = new Image();
+  const image = textureImage('assets/outfit/loadout/' + id + '-helm.webp');
   const plate: Plate = { image, fit: fittings[id]!, hood: id === 'armour_gravewarden',
     marshal: id === 'armour_crowned_marshal', ready: null };
   plates.set(id, plate);
-  image.src = 'assets/outfit/loadout/'+id+'-helm.webp';
   if (!image.complete) {
     plate.ready = new Promise<void>(resolve => {
       const release = () => {

@@ -1,8 +1,9 @@
+import { textureImage } from '../../core/texture-image';
+
 // The two fall keys include a lance. Keep the originals for the lancer.
 export function loadDrop(starter?: string) {
   if (typeof Image === 'undefined' || (starter !== 'greatsword' && starter !== 'longbow' && starter !== 'spiked_flail')) return;
-  const image = new Image();
-  image.src = 'assets/items/' + starter + '.webp';
+  const image = textureImage('assets/items/' + starter + '.webp');
   return { starter, image };
 }
 
