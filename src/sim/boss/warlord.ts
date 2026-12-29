@@ -1252,7 +1252,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * before the middle: the line's length grows fastest at the wall. To undo: `share` below is one from
    * the strike's first tick (a jump at the tell's end).
    * PICK (l.524 "the land's guard looks" names no order): the kinds in turn along the row from the march's
-   * left end to its right, in the order of GUARDS, so each stands twice among six. To undo: `p` below.
+   * left end to its right, in the order of GUARDS, except where the land card names the row's look.
    * PICK (l.522 "along the wall behind the Warlord", "1.2 L deep from front to back"; l.524 names no line
    * of the guards within the row's depth): they stand on the row's middle line; through the tell, and in
    * the strike until the row's front has gone the card's depth from the start wall, on the middle line of
@@ -1291,6 +1291,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const grown = ring.r - span(formed);
     const share = grown > 0 ? Math.min(1, Math.max(0, (span(along) - span(formed)) / grown)) : 1;
     const figures: HazardFigure[] = [];
+    // LA6 Ash-Guard Line calls for six spectral Obsidian Knights, not the mixed Call to Arms helpers.
+    const knight = state.meta.level.land === 6 ? looks.find(l => l.body === 'enemy_la6_obsidian_knight') : undefined;
     for (let turn = 0; turn < mine; turn++) {
       const wide = edge + (turn + 1 / 2) * space;
       const start = chord <= 0 ? wide : mine > 1 ? nearest + (turn * chord) / (mine - 1) : nearest + chord / 2;
@@ -1298,7 +1300,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const out = share < 1 ? start + (wide - start) * share : wide;
       // The place's turn along the whole row, from the march's left end.
       const p = k === 0 ? left - 1 - turn : left + turn;
-      const look = looks[p % looks.length]!;
+      const look = knight ?? looks[p % looks.length]!;
       const room = ring.r - look.radius;
       if (room < 0 || room * room < along * along + out * out) continue;
       const at = ringPoint(fight, aim, along, side * out);
