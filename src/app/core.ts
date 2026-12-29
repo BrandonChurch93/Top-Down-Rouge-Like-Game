@@ -4255,9 +4255,10 @@ export function createCore(options: CoreOptions): Core {
   }
 
   // The controller may not be sampled at all while away. Its first sample back
-  // must not be able to erase a campaign, even if Confirm is already held.
+  // must not erase a campaign or spend gold, even if Confirm is already held.
   function disarmSaveChoice(): void {
-    if (menu.id === DELETE_SCREENS[0] && menu.moment === deleteMoment('second')) actInMenu(DELETE_CANCEL);
+    if (menu.id === OPENS.buy || menu.id === OPENS.refund) back();
+    else if (menu.id === DELETE_SCREENS[0] && menu.moment === deleteMoment('second')) actInMenu(DELETE_CANCEL);
     else clearImportPreview();
   }
 

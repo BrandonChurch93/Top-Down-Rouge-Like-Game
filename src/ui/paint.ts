@@ -125,7 +125,7 @@ export interface Kit {
    * measured"): a ride told with no list keeps every picture asked for, through the ride and after it, as the
    * ledger counted it; the list is the app's to give.
    */
-  ask?(address: string): void;
+  ask?(address: string, outfitTile?: Art['outfitTile']): void;
   /** Ask for one picture and wait only if it is in flight. A fault must not block navigation. */
   takePicture?(address: string): Promise<void> | undefined;
   /** Keep the reveal interactive on its portrait until the next ride. */
@@ -676,9 +676,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // tiles optional. Never join those requests in the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
+  const spareLooks = new Set<string>();
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || (spareLooks.has(address) && pages?.() === 'loadout')
     || ((address === ironFloor || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
@@ -1111,6 +1113,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       }
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
+        spareLooks.clear();
         const list = new Set(asked);
         for (const address of [...wanted.keys()]) if (!list.has(address)) wanted.delete(address);
         for (const address of list) if (!wanted.has(address)) wanted.set(address, load(io, address));
@@ -1261,7 +1264,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
    * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
    */
   let quiet: ReadonlySet<string> | null = null;
-  const ask = (address: string): void => {
+  const ask: NonNullable<Kit['ask']> = (address, outfitTile) => {
+    // A press of Equip can promote an already pending thumbnail. Update
+    // before deduplication; rider layers never carry this tile marker.
+    if (behind && outfitTile && pages?.() === 'outfitter') {
+      if (outfitTile === 'spare') spareLooks.add(address);
+      else spareLooks.delete(address);
+    }
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
     // The tile is already coming. A paint pass must not add it to Ride Out's list.
     if (optionalTile(address) && coming.has(address)) return;
@@ -2723,7 +2732,7 @@ export class ScreenPainter {
       }
     }
     if (texture === undefined) {
-      if (!this.quiet) this.kit.ask?.(art.address);
+      if (!this.quiet) this.kit.ask?.(art.address, art.outfitTile);
       // An opened land must not look like black fog while its terrain streams.
       // Use only the matching resident card, never another request or a full-screen backdrop.
       const card = art.mapThumbnail && this.kit.register.parts[art.mapThumbnail];

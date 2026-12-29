@@ -42,13 +42,20 @@ try {
   const focused = () => backup.evaluate(b => b === document.activeElement);
   await press('Tab', 'Tab', 'Tab');
   assert.equal(await focused(), true);
-  for (const exit of [['Tab', 'Tab', 'Enter'], ['Escape']]) {
+  for (const exit of ['Close', 'Escape']) {
     await press('Enter');
     const field = page.locator('dialog[open] textarea');
     await field.waitFor();
     assert.equal(await field.evaluate(e => e === document.activeElement && e.readOnly &&
       e.selectionStart === 0 && e.selectionEnd > 0 && e.selectionEnd === e.value.length), true);
-    await press(...exit);
+    if (exit === 'Close') {
+      await press('Tab', 'Tab');
+      const focusedButton = name => page.getByRole('button', { name, exact: true }).evaluate(b => b === document.activeElement);
+      assert.equal(await focusedButton('DOWNLOAD'), true);
+      await press('Tab');
+      assert.equal(await focusedButton('CLOSE'), true);
+      await press('Enter');
+    } else await press('Escape');
     await field.waitFor({ state: 'detached' });
     assert.equal(await focused(), true);
   }
