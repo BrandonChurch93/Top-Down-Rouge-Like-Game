@@ -5027,6 +5027,7 @@ export class SceneModel {
     it.glacierEdge = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
+    it.litStandard = undefined;
     it.lastMoveSpeed = it.lastMoveHeldTicks = undefined;
     it.fieldRecruit = undefined;
     it.splitterAge = undefined;
@@ -6691,6 +6692,10 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      // The cast can end empty. Only a surviving snapshot link keeps the cage lit.
+      if (e.body === 'enemy_la6_banner_of_ruin' && e.targetable &&
+          state.enemies.some(o => !o.gone && o.rallyUntil !== undefined && o.rallyUntil > now && o.ai['rallyBy'] === e.id))
+        it.litStandard = true;
       // Burrowers stay vulnerable until the underground wake. The
       // simulation also owns the shifted deadline after a hold or Double Break.
       if (e.targetable && !e.gone && ((e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling') ||

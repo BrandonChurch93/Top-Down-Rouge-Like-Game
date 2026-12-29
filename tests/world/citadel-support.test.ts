@@ -9,7 +9,7 @@ import { installEffects } from '../../src/world/effects';
 import { ANY, register, unregister } from '../../src/world';
 import { recorder } from './marks/raster';
 
-it('breaks the Banner of Ruin links without interrupting the Dread Herald until his own fall', ({ onTestFinished }) => {
+it.for(['bearer', 'last recipient'])('ends the Banner of Ruin signal on the death of the %s', (first, { onTestFinished }) => {
   for (const name of ['common', 'la6']) {
     const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8'));
     hold(pack);
@@ -51,8 +51,19 @@ it('breaks the Banner of Ruin links without interrupting the Dread Herald until 
   expect(draw(banner.id)).toEqual(['field-la6/' + banner.body + '_tell', ...coals]);
   for (let i = 0; i < 180 && !herald.rallyUntil; i++) step();
   expect(linked()).toBe(true);
-  expect(draw(banner.id)).toContain('field-la6/' + banner.body + '_strike');
+  expect(banner.targetable).toBe(true);
+  expect(draw(banner.id)).toEqual(['field-la6/' + banner.body + '_strike', 'fx-cinder/cinder']);
   expect(births()).toHaveLength(3);
+  if (first === 'last recipient') {
+    for (let i = 0; i < 60; i++) step();
+    expect(linked()).toBe(true);
+    expect(banner.targetable).toBe(true);
+    expect(draw(banner.id)).toContain('fx-cinder/cinder');
+    modules.enemies.kill(state, ctx, herald.id, null);
+    scene.tick(state, ctx.takeEvents());
+    expect(draw(banner.id)).not.toContain('fx-cinder/cinder');
+    return;
+  }
   modules.enemies.kill(state, ctx, banner.id, null);
   scene.tick(state, ctx.takeEvents());
   expect(linked()).toBe(false);

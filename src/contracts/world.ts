@@ -39,6 +39,8 @@ export interface BossCues {
   glamour?: GlamourCopy | undefined;
   /** Stance of a rallied regular, scaled about the planted foot. */
   rallyRise?: number | undefined;
+  /** A Banner of Ruin still sustaining at least one living ally. */
+  litStandard?: true | undefined;
   /** Height of a newly raised swarm body during its contact grace. */
   raiseRise?: number | undefined;
   /** Still above ground and vulnerable, before the travelling ridge. */
