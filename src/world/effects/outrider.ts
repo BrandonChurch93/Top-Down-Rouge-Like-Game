@@ -1,7 +1,5 @@
 /**
- * THE OUTRIDER'S PENNANT AND THE GOLD RIBBON TO THE STANDARD (the Sand-Khan's Outrider Fork, Land 4; the keeper's
- * row O3222, LOT JQ, by the lead's pm288 (1) and (4): "a drawing by code on stand-ins, allowed now under the
- * guard, its look judged after the look sample"). A WORKING LOOK: nothing of it is called finished.
+ * THE OUTRIDER'S PENNANT AND THE GOLD RIBBON TO THE STANDARD (the Sand-Khan's Outrider Fork, Land 4).
  * game-plan/boss-cards/LA4-scorched-wastes.md l.157: "Each arm delivers one named Jackal Outrider (a Jackal Raider
  * carrying a small bronze pennant linked to the Khan's sun-disc standard by a thin, harmless gold tether-ribbon
  * that sags between them)"; l.151 (the call's recovery): "golden tether ribbons settle taut to the Outriders";
@@ -26,11 +24,13 @@
  * THE MEASURES are the plan's row PR15-2, read by name from the data (src/data/plan-tables/BALANCE-feel.json):
  * the ribbon's width and the pennant's two sides, out of the row's own words. No number of the game is typed here.
  * THE LOOK (every line of OUTRIDER a PICK of this painter, a working look, each with the plan's line it fills).
- * It needs no picture of a pack: it is paint by code, and lays in every land.
+ * The cloth uses the Khan's embroidery when present; the bronze silhouette stands in without the pack.
  * `vfx_brightness_pct` does not dim it: it tells of the rules (which body is an Outrider), as the marks do.
  * Under the player's `flashing` reduced or off it lays what it lays: it holds no flash and no added light.
  */
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { planTable, settingNumber, settingWord } from '../../data/index';
 import { edgeAndShadow } from '../bodies/plan';
 import { REDUCE_MOTION } from './rings';
@@ -173,8 +173,25 @@ function sagAt(depth: number, u: number): number {
   return depth * 4 * u * (1 - u);
 }
 
+type RibbonSink = WorldSink & Pick<PictureSink, 'part'>;
+
+// The gold sun stitched into the Khan's hanging sash, not the sword below.
+// Step the cut in towards the point without squeezing the stitch at each row.
+function cloth(sink: RibbonSink, tip: Point, facts: OutriderFacts): boolean {
+  const key = 'field-la4/enemy_la4_sand_khan_of_the_jackals';
+  const art = sink.part && frameInfo(key);
+  if (!sink.part || !art || art.w !== 305 || art.h !== 320) return false;
+  const w = facts.pennantLongL, h = facts.pennantHighL;
+  for (let i = 0; i < 5; i++) {
+    const half = w * .5 * (1 - (i + .5) / 5);
+    sink.part(key, tip.x, tip.y, art.w*w/25, art.h*h/32, 0, 0xffffff, 1,
+      155.5/art.w, 200/art.h, false, tip.x-half, tip.y+h*i/5, tip.x+half, tip.y+h*(i+1)/5);
+  }
+  return true;
+}
+
 /** The painter of the look `outrider_ribbon`: the ribbon from the standard to the pennant, then the pennant over it. */
-export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: OutriderItem, sink: WorldSink) => void {
+export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: OutriderItem, sink: RibbonSink) => void {
   const p = paints();
   return (item, sink): void => {
     // an item that is not whole lays nothing: no pennant without the place of its standard
@@ -220,7 +237,7 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
     if (staff > 0) sink.add('box', (item.x + P.x) / 2, (foot + P.y) / 2, staff, facts.ribbonL * OUTRIDER.wood, Math.atan2(P.y - foot, P.x - item.x), p.dark, 1);
     const cy = P.y + facts.pennantHighL / 2;
     sink.add('tri', P.x, cy, facts.pennantHighL + 2 * p.out, facts.pennantLongL + 2 * p.out, HALF_TURN / 2, p.dark, 1);
-    sink.add('tri', P.x, cy, facts.pennantHighL, facts.pennantLongL, HALF_TURN / 2, p.bronze, 1);
+    if (!cloth(sink, P, facts)) sink.add('tri', P.x, cy, facts.pennantHighL, facts.pennantLongL, HALF_TURN / 2, p.bronze, 1);
     sink.add('box', P.x, P.y, facts.pennantLongL + 2 * p.out, facts.ribbonL * OUTRIDER.wood, 0, p.dark, 1);
   };
 }
