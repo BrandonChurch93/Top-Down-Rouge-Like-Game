@@ -11,7 +11,7 @@ import { artAddress, artLaid } from './item-art';
 import { paintedMap } from './world-map-art';
 import { HAND_DEPTHS } from './hand-moment';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { wonGround } from './menu-pictures';
+import { WON_MOUNT, wonGround } from './menu-pictures';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
@@ -124,6 +124,7 @@ const FIT_WHOLE = 'contain';
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
 export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' | 'marshalCape'> {
+  wonMount?: string;
   mapThumbnail?: string;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
@@ -1434,6 +1435,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
 }
 
 function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  const wonMount = carried.screen_id === 'UI81'
+    ? carried.elements.find(el => el.name.startsWith(WON_MOUNT))?.name.slice(WON_MOUNT.length) : undefined;
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
   // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
@@ -1790,6 +1793,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
         const laid = artLaid(el, carried.screen_id);
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
+        if (art && wonMount && (el.name.startsWith(WON_MOUNT) || el.name.startsWith('worn rider '))) art.wonMount = wonMount;
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
