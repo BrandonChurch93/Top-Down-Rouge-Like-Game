@@ -136,6 +136,31 @@ describe('the kit in two parts', () => {
     expect(net.asked.filter(address => address === at('key'))).toHaveLength(1);
   });
 
+  it('starts a keyboard ride before the pad face button but still joins it for an actual prompt', async () => {
+    const net = gate();
+    const { register } = readRegister({ version: 1, fonts: {}, parts: {
+      'cap.round': row('pad', { hold: RUN }),
+      hud: row('hud', { hold: RUN }),
+    } });
+    const kit = paint.kitOf(register, net.io, false, null, true, false, null, () => 'title');
+    kit.warmRide!();
+    const ready = settled(kit.short!());
+    const field = settled(kit.hold!(RUN, []));
+    await net.turn();
+    expect(ready()).toBe(false);
+    await net.let(at('hud'));
+    expect(field()).toBe(true);
+    expect(ready()).toBe(true);
+    expect(kit.lacks!([at('hud'), at('pad')])).toEqual([at('pad')]);
+    const prompt = settled(kit.take!([at('pad')]));
+    await net.turn();
+    expect(prompt()).toBe(false);
+    await net.let(at('pad'));
+    expect(prompt()).toBe(true);
+    expect(kit.texture(at('pad'))).toBeDefined();
+    expect(net.asked.filter(address => address === at('pad'))).toHaveLength(1);
+  });
+
   it('still waits for result paintings and keycaps in a driven capture', async () => {
     const net = gate();
     const { register } = readRegister({ version: 1, fonts: {}, parts: {
