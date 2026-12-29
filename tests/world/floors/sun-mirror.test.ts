@@ -1,7 +1,11 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { lookFor, register, unregister } from '../../../src/world/index';
+import { installMarks } from '../../../src/world/marks/index';
 import { marksman } from '../../../src/sim/boss/marksman';
 import { mirrorOwn, sunMirrorFlank } from '../../../src/sim/boss/marksman-la4';
-import { sunMirror } from '../../../src/world/floors/sun-mirror';
+import { SUN_SHADE, sunMirror } from '../../../src/world/floors/sun-mirror';
 import { roleFixture } from '../../sim/boss/role-helpers';
 import { inPart, item, recorder } from '../marks/raster';
 
@@ -31,4 +35,46 @@ it('puts the gold face and sight flare on each real reflection normal, never on 
     expect(flare.y).toBeCloseTo(face(1).y, 7);
     expect(draw(1, 0)).toHaveLength(0);
   }
+}, 15000);
+
+it('shows the reachable shoulder by the wall through the third lock, then clears it on recoil', ({ onTestFinished }) => {
+  installMarks((kind, look, form, paint) => {
+    if (look !== SUN_SHADE) return;
+    register(kind, look, form, paint);
+    onTestFinished(() => unregister(kind, look, form));
+  });
+  register('solid', 'barrier', 'mirror', sunMirror);
+  onTestFinished(() => unregister('solid', 'barrier', 'mirror'));
+  const sim = createSim({ ...firstRideStart(), level: 'LA4.3', firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const scene = new SceneModel();
+  state.clock.wave = ctx.ticks(ctx.data.level('LA4.3').fights[0]!.atS) - 1;
+  const ride = (n: number, x = 0, y = 0) => {
+    for (let i = 0; i < n; i++) scene.tick(state, sim.step([{ type: 'steer', x, y }]).events);
+  };
+  // Let the Archer back up against the east wall, then round the mirror.
+  ride(372);
+  ride(42, 1000, 150);
+  ride(34, 480, 1000);
+  const fight = state.boss!, own = mirrorOwn(fight);
+  for (let i = 0; i < 40 && !own.sight; i++) ride(1);
+  const sight = own.sight!;
+  const list = scene.list(state, 1);
+  const bow = list.find(i => i.form === 'boss')!;
+  expect(list.filter(i => i.form === 'mirror' && i.value === 1).map(i => i.x)).toEqual([own.mirrors[sight.mirror]!.x]);
+  expect(bow.angle).toBeCloseTo(Math.atan2(sight.fy - bow.y, sight.fx - bow.x));
+  const shade = list.find(i => i.look === SUN_SHADE)!;
+  const { sink, parts } = recorder();
+  lookFor('warning', shade.look, shade.form)!(shade, sink);
+  const shaded = () => parts.some(p => inPart(p, state.rider.pos.x, state.rider.pos.y));
+  expect(shaded()).toBe(false);
+  const hp = state.rider.hp;
+  for (let i = 0; i < 45 && !fight.open; i++) ride(1, 650, 1000);
+  expect(own.broken).toBe(1);
+  expect(shaded()).toBe(true);
+  expect(state.rider.hp).toBe(hp);
+  expect(scene.list(state, 1).some(i => i.look === SUN_SHADE)).toBe(false);
+  expect(state.hazards.some(h => h.group === sight.hazard)).toBe(false);
+  const hit = sim.modules.enemies.damage(state, ctx, { enemyId: fight.enemyId, amount: 10, crit: false, weapon: null, from: state.rider.pos });
+  expect(hit.dealt).toBe(15);
 }, 15000);

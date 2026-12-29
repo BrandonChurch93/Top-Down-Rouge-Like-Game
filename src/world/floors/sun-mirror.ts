@@ -3,6 +3,25 @@ import { RAISED } from './look';
 
 const ink = 0x100d12;
 
+export const SUN_SHADE = 'sunMirrorShade';
+
+// The counter is a side, not a marked target. Feather the cast shadow from
+// the Archer's feet. Near the wall the reachable shade is off to the side.
+// Each soft disc touches the shoulder plane and the outer reach:
+// hypot(radius, lateral) + radius = reach.
+export const sunShade: WorldPainter = (item, sink) => {
+  const ux = Math.cos(item.angle), uy = Math.sin(item.angle);
+  for (const side of [-.92, -.8, -.6, -.32, 0, .32, .6, .8, .92]) {
+    const r = item.size * (1 - side * side) / 2;
+    const x = item.x + ux * r - uy * side * item.size;
+    const y = item.y + uy * r + ux * side * item.size;
+    for (let i = 0; i < 6; i++) {
+      const span = r * (1 - i * .08);
+      sink.add('disc', x, y, span, span, 0, 0x101112, .04);
+    }
+  }
+};
+
 /** Sun-Mirror Flank. The field lays the spine a quarter turn past the gold normal.
  * Keep its sign: swapping ends would put the reflection on the slate side. */
 export const sunMirror: WorldPainter = (item, sink) => {
