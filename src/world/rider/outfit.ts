@@ -145,14 +145,16 @@ export class RiderOutfit {
   }
 
   frame(name: string, original: Texture | null): Texture | null {
-    // The regular texture wins again on the first healthy draw.
+    // A retained rider is bare paint. Dress the standalone canvas like a
+    // normal frame without reading or returning the lost atlas.
     const saved = !original && mountedSource(name);
     if (saved) {
-      const cached = this.restored.get(saved.canvas);
-      if (cached) return cached;
-      const texture = new Texture({ source: new CanvasSource({ resource: saved.canvas }), label: name });
-      this.restored.set(saved.canvas, texture);
-      return texture;
+      original = this.restored.get(saved.canvas) ?? null;
+      if (!original) {
+        original = new Texture({ source: new CanvasSource({ resource: saved.canvas }), label: name });
+        this.restored.set(saved.canvas, original);
+      }
+      if (!name.startsWith('rider/') || !(this.plate || this.dye)) return original;
     }
     const item = this.items.get(name);
     if (item) {
