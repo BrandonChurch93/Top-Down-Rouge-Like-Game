@@ -5902,7 +5902,8 @@ export class SceneModel {
             (this.landCode === 'LA2' && h.card === 'Double Break, elite Burrower') ||
             h.card === 'Braced Shove, elite Heavy Shieldbearer' ||
             h.card === 'Ram, Telegraphed Charger')) it.contactLand = this.landCode;
-        if (it.contactLand === 'LA3' && h.card === 'Erupt, Burrower' && enemyById(state, h.ownerId)?.tougher)
+        if (((it.contactLand === 'LA3' && h.card === 'Erupt, Burrower') ||
+            (it.contactLand === 'LA6' && h.card === RAM_TELL)) && enemyById(state, h.ownerId)?.tougher)
           it.picture = FURTHER_PICTURE;
         const front = fieldContact(h);
         if (front?.kind === 'box') it.liveBox = front;
