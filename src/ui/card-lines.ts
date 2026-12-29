@@ -82,10 +82,13 @@ const evolves = (relic: string): string[] => (relicRows[relic]?.cells['Evolves']
 export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, build?: Build): string[] {
   if (item === null) return [];
   const byName = (name: string): string | undefined => Object.keys(weaponRows).find((id) => weaponRows[id]!.armoury['Shown name'] === name);
-  // A5/C4 applies to both the relic's list and the equipped weapon's own
-  // Pause row. A banished base can still evolve only if already at cap.
-  const canEvolve = (id: string) => !build?.banished.includes(id) || build.weapons.some(slot =>
-    slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap'));
+  // D4 closes both fusion parents even though the freed slot accepts a
+  // new weapon. A5 still permits an already capped, banished base.
+  const canEvolve = (id: string) => {
+    if (build?.closed.includes(id)) return false;
+    return !build?.banished.includes(id) || build.weapons.some(slot =>
+      slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap'));
+  };
   if (kind === 'relic') return evolves(item).slice(0, PARTNERS_TOLD).map(byName)
     .filter((id): id is string => id !== undefined)
     .filter(canEvolve);
