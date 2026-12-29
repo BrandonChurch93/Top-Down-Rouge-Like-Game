@@ -37,8 +37,12 @@ export function earnedFrost(_sink: WorldSink, frames: FrameBook, part: string, k
     // Seat the upper piece above and behind the eye. Follow the key's
     // pitch even on the rear; the caller applies the fall pivot only once.
     const pitch = Math.atan2(dy, dx) - Math.PI / 6;
-    const crownX = brow - 3 * Math.cos(pitch) + 7 * Math.sin(pitch);
-    const crownY = top - 3 * Math.sin(pitch) - 7 * Math.cos(pitch);
+    // MO15-1: the back of the brow sits under the weapon and antler
+    // beam. Seat MU6 in the forward pocket, clear of both outer forks.
+    const hart = part === 'ride-mount_ninth';
+    const along = hart ? 6 : -3, above = hart ? 5 : 7;
+    const crownX = brow + along * Math.cos(pitch) + above * Math.sin(pitch);
+    const crownY = top + along * Math.sin(pitch) - above * Math.cos(pitch);
     const sx = width * (cut.ax - cut.root[0]), sy = height * (cut.ay - cut.root[1]);
     const scale = Math.hypot(u - crownX, v - crownY) / Math.hypot(sx, sy);
     angle = Math.atan2(v - crownY, u - crownX) - Math.atan2(sy, sx);
