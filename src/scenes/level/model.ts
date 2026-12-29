@@ -2742,10 +2742,10 @@ export class SceneModel {
       const first = seen === undefined;
       if (!seen) {
         seen = { tick: now, dx: 0, dy: 0, sense: 1, firstAngle: undefined, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
-        // Quiver fixes all landing circles at launch. Remember their overlap through the ember tail.
+        // Quiver fixes its circles at launch; the Bell fixes them at landing. Keep overlap through the fade.
         const circle = sh.shape;
-        if (sh.weapon === FIREBALL_LOOK && sh.form === 'base' && circle.kind === 'circle') {
-          seen.clusteredFire = state.shapes.some(other => other.id !== sh.id && other.weapon === sh.weapon && other.phase === sh.phase &&
+        if (circle.kind === 'circle' && ((sh.weapon === FIREBALL_LOOK && sh.form === 'base') || sh.weapon === BELL_LOOK)) {
+          seen.clusteredImpact = state.shapes.some(other => other.id !== sh.id && other.weapon === sh.weapon && other.phase === sh.phase &&
             other.slot === sh.slot && other.from === sh.from && other.until === sh.until && other.shape.kind === 'circle' &&
             Math.hypot(other.shape.x - circle.x, other.shape.y - circle.y) < other.shape.r + circle.r);
         }
@@ -8146,7 +8146,8 @@ export class SceneModel {
   private shapes(state: State, now: number, a: number, rx: number, ry: number, layer: ShapeLayer, reach = false): void {
     const ofThis = (look: string, kind: string | undefined, what: string | undefined, phase: string | undefined, form: string, id: number): boolean =>
       reach ? isShapeReachUnderTheMarks(look, kind) : shapeLayer(look, kind, what, phase,
-        form === 'evolved' || (look === FIREBALL_LOOK && this.shapesSeen.get(id)?.clusteredFire)) === layer;
+        (look === FIREBALL_LOOK && form === 'evolved') ||
+        ((look === FIREBALL_LOOK || look === BELL_LOOK) && this.shapesSeen.get(id)?.clusteredImpact)) === layer;
     // The flash of the Charge's block (kinds.ts, CHARGE_BLOCK), by the marks' own count as a spark is: it
     // plays out where the world stands. While it is listed the waiting shield (`armed`) is not.
     const block = this.chargeBlock;
@@ -10055,7 +10056,7 @@ interface SeenShape {
   crestArc?: boolean;
   perch?: string;
   fireballLaunch?: { x: number; y: number };
-  clusteredFire?: boolean;
+  clusteredImpact?: boolean;
   cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
   glaiveBearing?: number;
@@ -10624,10 +10625,9 @@ type ShapeLayer = (typeof SHAPE_LAYER)[keyof typeof SHAPE_LAYER];
  * and the word are the rules' own (WeaponShape.shape.kind, WeaponShape.what), as the item keeps them for a
  * kept shape.
  */
-function shapeLayer(look: string, kind: string | undefined, what: string | undefined, state?: string, clusteredFire?: boolean): ShapeLayer {
-  // Hellfire and overlapping Quiver blasts land together. Keep the target and its warning readable
-  // through impact and fading embers; the balls still fly in front of the target.
-  if (look === FIREBALL_LOOK && clusteredFire && kind === 'circle' && state === SHAPE_LIVE) return SHAPE_LAYER.underMarks;
+function shapeLayer(look: string, kind: string | undefined, what: string | undefined, state?: string, clusteredImpact?: boolean): ShapeLayer {
+  // Keep the target and its warning readable through stacked bolts and blasts, not incoming balls.
+  if (clusteredImpact && kind === 'circle' && state === SHAPE_LIVE) return SHAPE_LAYER.underMarks;
   // A snare that has sprung is no ground look: over the bodies, as every other shape (kinds.ts, isSprungSnare).
   if (isGroundShape(look, kind, what, state)) return SHAPE_LAYER.ground;
   // On the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS): the Pyre Nova's ring; and by its

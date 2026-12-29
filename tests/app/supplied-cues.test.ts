@@ -1,29 +1,65 @@
 import { expect, it, vi } from 'vitest';
-import { createSoundDoor, HeardSession } from '../../src/app/sound-door';
+import { createSoundDoor, HeardSession, LEVEL_SETTINGS } from '../../src/app/sound-door';
+import { firstRideStart } from '../../src/sim/contract/index';
 import { createCore } from '../../src/app/core';
 import { SEED, windowOf } from './helpers';
 import { cueDrop } from '../../tools/local-play/player-cues.mjs';
 import type { SuppliedCues } from '../../src/app/supplied-cues';
-import type { SourceLike } from '../../src/sound/engine';
+import type { GainLike, SourceLike } from '../../src/sound/engine';
 
-function setup(files?: SuppliedCues) {
+function setup(files?: SuppliedCues, setting: (name: string) => number = () => 100) {
   const voices: SourceLike[] = [];
+  const outputs = new Map<unknown, unknown>();
   const decodeAudioData = vi.fn(async (bytes: ArrayBuffer) => ({ bytes }));
   const context = {
     decodeAudioData, state: 'running', destination: {}, resume: async () => {},
-    createGain: () => ({ gain: { value: 0 }, connect: () => {} }),
+    createGain: () => ({ gain: { value: 1 }, connect(to: unknown) { outputs.set(this, to); } }),
     createBufferSource() {
       const source: SourceLike = {
-        buffer: null, loop: false, connect: () => {}, stop: () => {},
+        buffer: null, loop: false, connect(to) { outputs.set(this, to); }, stop: () => {},
         start: () => { voices.push(source); },
       };
       return source;
     },
   };
-  const door = createSoundDoor({ makeContext: () => context, setting: () => 100, suppliedCues: files });
+  const door = createSoundDoor({ makeContext: () => context, setting, suppliedCues: files });
   const hear = (fire: string[], end: string[] = []) => door.hear({ fire, end, cut: [], low: [] });
-  return { door, hear, voices, decodeAudioData };
+  function outputLevel(source: SourceLike) {
+    let level = 1;
+    for (let node = outputs.get(source); node !== context.destination; node = outputs.get(node)) {
+      level *= (node as GainLike).gain.value;
+    }
+    return level;
+  }
+  return { door, hear, voices, decodeAudioData, outputLevel };
 }
+
+it('mixes a dropped S001 through Music and Master on the first Ride, independently of effects', async () => {
+  const levels: Record<string, number> = {
+    [LEVEL_SETTINGS.masterPct]: 50, [LEVEL_SETTINGS.musicPct]: 80, [LEVEL_SETTINGS.sfxPct]: 0,
+  };
+  const { door, voices, outputLevel } = setup({}, name => levels[name]!);
+  const session = new HeardSession(door.hear, door.localCues!.tracks);
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files: [new File([], 'S001.mp3')] },
+  }));
+  stop();
+  door.tap();
+  session.runBegins(firstRideStart());
+  await vi.waitFor(() => expect(voices).toHaveLength(1));
+  const track = voices[0]!;
+  expect(track.loop).toBe(true);
+  expect(outputLevel(track)).toBeCloseTo(0.4);
+  levels[LEVEL_SETTINGS.musicPct] = 0;
+  door.settingsMoved();
+  expect(outputLevel(track)).toBe(0);
+  levels[LEVEL_SETTINGS.musicPct] = 80;
+  door.settingsMoved();
+  expect(outputLevel(track)).toBeCloseTo(0.4);
+  expect(voices).toHaveLength(1);
+});
 
 it('does not read during prewarm; a requested Title loop starts once with supplied points after tap', async () => {
   const bytes = new ArrayBuffer(1);
