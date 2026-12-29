@@ -53,10 +53,25 @@ function standingSlab(item: WorldItem, reach: number, lift: number, w: number, h
 
 export function shoveBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);
   if (!(p >= 0 && p < 1) || item.until <= item.stateSince) return;
+  if (item.flags & FLAG.reduceMotion) {
+    if (item.form !== 'regular' || key !== knight || item.card !== 'Shield Shove, Heavy Shieldbearer' ||
+        item.state !== 'tell' || item.heldSince !== undefined || item.flags & FLAG.untargetable || !w || !h) return;
+    // No floor warning. Hold the loaded slab from the first tick, undoing
+    // the field's residual lean and squash about the planted boot anchor.
+    const height = Math.abs(w) * 175/192;
+    const brace = standingSlab(item, -.09, 0, w, height, 0);
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const pins = brace.pins!;
+    const points = pins.points.map(({ u, v, du, dv }) => {
+      const x = (u + du - .5)*w, y = (v + dv - 1)*height;
+      return { u, v, du: (x*c + y*s)/w - (u-.5), dv: (y*c - x*s)/h - (v-1) };
+    });
+    return { ...brace, pins: { ...pins, points } };
+  }
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_blackthorn_knight' && key === knight && w && h)
     return giantSlab(item, p, w, h, rot);
   if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;

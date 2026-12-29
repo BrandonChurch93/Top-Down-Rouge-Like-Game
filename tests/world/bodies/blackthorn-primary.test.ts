@@ -3,11 +3,50 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { recoilBounds } from '../../../src/scenes/level/bend';
 import { recoilChart } from '../../../src/scenes/level/recoil';
-import { lookFor } from '../../../src/world';
+import { FLAG, lookFor } from '../../../src/world';
 import { showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { bossFixture, enter, own, rideTo, tick } from '../../sim/boss/helpers';
 import { recorder } from '../marks/raster';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
+
+it('holds a planted Blackthorn brace only during the quiet resident Shove warning', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  const key = 'field-la7/enemy_la7_blackthorn_knight', sheet = pack.frames[key]!.sheet;
+  showSheet(pack, sheet, true);
+  onTestFinished(() => { showSheet(pack, sheet, false); });
+  const bed = makeBed(1, VIEW_OF_ONE, 'LA7.2'), scene = new SceneModel();
+  const { state, ctx } = bed, { x, y } = state.rider.pos;
+  const knight = bed.put('enemy_la7_blackthorn_knight', 'regular', { x: x + .12, y: y - .85 });
+  for (let i = 0; !knight.act && i < ctx.ticks(6); i++) bed.step();
+  expect(knight.act?.card).toBe('Shield Shove, Heavy Shieldbearer');
+  const { dir, until } = knight.act!;
+  for (;;) {
+    scene.tick(state, bed.events.splice(0));
+    const row = scene.list(state, 1).find(o => o.kind === 'enemy' && o.id === knight.id)!;
+    const { sink } = recorder(0, state.clock.tick);
+    let painted = false;
+    sink.picture = (name, _px, _py, w, h, rot, _rgb, _alpha, ax, ay, _add, _cut, bend) => {
+      if (name !== key) return;
+      painted = true;
+      if (state.clock.tick === until) {
+        expect(row.state).toBe('strike');
+        expect(bend).toBeUndefined();
+        return;
+      }
+      const height = Math.abs(w)*175/192;
+      for (const [u, v, reach] of [[125, 94, -.09], [76, 175, 0]] as const) {
+        const b = recoilBounds(recoilChart(bend!, w, h, rot, ax!, ay!,
+          (u-.1)/192, (v-.1)/175, (u+.1)/192, v/175), 0, 0);
+        expect(((b.x0+b.x1)/2 - (u/192-.5)*w)/height).toBeCloseTo(reach*dir.x, 2);
+        expect((b.y0+b.y1)/2/height - (v/175-1)).toBeCloseTo(reach*dir.y, 2);
+      }
+    };
+    lookFor(row.kind, row.look, row.form)!({ ...row, flags: row.flags | FLAG.reduceMotion }, sink);
+    expect(painted).toBe(true);
+    if (state.clock.tick >= until) break;
+    bed.step();
+  }
+});
 
 it('braces, punches on lock and drops the regular Blackthorn shield on the first unguarded tick', ({ onTestFinished }) => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
