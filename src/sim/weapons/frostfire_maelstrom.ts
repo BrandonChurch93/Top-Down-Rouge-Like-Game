@@ -14,7 +14,10 @@ import { bandAt, finishRings } from './pyre_nova';
 import { radial } from './shapes';
 
 /** A ring: the tick it starts to grow, ice or fire, the bodies it has hit. */
-interface Ring extends JsonObject { at: Tick; fire: boolean; hit: number[] }
+interface Ring extends JsonObject {
+  at: Tick; fire: boolean; hit: number[];
+  last: number; span: number; gain: number;
+}
 
 type ParentCast = JsonObject & { form: 'base' | 'evolved' };
 
@@ -49,11 +52,17 @@ function tick(f: Fire): void {
   // The tick the next attack falls on, as the cooldown holds it before this tick's turn (frame.ts, cycle).
   const due = ownNumber(f.own, 'nextAt', f.now);
   const starts = cycle(f, cooldown);
-  if (starts) rings.push({ at: f.now, fire: false, hit: [] }, { at: f.now + f.ctx.ticks(delay * scale), fire: true, hit: [] });
   const span = f.ctx.ticks(grow * scale);
   const at = f.state.rider.pos;
   const last = Math.min(radial(f, row(f, 'radius_L')), num('w_pyre_radius_cap_L'));
-  if (!starts) {
+  if (starts) {
+    // Fire crosses the same ground as ice. Only the next pair takes new relics.
+    const cast = { last, span, gain: f.d.damageMult };
+    rings.push(
+      { ...cast, at: f.now, fire: false, hit: [] },
+      { ...cast, at: f.now + f.ctx.ticks(delay * scale), fire: true, hit: [] },
+    );
+  } else {
     // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
     // takes ...; where the place can still move in the wind-up the show goes with it"): the whole circle of
     // the rings' last radius, round the knight as he stands on this tick, before the ice ring. A shape of
@@ -71,20 +80,24 @@ function tick(f: Fire): void {
   const shatter = row(f, 'shatter_mult');
   const reach = row(f, 'push_L');
   for (const r of rings) {
+    // Give a pre-snapshot save its first available values once, even for delayed fire.
+    r.last ??= last;
+    r.span ??= span;
+    r.gain ??= f.d.damageMult;
     const into = f.now - r.at;
-    if (into < 0 || into >= span) continue;
-    const { inner, outer } = bandAt(last, into, span);
+    if (into < 0 || into >= r.span) continue;
+    const { inner, outer } = bandAt(r.last, into, r.span);
     // For the scene (contract 3, W1): the ring's band as it stands on this tick, for the ring's whole growth.
     // The two rings are one kind of shape: each says which it is (src/sim/contract/types.ts, WeaponShape.what;
     // BALANCE-weapons.md l.1115, "an ice ring, then a fire ring"). The tell above is a circle and says none.
-    show(f, `${r.fire ? 'fire' : 'ice'}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at, until: r.at + span - 1, what: r.fire ? 'fire' : 'ice' });
+    show(f, `${r.fire ? 'fire' : 'ice'}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at, until: r.at + r.span - 1, what: r.fire ? 'fire' : 'ice' });
     strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
     for (const e of foes(f.state)) {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;
       r.hit.push(e.id);
       if (!r.fire) {
         // For a guard: an area hit from the ring's centre, the knight's place, as the Pyre's.
-        hit(f, e, damage, { from: at, area: true });
+        hit(f, e, damage, { gain: r.gain, from: at, area: true });
         // After the damage, on the survivor: "Freezes ordinary foes outright (elites half; giants, bosses,
         // lords by boss_freeze_resistance)" (l.1115): the frame's Freeze, its immunity and its class rules.
         freeze(f, e);
@@ -95,14 +108,14 @@ function tick(f: Fire): void {
       const mult = frozen(f, e) ? shatter : 1;
       // The beat `shatter` (game-plan/SOUND.md l.349, "The fire ring hits a foe that is still Frozen").
       if (frozen(f, e)) beat(f, 'shatter', e.pos);
-      const result = hit(f, e, damage, { local: mult, from: at, area: true });
+      const result = hit(f, e, damage, { gain: r.gain, local: mult, from: at, area: true });
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.1115, "that hit deals 1.5 x damage"; check_weapons.py l.490 burns on the ring's damage): the
       // Burn's basis is the fire ring's hit without the shatter. To undo: `result.basis` whole, without the division.
       addBurn(f, e, result.basis / mult);
     }
   }
-  f.own['rings'] = rings.filter((r) => f.now < r.at + span - 1) as Json;
+  f.own['rings'] = rings.filter((r) => f.now < r.at + r.span - 1) as Json;
 }
 
 export const frostfireMaelstrom: WeaponDef = {
