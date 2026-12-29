@@ -6204,6 +6204,7 @@ export class SceneModel {
     const figures = this.rowFigures;
     let figuresCount = 0;
     let shieldwallAt: number | undefined;
+    let keepMarchAt: number | undefined;
     const putFigure = (x: number, y: number, r: number, look: string, facing: 1 | -1, form: EnemyForm): void => {
       let at = figures[figuresCount];
       if (!at) {
@@ -6222,6 +6223,7 @@ export class SceneModel {
     for (const h of state.hazards) {
       const row = rowFiguresOf(h);
       if (row.length === 0) continue;
+      if (this.landCode === 'LA1' && h.card === 'W4') keepMarchAt = h.liveAt;
       if ((this.landCode === 'LA5' || this.landCode === 'LA6') && h.card === 'W4' && h.phase === 'live') shieldwallAt = h.liveAt;
       const facing = figureFacing(h);
       for (const f of row) {
@@ -6278,6 +6280,7 @@ export class SceneModel {
       it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
+      if (keepMarchAt !== undefined && f.form === FIGURE_FORM) it.liveAt = keepMarchAt;
       if (shieldwallAt !== undefined &&
           (f.look === 'enemy_la5_icebound_huskarl' || f.look === 'enemy_la6_obsidian_knight')) {
         it.stateSince = shieldwallAt;
