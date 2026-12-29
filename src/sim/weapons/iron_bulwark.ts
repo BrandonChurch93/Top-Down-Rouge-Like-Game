@@ -19,21 +19,31 @@ const KEY = 'bulwark';
 /** A live wave: the tick it started and the bodies it has hit. */
 interface Wave extends JsonObject { at: Tick; hit: number[] }
 
-/** Hourglass keeps the fraction spent on each charge (BALANCE-build.md l.30).
+interface RechargeBasis extends JsonObject { at: Tick; period: number; deadlines: number[] }
+
+/** Bulwark ranks and Hourglass keep the fraction spent on each charge (BALANCE-build.md l.30).
  * Leave completed timers for recharging() to announce and never grant a charge here. */
-export function retimeBulwarkRecharge(state: State, ctx: Ctx, previous: Fire['d']): void {
+export function retimeBulwarkRecharge(state: State, ctx: Ctx, previous: Fire['d'], previousRank?: number): void {
   const slot = state.build.weapons.find(s => s.item === ID);
-  if (!slot || !Array.isArray(slot.own['recharge'])) return;
+  if (!slot || !Array.isArray(slot.own['recharge']) || !slot.own['recharge'].length) return;
   const f = fireOf(state, ctx, slot);
-  const seconds = row(f, 'recharge_s');
-  const before = ctx.ticks(periodS({ ...f, d: previous }, seconds));
-  const after = ctx.ticks(periodS(f, seconds));
-  slot.own['recharge'] = ownList<number>(slot.own, 'recharge').map(until =>
-    until <= f.now ? until : f.now + Math.ceil((until - f.now) * after / before));
+  // A chest may award several ranks without advancing the clock. Scale from
+  // the pre-chest deadlines, not the rounded result of the preceding award.
+  let basis = slot.own['rechargeBasis'] as RechargeBasis | undefined;
+  if (basis?.at !== f.now) {
+    const old = { ...f, d: previous, slot: { ...slot, rank: previousRank ?? slot.rank } };
+    basis = { at: f.now, period: ctx.ticks(periodS(old, row(old, 'recharge_s'))), deadlines: ownList<number>(slot.own, 'recharge') };
+    slot.own['rechargeBasis'] = basis;
+  }
+  const after = ctx.ticks(periodS(f, row(f, 'recharge_s')));
+  const { period, deadlines } = basis;
+  slot.own['recharge'] = deadlines.map(until =>
+    until <= f.now ? until : f.now + Math.ceil((until - f.now) * after / period));
 }
 
 /** The ticks at which the spent charges are whole again: one entry a spent charge. */
 function recharging(f: Fire): number[] {
+  delete f.own['rechargeBasis'];
   const all = ownList<number>(f.own, 'recharge');
   const list = all.filter((until) => until > f.now);
   // The beat `ready` (game-plan/SOUND.md l.301, "The recharge clock ends and a shield charge is back"): sent
