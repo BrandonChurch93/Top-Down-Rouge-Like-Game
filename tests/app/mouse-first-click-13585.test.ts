@@ -82,7 +82,9 @@ it('recoils the Reroll and Skip icons within the existing hand transitions', () 
 
 it('returns the ring and card detail to the Banish target on Escape', () => ride('banish'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish') {
+it('previews a mouse move during Reroll when the new hand unlocks without picking', () => ride('hover'));
+
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -130,19 +132,19 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish') {
+    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
-      if (bare === 'tool' || bare === 'redraw' || bare === 'banish') {
+      if (bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover') {
         const { xpNeed } = await import('../../src/sim/cards/xp');
         s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
         const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
         for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
-        if (bare === 'banish') {
+        if (bare === 'banish' || bare === 'hover') {
           const tap = (code: string) => { key(code); key(code, 'keyup'); frame(); };
           tap('ArrowRight');
           const ring = game.ring();
@@ -155,6 +157,22 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
           tap('Escape');
           expect([game.ring(), c.ui().handFocus, game.focus(), s.charges.banish])
             .toEqual([ring, { card: 1 }, 'card:1', 1]);
+          if (bare === 'hover') {
+            tap('KeyR');
+            for (let i = 0; i < handLimit() && (c.ui().handMoment?.parts.swap ?? 0) < 0.6; i++) frame();
+            const h = s.run.overlay;
+            if (h?.kind !== 'hand' || s.run.gateTick >= h.inputFrom) throw Error('Expected locked redraw');
+            const hit = sink.rendered!.controls.find(k => k.id === 'card:2')!.hit;
+            pointer('move', cx(hit), cy(hit));
+            for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) frame();
+            frame();
+            expect([c.ui().handFocus, game.ring(), s.stats.cards]).toEqual([{ card: 2 }, null, 0]);
+            pointer('down', cx(hit), cy(hit)); frame();
+            pointer('up', cx(hit), cy(hit)); frame();
+            for (let i = 0; i < handLimit() && !s.stats.cards; i++) frame();
+            expect(s.build.weapons.map(w => w.item)).toContain(h.cards[2]!.item);
+            return;
+          }
           tap('Enter');
           for (let i = 0; i < handLimit() && !s.stats.cards; i++) frame();
           expect(s.build.weapons.map(w => w.item)).toContain('blight_curse');

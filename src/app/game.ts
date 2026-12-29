@@ -740,7 +740,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let lookingUpMouseRelease = false;
   let retiredHover: { at: NonNullable<typeof mouse.at>; deal: string } | null = null;
   type HandHit = Composed['controls'][number];
-  let preview: (() => HandHit | undefined) | null = null;
+  // null waits for the redraw to unlock; undefined retires the sample.
+  let preview: (() => HandHit | null | undefined) | null = null;
   // A fit may run before the window actually turns. Even equal-sized
   // fits retire the previous landing; hover alone need not stay fixed.
   function retireMouseFit() {
@@ -1556,6 +1557,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Pause screen's name. Likewise a Retry can change a banner's offers.
   let submitted: { items: Composed['items']; screen: string; losses: number; status: string | null;
     rest: { hand: object; deal: string } | null;
+    redraw: { hand: object; deal: string } | null;
     banner: ReturnType<Core['banner']>; changed: boolean; shut: boolean } | null = null;
   function retireTurn() {
     submitted = null;
@@ -2864,10 +2866,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           || (m?.name !== 'rest' && (!liftFlight() || (submittedFrame !== leavingPage
             && !(m?.step === 0 && liftFlight.cachedStart === submittedFrame))))) liftFlight = undefined;
     }
+    const motion = core.ui().handMoment;
+    // Settle may outlast the input guard. Keep the same redraw through
+    // both, but never carry a free hover into a different operation.
+    let redraw: NonNullable<typeof submitted>['redraw'] = null;
+    if (normal && submittedFrame === composed && lastDevice === 'keys' && state && offer?.kind === 'hand'
+        && core.layout().family === 'computer') {
+      if (motion?.name === 'swap' && motion.by === 'reroll') redraw = { hand: offer, deal: handKey() };
+      else if (submitted?.redraw?.hand === offer && submitted.redraw.deal === handKey()
+          && (motion?.name === 'settle' || (motion?.name === 'rest' && state.run.gateTick < offer.inputFrom)))
+        redraw = submitted.redraw;
+    }
     submitted = !physical && followsPage && rendered && state && !stale && submittedFrame && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       ? { items: submittedFrame.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
-        rest: normal && submittedFrame === composed && lastDevice === 'keys' && core.layout().family === 'computer'
+        redraw, rest: normal && submittedFrame === composed && lastDevice === 'keys' && core.layout().family === 'computer'
           && offer?.kind === 'hand' && core.ui().handMoment?.name === 'rest' && state.run.gateTick >= offer.inputFrom
           ? { hand: offer, deal: handKey() } : null,
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
@@ -3709,15 +3722,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) { preview = null; return; }
     if (previous?.x === e.clientX && previous.y === e.clientY) return;
     preview = null;
-    if (!composed || !submitted?.rest || submitted.items !== composed.items || !previewReady()) return;
+    if (!composed || !submitted || submitted.items !== composed.items) return;
+    const waiting = submitted.redraw;
+    const hand = waiting ?? submitted.rest;
+    if (!hand || (waiting ? !samePicture() || mouse.held || pick : !previewReady())) return;
     const hit = underMouse();
-    if (!hit || !(hit.id.startsWith('card:') || hit.id.startsWith('run.card.tool_'))) return;
-    const hand = submitted.rest, layout = core.layout(), turns = core.turnsLaid(), pct = core.store.textSizePct();
+    if (!hit || !(hit.id.startsWith('card:') || (!waiting && hit.id.startsWith('run.card.tool_')))) return;
+    const layout = core.layout(), turns = core.turnsLaid(), pct = core.store.textSizePct();
     preview = () => {
-      if (core.layout() !== layout || core.turnsLaid() !== turns || core.store.textSizePct() !== pct
-          || submitted?.rest?.hand !== hand.hand || submitted.rest.deal !== hand.deal || !previewReady()) return;
+      if (core.layout() !== layout || core.turnsLaid() !== turns || core.store.textSizePct() !== pct) return;
+      if (waiting && submitted?.redraw?.hand === hand.hand && submitted.redraw.deal === hand.deal
+          && samePicture() && !mouse.held && !pick && lastDevice === 'keys') return null;
+      if (submitted?.rest?.hand !== hand.hand || submitted.rest.deal !== hand.deal || !previewReady()) return;
       const now = underMouse();
-      return now?.id === hit.id && now.name === hit.name ? now : undefined;
+      return now?.id === hit.id && (waiting || now.name === hit.name) ? now : undefined;
     };
   }
 
@@ -3734,7 +3752,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function tellHandFocus(): void {
     const open = core.state()?.run.overlay ?? null;
     let on = preview?.();
-    if (!on) preview = null;
+    if (on === undefined) preview = null;
     if (open === null || open.kind !== 'hand' || composed === null) return;
     const list = controlsNow();
     if (!on && lastDevice !== 'pointer') {
@@ -3744,7 +3762,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         && !(retiredHover?.at === mouse.at && retiredHover.deal === handKey())) {
       on = underMouse();
     }
-    core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+    core.handFocus(on == null ? null : { id: on.id, name: on.name });
   }
 
   /**
