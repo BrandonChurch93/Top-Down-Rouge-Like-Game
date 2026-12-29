@@ -8,6 +8,9 @@
 // 1 to 3 pass by themselves, each for its setting's length (kit/addenda/012 rule 9; src/app/core.ts counts).
 // Opened by its id with no reveal held, the file is bound as it stands; with no such chest it is left.
 import type { DataId, State } from '../../sim/contract/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { settingNumber } from '../../data/index';
+import type { LayoutElement } from '../layouts';
 import { bindHud, each, find, kids, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUiFacts } from '../run-moments';
@@ -61,7 +64,61 @@ export function bannerKey(change: Change): string {
 
 const withPicture = (el: { picture?: string }, id: DataId): void => { if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, id); };
 
-export const bind: Binder = (elements, { state }) => {
+const durations = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
+function ease(t: number): number {
+  const u = Math.max(0, Math.min(1, t));
+  return u * u * (3 - 2 * u);
+}
+
+// The first two layouts have identical cards. Use the running reveal clock, not
+// combat time (frozen here), to bring them together and send the intact relic home.
+function revealCards(elements: LayoutElement[], step: number, left: number, slot: number): void {
+  const duration = durations[step];
+  if (!duration) return;
+  const t = 1 - left / ticksOf(settingNumber(duration));
+  const at = elements.findIndex(e => e.name.startsWith('PLACEHOLDER '));
+  const box = elements[at]?.box;
+  if (!box) return;
+  const [x, y, w, h] = box;
+  const cx = x + w / 2, cy = y + h / 2;
+  const light = step === 0 ? ease(t) * .55 : step === 1 ? .55 + .45 * ease(t / .55) : 1 - ease(t) * .7;
+  const size = w * (1 + light * .65);
+  elements[at] = {
+    name: 'evolution gold', box: [cx - size / 2, cy - size / 2, size, size], opacity: light,
+    fill: 'radial-gradient(closest-side, #fff9cb, rgba(255,185,38,.68) 30%, rgba(255,151,15,0) 100%)',
+  };
+  if (step === 2) {
+    const card = elements.find(e => e.name === 'new card with its seal');
+    if (card?.box) {
+      card.box[1] += card.box[3] * .08 * (1 - ease(t / .5));
+      card.rotate = (card.rotate ?? 0) * (1 - ease(t));
+    }
+    return;
+  }
+  const pull = step === 0 ? .58 * ease(t) : .58 + .42 * ease(t / .42);
+  for (const card of elements.filter(e => PART.test(e.name))) {
+    if (!card.box) continue;
+    const [a, b, width] = card.box;
+    const relic = card.name === 'part 2';
+    const target = cx + (relic ? 1 : -1) * width / 2;
+    card.box[0] += (target - a - width / 2) * pull;
+    card.rotate = (card.rotate ?? 0) * (1 - pull);
+    if (step !== 1) continue;
+    const out = ease((t - .4) / .55);
+    card.opacity = 1 - out;
+    const home = relic ? elements.find(e => e.name === 'relic slot ' + (slot + 1))?.box : [cx, cy, 0, 0];
+    const frame = kids(card).find(e => e.name.startsWith('card '));
+    const art = frame && find(kids(frame), e => !!e.picture);
+    if (!home || !frame?.box || !art?.picture || !art.box || !out) continue;
+    // Only the pictures leave the parchment; the two labels never cross.
+    const start = [card.box[0] + frame.box[0] + art.box[0], b + frame.box[1] + art.box[1], art.box[2], art.box[3]];
+    elements.push({ name: relic ? 'kept relic' : 'evolving weapon', picture: art.picture, fit: 'contain',
+      box: start.map((v, i) => v + (home[i] - v) * out), opacity: 1 - ease((out - .9) * 10) });
+    art.hidden = true;
+  }
+}
+
+export const bind: Binder = (elements, { state, ui }) => {
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), before all else, so that a file shown with no
   // run on hand wears it too.
@@ -91,5 +148,9 @@ export const bind: Binder = (elements, { state }) => {
       bindChange(card, change, state, []);
       bindRevealMount(card, change, state);
     }
+  }
+  const reveal = (ui as RunUiFacts).reveal;
+  if (change.kind === 'evolve' && reveal && ui.revealLeft !== undefined && !state.options?.reduceMotion) {
+    revealCards(elements, reveal.step, ui.revealLeft, state.build.relics.findIndex(r => r.item === b));
   }
 };
