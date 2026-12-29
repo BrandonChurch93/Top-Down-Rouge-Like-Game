@@ -277,7 +277,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const frozen = frozenOf(item);
     // The Ram's remaining tell stays fixed in whole ticks. Don't replay
     // the next fraction of the shoulder drop on every frame in the ice.
-    const now = sink.now ?? 0;
+    // Keep W4: form on a planted walk key. The first stride belongs to
+    // the live band, not the drum beats while the aisle is opening.
+    const tick = sink.now ?? 0;
+    const now = item.pale !== undefined && item.liveAt !== undefined ? Math.max(0, tick - item.liveAt) : tick;
     const heldRam = frozen && item.card === 'Ram, Telegraphed Charger' && item.state === 'tell';
     const heldHound = frozen && item.look === 'enemy_la1_gargoyle_hound' &&
       item.card === 'Crossing Pair, elite Pack Flanker' && item.state === 'tell';
