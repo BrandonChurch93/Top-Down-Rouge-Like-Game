@@ -2,6 +2,50 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
+import { made, put } from '../../sim/weapons/made_loop';
+import { settingNumber } from '../../../src/data/index';
+
+it('keeps the old fan out of Big Hits when the rider turns after Wildfire Collect', () => {
+  const id = 'cinder_hatchets', facts = factsOf(id)!;
+  const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
+  const { state, ctx } = run.sim;
+  run.modules.cards.grant(state, ctx, facts.relic);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof run.sim.step>[0] = []) => {
+    const { events } = run.sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const straight = () => state.shapes.find(s => s.weapon === id && s.flight && s.shape.kind === 'capsule'
+    && s.shape.y1 === s.shape.y0 && s.shape.x1 > s.shape.x0);
+  for (let i = 0; i < ctx.ticks(1) && !straight(); i++) step([{ type: 'face', side: 1, x: 1000, y: 0 }]);
+  const blade = straight()!;
+  run.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  expect(state.build.weapons[0]?.form).toBe('evolved');
+  state.build.derived.critChancePct = 0;
+  const foe = put(run, 'enemy_la1_boar_raider', { x: state.rider.pos.x + 5, y: state.rider.pos.y }, 100);
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const events = step([{ type: 'face', side: -1, x: -1000, y: 0 }]);
+    const hit = events.find(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === id);
+    if (hit?.type !== 'enemyHit') continue;
+    expect(hit.arrowWay).toBeCloseTo(0);
+    const rows = scene.list(state, 1);
+    expect(rows).toContainEqual(expect.objectContaining({ kind: 'shape', look: id, id: blade.id, form: 'base' }));
+    expect(rows.filter(r => r.kind === 'number').map(r => r.value)).toEqual([]);
+    return;
+  }
+  throw Error('No contact from the old fan');
+});
 
 it.each([false, true])('keeps impact cues on the thrown fan while dodging (Wildfire: %s)', evolved => {
   const look = 'cinder_hatchets', start = firstRideStart();
