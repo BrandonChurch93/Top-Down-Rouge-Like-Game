@@ -54,7 +54,7 @@ import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint'
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
-import { itemAddress, shownItem } from '../ui/item-art';
+import { itemAddress, pageItemAddresses, shownItem } from '../ui/item-art';
 import { iconWidth } from '../ui/beside';
 import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -1288,6 +1288,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // not an original starter that has since evolved or fused.
     if (run && typeof run !== 'string') void kit.retryEnding?.(run.weapons.map(slot => itemAddress(slot.id)));
   }
+  function retryResultArt(page: Composed): void {
+    const id = core.screen().id;
+    void kit.retryEnding?.(id === 'victory' || id === 'loadout'
+      ? pageItemAddresses(page) : asksOf(kit, page));
+  }
   const onOnline = (): void => {
     retryOnTitle();
     retryMountPreview(true);
@@ -1296,9 +1301,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (chestStarted && core.state()) kit.openingChest?.('live');
     const { id, moment } = core.screen();
     if (id === 'resume_panel') retryResumeWeapons();
-    if (id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
+    if (id === 'victory' || id === 'loadout' || id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
       // Mount Won can still be waiting for its ground, with Victory underneath.
-      if (composed && laidAs === screenKey()) void kit.retryEnding?.(asksOf(kit, composed));
+      if (composed && laidAs === screenKey()) retryResultArt(composed);
       else endingReconnect = screenKey();
     }
   };
@@ -2528,7 +2533,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = interrupted ? stands : scrollOf;
     if (endingReconnect !== null) {
-      if (laidAs === endingReconnect) void kit.retryEnding?.(asksOf(kit, next));
+      if (laidAs === endingReconnect) retryResultArt(next);
       endingReconnect = null;
     }
     laidNow = { laid, family: lay.family };

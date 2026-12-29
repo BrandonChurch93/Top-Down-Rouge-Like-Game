@@ -5,6 +5,7 @@
 import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index';
 import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
+import type { Composed } from './compose';
 import { COMMITTED } from './kit-register';
 import { FIT_WHOLE, MENU_SHEETS, fitOf, menuFilling, menuPicture, spotOf } from './menu-pictures';
 import type { PictureFit, PictureSpot } from './menu-pictures';
@@ -13,6 +14,15 @@ import type { PictureFit, PictureSpot } from './menu-pictures';
 const COMPOSED_AT = 'art/cache/';
 /** Where the built site keeps them, from the page (no path from a host's root: `npm run hostcheck`). */
 export const ITEMS_AT = 'assets/items/';
+
+/** Retry only items on the current page, even if the loan was never equipped. */
+export function pageItemAddresses(page: Composed): string[] {
+  const addresses = new Set<string>();
+  for (const item of page.items) {
+    if (item.kind === 'rect' && item.art?.address.startsWith(ITEMS_AT)) addresses.add(item.art.address);
+  }
+  return [...addresses];
+}
 /** The kind of file both name. */
 const KIND = '.webp';
 /** The heading of a weapon's own sheet that names its evolved form (src/data/weapons.json, `armoury`). */
