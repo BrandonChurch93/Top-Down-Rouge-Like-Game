@@ -7924,7 +7924,9 @@ export class SceneModel {
       if (SNARES_SPRUNG_OVER_THE_BODIES.includes(it.look)) it.bounds = state.field.bounds;
       // Anchor only active rider attacks. A retained flash stays at its cast, even as he rides away.
       if (!ended && sh.phase === SHAPE_LIVE) {
-        if (sh.shape.kind === 'box' && (it.look === RAY_LOOK || it.look === CATHEDRAL_LOOK)) {
+        // Ray sweeps with the saddle. Dawn flashes once: its first frame
+        // must use the same planted hit box as the fading spoke.
+        if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
           const { hx, hy } = sh.shape;
           it.x = rx + hx; it.y = ry + hy;
           it.x2 = rx + 2 * hx; it.y2 = ry + 2 * hy;
