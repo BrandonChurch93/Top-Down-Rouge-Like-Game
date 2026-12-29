@@ -392,6 +392,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
 export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
   standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
   rideScreens?: (action: 'back' | 'start') => void;
+  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => () => void;
 } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
@@ -414,8 +415,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let tabletTouch: ReturnType<typeof tabletDown> = null;
   let tabletEntry: { frame: HandFrame; source: LayoutFile; touch: NonNullable<ReturnType<typeof tabletDown>>;
     visible: (() => boolean) | null } | null = null;
-  const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
-  const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
+  const cueDrop = !driven && dev.cueDrop && onLoopback() ? dev.cueDrop : undefined;
+  const soundDoor = createSoundDoor({
+    makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(),
+    setting: (name) => core.store.setting(name),
+    suppliedCues: cueDrop ? {} : undefined,
+  });
+  const stopCueDrop = soundDoor.localCues && cueDrop?.(canvas, soundDoor.localCues.addFiles);
+  const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); }, soundDoor.localCues?.tracks);
   const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const shownLandRules = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const core = createCore({
@@ -5679,6 +5686,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     destroy() {
       if (dead) return;
       dead = true;
+      stopCueDrop?.();
       exportHand.destroy();
       importHand.destroy();
       unwatch?.();

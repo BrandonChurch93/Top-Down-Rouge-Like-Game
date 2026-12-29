@@ -2,6 +2,7 @@
 import config from 'virtual:showcase-config';
 import { bootPage, watchBoot } from '../../src/app/boot-mark';
 import { screenRequests } from './screen-requests.mjs';
+import { cueDrop } from './player-cues.mjs';
 import { playerUpdate, updatePhase } from './player-update.mjs';
 
 let game, saves;
@@ -21,7 +22,7 @@ async function play() {
   saves = createSaves({ door: webDoor(pageStore, config.slug + '.'), ...(tabs ? { tabs } : {}) });
   await saves.open();
   game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves,
-    { rideScreens: window.__duskScreen.ride });
+    { rideScreens: window.__duskScreen.ride, cueDrop });
   await game.ready;
   window.addEventListener('focus', checkUpdate);
   window.addEventListener('vite:preloadError', checkUpdate);

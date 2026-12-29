@@ -29,8 +29,8 @@ export const MUTE_BACKGROUND = 'audio_mute_background';
  * handed on there; an answer that moves no cue is not handed on.
  */
 export class HeardSession extends SoundSession {
-  constructor(private readonly heard: (moves: Moves) => void) {
-    super();
+  constructor(private readonly heard: (moves: Moves) => void, suppliedTracks?: ReadonlySet<string>) {
+    super(suppliedTracks);
   }
 
   private say(moves: Moves): Moves {
@@ -59,6 +59,7 @@ export interface SoundDoorOptions {
 }
 
 export interface SoundDoor {
+  readonly localCues?: Pick<ReturnType<typeof suppliedCues>, 'addFiles' | 'tracks'>;
   /** The engine; null where the browser has no audio context. */
   readonly engine: SoundEngine | null;
   /** A press or a touch: the first starts the sound, every one wakes it (game-plan/SOUND.md l.216, "No sound before the first tap"). */
@@ -121,6 +122,7 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
   }
   return {
     engine,
+    localCues: cues ?? undefined,
     tap() {
       if (engine === null) return;
       canPrewarm = false;
