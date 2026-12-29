@@ -1323,7 +1323,11 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
   // An ordinary upright entrance already owns the incoming faces. Check
   // each lit rim as at rest; the input gate controls taps, not the ink.
   if (h.handNo > 1) {
-    if (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus || !frame) return;
+    // Hold and Banish replace the tool with Cancel, not the offers. Let
+    // each sideways row's measured rim speak for New in those forms too.
+    const targeting = source.shape === 'sideways_phone' && frame?.name === 'rest'
+      && ui.handOpen == null && (mode === 'hold' || mode === 'banish');
+    if ((!targeting && mode !== 'pick') || ask !== null || ui.handDetail || ui.handFocus || !frame) return;
     // A normal upright pick still owns those rows until the grant. Check
     // the outgoing deal below, including the positions that have fallen.
     if (frame.name === 'choice') {
