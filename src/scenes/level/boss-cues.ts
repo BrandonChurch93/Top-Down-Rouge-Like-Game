@@ -146,10 +146,11 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
-  if ((it.look === 'enemy_la1_fox_plunder_rider' || it.look === 'enemy_la7_hob_horse_thief') &&
+  if ((it.look === 'enemy_la1_fox_plunder_rider' || it.look === 'enemy_la7_hob_horse_thief' ||
+       it.look === 'enemy_la6_ashen_tithe_rider') &&
       it.state === 'shied' && fight.own.runner) {
-    // Keep the rear on the last stride. Turning to face the pursuing
-    // rider would put the Hob's pinned shadow ahead of its horse.
+    // Keep the rear on the last stride. The Hob's shadow stays behind
+    // its horse; Greed Turn twists the collector, not the whole hound.
     it.angle = runnerOwn(fight).head;
     const dx = Math.cos(it.angle);
     if (Math.abs(dx) >= facingDeadShare()) it.facing = dx < 0 ? -1 : 1;
