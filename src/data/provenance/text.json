@@ -11442,6 +11442,15 @@
     ],
     "status": "PROPOSAL (exact rules D3)"
   },
+  "run.chest.not_now_gold": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Not Now when no carried item can gain a rank",
+    "line": 21,
+    "pick": "PICK: every unfilled chest position pays gold (D5).",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.chest.not_now_helper": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

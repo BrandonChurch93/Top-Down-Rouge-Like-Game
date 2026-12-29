@@ -3,6 +3,7 @@
 // See src/ui/bind.ts for a binder's shape. What a change is, what it uses and what it closes are read from the
 // data (the catalogue's evolved ids, the fusions' parents, the weapons' relics) and from the build as it stands.
 import { fusions, weapons } from '../../data/index';
+import { isRankTarget } from '../../sim/cards/hand';
 import { partnerRelic } from '../../sim/cards/pool';
 import { chestTold } from '../../sim/chests/told';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
@@ -272,6 +273,10 @@ export const bind: Binder = (elements, { state, file, ui }) => {
   // No run on hand, or no chest open: the file's sample cards stand, drawn as a ride draws a card.
   if (state === null || overlay === null) { for (const card of [...each(elements)].filter(isCard)) dressSample(card); return; }
   const changes = overlay.choices.map(changeOf);
+  // Not Now keeps the current build. With no legal target every position pays overflow gold.
+  if (![...state.build.weapons, ...state.build.relics].some(slot => isRankTarget(state, slot))) {
+    for (const el of each(elements)) if (el.text_key === 'run.chest.not_now_helper') el.text_key = 'run.chest.not_now_gold';
+  }
   const known = changes.filter((c): c is Change => c !== null);
   for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
   const fitBadges = badgeFit(elements);
