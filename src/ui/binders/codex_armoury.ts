@@ -14,7 +14,9 @@ import type { Hold, Picked } from '../own-words';
 import { fusions, levels, relics, views, weapons } from '../../data/index';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { Unlock } from '../../data/index';
-import { hasWords, nameOf } from '../words';
+import { hasWords, nameOf, words } from '../words';
+import { deedTarget } from './store';
+import { sizeAt } from '../text-size';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
@@ -26,7 +28,11 @@ export const screens = ['codex_armoury'] as const;
  * What the tab shows: the wallet, the found weapons revealed, the evolved forms and fusions made, the found
  * weapons bought, and the entry whose detail is open (left out: the entry the file was composed with).
  */
-export interface ArmouryView { wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[]; chosen?: string; section?: Section }
+export interface ArmouryView {
+  wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[];
+  chosen?: string; section?: Section;
+  deeds?: Readonly<Record<string, number>>;
+}
 
 /**
  * The view shown until the save exists. PICK (game-plan/SCREENS-menus.md l.476, "No singles or found weapons
@@ -57,6 +63,7 @@ export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   }
   return {
     wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [...made], bought: [...account.unlocks.weapons],
+    deeds: { ...account.records.achievements },
     ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
   };
 }
@@ -504,6 +511,33 @@ export const atRest = (view: ArmouryView): ArmouryView => (view.section === unde
 export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
   show(elements, atRest(view), room);
   bringSections(elements, tilesOf(elements));
+  if (room && view.deeds) showDeeds(elements, view.deeds, room);
+}
+
+// The header stays with the section chips. The fusion tally travels with its
+// heading, including when the player scrolls there without pressing a chip.
+function showDeeds(elements: LayoutElement[], deeds: Readonly<Record<string, number>>, room: Room): void {
+  const list = named(elements, 'list');
+  const head = named(elements, 'section fusions');
+  const size = named(elements, 'entry words')?.size;
+  if (!list?.box || !head?.box || !size || list.content_h === undefined) return;
+  const label = { style: 'small_bold', size, scales: true };
+  const height = Math.ceil(sizeAt(label, room) * 1.25);
+  const [x, y, width, h] = list.box as [number, number, number, number];
+  function line(id: string, left: number, top: number): LayoutElement {
+    const target = deedTarget(id)!;
+    const progress = words('achievement.progress', { done: count(Math.min(deeds[id] ?? 0, target)), count: count(target) });
+    return { ...label, name: id, text: nameOf(id) + '  ' + progress,
+      box: [left, top, width, height] };
+  }
+  elements.push(line('achievement_forge_master', x, y));
+  list.box = [x, y + height, width, h - height];
+  const below = head.box[1]! + head.box[3]!;
+  for (const row of kids(list)) {
+    if (row.box && row.box[1]! >= below) row.box[1] = row.box[1]! + height;
+  }
+  list.content_h += height;
+  list.children!.push(line('achievement_bound_in_union', 0, below));
 }
 /**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the detail of the
