@@ -3787,13 +3787,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const pause = fromTouch && (i.kind === 'pause' || (i.kind === 'back' && i.pauses));
       const resume = pausedThumb !== null && pausedThumb === stick.pointer && inPauseMenu()
         && (i.kind === 'pause' || i.kind === 'back' || i.kind === 'confirm');
-      const escape = e.code === 'Escape' && i.kind === 'back' && inPauseMenu();
+      const keyboardResume = inPauseMenu() && ((e.code === 'Escape' && i.kind === 'back')
+        || (i.kind === 'confirm' && focus.peek(core.screen(), controlsNow()) === 'run.pause.resume'));
       const accepted = intent(i);
-      if (accepted && escape && facePoint && !mouse.held && !mouse.out && !fingerLast
+      if (accepted && keyboardResume && facePoint && !mouse.held && !mouse.out && !fingerLast
           && core.store.setting(FACE_MODE) === MOUSE_FACE) {
         const run = core.state()?.run;
         if (run?.pause && !run.overlay) {
-          // Escape has no pointer lift. Spend the menu hover as the origin
+          // Keyboard Resume has no pointer lift. Spend the menu hover as the origin
           // so only motion after the key can replace the last field aim.
           resumeMouse = { pause: run.pause, lift: facePoint.client };
           aimBeforeLoss = pauseAim ?? null;

@@ -69,11 +69,12 @@ it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => rid
 
 it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
 it('counts only free mouse travel after Escape leaves Pause with A held', () => ride('escape'));
+it('takes fresh aim after Enter on Resume with A held and ignores a parked hover on Space', () => ride('confirm'));
 it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'rise' | 'collect') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'collect') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -192,23 +193,29 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'rise' | 'collect') {
         expect(bearings.at(-1)).toBeGreaterThan(-Math.PI / 2);
         return;
       }
-      const resume = async () => {
+      const resume = async (parked = false) => {
         key('Escape'); frame(); key('Escape', 'keyup'); frame();
         await saves.retry(); frame();
         const id = bare === 'escape' ? 'run.pause.settings' : 'run.pause.resume';
         const button = sink.rendered!.controls.find(k => k.id === id && k.enabled)!.hit;
         const x = cx(button), y = cy(button);
         pointer('move', x, y); frame();
-        if (bare === 'escape') {
-          key('Escape'); key('Escape', 'keyup');
+        if (bare === 'escape' || bare === 'confirm') {
+          if (bare === 'confirm') {
+            // Keyboard focus starts on Build, then Stats, then Resume.
+            for (let n = 0; n < 2; n++) { key('Tab'); key('Tab', 'keyup'); frame(); }
+          }
+          const code = bare === 'escape' ? 'Escape' : parked ? 'Space' : 'Enter';
+          key(code); key(code, 'keyup');
           return;
         }
         pointer('down', x, y); pointer('up', x, y);
       };
+      if (bare === 'confirm') key('KeyA');
       await resume();
       const begin = c.replay()!.inputs.length;
       pointer('move', 1169, 340);
-      key('KeyA');
+      if (bare !== 'confirm') key('KeyA');
       for (let n = 0; n < 75; n++) frame();
       const inputs = c.replay()!.inputs.slice(begin);
       const aim = inputs.find(i => i.type === 'face');
@@ -217,7 +224,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'rise' | 'collect') {
       expect(state.rider.facing).toBe(1);
       key('KeyA', 'keyup'); frame();
       // An already active mouse must not aim at the parked menu control.
-      await resume();
+      await resume(true);
       frame(); frame();
       expect(state.run.pause).toBeNull();
       expect(state.rider.facing).toBe(1);
