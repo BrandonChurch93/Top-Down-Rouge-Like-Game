@@ -3180,7 +3180,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         }
         // Refused presentation never vetoes a native press or its lift.
         lifts.press(code, card.id, handKey());
-      } else intent(i.kind === 'focus' && core.screen().id === 'world_map' ? { ...i, spatial: true } : i);
+      } else intent(i);
       if (putAway()) break;
     }
     if (putAway()) { for (const place of read.lifted) lifts.drop(padSource(place)); return; }

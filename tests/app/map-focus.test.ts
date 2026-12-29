@@ -6,11 +6,7 @@
 // Land view; on a locked land nothing and no Enter cap; a tap or a click on a plaque still only picks; the
 // stops clamp, no wrap; the ring lies on plaques alone. My YES of Dec 3, 4:12 PM ... is withdrawn"). Floor
 // reader 7's tests/app/map-enter-opens-land-in-focus.test.ts holds that rule whole and leaves "which arrow
-// leads to which land" to the owner. THIS FILE HOLDS THE OWNER'S PICK OF IT (src/app/inputs/intents.ts,
-// `mapStep`): the lands stand in the order of the data; Right and Down come to the next land, Left and Up to
-// the one before; at the last and at the first land a step that way is nothing; and the land the focus comes
-// to is the land picked. Until Dec 11, 2026 this file held the rule withdrawn (each arrow went round by Back
-// and ENTER, and a Confirm on a land picked it).
+// leads to which land" to the owner. Arrows follow the plaques; Tab and Shift+Tab follow campaign order.
 // On the two phones the file cuts the map at windows that scroll (upright) or pan (sideways)
 // (game-plan/SCREENS-menus.md l.517; src/ui/compose.ts, `told`): a land out of the window takes the focus, and
 // the map is moved to show it whole, its windows as one. What the walks reached is printed, not typed. No
@@ -31,8 +27,6 @@ import { RIDES_LOOP_MS } from '../ui/fit/patience';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const MAP = 'world_map';
-/** The arrows by pairs: the one that goes on through the lands, the one that goes back (the keyboard's own names of keys, KeyboardEvent.code). */
-const WAYS = [['ArrowRight', 'ArrowLeft'], ['ArrowDown', 'ArrowUp']] as const;
 const key = (code: string): Intent => keyIntent(code, 'page')!;
 const ids = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled && c.id !== 'pause').map((c) => c.id);
 
@@ -65,23 +59,25 @@ function atMap(window: string, account: Kept): Core {
   throw new Error('no press leads from the Title to the World Map');
 }
 /**
- * One arrow pressed from the land in focus to the end of the lands that way, and once more there: each press
+ * Tab or Shift+Tab pressed from the land in focus to the end of the lands that way, and once more there: each press
  * comes to the land beside, which is then the land picked; at the end the press is nothing and the focus stays.
  * Returns the lands stood on, the first included.
  */
-function walk(core: Core, focus: Focus, code: string, step: 1 | -1, at: string): string[] {
+function walk(core: Core, focus: Focus, step: 1 | -1, at: string): string[] {
+  const code = step < 0 ? 'Shift+Tab' : 'Tab';
+  const tab = keyIntent('Tab', 'page', step < 0)!;
   const order = LANDS.map((land) => landControl(land.code));
   const on = (): string | null => focus.on(core.screen(), composed(core).controls);
   let now = order.indexOf(on() ?? '');
   expect(now, `${at}: the focus is on a land as ${code} begins`).toBeGreaterThanOrEqual([].length);
   const stood = [order[now]!];
   for (; order[now + step] !== undefined; now += step) {
-    expect(takeIntent(core, focus, composed(core).controls, key(code)), `${at}: ${code} from ${order[now]}`).toBe('screen');
+    expect(takeIntent(core, focus, composed(core).controls, tab), `${at}: ${code} from ${order[now]}`).toBe('screen');
     expect(on(), `${at}: ${code} from ${order[now]}`).toBe(order[now + step]);
     expect((core.view() as MapView).picked, `${at}: the land picked after ${code} from ${order[now]}`).toBe(LANDS[now + step]!.number);
     stood.push(order[now + step]!);
   }
-  expect(takeIntent(core, focus, composed(core).controls, key(code)), `${at}: ${code} at the end of the lands`).toBe('none');
+  expect(takeIntent(core, focus, composed(core).controls, tab), `${at}: ${code} at the end of the lands`).toBe('none');
   expect(on(), `${at}: ${code} at the end of the lands`).toBe(order[now]);
   expect(core.screen().id, `${at}: ${code}`).toBe(MAP);
   return stood;
@@ -100,7 +96,7 @@ const WALK_LIMIT_MS = Math.max(RIDES_LOOP_MS, WALK_MS);
 
 describe('the World Map by the keys and the controller', () => {
   for (const window of WINDOWS) for (const lands of ACCOUNTS) {
-    it(`${window}, ${lands} lands cleared: every land takes the focus and is moved into sight; the arrows come to the lands in the data's order, the land in focus the land picked, and rest at the ends`, () => {
+    it(`${window}, ${lands} lands cleared: every land takes the focus and is moved into sight; Tab and Shift+Tab come to the lands in the data's order, the land in focus the land picked, and rest at the ends`, () => {
       const account = cleared(lands);
       const first = atMap(window, account);
       const open = LANDS.filter((land) => isOpen(viewOf(account), land.number));
@@ -130,22 +126,25 @@ describe('the World Map by the keys and the controller', () => {
       for (const land of LANDS) expect(stops, land.code).toContain(landControl(land.code));
       if (open.some((land) => land.number === viewOf(account).picked)) expect(stops).toContain(ENTER);
 
-      // THE ORDER OF THE STOPS, the owner's pick: from where the map opens, the arrow that goes on comes to
-      // every land after the one in focus, in the data's order, and rests on the last; the arrow that goes back
-      // then comes to every land before, and rests on the first. The two together stand on every land.
-      let walked = 0;
-      for (const [on, back] of WAYS) {
-        const core = atMap(window, account);
-        const focus = new Focus();
-        const at = `${window}, ${lands} lands cleared`;
-        const there = walk(core, focus, on, 1, at);
-        const again = walk(core, focus, back, -1, at);
-        expect(there[there.length - 1], `${at}: ${on} rests on the last land`).toBe(landControl(LANDS[LANDS.length - 1]!.code));
-        expect(again[again.length - 1], `${at}: ${back} rests on the first land`).toBe(landControl(LANDS[0]!.code));
-        expect([...new Set(again)].sort(), `${at}: ${back} stands on every land`).toEqual(LANDS.map((land) => landControl(land.code)).sort());
-        walked += there.length + again.length;
+      const core = atMap(window, account);
+      const focus = new Focus();
+      const at = `${window}, ${lands} lands cleared`;
+      if (window === 'wide' && lands === 4) {
+        core.act(landControl(LANDS[lands]!.code));
+        expect((core.view() as MapView).picked).toBe(lands + 1);
+        // The lower row runs backwards: Left is the locked neighbour, not the land above.
+        for (const [arrow, picked] of [['ArrowLeft', 6], ['ArrowRight', 5], ['ArrowRight', 5], ['ArrowUp', 4], ['ArrowDown', 5]] as const) {
+          takeIntent(core, focus, composed(core).controls, key(arrow));
+          expect(focus.on(core.screen(), composed(core).controls), arrow).toBe(landControl(LANDS[picked - 1]!.code));
+          expect((core.view() as MapView).picked, arrow).toBe(picked);
+        }
       }
-      console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands open and ${shut.length} locked, ${walked} stands of the focus by ${WAYS.flat().length} arrows${out.length === 0 ? '' : `, out of sight as the map opens: ${out.join(' ')}`}`);
+      const there = walk(core, focus, 1, at);
+      const again = walk(core, focus, -1, at);
+      expect(there[there.length - 1]).toBe(landControl(LANDS[LANDS.length - 1]!.code));
+      expect(again).toEqual(LANDS.map((land) => landControl(land.code)).reverse());
+      const walked = there.length + again.length;
+      console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands open and ${shut.length} locked, ${walked} stands of the focus by Tab and Shift+Tab${out.length === 0 ? '' : `, out of sight as the map opens: ${out.join(' ')}`}`);
     }, WALK_LIMIT_MS);
   }
 
