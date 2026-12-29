@@ -361,6 +361,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     }
   }
   // A missing standing phase must never borrow phase one's action or footprint.
+  const residentLift = lord && item.look === 'enemy_la6_the_ashen_monarch' &&
+    item.picture === 2 && item.state === 'break' && key === baseKey;
   const canAct = !phasedLord || key !== baseKey || gateCut === baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
   // These dives clear obstacles, but the painted body skims the moving
@@ -930,7 +932,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     : mudDig ? { from: -.22 * h, to: -.83 * h, dx: w * (1 - stretch) * .31, dy: h * (1 - stretch) * .32 }
     // Only the mounted exit keeps its gait. Leaving is still non-combat:
     // no attack, targeting, flinch or live outline is restored.
-    : (active || titheExit(item) || chariotExit(item) || (hobGate(item) && !!(item.flags & FLAG.leaving))) && canAct && !(orbit && !flight)
+    : (active || titheExit(item) || chariotExit(item) || (hobGate(item) && !!(item.flags & FLAG.leaving))) && (canAct || residentLift) && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
   if (takeoff) bend = takeoff.bend(h);
   if (hitAge >= 0 && (free || bossBody)) {

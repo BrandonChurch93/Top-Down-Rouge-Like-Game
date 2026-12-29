@@ -67,6 +67,25 @@ export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return bend(phase === 2 ? 86 : 115, reach, weight);
   }
   if (item.flags & FLAG.untargetable) {
+    if (state === 'break' && phase === 2 && !card && key === 'field-la6/' + monarch &&
+        item.heldSince === undefined && item.pale === undefined && !item.glamour) {
+      // The resident cage hangs at (248,124) below the wrist (225,85).
+      // Take the lance up with the wrist, then pull the cage inward.
+      // Leave the forward boot behind the links planted on the floor.
+      const rise = ease(t/gateKey), pull = ease((t-gateKey)/gateKey);
+      const settle = 1-ease((t-2*gateKey)/Math.max(1, span-1-2*gateKey));
+      const points = [];
+      for (const y of [0, 60, 96, 144, 166]) {
+        for (const x of [0, 125, 191, 217, 234, 268, 320]) {
+          const upper = Math.max(0, (x-125)/195);
+          const cage = ease((x-217)/17);
+          const weight = y === 166 ? 0 : y === 144 ? cage : y === 96 ? Math.max(upper, cage) : upper;
+          points.push({ u: x/320, v: y/166, du: -9*pull*weight*settle/320,
+            dv: (-30*rise + 7*pull)*weight*settle/166 });
+        }
+      }
+      return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+    }
     if (card || !key.endsWith('/' + cut)) return;
     if (state === 'entry' && phase === 1) {
       const step = Math.PI * entrySteps * t/span;
