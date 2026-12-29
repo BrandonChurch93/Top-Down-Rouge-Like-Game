@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
 import { kitCardNumber } from '../../src/data/index';
 import { addHazard } from '../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../src/sim/boss/marksman';
@@ -13,9 +14,12 @@ function standing(strong: boolean) {
   const f = roleFixture(frame => marksman(frame, [followHerThrough()]), 'Marksman', strong, 7);
   Object.assign(f.ctx.modules, { rider, field });
   const read = () => courtierArchesOf(f.state, f.fight);
+  const scene = new SceneModel();
   const paint = () => {
     const { sink, parts } = recorder();
     const row = read()!;
+    const items = scene.list(f.state, 1);
+    expect(items.some(it => it.kind === 'enemy' && it.id === f.body.id)).toBe(row.state !== 'travels');
     const actual = archesOf(f.state, f.ctx, f.fight, f.body)!;
     expect([row.x, row.y, row.x2, row.y2]).toEqual([actual.near.x, actual.near.y, actual.far.x, actual.far.y]);
     expect(row.path).toEqual(actual.exit ? [actual.exit] : []);

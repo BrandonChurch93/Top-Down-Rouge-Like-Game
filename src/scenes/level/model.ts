@@ -31,6 +31,7 @@ import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPR
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
+import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
 import { huntHand } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
@@ -5505,8 +5506,12 @@ export class SceneModel {
     //    a part that winds up, is laid as before.
     const heldParts = this.heldParts;
     heldParts.clear();
+    // The Courtier's unseen leap is flagged at lock, but she is still
+    // standing in the near arch throughout the tell. Plain leaps stay visible.
+    const archer = fight?.stage === 'fight' && fight.own[MARKSMAN_KEY] ? marksmanOwn(fight) : null;
+    const inTransit = archer?.unseen && archer.phase === 'strike' && archer.attack === 'fallback';
     for (const e of state.enemies) {
-      if (e.gone || sandBelow(e)) continue;
+      if (e.gone || sandBelow(e) || (inTransit && e.id === fight?.enemyId)) continue;
       bodies.push(e);
       if (e.form !== PART_FORM || e.owner !== 'boss') continue;
       const holder = e.parent ?? (fight ? fight.enemyId : undefined);
