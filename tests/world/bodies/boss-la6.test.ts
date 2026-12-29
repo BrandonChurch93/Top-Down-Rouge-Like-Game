@@ -1,11 +1,47 @@
 import { expect, it } from 'vitest';
 import { kitCard, kitNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import { slagFusedGroove } from '../../../src/sim/boss/marksman-la6';
+import { unitOf } from '../../../src/sim/boss/role';
 import { bossBendLA6 } from '../../../src/world/bodies/boss-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { at, rideTo, roleFixture, until } from '../../sim/boss/role-helpers';
 import { item, recorder } from '../marks/raster';
+
+it('fires Cinder Bead along its locked line even after the next tell crosses the bow', () => {
+  const f = roleFixture(frame => marksman(frame, [slagFusedGroove()]), 'Marksman', false, 6);
+  const scene = new SceneModel(), own = marksmanOwn(f.fight);
+  const ring = f.fight.ring!;
+  f.body.pos = { x: ring.x, y: ring.y };
+  f.body.prev = { ...f.body.pos };
+  const range = f.data.number('marksman.keep_L');
+  function follow() {
+    rideTo(f, at(f.body.pos, Math.PI / 2 + (own.attack === 'burst' && own.burst.shown === 1 ? .22 : -.22), range));
+    // The role fixture skips the boss frame that publishes the latest aim.
+    if (own.attack === 'burst') f.body.act = { state: own.phase === 'tell' ? 'tell' : 'strike',
+      since: own.from, until: own.until, card: own.card ?? '', dir: unitOf(own.aim) };
+    scene.tick(f.state, []);
+  }
+  until(f, () => {
+    follow();
+    return own.shots.some(s => s.attack === 'burst' && s.nth === 1 && s.liveAt === f.state.clock.tick);
+  }, 'second Cinder Bead release');
+  const [shot, warning] = own.shots.filter(s => s.attack === 'burst' && s.nth >= 1);
+  expect(shot!.x1).toBeLessThan(shot!.x0);
+  expect(warning!.x1).toBeGreaterThan(warning!.x0);
+  const bow = () => scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
+  const release = f.state.clock.tick;
+  until(f, () => {
+    if (f.state.clock.tick !== release) follow();
+    if (f.state.clock.tick >= shot!.endAt) return true;
+    const body = bow();
+    expect(body).toMatchObject({ state: 'strike', card: 'M2', facing: -1 });
+    expect(body.angle).toBeCloseTo(Math.atan2(shot!.y1 - shot!.y0, shot!.x1 - shot!.x0));
+    return false;
+  }, 'second bolt reaches the wall');
+  expect(bow().facing).toBe(1);
+});
 
 it('kicks on each actual Cinder Bead release, leaving the fused rail pinned and stopping at recovery', () => {
   const f = roleFixture(frame => marksman(frame, [slagFusedGroove()]), 'Marksman', false, 6);
