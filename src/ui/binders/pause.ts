@@ -162,8 +162,10 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
         else if (slot.form === 'fusion') { k.text_key = 'run.pause.item_fused'; delete k.vars; }
         else k.vars = { rank: slot.rank };
       } else if (/ damage dealt$/.test(k.name)) setText(k, count(state.stats.damageByWeapon[slot.item] ?? 0));
-      else if (/ rank marks$/.test(k.name)) setPips(kids(k), slot.rank);
-      else if (/ partner$/.test(k.name)) {
+      else if (/ rank marks$/.test(k.name)) {
+        if (slot.form === 'evolved' || slot.form === 'fusion') k.hidden = true;
+        else setPips(kids(k), slot.rank);
+      } else if (/ partner$/.test(k.name)) {
         // The partner line of the build (SCREENS-run.md l.764): the same words as a card's. An evolved or fused
         // weapon has taken its partner: the line is not shown again.
         const partner = slot.form === undefined || slot.form === 'base' ? partnerLine(isWeapon ? 'weapon' : 'relic', slot.item) : null;
