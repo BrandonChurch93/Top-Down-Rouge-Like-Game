@@ -185,6 +185,36 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
   if (child !== 'seed') {
     const dark = 0x141420;
     const glint = iced ? 0xbdefef : hit ? 0xffdec0 : 0xfff5d7;
+    const idolLive = child === 'idol' && it.deadAt === undefined && it.clearedAt === undefined && enemyById(state, it.id)?.contact;
+    if (child === 'idol' && sink.part) {
+      // Keep only the parent's broken, gold-seamed helm. Mirror the outer
+      // feather fan behind it, short of the Sentinel's shoulder and sword.
+      const tier = usesToughField(it) ? 'field-la8-tough/' : 'field-la8/';
+      const helm = tier + it.look, wing = tier + 'enemy_la8_winged_sentinel';
+      const head = frameInfo(helm), fan = frameInfo(wing);
+      if (head?.w === 86 && head.h === 192 && fan?.w === 192 && fan.h === 129) {
+        const tint = iced ? 0x9cdfff : hit ? 0xffdcab : 0xffffff;
+        const u = r / 64, v = u * reach;
+        for (const side of [-1, 1]) {
+          const x = it.x + side * .32 * r;
+          sink.part(wing, x, y, -side * fan.w * u, fan.h * v, 0, tint, alpha,
+            75 / fan.w, 34 / fan.h, false, Math.min(x, x + side*75*u), y - 34*v,
+            Math.max(x, x + side*75*u), y + 21*v);
+          if (key > 0) oval(side*(.35 + .12*step), .79, .34, .17, -.32*side, dark);
+        }
+        const dx = r / 23, dy = dx * reach;
+        // Taper the jaw above the collar so neither shoulder comes along.
+        for (const [top, bottom, half] of [[-23, 11, 18], [11, 15, 12], [15, 19, 7]] as const)
+          sink.part(helm, it.x, y, face * head.w * dx, head.h * dy, 0, tint, alpha,
+            40 / head.w, 23 / head.h, false, it.x - half*dx, y + top*dy, it.x + half*dx, y + bottom*dy);
+        if (idolLive) {
+          oval(.31, .18, .22, .17, 0, dark);
+          oval(.31, .18, .15, .11, 0, glint);
+          oval(.31, .18, .045, .21, 0, glint);
+        }
+        return true;
+      }
+    }
     const facet = (dx: number, dy: number, w: number, h: number, turn: number, rgb: number) =>
       sink.add('diamond', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, alpha);
     if (child === 'shade') {
