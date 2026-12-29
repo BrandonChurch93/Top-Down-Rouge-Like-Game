@@ -5901,7 +5901,8 @@ export class SceneModel {
         it.stateSince = g.stateSince;
       }
       it.flags = FLAG.leaving | (g.gold ? FLAG.carriesGold : 0) | this.veteranBit(state, g.form);
-      if (this.reduceMotion && g.body === 'enemy_la6_ashen_tithe_rider') it.flags |= FLAG.reduceMotion;
+      if (this.reduceMotion && (g.body === 'enemy_la6_ashen_tithe_rider' || g.body === 'enemy_la8_treasury_chariot'))
+        it.flags |= FLAG.reduceMotion;
       it.picture = this.pictureOf(g.tougher, g.id, fight);
       it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
       it.thins = it.t;
