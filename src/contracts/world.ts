@@ -1178,6 +1178,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly hydraFan?: readonly { ray: number; x: number; y: number; flown: number }[] | undefined;
   /** M1's first jaw has a striped Acid Backwash landing reserved. */
   readonly hydraAcid?: boolean | undefined;
+  /** Bearing of the offered Bellside arc from the locked B2 centre, not the slam aim. */
+  readonly bellLip?: number | undefined;
   /** M2: only locked lines, retaining the firing neck when earlier shots go away. */
   readonly hydraPursuit?: readonly { neck: number; angle: number; tellAt: number; liveAt: number }[] | undefined;
   /** A landed Houndmaster collar returning to the fist. Never a live lane. */

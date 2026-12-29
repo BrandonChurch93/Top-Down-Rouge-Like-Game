@@ -4761,6 +4761,7 @@ export class SceneModel {
     it.spit = undefined;
     it.hydraFan = undefined;
     it.hydraAcid = undefined;
+    it.bellLip = undefined;
     it.hydraPursuit = undefined;
     it.lashReturn = undefined;
     it.run = undefined;
@@ -6523,6 +6524,16 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (it.look === 'enemy_la3_drowned_colossus' && it.card === 'B2' && fight?.enemyId === e.id) {
+        const rim = bellside(fight);
+        if (rim) {
+          // The iron is on the right of all three unmirrored cuts. The rider
+          // can cross behind the wrist on approach; the planted bell cannot.
+          const dx = rim.x + rim.r * Math.cos(rim.lip) - e.pos.x;
+          it.facing = dx < 0 ? -1 : 1;
+          it.bellLip = rim.lip;
+        }
+      }
       // The Gargoyle's empty claws are on its release key. Don't draw a
       // second stone in the raised grip once the falling item takes over.
       if (released && fight?.enemyId === e.id && it.look === 'enemy_la1_battlement_gargoyle' && it.state === 'tell') {
