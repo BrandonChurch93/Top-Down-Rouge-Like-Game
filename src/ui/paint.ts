@@ -130,8 +130,8 @@ export interface Kit {
   takePicture?(address: string): Promise<void> | undefined;
   /** Warm the portrait before leaving a ride; keep only the saved strip's gear alongside it on return. */
   menuPicture?(address: string | null, gear: readonly string[]): void;
-  /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
-  asked?(): Promise<void>;
+  /** Stills await everything. Live launch can show named gear before its optional tile arrives. */
+  asked?(purpose?: 'launch'): Promise<void>;
   /**
    * THE LATE ASKS (the lead's ruling of Dec 4, 2026, 6:32 PM MT: "a number in your loader of the single
    * pictures FETCHED between a ride's telling and its end, each still served as today (never a hole); the
@@ -641,6 +641,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // controls behind them. Driven captures still wait for the whole kit.
   const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
+  const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
   const textures = new Map<string, Texture>();
   // Only the opening ground has an embedded substitute. Keep it outside
   // textures so normal loading, retries and the full-size cache stay intact.
@@ -708,7 +709,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       stamp += 1;
       const failed = faults.indexOf(address);
       if (failed >= 0) faults.splice(failed, 1);
-      if (deferred.delete(address) && at === RIDE && !onCard.has(texture)) {
+      const lateTile = optionalTiles.has(address) && !atHand && listed?.has(address);
+      if ((deferred.delete(address) || lateTile) && at === RIDE && !onCard.has(texture)) {
         onCard.set(texture, texture.source.autoGarbageCollect);
         texture.source.autoGarbageCollect = false;
         try { toCard?.(texture); } catch { /* resent on restoration */ }
@@ -1078,7 +1080,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map(address => {
         const picture = load(io, address);
         // A successful load changes the paint stamp, including after the rise.
-        return optionalResultArt.has(address) ? undefined : picture;
+        return optionalResultArt.has(address) || optionalTiles.has(address) ? undefined : picture;
       }));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       // The boot hold can finish after a turn during Ride/Resume. Keep the
@@ -1196,7 +1198,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     ask(address);
     return coming.get(address);
   };
-  const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
+  const asked: NonNullable<Kit['asked']> = purpose => Promise.all(
+    [...wanted].map(([address, picture]) => purpose === 'launch' && optionalTiles.has(address) ? undefined : picture)
+  ).then(() => undefined);
   const card = (send: (picture: Texture) => void): void => {
     toCard = send;
     // A ride told before the page had its renderer is sent now.
@@ -2608,9 +2612,9 @@ export class ScreenPainter {
           return ground;
         }
       }
-      // A failed weapon picture otherwise leaves an anonymous plate in
-      // both the hand and its destination slot. Never count it as loaded.
-      if (!art.address.startsWith(ITEMS_AT) || !this.kit.faults().includes(art.address)) return null;
+      // Keep the hand and destination slot identifiable during a silent
+      // request as well as after a failure. No placeholder enters the cache.
+      if (!art.address.startsWith(ITEMS_AT)) return null;
       const id = art.address.slice(ITEMS_AT.length).replace(/\.webp$/, '');
       const { x, y, width, height } = item.rect;
       const side = Math.min(width, height);
