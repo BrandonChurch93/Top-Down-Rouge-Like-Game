@@ -77,6 +77,7 @@ print "Leave this window open while playing. Press Control-C to stop.\n" if $ser
 system('/usr/bin/open', "http://$host/") if $^O eq 'darwin';
 exit 0 unless $server;
 
+my $update_notice = 0;
 sub response {
     my ($request) = @_;
     return unless $request =~ m{\AGET (/[^\s?]*)(\?retry=[1-9][0-9]*)? HTTP/1\.[01]\r\n};
@@ -93,7 +94,15 @@ sub response {
         $file .= "/$part";
         return if -l $file;
     }
-    return unless -f $file;
+    unless (-f $file) {
+        # An old tab can ask for many layouts from the previous build at once.
+        if (!$update_notice && $path =~ m{\A/assets/map_[\w-]+\.js\z}) {
+            $update_notice = 1;
+            print "Updated Dusk Knight with an old tab open? Save and Leave any active ride first.\n"
+                . "Close duplicate game tabs, then reload the old tab (Command-R) and choose Resume for a saved ride.\n";
+        }
+        return;
+    }
     open my $in, '<:raw', $file or return;
     my @info = stat $in or return;
     my $size = $info[7];

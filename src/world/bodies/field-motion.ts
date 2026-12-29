@@ -570,12 +570,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // Trace the actual mirrored, bent pose. The broken rim stays at the
     // boots, not at the centre of the other Warden's landing ring.
     const gold = 0xffe7a0;
-    const bright = item.forgeRim === 'blast' && !quiet && sink.flashing !== 'off' && sink.flashing !== 'reduced';
+    const bright = item.forgeRim !== 'tell' && !quiet && sink.flashing !== 'off' && sink.flashing !== 'reduced';
     const d = Math.max(.026, (sink.pixelL ?? 0) * 1.5);
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4, u = Math.cos(a), v = Math.sin(a);
       sink.shapeOf?.(key, x + d*u, y + d*v, w, h, rot, gold, alpha * (bright ? 1 : .7), anchor.ax, anchor.ay, false, bend);
-      if (item.forgeRim === 'tell') {
+      if (item.forgeRim !== 'blast') {
         const r = item.size;
         sink.add('box', item.x + r*u, item.y + .48*r*v, r*.32, d*1.6, Math.atan2(.48*u, -v), gold, alpha);
       }

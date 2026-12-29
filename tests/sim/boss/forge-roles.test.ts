@@ -83,6 +83,48 @@ it('fires from the Cannon muzzle and clears the remaining volley on shared death
   } finally { drop(pack); unregister('burst', 'keg_lob', ''); }
 });
 
+it('flashes Dread Hammer on impact without losing the next shell warning between blasts', ({ onTestFinished }) => {
+  const data = buildData(), level = 'LA6.9';
+  const sim = createSim({ ...firstRideStart(data), level, firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  state.clock.wave = ctx.ticks(420) - 1;
+  const scene = new SceneModel();
+  const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  let impact = false;
+  let first: { liveAt: number; endAt: number } | undefined;
+  for (let i = 0; i < ctx.ticks(10); i++) {
+    scene.tick(state, sim.step([]).events);
+    const fight = state.boss;
+    if (!fight?.own['bombardier.la6']) continue;
+    const hammer = hammerOf(state, fight);
+    const shells = state.hazards.filter(h => h.card === 'Bo1');
+    // Rider contact can consume a once-only hazard on the impact tick.
+    first ??= shells[0];
+    if (!hammer || !first || state.clock.tick < first.liveAt) continue;
+    expect(fight.stronger).toBe(true);
+    expect(fight.openIds).toContain(hammer.id);
+    expect(shells.some(h => h.phase === 'tell')).toBe(true);
+    const live = state.clock.tick < first.endAt;
+    const body = scene.list(state, 0).find(it => it.kind === 'enemy' && it.id === hammer.id)!;
+    expect(body.state).toBe('opening');
+    const { sink, parts } = recorder(0, state.clock.tick);
+    let glow = 0;
+    sink.shapeOf = (key, x, y, w, h, rot, colour, alpha) => {
+      if (key.startsWith('field-la6-dread/') && colour === 0xffe7a0) glow = alpha;
+    };
+    sink.picture = () => {};
+    layItem(body, sink);
+    expect(parts.filter(p => p.colour === 0xffe7a0)).toHaveLength(8);
+    expect(glow).toBe(live ? 1 : .7);
+    if (live) impact = true;
+    else if (impact) return;
+  }
+  throw new Error('No gap after Dread Crossfire');
+});
+
 it('does not give the resting Hammer a false attack tell when the Cannon volley dies', ({ onTestFinished }) => {
   const data = buildData(), level = 'LA6.7';
   const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
