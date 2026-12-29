@@ -12,20 +12,24 @@ import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
 
-// Only inline the dedicated, tiny arrow sheet. A future combined atlas
+// Only inline the dedicated, tiny projectile sheets. A future combined atlas
 // should go through the ordinary loader, not inflate the game script.
-function openingArrow() {
+function openingShots() {
   const { sheets } = JSON.parse(readFileSync(at('public/assets/common/pack.json'), 'utf8')) as {
     sheets: { group?: string; file: string }[];
   };
-  const sheet = sheets.find(s => s.group === 'fx-longbow');
-  if (!sheet) return null;
-  // Offline ZIPs can stream images from Git outside a sparse checkout.
-  const file = at('public/assets/common/' + sheet.file);
-  if (!existsSync(file)) return null;
-  const bytes = readFileSync(file);
-  if (bytes.length > 4096) return null;
-  return { sha256: createHash('sha256').update(bytes).digest('hex'), data: bytes.toString('base64') };
+  const shots = [];
+  for (const [frame, limit] of [['fx-longbow/arrow', 4096], ['fx-hatchet/flight', 5120]] as const) {
+    const sheet = sheets.find(s => s.group === frame.split('/')[0]);
+    if (!sheet) continue;
+    // Offline ZIPs can stream images from Git outside a sparse checkout.
+    const file = at('public/assets/common/' + sheet.file);
+    if (!existsSync(file)) continue;
+    const bytes = readFileSync(file);
+    if (bytes.length > limit) continue;
+    shots.push({ frame, sha256: createHash('sha256').update(bytes).digest('hex'), data: bytes.toString('base64') });
+  }
+  return shots;
 }
 
 // The config is validated when Vite starts (build, dev server and tests alike), and the page gets
@@ -74,7 +78,7 @@ function showcaseConfig(): Plugin {
 export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
-  define: { __OPENING_ARROW__: JSON.stringify(openingArrow()) },
+  define: { __OPENING_SHOTS__: JSON.stringify(openingShots()) },
   plugins: [showcaseConfig(), bootList(), layoutPacking(), {
     // The local launcher already registers this check. Keep the full
     // registry in dev and tests; only ship tables the web graph reads.
