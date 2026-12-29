@@ -22,11 +22,37 @@ function pressure(item: WorldItem, sink: WorldSink, key: string) {
   return { toad, standing, release, swell, t: quiet ? .65 : t };
 }
 
+// EN15 standing cut: the cage hangs at (175,60) from the crook, clear
+// of the brim at x=142. Load the staff, then dip it on the buff tick.
+function hagLantern(item: WorldItem, now: number | undefined): PictureBend | undefined {
+  const { state, stateSince, until } = item;
+  if (item.form !== 'regular' || item.card !== 'Rally, War Banner' ||
+      (state !== 'tell' && state !== 'strike') || item.deadAt !== undefined || item.glamour ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const p = (now - stateSince) / (until - stateSince);
+  const turn = 2*Math.PI*p;
+  const tell = state === 'tell';
+  const lift = tell ? -.09*Math.min(1, p*1.4) : .085*(1-p)**2;
+  const swing = tell ? .032*Math.sin(turn) : 0;
+  const points = [];
+  for (const y of [0, 20, 36, 60, 84, 110, 174]) {
+    for (const x of [0, 126, 150, 161, 175, 192]) {
+      const arm = x >= 150 && y <= 84;
+      const cage = arm && x >= 161 && y >= 36;
+      points.push({ u: x/192, v: y/174, du: cage ? swing : 0,
+        dv: arm ? lift + (cage && tell ? .018*(Math.cos(turn)-1) : 0) : 0 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
+
 // Stretch the painted skin between jaw and forefeet or between ribs and
 // belt. Both tough cuts keep the original shoulder height and foot anchor.
 export function rangedBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.flags & FLAG.reduceMotion) return;
+  if (key === 'field-la3/enemy_la3_swamp_hag') return hagLantern(item, sink.now);
   const p = pressure(item, sink, key);
   if (!p) return;
   // The standing jaw has no cut change on launch. Thrust it forward
