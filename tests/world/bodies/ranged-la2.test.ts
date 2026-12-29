@@ -1,4 +1,7 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { lookFor } from '../../../src/world/index';
+import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyId } from '../../../src/sim/enemies/index';
@@ -44,6 +47,31 @@ it('draws to the cheek along the original Single Bolt lock without tracking the 
   expect(tip.rot).toBeCloseTo(first.angle);
   expect(tip.x).toBeGreaterThan(early.parts.find(p => p.shape === 'tri')!.x);
   expect(draw(last, last.until!).parts).toEqual([]);
+});
+
+it('burns the primary dome down to the last live Lit Fuse tick and clears at blast', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const base = 'field-la2/enemy_la2_spore_puff';
+  showSheet(pack, pack.frames[base]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const { bed, row } = armed('Spore Puff', 1);
+  const first = row();
+  function paint(puff: WorldItem) {
+    const { sink, parts } = recorder(0, bed.state.clock.tick);
+    const caps: number[] = [];
+    sink.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, flip, cut) => {
+      if (key === base && cut === .22) caps.push(h);
+    };
+    lookFor(puff.kind, puff.look, puff.form)!(puff, sink);
+    return { cap: caps[0], fuse: parts.find(p => p.shape === 'box' && p.colour === 0xffcd49)?.sx };
+  }
+  const start = paint(first);
+  bed.step(first.until! - bed.state.clock.tick - 1);
+  const last = paint(row());
+  expect(last.cap).toBeGreaterThan(start.cap!);
+  expect(last.fuse).toBeLessThan(start.fuse!);
+  bed.step();
+  expect(paint(row())).toEqual({ cap: undefined, fuse: undefined });
 });
 
 it('swells only the painted Spore Puff cap, shortens its fuse and clears on cancellation', () => {
