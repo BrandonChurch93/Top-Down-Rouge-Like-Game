@@ -544,6 +544,34 @@ describe('the painter (R5)', () => {
     half.destroy();
   });
 
+  it('keeps the Level Up card and reading rail pale until parchment arrives', () => {
+    const names = ['floor.parchment', 'pill.pale', 'card.frame.default'];
+    const textures = new Map(names.map(name => {
+      const row = COMMITTED.parts[name]!;
+      const [width, height] = row.size;
+      return [addressOf(row.file), new pixi.Texture({ source: new pixi.TextureSource({ width, height }) })] as const;
+    }));
+    const paper = addressOf(COMMITTED.parts['floor.parchment']!.file);
+    const tag = addressOf(COMMITTED.parts['pill.pale']!.file);
+    let ready = false;
+    const kit: Kit = { ...kitWith(COMMITTED, () => ready),
+      texture: address => !ready && address === paper ? undefined : textures.get(address),
+      ask: () => { throw Error('Unexpected request'); } };
+    const painter = new paint.ScreenPainter(kit);
+    const page = { items: [rect('card.frame.default', BOX), rect('floor.parchment', BOX)], controls: [], scrolls: [] };
+    expect(paint.asksOf(kit, page)).not.toContain(tag);
+    painter.show(page, null, null);
+    const labels = () => painter.root.children.map(child => child.label);
+    expect(labels()).toEqual(['pill.pale', 'floor.edge', 'card.frame.default', 'pill.pale']);
+    ready = true;
+    painter.show(page, null, null);
+    // The full-size floor can use more than one mirrored tile per box.
+    expect(labels().filter((name, i, all) => name !== all[i - 1]))
+      .toEqual(['floor.parchment', 'floor.edge', 'card.frame.default', 'floor.parchment']);
+    painter.destroy();
+    for (const texture of textures.values()) texture.destroy(true);
+  });
+
   it('loads nothing for the register of no pack, and nothing outside a browser', async () => {
     const kit = paint.kitOf(MADE_UP);
     await kit.ready;
