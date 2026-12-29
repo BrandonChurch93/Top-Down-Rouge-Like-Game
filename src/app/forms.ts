@@ -195,7 +195,11 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       warmed.add(key);
       // Don't flood the first playable frame with imports. A screen opened
       // early jumps the queue via get(), sharing requests and failure clocks.
-      const queue = rideForms(family, textPct).filter(([id]) => STOPPED.has(id)).values();
+      // Start the ordinary first clear alongside Defeat, not behind the
+      // settings pages. Other Victory moments can use get() when chosen.
+      const stopped = rideForms(family, textPct).filter(([id]) => STOPPED.has(id));
+      const first = stopped.find(([id, moment]) => id === 'victory' && moment === 'victory_first_clear');
+      const queue = (first ? [first, ...stopped.filter(([id]) => id !== 'victory')] : stopped).values();
       const next = async () => {
         for (const [id, moment] of queue) {
           if (io.loaded(id, moment, family, textPct) === null)
