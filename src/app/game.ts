@@ -1255,6 +1255,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     else if (events.some(e => e.type === 'chestOpened'))
       chestAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
     // Core reports the old ride's last step immediately before opening its replacement.
+    // A finger held through Defeat must not own the next ride's stick or aim.
+    // Retire it now, before fresh contacts can land during Ride Out.
+    if (state.run.end?.route === 'death') {
+      thumbWire.letGo();
+      stick.lifted();
+    }
     keepRestartAim = state.run.end?.route === 'restart' && lastDevice === 'keys'
       && core.store.setting(FACE_MODE) === MOUSE_FACE && !mouse.out && !mouse.held;
     retireAnswer();
