@@ -1,4 +1,6 @@
-import { parseSync, Visitor } from 'vite';
+import { ImportType, initSync, parse } from 'es-module-lexer';
+
+initSync();
 
 const screen = /^(?:map_|layouts-|face-table-)/;
 
@@ -15,20 +17,21 @@ export function playerScreens() {
       handler(code, chunk) {
         const names = new Set(chunk.dynamicImports.map(file => file.split('/').pop()).filter(file => screen.test(file)));
         if (!names.size) return;
-        const { program, errors } = parseSync(chunk.fileName, code);
-        if (errors.length) this.error(errors[0].message);
+        // Rolldown already parsed the chunk. Only import spans are needed here,
+        // not a second JS object graph for every literal in the game data.
+        const [imports] = parse(code, chunk.fileName);
         const loaders = new Map();
         const pieces = [];
         let at = 0;
-        new Visitor({
-          ImportExpression(node) {
-            const path = node.source.value;
-            if (node.source.type !== 'Literal' || typeof path !== 'string' || !path.startsWith('./') || !names.has(path.slice(2))) return;
-            if (!loaders.has(path)) loaders.set(path, '__dkScreen' + loaders.size);
-            pieces.push(code.slice(at, node.start), loaders.get(path), '(()=>', code.slice(node.start, node.end), ')');
-            at = node.end;
-          },
-        }).visit(program);
+        for (const { t, n: path, s, ss, se } of imports) {
+          // The lexer can also resolve a static template. Keep only quoted
+          // import() literals, leaving static, meta and phase imports alone.
+          if (t !== ImportType.Dynamic || (code[s] !== '"' && code[s] !== "'") || ss < at) continue;
+          if (!path?.startsWith('./') || !names.has(path.slice(2))) continue;
+          if (!loaders.has(path)) loaders.set(path, '__dkScreen' + loaders.size);
+          pieces.push(code.slice(at, ss), loaders.get(path), '(()=>', code.slice(ss, se), ')');
+          at = se;
+        }
         if (!loaders.size) return;
         // A fresh URL is relative to the original importer, even when the
         // whole game is under a subdirectory or this map was itself retried.
