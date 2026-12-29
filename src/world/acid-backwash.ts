@@ -12,9 +12,13 @@ export function listAcidBackwash(state: State, add: (id: number, x: number, y: n
   const fight = state.boss;
   if (state.meta.level.land !== 3 || fight?.stage !== 'fight') return;
   const sign = fight.own['marksman.la3'] as AcidOwn | undefined;
-  const bag = fight.own['marksman'] as Pick<MarksmanOwn, 'phase' | 'attack' | 'neutral' | 'leap'> | undefined;
+  const bag = fight.own['marksman'] as Pick<MarksmanOwn, 'phase' | 'attack' | 'neutral' | 'leap' | 'shots'> | undefined;
   if (!sign || !bag || (bag.phase !== 'tell' && bag.phase !== 'strike')) return;
   if (bag.attack === 'fan' && sign.reserved) {
+    // The reservation survives until flight expiry, but a hit spends the
+    // first glob immediately. Its four neighbours cannot leave this pool.
+    const glob = bag.shots.find(s => s.attack === 'fan' && s.nth === 0);
+    if (!glob || !state.hazards.some(h => h.id === glob.id && h.phase !== 'spent')) return;
     // The wall endpoint is a radius beyond the actual landing centre.
     const disk = bag.neutral.find(s => s.kind === 'circle');
     if (disk?.kind !== 'circle') return;
