@@ -80,7 +80,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
-import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
+import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, fitSiegeLink, isDeadFuseLook, isDeadFusePop, siegeLink } from './dead-fuse';
 import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
@@ -219,6 +219,7 @@ interface Effect {
   py?: number;
   /** The id its item carries where that is not the mark's own count: a keg's blast and the Great Barrel's burst carry their ring's (kegs.ts). */
   itemId?: number;
+  siegeLink?: boolean;
   /**
    * A number: how far from its own place the stack laid it at its birth, in L (stackNumbers; 0, 0 at its own
    * place), fixed for its life: "no number moves after it is born". `fresh`: born (or born again, number())
@@ -2706,6 +2707,7 @@ export class SceneModel {
           for (const look of DEAD_FUSE_LOOKS_LISTED) {
             const fx = this.add(DEAD_FUSE_KIND, look, born, deadFuseLifeTicks(), pop.shape.x, pop.shape.y, 0, 0, pop.shape.r, 0, 0, false);
             fx.itemId = e.hazard;
+            fx.siegeLink = siegeLink(pop);
             fx.since = born;
           }
           break;
@@ -7958,6 +7960,12 @@ export class SceneModel {
       }
     }
     it.t = this.toldShare(h, printed, now, alpha);
+    if (printed?.kind === 'spark' && siegeLink(h)) {
+      // liveAt is the *end* of this harmless mark, not the enemy hit.
+      const at = h.own['at'];
+      if (typeof at === 'number' && at > printed.from) it.t = clamp01((now + alpha - printed.from) / (at - printed.from));
+      fitSiegeLink(it, this.camera);
+    }
     // A spawn mark turns in place over its tell and stands turned through its strike (entry-marks.ts).
     if (spawn) it.angle = spawnMarkTurn(it.t);
     // THE LOCKED RING'S FENCE (fenceOf): on a mark of the ground whose grown circle passes the face, the face
@@ -8451,6 +8459,7 @@ export class SceneModel {
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
     if (fx.said !== undefined) it.state = fx.said;
+    if (fx.siegeLink) fitSiegeLink(it, this.camera);
     return it;
   }
 }
