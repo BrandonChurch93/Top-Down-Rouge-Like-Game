@@ -3,6 +3,7 @@ import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { wingBeat } from './wing-clock';
+import { musterBend, mustering } from './elite-la6';
 
 const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
@@ -24,6 +25,8 @@ export function drakeLanding(item: WorldItem, sink: WorldSink, elapsed: number, 
  * Return a single transform for the picture and its hit silhouette. */
 export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  // The hovering Warlock also enters this regional dispatch before shared elite poses.
+  if (mustering(item)) return musterBend(item, sink);
   const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
   if (item.kind !== 'enemy' || item.look !== drake || item.deadAt !== undefined ||
       (item.form !== 'regular' && item.form !== 'elite' && !recruit) ||

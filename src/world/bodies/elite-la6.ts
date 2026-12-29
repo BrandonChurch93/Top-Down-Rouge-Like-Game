@@ -5,9 +5,41 @@ import { FLAG } from '../sheets/words';
 const fan = 'Fan Shot, elite Skirmisher';
 const spreadRad = views.behaviourAttacks.cards[fan].numbers.raySpread_deg! * Math.PI / 180;
 
+export function mustering(it: WorldItem): boolean {
+  return it.look === 'enemy_la6_brimstone_warlock' && it.card === 'Cinder Muster, Brimstone Warlock';
+}
+
+// EN26: grip at (102,180) on the 506×396 canvas. Swing the spiked head
+// around that hand, then drive the entire grip down as the Thralls rise.
+export function musterBend(it: WorldItem, sink: WorldSink): PictureBend | undefined {
+  const { state, stateSince, until } = it, now = sink.now;
+  if (it.deadAt !== undefined || it.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      stateSince === undefined || until === undefined || now === undefined || now < stateSince || now >= until ||
+      (state !== 'tell' && state !== 'strike' && state !== 'recover')) return;
+  const t = (now - stateSince) / (until - stateSince);
+  const ease = (u: number) => .5 - .5 * Math.cos(Math.PI * Math.min(1, u));
+  const swing = state === 'tell' ? ease(t * 1.5) : state === 'strike' ? 1 : 1 - ease(t);
+  const rap = state === 'tell' ? 0 : state === 'strike' ? ease(t * 4) : 1 - ease(t * 1.7);
+  const angle = -.45 * swing - .18 * rap;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const points = [];
+  for (const y of [0, 62, 134, 180, 228, 296, 396]) {
+    for (const x of [0, 58, 102, 146, 208, 300, 506]) {
+      const weight = x >= 208 || y === 396 ? 0 : y >= 228 ? .45 : 1;
+      const u = x - 102, v = y - 180;
+      points.push({ u: x / 506, v: y / 396,
+        du: weight * ((c - 1) * u - s * v + 16 * swing) / 506,
+        dv: weight * (s * u + (c - 1) * v - 30 * swing + 56 * rap) / 396 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 // The strike cut drives both points forward for Rush. Only the standing
 // cut separates the arms and uncovers the chest for the two-sided finish.
 export function spreadBlades(it: WorldItem): boolean {
+  // The Warlock's barrage strike spends an orb. Muster keeps all three.
+  if (mustering(it)) return true;
   return it.look === 'enemy_la6_dread_champion' && it.card === 'X-Cleave Finish, Dread Champion' &&
     it.state === 'strike';
 }
@@ -22,7 +54,7 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
   const telling = it.state === 'tell' && key.endsWith('/' + it.look + '_tell');
   const fork = telling && it.card === fan && it.look === 'enemy_la6_cinder_acolyte';
-  const spread = spreadBlades(it) && key.endsWith('/' + it.look);
+  const spread = cross && spreadBlades(it) && key.endsWith('/' + it.look);
   if (!lock && !spread && !fork && !(cross && telling)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
