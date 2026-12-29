@@ -16,6 +16,7 @@ import { broodBirth } from '../../world/brood-birth';
 import { slabCoals } from '../../world/wyrm-counter';
 import { blackwoodBomb } from '../../world/blackwood-bomb';
 import { mireBomb } from '../../world/mire-bomb';
+import { mireEdge } from './mire-edge';
 import { wastesBomb } from '../../world/wastes-bomb';
 import { frostBomb } from '../../world/frost-counter';
 import { forgeBomb } from '../../world/forge-bomb';
@@ -1802,6 +1803,7 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   if (it.gives !== undefined) s = cutBy(s, it.gives, it.givePart ?? 'under');
   // The edge of a walled map under a box the app names (kinds.ts, DrawItem.thinIn): its pictures are laid thin in it.
   if (it.thinIn !== undefined) s = thinInBox(s, it.thinIn);
+  if (state && it.kind === 'shape' && it.look === 'plague_mire') s = mireEdge(s, it, state);
   if (painting) painting(true);
   try {
     if (it.kind === 'burst' && isKegLook(it.look)) {
