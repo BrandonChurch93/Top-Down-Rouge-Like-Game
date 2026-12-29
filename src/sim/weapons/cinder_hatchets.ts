@@ -148,7 +148,7 @@ function tick(f: Fire): void {
       h.lastY = e.pos.y;
       // For a guard: a direct hit from the hatchet's place at the tick's start (the side it flew in from, as
       // the Longbow's arrow has it); it pierces when its pierce count is 1 or more, whatever gave it.
-      const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces, arrowWay: atan2(h.dy, h.dx) });
+      const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces, arrowWay: atan2(h.dy, h.dx), castForm: h.form });
       if (h.burn) addBurn(f, e, result.basis);
     }
     // Spending the last hit ends even a full stride. Only that blade
