@@ -1,6 +1,33 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 const ink = 0x100b09;
+type Sink = WorldSink & Pick<PictureSink, 'part'>;
+const queen = 'field-la3/enemy_la3_bloodfen_mosquito_queen_strike';
+const toad = 'field-la3/enemy_la3_toadback_smuggler_strike';
+const beak = { key: queen, left: 205, top: 126, w: 81, h: 74, turn: -.76 };
+const leg = { key: queen, left: 76, top: 150, w: 82, h: 55, turn: -2.60 };
+const foot = { key: toad, left: 204, top: 231, w: 88, h: 50, turn: -.52 };
+
+// Keep each rotated crop inside a disc on the moving front. Its diameter
+// limits both projections even as the limb turns. Pictures bypass cuts.
+function limb(sink: Sink, crop: typeof beak, x: number, y: number, angle: number, front: number,
+  across: number, diameter: number, side: number): boolean {
+  const { key, left, top, w, h, turn } = crop;
+  const art = sink.part && frameInfo(key);
+  if (!sink.part || !art || art.w !== 320 || art.h !== (key === queen ? 206 : 292)) return false;
+  const d = front - diameter / 2;
+  const px = x + d*Math.cos(angle) - across*Math.sin(angle);
+  const py = y + d*Math.sin(angle) + across*Math.cos(angle);
+  if (cutting(sink, px, py, diameter / 2)) return false;
+  const scale = diameter / Math.hypot(w, h);
+  const hw = w*scale/2, hh = h*scale/2;
+  sink.part(key, px, py, art.w*scale, side*art.h*scale, angle + side*turn, 0xffffff, 1,
+    (left+w/2)/art.w, (top+h/2)/art.h, false, px-hw, py-hh, px+hw, py+hh);
+  return true;
+}
 
 // Work back from the leading face. The two axes scale separately so even
 // the first sliver entering the lane contains the entire contact.
@@ -15,15 +42,22 @@ function contact(sink: WorldSink, x: number, y: number, angle: number, depth: nu
 
 // Lance-Beak Dive and each Double-Whine Cross: one needle, forelegs
 // folding towards it. Only the tip breaks the clear strip between them.
-export function swoopLA3(sink: WorldSink, x: number, y: number, angle: number,
+export function swoopLA3(sink: Sink, x: number, y: number, angle: number,
   depth: number, width: number, t: number): void {
   if (!(depth > 0 && width > 0)) return;
   const dab = contact(sink, x, y, angle, depth, width);
   const tuck = Math.sin(Math.PI * t);
-  dab('tri', .169, 0, .324, .093, ink);
-  dab('tri', .19, 0, .259, .042, 0xc5a483);
+  // Level the diagonal proboscis below the wing, then fold the two
+  // jointed legs from the opposite side of the same strike towards it.
+  const needle = Math.min(depth, .50*width);
+  if (needle < .26*width || !limb(sink, beak, x, y, angle, depth/2, 0, needle, 1)) {
+    dab('tri', .169, 0, .324, .093, ink);
+    dab('tri', .19, 0, .259, .042, 0xc5a483);
+  }
   for (const side of [-1, 1]) {
     const off = side * (.325 - .046 * tuck);
+    if (depth >= .26*width && limb(sink, leg, x, y, angle, depth/2 - .075*width, off*width,
+        Math.min(.30*width, depth-.075*width), side)) continue;
     dab('disc', .36, off, .173, .032, ink);
     dab('disc', .36, off, .144, .012, 0xa48165);
     dab('tri', .206, off - side * .021, .155, .084, ink);
@@ -32,12 +66,16 @@ export function swoopLA3(sink: WorldSink, x: number, y: number, angle: number,
 }
 
 // Toad Wheel Leap: speckled ochre wrists and three blunt, spreading pads.
-export function goreLA3(sink: WorldSink, x: number, y: number, angle: number,
+export function goreLA3(sink: Sink, x: number, y: number, angle: number,
   depth: number, width: number, t: number): void {
   if (!(depth > 0 && width > 0)) return;
   const dab = contact(sink, x, y, angle, depth, width);
   const stretch = Math.sin(Math.PI * t);
   for (const side of [-1, 1]) {
+    // The forward webbed foot, stopping before the far wrist.
+    const inset = (.045 - .035*stretch)*width;
+    if (depth >= .26*width && limb(sink, foot, x, y, angle, depth/2 - inset, side*.335*width,
+        Math.min(.31*width, depth-inset), side)) continue;
     const palm = .34 - .045 * stretch;
     dab('disc', palm, side * .335, .181, .099, ink);
     dab('disc', palm, side * .335, .155, .078, 0xbd792b);
