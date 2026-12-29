@@ -1,5 +1,18 @@
 import type { WorldSink } from '../../contracts/world';
 
+// The fan's pink glob sinks into the same black water as the retreat.
+// Only the bubbles subside; the striped damage radius never contracts.
+export function backwashLA3(sink: WorldSink, x: number, y: number, r: number, t: number, still: boolean): void {
+  const age = still ? .5 : Math.max(0, Math.min(1, t));
+  const foam = r * Math.min(1, (1 - age) * 5);
+  trapLA3(sink, x, y, foam, Math.min(1, age * 5), still);
+  const drop = foam * (.10 + .09 * Math.max(0, 1 - age * 8));
+  const cx = x + foam * .24, cy = y - drop;
+  sink.add('disc', cx, cy, drop, drop, 0, 0xb31b60, 1);
+  sink.add('disc', cx, cy, .76*drop, .76*drop, 0, 0xff65af, 1);
+  sink.add('disc', cx-.25*drop, cy-.3*drop, .29*drop, .18*drop, -.5, 0xffe6ef, 1);
+}
+
 // Backwater Submerge: one breach at each of the four original marks.
 // The landing stripes and the retreating wake are separate passes.
 export function trapLA3(sink: WorldSink, x: number, y: number, r: number, t: number, still: boolean): void {

@@ -37,7 +37,7 @@ import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
-import { ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksman-la3';
+import { ACID_BACKWASH, ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksman-la3';
 import { huntHand, orderedWolf, thaneEntry } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
@@ -8765,6 +8765,13 @@ export class SceneModel {
     if (!shot && h.owner === 'boss' && h.phase === 'live' && !it.seen && !isNeutralHazard(h) &&
         this.landCode !== 'LA1' && s.kind === 'circle' && printed?.kind === 'patch' &&
         ((h.card === 'R1' && h.attack === 'Caltrop Spill') || (h.card === 'M3' && h.attack === 'Fall Back'))) {
+      it.spillLand = this.landCode;
+    }
+    // The fan reserved the disk, so the deposited acid has no separate tell print.
+    if (!shot && h.owner === 'boss' && h.attack === ACID_BACKWASH && this.landCode === 'LA3' &&
+        h.phase === 'live' && !it.seen && !isNeutralHazard(h) && s.kind === 'circle') {
+      it.mark = 'patch';
+      it.card = ACID_BACKWASH;
       it.spillLand = this.landCode;
     }
     if (drum) { it.card = ROC_ROLL; it.mark = 'lane'; }

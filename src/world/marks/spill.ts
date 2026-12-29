@@ -8,7 +8,7 @@ import { spillLA5 } from './spill-la5';
 import { spillLA6 } from './spill-la6';
 import { spillLA7 } from './spill-la7';
 import { spillLA8 } from './spill-la8';
-import { trapLA3 } from './trap-la3';
+import { backwashLA3, trapLA3 } from './trap-la3';
 import { trapLA5 } from './trap-la5';
 import { trapLA6 } from './trap-la6';
 import { trapLA8 } from './trap-la8';
@@ -25,7 +25,8 @@ export function spill(it: WorldItem, card: Extract<Card, { kind: 'round' }>, sin
   if (!spillLand || it.kind !== 'hazard' || it.form !== 'live' || it.seen || it.line || it.edges ||
       it.lordMark || card.hole || !(card.r > 0) || liveAt === undefined || endAt === undefined ||
       sink.now === undefined || !(sink.now >= liveAt && sink.now < endAt)) return;
-  const artist = it.card === 'R1' ? caltrops[spillLand] : it.card === 'M3' ? fallBack[spillLand] : undefined;
+  const artist = it.card === 'R1' ? caltrops[spillLand] : it.card === 'M3' ? fallBack[spillLand] :
+    spillLand === 'LA3' && it.card === 'Acid Backwash' ? backwashLA3 : undefined;
   const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
   artist?.(sink, card.x, card.y, card.r, still ? .5 : spent, still);
 }
