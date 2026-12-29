@@ -87,6 +87,10 @@ function standingHook(item: WorldItem, now: number, w: number, h: number, rot: n
   else if (state === 'strike') turn = impact + .48 * ease(t);
   else if (state === (regular ? 'recover' : 'recovery')) turn = (impact + .48) * (1 - ease(t / .72));
   else return;
+  return standingSword(w, h, turn);
+}
+
+function standingSword(w: number, h: number, turn: number): PictureBend {
   const c = Math.cos(turn), s = Math.sin(turn);
   const rows = [[157, 60], [112, 64], [92, 85], [80, 85], [72, 89], [57, 98], [53, 99], [53, 99], [0, 99]] as const;
   const points = rows.flatMap(([y, seam], row) => [192, seam, seam, 0].map((x, col) => {
@@ -97,6 +101,33 @@ function standingHook(item: WorldItem, now: number, w: number, h: number, rot: n
     return { u, v, du: ((c - 1) * dx - s * dy) / Math.abs(w), dv: (s * dx + (c - 1) * dy) / h };
   }));
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 4, points } };
+}
+
+// These unmarked attacks still need a warning when only the upright
+// painting is resident. Undo even the reduced field lean and stretch so
+// the loaded sword or crouch holds still, with the feet on the ground.
+function quietTell(item: WorldItem, now: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const wolf = item.look === 'enemy_la5_snow_stalker';
+  if ((!wolf && item.look !== 'enemy_la5_frost_draugr') || item.card !== (wolf ? cut : hook).heading ||
+      item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined || item.glamour ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      item.stateSince === undefined || item.until === undefined || now < item.stateSince || now >= item.until) return;
+  const height = Math.abs(w)*(wolf ? 95 : 157)/192;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const pins = wolf ? {
+    columns: 4,
+    points: [0, 54, 80, 95].flatMap(y => [0, 66, 150, 192].map(x => {
+      const front = x >= 150 && y < 80 ? 1 : 0;
+      return { u: x/192, v: y/95, du: -.13*height*front*Math.cos(item.angle)/w,
+        dv: .1*(1-y/95) - .13*front*Math.sin(item.angle) };
+    })),
+  } : standingSword(w, height, .85).pins!;
+  for (const p of pins.points) {
+    const x = (p.u-.5+p.du)*w, y = (p.v-1+p.dv)*height;
+    p.du = (c*x+s*y)/w - (p.u-.5);
+    p.dv = (c*y-s*x)/h - (p.v-1);
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins };
 }
 
 // EN18-2 standing cut: keep the hind pads planted and move the ruff,
@@ -126,6 +157,9 @@ function stalkerSpring(item: WorldItem, now: number, w: number, h: number, rot: 
 
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.flags & FLAG.reduceMotion && item.form === 'regular' && item.state === 'tell' &&
+      key === 'field-la5/' + item.look && sink.now !== undefined && w && h)
+    return quietTell(item, sink.now, w, h, rot);
   if (item.look === 'enemy_la5_runecarver') return standingRally(item, sink.now, key, w, h, rot);
   if (item.look === 'enemy_la5_giant_snow_stalker' && item.form === 'giant' &&
       key === 'field-la5/enemy_la5_snow_stalker' && sink.now !== undefined && w && h)
