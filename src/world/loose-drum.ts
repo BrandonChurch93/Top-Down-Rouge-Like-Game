@@ -1,9 +1,8 @@
 import type { WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
 import { drumLanding, LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
-import { chord } from '../sim/boss/role';
 import { stepHz } from '../sim/contract/ticks';
-import { RIDER_PASSING, solidGap, type BossFight, type State } from '../sim/contract/index';
+import { RIDER_PASSING, firstHit, solidGap, solidsOf, type BossFight, type Solid, type State } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
 export type LooseDrum = {
@@ -11,6 +10,23 @@ export type LooseDrum = {
   rolling: { x: number; y: number } | null;
   guide?: { x: number; y: number; angle: number };
 }[];
+
+// Sweep the drum's centre against the fixed scenery expanded by its spine.
+// A pillar becomes a capsule; a slab has two offset sides and two end caps.
+function rollStops(state: State, hx: number, hy: number): Solid[] {
+  const stops: Solid[] = [];
+  for (const solid of solidsOf(state)) {
+    if (solid.class === 'barrier') continue; // A second pushable drum isn't permanent scenery.
+    const s = solid.shape;
+    const cap = (x: number, y: number) => stops.push({ ...solid, shape: { kind: 'capsule', x, y, hx, hy, r: s.r } });
+    if (s.kind === 'circle') cap(s.x, s.y);
+    else for (const side of [-1, 1]) {
+      cap(s.x + side*s.hx, s.y + side*s.hy);
+      stops.push({ ...solid, shape: { ...s, x: s.x + side*hx, y: s.y + side*hy } });
+    }
+  }
+  return stops;
+}
 
 /** Only the signature knows whether the rider has approached a side.
  * Its axis is fixed even if the rider leaves or pushes from the other side. */
@@ -20,16 +36,26 @@ export function looseDrum(fight: BossFight, state?: State): LooseDrum | undefine
   for (const drum of looseDrumOwn(fight).drums) {
     if (!drum.shown) continue;
     const angle = drum.rollsX ? 0 : Math.PI / 2;
-    const line = chord(fight.ring, drum, angle);
+    const half = settingNumber('titan.drum_across_L') / 2;
+    const spine = settingNumber('titan.drum_long_L') / 2 - half;
+    const ring = fight.ring;
+    const cross = Math.abs(drum.rollsX ? drum.y - ring.y : drum.x - ring.x) + spine;
+    const reach = Math.sqrt(Math.max(0, (ring.r - half)**2 - cross**2));
+    const stops = state ? rollStops(state, drum.rollsX ? 0 : spine, drum.rollsX ? spine : 0) : [];
+    const end = (side: number) => {
+      const x = drum.rollsX ? ring.x + side*reach : drum.x;
+      const y = drum.rollsX ? drum.y : ring.y + side*reach;
+      return firstHit(stops, drum.x, drum.y, x, y, half) ?? { x, y };
+    };
+    const a = end(-1), b = end(1);
     const cue: LooseDrum[number] = {
-      x: (line.x0 + line.x1) / 2, y: (line.y0 + line.y1) / 2, length: line.length, angle,
+      x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, length: Math.hypot(b.x - a.x, b.y - a.y), angle,
       rolling: drum.way === 0 ? null : { x: drum.x, y: drum.y },
     };
     cues.push(cue);
     // The rider's aim can point back along the same gold line. Show the
     // push away from the approached side, then follow only the locked roll.
     let way = drum.way;
-    const half = settingNumber('titan.drum_across_L') / 2;
     if (!way && state) {
       const barrier = state.field.barriers?.find(b => b.id === drum.solid);
       if (!barrier || barrier.passing?.includes(RIDER_PASSING)) continue;
@@ -43,7 +69,7 @@ export function looseDrum(fight: BossFight, state?: State): LooseDrum | undefine
     const distance = half + .22;
     const x = drum.x + (drum.rollsX ? way * distance : 0);
     const y = drum.y + (drum.rollsX ? 0 : way * distance);
-    if (Math.hypot(x - cue.x, y - cue.y) + .18 < line.length / 2)
+    if (Math.hypot(x - cue.x, y - cue.y) + .18 < cue.length / 2)
       cue.guide = { x, y, angle: angle + (way < 0 ? Math.PI : 0) };
   }
   return cues.length ? cues : undefined;
