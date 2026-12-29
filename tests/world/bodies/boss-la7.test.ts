@@ -3,6 +3,7 @@ import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { shotPainter } from '../../../src/world/effects/shots';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { levels } from '../../../src/data/index';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -69,6 +70,7 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
   s.fightsDone = [0, 1];
   s.clock.wave = sim.ctx.ticks(data.level('LA7.3').fights[2]!.atS) - 1;
   const locks: number[] = [], fired: number[] = [];
+  let readySide = 0;
   const rearmed = new Set<number>();
   for (let k = 0; k < 540 && fired.length < 3; k++) {
     s.rider.hp = s.rider.maxHp;
@@ -78,6 +80,11 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     if (!e || e.act?.card !== 'M2') continue;
     const { shots, burst } = marksmanOwn(s.boss!);
     const next = shots.find(v => v.attack === 'burst');
+    if (e.act.state === 'tell' && next && s.clock.tick + 1 === next.liveAt) {
+      const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
+      readySide = body.facing;
+      expect(body.angle).toBeCloseTo(Math.atan2(next.y1 - next.y0, next.x1 - next.x0));
+    }
     if (e.act.state === 'strike' && next && s.clock.tick < (next.bent?.from ?? next.liveAt)) {
       const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
       const { sink, parts } = recorder(0, s.clock.tick);
@@ -112,9 +119,16 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
       const shaft = nocked[0]!;
       expect(shaft.rot).toBeCloseTo(Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0));
       expect(parts.filter(p => p.shape === 'diamond' && p.colour === 0xffb339)).toHaveLength(1);
+    } else {
+      const arrow = scene.list(s, 1).find(v => v.kind === 'shot' && v.id === shot.id)!;
+      const flight = recorder(0, s.clock.tick);
+      shotPainter()(arrow, flight.sink);
+      const tip = flight.parts.find(p => p.shape === 'diamond' && p.colour === 0xffb339)!;
+      expect(tip.rot).toBeCloseTo(body.angle);
     }
   }
   expect(locks).toEqual([-1, -1, 1]);
+  expect(readySide).toBe(fired[0]);
   expect(fired).toEqual(locks);
   expect([...rearmed]).toEqual([1, 2]);
 });

@@ -229,10 +229,14 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   if (it.look === 'enemy_la7_lantern_courtier' && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {
-    // Show the newest lock, then fire in lock order. Spent pieces leave the
-    // queue; every remaining piece still carries the original bow mouth.
+    // The rider can cross behind the far arch between locks. Show each
+    // new line, then return the bow to the first release for the second
+    // half of the remaining hold. Never turn with an arrow in flight.
     const { shots, burst } = marksmanOwn(fight);
-    const shot = shots.find(s => s.attack === 'burst' && (it.state === 'strike' || s.nth === burst.shown - 1));
+    const first = shots.find(s => s.attack === 'burst');
+    const latestAt = burst.began + ticksOf((burst.shown - 1) * settingNumber('marksman.burst.gap_s'));
+    const shot = it.state === 'strike' || (first && now - latestAt >= first.liveAt - now)
+      ? first : shots.find(s => s.attack === 'burst' && s.nth === burst.shown - 1);
     if (shot) {
       const dx = (shot.bent?.mx ?? shot.x0) - e.pos.x;
       const dy = (shot.bent?.my ?? shot.y0) - e.pos.y;
@@ -243,8 +247,9 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       // A straight fallback supplies the same endpoints without a bend.
       // Later pieces have their own liveAt, but the arrow has already
       // left the string. Only rearm for the next whole bolt.
-      if (it.state === 'strike' && now < (shot.bent?.from ?? shot.liveAt)) it.lureNocked = true;
-      if (it.state === 'tell' || it.lureNocked) it.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0);
+      const release = shot.bent?.from ?? shot.liveAt;
+      if (it.state === 'strike' && now < release) it.lureNocked = true;
+      if (now <= release) it.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0);
     }
   }
   if (it.look === 'enemy_la6_the_ashen_monarch' && (it.picture === 2 || it.picture === 3) && it.card === 'A6' &&
