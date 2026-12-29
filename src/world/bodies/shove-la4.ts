@@ -17,20 +17,24 @@ function ease(t: number) {
 
 export function shoveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned | FLAG.open) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.leaving | FLAG.stunned | FLAG.open) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;
   const giant = item.form === 'giant' && item.look === 'enemy_la4_giant_sandstone_golem' &&
     item.card === GIANT_SHOVE;
   const regular = item.form === 'regular' && item.look === GOLEM && item.card === CARD &&
     item.pale === undefined && (item.state === 'tell' || item.state === 'strike');
-  if ((giant || regular) && key === 'field-la4/' + GOLEM) {
+  const standing = key === 'field-la4/' + GOLEM;
+  const quiet = item.flags & FLAG.reduceMotion;
+  if (quiet && !(regular && standing && item.state === 'tell')) return;
+  if ((giant || regular) && standing) {
     // Giant warnings can run longer. Regulars use the shifted deadline
     // so a freeze holds the same brace as the dedicated cuts below.
     const t = giant ? (sink.now - item.stateSince) / (item.until - item.stateSince)
       : 1 - (item.until - sink.now) / (item.state === 'tell' ? tell : strike);
     let reach: number;
-    if (item.state === 'tell') reach = -.085 * ease(t * 1.6);
+    // No ground mark: hold the fully braced hoop for the entire quiet tell.
+    if (item.state === 'tell') reach = -.085 * (quiet ? 1 : ease(t * 1.6));
     else if (item.state === 'strike') reach = .19 - .045 * ease(t);
     else if (item.state === 'recovery') reach = .145 * (1 - ease(t));
     else return;

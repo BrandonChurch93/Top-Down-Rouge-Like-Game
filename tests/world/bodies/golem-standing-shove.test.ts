@@ -7,6 +7,44 @@ import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { made, put, standOutStart, step } from '../../sim/weapons/made_loop';
 import { recorder } from '../marks/raster';
 
+it('holds the standing hoop loaded from the first quiet Shield Shove warning to release', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
+  const look = 'enemy_la4_sandstone_golem', key = 'field-la4/' + look;
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const run = made('LA4.2', null);
+  standOutStart(run);
+  const { state, ctx } = run.sim, scene = new SceneModel();
+  scene.setReduceMotion(true);
+  const golem = put(run, look, { x: -.78, y: .46 });
+  const paint = lookFor('enemy', look, 'regular')!;
+  let ticks = 0;
+  for (let n = 0; n < ctx.ticks(6); n++) {
+    const events = step(run);
+    scene.tick(state, events);
+    const row = scene.list(state, .5).find(i => i.kind === 'enemy' && i.id === golem.id)!;
+    if (row.state !== 'tell') continue;
+    const { sink } = recorder(.01, state.clock.tick + .5);
+    sink.picture = (name, _x, _y, w, h, rot, _rgb, alpha, ax, ay, _add, _foot, bend) => {
+      if (name !== key || alpha <= 0) return;
+      const u = (148/192 - ax!) * w, v = (87/175 - ay!) * h;
+      const k = bend ? bendWeight(bend, v) : 0;
+      const x = u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0) - u;
+      const y = u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0) + 88/192*Math.abs(w);
+      expect(x/Math.abs(w)).toBeCloseTo(-.085*golem.act!.dir.x, 5);
+      expect(y/Math.abs(w)).toBeCloseTo(-.085*golem.act!.dir.y, 5);
+      expect(bendWeight(bend!, 0)).toBe(0);
+      ticks++;
+    };
+    paint(row, sink);
+    if (state.clock.tick + 1 === row.until) {
+      expect(ticks).toBe(row.until - row.stateSince!);
+      return;
+    }
+  }
+  throw Error('No completed quiet Shield Shove tell');
+});
+
 it('braces the regular LA4.2 standing shield and drives its hoop through the locked shove', ({ onTestFinished }) => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
   const look = 'enemy_la4_sandstone_golem', key = 'field-la4/' + look;
