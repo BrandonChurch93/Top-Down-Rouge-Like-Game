@@ -1,6 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 
+// The strike cut drives both points forward for Rush. Only the standing
+// cut separates the arms and uncovers the chest for the two-sided finish.
+export function spreadBlades(it: WorldItem): boolean {
+  return it.look === 'enemy_la6_dread_champion' && it.card === 'X-Cleave Finish, Dread Champion' &&
+    it.state === 'strike';
+}
+
 /** The two poses already carry both swords and all three orbs. Light the
  * working edges / focus the leading orb on those cuts, never on the floor. */
 export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
@@ -10,12 +17,13 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   const cross = it.card === 'X-Cleave Finish, Dread Champion' && it.look === 'enemy_la6_dread_champion';
   const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
   const telling = it.state === 'tell' && key.endsWith('/' + it.look + '_tell');
-  if (!lock && !(cross && telling)) return;
+  const spread = spreadBlades(it) && key.endsWith('/' + it.look);
+  if (!lock && !spread && !(cross && telling)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const phase = (now - start) / (end - start);
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
-  // Source pixels on the signed tell canvas, including its lean and stretch.
+  // The Champion's crossed and open poses share a canvas.
   const sx = w / (cross ? 507 : 506), sy = h / (cross ? 314 : 396);
   const unit = Math.min(Math.abs(sx), sy);
   const c = Math.cos(rot), s = Math.sin(rot);
@@ -26,7 +34,7 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   if (cross) {
     // The far blade disappears under the near one. Leave that occlusion
     // and the original ink contour intact. Both edges lock white at W4.
-    const heat = quiet ? 1 : Math.min(1, phase / 0.8);
+    const heat = spread || quiet ? 1 : Math.min(1, phase / 0.8);
     function bevel(ax: number, ay: number, bx: number, by: number) {
       const a = point(ax, ay), b = point(bx, by);
       const dx = b.x - a.x, dy = b.y - a.y;
@@ -35,6 +43,11 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
       sink.add('disc', mx, my, r, 8*unit, angle, 0x701916, 1);
       sink.add('disc', mx, my, r*0.97, 6*unit, angle, 0xff9824, 1);
       sink.add('disc', mx, my, r*(0.35 + 0.58*heat), (2 + 2*heat)*unit, angle, 0xfff9cb, 1);
+    }
+    if (spread) {
+      bevel(113, 166, 199, 227);
+      bevel(353, 170, 490, 203);
+      return;
     }
     bevel(170, 75, 210, 107);
     bevel(248, 130, 287, 158);
