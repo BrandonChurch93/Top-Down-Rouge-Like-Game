@@ -83,6 +83,74 @@ describe('the kit in two parts', () => {
   const behind = (io: KitIo): TwoParts => paint.kitOf(MADE_UP, io, paint.CARD_FREED_AT_RIDE, null, true) as TwoParts;
   const settled = (promise: Promise<unknown>): (() => boolean) => { let done = false; void promise.then(() => { done = true; }, () => { done = true; }); return () => done; };
 
+  it.each([
+    ['defeat', 'art.defeat.knight.sword'],
+    ['defeat', 'art.defeat.knight'],
+    ['victory', 'pennant.victory'],
+  ])('reopens %s before %s arrives, but still waits for the controls', async (page, name) => {
+    const net = gate();
+    const { register, faults } = readRegister({ version: 1, fonts: {}, parts: {
+      [name]: row('painting', { hold: OVER }),
+      controls: row('controls', { hold: OVER }),
+    } });
+    expect(faults).toEqual([]);
+    const kit = paint.kitOf(register, net.io, false, null, true, false, null, () => page);
+    const ready = settled(kit.short!());
+    const drawn = settled(kit.hold!(OVER));
+    await net.turn();
+    expect(ready()).toBe(false);
+    expect(kit.lacks!([at('painting'), at('controls')])).toEqual([at('controls')]);
+    await net.let(at('controls'));
+    expect(ready()).toBe(true);
+    expect(drawn()).toBe(true);
+    expect(net.waiting()).toEqual([at('painting')]);
+    const stamp = kit.stamp();
+    await net.let(at('painting'));
+    expect(kit.stamp()).toBeGreaterThan(stamp);
+    expect(kit.texture(at('painting'))).toBeDefined();
+    expect(net.asked.filter(address => address === at('painting'))).toHaveLength(1);
+  });
+
+  it('starts the first ride with a pending prewarmed keycap, not a pending HUD', async () => {
+    const net = gate();
+    const { register } = readRegister({ version: 1, fonts: {}, parts: {
+      'key.square': row('key', { hold: RUN }),
+      hud: row('hud', { hold: RUN }),
+    } });
+    const kit = paint.kitOf(register, net.io, false, null, true, false, null, () => 'title');
+    kit.warmRide!();
+    expect(net.waiting()).toContain(at('key'));
+    const ready = settled(kit.short!());
+    const field = settled(kit.hold!(RUN, []));
+    await net.turn();
+    expect(ready()).toBe(false);
+    expect(kit.lacks!([at('key'), at('hud')])).toEqual([at('hud')]);
+    await net.let(at('hud'));
+    expect(field()).toBe(true);
+    expect(ready()).toBe(true);
+    expect(net.waiting()).toEqual([at('key')]);
+    expect(kit.tally!(() => 1)).toEqual({ asked: 1, come: 1 });
+    expect(kit.tally!()).toEqual({ asked: 2, come: 1 });
+    await net.let(at('key'));
+    expect(kit.texture(at('key'))).toBeDefined();
+    expect(net.asked.filter(address => address === at('key'))).toHaveLength(1);
+  });
+
+  it('still waits for result paintings and keycaps in a driven capture', async () => {
+    const net = gate();
+    const { register } = readRegister({ version: 1, fonts: {}, parts: {
+      'key.square': row('key', { hold: RUN }),
+      'pennant.victory': row('painting', { hold: OVER }),
+    } });
+    const kit = paint.kitOf(register, net.io, false, null, false, false, null, () => 'victory');
+    const ready = settled(kit.ready);
+    expect(kit.lacks!([at('key'), at('painting')])).toEqual([at('key'), at('painting')]);
+    await net.let(at('key'));
+    expect(ready()).toBe(false);
+    await net.let(at('painting'));
+    expect(ready()).toBe(true);
+  });
+
   it('keeps the fitted Title while a turn is loading, without gating the field on new menu artwork', async () => {
     const net = gate();
     const { register, faults } = readRegister({ version: 1, fonts: {}, parts: {

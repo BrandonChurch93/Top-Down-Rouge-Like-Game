@@ -641,12 +641,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const forgeArt = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge.'))
     .map(([, part]) => addressOf(part.file)) : []);
-  // The Defeat knights and Victory pennant share the over/menus hold,
-  // even on Retry or Next Level. Request them without serializing live
-  // controls behind them. Driven captures still wait for the whole kit.
-  const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
-    .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
+  // The key label and the result controls are separate from these paintings.
+  // Live play can paint them late. Driven captures still need the full kit.
+  const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
+    .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...forgeArt]) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
+  const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address);
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
@@ -730,9 +730,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { toCard?.(texture); } catch { /* resent on restoration */ }
       }
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
-    // The request still owns its slot until completion and stamps the
-    // picture normally. Neither the shared hold nor short() needs to join it.
-    let shown = forgeArt.has(address) ? Promise.resolve() : comes;
+    // Keep the real promise for request sharing, retries and the late repaint.
+    let shown = comes;
     if (opening && address === groundAddress && pageTold === 'title' && !retrying.has(address)) {
       // Join the same first usable picture from take(), short() and hold().
       // A failed decode never counts as a painted ground.
@@ -806,13 +805,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // One held, one that failed or one on its way (taken ahead) is not asked for a second time.
       if (textures.has(address) || faults.includes(address) || coming.has(address)) continue;
       if (cut && !rides.has(address)) { skipped.push(address); continue; }
+      // Don't spend a required slot on a decoration, or join it again below
+      // if warmRide or a previous screen already started the same request.
+      if (background(address)) { void load(io, address); continue; }
       going += 1;
       void load(io, address).then(() => { going -= 1; next(); });
     }
     // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
     if (going === 0 && reached >= queue.length) {
       const come = roundCome;
-      void Promise.all([...coming].filter(([address]) => !retrying.has(address) && !(cut && refitting.has(address))).map(([, wait]) => wait)).then(come);
+      void Promise.all([...coming].filter(([address]) =>
+        !background(address) && !retrying.has(address) && !(cut && refitting.has(address))
+      ).map(([, wait]) => wait)).then(come);
     }
   };
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
@@ -887,6 +891,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
+      if (optionalArt.has(address)) { void load(io, address); return; }
       const tile = optionalTile(address);
       if (tile && coming.has(address)) return;
       // Only a new request can be optional. Never demote a load the ride already needs.
@@ -910,14 +915,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (io === null) return [];
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
-      && !forgeArt.has(address)
+      && !optionalArt.has(address)
       && !(address === groundAddress && preview && coming.has(address))
-      && !(optionalTile(address) && coming.has(address))
-      && !((pageTold === 'defeat' || pageTold === 'victory') && optionalResultArt.has(address)));
+      && !(optionalTile(address) && coming.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
     let asked = 0, come = 0;
     const count = (address: string): void => {
+      // The ride meter weighs work needed for launch. The unweighted debug
+      // tally still reports the actual requests, including outstanding art.
+      if (weight && background(address)) return;
       const arrived = textures.has(address) || faults.includes(address);
       const amount = weight ? weight(address, arrived) : 1;
       asked += amount;
@@ -1101,7 +1108,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map(address => {
         const picture = load(io, address);
         // A successful load changes the paint stamp, including after the rise.
-        return optionalResultArt.has(address) || optionalTiles.has(address) || optionalTile(address) ? undefined : picture;
+        return background(address) || optionalTile(address) ? undefined : picture;
       }));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       // The boot hold can finish after a turn during Ride/Resume. Keep the
@@ -1222,7 +1229,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return coming.get(address);
   };
   const asked: NonNullable<Kit['asked']> = purpose => Promise.all(
-    [...wanted].map(([address, picture]) => purpose === 'launch' && optionalTiles.has(address) ? undefined : picture)
+    [...wanted].map(([address, picture]) => purpose === 'launch' && background(address) ? undefined : picture)
   ).then(() => undefined);
   const card = (send: (picture: Texture) => void): void => {
     toCard = send;

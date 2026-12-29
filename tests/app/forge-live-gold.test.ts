@@ -1,12 +1,17 @@
 import '../ui/fit/limit-loop';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save';
 import { BUY, rankPrice, rowControl } from '../../src/ui/binders/upgrades';
 import { addressOf, COMMITTED } from '../../src/ui/kit-register';
 import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
 
-it('buys Damage with first defeat gold and rides again while the Forge background is pending', async () => {
+it('buys Damage with first defeat gold and rides again while the Forge background is pending', async ({ onTestFinished }) => {
+  // Pixi checks the user agent at import time, even for empty textures in Node 20.
+  if (typeof navigator === 'undefined') {
+    vi.stubGlobal('navigator', { userAgent: '' });
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+  }
   const { Texture, TextureSource } = await import('pixi.js');
   const { kitOf } = await import('../../src/ui/paint');
   const saves = createSaves({ door: memoryDoor(new Map()) });
