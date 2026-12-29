@@ -23,7 +23,7 @@ export function bendWeight(bend: PictureBend, v: number): number {
  * Inside each strip the map is affine, so only ends of rows at the edges and hinges can win. */
 export function bendBounds(bend: PictureBend, x: number, y: number, sx: number, sy: number, rot: number,
   ax = 0.5, ay = 0.5, cut = 0) {
-  if (bend.seated && (bend.dx !== 0 || bend.dy !== 0)) {
+  if (bend.pins || (bend.seated && (bend.dx !== 0 || bend.dy !== 0))) {
     // The foot is cut in original source space, independent of mirroring.
     const end = 1 - Math.max(0, cut);
     if (end <= 0 || !sx || !sy) return { x0: x, y0: y, x1: x, y1: y };
