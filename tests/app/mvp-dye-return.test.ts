@@ -3,14 +3,56 @@ import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { START } from '../../src/ui/binders/land_view';
-import { OUTFITTER } from '../../src/ui/binders/loadout';
+import { OUTFITTER, RIDE_OUT } from '../../src/ui/binders/loadout';
 import { LEVEL_SELECT, STORE } from '../../src/ui/binders/main_menu';
 import { EQUIP, lookControl } from '../../src/ui/binders/outfitter';
-import { BUY, itemOf, tabControl, tileControl } from '../../src/ui/binders/store';
+import { BUY, deedTarget, itemOf, tabControl, tileControl } from '../../src/ui/binders/store';
 import { MAIN_MENU } from '../../src/ui/binders/title';
 import { ENTER } from '../../src/ui/binders/world_map';
-import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { composed, handLimit, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { killKind } from '../../src/sim/contract/state';
 import { browser, turn } from './save/web';
+
+it('resumes in Galaxy dye after clearing its NEW badge and immediately equipping and riding out', async () => {
+  const web = browser(), tab = web.tab(), store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  const deed = 'achievement_slayer_of_hosts', dye = 'dye_galaxy';
+  const options = { window: windowOf('wide'), seed: SEED };
+  const core = createCore({ ...options, saves });
+  await saves.changeAccount(a => { a.records.achievements[deed] = deedTarget(deed)! - 1; });
+  let killed = false;
+  core.onStep = (_, events) => { killed ||= events.some(e => e.type === 'enemyKilled' && killKind(e) === 'kill'); };
+  core.act('menu.title.ride');
+  for (let n = 0; !killed && n < handLimit(); n++) core.step();
+  expect(killed).toBe(true);
+  toDefeat(core);
+  await saves.retry();
+  core.step();
+  expect(saves.account().fresh).toContain(dye);
+  const dyes = tabControl('dyes');
+  for (const id of ['run.result.main_menu', STORE, dyes, tileControl(dye)]) expect(core.act(id), id).not.toBe('none');
+  expect(saves.account().fresh).not.toContain(dye);
+  tab.freeze();
+  await turn();
+  for (const id of ['back', LEVEL_SELECT, ENTER, START, OUTFITTER, dyes, lookControl(dye), EQUIP, 'back', RIDE_OUT]) {
+    expect(core.act(id), id).not.toBe('none');
+  }
+  expect(saves.account().look.Dyes).toBe(dye);
+  const away = core.away()!;
+  void saves.leave(away.state, away.why);
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  expect(fresh.canResume()).toBe(true);
+  expect(fresh.account().look.Dyes).toBe(dye);
+  expect(fresh.account().fresh).not.toContain(dye);
+  const next = createCore({ ...options, saves: fresh });
+  for (const id of [MAIN_MENU, 'resume_card', 'menu.resume.resume']) expect(next.act(id), id).not.toBe('none');
+  expect(next.state()!.meta.start).toEqual(away.state.meta.start);
+});
 
 it('keeps a confirmed dye purchase through immediate tab freeze and lets the new tab equip it', async () => {
   const web = browser(), tab = web.tab(), store = new Map<string, string>();

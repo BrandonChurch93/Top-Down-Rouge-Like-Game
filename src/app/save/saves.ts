@@ -1391,7 +1391,8 @@ export function createSaves(options: SavesOptions): Saves {
     // A Store or Stable tile can be the first write before Buy, Equip and
     // Ride Out. Don't queue them behind a browser lock reply for its NEW tag.
     if (after.fresh.length < before.fresh.length && before.fresh.some(id =>
-      !after.fresh.includes(id) && (before.revealed.includes(id) || before.unlocks.mounts.includes(id)))) return true;
+      !after.fresh.includes(id) && (before.revealed.includes(id) ||
+        before.unlocks.mounts.includes(id) || before.unlocks.cosmetics.includes(id)))) return true;
 
     if (before.loadout?.starter !== after.loadout?.starter || before.loadout?.mount !== after.loadout?.mount ||
         Object.keys(after.look).some(kind => after.look[kind] !== before.look[kind])) return true;
