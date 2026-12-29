@@ -11,6 +11,47 @@ import type { WorldSink } from '../../../src/contracts/world';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
 
+it('keeps the veteran bell on the only breakable staff through the echo and out of the broken hand', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.6');
+    const { state, ctx } = bed;
+    rider.init(state, ctx);
+    const look = 'enemy_la8_chime_caller';
+    const caller = bed.put(look, 'namedElite', { x: 4, y: 0 });
+    for (let i = 0; i < 300 && !caller.act; i++) bed.step();
+    const staff = state.enemies.find(e => e.parent === caller.id)!;
+    const arc = state.hazards.find(h => h.ownerId === caller.id)!;
+    const model = new SceneModel();
+    function read(pose: string, planted: boolean) {
+      const { sink, parts } = recorder(.01, state.clock.tick);
+      const keys: string[] = [];
+      sink.picture = key => { keys.push(key); };
+      for (const row of model.list(state, 1)) if (row.kind === 'enemy') layItem(row, sink);
+      expect(keys.filter(k => k.includes(look))).toEqual([pose]);
+      expect(keys.includes('field-la8/chime_staff')).toBe(planted);
+      expect(parts.some(p => p.shape === 'box' && p.colour === 0xffe3a2 &&
+        p.x < staff.pos.x && p.y < staff.pos.y)).toBe(planted);
+    }
+    read('field-la8/'+look+'_tell', true);
+    bed.step(arc.liveAt - state.clock.tick);
+    read('field-la8/'+look+'_strike', true);
+    bed.step(arc.endAt - state.clock.tick);
+    const echo = state.hazards.find(h => h.ownerId === caller.id && h.phase === 'tell')!;
+    expect(echo.shape).toMatchObject({ kind: 'sector', ...staff.pos });
+    expect(staff.targetable).toBe(true);
+    read('field-la8/'+look+'_tell', true);
+    enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.hp,
+      weapon: state.meta.start.loadout.starter, crit: false });
+    model.tick(state, ctx.takeEvents());
+    expect(echo.phase).toBe('spent');
+    read('field-la8/'+look+'_strike', false);
+    bed.step(caller.act!.until - state.clock.tick);
+    read('field-la8-veteran/'+look, false);
+  } finally { drop(pack); }
+});
+
 it('plants the Bell-Arc at the staff and releases the crossing on cancellation', () => {
   const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
   const look = 'enemy_la8_chime_caller';

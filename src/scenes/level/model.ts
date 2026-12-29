@@ -6081,6 +6081,7 @@ export class SceneModel {
         const pulse = holder?.act;
         if (holder && !holder.gone && pulse?.card === 'Resonant Chime-Staff, Chime Caller' &&
             (pulse.state === 'tell' || pulse.state === 'strike')) {
+          it.flags |= this.veteranBit(state, holder.form);
           it.card = pulse.card;
           it.state = pulse.state;
           it.stateSince = pulse.since;
