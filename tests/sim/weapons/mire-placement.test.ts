@@ -1,0 +1,31 @@
+import { expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { checkRows, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
+
+it('keeps the placed Mire rim and pulse damage when rank, Area and Damage change before opening', () => {
+  const item = 'plague_mire';
+  const [first, second] = checkRows(item);
+  const fx = weaponFixture(item, 1);
+  const { state, slot, ctx } = fx;
+  const centre = still(fx, 0, 0);
+  run(fx, 1);
+  const original = state.shapes.find(s => s.weapon === item)!;
+  if (original.shape.kind !== 'circle') throw Error('Missing pool circle');
+  const { x, y, r } = original.shape;
+  const edge = still(fx, 0, 0);
+  centre.body = edge.body = 'enemy_la3_bog_drowned';
+  edge.pos = { x: x + r + edge.hurtRadius + .1, y };
+  slot.rank = 2;
+  state.build.derived.areaMult = 1.25;
+  state.build.derived.damageMult = 1.5;
+  const wind = ctx.ticks(settingNumber('w_mire_windup_s'));
+  run(fx, wind);
+  const scene = new SceneModel();
+  const painted = () => scene.list(state, 1).filter(q => q.kind === 'shape' && q.look === item);
+  expect(painted().find(q => q.id === original.id)?.size).toBeCloseTo(r);
+  expect(fx.hits.map(h => [h.enemyId, h.amount])).toEqual([[centre.id, rowSetting('w_mire_damage', first!)]]);
+  run(fx, ctx.ticks(rowSetting('w_mire_cooldown_s', second!)), liftMarks);
+  expect(painted().some(q => Math.abs(q.size - r * 1.25) < 1e-6)).toBe(true);
+  expect(fx.hits.at(-1)!.amount).toBeCloseTo(rowSetting('w_mire_damage', second!) * 1.5);
+});
