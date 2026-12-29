@@ -232,13 +232,15 @@ function clusterOf(book: IceBook, bw: number, bh: number, n: number): { short: s
   return { short, high, wide, mirror, ax: p.ax, ay: p.ay, at: (cx) => Math.min(Math.max(cx, cx - bw * HALF + left), cx + bw * HALF - (wide - left)) };
 }
 
+type Cluster = ReturnType<typeof clusterOf>;
+
 /**
  * THE BOX OF A BODY'S OWN ICE on the ground, in L, [x0, y0, x1, y1]: the ice's breadth about the body's middle,
  * from the top of the cluster that body wears to the foot of its row. What is asked of the marks (iceOverMark).
  */
-export function iceBoxOf(book: IceBook, cx: number, cy: number, w: number, h: number, id: number): [x0: number, y0: number, x1: number, y1: number] {
+export function iceBoxOf(book: IceBook, cx: number, cy: number, w: number, h: number, id: number, cluster?: Cluster): [x0: number, y0: number, x1: number, y1: number] {
   const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
-  const c = clusterOf(book, bw, bh, Math.abs(Math.trunc(id)));
+  const c = cluster === undefined ? clusterOf(book, bw, bh, Math.abs(Math.trunc(id))) : cluster;
   return [cx - bw * HALF, foot - bh * GLASS.footBehind - (c === null ? bh : c.high), cx + bw * HALF, foot + bh * GLASS.footBefore];
 }
 
@@ -278,7 +280,7 @@ let askedOf: WorldSink | null = null, answers: Answers | null = null;
  * enemy missile too: the cluster gives way there as well, a known fault of the fallback that ends when the
  * sink has `markOver`); a sink that has neither cannot say, and the ice is laid as outside every mark.
  */
-export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number): boolean {
+export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, cluster?: Cluster): boolean {
   if (sink.markOver === undefined && sink.inMark === undefined) return false;
   const tick = Math.floor(sink.now ?? 0);
   if (askedOf !== sink || answers === null) {
@@ -287,7 +289,7 @@ export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: numb
     if (answers === null) { answers = { tick, by: new Map() }; asked.set(sink, answers); }
   }
   if (answers.tick !== tick) { answers.tick = tick; answers.by.clear(); }
-  const [x0, y0, x1, y1] = iceBoxOf(book, cx, cy, w, h, id);
+  const [x0, y0, x1, y1] = iceBoxOf(book, cx, cy, w, h, id, cluster);
   const known = answers.by.get(id);
   if (known !== undefined && known.x0 === x0 && known.y0 === y0) return known.over;
   let over = false;
@@ -302,6 +304,14 @@ export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: numb
   return over;
 }
 
+// Kept only across the two halves and wash of one body, never across pack changes or ticks.
+type Glass = { book: IceBook; cluster: Cluster; overMark: boolean };
+export function glassForBody(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number): Glass | null {
+  if (!glassStands(book)) return null;
+  const cluster = clusterOf(book, w * (1 + 2 * ICE.pad), h * (1 + 2 * ICE.pad), Math.abs(Math.trunc(id)));
+  return { book, cluster, overMark: iceOverMark(sink, book, cx, cy, w, h, id, cluster) };
+}
+
 /**
  * One layer of the painted ice round a body's box: `behind` the tall cluster (clusterOf; none while the body's
  * ice lies over a danger mark: iceOverMark), laid before the body's own pictures, `before` the panes and then the row (laid after the body and its wash). `back`: the side the
@@ -309,7 +319,7 @@ export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: numb
  * by the pack's own shape of it, its anchor the middle of its foot line, and none leaves the ice's box
  * sideways. Says how many pictures it laid.
  */
-export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, alpha: number, layer: 'behind' | 'before', back: 1 | -1 = -1, end: HoldEnd | null = null): number {
+export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number, alpha: number, layer: 'behind' | 'before', back: 1 | -1 = -1, end: HoldEnd | null = null, glass?: Glass): number {
   if (!(w > 0) || !(h > 0) || !(alpha > 0)) return 0;
   const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
   const n = Math.abs(Math.trunc(id));
@@ -320,8 +330,8 @@ export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number,
   const piece = (short: string, x: number, y: number, tall: number, wide: number, mirror: number, see: number): number => layPiece(sink, book, short, mx, bw, x, y, tall, wide, mirror, alpha * see);
   if (layer === 'behind') {
     // THE CLUSTER GIVES WAY WHERE A MARK IS (iceOverMark): no cluster while any part of this body's ice lies over a danger mark
-    if (iceOverMark(sink, book, cx, cy, w, h, id)) return 0;
-    const c = clusterOf(book, bw, bh, n);
+    if (glass?.overMark ?? iceOverMark(sink, book, cx, cy, w, h, id)) return 0;
+    const c = glass ? glass.cluster : clusterOf(book, bw, bh, n);
     if (c === null || !(alpha > 0)) return 0;
     sink.picture(`${GLASS.part}/${c.short}`, c.at(mx), foot - bh * GLASS.footBehind, c.mirror * c.wide, c.high, 0, WHITE, alpha * GLASS.seeBehind, c.ax, c.ay);
     return 1;
@@ -335,7 +345,8 @@ export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number,
   // the row: aside of the body's middle, before the front foot of a body with one pane and before the back foot of a body with two; its tallest shard (the take's left) outward
   const aside = n % 2 === 1 ? back : -back;
   // over a danger mark the row is thinned (GLASS.rowOnMark): the same answer as the cluster's, asked once a body a tick
-  const see = iceOverMark(sink, book, cx, cy, w, h, id) ? GLASS.seeBefore * GLASS.rowOnMark : GLASS.seeBefore;
+  const over = glass?.overMark ?? iceOverMark(sink, book, cx, cy, w, h, id);
+  const see = over ? GLASS.seeBefore * GLASS.rowOnMark : GLASS.seeBefore;
   laid += piece(GLASS.row, mx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, see);
   return laid;
 }
@@ -404,10 +415,11 @@ export function iceTint(): number {
 }
 
 /** The ice's veil over a rimmed body's own shape: the plan's ice, as see-through as the shaft. */
-export function iceVeil(book: IceBook | null = null, overMark = false): { readonly rgb: number; readonly alpha: number } {
+export function iceVeil(book: IceBook | Glass | null = null, overMark = false): { readonly rgb: number; readonly alpha: number } {
   // in the painted ice the wash is at half (GLASS.wash, the lay BOTH), at the whole strength on a body whose ice lies over
   // a danger mark (GLASS.washOnMark: iceOverMark's answer, its painter's to ask); the code ice's veil is as it was
-  return { rgb: iceBlock().rgb, alpha: glassStands(book) ? ICE.fill * (overMark ? GLASS.washOnMark : GLASS.wash) : ICE.fill };
+  const painted = typeof book === 'function' ? glassStands(book) : book !== null;
+  return { rgb: iceBlock().rgb, alpha: painted ? ICE.fill * (overMark ? GLASS.washOnMark : GLASS.wash) : ICE.fill };
 }
 
 /** One solid shard of the ice's look, as `ICE.shards` lists them. */
@@ -423,10 +435,12 @@ export type IceShard = readonly [at: number, wide: number, long: number, lean: n
  * book, the crystals of code. `end`: where the telling of a long hold's end stands (holdEndAt), null for the
  * ice that stands still; the box the ice is noted by stays the body's own.
  */
-export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole', book: IceBook | null = null, back: 1 | -1 = -1, end: HoldEnd | null = null): void {
-  if (glassStands(book)) {
-    if (half !== 'over') layGlass(sink, book, cx, cy, w, h, id, alpha, 'behind', back, end);
-    if (half !== 'under') layGlass(sink, book, cx, cy, w, h, id, alpha, 'before', back, end);
+export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number, half: IceHalf = 'whole', book: IceBook | Glass | null = null, back: 1 | -1 = -1, end: HoldEnd | null = null): void {
+  const glass = typeof book === 'object' && book !== null ? book : undefined;
+  const frames = typeof book === 'function' ? (glassStands(book) ? book : null) : glass?.book;
+  if (frames) {
+    if (half !== 'over') layGlass(sink, frames, cx, cy, w, h, id, alpha, 'behind', back, end, glass);
+    if (half !== 'under') layGlass(sink, frames, cx, cy, w, h, id, alpha, 'before', back, end, glass);
   } else layCrystals(sink, cx + holdEndShiftL(end, w * (1 + 2 * ICE.pad), id), cy, w, h, id, alpha * holdEndSee(end), ICE.shards, half);
   // the half under a rimmed body is no ice worn yet: its painter tells the box and lays the other half
   if (half === 'under' || !(w > 0) || !(h > 0) || !(alpha > 0)) return;
