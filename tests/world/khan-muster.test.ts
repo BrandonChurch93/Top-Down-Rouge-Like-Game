@@ -119,6 +119,56 @@ it.for([0, 1])('breaks the opposite flank when Outrider %i falls on arrival', (w
   }
 });
 
+it('shatters only the loose ends when the paused second Outrider falls during Broken Flank', ({ onTestFinished }) => {
+  const scene = new SceneModel();
+  register('burst', 'outrider_ribbon', ANY, outriderRibbon());
+  register('burst', 'outrider_snap', ANY, outriderSnap());
+  onTestFinished(() => {
+    unregister('burst', 'outrider_ribbon', ANY);
+    unregister('burst', 'outrider_snap', ANY);
+  });
+  const run = made('LA4.4', null);
+  const { state, ctx } = run.sim;
+  state.due.bossWarning = ctx.data.level('LA4.4').fights.findIndex(f => f.card.includes('Sand-Khan'));
+  run.modules.boss.warning(state, ctx);
+  for (let i = 0; i < ctx.ticks(10); i++) {
+    scene.tick(state, step(run));
+    if (state.boss?.stage === 'fight' && forkOwn(state.boss).riders.length) break;
+  }
+  const fight = state.boss!;
+  const [first, second] = forkOwn(fight).riders;
+  const kill = (id: number) => {
+    const amount = state.enemies.find(e => e.id === id)!.maxHp * 2;
+    expect(run.modules.enemies.damage(state, ctx, {
+      enemyId: id, amount, weapon: state.meta.start.loadout.starter, crit: false,
+    }).killed).toBe(true);
+    scene.tick(state, ctx.takeEvents());
+  };
+  kill(first!);
+  scene.tick(state, step(run));
+  expect(fight.open).toBe(true);
+  // The kill event carries the current position, not the previous interpolated one.
+  const loose = scene.list(state, 1).find(i => i.id === second && i.look === 'outrider_ribbon')!;
+  expect(loose.state).toBe('paused');
+  const live = recorder();
+  outriderRibbon()(loose, live.sink);
+  // The dark under-strokes precede the gold. Exclude staff, cloth and bar.
+  const pieces = (live.parts.length - 4) / 2;
+  expect(pieces).toBeGreaterThan(1);
+  kill(second!);
+  const snap = scene.list(state, 0).find(i => i.id === second && i.look === 'outrider_snap')!;
+  const fall = recorder();
+  outriderSnap()(snap, fall.sink);
+  expect(fall.parts).toHaveLength(2 * pieces);
+  for (let i = 0; i < pieces; i++) {
+    expect(fall.parts[i]!.x).toBeCloseTo(live.parts[i]!.x);
+    expect(fall.parts[i]!.y).toBeCloseTo(live.parts[i]!.y);
+  }
+  scene.tick(state, step(run));
+  expect(forkOwn(fight).snapped).toBe(false);
+  expect(scene.list(state, 0).find(i => i.id === second && i.look === 'outrider_snap')?.state).toBe('paused');
+});
+
 it.each(['Khan', 'last Outrider'])('shows guard and Sun-Disc Flare until the %s falls', target => {
   const packs = ['common', 'la4'].map(p =>
     JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);

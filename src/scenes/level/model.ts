@@ -3258,7 +3258,14 @@ export class SceneModel {
         // The next tick slackens the survivor, not the pieces already in flight.
         if (fallen && state.boss) {
           const fork = forkOf(state.boss, e.tick, 0);
-          if (fork?.riders.includes(e.id)) fallen.ribbonTautAtBreak = fork.taut;
+          if (fork?.riders.includes(e.id)) {
+            fallen.ribbonTautAtBreak = fork.taut;
+            // The second kill can arrive after the opposite link has
+            // already parted. The role drops dead guards on its next step.
+            const role = warlordOwn(state.boss);
+            if (role.paused?.some(p => p.id === e.id && e.tick < p.until)) fallen.ribbonStateAtBreak = 'paused';
+            else if (role.noGlow?.includes(e.id)) fallen.ribbonStateAtBreak = 'brokenFlank';
+          }
         }
         // A lethal blow can remove the Judicator before the scene sees his
         // first strike pose. Only a released Cross, never a cancelled tell.
@@ -4524,6 +4531,7 @@ export class SceneModel {
       if (typeof id !== 'number') continue;
       const e = enemyById(state, id);
       let ribbonTautAtBreak: number | undefined;
+      let ribbonStateAtBreak: DeadBody['ribbonStateAtBreak'];
       let x: number;
       let y: number;
       let size: number;
@@ -4546,13 +4554,15 @@ export class SceneModel {
         size = d.radius;
         t = snapShare(d.at, d.until, now, a);
         ribbonTautAtBreak = d.ribbonTautAtBreak;
+        ribbonStateAtBreak = d.ribbonStateAtBreak;
         look = OUTRIDER_SNAP;
       }
       if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
       const it = this.item(OUTRIDER_KIND, id, x, y, size);
       it.ribbonTautAtBreak = ribbonTautAtBreak;
-      if (e && !e.gone && pausedAt(e, now)) it.state = 'paused';
-      else if (e && !e.gone && warlordOwn(fight).noGlow.includes(id)) it.state = 'brokenFlank';
+      if (ribbonStateAtBreak) it.state = ribbonStateAtBreak;
+      else if (e && !e.gone && pausedAt(e, now)) it.state = 'paused';
+      else if (e && !e.gone && warlordOwn(fight).noGlow?.includes(id)) it.state = 'brokenFlank';
       it.look = look;
       it.x2 = fx;
       it.y2 = fy;

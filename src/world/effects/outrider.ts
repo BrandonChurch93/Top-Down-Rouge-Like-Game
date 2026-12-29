@@ -164,6 +164,15 @@ function piecesOf(long: number, facts: OutriderFacts): number {
   return n < 1 ? 1 : n > OUTRIDER.most ? OUTRIDER.most : n;
 }
 
+// A second kill sheds only the two loose ends, never a new full link.
+function brokenFlank(item: OutriderItem): boolean {
+  return item.state === 'paused' || item.state === 'brokenFlank';
+}
+
+function missingMiddle(i: number, n: number): boolean {
+  return Math.abs((i + .5) / n - .5) < .24;
+}
+
 function ribbonDepth(long: number, tension: number, still: boolean): number {
   const taut = still ? (tension >= 1 ? 1 : 0) : clamp01(tension);
   return long * OUTRIDER.sag * (1 - taut);
@@ -205,7 +214,7 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
       // Under Reduce Motion the settle is a still change: it sags until it is taut.
       const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
       const depth = ribbonDepth(long, item.t, still);
-      const broken = item.state === 'paused' || item.state === 'brokenFlank';
+      const broken = brokenFlank(item);
       const n = Math.max(broken ? 4 : 1, piecesOf(long, facts));
       /** The ribbon at a share of its way from the standard: the straight line, hung down the screen as a cloth hangs. */
       const at = (i: number): Point => {
@@ -218,7 +227,7 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
       // The Jackal moves again before protection returns. Leave the two
       // loose ends visible until the Khan's Broken-Flank stand ends.
       for (let i = 0; i < n; i++) {
-        if (broken && Math.abs((i + .5) / n - .5) < .24) continue;
+        if (broken && missingMiddle(i, n)) continue;
         const a = at(i), b = at(i + 1);
         pieces.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, len: Math.hypot(b.x - a.x, b.y - a.y), rot: Math.atan2(b.y - a.y, b.x - a.x) });
       }
@@ -255,7 +264,8 @@ export function outriderSnap(facts: OutriderFacts = outriderFacts()): (item: Out
     const long = Math.hypot(dx, dy);
     if (!(long > 0) || !Number.isFinite(long)) return;
     const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
-    const n = piecesOf(long, facts);
+    const broken = brokenFlank(item);
+    const n = Math.max(broken ? 4 : 1, piecesOf(long, facts));
     const depth = ribbonDepth(long, item.ribbonTautAtBreak ?? 1, still);
     // the line stood this high over the ground: a shard falls that far at the most, faster as it falls
     const lift = item.size * OUTRIDER.staffTop;
@@ -264,6 +274,7 @@ export function outriderSnap(facts: OutriderFacts = outriderFacts()): (item: Out
     const own = (i: number, salt: number): number => OUTRIDER.least + (1 - OUTRIDER.least) * shareOf(item.id, i * SALTS + salt);
     const shards: { x: number; y: number; len: number; rot: number }[] = [];
     for (let i = 0; i < n; i++) {
+      if (broken && missingMiddle(i, n)) continue;
       const u = (i + 1 / 2) / n;
       const a = sagAt(depth, i / n), b = sagAt(depth, (i + 1) / n);
       const sag = (a + b) / 2;
