@@ -3,7 +3,8 @@
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
-import { num } from './frame';
+import { ticksOf } from '../contract/ticks';
+import { animScale, num } from './frame';
 import { relicHeld } from './stats';
 
 interface WeaponFacts { relic: DataId; element: string; evolvedId: DataId }
@@ -123,7 +124,20 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   if (ready.kind === 'evolve') {
     // The weapon is replaced in its own slot; the relic stays in its slot at its rank (D4). The slot keeps
     // the base weapon's id (exact-rules A1: its identity stays attached) with form 'evolved'.
-    carried(build, ready.from[0]!)!.form = 'evolved';
+    const slot = carried(build, ready.from[0]!)!;
+    slot.form = 'evolved';
+    if (slot.item === 'greatsword') {
+      // Keep the elapsed cooldown fraction, but don't let a fresh side cut
+      // replace Oath's new circle while it can still hit (BALANCE-weapons LR82).
+      const { startAt, nextAt } = slot.own;
+      if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
+        const period = Math.max(num('cooldown_min_s'), num('w_greatsword_cooldown_s_evolved') / build.derived.attackRateMult);
+        const left = (nextAt - now) / (nextAt - startAt);
+        const scale = animScale(period, proseNumber('w_greatsword_cut3_end_s'));
+        const finished = startAt + ticksOf(proseNumber('w_greatsword_cut3_hit_to_s') * scale);
+        slot.own['nextAt'] = Math.max(finished, now + ticksOf(period * left));
+      }
+    }
     return [{ type: 'evolved', item: ready.from[0]!, into: ready.into }];
   }
   // The fused item takes the earlier parent slot; the other slot is emptied (D4).
