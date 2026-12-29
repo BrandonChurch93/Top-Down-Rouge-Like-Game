@@ -20,13 +20,8 @@
 //    "While a beat or a stand is under way the role's phase is 'beat'", the card ''). PICK: a `beat` shows the
 //    singed paw. The self-blast's four keys are in the part and play under a word of their own (`blasted`,
 //    the word the role's stand already carries, bombardier.ts selfBlast), which no item says today.
-//  - Whether a keg of a Keg Lob was thrown: a throw the rider lost him at (Hold Still, a later throw) and a
-//    throw the way-out check cancelled still show the throw's poses, on the kit's own ticks.
-//  - That he has lost the rider (Hold Still, l.94: "It holds the lit keg, sniffing, until the fuse burns its
-//    paw"; l.97, poses 1 and 2). The rules keep the tick (bombardier-la1.ts, HoldStillOwn.lost) and the bag's
-//    phase stays the Keg Lob's tell and strike, so the item says a throw. The three keys of the hunt are in the
-//    part and play under a word of their own (`lost`, asked of the lead for kit/REQUESTS.md on Dec 5, 2026: the
-//    bag's pose from the tick it loses him, `until` the tick the keg drops), which no item says today.
+//  - A throw cancelled by the way-out check still shows the throw's poses. Hold Still is separate:
+//    bossBodyCues says `lost` while the Badger hunts for the rider with the lit keg in its paw.
 import { settingNumber } from '../../../data/index';
 import { bombardierKit } from '../../../sim/boss/bombardier';
 import { buildData } from '../../../sim/contract/data';
@@ -70,7 +65,7 @@ const WINDUP = 'windup';
 const BEAT = 'beat';
 /** The word the role's stand carries for the stun of a blast of his own (bombardier.ts, selfBlast): no item says it today. */
 const BLASTED = 'blasted';
-/** The word asked for the time he has lost the rider and hunts for him, the lit keg in his paw (Hold Still): no item says it today. */
+/** The hunt between a lost throw and the singed paw (Hold Still). */
 const LOST = 'lost';
 /** The clips of his own poses: the throws of a Keg Lob, the singed paw, the first poses of the opening, the sniff. */
 const THROWS = 'lob-throw';

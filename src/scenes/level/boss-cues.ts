@@ -7,6 +7,7 @@ import { runnerOwn } from '../../sim/boss/runner';
 import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
+import { holdStillKept } from '../../sim/boss/bombardier-la1';
 import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
 import { CRACKED_STEP_PLATES_KEY, platesOwn } from '../../sim/boss/breaker-la6';
 import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
@@ -44,6 +45,16 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  if (it.look === 'enemy_la1_powder_badger' && it.card === 'Bo1') {
+    const lost = holdStillKept(fight)?.lost;
+    if (lost !== undefined && lost >= 0) {
+      // Hold Still cancels the next throw, not the rings already in flight.
+      // The same hunt spans their tell and strike, ending at the yelp.
+      it.state = 'lost';
+      it.stateSince = lost;
+      it.until = bombardierOwn(fight).lob.ends;
+    }
+  }
   // Empty Basin snaps to a legal causeway, not the Baron's aim at the rider.
   if (it.card === 'B6' && it.look === 'enemy_la3_the_drowned_baron') {
     const stem = state.hazards.find(h => h.card === 'B6' && h.owner === 'boss' &&
