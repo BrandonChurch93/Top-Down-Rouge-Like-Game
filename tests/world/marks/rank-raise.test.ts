@@ -22,7 +22,7 @@ it('shows the locked Fairy-ring disk on the Graze tick but not its spent birth s
     return scene.list(state, 1);
   };
   while (!weaver.act && state.clock.tick < 200) advance();
-  const disk = state.hazards.find(h => h.ownerId === weaver.id && h.raw > 0)!;
+  const disk = state.hazards.find(h => h.ownerId === weaver.id && (h.raw ?? 0) > 0)!;
   if (disk.shape.kind !== 'circle') throw new Error('missing Fairy-ring disk');
   const { x: cx, y: cy, r } = disk.shape;
   while (state.clock.tick < disk.liveAt - 1) advance(state.rider.pos.x < x + 2.35);

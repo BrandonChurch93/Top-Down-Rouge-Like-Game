@@ -11,7 +11,11 @@ import type { Step } from '../road';
 export const screens = ['credits'] as const;
 
 /** What the Credits show: the names, in their order. */
-export interface CreditsView { names: readonly string[]; cloth?: string }
+export interface CreditsView {
+  names: readonly string[];
+  cloth?: string;
+  reward?: { mount: string; starter?: string };
+}
 /** The view shown today. PICK (game-plan/LEAD-RULINGS.md LR103; game-plan/SCREENS-menus.md l.41): no name is written, so none is shown. */
 export const shownView = (): CreditsView => ({ names: [] });
 
@@ -38,8 +42,8 @@ export function show(elements: LayoutElement[], view: CreditsView, rideMount?: s
   const width = well.box[2]!, height = well.box[3]!;
   const size = Math.min(width * 0.92, height);
   const left = (width - size) / 2, top = (height - size) / 2;
-  // The title kit is menu-only. While a ride remains behind Credits use
-  // the ending's lettering and the same whole mount as the reveal.
+  // The title kit is menu-only. The finale uses the mount from the reveal,
+  // including when View Victory restores it without a live ride.
   if (rideMount) {
     well.children = [
       { name: 'credits title', text_key: 'menu.ending.title', style: 'title', size: size * 0.114,
@@ -62,9 +66,11 @@ export function show(elements: LayoutElement[], view: CreditsView, rideMount?: s
 export const bind: Binder = (elements, ctx) => {
   // Over a paused run (from_settings_paused) the HUD under the dim is the run's own.
   if (ctx.state !== null) bindHud(elements, ctx.state);
-  const award = ctx.state?.stats.lordKilled?.mount;
-  const ride = ctx.state?.meta.start.loadout;
-  show(elements, viewIn<CreditsView>(ctx) ?? shownView(), award || ride?.mount, award ? ride?.starter : undefined);
+  const view = viewIn<CreditsView>(ctx) ?? shownView();
+  if (!ctx.state) return show(elements, view, view.reward?.mount, view.reward?.starter);
+  const award = ctx.state.stats.lordKilled?.mount;
+  const ride = ctx.state.meta.start.loadout;
+  show(elements, view, award || ride.mount, award ? ride.starter : undefined);
 };
 
 /** The button of the first viewing, and where it leads. */

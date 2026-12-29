@@ -98,6 +98,28 @@ describe('the binder of the Credits', () => {
     expect([...each(elements)].some(el => el.part?.startsWith('art.title.'))).toBe(false);
   });
 
+  it('keeps the Gryphon after reopening View Victory, even once the mount reveal is spent', () => {
+    const cloth = 'horse_cloth_midnight_chevrons';
+    const account = {
+      ...emptyKept(), look: { 'Horse Cloth': cloth },
+      loadout: { mount: 'mount_ninth', starter: 'longbow' },
+      pending: [{ run_id: 'dawn', mount: '', land: '', ending: true }],
+      receipts: {
+        dawn: { level: 'LA8.10', mount_awarded_id: 'mount_gryphon' },
+        replay: { level: 'LA1.1', mount_awarded_id: '' },
+      },
+    };
+    const file = fileOf(SCREEN, 'first_viewing');
+    const where = { family: file.shape, moments: [], paused: false, bindings: {} };
+    const view = ROADS[SCREEN]!.view(account, { finale: true }, where);
+    const elements = structuredClone(file.elements);
+    bind(elements, { screen: SCREEN, state: null, file, ui: freshRunUi(), view });
+    expect(named(elements, 'preview rider, mount and weapon')).toMatchObject({
+      picture: composedPicture('mount_gryphon'), starter: 'longbow', wears: cloth,
+    });
+    expect(ROADS[SCREEN]!.view(account, undefined, where)).not.toHaveProperty('reward');
+  });
+
   it('every word is a text key the data holds; and it composes in the four windows, WORLD MAP a control of the finale alone', () => {
     for (const { file } of files) expect(wordFaults(boundBy(bind, SCREEN, file))).toEqual([]);
     const state = runState();

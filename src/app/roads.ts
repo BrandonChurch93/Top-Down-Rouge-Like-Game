@@ -174,7 +174,14 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
     view: (account, was): CreditsShown => {
       const finale = (was as Partial<credits.CreditsRoad> | null | undefined)?.finale === true;
       const cloth = finale && account.look['Horse Cloth'];
-      return { ...credits.shownView(), finale, endingSeen: endingSeen(account), ...(cloth ? { cloth } : {}) };
+      // Mount Won clears pending.mount. View Victory still has the winning receipt until WORLD MAP.
+      const pending = finale ? account.pending?.find(entry => entry.ending) : undefined;
+      const mount = pending && account.receipts[pending.run_id]?.mount_awarded_id;
+      return {
+        ...credits.shownView(), finale, endingSeen: endingSeen(account),
+        ...(cloth ? { cloth } : {}),
+        ...(mount ? { reward: { mount, starter: account.loadout?.starter } } : {}),
+      };
     },
     press: (view, control) => ((view as CreditsShown).finale ? credits.press(view as CreditsShown, control) : null),
     moment: (view, where) => credits.creditsMoment({ finale: (view as CreditsShown).finale, paused: where.paused, endingSeen: (view as CreditsShown).endingSeen }),
