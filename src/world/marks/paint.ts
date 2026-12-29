@@ -1581,10 +1581,11 @@ function hingeStrike(it: WorldItem, lane: Extract<Card, { kind: 'lane' }>, sink:
   return true;
 }
 
-// First Light's second pair is the escape route for beat one. The scene
-// holds its cone at t=0 throughout preview, then advances t at handover.
+// At handover the first frame of the new warning also has t=0. Only
+// standalone marks without the scene's preview flag infer it from time.
 function firstLightPreview(it: WorldItem): boolean {
-  return it.card === 'R6' && it.strikeBeat === 2 && it.form === 'tell' && it.mark === 'cone' && it.t === 0;
+  return it.card === 'R6' && it.strikeBeat === 2 && it.form === 'tell' && it.mark === 'cone' &&
+    (it.firstLightPreview ?? it.t === 0);
 }
 
 function previewCone(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNumbers, w: Widths): void {
