@@ -1923,6 +1923,28 @@ export class SceneModel {
     const strip = viewTop + state.view.base.hudTop * state.view.zoom;
     const laid = this.coveredFigures.length > 0 ? laidBoxOf(it, pointL, this.figuresPt, this.figureBox) : null;
     const edge = laid ? this.edgeUnder(strip, it.x, it.y, laid, cam.x, cam.y, pointL) : strip;
+    // The clear caption sits below the bar. Pushing a killing hit under both can
+    // put it across the fallen lord's head. Prefer the nearer free end of that caption.
+    if (laid && edge > strip && state.boss?.stage === 'dying' && state.boss.enemyId === fx.owner &&
+        fx.anchor === fx.owner && pointL > 0) {
+      const px = pointL / this.screenPxPerPt;
+      const left = cam.x - this.screenWidePt * pointL / 2;
+      const top = cam.y - this.screenTallPt * pointL / 2;
+      const boxes = this.coveredFigures;
+      for (let i = 0; i < boxes.length; i += 4) {
+        if (top + boxes[i + 1]! * px < strip || top + boxes[i + 3]! * px !== edge) continue;
+        const before = left + boxes[i]! * px - laid.x1 - NUMBER_CLEAR_PX * px;
+        const after = left + boxes[i + 2]! * px - laid.x0 + NUMBER_CLEAR_PX * px;
+        for (const x of it.x - before < after - it.x ? [before, after] : [after, before]) {
+          if (x + laid.x0 < left || x + laid.x1 > left + this.screenWidePt * pointL) continue;
+          const beside = this.edgeUnder(strip, x, it.y, laid, cam.x, cam.y, pointL);
+          if (beside >= edge) continue;
+          it.x = x;
+          it.y = Math.max(it.y, beside + over);
+          return;
+        }
+      }
+    }
     // Over a body with a health mark the figure that is pushed down goes BESIDE the mark, never onto it
     // (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "where the top strip pushes it down it goes
     // beside the pill, never onto it"). Both are read from what is LAID (measure.ts, laidBoxOf): where the
