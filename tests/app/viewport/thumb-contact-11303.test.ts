@@ -66,7 +66,7 @@ vi.mock('../../../src/ui/paint', async () => {
 });
 
 
-it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut'])(
+it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut', 'aim after card detail'])(
   'contact lifetime at physical fit: %s', async route => {
   const width = 1024;
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -143,8 +143,37 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
     if (!single) send('down', 3, 960, 384);
     if (!queued) {
       frame();
-      if (!single) send('move', 3, route === 'stationary' ? 949 : 990, 384);
+      if (!single) send('move', 3, route === 'stationary' || route === 'aim after card detail' ? 949 : 990, 384);
       frame();
+    }
+    if (route === 'aim after card detail') {
+      const { xpNeed } = await import('../../../src/sim/cards/xp');
+      expect(state.rider.faceToldDir).toEqual({ x: -1, y: 0 });
+      state.field.gems.push({ id: 1, xp: xpNeed(state.xp.level), tier: 1, pos: { ...state.rider.pos } });
+      for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
+      const tick = state.clock.tick;
+      const card = (position: number) => sink.shown!.controls.find(k => k.id === 'card:' + position && !k.unseen)!.hit;
+      const over = (kind: Parameters<typeof send>[0], position: number) => {
+        const hit = card(position);
+        send(kind, 3, hit.x + hit.width / 2, hit.y + hit.height / 2);
+        frame();
+      };
+      over('move', 1); over('up', 1);
+      over('down', 1);
+      for (let n = 0; n < handLimit() && !c.ui().handDetail; n++) frame();
+      expect(c.ui().handDetail).toEqual({ card: 1 });
+      over('cancel', 1);
+      expect([c.ui().handDetail, state.stats.cards]).toEqual([null, 0]);
+      over('down', 0); over('up', 0);
+      expect(c.ui().handMoment?.name).toBe('choice');
+      const right = card(2), x = right.x + right.width / 2, y = right.y + right.height - 8;
+      send('down', 3, x, y); frame();
+      send('move', 3, x, y - 60);
+      for (let n = 0; n < handLimit() && state.clock.tick === tick; n++) frame();
+      live();
+      expect([state.clock.tick, state.stats.cards, state.rider.steer.x]).toEqual([tick + 1, 1, 1000]);
+      expect(state.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+      return;
     }
     const sword = state.build.weapons[0]!;
     const attack = () => sword.own['attackNo'];
