@@ -60,7 +60,14 @@ export function cueDrop(canvas, add) {
   }
   canvas.addEventListener('dragover', accept);
   canvas.addEventListener('drop', accept);
-  let picker;
+  let picker, fromSound = false, focused = false;
+  function tab(event) {
+    if (event.key !== 'Tab' || !fromSound || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey
+        || event.target !== doc.body || event.repeat) return;
+    event.preventDefault();
+    event.stopPropagation();
+    picker.firstElementChild.focus();
+  }
   function stop() {
     stopped = true;
     sound();
@@ -70,22 +77,41 @@ export function cueDrop(canvas, add) {
   }
   // Mirror the painted Back box in the unused half of the Sound header.
   // A real file input receives the touch; Cancel leaves the panel unchanged.
-  function sound(back) {
+  function sound(back, fromTab = false) {
     if (!back || stopped) {
+      if (picker) doc.defaultView?.removeEventListener('keydown', tab, true);
       picker?.remove();
       picker = undefined;
-      return;
+      focused = false;
+      return false;
     }
+    fromSound = fromTab;
     if (!picker) {
       picker = doc.createElement('label');
       picker.textContent = 'Add music';
-      picker.style.cssText = 'position:fixed;z-index:3;display:grid;place-items:center;transform:translate(-50%,-50%);box-sizing:border-box;background:#30251e;color:#f2e3c6;border:2px solid #af8950;border-radius:6px;box-shadow:inset 0 0 0 2px #201d1c;text-align:center;font:600 14px/1.05 Vollkorn,serif';
+      picker.style.cssText = 'position:fixed;z-index:3;display:grid;place-items:center;transform:translate(-50%,-50%);color:#fff0c9;text-shadow:0 1px 1px #120b03,0 0 3px #120b03;text-align:center;font:700 13px/1.05 Vollkorn,serif;user-select:none;-webkit-tap-highlight-color:transparent';
       const input = doc.createElement('input');
       input.type = 'file';
       input.multiple = true;
       input.accept = '.mp3,.wav,.m4a,.ogg,.flac';
       input.setAttribute('aria-label', 'Add local music files for this tab');
       input.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer';
+      const press = down => {
+        input.parentNode.style.color = down ? '#ffd76a' : '#fff0c9';
+        input.parentNode.style.translate = down ? '0 2px' : '';
+      };
+      input.onpointerdown = () => press(true);
+      input.onpointerup = input.onpointercancel = input.onpointerleave = () => press(false);
+      input.onfocus = () => { focused = input.matches(':focus-visible'); };
+      input.onblur = () => { focused = false; press(false); };
+      input.onkeydown = input.onkeyup = event => {
+        if (event.key !== 'Enter' && event.key !== ' ') {
+          if (event.type === 'keydown' && !event.key.startsWith('Shift')) input.blur();
+          return;
+        }
+        event.stopPropagation();
+        press(event.type === 'keydown');
+      };
       // Return keys to the game rather than leaving an invisible file control
       // focused after the native dialog closes.
       input.oncancel = () => input.blur();
@@ -96,6 +122,7 @@ export function cueDrop(canvas, add) {
       };
       picker.append(input);
       doc.body.append(picker);
+      doc.defaultView?.addEventListener('keydown', tab, true);
     }
     const sx = parseFloat(canvas.style.width) / canvas.width;
     const sy = parseFloat(canvas.style.height) / canvas.height;
@@ -103,6 +130,7 @@ export function cueDrop(canvas, add) {
     picker.style.top = (back.y + back.height / 2) * sy + 'px';
     picker.style.width = Math.max(48, back.width * sx) + 'px';
     picker.style.height = Math.max(44, back.height * sy) + 'px';
+    return focused;
   }
   return Object.assign(stop, { sound });
 }
