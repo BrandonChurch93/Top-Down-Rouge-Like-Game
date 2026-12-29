@@ -149,7 +149,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
 
 function tick(f: Fire): void {
   finishLongbow(f);
-  finishFalcons(f);
+  const incoming = finishFalcons(f);
   // The marks that still stand: a mark ends at its time, or with its foe.
   const marks = ownList<Mark>(f.own, 'marks').filter((m) => m[1] > f.now && foes(f.state).some((e) => e.id === m[0]));
   // The falcons, on timers of their own (the flock's clock is not the volley's).
@@ -172,7 +172,7 @@ function tick(f: Fire): void {
       if (old) old[1] = until;
       else marks.push([target.id, until]);
     },
-  });
+  }, incoming);
   f.own['marks'] = marks;
 
   // The volleys.
