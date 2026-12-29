@@ -101,7 +101,7 @@ export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: 
  * `picked`: the control is drawn as the one picked of its kind (src/ui/compose.ts, `Control.picked`): the tab that is open.
  * `drawn`: where the control is drawn (src/ui/compose.ts, `Control.drawn`): a grid's rows and columns are told by it.
  */
-export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; drawn?: { x: number; y: number; width?: number; height?: number } }
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; brings?: string; drawn?: { x: number; y: number; width?: number; height?: number } }
 
 /**
  * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
@@ -1170,6 +1170,16 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // does, and on no other screen: no other row of the plan's table of the menus names those keys (l.291,
       // the Title and Main: "Arrows/`Tab`"). Floor reader 7's fault 41 of Dec 11, 2026.
       if (intent.stops === true && ![...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen.id)) return 'none';
+      // Down from the selected Bestiary land enters its visible detail
+      // tile. Tab and horizontal steps still traverse the whole rail.
+      if (!intent.tab && !intent.across && intent.step > 0 && BESTIARY_SCREENS.some(id => id === screen.id)) {
+        const from = focus.on(screen, controls);
+        const tile = controls.find(c => c.id === from)?.brings;
+        if (tile && controls.some(c => c.enabled && c.id === tile)) {
+          focus.walk(controls, tile);
+          return 'screen';
+        }
+      }
       // ON THE WORLD MAP THE STOPS ARE THE LANDS, AND THEY CLAMP (the lead's ruling fr7za, (a): "the focus
       // moves over the lands ... the stops clamp, no wrap; the ring lies on plaques alone"). A step picks the
       // land beside the one in focus, as a tap on its plaque does, and the focus is on the land picked

@@ -1103,7 +1103,16 @@ const bindView: Binder = (elements, ctx) => {
  */
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
-  landStrip(named(elements, CHIPS), ctx.file);
+  const strip = named(elements, CHIPS);
+  landStrip(strip, ctx.file);
+  // The first known body can be the lord at the very bottom. Bring its
+  // tile with the land chip only when the detail stands beside the grid.
+  const view = viewIn<BestiaryView>(ctx);
+  if (strip && view?.land && view.opened && view.met.includes(view.opened)) {
+    const chip = kids(strip).find(c => c.name_id === view.land);
+    const shown = tilesOf(elements).find(t => t.id === view.opened);
+    if (chip && shown) chip.brings = shown.tile.name;
+  }
   layPointedRules(elements);
 });
 

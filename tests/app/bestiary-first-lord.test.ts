@@ -1,0 +1,31 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { pressedAt } from '../../src/app/inputs/lists';
+import { forgePage } from './forge-page';
+import { composed } from './helpers';
+import { CONTROLLER, KEYBOARD } from './pause-page';
+
+it.each([KEYBOARD, CONTROLLER])('%s: shows the first recorded lord beside his tile and lets Down reach it from the land chip', device => {
+  const lord = 'enemy_la1_castellan_vane';
+  const p = forgePage('wide', device, lord, { records: { achievements: {}, bestiary: { [lord]: 1 } } });
+  p.press('menu.main.codex');
+  p.press('menu.codex.tab_bestiary');
+  expect(p.picture()).toBe('menu.codex.tab_bestiary');
+  const chip = 'chip_borderland_keep';
+  p.press(chip);
+  expect(p.core.view()).toMatchObject({ opened: lord, land: 'LA1' });
+  expect(p.picture()).toBe(chip);
+  const grid = composed(p.core);
+  const at = pressedAt(chip, grid.controls, {}) ?? {};
+  const shown = composed(p.core, at);
+  const tile = 'tile_castellan_vane';
+  expect(shown.controls.find(c => c.id === tile)).toMatchObject({ unseen: false, enabled: true });
+  expect(shown.controls.find(c => c.id === tile)?.reach).toBeUndefined();
+  p.step('right');
+  expect(p.picture()).toBe('chip_blackwood_weald');
+  p.step('left');
+  p.step('down');
+  expect(p.picture()).toBe(tile);
+  p.confirm();
+  expect(p.core.view()).toMatchObject({ opened: lord, slain: { [lord]: 1 } });
+});
