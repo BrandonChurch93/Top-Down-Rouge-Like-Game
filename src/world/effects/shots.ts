@@ -620,7 +620,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
     if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
-    if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1') {
+    if (item.by === 'enemy_la4_jackal_sun_archer' && (item.card === 'M1' || item.card === 'M4')) {
       // Fire inside the existing head and shaft, not a longer hit or a second trail.
       const head = (len - headLen) / 2;
       const x = at.x + head * cos, y = at.y + head * sin;
