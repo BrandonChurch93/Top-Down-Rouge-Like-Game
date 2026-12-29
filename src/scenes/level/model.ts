@@ -133,6 +133,7 @@ import { lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
+import { EMPTY_BANK_CLAPPER_KEY } from '../../sim/boss/warlord-la3';
 import { PLATFORM_CREW_KEY } from '../../sim/boss/warlord-la5';
 import { BREAK_THE_SQUARE_KEY } from '../../sim/boss/warlord-la8';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
@@ -7848,7 +7849,8 @@ export class SceneModel {
       return;
     }
     // A projected call can be empty even with four raw locks.
-    if (fight.own[PLATFORM_CREW_KEY] || fight.own[BETWEEN_THE_STILTS_KEY] || fight.own[BREAK_THE_SQUARE_KEY]) return;
+    if (fight.own[EMPTY_BANK_CLAPPER_KEY] || fight.own[PLATFORM_CREW_KEY] ||
+        fight.own[BETWEEN_THE_STILTS_KEY] || fight.own[BREAK_THE_SQUARE_KEY]) return;
     for (const key of ROLE_CALL_KEYS) {
       const bag = fight.own[key];
       if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
