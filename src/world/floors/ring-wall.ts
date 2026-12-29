@@ -67,11 +67,9 @@
 //      the knight, the two gates lie left and right. Everywhere else LR277 stands"). A gate whose `dir` lies
 //      nearer a side than the top or the bottom is a side gate. No stake and no banner is laid whose picture,
 //      as it stands whole, lies on that side of the ring and reaches into the gap's rows (RING_GATE.widthL and
-//      the coded gate's two posts, about the ring's middle); the top and the bottom stand as a closed ring's.
-//      PICK, A WORKING STAND-IN AND NOT A LOOK: the sheet holds no picture of a gate seen side on (its three
-//      frames are seen from the front, and a frame is never turned), so until a take of one stands the gate
-//      itself is the coded flat gate of ./ring-gate.ts, barred or unbarred as the rules say, laid first, under
-//      every shade and stake, as strong as the wall stands at its place and fading with what lies.
+//      the two posts, about the ring's middle); the top and the bottom stand as a closed ring's.
+//      Turn the Keep's timber gate onto the band, tips outward. The open halves start at the two
+//      jambs, with the entire clear way between them. Stakes and banners stay upright.
 // It reads the item and the sink's px, asks no clock, changes nothing and keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
@@ -206,7 +204,7 @@ function drawRing(item: WorldItem, sink: WorldSink, rim?: Rim): void {
   const gateTop = !rim && barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) < 0);
   const gateBottom = !rim && barred === null ? undefined : gates.find((g) => upDown(g.dir) && Math.sin(g.dir) >= 0);
   const sideGates = gates.filter((g) => !upDown(g.dir));
-  // A side gate's rows: the clear way and the coded gate's two posts, up and down the screen from the ring's middle.
+  // A side gate's rows: the clear way and the two posts, up and down the screen from the ring's middle.
   const sideHalf = RING_GATE.widthL / 2 + RING_GATE.post.alongL;
   /** Whether what is drawn from (x0, y0) to (x1, y1) lies on a side gate's side of the ring and reaches into its rows. */
   const inSideGate = (x0: number, y0: number, x1: number, y1: number): boolean => {
@@ -358,6 +356,18 @@ function drawRing(item: WorldItem, sink: WorldSink, rim?: Rim): void {
     if (rim) break;
     const share = risen(g.dir) * lying;
     if (share <= 0) continue;
+    const side = Math.cos(g.dir), turn = g.dir + TURN / 4;
+    const x = cx + side * low;
+    if (g.open && openLeft && openRight) {
+      const half = RING_GATE.widthL / 2;
+      sink.picture(named(F.openLeft), x, cy - side * half, openLeft.wL, openLeft.hL, turn, WHITE, share, 1, 1);
+      sink.picture(named(F.openRight), x, cy + side * half, openRight.wL, openRight.hL, turn, WHITE, share, 0, 1);
+      continue;
+    }
+    if (!g.open && barred) {
+      sink.picture(named(F.barred), x, cy, barred.wL, barred.hL, turn, WHITE, share, barred.ax, 1);
+      continue;
+    }
     const faded: Pick<WorldSink, 'add'> = share >= 1 ? sink : { add: (shape, x, y, sx, sy, rot, colour, alpha, ...more) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, ...more) };
     ringGate(faded, { x: cx, y: cy, r }, g);
   }
