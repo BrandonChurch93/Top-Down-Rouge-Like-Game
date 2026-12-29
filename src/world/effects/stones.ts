@@ -407,7 +407,10 @@ export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: nu
     if (item.shape !== 'circle' || !(item.size > 0) || !(partRadiusL > 0)) return;
     const name = STONE_FRAMES[Math.abs(Math.trunc(item.id)) % STONE_FRAMES.length]!;
     const f = book(name);
-    if (!f) return;
+    // The common sheet can return before the optional stone pair.
+    // Never leave just a trace and a shadow without a projectile.
+    const chip = 'body-ice/chunk';
+    if (!f && !book(chip)) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const shade = shadow();
@@ -422,6 +425,23 @@ export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: nu
     // a stone let go: its grit under it (the row O2866); none while the rules list it
     layGrit(item, sink, book, 1 - left, shade.wide > 0 ? shade.tall / shade.wide : 1);
     const rot = ((flown * STONES.turnsASecond + stand) % 1) * TURN;
-    sink.picture(name, item.x, item.y - settingNumber('shot_flight_height_L') * STONES.low, f.wL * k, f.hL * k, rot, WHITE, whole, f.ax, f.ay, false);
+    const y = item.y - settingNumber('shot_flight_height_L') * STONES.low;
+    if (f) {
+      sink.picture(name, item.x, y, f.wL * k, f.hL * k, rot, WHITE, whole, f.ax, f.ay, false);
+      return;
+    }
+    // Match the three split storm strokes on the shipped overhead cuts.
+    // They are paint, not a flash, and turn with the chipped slate.
+    const r = item.size * STONES.share;
+    sink.add('disc', item.x, y, r, r, 0, 0x19191e, whole);
+    sink.picture(chip, item.x, y, 1.94*r, 1.88*r, rot, 0x67615d, whole, .5, .5, false);
+    const axis = rot - TURN/8;
+    const rootX = item.x - .44*r*Math.cos(axis), rootY = y - .44*r*Math.sin(axis);
+    for (let i = -1; i <= 1; i++) {
+      const a = axis + i*.51;
+      const x = rootX + .52*r*Math.cos(a), cy = rootY + .52*r*Math.sin(a);
+      sink.add('diamond', x, cy, 1.6*r, .4*r, a, 0x1655ac, whole);
+      sink.add('diamond', x, cy, 1.26*r, .21*r, a, 0xd5f8ff, whole);
+    }
   };
 }
