@@ -115,6 +115,18 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
     json.frames['first-la1/' + keys[i]] = { ...f, sheet: 0, x, y };
     x += f.w + 2;
   }
+  // The standard lives on its own optional sheet. Its tallest planted pose
+  // fits at 42% without extending the row or moving any of the riders.
+  const standards = bakedCuts(json, bytesOf, {
+    'warchief-standard': ['stand-1', 'dreadstand-1', 'lie-1', 'dreadlie-1'],
+  }, 'first-la1', .42);
+  for (const [key, { img, frame }] of standards ?? []) {
+    if (x + img.width >= pic.width || y + img.height >= pic.height)
+      throw Error('Keep standard exceeds the gate atlas');
+    place(pic, img, x, y, 1);
+    json.frames[key] = { ...frame, sheet: 0, x, y, w: img.width, h: img.height };
+    x += img.width + 2;
+  }
   const bytes = encodeWebp(pic);
   json.parts['first-la1'] = { ...json.parts['command-la1'] };
   json.memoryBytes += base.width * row * 4;
@@ -122,8 +134,7 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
   return { file: base.file, bytes };
 }
 
-function append(json, bytesOf, poses, group, part, scale) {
-  if (json.pack !== 'la1' || json.format !== 'webp' || json.groups?.[group]) return;
+function bakedCuts(json, bytesOf, poses, part, scale) {
   const cuts = new Map();
   for (const [family, keys] of Object.entries(poses)) {
     const prefix = 'body-la1-' + family;
@@ -134,7 +145,7 @@ function append(json, bytesOf, poses, group, part, scale) {
       const edge = json.parts[prefix].edge === 'baked' ? null : json.frames[prefix + '/edge-' + key];
       if (!body || edge === undefined) throw Error('Missing Keep rescue cut: ' + prefix + '/' + key);
       if (edge && edge.sheet !== body.sheet) throw Error('Separate ink sheet: ' + prefix + '/' + key);
-      const [frame, layout] = edge && poses === command ? union(body, edge) : [edge ?? body, null];
+      const [frame, layout] = edge && poses !== rescue ? union(body, edge) : [edge ?? body, null];
       if (!sheets.has(body.sheet)) sheets.set(body.sheet, []);
       sheets.get(body.sheet).push({ key, frame, layers: [body, edge, layout] });
     }
@@ -154,6 +165,13 @@ function append(json, bytesOf, poses, group, part, scale) {
       }
     }
   }
+  return cuts;
+}
+
+function append(json, bytesOf, poses, group, part, scale) {
+  if (json.pack !== 'la1' || json.format !== 'webp' || json.groups?.[group]) return;
+  const cuts = bakedCuts(json, bytesOf, poses, part, scale);
+  if (!cuts) return;
   const tiles = [...cuts].map(([key, { img }]) => ({ key, kind: part, set: key, w: img.width, h: img.height }));
   const layouts = together(tiles, 1, 1024);
   if (layouts.length !== 1) throw Error('Keep rescue atlas overflow');

@@ -8,8 +8,8 @@
    "file": "la1-0.webp",
    "width": 1848,
    "height": 2032,
-   "bytes": 4515110,
-   "sha256": "8ed3cb6c0676a2e4a7ceea05552055f6c4c17c1bce05469368a6556de50b51e0"
+   "bytes": 4540334,
+   "sha256": "1c63dfb20cf9267918f1a931297df236e38a9e234818300c308140a22d2bb577"
   },
   {
    "file": "la1-1.webp",
@@ -39013,6 +39013,62 @@
    "ay": 0.992925,
    "from": [
     "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png"
+   ]
+  },
+  "first-la1/body-la1-warchief-standard/stand-1": {
+   "sheet": 0,
+   "x": 1491,
+   "y": 1897,
+   "w": 34,
+   "h": 109,
+   "wL": 0.812988,
+   "hL": 2.619629,
+   "ax": 0.524444,
+   "ay": 0.997241,
+   "from": [
+    "assets-src/body-la1-warchief-standard/original/t1_standard.png"
+   ]
+  },
+  "first-la1/body-la1-warchief-standard/dreadstand-1": {
+   "sheet": 0,
+   "x": 1527,
+   "y": 1897,
+   "w": 41,
+   "h": 131,
+   "wL": 0.993652,
+   "hL": 3.168848,
+   "ax": 0.534545,
+   "ay": 0.996579,
+   "from": [
+    "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png"
+   ]
+  },
+  "first-la1/body-la1-warchief-standard/lie-1": {
+   "sheet": 0,
+   "x": 1570,
+   "y": 1897,
+   "w": 110,
+   "h": 28,
+   "wL": 2.659375,
+   "hL": 0.675684,
+   "ax": 0.016304,
+   "ay": 0.989305,
+   "from": [
+    "assets-src/body-la1-warchief-standard/original/t2_standard.png"
+   ]
+  },
+  "first-la1/body-la1-warchief-standard/dreadlie-1": {
+   "sheet": 0,
+   "x": 1682,
+   "y": 1897,
+   "w": 95,
+   "h": 27,
+   "wL": 2.283594,
+   "hL": 0.650391,
+   "ax": 0.017405,
+   "ay": 0.994444,
+   "from": [
+    "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png"
    ]
   }
  },
