@@ -84,7 +84,9 @@ it('returns the ring and card detail to the Banish target on Escape', () => ride
 
 it('previews a mouse move during Reroll when the new hand unlocks without picking', () => ride('hover'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover') {
+it('cancels a drag off Reroll and leaves the held card playable after a fresh redraw', () => ride('drag'));
+
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -116,10 +118,10 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
   };
   const key = (code: string, type = 'keydown', repeat = false) =>
     win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code, repeat, shiftKey: false }));
-  const pointer = (kind: 'move' | 'down' | 'up', x: number, y: number) => {
+  const pointer = (kind: 'move' | 'down' | 'up', x: number, y: number, held = false) => {
     const e = Object.assign(new Event('pointer' + kind, { cancelable: true }), {
       pointerType: 'mouse', pointerId: 1, isPrimary: true, clientX: x, clientY: y,
-      movementX: 0, movementY: 0, button: kind === 'move' ? -1 : 0, buttons: kind === 'down' ? 1 : 0,
+      movementX: 0, movementY: 0, button: kind === 'move' ? -1 : 0, buttons: kind === 'down' || held ? 1 : 0,
     });
     Object.defineProperty(e, 'timeStamp', { value: time + 0.1 });
     (kind === 'down' ? canvas : win).dispatchEvent(e);
@@ -132,18 +134,43 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover') {
+    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover' || bare === 'drag') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
-      if (bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover') {
+      if (bare === 'tool' || bare === 'redraw' || bare === 'banish' || bare === 'hover' || bare === 'drag') {
         const { xpNeed } = await import('../../src/sim/cards/xp');
         s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
         const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
         for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
+        if (bare === 'drag') {
+          const at = (id: string) => sink.rendered!.controls.find(k => k.id === id && k.enabled)!.hit;
+          const click = (id: string, release = id) => {
+            const start = at(id), end = at(release);
+            pointer('move', cx(start), cy(start)); frame();
+            pointer('down', cx(start), cy(start)); frame();
+            if (release !== id) { pointer('move', cx(end), cy(end), true); frame(); }
+            pointer('up', cx(end), cy(end)); frame();
+          };
+          click('run.card.tool_hold');
+          click('card:0');
+          const hand = s.run.overlay;
+          if (hand?.kind !== 'hand') throw Error('Expected a hand');
+          expect(s.xp.held).toBe('greatsword');
+          click('run.card.tool_reroll', 'card:1');
+          expect([hand.op, s.charges.reroll, s.stats.cards]).toEqual([1, 1, 0]);
+          click('run.card.tool_reroll');
+          for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) frame();
+          expect([hand.op, s.charges.reroll, hand.cards[0]?.held, s.xp.held]).toEqual([2, 0, true, 'greatsword']);
+          click('card:0');
+          for (let i = 0; i < handLimit() && !s.stats.cards; i++) frame();
+          expect(s.build.weapons.map(w => w.item)).toContain('greatsword');
+          expect([s.stats.cards, s.charges.hold, s.xp.held]).toEqual([1, 1, null]);
+          return;
+        }
         if (bare === 'banish' || bare === 'hover') {
           const tap = (code: string) => { key(code); key(code, 'keyup'); frame(); };
           tap('ArrowRight');

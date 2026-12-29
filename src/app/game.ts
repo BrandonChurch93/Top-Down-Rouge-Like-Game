@@ -4191,9 +4191,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE MOUSE ON A CARD OF THE OPEN HAND chooses at its release on the same card, not at the press
     // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
     // card"; the lead's ruling of Dec 6, 2026, 6:59 PM MT). The card is told by the core's own fact of the focus
-    // (`Core.handFocus`: a card of a hand that takes a press, and nothing else). A tool under the mouse acts at
-    // the press as it did (l.75: "They work as they do today"), and so does a card before the hand takes presses,
-    // which the rules refuse (l.110).
+    // (`Core.handFocus`: a card of a hand that takes a press, and nothing else).
+    // Reroll spends a charge immediately with no confirmation. Use the
+    // same deal-bound release as cards, never a down from the input guard.
+    if (!driven && byMouse && hit?.id === 'run.card.tool_reroll' && core.screen().id === HAND_SCREEN) {
+      const run = core.state()?.run, hand = run?.overlay;
+      if (!pick && e.isPrimary && e.buttons === 1 && run && hand?.kind === 'hand'
+          && run.gateTick >= hand.inputFrom && core.ui().handMoment?.name === 'rest' && core.ui().handMode === 'pick') {
+        pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along, primary: false };
+        handInput.hold(pick, e);
+      }
+      e.preventDefault();
+      return;
+    }
     const checkGlass = byMouse && e.button === MOUSE_LEFT && hit?.id.startsWith('card:')
       && core.screen().id === HAND_SCREEN && (!!fittedMouseSource() || (mouseGlass?.fitted
         && mouseGlass.hand === core.state()?.run.overlay && mouseGlass.deal === handKey()));
@@ -4601,7 +4611,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     if (pick !== null && pick.pointer === e.pointerId) {
-      // Only a release over the original card in the original deal can choose it.
+      // Only a release over the original control in the original deal can choose it.
       const was = pick;
       const silent = passenger?.down ? passenger : null;
       const lift = silent?.down ?? mouseDown;
@@ -4617,6 +4627,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         let hit: ReturnType<typeof controlAt>;
         lookingUpMouseRelease = true;
         try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
+        if (was.id === 'run.card.tool_reroll') {
+          if (e.pointerType === 'mouse' && e.isPrimary && !e.buttons && !barStands()
+              && hit?.id === was.id && handInput.release(was, e, at, hit)) {
+            focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along);
+          }
+          return;
+        }
         // 065 rules 2–3: the lift can be the only sample at the new place.
         // Remember it for Face, not as live travel. Leave hover, steering
         // and the separate Controller lost return point alone.
