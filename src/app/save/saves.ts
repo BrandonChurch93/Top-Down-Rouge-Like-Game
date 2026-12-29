@@ -892,8 +892,8 @@ export function createSaves(options: SavesOptions): Saves {
    * commits is that state and no other.
    */
   let halted = false;
-  /** No write is taken from this page: it reads only, or its loop has thrown. */
-  const refuses = (): boolean => readsOnly() || halted;
+  // A hide during Load saved must not checkpoint the old ride under the new claim.
+  const refuses = (): boolean => readsOnly() || halted || returning;
 
   /**
    * Retry save has found the store answering again and writes memory: until that write is through, the page
@@ -1190,13 +1190,12 @@ export function createSaves(options: SavesOptions): Saves {
   let returning = false;
 
   async function load(got = false): Promise<Opened> {
-    // The return to the saved profile (H7): what a page held beyond the store goes with it.
-    temporaryCode = null;
     returning = movedAway && status === 'cannotSave';
     movedAway = false;
     try {
       await stand(got);
-      await readStore();
+      if (!(await readStore())) return { status, local: 'unreachable', run };
+      temporaryCode = null;
     } finally {
       returning = false;
     }
@@ -1218,84 +1217,100 @@ export function createSaves(options: SavesOptions): Saves {
     return { runId: read.runId, state: read.state, ...(read.revealedLoan ? { revealedLoan: true } : {}), ...(read.resultIds ? { resultIds: read.resultIds } : {}) };
   }
 
-  /** Memory is what the store holds. Nothing is written here. */
-  async function readStore(): Promise<void> {
-    account = newAccount(rules);
-    device = initialSettings(false);
-    activeRun = null;
-    tallies = undefined;
-    run = { kind: 'none' };
-    held = false;
-    unread = undefined;
-    accountKept = null;
-    runKept = null;
-    accountDirty = false;
-    runPending = null;
-    runClearPending = false;
-    runStrays = [];
-    devicePending = false;
+  /** Read through the last ride slot before replacing a temporary profile (H7). */
+  async function readStore(): Promise<boolean> {
+    let nextAccount = newAccount(rules);
+    let nextDevice = initialSettings(false);
+    let holder = token;
+    let nextActive: string | null = null;
+    let nextLocal: LocalAccount = 'new';
+    let nextUnread: Json | undefined;
+    let nextAccountKept: Kept | null = null;
+    let nextRideKept: Kept | null = null;
+    let nextRun: RunRead = { kind: 'none' };
+    let dirty = false;
+    let clear = false;
+    let strays: string[] = [];
     try {
       const deviceText = await door.read(KEY.device);
       const deviceRead = deviceText === null ? undefined : parseJson(deviceText);
       // A device's settings that do not read are the plan's defaults again: nothing earned rides on them.
       const deviceKept = deviceSettingsIn(deviceRead);
-      if (deviceKept !== null) device = { ...device, ...deviceKept };
+      if (deviceKept !== null) nextDevice = { ...nextDevice, ...deviceKept };
 
       // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
-      const holder = await storedHolder();
-      if (tabs === undefined) {
-        token = holder;
-        // A Delete then takes the names of the holders before that one with it, as the holder's own would (`sweep`).
-        counted = countOf(token) ?? counted;
-      }
+      holder = await storedHolder();
       const found = await accountShown(holder);
-      accountKept = found.kept;
+      nextAccountKept = found.kept;
       if (found.kept === null) {
-        local = found.torn ? 'invalid' : 'new';
+        nextLocal = found.torn ? 'invalid' : 'new';
       } else {
         const wrapper = parseJson(found.kept.body);
         const inner = isObject(wrapper) ? wrapper['account'] : undefined;
         const read = readAccount(inner, rules);
         if (read.ok) {
-          account = read.account;
+          nextAccount = read.account;
           const ride = isObject(wrapper) ? wrapper['active_run'] : null;
-          activeRun = typeof ride === 'string' ? ride : null;
-          local = read.migratedFrom === null ? 'loaded' : 'migrated';
+          nextActive = typeof ride === 'string' ? ride : null;
+          nextLocal = read.migratedFrom === null ? 'loaded' : 'migrated';
           // A migrated account is committed only after it was checked whole (readAccount) and is read back (the record's write).
-          accountDirty = read.migratedFrom !== null;
+          dirty = read.migratedFrom !== null;
         } else {
-          local = read.reason;
-          unread = inner;
+          nextLocal = read.reason;
+          nextUnread = inner;
         }
       }
-      held = local === 'invalid' || local === 'newer';
+      const protectedAccount = nextLocal === 'invalid' || nextLocal === 'newer';
 
       // The ride that counts (addendum 015, rule 5): the one under the name of the holder the store names.
-      const ride = await rideUnder(rideName(holder), held ? null : activeRun);
-      runKept = ride.kept;
-      if (!held) {
-        if (activeRun === null || (ride.kept === null && ride.torn.length === 0)) {
+      const ride = await rideUnder(rideName(holder), protectedAccount ? null : nextActive);
+      nextRideKept = ride.kept;
+      if (!protectedAccount) {
+        if (nextActive === null || (ride.kept === null && ride.torn.length === 0)) {
           // No ride under way, or no record of it: nothing to offer. A settled record goes, but for the ended
           // ride of a result left open (`result`): that one stays, at this page's first reading alone, where it
           // is the newest whole record and no torn place lies beside it.
-          const stays = !readBefore && activeRun === null && ride.kept !== null && ride.torn.length === 0 && endedIn(ride.kept.body) !== null;
-          if (!stays && (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0)) runClearPending = true;
-          if (activeRun !== null) { activeRun = null; accountDirty = true; }
+          const stays = !readBefore && nextActive === null && ride.kept !== null && ride.torn.length === 0 && endedIn(ride.kept.body, nextAccount) !== null;
+          clear = !stays && (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0);
+          if (nextActive !== null) { nextActive = null; dirty = true; }
         } else {
           // Rule 8: a whole record of the ride the account names is offered whatever else the name holds; a
           // record of another ride is passed over and removed.
-          run = ride.kept === null ? { kind: 'corrupt', why: 'the ride\'s record does not read whole' } : readRun(ride.kept.body, rules);
-          runStrays = ride.strays;
-          // The count the record holds is the ride's until the page tells another (`counted`).
-          if (run.kind === 'ready') tallies = run.revealedLoan ? { ...run.tallies, revealedLoan: true } : run.tallies;
+          nextRun = ride.kept === null ? { kind: 'corrupt', why: 'the ride\'s record does not read whole' } : readRun(ride.kept.body, rules);
+          strays = ride.strays;
         }
       }
     } catch {
+      if (returning) {
+        // Keep both the playable ride and every pending write. Only another
+        // explicit Load saved may replace them; Retry must not write them back.
+        standChanged();
+        return false;
+      }
       if (!readsOnly()) status = 'cannotSave';
-      local = 'unreachable';
-      held = true;
+      nextLocal = 'unreachable';
     }
+    if (tabs === undefined) {
+      token = holder;
+      counted = countOf(token) ?? counted;
+    }
+    account = nextAccount;
+    device = nextDevice;
+    activeRun = nextActive;
+    run = nextRun;
+    tallies = run.kind !== 'ready' ? undefined : run.revealedLoan ? { ...run.tallies, revealedLoan: true } : run.tallies;
+    local = nextLocal;
+    held = local === 'invalid' || local === 'newer' || local === 'unreachable';
+    unread = nextUnread;
+    accountKept = nextAccountKept;
+    runKept = nextRideKept;
+    accountDirty = dirty;
+    runPending = null;
+    runClearPending = clear;
+    runStrays = strays;
+    devicePending = false;
     readBefore = true;
+    return local !== 'unreachable';
   }
 
   /**
