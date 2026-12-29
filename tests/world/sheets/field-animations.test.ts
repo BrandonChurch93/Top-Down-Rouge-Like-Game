@@ -2,10 +2,14 @@ import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { FIELD_ANIMATIONS, loadPack, warmPack } from '../../../src/world/sheets/load';
 import type { PackJson } from '../../../src/world/sheets/pack';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { firstRideStart } from '../../../src/sim/contract/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { frame, frameInfo, install, leave, SHARED } from '../../../src/world/index';
 
 const load = vi.hoisted(() => vi.fn(async (_: { src: string }) => ({ source: {} })));
 vi.mock('pixi.js', () => ({
-  Assets: { load, unload: async () => {} },
+  Assets: { load, unload: vi.fn(async () => {}) },
   Rectangle: class {},
   Texture: class { destroy() {} },
 }));
@@ -15,6 +19,54 @@ const source = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) a
 const portrait = 'field-la7/enemy_la7_spore_duchess';
 const glove = portrait + '_tell';
 const cap = 'field-la7/lob-cap';
+
+it('keeps Mire strikes off entry and Retry, retries a miss in play and releases the recovered sheet on leave', async () => {
+  const { Assets } = await import('pixi.js');
+  const land = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8'));
+  const common = { pack: SHARED, sheets: [], frames: {}, parts: {}, looks: [] };
+  vi.stubGlobal('document', {});
+  vi.stubGlobal('fetch', async (url: string) => ({
+    ok: true, json: async () => url.includes('/la3/') ? land : common,
+  }));
+  const door = install('/field/', [SHARED, 'la3']);
+  const start = { ...firstRideStart(), firstRun: false, level: 'LA3.1' as const };
+  const state = createSim(start, 5, 'computer', buildModules()).state;
+  const body = 'field-la3/enemy_la3_bog_drowned';
+  const strike = body + '_strike';
+  const file = '/field/la3/field-la3-strikes.webp';
+  const requests: string[] = [];
+  let finish!: () => void;
+  const delayed = new Promise<void>(resolve => { finish = resolve; });
+  load.mockImplementation(async ({ src }) => {
+    if (src.startsWith(file)) {
+      requests.push(src);
+      if (requests.length === 1) { await delayed; throw new Error('interrupted strike sheet'); }
+    }
+    return { source: {} };
+  });
+  const settle = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+  const tend = (tick: number) => door.tend!(start.level, { ...state, clock: { ...state.clock, tick } }, false);
+  try {
+    expect(await door.enter(start.level, undefined, null, false, start)).toBe(true);
+    expect(await door.enter(start.level, undefined, state)).toBe(true);
+    expect(frame(body)).not.toBeNull();
+    expect(frameInfo(strike)).toBeNull();
+    expect(requests).toHaveLength(1);
+    finish();
+    await settle();
+    expect(frameInfo(strike)).toBeNull();
+    tend(ticksOf(2));
+    await settle();
+    expect(requests).toHaveLength(2);
+    expect(frame(strike)).not.toBeNull();
+    expect(await door.enter('LA3.2', undefined, null)).toBe(true);
+    expect(frame(strike)).not.toBeNull();
+    expect(requests).toHaveLength(2);
+    door.leave('LA3.2');
+    expect(frameInfo(strike)).toBeNull();
+    expect(Assets.unload).toHaveBeenCalledWith(requests[1]);
+  } finally { finish(); leave('la3'); leave(SHARED); }
+});
 
 it('warms and loads the same resident field without waiting for the Duchess tell sheet', async () => {
   vi.stubGlobal('document', {});
