@@ -3140,7 +3140,7 @@ export class SceneModel {
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
         // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
-        const line = lineAbout(state, e.tick, e.pos.x, e.pos.y);
+        const line = lineAbout(state, e.tick, e.id, e.pos.x, e.pos.y);
         if (line !== undefined) fx.line = line;
         break;
       }
@@ -9358,17 +9358,13 @@ export class SceneModel {
  * WeaponShape.weapon), read from the rules' list of shapes as it stands on that tick; undefined where none
  * lies there. Today the one such shape is the Blight line's spread (src/sim/weapons/mutation.ts: "the
  * spread's circle about the fallen body, on its one tick", `from` the tick, its middle the kill's place).
- * PICK (the contract gives a death no word for the line that struck at it; the manager's BUILD-47, point 4,
- * and the effects' painter's mail of Dec 4, 2026, 6:27 AM MT, agreed at 6:22 AM by my clock): the shape is
- * known by three things together, a line's id, the tick of the death as its first tick, and the death's own
- * place as the circle's middle, to the number; its radius is not asked. A circle a line lays about the
- * knight (the Blight's puff) is taken for it only where he stands on the fallen body's very place. A spread
- * about a living boss or giant at a step of its health has no death and so no burst: nothing is said there.
- * To undo: drop the call at enemyKilled.
+ * Stunned bodies can die on the same spot. Only the triggering corpse gets the spread;
+ * circles recorded before the source was named still use the position match.
  */
-function lineAbout(state: State, tick: number, x: number, y: number): string | undefined {
+function lineAbout(state: State, tick: number, id: number, x: number, y: number): string | undefined {
   for (const sh of state.shapes ?? NO_SHAPES) {
     if (sh.from !== tick || sh.shape.kind !== 'circle' || !isMutationLine(sh.weapon)) continue;
+    if (sh.spreadFrom !== undefined && sh.spreadFrom !== id) continue;
     if (sh.shape.x === x && sh.shape.y === y) return sh.weapon;
   }
   return undefined;
