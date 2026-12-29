@@ -4266,7 +4266,7 @@ export function createCore(options: CoreOptions): Core {
       held.unshift({ type: 'prompt', prompt: stage, answer: 'cancel' });
       return;
     }
-    if (menu.id === OPENS.buy || menu.id === OPENS.refund) back();
+    if (menu.id === OPENS.buy || menu.id === OPENS.refund || menu.id === 'abandon_confirm') back();
     else if (menu.id === DELETE_SCREENS[0] && menu.moment === deleteMoment('second')) actInMenu(DELETE_CANCEL);
     else clearImportPreview();
   }
