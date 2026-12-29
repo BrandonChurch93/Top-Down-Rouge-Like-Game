@@ -174,6 +174,65 @@ it('retries an undecodable Title drop on the same screen without a second tap', 
   }
 });
 
+it('joins a late exact track on first tap only in the Archon ring that asked for it', async () => {
+  for (const card of ['The Dawn Archon', 'The Huntsman']) {
+    const { door, voices, decodeAudioData } = setup({});
+    const sounds = new HeardSession(door.hear, door.localCues!.tracks);
+    sounds.runBegins(firstRideStart());
+    sounds.event({ type: 'bossWarning', fight: 1, tick: 1, role: 'lord', card });
+    sounds.event({ type: 'ringLocked', fight: 1, tick: 2, role: 'lord' });
+    expect(sounds.loops()).toContain('S020');
+    const canvas = new EventTarget();
+    const stop = cueDrop(canvas, door.localCues!.addFiles);
+    const file = new File([], 'S021.mp3');
+    const read = vi.spyOn(file, 'arrayBuffer');
+    canvas.dispatchEvent(Object.assign(new Event('drop'), { dataTransfer: { types: ['Files'], files: [file] } }));
+    expect(read).not.toHaveBeenCalled();
+    door.tap();
+    if (card === 'The Dawn Archon') {
+      await vi.waitFor(() => expect(door.engine!.sounding('S021')).toBe(true));
+      expect(voices).toHaveLength(1);
+      expect(voices[0]!.loop).toBe(true);
+      expect(decodeAudioData).toHaveBeenCalledOnce();
+      expect(sounds.loops()).toContain('S021');
+      expect(sounds.loops()).not.toContain('S020');
+    } else {
+      expect(read).not.toHaveBeenCalled();
+      expect(sounds.loops()).toContain('S020');
+    }
+    stop();
+  }
+});
+
+it('keeps the playing lord fallback until the exact replacement decodes, without replaying the ring', async () => {
+  const { door, voices, decodeAudioData } = setup({ S020: { file: new File([], 'S020.mp3') } });
+  const sounds = new HeardSession(door.hear, door.localCues!.tracks);
+  const ring = sounds.signal({ trigger: 'ringLocked.lord', key: 'The Dawn Archon' });
+  door.tap();
+  await vi.waitFor(() => expect(door.engine!.sounding('S020')).toBe(true));
+  const stopped = vi.spyOn(voices[0]!, 'stop');
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  decodeAudioData.mockImplementationOnce(async bytes => { await pending; return { bytes }; });
+  canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files: [new File([], 'S021.mp3')] },
+  }));
+  await vi.waitFor(() => expect(decodeAudioData).toHaveBeenCalledTimes(2));
+  expect(door.engine!.sounding('S020')).toBe(true);
+  expect(stopped).not.toHaveBeenCalled();
+  release();
+  await vi.waitFor(() => expect(door.engine!.sounding('S021')).toBe(true));
+  expect(door.engine!.sounding('S020')).toBe(false);
+  expect(stopped).toHaveBeenCalledOnce();
+  expect(voices).toHaveLength(2);
+  for (const cue of ring.fire) expect(sounds.counts()[cue]).toBe(1);
+  sounds.signal({ trigger: 'lordKilled', key: 'The Dawn Archon' });
+  expect(door.engine!.sounding('S021')).toBe(false);
+  stop();
+});
+
 it('routes a dropped Archon track only in the session that received it', () => {
   const { door } = setup({});
   const sounds = new HeardSession(door.hear, door.localCues!.tracks);
