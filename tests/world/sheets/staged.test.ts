@@ -108,29 +108,35 @@ afterEach(() => {
 const TURNS = 12;
 const settle = async (): Promise<void> => { for (let i = 0; i < TURNS; i += 1) await new Promise((done) => { setTimeout(done, 0); }); };
 
-it('skips Wastes perimeter strips on warm and first ride, restoring them for the courtyard', async () => {
-  const land = JSON.parse(readFileSync(join(ROOT, 'public/assets/la4/pack.json'), 'utf8')) as PackJson;
+it.each([
+  ['Wastes', 'la4', 'sand_skitterer'],
+  ['Frostpeak', 'la5', 'frost_draugr'],
+])('skips %s perimeter strips on warm and first ride, restoring them for the courtyard', async (_, pack, enemy) => {
+  const land = JSON.parse(readFileSync(join(ROOT, 'public/assets', pack, 'pack.json'), 'utf8')) as PackJson;
+  const field = pack.toUpperCase() + '.1';
+  const courtyard = pack.toUpperCase() + '.3';
   page(shared, land);
-  const door = install(BASE, [SHARED, 'la4']);
-  const runs = Object.keys(land.frames).filter(key => key.startsWith('walls-la4/run_'));
+  const door = install(BASE, [SHARED, pack]);
+  const runs = Object.keys(land.frames).filter(key => key.startsWith(`walls-${pack}/run_`));
   expect(runs).toHaveLength(8);
   try {
-    door.warm?.('LA4.1');
+    door.warm?.(field);
     await settle();
-    expect(await door.enter('LA4.1')).toBe(true);
-    expect(frameInfo('floor-la4/base')).not.toBeNull();
-    expect(frameInfo('arena-la4/rim_0')).not.toBeNull();
-    expect(frameInfo('field-la4/enemy_la4_sand_skitterer')).not.toBeNull();
+    expect(await door.enter(field)).toBe(true);
+    for (const key of [`floor-${pack}/base`, `props-${pack}/small`, `walls-${pack}/gate`,
+      `arena-${pack}/rim_0`, `field-${pack}/enemy_${pack}_${enemy}`]) {
+      expect(frameInfo(key), key).not.toBeNull();
+    }
     for (const key of runs) {
       const file = land.sheets[land.frames[key]!.sheet]!.file;
-      expect([...asked, ...loaded]).not.toContain(BASE + 'la4/' + file);
+      expect([...asked, ...loaded]).not.toContain(BASE + pack + '/' + file);
       expect(frameInfo(key)).toBeNull();
     }
-    expect(door.missing?.('LA4.1')).toEqual([]);
-    expect(door.missing?.('LA4.3')).toContain('la4');
-    expect(await door.enter('LA4.3')).toBe(true);
+    expect(door.missing?.(field)).toEqual([]);
+    expect(door.missing?.(courtyard)).toContain(pack);
+    expect(await door.enter(courtyard)).toBe(true);
     for (const key of runs) expect(frameInfo(key)).not.toBeNull();
-  } finally { leave('la4'); }
+  } finally { leave(pack); }
 });
 
 describe('fresh Keep opening', () => {
