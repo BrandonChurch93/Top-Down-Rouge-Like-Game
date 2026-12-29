@@ -7,7 +7,7 @@ import { marksmanOwn } from '../../src/sim/boss/marksman';
 import { slagGrooveOwn } from '../../src/sim/boss/marksman-la6';
 import { STEER_GRID, type InputBody } from '../../src/sim/contract/inputs';
 import { fusedBand } from '../../src/world/fused-groove';
-import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import { hold, drop, frameInfo, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { made, step } from '../sim/weapons/made_loop';
 import { shotPainter } from '../../src/world/effects/shots';
@@ -69,7 +69,7 @@ it('sidesteps three Cinder Beads along one bearing and earns the full fused open
         start = now;
         dir = slag.wedge.dir;
       }
-      const rows = model.list(state, .5);
+      const rows = model.list(state, own.shots.some(s => s.liveAt === now) ? 0 : .5);
       const body = rows.find(r => r.kind === 'enemy' && r.id === fight.enemyId)!;
       const rec = recorder(), band = recorder();
       layItem(body, {...rec.sink, now}, undefined, false, state);
@@ -108,6 +108,19 @@ it('sidesteps three Cinder Beads along one bearing and earns the full fused open
         }
         if (age < 0) continue;
         const bolt = rows.find(r => r.kind === 'shot' && r.id === s.id)!;
+        if (age === 0) {
+          // Sample the instant of release, before the fast bolt has settled.
+          const release = recorder();
+          shotPainter(frameInfo)(asWorldItem(bolt), asWorldSink(release.sink));
+          const coal = release.pictures.find(p => p.frame === 'fx-cinder/cinder')!;
+          const rail = rec.parts.find(p => p.shape === 'box' && (p.colour === 0xffb353 || p.colour === 0xd37737))!;
+          const tipX = rail.x + Math.cos(rail.rot)*rail.sx/2;
+          const tipY = rail.y + Math.sin(rail.rot)*rail.sx/2;
+          expect(Math.hypot(coal.x - tipX, coal.y - tipY)).toBeLessThan(coal.sx/2);
+          const sweep = state.hazards.find(h => h.id === s.id)!.shape;
+          if (sweep.kind !== 'capsule') throw Error('missing Cinder Bead sweep');
+          expect(release.parts[0]).toMatchObject({ x: sweep.x0, y: sweep.y0 });
+        }
         expect(bolt.angle).toBeCloseTo(Math.atan2(s.y1 - s.y0, s.x1 - s.x0));
         expect(cut.frame).toContain('arbalester_strike');
         expect(state.rider.safetyUntil).toBeLessThanOrEqual(now);

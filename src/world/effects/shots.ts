@@ -737,6 +737,15 @@ export function shotFacts(item: WorldItem): QuarrelFacts | null {
       return { travelled: item.flown, way: item.angle, muzzle: {
         forward: .7109375 * (77.5 / 175 + .072), up: .8346 * (116 / 192 + .018),
       } };
+    // Cinder Bead: the strike rail ends at (253,61) on the 320x268
+    // Arbalester cut. The first disk is one bolt radius beyond his hurt
+    // circle on the locked ray. Only lift the bolt, not its shadow.
+    if (item.by === 'enemy_la6_ruin_arbalester' && item.card === 'M2') {
+      const offset = settingNumber('enemy_boss_hurt_radius_L') + item.size;
+      return { travelled: item.flown, way: item.angle, muzzle: {
+        forward: 0, up: 1.75 * (268 - 61) / 268 + Math.sin(item.angle) * offset,
+      } };
+    }
     // Sun-Fan S1: the horn bow's grip is 1 L above the feet and .30 L
     // beyond the first swept centre. Settle onto each ray, not the rider.
     if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1')
