@@ -186,6 +186,8 @@ export interface CoreOptions {
    * rules, as before the moment (a still's page, a tool, a test that counts the rules' steps).
    */
   handMoment?: boolean;
+  /** Live canvas reports the first visible Found badge after rendering. */
+  waitForFoundFrame?: boolean;
   /**
    * Whether this core counts the rise of a results screen (kit/addenda/043: "All three are counted from the
    * first picture on which Defeat or Victory stands"): `RunFacts.resultsRise` then says the shares of the
@@ -278,6 +280,7 @@ export interface Core {
    * knight no one steers; the run says so in its start. No screen calls it.
    */
   rideAt(level: string, keptAlive?: boolean): void;
+  foundPresented(state: State): void;
   seedNextRun(seed: number): void;
   queueInputs(inputs: readonly InputEvent[]): void;
   /** A replay is playing: the queued inputs are the only ones the rules get; the devices, the window and a stalled frame give none. */
@@ -3581,7 +3584,7 @@ export function createCore(options: CoreOptions): Core {
     // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
     earnDoors(report.events, stages);
     // The hand that first shows a loan can itself be the last checkpoint before Resume.
-    revealLoan(state);
+    if (!options.waitForFoundFrame || playback) revealLoan(state);
     slay(state, report.events);
     // H5: the Clear is earned before the first fly-in frame. F4 already
     // credited every pickup and closed combat. Finish only the presentation
@@ -4082,11 +4085,8 @@ export function createCore(options: CoreOptions): Core {
    * card is presented to the player, write the reveal flag and add the weapon to the Armoury and Store and
    * Loadout sale regardless of the next action. The first reveal is a permanent fact, not gated by Results. ...
    * do not award the reveal again"), and its NEW badge (LEAD-RULINGS.md LR430, src/app/save/account.ts, `fresh`:
-   * "a thing is NEW from the moment it is revealed"). Written once a weapon, in the step the hand that holds the
-   * loan's card stands open; a weapon revealed before is given no second reveal and no second badge.
-   * PICK (E3 names no tick): "presented" is the step at whose end the hand with the loan's card is the open
-   * overlay, which the screen shows in the picture of that step. A ride played back and a page that reads only
-   * write nothing (exact-rules l.129, H6).
+   * "a thing is NEW from the moment it is revealed"). A live hand can be open but still invisible.
+   * Only a headless or driven step stands for its own picture.
    * A RIDE PLAYED BACK KEEPS THE WORD FOR ITS OWN RESULTS AND WRITES NOTHING (the keeper's row O2690, found by
    * the capture's builder: the live ride ended on the results of a first reveal and its own file played back on
    * the standard ones; tests/app/playback-weapon-revealed.test.ts). PICK (game-plan/GAME-PLAN-exact-rules.md
@@ -4113,6 +4113,11 @@ export function createCore(options: CoreOptions): Core {
       draft.revealed.push(id);
       if (!draft.fresh.includes(id)) draft.fresh.push(id);
     });
+    if (options.waitForFoundFrame) {
+      // The hand checkpoint predates the picture. Keep first-run Results credit even before a pick.
+      saves.counted({ slain, escaped, kills, evolved, fused }, true);
+      void saves.leave(state, 'discovery');
+    }
   }
 
   /**
@@ -4562,6 +4567,9 @@ export function createCore(options: CoreOptions): Core {
     flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     rideAt(level, keptAlive = false) { ride(false, { type: DEED.ride, level, ...firstRideStart(data).loadout }, keptAlive); },
+    foundPresented(state) {
+      if (state === sim?.state && !playback && options.waitForFoundFrame) revealLoan(state);
+    },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) {
