@@ -10,6 +10,11 @@ import { shoveLA4 } from './shove-la4';
 import { shoveLA7 } from './shove-la7';
 
 const shield = 'body-la1-ogre-knight-elite/strike-3';
+const faces = {
+  LA5: ['field-la5/enemy_la5_icebound_huskarl_strike', 189, 123, 38, 66, 100],
+  LA6: ['field-la6/enemy_la6_obsidian_knight_strike', 176, 121, 34, 47, 108],
+  LA8: ['field-la8/enemy_la8_marble_praetor_strike', 141, 94, 68, 38, 75],
+} as const;
 
 // Stamp, punch, lean through, drop the lower corner. The bearer stays planted.
 const keys = [
@@ -43,12 +48,35 @@ export function bracedShove(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
       r*w, r*h, turn + side * angle, colour, 1);
   }
   const ink = 0x160f0c;
+  function painted(land: keyof typeof faces): boolean {
+    const [key, width, left, top, sw, sh] = faces[land];
+    const art = sink.part && frameInfo(key);
+    if (!sink.part || !art || art.w !== width || art.h !== 192 || cutting(sink, cx, cy, .32*r)) return false;
+    const round = land === 'LA5';
+    const w = r * (round ? .162 : .133), h = r * (round ? .256 : .207);
+    const sx = 2*w/sw, sy = 2*h/sh;
+    const ax = (left + sw/2)/width, ay = (top + sh/2)/art.h;
+    // The Huskarl's helmet intrudes into the top-left of the round crop.
+    // Split off the crown of frost, reversing its strip with the heel.
+    if (round) {
+      const split = cy + side*(16*sy - h);
+      sink.part(key, cx, cy, width*sx, side*art.h*sy, turn, 0xffffff, 1, ax, ay, false,
+        cx-w+13*sx, side > 0 ? cy-h : split, cx+w, side > 0 ? split : cy+h);
+      sink.part(key, cx, cy, width*sx, side*art.h*sy, turn, 0xffffff, 1, ax, ay, false,
+        cx-w, side > 0 ? split : cy-h, cx+w, side > 0 ? cy+h : split);
+    } else {
+      sink.part(key, cx, cy, width*sx, side*art.h*sy, turn, 0xffffff, 1, ax, ay, false,
+        cx-w, cy-h, cx+w, cy+h);
+    }
+    return true;
+  }
   if (it.contactLand === 'LA5') {
     // Huskarl: frost clings to the round timber rim, not the iron boss.
     function round(w: number, h: number, colour: number): void {
       sink.add('disc', cx, cy, r*w, r*h, turn, colour, 1);
     }
     round(.179, .276, ink);
+    if (painted('LA5')) return;
     round(.16, .257, 0x80a4b9);
     round(.137, .223, 0xd7f4f8);
     round(.119, .201, 0x644636);
@@ -71,6 +99,7 @@ export function bracedShove(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
     }
     tower(.306, .452, .072, ink);
     tower(.273, .42, .064, ash ? 0x967660 : 0xc29157);
+    if (painted(it.contactLand)) return;
     tower(.211, .364, .052, ash ? 0x29252d : 0x39313a);
     if (ash) {
       // Narrow molten fissures, no wash on the surrounding ground.
