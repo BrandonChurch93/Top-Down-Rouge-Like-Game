@@ -19,7 +19,9 @@ export function wyrmBank(item: WorldItem, sink: WorldSink, base: string, length:
   const p = (now - stateSince) / (until - stateSince);
   const rising = p < .5;
   if (!rising && p < .75) return;
-  const key = (item.picture === 2 ? base.replace('/', '-dread/') : base) + '_tell';
+  const stand = item.picture === 2 ? base.replace('/', '-dread/') : base;
+  const pose = stand + '_tell';
+  const key = frameInfo(pose) ? pose : frameInfo(stand) ? stand : base;
   const cut = frameInfo(key);
   if (!cut) return;
   const scale = length / Math.max(cut.h, cut.w / 1.3);
