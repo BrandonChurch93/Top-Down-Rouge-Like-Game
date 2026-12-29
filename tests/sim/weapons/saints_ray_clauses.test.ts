@@ -89,6 +89,21 @@ function ends(fx: WeaponFixture, ticks: number): Fired[] {
 }
 
 describe('Saint\'s Ray: a body is met by its hurt circle', () => {
+  it('keeps the pass available when a hurt circle clears the tip diagonally', () => {
+    const fx = weaponFixture(ID, first.rank, first.form);
+    const radius = width * HALF;
+    // Each projection overlaps, but the nearest corner is more than a radius away.
+    const gap = radius * (1 - QUARTER);
+    const foe = put(fx, length(first) + gap, -(width * HALF + gap), 0);
+    foe.hurtRadius = radius;
+    run(fx, appearT(fx) + 1);
+    expect(hitsOf(fx, foe)).toHaveLength(0);
+    const dir = facingAngle(fx.state) + CLOCKWISE * TURN / turnT(fx, first);
+    fx.state.rider.pos = { x: foe.pos.x - length(first) * cos(dir), y: foe.pos.y - length(first) * sin(dir) };
+    run(fx, 2);
+    expect(hitsOf(fx, foe).map(h => h.tick)).toEqual([appearT(fx) + 1]);
+  });
+
   it('a body whose circle touches the beam\'s corner behind its root, or the corner past its tip, is hit on the tick the beam appears', () => {
     const r = first;
     const fx = weaponFixture(ID, r.rank, r.form);
