@@ -1,5 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { kitCardNumber } from '../data/index';
+import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { cannonMuzzle } from './bodies/release-la6';
 import { CROSSFIRE_KEY } from '../sim/boss/bombardier-la6';
@@ -65,7 +65,10 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   } else if (look === 'keg_roll') {
     // The scene gives the leading edge and lane half-width. Tumble the
     // square billet inside that width, without rotating its flight path.
-    const cx = x - Math.cos(angle)*size, gy = y - Math.sin(angle)*size;
+    // The live band is clipped at Hammer's front foot until it has
+    // travelled its full depth. At rest the billet sits on that same root.
+    const back = Math.min(it.flown ?? 0, settingNumber('boss_leading_edge_L')) / 2;
+    const cx = x - Math.cos(angle)*back, gy = y - Math.sin(angle)*back;
     const cy = gy - 2*size*KEGS.rollLift;
     const a = angle + (still ? 0 : (it.flown ?? 0)/size);
     sink.add('disc', cx, gy, size, size*.4, 0, ink, .55);

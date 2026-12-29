@@ -5853,7 +5853,12 @@ export class SceneModel {
       }
       for (const h of state.hazards) {
         const roll = rollOf(h);
-        if (roll === null || !(roll.rolls || roll.lies)) continue;
+        if (roll === null) continue;
+        // Hammer sets the billet down at the locked lane root before
+        // swinging. The hazard owner is Cannon, not the launch point.
+        const ingot = h.phase === 'tell' && state.boss?.own['bombardier.la6'] &&
+          bombardierOwn(state.boss).roll.id === h.id;
+        if (!(roll.rolls || roll.lies || ingot)) continue;
         if (roll.lies && bowl && h.ownerId === state.boss?.enemyId && h.mark && now < h.liveAt) {
           const from = h.mark.from;
           snagWindow = clamp01((now + a - from) / Math.max(1, h.liveAt - from));
