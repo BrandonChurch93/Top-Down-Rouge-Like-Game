@@ -181,7 +181,7 @@ function titleWarning(laid: LayoutFile, banner: LayoutElement, gap: number): Sto
   for (const child of banner.children) {
     const b = boxOf(child);
     if (!b) return null;
-    if (child.text_key === SAYS.storage) {
+    if (child.text_key === SAYS.storage || child.text_key === SAYS.other_tab) {
       if (b[2] - trim < b[2] / 2) return null;
       b[2] -= trim;
     } else b[0] -= trim;
@@ -204,7 +204,7 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   if (held === null) return { how: 'none', file: laid, why: 'the form holds no banner' };
   if (laid.elements.some(isDim)) return overPrompt(laid, held.banner);
   const stood = underHeader(laid, held.banner, held.gap);
-  if (stood.how === 'none' && (laid.screen_id === 'loadout' || laid.screen_id === 'upgrades') && trouble === 'storage') {
+  if (stood.how === 'none' && (laid.screen_id === 'loadout' || (laid.screen_id === 'upgrades' && trouble === 'storage'))) {
     return titleWarning(laid, held.banner, held.gap) ?? stood;
   }
   return stood;
