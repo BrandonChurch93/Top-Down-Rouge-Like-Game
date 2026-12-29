@@ -632,6 +632,15 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
     if (item.by === 'enemy_la7_lantern_courtier' && (item.card === 'M1' || item.card === 'M2' || item.card === 'M4')) {
       // Carry the nocked wisp on the actual arrow, never on its trail.
+      const flame = arrowed && book?.(WISPBOLT);
+      if (flame) {
+        // The painted flame occupies the front half of the cut. Lay its
+        // dark feathers back along the shaft, inside the existing lines.
+        const width = 2 * headLen, offset = (len - width) / 2;
+        sink.picture(WISPBOLT, at.x + cos * offset, at.y + sin * offset,
+          width, Math.min(r * QUARREL.shaftWide, width * flame.hL / flame.wL), f.way, WHITE, 1, .5, .5);
+        return;
+      }
       const head = (len - headLen) / 2;
       const x = at.x + head * cos, y = at.y + head * sin;
       sink.add('diamond', x, y, headLen, r * .84, f.way, 0xffb339, 1);
