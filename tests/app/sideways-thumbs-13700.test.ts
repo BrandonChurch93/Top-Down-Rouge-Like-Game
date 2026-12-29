@@ -136,6 +136,36 @@ async function sideways(held: boolean, profile = new Map<string, string>(), upri
   return { c, game, saves, frame, send, point, win, now: () => time };
 }
 
+it('drops a post-blur drag that loses capture before the first thumb reading', async () => {
+  const { c, game, saves, send, frame, point, win } = await sideways(false);
+  await saves.retry();
+  await game.draw(); frame();
+  const ride = point('menu.title.ride');
+  send('down', 9, ride); send('up', 9, ride);
+  for (let i = 0; i < handLimit() && (c.state()?.clock.tick ?? 0) < 6; i++) {
+    if (c.asking() || game.world().entering) await game.draw();
+    frame();
+  }
+  const s = c.state()!;
+  win.dispatchEvent(new Event('blur'));
+  for (let i = 0; i < 120 && !game.controls().some(b => b.id === 'run.pause.resume' && b.enabled); i++) {
+    await game.draw(); frame();
+  }
+  const resume = point('run.pause.resume');
+  send('down', 9, resume); send('up', 9, resume);
+  for (let i = 0; i < 60 && s.run.pause; i++) frame();
+  expect(s.run.pause).toBeNull();
+  send('down', 10, [130, 320]); send('move', 10, [225, 320]);
+  win.dispatchEvent(Object.assign(new Event('lostpointercapture'), {
+    pointerId: 10, pointerType: 'touch', isPrimary: true, buttons: 0,
+  }));
+  frame(); frame();
+  expect(s.rider.steer.x).toBe(0);
+  send('down', 10, [130, 320]); send('move', 10, [225, 320]);
+  send('down', 11, [810, 240]); send('move', 11, [730, 240]); frame();
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+});
+
 it.each(['retry', 'next'] as const)('takes fresh drags during Ride Out loading into the first field step after %s', async route => {
   const { c, game, saves, send, frame, point } = await sideways(false);
   async function tap(id: string) {
