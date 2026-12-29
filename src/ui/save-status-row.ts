@@ -31,6 +31,8 @@ import type { BindContext } from './bind';
 import type { LayoutElement } from './layouts';
 import type { Banner } from './binders/g2/trouble';
 import { viewIn } from './binders/g2/view';
+import { growOwnWords, needOf } from './own-words';
+import { hasWords, words } from './words';
 
 /** The keys of the row's value on a page that saves: the two storage scopes of l.67. */
 export const SCOPE_KEYS: readonly string[] = ['menu.settings.save_ok', 'menu.settings.save_browser'];
@@ -78,6 +80,17 @@ function layScope(value: LayoutElement, ctx: BindContext): void {
 
 /** Lay the save's trouble on the Save status row, or where a page that saves keeps its save; nothing where the screen shows no such row. */
 export function laySaveStatus(elements: LayoutElement[], trouble: Banner | undefined, ctx: BindContext): void {
+  // The blocked form already carries its trouble value, so it bypasses the
+  // normal storage-scope substitution below. Keep the stock line until we
+  // can measure its replacement and make room above the Export button.
+  if (trouble === 'storage' && hasWords('menu.settings.save_backup') && find(elements, el => el.text_key === STATUS_SAYS.storage)) {
+    const scope = find(elements, el => el.text_key === 'menu.settings.save_scope');
+    const hint = words('menu.settings.save_backup');
+    if (scope && needOf(scope, ctx.file, hint)) {
+      scope.text = hint;
+      growOwnWords(elements, ctx.file, el => el === scope);
+    }
+  }
   const value = find(elements, (el) => el.text_key !== undefined && SCOPE_KEYS.includes(el.text_key));
   if (value === null) return;
   if (trouble === undefined) { layScope(value, ctx); return; }
