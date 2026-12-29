@@ -88,13 +88,28 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return { from: -.31*h, to: -.82*h, dx: reach*c + lift*s, dy: reach*s - lift*c };
   }
   if (item.card !== 'Dive, Flier') return;
-  if ((state !== 'tell' && state !== 'strike') || !key.endsWith('/' + drake + '_' + state)) return;
+  const primary = item.form === 'regular' && key === 'field-la6/' + drake;
+  if ((state !== 'tell' && state !== 'strike') || (!primary && !key.endsWith('/' + drake + '_' + state))) return;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
   const t = now - stateSince, duration = until - stateSince;
   // The committed dive can lose targetability before the claws reach the disk.
   if (item.flags & FLAG.untargetable && !(state === 'strike' && t < descent)) return;
   const c = Math.cos(rot), s = Math.sin(rot);
+  // The regular row can arrive without an air pose. Lift the entire
+  // resident cut above its ground shadow, retaining the wing hinges and
+  // crediting any lift the field already supplied.
+  const raised = Math.max(0, item.y - y);
+  const lift = primary ? Math.max(0, .42*Math.abs(w)/1.3 - raised) : 0;
+  function aloft(bend: PictureBend, rise: number): PictureBend {
+    if (!rise) return bend;
+    const du = -rise*s/w, dv = -rise*c/h;
+    const points = [];
+    for (const v of [0, .28, .65, .74, 1]) {
+      points.push({ u: 0, v, du, dv }, { u: 1, v, du, dv });
+    }
+    return { ...bend, pins: { columns: 2, points } };
+  }
   if (state === 'tell') {
     // W1 lift the spars, W2 bank back, W3 hold the swept wing above
     // the lowered muzzle. The claws and jaw below the shoulder stay put.
@@ -104,17 +119,17 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
     const tuck = ease(Math.max(0, 3*p - 2));
     const u = w*(.032*up - .16*bank + .037*tuck);
     const v = h*(-.25*up + .11*bank + .095*tuck);
-    return { dx: u*c - v*s, dy: u*s + v*c, from: -.26*h, to: -.72*h };
+    return aloft({ dx: u*c - v*s, dy: u*s + v*c, from: -.26*h, to: -.72*h }, lift*up);
   }
   if (t < descent) {
     // field-motion lifts the entire air pose until the exact tick the
     // landing goes live. Spend that *actual* lift progressively; give the
     // jaw and feet the full descent and let the high wing tips lag behind.
     const p = t/descent;
-    const drop = Math.max(0, item.y - y)*p*p;
+    const drop = (raised + lift)*p*p;
     const snap = .073*Math.abs(w)*Math.sin(Math.PI*p);
-    return { dx: snap*Math.cos(item.angle), dy: drop + snap*Math.sin(item.angle)*.36,
-      from: -2.5*h, to: -.35*h };
+    return aloft({ dx: snap*Math.cos(item.angle), dy: drop + snap*Math.sin(item.angle)*.36,
+      from: -2.5*h, to: -.35*h }, lift);
   }
   // On contact the field anchor is already grounded. Only the wings
   // overshoot and fold; never replay the hit on a recovery strike cut.
