@@ -38,6 +38,29 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
   const tell = state === 'tell';
   const raise = Math.sin(Math.min(1, t * 1.35) * Math.PI / 2);
   const snap = (1 - t) ** 2;
+  if (card === 'Sunburst Split-Orb, Sun-Priestess' && look === 'enemy_la4_sun_priestess') {
+    // The 252 × 320 tell already holds the palm high. Start below that
+    // pose, then extend along the locked bolt, never tracking the rider.
+    const lift = Math.min(1, t * 4);
+    const draw = Math.sin(Math.PI * Math.min(1, t * 1.6));
+    const reach = Math.max(0, Math.min(1, (t - .45) * 3));
+    const recoil = Math.sin(Math.PI * Math.min(1, t * 1.5));
+    const thrust = tell ? .105 * reach - .064 * draw : .105 * snap - .11 * recoil;
+    const du = thrust * Math.cos(item.angle - rot) * Math.sign(w);
+    const dv = thrust * Math.sin(item.angle - rot) * Math.abs(w) / h;
+    const drop = tell ? .115 * (1 - lift) ** 2 : .068 * Math.sin(Math.PI * t) ** 2;
+    const points = [];
+    for (const v of [0, .45, .72, 1]) {
+      for (const u of [0, .48, .72, .88, 1]) {
+        // Keep the shaft and hem still. The crown follows the hand
+        // only part way; the sleeve folds back on the launch beat.
+        const arm = u >= .88 ? 1 : u === .72 ? .44 : 0;
+        const weight = v <= .45 ? arm : 0;
+        points.push({ u, v, du: du * weight, dv: (dv + drop * arm) * weight });
+      }
+    }
+    return { from: -.18 * h, to: -.65 * h, dx: 0, dy: 0, pins: { columns: 5, points } };
+  }
   function bend(base: number, top: number, u: number, v: number): PictureBend {
     const c = Math.cos(rot), s = Math.sin(rot);
     return { from: -base*h, to: -top*h, dx: c*u*w - s*v*h, dy: s*u*w + c*v*h };

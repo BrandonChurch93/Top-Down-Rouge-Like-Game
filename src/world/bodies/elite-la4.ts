@@ -1,10 +1,10 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 
 const INK = 0x201621, BRONZE = 0xce7d37, GOLD = 0xffcf62, LIGHT = 0xfff4bf;
 
 export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
-  w: number, h: number, rot: number): void {
+  w: number, h: number, rot: number, bend?: PictureBend): void {
   const bug = it.look === 'enemy_la4_obsidian_scarab_guard';
   if (!bug && it.look !== 'enemy_la4_sun_priestess') return;
   if (it.deadAt !== undefined || it.flags & (FLAG.leaving | FLAG.stunned | FLAG.untargetable)
@@ -79,7 +79,10 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
     part('disc', u, v, r * .26, r * .26, 0, LIGHT);
   } else if (it.card === 'Sunburst Split-Orb, Sun-Priestess') {
     // One held orb only. The separate split can be cancelled by cover.
-    const u = 227 / 252, v = 71 / 320, r = .026 + .019 * t;
+    const hand = bend?.pins?.points.find(p => p.u === 1 && p.v === 0);
+    const u = 227 / 252 + (hand?.du ?? 0), v = 71 / 320 + (hand?.dv ?? 0), r = .026 + .019 * t;
+    x += bend?.dx ?? 0;
+    y += bend?.dy ?? 0;
     part('disc', u, v, r, r, 0, INK);
     part('disc', u, v, r * .85, r * .85, 0, 0xec204c);
     part('diamond', u, v, r * 2, r * .9, (it.angle - rot) * face, 0xffdebb);
