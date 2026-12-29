@@ -23,6 +23,8 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
+import { PAD, PadReader } from '../../src/app/inputs/gamepad';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor, readSaveRules } from '../../src/app/save/index';
 import type { SaveRules, Saves } from '../../src/app/save/index';
@@ -187,6 +189,52 @@ function openPanel(core: Core): ResumeView {
   expect(core.screen().id).toBe('resume_panel');
   return core.view() as ResumeView;
 }
+
+it.each(['resume', 'ride'] as const)('protects the saved ride when %s Abandon loses focus', async road => {
+  const { at, state } = await left();
+  const { core, saves } = at;
+  const before = await bytes(at);
+  const gold = saves.account().gold;
+  if (road === 'resume') openPanel(core);
+  else for (const id of TO_LOADOUT) expect(core.act(id)).toBe('screen');
+  const opener = core.screen().id;
+  const ask = road === 'resume' ? ABANDON : RIDE_OUT;
+  const focus = new Focus();
+  const pad = new PadReader();
+  const poll = (button: number) => {
+    const sample = { connected: true, axes: [0, 0, 0, 0],
+      buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === button })) };
+    for (const intent of pad.read(sample, false, false, core.bindings()).intents)
+      takeIntent(core, focus, composed(core).controls, intent);
+  };
+  const arm = () => {
+    expect(core.act(ask)).toBe('screen');
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(CANCEL);
+    poll(PAD.right);
+    poll(-1);
+    expect(focus.on(core.screen(), composed(core).controls)).toBe(ACTION);
+  };
+  arm();
+  vi.stubGlobal('document', { hidden: false, hasFocus: () => false });
+  try {
+    core.focusLost();
+    poll(PAD.a);
+  } finally { vi.unstubAllGlobals(); }
+  poll(PAD.a);
+  poll(-1);
+  expect(core.screen().id).toBe(opener);
+  expect(await bytes(at)).toBe(before);
+  core.act(ask);
+  core.act(CANCEL);
+  expect(core.screen().id).toBe(opener);
+  expect(await bytes(at)).toBe(before);
+  focus.on(core.screen(), composed(core).controls);
+  arm();
+  poll(PAD.a);
+  expect(saves.account().gold).toBe(gold + keptOf(core, state));
+  expect(Object.keys(saves.account().receipts)).toHaveLength(1);
+  expect(core.state() !== null).toBe(road === 'ride');
+});
 
 describe('OWED O1360, G6 l.103, l.112, J23 l.229: Save and leave', () => {
   it('on a ride of the profile Save and leave is live, takes the press, and Main opens with the Resume card; nothing is banked and nothing ended: the wallet as it was, no receipt, the ride in the store as it stood under Pause', async () => {
