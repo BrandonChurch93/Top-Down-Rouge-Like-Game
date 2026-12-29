@@ -125,9 +125,13 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   if (!jackal && item.look !== 'enemy_la4_sand_skitterer') return;
   const beat = jackal ? cut : hook;
   const state = item.state;
+  const standingJackal = jackal && item.form === 'regular' && key === 'field-la4/enemy_la4_jackal_raider' &&
+    item.pale === undefined && _w && h;
+  const quiet = (item.flags & FLAG.reduceMotion) !== 0;
+  if (quiet && !(standingJackal && state === 'tell')) return;
   if ((item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event') ||
     item.card !== beat.card || item.deadAt !== undefined ||
-    item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
+    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.open) ||
     (state !== 'tell' && state !== 'strike' && state !== 'recover') ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;
@@ -135,11 +139,10 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   // Holds move the deadline. A stopped Cut-in enters recovery even when
   // field-motion is still showing the strike cut: don't thrust again.
   const p = 1 - (item.until - sink.now) / beat[state];
-  if (jackal && item.form === 'regular' && state !== 'recover' &&
-      key === 'field-la4/enemy_la4_jackal_raider' && item.pale === undefined && _w && h) {
+  if (standingJackal && state !== 'recover') {
     // The standing blades hang below the wrists at (49,43) and (153,84).
     // Scissor across the locked dash, not the direction the rider has moved to.
-    const load = ease(p * 1.5);
+    const load = quiet ? 1 : ease(p * 1.5);
     const drive = state === 'tell' ? -.105 * load : .09 + .04 * Math.sin(Math.PI * p);
     const cross = state === 'tell' ? .055 * load : .055 - .13 * ease(p);
     const c = Math.cos(item.angle - rot), s = Math.sin(item.angle - rot);
