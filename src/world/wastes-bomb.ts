@@ -1,5 +1,7 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
+import { bombardierOwn } from '../sim/boss/bombardier';
+import { frameInfo } from './sheets/pack';
 import type { State } from '../sim/contract/index';
 import { kegLobAt, KEGS } from './effects/kegs';
 
@@ -41,6 +43,21 @@ function cinder(s: WorldSink, x: number, y: number, r: number, turn: number, bou
   }
 }
 
+// Only the crown of the carried stone is clear of the shovel and legs
+// in the 320 x 235 tell. Mate two crowns at the equator until impact.
+function bowlShell(sink: WorldSink, dread: boolean, x: number, y: number, r: number,
+  turn: number, split: number, time: number): void {
+  const key = (dread ? 'field-la4-dread/' : 'field-la4/') + 'enemy_la4_cinder_dung_roller_tell';
+  if (!frameInfo(key)) return cinder(sink, x, y, r, turn, false, time);
+  const cut = dread ? 86 : 58;
+  for (const side of [-1, 1]) {
+    const a = turn + (side < 0 ? Math.PI : 0);
+    sink.picture(key, x + split * Math.sin(a), y - split * Math.cos(a),
+      320 * r / (dread ? 88 : 78), 235 * r / cut, a, 0xffffff, 1,
+      (dread ? 82 : 80) / 320, cut / 235, false, 1 - cut / 235);
+  }
+}
+
 export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const fight = state.boss;
   if (it.kind !== 'burst' || it.form === 'shadow' || fight?.stage !== 'fight' ||
@@ -53,23 +70,34 @@ export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const p = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
     cinder(sink, p.x, p.y, size * .21 * p.scale, still ? 0 : p.rot, false, time);
   } else if (look === 'keg_roll') {
-    const ux = Math.cos(angle), uy = Math.sin(angle);
-    const cx = x - size * ux, cy = y - size * uy;
-    sink.add('disc', cx, cy, size, size * .42, 0, COAL, .48);
-    const turn = still ? 0 : (it.flown ?? 0) / size * (Math.cos(angle) < 0 ? -1 : 1);
-    cinder(sink, cx, cy - size * 2 * KEGS.rollLift, size, turn, false, time);
-    // The lifted sphere can hide the front corners of the live ground band.
-    // End the hot contact edge exactly at the lane front, even on release.
-    const lip = Math.min(it.flown ?? 0, size * .18);
-    if (lip > 0) {
-      sink.add('box', x - ux * lip / 2, y - uy * lip / 2, lip, size * 2, angle, COAL, .95);
-      sink.add('box', x - ux * lip / 4, y - uy * lip / 4, lip / 2, size * 2, angle, CORE, 1);
+    const band = state.hazards.find(h => h.id === it.id && h.phase === 'live')?.shape;
+    if (band?.kind !== 'box' || !band.w) return true;
+    // The interpolated sprite can lag a tick behind contact. Read both
+    // ends off the live box, including the short band leaving the crest.
+    const half = Math.hypot(band.hx, band.hy);
+    if (!half) return true;
+    const ux = band.hx / half, uy = band.hy / half;
+    const turn = still ? 0 : (it.flown ?? 0) / band.w * (ux < 0 ? -1 : 1);
+    bowlShell(sink, !!fight.stronger, band.x + ux * (half - band.w),
+      band.y + uy * (half - band.w), band.w, turn, 0, time);
+    const lip = Math.min(half, band.w * .16);
+    for (const side of [-1, 1]) {
+      const d = side * (half - lip / 2);
+      sink.add('box', band.x + ux * d, band.y + uy * d, lip, band.w * 2, angle, COAL, 1);
+      const edge = side * (half - lip / 4);
+      sink.add('box', band.x + ux * edge, band.y + uy * edge, lip / 2, band.w * 2, angle, side > 0 ? CORE : FIRE, 1);
     }
   } else if (look === 'keg_set' || look === 'great_barrel') {
     const great = look === 'great_barrel', r = size * .22;
     sink.add('disc', x, y, r * 1.23, r * .47, 0, COAL, .56);
     cinder(sink, x, y - r * (great ? .81 : .34), r, great ? 0 : it.id, great, time);
   } else if (look === 'keg_blast' || look === 'great_burst') {
+    // Only Bo2's own single Heavy tick breaks the stone. Neither a
+    // neighbouring lob nor the lingering dust owns another contact.
+    const role = bombardierOwn(fight);
+    const hit = role.blasts.find(b => b.id === it.id && b.attack === 'roll' && b.lit &&
+      b.liveAt === state.clock.tick);
+    if (hit) bowlShell(sink, !!fight.stronger, hit.x, hit.y, hit.r * .25, role.roll.heading, hit.r * .18, time);
     // Black powder and incandescent chips, never another damage disk.
     const t = Math.min(1, Math.max(0, it.t)), n = look === 'great_burst' ? 14 : 9;
     for (let i = 0; i < n; i++) {
