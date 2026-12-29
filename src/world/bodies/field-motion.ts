@@ -64,7 +64,7 @@ import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, turnHalberd } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3, toadRelease } from './ranged-la3';
-import { hydraRelease, watchFlare } from './boss-la3';
+import { acidLip, hydraRelease, watchFlare } from './boss-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
 import { rimeDraw } from './bolt-la5';
@@ -837,6 +837,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.card === 'W1' && item.stateSince !== undefined && key.endsWith('/enemy_la3_drowned_bell_captain_tell') &&
         releasing(item, item.state, item.stateSince, now))
       watchFlare(sink, now - item.stateSince, x, y, w, h, rot, bend);
+    if (active && item.hydraAcid && key.endsWith('/enemy_la3_fen_hydra_spawn_tell'))
+      acidLip(sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
       hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend, item.card);
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);

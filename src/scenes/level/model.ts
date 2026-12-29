@@ -36,6 +36,7 @@ import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
+import { ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksman-la3';
 import { huntHand, orderedWolf, thaneEntry } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
@@ -4736,6 +4737,7 @@ export class SceneModel {
     it.muzzle = undefined;
     it.spit = undefined;
     it.hydraFan = undefined;
+    it.hydraAcid = undefined;
     it.hydraPursuit = undefined;
     it.lashReturn = undefined;
     it.run = undefined;
@@ -6417,6 +6419,9 @@ export class SceneModel {
               flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0) };
           }
         }
+        if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M1' && act.state === 'tell' &&
+            fight?.enemyId === e.id && fight.own[ACID_BACKWASH_KEY] && archer?.attack === 'fan')
+          it.hydraAcid = acidOwn(fight).reserved && archer.neutral.some(s => s.kind === 'circle');
         if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M2' && archer &&
             (act.state === 'tell' || act.state === 'strike')) {
           const lines: NonNullable<DrawItem['hydraPursuit']>[number][] = [];

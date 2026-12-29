@@ -1172,6 +1172,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
   /** Globs still leaving the jaws, indexed by locked fan ray or pursuit neck. */
   readonly hydraFan?: readonly { ray: number; x: number; y: number; flown: number }[] | undefined;
+  /** M1's first jaw has a striped Acid Backwash landing reserved. */
+  readonly hydraAcid?: boolean | undefined;
   /** M2: only locked lines, retaining the firing neck when earlier shots go away. */
   readonly hydraPursuit?: readonly { neck: number; angle: number; tellAt: number; liveAt: number }[] | undefined;
   /** A landed Houndmaster collar returning to the fist. Never a live lane. */
