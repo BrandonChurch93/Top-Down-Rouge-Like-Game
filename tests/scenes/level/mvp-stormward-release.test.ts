@@ -38,8 +38,7 @@ it('hands a live catch to Stormward with one closed jaw and the Bell pulse on th
         });
       }
       if (fuse) {
-        const recipe = base.weapons.readyRecipes(s, c).find(r => r.into === fused)!;
-        base.weapons.applyRecipe(s, c, recipe);
+        base.chests.drop(s, c, { ...s.rider.pos }, 'elite');
         fuse = false;
       }
       base.enemies.move(s, c);
@@ -47,7 +46,10 @@ it('hands a live catch to Stormward with one closed jaw and the Bell pulse on th
   });
   const state = sim.state;
   const step = () => {
-    const { events } = sim.step([]);
+    const chest = state.run.overlay;
+    const { events } = sim.step(chest?.kind !== 'chest' || state.run.gateTick < chest.inputFrom ? [] :
+      chest.stage === 'choice' ? [{ type: 'prompt', prompt: 'chestChoice', choice: fused }] :
+        [{ type: 'prompt', prompt: 'chestCollect' }]);
     model.tick(state, events);
     return events;
   };
@@ -74,13 +76,17 @@ it('hands a live catch to Stormward with one closed jaw and the Bell pulse on th
   const jaw = jaws()[0]!;
   fuse = true;
   step();
+  for (let i = 0; i < ticksOf(3) && state.build.weapons.length > 1; i++) step();
   expect(state.build.weapons.map(w => w.item)).toEqual([fused]);
   while (state.clock.tick < original && sharedStatus(foe).rootUntil === original) {
     const events = step();
     if (sharedStatus(foe).rootUntil === original) continue;
-    const hits = events.filter(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === fused);
+    const hits = events.filter(e => e.type === 'enemyHit').filter(e => e.id === foe.id && e.weapon === fused);
     expect(hits).toHaveLength(2);
     expect(hits).toMatchObject([{ pos: caught }, { pos: caught }]);
+    // The first hit bursts out from the jaw; the second falls on the catch from above.
+    expect(hits[0]!.arrowWay).toBeCloseTo(Math.atan2(caught.y - jaw.y, caught.x - jaw.x));
+    expect(hits[1]!.arrowWay).toBeUndefined();
     expect(pictures()).toContainEqual(expect.objectContaining({ name: BELL_PART + '/strike', ...caught }));
     break;
   }

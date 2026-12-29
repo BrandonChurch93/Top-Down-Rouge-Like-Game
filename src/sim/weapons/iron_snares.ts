@@ -146,7 +146,7 @@ function snap(f: Fire, s: Snare): void {
     s.hit.push(e.id);
     // For a guard: a burst (l.605), an area hit from the snare's place.
     // Throw the hit sparks out from the sprung iron, not from the departing rider.
-    const arrowWay = f.id === 'iron_snares' && (e.pos.x !== at.x || e.pos.y !== at.y)
+    const arrowWay = e.pos.x !== at.x || e.pos.y !== at.y
       ? atan2(e.pos.y - at.y, e.pos.x - at.x) : undefined;
     const result = hit(f, e, damage, { from: at, area: true, arrowWay, gain });
     // "a boss springs a snare like any foe and takes full damage; root becomes a short slow" (l.626): the frame's root.
