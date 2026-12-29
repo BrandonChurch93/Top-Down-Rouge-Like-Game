@@ -1,4 +1,8 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
@@ -30,6 +34,45 @@ function tell(code: 'W3' | 'W5') {
   expect(draw(.8, REDUCE_MOTION_BIT)).toEqual(draw(.5));
   return { card, draw, mark };
 }
+
+it.each(['W3','W5'] as const)('%s carries painted wood beneath the intact warning and inside its lock', code => {
+  const { card, draw, mark } = tell(code);
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const key = code === 'W3' ? 'field-la2/enemy_la2_root_creeper' : 'props-la2/long';
+  const art = { ...pack, frames: { [key]: pack.frames[key]! } };
+  function painted(t: number, flags = 0, cut = false) {
+    const { sink, parts } = recorder();
+    const distances: number[] = [];
+    const part: NonNullable<PictureSink['part']> = (name,x,y,_sx,_sy,a,_tint,_alpha,_ax,_ay,_add,l,top,r,b) => {
+      expect(name).toBe(key);
+      expect(parts).toHaveLength(0);
+      distances.push(Math.hypot(x-card.x,y-card.y));
+      for (const u of [l-x,r-x]) for (const v of [top-y,b-y]) {
+        const dx = x-card.x + u*Math.cos(a)-v*Math.sin(a), dy = y-card.y + u*Math.sin(a)+v*Math.cos(a);
+        if (card.kind === 'lane') {
+          const { turn, len, reach } = laneFrame(card);
+          const along = dx*Math.cos(turn)+dy*Math.sin(turn), across = dy*Math.cos(turn)-dx*Math.sin(turn);
+          expect(Math.max(-along,along-len)).toBeLessThanOrEqual(reach);
+          expect(Math.hypot(across,card.square ? 0 : Math.max(0,-along,along-len))).toBeLessThan(card.r);
+        } else expect(Math.hypot(dx,dy)).toBeLessThan(card.r);
+      }
+    };
+    const out = Object.assign(sink, { part });
+    rootsTell({ ...mark,t,flags }, card, cut ? cutSink(out,lessOf([[1,0,card.x+20]]),.001) : out, n, w);
+    if (!cut) expect(parts).toEqual(draw(t,flags));
+    return distances;
+  }
+  expect(painted(1)).toHaveLength(0);
+  hold(art);
+  try {
+    const first = painted(0), last = painted(1);
+    expect(first).toHaveLength(code === 'W3' ? 5 : 1);
+    if (code === 'W3') expect(last[0]!).toBeLessThan(first[0]!);
+    else expect(last[0]!).toBeGreaterThan(first[0]!);
+    expect(painted(.8, REDUCE_MOTION_BIT)).toEqual(painted(.5));
+    expect(painted(1,0,true)).toHaveLength(0);
+  } finally { drop(art); }
+});
 
 it('W3 spokes keep closing at the lock until the roots actually breach', () => {
   const f = lordFixture({ land: 2 });
