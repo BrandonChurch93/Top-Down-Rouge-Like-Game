@@ -244,7 +244,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // A missing standing phase must never borrow phase one's action or footprint.
   const canAct = !phasedLord || key !== baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
-  const air = item.pose === 'air' || item.state === 'aloft';
+  // The Owl still flies over obstacles while diving, but its striking
+  // talons skim the moving hit box, including the second Cross Dive.
+  const owlDive = !dead && item.look === 'enemy_la2_hollowmoon_owl' && item.form === 'boss' &&
+    item.state === 'strike' && (item.card === 'S1' || item.card === 'S4');
+  const air = !owlDive && (item.pose === 'air' || item.state === 'aloft');
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
   const active = !dead && !figure && !item.glamour && !held && !(item.flags & FLAG.leaving);
   const targetable = active && !(item.flags & FLAG.untargetable);
