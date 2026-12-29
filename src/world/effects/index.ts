@@ -18,7 +18,7 @@ import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, C
 import type { DeathFacts, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
-import { SMITE, smiteSpark } from './smite';
+import { SMITE, holyDeath, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_FRAMES, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from './muster';
 import { greatswordReach, lanceBand } from './reach';
@@ -233,11 +233,14 @@ export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): Wor
   const fire = hatchetBurst(book, effects, settingNumber(FIREBALL_PART_SETTING), deathClipShare());
   const storm = stormSparks(book, effects);
   const frost = iceShatter(book, effects, proseNumber('status_icon_L'), deathClipShare());
+  const holy = holyDeath(book, effects, deathClipShare());
   return (item, sink): void => {
-    if (item.what === 'burning') fire(item, sink);
-    else if (item.state === 'frost') frost(item, sink);
-    else if (item.what === 'thunder_bell') storm(item, sink);
-    else death(item, sink);
+    if (item.what === 'fire') fire(item, sink);
+    else if (item.what === 'frost') frost(item, sink);
+    else if (item.what === 'storm') storm(item, sink);
+    else if (item.what === 'holy') holy(item, sink);
+    else if (item.what !== 'blight') death(item, sink);
+    // A Blight kill and its mutation spread share a single splash.
     rot(item, sink);
   };
 }

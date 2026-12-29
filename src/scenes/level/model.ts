@@ -31,7 +31,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
-import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, CURSE_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -218,8 +218,7 @@ interface Effect {
   angle: number;
   /** A burst: the mutation line whose circle the rules laid about the fallen body on the tick of its death (lineAbout). Else absent. */
   line?: string;
-  burning?: boolean;
-  bellDeath?: boolean;
+  deathElement?: string;
   /**
    * The ring of a stone's bounce (kinds.ts, RING_STONE_BOUNCE): whether the rules' event told the stone's new
    * way (then `angle` is that way), and the rules' tick of the bounce. Absent on every other mark.
@@ -3063,8 +3062,14 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         // The victim may already be gone, or its final Burn tick paid at expiry.
-        if (e.burning) fx.burning = true;
-        else if (e.credit && e.weapon === BELL_LOOK) fx.bellDeath = true;
+        if (e.burning) fx.deathElement = 'fire';
+        else if (e.credit && e.weapon) {
+          // Keep the killing element independent of any Blightborn spread on this corpse.
+          // Cathedral's two parents are both Holy. Mixed fusions have no single weapon row.
+          const weapon = e.weapon === CATHEDRAL_LOOK ? RAY_LOOK : e.weapon;
+          const element = isMutationLine(weapon) ? weapon.slice('mutation_'.length) : factsOf(weapon)?.element.toLowerCase();
+          if (element) fx.deathElement = element;
+        }
         // Keep the lethal strike's direction, even for an off-axis beam or a
         // bird diving from behind. No repeated search through a crowd's hits.
         const impact = this.impacts.get(e.id);
@@ -3075,11 +3080,6 @@ export class SceneModel {
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
         const line = lineAbout(state, e.tick, e.pos.x, e.pos.y);
         if (line !== undefined) fx.line = line;
-        // Keep a lethal Curse distinct from a mutation spread or a scripted clear.
-        if (e.credit && !e.burning && e.weapon === CURSE_LOOK) fx.said = CURSE_LOOK;
-        // The killing element decides the fall, not a stun. Burn takes priority;
-        // Maelstrom already supplies its own shatter beat for the fire ring.
-        if (e.credit && !e.burning && e.weapon && factsOf(e.weapon)?.element === 'Frost') fx.said = 'frost';
         break;
       }
       case 'riderHit': {
@@ -9176,8 +9176,7 @@ export class SceneModel {
     if (fx.way !== undefined) it.facing = fx.way;
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
-    if (fx.burning) it.what = 'burning';
-    else if (fx.bellDeath) it.what = BELL_LOOK;
+    if (fx.deathElement) it.what = fx.deathElement;
     if (fx.said !== undefined) it.state = fx.said;
     if (fx.siegeLink) fitSiegeLink(it, this.camera);
     return it;
