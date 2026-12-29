@@ -53,7 +53,7 @@ import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint'
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
-import { itemAddress } from '../ui/item-art';
+import { itemAddress, shownItem } from '../ui/item-art';
 import { iconWidth } from '../ui/beside';
 import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
@@ -155,7 +155,7 @@ import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { loadPlate, preparePlate } from '../world/rider/plates';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
-import { RIDE as TITLE_RIDE } from '../ui/binders/title';
+import { RESUME as TITLE_RESUME, RIDE as TITLE_RIDE } from '../ui/binders/title';
 import type { PressTaken } from '../ui/press-taken';
 import { rideMeter } from './ride-meter';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
@@ -477,13 +477,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Dec 12, 2026): the kit is told the screen that stands, so a row held by its page is fetched while a screen
   // of its list stands and let go when it is left; `world.holds` tells it again where the page's rows change.
   const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true, null, () => core.screen().id) : committedKit(() => core.layout().family, twoParts, undefined, null, () => core.screen().id);
-  let freshChest = !!import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title'
+  let rewardsPending = !!import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title'
     && core.screen().moment?.startsWith('first_ride') === true && saves?.account().rides === 0 && !saves.hasRun();
-  if (freshChest) kit.openingChest?.('defer');
+  if (rewardsPending) kit.openingChest?.('defer');
   let chestStarted = false;
   let endingReconnect: string | null = null;
   function startChestFrames(): void {
-    freshChest = false;
+    rewardsPending = false;
     chestStarted = true;
     kit.openingChest?.('live');
   }
@@ -1236,15 +1236,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let rideFormsWarmed = false;
   // Title may see a different record after stage setup. Only re-read the
   // in-memory ride if it changed; never guess its land from campaign progress.
-  let warmedRun: number | null = null;
+  let warmedRun: { mark: number; equipped: Set<string> | null } | null = null;
   function warmResume(): boolean {
     if (!saves?.canResume()) return false;
     const mark = saves.runMark();
-    if (mark === warmedRun) return true;
+    if (mark === warmedRun?.mark) return true;
     const read = saves.run();
     if (read.kind !== 'ready') return false;
     world.warm(read.state.meta.start.level);
-    warmedRun = mark;
+    // Reuse the Title read. A saved reveal can show more than the worn
+    // weapons, so keep the full list for any interrupted overlay.
+    const equipped = read.state.run.overlay === null
+      ? new Set(read.state.build.weapons.map(slot => itemAddress(shownItem(slot)))) : null;
+    warmedRun = { mark, equipped };
     return true;
   }
   // Undefined until the first home composition, null once ready or timed out.
@@ -1379,7 +1383,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
-    if (freshChest && state.clock.tick > 0 && liveHead()) startChestFrames();
+    if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
     // A prompt answer is queued. Only Cancel uncovers the original deal;
     // Confirm refills the slot and advances op. Restore before the first paint.
     if (banishReturn) {
@@ -1447,13 +1451,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
       start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
       start.loan === null && start.poolUnlocks.length === 0;
-    if (!opening && (freshChest || chestStarted)) {
-      freshChest = false;
+    if (!opening && (rewardsPending || chestStarted)) {
+      rewardsPending = false;
       chestStarted = false;
       kit.openingChest?.('cancel');
     }
     const list = start === null ? [] : startPictures(start);
-    if (opening && freshChest) kit.deferEvolutions?.(list);
+    if (opening && rewardsPending) kit.deferEvolutions?.(list);
+    if (import.meta.env.LOCAL_PLAY && twoParts && control === TITLE_RESUME &&
+        warmedRun && warmedRun.mark === saves?.runMark() && warmedRun.equipped) {
+      // Pause shows earned forms immediately. Only future upgrades can
+      // wait for the first live step; the full list still owns the art.
+      const equipped = warmedRun.equipped;
+      kit.deferEvolutions?.(list.filter(address => !equipped.has(address)));
+      rewardsPending = true;
+    }
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;
@@ -1982,7 +1994,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // way, a window that changed) is laid first: the fade is drawn from the picture after.
     const fade = plated ? null : core.fading();
     const calmKey = JSON.stringify([real, lay, pct]);
-    if (freshChest && real.id === CHEST_SCREEN) startChestFrames();
+    if (rewardsPending && real.id === CHEST_SCREEN) startChestFrames();
     const framed = !plated && real.id === CHEST_SCREEN && core.ui().chestShow?.part === CALM_PART;
     if (!framed) calmFrame = null;
     const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
