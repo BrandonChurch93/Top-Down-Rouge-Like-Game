@@ -9,6 +9,7 @@ import { settingNumber } from '../../data/index';
 import { bindHud, bossStands, byKey, each, named, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
+import { flightBar } from '../hud-top';
 import type { LayoutElement } from '../layouts';
 import { fadeShare, fadeTo, plainHud } from '../run-moments';
 import { bindStatusRow } from '../status-row-bar';
@@ -105,6 +106,8 @@ export const bind: Binder = (elements, { state, ui, file }) => {
   // it stands (src/ui/bound.ts), so the sample's name there stays where the composed layout sets it.
   for (const el of byKey(elements, NAME_KEY)) el.valign = 'middle';
   if (state === null) return;
+  const docked = flightBar(file, state);
+  if (docked !== file) elements.splice(0, elements.length, ...docked.elements);
   hudKeys(elements);
   bindHud(elements, state);
   const fight = fightOf(state);
