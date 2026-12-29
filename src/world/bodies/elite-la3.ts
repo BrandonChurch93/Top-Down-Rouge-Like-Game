@@ -5,6 +5,7 @@ import { FLAG } from '../sheets/words';
 
 const ink = 0x181411;
 const stampede = 'Acid Stampede, Bile-Belly Troll';
+const bellyBelch = 'Belly Belch, Bile-Belly Troll';
 const troll = '/enemy_la3_bile_belly_troll';
 const grasp = 'Mire Grasp, Coven Mire-Witch';
 const first = ticksOf(eliteAttackNumber(grasp, 'tell_s'));
@@ -17,7 +18,8 @@ const lastBeat = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimStrike_s'));
 // Drive the brow above the belt; the simulation alone moves the feet.
 export function stampedeBend(it: WorldItem, sink: WorldSink, key: string,
   w: number, h: number, rot: number): PictureBend | undefined {
-  if (it.card !== stampede || it.deadAt !== undefined || it.stateSince === undefined ||
+  const winded = it.card === bellyBelch && it.state === 'recover';
+  if ((!winded && it.card !== stampede) || it.deadAt !== undefined || it.stateSince === undefined ||
       it.until === undefined || sink.now === undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
   const age = sink.now - it.stateSince, span = it.until - it.stateSince;
   if (age < 0 || age >= span) return;
@@ -32,6 +34,14 @@ export function stampedeBend(it: WorldItem, sink: WorldSink, key: string,
     // Launch and lead with the tusks, then rock back as the heels brake.
     reach = .04 + .12 * ramp(0) - .19 * ramp(2) + .05 * ramp(3);
     drop = .065 - .06 * ramp(0) + .055 * ramp(1) - .09 * ramp(2) + .1 * ramp(3);
+  } else if (it.state === 'recover' && (key.endsWith(troll + '_strike') || key.endsWith(troll))) {
+    // Catch on the knees across the held strike and walk cuts. One heave,
+    // then straighten; neither the feet nor the independent trail pools move.
+    const brace = Math.min(1, 5 * p);
+    const heave = Math.sin(Math.PI * Math.max(0, Math.min(1, 3 * p - 1)));
+    const lift = Math.min(1, 3 * (1 - p));
+    reach = (.02 + (winded ? .115 : .075) * brace - .03 * heave) * lift;
+    drop = (.07 + (winded ? .15 : .095) * brace - .065 * heave) * lift;
   } else return;
   const c = Math.cos(rot), s = Math.sin(rot);
   return { from: -38/280*h, to: -155/280*h,
@@ -83,7 +93,7 @@ export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
       h * .19, rot, 0x967957, 1 - kick * kick, .25, .72);
     return;
   }
-  const belch = it.card === 'Belly Belch, Bile-Belly Troll';
+  const belch = it.card === bellyBelch;
   if (!belch && it.card !== 'Drowned Toll, Coven Mire-Witch') return;
   const body = belch ? 'enemy_la3_bile_belly_troll' : 'enemy_la3_coven_mire_witch';
   if (!key.endsWith('/' + body + (strike ? '_strike' : '_tell'))) return;

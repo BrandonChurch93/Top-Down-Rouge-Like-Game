@@ -2,12 +2,59 @@ import { expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { stubModules } from '../../../src/sim/contract';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { fieldBend } from '../../../src/world/bodies/field-bends';
 import { recorder } from '../marks/raster';
 import { eliteLA3 } from '../../../src/world/bodies/elite-la3';
 import { FLAG } from '../../../src/world/sheets/words';
 import { tellOf } from '../../sim/enemies/elites/looks';
+
+it('shows both Troll recoveries as the rider cuts wide and returns inside the spent Belch beside live pools', () => {
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA3.5', firstRun: false }, 20261204, 'computer',
+    { ...buildModules(), director: stubModules().director });
+  const { state, ctx } = sim, scene = new SceneModel();
+  state.build.weapons = [];
+  const troll = ctx.modules.enemies.spawn(state, ctx, {
+    body: 'enemy_la3_bile_belly_troll', form: 'namedElite', slot: 1, pos: { x: 0, y: -3.25 }, hp: null, hpMult: 1,
+  });
+  const folds: number[][] = [[], []];
+  let returned = false;
+  for (let i = 0; i < ctx.ticks(6); i++) {
+    const a = troll.act, east = state.rider.pos.x;
+    const belch = a?.card.startsWith('Belly Belch');
+    const x = a?.state === 'tell' && east < (belch ? 3 : 1.48) ? 1000
+      : belch && a?.state === 'recover' && east > 1.5 ? -1000 : 0;
+    const { events } = sim.step([{ type: 'steer', x, y: 0 }]);
+    scene.tick(state, events);
+    expect(events.some(e => e.type === 'riderHit')).toBe(false);
+    const act = troll.act;
+    if (act?.state !== 'recover') {
+      if (folds[1]!.length) break;
+      continue;
+    }
+    const now = state.clock.tick, burst = act.card.startsWith('Belly Belch');
+    const body = scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === troll.id)!;
+    const key = 'field-la3/' + troll.body + (now - act.since < 6 ? '_strike' : '');
+    const bend = fieldBend(body, recorder(0, now).sink, key, 0, 0, body.facing, 1, 0, false, false, true);
+    folds[burst ? 1 : 0]!.push(bend!.dy);
+    if (burst && Math.hypot(state.rider.pos.x - troll.pos.x, state.rider.pos.y - troll.pos.y) < 2) {
+      expect(state.hazards.filter(h => h.ownerId === troll.id && h.phase === 'live').map(h => h.attack))
+        .toEqual(['Acid Stampede', 'Acid Stampede']);
+      returned = true;
+    }
+  }
+  expect(returned).toBe(true);
+  for (const pose of folds) {
+    const at = (p: number) => pose[Math.floor(p * pose.length)]!;
+    expect(at(.25)).toBeGreaterThan(at(0));
+    expect(at(.5)).toBeLessThan(at(.25));
+    expect(at(.65)).toBeGreaterThan(at(.5));
+    expect(at(.99)).toBeLessThan(at(0));
+  }
+  expect(Math.max(...folds[1]!)).toBeGreaterThan(Math.max(...folds[0]!));
+});
 
 it('snaps the Witch claw on each locked Mire Grasp after a mounted turn out of Drowned Toll', () => {
   const data = buildData();
