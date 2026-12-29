@@ -8,8 +8,8 @@ function setup() {
   const reload = vi.fn();
   const fetch = vi.fn(async () => new Response(`<div data-list='{"first":{"assets/game-new.js":42}}'></div>`));
   vi.stubGlobal('fetch', fetch);
-  const confirm = vi.fn(() => false);
-  vi.stubGlobal('window', { location: { reload }, confirm });
+  // No native confirmation dialogs inside the hosted game.
+  vi.stubGlobal('window', { location: { reload } });
   vi.stubGlobal('document', {
     body: { append: (node: Box) => nodes.push(node) },
     createElement: () => ({
@@ -21,26 +21,61 @@ function setup() {
   const idle = vi.fn(() => true);
   const unsaved = vi.fn((): string | null => null), give = vi.fn();
   const check = playerUpdate('{"first":{"assets/game-old.js":33}}', idle, unsaved, give);
-  return { fetch, reload, nodes, idle, check, confirm, unsaved, give };
+  return { fetch, reload, nodes, idle, check, unsaved, give };
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 it('warns a cleared player at title and offers the latest campaign export before discard', async () => {
-  const { nodes, reload, check, confirm, unsaved, give } = setup();
+  const { nodes, reload, check, unsaved, give } = setup();
   unsaved.mockReturnValue('cleared');
   await check();
-  const [message, button, , backup] = nodes[0].children;
+  const [message, button, dismiss, backup, discard] = nodes[0].children;
   expect(message.textContent).toContain('lose unsaved progress');
   expect(backup.hidden).toBe(false);
+  expect(discard.hidden).toBe(true);
   button.click!();
-  expect(confirm).toHaveBeenCalledOnce();
+  expect(button.textContent).toBe('Cancel');
+  expect(discard.hidden).toBe(false);
+  expect(discard.textContent).toBe('Discard and reload');
+  expect(dismiss.hidden).toBe(true);
+  expect(backup.hidden).toBe(false);
+  button.click!();
+  expect(discard.hidden).toBe(true);
+  expect(dismiss.hidden).toBe(false);
   expect(reload).not.toHaveBeenCalled();
+  button.click!();
   unsaved.mockReturnValue('latest');
   backup.click!();
   expect(give).toHaveBeenCalledWith('latest');
+  expect(discard.hidden).toBe(true);
   expect(reload).not.toHaveBeenCalled();
-  confirm.mockReturnValue(true);
+  button.click!();
+  expect(reload).not.toHaveBeenCalled();
+  discard.click!();
+  expect(reload).toHaveBeenCalledOnce();
+});
+
+it('never applies a discard decision to a different campaign or an active ride', async () => {
+  const { nodes, reload, check, idle, unsaved } = setup();
+  await check();
+  const [message, button, , backup, discard] = nodes[0].children;
+  unsaved.mockReturnValue('first');
+  button.click!();
+  expect(discard.hidden).toBe(false);
+  unsaved.mockReturnValue('newer');
+  discard.click!();
+  expect(discard.hidden).toBe(true);
+  expect(reload).not.toHaveBeenCalled();
+  button.click!();
+  idle.mockReturnValue(false);
+  discard.click!();
+  expect(discard.hidden).toBe(true);
+  expect(backup.hidden).toBe(false);
+  expect(message.textContent).toContain('Finish your ride');
+  expect(reload).not.toHaveBeenCalled();
+  idle.mockReturnValue(true);
+  unsaved.mockReturnValue(null);
   button.click!();
   expect(reload).toHaveBeenCalledOnce();
 });

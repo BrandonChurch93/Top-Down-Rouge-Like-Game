@@ -17,42 +17,68 @@ export function playerUpdate(list, canReload, unsaved, exportProgress) {
       const current = gameFile(await page.text());
       if (!current || current === original) return;
       const notice = document.createElement('aside');
-      notice.style.cssText = 'position:fixed;z-index:100;top:1rem;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(40rem,94vw);padding:1rem;background:#17120b;color:#f4ecd8;border:1px solid #f6ad35;font:17px/1.4 Georgia,serif';
+      notice.style.cssText = 'position:fixed;z-index:100;top:3vh;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(38rem,94vw);max-height:94vh;overflow:auto;display:flex;flex-wrap:wrap;gap:10px;padding:1rem;background:#201d1c;color:#f2e3c6;border:3px double #c79b59;box-shadow:0 8px 40px #000a;font:17px/1.35 Vollkorn,serif';
       const advice = document.createElement('p');
       advice.setAttribute('role', 'alert');
-      advice.textContent = 'Dusk Knight has changed. Reload to use the new files, then choose Resume for a saved ride.';
+      advice.style.cssText = 'margin:0 0 4px;flex-basis:100%';
       const button = (text, click) => {
         const el = document.createElement('button');
         el.type = 'button';
         el.textContent = text;
-        el.style.cssText = 'margin:0 1em 0 0;padding:8px 14px;background:#f6ad35;color:#17120b;border:0;cursor:pointer;font:inherit';
+        el.style.cssText = 'min-height:44px;padding:6px 12px;background:#38302a;color:inherit;border:1px solid #c79b59;cursor:pointer;font:inherit';
         el.addEventListener('click', click);
         return el;
       };
-      // A cleared campaign can be entirely in memory even at the title.
-      // Read it again on each action: storage or the active ride may have changed.
+      // Browser confirmation dialogs are blocked in embedded play. A second
+      // press in the same spot must cancel, never discard a campaign.
+      let pending = null;
+      const reload = button('Reload game', () => {
+        if (pending !== null) { present(); return; }
+        const { ready, code } = present(true);
+        if (ready && code === null) window.location.reload();
+      });
+      const close = () => { notice.remove(); showing = false; };
+      const dismiss = button('Dismiss', close);
       const backup = button('Export progress', () => {
-        const code = unsaved();
+        const { code } = present();
         if (code !== null) exportProgress(code);
       });
-      const guard = () => {
-        backup.hidden = unsaved() === null;
-        if (!backup.hidden) {
-          advice.textContent = 'Reloading will lose unsaved progress. Export your campaign and keep the code before reloading. The code does not include a ride.';
-          return false;
-        }
-        if (canReload()) return true;
-        advice.textContent = 'Dusk Knight has changed. Save and Leave your active ride before reloading. Close duplicate game tabs, reload here, then choose Resume.';
-        return false;
-      };
-      guard();
-      const reload = button('Reload game', () => {
-        if (guard()) window.location.reload();
-        else if (!backup.hidden && canReload() &&
-          window.confirm('Reload and discard unsaved progress? Cancel to export your campaign first.')) window.location.reload();
+      backup.style.background = '#efb353';
+      backup.style.color = '#21170d';
+      const discard = button('Discard and reload', () => {
+        const expected = pending;
+        const { ready, code } = present();
+        if (ready && expected !== null && code === expected) window.location.reload();
       });
-      const dismiss = button('Dismiss', () => { notice.remove(); showing = false; });
-      notice.append(advice, reload, dismiss, backup);
+      discard.style.background = '#762b25';
+      function present(ask = false) {
+        // Even a completed campaign may exist only in memory. Recheck both
+        // the ride and the exact campaign at the moment of the decision.
+        const code = unsaved(), ready = canReload();
+        pending = ready && ask ? code : null;
+        reload.textContent = pending === null ? 'Reload game' : 'Cancel';
+        dismiss.hidden = pending !== null;
+        backup.hidden = code === null;
+        discard.hidden = pending === null;
+        if (!ready) advice.textContent = code === null
+          ? 'Dusk Knight has changed. Use Save and Leave before reloading, then choose Resume.'
+          : 'Finish your ride before reloading. Export progress keeps your campaign, not the active ride.';
+        else if (pending !== null) advice.textContent = 'Discard unsaved progress? Export your campaign first and keep the code. It does not include a ride.';
+        else advice.textContent = code === null
+          ? 'Dusk Knight has changed. Reload the game, then choose Resume for a saved ride.'
+          : 'Reloading will lose unsaved progress. Export your campaign first and keep the code. It does not include a ride.';
+        return { ready, code };
+      }
+      notice.addEventListener('keydown', event => {
+        event.stopPropagation();
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          if (pending === null) close();
+          else { present(); reload.focus(); }
+        }
+      });
+      present();
+      notice.append(advice, reload, dismiss, backup, discard);
       document.body.append(notice);
       showing = true;
     } catch {
