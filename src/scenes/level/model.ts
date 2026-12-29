@@ -3923,10 +3923,13 @@ export class SceneModel {
       stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     const met = this.metNumbers;
-    // A phone-sized sweep can fill more than a whole stack across the knight.
+    // A sweep can fill more than a whole stack across the knight.
     // Open a lane for the mount before stacking, not on every frame of the rise:
     // the offset then follows the struck body without flipping sides as it moves.
-    const crowded = state.meta.capRow.name === 'phone' && count + born.length > NUMBER_STEPS_MOST + 1;
+    const phone = state.meta.capRow.name === 'phone';
+    const crowded = count + born.length > (phone ? 1 : 2) * (NUMBER_STEPS_MOST + 1);
+    // In a full ring of melee attackers, leave their inward swing visible too.
+    const laneRadius = phone ? MOUNT_HALF_LENGTH_L : 2 * MOUNT_HALF_LENGTH_L;
     const rider = state.rider.pos;
     const gap = crowded ? Math.max(clear, NUMBER_CLEAR_PX * pointL) : 0;
     const sideSpace = Math.max(clear, gap);
@@ -3952,10 +3955,10 @@ export class SceneModel {
       const ownY = fx.y;
       const ownPx = fx.px;
       const ownPy = fx.py;
-      if (crowded && ownY + box.y1 > rider.y - MOUNT_HALF_LENGTH_L &&
+      if (crowded && ownY + box.y1 > rider.y - laneRadius &&
           ownY + box.y0 - rises < rider.y + this.riderR) {
         const dx = ownX - rider.x;
-        const lane = MOUNT_HALF_LENGTH_L + (box.x1 - box.x0) / 2 + clear;
+        const lane = laneRadius + (box.x1 - box.x0) / 2 + clear;
         // Taper the shift so neighbouring labels don't all land on the same edge.
         const shift = Math.max(0, lane - Math.abs(dx) / 3);
         fx.ox = dx < 0 ? -shift : shift;

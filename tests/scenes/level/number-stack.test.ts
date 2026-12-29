@@ -217,6 +217,24 @@ function noneMeet(seen: Map<number, Seen>, at: string): void {
 
 /** The cases, the same whoever lays the number. */
 function cases(): void {
+  it('keeps a heavy desktop sweep clear of the melee fighters flanking the mount', () => {
+    const b = bed('wide', 8, FAR);
+    b.state.meta.capRow = capRowOf('computer');
+    const rider = b.state.rider.pos;
+    b.bodies.forEach((body, i) => {
+      body.pos = { x: rider.x + (i - 3.5) * b.wide, y: rider.y + MOUNT_HALF_LENGTH_L };
+      body.prev = { ...body.pos };
+    });
+    b.step(b.bodies.map((_, i) => i));
+    const numbers = b.seen();
+    expect(numbers.size).toBe(b.bodies.length);
+    noneMeet(numbers, 'desktop sweep');
+    for (const { body, box } of numbers.values()) {
+      if (body.pos.x < rider.x) expect(box.x1).toBeLessThan(rider.x - 2 * MOUNT_HALF_LENGTH_L);
+      else expect(box.x0).toBeGreaterThan(rider.x + 2 * MOUNT_HALF_LENGTH_L);
+    }
+  });
+
   it('keeps a phone sweep readable on both sides of the mounted knight', () => {
     const b = bed('phoneUpright', 4, FAR);
     b.state.meta.capRow = capRowOf('phone');
