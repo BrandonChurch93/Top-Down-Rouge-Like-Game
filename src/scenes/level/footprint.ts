@@ -2,6 +2,7 @@
 // hazards are ground, which are missiles, and the lane of a run with the part behind the body cleared.
 // Pure: the state's hazard and the tick, nothing kept, no clock.
 import { atan2, cos, sin } from '../../core/math';
+import { PLATFORM_CREW } from '../../sim/boss/warlord-la5';
 import { wholeOf } from '../../sim/contract/index';
 import type { Hazard, HazardMark, HazardShape, State } from '../../sim/contract/index';
 
@@ -122,7 +123,7 @@ export function printedOf(h: Hazard): HazardMark | null {
  * Where the printed line a missile flies over ends (row O3844; src/contracts/world.ts, WorldItem.lineEnd; the
  * effects painter's ask for row O2569, the lead's scene250 of Dec 13, 2026, 5:52 PM MT): the farthest place of
  * the hazard's printed footprint along the missile's way `way` (radians, as an item's `angle`), in L, or
- * undefined where the hazard carries no printed footprint or one that is no lane (laneOf).
+ * undefined where there is no warned lane (laneOf).
  * PICK (the ask names "the farthest place of the printed line along the missile's way" and no more): the line
  * is read as the scene reads every lane, a box as the capsule that lies in it (laneOf); of its two ends the one
  * that lies farther along `way` is taken, the second where neither does; and the round end is added along the
@@ -133,7 +134,10 @@ export function printedOf(h: Hazard): HazardMark | null {
  */
 export function lineEndOf(h: Hazard, way: number): { x: number; y: number } | undefined {
   const told = printedOf(h);
-  const lane = told !== null ? laneOf(told.shape) : null;
+  // Each crew throw sweeps its entire warned capsule in one tick. It
+  // keeps no separate mark, but the javelin tip still stops at its cap.
+  const lane = told !== null ? laneOf(told.shape) :
+    h.owner === 'boss' && h.attack === PLATFORM_CREW && h.shape.kind === 'capsule' ? h.shape : null;
   if (lane === null) return undefined;
   const wx = cos(way);
   const wy = sin(way);
