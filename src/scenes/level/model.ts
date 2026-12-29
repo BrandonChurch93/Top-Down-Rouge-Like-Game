@@ -63,6 +63,7 @@ import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { FEEDING_REACH } from '../../sim/boss/skylord-la3';
+import { BARE_WING_VOLLEY } from '../../sim/boss/skylord-la2';
 import { seraphHeadOut } from '../../world/seraph-head';
 import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
 import { ricochetOwn, WALL_SHATTER_RICOCHET_KEY, WALL_SHATTER_RICOCHET } from '../../sim/boss/marksman-la5';
@@ -8407,8 +8408,11 @@ export class SceneModel {
       // as each ray passes. The five compass lanes have different lengths.
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
+      // The six feathers travel different distances. Release the ground
+      // beside each wing as its own feather passes, not at volley expiry.
+      const quill = h.owner === 'boss' && h.attack === BARE_WING_VOLLEY;
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (quill || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
         lane = keptLane(lane, h.shape);
       }
@@ -8425,6 +8429,11 @@ export class SceneModel {
         lane = keptLane(lane, h.shape, owner ? this.runner : null);
       }
       it = this.item('hazard', h.id, lane.x0, lane.y0, lane.r);
+      // The role saves its full boltLine only when the quills launch.
+      if (quill && h.shape.kind === 'capsule') {
+        if (h.phase === 'tell') it.mark = 'boltLine';
+        else if (h.phase === 'live') it.liveCapsule = h.shape;
+      }
       if (hex && h.phase === 'tell') {
         const bag = ownerOf(enemies, h.ownerId)?.ai['elite'] as { lock?: { ax: number; ay: number } } | undefined;
         if (bag?.lock) it.hexCrossL = Math.hypot(bag.lock.ax - lane.x0, bag.lock.ay - lane.y0);
