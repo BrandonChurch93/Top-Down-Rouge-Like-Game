@@ -4,6 +4,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { wingBeat } from './wing-clock';
+import { ramBend } from './ram-field';
 
 const dive = 'Dive, Flier';
 const cut = 'enemy_la5_crag_wyvern';
@@ -67,6 +68,15 @@ const orbit = [
  * the bottom. Bend the picture alone, never the drifting ground shadow. */
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  // Catch the standing Ram before the shared charge pose. The far horn
+  // (188,76 on 192×149) receives three quarters of the shoulder bend:
+  // tuck it 24 painted pixels into the stripe, leaving the hooves fixed.
+  if (key === 'field-la5/enemy_la5_glacial_ram' && item.form === 'regular' &&
+      item.card === 'Ram, Telegraphed Charger' && (item.state === 'tell' || item.state === 'strike') &&
+      Math.abs(Math.sin(item.angle)) > .99) {
+    const ram = ramBend(item, sink, key, _x, y, w, h, rot);
+    if (ram) return { ...ram, dx: ram.dx - w*32/192 };
+  }
   if (item.look !== cut || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.stunned | FLAG.leaving)) return;
   // Once committed, the Dive clock sets touchdown, not targetability.
