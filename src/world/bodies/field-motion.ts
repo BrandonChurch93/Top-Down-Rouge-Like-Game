@@ -540,6 +540,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const age = item.since === undefined ? -1 : now - item.since - (item.heldTicks ?? 0);
   const arrival = free && !air && !orbit && key === baseKey && age >= 0 && age < s.arrival
     ? fieldArrival(item, key, w, frame.h * scale * stretch, face * lean, age / s.arrival) : undefined;
+  // The Mammoth's two ranks march in step. The row supplies their feet;
+  // use the Huskarl's stride without a real helper's arrival, bob or shadow.
+  if (figure && item.look === 'enemy_la5_icebound_huskarl' && !quiet &&
+      item.stateSince !== undefined && elapsed >= 0) {
+    const gait = gaitOf(item.look, false).move;
+    if (gait && gait !== 'flight') cycle = (elapsed * gait.burst) % 1;
+  }
   const stroke = flight?.cycle ?? cycle ?? lastStroke;
   if (!arrival && stroke !== undefined && stroke < .5) {
     const next = key + '_stride';

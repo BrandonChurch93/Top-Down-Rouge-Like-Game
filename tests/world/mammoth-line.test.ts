@@ -54,10 +54,9 @@ it('keeps the Mammoth’s spectral Huskarl line and rideable aisle after a real 
     const figures = rows.filter(q => q.kind === 'enemy' && q.pale !== undefined);
     const { sink, parts } = recorder(1 / 60, state.clock.tick);
     sink.picture = key => { pictures.add(key); };
-    if (figures.length > most) {
-      most = figures.length;
-      for (const q of figures) layItem(q, sink, undefined, false, state);
-    }
+    most = Math.max(most, figures.length);
+    for (const q of figures) layItem(q, sink, undefined, false, state);
+    if (role().phase === 'tell') expect(pictures.has('field-la5/enemy_la5_icebound_huskarl_stride')).toBe(false);
     if (role().phase !== 'strike') continue;
     parts.length = 0;
     for (const q of rows) if (q.look === 'muster.band') layItem(q, sink, undefined, false, state);
@@ -70,5 +69,5 @@ it('keeps the Mammoth’s spectral Huskarl line and rideable aisle after a real 
   expect(role().phase).toBe('recovery');
   expect(state.rider.hp).toBe(hp);
   expect(most).toBe(6);
-  expect([...pictures]).toEqual(['field-la5/enemy_la5_icebound_huskarl']);
+  expect(pictures).toEqual(new Set(['field-la5/enemy_la5_icebound_huskarl', 'field-la5/enemy_la5_icebound_huskarl_stride']));
 });

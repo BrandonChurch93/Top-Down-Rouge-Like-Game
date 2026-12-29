@@ -5907,6 +5907,7 @@ export class SceneModel {
     // is; after the kegs of the same place in the order. Only where a painter answers the regular look.
     const figures = this.rowFigures;
     let figuresCount = 0;
+    let shieldwallAt: number | undefined;
     const putFigure = (x: number, y: number, r: number, look: string, facing: 1 | -1, form: EnemyForm): void => {
       let at = figures[figuresCount];
       if (!at) {
@@ -5925,6 +5926,7 @@ export class SceneModel {
     for (const h of state.hazards) {
       const row = rowFiguresOf(h);
       if (row.length === 0) continue;
+      if (this.landCode === 'LA5' && h.card === 'W4' && h.phase === 'live') shieldwallAt = h.liveAt;
       const facing = figureFacing(h);
       for (const f of row) {
         const look = figureLook(f.body);
@@ -5955,6 +5957,10 @@ export class SceneModel {
       it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
+      if (shieldwallAt !== undefined && f.look === 'enemy_la5_icebound_huskarl') {
+        it.stateSince = shieldwallAt;
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      }
       const card = state.boss?.own['card'];
       if (this.reduceMotion && (card === 'G8' || card === 'G2' || card === 'G5' || card === 'G6')) it.flags |= FLAG.reduceMotion;
     };
