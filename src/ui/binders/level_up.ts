@@ -725,7 +725,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
 function bindCard(card: LayoutElement, c: HandCard, state: State, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[], largeComputer = false): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
-  const lines = bodyLines(c.kind, c.item, c.rank, state.meta.level.land, state.build.derived.goldMult);
+  const lines = bodyLines(c.kind, c.item, c.rank, state.meta.level.land, state.build.derived.goldMult, state.gold.collected);
   // The feet: the partner line where the plan gives one, and over it the mount's line ("Your mount gains {stage}.",
   // game-plan/GAME-PLAN-text.md l.151) where the rules' own door says the pick would show a new stage
   // (src/sim/cards/told.ts `cardTold`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: "the binder works out NO

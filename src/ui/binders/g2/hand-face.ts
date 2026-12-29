@@ -30,7 +30,7 @@ function offer(state: State, card: HandCard) {
   const fresh = !isNew || item === null ? null : loan ? FOUND : 'run.card.badge_new';
   // Keep the rail's tag precedence, but the kind has its own word on this face.
   const badges = tagsOf(kindKey, fresh, told, held).slice(1);
-  const body = bodyLines(kind, item, rank, land, state.build.derived.goldMult);
+  const body = bodyLines(kind, item, rank, land, state.build.derived.goldMult, state.gold.collected);
   const effect = kind === 'relic' && item !== null && !isNew ? relicTags(item, rank)[0] : body[0];
   if (!effect) throw new Error('No effect for offered card');
   const element = kind === 'weapon' && item !== null ? factsOf(item)?.element : undefined;

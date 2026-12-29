@@ -49,12 +49,15 @@ export function relicTags(item: string, rank: number): Line[] {
 }
 
 /** The lines of the body of a card: what picking it gives at this rank. */
-export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number, goldMult = 1): Line[] {
+export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number, goldMult = 1, before?: number): Line[] {
   if (kind === 'heal') return [{ key: 'run.card.fallback_heal_text', vars: { pct: settingNumber('full_build_heal') * PCT } }];
   // B3: the field credits both the land factor and Gold gain. Keep fractional gold, not binary float noise.
   if (kind === 'gold') {
     const amount = settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) * goldMult;
-    return [{ key: 'run.card.fallback_gold_text', vars: { amount: Number(amount.toPrecision(12)) } }];
+    // Standalone cards describe the nominal credit. In a live hand show the change to the
+    // whole-gold HUD, including any fraction carried into this pick (G3).
+    const shown = before === undefined ? Number(amount.toPrecision(12)) : Math.floor(before + amount) - Math.floor(before);
+    return [{ key: 'run.card.fallback_gold_text', vars: { amount: shown } }];
   }
   if (item === null) return [];
   if (kind === 'relic') {

@@ -43,7 +43,7 @@ function offer(state: State, card: HandCard): Group[] {
       { text_key: 'run.card.rank_change', vars: { from: rank - 1, to: rank } }]);
     if (kind === 'weapon') fields.push([key('card.element.' + factsOf(item)!.element.toLowerCase())]);
   }
-  for (const line of bodyLines(kind, item, rank, state.meta.level.land, state.build.derived.goldMult)) {
+  for (const line of bodyLines(kind, item, rank, state.meta.level.land, state.build.derived.goldMult, state.gold.collected)) {
     fields.push([{ text_key: line.key, vars: line.vars }]);
   }
   const { mount } = cardTold(state, card);
