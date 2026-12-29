@@ -4496,6 +4496,7 @@ export class SceneModel {
     it.khanDisc = undefined;
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
+    it.arbiterWall = undefined;
     it.firstLightSpent = undefined;
     it.antlerFork = undefined;
     it.backdraftBloom = undefined;
