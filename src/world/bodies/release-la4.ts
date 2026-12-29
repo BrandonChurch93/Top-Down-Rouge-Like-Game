@@ -6,6 +6,28 @@ import { FLAG } from '../sheets/words';
 const roller = 'enemy_la4_cinder_dung_roller';
 const thief = 'enemy_la4_gold_thief_on_a_sand_strider';
 const roc = 'enemy_la4_great_roc';
+
+// Both 320 × 209 cuts carry a drum in the bottom rows. Finish the two
+// open bronze feet at the cut, behind the feathered legs. In the strike
+// the legs reach farther forward and the cap sits a little higher.
+export function rocTalons(sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number): number {
+  const strike = key.endsWith('_strike');
+  const cut = strike ? 142 : 146;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const gold = key.startsWith('field-la4-dread/') ? 0xeb8141 : 0xe2ac60;
+  for (const foot of strike ? [145, 205] : [119, 174]) {
+    for (const side of [-1, 1]) {
+      const u = (foot + side*8 - 160)*w/320, v = (cut - 206)*h/209;
+      const px = x + c*u - s*v, py = y + s*u + c*v;
+      const angle = rot - side*Math.sign(w)*.58;
+      sink.add('disc', px, py, .049*h, .102*h, angle, 0x291913, alpha);
+      sink.add('disc', px, py, .036*h, .081*h, angle, 0x985325, alpha);
+      sink.add('disc', px, py, .017*h, .066*h, angle, gold, alpha);
+    }
+  }
+  return 1 - cut/209;
+}
 const gap = kitNumber('Bo1', 'Tell', 'gap_s');
 const kickTicks = ticksOf(gap) * .62;
 const throws = Array.from({ length: kitNumber('Bo1', 'Tell', 'count') }, (_, i) => ticksOf(i * gap));
