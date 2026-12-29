@@ -1,7 +1,9 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
+import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { lineNumber } from './plan';
 
@@ -12,6 +14,7 @@ const SIGHT = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const breathe = lineNumber('lord_open_key_2_pct') / 100;
 const guard = lineNumber('lord_open_guard_pct') / 100;
 const INK = 0x211619, BRASS = 0xc58842, SUN = 0xffe4a1, TILE = 0x237876;
+const grit = 'floor-la4/grit_2';
 // Inner shaft to outer ferrule, in each 285 x 320 cut, left then right.
 const rails = [
   { tell: [[79, 43, 43, 64], [221, 45, 258, 72]], strike: [[81, 119, 34, 117], [216, 110, 256, 105]] },
@@ -41,6 +44,8 @@ function sandGlasses(it: WorldItem, sink: WorldSink, key: string, x: number, y: 
   const quiet = it.flags & FLAG.reduceMotion;
   const t = quiet ? 1 : age / span, scale = Math.abs(w) / 285;
   const sockets = rails[phase][tell ? 'tell' : 'strike'];
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(grit);
   for (const side of ['near', 'far'] as const) {
     const mark = it.sandGlasses[side];
     if (!mark) continue;
@@ -68,8 +73,13 @@ function sandGlasses(it: WorldItem, sink: WorldSink, key: string, x: number, y: 
     }
     if (live) for (let i = 0; i < 6; i++) {
       const fall = ((i + (quiet ? 0 : age*.55)) % 6) / 6;
-      sink.add('diamond', px - s*17*scale + Math.sin(i*4)*scale*3,
-        py + (c*17 + 8 + 36*fall)*scale, 8*scale, 5*scale, Math.PI/2, SUN, 1-.6*fall);
+      const gx = px - s*17*scale + Math.sin(i*4)*scale*3;
+      const gy = py + (c*17 + 8 + 36*fall)*scale, alpha = 1-.6*fall;
+      if (out.part && art?.w === 94 && art.h === 63) {
+        // One sunlit grain, not the scatter's ground shadow or a second landing.
+        out.part(grit, gx, gy, 8*scale*94/12, 5*scale*63/9, Math.PI/2, 0xffffff, alpha,
+          38/94, 4.5/63, false, gx-4*scale, gy-2.5*scale, gx+4*scale, gy+2.5*scale);
+      } else sink.add('diamond', gx, gy, 8*scale, 5*scale, Math.PI/2, SUN, alpha);
     }
   }
 }

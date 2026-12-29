@@ -78,7 +78,7 @@ export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pa
     if (!(half > 0 && width > 0) || !Number.isFinite(x + y + half + width)) return;
     const crest = Math.min(w.pale, half / 2);
     diamond(sink, x - hx * crest / (2 * half), y - hy * crest / (2 * half),
-      Math.atan2(hy, hx), (half - crest / 2) * .92, width * .72);
+      Math.atan2(hy, hx), (half - crest / 2) * .92, width * .72, true);
     return;
   }
 
