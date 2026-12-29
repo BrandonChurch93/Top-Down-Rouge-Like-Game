@@ -9023,12 +9023,20 @@ export class SceneModel {
         // The painted crystal leads the swept disk by more than a step.
         // Catch the parapet before the last step, or the point crosses it
         // and jumps back when stoppedJavelin supplies the break location.
-        if (shot.by === 'enemy_la5_rime_javelineer' && !shot.lineEnd &&
-            (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')) {
+        const sunBolt = shot.by === 'enemy_la4_sun_cult_archer' && h.attack === 'Single Bolt';
+        if (!shot.lineEnd && (sunBolt || (shot.by === 'enemy_la5_rime_javelineer' &&
+            (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')))) {
           const reach = settingNumber('shot_body_max_len_L');
-          const stop = firstHit(solidsOf(state).filter(stopsShot), shot.x, shot.y,
-            shot.x + reach * Math.cos(shot.angle), shot.y + reach * Math.sin(shot.angle), shot.size);
-          if (stop) shot.lineEnd = { x: stop.x, y: stop.y };
+          const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+          const stop = sunBolt && h.own['stopped'] && h.shape.kind === 'capsule'
+            ? { x: h.shape.x1, y: h.shape.y1 }
+            : firstHit(solidsOf(state).filter(stopsShot), shot.x, shot.y,
+              shot.x + reach * ux, shot.y + reach * uy, shot.size);
+          // The arrow point meets the front rim of the disk. The crystal
+          // breaks at the disk centre instead.
+          if (stop) shot.lineEnd = sunBolt
+            ? { x: stop.x + shot.size * ux, y: stop.y + shot.size * uy }
+            : { x: stop.x, y: stop.y };
         }
       }
       else if (!flownBefore(hazards, i)) this.boltShot(hazards, i, now, a, state.enemies);

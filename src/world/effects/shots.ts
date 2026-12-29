@@ -575,6 +575,15 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     // code's own arrow below stands in only where it does not.
     const PIECE = isStout(look()) ? STOUT : PAINTED, PIECE_MASK = isStout(look()) ? STOUT_MASK : MASK;
     const painted = look() !== 'code' && book ? book(PIECE) : null, mask = painted && book ? book(PIECE_MASK) : null;
+    // The bronze bow can still lead the disk when a ridge rises in its path.
+    // Seat the point against the ridge without moving the damage shadow.
+    if (item.lineEnd && item.by === 'enemy_la4_sun_cult_archer' && item.state === 'singleBolt') {
+      const room = (item.lineEnd.x - item.x) * cos + (item.lineEnd.y - item.y) * sin;
+      const tip = painted ? painted.wL * (1 - (painted.ax ?? .5)) : len / 2;
+      const back = Math.max(0, at.lead + tip - room);
+      at.x -= cos * back;
+      at.y -= sin * back;
+    }
     const arrowed = isArrowed(look()) && !!painted;
     const wide = painted && mask && !arrowed ? painted.hL : r * Math.max(QUARREL.headWide, QUARREL.vaneWide);
     const parts: Part[] = [
