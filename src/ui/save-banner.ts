@@ -59,6 +59,7 @@
 import type { Banner } from './binders/g2/trouble';
 import { CHANGED_OFFERS, CHANGED_SAYS, GROUNDS, noticeMoment, OFFERS, SAYS, screens as NOTICE_SCREENS } from './binders/save_notices';
 import { takesPress } from './compose';
+import { landWarning } from './binders/g2/land-warning';
 import type { LayoutElement, LayoutFile } from './layouts';
 
 /** The part of the banner in a composed form, and the part of a view's header bar (the kit's names; src/ui/binders/g2/wallet.ts names the bar too). */
@@ -202,6 +203,7 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   if (own !== null) return { how: 'none', file: laid, why: `the notices compose this screen under its banner themselves (their moment ${own}): its binder lays it` };
   const held = bannerIn(form);
   if (held === null) return { how: 'none', file: laid, why: 'the form holds no banner' };
+  if (laid.screen_id === 'land_view') return landWarning(laid, held.banner);
   if (laid.elements.some(isDim)) return overPrompt(laid, held.banner);
   const stood = underHeader(laid, held.banner, held.gap);
   if (stood.how === 'none' && (laid.screen_id === 'loadout' || (laid.screen_id === 'upgrades' && trouble === 'storage'))) {
