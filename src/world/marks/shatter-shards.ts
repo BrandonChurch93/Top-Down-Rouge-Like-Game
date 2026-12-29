@@ -57,6 +57,24 @@ export function shardDust(it: WorldItem, sink: WorldSink): void {
 /** One call per locked ray, not a fan inferred from a carrier. A wall can
  * shorten a ray or suppress it entirely. The Bolt already owns the clock. */
 export function shatterShards(it: WorldItem, sink: WorldSink): void {
+  if (it.state === 'wallShatter' && it.form === 'tell' && it.seen !== 'spent' && it.from && it.lineEnd) {
+    const dx = it.lineEnd.x - it.from.x, dy = it.lineEnd.y - it.from.y;
+    const length = Math.hypot(dx, dy), r = Math.min(it.size, length / 4);
+    if (!(r > 0)) return;
+    const angle = Math.atan2(dy, dx), u = dx / length, v = dy / length;
+    const heat = it.flags & REDUCE_MOTION_BIT ? .5 : it.t;
+    const reach = Math.min(length - 2*r, (5 + 5*heat)*r);
+    const ice = iceBlock();
+    // Each point grows into its own warned arm, never across the safe fork.
+    const facet = (span: number, width: number, colour: number) => {
+      const d = r + span / 2;
+      sink.add('tri', it.from!.x + u*d, it.from!.y + v*d, span, width, angle, colour, 1);
+    };
+    facet(reach, 2*r, ice.darkRgb);
+    facet(.81*reach, 1.42*r, ice.rgb);
+    facet(.64*reach, .72*r, ice.lightRgb);
+    return;
+  }
   if (it.card !== SHATTER_CARD || it.seen === 'spent' || !(it.size > 0)) return;
   const still = !!(it.flags & REDUCE_MOTION_BIT);
   if (it.kind === 'shot' && it.form === 'live') return fly(it, sink, still);

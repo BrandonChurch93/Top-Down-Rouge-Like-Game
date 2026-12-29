@@ -8029,6 +8029,16 @@ export class SceneModel {
       }
     }
     if (printed) it.mark = printed.kind;
+    if (h.attack === WALL_SHATTER_RICOCHET && h.phase === 'tell' && this.fightNow?.own[WALL_SHATTER_RICOCHET_KEY]) {
+      // The capsule is inset at both ends and can even run across a short
+      // rebound. Keep the same wall contact and bearing as the flying shot.
+      const ray = ricochetOwn(this.fightNow).shards.find(s => s.hazard === h.id);
+      if (ray) {
+        it.state = 'wallShatter';
+        it.from = { x: ray.x0, y: ray.y0 };
+        it.lineEnd = { x: ray.x1, y: ray.y1 };
+      }
+    }
     if (h.owner === 'boss' && h.attack === FALSE_MOORINGS && h.phase === 'tell' && s.kind === 'circle') {
       it.mark = 'mooring';
     }
