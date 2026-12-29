@@ -218,6 +218,8 @@ export interface WarlordSeams extends BeatSeams {
    * leaves the mark empty; the kit's rule does not fill it. To undo: fall through to the rule in callGuards.
    */
   guardAt?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, mark: Vec, nth: number): string | null;
+  /** Guards covered by a live tether even beyond the planted standard's radius. */
+  linkedGuards?(state: State, fight: BossFight): readonly number[];
   /**
    * The tick the guards of a Call to Arms step out at its entry marks: ground the role lays beside its loop,
    * a tell and then live, if there is a way out of it.
@@ -2032,6 +2034,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const own = warlordOwn(fight);
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
+    const linked = !off && !own.toppled && own.phase !== 'opening' ? seamsFor(state)?.linkedGuards?.(state, fight) : undefined;
     const to = off ? null : own.guardsTo;
     // The Muster Line's row has not passed the knight (`rowAhead`): the hold runs on, tick for tick, to the
     // tick after the guards' next step (AHEAD twice, as `sendGuards` has it), before the turn is asked.
@@ -2055,7 +2058,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       }
       if (hold > tick) e.holdAttackUntil = hold;
       else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
-      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
+      if (!own.noGlow.includes(g.id) && (linked?.includes(g.id) || (glows && dist(e.pos, own.banner) <= kit.bannerL!))) e.takenMult = 1 - heldShare(kit.bannerGuardShare);
       else if (e.takenMult !== undefined) delete e.takenMult;
       // O297: the place it is sent to and its harmless touch, for as long as the sending stands; in the
       // Warlord's own tells the place it keeps off at (l.485), harmless on its way as a sent guard is.

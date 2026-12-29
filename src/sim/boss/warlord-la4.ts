@@ -323,6 +323,22 @@ export function outriderFork(): Signature<WarlordSeams> {
         return regular;
       },
 
+      // W1 delivers its guards after the regular tick. Give them their pennants before
+      // damage resolves, including a kill on the very first frame of the fork.
+      called(state, ctx, fight, body) {
+        this.tick?.(state, ctx, fight, body);
+        return null;
+      },
+
+      linkedGuards(state, fight) {
+        const own = forkOwn(fight);
+        // The counter deadline and the aura have different ends. W2 closes the
+        // counter; the surviving Outrider still carries the link. noGlow takes
+        // the opposite flank out of it for the Broken-Flank stagger.
+        return own.riders.some(id => lives(state, id))
+          ? own.flank.filter(g => g.arm >= 0).map(g => g.id) : [];
+      },
+
       /**
        * Sees (l.157), Happens (l.158): the Outriders of the call that just brought its guards, and their
        * window.

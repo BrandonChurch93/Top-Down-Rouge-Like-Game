@@ -60,7 +60,8 @@ const clamp01 = (n: number): number => (n < 0 ? 0 : n > 1 ? 1 : n);
 
 /** How taut the ribbons are at the picture `share` of the way from the tick before `now` to `now` (HOW TAUT, above). */
 function tautOf(bag: Bag, fork: Bag, now: number, share: number): number {
-  if (fork['shut'] === true) return 0;
+  // The role releases W2 after the fork's tick; a kill on this frame is already too late.
+  if (fork['shut'] === true || (bag['attack'] === 'roar' && bag['phase'] === 'strike')) return 0;
   if (bag['attack'] !== CALL.attack) return 1;
   if (bag['phase'] === CALL.strike) return 0;
   if (bag['phase'] !== CALL.recovery) return 1;
