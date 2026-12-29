@@ -124,6 +124,7 @@ const FIT_WHOLE = 'contain';
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
 export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' | 'marshalCape'> {
+  outfitTile?: LayoutElement['outfitTile'];
   wonMount?: string;
   mountHead?: { part: string; crop: Rect };
   mapThumbnail?: string;
@@ -1794,6 +1795,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
         const laid = artLaid(el, carried.screen_id);
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
+        if (art && el.outfitTile) art.outfitTile = el.outfitTile;
         if (art && carried.screen_id === 'loadout' && el.crop?.length === 4) {
           const mount = /^art\/cache\/(mount_[a-z0-9_]+)\.webp$/.exec(el.picture)?.[1];
           if (mount) {

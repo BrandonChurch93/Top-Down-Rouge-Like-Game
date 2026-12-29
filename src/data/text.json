@@ -2589,7 +2589,7 @@
     "menu.save.export_manual": "Automatic copy failed. Select the full code below and choose Copy.",
     "menu.save.export_none": "Nothing of this save can be read.",
     "menu.save.export_requested": "Download requested. Check your downloads for Dusk-Knight-campaign.txt.",
-    "menu.save.export_scope": "This code keeps campaign progress, but not an unfinished ride. To restore, open the gear on the title screen → Save → Import Save Code. Importing replaces the save on this device. Keep the code private.",
+    "menu.save.export_scope": "The code and .txt file back up campaign progress, not an unfinished ride. To restore, open the gear on the title screen → Save → Import Save Code. Importing replaces the save on this device. Keep both private.",
     "menu.save.export_select": "SELECT ALL",
     "menu.save.export_unavailable": "Download unavailable. Keep a copy of the code instead.",
     "menu.save.import_btn": "IMPORT",
