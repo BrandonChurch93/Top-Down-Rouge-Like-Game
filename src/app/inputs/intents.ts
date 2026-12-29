@@ -7,7 +7,7 @@ import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
-import { TABS as CODEX_TABS, screens as ARMOURY_SCREENS, linkOf as armouryLinkOf, press as armouryPress } from '../../ui/binders/codex_armoury';
+import { TABS as CODEX_TABS, screens as ARMOURY_SCREENS, entryControl, linkOf as armouryLinkOf, press as armouryPress, sectionOf } from '../../ui/binders/codex_armoury';
 import type { ArmouryView } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
@@ -129,6 +129,18 @@ const SAVE_RETRY = 'menu.save.retry';
 
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
+  private recipe: { fusion: string; parent: string } | null = null;
+
+  inspectParent(fusion: string, parent: string): void {
+    this.recipe = { fusion, parent };
+    this.stand(entryControl(parent));
+  }
+
+  returnFusion(chosen: string | undefined): string | null {
+    const recipe = this.recipe;
+    this.recipe = null;
+    return recipe && chosen === recipe.parent && this.id === entryControl(chosen) ? entryControl(recipe.fusion) : null;
+  }
   private forgeRetryShown = false;
   private id: string | null = null;
   private screen = '';
@@ -504,6 +516,7 @@ export class Focus {
    * view of a land that did not load. A press on that view is not the press that led to it.
    */
   press(screen: ScreenNow, id: string, buyFrom?: string): void {
+    this.recipe = null;
     if (screen.id === LAND_REFUSED) return;
     this.landHandoff = LAND_SCREENS.some((land) => land === screen.id) ? id : null;
     // A row or tile can open Buy without a press on BUY. Only the prompt's purchase, not Back
@@ -647,6 +660,7 @@ export class Focus {
    * it is the screen of that press, has its focus on the control pressed; and nothing of it is kept after.
    */
   sees(screen: ScreenNow): void {
+    if (screen.id !== ARMOURY_SCREENS[0]) this.recipe = null;
     if (this.landHandoff !== null && screen.id !== this.pressed?.screen) this.landHandoff = null;
     this.leaves(screen);
     if (screen.id === LAND_REFUSED) { this.back = this.pressed; return; }
@@ -1087,6 +1101,22 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         return core.act(MAP_ENTER);
       }
       focus.press(screen, id);
+      if (screen.id === ARMOURY_SCREENS[0]) {
+        const chosen = (core.view() as ArmouryView).chosen;
+        if (chosen && sectionOf(chosen) === 'fusion') {
+          // Enter this recipe directly, even if other discovered fusions follow it in the grid.
+          if (id === entryControl(chosen)) {
+            const first = controls.find(c => c.enabled && c.id.startsWith(`tile_fuse_${chosen}_link_1`));
+            if (first) { focus.stand(first.id); return 'screen'; }
+          }
+          const parent = armouryLinkOf(id);
+          if (parent && parent !== chosen) {
+            const taken = core.act(id);
+            if (taken === 'screen') focus.inspectParent(chosen, parent);
+            return taken;
+          }
+        }
+      }
       // THE DEED OF THE SEAL IN FOCUS (the same ruling: "Confirm on the thing in focus does its deed ...; on a
       // locked thing it opens nothing"; game-plan/GAME-PLAN-settings.md l.292, the World Map's row, Realm and
       // Land: "`Enter`/`Space` opens or starts", "`A` opens or starts"; game-plan/SCREENS-menus.md l.581: "Start
@@ -1380,6 +1410,13 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // (src/ui/binders/resume_panel.ts, the screens app builder's): the confirm draws no Back arrow, so every
       // Back a player has comes by this line. To undo: this line out, and the import of the panel's CANCEL.
       if (RESUME_SCREENS.includes(screen.id as (typeof RESUME_SCREENS)[number]) && (core.view() as ResumeView).discarding === true && has(DISCARD_CANCEL)) return core.act(DISCARD_CANCEL);
+      if (screen.id === ARMOURY_SCREENS[0]) {
+        const tile = focus.returnFusion((core.view() as ArmouryView).chosen);
+        if (tile && has(tile)) {
+          focus.stand(tile);
+          return core.act(tile);
+        }
+      }
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';

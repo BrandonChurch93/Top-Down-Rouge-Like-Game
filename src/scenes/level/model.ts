@@ -1933,7 +1933,7 @@ export class SceneModel {
     //    share of its life as it is laid), so the figure never steps sideways in the middle of its rise; a
     //    body that walks out from under the edge while its number stands moves it once. To undo: judge once,
     //    at the hit.
-    //  - to the right of the mark; to the left where the right would leave the view. To undo: `side`.
+    //  - prefer the right unless it leaves the view or lands on another label with a clear left side.
     // A number the stack laid by another (Effect.anchor) is not over its own body: its body's mark is not read.
     if (it.y - over < edge && !this.numbersAsBefore && fx.owner >= 0 && fx.anchor === fx.owner) {
       // The mark is the one this picture lists for the number's own body (the numbers are listed last): a
@@ -1944,7 +1944,24 @@ export class SceneModel {
       const mark = listed ? laidBoxOf(listed, pointL, this.figuresPt, this.markBox) : null;
       if (listed && own && mark && listed.y + mark.y1 > edge && listed.y + mark.y0 < edge + (own.y1 - own.y0)) {
         const by = (own.x1 - own.x0) / 2 + (mark.x1 - mark.x0) / 2;
-        const side = listed.x + by + (own.x1 - own.x0) > cam.x + cam.w / 2 ? -1 : 1;
+        let side = listed.x + by + (own.x1 - own.x0) > cam.x + cam.w / 2 ? -1 : 1;
+        // This last sideways move happens after stacking. Don't put a regular hit on a
+        // neighbouring crit (or bar) when the opposite side of this bar is free.
+        const other = listed.x - side * by;
+        if (other + own.x0 >= cam.x - cam.w / 2 && other + own.x1 <= cam.x + cam.w / 2 &&
+            this.edgeUnder(strip, other, it.y, own, cam.x, cam.y, pointL) <= edge) {
+          let blocked = false, alternateBlocked = false;
+          const end = edge + own.y1 - own.y0;
+          for (const o of this.out) {
+            if (o === it || o === listed || (o.kind !== 'number' && o.kind !== 'health')) continue;
+            const box = laidBoxOf(o, pointL, this.figuresPt, this.markBox);
+            if (!box || o.y + box.y1 <= edge || o.y + box.y0 >= end) continue;
+            const left = o.x + box.x0 - own.x1, right = o.x + box.x1 - own.x0;
+            if (listed.x + side * by > left && listed.x + side * by < right) blocked = true;
+            if (other > left && other < right) { alternateBlocked = true; break; }
+          }
+          if (blocked && !alternateBlocked) side = -side;
+        }
         it.x = listed.x + side * by;
       }
     }

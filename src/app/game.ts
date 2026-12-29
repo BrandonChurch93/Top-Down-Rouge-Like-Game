@@ -509,7 +509,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   // After game JS and save selection, overlap stage setup with the font and
   // known Title layers. The composed screen joins these same kit requests.
-  if (import.meta.env.LOCAL_PLAY && twoParts && !onLoopback() && core.screen().id === 'title') {
+  if (import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title') {
     startTitleArt(kit, core.layout().family, core.screen().moment?.startsWith('first_ride') === true);
   }
   /** The rows the screen that stands lays by the word of its page, as one word (`world.holds`); worked out once a screen. */
@@ -1519,6 +1519,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const launchPictures = import.meta.env.LOCAL_PLAY && !driven && opening
       ? [itemAddress(start.loadout.starter)] : list;
     openingGear = opening && rewardsPending;
+    // Borderland Keep has no notice. Keep the full hold if its rules change.
+    forms.requireLandRules(!openingGear || hasRule(1));
     if (openingGear) {
       // Back can resume the kit's menu queue and clear the opening fallbacks.
       // A second Title Ride still needs only the closed chest and tall strip.
@@ -1584,6 +1586,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.onLandAsk = asksLand;
     if (!driven) core.onLandCancel = level => {
       landAsk++;
+      forms.requireLandRules(true);
       dev.rideScreens?.('back');
       landOwed = null;
       world.cancelPending(level);
@@ -1649,6 +1652,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // asked for here where a tool's door began the ride, and waited for before its first step by the clock.
     ridePct = null;
     keptFor = null;
+    if (core.state()!.meta.start.level !== 'LA1.1') forms.requireLandRules(true);
     void forms.hold(core.layout().family, core.store.textSizePct(), true);
     formsOwed = forms.state(core.layout().family, core.store.textSizePct()) !== 'held';
     // The ride's own state goes to the world's door with its level (the stages of a level, src/app/world.ts `begin`).
@@ -2328,7 +2332,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // key and submit route stand unchanged when there is no measured bay.
     if (screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 100 && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay
-      && table === null && pick === null && answer === null) {
+      // Reroll waits for mouse-up. Keep its measured tooltip clear of the
+      // first-hand lesson while held; the bay never moves a hit target.
+      && table === null && (pick === null || pick.id === 'run.card.tool_reroll') && answer === null) {
       const ui = facts as RunUiFacts;
       const demand = ui.handDetail ?? ui.handFocus;
       if (demand && 'tool' in demand && ui.handMoment?.name === 'rest') {

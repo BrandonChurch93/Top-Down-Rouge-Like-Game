@@ -125,6 +125,7 @@ const FIT_WHOLE = 'contain';
  */
 export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' | 'marshalCape'> {
   wonMount?: string;
+  mountHead?: { part: string; crop: Rect };
   mapThumbnail?: string;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
@@ -1793,6 +1794,13 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
         const laid = artLaid(el, carried.screen_id);
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
+        if (art && carried.screen_id === 'loadout' && el.crop?.length === 4) {
+          const mount = /^art\/cache\/(mount_[a-z0-9_]+)\.webp$/.exec(el.picture)?.[1];
+          if (mount) {
+            const [x, y, width, height] = el.crop;
+            art.mountHead = { part: 'picture.' + mount, crop: { x: x!, y: y!, width: width!, height: height! } };
+          }
+        }
         if (art && wonMount && (el.name.startsWith(WON_MOUNT) || el.name.startsWith('worn rider '))) art.wonMount = wonMount;
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file

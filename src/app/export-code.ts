@@ -1,6 +1,6 @@
 import { clipboardReply } from './code-hand';
 import { codePanel } from './code-panel';
-import type { Core } from './core';
+import { SETTINGS, type Core } from './core';
 
 export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeaves' | 'banner'>) {
   let panel: ReturnType<typeof codePanel> | undefined;
@@ -23,9 +23,9 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
       } catch { /* Denied, unavailable, or still waiting for permission. */ }
       if (ticket !== request || core.screen().id !== from.id || core.screen().moment !== from.moment) return false;
       core.exported(copied);
-      // The storage banner replaces the normal Settings copy tip. Confirm
-      // the clipboard write here without exposing the code or claiming a save.
-      if (!copied || core.banner() === 'storage') {
+      // Settings offers Download even after a successful copy. The dialog
+      // confirms the clipboard result without exposing the code or claiming a save.
+      if (!copied || core.banner() === 'storage' || from.id === SETTINGS) {
         core.tipLeaves();
         panel = codePanel({ copy: code, copied }, () => { panel = undefined; });
       }

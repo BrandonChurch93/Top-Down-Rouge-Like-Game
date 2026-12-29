@@ -10,7 +10,7 @@ import type { Kept } from './g2/account';
 import { rideOf } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
-import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
+import { closeRoom, fitPills, growOwnWords, needOf, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
 import { fusions, levels, relics, views, weapons } from '../../data/index';
 import { factsOf } from '../../sim/weapons/recipes';
@@ -546,12 +546,34 @@ export const atRest = (view: ArmouryView): ArmouryView => (view.section === unde
  */
 export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
   show(elements, atRest(view), room);
+  if (room && view.chosen && view.revealed.includes(view.chosen)) showOrigin(elements, view.chosen, room);
   if (view.chosen && sectionOf(view.chosen) === 'relic') {
     const second = evolvesOf(view.chosen)[1];
     if (second && isMet(view, second)) secondChestNote(elements, second);
   }
   bringSections(elements, tilesOf(elements));
   if (room && view.deeds) showDeeds(elements, view.deeds, room);
+}
+
+// The locked silhouette below the recipes describes the next find, not the weapon being read.
+function showOrigin(elements: LayoutElement[], weapon: string, room: Room): void {
+  const at = foundAt(weapon);
+  const detail = named(elements, 'detail');
+  const notice = named(elements, 'revealed');
+  const label = named(elements, 'revealed words');
+  if (!at || !detail?.children || !notice?.box || notice.hidden || !label?.size) return;
+  const top = notice.box[1]!;
+  const origin: LayoutElement = {
+    name: 'weapon origin', text_key: 'menu.codex.found_where',
+    vars: { land: landOf(at.land).name, level: count(at.level) },
+    style: 'small_dim', size: label.size, scales: true, box: [...notice.box],
+  };
+  const need = needOf(origin, room) ?? { lines: label.lines ?? 1, height: notice.box[3]! };
+  origin.lines = need.lines;
+  origin.box![3] = need.height;
+  for (const row of detail.children) if (row.box && row.box[1]! >= top) row.box[1] = row.box[1]! + need.height;
+  if (detail.content_h !== undefined) detail.content_h += need.height;
+  detail.children.splice(detail.children.indexOf(notice), 0, origin);
 }
 
 // A shared relic borrows the fusion box for its second evolution. That
@@ -614,8 +636,7 @@ const bindView: Binder = (elements, ctx) => {
   // PICK (RULES.md l.22, "the lit chip follows the section in view"; where a list stands is the page's and
   // no binder is told it, src/ui/bind.ts `BindContext`; the page stands a list of rows at its top as a screen
   // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
-  // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
-  // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
+  // chip lit follows the last explicit chip, tile or recipe selection. Scrolling alone does not select an entry.
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
     onRoad(elements, given, ctx.file);
     return;
@@ -676,7 +697,7 @@ export function press(view: ArmouryView, control: string): Step<ArmouryView> | n
   const link = linkOf(control);
   const entry = link ?? entries().find((id) => entryControl(id) === control);
   if (entry === undefined || !isMet(view, entry)) return null;
-  const target = link && sectionOf(link);
+  const target = sectionOf(entry);
   return { kind: 'stay', view: { ...view, chosen: entry, ...(target ? { section: target } : {}) } };
 }
 export const entryControl = (id: string): string => controlOf(`${TILE}${nameOf(id)}`);

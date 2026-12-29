@@ -162,6 +162,24 @@ describe('stopped screen preloads', () => {
   const defeats = rideForms(family, pct).filter(([id]) => id === 'defeat');
   const pathOf = (moment: string) => layoutPath('defeat', moment, family, pct);
 
+  it('holds only the missing notices when leaving a rule-free opening land', async () => {
+    const bed = io(() => true);
+    const forms = formsOf(bed.io, true);
+    const full = forms.tally(family, pct).asked;
+    forms.requireLandRules(false);
+    expect(await forms.hold(family, pct)).toBe(true);
+    const early = [...bed.asks.keys()];
+    expect(early.some(path => path.startsWith('./layouts/land_rules/'))).toBe(false);
+    expect(forms.tally(family, pct).come).toBeLessThan(full);
+    forms.requireLandRules(true);
+    expect(forms.state(family, pct)).not.toBe('held');
+    expect(await forms.hold(family, pct)).toBe(true);
+    expect(forms.tally(family, pct).come).toBe(full);
+    const later = [...bed.asks.keys()].slice(early.length);
+    expect(later.length).toBeGreaterThan(0);
+    expect(later.every(path => path.startsWith('./layouts/land_rules/'))).toBe(true);
+  });
+
   it('adds Victory after the first deal without retrying a failed Defeat preload', async () => {
     let net = false;
     const bed = io(() => net);

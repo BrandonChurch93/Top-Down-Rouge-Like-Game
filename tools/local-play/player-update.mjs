@@ -63,7 +63,8 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress, discardAnd
         // A newer request or a screen change can cancel the clipboard and
         // manual handoff without throwing. Never unlock an exit on silence.
         try { if (await exportProgress(code) !== true) return; } catch { return; }
-        // Only the player can verify that they kept the manual copy.
+        // The panel offered a backup. Only the player can verify the file
+        // arrived or the code was kept, even after a download request.
         if (phase === 'ride' && failedImport) {
           offered = code;
           present();
@@ -89,22 +90,22 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress, discardAnd
         dismiss.hidden = pending !== null;
         backup.hidden = code === null;
         discard.hidden = pending === null;
-        discard.textContent = stranded ? 'I kept my code. Leave ride and reload' : 'Discard and reload';
+        discard.textContent = stranded ? 'I have a backup. Leave ride and reload' : 'Discard and reload';
         if (phase === 'saving') advice.textContent = 'Dusk Knight has changed. Saving progress… Try Reload game again in a moment.';
         else if (phase === 'starting') advice.textContent = 'Dusk Knight has changed. Wait for the game to open before reloading.';
         else if (stranded) advice.textContent = pending !== null
-          ? 'You will lose the active ride and its unbanked rewards. Only leave if you kept the code to import your campaign after reloading.'
+          ? 'You will lose the active ride and its unbanked rewards. Only leave if you have the .txt file or the full campaign code.'
           : offered !== null
-            ? 'Keep your campaign code somewhere safe. If you cannot finish, choose Reload game to review leaving without this ride.'
-            : 'Finish your ride if possible. If a screen will not load, choose Export progress and keep the code before reloading. It preserves your campaign, not this ride.';
+            ? 'Check your downloads for the .txt file or keep the full code. Reloading ends this ride.'
+            : 'Finish your ride if possible. Otherwise, use Export progress to download a .txt file or copy the code. Neither includes this ride.';
         else if (!ready) advice.textContent = code === null
           ? 'Dusk Knight has changed. Use Save and Leave before reloading, then choose Resume.'
-          : 'Finish your ride before reloading. Export progress keeps your campaign, not the active ride.';
-        else if (pending !== null) advice.textContent = 'Discard unsaved progress? Export your campaign first and keep the code. It does not include a ride.';
+          : 'Finish your ride before reloading. The .txt file and code cover your campaign, not this ride.';
+        else if (pending !== null) advice.textContent = 'Discard unsaved progress? Check that you have the .txt file or full code first. Neither includes a ride.';
         else if (phase === 'result' && code === null) advice.textContent = 'Dusk Knight has changed. Your ride has ended. Reload the game to continue.';
         else advice.textContent = code === null
           ? 'Dusk Knight has changed. Reload the game, then choose Resume for a saved ride.'
-          : 'Reloading will lose unsaved progress. Export your campaign first and keep the code. It does not include a ride.';
+          : 'Reloading will lose unsaved progress. Use Export progress to download a .txt file or copy the code. Neither includes a ride.';
         return { ready, code, phase };
       }
       notice.addEventListener('keydown', event => {
