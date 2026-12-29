@@ -61,7 +61,7 @@ import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
 import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
 import type { ImportView } from '../ui/binders/import_save';
 import type { SettingsView } from '../ui/binders/settings';
-import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
+import { LANDS_KEPT, emptyKept, levelName, openLevel } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED, INTO } from '../ui/binders/g2/deeds';
@@ -2173,17 +2173,24 @@ export function createCore(options: CoreOptions): Core {
   function present(owed: { run_id: string; mount: string; land: string; ending: boolean } | null, over: boolean): Taken {
     if (owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, over)) return 'screen';
     if (owed !== null && owed.ending && ending(owed.run_id, over)) return 'screen';
+    // A replay leaves the knight where the player rode, but Enter should advance the unfinished campaign.
+    if (owed === null) {
+      const kept = account();
+      const next = openLevel(kept);
+      if (!kept.clears[next.land]?.includes(next.level)) return toMap(null, next.land);
+    }
     return toMap(owed);
   }
   /**
    * The World Map after a lord's Victory, Main its parent: with the fog lifting over the land the lord opened
    * where that is still unseen, which is then seen (l.89, F6); plain on a replay. An ended run is left.
    */
-  function toMap(owed: { run_id: string; land: string } | null): Taken {
+  function toMap(owed: { run_id: string; land: string } | null, selectedLand?: string): Taken {
     showing = null;
     if (sim !== null) leaveRun(false); else toMain();
     const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
-    if (openTo('world_map', lifting === undefined ? undefined : { lifting, picked: lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
+    const picked = lifting ?? LANDS_KEPT.find((l) => l.code === selectedLand)?.number;
+    if (openTo('world_map', picked === undefined ? undefined : { lifting, picked }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
     return 'screen';
   }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
