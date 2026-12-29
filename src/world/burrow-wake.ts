@@ -1,13 +1,19 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { RunnerOwn } from '../sim/boss/runner';
-import { SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE } from '../sim/boss/runner-la4';
+import { plungeOwn, SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE } from '../sim/boss/runner-la4';
 import type { State } from '../sim/contract/index';
 
 // The Runner calls every part of the signature "beat", including the
 // counter opening. Read the actual part, not a guess from its duration.
 export function sandPlungeOf(state: State): WorldItem['sandPlunge'] {
-  const beat = (state.boss?.own['runner'] as RunnerOwn | undefined)?.inter;
-  if (beat?.name === SAND_PLUNGE_COLLAPSE && beat.part === 'tell') return 'dig';
+  const fight = state.boss;
+  const bag = fight?.own['runner'] as RunnerOwn | undefined;
+  if (!fight || fight.stage !== 'fight' || bag?.phase !== 'beat') return;
+  const beat = bag.inter;
+  if (beat?.name === SAND_PLUNGE_COLLAPSE) {
+    if (beat.part === 'tell') return 'dig';
+    if (beat.part === 'stand' && fight.open && plungeOwn(fight).collapsed) return 'collapse';
+  }
   if (beat?.name === SAND_PLUNGE_BREACH && beat.part === 'strike') return 'breach';
 }
 
