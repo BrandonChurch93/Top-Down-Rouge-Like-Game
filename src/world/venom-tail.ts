@@ -29,11 +29,12 @@ export function venomTail(state: State, hazardId: number, sink: Ink): void {
   if (!fight?.ring || fight.stage !== 'fight' || !fight.own[VENOM_SPRAY_KEY]) return;
   const spray = sprayOwn(fight);
   const tick = state.clock.tick;
-  if (!spray.pinned || spray.wrench || tick < spray.from || tick >= spray.endAt
+  if (!spray.pinned || tick < spray.from || tick >= spray.endAt
     || spray.lines[0] !== hazardId) return;
   const boss = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
   if (!boss) return;
-  pin(sink, spray.x, spray.y, Math.min(1, (tick - spray.from) / (spray.liveAt - spray.from)));
+  // Wrench frees the stinger, but the locked bolts still fire across the opening.
+  if (!spray.wrench) pin(sink, spray.x, spray.y, Math.min(1, (tick - spray.from) / (spray.liveAt - spray.from)));
 
   // Bisect adjacent locked rays, never a new direction inferred from the rider.
   // The wedge behind the body needs a longer ride than the two beside it.
