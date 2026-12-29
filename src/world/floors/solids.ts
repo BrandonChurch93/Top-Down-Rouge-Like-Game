@@ -103,8 +103,7 @@ export function pillarShadows(sink: WorldSink, feet: readonly { readonly x: numb
     // Ground the remaining solid toe under the Ram lane, never over it.
     if (keep && frameInfo(rows[id % rows.length]!.frame) && frameInfo('floor-la1/solid_medium_rubble')) {
       const r = settingNumber('prop_small_radius_L');
-      sink.add('disc', f.x, f.y, r, r, 0, 0x332718, 1);
-      sink.add('disc', f.x, f.y, .94*r, .94*r, 0, 0x806441, 1);
+      keepPlinth(sink, f.x, f.y, r);
       sink.picture('floor-la1/solid_medium_rubble', f.x, f.y + .44*r, 1.82*r, 1.08*r, 0, 0xdbc9ab, 1, .5, .5);
     }
   }
@@ -236,14 +235,32 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
   };
 }
 
+function keepPlinth(sink: WorldSink, x: number, y: number, r: number): void {
+  sink.add('disc', x, y, r, r, 0, 0x332718, 1);
+  sink.add('disc', x, y, .94*r, .94*r, 0, 0x806441, 1);
+}
+
 function painterOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
+  // Courtyard pillars and the broken field pillar share the Small collision circle.
+  const keepPillars = rows[0]?.class === PILLAR_CLASS && rows[0].frame.startsWith('floor-la1/')
+    ? [...rows.map(r => r.frame), 'floor-la1/solid_small_pillar'] : null;
   return (item: WorldItem, sink: WorldSink): void => {
     const left = leftOf(item);
     if (left <= 0) return;
     const { row, mirror, rot } = worn(item);
     const f = frameInfo(row.frame);
     if (!f) {
+      if (keepPillars) {
+        for (const key of keepPillars) {
+          const spare = frameInfo(key);
+          if (!spare) continue;
+          sink.picture(key, item.x, item.y, spare.wL, spare.hL, 0, WHITE, 1, spare.ax, spare.ay);
+          return;
+        }
+        keepPlinth(sink, item.x, item.y, item.size);
+        return;
+      }
       if (!row.frame.startsWith('props-la2/') || row.class === 'long' || item.clearedAt !== undefined) return;
       // Only the round stones share a footprint. The pillar has no separate foot pass.
       const key = row.class === 'small' ? 'props-la2/medium' : 'props-la2/small';
