@@ -6,7 +6,53 @@ import pack from '../../../public/assets/la2/pack.json';
 import { recorder } from '../../world/marks/raster';
 import { levels } from '../../../src/data';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
-import { bossFixture, enter, rideTo, tick } from '../../sim/boss/helpers';
+import { thornOwn } from '../../../src/sim/boss/marksman-la2';
+import { bossBody, bossFixture, enter, rideTo, tick } from '../../sim/boss/helpers';
+import { at } from '../../sim/boss/role-helpers';
+
+it('yanks the upper limb on the cut without canceling the remaining shots', ({ onTestFinished }) => {
+  const land = pack as unknown as PackJson;
+  hold(land);
+  onTestFinished(() => drop(land));
+  const f = bossFixture({ level: 'LA2.1' });
+  const { state } = f;
+  enter(f, levels[1]!.levels[0]!.fights.findIndex(row => row.cardName === 'Briar Huntmistress'));
+  const fight = state.boss!, ring = fight.ring!, model = new SceneModel();
+  const body = bossBody(f);
+  body.pos = at(ring, 2/3, ring.r/2);
+  body.prev = { ...body.pos };
+  rideTo(f, at(ring, 5/2, ring.r/3));
+  let cut = false;
+  for (let step = 0; step < f.ctx.ticks(30); step++) {
+    tick(f);
+    const role = marksmanOwn(fight), vine = thornOwn(fight);
+    if (vine.tether && role.attack !== 'burst') {
+      const [a, b] = vine.stakes;
+      const mid = { x: (a!.x + b!.x)/2, y: (a!.y + b!.y)/2 };
+      rideTo(f, at(mid, Math.atan2(mid.y - body.pos.y, mid.x - body.pos.x), 1));
+    }
+    if (cut && fight.open) {
+      expect(role.burst.shown).toBe(3);
+      return;
+    }
+    if (role.attack !== 'burst' || role.phase !== 'strike') continue;
+    model.tick(state, []);
+    const bow = model.list(state, 0).find(o => o.kind === 'enemy' && o.id === fight.enemyId)!;
+    const { sink } = recorder(0, state.clock.tick);
+    let dropAtTip = 0;
+    sink.picture = (key, _x, _y, _w, _h, _rot, _tint, _alpha, _ax, _ay, _add, _cut, bend) => {
+      if (key.endsWith('briar_huntmistress_strike'))
+        dropAtTip = bend?.pins?.points.find(p => p.u === 119/199 && p.v === 0)?.dv ?? 0;
+    };
+    layItem(bow, sink);
+    if (vine.earned) {
+      expect(fight.open).toBe(false);
+      expect(dropAtTip).toBeGreaterThan(0);
+      cut = true;
+    } else expect(dropAtTip).toBe(0);
+  }
+  throw new Error('No opening after the tether cut');
+});
 
 it('sights down each locked Drawn Thorn Burst line on release', ({ onTestFinished }) => {
   const land = pack as unknown as PackJson;

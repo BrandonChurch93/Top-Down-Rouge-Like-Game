@@ -86,6 +86,8 @@ export interface BossCues {
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
   thornTie?: { x: number; y: number } | undefined;
+  /** Cut tick while the Huntmistress still owes the rest of her burst. */
+  thornSnap?: number | undefined;
   plantedStilts?: { x0: number; y0: number; x1: number; y1: number } | undefined;
   /** Fraction of the Ferryman's trench-earned opening, absent on self-blasts. */
   rackVent?: number | undefined;

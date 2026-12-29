@@ -4742,6 +4742,7 @@ export class SceneModel {
     it.cutLoose = undefined;
     it.groove = undefined;
     it.thornTie = undefined;
+    it.thornSnap = undefined;
     it.plantedStilts = undefined;
     it.rackVent = undefined;
     it.armourBreak = undefined;
