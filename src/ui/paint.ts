@@ -2815,6 +2815,7 @@ export class ScreenPainter {
     const texture = this.kit.texture(laid.address);
     // Keep the seal and divider star without black rectangles beside them.
     if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
+    if (!texture && laid.part === 'floor.parchment') return this.palePaper(item.rect, item.alpha);
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
@@ -2957,15 +2958,31 @@ export class ScreenPainter {
     return { drawn: g, ring: ring !== null };
   }
 
-  /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
+  // Keep dark card lettering legible over the field during a slow or failed
+  // parchment load. Borrow the unframed centre of the Level Up element tag.
+  // A read-only asksOf pass must not turn the tag into a loading dependency.
+  private palePaper(rect: Rect, alpha: number): Container[] | null {
+    const tag = this.kit.register.parts['pill.pale'];
+    if (!tag || !this.kit.ask) return null;
+    const address = addressOf(tag.file);
+    const texture = this.kit.texture(address);
+    if (!texture) return null;
+    const { width, height } = texture;
+    const source = { x: width / 4, y: height / 4, width: width / 2, height: height / 2 };
+    return this.tiles('pill.pale', address, texture, [{ source, rect, flipX: false, flipY: false }], alpha);
+  }
+
+  /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge. */
   private floor(item: Item, piece: Piece | undefined): Container[] {
     const floor = floorOf(this.kit.register, piece, item.rect);
     if (floor === null) return [];
     const made: Container[] = [];
     if (floor.address !== null && floor.part !== null) {
       const texture = this.kit.texture(floor.address);
-      if (texture === undefined) return [];
-      made.push(...this.tiles(floor.part, floor.address, texture, floor.tiles, item.alpha));
+      const ground = texture ? this.tiles(floor.part, floor.address, texture, floor.tiles, item.alpha)
+        : floor.part === 'floor.parchment' ? this.palePaper(floor.rect, item.alpha) : null;
+      if (!ground) return [];
+      made.push(...ground);
     }
     const g = new Graphics();
     const r = floor.rect;
