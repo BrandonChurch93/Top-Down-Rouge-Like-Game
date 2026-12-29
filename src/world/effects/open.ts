@@ -9,6 +9,7 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumbers } from '../../data/index';
 import { flareShare, paintUnder } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -188,17 +189,30 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     const whole = (item.arc * 2 * HALF_TURN_DEG) / Math.PI;
     let deg = angles[0] as number;
     for (const a of angles) if (Math.abs(a - whole) < Math.abs(deg - whole)) deg = a;
-    const gust = book(`${HORN_PART}/gust-${deg}`), after = book(`${HORN_PART}/after-${deg}`);
+    let gustName = `${HORN_PART}/gust-${deg}`, afterName = `${HORN_PART}/after-${deg}`;
+    let gust = book(gustName), after = book(afterName);
+    let reach = lengthL;
+    if (!gust || !after) {
+      // The resident Winter Crown cut shares the cone origin, but not
+      // the Horn's baked reach. Recheck the real sheet on every draw.
+      const crown = settingNumbers('mutation_frost_winter_crown');
+      reach = crown[1]!;
+      deg = crown[2]!;
+      gustName = `fx-frost/breath-${deg}`;
+      afterName = `fx-frost/tail-${deg}`;
+      gust = book(gustName);
+      after = book(afterName);
+    }
     if (!gust || !after) return;
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
-    const k = item.size / lengthL;
+    const k = item.size / reach;
     const wide = Math.tan(item.arc) / Math.tan((deg * Math.PI) / HALF_TURN_DEG / 2);
     const late = clamp01((t - HORN.fadeFrom) / (1 - HORN.fadeFrom));
-    twice(sink, `${HORN_PART}/after-${deg}`, after, item.x, item.y, after.wL * k, after.hL * k * wide, item.angle, late * HORN.after * brightness, HORN.body, HORN.glow);
+    twice(sink, afterName, after, item.x, item.y, after.wL * k, after.hL * k * wide, item.angle, late * HORN.after * brightness, HORN.body, HORN.glow);
     // Wind-up is a separate tell. Chill and Freeze both hit the entire moving sector from tick one.
     const light = (1 - late * (1 - HORN.fadeTo)) * brightness;
-    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, light, HORN.body, HORN.glow);
+    twice(sink, gustName, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, light, HORN.body, HORN.glow);
     // The wide gust's feathered corners leave outer targets frozen in clear air.
     // Lay the Horn's own ice fronts inward from the two live sector boundaries.
     if (item.form === 'evolved' && item.state === 'live' && item.endAt === undefined) {
