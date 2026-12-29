@@ -35,10 +35,12 @@ const CARDS: readonly string[] = views.landRuleAttacks.order;
 const bile = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const drain = ticksOf(enemyCardNumber(bile, 'Recovery', 'duration_s'));
 
-// The Toad's glob and its deposited pool share an attack name. Only the
-// pool prints a patch, and it keeps that identity even after the Toad dies.
+// Only the deposited patches drain, never the Toad's glob, Troll's charge
+// or Belch blast. ENEMIES-elites.md specifies three fade keys but no separate
+// duration: reuse the Mire's harmless drain only on the expired scene copy.
 const bilePatch = (h: Hazard): boolean => h.mark?.kind === 'patch' && h.shape.kind === 'circle' &&
-  (h.card === bile || h.attack === 'Acid Glob and Puddle');
+  (h.card === bile || h.attack === 'Acid Glob and Puddle' ||
+    h.card === 'Acid Stampede, Bile-Belly Troll' || h.card === 'Belly Belch, Bile-Belly Troll');
 
 /**
  * How many ticks a hazard's patch is listed on after its live time: its card's Recovery (above), 0 for

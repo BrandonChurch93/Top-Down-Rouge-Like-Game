@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim';
 import { bodyId } from '../../../src/sim/enemies';
-import { hazard } from '../../../src/world/marks/paint';
+import { stubModules } from '../../../src/sim/contract';
+import { hazard, warning } from '../../../src/world/marks/paint';
 import { recorder } from './raster';
 
 it('both Bridge trail pools show their double acid rim from lock, not just after the first Graze', () => {
@@ -41,7 +42,8 @@ it('both Bridge trail pools show their double acid rim from lock, not just after
 
 it('a pillar blocks one Belch flank; the other warns as bile and outlives the Troll until expiry', () => {
   const data = buildData();
-  const sim = createSim({ ...firstRideStart(data), level: 'LA3.6', firstRun: false }, 20261204, 'computer', buildModules());
+  const sim = createSim({ ...firstRideStart(data), level: 'LA3.6', firstRun: false }, 20261204, 'computer',
+    { ...buildModules(), director: stubModules().director });
   const { state, ctx } = sim;
   state.build.weapons = [];
   // The east spill would land in the courtyard pillar at (7.5, 7.5).
@@ -68,6 +70,7 @@ it('a pillar blocks one Belch flank; the other warns as bile and outlives the Tr
     expect(parts.filter(p => p.shape === 'annulus' && (p.colour === 0xc32642 || p.colour === 0xeb4353))).toHaveLength(2);
     const hp = state.rider.hp;
     const { liveAt, endAt } = pool;
+    const centre = row.x;
     state.rider.pos = { x: row.x + .3, y: row.y };
     step(-1000);
     step(0);
@@ -77,11 +80,27 @@ it('a pillar blocks one Belch flank; the other warns as bile and outlives the Tr
     expect(state.clock.tick).toBe(liveAt);
     expect(state.rider.hp).toBeLessThan(hp);
     ctx.modules.enemies.kill(state, ctx, troll.id, null);
-    expect(step().some(r => r.kind === 'hazard' && r.id === pool.id && r.form === 'live')).toBe(true);
-    for (let tick = state.clock.tick + 1; tick < endAt; tick++) step();
-    expect(step().some(r => r.kind === 'hazard' && r.id === pool.id)).toBe(false);
-    expect(state.clock.tick).toBe(endAt);
-    expect(state.hazards.some(h => h.id === pool.id && h.phase === 'live')).toBe(false);
+    expect(step(-1000).some(r => r.kind === 'hazard' && r.id === pool.id && r.form === 'live')).toBe(true);
+    for (let tick = state.clock.tick + 1; tick < endAt; tick++) step(state.rider.pos.x > centre - .85 ? -1000 : 0);
+    const before = state.rider.hp;
+    expect(state.rider.pos.x).toBeLessThan(centre - .8);
+    const keys = new Set<number>();
+    for (let t = 0; t < ctx.ticks(.3); t++) {
+      const marks = step(1000).filter(r => r.id === pool.id && r.mark === 'patch');
+      expect(state.clock.tick).toBe(endAt + t);
+      expect(state.hazards).not.toContain(pool);
+      expect(marks).toHaveLength(1);
+      expect(marks[0]).toMatchObject({ kind: 'warning', look: 'neutral' });
+      const { sink, parts } = recorder(1 / 64, state.clock.tick);
+      warning(marks[0]!, sink);
+      expect(parts.length).toBeGreaterThan(0);
+      expect(parts.every(p => p.shape === 'disc' && p.colour !== 0xc32642 && p.colour !== 0xeb4353)).toBe(true);
+      keys.add(parts.length);
+    }
+    expect(keys.size).toBe(3);
+    expect(state.rider.pos.x).toBeGreaterThan(centre);
+    expect(state.rider.hp).toBe(before);
+    expect(step().some(r => r.id === pool.id && r.mark === 'patch')).toBe(false);
     return;
   }
   throw new Error('No flank spill');
