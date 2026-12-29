@@ -59,6 +59,8 @@ export interface BossCues {
   huntHand?: 'held' | 'interrupt' | undefined;
   sandPlunge?: 'dig' | 'breach' | undefined;
   platformCrew?: CrewPose | undefined;
+  /** Locked platform javelin bearings in the Bull's rail order, not the rider's current bearing. */
+  platformLines?: readonly number[] | undefined;
   ettinSide?: EttinSide | undefined;
   emptyBanner?: EmptyBanner | undefined;
   cutLoose?: CutLoosePose | undefined;

@@ -71,7 +71,13 @@ export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: Cr
     const u = open ? 109 + 44*i : 86 + 43*i;
     const v = open ? 66 + 2*i : strike ? 68 + 4*i : 65 - 14*i;
     const dx = (u / 320 - .5) * w, dy = (v / 247 - 1) * h;
+    // The lower seat is on the +90° rail facing right, the -90° rail
+    // facing left. The two throws can straddle vertical even with a fixed Bull.
+    const bearing = item.platformLines?.[side > 0 ? 1 - i : i];
+    const facing = bearing === undefined ? side : Math.cos(bearing) < 0 ? -1 : 1;
+    // Pitch the shoulders toward the lane without turning the seated body upside down.
+    const pitch = bearing === undefined ? 0 : .48 * Math.sin(bearing);
     sink.picture(frame, x + dx*cos - dy*sin, y + dx*sin + dy*cos,
-      side * size, size, rot + side * lean, 0xffffff, alpha, .53, crop, false, 1 - crop);
+      facing * size, size, rot + facing * (lean + pitch), 0xffffff, alpha, .53, crop, false, 1 - crop);
   }
 }

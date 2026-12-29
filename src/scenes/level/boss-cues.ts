@@ -12,6 +12,7 @@ import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { warlordOwn } from '../../sim/boss/warlord';
+import { crewOwn } from '../../sim/boss/warlord-la5';
 import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../sim/boss/warlord-la8';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/boss/skylord-la2';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
@@ -193,6 +194,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
   if (it.look === 'enemy_la5_mammoth_bull') {
     it.platformCrew = platformPose(fight);
+    if (it.platformCrew === 'tell' || it.platformCrew === 'strike') it.platformLines = crewOwn(fight).lines;
     // The crew locks with the Bull. Turning the picture after the rider
     // swaps the tusks and the exposed rump without turning either bolt.
     if (it.state === 'beat' && it.platformCrew && it.platformCrew !== 'watch' &&

@@ -4487,6 +4487,7 @@ export class SceneModel {
     it.huntHand = undefined;
     it.sandPlunge = undefined;
     it.platformCrew = undefined;
+    it.platformLines = undefined;
     it.ettinSide = undefined;
     it.emptyBanner = undefined;
     it.cutLoose = undefined;
