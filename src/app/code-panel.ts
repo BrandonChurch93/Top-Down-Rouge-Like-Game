@@ -104,10 +104,16 @@ export function codePanel(action: Action, dismissed: () => void) {
     panel.style.bottom = `calc(100% - ${viewport.offsetTop + viewport.height}px)`;
     panel.style.maxHeight = viewport.height * .92 + 'px';
   };
+  // A background tab may never poll between losing and regaining focus.
+  // Forget held buttons without disturbing selection or an in-flight file picker.
+  const reader = new PadReader();
+  const forgetPad = () => reader.forget();
   const dismiss = () => {
     if (closed) return;
     closed = true;
     revision++;
+    window.removeEventListener('blur', forgetPad);
+    document.removeEventListener('visibilitychange', forgetPad);
     viewport?.removeEventListener('resize', fit);
     viewport?.removeEventListener('scroll', fit);
     field.value = '';
@@ -244,7 +250,8 @@ export function codePanel(action: Action, dismissed: () => void) {
     if (field.value) field.select();
   }
   const buttons = copied ? [fileAction, close] : [primary, fileAction, close];
-  const reader = new PadReader();
+  window.addEventListener('blur', forgetPad);
+  document.addEventListener('visibilitychange', forgetPad);
   let device: Pick<Gamepad, 'index' | 'id'> | undefined;
   const release = () => {
     if (device && buttons.some(b => b === document.activeElement)) close.focus();
@@ -259,6 +266,7 @@ export function codePanel(action: Action, dismissed: () => void) {
     },
     poll(pad: Gamepad | null | undefined, bindings: Bindings) {
       if (closed) return;
+      if (document.hidden || document.hasFocus?.() === false) { forgetPad(); return; }
       if (!pad?.connected) {
         if (device) release();
         return;
@@ -267,8 +275,6 @@ export function codePanel(action: Action, dismissed: () => void) {
         release();
         device = { index: pad.index, id: pad.id };
       }
-      // Do not activate anything behind the system's file chooser.
-      if (document.hasFocus?.() === false) { reader.forget(); return; }
       const { intents } = reader.read(pad, false, false, bindings);
       if (intents.some(i => i.kind === 'back')) return dismiss();
       const move = intents.find(i => i.kind === 'focus');
