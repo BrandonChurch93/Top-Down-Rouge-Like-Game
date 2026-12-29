@@ -67,14 +67,17 @@ it.each([[2, 'Bare-Wing Volley', null], [6, 'Slab Shard', CINDER]] as const)(
     const lanes = f.state.hazards.filter(h => h.attack === attack && h.phase === 'tell');
     expect(lanes).toHaveLength(land === 2 ? 6 : 4);
     for (const h of lanes) expect(bossLane(h, f.state.clock.tick, 0)).toBeNull();
+    const locked = lanes.map(h => h.shape);
     until(f, () => lanes[0]!.phase === 'live', 'release');
-    for (const h of lanes) {
+    for (const [i, h] of lanes.entries()) {
+      const line = locked[i]!;
+      if (line.kind !== 'capsule') throw new Error('expected a locked lane');
       if (h.shape.kind !== 'capsule') throw new Error('expected a lane');
       const a = bossLane(h, h.liveAt, 0)!;
       const b = bossLane(h, h.endAt - 1, 1)!;
       expect(a.flown).toBe(0);
-      expect(b.x).toBeCloseTo(h.shape.x1);
-      expect(b.y).toBeCloseTo(h.shape.y1);
+      expect(b.x).toBeCloseTo(line.x1);
+      expect(b.y).toBeCloseTo(line.y1);
       expect(b.flown).toBeGreaterThan(a.flown);
       checkShot(item('shot', a), piece);
     }
