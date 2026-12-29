@@ -2,13 +2,14 @@
 // one of these (src/app/core.ts); the riders count one run with SoundCounter (count.ts). Both read the same
 // pairing and the same ends, and neither plays a sound: the moves are what the engine is handed (engine.ts,
 // hear), when a file exists.
-import type { RunStart, SimEvent } from '../sim/contract/index';
+import type { BossFight, RunStart, SimEvent } from '../sim/contract/index';
 import { movesOf } from './count';
 import type { Moves } from './count';
 import { isLoop } from './loops';
 import { CUE_IDS } from './pairing';
 import { newMemory, signalsOf, signalsOfStart } from './signals';
 import type { SoundMemory } from './signals';
+import { isTrack } from './tracks';
 import { TRIGGER_NAMES, sourceOf } from './triggers';
 import type { Signal, TriggerName } from './triggers';
 
@@ -39,9 +40,26 @@ export class SoundSession {
   }
 
   /** A run begins: the loops of the menus end; the land's bed and music and the starter's loop are asked for. */
-  runBegins(start: RunStart): Moves {
+  runBegins(start: RunStart, boss?: BossFight | null): Moves {
     this.memory = newMemory(start);
-    return this.fromSignals(signalsOfStart(this.memory, start));
+    const signals = signalsOfStart(this.memory, start);
+    // Resume normally replays the warning and sends a new lock. Only a ring
+    // still locked after that restore needs its missing sound history.
+    if (!boss?.ring?.locked) return this.fromSignals(signals);
+    this.memory.cards[boss.fight] = boss.card;
+    const lord = boss.role === 'lord';
+    if (lord) this.memory.lords[boss.fight] = true;
+    const startMoves = movesOf(signals, this.suppliedTracks);
+    startMoves.fire = startMoves.fire.filter(cue => isLoop(cue) && !isTrack(cue));
+    this.take(startMoves);
+    // The lord's music ended on the lethal blow, before the ring breaks.
+    if (boss.stage === 'dying' || boss.stage === 'dead') return startMoves;
+    // Use the real lord key for late local track selection. The ordinary
+    // track is a wildcard; its named entries would replay entrance effects.
+    const ring = this.fromSignals([lord
+      ? { trigger: 'ringLocked.lord', key: boss.card }
+      : { trigger: 'ringLocked', key: '' }]);
+    return { ...startMoves, end: [...startMoves.end, ...ring.end], fire: [...startMoves.fire, ...ring.fire] };
   }
 
   /** One event of the rules. Before the first run there is none. */

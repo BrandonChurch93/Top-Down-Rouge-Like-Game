@@ -1658,7 +1658,7 @@ export function createCore(options: CoreOptions): Core {
     cues.reset();
     rowsUnder.reset();
     if (taken === undefined) store.countRun();
-    sounds.runBegins(start);
+    sounds.runBegins(start, taken?.state.boss);
     core.onRun?.();
   }
 
