@@ -43,7 +43,12 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     forgePose(it, fight, e);
     if (fight.own[CROSSFIRE_KEY]) {
       const rim = rimsOf(state, fight).find(r => r.id === e.id);
-      if (rim) it.forgeRim = rim.foot ? 'tell' : 'blast';
+      if (rim) {
+        // A later shell still marks Hammer's boots while the first flashes his armour.
+        const struck = rim.foot && e.id !== fight.enemyId &&
+          bombardierOwn(fight).blasts.some(b => b.attack === 'lob' && b.twin);
+        it.forgeRim = struck ? 'both' : rim.foot ? 'tell' : 'blast';
+      }
     }
   }
   if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
