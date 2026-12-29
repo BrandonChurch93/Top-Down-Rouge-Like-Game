@@ -62,17 +62,22 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
-  if (it.look === 'enemy_la2_briar_huntmistress' && it.card === 'M2' && fight.own.marksman &&
+  const arbiter = it.look === 'enemy_la8_arbiter_of_rays';
+  if ((it.look === 'enemy_la2_briar_huntmistress' || arbiter) && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {
     // The act aims at the newest lock. At release the bow must recoil along
     // the firing line instead, even when two later warnings already exist.
-    let firing: Shot | undefined;
+    let firing: Shot | undefined, pending: Shot | undefined;
     for (const shot of marksmanOwn(fight).shots) {
+      if (arbiter && shot.attack === 'burst' && shot.liveAt > now && (!pending || shot.liveAt > pending.liveAt)) pending = shot;
       if (shot.attack === 'burst' && shot.liveAt <= now && now < shot.endAt &&
           (!firing || shot.liveAt > firing.liveAt)) firing = shot;
     }
-    if (firing) it.angle = Math.atan2(firing.y1 - firing.y0, firing.x1 - firing.x0);
-    it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+    // Fixed Angles snaps the sceptre to the compass, not the rider. The
+    // halo can still preview the next lock while an earlier ray fires.
+    const aim = firing ?? pending;
+    if (aim) it.angle = Math.atan2(aim.y1 - aim.y0, aim.x1 - aim.x0);
+    if (!arbiter || Math.abs(Math.cos(it.angle)) > facingDeadShare()) it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
   }
   if (it.look === 'enemy_la7_lantern_courtier' && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {
