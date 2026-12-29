@@ -70,6 +70,39 @@ function draw(look: string, card: string, now: number, angle = 0, flags = 0, sta
   return parts;
 }
 
+it('gathers the standing X-Cleave lock on both real edges before the open strike', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  const key = 'field-la6/' + champion;
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(), level: 'LA6.5', firstRun: false }, 1, 'computer', buildModules());
+  const { state, ctx } = sim, scene = new SceneModel();
+  const enemy = ctx.modules.enemies.spawn(state, ctx, { body: champion, form: 'namedElite',
+    pos: { x: 1.5, y: -.5 }, hp: null, hpMult: 1, slot: -1 });
+  const frames: number[][] = [];
+  for (let i = 0; i < 150; i++) {
+    scene.tick(state, sim.step([]).events);
+    const row = scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === enemy.id);
+    if (row?.card !== cleave) continue;
+    const now = state.clock.tick, start = row.stateSince!, end = row.until!;
+    if (row.state !== 'strike' && ![start, Math.ceil(start + .8*(end-start)), end-1].includes(now)) continue;
+    const { sink, parts } = recorder(0, now);
+    let local = (_x: number, _y: number) => [NaN, NaN];
+    sink.picture = (id, x, y, w, h, rot) => {
+      expect(id).toBe(key);
+      const c = Math.cos(rot), s = Math.sin(rot);
+      local = (px, py) => [507*(.5 + ((px-x)*c + (py-y)*s)/w), 314*(1 + ((py-y)*c - (px-x)*s)/h)];
+    };
+    lookFor(row.kind, row.look, row.form)!(row, sink);
+    const edges = parts.filter(p => p.colour === 0xfff9cb);
+    expect(edges).toHaveLength(2);
+    frames.push(edges.flatMap(p => local(p.x, p.y).map(v => Math.round(v*2)/2)));
+    if (row.state === 'strike') break;
+  }
+  const full = [156, 196.5, 421.5, 186.5];
+  expect(frames).toEqual([[128, 176.5, 377, 176], full, full, full]);
+});
+
 it('heats both crossed edges only during Cleave and holds the lock from 80% until impact', () => {
   const start = draw(champion, cleave, 10), hot = draw(champion, cleave, 50);
   const edges = hot.filter(p => p.colour === 0xfff9cb);

@@ -61,7 +61,7 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   const standingTell = it.state === 'tell' && key.endsWith('/' + it.look);
   const fork = (telling || standingTell) && it.card === fan && it.look === 'enemy_la6_cinder_acolyte';
   const spread = cross && spreadBlades(it) && key.endsWith('/' + it.look);
-  if (!lock && !spread && !fork && !(cross && telling)) return;
+  if (!lock && !spread && !fork && !(cross && (telling || standingTell))) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const phase = (now - start) / (end - start);
@@ -106,9 +106,12 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
       sink.add('disc', mx, my, r*0.97, 6*unit, angle, 0xff9824, 1);
       sink.add('disc', mx, my, r*(0.35 + 0.58*heat), (2 + 2*heat)*unit, angle, 0xfff9cb, 1);
     }
-    if (spread) {
-      bevel(113, 166, 199, 227);
-      bevel(353, 170, 490, 203);
+    if (spread || standingTell) {
+      // No crossed cut yet: gather light from both hilts along the open
+      // blades, reaching the strike's full edges at the W4 lock.
+      const reach = .35 + .65*heat;
+      bevel(113, 166, 113 + 86*reach, 166 + 61*reach);
+      bevel(353, 170, 353 + 137*reach, 170 + 33*reach);
       return;
     }
     bevel(170, 75, 210, 107);
