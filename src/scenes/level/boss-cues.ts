@@ -321,6 +321,15 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
   if (it.look === 'enemy_la5_mammoth_bull') {
     it.platformCrew = platformPose(fight);
+    // A flank hit can open the platform after the recovery act was stamped.
+    // Start the banner drop on that hit, not at the old recovery's last pose.
+    if (fight.open && it.platformCrew === 'silent') {
+      const role = warlordOwn(fight);
+      if (role.inter?.part === 'stand') {
+        it.stateSince = role.from;
+        it.until = role.until;
+      }
+    }
     if (it.platformCrew === 'tell' || it.platformCrew === 'strike') it.platformLines = crewOwn(fight).lines;
     // The crew locks with the Bull. Turning the picture after the rider
     // swaps the tusks and the exposed rump without turning either bolt.
