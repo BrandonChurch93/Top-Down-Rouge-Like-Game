@@ -33,6 +33,9 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
   const approach = beat?.part === 'tell' ? beat.neutral.find(s => s.kind === 'circle') : null;
   const tick = state.clock.tick;
   const open = part?.targetable && !sign.rung && tick < sign.window;
+  // The hit stays recorded to cancel the return toll. Do not replay it
+  // when the Captain later opens at the end of his ordinary attack loop.
+  const counter = fight.open && bag.phase === 'beat' && bag.inter?.part === 'stand';
   for (const side of [-1, 1] as const) {
     const bell = add(-2 * fight.enemyId - (side === 1 ? 1 : 0), x + side * reach, y,
       settingNumber('bellcaptain.clapper.radius_L'));
@@ -43,11 +46,11 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
     bell.t = 0;
     if (side === -1 && open) bell.form = 'open';
     else if (approach?.kind === 'circle' && Math.sign(approach.x - x) === side) bell.form = 'approach';
-    else if (side === -1 && sign.rung && (tick < sign.window || fight.open)) {
+    else if (side === -1 && sign.rung && (tick < sign.window || counter)) {
       // Weapon contact closes the target before the Captain enters his
       // opening next tick. Start the twist now, not on the transfer clock.
       bell.form = 'rung';
-      bell.t = fight.open ? (tick - bag.from) / Math.max(1, bag.until - bag.from) : 0;
+      bell.t = counter ? (tick - bag.from) / Math.max(1, bag.until - bag.from) : 0;
     } else if (crossing && beat?.guardsTo && Math.sign(beat.guardsTo.x - x) === side) {
       bell.form = 'transfer';
       if (line?.kind === 'capsule') {
