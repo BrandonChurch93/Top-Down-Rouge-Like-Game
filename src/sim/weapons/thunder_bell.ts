@@ -6,8 +6,9 @@
 // later, to the nearest foe the bolt has not struck within the chain's range, for the chain's share of the
 // bolt's damage; with nowhere to go the jump returns to the bolt's target (LR78). Area scales the strike
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
+import { atan2, PI } from '../../core/math';
 import { proseNumber } from '../../data/index';
-import type { Json, JsonObject, Tick } from '../contract/index';
+import type { Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addShock, aimable, animScale, beat, beatJump, byNearThenOld, cycle, foes, hit, inCircle, nameOf, nearest, nearestFirst, num,
   ownList, ownNumber, periodS, row, rowFlag, rowHas, send, show, strikeProps,
@@ -57,6 +58,11 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
   }
 }
 
+/** A direct sky strike falls down; splash and chain sparks follow the actual contact. */
+function impactWay(from: Vec, to: Vec): number {
+  return from.x === to.x && from.y === to.y ? PI / 2 : atan2(to.y - from.y, to.x - from.x);
+}
+
 /** The bolt's one jump: to the nearest foe it has not struck within the chain's range of its target, or back. */
 function jump(f: Fire, b: Bolt): void {
   const target = f.state.enemies.find((e) => e.id === b.target);
@@ -70,7 +76,7 @@ function jump(f: Fire, b: Bolt): void {
     beatJump(f, from, next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
     // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck. To undo: the `from` handed to this `hit`.
-    hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from });
+    hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from, arrowWay: impactWay(from, next.pos) });
     // PICK (BALANCE-weapons.md l.671, l.103): a jump is a hit of its bolt and lays the row's Shock; only a
     // return adds no status. To undo: this `addShock`.
     if (b.shock) addShock(f, next);
@@ -121,7 +127,7 @@ export function finishBolts(f: Fire): boolean {
         b.taken.push(e.id);
         // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's
         // pick of Dec 2, 2026, 10:47 PM MT).
-        const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: null });
+        const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: null, arrowWay: impactWay(b, e.pos) });
         if (e.id === b.target) b.first = result.amount;
         if (b.shock) addShock(f, e);
       }
