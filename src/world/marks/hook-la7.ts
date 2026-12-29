@@ -1,12 +1,29 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const strike = 'body-la7-giant-redcap-cutthroat/hook-strike-2';
 
 // The hooked cutting end of the Giant Redcap's pruning sickle. The hand
 // and grip stay on the body; the caller moves this cut through the fan.
-export function hookLA7(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
+export function hookLA7(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
   if (!(span > 0) || !Number.isFinite(x + y + angle + span + t)) return;
   const p = Math.max(0, Math.min(1, t));
   const turn = angle + .86 * (p - .5);
   const k = span * (1 - .26 * p * p);
+  // Ferrule to tip only: (120,110)..(161,150). Keep the diagonal
+  // inside the contact disc; a cropped picture cannot itself be cut.
+  if (sink.part && !cutting(sink, x, y, k / 2)) {
+    const art = frameInfo(strike);
+    if (art && art.w === 161 && art.h === 175) {
+      const scale = k / 58;
+      sink.part(strike, x, y, art.w * scale, art.h * scale, turn, 0xffffff, 1,
+        140.5 / art.w, 130 / art.h, false,
+        x - 20.5 * scale, y - 20 * scale, x + 20.5 * scale, y + 20 * scale);
+      return;
+    }
+  }
   const u = Math.cos(turn) * k, v = Math.sin(turn) * k;
   const ink = 0x171319;
   // The blunt heel runs into a bowed iron back. Draw the tip inward,
