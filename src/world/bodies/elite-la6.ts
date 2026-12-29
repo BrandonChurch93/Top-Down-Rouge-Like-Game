@@ -5,11 +5,12 @@ import { FLAG } from '../sheets/words';
  * working edges / focus the leading orb on those cuts, never on the floor. */
 export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
-  if (it.state !== 'tell' || it.deadAt !== undefined ||
+  if (it.deadAt !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const cross = it.card === 'X-Cleave Finish, Dread Champion' && it.look === 'enemy_la6_dread_champion';
   const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
-  if ((!cross && !lock) || !key.endsWith('/' + it.look + '_tell')) return;
+  const telling = it.state === 'tell' && key.endsWith('/' + it.look + '_tell');
+  if (!lock && !(cross && telling)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const phase = (now - start) / (end - start);
@@ -40,8 +41,29 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
     bevel(192, 169, 281, 81);
     return;
   }
-  // Each fresh tell has its own lock and clock. The act doesn't expose a
-  // shot index: use the same outboard orb, not a guessed sequence counter.
+  // The outboard orb always moves into the shot. The strike cut already
+  // omits that orb, but the standing and re-aim cuts carry all three.
+  const slot = it.orbIndex ?? 0;
+  function spent(px: number, py: number, fade = 1) {
+    const p = point(px, py);
+    sink.add('disc', p.x, p.y, 23*unit, 23*unit, 0, 0x211724, fade);
+    sink.add('disc', p.x, p.y, 15*unit, 15*unit, 0, 0x53404b, fade);
+  }
+  if (!telling) {
+    if (it.state !== 'strike' && it.state !== 'recover') return;
+    if (key.endsWith('/' + it.look + '_strike')) {
+      if (slot >= 1) spent(411, 211);
+      if (slot === 2) spent(425, 62);
+    } else if (key.endsWith('/' + it.look)) {
+      const fade = slot === 2 && !quiet ? Math.min(1, (1-phase)*2) : 1;
+      spent(478, 144, fade);
+      if (slot >= 1) spent(416, 177, fade);
+      if (slot === 2) spent(429, 99, fade);
+    }
+    return;
+  }
+  if (slot >= 1) spent(412, 146);
+  if (slot === 2) spent(393, 39);
   const orb = point(467, 84);
   const r = (quiet ? 37 : 37 + 10*Math.max(0, 1 - 2*phase))*unit;
   sink.add('annulus', orb.x, orb.y, r, r, 0, 0x160f17, 1, 0.69);
