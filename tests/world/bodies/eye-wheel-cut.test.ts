@@ -8,13 +8,15 @@ import { besideLine, cardOf, nearOf } from '../../sim/enemies/driver';
 import { made, standOutStart } from '../../sim/weapons/made_loop';
 import { recorder } from '../../scenes/level/run';
 
-it('trails only the live Eye-Wheel cut and skids without a second strike as the rider crosses', () => {
-  const packs = ['common','la8'].map(p => JSON.parse(readFileSync('public/assets/'+p+'/pack.json','utf8')));
+it.each([
+  { name: 'Eye-Wheel', land: 'la8', level: 'LA8.6', look: 'enemy_la8_brazen_eye_wheel' },
+  { name: 'Hellhound', land: 'la6', level: 'LA6.6', look: 'enemy_la6_hellhound' },
+] as const)('trails only the live $name cut and skids without a second strike as the rider crosses', ({land, level, look}) => {
+  const packs = ['common',land].map(p => JSON.parse(readFileSync('public/assets/'+p+'/pack.json','utf8')));
   for (const pack of packs) hold(pack);
   try {
-    const run = made('LA8.6', null), { state, ctx } = run.sim;
+    const run = made(level, null), { state, ctx } = run.sim;
     standOutStart(run);
-    const look = 'enemy_la8_brazen_eye_wheel';
     const e = run.modules.enemies.spawn(state, ctx, { body: look, form: 'regular', tougher: true,
       pos: besideLine(state, 1, 1), hpMult: 1, hp: null, slot: -1 });
     e.pos = e.prev = besideLine(state, Number(e.ai.side), nearOf(cardOf('Cut-in')));
@@ -43,7 +45,7 @@ it('trails only the live Eye-Wheel cut and skids without a second strike as the 
       if (e.act.state === 'strike' && state.rider.pos.x > start) crossed = true;
       if (e.act.state === 'recover') {
         const sparks = parts.filter(p => p.shape === 'diamond' && p.colour === 0xffefc3);
-        expect(pictures.some(p => p.frame === 'field-la8-tough/'+look+'_strike')).toBe(true);
+        expect(pictures.some(p => p.frame === 'field-'+land+'-tough/'+look+'_strike')).toBe(true);
         expect(sparks.length).toBeGreaterThan(0);
         expect(sparks.every(p => Math.hypot(p.x-e.pos.x, p.y-e.pos.y) < e.radius)).toBe(true);
         skid = true;
