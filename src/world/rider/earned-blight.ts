@@ -27,6 +27,15 @@ const flanks: Record<string, Patch> = {
     [[2,0], [-3,6], [-5,4], [-3,5], [-2,2], [0,2], [-1,3], [-2,6], [9,-9], [7,-2]]],
 };
 
+// MO2-2: eye below the near horn and exposed hock below the mail.
+// The near leg folds forward while the far hoof is still trailing.
+const aurochsPins: readonly (readonly [eye: Offset, hock: Offset])[] = [
+  [[123,21],[27,52]], [[115,20],[29,55]], [[116,20],[33,54]],
+  [[115,20],[39,56]], [[114,19],[34,61]], [[122,20],[31,56]],
+  [[99,21],[21,67]], [[101,20],[22,60]],
+  [[88,23],[34,106]], [[63,18],[36,119]],
+];
+
 // MO9-3: from just behind the red saddle trim down the spotted thigh.
 // Across the thigh the outer island of MU7 lands on the stirrup instead.
 const catHide: readonly (readonly [number, number, number, number])[] = [
@@ -150,6 +159,15 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   // cuts stand nearly upright already; never use the horse's ground anchor.
   const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_aurochs' && rank === 3) {
+    const [[x, y], [hx, hy]] = aurochsPins[pose]!;
+    // Keep the original thigh veins when unarmoured. Only the lower
+    // island of MU7 fits on the dark fur left below Ironclad's skirt.
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) stamp(skin, hx, hy, 54, 43.5, .2, 14 / 108, 67 / 87, 0xdfff73, 1, 5, 6);
+    stamp('fx-rings/spark', x, y, 9, 8, 0, .5, .5, 0x071a08);
+    stamp('fx-rings/spark', x, y, 7, 6, 0, .5, .5, 0x63ff26);
+  }
   if (part === 'ride-mount_war_wolf' && rank === 3) {
     const [x, y, u, v, slope] = wolfPins[pose]!;
     const skin = 'mount-destrier/blight-3-horse-halt-1';
