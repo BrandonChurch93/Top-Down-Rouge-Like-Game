@@ -7,6 +7,7 @@ import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
+import { galaxy } from './galaxy';
 import { swordSheaths } from './sword-sheaths';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
@@ -91,8 +92,10 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
       const x = (i / 4) % width, y = Math.floor(i / 4 / width);
       if (y < (height-126)/2 + (x < 48 ? 50 : 45)) finish = edging;
     }
-    if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
-    else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) {
+    const steel = Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28;
+    if (mounted && finish === dyes.dye_galaxy && (gold || steel)) galaxy(image, i, gold);
+    else if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
+    else if (steel) {
       // CO13-5 reflects charcoal, not white steel. Compress only the
       // highlight above the material midtone; the amber seams stay bright.
       const ember = finish === dyes.dye_obsidian_ember;
