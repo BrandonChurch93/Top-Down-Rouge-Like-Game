@@ -165,6 +165,7 @@ export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: numb
 }
 
 // PICKS of the Flail's look: shares and counts.
+const IRON_REFLECTION = [0x363338, 0x56535b, 0x807f86, 0xaaa9b1, 0xdcdfe7, 0xfffafa] as const;
 export const FLAIL = {
   /** The chain begins this share of the way from the knight to the ball (at his hand, not under his horse) and ends at the ball's iron. */
   chainFrom: 0.18,
@@ -211,15 +212,29 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
             turn, 0xd9edff, 1, .5, .5, false);
         }
       }
-      // Bury the hilts under the iron, leaving only the steel tips on
-      // the rim of the live hit circle. No substitute orbit or light.
+      // Match the ten rim spikes and four face studs of fx-flail/ball.
+      // Only the common knife's painted steel protrudes past the shell.
       for (let i = 0; i < 10; i++) {
         const a = turn + (i + .5) * TURN / 10;
-        sink.picture('fx-knife/knife', item.x, item.y, 1.04*r, .46*r, a, WHITE, 1, 0, .5, false);
+        sink.shapeOf?.('fx-knife/knife', item.x, item.y, r, .72*r, a, 0x17141a, 1, 0, .5, false);
+        sink.picture('fx-knife/knife', item.x, item.y, .96*r, .49*r, a, WHITE, 1, 0, .5, false);
       }
-      sink.add('disc', item.x, item.y, .8*r, .8*r, 0, 0x211e21, 1);
-      sink.add('disc', item.x - .06*r, item.y - .08*r, .66*r, .66*r, 0, 0x55535a, 1);
-      sink.add('disc', item.x - .22*r, item.y - .29*r, .33*r, .29*r, 0, 0x93949a, 1);
+      sink.add('disc', item.x, item.y, .75*r, .75*r, 0, 0x17151a, 1);
+      // Keep the upper-left reflection fixed as the metal turns beneath it.
+      for (let i = 0; i < IRON_REFLECTION.length; i++) {
+        const d = (.68 - i * .11) * r;
+        sink.add('disc', item.x - (.025 + i * .065)*r, item.y - (.04 + i * .075)*r,
+          d, d, 0, IRON_REFLECTION[i]!, i === 0 ? 1 : .56);
+      }
+      // Mottle the reflection with the resident steel flecks, clipped by size to the iron.
+      if (book('fx-steel/puff-2')) sink.picture('fx-steel/puff-2', item.x, item.y,
+        1.2*r, .88*r, turn, 0x282533, .46, .5, .5, false);
+      for (let i = 0; i < 4; i++) {
+        const a = turn + i * TURN / 4;
+        const sx = item.x + .35*r*Math.cos(a), sy = item.y + .35*r*Math.sin(a);
+        sink.add('disc', sx, sy, .19*r, .19*r, 0, 0x201d22, 1);
+        sink.picture('fx-knife/knife', sx, sy, .42*r, .32*r, a, WHITE, 1, .46, .5, false);
+      }
       return;
     }
     const { brightness } = settings(sink);
