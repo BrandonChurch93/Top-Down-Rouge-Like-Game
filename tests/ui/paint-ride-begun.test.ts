@@ -13,7 +13,7 @@
 // The register and the pictures of this file are made up; no number of the game, no screen's name.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readRegister, type Hold } from '../../src/ui/kit-register';
+import { addressOf, readRegister, type Hold } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
@@ -62,6 +62,71 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
   };
   /** The single pictures the kit gives now, of the three. */
   const given = (kit: Kit): string[] => SINGLES.filter((address) => kit.texture(address) !== undefined);
+
+  const [closed, half, open, pause, level] = ['chest.front.closed', 'chest.front.half.not_approved', 'chest.front.open', 'pause', 'level'];
+  const file = (name: string) => addressOf(`kit/${name}.webp`);
+  const chestKit = (io: KitIo) => paint.kitOf(readRegister({
+    ...RAW, parts: Object.fromEntries([closed, half, open, pause, level].map(name => [name, row(name, RUN)])),
+  }).register, io, true, null, true, true, null, () => 'title');
+
+  it('keeps the HUD, Pause and Level Up, promotes an early reveal and pins both late frames through card loss', async () => {
+    const log: string[] = [];
+    const io = ioOf(log, [file(half), file(open)]);
+    const kit = chestKit(io);
+    const sent: unknown[] = [];
+    kit.card!(texture => sent.push(texture));
+    kit.openingChest!('defer');
+    await kit.short!();
+    await kit.hold!(RUN, []);
+    expect(since(log, 0, 'load')).toEqual([closed, pause, level].map(file).sort());
+    const fallback = kit.texture(file(closed));
+    expect(fallback).toBeDefined();
+    expect(kit.texture(file(open))).toBe(fallback);
+    expect(log.at(-1)).toBe('load ' + file(open));
+    kit.openingChest!('live');
+    await kit.hold!(RUN, []);
+    expect(since(log, 0, 'load')).toEqual([closed, pause, level, open, half].map(file).sort());
+    io.go();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    for (const name of [half, open]) {
+      const texture = kit.texture(file(name));
+      expect(texture).not.toBe(fallback);
+      expect(texture?.source.autoGarbageCollect).toBe(false);
+      expect(sent).toContain(texture);
+    }
+    sent.length = 0;
+    kit.openingChest!('restore');
+    expect(sent).toContain(kit.texture(file(open)));
+    await kit.hold!(RUN, []);
+    expect(since(log, 0, 'unload')).toEqual([]);
+  });
+
+  it('keeps real art offline and retries a failed background request at first use', async () => {
+    const io = ioOf([]);
+    let offline = true;
+    const kit = chestKit({ ...io, load: address => offline && address === file(open) ? Promise.reject() : io.load(address) });
+    kit.openingChest!('defer');
+    await kit.short!();
+    await kit.hold!(RUN, []);
+    kit.openingChest!('live');
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(kit.faults()).toContain(file(open));
+    offline = false;
+    expect(kit.texture(file(open))).toBe(kit.texture(file(closed)));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(kit.faults()).not.toContain(file(open));
+    expect(kit.texture(file(open))).not.toBe(kit.texture(file(closed)));
+  });
+
+  it('never defers Resume or a cancelled first opening', async () => {
+    for (const cancel of [false, true]) {
+      const log: string[] = [];
+      const kit = chestKit(ioOf(log));
+      if (cancel) { kit.openingChest!('defer'); kit.openingChest!('cancel'); }
+      await kit.short!();
+      expect(since(log, 0, 'load')).toEqual([closed, half, open, pause, level].map(file).sort());
+    }
+  });
 
   it('the menu\'s own picture, asked again by the drawing the kit orders as it goes, is not loaded back into the ride', async () => {
     const log: string[] = [];

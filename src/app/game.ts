@@ -474,6 +474,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Dec 12, 2026): the kit is told the screen that stands, so a row held by its page is fetched while a screen
   // of its list stands and let go when it is left; `world.holds` tells it again where the page's rows change.
   const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true, null, () => core.screen().id) : committedKit(() => core.layout().family, twoParts, undefined, null, () => core.screen().id);
+  let freshChest = !!import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title'
+    && core.screen().moment?.startsWith('first_ride') === true && saves?.account().rides === 0 && !saves.hasRun();
+  if (freshChest) kit.openingChest?.('defer');
+  let chestStarted = false;
+  function startChestFrames(): void {
+    freshChest = false;
+    chestStarted = true;
+    kit.openingChest?.('live');
+  }
   // After game JS and save selection, overlap stage setup with the font and
   // known Title layers. The composed screen joins these same kit requests.
   if (import.meta.env.LOCAL_PLAY && twoParts && !onLoopback() && core.screen().id === 'title') {
@@ -1332,6 +1341,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
+    if (freshChest && state.clock.tick > 0 && liveHead()) startChestFrames();
     // A prompt answer is queued. Only Cancel uncovers the original deal;
     // Confirm refills the slot and advances op. Restore before the first paint.
     if (banishReturn) {
@@ -1399,6 +1409,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
       start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
       start.loan === null && start.poolUnlocks.length === 0;
+    if (!opening && (freshChest || chestStarted)) {
+      freshChest = false;
+      chestStarted = false;
+      kit.openingChest?.('cancel');
+    }
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
@@ -1934,6 +1949,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // way, a window that changed) is laid first: the fade is drawn from the picture after.
     const fade = plated ? null : core.fading();
     const calmKey = JSON.stringify([real, lay, pct]);
+    if (freshChest && real.id === CHEST_SCREEN) startChestFrames();
     const framed = !plated && real.id === CHEST_SCREEN && core.ui().chestShow?.part === CALM_PART;
     if (!framed) calmFrame = null;
     const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
@@ -5164,7 +5180,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
         // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
         // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
-        if (event !== 'lost') { void world.back().then((newest) => { if (newest && !dead) core.contextBack(); }); return; }
+        if (event !== 'lost') {
+          void world.back().then((newest) => {
+            if (newest && !dead) {
+              if (chestStarted && core.state()) kit.openingChest?.('restore');
+              core.contextBack();
+            }
+          });
+          return;
+        }
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
