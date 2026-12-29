@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { FLAG } from '../../../src/world/sheets/words';
 import { bellowsTell } from '../../../src/world/marks/tell-a3';
@@ -56,6 +59,35 @@ it('shows one then two inward stripes from lock without painting the Bellows Clo
     expect(start).toBeGreaterThan(mid);
     expect(mid).toBeGreaterThan(end);
     expect(draw(0, FLAG.reduceMotion)).toBe(draw(0.01, FLAG.reduceMotion));
+    const pack: PackJson = JSON.parse(readFileSync('public/assets/common/pack.json','utf8'));
+    const key = 'fx-steel/spark-1';
+    const fire = { ...pack, frames: { [key]: pack.frames[key]! } };
+    function painted(t: number, flags = 0, cover = false) {
+      const { sink, parts } = recorder();
+      const fronts: number[] = [];
+      const part: NonNullable<PictureSink['part']> = (name,cx,cy,_sx,_sy,_a,_tint,_alpha,_ax,_ay,_add,l,top,right,b) => {
+        expect(name).toBe(key);
+        expect(parts).toHaveLength(0);
+        const d = Math.hypot(cx-x,cy-y), extent = Math.hypot(right-l,b-top)/2;
+        expect(d-extent).toBeGreaterThan(hole);
+        expect(d+extent).toBeLessThan(r);
+        fronts.push(d);
+      };
+      const riderBox = () => cover ? { x0:x-r, y0:y-r, x1:x+r, y1:y+r } : null;
+      bellowsTell({ ...ring,t,flags },card,Object.assign(sink,{ part,riderBox }),n,w);
+      const leading = Math.min(...parts.filter(p => p.shape === 'sector' && p.colour === n.palette.bright).map(p => p.sx));
+      for (const d of fronts) expect(d).toBeCloseTo(leading-w.pale/2);
+      return fronts;
+    }
+    expect(painted(0)).toHaveLength(0);
+    hold(fire);
+    try {
+      const first = painted(0);
+      expect(first.length).toBeGreaterThan(0);
+      expect(painted(1)[0]!).toBeLessThan(first[0]!);
+      expect(painted(.01,FLAG.reduceMotion)).toEqual(first);
+      expect(painted(.5,0,true)).toHaveLength(0);
+    } finally { drop(fire); }
     const { sink, parts } = recorder();
     expect(bellowsTell({ ...ring, strikeBeat: undefined }, card, sink, n, w)).toBe(false);
     expect(bellowsTell({ ...ring, form: 'live' }, card, sink, n, w)).toBe(false);

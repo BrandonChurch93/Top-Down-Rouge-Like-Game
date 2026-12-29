@@ -1,11 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { headSurround } from './dive';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, trackGhost, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card, type Lay } from './shapes';
 
 /** The real Queen's printed rectangle is the only source of a track. */
-export function mirrorTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function mirrorTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (it.kind !== 'hazard' || it.form !== 'tell' || it.seen === 'spent' ||
       (it.card !== 'G2' && it.card !== 'G6') || card.kind !== 'lane' || !card.square) return false;
   const { turn, len, reach } = laneFrame(card);
@@ -41,5 +44,18 @@ export function mirrorTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   headSurround(dark, x, y, turn, length, width, border);
   if (spear) rail(base + shaft / 2, 0, n.palette.bright, 1);
   sink.add('tri', x, y, length, width, turn, n.palette.bright, 1);
+  // The same pointed mirror as the live glass. Seat its diagonal in the
+  // wide end of the running tip, keeping a bright point ahead of it.
+  if (sink.part && it.lordMark && !it.line && !it.edges && it.pale === undefined) {
+    const glass = 'field-la7/enemy_la7_the_gloaming_queen_phase2_strike';
+    const art = frameInfo(glass);
+    const cx = x - ux*.18*length, cy = y - uy*.18*length;
+    const span = Math.min(.6*length, .51*width);
+    if (art?.w === 206 && art.h === 320 && !cutting(sink, cx, cy, span/2)) {
+      const scale = span / Math.hypot(24, 38);
+      sink.part(glass, cx, cy, art.w*scale, art.h*scale, turn + 1.11, 0xffffff, 1,
+        194/art.w, 57/art.h, false, cx-12*scale, cy-19*scale, cx+12*scale, cy+19*scale);
+    }
+  }
   return true;
 }

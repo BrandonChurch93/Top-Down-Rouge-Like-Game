@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { marbleTell } from '../../../src/world/marks/tell-r4';
@@ -6,6 +10,41 @@ import { inPart, item, recorder } from './raster';
 
 const n = paintNumbers();
 const slab = { kind: 'lane', x: 5, y: -3, x2: 5, y2: -3, square: true, reach: 1.125, r: 1.125, way: 0 } as const;
+
+it('keeps the marble lips inside the growing square, below the count and clear of the corner studs', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const key = 'walls-la8/run_top', cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  function stamp(beat: number, t: number, way: number, flags = 0, clipped = false) {
+    const { sink, parts } = recorder();
+    const lips: number[] = [];
+    const part: PictureSink['part'] = (name, x, y, _w, _h, rot, _tint, _alpha, _ax, _ay, _add, l, top, right, bottom) => {
+      expect([name, rot, parts.length]).toEqual([key, way, 1]);
+      const front = parts[0]!.sx/2;
+      const v = (y-slab.y)*Math.cos(way) - (x-slab.x)*Math.sin(way);
+      expect(Math.abs(v) + (bottom-top)/2).toBeLessThan(front);
+      const cornerBacking = draw(beat, t, way, flags).parts[1]!;
+      expect((right-l)/2 + cornerBacking.sx).toBeLessThan(front);
+      lips.push(v);
+    };
+    const into = clipped ? cutSink(sink, lessOf([[1, 0, slab.x]]), .001) : sink;
+    marbleTell(item('hazard', { card: 'R4', form: 'tell', strikeBeat: beat, t, flags }),
+      { ...slab, way }, Object.assign(into, { part }), n, widths(n, .025));
+    if (!clipped) expect(parts).toEqual(draw(beat, t, way, flags).parts);
+    return lips;
+  }
+  hold(cut);
+  try {
+    for (const way of [0, Math.PI/4]) for (const beat of [1, 2]) {
+      const start = stamp(beat, 0, way), end = stamp(beat, 1, way);
+      expect(start[0]).toBeLessThan(0);
+      expect(start[1]).toBeGreaterThan(0);
+      expect(end[1]).toBeGreaterThan(start[1]!);
+      expect(stamp(beat, .1, way, REDUCE_MOTION_BIT)).toEqual(stamp(beat, .3, way, REDUCE_MOTION_BIT));
+    }
+    expect(stamp(2, 1, 0, 0, true)).toEqual([]);
+  } finally { drop(cut); }
+  expect(stamp(1, 1, 0)).toEqual([]);
+});
 
 function draw(strikeBeat: number | undefined, t: number, way = 0, flags = 0, square = true) {
   const { sink, parts } = recorder();
