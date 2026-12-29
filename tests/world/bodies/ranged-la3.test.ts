@@ -8,10 +8,11 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { inPart, item, recorder } from '../marks/raster';
 
-it('joins the regular Toad jaw to the live spit only through launch', () => {
+it.each([false, true])('joins the regular Toad jaw to the live spit only through launch (reduce motion: %s)', quiet => {
   const data = buildData();
   const sim = createSim({ ...firstRideStart(data), level: 'LA3.5', firstRun: false }, 20261204, 'computer', buildModules());
   const { state, ctx } = sim, scene = new SceneModel();
+  scene.setReduceMotion(quiet);
   state.build.weapons = [];
   const e = ctx.modules.enemies.spawn(state, ctx, {
     body: bodyId(data, 'LA3', 'Venom Toad'), form: 'regular', pos: { x: -3.5, y: 0 }, hpMult: 100, hp: null, slot: -1,
@@ -27,9 +28,10 @@ it('joins the regular Toad jaw to the live spit only through launch', () => {
     const key = 'field-la3/' + e.body + '_strike';
     const args = [body.x, body.y, 192 * body.facing / 163, 1, 0] as const;
     rangedLA3(body, sink, key, ...args);
-    const bend = rangedBend(body, sink, key, ...args)!;
-    const jawX = body.x + body.facing * (173 - 96) / 163 + bend.dx;
-    const jawY = body.y - (163 - 32) / 163 + bend.dy;
+    const bend = rangedBend(body, sink, key, ...args);
+    expect(bend === undefined).toBe(quiet);
+    const jawX = body.x + body.facing * (173 - 96) / 163 + (bend?.dx ?? 0);
+    const jawY = body.y - (163 - 32) / 163 + (bend?.dy ?? 0);
     const atJaw = parts.some(p => inPart(p, jawX, jawY));
     if (shot.flown! < settingNumber('shot_settle_L') / 2) {
       expect(atJaw).toBe(true);
