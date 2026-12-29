@@ -17,7 +17,11 @@ function bought(account: Kept, deed: Deed): Kept | null {
   const thing = text(deed, 'thing'), price = whole(deed, 'price'), into = text(deed, 'into');
   if (thing === null || price === null || account.gold < price) return null;
   const paid = { ...account, gold: account.gold - price };
-  if (into === INTO.weapon) return { ...paid, unlocks: { ...account.unlocks, weapons: joined(account.unlocks.weapons, thing) } };
+  if (into === INTO.weapon) {
+    // Buying a found weapon from Loadout bypasses the Store tile that normally clears NEW.
+    if (paid.fresh?.includes(thing)) paid.fresh = paid.fresh.filter((id) => id !== thing);
+    return { ...paid, unlocks: { ...account.unlocks, weapons: joined(account.unlocks.weapons, thing) } };
+  }
   if (into === INTO.look) return { ...paid, unlocks: { ...account.unlocks, cosmetics: joined(account.unlocks.cosmetics, thing) } };
   if (into === INTO.single) return account.purchases.includes(thing) ? null : { ...paid, purchases: [...account.purchases, thing] };
   const rank = whole(deed, 'rank');
