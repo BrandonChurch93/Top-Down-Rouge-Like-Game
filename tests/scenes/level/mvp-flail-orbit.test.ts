@@ -9,6 +9,90 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { COMET_BALL } from '../../../src/world/effects/comet';
 import { FLAIL_PART } from '../../../src/world/effects/starters';
 import { BED_SEEDS, data, level, start } from '../../sim/integration/bed';
+import { STEER_GRID } from '../../../src/sim/index';
+import { FIREBALL_PART } from '../../../src/world/effects/open';
+
+it('joins the old head to the first Comet orbit and releases toward the crowd across a turn', () => {
+  const flail = 'spiked_flail', comet = 'comet_flail';
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: flail } },
+    BED_SEEDS[0], 'computer', buildModules());
+  const { state, ctx } = sim;
+  for (const id of [flail, 'fireball']) {
+    for (let i = Number(id === flail); i < settingNumber('rank_cap'); i++) ctx.modules.cards.grant(state, ctx, id);
+  }
+  const scene = new SceneModel();
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const head = (look: string, a: number) => {
+    const it = scene.list(state, a).find(i => i.look === look && i.kind === 'shape'
+      && i.size < settingNumber('f_comet_blast_radius_L') && i.endAt === undefined)!;
+    return { x: it.x, y: it.y };
+  };
+  for (let i = 0; i < 8; i++) step();
+  ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  const before = head(flail, 1);
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: comet }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  if (!state.shapes.some(s => s.weapon === comet)) step();
+  expect(head(comet, 0)).toEqual(before);
+  const firstStep = state.clock.tick;
+  const period = ctx.ticks(settingNumber('f_comet_period_s') / state.build.derived.attackRateMult);
+  const spawn = (x: number, y: number) => {
+    const foe = ctx.modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x, y }, hpMult: 1, hp: 500, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = state.clock.tick + ctx.ticks(3);
+    return foe;
+  };
+  const lone = spawn(-3.5, 0);
+  const crowd = [spawn(5, 0), spawn(5, -.85), spawn(5, .85)];
+  const frames = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
+  const paint = weaponLines(k => frames[k]).find(l => l.look === comet)!.painter;
+  let aim: { x: number; y: number } | undefined, release = -1;
+  for (let i = 0; i < ctx.ticks(3); i++) {
+    const events = step([{ type: 'steer', x: 0, y: !aim ? 0 : state.clock.tick < release - 1 ? STEER_GRID : -STEER_GRID }]);
+    if (!aim) {
+      const tell = state.shapes.find(s => s.weapon === comet && s.phase === 'tell')?.shape;
+      if (tell?.kind !== 'circle') continue;
+      // The parent angle carries over, not progress toward a free lob.
+      expect(Math.abs(state.clock.tick - firstStep + 1 - period)).toBeLessThanOrEqual(1);
+      aim = { x: tell.x, y: tell.y };
+      for (const foe of crowd) expect(Math.hypot(foe.pos.x - aim.x, foe.pos.y - aim.y)).toBeLessThanOrEqual(tell.r);
+      crowd[0]!.stunUntil = state.clock.tick;
+      release = state.clock.tick + ctx.ticks(settingNumber('w_fireball_windup_s'));
+    }
+    const pics = new Map<string, { x: number; y: number }>();
+    for (const item of scene.list(state, .5)) {
+      if (item.kind === 'shape' && item.look === comet) paint(item, {
+        now: state.clock.tick, add() {}, picture(name, x, y) { pics.set(name, { x, y }); },
+      });
+    }
+    if (state.clock.tick === release) {
+      expect(pics.get(COMET_BALL)).toBeDefined();
+      expect(pics.get(FIREBALL_PART + '/ball')).toEqual(pics.get(COMET_BALL));
+    }
+    if (!events.some(e => e.type === 'weaponFired' && e.weapon === comet && e.beat === 'land')) continue;
+    expect(crowd[0]!.pos.x).toBeLessThan(5);
+    expect(pics.get(FIREBALL_PART + '/blast')).toEqual(aim);
+    const contacts = events.flatMap(e => e.type === 'enemyHit' && e.weapon === comet && !e.kind ? [e] : []);
+    expect(contacts.some(e => e.id === lone.id)).toBe(false);
+    const hit = contacts.find(e => e.id === crowd[1]!.id)!;
+    const spark = scene.list(state, 1).find(r => r.kind === 'spark' && r.x === hit.pos.x && r.y === hit.pos.y);
+    expect(spark?.angle).toBeCloseTo(Math.atan2(hit.pos.y - aim.y, hit.pos.x - aim.x));
+    return;
+  }
+  throw Error('No first Comet landing');
+});
 
 it('keeps the equipped head turning through Comet fusion without hitting twice on the same pass', () => {
   const flail = 'spiked_flail', comet = 'comet_flail';

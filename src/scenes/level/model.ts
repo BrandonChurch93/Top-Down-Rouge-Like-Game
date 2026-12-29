@@ -2793,6 +2793,18 @@ export class SceneModel {
           (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
+        // Collect gives the orbit a new shape id and a longer chain. Continue
+        // from the old head on this side, not Morning Star's opposite twin.
+        if (sh.weapon === COMET_LOOK && sh.phase === SHAPE_LIVE && it.size < num('f_comet_blast_radius_L')) {
+          const { pos, prev } = state.rider;
+          for (const old of this.shapesSeen.values()) {
+            if (old.tick !== now - 1 || old.item.look !== FLAIL_LOOK) continue;
+            if ((old.item.x - prev.x) * (it.x - pos.x) + (old.item.y - prev.y) * (it.y - pos.y) <= 0) continue;
+            seen.dx = it.x - old.item.x;
+            seen.dy = it.y - old.item.y;
+            break;
+          }
+        }
         // Morning Star adds a head mid-pass. Mirror the continuing head's
         // previous position so both chains extend together as the rider moves.
         if (sh.weapon === FLAIL_LOOK && sh.form === 'evolved') {
