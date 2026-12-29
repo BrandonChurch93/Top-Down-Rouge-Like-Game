@@ -105,15 +105,26 @@ function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
 
 // The rising bird and its target both give a tell circle. Match the dive
 // even when Collect changed the flock during the attack.
-export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
+function shownDive(state: State, sh: WeaponShape): Dive | undefined {
   const slot = state.build.weapons[sh.slot];
-  if (!slot || sh.phase !== 'tell') return;
-  const flock = slot.item === 'storm_falcons' && slot.form === 'evolved' ? slot.own
+  if (!slot) return;
+  const flock = slot.item === 'storm_falcons' ? slot.own
     : slot.item === 'the_wild_hunt' ? slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject
     : undefined;
   const ids = state.build.own['shapeIds'] as JsonObject | undefined;
   const dives = flock?.['dives'] as Dive[] | undefined;
-  const d = dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
+  return dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
+}
+
+/** On a turn the perch moves before the first flight step, not as part of it. */
+export function falconRelease(state: State, sh: WeaponShape): Vec | undefined {
+  const d = shownDive(state, sh);
+  if (d && d.flyAt === state.clock.tick) return { x: d.rx, y: d.ry };
+}
+
+export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
+  if (sh.phase !== 'tell') return;
+  const d = shownDive(state, sh);
   if (!d) return;
   const foe = state.enemies.find(e => e.id === d.target);
   return { flyAt: d.flyAt, target: standing(foe) ? foe.pos : { x: d.tx, y: d.ty } };
@@ -181,7 +192,8 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       quiver.push([d.round, e.id]);
     }
     d.taken.push(e.id);
-    hit(f, e, d.damage, { local: d.share, gain: d.gain, from, arrowWay });
+    // A Falcon can still land after its slot became Eagles. Big Hits reads the launch form.
+    hit(f, e, d.damage, { local: d.share, gain: d.gain, from, arrowWay, castForm: d.form });
     struck.push(e);
   }
   if (first && d.bolt > 0) {
@@ -195,7 +207,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       // The bolt falls straight down at its centre and flashes outward
       // around it. It still has no ground origin for a guard.
       const dx = e.pos.x - d.x, dy = e.pos.y - d.y;
-      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null,
+      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null, castForm: d.form,
         arrowWay: dx || dy ? atan2(dy, dx) : PI / 2 });
       if (!struck.includes(e)) struck.push(e);
     }

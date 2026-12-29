@@ -13,7 +13,7 @@ import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
-import { huntRise } from '../../sim/weapons/storm_falcons';
+import { falconRelease, huntRise } from '../../sim/weapons/storm_falcons';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
@@ -2642,8 +2642,10 @@ export class SceneModel {
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
-      const px = it.x;
-      const py = it.y;
+      const release = follows && it.state === SHAPE_TELL && sh.flight && seen.perch
+        ? falconRelease(state, sh) : undefined;
+      const px = release?.x ?? it.x;
+      const py = release?.y ?? it.y;
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
@@ -2767,8 +2769,7 @@ export class SceneModel {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
         // Keep the rising bird visible through release and impact.
-        if ((sh.weapon === 'the_wild_hunt' || (sh.weapon === 'storm_falcons' &&
-            (!sh.flight || state.build.weapons[sh.slot]?.form !== 'base'))) &&
+        if ((sh.weapon === 'the_wild_hunt' || sh.weapon === 'storm_falcons') &&
             sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
             sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
           it.falconApproach = Math.atan2(seen.dy, seen.dx);
@@ -7201,7 +7202,7 @@ export class SceneModel {
         const perch = this.shapesSeen.get(shot.id)?.perch;
         if (perch) for (let j = overStart; j < i; j++) {
           const home = this.pool[j]!;
-          if (home.look !== 'the_wild_hunt' && !(home.look === 'storm_falcons' && home.form === 'evolved')) continue;
+          if (home.look !== 'the_wild_hunt' && home.look !== 'storm_falcons') continue;
           if (home.endAt !== undefined || home.state !== 'armed' || !home.what?.startsWith(perch)) continue;
           // The live flock is listed before spent strikes. Keep one bird
           // in transit until it reaches its own moving perch, not the saddle.
