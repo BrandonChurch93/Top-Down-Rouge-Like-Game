@@ -47,6 +47,8 @@ function chargeWave(f: Fire, from: number, hitIds: number[]): ChargeWave {
 function finishParents(f: Fire): void {
   const lance = f.own['pendingThrust'] as ParentCast | undefined;
   if (lance) {
+    // Finish the parent's committed lane; fresh aim belongs to Charge.
+    lance['baseThrust'] = true;
     const live = finishThrust({ ...f, id: 'knight_lance', key: 'lance', prefix: 'w', own: lance,
       sourceForm: lance.form, evolved: lance.form === 'evolved' });
     if (!live) delete f.own['pendingThrust'];
