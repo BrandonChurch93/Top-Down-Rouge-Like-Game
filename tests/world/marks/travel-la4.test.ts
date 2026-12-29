@@ -5,6 +5,45 @@ import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder } from './raster';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
+import { bossFixture, enter, until } from '../../sim/boss/helpers';
+import { fightOf } from '../../sim/boss/role-helpers';
+import { hazard } from '../../../src/world/marks/paint';
+
+it('keeps the Great Roc’s four painted claws inside the ring on the last live Desert Talon Dive tick', () => {
+  const where = fightOf('Skylord', false, 4);
+  const f = bossFixture({ level: where.level });
+  enter(f, where.fight);
+  const role = skylordOwn(f.state.boss!);
+  until(f, () => role.attack === 'swoop' && role.phase === 'strike' && f.state.clock.tick === role.until - 1, 'last dive tick');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const ground = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === role.hazard && !i.edges && !i.line)!;
+  const ring = ground.paintCut!.ring!;
+  const box = ground.liveBox!;
+  expect(Math.hypot(box.x + box.hx - ring.x, box.y + box.hy - ring.y)).toBeCloseTo(ring.r);
+  const key = 'field-la4/enemy_la4_great_roc_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  let claws = 0;
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, _sx, _sy, rot, _tint, _alpha, _ax, _ay, _add, l, t, r, b) {
+      expect(name).toBe(key);
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px - ring.x, py - ring.y)).toBeLessThan(ring.r);
+        expect(Math.abs(px - box.x)).toBeLessThan(Math.abs(box.hx));
+        expect(Math.abs(py - box.y)).toBeLessThan(box.w);
+      }
+      claws++;
+    } };
+  hold(sheet);
+  try { hazard(asWorldItem(ground), draw); } finally { drop(sheet); }
+  expect(claws).toBe(4);
+});
 
 it.each(['R3', 'S1', 'S4'])('fits the LA4 %s strike crops to the live slice only', card => {
   const roc = card !== 'R3';

@@ -730,6 +730,17 @@ export function cutting(sink: WorldSink, x: number, y: number, reach: number): b
   return false;
 }
 
+/** Test the actual rectangle of a rotated picture crop. A circumscribed
+ * square can touch a wall even when the entire crop clears it. */
+export function cuttingCrop(sink: WorldSink, x: number, y: number, halfW: number, halfH: number, angle: number): boolean {
+  const by = CUTS.get(sink)?.cutters;
+  if (!by) return false;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const ux = halfW*c, uy = halfW*s, vx = -halfH*s, vy = halfH*c;
+  const crop: Poly = [x-ux-vx, y-uy-vy, x+ux-vx, y+uy-vy, x+ux+vx, y+uy+vy, x-ux+vx, y-uy+vy];
+  return by.some(cutter => cutter.meets(crop, 4 * halfW * halfH * NOTHING));
+}
+
 /**
  * THE PIECES OF ONE CONE THAT LIE ROUND ONE ANOTHER, CUT AS ONE (the cut cone's cure; the lead's word of
  * Dec 6, 2026, 8:52 AM MT: "the cut learns the three pieces"; tests/world/marks/fill-join.test.ts). The parts
