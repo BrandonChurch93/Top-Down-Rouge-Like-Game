@@ -47,6 +47,45 @@ import { lordRide } from '../../sim/boss/lords/union-ride';
 import { made, put } from '../../sim/weapons/made_loop';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 
+it('finishes the Wyrd fan at contact before its returns while riding across the line', () => {
+  const id = RUNE_STONES_LOOK, facts = factsOf(id)!;
+  const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
+  const { state, ctx } = run.sim;
+  run.modules.cards.grant(state, ctx, facts.relic);
+  run.modules.weapons.applyRecipe(state, ctx, run.modules.weapons.readyRecipes(state, ctx)[0]!);
+  const scene = new SceneModel();
+  const origin = { ...state.rider.pos };
+  const foe = put(run, 'enemy_la1_boar_raider', { x: origin.x + 2.6, y: origin.y }, 100);
+  foe.spawnTick = foe.onScreenTick = -100;
+  foe.stunUntil = ctx.ticks(2);
+  let lead: number | undefined, struck = false;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const { events } = run.sim.step([{ type: 'face', side: 1, x: 1000, y: 0 },
+      { type: 'steer', x: 0, y: lead === undefined ? 0 : 1000 }]);
+    scene.tick(state, events);
+    const rows = scene.list(state, 1);
+    if (lead === undefined) {
+      const fan = rows.filter(q => q.look === id && q.shape === 'circle');
+      if (!fan.length) continue;
+      expect(fan).toHaveLength(3);
+      lead = fan.find(q => Math.abs(q.y - origin.y) < 1e-6)!.id;
+    }
+    const hit = events.find(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === id && e.arrowWay === 0);
+    if (!hit) continue;
+    expect(state.rider.pos.y).toBeGreaterThan(origin.y);
+    if (struck) {
+      expect(rows.some(q => q.look === RING_STONE_BOUNCE && q.state === 'return')).toBe(true);
+      return;
+    }
+    const spent = rows.find(q => q.look === id && q.id === lead)!;
+    expect(spent.endAt).toBeDefined();
+    expect(spent.y).toBeCloseTo(origin.y);
+    expect(foe.pos.x - spent.x).toBeLessThanOrEqual(foe.hurtRadius + spent.size);
+    struck = true;
+  }
+  throw Error('Missing Wyrd return');
+});
+
 it('keeps the two launched stones and their bounce hits plain until the first Wyrd fan', () => {
   const id = RUNE_STONES_LOOK, facts = factsOf(id)!;
   const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });

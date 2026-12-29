@@ -2672,6 +2672,16 @@ export class SceneModel {
       const heading = it.angle;
       shapeInto(it, sh);
       if (sh.thread) seen.thread = sh.thread;
+      if (first && sh.weapon === RUNE_STONES_LOOK && sh.flight) {
+        // Follow this particular fan member through its last step, even if
+        // the hit removes it from both the flight list and the weapon slot.
+        const ids = state.build.own['shapeIds'];
+        const stones = state.build.weapons[sh.slot]?.own['stones'];
+        if (ids && typeof ids === 'object' && !Array.isArray(ids) && Array.isArray(stones)) {
+          seen.stone = (stones as { n: number; x: number; y: number }[]).find(
+            s => ids[`rune_stones|stone${s.n}`] === sh.id);
+        }
+      }
       if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule') {
         // Only the first arc leaves the mane. A jump may start at a foe right under it.
         const ids = state.build.own['shapeIds'];
@@ -2879,6 +2889,12 @@ export class SceneModel {
       }
     }
     for (const [id, seen] of this.shapesSeen) {
+      if (seen.stone && seen.tick < now) {
+        // Freeze the grit at contact. Later returns belong to the foe alone.
+        seen.item.x = seen.stone.x;
+        seen.item.y = seen.stone.y;
+        delete seen.stone;
+      }
       // The cone landed in one tick. Once aim turns away, don't stretch its
       // fading plume through the saddle or reconnect it on the next turn.
       if (seen.tick < now && seen.item.look === BREATH_FROM_THE_MUZZLE[0] &&
@@ -9582,6 +9598,7 @@ interface SeenShape {
   cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
   glaiveBearing?: number;
+  stone?: { x: number; y: number };
   glaiveTurn?: { tick: number; x: number; y: number };
   caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
