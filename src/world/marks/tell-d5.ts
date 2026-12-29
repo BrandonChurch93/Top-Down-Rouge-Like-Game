@@ -1,7 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
+
+const stones = 'field-la4/enemy_la4_pharaoh_of_dust_phase2_tell';
 
 /** Crossed Horizons. The sim clips each chord in increasing aim order;
  * both stone arrows point toward the second end, even on a reversed axis. */
@@ -30,6 +35,13 @@ export function horizonsTell(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   const uy = Math.sin(turn);
   const t = it.t > 0 ? Math.min(1, it.t) : 0;
   const travel = (it.flags & REDUCE_MOTION_BIT) !== 0 ? 0.5 : t;
+  // The two raised stones in the packed tell, short of the hands. Turn
+  // their crowns toward the arrowhead; keep at least half each dash lit.
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(stones);
+  const u = beat === 1 ? 46 : 242, v = beat === 1 ? 49 : 52;
+  const length = dash - 2 * edge, width = shaft - 2 * edge;
+  const lock = Math.min(length / 2, width * 2);
   const place = (shape: 'box' | 'tri', at: number, length: number, width: number, colour: number, alpha: number) => {
     sink.add(shape, card.x + ux * at, card.y + uy * at, length, width, turn, colour, alpha);
   };
@@ -39,8 +51,18 @@ export function horizonsTell(it: WorldItem, card: Card, sink: WorldSink, n: Pain
     for (let j = 0; j < beat; j++) {
       const at = base + j * (dash + gap) + dash / 2;
       place('box', at, dash, shaft, n.edge, 1);
-      place('box', at, dash - 2 * edge, shaft - 2 * edge, n.palette.core, n.stripeStrength);
-      place('box', at, dash - 2 * edge, shaft - 2 * edge, n.palette.bright, 0.52 + 0.48 * strength);
+      place('box', at, length, width, n.palette.core, n.stripeStrength);
+      const front = at + (length - lock) / 2;
+      const x = card.x + ux * front, y = card.y + uy * front;
+      const light = 0.52 + 0.48 * strength;
+      if (out.part && art?.w === 285 && art.h === 320 && lock >= width &&
+          !cutting(sink, x, y, Math.hypot(lock, width) / 2)) {
+        place('box', at - lock / 2, length - lock, width, n.palette.bright, light);
+        out.part(stones, x, y, width * art.w / 50, lock * art.h / 76, turn + Math.PI / 2,
+          0xffffff, 1, u / art.w, v / art.h, false, x - width / 2, y - lock / 2, x + width / 2, y + lock / 2);
+      } else {
+        place('box', at, length, width, n.palette.bright, light);
+      }
     }
     const tip = base + tail + head / 2;
     place('tri', tip, head, head * 1.2, n.edge, 1);
