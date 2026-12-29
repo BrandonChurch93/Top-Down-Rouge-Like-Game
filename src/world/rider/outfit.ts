@@ -178,7 +178,7 @@ export class RiderOutfit {
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const falling = name === 'rider/fall-1' || name === 'rider/fall-2';
-    const fallEdge = (this.helmet?.hood || this.helmet?.marshal) && name.startsWith('rider/edge-fall-');
+    const fallEdge = (this.helmet?.hood || this.helmet?.marshal || this.helmet?.paladin) && name.startsWith('rider/edge-fall-');
     const frost = name.startsWith('rider/cape-') && this.plate === armour.armour_frostpeak_pass;
     const helmet = (mounted || accent || falling || fallEdge || frost) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet && !split) return original;
