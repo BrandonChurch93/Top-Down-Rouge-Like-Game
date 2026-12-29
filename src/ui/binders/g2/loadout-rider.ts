@@ -133,7 +133,7 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const index = elements.indexOf(preview);
   if (!body || !seat || !size || !preview.box || index < 0) return;
   const head = armour ?? body;
-  if (mount === 'mount_gryphon' && armour === 'armour_gravewarden') preview.hidePlume = true;
+  if ((mount === 'mount_gryphon' || mount === 'mount_war_wolf') && armour === 'armour_gravewarden') preview.hidePlume = true;
   else delete preview.hidePlume;
   if (mount === 'mount_ninth' && armour === 'armour_crowned_marshal') preview.marshalCape = true;
   else delete preview.marshalCape;
