@@ -73,11 +73,20 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
     }
     return;
   }
-  if (!tell) return;
+  const resting = it.state === 'tell' && key === 'field-la4/enemy_la4_sun_priestess';
+  if (!tell && !resting) return;
+  // Before the casting cut arrives, the wheel sits farther right and
+  // the palm holds the orb a full 34 rows below its raised position.
+  if (resting && bend && bend.from !== bend.to) {
+    const line = it.card === 'Solar Standard, Sun-Priestess' ? 49 : 105;
+    const k = Math.max(0, Math.min(1, ((line/320 - 1) * h - bend.from) / (bend.to - bend.from)));
+    x += k * bend.dx;
+    y += k * bend.dy;
+  }
   if (it.card === 'Solar Standard, Sun-Priestess') {
     // The veteran finial sits higher and is much smaller than the sun wheel.
     const veteran = key.startsWith('field-la4-veteran/');
-    const u = veteran ? 105 / 252 : 108 / 252, v = veteran ? 25 / 320 : 47 / 320;
+    const u = (resting ? 117 : veteran ? 105 : 108) / 252, v = (resting ? 49 : veteran ? 25 : 47) / 320;
     const r = (veteran ? .041 : .073) * (.68 + .32 * t);
     for (const a of [0, Math.PI / 2]) {
       part('diamond', u, v, r * 2.7, r * .7, a, INK);
@@ -87,9 +96,12 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
   } else if (it.card === 'Sunburst Split-Orb, Sun-Priestess') {
     // One held orb only. The separate split can be cancelled by cover.
     const hand = bend?.pins?.points.find(p => p.u === 1 && p.v === 0);
-    const u = 227 / 252 + (hand?.du ?? 0), v = 71 / 320 + (hand?.dv ?? 0), r = .026 + .019 * t;
-    x += bend?.dx ?? 0;
-    y += bend?.dy ?? 0;
+    const u = resting ? 229 / 252 : 227 / 252 + (hand?.du ?? 0);
+    const v = resting ? 105 / 320 : 71 / 320 + (hand?.dv ?? 0), r = .026 + .019 * t;
+    if (!resting) {
+      x += bend?.dx ?? 0;
+      y += bend?.dy ?? 0;
+    }
     part('disc', u, v, r, r, 0, INK);
     part('disc', u, v, r * .85, r * .85, 0, 0xec204c);
     part('diamond', u, v, r * 2, r * .9, (it.angle - rot) * face, 0xffdebb);
