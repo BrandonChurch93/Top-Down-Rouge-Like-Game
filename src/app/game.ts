@@ -28,7 +28,7 @@ import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
-import type { LoadoutView } from '../ui/binders/loadout';
+import { viewOf as loadoutView, type LoadoutView } from '../ui/binders/loadout';
 import type { StableView } from '../ui/binders/stable';
 import { BODY, PORTRAIT } from '../ui/binders/g2/portraits';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
@@ -1261,6 +1261,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let lastPreview = '';
   function retryMountPreview(reconnected = false): void {
     const id = core.screen().id;
+    // Main paints the equipped body, not the default title rider or a tile.
+    if (reconnected && id === MAIN_MENU && !core.fixed() && saves && kit.faults().length) {
+      kit.retryMenu?.([BODY + loadoutView(saves.account()).mount]);
+      return;
+    }
     if ((id !== 'loadout' && id !== 'stable') || !kit.faults().length) { lastPreview = ''; return; }
     const view = core.view() as LoadoutView | StableView | undefined;
     const mount = view && 'picked' in view ? view.picked ?? view.mount : view?.mount;
