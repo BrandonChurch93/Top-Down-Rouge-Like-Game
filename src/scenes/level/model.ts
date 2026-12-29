@@ -3074,8 +3074,11 @@ export class SceneModel {
         this.startGoing(state, e.id, e.tick);
         break;
       case 'enemyBeat':
-        if (e.beat === 'staffBroken' && e.pos)
-          this.add('burst', 'chime.shatter', e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        if (e.beat === 'staffBroken' && e.pos) {
+          // Freeze the visible bell height at the break; dust must not follow the departing rider.
+          const lift = chimeLift(e.pos.x, e.pos.y, state.rider.pos.x, state.rider.pos.y);
+          this.add('burst', 'chime.shatter', e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, this.loose, lift, 0, false);
+        }
         // The end of an escape through a gate (gate-leaving.ts; O1082): he is drawn on from where he stood.
         if (e.beat === BEAT_ESCAPE) this.gateLeavers.start(e.id, e.tick, this.goingBy.speedLs);
         break;
@@ -6764,8 +6767,7 @@ export class SceneModel {
           it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
           // Keep the same clearance above the mount for the fracture bar
           // and the sounding bells that replace it, not a new pulse origin.
-          if (Math.abs(rx - x) < .92 && ry > y - 1.2 && ry < y + .92)
-            it.size2 = y - ry + 1.88;
+          it.size2 = chimeLift(x, y, rx, ry);
         }
       }
       if (act) {
@@ -9735,6 +9737,10 @@ export class SceneModel {
     if (fx.siegeLink) fitSiegeLink(it, this.camera);
     return it;
   }
+}
+
+function chimeLift(x: number, y: number, rx: number, ry: number): number {
+  return Math.abs(rx - x) < .92 && ry > y - 1.2 && ry < y + .92 ? y - ry + 1.88 : 0;
 }
 
 /**

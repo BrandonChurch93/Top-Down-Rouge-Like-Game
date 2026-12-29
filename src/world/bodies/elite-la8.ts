@@ -55,6 +55,8 @@ const staff = 'Resonant Chime-Staff, Chime Caller';
 const cadence = 'Harmonic Cadence, Chime Caller';
 let staffRim: ReturnType<typeof eliteRim> | undefined;
 let staffTint: ReturnType<typeof reducedHitTint> | undefined;
+const liftedBells = [.12, .25] as const;
+const fractureHeight = (lift: number, h: number) => lift > .68*h ? Math.max(lift, 1.08*h) : .68*h;
 
 /** The part shares the Caller's look, not its silhouette or facing. */
 export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): void {
@@ -113,12 +115,12 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
   const t = it.flags & FLAG.reduceMotion ? .5 :
     Math.max(0, Math.min(1, ((sink.now ?? start) - start) / Math.max(1, (it.until ?? start) - start)));
   const lifted = it.size2 > .68*h;
-  const bar = y - (lifted ? Math.max(it.size2, 1.08*h) : .68*h);
+  const bar = y - fractureHeight(it.size2, h);
   // A hit can spend the floor arc immediately. Bloom from the visible
   // bells above the rider instead of hiding the chime under the mount.
   if (lifted && live) {
     const flare = .094 + .15*t;
-    for (const dy of [.12, .25]) {
+    for (const dy of liftedBells) {
       sink.add('annulus', x, bar - dy, flare, flare, 0, 0x211710, 1-t, .43);
       sink.add('annulus', x, bar - dy, flare-.02, flare-.02, 0, 0xffedab, 1-t, .62);
     }
@@ -134,7 +136,7 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
     // When the rider covers the bells, keep their paired silhouette with
     // the lifted bar. The shaft and thread stay on the actual pulse origin.
     if (lifted) {
-      for (const dy of [.12, .25]) {
+      for (const dy of liftedBells) {
         sink.add('annulus', x, bar - dy, .094, .094, 0, 0x211710, 1, .31);
         sink.add('annulus', x, bar - dy, .073, .073, 0, 0xffdf90, 1, .61);
       }
@@ -149,10 +151,13 @@ export function chimeShatter(it: WorldItem, sink: WorldSink): void {
   const cut = frameInfo('field-la8/chime_staff');
   if (!cut || it.t >= 1) return;
   const t = it.flags & FLAG.reduceMotion ? .35 : it.t;
-  for (const v of [.904, .81]) for (let i = 0; i < 7; i++) {
+  const bar = fractureHeight(it.value, cut.hL);
+  const heights = it.value > .68*cut.hL ? liftedBells.map(dy => bar + dy) : [.904*cut.hL, .81*cut.hL];
+  for (const height of heights) for (let i = 0; i < 7; i++) {
+    const v = height/cut.hL;
     const a = i*2*Math.PI/7 + v*10;
     const d = cut.hL*(.046 + (.14 + .06*(i%2))*t);
-    const x = it.x + Math.cos(a)*d, y = it.y - v*cut.hL + Math.sin(a)*d + cut.hL*.24*t*t;
+    const x = it.x + Math.cos(a)*d, y = it.y - height + Math.sin(a)*d + cut.hL*.24*t*t;
     sink.add('diamond', x, y, cut.hL*.095, cut.hL*.06, a, 0x523015, 1-it.t);
     sink.add('diamond', x, y, cut.hL*.073, cut.hL*.04, a, 0xffdf90, 1-it.t);
   }
