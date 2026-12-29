@@ -8,6 +8,45 @@ import { cutLoose } from '../../src/sim/boss/runner-la5';
 import { cutLooseOf } from '../../src/world/cut-loose';
 import { roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { recorder } from './marks/raster';
+import { bodyId } from '../../src/sim/enemies/index';
+import { makeBed } from '../sim/enemies/driver';
+
+it('shows both released Stalkers running before wave arrival ends, then the first Cut-in warning and bite', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(1, undefined, 'LA5.3'), { state, data, ctx } = bed;
+  const scene = new SceneModel(), { x, y } = state.rider.pos;
+  const wolves = [-1, 1].map(side => bed.put(bodyId(data, 'LA5', 'Snow Stalker'), 'helper',
+    { x: x + 5, y: y + side * .6 }));
+  const base = 'field-la5/enemy_la5_snow_stalker';
+  const steps = wolves.map(() => new Set<string>());
+  const warned = new Set<number>();
+  for (let i = 0; i < 500; i++) {
+    bed.step();
+    scene.tick(state, bed.events.splice(0));
+    const rows = scene.list(state, 0);
+    for (const [index, wolf] of wolves.entries()) {
+      const row = rows.find(r => r.kind === 'enemy' && r.id === wolf.id)!;
+      const { sink } = recorder(0, state.clock.tick);
+      let body = '';
+      sink.picture = name => { if (name.startsWith(base)) body = name; };
+      fieldPainter(row.look)!(row, sink);
+      if (i < ctx.ticks(data.number('arrival_grace_s')) && (row.speed ?? 0) > 0) steps[index]!.add(body);
+      if (row.state === 'tell') {
+        expect(body).toBe(base + '_tell');
+        warned.add(wolf.id);
+      }
+      if (row.state === 'strike') {
+        expect(warned.has(wolf.id)).toBe(true);
+        expect(body).toBe(base + '_strike');
+        for (const cuts of steps) expect(cuts).toEqual(new Set([base, base + '_stride']));
+        return;
+      }
+    }
+  }
+  throw new Error('No released Stalker reached its first Cut-in');
+});
 
 it('keeps the team through the last release tick, then cuts it out for the stall and walk', () => {
   for (const name of ['common', 'la5']) {

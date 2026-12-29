@@ -28,6 +28,9 @@ export function arriveLA5(item: WorldItem, key: string, w: number, h: number, ro
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   if (!(progress >= 0 && progress < 1) || item.pose === 'out' || item.glamour || !Object.hasOwn(arrivals, item.look) ||
       (!elite && item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event')) return;
+  // Cut Loose grants safety, not a stop. Once the traces part the helpers
+  // chase during grace, so let the pursuit clock alternate their paws.
+  if (item.look === 'enemy_la5_snow_stalker' && item.form === 'helper' && (item.speed ?? 0) > 0) return;
   // Use the actual packed cut's foot pin and working row. This also keeps
   // the same exclusions as pursuit (air, underground, attacks and holds).
   const contact = paceLA5(item, key, w, h, rot, key.endsWith('_stride') ? 0 : .5);
