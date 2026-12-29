@@ -173,7 +173,7 @@ it('takes fresh drags during Ride Out loading into the first field step', async 
   send('up', 12, [635, 343]);
 });
 
-it('rides and aims from the first field after loading a live checkpoint via Main Menu', async () => {
+async function earnedCheckpoint() {
   const profile = new Map<string, string>();
   const first = await sideways(false, profile);
   await first.saves.retry();
@@ -198,6 +198,41 @@ it('rides and aims from the first field after loading a live checkpoint via Main
   expect([clock.tick, run.pause, run.overlay]).toEqual([538, null, null]);
   const reopened = new Map(profile);
   destroy!();
+  return { reopened, clock, rider };
+}
+
+it.each(['menu.title.ride', 'menu.title.resume'])('takes only fresh loading drags from %s', async id => {
+  const saved = id === 'menu.title.resume' ? await earnedCheckpoint() : null;
+  const { c, game, saves, frame, send, point, win } = await sideways(false, saved?.reopened);
+  await saves.retry();
+  await game.draw(); frame();
+  const button = point(id);
+  send('down', 9, button); send('up', 9, button);
+  frame();
+  expect(c.asking()).toBe(true);
+  // A switch away discards these contacts. Neither the old drag nor
+  // another press of the loading button may claim the new thumbs' slots.
+  send('down', 8, [135, 320]); send('move', 8, [55, 320]);
+  win.dispatchEvent(new Event('blur'));
+  send('down', 9, button); send('move', 9, [540, 300]);
+  send('down', 10, [130, 335]); send('move', 10, [214, 335]);
+  send('down', 11, [810, 240]); send('move', 11, [730, 240]);
+  frame();
+  const before = saved?.clock.tick ?? 0;
+  for (let i = 0; i < 30 && (c.state()?.clock.tick ?? before) === before; i++) {
+    await game.draw(); frame();
+  }
+  const s = c.state()!;
+  expect(LIVE_SCREENS).toContain(c.screen().id);
+  expect(s.clock.tick).toBe(before + 1);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  send('up', 10, [214, 335]); send('up', 11, [730, 240]); frame();
+  expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
+  send('up', 9, [540, 300]);
+});
+
+it('rides and aims from the first field after loading a live checkpoint via Main Menu', async () => {
+  const { reopened, clock, rider } = await earnedCheckpoint();
   const { c, game, send, frame, point } = await sideways(false, reopened);
   await game.draw(); frame();
   const tap = async (id: string) => {

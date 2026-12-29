@@ -149,8 +149,6 @@ import { rideFetch } from './ride-fetch';
 import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
-import { RESUME as PANEL_RESUME } from '../ui/binders/resume_panel';
-import { RIDE_OUT } from '../ui/binders/loadout';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
@@ -1257,7 +1255,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   // Keep new contacts separate from menu presses until the ride is
   // known to be live. The pending request owns both ends of each drag.
-  const loadingField = () => taken?.mark.control === PANEL_RESUME || taken?.mark.control === RIDE_OUT;
+  // Only MARKED launches set taken: Title Ride/Resume, Ride Out and panel Resume.
+  const loadingField = () => taken !== null;
   type TouchPoint = { x: number; y: number };
   const loadingThumbs = new Map<number, { start: TouchPoint; at: TouchPoint }>();
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
