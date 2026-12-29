@@ -43,7 +43,9 @@ const seats: Record<string, { depth: number; poses: readonly Seat[] }> = {
   ] },
   'ride-mount_wingless_drake': { depth: .66, poses: [
     [56,36,97,34], [49,39,91,37], [54,40,95,37], [50,39,92,35], [54,41,96,37], [53,42,94,38],
-    [46,48,85,40], [47,44,86,37], [49,77,82,51], [48,92,65,49],
+    // MO14-2: on the planted keys the chest strap rises past the boot.
+    // Seat the mail on the upper haunch, not down at the folded hock.
+    [50,44,89,35], [52,38,94,31], [49,77,82,51], [48,92,65,49],
   ] },
 };
 
