@@ -7,7 +7,7 @@
 // Evolved (Storm Eagles): each dive calls lightning, a share of the dive's damage on every foe round the
 // target. Quiver adds falcons; Area sizes the strike and the lightning; Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each dive.
-import { cos, hypot, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec, WeaponShape } from '../contract/index';
 import {
@@ -157,6 +157,10 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
   // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
   // the place the falcon came in from on the tick it struck, as the Longbow's arrow. To undo: this `from`.
   const from: Vec = { x: d.fromX, y: d.fromY };
+  // The Hunt's bird and shafts can arrive from different sides. Keep the
+  // final approach for every foe caught during this bird's strike.
+  const arrowWay = f.id === 'the_wild_hunt' && (d.x !== from.x || d.y !== from.y)
+    ? atan2(d.y - from.y, d.x - from.x) : undefined;
   const struck: Enemy[] = [];
   // Its target first, then the others in its circle, the nearer to its centre first.
   const met = foes(f.state)
@@ -169,7 +173,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       quiver.push([d.round, e.id]);
     }
     d.taken.push(e.id);
-    hit(f, e, d.damage, { local: d.share, gain: d.gain, from });
+    hit(f, e, d.damage, { local: d.share, gain: d.gain, from, arrowWay });
     struck.push(e);
   }
   if (first && d.bolt > 0) {
