@@ -2703,8 +2703,8 @@ export class SceneModel {
         seen.dy = it.y2 - it.y;
         it.angle = seen.dx || seen.dy ? Math.atan2(seen.dy, seen.dx) : heading;
         // Capture the lead lane on the simulation tick, even when no frame is drawn.
-        // A barrier can remove that arrow before the release pose has settled.
-        if (sh.weapon === 'longbow' && sh.form === 'evolved' && sh.from === now && this.bowRelease?.tick !== now) {
+        // Either form can spend its last pierce or hit cover before the release pose settles.
+        if (sh.weapon === 'longbow' && sh.from === now && this.bowRelease?.tick !== now) {
           this.bowRelease = { tick: now, angle: it.angle };
         }
         // The first displayed frame may be several steps into the volley.

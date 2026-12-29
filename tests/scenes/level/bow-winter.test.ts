@@ -7,6 +7,61 @@ import { data, level } from '../../sim/integration/bed';
 import { solidCircle } from '../../../src/sim/contract/index';
 import { weaponLines } from '../../../src/world/effects/index';
 import pack from '../../../public/assets/common/pack.json';
+import { factsOf } from '../../../src/sim/weapons/recipes';
+import type { InputBody } from '../../../src/sim/index';
+
+it('holds the original Longbow release through Collect and the last pierce of a close shot', () => {
+  const start = firstRideStart(), bow = 'longbow';
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: bow } },
+    1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  for (let i = 1; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, bow);
+  modules.cards.grant(state, ctx, partnerRelic(bow));
+  const scene = new SceneModel();
+  const step = (inputs: InputBody[] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events.filter(e => e.type === 'enemyHit' && e.weapon === bow);
+  };
+  const { x, y } = state.rider.pos;
+  const spawn = (distance: number) => modules.enemies.spawn(state, ctx, {
+    body: taughtBodies(data, level)[0]!.id, form: 'regular', hpMult: 1, hp: 500, slot: -1, pos: { x, y: y - distance },
+  });
+  const first = spawn(2);
+  for (let i = 0; i < ctx.ticks(data.number('w_longbow_windup_s')); i++) step();
+  const edge = first.hurtRadius + data.number('w_longbow_arrow_radius_L');
+  first.pos.y = y - edge - .2;
+  modules.chests.drop(state, ctx, { x, y }, 'elite');
+  expect(step()).toMatchObject([{ id: first.id, amount: 24 }]);
+  const release = state.clock.tick;
+  const targets = [.4, .45, .5, .55].map(d => spawn(edge + d));
+  for (let i = 0; i < ctx.ticks(4); i++) {
+    const o = state.run.overlay;
+    if (o?.kind !== 'chest') throw Error('expected chest');
+    if (state.run.gateTick < o.inputFrom) step();
+    else if (o.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (o.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: factsOf(bow)!.evolvedId }]);
+    else break;
+  }
+  const hits = step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  expect(state.build.weapons[0]!.form).toBe('evolved');
+  expect(hits).toMatchObject(targets.slice(0, 3).map(e => ({ id: e.id, amount: 24 })));
+  expect(state.shapes.filter(s => s.weapon === bow)).toMatchObject([{ form: 'base', from: release }]);
+  const shaft = scene.list(state, 1).find(i => i.look === bow && i.shape === 'capsule')!;
+  expect(shaft.form).toBe('base');
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  const angles: number[] = [];
+  paint(shaft, { now: state.clock.tick, add() {}, picture(key, _x, _y, _w, _h, angle) {
+    if (key === 'fx-longbow/arrow') angles.push(angle);
+  } });
+  expect(angles).toHaveLength(1);
+  expect(angles[0]).toBeCloseTo(-Math.PI / 2);
+  step();
+  expect(state.shapes.some(s => s.weapon === bow)).toBe(false);
+  expect(scene.list(state, 1).find(i => i.kind === 'rider')?.bowShot?.angle).toBeCloseTo(angles[0]!);
+  step();
+  expect(scene.list(state, 1).find(i => i.kind === 'rider')?.bowShot).toBeUndefined();
+});
 
 it('Winter arrows finish against close cover instead of carrying the glove offset through it', () => {
   const bow = 'longbow', start = firstRideStart();
