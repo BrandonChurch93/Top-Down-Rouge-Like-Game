@@ -515,6 +515,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const portrait = id === 'leave_prompt' && state ? landCode(state.meta.level.land) : saved?.land;
       const gear = saved ? [...saved.weapons, ...saved.relics].map(slot => itemAddress(slot.id)) : [];
       kit.menuPicture?.(portrait ? resumeSheet(portrait) : null, gear);
+      // The reveal's full painting can still be in flight when the player
+      // selects the new mount. Its field sprite is loaded by the world.
+      if (id === 'mount_won') kit.rewardMount?.((core.view() as { mount: string } | undefined)?.mount ?? null);
+      else if ((!state || state.run.end) && id !== 'world_map' && id !== 'land_view' && !onLoadout(id)) kit.rewardMount?.(null);
       if (id === 'resume_panel') retryResumeWeapons();
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
