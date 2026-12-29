@@ -410,9 +410,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     edgeLines(card, sink, n, w, accent, null);
     return;
   }
-  // Avalanche Gate and Bellows Close move inward. Keep the locked outlines
-  // and warn ahead of each front, but release the ground behind it.
+  // Keep the locked outlines of inward fronts. Last Draught's funnels
+  // have separate apexes and clocks: release each from its own live part.
   const closing = live && it?.lordMark && ((it.card === 'F6' && card.kind === 'wedge') ||
+    (it.card === 'A7' && card.kind === 'wedge' && it.mark === 'cone.front') ||
     (it.card === 'A3' && card.kind === 'round' && it.mark === 'ring.front'));
   const back = closing ? it.part?.outer : undefined;
   const washCard = closing && back !== undefined && back > card.hole && back < card.r
@@ -1999,7 +2000,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
-  // Last Draught's full funnel stays printed while only the coals move.
+  // Last Draught's outline stays locked while the wash and coals move.
   // Keep those live coals above circular cuts, never over a body or bar.
   if (!spent && it.lordMark && it.card === 'A7' && it.form === 'live' && card.kind === 'wedge') {
     const by = [...cuts, ...boxFade(boxes, 0, 0)[0]!.cutters];
