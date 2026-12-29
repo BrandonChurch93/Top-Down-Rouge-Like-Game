@@ -330,6 +330,14 @@ export function arrowPose(item: WorldItem, f: NonNullable<ReturnType<FrameBook>>
     let x = item.x + share * ((launch?.x ?? 0) + lead * Math.cos(rot));
     let y = item.y + share * ((launch?.y ?? 0) + lead * Math.sin(rot));
     let ax = f.ax;
+    // At point-blank cover the shortened shaft also shrinks the steel
+    // ahead of the disc centre. Keep the nock fixed and let the point
+    // reach the stopping rim, without moving the hit or the trail.
+    if (item.what === 'cover' && width < f.wL * k && width > 0 && item.size > width * (1 - ax)) {
+      const back = width * ax;
+      width = back + item.size;
+      ax = back / width;
+    }
     const b = item.bounds;
     if (b && width > 0) {
       // wallStop stops the disc centre, unlike a barrier hit which includes

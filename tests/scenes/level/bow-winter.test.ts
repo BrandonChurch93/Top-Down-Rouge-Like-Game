@@ -176,6 +176,46 @@ it('holds the original Longbow release through Collect and the last pierce of a 
   throw Error('missing Winter volley');
 });
 
+it('seats the shortened arrowhead against cover while the mount rides into it', () => {
+  const bow = 'longbow', start = firstRideStart();
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  const counts: number[] = [];
+  for (const winter of [false, true]) {
+    const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: bow } },
+      1, 'computer', buildModules());
+    const { state, ctx } = sim;
+    const { cards, weapons, enemies, field } = ctx.modules;
+    if (winter) {
+      for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, bow);
+      cards.grant(state, ctx, partnerRelic(bow));
+      weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+    }
+    const { x, y } = state.rider.pos, face = x + .45;
+    enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      hpMult: 1, hp: 500, slot: -1, pos: { x: x + 4, y } });
+    field.raise!(state, ctx, { shape: solidCircle(face + .5, y, .5), until: ctx.ticks(2), owner: 'enemies', stopsShots: true });
+    const scene = new SceneModel();
+    let contacts = 0;
+    for (let i = 0; i < ctx.ticks(.6) && !contacts; i++) {
+      const { events } = sim.step([{ type: 'steer', x: 1000, y: 0 }]);
+      scene.tick(state, events);
+      for (const arrow of scene.list(state, 1)) {
+        if (arrow.look !== bow || arrow.what !== 'cover' || arrow.endAt !== undefined) continue;
+        expect(arrow.x2 + arrow.size).toBeCloseTo(face);
+        paint(arrow, { now: state.clock.tick, add() {},
+          picture(key, px, _py, w, _h, angle, _tint, _alpha, ax = .5) {
+            if (key !== 'fx-longbow/arrow') return;
+            expect(px + Math.cos(angle) * w * (1 - ax)).toBeCloseTo(face);
+            expect(px - w * ax).toBeGreaterThanOrEqual(state.rider.pos.x - 1e-6);
+            contacts++;
+          } });
+      }
+    }
+    counts.push(contacts);
+  }
+  expect(counts).toEqual([1, 3]);
+});
+
 it('Winter arrows finish against close cover instead of carrying the glove offset through it', () => {
   const bow = 'longbow', start = firstRideStart();
   const sim = createSim({ ...start, level: 'LA1.5', firstRun: false, loadout: { ...start.loadout, starter: bow } },
