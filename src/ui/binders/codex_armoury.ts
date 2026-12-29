@@ -494,7 +494,12 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
   for (const el of closed) closeRoom(elements, el);
   const row = named([detail], 'row next to find');
   if (row === null) return;
-  const next = nextToFind(view);
+  // A shared relic can pair a discovered weapon with an unseen one. Keep
+  // the silhouette and level beneath that recipe together, even if the
+  // player missed an unrelated earlier find. No locked detail is opened.
+  const missing = chosen === null ? undefined : recipesOf(chosen)
+    .flatMap(linksOf).find(id => foundAt(id) !== null && !isMet(view, id));
+  const next = missing ?? nextToFind(view);
   if (next === null) { row.hidden = true; return; }
   delete row.hidden;
   const picture = [...each([row])].find((k) => k.picture !== undefined);
