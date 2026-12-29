@@ -163,6 +163,14 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.add('disc', x, y, .87*r, .87*r, 0, 0x353943, 1);
   const stone = 'props-la2/small';
   if (!frameInfo(stone)) return;
+  // The low block ends just .195 L below its pivot. Fit a split course
+  // under its overhang so the rider can see the ground it still blocks.
+  if (item.look === 'small') {
+    sink.picture(stone, x, y + .23*r, 1.91*r, 1.22*r, 0, 0x94a196, 1, .5, .5);
+    sink.picture(stone, x + .29*r, y + .50*r, -1.07*r, .72*r, 0, 0xb7c6bd, 1, .5, .5);
+    sink.picture(stone, x - .21*r, y + .60*r, 1.08*r, .74*r, 0, 0xd8dfc9, 1, .5, .5);
+    return;
+  }
   sink.picture(stone, x - .32*r, y + .30*r, -.92*r, .65*r, 0, 0xbcc5ba, 1, .5, .5);
   sink.picture(stone, x + .34*r, y + .36*r, .78*r, .55*r, 0, 0xabb7c1, 1, .5, .5);
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
@@ -203,7 +211,8 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     if (!frameInfo(row.frame)) return;
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
-    if (row.frame === 'props-la2/medium' && item.clearedAt === undefined) wealdStoneFoot(item, sink);
+    if ((row.frame === 'props-la2/medium' || row.frame === 'props-la2/small') && item.clearedAt === undefined)
+      wealdStoneFoot(item, sink);
     if (row.frame === 'props-la4/medium' && item.clearedAt === undefined) wastesRuinFoot(item, sink);
     if (row.frame === 'props-la5/medium' && item.clearedAt === undefined) frostpeakFoot(item, sink);
   };

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/settings';
 import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
 import { SHADOW_FRAME } from '../../../src/world/floors/things';
@@ -29,13 +30,42 @@ function draw(kind: 'solid' | 'prop' | 'gem' | 'coin' | 'chest' | 'pickup', look
   return pictures;
 }
 
-it('routes local scenery and shared loot while the current land is loaded', { timeout: 60_000 }, async () => {
+function openPacks() {
   vi.stubGlobal('document', {});
   vi.stubGlobal('fetch', async (url: string) => ({
     ok: true, status: 200, json: async () => JSON.parse(readFileSync(join(import.meta.dirname, '../../../public', url), 'utf8')),
   }));
   holdSide(2048);
-  const door = install('/assets/');
+  return install('/assets/');
+}
+
+it('beds the Blackwood small block to the near collision edge only while standing', async () => {
+  const door = openPacks();
+  try {
+    expect(await door.enter('LA2.1')).toBe(true);
+    const foot = lookFor('solid', 'small', 'foot')!;
+    const size = settingNumber('prop_small_radius_L');
+    const item = { kind: 'solid', look: 'small', form: 'foot', x: -9, y: -2, id: 1, size } as WorldItem;
+    const edges: number[] = [];
+    const sink: WorldSink = { now: 100, add() {}, picture(name, _x, y, _w, h, _rot, _tint, alpha, _ax, ay) {
+      if (name === 'props-la2/small' && alpha > 0) edges.push(y - item.y + h * (1 - (ay ?? .5)));
+    } };
+    foot(item, sink);
+    expect(Math.max(...edges)).toBeGreaterThan(.9 * size);
+    expect(Math.max(...edges)).toBeLessThanOrEqual(size);
+    edges.length = 0;
+    foot({ ...item, clearedAt: 99, t: .1 }, sink);
+    expect(edges).toHaveLength(0);
+  } finally {
+    door.leave('LA2.1');
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
+
+it('routes local scenery and shared loot while the current land is loaded', { timeout: 60_000 }, async () => {
+  const door = openPacks();
   try {
     for (const n of [2, 3, 4, 5, 6, 7, 8]) {
       const level = 'LA' + n + '.1';
@@ -66,7 +96,8 @@ it('routes local scenery and shared loot while the current land is loaded', { ti
         expect(draw('solid', 'gate', '', { y: -10, x2: 1.75, y2: 0, bounds })).toEqual([walls + 'gate']);
         for (const cls of ['small', 'medium', 'long', 'pillar']) {
           expect(draw('solid', cls)).toEqual([prefix + cls]);
-          if (cls !== 'pillar') expect(draw('solid', cls, 'foot')).toEqual([SHADOW_FRAME]);
+          if (n === 2 && cls === 'small') expect(draw('solid', cls, 'foot')).toContain(prefix + cls);
+          else if (cls !== 'pillar') expect(draw('solid', cls, 'foot')).toEqual([SHADOW_FRAME]);
         }
         for (const [look, frame] of [['standard', 'crate'], ['food', 'food_barrel']] as const) {
           expect(draw('prop', look)).toContain(prefix + frame);
