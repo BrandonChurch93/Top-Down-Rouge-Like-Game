@@ -27,7 +27,8 @@ export function liveBoxFront(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   // Keep the bright crest inside even on the first thin slice of a wave.
   // Follow the brow, horns or lance point, not the flank of the short
   // launch box. Leave the swept footprint untouched.
-  const across = (it.contactLand === 'LA1' || it.contactLand === 'LA5' || it.contactLand === 'LA8') && it.card === 'Ram, Telegraphed Charger' &&
+  const across = (it.contactLand === 'LA1' || it.contactLand === 'LA5' || it.contactLand === 'LA6' || it.contactLand === 'LA8') &&
+    it.card === 'Ram, Telegraphed Charger' &&
     ramAcrossFirst(half, halfWidth);
   const depth = across ? halfWidth : half;
   const line = Math.min(w.pale, depth * 0.5);

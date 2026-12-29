@@ -2,7 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 import type { Card } from './shapes';
 
 const ram = 'Ram, Telegraphed Charger';
@@ -62,6 +62,20 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
     return;
   }
   if (it.contactLand === 'LA6') {
+    // EN21-1: the lowered iron brow and furnace grate between the fists.
+    // Keep the nose on the moving edge as the launch slice lengthens.
+    const key = (it.picture === 2 ? 'field-la6-tough/' : 'field-la6/') + 'enemy_la6_iron_juggernaut_strike';
+    const helm = sink.part && frameInfo(key);
+    if (sink.part && helm?.w === 192 && helm.h === 166) {
+      const dx = Math.min(.79 * depth, .84 * width), dy = .79 * width;
+      const lead = .98 * depth - dx;
+      const px = x + lead * c, py = y + lead * s;
+      if (!cuttingCrop(sink, px, py, dx, dy, angle)) {
+        sink.part(key, px, py, helm.w * dx / 28, helm.h * dy / 27, angle, 0xffffff, 1,
+          163 / helm.w, 73 / helm.h, false, px - dx, py - dy, px + dx, py + dy);
+        return;
+      }
+    }
     // Iron Juggernaut: the fire shows between bars, under the projecting brow.
     plate('box', .40, 0, .74, 1.59, ink);
     for (const bar of [-2, -1, 0, 1, 2]) {
