@@ -481,6 +481,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     && core.screen().moment?.startsWith('first_ride') === true && saves?.account().rides === 0 && !saves.hasRun();
   if (freshChest) kit.openingChest?.('defer');
   let chestStarted = false;
+  let endingReconnect: string | null = null;
   function startChestFrames(): void {
     freshChest = false;
     chestStarted = true;
@@ -1276,6 +1277,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Both the live warmup and first reveal can happen while offline.
     // Rejoin only outstanding frames, without replaying the chest.
     if (chestStarted && core.state()) kit.openingChest?.('live');
+    const { id, moment } = core.screen();
+    if (id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
+      // Mount Won can still be waiting for its ground, with Victory underneath.
+      if (composed && laidAs === screenKey()) void kit.retryEnding?.(asksOf(kit, composed));
+      else endingReconnect = screenKey();
+    }
   };
   /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
   function takes(next: Composed, owed: () => void, come: () => void, refit?: readonly string[]): boolean {
@@ -2493,6 +2500,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The calm frame as laid for this window: kept for its fade.
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = interrupted ? stands : scrollOf;
+    if (endingReconnect !== null) {
+      if (laidAs === endingReconnect) void kit.retryEnding?.(asksOf(kit, next));
+      endingReconnect = null;
+    }
     laidNow = { laid, family: lay.family };
     // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
     risen = null;
