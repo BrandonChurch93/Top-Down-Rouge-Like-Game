@@ -2,13 +2,13 @@
 // src/app/save/claim.ts names as WebLocks and WebChannel), a page's view of a store, and a page of the game
 // on a tab. tests/app/save/tabs.test.ts and tests/app/save/hiding.test.ts ride on it;
 // tests/app/save/page-check.mjs drives the same on real tabs.
-import { createSaves, webClaim, webLine } from '../../../src/app/save/index';
+import { createSaves, readSaveRules, webClaim, webLine } from '../../../src/app/save/index';
 import type { ClaimEvent, PageTimer, SaveDoor, SaveRules, Saves, TabLine, WebChannel, WebLocks, WriterClaim } from '../../../src/app/save/index';
 import type { Sim } from '../../../src/sim/index';
-import { SEED, newRide, planRules, rideOn } from './kit';
+import { SEED, newRide, rideOn } from './kit';
 
-export const rules = planRules();
-/** The old tab's time to reply (kit/addenda/012-sizes-and-lengths.md, rule 5), as the save's own reader gives it. */
+export const rules = readSaveRules();
+/** Use the same takeover window as the running game. */
 export const REPLY_S = rules.takeOverReplyS!;
 /** The time limit of a test that rides the real loop, in ms: a limit of the tests, no number of the game. */
 export const LONG = 240_000;

@@ -1574,7 +1574,8 @@ export function createCore(options: CoreOptions): Core {
     restartFamily = null;
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
-    wanted = null; landAsked = false; plate = false;
+    cancelLaunch();
+    wentAway = null;
     // A ride begun waits for no rest of a ride before it (`Core.steerWaits`).
     restOwed = false;
     sinceEnd = null;
@@ -1641,10 +1642,18 @@ export function createCore(options: CoreOptions): Core {
   //    proof, a check and a record are made by them, and they name their own start).
   // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
   /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
-  let wanted: { level: string; go: () => void; start: () => RunStart } | null = null;
+  let wanted: {
+    level: string; go: () => void; start: () => RunStart;
+    interrupted: typeof BACKGROUND | 'focusLost' | null;
+  } | null = null;
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
+  function cancelLaunch(): void {
+    wanted = null;
+    landAsked = false;
+    plate = false;
+  }
   /** The screen whose files did not come while its retry plate stands. */
   let unformed: string | null = null;
   // Results stay on the settled simulation. Retry only asks for the
@@ -1662,7 +1671,7 @@ export function createCore(options: CoreOptions): Core {
   function atPress(level: string, go: () => void, start: () => RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
-    wanted = { level, go, start };
+    wanted = { level, go, start, interrupted: null };
     landAsked = true;
     ask(level, acting);
   }
@@ -1676,14 +1685,14 @@ export function createCore(options: CoreOptions): Core {
     if (wanted === null) return 'none';
     if (control === TRY_AGAIN) {
       const ask = core.onLandAsk;
-      if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
+      if (ask === null) { const go = wanted.go; cancelLaunch(); if (!readsOnly()) go(); return 'screen'; }
+      wanted.interrupted = null;
       landAsked = true;
       ask(wanted.level, control);
       return 'screen';
     }
     if (control !== BACK) return 'none';
-    wanted = null;
-    plate = false;
+    cancelLaunch();
     return 'screen';
   }
 
@@ -4208,6 +4217,9 @@ export function createCore(options: CoreOptions): Core {
   function away(): { state: State; why: string } | null {
     // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
     if (halted || loadingSaved || returned) return null;
+    // During Ride, Retry or Resume the old screen still stands. The new
+    // ride must pause even if the page comes back before the land does.
+    if (landAsked && wanted !== null) { wanted.interrupted = BACKGROUND; return null; }
     if (sim === null || sim.state.run.end !== null || playback) return null;
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
@@ -4231,8 +4243,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function focusLost(): boolean {
     if (halted) return false;
-    if (sim === null || sim.state.run.end !== null || playback) return false;
     if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return false;
+    if (landAsked && wanted !== null) {
+      wanted.interrupted ??= 'focusLost'; // Never downgrade a background checkpoint.
+      return false;
+    }
+    if (sim === null || sim.state.run.end !== null || playback) return false;
     deaf.owed();
     held.push({ type: 'focusLost' });
     return true;
@@ -4356,6 +4372,8 @@ export function createCore(options: CoreOptions): Core {
    * the field; in the choice of a card the pick goes first (`pauseUnpressed`).
    */
   saves?.onClaim(async (event) => {
+    // A late reply must not consume first Ride or replace the new owner's save.
+    cancelLaunch();
     // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
     if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
@@ -4419,12 +4437,20 @@ export function createCore(options: CoreOptions): Core {
     wantedStart: () => (wanted === null ? null : wanted.start()),
     landAnswer(stands) {
       if (!landAsked || wanted === null) return;
-      landAsked = false;
-      if (!stands) { plate = true; return; }
-      const go = wanted.go;
-      wanted = null;
-      plate = false;
+      if (halted || readsOnly()) { cancelLaunch(); return; }
+      if (!stands) { landAsked = false; wanted.interrupted = null; plate = true; return; }
+      const { go, interrupted } = wanted;
+      cancelLaunch();
       go();
+      // Apply the usual interruption before combat can spend a single tick.
+      // An existing Pause or saved decision needs no extra step.
+      if (!interrupted || !ours || !sim || sim.state.run.end || standsUnder(sim.state)) return;
+      steering = { x: 0, y: 0 };
+      facing = bearing = undefined;
+      if (interrupted === BACKGROUND) {
+        const paused = away();
+        if (paused) void saves?.leave(paused.state, paused.why);
+      } else if (focusLost()) stepThrough();
     },
     onFormAsk: null,
     formRefused: () => (formless() ? unformed : null),
@@ -4466,7 +4492,7 @@ export function createCore(options: CoreOptions): Core {
     screen: () => (halted ? at(RIDE_STOPPED, haltedRiding ? FAULT_MOMENT : NO_RIDE_MOMENT) : formless() ? at(LAND_REFUSED, PLATE_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
-      wanted = null; landAsked = false; plate = false;
+      cancelLaunch();
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
@@ -4484,7 +4510,7 @@ export function createCore(options: CoreOptions): Core {
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
-      wanted = null; landAsked = false; plate = false;
+      cancelLaunch();
       if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
@@ -4620,9 +4646,7 @@ export function createCore(options: CoreOptions): Core {
       // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
       if (landAsked) {
         if (control !== BACK) return 'none';
-        wanted = null;
-        landAsked = false;
-        plate = false;
+        cancelLaunch();
         return 'screen';
       }
       if (wanted !== null) return actOnPlate(control);
