@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
-import { bombardier } from '../../src/sim/boss/bombardier';
+import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { boxInOwn, iceSpikeBoxIn } from '../../src/sim/boss/bombardier-la5';
 import { frostBomb, frostCounter } from '../../src/world/frost-counter';
 import { burstOf, standingKegOf } from '../../src/scenes/level/kegs';
-import { at, NEAR, rideTo, roleFixture, untilPhase } from '../sim/boss/role-helpers';
+import { at, NEAR, rideTo, roleFixture, until, untilPhase } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
 
 it('stands the Dread Glacial Keg on its Bo4 spot, burns down three beads and retires its ice burst', () => {
@@ -65,7 +65,8 @@ it('glints only on the qualifying third impact and survives consumption of the b
 
 it('uses the locked lob destination and the rolling front, not a stationary keg or an extra shadow', () => {
   const sign = iceSpikeBoxIn();
-  const { state, kit } = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', false, sign.land);
+  const f = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', false, sign.land);
+  const { state, kit } = f;
   const lob = item('burst', { look: 'keg_lob', x: 3, y: 2, x2: -1, y2: -2, t: 1, size: kit.lob.radiusL });
   const { sink, parts } = recorder();
   expect(frostBomb(state, { ...lob, form: 'shadow' }, sink)).toBe(false);
@@ -77,8 +78,15 @@ it('uses the locked lob destination and the rolling front, not a stationary keg 
   expect(parts[0]!.y + parts[0]!.sx).toBeCloseTo(lob.y);
   expect(parts[0]!.x).toBeCloseTo(lob.x);
   parts.length = 0;
-  expect(frostBomb(state, { ...lob, look: 'keg_blast', t: .3 }, sink)).toBe(true);
+  const active = () => bombardierOwn(f.fight).blasts.find(b => b.attack === 'lob' && b.lit);
+  until(f, () => !!active(), 'first frost shell lands');
+  const hit = active()!;
+  const burst = { ...lob, id: hit.id, x: hit.x, y: hit.y, look: 'keg_blast', t: .3 };
+  expect(frostBomb(state, burst, { ...sink, now: hit.liveAt })).toBe(true);
   expect(parts.some(p => p.shape === 'tri')).toBe(true);
+  parts.length = 0;
+  expect(frostBomb(state, burst, { ...sink, now: hit.endAt })).toBe(true);
+  expect(parts).toHaveLength(0);
   const plain = roleFixture(frame => bombardier(frame, []), 'Bombardier');
   expect(frostBomb(plain.state, lob, sink)).toBe(false);
 });

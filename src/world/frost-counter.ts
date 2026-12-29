@@ -3,7 +3,7 @@ import type { PictureSink } from '../scenes/level/table';
 import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../sim/boss/bombardier-la5';
-import { enemyById, seenSpent, type State } from '../sim/contract/index';
+import { enemyById, type State } from '../sim/contract/index';
 import { iceBlock } from './bodies/plan';
 import { kegLobAt, KEGS } from './effects/kegs';
 import { frameInfo } from './sheets/pack';
@@ -208,14 +208,14 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     sink.add('disc', x, y, r*1.3, r*.58, 0, 0x101112, .45);
     rimeMine(sink, x, y - r*.58, r);
   } else if (it.look === 'keg_blast') {
-    // Bo1's shared burst outlives the next throw. Follow the shell's own
-    // hit instead, even when two lobs lock the same point. Once spent,
-    // only the solid cluster (if raised) should remain on the snow.
+    // A direct hit removes the once-only hazard on the impact tick.
+    // The lit shell keeps its own burst clock until the cluster rises,
+    // even when another shell is already falling on the same point.
     const lob = size === kitCardNumber('Bo1', 'Tell', 'radius_L');
     let t = Math.min(1, Math.max(0, it.t));
     if (lob) {
-      const hit = state.hazards.find(h => h.id === it.id && h.ownerId === fight.enemyId && h.card === 'Bo1');
-      if (!hit || hit.phase !== 'live' || seenSpent(hit)) return true;
+      const hit = bombardierOwn(fight).blasts.find(b => b.id === it.id && b.attack === 'lob');
+      if (!hit?.lit) return true;
       const now = sink.now ?? state.clock.tick;
       if (now < hit.liveAt || now >= hit.endAt) return true;
       t = (now - hit.liveAt) / (hit.endAt - hit.liveAt);
