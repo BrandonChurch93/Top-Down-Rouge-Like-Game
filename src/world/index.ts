@@ -341,7 +341,9 @@ function arrive(here: Standing, group: string): void {
   const st = stagingOf(here);
   if (here.opening && LATER_KEEP.includes(group))
     for (const sheet of here.loaded.of(group)) here.opening.fresh.add(sheet);
-  if (st !== null && (st.plan.early.includes(group) || st.plan.late.includes(group)) && typeof here.loaded.of === 'function') for (const sheet of here.loaded.of(group)) st.fresh.add(sheet);
+  if (st !== null && (st.plan.early.includes(group) || st.plan.late.includes(group)) && typeof here.loaded.of === 'function') {
+    for (const sheet of here.loaded.of(group)) st.fresh.set(sheet, group);
+  }
 }
 
 /** Keep the sheet allocated for repair, but don't let a blank win over a visible fallback. */
@@ -390,23 +392,28 @@ function depart(pack: string, here: Standing, group: string): void {
 function ask(o: Owed, live?: LiveSheets): Promise<void> | void {
   const here = standing.get(o.pack);
   if (!here || o.coming) return;
+  // A quick restart can request the same group again before the abandoned
+  // decode answers. Neither its textures nor its error belong to this ride.
+  const current = () => standing.get(o.pack) === here &&
+    (live ? live.retries.has(o) : owedOf(here.groups.get(o.group)?.[0]) === o);
   o.coming = true;
   o.seen = 0;
   return here.loaded.add(o.group).then((stood) => {
     o.coming = false;
+    if (!current()) return;
     here.opening?.retries.delete(o);
-    if (live && !live.retries.delete(o)) return;
-    if (stood && standing.get(o.pack) === here) {
+    live?.retries.delete(o);
+    if (stood) {
       arrive(here, o.group);
       if (live) for (const sheet of here.loaded.of(o.group)) live.fresh.add(sheet);
     }
   }, (e: unknown) => {
     o.coming = false;
+    if (!current()) return;
     if (live) {
-      if (standing.get(o.pack) !== here || !live.retries.has(o)) return;
       // A failed decode of the first ride's warm bytes needs a fresh file.
       here.loaded.forget(o.group);
-    }
+    } else stagingOf(here)?.atOnce.delete(o.group);
     // A failed Title preload or scheduled field group retries on the first step.
     // A miss once play has begun uses the same backoff as the other FX.
     const preloadMiss = live?.tick === 0 && (STARTER_FX.has(o.group) || fieldStream(here.loaded.json, o.group));
@@ -497,7 +504,7 @@ function sight(kind: WorldKind, look: string, form: string): void {
   // is asked for while its group is not there is asked for at once, and its sheets are sent as soon as they
   // stand, whatever the field does
   const st = here ? stagingOf(here) : null;
-  if (st !== null && (st.plan.early.includes(o.group) || st.plan.late.includes(o.group))) st.atOnce = true;
+  if (st !== null && (st.plan.early.includes(o.group) || st.plan.late.includes(o.group))) st.atOnce.add(o.group);
   ask(o);
 }
 
@@ -557,9 +564,9 @@ interface Staging {
   /** The early looks are watched since a `tend` (a whole picture lies between two). */
   watching: boolean;
   /** The sheets of staged groups that stand newly and were not yet given back to be sent. */
-  readonly fresh: Set<Texture>;
-  /** What is fresh is due at the next `tend` whatever the field does: an `enter` brought it, or a sight asked for it. */
-  atOnce: boolean;
+  readonly fresh: Map<Texture, string>;
+  /** Immediate uploads belong to the requested group, never to a later fight. */
+  readonly atOnce: Set<string>;
   /** The picture before this one stood under a screen the page called at rest: that picture was drawn and shown. */
   rested: boolean;
 }
@@ -645,7 +652,7 @@ function streamStage(pack: string, st: Staging): void {
       keeping.delete(group);
       if (!kept || standing.get(pack) !== here || stagings.get(pack) !== st ||
           !needed() || loaded.has(group)) return;
-      if (!late) st.atOnce = true;
+      if (!late) st.atOnce.add(group);
       fetchGroup(pack, here, group);
     }, (e: unknown) => {
       keeping.delete(group);
@@ -666,7 +673,15 @@ function leaveEarly(pack: string, st: Staging, all: boolean): void {
 
 /** A staged group leaves the card, or its load on its way is called off (the loader lets go what comes for a group no one wants). */
 function sendOff(pack: string, st: Staging, group: string): void {
-  if (!st.here.loaded.has(group)) { st.here.loaded.drop(group); return; }
+  st.atOnce.delete(group);
+  if (!st.here.loaded.has(group)) {
+    const lines = st.here.groups.get(group) ?? [];
+    st.here.loaded.drop(group);
+    // drop retires the loader's promise but keeps the compressed files.
+    // Retire its sight request too, so Retry can use them immediately.
+    if (owedOf(lines[0])?.coming) park(pack, group, lines, 0);
+    return;
+  }
   for (const sheet of st.here.loaded.of(group)) st.fresh.delete(sheet);
   depart(pack, st.here, group);
 }
@@ -678,14 +693,11 @@ function toFirst(pack: string, st: Staging): void {
   watch(st, false);
   for (const group of st.plan.late) sendOff(pack, st, group);
   st.leaving.clear();
-  for (const group of st.plan.early) { st.leaving.add(group); fetchGroup(pack, st.here, group); }
-  st.atOnce = true;
-}
-
-/** Whether a staged group that was asked for (`ask`: a sight, the turn, the way back) is still on its way. */
-function onItsWay(st: Staging): boolean {
-  for (const groups of [st.plan.early, st.plan.late]) for (const group of groups) if (owedOf(st.here.groups.get(group)?.[0])?.coming === true) return true;
-  return false;
+  for (const group of st.plan.early) {
+    st.leaving.add(group);
+    st.atOnce.add(group);
+    fetchGroup(pack, st.here, group);
+  }
 }
 
 /**
@@ -742,25 +754,18 @@ function tendStage(pack: string, st: Staging, state: State, atRest: boolean): re
   // rest is drawn and shown, and the sheets go in the next one: the screen that stands still is the rested one.
   const shown = st.rested;
   st.rested = stands && atRest;
-  if (st.fresh.size === 0) {
-    // THE WORD "DUE AT ONCE" IS FOR WHAT WAS BROUGHT. Where nothing is fresh and no staged group is on its way
-    // (a way back that found the middle groups standing, a sight whose sheets did not come), the word is taken
-    // back: left standing, it sent the last fight's sheets in the first picture they stood in, under a screen
-    // that had not come to rest (tests/world/sheets/staged.test.ts, the word "due at once").
-    if (st.atOnce && !onItsWay(st)) st.atOnce = false;
-    return NO_SHEETS;
+  if (!st.fresh.size) return NO_SHEETS;
+  const all = lordHere || (stands && atRest && shown);
+  const due: Texture[] = [];
+  for (const [sheet, group] of st.fresh) {
+    if (!all && !st.atOnce.has(group)) continue;
+    st.fresh.delete(sheet);
+    due.push(sheet);
   }
-  // ALL IN ONE PICTURE: under a screen that stands at rest and was shown so (no step is taken there and no film
-  // of it runs), for the lord at the gate, and for what an `enter` or a sight brought (the net: no picture missing)
-  if (st.atOnce || lordHere || (stands && atRest && shown)) {
-    const due = [...st.fresh];
-    st.fresh.clear();
-    st.atOnce = false;
-    return due;
-  }
+  if (due.length) return due;
   // THE LAST RESORT ON A RUNNING FIELD: one sheet a picture, so that no one picture carries them all
   if (resort && !stands) {
-    for (const sheet of st.fresh) { st.fresh.delete(sheet); return [sheet]; }
+    for (const sheet of st.fresh.keys()) { st.fresh.delete(sheet); return [sheet]; }
   }
   return NO_SHEETS;
 }
@@ -907,7 +912,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
 function stage(pack: string, level: string, plan: Stages, here: Standing, after: boolean): Staging {
   const before = stagings.get(pack);
   if (before) watch(before, false);
-  const st: Staging = { level, plan, here, keeping: new Set(), last: after, leaving: new Set(after ? [] : plan.early), lateAsked: after, watching: false, fresh: new Set(), atOnce: false, rested: false };
+  const st: Staging = { level, plan, here, keeping: new Set(), last: after, leaving: new Set(after ? [] : plan.early), lateAsked: after, watching: false, fresh: new Map(), atOnce: new Set(after ? plan.late : plan.early), rested: false };
   stagings.set(pack, st);
   return st;
 }
@@ -942,6 +947,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     watch(st, false);
     st.last = after;
     st.lateAsked = after;
+    st.rested = false;
   }
   const out = plan === null ? [] : after ? plan.early : plan.late;
   const want = all.filter((g) => g !== KEEP_RESCUE && g !== KEEP_COMMAND && !out.includes(g));
@@ -967,21 +973,16 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   if (st !== null && plan !== null) {
     st.leaving.clear();
     if (!after) for (const group of plan.early) st.leaving.add(group);
+    for (const group of after ? plan.late : plan.early) st.atOnce.add(group);
     streamStage(pack, st);
   }
-  // WHAT THIS ENTER BRINGS is due on the card at the first `tend` after its answer, before the ride's first step
-  // is drawn: the word is said at the answer. Where the enter brought nothing (the played game's own order, null
-  // at the press and the ride's state at the beginning; a Retry before the turn) that `tend` takes it back
-  // (`tendStage`): the word would stand through the ride and send the last fight's sheets before their screen rests.
-  const mine = st;
-  const brought = (): void => { if (mine !== null) mine.atOnce = true; };
   const named = (group: string) => (e: unknown): void => { fault(`${pack}/${group}: ${e instanceof Error ? e.message : String(e)}`); };
   const deferred = (g: string) => plan !== null && backgroundStage(here.loaded.json, plan, after, g);
   const keeps = plan === null || typeof here.loaded.keep !== 'function' ? [] : [...plan.early, ...plan.late]
     .filter(g => !deferred(g) && here.groups.has(g) && !here.loaded.keeps(g))
     .map(group => here.loaded.keep(group, tally).then(() => undefined, named(group)));
   const lacking = want.filter(g => !deferred(g) && here.groups.has(g) && !here.loaded.has(g) && !liveLine(here, g));
-  if (lacking.length === 0 && keeps.length === 0) { brought(); return Promise.resolve(true); }
+  if (lacking.length === 0 && keeps.length === 0) return Promise.resolve(true);
   return Promise.all([...keeps, ...lacking.map((group) => here.loaded.add(group, tally).then((stood) => {
     if (stood && standing.get(pack) === here) arrive(here, group);
   }, (e: unknown) => {
@@ -994,7 +995,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     const o = owedOf(here.groups.get(group)?.[0]);
     if (o && o.wait === 0) o.wait = ASK_AGAIN_AFTER;
     named(group)(e);
-  }))]).then(() => { brought(); return standing.get(pack) === here; });
+  }))]).then(() => standing.get(pack) === here);
 }
 
 /** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */
