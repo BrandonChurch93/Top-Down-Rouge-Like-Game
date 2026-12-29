@@ -529,9 +529,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       packed.set(i, { bytes: new Blob([bytes], { type: 'image/webp' }) });
     }
   }
-  // The base knight and seated weapon poses already passed through a
-  // compressed download. Keep it for offline restoration only on adoption.
-  const riderBytes = new WeakMap<Texture, Blob>();
+  // Keep the opening rider and first regular foe's existing downloads
+  // for offline restoration only when their textures are adopted.
+  const openingBytes = new WeakMap<Texture, Blob>();
   const keeping = new Map<string, Promise<boolean>>();
   let cancelMountKeep: (() => void) | undefined;
   /** The sheets this loader decoded from kept bytes: not the engine's loader's to let go. */
@@ -559,9 +559,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
-    if (pack === 'common' && json.sheets[i]!.group === undefined &&
-        (i === json.frames['rider/knight']?.sheet || i === json.frames['rider/knight-greatsword']?.sheet))
-      riderBytes.set(sheet, bytes);
+    const rider = pack === 'common' && json.sheets[i]!.group === undefined &&
+      (i === json.frames['rider/knight']?.sheet || i === json.frames['rider/knight-greatsword']?.sheet);
+    const raider = starter && pack === 'la1' && json.sheets[i]!.group === 'body-la1-boar-raider';
+    if (rider || raider) openingBytes.set(sheet, bytes);
     own.add(sheet);
     return sheet;
   };
@@ -698,10 +699,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       // on the source itself; `drop` and `release` below let the sheet go.
       sheet.source.autoGarbageCollect = false;
       slots[i] = sheet;
-      const bytes = riderBytes.get(sheet);
+      const bytes = openingBytes.get(sheet);
       if (bytes) {
         packed.set(i, { bytes });
-        riderBytes.delete(sheet);
+        openingBytes.delete(sheet);
       }
     });
     const mine = new Set(at);

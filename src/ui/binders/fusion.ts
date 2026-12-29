@@ -16,7 +16,7 @@ import type { RunFacts, RunUiFacts } from '../run-moments';
 import { nameOf } from '../words';
 import { chestOf } from './chest';
 import { madeChange, revealCards } from './evolution';
-import { bindChange, bindRevealMount, changeName } from './evolve_fuse_choice';
+import { bindChange, bindRevealMount, changeName, shownParents } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
 import { layPointedRules } from '../pointed-rule';
 
@@ -140,7 +140,8 @@ export const bind: Binder = (elements, { state, ui }) => {
   bindHud(elements, state);
   const change = fusionOf(state);
   if (change === null) return;
-  const [a, b] = change.from as [DataId, DataId];
+  const parents = shownParents(change, state);
+  const [a, b] = parents;
   setVars(elements, KEY_RECIPE, { weapon_a: nameOf(a), weapon_b: nameOf(b) });
   let parent = 0;
   for (const el of elements) {
@@ -148,7 +149,7 @@ export const bind: Binder = (elements, { state, ui }) => {
     if (el.name_id !== undefined) { setText(el, changeName(change)); continue; }
     // A weapon used: the parents in the data's order, as the file lays them.
     if (PART.test(el.name)) {
-      const id = change.from[parent++];
+      const id = parents[parent++];
       if (id !== undefined) for (const k of each(kids(el))) { withPicture(k, id); if (k.name_id !== undefined) k.name_id = id; }
       continue;
     }

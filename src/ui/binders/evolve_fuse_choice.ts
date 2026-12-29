@@ -11,7 +11,7 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { needOf } from '../own-words';
-import { composedPicture } from '../item-art';
+import { composedPicture, shownItem } from '../item-art';
 import { layLights } from '../change-light';
 import { layPlainRule, paintMiddle, PLAIN_RULE, PLAIN_RULE_PT } from '../plain-rule';
 import { layPointedRules, pointedParts } from '../pointed-rule';
@@ -53,9 +53,17 @@ export function changeName(change: Change): string {
 /** The words a text element is given: a key of the data and its blanks. */
 export interface Line { key: string; vars: Record<string, string> }
 
-/** "Uses ...": the weapon and the relic that stays, or the two parents (game-plan/GAME-PLAN-text.md, run.chest.choice_uses_*). */
-export function usesLine(change: Change): Line {
+/** Recipes keep base IDs for eligibility. Show the equipped forms the player will actually lose. */
+export function shownParents(change: Change, state?: State): [DataId, DataId] {
   const [a, b] = change.from as [DataId, DataId];
+  if (!state || change.kind !== 'fuse') return [a, b];
+  const held = (id: DataId) => shownItem(state.build.weapons.find(slot => slot.item === id) ?? { item: id });
+  return [held(a), held(b)];
+}
+
+/** "Uses ...": the weapon and the relic that stays, or the two parents (game-plan/GAME-PLAN-text.md, run.chest.choice_uses_*). */
+export function usesLine(change: Change, state?: State): Line {
+  const [a, b] = shownParents(change, state);
   return change.kind === 'evolve'
     ? { key: 'run.chest.choice_uses_evolve', vars: { weapon: nameOf(a), relic: itemName(b) } }
     : { key: 'run.chest.choice_uses_fuse', vars: { weapon_a: nameOf(a), weapon_b: nameOf(b) } };
@@ -194,7 +202,7 @@ export function bindChange(card: LayoutElement, change: Change, state: State, ch
       if (inner.name_id !== undefined) setText(inner, changeName(change));
       else if (inner.text_key === undefined) continue;
       else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
-      else if (inner.text_key.startsWith('run.chest.choice_uses_')) put(inner, usesLine(change));
+      else if (inner.text_key.startsWith('run.chest.choice_uses_')) put(inner, usesLine(change, state));
       else if (/^card\.(evolved|fusion)\..+\.desc$/.test(inner.text_key)) { if (does === null) inner.hidden = true; else inner.text_key = does; }
       else if (KEY_CLOSES.includes(inner.text_key)) {
         if (closes !== null) { put(inner, closes); continue; }

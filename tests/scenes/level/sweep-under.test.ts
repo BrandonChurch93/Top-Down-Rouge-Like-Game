@@ -139,6 +139,25 @@ it.each(['evolved', 'base'] as const)('keeps the boss and danger marks above clu
   }
 });
 
+it('puts stacked Thunder Bell strikes behind the windup and warning but keeps a separate bolt in front', () => {
+  const { state, events } = demoScene(aspectOf('wide'));
+  const boss = state.enemies.find(e => e.id === state.boss!.enemyId)!;
+  const { x, y } = boss.pos;
+  state.shapes = [];
+  for (const id of [1, 2, 3, 4]) shown(state, id, 'thunder_bell', 'live',
+    { kind: 'circle', x: id === 4 ? x - R * 4 : x, y, r: R });
+  const model = new SceneModel();
+  model.tick(state, events);
+  const list = model.list(state, .5);
+  const target = list.findIndex(it => it.kind === 'enemy' && it.id === boss.id);
+  const warning = list.findIndex(it => it.kind === 'hazard');
+  for (const id of [1, 2, 3]) {
+    expect(shapeAt(list, id)).toBeGreaterThanOrEqual(0);
+    expect(shapeAt(list, id)).toBeLessThan(Math.min(target, warning));
+  }
+  expect(shapeAt(list, 4)).toBeGreaterThan(target);
+});
+
 /** The order's terms on one picture's list. */
 function held(list: DrawItem[], where: string): void {
   const knight = list.findIndex(isKnight);
