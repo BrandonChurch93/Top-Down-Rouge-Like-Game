@@ -229,7 +229,10 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
     facet(-0.07, -0.15, 0.48, h - 0.81, 0.13, core);
     // The mirror shards walk before they can graze. Keep their lids
     // shut until the freeze-adjusted contact clock catches up.
-    const shut = child === 'mirror' && age < childGrace;
+    // Idol Shards walk with the same silhouette through grace and Graze.
+    // Light their eyes only while the shard itself can touch the rider.
+    const shut = wing ? it.deadAt !== undefined || it.clearedAt !== undefined || !enemyById(state, it.id)?.contact
+      : child === 'mirror' && age < childGrace;
     for (const s of [-1, 1]) {
       oval(0.08 + s * 0.24, -0.19, 0.23, shut ? 0.055 : 0.14, -s * 0.28, dark);
       if (!shut) oval(0.1 + s * 0.24, -0.19, 0.11, 0.06, -s * 0.28, glint);
