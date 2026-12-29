@@ -1668,6 +1668,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let formsOwed = false;
   let warmedFamily: Family | undefined, warmedPct: number | undefined;
+  let victoryDeferred = false;
   // Restart can begin in a family whose files are still coming. If the player
   // turns back to a ready family, the frozen relay itself needs the clock to
   // count its rest. Keep the original debt until the layout actually changes:
@@ -1710,11 +1711,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Wait for a submitted playable field. A saved result or immediate
     // Pause → Settings goes straight through the normal source/sibling
     // holds in layScreen, without needing a live frame to start the load.
-    if (!driven && (warmedFamily !== lay.family || warmedPct !== ridePct) &&
+    // Defeat and Pause can be immediate. Victory can wait until the first
+    // pick, skip or chest threat on a fresh ride, never on a resumed field.
+    const deferVictory = openingGear && rewardsPending;
+    if (!driven && (warmedFamily !== lay.family || warmedPct !== ridePct || victoryDeferred !== deferVictory) &&
         !formsOwed && !stale && drawnFor?.lay === lay && !world.entering() && liveHead()) {
       warmedFamily = lay.family;
       warmedPct = textPct();
-      forms.warmStopped(warmedFamily, warmedPct);
+      victoryDeferred = deferVictory;
+      forms.warmStopped(warmedFamily, warmedPct, deferVictory);
     }
     // The ride keeps the family it had in a window of another (the core's, where the other's layouts did not
     // come): they are asked for by their clock, and when they are held the window is given to the core again,

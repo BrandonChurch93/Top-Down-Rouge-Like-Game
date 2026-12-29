@@ -108,7 +108,7 @@ export interface FormsIo {
 
 export interface Forms {
   /** Warm stopped screens after control. Drawing still waits on get() for the actual moment and its siblings. */
-  warmStopped(family: Family, textPct: number): void;
+  warmStopped(family: Family, textPct: number, deferVictory?: boolean): void;
   /** Ask once, sharing any pending load. Ahead-of-time reads don't count as time spent waiting for controls. */
   get(id: string, moment: string, family: Family, textPct: number, use?: 'show' | 'ahead'): LayoutFile | null;
   /**
@@ -198,18 +198,23 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
   }
 
   return {
-    warmStopped(family, textPct) {
-      const key = family + '/' + textPct;
-      if (!deferStopped || warmed.has(key)) return;
-      warmed.add(key);
+    warmStopped(family, textPct, deferVictory = false) {
+      if (!deferStopped) return;
       // A player's screen variants share a chunk. Give each worker a whole
-      // screen, starting with Victory and Defeat. If its import fails, don't
-      // retry it for every other variant before the player needs it.
-      const queue = STOPPED.values();
+      // screen. Adding Victory later must not retry failed menu preloads.
+      const queue = [...STOPPED].filter(id => {
+        if (deferVictory && id === 'victory') return false;
+        const key = family + '/' + textPct + '/' + id;
+        if (warmed.has(key)) return false;
+        warmed.add(key);
+        return true;
+      });
+      if (!queue.length) return;
+      const screens = queue.values();
       const stopped = rideForms(family, textPct).filter(([id, moment]) =>
         STOPPED.has(id) && (id !== 'victory' || moment === 'victory_first_clear'));
       const next = async () => {
-        for (const screen of queue) {
+        for (const screen of screens) {
           for (const [id, moment] of stopped) {
             if (id !== screen || io.loaded(id, moment, family, textPct) !== null) continue;
             if (!await askForm(id, moment, family, textPct, 'preload')) break;

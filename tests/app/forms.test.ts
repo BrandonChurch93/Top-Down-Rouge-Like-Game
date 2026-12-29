@@ -162,6 +162,26 @@ describe('stopped screen preloads', () => {
   const defeats = rideForms(family, pct).filter(([id]) => id === 'defeat');
   const pathOf = (moment: string) => layoutPath('defeat', moment, family, pct);
 
+  it('adds Victory after the first deal without retrying a failed Defeat preload', async () => {
+    let net = false;
+    const bed = io(() => net);
+    const forms = formsOf(bed.io, true);
+    const victory = layoutPath('victory', 'victory_first_clear', family, pct);
+    forms.warmStopped(family, pct, true);
+    await settle();
+    expect(bed.asks.has(victory)).toBe(false);
+    const first = [...bed.asks.keys()].find(path => path.startsWith('./layouts/defeat/'))!;
+    expect(bed.asks.get(first)).toHaveLength(1);
+    net = true;
+    forms.warmStopped(family, pct);
+    await settle();
+    expect(bed.asks.get(victory)).toHaveLength(1);
+    expect(bed.asks.get(first)).toHaveLength(1);
+    forms.get('defeat', defeats[0]![1], family, pct);
+    await settle();
+    expect(bed.asks.get(first)).toHaveLength(2);
+  });
+
   it('stops at one failed request per screen without delaying the first real use', async () => {
     let net = false;
     const bed = io(() => net);
