@@ -1,8 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { pickWord } from '../../data/index';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { hookLA4 } from './hook-la4';
 import { REDUCE_MOTION_BIT } from './numbers';
 import type { Card } from './shapes';
+
+const crook = 'body-la3-giant-bog-drowned/hook-strike-1';
 
 // Each lock is already a separate fan: never add the second turn again.
 export function rakeSouth(it: WorldItem, card: Card, sink: WorldSink): void {
@@ -27,6 +32,17 @@ export function rakeSouth(it: WorldItem, card: Card, sink: WorldSink): void {
   // tooth across. Only the exposed end of the two-handed pole moves.
   const reach = .675 + .082 * Math.sin(Math.PI * t);
   const px = x + reach * c, py = y + reach * s;
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(crook);
+  const cx = px - .1*c, cy = py - .1*s;
+  if (out.part && art && art.w === 207 && art.h === 178 && !cutting(sink, cx, cy, .24*r)) {
+    // Past the knuckles (143,26)..(207,62). Level the pole on the
+    // locked sweep and mirror the returning tooth with the weapon hand.
+    const scale = .0065*r;
+    out.part(crook, cx, cy, art.w*scale, side*art.h*scale, angle + side*.17, 0xffffff, 1,
+      175/art.w, 44/art.h, false, cx - 32*scale, cy - 18*scale, cx + 32*scale, cy + 18*scale);
+    return;
+  }
   const ink = 0x180f0c, rust = 0xb16a3f;
   const shaft = (length: number, width: number, colour: number) =>
     sink.add('box', px - .15*c + side*.118*s, py - .15*s - side*.118*c,
