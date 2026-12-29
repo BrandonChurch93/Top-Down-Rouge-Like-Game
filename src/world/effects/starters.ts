@@ -96,15 +96,20 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const reach = liveLane ? lane + item.size * LANCE.cap : lanceOutL(item);
     const pull = liveLane && item.endAt !== undefined && item.keptUntil !== undefined
       ? clamp01(((sink.now ?? item.endAt) - item.endAt) / Math.max(1, item.keptUntil - item.endAt)) : 0;
-    const out = reach * (1 - (1 - LANCE.from) * thrown(pull));
+    const extension = reach * (1 - (1 - LANCE.from) * thrown(pull));
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
     const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
-    const tipL = Math.min(tip.wL * k, out);
     // Raise only the active steel to saddle height. The ground band and
     // afterimage remain the actual lane and never follow the next aim.
     const rider = item.lanceRider;
     const seat = rider && book('rider/knight');
     const grip = rider && seat && lanceGrip(rider, sink, seat);
+    // Charge hits the cap immediately. Measure from the ground along the
+    // aim axis, keeping the shaft parallel to the mounted lance at the glove.
+    const shift = grip && item.look === 'unbroken_charge'
+      ? (grip.x - item.x) * ux + (grip.y - item.y) * uy : 0;
+    const out = Math.max(0, extension - shift);
+    const tipL = Math.min(tip.wL * k, out);
     const px = (grip?.x ?? item.x) + ux * out, py = (grip?.y ?? item.y) + uy * out;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
       if (alpha <= 0 || wL <= 0) return;
