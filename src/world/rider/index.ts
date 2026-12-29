@@ -1354,6 +1354,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ? `knight-${starter}` : null;
     const seated = carry && (frames(`${KNIGHT}/${carry}`) ?? mountedSource(`${KNIGHT}/${carry}`)) ? carry : 'knight';
     const { bow, hand, upper, brace, lean, turn, reach } = seatedMotion(item, pose, seated, join.lean);
+    // A galloping mount can turn under a committed cut. Lift the streaming
+    // cape clear of its brow so the two facings remain readable.
+    const offsideCut = !pose.halted && seated === 'knight-greatsword' && upper * w < 0;
+    const capeRot = pose.capeRot + (offsideCut ? .32 : 0);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace || reach
       ? { dx: pose.dx + brace + hand * reach * cos, dy: pose.dy + reach * sin, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
@@ -1581,7 +1585,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
-      lay(KNIGHT, pose.cape, collar, pose.capeRot);
+      lay(KNIGHT, pose.cape, collar, capeRot);
       lay(KNIGHT, seated, seat, lean);
     };
     if (hurt && pose.hurt > 0) {
@@ -1630,7 +1634,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is
       // measured on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md
       // l.212). The look `bare` lays the cape without it (CapeLook, above)
-      rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged']);
+      rig.push([KNIGHT, pose.cape, collar, capeRot, cape === 'edged']);
       // AN OFFER (WingOver; a proof page's, the game gives none): the near wing once more over the cape while it swings up at a stand
       const again = proof.wingOver && nearWing && pose.halted ? (1 - up) ** proof.wingOver.ease : 0;
       if (nearWing && again > 0) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false, again]);
