@@ -848,7 +848,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let confirmPress: { code: string; owner: unknown; intent: Intent } | null = null;
   function releaseChoice(device: 'pad' | 'keys' = 'pad') {
     const screen = core.screen();
-    const finalDelete = device === 'keys' && screen.id === 'delete_save' && screen.moment === deleteMoment('second');
+    const finalDelete = screen.id === 'delete_save' && screen.moment === deleteMoment('second');
     if (screen.id !== 'end_run_confirm' && screen.id !== 'import_save'
         && !(device === 'keys' && screen.id === 'abandon_confirm') && !finalDelete) return null;
     refresh();

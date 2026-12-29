@@ -1,4 +1,4 @@
-// node tests/app/delete-save-focus-check.mjs [--keys]
+// node tests/app/delete-save-focus-check.mjs [--keys|--pad]
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
@@ -25,7 +25,7 @@ async function check() {
   await page.addInitScript(() => {
     window.AudioContext = undefined;
     window.button = -1;
-    Object.defineProperty(navigator, 'getGamepads', { value: () => [{
+    Object.defineProperty(navigator, 'getGamepads', { value: () => window.button === 'gone' ? [] : [{
       connected: true, id: 'Xbox Wireless Controller', mapping: 'standard', index: 0, axes: [0, 0, 0, 0],
       buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === window.button, value: Number(i === window.button) })),
     }] });
@@ -123,8 +123,25 @@ async function check() {
   assert.deepEqual(await page.evaluate(() => game.screen()), { id: 'delete_save', moment: 'step1' });
   await arm();
   await hold(0);
+  assert.equal(await page.evaluate(() => saves.account().gold), 37);
+  await hold('gone');
+  await hold(0);
+  await hold(-1);
+  assert.equal(await page.evaluate(() => saves.account().gold), 37);
+  assert.equal(await page.evaluate(() => game.focus()), 'menu.save.delete_btn');
+  // The same device can disappear and return between two samples.
+  await hold(0);
+  await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('gamepaddisconnected'), {
+    gamepad: { index: 0, id: 'Xbox Wireless Controller', connected: false },
+  })));
+  await hold(-1);
+  assert.equal(await page.evaluate(() => saves.account().gold), 37);
+  await hold(0);
+  assert.equal(await page.evaluate(() => saves.account().gold), 37);
+  await hold(-1);
   assert.equal(await page.evaluate(() => game.screen().id), 'title');
   assert.equal(await page.evaluate(() => saves.account().gold), 0);
+  if (process.argv.includes('--pad')) return;
 
   // The second profile buys a weapon, then imports its pre-purchase campaign.
   await page.evaluate(async () => {
