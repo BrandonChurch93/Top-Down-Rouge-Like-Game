@@ -2779,6 +2779,16 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
+        // A ricochet need not come from the rider. Use the lethal contact, not
+        // the outgoing bounce (which may not exist on the final target).
+        if (e.weapon === RUNE_STONES_LOOK) {
+          for (let i = this.tickEvents.length - 1; i >= 0; i--) {
+            const hit = this.tickEvents[i]!;
+            if (hit.type !== 'enemyHit' || hit.tick !== e.tick || hit.id !== e.id || hit.weapon !== e.weapon) continue;
+            fx.angle = hit.arrowWay ?? fx.angle;
+            break;
+          }
+        }
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
         // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
