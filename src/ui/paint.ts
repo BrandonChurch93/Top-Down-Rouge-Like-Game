@@ -723,7 +723,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const here = land();
     const first = heldIn(register, RIDE, mine, here, pageTold);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine, here, pageTold));
+    // A local ride launched from Title gets an explicit run hold. Don't
+    // decode the ending and other over-only art just to release it again;
+    // hold('over') waits for those pictures when a result actually opens.
+    rides = import.meta.env.LOCAL_PLAY && pageTold === 'title' && cut
+      ? seen : new Set(heldIn(register, OVER_RIDE, mine, here, pageTold));
     queue = [...first, ...addressesOf(register, mine, here, pageTold).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
@@ -779,7 +783,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // alongside it, without making Title wait for those images. rest()
     // joins these same loads, including any still in flight at Enter.
     if (import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && queue === null) {
-      for (const address of heldIn(register, OVER_RIDE, family(), land(), pageTold)) {
+      for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {
         if (!textures.has(address) && !faults.includes(address)) void load(io, address);
       }
     }
