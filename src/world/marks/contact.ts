@@ -108,12 +108,15 @@ export function contact(it: WorldItem, card: Card, sink: WorldSink): void {
   const side = artist === hookLA1 ? it.facing : 1;
   let angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
   const ring = it.paintCut?.ring;
-  if (artist === swingLA7 && ring) {
-    // The Hob runs along the rim. Sweep only the part of the locked arc
-    // where the silver case fits, or it disappears before damage ends.
+  if ((artist === swingLA7 || artist === swingLA3) && ring) {
+    // Sweep only the part of the locked arc where the chest fits, or
+    // it disappears before damage ends when the Runner hugs the rail.
     const dx = ring.x - x, dy = ring.y - y, distance = Math.hypot(dx, dy);
-    const orbit = reach + .14 * span; // centre of the case beyond its last link
-    const inside = ring.r - .38 * span;
+    const toad = artist === swingLA3;
+    const orbit = reach + (toad ? .099 : .14) * span;
+    // Toadback's packed chest needs room for cutting()'s whole square
+    // around the tilted sprite (.65 wide, .344 high, half-diagonal .368).
+    const inside = ring.r - (toad ? .53 : .38) * span;
     if (distance > 0 && distance + orbit > inside) {
       const cosine = (distance * distance + orbit * orbit - inside * inside) / (2 * distance * orbit);
       const arc = Math.acos(Math.min(1, cosine));

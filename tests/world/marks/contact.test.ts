@@ -6,6 +6,7 @@ import type { PictureSink } from '../../../src/scenes/level/table';
 import { contact } from '../../../src/world/marks/contact';
 import { eliteContact } from '../../../src/world/marks/elite';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { wallsOf } from '../../../src/world/marks/wall-cut';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { rush } from '../../../src/world/marks/rush';
 import type { Card } from '../../../src/world/marks/shapes';
@@ -115,6 +116,16 @@ it('swings the chained Dread Toadback chest only on a live, unobstructed R4', ()
     expect(Math.min(...parts.flatMap(rim).map(p => p.x))).toBeGreaterThanOrEqual(wall - 1e-7);
     contact({ ...attack, form: 'tell' }, rear, sink);
     expect(pictures).toEqual([key]);
+    // LA3.7: the rear cone points along the rail. Its late swing used
+    // to vanish completely while the inner part of the cone still hurt.
+    const edge = { ...rear, x: .18, y: 8.43, r: 3, dir: .067 };
+    const ring = { x: 0, y: 0, r: 9 };
+    const near = { ...attack, paintCut: { ring }, liveAt: 566, endAt: 584 };
+    parts.length = 0;
+    contact(near, edge, cutSink({ ...sink, now: 580 }, wallsOf(near, true, edge.r, .001)![0]!, .001));
+    expect(pictures).toEqual([key, key]);
+    inside(parts, edge);
+    expect(Math.max(...parts.flatMap(rim).map(p => Math.hypot(p.x, p.y)))).toBeLessThan(ring.r);
   } finally { drop(cut); }
 });
 
