@@ -68,7 +68,7 @@ import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6, spreadBlades } from './elite-la6';
 import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
-import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, turnHalberd } from './elite-la8';
+import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, marchRecovery, settleBastion, turnHalberd } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3, toadRelease } from './ranged-la3';
 import { acidLip, hydraRelease, watchFlare } from './boss-la3';
@@ -172,6 +172,9 @@ function striking(state: string | undefined): boolean {
 }
 
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
+  // Keep the planted fork for R1, including a lethal flank hit during the stop.
+  if (marchRecovery(item, state) && since !== undefined && item.until !== undefined)
+    return at >= since && at - since < (item.until - since) / 3;
   // Erupt already shows the whole breakout. Set the claws down when the
   // fissure clears instead of holding a second rise over safe boards.
   if (item.card === 'Erupt, Burrower' &&
@@ -844,6 +847,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (turning) bend = turnHalberd(item, w, phase, quiet);
+  if (marchRecovery(item) && !dead && !figure && !quiet && canAct && !(item.flags & FLAG.leaving))
+    bend = settleBastion(phase, bend);
   if (counting && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend, item.huntReach);
   if (item.plantedStilts && !figure && !dead)
     bend = plantHerald(item.plantedStilts, key, x, y, w, h, rot, bend);
