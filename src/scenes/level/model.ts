@@ -8011,7 +8011,8 @@ export class SceneModel {
       it.y += fx.oy;
       // A meal can arrive one tick after the sword's numbers were stacked.
       // Keep the receipt by the saddle; lift only ink that would cross it.
-      const meal = this.mealBox;
+      // effect() can fill the box after this frame's reset.
+      const meal = this.mealBox as LaidBox | undefined;
       if (meal) {
         const pointL = this.pointLOf(cam);
         const top = meal.y0 - NUMBER_CLEAR_PX * pointL / this.screenPxPerPt;
