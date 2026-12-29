@@ -14,17 +14,21 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 // Only native controls are stand-ins. Tests never read a real profile or clipboard.
 function controls() {
   const nodes: Record<string, HTMLInputElement[]> = {};
+  let focused: unknown;
   vi.stubGlobal('document', {
     body: { append() {} },
+    get activeElement() { return focused; },
     createElement(tag: string) {
-      const element = { value: '', disabled: false, append() {}, focus() {}, select() {}, setSelectionRange() {},
-        addEventListener() {}, setAttribute() {}, showModal() {}, close() {}, remove() {}, click() {} };
+      const element = { value: '', disabled: false, append() {}, focus() { focused = this; }, select() {}, setSelectionRange() {},
+        addEventListener() {}, setAttribute() {}, showModal() {}, close() {}, remove() {},
+        click(this: HTMLButtonElement) { if (!this.disabled) this.onclick?.({ isTrusted: false } as PointerEvent); } };
       (nodes[tag] ??= []).push(element as unknown as HTMLInputElement);
       return element;
     },
   });
   return {
     last: (tag: string) => nodes[tag]!.at(-1)!,
+    help: () => nodes.span![0]!.textContent,
     count: (tag: string) => nodes[tag]?.length ?? 0,
     button: (label: string) => nodes.button!.slice().reverse().find(node => node.textContent === label)!,
     async choose(file: Pick<File, 'size' | 'text'>) {
@@ -146,7 +150,7 @@ it('does not expose unrelated clipboard contents or let a late file replace typi
   const code = saves.exportCode();
   expect(campaignText('unrelated clipboard words')).toBe('');
   const ui = controls(), preview = vi.fn();
-  const dismiss = codePanel({ initial: '', preview }, vi.fn());
+  const { dismiss } = codePanel({ initial: '', preview }, vi.fn());
   const field = ui.last('textarea');
   let resolve!: (value: string) => void;
   const slow = () => ui.choose({ size: code.length, text: () => new Promise<string>(done => { resolve = done; }) });
@@ -167,6 +171,83 @@ it('does not expose unrelated clipboard contents or let a late file replace typi
   await third;
   expect(field.value).toBe('');
   expect(preview).not.toHaveBeenCalled();
+});
+
+function pad(pressed: number[] = [], stick = 0, index = 0, id = 'test') {
+  return { connected: true, id, index, mapping: 'standard', timestamp: 0, axes: [stick, 0, 0, 0],
+    buttons: Array.from({ length: 17 }, (_, i) => {
+      const down = pressed.includes(i);
+      return { pressed: down, touched: down, value: down ? 1 : 0 };
+    }) } as unknown as Gamepad; // This stand-in has no browser haptics.
+}
+
+it('uses a fresh direction and Confirm inside the dialog, never a held or replaced controller', () => {
+  const ui = controls(), closed = vi.fn();
+  const panel = codePanel({ copy: 'example', copied: true }, closed);
+  const download = ui.button('DOWNLOAD'), close = ui.button('CLOSE');
+  const request = vi.fn();
+  download.onclick = request;
+  const poll = (buttons: number[] = [], stick = 0) => panel.poll(pad(buttons, stick), {});
+  expect(document.activeElement).toBe(close);
+  poll([0], -1);
+  poll([0], -1);
+  expect(closed).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(close);
+  poll(); poll([0], -1); // Navigation wins over a simultaneous Confirm.
+  expect(document.activeElement).toBe(download);
+  expect(request).not.toHaveBeenCalled();
+  poll(); poll([0]); poll([0]);
+  expect(request).toHaveBeenCalledOnce();
+  poll(); panel.disconnect(pad([], 0, 1));
+  expect(document.activeElement).toBe(download);
+  panel.disconnect(pad()); poll([0]);
+  expect(document.activeElement).toBe(close);
+  expect(closed).not.toHaveBeenCalled();
+  poll(); poll([14]);
+  panel.poll(pad([0], 0, 0, 'replacement'), {});
+  expect(document.activeElement).toBe(close);
+  panel.poll(undefined, {});
+  poll([1]);
+  expect(closed).not.toHaveBeenCalled();
+  poll(); poll([0, 1, 14]);
+  expect(request).toHaveBeenCalledOnce();
+  expect(closed).toHaveBeenCalledOnce();
+});
+
+it('skips disabled Continue, explains a blocked chooser and lets Nintendo Confirm reach preview only', async () => {
+  const { core, saves } = await page();
+  const { saves: source } = await page();
+  await source.changeAccount(profile => { profile.gold = 77; profile.rides = 1; });
+  const ui = controls();
+  vi.stubGlobal('navigator', { userActivation: { isActive: false } });
+  core.act(SETTINGS);
+  core.act('menu.settings.group_save');
+  core.act('menu.settings.import');
+  const input = importCodeHand(core);
+  await input.press(BOX_CONTROL, false);
+  const panel = input.panel()!;
+  const poll = (...buttons: number[]) => panel.poll(pad(buttons), { prompts: 'nintendo' });
+  expect(document.activeElement).toBe(ui.last('textarea'));
+  poll(1); poll(); poll(15); poll(15);
+  expect(document.activeElement).toBe(ui.button('OPEN FILE'));
+  const open = vi.fn(() => { throw new DOMException('No gesture', 'NotAllowedError'); });
+  ui.last('input').showPicker = open;
+  poll(); poll(1); poll(1);
+  expect(open).toHaveBeenCalledOnce();
+  expect(ui.help()).toMatch(/click or tap Open File, or press Enter/i);
+  expect(ui.button('CONTINUE').disabled).toBe(true);
+  expect(input.active()).toBe(true);
+  expect(document.activeElement).toBe(ui.button('OPEN FILE'));
+  await ui.choose(new Blob([source.exportCode()]));
+  expect(document.activeElement).toBe(ui.button('CONTINUE'));
+  poll(1);
+  expect(input.active()).toBe(true);
+  poll(); poll(1); poll(1);
+  expect(input.active()).toBe(false);
+  expect(core.view()).toMatchObject({ facts: { gold: 77 } });
+  expect(saves.account().gold).toBe(0);
+  core.act(IMPORT);
+  expect(saves.account().gold).toBe(77);
 });
 
 it('downloads only the campaign code, releasing the local URL after the click', async () => {

@@ -12,7 +12,7 @@ import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
 
-// Only inline the dedicated, tiny projectile sheets. A future combined atlas
+// Only inline the dedicated, small weapon sheets. A future combined atlas
 // should go through the ordinary loader, not inflate the game script.
 function openingShots() {
   const { sheets } = JSON.parse(readFileSync(at('public/assets/common/pack.json'), 'utf8')) as {
@@ -25,6 +25,8 @@ function openingShots() {
     ['fx-glaive/flight', 6144],
     // The ball, its afterimages and the grip links share one dedicated sheet.
     ['fx-flail/ball', 11 * 1024],
+    // A base trap must not show the Maw's evolved jaws on its first snap.
+    ['fx-snare/open', 14 * 1024],
   ] as const) {
     const sheet = sheets.find(s => s.group === frame.split('/')[0]);
     if (!sheet) continue;
