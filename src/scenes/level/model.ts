@@ -23,7 +23,7 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SPARKS_LIE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
-import { jawCut, setLordMark } from './lord-mark';
+import { breathImpact, jawCut, setLordMark } from './lord-mark';
 import { chargeContact } from './charge-contact';
 import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
@@ -750,7 +750,7 @@ export class SceneModel {
   // One Cinder per corpse. Only the scene keeps a consumed impact; never
   // extend its place in the rules' hazard list or the land's pulse cap.
   private readonly cinders = new Map<number, Hazard>();
-  private readonly fairySnaps = new Map<number, Hazard>();
+  private readonly impactSnaps = new Map<number, Hazard>();
   private readonly cinderFade = ticksOf(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
@@ -1653,7 +1653,7 @@ export class SceneModel {
     this.patchFades.reset();
     this.acolyteBreak.reset();
     this.cinders.clear();
-    this.fairySnaps.clear();
+    this.impactSnaps.clear();
     this.clips.clear();
     this.shadows.clear();
     this.firstWalls.clear();
@@ -2148,13 +2148,13 @@ export class SceneModel {
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
     if (this.jawLock && (state.boss?.stage !== 'fight' || state.boss.enemyId !== this.jawLock.owner ||
         enemyById(state, this.jawLock.owner)?.act?.card !== 'D4')) this.jawLock = undefined;
-    // A landed Fairy-ring pulse is spent before list(). Keep its locked
-    // disk on S1 only, never a cancelled tell or either neutral birth spot.
-    if (worldNew) for (const [id, h] of this.fairySnaps) {
-      if (now === h.liveAt && !hazardPresent(state.hazards, id) &&
+    // First-tick hits can consume the disk before list(). Restore just
+    // the confirmed impact frame, never a cancelled tell or a birth spot.
+    if (worldNew) for (const [id, h] of this.impactSnaps) {
+      if (now === (h.card === 'B3' ? breathImpact(h) : h.liveAt) && !hazardPresent(state.hazards, id) &&
           events.some(e => e.type === 'riderHit' && e.from === h.ownerId && e.attack === h.attack)) {
         h.phase = 'live';
-      } else this.fairySnaps.delete(id);
+      } else this.impactSnaps.delete(id);
     }
     for (const [owner, h] of this.cinders) {
       if (now >= h.endAt + this.cinderFade || state.run.end || events.some(e => e.type === 'fieldCleared' ||
@@ -2212,7 +2212,9 @@ export class SceneModel {
       }
       if (h.shape.kind !== 'circle') continue;
       if (h.card === 'Fairy-ring Raise, LA7 Ring-Weaver' && h.phase === 'tell' &&
-          h.liveAt === now + 1 && !h.mark && (h.raw ?? 0) > 0) this.fairySnaps.set(h.id, { ...h });
+          h.liveAt === now + 1 && !h.mark && (h.raw ?? 0) > 0) this.impactSnaps.set(h.id, { ...h });
+      if (h.card === 'B3' && h.attack === 'Mire Breath' && h.phase === 'tell' &&
+          breathImpact(h) === now + 1) this.impactSnaps.set(h.id, { ...h });
       if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent') {
         if (this.cinders.get(h.ownerId)?.phase !== h.phase) this.cinders.set(h.ownerId, { ...h });
       }
@@ -5106,7 +5108,7 @@ export class SceneModel {
     const copies = glamourCopies(state, a);
     const marks = this.marks;
     marks.length = 0;
-    for (const h of this.fairySnaps.values()) if (h.phase === 'live' && h.liveAt === now) marks.push(h);
+    for (const h of this.impactSnaps.values()) if (h.phase === 'live') marks.push(h);
     for (const h of state.hazards) {
       // The zero-radius site reservation is not another Cinder warning.
       if (h.card === CINDER_FALL && h.effect === 'none' && h.own['rest'] === true) continue;
