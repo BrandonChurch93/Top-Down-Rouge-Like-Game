@@ -48,6 +48,7 @@ import { dropLA5 } from './drop-la5';
 import { dropLA6 } from './drop-la6';
 import { dropLA7 } from './drop-la7';
 import { dropLA8 } from './drop-la8';
+import { drumArt } from '../loose-drum';
 import { sunMirror } from './sun-mirror';
 import { sandRidge } from './sand-ridge';
 import { PACK } from './layout';
@@ -387,7 +388,7 @@ const hotSlab: WorldPainter = (item, sink) => {
 const breakerSolid: WorldPainter = (item, sink) => {
   if (item.brokenAt !== undefined) return;
   const drum = item.what === 'drum';
-  const key = drum ? 'props-la8/long' : 'props-la7/pillar';
+  const key = drum ? drumArt() : 'props-la7/pillar';
   const frame = frameInfo(key);
   if (!frame) return plainWall(item, sink);
   const across = 2 * item.size;

@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 import { levels } from '../../src/data/index';
 import { looseDrumOwn } from '../../src/sim/boss/breaker-la8';
 import { looseDrum, paintDrumRelease, paintLooseDrum } from '../../src/world/loose-drum';
-import { hold } from '../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../src/world/sheets/pack';
 import { bossBody, bossFixture, enter, own, planNumber, rideTo, tick, until, untilPhase } from '../sim/boss/helpers';
 import { recorder } from './marks/raster';
 
@@ -20,19 +20,29 @@ it.each([true, false])('keeps the real Smash roll line fixed and hands off the s
   const dx = horizontal ? 1 : 0, dy = horizontal ? 0 : 1;
   const reach = f.data.number('enemy_boss_hurt_radius_L') + planNumber('breaker.smash.offset_L');
   rideTo(f, { x: ring.x + dx*reach, y: ring.y + dy*reach });
-  hold(JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')));
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const slot = pack.frames['props-la8/long']!.sheet;
   untilPhase(f, 'strike', 'smash');
   until(f, () => f.state.clock.tick + 1 === own(f).until, 'last Smash frame');
   const pictures: unknown[][] = [];
   const draw = () => paintDrumRelease(fight, {
-    now: f.state.clock.tick + 1, add() {}, picture(key, x, y) { pictures.push([key, x, y]); },
+    now: f.state.clock.tick + 1, add() {}, picture(...args) { pictures.push(args.slice(0, 6)); },
   }, f.state);
+  showSheet(pack, slot, false);
+  draw();
+  expect(pictures).toHaveLength(1);
+  const landing = pictures.pop()!;
+  showSheet(pack, slot, true);
   draw();
   expect(pictures).toHaveLength(1);
   tick(f);
   draw();
   const drum = looseDrumOwn(fight).drums[0]!;
-  expect(pictures).toEqual([['props-la8/long', drum.x, drum.y]]);
+  const footprint = [drum.x, drum.y, f.data.number('titan.drum_long_L'), f.data.number('titan.drum_across_L'), horizontal ? Math.PI/2 : 0];
+  expect(landing).toEqual(['walls-la8/gate', ...footprint]);
+  expect(pictures).toEqual([['props-la8/long', ...footprint]]);
   expect(looseDrum(fight)).toBeUndefined();
   const side = f.data.number('titan.drum_across_L') / 2 + f.data.number('rider_body_radius_L');
   rideTo(f, { x: drum.x + dx*side, y: drum.y + dy*side });
@@ -49,6 +59,12 @@ it.each([true, false])('keeps the real Smash roll line fixed and hands off the s
   const moving = looseDrum(fight)!;
   expect(drum.solid).toBeUndefined();
   expect(moving[0]!.rolling).toEqual({ x: drum.x, y: drum.y });
+  parts.length = 0;
+  showSheet(pack, slot, false);
+  pictures.length = 0;
+  paintLooseDrum(moving, { ...sink, picture(...args) { pictures.push(args.slice(0, 6)); } });
+  expect(pictures).toEqual([['walls-la8/gate', drum.x, drum.y, ...footprint.slice(2)]]);
+  showSheet(pack, slot, true);
   parts.length = 0;
   paintLooseDrum(moving, { ...sink, picture(key, x, y) {
     expect([key, x, y]).toEqual(['props-la8/long', drum.x, drum.y]);
