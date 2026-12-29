@@ -135,7 +135,7 @@ function advance(owner: Fire, sweeps: Sweep[]): void {
         const arrowWay = inBeam(e, at, before + turn, length, half) ? wrap(before + turn)
           : inBeam(e, at, after + turn, length, half) ? wrap(after + turn)
           : atan2(e.pos.y - at.y, e.pos.x - at.x);
-        hit(f, e, damage, { gain, smite, from: at, arrowWay });
+        hit(f, e, damage, { gain, smite, from: at, arrowWay, castForm: s.form });
       }
     }
   }
