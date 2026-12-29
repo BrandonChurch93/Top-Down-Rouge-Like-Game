@@ -13,6 +13,38 @@ const transferTicks = ticksOf(settingNumber('bellcaptain.clapper.window_s'));
 // The five forward jaws on the 510 x 329 strike cut, top to bottom.
 // The rear high head stays dry. Rays run in reverse order facing left.
 const lips = [[446, 66], [490, 139], [332, 198], [474, 212], [470, 273]] as const;
+
+// Ray zero is the top forward jaw on a right-facing fan and the bottom
+// one on its mirror. The pink speck on the middle jaw is baked into EN23.
+// Lower just the reserved jaw and hang a full bead from its lower lip.
+function acidBrace(high: boolean, load: number): PictureBend['pins'] {
+  const points = [];
+  for (const v of [0, .14, .26, .42, .68, .79, .87, 1]) {
+    for (const u of [0, .42, .55, .70, .82, 1]) {
+      const jaw = high ? v <= .26 && u >= .55 && u <= .70 : v >= .79 && v < 1 && u >= .82;
+      points.push({ u, v, du: 0, dv: jaw ? .055 * load : 0 });
+    }
+  }
+  return { columns: 6, points };
+}
+
+export function acidLip(sink: WorldSink, x: number, y: number, w: number, h: number,
+  rot: number, ax: number, ay: number, bend?: PictureBend): void {
+  const high = w > 0;
+  const dip = bend?.pins?.points.find(p => high ? p.u === .55 && p.v === .26 : p.u === .82 && p.v === .87)?.dv ?? 0;
+  const u = w * ((high ? 210 : 276) / 319 - ax);
+  const v = h * ((high ? 50 : 176) / 206 - ay + dip);
+  const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
+  const px = x + u * Math.cos(rot) - v * Math.sin(rot) + k * (bend?.dx ?? 0);
+  const py = y + u * Math.sin(rot) + v * Math.cos(rot) + k * (bend?.dy ?? 0);
+  const r = h * .052;
+  for (const [scale, colour] of [[1, 0x140d10], [.77, 0xb11662], [.55, 0xff65af]] as const) {
+    sink.add('disc', px, py + r * .45, r * .48 * scale, r * .84 * scale, 0, colour, 1);
+    sink.add('disc', px, py + r * 1.34, r * scale, r * scale, 0, colour, 1);
+  }
+  sink.add('disc', px - r * .27, py + r * 1.08, r * .24, r * .2, 0, 0xffe6ef, 1);
+}
+
 // Pursuit fires in neck order, not screen order. Follow the same pinned
 // patches as pursuitHeads even when the strike picture is mirrored.
 const pursuitLips = [[296, 60], lips[0], lips[4]] as const;
@@ -146,7 +178,9 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
       case 'B1': case 'B4': reach = 0.09; drop = 0.15; break;
       case 'B2': reach = -0.09; drop = -0.11; break;
       case 'B3': reach = 0.08; drop = -0.06; break;
-      case 'M1': reach = -0.13; drop = 0.05; break;
+      case 'M1':
+        if (item.hydraAcid) pins = acidBrace(w > 0, load);
+        reach = -0.13; drop = 0.05; break;
       case 'M2': reach = -0.06; drop = -0.08; break;
       case 'M4': reach = -0.16; drop = -0.04; break;
       case 'W1': reach = -0.04; drop = -0.09; break;
