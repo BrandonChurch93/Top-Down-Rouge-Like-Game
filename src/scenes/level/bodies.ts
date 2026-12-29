@@ -284,15 +284,22 @@ export function toldWay(e: Enemy): { x: number; y: number } | undefined {
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
   // A first look mid-Hook or on the last crouch tick of a chain has no
   // remembered wind-up. A rider behind the locked attack cannot turn it.
-  if (e.act && TURN_LOCKED_STATES.includes(e.act.state) &&
-      ((e.body === 'enemy_la1_giant_boar_raider' && e.act.card === 'Giant Hook, inherited giant Swarmer move') ||
-       (e.body === 'enemy_la5_giant_snow_stalker' && e.act.card === 'G2'))) {
+  const giantLock = e.act && TURN_LOCKED_STATES.includes(e.act.state) &&
+    ((e.body === 'enemy_la1_giant_boar_raider' && e.act.card === 'Giant Hook, inherited giant Swarmer move') ||
+     (e.body === 'enemy_la5_giant_snow_stalker' && e.act.card === 'G2'));
+  if (e.act && (giantLock || buriedCrown(e))) {
     const side = aimSide(e.act, facingDeadShare());
     if (side) return side;
   }
   const told = toldWay(e);
   const toward = told !== undefined && told.x !== 0 ? told.x : e.vel.x !== 0 ? e.vel.x : riderX - x;
   return toward < 0 ? -1 : 1;
+}
+
+// W6 leaves the fork in the loam until the Warden levers it out.
+// Riding around a branch must not swap the buried crown and open shoulder.
+function buriedCrown(e: Enemy): boolean {
+  return e.body === 'enemy_la2_the_horned_warden' && e.act?.card === 'W6';
 }
 
 export function splitterAge(e: Enemy, now: number): number | undefined {
@@ -949,7 +956,7 @@ export class BodyMoments {
       // Keep planted weapons on the impact side. G4's rear bonus still uses the locked aim
       // when the rider gets behind the Treant, not the rider's new side of the slab.
       // Threading a rear wedge extends B2, but never moves the pinned tip or its spray.
-      const planted = e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant' ||
+      const planted = buriedCrown(e) || e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant' ||
         // Wall Breaker's gauntlets stay in the crater as the rider passes behind.
         (e.body === 'enemy_la6_giant_iron_juggernaut' && fight?.own['attack'] === 'wallbreaker') ||
         (e.body === 'enemy_la4_giant_dune_scorpion' && act?.card === 'B2');
