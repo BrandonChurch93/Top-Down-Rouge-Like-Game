@@ -77,11 +77,18 @@ export function shatterShards(it: WorldItem, sink: WorldSink): void {
     sink.add('box', x, y, 2*r, .29*r, a - side*.31, ice.lightRgb, 1);
   }
   if (!key) return;
-  const span = (key === 1 ? 2.6 : 4.6) * r;
-  const x = it.x + u * (.7*r + span/2), y = it.y + v * (.7*r + span/2);
-  sink.add('tri', x, y, span, 1.8*r, a, ice.darkRgb, 1);
-  sink.add('tri', x - .16*r*u, y - .16*r*v, span*.72, 1.16*r, a, ice.rgb, 1);
-  sink.add('tri', x - .16*r*u + .26*r*v, y - .16*r*v - .26*r*u, span*.72, .48*r, a, ice.lightRgb, 1);
+  // A javelin stopped at a gate leaves barely a disk's length of track.
+  // Root the crystal in the round start cap instead of shrinking its width
+  // with travel. Both rear corners (.60, ±.75 radii) stay inside that cap.
+  const clipped = length < 3 * it.size;
+  const root = clipped ? -.60 * it.size : .7*r;
+  const span = clipped ? (length - root) * (key === 1 ? .60 : .96) : (key === 1 ? 2.6 : 4.6) * r;
+  const facet = clipped ? 1.5 * it.size / 1.8 : r;
+  const x = it.x + u * (root + span/2), y = it.y + v * (root + span/2);
+  const back = clipped ? .10 * span : .16*r;
+  sink.add('tri', x, y, span, 1.8*facet, a, ice.darkRgb, 1);
+  sink.add('tri', x - back*u, y - back*v, span*.72, 1.16*facet, a, ice.rgb, 1);
+  sink.add('tri', x - back*u + .26*facet*v, y - back*v - .26*facet*u, span*.72, .48*facet, a, ice.lightRgb, 1);
   if (key === 2 && !still) {
     const alpha = .65 * Math.sin((Math.min(1, it.t) * 3 - 2) * Math.PI);
     for (const turn of [a, a + Math.PI/2])
