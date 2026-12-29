@@ -29,7 +29,8 @@ import { ticksOf } from '../sim/contract/ticks';
 import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig, WARCHIEF_PART } from './bodies/big/index';
 import { VANE_PART, vaneGuard } from './bodies/lord';
-import { installBodies } from './bodies/index';
+import { installBodies, keepEliteFallback } from './bodies/index';
+import { keepGiantPainter } from './bodies/keep-giant';
 import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
@@ -99,6 +100,10 @@ export const lookFor: LookFor = (kind, look, form) => {
   if (found === null && owedLines !== 0) sight(kind, look, form);
   // A base-sheet cut may show while the dedicated group streams, never instead of it.
   if (found === null && kind === 'enemy') {
+    if (look.startsWith('enemy_la1_')) {
+      if (form === 'giant') return keepGiantPainter(look, form);
+      if (form === 'elite') return keepEliteFallback(look);
+    }
     // Borrow only the matching field cuts. Keep the giant's own identity for
     // motion, facing, stream retries and the handoff to the dedicated group.
     return fieldPainter(form === 'giant' ? look.replace(/^(enemy_la[2-8]_)giant_/, '$1') : look);
