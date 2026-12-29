@@ -33,6 +33,19 @@ it('pins three distinct packed fire ranks to both paws on a gallop and both claw
   }
 });
 
+it('runs Scorched Earth from all four Sabre Cat paws to their own bends at full extension', () => {
+  const { calls } = draw('ride-mount_sabre_cat', 'gallop-1', 3, [129,20,142,56,9,60,43,32]);
+  const flames = calls.filter(([name]) => name === 'fx-trail/front');
+  expect(flames).toHaveLength(4);
+  // Project the top of the cut from the hot lip. An upright flame on
+  // the leading paw reaches the muzzle instead of the extended foreleg.
+  for (const [x, y, kneeX, kneeY] of [[9,60,25,46], [33,72,50,52], [130,72,111,55], [142,56,117,47]] as const) {
+    const [, , , , h, angle, , ay] = flames.find(([, u, v]) => u === x && v === y)!;
+    expect(x + Math.sin(angle) * h * ay).toBeCloseTo(kneeX);
+    expect(y - Math.cos(angle) * h * ay).toBeCloseTo(kneeY);
+  }
+});
+
 it('hands the whole mark back to the fallback before any partial drawing', () => {
   for (const name of ['fx-trail/front', 'fx-trail/soft-ab']) {
     expect(draw('ride-mount_war_bear', 'gallop-1', 3, bear, name)).toEqual({ drawn: false, calls: [] });

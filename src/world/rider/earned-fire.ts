@@ -7,6 +7,23 @@ type Stamp = (name: string, u: number, v: number, width: number, height: number,
 const plume = 'fx-trail/soft-ab';
 const crown = 'fx-trail/front';
 
+// MO9-3: sole to first bend on the trimmed keys, far pair first. In the
+// collected stride the front paws trade places; the longest reach can be
+// almost horizontal, so the horse's upright flame misses the leg.
+type CatLeg = readonly [x: number, y: number, kneeX: number, kneeY: number];
+const catLegs: Record<string, readonly CatLeg[]> = {
+  'gallop-1': [[33,72,50,52], [130,72,111,55], [9,60,25,46], [142,56,117,47]],
+  'gallop-2': [[43,74,37,54], [101,73,88,55], [9,68,23,47], [126,75,116,58]],
+  'gallop-3': [[50,58,34,54], [63,64,78,49], [36,69,23,54], [95,67,85,50]],
+  'gallop-4': [[22,73,26,54], [94,56,94,45], [40,71,27,58], [63,70,77,50]],
+  'gallop-5': [[10,61,23,45], [100,62,103,52], [28,74,31,56], [129,44,114,37]],
+  'gallop-6': [[10,46,29,39], [137,42,119,36], [12,67,26,46], [148,39,129,36]],
+  'halt-1': [[46,83,38,63], [103,81,95,62], [23,85,27,62], [87,85,86,63]],
+  'halt-2': [[47,76,40,58], [104,74,95,56], [24,78,29,57], [87,76,86,55]],
+  'rear-1': [[60,115,53,99], [115,71,113,62], [30,119,26,101], [124,53,104,49]],
+  'rear-2': [[55,147,45,126], [109,59,106,51], [27,150,18,129], [111,47,98,47]],
+};
+
 // MO7-1 / MU9-4: near hind, near fore, then the visible far soles.
 // On the tucked stride the near pair cross inside the far pair.
 const boarFeet: Record<string, readonly [number, number, number, number, number?, number?, number?, number?]> = {
@@ -59,6 +76,18 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const span = broad ? 15 : 12;
   const length = rank === 1 ? 16 : rank === 2 ? 23 : 30;
   const rake = running ? .62 : 1.21;
+  const legs = part === 'ride-mount_sabre_cat' && rank === 3 && catLegs[key];
+  if (legs && flare) {
+    legs.forEach(([x, y, kneeX, kneeY], i) => {
+      const dx = kneeX - x, dy = kneeY - y;
+      const reach = Math.hypot(dx, dy);
+      const width = i < 2 ? 10 : 14;
+      // MU5-6: bright lip at the toes, tapered end running up the leg.
+      stamp(plume, x, y, reach * 1.2, width, Math.atan2(-dy, -dx), .78, seam);
+      stamp(crown, x, y, width, reach / flare.ay, Math.atan2(dx, -dy), flare.ax, flare.ay);
+    });
+    return true;
+  }
   function foot(u: number, v: number, back: boolean): void {
     const width = back ? length : length * .8;
     const angle = back ? rake : rake + .19;
