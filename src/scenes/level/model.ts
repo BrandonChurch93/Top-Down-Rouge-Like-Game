@@ -4720,6 +4720,7 @@ export class SceneModel {
     it.snagWindow = undefined;
     it.drumOut = undefined;
     it.rocGust = undefined;
+    it.rocReach = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;

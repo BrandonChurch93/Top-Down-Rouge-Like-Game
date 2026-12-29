@@ -22,6 +22,7 @@ import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/bos
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
 import { lookFor } from '../../world/index';
 import { listAcidBackwash } from '../../world/acid-backwash';
+import { rocApproach } from '../../world/roc-downdraft';
 import { arbiterAngles, arbiterWall } from '../../world/arbiter-angles';
 import { listBankBells } from '../../world/bank-bells';
 import { chariotRails } from '../../world/chariot-rails';
@@ -382,6 +383,7 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
         if (shape.kind !== 'sector') continue;
         const it = add('warning', 0, shape.x, shape.y, shape.rOuter);
         it.look = 'roc-downdraft';
+        if (fight.ring) it.rocReach = rocApproach(state, fight.ring, shape);
         it.shape = shape.kind;
         it.size2 = shape.rInner;
         it.angle = shape.dir;

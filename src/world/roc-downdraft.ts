@@ -1,7 +1,26 @@
 import type { WorldPainter } from '../contracts/world';
 import { settingNumber } from '../data/index';
+import { footingOf, toRingWall, toSolid, type Ring } from '../sim/boss/role';
+import type { State } from '../sim/contract/index';
+import { passed } from '../sim/rider/stand';
 
 const close = settingNumber('greatroc.gust_close_L');
+const rider = settingNumber('rider_body_radius_L');
+const spacing = .235;
+
+// The lock checks only the central two lengths. A wing can still blow
+// across the arena rim, a column or a ridge raised after the lock.
+export function rocApproach(state: State, ring: Ring,
+  cone: { x: number; y: number; dir: number; halfAngle: number; rOuter: number }): number[] {
+  const ground = footingOf(state);
+  const footing = { ...ground, solids: ground.solids.filter(s => !passed(s)) };
+  const arena = { x: ring.x, y: ring.y, r: ring.r - rider };
+  return Array.from({ length: 9 }, (_, i) => {
+    const a = cone.dir + cone.halfAngle * (i - 4) * spacing;
+    const reach = Math.min(cone.rOuter, toRingWall(arena, cone, a));
+    return toSolid(footing, cone, Math.cos(a), Math.sin(a), 0, rider, reach);
+  });
+}
 
 /** A harmless fan from the locked chest, not the tracking bearing to the rider.
  * The first-loop prelude shows the whole fan before the two takeoff strokes. */
@@ -11,13 +30,15 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
   const pressure = 0.5 - 0.5 * Math.cos(beat * Math.PI * 2);
   const r = item.size;
   for (let i = -4; i <= 4; i++) {
-    const angle = item.angle + item.arc * i * 0.235;
+    const angle = item.angle + item.arc * i * spacing;
+    const limit = item.rocReach?.[4 + i] ?? r;
     const c = Math.cos(angle), s = Math.sin(angle);
     const margin = Math.sin(item.arc - Math.abs(angle - item.angle));
     for (let j = 0; j < 4; j++) {
       const u = ((j + beat + (i * i * 0.31 + i * 0.12) % 1) / 4) % 1;
       const d = r * (0.09 + 0.84 * u);
       const length = r * (0.035 + 0.024 * pressure);
+      if (d + length > limit) continue;
       const width = Math.min((d - length) * margin, r * (0.008 + 0.012 * u));
       const x = item.x + d * c, y = item.y + d * s;
       // A narrow trailing streak and a grain at its leading tip read outward
@@ -32,7 +53,7 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
   if (item.value !== 1) {
     const c = Math.cos(item.angle), s = Math.sin(item.angle);
     const reach = (item.x2 - item.x) * c + (item.y2 - item.y) * s;
-    if (reach > 0 && reach <= r) {
+    if (reach > 0 && reach < (item.rocReach?.[4] ?? r)) {
       const span = Math.min(.5, reach * .35);
       for (const side of [-1, 1]) {
         const turn = item.angle + side * item.arc;
@@ -45,6 +66,8 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
   }
   // Once clear, two bright, folded vanes point back to the stall threshold.
   for (const side of [-1, 1]) {
+    // A folded vane spans the three inner streams of this wing.
+    if (item.rocReach && [1, 2, 3].some(i => item.rocReach![4 + side * i]! < close)) continue;
     const a = item.angle + side * item.arc * 0.46;
     const d = Math.min(close, r);
     for (const fold of [-1, 1]) {

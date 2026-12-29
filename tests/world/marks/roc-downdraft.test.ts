@@ -1,9 +1,28 @@
 import { expect, it } from 'vitest';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import { buckTheDowndraft, BUCK_THE_DOWNDRAFT, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
-import { rocDowndraft } from '../../../src/world/roc-downdraft';
+import { rocApproach, rocDowndraft } from '../../../src/world/roc-downdraft';
 import { at, rideTo, roleFixture, tick, until } from '../../sim/boss/role-helpers';
 import { item, recorder } from './raster';
+
+it('cuts off the wall-side gust and keeps the infield stall vane on a tangential pass', () => {
+  const sign = buckTheDowndraft();
+  const f = roleFixture(frame => skylord(frame, [sign]), 'Skylord', true, sign.land);
+  const ring = f.fight.ring!;
+  const limit = ring.r - f.data.number('rider_body_radius_L');
+  const cone = { x: ring.x - limit + .7, y: ring.y + .26, dir: 1.46,
+    halfAngle: Math.PI / 6, rOuter: f.data.number('greatroc.gust_len_L') };
+  const { parts, sink } = recorder();
+  rocDowndraft(item('warning', { look: 'roc-downdraft', x: cone.x, y: cone.y, size: cone.rOuter,
+    angle: cone.dir, arc: cone.halfAngle, value: 1, t: .1, rocReach: rocApproach(f.state, ring, cone) }), sink);
+  const arrows = parts.filter(p => p.colour === 0xfff4ce);
+  expect(arrows.length).toBeGreaterThan(0);
+  expect(arrows.every(p => p.x > cone.x)).toBe(true);
+  for (const p of parts) {
+    const x = p.x + p.sx * Math.cos(p.rot), y = p.y + p.sx * Math.sin(p.rot);
+    expect(Math.hypot(x - ring.x, y - ring.y)).toBeLessThanOrEqual(limit);
+  }
+});
 
 it.each([false, true])('streams along the locked Roc sector and points back to stall range after clearing the Cry (already outside: %s)', outside => {
   const sign = buckTheDowndraft();
