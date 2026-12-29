@@ -63,6 +63,31 @@ function mandibles(raised: boolean, close: number): PictureBend['pins'] {
 
 export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.form === 'giant' && item.look === 'enemy_la4_giant_sand_skitterer' &&
+    item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la4/enemy_la4_sand_skitterer') {
+    const { state, stateSince, until } = item, now = sink.now;
+    if (item.deadAt !== undefined || item.pale !== undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
+      (state !== 'tell' && state !== 'strike' && state !== 'recovery') ||
+      now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+    const t = (now - stateSince) / (until - stateSince);
+    // The standing cut tilts down on contact, even for a northbound Hook.
+    // Drive the head along the locked cone while the feet stay planted.
+    const wind = ease(t * 1.6), release = 1 - ease(t * 3);
+    const reach = Math.abs(_w) * (state === 'tell' ? -.065 * wind :
+      state === 'strike' ? .105 + .035 * Math.sin(Math.PI * t) : .105 * release);
+    // Separate the two ivory tips (141,75 and 152,66) around the dark cleft.
+    const spread = state === 'tell' ? wind : state === 'strike' ? 1 - 1.6 * ease(t * 2) : -.6 * release;
+    const points = [];
+    for (const y of [0, 50, 64, 76, 87, 95]) {
+      for (const x of [0, 122, 140, 153, 166, 192]) {
+        const shift = (y === 64 || y === 76) ? (x === 140 ? -1 : x === 153 ? 1 : 0) * spread : 0;
+        points.push({ u: x / 192, v: y / 95, du: 3 * shift / 192, dv: -3 * shift / 95 });
+      }
+    }
+    return { from: -.08 * h, to: -.24 * h, dx: reach * Math.cos(item.angle),
+      dy: reach * Math.sin(item.angle), pins: { columns: 6, points } };
+  }
   const jackal = item.look === 'enemy_la4_jackal_raider';
   if (!jackal && item.look !== 'enemy_la4_sand_skitterer') return;
   const beat = jackal ? cut : hook;
