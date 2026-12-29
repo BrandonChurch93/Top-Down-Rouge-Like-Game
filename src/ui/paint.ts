@@ -37,7 +37,7 @@ import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
-import { ITEM_IDS, ITEMS_AT, itemAddress } from './item-art';
+import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from './item-art';
 import { nameOf } from './words';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
@@ -75,6 +75,7 @@ export interface Kit {
   /** Rejoin the visible ending's failed pictures, including the single land painting. */
   retryEnding?(addresses: readonly string[]): Promise<void>;
   openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore'): void;
+  deferEvolutions?(pictures: readonly string[]): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
    * every picture a ride never draws while it goes or stands still (the rows of hold "menus" and "over");
@@ -684,7 +685,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
   const refitting = new Set<string>();
-  // Late chest art → its already-held painted fallback. The closed chest
+  // Late reward art → its already-held painted fallback. The closed chest
   // belongs to the HUD and the riveted ribbon also serves early lessons.
   const deferred = new Map<string, string>();
   const promoted = new Set<string>();
@@ -871,7 +872,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     // startPictures is unique and outside the kit. Do not probe via texture():
     // looking up a deferred chest frame there can start its reveal download.
-    if (singles) for (const address of singles) if (!own.has(address)) count(address);
+    if (singles) for (const address of singles) if (!own.has(address) && !deferred.has(address)) count(address);
     return { asked, come };
   };
   let last = ready;
@@ -1157,6 +1158,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     sendAll();
   };
   const closed = register.parts['chest.front.closed'];
+  // Only delay the chest upgrade, not its base slot or any partner icon
+  // on Level Up. Share the first-step warmup and offline recovery below.
+  const deferEvolutions = (pictures: readonly string[]): void => {
+    if (!behind || !io || !closed) return;
+    const list = new Set(pictures);
+    for (const item of ITEM_IDS) {
+      const base = itemAddress(item);
+      if (!list.has(base)) continue;
+      const upgrade = itemAddress(shownItem({ item, form: 'evolved' }));
+      if (upgrade !== base && list.has(upgrade) && !textures.has(upgrade)) deferred.set(upgrade, base);
+    }
+  };
   const openingChest: NonNullable<Kit['openingChest']> = phase => {
     if (!behind || !io || !closed) return;
     if (phase === 'defer') {
@@ -1190,7 +1203,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     return textures.get(fallback);
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
