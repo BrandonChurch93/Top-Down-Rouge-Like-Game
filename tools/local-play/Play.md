@@ -12,7 +12,9 @@ When finished, return to Terminal and press Control-C. To play again, double-cli
 
 ## Optional local sound
 
-In the Mac launcher’s game tab, drag named audio files onto the game, then click or press a game control. For example, use `S027.mp3` for Title and menus, `S001.mp3` for the first land, or `S018.mp3` for boss fights. The first file for each cue stays in this tab only. Reload to clear or replace the selection. Nothing is uploaded, and the game stays silent without files.
+In the Mac launcher’s game tab, drag named audio files onto the game, then click or press a game control. For example, use `S027.mp3` for Title and menus, `S001.mp3` for the first land, or `S018.mp3` for boss fights.
+
+If a file fails to decode, drop a working copy with the same cue name onto the game. No reload is needed. Working files stay in this tab only until you reload. Nothing is uploaded, and the game stays silent without files.
 
 ## If the game won’t open
 

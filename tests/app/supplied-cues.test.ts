@@ -115,6 +115,29 @@ it('takes a local Title drop after the real screen request, without reading othe
   expect(send('drop')).toBe(true);
 });
 
+it('retries an undecodable Title drop on the same screen without a second tap', async () => {
+  const { door, hear, voices, decodeAudioData } = setup({});
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const drop = () => canvas.dispatchEvent(Object.assign(new Event('drop', { cancelable: true }), {
+    dataTransfer: { types: ['Files'], files: [new File([], 'S027.mp3')] },
+  }));
+  try {
+    hear(['S027']);
+    decodeAudioData.mockRejectedValueOnce(new Error('undecodable'));
+    expect(drop()).toBe(false);
+    door.tap();
+    await vi.waitFor(() => expect(door.localCues!.tracks.has('S027')).toBe(false));
+    expect(voices).toHaveLength(0);
+    expect(drop()).toBe(false);
+    await vi.waitFor(() => expect(voices).toHaveLength(1));
+    expect(decodeAudioData).toHaveBeenCalledTimes(2);
+    expect(door.engine!.has('S027')).toBe(true);
+  } finally {
+    stop();
+  }
+});
+
 it('routes a dropped Archon track only in the session that received it', () => {
   const { door } = setup({});
   const sounds = new HeardSession(door.hear, door.localCues!.tracks);
