@@ -255,6 +255,7 @@ export interface Handed {
 
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
+const FIRST_MAP_GROUND = 'assets/pictures/land1.webp';
 
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
@@ -654,7 +655,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address)
-    || (behind && pages !== null && address.startsWith('assets/ui/world-map/'));
+    || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
@@ -1238,6 +1239,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const takePicture = (address: string): Promise<void> | undefined => {
     if (textures.has(address) || faults.includes(address)) return;
     ask(address);
+    // The Boar and Continue are separate from LA1's shared map backdrop.
+    // Keep the request for the map, without freezing the live reward page.
+    if (behind && pages?.() === 'mount_won' && address === FIRST_MAP_GROUND) return;
     return coming.get(address);
   };
   const asked: NonNullable<Kit['asked']> = purpose => Promise.all(
@@ -2239,7 +2243,7 @@ export class ScreenPainter {
   // the map, without taking away the controls or waiting for it.
   private readonly retryMapGround = (): void => {
     const page = this.shown?.[0];
-    const ground = 'assets/pictures/land1.webp';
+    const ground = FIRST_MAP_GROUND;
     if (page?.controls.some(c => c.id === 'menu.map.land.LA1') && this.kit.faults().includes(ground) &&
         page.items.some(item => item.kind === 'rect' && item.art?.address === ground)) {
       void this.kit.retryEnding?.([ground]);
