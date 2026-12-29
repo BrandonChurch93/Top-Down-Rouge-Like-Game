@@ -40,6 +40,15 @@ it('shows one Marshal aura through a real guard pull and smokes only on the earn
   expect(arcs.length).toBeGreaterThan(1);
   expect(arcs.every(p => p.x === 2 && p.y === 3 && p.sx === 3 && p.p1 > .9)).toBe(true);
   expect(arcs.reduce((sum, p) => sum + 2 * p.p0, 0)).toBeLessThan(2 * Math.PI);
+  // The gate-side Marshal faces inward at x=5.4. The south arc of his
+  // aura is outside the arena, so it cannot carry the isolation cue.
+  const gate = recorder();
+  paintEmptyBanner({ ...item('enemy', { x: 5.4, y: 0 }), emptyBanner: read() },
+    gate.sink, 'marshal_tell', 5.4, 0, -1.2, 1.8, 0, .5, 1);
+  const flag = gate.parts.find(p => p.shape === 'tri' && p.colour === 0xbab8b5)!;
+  expect(flag.x).toBeLessThan(5.4);
+  expect(flag.y).toBeLessThan(0);
+  expect(Math.hypot(flag.x, flag.y)).toBeLessThan(6);
   pull(1);
   expect(read()).toMatchObject({ aura: 'warm', progress: 0 });
   for (let n = 0; n < f.ctx.ticks(1); n++) pull(4);
