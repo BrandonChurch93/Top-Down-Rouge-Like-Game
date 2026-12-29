@@ -176,10 +176,8 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
-// Both lands pack all four obstacles together. Their arena sheets
-// keep timber or Citadel ironwork available on the collision footprint.
-function arenaBlock(item: WorldItem, sink: WorldSink, land: 'la3' | 'la6'): void {
-  if (item.clearedAt !== undefined) return;
+// A lost prop sheet must not erase the circle or capsule that stops the rider.
+function blockBed(item: WorldItem, sink: WorldSink, edge: number, rim: number, core: number): void {
   const { x, y, size: r } = item;
   const long = item.look === 'long';
   const hx = long ? item.x2 : 0, hy = long ? item.y2 : 0;
@@ -191,10 +189,19 @@ function arenaBlock(item: WorldItem, sink: WorldSink, land: 'la3' | 'la6'): void
     }
     sink.add('disc', x + hx, y + hy, radius, radius, 0, colour, 1);
   }
-  const iron = land === 'la6';
-  bed(r, iron ? 0x160f10 : 0x18130f);
-  bed(.91 * r, iron ? 0x977762 : 0x716e5c);
-  bed(.81 * r, iron ? 0x403538 : 0x37382e);
+  bed(r, edge);
+  bed(.91 * r, rim);
+  bed(.81 * r, core);
+}
+
+// Both lands pack all four obstacles together. Their arena sheets
+// keep timber or Citadel ironwork available on the collision footprint.
+function arenaBlock(item: WorldItem, sink: WorldSink, land: 'la3' | 'la6'): void {
+  if (item.clearedAt !== undefined) return;
+  if (land === 'la6') blockBed(item, sink, 0x160f10, 0x977762, 0x403538);
+  else blockBed(item, sink, 0x18130f, 0x716e5c, 0x37382e);
+  const { x, y, size: r, x2: hx, y2: hy } = item;
+  const long = item.look === 'long', turn = Math.atan2(hy, hx);
   if (long) {
     const rail = 'arena-' + land + '/rim_8';
     if (frameInfo(rail)) for (const at of [-1, 0, 1]) {
@@ -203,6 +210,30 @@ function arenaBlock(item: WorldItem, sink: WorldSink, land: 'la3' | 'la6'): void
   } else {
     const post = 'arena-' + land + '/rim_0';
     if (frameInfo(post)) sink.picture(post, x, y, 1.2*r, 1.6*r, 0, WHITE, 1, .5, .5);
+  }
+}
+
+// The pass's snow-capped left pier is on the walls sheet, not the prop
+// sheet. Stop at column 56 before the crossbars; use only its lower course
+// on low blocks, below danger marks. No standing substitute after clearing.
+function frostpeakBlock(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
+  if (item.clearedAt !== undefined) return;
+  blockBed(item, sink, 0x091524, 0xb6c8db, 0x374051);
+  const key = 'walls-la5/gate', art = frameInfo(key);
+  if (!sink.part || !art || art.w !== 378 || art.h !== 130) return;
+  const { x, y, size: r } = item;
+  const pillar = item.look === 'pillar', long = item.look === 'long';
+  const half = (pillar ? .52 : .55) * r;
+  const scale = half / 26;
+  const top = pillar ? 0 : 66;
+  const height = (art.h - top) * scale;
+  const count = long ? 3 : 1;
+  for (let i = 0; i < count; i++) {
+    const u = long ? i - 1 : 0;
+    const px = long ? x + u * item.x2 : x, py = long ? y + u * item.y2 : y;
+    const bottom = py + (pillar ? .72 * r : height / 2);
+    sink.part(key, px, bottom, art.w * scale, art.h * scale, 0, WHITE, 1, 30 / art.w, 1, false,
+      px - half, bottom - height, px + half, bottom);
   }
 }
 
@@ -251,6 +282,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
       shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     else if (row.frame.startsWith('props-la3/')) return arenaBlock(item, sink, 'la3');
     else if (row.frame.startsWith('props-la6/')) return arenaBlock(item, sink, 'la6');
+    else if (row.frame.startsWith('props-la5/')) return frostpeakBlock(item, sink);
     else if (!row.frame.startsWith('props-la2/')) return;
     // The Keep tower and mound both end .57 L below centre, leaving
     // more than a rider radius of apparently open deck at the rail.
@@ -341,6 +373,7 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
       if (row.frame === 'props-la6/pillar') return arenaBlock(item, sink, 'la6');
       if ((row.frame === 'props-la4/pillar' || row.frame === 'props-la4/small') && item.clearedAt === undefined)
         return wastesPillar(item, sink);
+      if (row.frame === 'props-la5/pillar') return frostpeakBlock(item, sink);
       if (row.frame.startsWith('props-la8/') && item.clearedAt === undefined) return terraceStone(item, sink, rot);
       // Glade props share one sheet. Borrow the arena mushrooms for round
       // blockers and the woven panel for a log, never across a cleared path.
