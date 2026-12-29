@@ -4123,6 +4123,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
+    // Once Resume is accepted, its outgoing controls must not take a second
+    // press from either new thumb before the first combat step.
+    if (e.pointerType === 'touch' && escapeTouch && escapeTouch.pause === core.state()?.run.pause &&
+        inPauseMenu() && core.resumeOwed() && !core.steerWaits()) {
+      escapeTouch.ids.add(e.pointerId);
+      thumbWire.landed(e.pointerId, p.x, p.y, core.window().height);
+      e.preventDefault();
+      return;
+    }
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
@@ -4373,12 +4382,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const button = composed?.controls.some(({ unseen, hit }) => !unseen &&
         p.x >= hit.x && p.x < hit.x + hit.width && p.y >= hit.y && p.y < hit.y + hit.height);
       if (under === null && !button) loadingThumbs.set(e.pointerId, { start: p, at: p });
-      return;
-    }
-    if (e.pointerType === 'touch' && under === null && escapeTouch && escapeTouch.pause === core.state()?.run.pause &&
-        inPauseMenu() && !core.ui().controllerLost && !core.steerWaits() && !core.state()?.run.frozen) {
-      escapeTouch.ids.add(e.pointerId);
-      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
     // Replace only the old aim, before the closing prompt reads the new landing.

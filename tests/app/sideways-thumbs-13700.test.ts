@@ -364,6 +364,27 @@ it('replaces held thumbs after Save and Leave in the same session', async () => 
   expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
 });
 
+it('takes a fresh aiming thumb on the departing Resume button without losing the dodge', async () => {
+  const { c, send, frame, old: s, tap } = await pausedWithBothThumbs();
+  send('up', 8, [64, 300]); send('up', 9, [810, 242]);
+  await tap('run.pause.resume');
+  const before = s.clock.tick;
+  const hit = page().controls.find(t => t.id === 'run.pause.resume' && t.enabled && !t.unseen)!.hit;
+  // Only the right tip of the landscape Resume button is in the aiming half.
+  const aim: Point = [Math.round(hit.x + hit.width - 8), Math.round(hit.y + hit.height / 2)];
+  expect(aim[0]).toBeGreaterThan(852 / 2);
+  send('down', 10, [130, 335]); send('move', 10, [214, 335]);
+  send('down', 11, aim); send('move', 11, [aim[0], aim[1] - 64]);
+  frame();
+  expect(c.replay()!.inputs.filter(i => i.type === 'resume')).toHaveLength(1);
+  expect([c.screen().id, s.clock.tick]).toEqual(['hud', before + 1]);
+  expect(s.rider.steer.x).toBeGreaterThan(0);
+  expect(s.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+  send('up', 11, [aim[0], aim[1] - 64]); send('up', 10, [214, 335]);
+  frame();
+  expect([s.rider.steer.x, s.rider.faceToldDir]).toEqual([0, undefined]);
+});
+
 it('dodges and aims on the first step after touch Resume from a hidden fight', async () => {
   const { c, game, saves, frame, send, point } = await sideways(false);
   await saves.retry();
