@@ -118,6 +118,7 @@ export function outriderFacts(): OutriderFacts {
 /** What the scene hands of either item (src/contracts/world.ts, WorldItem). */
 interface OutriderItem {
   readonly khanDisc?: Point | undefined;
+  readonly ribbonTautAtBreak?: number | undefined;
   readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
   readonly size: number; readonly t: number; readonly flags?: number;
   readonly state?: string | undefined;
@@ -163,6 +164,15 @@ function piecesOf(long: number, facts: OutriderFacts): number {
   return n < 1 ? 1 : n > OUTRIDER.most ? OUTRIDER.most : n;
 }
 
+function ribbonDepth(long: number, tension: number, still: boolean): number {
+  const taut = still ? (tension >= 1 ? 1 : 0) : clamp01(tension);
+  return long * OUTRIDER.sag * (1 - taut);
+}
+
+function sagAt(depth: number, u: number): number {
+  return depth * 4 * u * (1 - u);
+}
+
 /** The painter of the look `outrider_ribbon`: the ribbon from the standard to the pennant, then the pennant over it. */
 export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: OutriderItem, sink: WorldSink) => void {
   const p = paints();
@@ -177,15 +187,14 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
     if (long > 0 && Number.isFinite(long)) {
       // Under Reduce Motion the settle is a still change: it sags until it is taut.
       const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
-      const taut = still ? (item.t >= 1 ? 1 : 0) : clamp01(item.t);
-      const depth = long * OUTRIDER.sag * (1 - taut);
+      const depth = ribbonDepth(long, item.t, still);
       const n = piecesOf(long, facts);
       /** The ribbon at a share of its way from the standard: the straight line, hung down the screen as a cloth hangs. */
       const at = (i: number): Point => {
         if (i <= 0) return S;
         if (i >= n) return P;
         const u = i / n;
-        return { x: S.x + dx * u, y: S.y + dy * u + depth * 4 * u * (1 - u) };
+        return { x: S.x + dx * u, y: S.y + dy * u + sagAt(depth, u) };
       };
       const pieces: { x: number; y: number; len: number; rot: number }[] = [];
       for (let i = 0; i < n; i++) {
@@ -226,8 +235,7 @@ export function outriderSnap(facts: OutriderFacts = outriderFacts()): (item: Out
     if (!(long > 0) || !Number.isFinite(long)) return;
     const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
     const n = piecesOf(long, facts);
-    const piece = long / n;
-    const way = Math.atan2(dy, dx);
+    const depth = ribbonDepth(long, item.ribbonTautAtBreak ?? 1, still);
     // the line stood this high over the ground: a shard falls that far at the most, faster as it falls
     const lift = item.size * OUTRIDER.staffTop;
     const alpha = 1 - t;
@@ -236,11 +244,16 @@ export function outriderSnap(facts: OutriderFacts = outriderFacts()): (item: Out
     const shards: { x: number; y: number; len: number; rot: number }[] = [];
     for (let i = 0; i < n; i++) {
       const u = (i + 1 / 2) / n;
+      const a = sagAt(depth, i / n), b = sagAt(depth, (i + 1) / n);
+      const sag = (a + b) / 2;
+      const sy = dy / n + (b - a);
+      const piece = Math.hypot(dx / n, sy);
+      const way = Math.atan2(sy, dx / n);
       const side = shareOf(item.id, i * SALTS) < 1 / 2 ? -1 : 1;
       const len = piece * (OUTRIDER.shardLeast + (OUTRIDER.shardMost - OUTRIDER.shardLeast) * shareOf(item.id, i * SALTS + 1));
-      const fall = still ? 0 : lift * t * t * own(i, 2);
+      const fall = still ? 0 : Math.max(0, lift - sag) * t * t * own(i, 2);
       const turn = still ? 0 : side * OUTRIDER.shardTurn * 2 * HALF_TURN * t * own(i, 3);
-      shards.push({ x: S.x + dx * u, y: S.y + dy * u + fall, len, rot: way + turn });
+      shards.push({ x: S.x + dx * u, y: S.y + dy * u + sag + fall, len, rot: way + turn });
     }
     for (const q of shards) sink.add('box', q.x, q.y, q.len, facts.ribbonL + 2 * p.out, q.rot, p.dark, alpha);
     for (const q of shards) sink.add('box', q.x, q.y, q.len, facts.ribbonL, q.rot, p.gold, alpha);
