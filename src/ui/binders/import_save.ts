@@ -143,6 +143,14 @@ export const bind: Binder = (elements, ctx) => {
     setText(named(elements, 'replace warning words'), 'Temporary import. Replaces this profile. No unfinished ride is kept.');
   }
   const words = named(elements, BOX_WORDS);
+  if (given?.pasted === '' && words?.box) {
+    // Both choices open from this same field. Keep the paste prompt and
+    // reserve the lower half of its empty space for the file option.
+    const [x, y, width, height] = words.box as [number, number, number, number];
+    const hint = { ...words, name: 'backup file hint', box: [x, y + height / 2, width, height / 2], lines: 2 };
+    setText(hint, 'Or tap to open a backup file.');
+    named(elements, BOX)?.children?.push(hint);
+  }
   if (given !== undefined && given.pasted !== '' && words !== null) setText(words, boxLines(words, ctx.file, given.pasted, sample).join(LINE_END));
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), after the view.
