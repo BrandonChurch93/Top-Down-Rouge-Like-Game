@@ -19,7 +19,7 @@
 // of layers or a colour: no length and no time of the game. The wedge's radius, its middle and its half angle,
 // the lane's ends and its half width, and the ticks are the item's own.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { lanceOutL } from './starters';
+import { lanceOutL } from './lance-reach';
 
 /** The word of the scene for the item that is the reach of a blow, listed on the ground under the marks (the scene builder's mail of Dec 6, 2026, 10:37 AM MT). */
 export const REACH_STATE = 'reach';
