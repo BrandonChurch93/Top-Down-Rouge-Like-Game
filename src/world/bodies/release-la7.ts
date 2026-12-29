@@ -41,12 +41,14 @@ export function releaseBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if ((!tell && !strike) || key !== base + (tell ? '_tell' : '_strike')) return;
   switch (item.card) {
     case 'Bo1': {
-      // Each new ring starts on a throw, not on the later burst. The
-      // raised wrist clears the brim; the skirt stays planted.
+      // A failed way-out check cancels the remaining caps while the first
+      // ring is still closing. Hold the drawn wrist until a ring locks.
       if (strike) return bend(.46, .75, .071 * release, .045 * release);
+      const launched = item.lobThrown ?? throws.length;
+      if (!launched) return;
       let i = 0;
-      while (i + 1 < throws.length && t >= throws[i + 1]!) i++;
-      const beat = (t - throws[i]!) / ((throws[i + 1] ?? span) - throws[i]!);
+      while (i + 1 < launched && t >= throws[i + 1]!) i++;
+      const beat = Math.min(1, (t - throws[i]!) / ((throws[i + 1] ?? span) - throws[i]!));
       const reach = .128 - .235 * ease(beat / .75);
       return bend(.55, .96, reach, .076 * Math.sin(Math.PI * beat) - .035);
     }
