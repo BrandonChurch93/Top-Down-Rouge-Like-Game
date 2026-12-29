@@ -113,11 +113,11 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
   const taken = ownList<number>(f.own, 'hitIds');
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, endY, half)).sort(byNearThenOld(r.pos));
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, endY, half));
+  // The shaft strikes along the live lane, even on an off-centre hit.
+  const arrowWay = atan2(way.y, way.x);
   if (couched) {
     // The far part of Sunderlance's line starts "past 4.5 L from the knight" (WPN l.209), the data's view.
     const near = proseNumber('w_lance_far_past_L_evolved');
-    // A Sunderlance pierces along one shaft, even at the edges of its lane.
-    const arrowWay = sunder ? atan2(way.y, way.x) : undefined;
     for (const e of inLane) {
       taken.push(e.id);
       const far = sunder && dist(e.pos, r.pos) > near;
@@ -148,7 +148,7 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
       if (taken.length >= most) break;
       taken.push(e.id);
       // For a guard: a thrust from the knight's place, direct; a jab pierces by w_lance_jab_pierce (l.205).
-      hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0 });
+      hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0, arrowWay });
     }
   }
   f.own['hitIds'] = taken as Json;
