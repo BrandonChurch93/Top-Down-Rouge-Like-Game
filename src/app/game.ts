@@ -907,6 +907,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   type MouseSample = { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> };
   let facePoint: MouseSample | null = null;
   let chestAim: MouseSample | null = null;
+  let pauseAim: MouseSample | null | undefined;
+  let resumeMouse: { pause: object; lift?: MouseSample['client'] } | null = null;
   // Undefined until a free move after the pick; null if that move was the first mouse report.
   let pickOrigin: MouseSample['client'] | null | undefined;
   function closingPick(): boolean {
@@ -1251,6 +1253,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   core.onStep = (state, events) => {
+    resumeMouse = null;
+    if (!state.run.pause) pauseAim = undefined;
+    else if (pauseAim === undefined) pauseAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
     escapeTouch = null; // A Resume that lost its step to another stop cannot arm a later one.
     if (state.run.overlay?.kind !== 'chest') chestAim = null;
     else if (events.some(e => e.type === 'chestOpened'))
@@ -1372,6 +1377,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const run = core.state()!.run;
     // A keyboard Restart keeps an active mouse, never the previous view's bearing.
     voice.begin(keepRestartAim);
+    pauseAim = undefined;
+    resumeMouse = null;
     if (taken && !run.pause && !run.overlay && !run.frozen && !run.end) {
       if (taken.aimFrom !== undefined && !loadingThumbs.size && !touchLanded && !padUsed
           && !core.ui().controllerLost && core.store.setting(FACE_MODE) === MOUSE_FACE) {
@@ -1523,7 +1530,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (retiredHover && retiredHover.at === mouse.at) retiredHover.at = at;
         mouse.at = at;
       }
-      for (const point of [facePoint, aimBeforeLoss, chestAim]) {
+      for (const point of [facePoint, aimBeforeLoss, chestAim, pauseAim]) {
         if (!point) continue;
         const { x, y } = point.client;
         const aim = toCanvas({ clientX: x, clientY: y });
@@ -3219,6 +3226,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let escapeTouch: { pause: object; ids: Set<number> } | null = null;
   core.onResumeTouch = () => {
     const state = core.state();
+    // Resume clears stale input before this callback. A free move after
+    // its lift may already be waiting, even when a movement key came last.
+    if (resumeMouse?.lift && resumeMouse.pause === state?.run.pause && aimBeforeLoss === undefined
+        && !padUsed && !mouse.out && !turning && !stale && !fingerLast && !mouse.held
+        && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+      voice.liveAt(resumeMouse.lift);
+      tellFace(true, true);
+      return;
+    }
     if (!state || !escapeTouch || escapeTouch.pause !== state.run.pause || lastDevice !== 'pointer' || !fingerLast) return;
     const { ids } = escapeTouch;
     if (stick.pointer !== null && ids.has(stick.pointer)) {
@@ -3403,7 +3419,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * it (`tellingUsed`): on the field, at the closing step of a taken hand, behind the second telling alike.
    * A telling told over before any step of the world is not remembered.
    */
-  function tellFace(fresh = true): void {
+  function tellFace(fresh = true, resuming = false): void {
     nextMouseTick = null;
     // A telling no step of the world used is dropped before the next one (`tellingUsed`).
     riddenTelling.drop();
@@ -3416,7 +3432,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The two ways differ only where the window's share of the view across is not its share down (`groundOf`
     // scales each side by its own). Count travel in client pixels so a refit alone
     // cannot wake the mouse or erase a real move. Aim in logical pixels as before.
-    const live = ground() === 'ride';
+    const live = resuming || ground() === 'ride';
+    if (touchLanded || padUsed) resumeMouse = null;
     const deadL = mouseRamp(core.data).deadzoneL;
     // I5, addendum 065. Escape consumes the key, not the free mouse. Use its new point on
     // the first telling back, but count no travel under the warning, even between two readings.
@@ -3454,7 +3471,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // `Core.riseOwed`): the side of now goes to the rules ahead of the Rise, so the step of the world the Rise
     // opens, and each further step of its picture, takes it. The side alone; under a stop nothing; for a Fall
     // nothing. The voice above was told the REAL ground: nothing wakes under the prompt.
-    const by = sideTellingAtRise(sideTellingOn(tellingNow(), ground(), stopStands(), core.closeOwed()), ground(), stopStands(), core.riseOwed());
+    const by = resuming ? 'field' : sideTellingAtRise(sideTellingOn(tellingNow(), ground(), stopStands(), core.closeOwed()), ground(), stopStands(), core.riseOwed());
     if (by === 'none') return;
     const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
     const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
@@ -4063,6 +4080,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Where the press caught the slider's knob, read before the press acts (the lead's rule sa99: "a drag moves the value by the knobs travel from where it was caught").
       const caught = grooveAt === null ? 0 : caughtOn(grooveAt, p.x);
       const usedHit = core.act(hit.id, along);
+      if (usedHit === 'input' && hit.id === 'run.pause.resume' && byMouse && e.isPrimary
+          && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        const run = core.state()?.run;
+        if (run?.pause && !run.overlay && inPauseMenu()) {
+          resumeMouse = { pause: run.pause };
+          aimBeforeLoss = pauseAim ?? null;
+          dismissPointer = e.pointerId;
+          roamedUnderLoss = false;
+        }
+      }
       if (usedHit === 'input' && hit.id === 'run.pause.resume' && e.pointerType === 'touch') {
         const run = core.state()?.run;
         if (run?.pause && !run.overlay && inPauseMenu()) escapeTouch = { pause: run.pause, ids: new Set() };
@@ -4414,6 +4441,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           if (inMouseWindow(e)) {
             facePoint = { client: mouseClient, at };
             uncountedAt = mouseClient;
+            if (resumeMouse && up && !e.buttons && e.isPrimary) resumeMouse.lift = mouseClient;
             // A free move may beat the first live reading. Start measuring at the
             // spent lift without waking Face or handing it the closing click.
             if (up && !stale && e.buttons === 0
