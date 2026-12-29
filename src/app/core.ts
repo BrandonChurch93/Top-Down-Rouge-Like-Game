@@ -1336,8 +1336,10 @@ export function createCore(options: CoreOptions): Core {
   const returning = (): boolean => store.hasSave() || (saves !== null && saves.rides() >= ONE_RIDE);
   /** The rides begun: the profile's where a save is given, else those since the page loaded. The next ride's seed is drawn from it. */
   const begun = (): number => (saves !== null ? saves.rides() : store.runsStarted());
-  /** The page reads only: another page writes the profile (exact-rules l.129, H6). */
-  const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
+  // A failed takeover may leave only a placeholder wallet beside the displaced
+  // campaign. Allow Export and Retry, not a second run or purchases on that wallet.
+  const readsOnly = (): boolean => saves !== null && (saves.status() === ELSEWHERE ||
+    (saves.local() === 'unreachable' && saves.temporaryExport() !== null));
   /**
    * THE RIDE OF A PAGE THAT READS ONLY GOES NO FURTHER (the lead's row of Dec 10, 2026, 2:39 PM MT, fault 1b:
    * "the old tab after Take over is told nothing ... RESUME rides on, Victory says the gold is already in the

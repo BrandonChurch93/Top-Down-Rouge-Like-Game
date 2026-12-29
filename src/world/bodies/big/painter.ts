@@ -132,7 +132,11 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const planted = lancer && at.card === 'G3' && at.state === 'recovery' && at.open
       ? asked.frame === 'breaker-recovery-1' ? 'open-2' : asked.frame === 'breaker-recovery-2' ? 'open-1' : undefined
       : undefined;
-    const pose = planted && frames(`${body.part}/${planted}`) ? { ...asked, frame: planted }
+    // Keep the shoulder rest, but finish with the low-blade Warcry snort.
+    // Both painted rest cuts otherwise hold the cleaver at Hook windup height.
+    const preferred = body.id === 'enemy_la1_giant_boar_raider' && asked.frame === 'rest-3'
+      ? 'cry-recovery-2' : planted;
+    const pose = preferred && frames(`${body.part}/${preferred}`) ? { ...asked, frame: preferred }
       : asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;

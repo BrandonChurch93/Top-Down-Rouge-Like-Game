@@ -512,6 +512,7 @@ export function createSaves(options: SavesOptions): Saves {
     remove: async (key) => { await owns(); await door.remove(key); },
   };
   const superseded = Symbol('confirmed account change');
+  let confirmation = 0;
   let supersedeCheck: (() => void) | null = null;
   /**
    * The account's record under this page's own name (addendum 021, rule 1), through the guarded doorway. A
@@ -524,7 +525,11 @@ export function createSaves(options: SavesOptions): Saves {
     // isolated account. A late write to a former holder cannot replace a new one.
     if (tabs !== undefined && name !== KEY.account) {
       const holder = token;
+      const beforeRead = confirmation;
       return slot({ ...guarded, write: async (key, text) => {
+        // A purchase can arrive during the slot read, before a lock query
+        // exists to interrupt. Finish that read, then drop its stale draft.
+        if (!atOnce && beforeRead !== confirmation) throw superseded;
         await owns(atOnce, true);
         if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
         await door.write(key, text);
@@ -1507,6 +1512,7 @@ export function createSaves(options: SavesOptions): Saves {
     // A tab can close before the next lock reply. Bank the choice and any
     // wallet change together under the same holder guard as a receipt.
     if (confirmed && status === 'saved' && !held) {
+      confirmation++;
       supersedeCheck?.();
       void commitAccount(true);
     }

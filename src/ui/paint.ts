@@ -662,10 +662,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Unlike optionalArt, a prompt that actually names it still joins it in take().
   const faceButton = behind && pages && register.parts['cap.round']
     ? addressOf(register.parts['cap.round'].file) : undefined;
-  // The iron floor belongs to later menus and Defeat, never Title or the
-  // field. Keep warming it, but only join it once we leave the launch path.
-  const ironFloor = import.meta.env.LOCAL_PLAY && behind && pages && register.parts['floor.iron']
-    ? addressOf(register.parts['floor.iron'].file) : undefined;
+  // Menus and Defeat use iron; the reading rail and chest use parchment.
+  // Neither floor is on Title or the first field. Keep warming both; a
+  // screen that names one still joins its request in take().
+  const laterFloors = new Set(import.meta.env.LOCAL_PLAY && behind && pages
+    ? ['floor.iron', 'floor.parchment'].flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
   // The seal's sprigs and the divider's arms carry no text or controls.
   // Start them with Title, but let the player press Ride before they arrive.
   const ornaments = new Set(import.meta.env.LOCAL_PLAY && behind && pageTold === 'title'
@@ -681,7 +682,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
     || (spareLooks.has(address) && pages?.() === 'loadout')
-    || ((address === ironFloor || ornaments.has(address)) && openingPage())
+    || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
   // The opening ground, rider, wordmark and closed chest have embedded previews. Keep them outside

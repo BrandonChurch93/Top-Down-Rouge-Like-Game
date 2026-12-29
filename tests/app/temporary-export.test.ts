@@ -76,6 +76,11 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     await until(() => a.saves.local() === 'unreachable', 'failed takeover read');
     core.step();
     expect(core.screen().id).toBe('title');
+    const ride = 'menu.title.ride';
+    expect(composed(core).controls.some(c => c.id === ride && c.enabled)).toBe(false);
+    expect(core.act(ride)).toBe('none');
+    expect(core.state()).toBeNull();
+    expect(a.saves.rides()).toBe(0);
     expect(composed(core).controls.some(c => c.id === 'menu.save.export_btn' && c.enabled)).toBe(true);
     expect(core.act('menu.save.export_btn')).toBe('screen');
     core.act(SETTINGS_GEAR);
@@ -96,6 +101,16 @@ describe('OWED O2531, H7: "offer export of temporary progress"', () => {
     const reader = await openPage(store.door(), web.tab());
     expect(reader.saves.account().gold).toBe(KEPT);
     expect(prompts).toBe(1);
+    reader.tab.end();
+    expect(core.act(ride)).toBe('none');
+    expect(core.act('menu.save.load_saved')).toBe('screen');
+    await until(() => a.saves.status() === 'saved', 'confirmed return to the stored campaign');
+    core.step();
+    expect(prompts).toBe(2);
+    expect(a.saves.account().gold).toBe(KEPT);
+    expect(a.saves.temporaryExport()).toBeNull();
+    expect(core.act(ride)).toBe('screen');
+    expect(core.state()).not.toBeNull();
   });
 
   it('the page that reads only and holds temporary progress: the Settings\' Export is live and hands that progress, not the stored profile', async () => {
