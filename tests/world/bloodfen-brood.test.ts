@@ -10,6 +10,59 @@ import { skylordOwn } from '../../src/sim/boss/skylord';
 import { FEEDING_REACH } from '../../src/sim/boss/skylord-la3';
 import { steerTo } from '../sim/boss/can-do-ride';
 import { fightOf } from '../sim/boss/role-helpers';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { recorder as capture } from '../scenes/level/run';
+
+it('lifts the Queen off her moving shadow and returns the needle before the first live Swoop', ({ onTestFinished }) => {
+  for (const name of ['common', 'la3']) {
+    const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    onTestFinished(() => drop(pack));
+  }
+  const sim = createSim({ ...firstRideStart(), level: 'LA3.7', firstRun: false }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.clock.wave = ctx.ticks(ctx.data.level('LA3.7').fights[0]!.atS) - 1;
+  const scene = new SceneModel(), look = 'enemy_la3_bloodfen_mosquito_queen';
+  const paint = fieldPainter(look)!, key = 'field-la3/' + look;
+  const stages = new Set<string>();
+  for (let i = 0; i < ctx.ticks(12); i++) {
+    const { events } = sim.step(i < 2 ? [{ type: 'steer', x: 0, y: i === 0 ? 1000 : 0 }] : []);
+    scene.tick(state, events);
+    const rows = scene.list(state, .8);
+    const q = rows.find(r => r.kind === 'enemy' && r.look === look);
+    if (!q || (q.card !== 'S1' && q.state !== 'perch')) continue;
+    const { sink, pictures } = capture();
+    const now = state.clock.tick + .8;
+    paint(q, { ...sink, now });
+    const body = pictures.find(p => p.frame.startsWith(key) && p.alpha > 0);
+    if (q.state === 'tell') {
+      expect(pictures.find(p => p.frame === 'body-common/shadow')).toMatchObject({ x: q.x, y: q.y });
+      const t = (now - q.stateSince!) / (q.until! - q.stateSince!);
+      if (t < .2) {
+        expect(body?.frame).toBe(key + '_tell');
+        expect(body!.y).toBeLessThan(q.y);
+        stages.add('rise');
+      } else if (t > .4 && t < .6) {
+        expect(body).toBeUndefined();
+        stages.add('aloft');
+      } else if (t > .85) {
+        expect(body?.frame).toBe(key + '_strike');
+        stages.add('drop');
+      }
+    } else if (q.state === 'strike') {
+      expect(body?.frame).toBe(key + '_strike');
+      if (events.some(e => e.type === 'riderHit' && e.from === q.id && e.attack === 'Swoop')) {
+        expect(rows.findIndex(r => r.kind === 'rider')).toBeGreaterThan(rows.indexOf(q));
+        stages.add('hit');
+      }
+    } else if (q.state === 'perch') {
+      expect(body?.frame).toBe(key + '_open');
+      expect([...stages]).toEqual(['rise', 'aloft', 'drop', 'hit']);
+      return;
+    }
+  }
+  throw Error('Queen never landed');
+});
 
 it('locks the painted needle through a side dodge and hits only on riding back into Feeding Reach', () => {
   const { level, fight } = fightOf('Skylord', false, 3);
