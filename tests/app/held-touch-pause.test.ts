@@ -60,12 +60,16 @@ afterEach(() => {
 async function title(withRevive = false, initialPad: 'denied' | null | 0 = null) {
   expect(COMMITTED_FAULTS).toEqual([]);
   let confirm = false;
+  let back = false;
   let axis: number | null | 'denied' = initialPad;
   vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => {
     if (axis === 'denied') throw new DOMException('Gamepad access denied', 'SecurityError');
     return axis === null ? [] : [
       { connected: true, id: 'standard', index: 0, mapping: 'standard', axes: [axis, 0, 0, 0],
-        buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === 0 && confirm, value: Number(i === 0 && confirm) })) },
+        buttons: Array.from({ length: 17 }, (_, i) => {
+          const pressed = i === 0 && confirm || i === 1 && back;
+          return { pressed, value: Number(pressed) };
+        }) },
     ];
   } });
   const { createAppGame } = await import('../../src/app/game');
@@ -101,6 +105,7 @@ async function title(withRevive = false, initialPad: 'denied' | null | 0 = null)
   expect(game.screen().id).toBe('title');
   return { game, c, frame, saves, key, press, win, canvas,
     hold: (down: boolean) => { confirm = down; frame(); },
+    back: (down: boolean) => { back = down; frame(); },
     pad: (x: number | null) => { axis = x; frame(); } };
 }
 
@@ -136,7 +141,7 @@ it('controller-only Start held through the lesson cannot pick until a fresh Conf
 });
 
 async function ride(withRevive = false, initialPad: 'denied' | null = null) {
-  const { game, c, frame, saves, key, press, win, canvas, pad } = await title(withRevive, initialPad);
+  const { game, c, frame, saves, key, press, win, canvas, pad, back } = await title(withRevive, initialPad);
   press('Enter');
   expect(c.asking() || c.state() !== null).toBe(true);
   frame();
@@ -191,8 +196,43 @@ async function ride(withRevive = false, initialPad: 'denied' | null = null) {
   expect(current().x).toBeGreaterThan(0);
   expect(log().at(-1)).toEqual(current());
   return { game, c, live, frame, key, press, tap, finger, move, lift, log, current, zero, lean, dead,
-    pad };
+    pad, back };
 }
+
+it('keeps a charged Lance aimed by the second thumb after controller Resume', async () => {
+  const { game, c, frame, pad, back, finger, move, tap, lean } = await ride();
+  try {
+    const s = c.state()!;
+    s.build.weapons.push({ item: 'knight_lance', rank: 1, form: 'base', since: s.clock.tick, own: {} });
+    const lance = s.build.weapons.at(-1)!;
+    pad(0);
+    move(lean*2);
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800-lean);
+    const lane = () => s.shapes.find(q => q.weapon === 'knight_lance');
+    for (let n = 0; n < 130 && !(lance.own['couched'] && lane()?.phase === 'tell'); n++) frame();
+    expect(lance.own['couched']).toBe(true);
+    expect(lane()?.phase).toBe('tell');
+    expect(s.rider.faceToldDir?.y).toBe(-1);
+    await tap('pause');
+    expect(game.screen().id).toBe('pause');
+    await game.draw();
+    back(true);
+    back(false);
+    expect(s.run.pause).toBeNull();
+    expect(s.rider.steer.x).toBe(0);
+    finger(3, 'pointermove', 1450, 800+lean);
+    move(-lean*2);
+    for (let n = 0; n < 6 && lane()?.phase === 'tell'; n++) frame();
+    const hit = lane()?.shape;
+    if (hit?.kind !== 'capsule' || lane()?.phase !== 'live') throw Error('Missing live Lance');
+    expect(lance.own['couched']).toBe(true);
+    expect(s.rider.steer.x).toBeLessThan(0);
+    expect(s.rider.faceToldDir?.y).toBe(1);
+    expect(hit.y1).toBeGreaterThan(hit.y0);
+    expect(hit.x1).toBeCloseTo(hit.x0);
+  } finally { game.destroy(); }
+});
 
 it.each(['card:0', 'run.chest.not_now'])('interrupted recipe choice: %s waits for restoration and returns both thumbs', async action => {
   const { game, c, frame, tap, finger, current, zero, lean } = await ride();
