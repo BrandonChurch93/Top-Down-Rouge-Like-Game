@@ -6,6 +6,27 @@ function ease(t: number): number {
   return p*p*(3-2*p);
 }
 
+// The 88×192 strike cut puts the point (79,167) almost on the hem's
+// fixed row. Turn the notched blade with the gloves, not with the boot.
+function swordChop(t: number): PictureBend {
+  const swing = ease(t / .9);
+  const angle = -.68 * (1 - swing);
+  const c = Math.cos(angle) - 1, s = Math.sin(angle);
+  const reach = 7 + 9 * Math.sin(Math.PI * swing);
+  const points = [];
+  for (const y of [0, 72, 105, 126, 149, 168, 177, 192]) {
+    for (const x of [0, 28, 47, 60, 73, 88]) {
+      const sleeve = Math.max(0, y - 126) * .4;
+      const arm = y >= 105 && y <= 168 ? ease((x - 28 - sleeve) / 28) : 0;
+      const u = x - 57, v = y - 116;
+      const dx = arm * (reach + c*u - s*v);
+      const dy = arm * (5*swing - 9 + s*u + c*v);
+      points.push({ u: x/88, v: y/192, du: dx/88, dv: dy/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
+
 /** Work in the signed cut's rows. Neither attack translates the anchor:
  * the Flanker's moving front is already the simulation's body position. */
 export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
@@ -22,8 +43,10 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   if (!key.endsWith(body + (tell ? '_tell' : strike ? '_strike' : '')) &&
       !(item.state === 'recover' && key.endsWith(body + '_strike'))) return;
   const now = sink.now ?? item.stateSince;
-  if (now < item.stateSince || now >= item.until) return;
+  if (now < item.stateSince || now > item.until || item.until <= item.stateSince) return;
   const t = (now-item.stateSince)/(item.until-item.stateSince);
+  if (!wheel && strike) return swordChop(t);
+  if (now === item.until) return;
   const face = Math.sign(w);
   const forward = Math.cos(item.angle), down = Math.sin(item.angle);
   let dx: number, dy: number;
@@ -52,10 +75,6 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
     const lift = ease((t-.2)/.54);
     dx = -.105*face*lift;
     dy = .06*ease(t/.2)-.185*lift;
-  } else if (strike) {
-    const chop = ease(t/.72);
-    dx = (.075*forward+.045*face)*(1-.42*chop);
-    dy = -.065 + .176*chop + .034*down;
   } else {
     const reset = 1-ease((t-.1)/.68);
     dx = .052*face*reset;
