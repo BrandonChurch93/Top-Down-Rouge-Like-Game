@@ -65,6 +65,13 @@ it('routes local scenery and shared loot while the current land is loaded', { ti
         }
         expect(draw('solid', 'gate', '', { y: -10, x2: 1.75, y2: 0, bounds })).toEqual([walls + 'gate']);
         for (const cls of ['small', 'medium', 'long', 'pillar']) {
+          if (n === 3 && cls === 'medium') {
+            const rubble = prefix + cls;
+            expect(draw('solid', cls)).toEqual([rubble]);
+            expect(draw('solid', cls, 'foot')).toContain(rubble);
+            expect(draw('solid', cls, 'foot', { clearedAt: 1, t: .1 })).not.toContain(rubble);
+            continue;
+          }
           expect(draw('solid', cls)).toEqual([prefix + cls]);
           if (cls !== 'pillar') expect(draw('solid', cls, 'foot')).toEqual([SHADOW_FRAME]);
         }

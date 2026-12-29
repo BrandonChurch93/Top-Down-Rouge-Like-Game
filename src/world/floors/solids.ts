@@ -168,6 +168,15 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
+// The Mire pile spans its diameter across the lane but only half that
+// depth. Bed both approaches in the same rubble below the danger marks.
+function mireRubbleFoot({ x, y, size: r }: WorldItem, sink: WorldSink): void {
+  const rubble = 'props-la3/medium';
+  sink.picture(rubble, x, y - .42*r, -1.75*r, 1.16*r, 0, 0xb2b6a4, 1, .5, .5);
+  sink.picture(rubble, x, y + .38*r, -1.78*r, 1.02*r, 0, 0xa6a690, 1, .5, .5);
+  sink.picture(rubble, x + .03*r, y + .66*r, 1.22*r, .68*r, 0, 0xded8be, 1, .5, .5);
+}
+
 // The diagonal ice slab ends just .38 L below its pivot. Bank the
 // remaining solid snow with the pass's own rubble, under the marks.
 function frostpeakFoot({ x, y, size: r }: WorldItem, sink: WorldSink): void {
@@ -206,6 +215,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     if (row.frame === 'props-la2/medium' && item.clearedAt === undefined) wealdStoneFoot(item, sink);
     if (row.frame === 'props-la4/medium' && item.clearedAt === undefined) wastesRuinFoot(item, sink);
     if (row.frame === 'props-la5/medium' && item.clearedAt === undefined) frostpeakFoot(item, sink);
+    if (row.frame === 'props-la3/medium' && item.clearedAt === undefined) mireRubbleFoot(item, sink);
   };
 }
 
