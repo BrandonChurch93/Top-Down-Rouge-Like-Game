@@ -555,9 +555,14 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || ui.handLessonBefore || (m && m.name !== 'rest')
       || !file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === 'tool ' + mode
         && e.text_key === 'run.card.tool_cancel' && !e.off && e.state !== 'disabled'))) return null;
+  if (!ui.lesson) return null;
+  // Steering changes the lesson device before the first hover. The
+  // ordinary mouse deal still uses the same pinned homes and card rims.
+  const steering = (ui.lesson.device === 'mouse_hold' || ui.lesson.device === 'mouse_point')
+    && mode === 'pick' && h.op === 1 && !question && !!m && (m.name === 'rest' || m.name === 'entrance');
   // Pad navigation changes the lesson device, not the gear. The prompt's
   // underlay keeps the same resting deal even after it clears card focus.
-  if (ui.lesson?.device !== 'keys' && (ui.lesson?.device !== 'controller' || !presenter
+  if (!steering && ui.lesson.device !== 'keys' && (ui.lesson.device !== 'controller' || !presenter
       || h.op !== 1 || state.run.gateTick < h.inputFrom || ui.handLessonBefore || (m && m.name !== 'rest')
       || (focus && (!('card' in focus) || !Number.isInteger(focus.card) || !h.cards[focus.card])))) return null;
   if ((h.op !== 1 && !(h.op === 2 && toolTold(state, h).reroll === 'used'))
@@ -604,7 +609,7 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   // The exchange above owns the outgoing lesson and the input lock.
   // On smaller screens measure the same homes while the faces swap.
   if (layout.scale < 1 && (!presenter || (question && underlay !== 'guild') || live.window.deviceScale !== 1
-      || ui.lesson?.device !== 'keys' || (ui.handLessonBefore && !swapping)
+      || (!steering && ui.lesson?.device !== 'keys') || (ui.handLessonBefore && !swapping)
       || (!opening && !returning && (m?.name !== 'rest' || state.run.gateTick < h.inputFrom)))) return null;
   const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
   let list = file.elements;
@@ -659,6 +664,7 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
         || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
     if ((rounded || opening) && !fitOpeningRims(elements, source, state, h.cards, layout, opening)) return null;
+    if (steering && !rounded && !opening) fitOpeningRims(elements, source, state, h.cards, layout, entering);
     if (presenter && !armed && !question && m?.name === 'rest' && focus && 'card' in focus
         && live.window.deviceScale === 1 && (layout.scale < 1 || h.op === 2) && state.run.gateTick >= h.inputFrom)
       mountReading(file, elements, state, focus.card);
