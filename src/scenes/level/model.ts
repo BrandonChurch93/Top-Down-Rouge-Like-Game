@@ -7494,6 +7494,7 @@ export class SceneModel {
     const it = this.item('warning', k, x, y, this.riderR);
     it.look = ENTRY_MARK_LOOK;
     if (fight.own[BETWEEN_THE_STILTS_KEY]) it.card = 'Call to Arms, Hollow Herald';
+    else if (fight.card === 'Giant Redcap Cutthroat') it.card = fight.card;
     it.form = form;
     it.t = t;
     it.liveAt = liveAt;

@@ -2481,7 +2481,7 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
       }
     } else {
       cueArc(line, at.x, at.y, r, mid - half, mid + half);
-      if (it.card === 'Call to Arms, Hollow Herald') {
+      if (it.card === 'Call to Arms, Hollow Herald' || it.card === 'Giant Redcap Cutthroat') {
         // Turn the Glade rim's low dome and leaning stem into each grey dash.
         // The cap grows into the arc, leaving the wall gap and hollow centre clear.
         const c = Math.cos(mid), s = Math.sin(mid);
