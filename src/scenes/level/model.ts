@@ -4219,6 +4219,12 @@ export class SceneModel {
     this.clipsFor(state, now);
     this.fenceOf(state);
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) this.hazard(h, now, STANDS_AT, false, state.enemies);
+    // The hoof track still burns behind tall scenery after the rider has
+    // turned away. Use only live capsules, never the fading paint.
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      if (sh.phase === SHAPE_LIVE && isTrailStamp(sh.weapon, sh.shape.kind))
+        shapeInto(this.item('shape', sh.id, 0, 0, 0), sh);
+    }
     this.out = listed;
     this.used = used;
 
@@ -4283,13 +4289,16 @@ export class SceneModel {
         const anchor = solidAnchorY(sh);
         // (a) A danger mark under a column's part over the foot.
         for (const it of marks) {
-          if (it.kind !== 'hazard' || !markUnder(it, g, g.x0, g.y0, g.x1, g.y1, this.markOutset)) continue;
+          const trail = it.kind === 'shape' && isTrailStamp(it.look, it.shape);
+          if (!trail && it.kind !== 'hazard') continue;
+          const outset = trail ? 0 : this.markOutset;
+          if (!markUnder(it, g, g.x0, g.y0, g.x1, g.y1, outset)) continue;
           for (let c = 0; c < n; c++) {
             if (wantLoss[c] !== 0 || !standsOver(g, c)) continue;
             // What stands in the column over its foot, between the solid's two sides.
             const x0 = Math.max(g.left + c * g.width, g.footLeft);
             const x1 = Math.min(g.left + (c + 1) * g.width, g.footRight);
-            if (markUnder(it, g, x0, standTop(g, c), x1, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
+            if (markUnder(it, g, x0, standTop(g, c), x1, g.line[c]!, outset)) wantLoss[c] = loss;
           }
         }
         // (b) A living body of which nothing shows beside the solid, or no more than a sliver: the columns its picture lies behind.
