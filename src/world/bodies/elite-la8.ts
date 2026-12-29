@@ -97,8 +97,18 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
   }
   if (!live) {
     const half = .19*h;
-    sink.add('box', x, y - .68*h, 2*half + .036, .062, 0, 0x211710, 1);
-    sink.add('box', x - half*(1-it.value), y - .68*h, 2*half*it.value, .032, 0, 0xffcd69, 1);
+    // When the rider covers the bells, keep their paired silhouette with
+    // the lifted bar. The shaft and thread stay on the actual pulse origin.
+    const lifted = it.size2 > .68*h;
+    const bar = y - (lifted ? Math.max(it.size2, 1.08*h) : .68*h);
+    if (lifted) {
+      for (const dy of [.12, .25]) {
+        sink.add('annulus', x, bar - dy, .094, .094, 0, 0x211710, 1, .31);
+        sink.add('annulus', x, bar - dy, .073, .073, 0, 0xffdf90, 1, .61);
+      }
+    }
+    sink.add('box', x, bar, 2*half + .036, .062, 0, 0x211710, 1);
+    sink.add('box', x - half*(1-it.value), bar, 2*half*it.value, .032, 0, 0xffcd69, 1);
   }
 }
 
