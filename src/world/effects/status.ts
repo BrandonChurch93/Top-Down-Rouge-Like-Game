@@ -312,7 +312,8 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
     const dark = widths(paintNumbers(sink.highlightAttacks, sink.markPalette), sink.pointL, false, sink.pixelL).dark;
     const pulse = pulseOf(item, sink.now ?? 0, facts.pulseTicks);
     const lit = pulse >= 0 ? 1 - pulse : 0;
-    const cloth = mix(cloth0, WHITE, p.white * lit);
+    const toll = item.card === 'Drowned Toll, Coven Mire-Witch';
+    const cloth = mix(toll ? NEUTRAL.auraToll : cloth0, WHITE, p.white * lit);
     const a = faint(item, facts);
     const back = item.facing < 0 ? 1 : -1;
     const fx = item.x + back * item.size * p.behind, fy = item.y - item.size * p.above;
@@ -358,6 +359,13 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
     // Cap the staff rather than covering the cloth or pointing at the floor.
     if (item.card === 'Harmonic Cadence, Chime Caller')
       cadenceStar(sink, fx, top - sizeL * .19, sizeL * .51, a);
+    // The Toll's pale barnacle stays on the cloth as the linked body runs.
+    if (toll) {
+      const shell = at(body * .5, high * .5);
+      sink.add('disc', shell.x, shell.y, high * .32, high * .32, 0, NEUTRAL.outer, a);
+      sink.add('disc', shell.x, shell.y, high * .22, high * .22, 0, BONE_WHITE, a);
+      sink.add('disc', shell.x, shell.y, high * .10, high * .10, 0, NEUTRAL.outer, a);
+    }
     if (pulse < 0) return;
     // the pulse: bone lozenges over the staff's top, climbing and going out; nothing on the floor (RULED 6)
     const m = sizeL * p.mote;
