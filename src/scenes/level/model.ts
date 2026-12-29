@@ -4848,6 +4848,7 @@ export class SceneModel {
     it.arbiterAngles = undefined;
     it.arbiterRelease = undefined;
     it.lureNocked = undefined;
+    it.courtierFan = undefined;
     it.arbiterWall = undefined;
     it.horizonBarrage = undefined;
     it.sandGlasses = undefined;

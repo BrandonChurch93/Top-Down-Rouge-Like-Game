@@ -629,8 +629,8 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
     if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
-    if (item.by === 'enemy_la7_lantern_courtier' && item.card === 'M2') {
-      // Carry the nocked wisp on the painted head through each locked chord.
+    if (item.by === 'enemy_la7_lantern_courtier' && (item.card === 'M1' || item.card === 'M2' || item.card === 'M4')) {
+      // Carry the nocked wisp on the actual arrow, never on its trail.
       const head = (len - headLen) / 2;
       const x = at.x + head * cos, y = at.y + head * sin;
       sink.add('diamond', x, y, headLen, r * .84, f.way, 0xffb339, 1);

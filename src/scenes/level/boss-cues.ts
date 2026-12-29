@@ -228,6 +228,13 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     if (aim) it.angle = Math.atan2(aim.y1 - aim.y0, aim.x1 - aim.x0);
     if (!trackLock || Math.abs(Math.cos(it.angle)) > facingDeadShare()) it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
   }
+  if (it.look === 'enemy_la7_lantern_courtier' && it.state === 'tell' && fight.own.marksman &&
+      (it.card === 'M1' || it.card === 'M4')) {
+    // The wall can switch sides or widen at close range. Never fill its gap.
+    const attack = it.card === 'M4' ? 'wall' : 'fan';
+    it.courtierFan = marksmanOwn(fight).shots.filter(s => s.attack === attack && now < s.liveAt)
+      .map(s => Math.atan2(s.y1 - s.y0, s.x1 - s.x0));
+  }
   if (it.look === 'enemy_la7_lantern_courtier' && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {
     // The rider can cross behind the far arch between locks. Show each
