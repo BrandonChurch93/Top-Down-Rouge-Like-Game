@@ -234,7 +234,8 @@ export function flock(f: Fire, spec: Flock): void {
   const dives = ownList<Dive>(f.own, 'dives');
   // The beat `summon` (game-plan/SOUND.md l.316, "The weapon is taken, or a rank adds a falcon ... a new
   // bird joins the circle"): one for each bird the flock has gained since it was last counted, at its perch.
-  for (let i = ownNumber(f.own, 'birds', 0); i < count; i++) beat(f, 'summon', perch(f, { falcon: i, count }));
+  const previousCount = ownNumber(f.own, 'birds', 0);
+  for (let i = previousCount; i < count; i++) beat(f, 'summon', perch(f, { falcon: i, count }));
   f.own['birds'] = count;
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
   // the dive cooldown into it (l.137, "spread evenly across the dive cooldown"), so each falcon dives once a
@@ -242,6 +243,16 @@ export function flock(f: Fire, spec: Flock): void {
   let roundAt = ownNumber(f.own, 'roundAt', f.now);
   let round = ownNumber(f.own, 'round', 0);
   let k = ownNumber(f.own, 'next', 0);
+  // Preserve the round's phase, not a fresh cooldown for every bird. After
+  // the last departure roundAt is already the start of the next round.
+  const previousPeriod = ownNumber(f.own, 'roundPeriod', period);
+  if (period < previousPeriod && previousCount > 0) {
+    const ready = roundAt + Math.floor(k * previousPeriod / previousCount) <= f.now;
+    roundAt = f.now + Math.ceil((roundAt - f.now) * period / previousPeriod);
+    // Rounding a stagger must not put a held bird back on cooldown.
+    if (ready) roundAt = Math.min(roundAt, f.now - Math.floor(k * period / count));
+  }
+  f.own['roundPeriod'] = period;
   const turn = () => {
     k += 1;
     if (k >= count) {
