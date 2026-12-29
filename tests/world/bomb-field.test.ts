@@ -63,6 +63,20 @@ it('lists and paints the Rotcap’s airborne Bo1 bulb above a growing shadow on 
     expect(half.width).toBeGreaterThan(first.width);
     expect(half.skin.x).toBeCloseTo((from.x + x) / 2);
     expect(half.skin.y).toBeLessThan(Math.min(from.y, y));
+    // Standing still stacks all three washes over the last lob's warning.
+    until(f, () => standing(f).filter(isLobRing).length === f.kit.lob.count, 'overlapping last lock');
+    update();
+    const rows = model.list(state, 0);
+    const shadows = rows.filter(row => row.look === KEG_LOB && row.form === KEG_SHADOW_FORM);
+    expect(shadows.map(row => [row.x, row.y])).toEqual(Array(f.kit.lob.count).fill([x, y]));
+    const striped = shadows.filter(row => {
+      const rec = recorder();
+      layItem(row, rec.sink, undefined, false, state);
+      return rec.parts.some(p => p.shape === 'box');
+    });
+    expect(striped.map(row => row.id)).toEqual([standing(f).filter(isLobRing).at(-1)!.id]);
+    const fills = rows.filter(row => row.kind === 'hazard' && !row.line);
+    expect(rows.indexOf(striped[0]!)).toBeGreaterThan(rows.indexOf(fills.at(-1)!));
   } finally {
     unregister(KEG_KIND, KEG_LOB, ANY);
     for (const pack of packs) drop(pack);
