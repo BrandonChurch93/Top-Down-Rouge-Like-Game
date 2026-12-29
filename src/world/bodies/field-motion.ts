@@ -50,6 +50,7 @@ import { cargoLA3 } from './cargo-la3';
 import { cargoLA7 } from './cargo-la7';
 import { bossLethalCut } from './fall-boss';
 import { fieldArrival, fieldBend, fieldFall, fieldHit, fieldPace } from './field-bends';
+import { bowlDrive } from './release-la6';
 import { gaitOf, isFlier, paceCycle } from './pace-clock';
 import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
@@ -448,6 +449,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
   let cycle: number | undefined, travelStride: number | undefined, idleBeat: number | undefined;
   let walker = item;
   let fallProgress: number | undefined, lastStroke: number | undefined;
+  let bowlPhase: number | undefined;
   let tierResolved = false;
   let finale = false;
   let floatingCape = false;
@@ -543,6 +545,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       }
       lean = quiet ? 0 : -0.95 * fall * fall;
       stretch -= (quiet ? 0.12 : 0.57) * fall;
+      // Freeze the drive at impact, then yield to the painted landing on its normal beat.
+      if (item.card === 'Bo2' && item.diedIn === 'strike' && key.endsWith('_twin_forge_wardens_hammer_strike') &&
+          item.deadAt !== undefined && item.stateSince !== undefined && duration > 0) {
+        bowlPhase = clamp((item.deadAt - item.stateSince) / duration);
+        const weight = (1 - drop) * (quiet ? .35 : 1);
+        lean += (.24 - .13 * bowlPhase) * weight;
+        stretch += .07 * (1 - bowlPhase) * weight;
+      }
       lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
@@ -935,6 +945,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     // no attack, targeting, flinch or live outline is restored.
     : (active || titheExit(item) || chariotExit(item) || (hobGate(item) && !!(item.flags & FLAG.leaving))) && (canAct || residentLift) && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
+  if (bowlPhase !== undefined && !quiet) {
+    const drop = fallProgress ?? 0;
+    const drive = bowlDrive(w, h, rot, bowlPhase, 1 - drop);
+    bend = bend ? { dx: drive.dx + bend.dx, dy: drive.dy + bend.dy,
+      from: drive.from + (bend.from - drive.from) * drop, to: drive.to + (bend.to - drive.to) * drop } : drive;
+  }
   if (takeoff) bend = takeoff.bend(h);
   if (hitAge >= 0 && (free || bossBody)) {
     const duration = bossBody ? s.flinch : gaitOf(item.look, elite).hitTicks;
