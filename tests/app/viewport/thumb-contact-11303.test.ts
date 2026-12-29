@@ -1,4 +1,3 @@
-// 064 rules 2, 3, 5, 7. Same renderer/asset boundaries as turn-input-11211.
 // Title → Ride, real pointer listeners, real clock relay, real rider and painted circles.
 import '../../ui/fit/limit-loop';
 import type { Container, Texture } from 'pixi.js';
@@ -68,6 +67,7 @@ vi.mock('../../../src/ui/paint', async () => {
 
 it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut',
   'aim after card detail', 'steer on departing card', 'aim first on departing card', 'aim after giant Collect',
+  'both thumbs on departing Collect', 'steer through Collect into queued hand',
   'both thumbs before choice frame', 'drag across queued hand'])(
   'contact lifetime at physical fit: %s', async route => {
   const width = 1024;
@@ -116,18 +116,25 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
   }
   try {
     await saves.retry();
-    if (route === 'aim after giant Collect') {
+    const freshCollect = route === 'both thumbs on departing Collect';
+    const queuedCollect = route === 'steer through Collect into queued hand';
+    if (route === 'aim after giant Collect' || freshCollect || queuedCollect) {
       const { firstRideStart } = await import('../../../src/sim/index');
       await game.draw(); frame();
       game.startRun({ ...firstRideStart(), firstRun: false }, SEED, 'ipad');
       await game.draw();
       const s = c.state()!;
       for (let i = 0; i < handLimit() && s.clock.tick < 31; i++) frame();
-      send('down', 2, 170, 620); frame();
-      send('move', 2, 248, 620);
-      send('down', 3, 960, 384); frame();
-      send('move', 3, 949, 384); frame();
-      expect(s.rider.faceToldDir).toEqual({ x: -1, y: 0 });
+      if (route === 'aim after giant Collect') {
+        send('down', 2, 170, 620); frame();
+        send('move', 2, 248, 620);
+        send('down', 3, 960, 384); frame();
+        send('move', 3, 949, 384); frame();
+        expect(s.rider.faceToldDir).toEqual({ x: -1, y: 0 });
+      } else if (queuedCollect) {
+        const { xpNeed } = await import('../../../src/sim/cards/xp');
+        s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
+      }
       // SEED's boss drop 18 has five places, making the tablet summary scroll.
       s.field.chests.push({ id: 18, source: 'boss', pos: { ...s.rider.pos }, baseGold: 250, opened: false, touched: false });
       const collect = () => sink.shown?.controls.find(k => k.id === 'run.chest.collect' && k.enabled && !k.unseen);
@@ -136,6 +143,36 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
       if (chest?.kind !== 'chest' || chest.count !== 5) throw Error('Expected five rewards');
       for (let i = 0; i < 60 && s.run.gateTick <= chest.inputFrom; i++) frame();
       const tick = s.clock.tick, b = collect()!.hit;
+      if (freshCollect || queuedCollect) {
+        expect(s.xp.handQueue.length).toBe(queuedCollect ? 1 : 0);
+        const x = b.x + b.width * .75, y = b.y + b.height / 2;
+        expect(x).toBeGreaterThan(width / 2);
+        send('down', 2, x, y); send('up', 2, x, y);
+        expect(c.closeOwed()).toBe(true);
+        // Nothing has painted since the tap. The next landing is directly over Collect.
+        send('down', 4, x, y); send('move', 4, x, y - 72);
+        send('down', 3, 170, 620); send('move', 3, 250, 620);
+        frame();
+        expect(c.replay()!.inputs.filter(i => i.type === 'prompt' && i.prompt === 'chestCollect')).toHaveLength(1);
+        expect([s.stats.chests, s.gold.lines.chest_gold]).toEqual([1, 250]);
+        if (queuedCollect) {
+          const hand = s.run.overlay;
+          expect(hand?.kind).toBe('hand');
+          for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
+          const pick = sink.shown!.controls.find(k => k.id === 'card:0' && !k.unseen)!.hit;
+          const px = pick.x + pick.width / 2, py = pick.y + pick.height / 2;
+          send('up', 3, px, py); send('up', 4, x, y - 72); frame();
+          expect(s.run.overlay).toBe(hand);
+          expect([s.clock.tick, s.stats.cards]).toEqual([tick, 0]);
+          send('down', 2, px, py); frame(); send('up', 2, px, py);
+          for (let n = 0; n < handLimit() && s.clock.tick === tick; n++) frame();
+          expect([s.clock.tick, s.run.overlay, s.stats.cards, s.rider.steer.x]).toEqual([tick + 1, null, 1, 0]);
+        } else {
+          expect([s.clock.tick, s.run.overlay, s.rider.steer.x]).toEqual([tick + 1, null, 1000]);
+          expect(s.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+        }
+        return;
+      }
       const list = sink.shown!.scrolls.find(row => row.over > 0)!.rect;
       const x = list.x + list.width * 0.85, y = list.y + list.height * 0.75;
       send('move', 2, 170, 540); frame();
