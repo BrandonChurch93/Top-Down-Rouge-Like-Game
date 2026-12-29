@@ -13,6 +13,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { openWell } from './stable';
 import { dressPreview } from './g2/loadout-rider';
 import { mountedFigure, turnPlinth } from './g2/portraits';
 import { firstRide } from './g2/ride';
@@ -222,6 +223,15 @@ export function show(elements: LayoutElement[], view: OutfitView, sibling: (mome
   const pickedStyle = wasPicked === undefined ? undefined : nameCell(wasPicked)?.style;
   const plainStyle = plainTiles.map((t) => nameCell(t)?.style).find((s) => s !== undefined);
   const well = { picked: wasPicked?.part, locked: plainTiles.find(isLocked)?.part, open: plainTiles.find((t) => !isLocked(t))?.part };
+  // The worn template has only a chosen well and locked wells. A cloned
+  // chosen well must lose its gold edge when the preview moves elsewhere.
+  well.open ??= openWell(well.picked, well.locked);
+
+  // Picture-only grids draw the worn badge as a sibling, not a tile child.
+  // Keep it out of the trailing rows that lay() shifts with the grid height.
+  const grid = named(elements, 'looks');
+  const tick = grid?.children?.find(el => el.name === 'worn tick badge');
+  if (grid?.children && tick) grid.children.splice(grid.children.indexOf(tick), 1);
 
   if (gridTab !== view.tab) lay(elements, looksOf(view.tab));
   const picked = pickedOf(view);
@@ -250,6 +260,10 @@ export function show(elements: LayoutElement[], view: OutfitView, sibling: (mome
     const part = isOn ? well.picked : locked ? well.locked : well.open;
     if (tile.part !== undefined && part !== undefined) tile.part = part;
     tile.control = lookControl(item.id);
+    if (state === 'worn' && grid?.children && tick?.box && tile.box) {
+      tick.box = [tile.box[0]! + tile.box[2]! - tick.box[2]!, tile.box[1]!, tick.box[2]!, tick.box[3]!];
+      grid.children.splice(grid.children.indexOf(tile) + 1, 0, tick);
+    }
   }
 
   // The preview: the look picked and its picture.

@@ -6,11 +6,32 @@ import { TURN } from '../../src/ui/binders/g2/turn';
 import { START } from '../../src/ui/binders/land_view';
 import { OUTFITTER, tileControl } from '../../src/ui/binders/loadout';
 import { LEVEL_SELECT } from '../../src/ui/binders/main_menu';
-import { EQUIP, lookControl } from '../../src/ui/binders/outfitter';
+import { EQUIP, lookControl, momentOf, show, viewOf } from '../../src/ui/binders/outfitter';
 import { tabControl } from '../../src/ui/binders/store';
 import { MAIN_MENU } from '../../src/ui/binders/title';
 import { ENTER } from '../../src/ui/binders/world_map';
 import { composed, layoutFile, makeCore } from './helpers';
+
+it('marks the worn dye, not a locked sample tile, while previewing and equipping Galaxy', () => {
+  const account = emptyKept();
+  const dye = 'dye_galaxy';
+  account.unlocks = { ...account.unlocks, cosmetics: [dye] };
+  account.fresh = [dye];
+  const preview = viewOf(account);
+  for (const worn of ['dye_default', dye]) {
+    const view = { ...preview, worn: { dyes: worn } };
+    const { elements } = structuredClone(layoutFile('outfitter', momentOf(view), 'sideways_phone'));
+    show(elements, view);
+    const grid = elements.find(el => el.name === 'looks')!.children!;
+    const tick = grid.find(el => el.name === 'worn tick badge')!;
+    const tile = grid.find(el => el.control === lookControl(worn))!;
+    expect(grid.indexOf(tick)).toBeGreaterThan(grid.indexOf(tile));
+    const [x, y, width] = tile.box!;
+    expect(tick.box![0]! + tick.box![2]!).toBeCloseTo(x! + width!);
+    expect(tick.box![1]).toBe(y);
+    expect(grid.filter(el => el.part === 'well.art.chosen').map(el => el.control)).toEqual([lookControl(dye)]);
+  }
+});
 
 it('keeps the tapped helm ready to equip while the rider equips a second achievement reward', () => {
   const helm = 'armour_winged_helm', dye = 'dye_galaxy';
