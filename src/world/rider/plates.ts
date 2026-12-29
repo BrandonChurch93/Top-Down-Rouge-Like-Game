@@ -132,17 +132,30 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Pl
   ctx.beginPath();
   ctx.moveTo(0, -54);
   ctx.lineTo(240, -54);
-  ctx.lineTo(240, 0);
-  // Stop at the pauldron: the live rider already has a moving cape.
-  ctx.lineTo(visor-46, 0);
-  ctx.lineTo(visor-59, -10);
-  ctx.lineTo(visor-52, -17);
-  ctx.lineTo(visor-70, -23);
-  ctx.lineTo(visor-60, -29);
-  ctx.lineTo(0, -29);
+  const jaw = plate.fit === fittings.armour_dragonslayer;
+  if (jaw) {
+    // CO10-1: the lowest tooth reaches row 205. Follow the jaw back to
+    // the collar and leave the gap between the curled plume and moving cape.
+    ctx.lineTo(240, 4);
+    ctx.lineTo(106, 4);
+    ctx.lineTo(106, -10);
+    ctx.lineTo(90, -8);
+    ctx.lineTo(103, -22);
+    ctx.lineTo(0, -22);
+  } else {
+    ctx.lineTo(240, 0);
+    // Stop at the pauldron: the live rider already has a moving cape.
+    ctx.lineTo(visor-46, 0);
+    ctx.lineTo(visor-59, -10);
+    ctx.lineTo(visor-52, -17);
+    ctx.lineTo(visor-70, -23);
+    ctx.lineTo(visor-60, -29);
+    ctx.lineTo(0, -29);
+  }
   ctx.clip();
   const crest = Math.min(24, (120-top)*.41);
   if (crest > 0) ctx.drawImage(plate.image, 0, top, 240, 120-top, 0, -29-crest, 240, crest);
-  ctx.drawImage(plate.image, 0, 120, 240, 76, 0, -29, 240, 29);
+  const rows = jaw ? 86 : 76;
+  ctx.drawImage(plate.image, 0, 120, 240, rows, 0, -29, 240, rows * 29 / 76);
   ctx.restore();
 }
