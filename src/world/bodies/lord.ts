@@ -257,16 +257,17 @@ export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: nu
   const t = timed ? Math.min(Math.max(now - at.stateSince, 0), at.until - at.stateSince) : 0;
   const whole = timed ? at.until - at.stateSince : 0;
   const card = at.card !== undefined ? body.cards.find((c) => c.names.includes(at.card!)) : undefined;
-  // a hit's two flinch keys, where he rests or walks. PICK (l.40 "A small flinch inside a hold does not restart
+  // a hit's two flinch keys where he stands. PICK (l.40 "A small flinch inside a hold does not restart
   // the schedule"; the giants' painter's of a boss, big.ts): in a tell, a strike, a recovery, a break and the
   // death the key stays the step's own, and the hit shows as the flash.
   // THE FLINCH RUNS FROM THE HIT THAT BEGAN IT (`flinchAt`), not from the last hit: under a weapon that hits
   // often his rest was the flinch's first key again and again (the mapper's row O1604). PICK (the ruling names
   // the item that says the tick; an item of a scene that says none is not named): where `flinchAt` is absent,
   // from his last hit, as before. To undo: `at.flinchAt` alone, and such an item shows no flinch.
+  const from = at.flinchAt ?? at.hitAt;
+  const since = from !== undefined ? now - from : -1;
   const flinched = (): LordPose | null => {
-    const from = at.flinchAt ?? at.hitAt;
-    const n = keys(`${P}-flinch`), since = from !== undefined ? now - from : -1;
+    const n = keys(`${P}-flinch`);
     return n > 0 && since >= 0 && since < T.flinch ? { frame: `${P}-flinch-${Math.min(Math.floor((since * n) / T.flinch), n - 1) + 1}`, squash: 0 } : null;
   };
   // a step that plays one set from a tick: each key stands `every` ticks, the last to the step's end. Where the
@@ -283,13 +284,16 @@ export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: nu
     case 'entry': return held('entry');
     case 'rest': return flinched() ?? held(`${P}-rest`);
     case 'approach': {
-      const hit = flinched(), n = keys(`${P}-move`);
-      if (hit) return hit;
+      const n = keys(`${P}-move`);
       // he stands in his guard where he does not move (K3, the ready pose); K1 and K2 a weight transfer each
-      if (n <= 0 || (at.speed !== undefined && at.speed <= 0)) return guard;
+      if (n <= 0 || (at.speed !== undefined && at.speed <= 0)) return flinched() ?? guard;
       const loop = n * T.marchStep, own = ((at.id * APART_SHARE) % 1) * loop;
       const k = Math.min(Math.floor((((now + own) % loop) + loop) % loop / T.marchStep), n - 1);
-      return { frame: `${P}-move-${k + 1}`, squash: 0 };
+      // A continuous volley must not replace both steps with planted feet.
+      // Recoil around the foot pivot on the original hit's clock.
+      const squash = since >= 0 && since < T.flinch
+        ? -body.motion.squashShare * (1 - easeInOut(since / T.flinch)) : 0;
+      return { frame: `${P}-move-${k + 1}`, squash };
     }
     case 'tell': {
       const set = card ? `${P}-${card.set}-tell` : '', n = card ? keys(set) : 0;
