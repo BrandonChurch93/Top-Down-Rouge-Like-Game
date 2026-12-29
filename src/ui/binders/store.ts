@@ -41,7 +41,7 @@ export interface StoreView {
   gold: number | null;
   /** The tab open, by its id (weapons, armour ...: the end of its text key menu.store.tab_<id>). */
   tab: string;
-  /** The thing picked, by its id; null or a thing not in the tab's stock picks the tab's first. */
+  /** Explicit pick, by id. The Weapons tab otherwise opens on the equipped starter. */
   picked: string | null;
   /** The things bought, by id (what is owned from the start need not be named). */
   owned: readonly string[];
@@ -171,10 +171,12 @@ export const SEEN_NEW = 'seen_new';
  */
 const wearsTag = (view: StoreView, id: string): boolean => view.fresh.includes(id) || (view.tagged ?? []).includes(id);
 export const stockOf = (view: StoreView): Item[] => ITEMS.filter((i) => i.tab === view.tab && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id)));
-/** The thing picked: the view's, or the first of the stock. */
+/** Keep the explicit pick through checkout. On return, prefer the equipped weapon over the first tile. */
 export function pickedOf(view: StoreView): Item | undefined {
   const stock = stockOf(view);
-  return stock.find((i) => i.id === view.picked) ?? stock[0];
+  return stock.find((i) => i.id === view.picked)
+    ?? stock.find((i) => i.id === view.wornStarter && stateOf(view, i) === 'owned')
+    ?? stock[0];
 }
 /** What the preview's foot shows of the thing picked: BUY, BUY dead for want of gold, or why there is none. */
 export type Form = 'buy' | 'short' | 'owned' | 'lord' | 'deed';
@@ -633,7 +635,7 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
 }
 
 /**
- * A press. A tab opens its stock on its first thing, and the tags of the things seen on the tab left go with
+ * A press. A tab opens on its default pick, and the tags of the things seen on the tab left go with
  * it; a tile picks its thing, and the tile of a new thing asks the deed of its seeing beside (`SEEN_NEW`), its
  * tag kept while the tab stands; BUY opens the purchase prompt
  * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
