@@ -108,10 +108,13 @@ function seamGround(seam: Seam, side: number, from: Tick, until: Tick): FightGro
 }
 
 /** The seam's ground takes the state of a crossing just ridden, with its tick. */
-function seamCrossed(fight: BossFight, crossings: number, tick: Tick): void {
+function seamCrossed(fight: BossFight, own: GraftOwn, tick: Tick): void {
   const ground = groundAt(fight, SEAM_ID);
-  const state = SEAM_STATES[crossings - 1];
+  const state = SEAM_STATES[own.crossings - 1];
   if (ground === undefined || state === undefined) return;
+  // A ride around an end can put the first crossing opposite the lock.
+  // Return arrows must lead back to the side the horse actually left.
+  if (own.left === 1 || own.left === -1) ground.side = own.left;
   ground.state = state;
   ground.stateSince = tick;
 }
@@ -318,10 +321,10 @@ export function crossedGraft(): BreakerSignature {
             if (own.crossings === 0) {
               own.crossings = 1;
               own.left = own.stood;
-              seamCrossed(fight, own.crossings, state.clock.tick);
+              seamCrossed(fight, own, state.clock.tick);
             } else if (own.crossings === 1 && own.side === own.left) {
               own.crossings = 2;
-              seamCrossed(fight, own.crossings, state.clock.tick);
+              seamCrossed(fight, own, state.clock.tick);
             }
           }
           own.stood = own.side;
