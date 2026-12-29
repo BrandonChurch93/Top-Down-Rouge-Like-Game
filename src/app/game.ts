@@ -4897,6 +4897,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         || rest || taps.other(Number.NaN) || lastDevice !== 'pointer' || !fingerLast) breakPen();
     const retired = margin.up(e, up, tabletInput.cancelReroll);
     turnSeen();
+    // A field drag can end between move samples. Keep its final Face point
+    // for the next projection, never a menu lift or a cancelled contact.
+    if (up && mouse.held && e.pointerType === 'mouse' && e.isPrimary && e.pointerId === mousePointer
+        && e.button === MOUSE_LEFT && !e.buttons && !stale && !physical && liveHead()
+        && !pick && !taken && dismissPointer === null && afterCancel === undefined && aimBeforeLoss === undefined
+        && core.store.setting(FACE_MODE) === MOUSE_FACE && inMouseWindow(e)) {
+      const at = toCanvas(e);
+      if (at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height) {
+        facePoint = { client: { x: e.clientX, y: e.clientY }, at };
+      }
+    }
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (e.pointerType === 'mouse' && e.type === 'pointercancel' && afterCancel === e.pointerId) breakReturn();
     if (e.pointerType === 'mouse' && e.pointerId === dismissPointer) {
