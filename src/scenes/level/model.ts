@@ -4541,6 +4541,7 @@ export class SceneModel {
     it.bowShot = undefined;
     it.bowLaunch = undefined;
     it.falconApproach = undefined;
+    it.snareCatches = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
     it.glaivePose = undefined;
@@ -7242,6 +7243,13 @@ export class SceneModel {
         const iron = this.item('shape', id, from.x, from.y, from.size);
         iron.look = from.look; iron.form = from.form; iron.shape = from.shape;
         iron.state = 'held'; iron.value = from.value; iron.bounds = state.field.bounds;
+        if (from.look === 'iron_snares' && from.form === 'base') {
+          // A second trap can take over just one of several roots.
+          iron.snareCatches = seen.caught.flatMap(({ id, until }) => {
+            const body = enemyById(state, id);
+            return body && catchUntil(state, id) === until ? [{ x: body.pos.x, y: body.pos.y }] : [];
+          });
+        }
         continue;
       }
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
