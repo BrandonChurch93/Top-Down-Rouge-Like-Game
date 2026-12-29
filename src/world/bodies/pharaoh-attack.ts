@@ -3,11 +3,14 @@ import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { lineNumber } from './plan';
 
 const LAST_DOOR = 'D7. Pillars of the Last Door, Pharaoh of Dust';
 const firstOff = ticksOf(lordNumber(LAST_DOOR, 'firstEnd_s'));
 const secondOn = ticksOf(lordNumber(LAST_DOOR, 'secondAt_s'));
 const SIGHT = 'D1. Twin Pillar Sight, Pharaoh of Dust';
+const breathe = lineNumber('lord_open_key_2_pct') / 100;
+const guard = lineNumber('lord_open_guard_pct') / 100;
 const INK = 0x211619, BRASS = 0xc58842, SUN = 0xffe4a1, TILE = 0x237876;
 // Inner shaft to outer ferrule, in each 285 x 320 cut, left then right.
 const rails = [
@@ -71,11 +74,38 @@ function sandGlasses(it: WorldItem, sink: WorldSink, key: string, x: number, y: 
   }
 }
 
+// D1's phase-II opening cut has the stones already spread. Return the two
+// unlit ferrules to either side of the bare mask before the guard resets.
+// Both sockets and the mask are measured in the 285 x 320 open cut.
+function sightGuard(it: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  const { stateSince, until } = it;
+  if (!(it.flags & FLAG.open) || stateSince === undefined || until === undefined ||
+      sink.now === undefined || sink.now < stateSince || sink.now >= until) return;
+  const p = (sink.now - stateSince) / (until - stateSince);
+  const close = it.flags & FLAG.reduceMotion ? Number(p >= guard) : ease((p - breathe) / (1 - breathe));
+  const scale = Math.abs(w) / 285, c = Math.cos(rot), s = Math.sin(rot);
+  for (const side of [-1, 1]) {
+    const u = side < 0 ? 42 : 248;
+    const dx = ((u + (174 + side * 42 - u) * close) / 285 - .5) * w;
+    const dy = ((106 - 47 * close) / 320 - 1) * h;
+    const lift = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (dy - bend.from) / (bend.to - bend.from))) : 0;
+    const px = x + c * dx - s * dy + lift * (bend?.dx ?? 0);
+    const py = y + s * dx + c * dy + lift * (bend?.dy ?? 0);
+    const a = rot - Math.sign(w) * side * (.3 + 1.04 * close);
+    sink.add('box', px, py, 34 * scale, 15 * scale, a, INK, 1);
+    sink.add('box', px, py, 30 * scale, 10 * scale, a, BRASS, 1);
+    sink.add('box', px, py, 24 * scale, 5 * scale, a, TILE, 1);
+  }
+}
+
 export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.look !== 'enemy_la4_pharaoh_of_dust' || it.deadAt !== undefined ||
     it.flags & (FLAG.leaving | FLAG.stunned | FLAG.untargetable) ||
     it.stateSince === undefined || it.until === undefined) return;
+  if (it.card === 'D1' && it.state === 'recovery' && key === 'field-la4/enemy_la4_pharaoh_of_dust_phase2_open')
+    return sightGuard(it, sink, x, y, w, h, rot, bend);
   if (it.card === 'D6') return sandGlasses(it, sink, key, x, y, w, h, rot, bend);
   const door = it.card === 'D7', tell = it.state === 'tell';
   if ((!door && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
