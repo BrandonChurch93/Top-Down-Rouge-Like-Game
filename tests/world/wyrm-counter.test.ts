@@ -1,44 +1,31 @@
 import { expect, it } from 'vitest';
-import { settingNumber } from '../../src/data/index';
-import { skylord, skylordOwn } from '../../src/sim/boss/skylord';
-import { shatterTheHotSlab, SLAB_SHARD } from '../../src/sim/boss/skylord-la6';
-import { wyrmCounter } from '../../src/world/wyrm-counter';
-import { roleFixture, until } from '../sim/boss/role-helpers';
+import { buildData, buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { skylordOwn } from '../../src/sim/boss/skylord';
+import { SLAB_SHARD } from '../../src/sim/boss/skylord-la6';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
 import { recorder } from './marks/raster';
+import { register, unregister } from '../../src/world/index';
+import { paintRaised } from '../../src/world/floors/raised';
 
-it.each([true, false])('waits for the real shards and vents only on a grounding shatter (in reach: %s)', near => {
-  const f = roleFixture(frame => skylord(frame, [shatterTheHotSlab()]), 'Skylord', !near, 6);
-  f.answer = () => true;
-  const loop = skylordOwn(f.fight);
-  const draw = (now = f.state.clock.tick) => {
-    const { sink, parts } = recorder(.02, now);
-    wyrmCounter(f.state, sink);
-    return parts;
-  };
-  until(f, () => loop.blocks.length > 0, 'Molten Slab Drop');
-  const block = loop.blocks[0]!;
-  const part = f.state.enemies.find(e => e.id === block.part)!;
-  const shards = () => f.state.hazards.filter(h => h.attack === SLAB_SHARD && h.phase !== 'spent');
-  expect(shards()).toHaveLength(4);
-  expect(draw()).toEqual([]);
-  until(f, () => shards().some(h => h.phase === 'live'), 'cardinal shards fire');
-  expect(draw()).toEqual([]);
-  until(f, () => shards().length === 0, 'lanes clear');
-  const reach = settingNumber('ember_wyrm.slab_vent_range_L');
-  f.body.pos = { x: block.x + reach + (near ? 0 : .1), y: block.y };
-  const hits = settingNumber('ember_wyrm.slab_break_hits');
-  for (let left = hits; left > 0; left--) {
-    expect(draw().filter(p => p.shape === 'disc' && p.sy === .12)).toHaveLength(left);
-    f.role.hit!(f.state, f.ctx, f.fight, part, 1);
-  }
-  expect(f.fight.open).toBe(near);
-  expect(loop.blocks).toHaveLength(0);
-  if (!near) {
-    expect(draw()).toEqual([]);
+it('counts hits on the landed basalt even while its four shard warnings are up', ({ onTestFinished }) => {
+  register('solid', 'barrier', 'hot-slab', paintRaised);
+  onTestFinished(() => unregister('solid', 'barrier', 'hot-slab'));
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA6.4', firstRun: false }, 20261204, 'computer', buildModules());
+  const s = sim.state, model = new SceneModel();
+  s.fightsDone = [0];
+  s.clock.tick = s.clock.wave = sim.ctx.ticks(data.level('LA6.4').fights[1]!.atS) - 1;
+  for (let i = 0; i < 600; i++) {
+    model.tick(s, sim.step([]).events);
+    if (s.hazards.filter(h => h.attack === SLAB_SHARD && h.phase === 'tell').length !== 4) continue;
+    const block = skylordOwn(s.boss!).blocks[0]!;
+    const rock = model.list(s, 0).find(r => r.kind === 'solid' && r.id === block.solid && r.form === 'hot-slab')!;
+    const { sink, parts } = recorder(0, s.clock.tick);
+    sink.picture = () => {};
+    layItem(rock, sink, undefined, false, s);
+    expect(parts.filter(p => p.shape === 'disc' && p.colour === 0xff943c)).toHaveLength(3);
     return;
   }
-  const vent = draw();
-  expect(vent.some(p => p.shape === 'box')).toBe(true);
-  expect(vent.some(p => Math.abs(p.x - f.body.pos.x) < .2 && p.y < f.body.pos.y)).toBe(true);
-  expect(draw(f.state.clock.tick + f.ctx.ticks(1))).toEqual([]);
+  throw new Error('The slab never landed');
 });

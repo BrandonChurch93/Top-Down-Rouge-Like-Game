@@ -12,6 +12,7 @@ import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../con
 import { frameInfo, lookFor } from '../../world/index';
 import { snagCenser } from '../../world/chain-snag';
 import { broodBirth } from '../../world/brood-birth';
+import { slabCoals } from '../../world/wyrm-counter';
 import { blackwoodBomb } from '../../world/blackwood-bomb';
 import { mireBomb } from '../../world/mire-bomb';
 import { wastesBomb } from '../../world/wastes-bomb';
@@ -1797,6 +1798,9 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
     }
     if (state && broodBirth(asWorldItem(it), asWorldSink(s), state)) return true;
     painter(asWorldItem(it), asWorldSink(s));
+    if (state && it.kind === 'solid' && it.form === 'hot-slab' && it.brokenAt === undefined) {
+      slabCoals(state, it.id, asWorldSink(s));
+    }
   } finally {
     if (painting) painting(false);
   }
