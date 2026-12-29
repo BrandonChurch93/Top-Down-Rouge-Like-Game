@@ -813,10 +813,18 @@ describe('Rails, Never (LA8 l.201)', () => {
     const f = onRails(chariot());
     until(f, () => own(f).phase === 'gate', 'it runs for the gate');
     expect(own(f).lived).toBeGreaterThanOrEqual(f.ctx.ticks(n(f, 'runner.escape_s')));
-    until(f, () => railAt(f) === null || own(f).phase === 'gone', 'it is off the rails');
-    tick(f);
-    if (own(f).phase !== 'gone') expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
-    until(f, () => own(f).phase === 'gone', 'it is through the gate');
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
+    // Leaving a rail for the gate is not a return to the rail after a leap.
+    // Even at Run the unobstructed trip fits inside one diameter.
+    const limit = Math.ceil(2 * f.fight.ring!.r / run(f));
+    for (let i = 0; i < limit && own(f).phase === 'gate'; i++) {
+      const before = { ...f.body.pos };
+      tick(f);
+      if (own(f).phase !== 'gone') {
+        expect(rl(f).on).toBe(false);
+        expect(far(before, f.body.pos)).toBeCloseTo(own(f).burstLeft > 0 ? sprint(f) : run(f), 9);
+      }
+    }
     expect(own(f).escaped).toBe(true);
     expect(out(f)).toBeGreaterThan(outer(f));
   });
