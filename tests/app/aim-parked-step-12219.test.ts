@@ -230,6 +230,51 @@ async function ride(together: boolean) {
   }
 }
 
+it('mouse Collect keeps the live Lance aim until the first free point', async () => {
+  const { game, c, saves, frame, send, close } = await desktop();
+  try {
+    const { firstRideStart } = await import('../../src/sim/index');
+    const start = firstRideStart();
+    await saves.retry();
+    await game.draw(); frame();
+    game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
+    await game.draw();
+    const s = c.state()!;
+    for (let n = 0; n < handLimit() && s.clock.tick < 15; n++) frame();
+    send('move', 1, 650, 380, false); frame();
+    send('move', 1, 180, 120, false); frame();
+    const before = c.faceLaid();
+    expect(before?.side).toBe(-1);
+    s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
+    frame();
+    expect(s.run.overlay?.kind).toBe('chest');
+    const collect = () => game.controls().find(b => b.id === 'run.chest.collect' && b.enabled);
+    for (let i = 0; i < 500 && !collect(); i++) frame();
+    for (let i = 0; i < 60 && s.run.overlay?.kind === 'chest' && s.run.gateTick <= s.run.overlay.inputFrom; i++) frame();
+    const hit = collect()!;
+    const x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
+    send('move', 1, x, y, false); frame();
+    send('down', 1, x, y); send('up', 1, x, y); frame();
+    expect(s.run.overlay).toBeNull();
+    expect(c.faceLaid()).toEqual(before);
+    send('move', 1, x, y, false); frame();
+    expect(c.faceLaid()).toEqual(before);
+    send('move', 1, 1110, 188, false); frame();
+    const after = c.faceLaid()!;
+    expect(after.side).toBe(1);
+    expect(after.y).toBeLessThan(0);
+    const turned = s.clock.tick;
+    for (let n = 0; n < 120; n++) {
+      frame();
+      const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > turned)?.shape;
+      if (lane?.kind !== 'capsule') continue;
+      expect(Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0)).toBeCloseTo(Math.atan2(after.y!, after.x!), 2);
+      return;
+    }
+    throw Error('No fresh Lance strike after Collect');
+  } finally { close(); }
+});
+
 it('keyboard Restart aims the first Lance at the parked mouse without another move', async () => {
   const { game, c, saves, win, width, frame, send, close } = await desktop();
   try {

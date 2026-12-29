@@ -902,6 +902,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // point in the window and its current projection, not the bearing at the time of exit.
   type MouseSample = { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> };
   let facePoint: MouseSample | null = null;
+  let chestAim: MouseSample | null = null;
   let keepRestartAim = false;
   function inMouseWindow({ clientX, clientY }: PointerEvent): boolean {
     // Client coordinates are CSS pixels, not backing pixels or the borrowed picture's bounds.
@@ -1206,6 +1207,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   core.onStep = (state, events) => {
+    if (state.run.overlay?.kind !== 'chest') chestAim = null;
+    else if (events.some(e => e.type === 'chestOpened'))
+      chestAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
     // Core reports the old ride's last step immediately before opening its replacement.
     keepRestartAim = state.run.end?.route === 'restart' && lastDevice === 'keys'
       && core.store.setting(FACE_MODE) === MOUSE_FACE && !mouse.out && !mouse.held;
@@ -1313,7 +1317,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // its bearing in the new view; never carry the old reach or a menu press.
     voice.begin(keepRestartAim);
     keepRestartAim = false;
-    touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
+    touchLanded = false; aimBeforeLoss = undefined; chestAim = null; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
     afterCancel = undefined;
     // The side that stood and a telling that waits are the ride's own as well (rows O4502, O4495): none where
     // a ride begins or is taken up, so no side of the ride before is given to a teller straight over the knight.
@@ -1445,7 +1449,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (retiredHover && retiredHover.at === mouse.at) retiredHover.at = at;
         mouse.at = at;
       }
-      for (const point of [facePoint, aimBeforeLoss]) {
+      for (const point of [facePoint, aimBeforeLoss, chestAim]) {
         if (!point) continue;
         const { x, y } = point.client;
         const aim = toCanvas({ clientX: x, clientY: y });
@@ -3912,6 +3916,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Where the press caught the slider's knob, read before the press acts (the lead's rule sa99: "a drag moves the value by the knobs travel from where it was caught").
       const caught = grooveAt === null ? 0 : caughtOn(grooveAt, p.x);
       const usedHit = core.act(hit.id, along);
+      // Collect closes on press. Spend its approach and lift, not the last
+      // field aim; the first free move can still turn the very next strike.
+      if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse && chestAim
+          && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        aimBeforeLoss = chestAim;
+        dismissPointer = e.pointerId;
+        uncountedAt = mouseClient ?? undefined;
+        roamedUnderLoss = false;
+      }
       if (usedHit === 'input' && hit.enabled && hit.id === 'pause' && pauseThumb !== null && keepsThumb(pauseThumb, true))
         thumbReturn = { id: pauseThumb, phase: 'pause' };
       // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
