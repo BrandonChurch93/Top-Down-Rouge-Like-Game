@@ -64,7 +64,7 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   }
   const primary = land ? START : RIDE_OUT;
   const starts = focus === primary || (land && level !== undefined && focus === sealControl(level));
-  if (!land && enter && focus?.startsWith('tile_starter_')) {
+  if (!land && enter && (focus?.startsWith('tile_starter_') || focus?.startsWith('tile_mount_'))) {
     const mark = (el: LayoutElement): LayoutElement => {
       if (el.hidden || el.off) return el;
       if (el.role === 'row' && controlId(el, 0) === focus) {
