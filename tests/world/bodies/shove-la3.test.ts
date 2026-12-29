@@ -1,4 +1,9 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { recoilChart } from '../../../src/scenes/level/recoil';
+import { lookFor } from '../../../src/world/index';
+import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { shoveBendLA3 } from '../../../src/world/bodies/shove-la3';
@@ -24,6 +29,42 @@ function shove(face: number) {
   };
   return { bed, e, rider, draw };
 }
+
+it('holds one planted standing guard during the real reduced-motion Shove tell only', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8'));
+  const base = 'field-la3/enemy_la3_mire_troll';
+  showSheet(pack, pack.frames[base]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const { bed, e } = shove(1), scene = new SceneModel();
+  scene.setReduceMotion(true);
+  function pose() {
+    scene.tick(bed.state, []);
+    const q = scene.list(bed.state, 1).find(r => r.kind === 'enemy' && r.id === e.id)!;
+    expect(q.flags & FLAG.reduceMotion).toBeTruthy();
+    const { sink } = recorder(0, bed.state.clock.tick);
+    const cuts: Parameters<typeof sink.picture>[] = [];
+    sink.picture = (...p) => { if (p[0] === base) cuts.push(p); };
+    lookFor(q.kind, q.look, q.form)!(q, sink);
+    expect(cuts).toHaveLength(1);
+    const [, , , w, h, rot, , , , , , , bend] = cuts[0]!;
+    return { w, mesh: bend?.pins && recoilChart(bend, w, h, rot, .5, 1) };
+  }
+  const { w, mesh } = pose();
+  expect(mesh).toBeDefined();
+  const at = (x: number, y: number) => mesh!.uvs.findIndex((u, i, uv) =>
+    !(i%2) && Math.abs(u-x/192)<.0001 && Math.abs(uv[i+1]!-y/177)<.0001);
+  const rope = at(146, 96), heel = at(42, 177);
+  expect(mesh!.positions[rope]!).toBeLessThan(w*50/192 - .06*w);
+  expect(mesh!.positions[heel]).toBeCloseTo(-w*54/192);
+  expect(mesh!.positions[heel+1]).toBeCloseTo(0);
+  bed.step(e.act!.until - bed.state.clock.tick - 1);
+  const last = pose().mesh!.positions;
+  expect(last.length).toBe(mesh!.positions.length);
+  last.forEach((value, i) => expect(value).toBeCloseTo(mesh!.positions[i]!, 6));
+  bed.step();
+  expect(e.act!.state).toBe('strike');
+  expect(pose().mesh).toBeUndefined();
+});
 
 it.each([1, -1])('rocks back and punches along the lock without dragging either heel (face %i)', face => {
   const { bed, e, rider, draw } = shove(face);
