@@ -698,6 +698,13 @@ export function shotFacts(item: WorldItem): QuarrelFacts | null {
     // the locked ray, leaving the shadow on the swept disc.
     if (item.by === 'enemy_la1_brigand_crossbowman' && item.state === 'singleBolt')
       return { travelled: item.flown, way: item.angle, muzzle: { forward: .3604, up: .3753 } };
+    // EN16-4 S1: the bronze bow socket is at (172, 68) on the 192 × 186
+    // cut. Include boltBendLA4's initial reach and lift before turning
+    // the release along the locked ray. The shadow stays at the feet.
+    if (item.by === 'enemy_la4_sun_cult_archer' && item.state === 'singleBolt')
+      return { travelled: item.flown, way: item.angle, muzzle: {
+        forward: .805161 * (76 / 192 + .045), up: .8346 * (118 / 186 + .018),
+      } };
     // Sun-Fan S1: the horn bow's grip is 1 L above the feet and .30 L
     // beyond the first swept centre. Settle onto each ray, not the rider.
     if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1')
