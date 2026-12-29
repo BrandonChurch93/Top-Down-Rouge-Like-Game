@@ -133,7 +133,6 @@ function tick(f: Fire): void {
     }
     // Collect can evolve the slot mid-flight. Keep the picture on the same row as the hit and burst.
     const flight = h.form === f.slot.form ? f : { ...f, sourceForm: h.form };
-    show(flight, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius }, { from: h.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, h.radius)).sort(byNearThenOld(from));
     // A prop in the hatchet's path breaks and spends none of its hits (frame.ts, strikeProps).
     strikeProps(f, (b) => inCapsule(b, from.x, from.y, h.x, h.y, h.radius));
@@ -152,6 +151,10 @@ function tick(f: Fire): void {
       const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces, arrowWay: atan2(h.dy, h.dx) });
       if (h.burn) addBurn(f, e, result.basis);
     }
+    // Spending the last hit ends even a full stride. Only that blade
+    // settles into the contact; its piercing siblings keep flying.
+    show(flight, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius },
+      { from: h.born, until: f.now, flight: true, what: h.hits === 0 ? 'impact' : undefined });
     if (h.hits > 0 && h.left > 0) live.push(h);
     else if (h.taken.length > 0 && h.burst > 0) burst(f, h);
   }

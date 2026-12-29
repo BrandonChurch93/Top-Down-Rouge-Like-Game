@@ -217,7 +217,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     };
     // Even a barrier inside the saddle ease ends the throw at the real
     // contact. Settle over a clipped step, never past the capsule tip.
-    const landing = gone ? 1 : long < stepL - 1e-6 ? eased(share) : 0;
+    const landing = gone ? 1 : item.what === 'impact' || long < stepL - 1e-6 ? eased(share) : 0;
     const at = drawnAt(age);
     at.x += (gx - at.x) * landing;
     at.y += (gy - at.y) * landing;
