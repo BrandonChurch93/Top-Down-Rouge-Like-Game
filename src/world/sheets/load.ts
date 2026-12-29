@@ -310,21 +310,40 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 export const EARNED_MOUNTS = 'ride-mounts';
 export const KEEP_RUNS = 'keep-courtyard-runs';
 
-// The first Keep field has no perimeter. Only move a whole base sheet
-// containing nothing but courtyard runs; ring gates and blocks stay live.
-// No part moves: other frames of walls-la1 still share the opening atlas.
+// Only opt in fields with no map perimeter. Keep's first wait also has
+// a separate fresh-save condition; other openers need no timing changes.
+const openFields = [
+  { level: 'LA1.1', pack: 'la1', freshOnly: true, run: /^run_(?:top|low|left|right)_[0-3](?:_foot)?$/ },
+  { level: 'LA4.1', pack: 'la4', freshOnly: false, run: /^run_(?:top|low|left|right)(?:_foot)?$/ },
+];
+export function omitWallRuns(level: string | null, fresh = true): boolean {
+  return openFields.some(field => field.level === level && (fresh || !field.freshOnly));
+}
+
+// A run can be a standalone repeating strip or share an atlas. Keep every
+// mixed sheet in base, including anything that also carries a gate or rim.
 export function openingKeep(source: PackJson): PackJson {
-  if (source.pack !== 'la1' || !source.groups || source.groups[KEEP_RUNS]) return source;
-  const index = source.frames['walls-la1/run_top_0']?.sheet;
-  if (index === undefined) return source;
-  const sheet = source.sheets[index];
-  if (!sheet || sheet.group !== undefined || sheet.repeat ||
-      Object.values(source.groups).some(g => g.sheets.includes(index))) return source;
+  const field = openFields.find(entry => entry.pack === source.pack);
+  if (!field || !source.groups || source.groups[KEEP_RUNS]) return source;
+  const prefix = 'walls-' + field.pack + '/';
+  const candidates = new Set<number>();
+  const required = new Set<number>();
   for (const [name, frame] of Object.entries(source.frames)) {
-    if (frame.sheet === index && !/^walls-la1\/run_(?:top|low|left|right)_[0-3](?:_foot)?$/.test(name)) return source;
+    const run = name.startsWith(prefix) && field.run.test(name.slice(prefix.length));
+    (run ? candidates : required).add(frame.sheet);
   }
-  return { ...source, sheets: source.sheets.map((s, i) => i === index ? { ...s, group: KEEP_RUNS } : s),
-    groups: { ...source.groups, [KEEP_RUNS]: { parts: [], sheets: [index], memoryBytes: sheet.width * sheet.height * 4 } } };
+  for (const group of Object.values(source.groups)) for (const i of group.sheets) required.add(i);
+  const indices = new Set<number>();
+  let memoryBytes = 0;
+  for (const i of candidates) {
+    const sheet = source.sheets[i];
+    if (!sheet || sheet.group !== undefined || required.has(i)) continue;
+    indices.add(i);
+    memoryBytes += sheet.width * sheet.height * 4;
+  }
+  if (!indices.size) return source;
+  return { ...source, sheets: source.sheets.map((s, i) => indices.has(i) ? { ...s, group: KEEP_RUNS } : s),
+    groups: { ...source.groups, [KEEP_RUNS]: { parts: [], sheets: [...indices], memoryBytes } } };
 }
 
 // A standalone file in the shipped pack. Fail closed if a future pack

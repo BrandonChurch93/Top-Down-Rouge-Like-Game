@@ -85,7 +85,7 @@ const MIDDLE = (plan?.early ?? []).map(lookOf);
 
 /** Every address asked of the net, in order. */
 const asked: string[] = [];
-function page(common: Pick<PackJson, 'sheets'> = shared): void {
+function page(common: Pick<PackJson, 'sheets'> = shared, land = json): void {
   vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
   vi.stubGlobal('ImageData', class { constructor(readonly width: number, readonly height: number) {} });
   vi.stubGlobal('createImageBitmap', (from: { of?: string }) => {
@@ -94,10 +94,10 @@ function page(common: Pick<PackJson, 'sheets'> = shared): void {
   });
   vi.stubGlobal('fetch', (url: string) => {
     asked.push(url);
-    if (url.endsWith('.json')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(url.includes(`/${SHARED}/`) ? common : json) });
+    if (url.endsWith('.json')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(url.includes(`/${SHARED}/`) ? common : land) });
     return Promise.resolve({ ok: true, status: 200, blob: () => Promise.resolve({ of: url }) });
   });
-  holdSide(Math.max(...[...json.sheets, ...common.sheets].map((s) => Math.max(s.width, s.height))));
+  holdSide(Math.max(...[...land.sheets, ...common.sheets].map((s) => Math.max(s.width, s.height))));
 }
 afterEach(() => {
   leave(PACK); leave(SHARED); holdSide(null); holdLeaving(true); vi.unstubAllGlobals();
@@ -107,6 +107,31 @@ afterEach(() => {
 /** Every promise that is already answered runs to its end (a test's wait, not the game's). */
 const TURNS = 12;
 const settle = async (): Promise<void> => { for (let i = 0; i < TURNS; i += 1) await new Promise((done) => { setTimeout(done, 0); }); };
+
+it('skips Wastes perimeter strips on warm and first ride, restoring them for the courtyard', async () => {
+  const land = JSON.parse(readFileSync(join(ROOT, 'public/assets/la4/pack.json'), 'utf8')) as PackJson;
+  page(shared, land);
+  const door = install(BASE, [SHARED, 'la4']);
+  const runs = Object.keys(land.frames).filter(key => key.startsWith('walls-la4/run_'));
+  expect(runs).toHaveLength(8);
+  try {
+    door.warm?.('LA4.1');
+    await settle();
+    expect(await door.enter('LA4.1')).toBe(true);
+    expect(frameInfo('floor-la4/base')).not.toBeNull();
+    expect(frameInfo('arena-la4/rim_0')).not.toBeNull();
+    expect(frameInfo('field-la4/enemy_la4_sand_skitterer')).not.toBeNull();
+    for (const key of runs) {
+      const file = land.sheets[land.frames[key]!.sheet]!.file;
+      expect([...asked, ...loaded]).not.toContain(BASE + 'la4/' + file);
+      expect(frameInfo(key)).toBeNull();
+    }
+    expect(door.missing?.('LA4.1')).toEqual([]);
+    expect(door.missing?.('LA4.3')).toContain('la4');
+    expect(await door.enter('LA4.3')).toBe(true);
+    for (const key of runs) expect(frameInfo(key)).not.toBeNull();
+  } finally { leave('la4'); }
+});
 
 describe('fresh Keep opening', () => {
   const level = 'LA1.1';

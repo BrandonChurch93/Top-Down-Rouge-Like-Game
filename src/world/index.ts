@@ -24,7 +24,7 @@ import { ANY } from './sheets/words';
 import { groupsOf, levelAfter, stagesOf } from './sheets/levels';
 import type { Shown, Stages } from './sheets/levels';
 import { ticksOf } from '../sim/contract/ticks';
-import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
+import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { fieldPainter } from './bodies/field-motion';
@@ -602,7 +602,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     };
     // every staged group's files are kept packed for the level's stay: the turn and the way back ask the net for nothing
     const keep = (json: PackJson): readonly string[] | null => { const plan = planOf(json); return plan === null ? null : [...plan.early, ...plan.late]; };
-    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, fresh || (pack === SHARED && opening)).then((loaded) => {
+    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, omitWallRuns(level, fresh) || (pack === SHARED && opening)).then((loaded) => {
       over();
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
@@ -666,7 +666,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   const want = all.filter((g) => !out.includes(g));
   // This is base geometry, not a body with a stand-in. A reused opening
   // pack must restore it before any different level can start.
-  if (level !== 'LA1.1' && here.groups.has(KEEP_RUNS) && !want.includes(KEEP_RUNS)) want.push(KEEP_RUNS);
+  if (!omitWallRuns(level) && here.groups.has(KEEP_RUNS) && !want.includes(KEEP_RUNS)) want.push(KEEP_RUNS);
   for (const group of here.groups.keys()) {
     if (want.includes(group)) continue;
     if (st !== null && out.includes(group)) sendOff(pack, st, group);
@@ -1080,7 +1080,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const here = standing.get(pack);
       if (!here) return true;
       if (pack === SHARED) return requireAll && pendingCommon().length > 0;
-      return level !== 'LA1.1' && here.groups.has(KEEP_RUNS) && !here.loaded.has(KEEP_RUNS);
+      return !omitWallRuns(level) && here.groups.has(KEEP_RUNS) && !here.loaded.has(KEEP_RUNS);
     }),
     ahead: (level) => {
       // Only after the first step. Keep compressed for the next ride,
@@ -1138,7 +1138,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (!here) {
         warmed = mine;
         warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
-          !!import.meta.env?.LOCAL_PLAY && level === 'LA1.1', level === 'LA1.1');
+          !!import.meta.env?.LOCAL_PLAY && level === 'LA1.1', omitWallRuns(level));
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
