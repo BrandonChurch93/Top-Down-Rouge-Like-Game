@@ -328,6 +328,12 @@ it.each([
     }
     console.log('thumb choice', JSON.stringify({ route, n, now, news: nNew(), sheet, rack: rack(), gear: prior(), art, ring }));
   }
+  // The chosen card has flown home, but its last picture still stands.
+  // Start a fresh aim before the new Lance commits its first thrust.
+  if (route === 'held') {
+    send('down', 13, [649, 310]);
+    send('move', 13, [728, 310]);
+  }
   frame();
   const seated = images(id);
   console.log('thumb return', JSON.stringify({ route, gate: run.gateTick, tick: clock.tick, seated, faults, path,
@@ -337,25 +343,30 @@ it.each([
       [{ type: 'pick', position: 0, tick: gate }], [true, true]]);
   expect([rack(), pips(), rings(), seated.map(a => [box(a.rect), a.alpha, a.dark, a.clear])])
     .toEqual([homes, 1, [], [[[48, 61, 24, 24], 1, 0, true]]]);
-  expect([rider.faceTold, rider.faceToldDir, state.shapes.find(s => s.weapon === sword && s.phase === 'live')?.id])
-    .toEqual([undefined, undefined, cut]);
+  expect(state.shapes.find(s => s.weapon === sword && s.phase === 'live')?.id).toBe(cut);
+  if (route !== 'held') expect([rider.faceTold, rider.faceToldDir]).toEqual([undefined, undefined]);
   attack(538, sword, 'live', 1);
-  attack(538, id, 'tell', -1);
+  attack(538, id, 'tell', route === 'held' ? 1 : -1);
   if (route === 'mixed') {
     expect([discs(), rider.steer]).toEqual([1, steer]);
     send('up', 10, [167, 312]);
     return;
   }
   if (held) {
-    expect([discs(), rider.steer]).toEqual([1, steer]);
-    send('down', 13, [649, 310]);
-    frame();
-    send('move', 13, [728, 310]);
-    frame();
-    expect([rider.dir.x, rider.faceTold, discs()]).toEqual([-1, 1, 2]);
+    if (route === 'held') {
+      expect(rider.steer).toEqual(steer);
+      steps(2);
+    } else {
+      expect([discs(), rider.steer]).toEqual([1, steer]);
+      send('down', 13, [649, 310]);
+      frame();
+      send('move', 13, [728, 310]);
+      frame();
+    }
     attack(540, id, 'tell', 1);
     steps(4);
     attack(544, id, 'live', 1);
+    expect([rider.dir.x, rider.faceTold, discs()]).toEqual([-1, 1, 2]);
     steps(2);
     attack(546, sword, 'tell', 1);
     steps(7);
