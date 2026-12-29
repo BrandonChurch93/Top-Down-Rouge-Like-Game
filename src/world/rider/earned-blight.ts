@@ -37,6 +37,22 @@ const bearPins: readonly (readonly [number, number, number, number, number])[] =
   [0,-5,-25,-16,.56], [1,-2,-32,-24,.57],
 ];
 
+// MO14-2 cropped keys: eye, neck, near foreleg and thigh. The near claw
+// crosses the far claw in mid-stride, so don't infer the elbow from Fire.
+type ScalePatch = readonly [x: number, y: number, slope: number];
+const drakePins: readonly (readonly [number, number, ScalePatch, ScalePatch, ScalePatch])[] = [
+  [125,20,[102,21,.41],[92,47,1.7],[52,39,2.1]],
+  [122,21,[99,21,.41],[86,47,2.0],[53,40,1.8]],
+  [127,21,[103,21,.41],[88,46,2.4],[56,40,1.1]],
+  [123,21,[99,21,.41],[84,46,2.5],[56,39,.69]],
+  [122,19,[99,21,.41],[86,47,2.5],[56,42,.49]],
+  [120,20,[97,22,.41],[86,49,2.1],[54,44,1.5]],
+  [109,19,[87,24,.25],[81,52,1.8],[51,52,1.4]],
+  [116,20,[92,22,.35],[84,50,1.8],[52,45,1.3]],
+  [88,10,[74,27,-.68],[78,56,2.2],[54,80,1.1]],
+  [63,12,[54,32,-.88],[68,61,2.1],[55,89,1.5]],
+];
+
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
   const patches = flanks[part];
@@ -53,6 +69,25 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   const pose = start + Number(key.slice(-1)) - 1;
   const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_wingless_drake' && rank === 3) {
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      const [eyeX, eyeY, neck, leg, thigh] = drakePins[pose]!;
+      // MU9-2 leaves the red tack intact. Set the two MU7 islands along
+      // each scale bed, then cross the gap with a shorter fork.
+      function scales([x, y, slope]: ScalePatch, span: number): void {
+        const angle = slope + Math.atan2(52, 80);
+        stamp(skin, x, y, span, span * 87 / 108, angle, .5, 44 / 87, 0xbaff56);
+        stamp(skin, x, y, span * .7, span * .7 * 87 / 108, angle + Math.PI - .88, .5, 44 / 87);
+      }
+      scales(neck, 23);
+      scales(leg, 18);
+      scales(thigh, 24);
+      stamp('fx-rings/spark', eyeX, eyeY, 10, 9, 0, .5, .5, 0x061805);
+      stamp('fx-rings/spark', eyeX, eyeY, 8, 7, 0, .5, .5, 0x52ff26);
+      return true;
+    }
+  }
   if (part === 'ride-mount_war_bear' && rank === 3) {
     const [ex, ey, fx, fy, turn] = bearPins[pose]!;
     const skin = 'mount-destrier/blight-3-horse-halt-1';
