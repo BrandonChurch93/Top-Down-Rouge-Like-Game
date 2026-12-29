@@ -48,7 +48,7 @@ type Said =
    * `tab`: the key was Tab (./keyboard): it keeps the list's order where an arrow steps by the rows of a grid
    * (`takeIntent`, the Store's grid, the row O3024).
    */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true; spatial?: true }
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
@@ -1081,11 +1081,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // moves over the lands ... the stops clamp, no wrap; the ring lies on plaques alone"). A step picks the
       // land beside the one in focus, as a tap on its plaque does, and the focus is on the land picked
       // (`Focus.peek`); at the first and at the last land a step that way is nothing.
-      // Keyboard traversal keeps campaign order. The pad follows the plaques: the road doubles back
+      // Tab keeps campaign order. Directional inputs follow the plaques: the road doubles back
       // at Frostpeak, so the next land on the lower row is to the left, not the right.
       if (MAP_SCREENS.some((m) => m === screen.id)) {
         const from = focus.on(screen, controls);
-        if (intent.spatial) {
+        if (!intent.tab) {
           const way = gridStep(controls, from, intent.step, intent.across === true, new Set(mapStops(controls)));
           if (way) return way.leaves || !way.to ? 'none' : core.act(way.to);
         }
