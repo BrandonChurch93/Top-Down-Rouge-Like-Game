@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { behaviourAttackNumber } from '../data/index';
 import { enemyById, ticksOf, type State } from '../sim/contract/index';
 import { noteBody } from './bodies/ice';
@@ -11,6 +12,7 @@ import { splitForge } from './bodies/split-forge';
 import { splitLate } from './bodies/split-late';
 import { lateBrood } from './late-brood';
 import { warning } from './marks/paint';
+import { frameInfo } from './sheets/pack';
 import { FLAG } from './sheets/words';
 import { isLateBirth, splitRiseTicks as riseTicks, splitFadeTicks } from './split-source';
 
@@ -29,13 +31,24 @@ const residue = (age: number) => 1 - Math.min(1, Math.max(0, (age - riseTicks) /
 
 // S4 opens from behind the shoulders, leaving the face and planted feet
 // of the local S3 cut intact. The two folds never leave the child.
-function unfurl(it: WorldItem, sink: WorldSink, child: string, open: number): void {
+function unfurl(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, child: string, open: number): void {
   const r = it.size;
+  const pod = 'field-la2/enemy_la2_bramble_pod_strike';
+  const frame = child === 'seed' && sink.part && frameInfo(pod);
+  const lip = frame && frame.w === 185 && frame.h === 192 ? frame : null;
   const fold = (side: number, shape: 'diamond' | 'disc', dx: number, dy: number,
     length: number, width: number, tilt: number, skin: number, seam: number) => {
     const turn = side * (tilt + .68 * open);
     const x = it.x + side * r * dx + Math.sin(turn) * length * r * .72;
     const y = it.y - r * dy - Math.cos(turn) * length * r * .72;
+    if (lip && sink.part) {
+      // EN13-1's left husk carries its own thorns. Mirror the broken edge
+      // inward, excluding both the kernels in the split and the root feet.
+      const scale = length * r / 40;
+      sink.part(pod, x, y, -side * lip.w * scale, lip.h * scale, turn, 0xffffff, 1,
+        60 / lip.w, 78 / lip.h, false, x - 25 * scale, y - 40 * scale, x + 25 * scale, y + 40 * scale);
+      return;
+    }
     const scale = shape === 'diamond' ? 2 : 1;
     const cut = (w: number, h: number, tint: number) =>
       sink.add(shape, x, y, w * r * scale, h * r * scale, turn, tint, 1);
@@ -47,7 +60,7 @@ function unfurl(it: WorldItem, sink: WorldSink, child: string, open: number): vo
     switch (child) {
       case 'seed': // Paired chestnut husk lips and their hooked thorns.
         fold(s, 'disc', .57, 1, .73, .34, .43, 0x97491e, 0xe49c50);
-        fold(s, 'diamond', .84, 1.18, .48, .19, .08, 0x66311b, 0xffdf98);
+        if (!lip) fold(s, 'diamond', .84, 1.18, .48, .19, .08, 0x66311b, 0xffdf98);
         break;
       case 'enemy_la3_marsh_leech':
         fold(s, 'disc', .48, .78, .83, .39, .68, 0x504625, 0xe8b52c);
