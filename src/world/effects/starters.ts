@@ -104,9 +104,9 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const rider = item.lanceRider;
     const seat = rider && book('rider/knight');
     const grip = rider && seat && lanceGrip(rider, sink, seat);
-    // Charge hits the cap immediately. Measure from the ground along the
+    // All live thrusts hit the cap immediately. Measure from the ground along the
     // aim axis, keeping the shaft parallel to the mounted lance at the glove.
-    const shift = grip && item.look === 'unbroken_charge'
+    const shift = grip && (liveLane || item.look === 'unbroken_charge')
       ? (grip.x - item.x) * ux + (grip.y - item.y) * uy : 0;
     const out = Math.max(0, extension - shift);
     const tipL = Math.min(tip.wL * k, out);
