@@ -13,6 +13,49 @@ import { inPart, recorder } from './marks/raster';
 import { lookFor, register, unregister } from '../../src/world/index';
 import { drop, hold, showSheet, type PackJson } from '../../src/world/sheets/pack';
 
+it('leaves the outside corner of the Scorpion ridge clear for a mounted turn at rise', ({ onTestFinished }) => {
+  register('solid', 'barrier', 'ridge', sandRidge);
+  onTestFinished(() => { unregister('solid', 'barrier', 'ridge'); });
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA4.1', firstRun: false }, 20261202, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const scene = new SceneModel();
+  const carrier = enemies.spawn(state, ctx, { body: bodyId(data, 'LA4', 'Dune Scorpion'), form: 'regular',
+    pos: { x: state.rider.pos.x - 4, y: state.rider.pos.y }, hpMult: 1, hp: null, slot: -1 });
+  const step = (x = 0, y = 0) => scene.tick(state, sim.step([{ type: 'steer', x, y }]).events);
+  const preview = () => state.hazards.find(h => h.ownerId === carrier.id && h.effect === 'solid');
+  for (let i = 0; i < ctx.ticks(5) && !preview(); i++) step();
+  const h = preview()!;
+  const s = ridgeSolid(h);
+  if (s.kind !== 'capsule') throw Error('missing ridge');
+  while (state.clock.tick < h.liveAt - 1) step();
+  const radius = data.number('rider_body_radius_L');
+  const tip = { x: s.x, y: s.y + Math.abs(s.hy) };
+  const d = (s.r + radius + .005) / Math.SQRT2;
+  const p = state.rider.pos;
+  p.x = tip.x - d;
+  p.y = tip.y + d;
+  const mark = scene.list(state, 0).find(i => i.kind === 'warning' && i.id === h.id)!;
+  const { sink, parts } = recorder(.012, state.clock.tick);
+  warning(mark, sink);
+  const hoof = .9 * s.r;
+  expect(Math.hypot(d - hoof, d - hoof)).toBeLessThan(radius);
+  expect(solidGap(s, p.x, p.y, radius)).toBeCloseTo(.005);
+  expect(parts.some(q => inPart(q, tip.x - hoof, tip.y + hoof))).toBe(false);
+  expect(parts.some(q => inPart(q, tip.x, tip.y + .9*s.r))).toBe(true);
+  const across = () => firstHit(solidsOf(state), s.x - 1, s.y, s.x + 1, s.y, radius);
+  step();
+  expect(state.field.barriers?.some(b => b.what === 'ridge')).toBe(true);
+  expect(across()).toBeTruthy();
+  expect(solidGap(s, state.rider.pos.x, state.rider.pos.y, radius)).toBeCloseTo(.005);
+  for (let i = 0; i < ctx.ticks(.2); i++) step(0, STEER_GRID);
+  expect(state.rider.pos.y).toBeGreaterThan(tip.y + s.r + radius);
+  while (state.clock.tick < h.endAt) step();
+  expect(state.field.barriers?.some(b => b.what === 'ridge')).not.toBe(true);
+  expect(across()).toBeFalsy();
+  expect(scene.list(state, 0).some(i => i.what === 'ridge' && i.brokenAt === h.endAt)).toBe(true);
+});
+
 it.each([
   { name: 'Dune Scorpion', level: 'LA4.1', form: 'regular', distance: 4 },
   { name: 'Obsidian Scarab-Guard', level: 'LA4.4', form: 'namedElite', distance: 3 },

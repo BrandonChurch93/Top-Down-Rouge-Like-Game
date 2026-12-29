@@ -18,7 +18,7 @@ import { CINDER_FALL } from './cinder-card';
 import { cinderTell } from './cinder-burst';
 import { cinderAsh, cinderFall } from './cinder-fall';
 import { ettinChunk } from './ettin-chunk';
-import { comingRidge, packedRidge } from './coming-ridge';
+import { comingRidge, packedRidge, ridge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { BILE, bileFade, lingeringBile } from './lingering-bile';
 import { trollBileTell } from './troll-bile';
@@ -2237,7 +2237,8 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
           it.liveAt <= sink.now && sink.now < it.endAt)
         cadence(into, card.x, card.y, card.r, it.flags & REDUCE_MOTION_BIT ? .5 : spentOf(it, sink));
     }
-    brokenMark(card, into, pale, form, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
+    const cue = form === 'bracket' && it.shape === 'capsule' && ridge(it) ? 'ridge' : form;
+    brokenMark(card, into, pale, cue, it.t, it.form === 'live', aura ? auraClear(it) : 0, key);
     // The closing rim crosses the corners of the Prelate's square.
     if (it.state === 'gateRaise') eliteCall(it, into);
     if (it.mark === 'aura.sun') standardLA4(it, into);
@@ -2367,7 +2368,8 @@ function fadeKey(card: { readonly x: number; readonly y: number; readonly r: num
  * origin (l.119; LEAD-RULINGS.md l.377, LR290 (1) and (2)); not grown, and every line lies inside the
  * footprint (settings l.138: "Harmless cues are not grown").
  * The forms (formOf), each steady but where the plan words a motion:
- *   - `bracket` on a lane (the ridge: a box, given as the capsule that lies in it): on the rectangle that
+ *   - `ridge` follows the actual round ends of the LA4 solid.
+ *   - `bracket` on a lane: on the rectangle that
  *     holds the capsule, at each end the back across the whole end and, parted from it by a gap, a dash along
  *     each long side (numbers.ts, BRACKET; the lead's ruling of 12:16 PM MT): no piece has a corner, so none
  *     is an arrow head at any angle, and the long middle is bare. Steady (l.563).
@@ -2392,7 +2394,7 @@ function fadeKey(card: { readonly x: number; readonly y: number; readonly r: num
  *     turning and drawing in over the tell ("broken rings rotate toward the centres").
  * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
  */
-function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean, clear = 0, fade = -1): void {
+function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form | 'ridge', t: number, live: boolean, clear = 0, fade = -1): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const line = (room: number): CueLine | null => {
@@ -2411,7 +2413,7 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
     const h = len / 2 + reach;
     const c = line(Math.min(card.r, h));
     if (!c) return;
-    if (form !== 'bracket') {
+    if (form !== 'bracket' && form !== 'ridge') {
       // The straight sides alone, which lie in a round-ended lane too: a dash in the middle of each half.
       const dash = (len / 2) * BRACKET.along;
       if (!(dash > 0)) return;
@@ -2421,11 +2423,17 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
       return;
     }
     // The dash ends short of the middle by half the bare floor the two brackets keep between them.
-    const near = c.wide * (1 + BRACKET.gap);
+    const near = (form === 'ridge' ? reach : c.wide) + c.wide * BRACKET.gap;
     const dash = Math.min(c.wide * BRACKET.dash, h - near - (c.wide * BRACKET.bare) / 2);
     for (const sx of [-1, 1]) {
-      // the back: the whole end, across
-      cuePiece(c, mx + ux * sx * (h - c.wide / 2), my + uy * sx * (h - c.wide / 2), -uy, ux, -card.r, card.r, 0);
+      if (form === 'ridge') {
+        // A horse can turn around the cap inside the old square corners.
+        const face = turn + (sx < 0 ? Math.PI : 0);
+        cueArc(c, mx + ux*sx*len/2, my + uy*sx*len/2, card.r - c.wide/2,
+          face - Math.PI/2, face + Math.PI/2);
+      } else {
+        cuePiece(c, mx + ux * sx * (h - c.wide / 2), my + uy * sx * (h - c.wide / 2), -uy, ux, -card.r, card.r, 0);
+      }
       // the dashes: along each long side, a gap from the back, so that no piece has a corner
       if (dash > c.dark * 2) for (const sy of [-1, 1]) cuePiece(c, mx, my, ux, uy, sx * (h - near - dash), sx * (h - near), sy * (card.r - c.wide / 2));
     }
