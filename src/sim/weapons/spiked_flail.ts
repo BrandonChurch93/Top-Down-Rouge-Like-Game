@@ -5,8 +5,8 @@
 // Attack speed shortens the circle; Area scales chain and ball.
 import { atan2, cos, sin } from '../../core/math';
 import { CLOCKWISE, stepSeconds } from '../contract/index';
-import type { JsonObject } from '../contract/index';
-import { addRot, beat, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, show, strikeProps, TURN, wrap } from './frame';
+import type { Enemy, JsonObject } from '../contract/index';
+import { addRot, beat, facingAngle, has, hit, inCapsule, num, ownNumber, periodS, row, show, strikeProps, TURN, wrap } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
 
@@ -25,13 +25,14 @@ const gateName = (ball: number): string => (ball === 0 ? 'gate' : `gate${ball}`)
  * One tick of balls on a chain: each ball's swept path this tick against every foe, under that ball's re-hit gate.
  * `onHit` lays what the weapon lays. Shared with the Comet Flail.
  */
-export function swing(f: Fire, periodRow: number, balls: number, chain: number, ballRadius: number, damage: number, onHit: (e: ReturnType<typeof foes>[number], basis: number, x: number, y: number) => void): void {
+export function swing(f: Fire, periodRow: number, balls: number, chain: number, ballRadius: number, damage: number, onHit: (e: Enemy, basis: number, x: number, y: number) => void): void {
   const at = f.state.rider.pos;
   const facing = facingAngle(f.state);
   const before = ownNumber(f.own, 'angle', facing);
   const after = before + flailStep(f, periodRow);
   f.own['angle'] = after % TURN;
   const gateTicks = f.ctx.ticks(num('weapon_rehit_gate_s'));
+  let remaining: Enemy[] | undefined;
   for (let b = 0; b < balls; b++) {
     // The re-hit gate is a ball's own (BALANCE-weapons.md l.84, "a weapon shape that stays live (Flail ball,
     // glaive, stone) cannot hit the same foe twice inside this time"; l.266, "one hit per ball pass"; the
@@ -52,8 +53,31 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
     if ((ahead < 0 && then >= 0) || (ahead > 0 && then <= 0)) beat(f, 'pass', { x: x1, y: y1 });
     // For the scene (contract 3, W1): the ball where it is, for as long as the weapon is carried.
     show(f, `ball${b}`, { kind: 'circle', x: x1, y: y1, r: ballRadius }, { from: f.slot.since, until: f.now });
-    for (const e of foes(f.state)) {
-      if (gate[e.id] !== undefined || !inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
+    const minX = Math.min(x0, x1), maxX = Math.max(x0, x1);
+    const minY = Math.min(y0, y1), maxY = Math.max(y0, y1);
+    const field = f.state.enemies;
+    let targets = field;
+    let i = 0;
+    while (i < targets.length) {
+      const e = targets[i++]!;
+      if (targets === field && (e.gone || !e.targetable)) continue;
+      // Keep boundary contacts on the original swept-capsule test.
+      const reach = ballRadius + e.hurtRadius + 1e-9;
+      if (e.pos.x < minX - reach || e.pos.x > maxX + reach || e.pos.y < minY - reach || e.pos.y > maxY + reach) continue;
+      if (gate[e.id] !== undefined) continue;
+      if (!inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
+      // Only a hit can change eligibility. Snapshot the unvisited suffix
+      // before it does, in field order, and start fresh for the next head.
+      if (targets === field && i < field.length) {
+        remaining ??= [];
+        remaining.length = 0;
+        for (let j = i; j < field.length; j++) {
+          const next = field[j]!;
+          if (!next.gone && next.targetable) remaining.push(next);
+        }
+        targets = remaining;
+        i = 0;
+      }
       gate[e.id] = f.now + gateTicks;
       // For a guard: a direct hit from the ball's place, no pierce.
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying or turning body's place at the
