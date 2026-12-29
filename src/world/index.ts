@@ -31,7 +31,7 @@ import {
   installBig, BADGER_PART, CAPTAIN_PART, FOX_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART,
   HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, STANDARD_PART, WARCHIEF_PART,
 } from './bodies/big/index';
-import { VANE_PART, vaneGuard } from './bodies/lord';
+import { VANE_PART } from './bodies/lord';
 import { installBodies, keepEliteFallback } from './bodies/index';
 import battlement from './bodies/battlement.json';
 import { keepBadgerFallback } from './bodies/keep-badger';
@@ -44,6 +44,7 @@ import { keepHoundmasterFallback } from './bodies/keep-houndmaster';
 import { keepOgreFallback } from './bodies/keep-ogre';
 import { keepQuarrelmasterFallback } from './bodies/keep-quarrelmaster';
 import { keepStandardFallback } from './bodies/keep-standard';
+import { keepVaneFallback } from './bodies/keep-vane';
 import { keepWarchiefFallback } from './bodies/keep-warchief';
 import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
@@ -120,7 +121,8 @@ export const lookFor: LookFor = (kind, look, form) => {
       if (form === 'namedElite') return keepCaptainFallback(look, form) ?? keepHoundmasterFallback(look, form);
       if (form === 'boss') return keepOgreFallback(look, form) ?? keepQuarrelmasterFallback(look, form)
         ?? keepFoxFallback(look, form) ?? keepBadgerFallback(look, form)
-        ?? keepBattlementFallback(look, form) ?? keepWarchiefFallback(look, form);
+        ?? keepBattlementFallback(look, form) ?? keepWarchiefFallback(look, form)
+        ?? keepVaneFallback(look, form);
       if (form === 'giant') found = keepGiantPainter(look, form);
       if (form === 'elite') found = keepEliteFallback(look);
       return found ?? keepHoundFallback(look, form);
@@ -308,11 +310,10 @@ function restoreVisibility(here: Standing, slot: number, missing: ReadonlySet<nu
     if (visible && texture) textures.set(name, texture);
     else textures.delete(name);
   }
-  // A lost wind-up needn't hide a boss's other poses. Keep only painters
-  // that can use a safe resident key until the failed sheet comes back.
+  // During a partial restore Vane's fallback can pick a surviving native
+  // pose or the correct phase's resident art, rather than a different guard.
   if (!group) return;
   const ready = !json.groups![group]!.sheets.some(i => missing.has(i))
-    || (group === VANE_PART && vaneGuard(frameInfo) !== undefined)
     || (group === WARCHIEF_PART && frameInfo(`${group}/rest-1`) !== null);
   for (const l of here.groups.get(group) ?? []) {
     if (l.kind !== 'enemy') continue;
@@ -553,7 +554,9 @@ function watch(st: Staging, on: boolean): void {
 
 /** Ask for a staged group that does not stand, by its lines' own asking where it has lines (the slowing clock and the fault are `ask`'s). */
 function fetchGroup(pack: string, here: Standing, group: string): void {
-  if (here.loaded.has(group)) return;
+  // streamStage owns an outstanding download. Let its completion check
+  // the current fight before starting a decode, even across a quick Retry.
+  if (here.loaded.has(group) || stagings.get(pack)?.keeping.has(group)) return;
   const o = owedOf(here.groups.get(group)?.[0]);
   if (o) { ask(o); return; }
   here.loaded.add(group).then((stood) => { if (stood && standing.get(pack) === here) arrive(here, group); }, (e: unknown) => {
@@ -561,10 +564,18 @@ function fetchGroup(pack: string, here: Standing, group: string): void {
   });
 }
 
-// A resumed lord fight doesn't depend on defeated enemies. On a fresh
-// ride only defer bodies the pack can already paint without their sheets.
-function backgroundEarly(json: PackJson, plan: Stages, after: boolean, group: string): boolean {
-  if (json.pack !== 'la1' || !plan.early.includes(group)) return false;
+const VANE_CUTS = [
+  'p1-guard-1', 'p2-guard-1', 'p3-guard-1', 'death-6',
+  ...['p1-v1', 'p1-v2', 'p2-v2', 'p2-v3', 'p2-v6', 'p3-v2', 'p3-v4', 'p3-v5']
+    .flatMap(card => [card + '-tell-3', card + '-strike-1']),
+];
+
+// The press doesn't know the save's phase yet. Only let it skip Vane's
+// full sheets when every phase can fight on art in the base download.
+function backgroundStage(json: PackJson, plan: Stages, after: boolean, group: string): boolean {
+  if (json.pack !== 'la1') return false;
+  if (plan.late.includes(group)) return group === VANE_PART && firstCuts(json, group, VANE_CUTS);
+  if (!plan.early.includes(group)) return false;
   if (after) return true;
   if (group === STANDARD_PART) return hasStandard(json);
   if (group === WARCHIEF_PART)
@@ -572,21 +583,23 @@ function backgroundEarly(json: PackJson, plan: Stages, after: boolean, group: st
   return group === OGRE_PART && !!json.frames['first-la1/' + group + '/rest-1'];
 }
 
-function streamEarly(pack: string, st: Staging): void {
+function streamStage(pack: string, st: Staging): void {
   const { here, plan, keeping } = st;
   const { loaded } = here;
   if (typeof loaded.keep !== 'function') return;
-  for (const group of plan.early) {
-    if (!backgroundEarly(loaded.json, plan, st.last, group) || keeping.has(group)) continue;
-    if (loaded.keeps(group) && (st.last || loaded.has(group))) continue;
+  for (const group of [...plan.early, ...plan.late]) {
+    if (keeping.has(group) || !backgroundStage(loaded.json, plan, st.last, group)) continue;
+    const late = plan.late.includes(group);
+    const needed = () => late ? st.last && st.lateAsked : !st.last && st.leaving.has(group);
+    if (loaded.keeps(group) && (!needed() || loaded.has(group))) continue;
     keeping.add(group);
-    // Keep the compressed file for Retry. A late answer must not put
-    // an earlier fight back on the card after the handoff to Vane.
+    // Press, Resume and Retry share the download. Re-read the stage when
+    // it answers so the wrong fight never reaches the card.
     void loaded.keep(group).then(kept => {
       keeping.delete(group);
       if (!kept || standing.get(pack) !== here || stagings.get(pack) !== st ||
-          st.last || !st.leaving.has(group) || loaded.has(group)) return;
-      st.atOnce = true;
+          !needed() || loaded.has(group)) return;
+      if (!late) st.atOnce = true;
       fetchGroup(pack, here, group);
     }, (e: unknown) => {
       keeping.delete(group);
@@ -811,11 +824,11 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       if (all === null || plan === null) return openingGroups(json, level, all);
       const out = after(plan) ? plan.early : plan.late;
       selected = all.filter((g) => !out.includes(g));
-      return selected.filter(g => !backgroundEarly(json, plan, after(plan), g));
+      return selected.filter(g => !backgroundStage(json, plan, after(plan), g));
     };
     const keep = (json: PackJson): readonly string[] | null => {
       const plan = staged ?? planOf(json);
-      return plan === null ? null : [...plan.early, ...plan.late].filter(g => !backgroundEarly(json, plan, after(plan), g));
+      return plan === null ? null : [...plan.early, ...plan.late].filter(g => !backgroundStage(json, plan, after(plan), g));
     };
     run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, omitWallRuns(level, fresh) || (pack === SHARED && opening), controller.signal).then((loaded) => {
       if (coming.get(pack)?.run !== run) { loaded.release(); return false; }
@@ -830,7 +843,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       if (fresh && now && typeof loaded.has === 'function') {
         now.opening = { renew: true, fresh: new Set(), tick: 0, retries: new Map() };
       }
-      if (staged !== null && level !== null && now) streamEarly(pack, stage(pack, level, staged, now, after(staged)));
+      if (staged !== null && level !== null && now) streamStage(pack, stage(pack, level, staged, now, after(staged)));
       return true;
     }, (e: unknown) => {
       if (coming.get(pack)?.run === run) coming.delete(pack);
@@ -908,7 +921,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   if (st !== null && plan !== null) {
     st.leaving.clear();
     if (!after) for (const group of plan.early) st.leaving.add(group);
-    streamEarly(pack, st);
+    streamStage(pack, st);
   }
   // WHAT THIS ENTER BRINGS is due on the card at the first `tend` after its answer, before the ride's first step
   // is drawn: the word is said at the answer. Where the enter brought nothing (the played game's own order, null
@@ -917,7 +930,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   const mine = st;
   const brought = (): void => { if (mine !== null) mine.atOnce = true; };
   const named = (group: string) => (e: unknown): void => { fault(`${pack}/${group}: ${e instanceof Error ? e.message : String(e)}`); };
-  const deferred = (g: string) => plan !== null && backgroundEarly(here.loaded.json, plan, after, g);
+  const deferred = (g: string) => plan !== null && backgroundStage(here.loaded.json, plan, after, g);
   const keeps = plan === null || typeof here.loaded.keep !== 'function' ? [] : [...plan.early, ...plan.late]
     .filter(g => !deferred(g) && here.groups.has(g) && !here.loaded.keeps(g))
     .map(group => here.loaded.keep(group, tally).then(() => undefined, named(group)));
