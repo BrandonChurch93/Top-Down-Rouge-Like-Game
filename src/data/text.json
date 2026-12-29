@@ -2963,6 +2963,8 @@
     "run.result.main_menu": "MAIN MENU",
     "run.result.mount_won": "Mount won: {mount}",
     "run.result.purse": "Purse: {amount} gold",
+    "run.result.refused_head": "RIDE ENDED",
+    "run.result.refused_notice": "The results could not be loaded.",
     "run.result.retry": "RETRY",
     "run.result.survival_bonus": "{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}",
     "run.result.time": "TIME",

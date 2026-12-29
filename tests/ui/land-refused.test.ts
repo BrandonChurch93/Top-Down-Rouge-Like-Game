@@ -10,6 +10,7 @@
 // dim layer; composed, the floor fills the window and the two controls take a press.
 import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import { layoutFile, WINDOW_NAMES, windowOf } from '../app/helpers';
 import { frameOf, padOf } from '../../src/ui/binders/codex_bestiary';
 import { compose } from '../../src/ui/compose';
 import { views } from '../../src/data/index';
@@ -21,7 +22,6 @@ import { designBox, layoutWindow } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import showcase from '../../config/showcase.json';
-import { layoutFile, WINDOW_NAMES, windowOf } from '../app/helpers';
 import { judge } from './fit/measure';
 import { READS_FILES_MS } from './fit/patience';
 import { everyElement, layoutsOf } from './fit/walk';
@@ -65,6 +65,18 @@ const spokenWith = (back: string, file: LayoutFile): string[] => [HEAD, ...notic
 const spokenIn = (file: LayoutFile): string[] => spokenWith(words(BACK_KEY), file);
 
 describe('R119: the view of a land that did not load', () => {
+  it('distinguishes a missing result from a new land request made on the same screen', () => {
+    const form = FILES[0]!.file;
+    for (const result of ['victory', 'defeat']) {
+      const view = plateView(form, result, result);
+      expect(everyElement(view).map(({ el }) => said(el)).filter(Boolean)).toEqual([
+        words('run.result.refused_head'), words('run.result.refused_notice'), words(AGAIN_KEY), words('run.result.main_menu'),
+      ]);
+      expect(view.elements.filter(el => el.control).map(el => el.control)).toEqual([TRY_AGAIN, BACK]);
+      expect(everyElement(plateView(form, result, null)).map(({ el }) => said(el)).filter(Boolean)).toEqual(spokenIn(form));
+    }
+  });
+
   it('the form is carried for every family at every Text size', () => {
     expect(FILES.length).toBeGreaterThan(0);
     const families = new Set(WINDOWS.map((name) => layoutWindow(windowOf(name)).family));
