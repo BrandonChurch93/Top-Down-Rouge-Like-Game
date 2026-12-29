@@ -190,6 +190,9 @@ const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
  * age read from the world's tick in tick() and list().
  */
 interface Effect {
+  /** Highdawn projectile contact, drawn over the elemental spray at the same depth. */
+  contactR?: number;
+  floorSpray?: boolean;
   overMount?: boolean;
   shufflePose?: 'shuffleFirst' | 'shuffleSecond';
   kind: EffectKind;
@@ -3188,6 +3191,13 @@ export class SceneModel {
           // body's mid height and not a ring about its feet). Its place and its size stay the hit's place and a
           // loose thing's size. A hit on a body the state no longer holds: no form, no radius, as it was.
           const struck = enemyById(state, e.id);
+          // A killing shot can remove the body before enemyHit is delivered.
+          // Retain the last live footprint, not a line to the now-moving rider.
+          if (e.arrowWay !== undefined || cameFrom) {
+            const victim = struck?.body ?? this.moments.bodyOf(e.id);
+            if (victim === 'enemy_la8_choir_cantor' || victim === 'enemy_la8_marble_acolyte')
+              spark.contactR = struck?.radius ?? this.moments.radiusOf(e.id);
+          }
           if (struck) {
             spark.owner = e.id;
             spark.form = struck.form;
@@ -3291,6 +3301,11 @@ export class SceneModel {
         const impact = delayed ?? this.impacts.get(e.id);
         fx.angle = impact && (delayed || impact.tick === e.tick) && impact.weapon === e.weapon && impact.arrowWay !== undefined
           ? impact.arrowWay : blowAngle(state, e.pos.x, e.pos.y);
+        // The frost ring otherwise covers the entire narrow, folding body.
+        // Keep the spray behind it and the contact glint above it.
+        if (fallen && impact?.arrowWay !== undefined && impact.tick === e.tick &&
+            (fx.look === 'enemy_la8_choir_cantor' || fx.look === 'enemy_la8_marble_acolyte'))
+          fx.floorSpray = true;
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
         // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
@@ -9690,6 +9705,12 @@ export class SceneModel {
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
     it.angle = fx.angle;
+    if (fx.contactR) {
+      // Keep the feet as the depth sort point. Put the glint on the near
+      // shoulder, with less vertical travel on the foreshortened chest.
+      it.x -= .6 * fx.contactR * Math.cos(fx.angle);
+      it.y -= .3 * fx.contactR * Math.sin(fx.angle);
+    }
     if (fx.way !== undefined) it.facing = fx.way;
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
@@ -10464,7 +10485,7 @@ function burstShown(look: string, form: string): boolean {
  * that is no keg's (kegs.ts), no line's splash (isSplash) and is laid in this picture (burstShown).
  */
 function isOfBody(fx: Effect): boolean {
-  if (fx.overMount) return false;
+  if (fx.overMount || fx.floorSpray) return false;
   return fx.kind === 'spark' || (fx.kind === 'burst' && fx.line === undefined && !isKegLook(fx.look) && !isDeadFuseLook(fx.look) && !isStrayCoinLook(fx.look) && burstShown(fx.look, fx.form));
 }
 
@@ -10472,8 +10493,8 @@ function isOfBody(fx: Effect): boolean {
  * True for a line's splash at a death (list; kit/REQUESTS.md R108): a death's burst that is laid in this
  * picture (burstShown) and says a mutation line (onEvent, enemyKilled; lineAbout). Listed on the floor.
  */
-function isSplash(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
-  return fx.kind === 'burst' && fx.line !== undefined && burstShown(fx.look, fx.form);
+function isSplash(fx: Effect): boolean {
+  return fx.kind === 'burst' && (fx.line !== undefined || !!fx.floorSpray) && burstShown(fx.look, fx.form);
 }
 
 /**

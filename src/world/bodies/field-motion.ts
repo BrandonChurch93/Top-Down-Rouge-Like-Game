@@ -461,7 +461,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = 0;
       if (!quiet) stretch -= 0.08 * (1 - clamp((fall - landing) / 0.22));
     } else {
-      const drop = clamp(fall / landing);
+      // These slim Highdawn cuts otherwise stand straight through the first
+      // impact flash. Start the fold immediately, keeping the painted
+      // landing and the full fade on their original beats.
+      const struckOnDeath = dead && !quiet && item.hitAt === item.deadAt &&
+        (item.look === 'enemy_la8_choir_cantor' || item.look === 'enemy_la8_marble_acolyte');
+      const drop = struckOnDeath ? .32 + .68 * clamp(fall / landing) : clamp(fall / landing);
       const wave = (item.form === 'regular' || elite || recruit) && item.splitterAge === undefined;
       if (dead && !lord && (wave || boss) && !figure && !item.glamour && !(item.flags & FLAG.leaving)) {
         const struck = boss ? bossLethalCut(item, baseKey) : lethalAttack(item, baseKey);
@@ -494,7 +499,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
             }
           }
         }
-        if (!quiet && !(item.flags & FLAG.stunned) && fall > 0 && fall < landing) fallProgress = drop;
+        if (!quiet && !(item.flags & FLAG.stunned) && drop > 0 && fall < landing) fallProgress = drop;
       }
       lean = quiet ? 0 : -0.95 * fall * fall;
       stretch -= (quiet ? 0.12 : 0.57) * fall;
