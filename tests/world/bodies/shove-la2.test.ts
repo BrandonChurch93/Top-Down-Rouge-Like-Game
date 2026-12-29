@@ -1,10 +1,57 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { lookFor } from '../../../src/world/index';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
+import { bossFixture, enter, rideRound, until } from '../../sim/boss/helpers';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { shoveBendLA2 } from '../../../src/world/bodies/shove-la2';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+it('rakes the Giant Treant’s root club into the first live cone without dragging the shield', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const field = { ...pack, frames: Object.fromEntries(Object.entries(pack.frames)
+    .filter(([key]) => key.startsWith('field-la2/'))) };
+  hold(field);
+  onTestFinished(() => drop(field));
+  const f = bossFixture({ level: 'LA2.4' }), body = enter(f, 0);
+  const scene = new SceneModel(), { state } = f;
+  const ring = state.boss!.ring!;
+  let loaded = false;
+  until(f, () => {
+    const hazard = state.hazards.find(h => h.ownerId === body.id && h.attack === 'Giant Shield Shove');
+    if (!hazard || hazard.shape.kind !== 'sector') {
+      rideRound(f, 1.25, Math.atan2(ring.y-body.pos.y, ring.x-body.pos.x));
+      return false;
+    }
+    scene.tick(state, []);
+    const row = scene.list(state, 1).find(q => q.kind === 'enemy' && q.id === body.id)!;
+    const live = hazard.phase === 'live', angle = hazard.shape.dir;
+    if (!live && state.clock.tick !== body.act!.until-1) return false;
+    const { sink } = recorder(0, state.clock.tick);
+    let aimed = false;
+    sink.picture = (key, x, y, w, h, rot, _tint, alpha, _ax, _ay, _add, _cut, bend) => {
+      if (!key.startsWith('field-la2/') || !alpha) return;
+      expect(key).toBe('field-la2/enemy_la2_barkskin_treant_' + (live ? 'strike' : 'tell'));
+      expect(w * Math.cos(angle)).toBeGreaterThan(0);
+      const points = bend?.pins?.points;
+      for (const p of points ?? []) {
+        if (p.u > .7 || p.v === 1) expect(Math.hypot(p.du,p.dv)).toBe(0);
+        if (p.u < .35 && p.v > .55) {
+          const along = p.du*w*Math.cos(angle-rot) + p.dv*h*Math.sin(angle-rot);
+          if (live ? along > .05 : along < -.05) aimed = true;
+        }
+      }
+    };
+    lookFor('enemy', row.look, row.form)!(row, sink);
+    if (live) expect(aimed, row.card + ' ' + row.state).toBe(true);
+    else loaded = aimed;
+    return live;
+  }, 'first Giant Shield Shove contact');
+  expect(loaded).toBe(true);
+});
 
 it('braces through a held shove, punches on the original bearing and drops guard without sliding the feet', () => {
   const bed = makeBed();
