@@ -7475,6 +7475,11 @@ export class SceneModel {
       }
     }
     if (printed) it.mark = printed.kind;
+    // The flock owns a damaging band, so its tell arrives as a hazard rather
+    // than a director warning. Show the crossing train, not a boss's fill.
+    if (h.phase === 'tell' && h.owner === 'enemies' && h.attack === 'Crow Sweep' && printed?.kind === 'stampede') {
+      it.mark = 'chevronTrain';
+    }
     // An aura about the body that made it (kinds.ts, AURA_MARK): where its line begins is said once his small
     // bar is listed (auraBegins), so the hazard and its maker are kept for this picture alone.
     if (printed && markFamilyOf(printed.kind) === AURA_MARK && s.kind === 'circle' && h.owner === 'enemies' && h.ownerId >= 0) this.auras.push(h.id, h.ownerId);
