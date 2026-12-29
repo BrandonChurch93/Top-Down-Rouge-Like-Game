@@ -12,6 +12,7 @@ import type { PictureSink } from '../../scenes/level/table';
 import { flareShare, paintUnder } from './flare';
 import { effects } from './said';
 import { flailHand, lanceGrip, riderPlan } from '../rider/index';
+import { mountedSource } from '../rider/outfit-source';
 import { drawLinks, FLAIL_SOCKET } from '../rider/flail-links';
 import { clamp01, thrown, LANCE, lanceOutL } from './lance-reach';
 import type { FrameBook, SettingsOf } from './steel';
@@ -91,7 +92,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     // Raise only the active steel to saddle height. The ground band and
     // afterimage remain the actual lane and never follow the next aim.
     const rider = item.lanceRider;
-    const seat = rider || !tip || !body || !after ? book('rider/knight') : null;
+    const seat = rider || !tip || !body || !after ? book('rider/knight') ?? mountedSource('rider/knight') : null;
     const grip = rider && seat && lanceGrip(rider, sink, seat);
     // All live thrusts hit the cap immediately. Measure from the ground along the
     // aim axis, keeping the shaft parallel to the mounted lance at the glove.

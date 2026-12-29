@@ -1,6 +1,6 @@
 import { CanvasSource, ImageSource, Texture } from 'pixi.js';
 import { textureImage } from '../../core/texture-image';
-import { mountedSource, outfitSource } from './outfit-source';
+import { mountedFrame, mountedSource, outfitSource } from './outfit-source';
 import { splitLance } from './lance-cut';
 import { dropStarter, loadDrop } from './fall-weapon';
 import { frame } from '../index';
@@ -165,7 +165,8 @@ export class RiderOutfit {
     const glove = name === 'rider/knight-gauntlet';
     const split = shaft || glove || name.endsWith('knight-grip');
     const sourceKey = split ? name.replace(/(?:lance-shaft|knight-grip|knight-gauntlet)$/, 'knight') : name;
-    if (split) original = frame(sourceKey);
+    // The cuts below read outfitSource(original) even when the atlas is unavailable.
+    if (split) original = frame(sourceKey) ?? mountedFrame(sourceKey);
     const storm = name.startsWith('gryphon-storm/') ? name.split('/') : undefined;
     const feather = storm?.[2] ?? (name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined);
     if (feather) original = frame(GRYPHON + '/' + feather);
