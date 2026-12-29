@@ -2663,7 +2663,7 @@ export class SceneModel {
             }
             // A lethal point-blank hit has already removed the target from
             // aimable. Lower only the shaft that struck, not its volley mates.
-            if (sh.weapon === 'longbow' && events.some(e => e.type === 'enemyHit' && e.weapon === sh.weapon &&
+            if (events.some(e => e.type === 'enemyHit' && e.weapon === sh.weapon &&
               e.arrowWay !== undefined && Math.cos(e.arrowWay - it.angle) > 1 - 1e-10)) span = step;
             seen.bow = { ...grip, span: Math.max(step, span), x0, y0, coverAt };
           }
@@ -6938,7 +6938,7 @@ export class SceneModel {
           const travel = Math.hypot(shot.x2 - x0, shot.y2 - y0);
           const lift = span > 0 ? Math.max(0, 1 - travel / span) : 0;
           const share = coverAt === undefined ? lift : Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L));
-          if (share > 0 || shot.look === 'longbow') shot.bowLaunch = shot.stateSince === now
+          shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share, travel }
             : { x, y, share, travel };
         }
