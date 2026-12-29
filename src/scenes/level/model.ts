@@ -13,6 +13,7 @@ import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
+import { huntRise } from '../../sim/weapons/storm_falcons';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
 import {
@@ -2623,7 +2624,8 @@ export class SceneModel {
         seen.dy = it.y - py;
         // The Hunt dives from an orbiting perch, not the rider. Keep the
         // final approach while the strike stays put and the rider moves on.
-        if (sh.weapon === 'the_wild_hunt' && sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
+        if ((sh.weapon === 'the_wild_hunt' || (sh.weapon === 'storm_falcons' && state.build.weapons[sh.slot]?.item === 'the_wild_hunt')) &&
+            sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
             sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
           it.falconApproach = Math.atan2(seen.dy, seen.dx);
         }
@@ -7164,6 +7166,14 @@ export class SceneModel {
         it.keptUntil = it.endAt + this.keptAfter(seen!.item);
       } else {
         it.t = span > 0 ? clamp01((now + a - (sh.from - off)) / span) : 1;
+      }
+      if (!ended && sh.phase === SHAPE_TELL && (sh.weapon === 'the_wild_hunt' || sh.weapon === 'storm_falcons')) {
+        const rise = huntRise(state, sh);
+        if (rise) {
+          it.state = 'rise';
+          it.t = clamp01((now + a - sh.from) / (rise.flyAt - sh.from));
+          it.angle = Math.atan2(rise.target.y - it.y, rise.target.x - it.x);
+        }
       }
       if (reach) it.state = SHAPE_REACH;
     }
