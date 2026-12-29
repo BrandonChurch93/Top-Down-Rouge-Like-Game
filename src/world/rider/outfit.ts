@@ -1,4 +1,4 @@
-import { CanvasSource, Texture } from 'pixi.js';
+import { CanvasSource, ImageSource, Texture } from 'pixi.js';
 import { outfitSource } from './outfit-source';
 import { splitLance } from './lance-cut';
 import { dropStarter, loadDrop } from './fall-weapon';
@@ -97,6 +97,7 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
 // Local to one level view. A frame is dressed once, never once per draw or
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
+  private readonly bells = new Map<string, { image: HTMLImageElement; texture?: Texture }>();
   private starter: string | undefined;
   private drop: ReturnType<typeof loadDrop>;
   private helmet: ReturnType<typeof loadPlate>;
@@ -120,6 +121,17 @@ export class RiderOutfit {
   }
 
   frame(name: string, original: Texture | null): Texture | null {
+    if (name === 'rider/thunder_bell' || name === 'rider/evolved_doom_bell') {
+      if (typeof Image === 'undefined') return null;
+      let bell = this.bells.get(name);
+      if (!bell) {
+        bell = { image: new Image() };
+        bell.image.src = 'assets/items/' + name.slice('rider/'.length) + '.webp';
+        this.bells.set(name, bell);
+      }
+      if (!bell.image.complete || !bell.image.naturalWidth) return null;
+      return bell.texture ??= new Texture({ source: new ImageSource({ resource: bell.image }), label: name });
+    }
     // Virtual cuts share the base sheet and its lifetime. Cache them like
     // armour so neither turning nor thrusting reads back pixels per frame.
     const shaft = name.endsWith('/lance-shaft') || name === 'rider/edge-lance-shaft';
@@ -177,6 +189,8 @@ export class RiderOutfit {
   }
 
   clear(): void {
+    for (const bell of this.bells.values()) bell.texture?.source.unload();
+    this.bells.clear();
     // Pooled sprites and cut windows can still reference a previous source.
     for (const copy of this.copies.values()) copy.dressed.source.unload();
     this.copies.clear();
