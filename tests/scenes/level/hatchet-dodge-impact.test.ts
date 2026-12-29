@@ -2,6 +2,83 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
+import { weaponLines } from '../../../src/world/effects/index';
+import { HATCHETS } from '../../../src/world/effects/hatchets';
+import pack from '../../../public/assets/common/pack.json';
+import type { InputBody } from '../../../src/sim/index';
+
+it('separates the airborne fan at Collect from the first Wildfire burst on a moving foe', () => {
+  const look = 'cinder_hatchets', start = firstRideStart(), facts = factsOf(look)!;
+  const sim = createSim({ ...start, firstRun: false, level: 'LA1.3', poolUnlocks: [look],
+    loadout: { ...start.loadout, starter: look } }, 1, 'computer', buildModules());
+  const { state, ctx, data, modules } = sim;
+  for (let i = 1; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, look);
+  modules.cards.grant(state, ctx, facts.relic);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: InputBody[] = []) => {
+    const { events } = sim.step([{ type: 'face', side: 1, x: 1000, y: 0 }, ...inputs]);
+    scene.tick(state, events);
+    return events;
+  };
+  const { x, y } = state.rider.pos;
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: x + 4.8, y }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  for (let i = 0; i < ctx.ticks(.5) && !state.shapes.some(s => s.weapon === look && s.shape.kind === 'capsule'); i++) step();
+  modules.chests.drop(state, ctx, { x, y }, 'elite');
+  step();
+  for (let i = 0; i < ctx.ticks(4); i++) {
+    const o = state.run.overlay;
+    if (o?.kind !== 'chest') throw Error('expected chest');
+    if (state.run.gateTick < o.inputFrom) step();
+    else if (o.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (o.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]);
+    else break;
+  }
+  step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  expect(state.build.weapons[0]!.form).toBe('evolved');
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === look)!.painter;
+  let old = false;
+  const contacts: { x: number; y: number }[] = [];
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    const events = step();
+    const rows = scene.list(state, 1);
+    for (const e of events) {
+      if (e.type !== 'enemyHit' || e.id !== foe.id || e.weapon !== look || e.kind === 'status') continue;
+      if (e.amount === 12) {
+        old = true;
+        expect(rows.some(r => r.kind === 'number')).toBe(false);
+      } else if (e.amount === 14) {
+        contacts.push({ ...e.pos });
+        expect(rows.some(r => r.kind === 'number')).toBe(true);
+        const blade = rows.find(r => r.look === look && r.shape === 'capsule' && r.form === 'evolved' &&
+          Math.abs(Math.atan2(r.y2 - r.y, r.x2 - r.x) - e.arrowWay!) < 1e-5)!;
+        const distances: number[] = [];
+        const lift = data.number('shot_flight_height_L') * HATCHETS.low;
+        paint(blade, { now: state.clock.tick + 1, add() {}, picture(key, x, y) {
+          if (key === 'fx-hatchet/flight') distances.push(Math.hypot(x - e.pos.x, y + lift - e.pos.y));
+        } });
+        expect(distances[0]).toBeLessThanOrEqual(foe.hurtRadius + blade.size);
+      }
+    }
+    const circles = rows.filter(r => r.look === look && r.shape === 'circle');
+    if (!circles.length) continue;
+    expect(old).toBe(true);
+    for (const circle of circles) {
+      expect(foe.pos.x).not.toBe(circle.x);
+      const blasts: { x: number; y: number }[] = [];
+      paint(circle, { now: state.clock.tick + 1, add() {}, picture(key, x, y) {
+        if (key === 'fx-fireball/blast') blasts.push({ x, y });
+      } });
+      expect(contacts).toContainEqual(blasts[0]);
+      expect(events.some(e => e.type === 'weaponFired' && e.weapon === look && e.beat === 'burst' &&
+        e.pos.x === blasts[0]!.x && e.pos.y === blasts[0]!.y)).toBe(true);
+    }
+    return;
+  }
+  throw Error('missing first Wildfire burst');
+});
 
 it.each([false, true])('keeps impact cues on the thrown fan while dodging (Wildfire: %s)', evolved => {
   const look = 'cinder_hatchets', start = firstRideStart();
