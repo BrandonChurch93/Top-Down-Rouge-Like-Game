@@ -219,6 +219,12 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
         const away = hypot(state.rider.pos.x - empty.x, state.rider.pos.y - empty.y);
         if (away > ctx.data.number('bellcaptain.clapper.range_L')) return false;
         own.rung = true;
+        // Weapons hit after the Captain moves. A final-tick hit needs one
+        // more beat update: expiry otherwise runs before beatTick can open
+        // him. Only keep the pending handoff, never extend the hit window.
+        const bag = warlordOwn(fight);
+        if (bag.inter?.name === EMPTY_BANK_CLAPPER && bag.inter.part === 'recovery' &&
+            bag.until === state.clock.tick + 1) bag.until++;
         // "the rider hits the clapper of the empty bank inside its 2.0 s window" (game-plan/sound/cues.tsv,
         // B146): the tick the hit counts.
         sayMoment(ctx, body, 'B146');
