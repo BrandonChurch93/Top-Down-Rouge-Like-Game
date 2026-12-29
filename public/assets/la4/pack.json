@@ -3747,6 +3747,21 @@
    ],
    "lies": "flat"
   },
+  "props-la4/roc_drum": {
+   "sheet": 6,
+   "x": 287,
+   "y": 198,
+   "w": 110,
+   "h": 99,
+   "wL": 1.11636,
+   "hL": 1.004725,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/props-la4/original/PR4.png"
+   ],
+   "lies": "flat"
+  },
   "props-la4/long": {
    "sheet": 6,
    "x": 287,
