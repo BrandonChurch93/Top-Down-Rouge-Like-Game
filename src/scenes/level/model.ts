@@ -2647,9 +2647,10 @@ export class SceneModel {
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
-        // The Hunt dives from an orbiting perch, not the rider. Keep the
-        // final approach while the strike stays put and the rider moves on.
-        if ((sh.weapon === 'the_wild_hunt' || (sh.weapon === 'storm_falcons' && state.build.weapons[sh.slot]?.item === 'the_wild_hunt')) &&
+        // Hold the dive direction through impact. Only the Hunt needs it
+        // in flight too, to carry the rising bird through release.
+        if ((sh.weapon === 'the_wild_hunt' || (sh.weapon === 'storm_falcons' &&
+            (!sh.flight || state.build.weapons[sh.slot]?.item === 'the_wild_hunt'))) &&
             sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
             sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
           it.falconApproach = Math.atan2(seen.dy, seen.dx);
@@ -2920,7 +2921,8 @@ export class SceneModel {
         // A piercing pass, Sunderlance tip burst or orbiting head can hit
         // across the rider's bearing. Keep the lethal contact's direction.
         if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
-            e.weapon === FLAIL_LOOK || e.weapon === 'rime_glaive' || e.weapon === 'knight_lance' || e.weapon === CHARGE_LOOK) {
+            e.weapon === FLAIL_LOOK || e.weapon === 'rime_glaive' || e.weapon === 'knight_lance' ||
+            e.weapon === CHARGE_LOOK || e.weapon === 'storm_falcons') {
           for (let i = this.tickEvents.length - 1; i >= 0; i--) {
             const hit = this.tickEvents[i]!;
             if (hit.type !== 'enemyHit' || hit.tick !== e.tick || hit.id !== e.id || hit.weapon !== e.weapon) continue;

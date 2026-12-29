@@ -7,7 +7,7 @@
 // Evolved (Storm Eagles): each dive calls lightning, a share of the dive's damage on every foe round the
 // target. Quiver adds falcons; Area sizes the strike and the lightning; Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each dive.
-import { atan2, cos, hypot, sin } from '../../core/math';
+import { atan2, cos, hypot, PI, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec, WeaponShape } from '../contract/index';
 import {
@@ -157,9 +157,8 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
   // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
   // the place the falcon came in from on the tick it struck, as the Longbow's arrow. To undo: this `from`.
   const from: Vec = { x: d.fromX, y: d.fromY };
-  // The Hunt's bird and shafts can arrive from different sides. Keep the
-  // final approach for every foe caught during this bird's strike.
-  const arrowWay = f.id === 'the_wild_hunt' && (d.x !== from.x || d.y !== from.y)
+  // Keep the final approach for the target and every wing clip.
+  const arrowWay = d.x !== from.x || d.y !== from.y
     ? atan2(d.y - from.y, d.x - from.x) : undefined;
   const struck: Enemy[] = [];
   // Its target first, then the others in its circle, the nearer to its centre first.
@@ -184,7 +183,11 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // target"): the lightning's circle, live on this one tick.
     flash(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius });
     for (const e of foes(f.state).filter((b) => inCircle(b, d.x, d.y, d.boltRadius)).sort(byNearThenOld(d))) {
-      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null });
+      // The bolt falls straight down at its centre and flashes outward
+      // around it. It still has no ground origin for a guard.
+      const dx = e.pos.x - d.x, dy = e.pos.y - d.y;
+      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null,
+        arrowWay: dx || dy ? atan2(dy, dx) : PI / 2 });
       if (!struck.includes(e)) struck.push(e);
     }
   }
