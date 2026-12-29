@@ -1769,7 +1769,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewOutline(card, into, n, w);
-    else if (card.kind === 'lane' && it.state === 'cinderCrossPreview') previewOutline(card, into, n, w);
+    else if (card.kind === 'lane' && it.state === 'crossSwoopPreview') previewOutline(card, into, n, w);
     else if (patch) {
       const age = spentOf(it, sink);
       paintPatch(card, age, into, strikesNow(it, sink), tol, about);
@@ -2116,7 +2116,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
  */
 export function hazard(it: WorldItem, sink: WorldSink): void {
   // The over-body edge passes would redraw the dashed preview as solid.
-  if ((it.edges || it.line) && (firstLightPreview(it) || it.state === 'cinderCrossPreview')) return;
+  if ((it.edges || it.line) && (firstLightPreview(it) || it.state === 'crossSwoopPreview')) return;
   // `edges` before `line`: the item with both is the edges' listing (the contract, WorldItem.edges).
   if (it.edges) {
     edgesOf(it, sink);
