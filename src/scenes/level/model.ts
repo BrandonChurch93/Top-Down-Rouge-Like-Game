@@ -2181,7 +2181,7 @@ export class SceneModel {
     // own, for the length of the fan's cue: its place, its size and the id of its hanging item, the tick, and
     // the way from the Moth to it (kinds.ts, the PICKS (a) and (b) there).
     if (worldNew) {
-      const fanned = this.dustClouds.tick(state.boss, now, () => this.nextEffectId++);
+      const fanned = this.dustClouds.tick(state.boss?.stage === 'fight' ? state.boss : null, now, () => this.nextEffectId++);
       if (fanned !== null) {
         const moth = state.boss === null ? undefined : enemyById(state, state.boss.enemyId);
         const fx = this.add('ring', RING_DUST_CLOUD, flashTick, this.fanLife, fanned.x, fanned.y, 0, 0, fanned.r, 0, 0, false);
@@ -5490,11 +5490,12 @@ export class SceneModel {
     // fightGrounds asks: no stand-in look).
     // By the PICK (e) of kinds.ts at RING_DUST_CLOUD (no line orders the cloud with the splash, the Level Up ring and the two dusts; kinds.ts, (e)
     // there): after them, under the knight's weapons' shapes. To undo: move these lines.
-    if (dustCloudPainted()) {
+    // A final kill retains the dead fight through the clear. Neither the
+    // search cloud nor an unfinished fan is shelter once the Moth is gone.
+    if (fight?.stage === 'fight' && this.landCode === 'LA7' && dustKept(fight) && dustCloudPainted()) {
       // Dust Ball breaks at impact, before the harmless hanging cloud exists.
       // Keep its fragments underneath the entire Landing ring, even on a miss.
-      if (fight && this.landCode === 'LA7' && dustKept(fight) &&
-          lookFor('ring', 'dustBall', '') !== lookFor('ring', '', '')) {
+      if (lookFor('ring', 'dustBall', '') !== lookFor('ring', '', '')) {
         for (const h of state.hazards) {
           if (h.owner !== 'boss' || h.card !== 'S2' || h.phase !== 'live' || h.shape.kind !== 'circle' ||
               now < h.liveAt || now >= h.endAt) continue;
@@ -5504,7 +5505,7 @@ export class SceneModel {
           if (this.reduceMotion) burst.flags = FLAG.reduceMotion;
         }
       }
-      if (fight) this.dustCloudsHang(fight, now, a);
+      this.dustCloudsHang(fight, now, a);
       for (const fx of this.effects) if (isDustCloud(fx)) this.effect(fx, flashNow, a, rx, ry);
     }
     // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
