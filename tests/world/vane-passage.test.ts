@@ -28,15 +28,22 @@ it('keeps the Pike Wall aisle and the occupied breach clear into Vane’s third 
     r.step(target);
     scene.tick(r.state, r.events.slice(start));
     const pics = pictures();
+    const hole = scene.list(r.state, .5).find(q => q.what === 'pikes' && q.state === 'passing')?.hole;
     for (const p of pics) {
       const x = p.x - ring.x;
       expect(Math.abs(x) - p.sx * (x > 0 ? p.ax! : 1 - p.ax!)).toBeGreaterThanOrEqual(1.05 - 1e-6);
+      if (hole) {
+        const edge = p.sx * (p.x > hole.x ? p.ax! : 1 - p.ax!);
+        expect(Math.abs(p.x - hole.x) - edge, p.frame).toBeGreaterThanOrEqual(hole.size2 - 1e-6);
+      }
     }
     return pics;
   };
   let stood = false;
   for (let i = 0; i < 120 && !stood; i++) stood = step().some(p => p.frame.endsWith('/stand-1'));
   expect(stood).toBe(true);
+  target.x += 1;
+  for (let i = 0; i < 9; i++) step();
   const opening = scene.list(r.state, 1).find(q => q.what === 'pikes' && q.state === 'passing')!.hole!;
   expect(opening.x).toBeGreaterThan(ring.x + 1.05);
   r.strike();
