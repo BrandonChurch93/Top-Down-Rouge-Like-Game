@@ -216,10 +216,8 @@ function streamKeep(here: Standing, level: string, groups: readonly string[], fr
 const waiting = new Map<string, Line[]>();
 /** The packs whose textures stand, and the lines each one put into the register. */
 const standing = new Map<string, Standing>();
-/** The packs on their way: `enter` twice is one load. */
-const coming = new Map<string, Promise<boolean>>();
-/** The count of each pack's load that is on its way: a later asking of the same pack reads from it what is still to come (the door's `coming`). */
-const loading = new Map<string, Tally>();
+/** A second enter joins this flight, including its byte count. Only explicit Back cancels it. */
+const coming = new Map<string, { run: Promise<boolean>; count: Tally; controller: AbortController }>();
 const textures = new Map<string, Texture>();
 
 /**
@@ -740,14 +738,14 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * ride that has not begun: a staged level is loaded in its first stage. A state: in the stage that state
  * stands in. A level that is not staged is loaded the same whatever is handed.
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false, preload?: AbortController): Promise<boolean> {
   const here = standing.get(pack);
   if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown, tally, ride);
   if (!canLoad()) return Promise.resolve(false);
-  let run = coming.get(pack);
+  let run = coming.get(pack)?.run;
   if (!run) {
     const count: Tally = tally ?? countBytes();
-    const over = (): void => { if (loading.get(pack) === count) loading.delete(pack); };
+    const controller = preload ?? new AbortController();
     // the stages of the level in this pack, where it has any and a ride is handed; `after`: the ride stands in the last
     const planOf = (json: PackJson): Stages | null => (level === null || ride === undefined ? null : stagesOf(json, level, shown));
     const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
@@ -767,9 +765,8 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     };
     // every staged group's files are kept packed for the level's stay: the turn and the way back ask the net for nothing
     const keep = (json: PackJson): readonly string[] | null => { const plan = planOf(json); return plan === null ? null : [...plan.early, ...plan.late]; };
-    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, omitWallRuns(level, fresh) || (pack === SHARED && opening)).then((loaded) => {
-      over();
-      if (coming.get(pack) !== run) { loaded.release(); return false; }
+    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, omitWallRuns(level, fresh) || (pack === SHARED && opening), controller.signal).then((loaded) => {
+      if (coming.get(pack)?.run !== run) { loaded.release(); return false; }
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
@@ -783,9 +780,12 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       }
       if (staged !== null && level !== null && now) stage(pack, level, staged, now, after(staged));
       return true;
-    }, (e: unknown) => { over(); if (coming.get(pack) === run) coming.delete(pack); throw e; });
-    coming.set(pack, run);
-    loading.set(pack, count);
+    }, (e: unknown) => {
+      if (coming.get(pack)?.run === run) coming.delete(pack);
+      if (controller.signal.aborted) return false;
+      throw e;
+    });
+    coming.set(pack, { run, count, controller });
     return run;
   }
   // a load on its way for another asking: when it stands, the pack is brought to this level's groups
@@ -885,7 +885,6 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
 /** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */
 export function leave(pack: string): void {
   coming.delete(pack);
-  loading.delete(pack);
   const st = stagings.get(pack);
   if (st) { watch(st, false); stagings.delete(pack); }
   const here = standing.get(pack);
@@ -996,6 +995,8 @@ export interface WorldDoor {
    * a recording is the same byte for byte. For a level that is not staged the third thing changes nothing.
    */
   enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean, start?: RunStart): Promise<boolean>;
+  /** Back during a press: detach the unfinished requests, never the standing land or its textures. */
+  cancelPending?(level: string): void;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL; the contract of the call). Called by the one who holds the
    * renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card is
@@ -1130,8 +1131,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   paint('la3', 'prop', 'committed-landing', ANY, paintCommittedLanding);
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
-  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride, manifest, opening).catch((e: unknown) => {
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false, preload?: AbortController): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride, manifest, opening, preload).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
@@ -1146,7 +1147,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   /** A count for this enter's asking of a pack; a load of the pack on its way from before is read from where it stands now. */
   const countOf = (pack: string, parts: Part[]): Tally | null => {
     if (!packs.includes(pack)) return null;
-    const on = coming.has(pack) ? loading.get(pack) : undefined;
+    const on = coming.get(pack)?.count;
     if (on) parts.push({ tally: on, from: on.come, fromBytes: on.bytes?.come ?? 0 });
     const mine: Tally = countBytes();
     parts.push({ tally: mine, from: 0, fromBytes: 0 });
@@ -1155,6 +1156,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   /** The files asked of the net ahead of their load (`warm`, `ahead`), and the packs' lists `warm` asked for, by the pack's folder. */
   const fetched = new Set<string>();
   const lists = new Map<string, Promise<PackJson | null>>();
+  const preloads = new Map<string, AbortController>();
   /** The level warmed last and not entered since: the sheets its warming asked for (null until its list answers), and the most bytes said of them. */
   interface Warmed { level: string; files: { url: string; bytes: number | null }[] | null; said: number }
   let warmed: Warmed | null = null;
@@ -1195,7 +1197,11 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     return [EARNED_MOUNTS, ...LATER_FX].filter(group =>
       here.groups.has(group) && !here.loaded.has(group) && need(group, here.loaded.json) === 'required');
   };
-  const completeCommon = async (parts: Part[], need: CommonNeed): Promise<boolean> => {
+  // Multiple normal presses may share a flight. Back is the boundary after
+  // which an old continuation must not start or forget a successor's files.
+  let cancellations = 0;
+  const completeCommon = async (parts: Part[], need: CommonNeed, turn: number): Promise<boolean> => {
+    if (turn !== cancellations) return false;
     const here = standing.get(SHARED);
     if (!here) return true;
     // Start these alongside the land, never on the ride's critical path.
@@ -1210,12 +1216,13 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
         // A cold earned ride missed the Destrier's after-control warm.
         // Decode its one download from kept bytes so a reset works offline.
         if (group === EARNED_MOUNTS && need !== allCommon && typeof createImageBitmap === 'function') {
-          if (!await here.loaded.keep(group, count) || standing.get(SHARED) !== here) return false;
+          if (!await here.loaded.keep(group, count) || turn !== cancellations || standing.get(SHARED) !== here) return false;
         }
-        if (!await here.loaded.add(group, count) || standing.get(SHARED) !== here) return false;
+        if (!await here.loaded.add(group, count) || turn !== cancellations || standing.get(SHARED) !== here) return false;
         arrive(here, group);
         return true;
       } catch (e) {
+        if (turn !== cancellations || standing.get(SHARED) !== here) return false;
         here.loaded.forget(group);
         fault(`${SHARED}/${group}: ${e instanceof Error ? e.message : String(e)}`);
         return false;
@@ -1229,12 +1236,14 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     // groups as the press. A Title preload has no start to complete yet.
     common: (starter, start) => {
       if (!start || starter) return shared(null, starter);
+      const turn = cancellations;
       const need = commonFor(start);
       selectCommon(need);
-      return shared(null, true).then(ok => ok && completeCommon([], need));
+      return shared(null, true).then(ok => ok && completeCommon([], need, turn));
     },
     enter: (level, shown, ride, opening, start) => {
       const land = packOf(level);
+      const turn = cancellations;
       const parts: Part[] = [];
       asking = { level, parts };
       // the enter's own count says the bytes from here on
@@ -1243,8 +1252,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       // manifests and their compressed sheets; retries need a fresh list.
       const dir = `${base}${land}/`;
       const manifest = import.meta.env?.LOCAL_PLAY ? lists.get(dir) : undefined;
-      if (import.meta.env?.LOCAL_PLAY) lists.clear();
-      else lists.delete(dir);
+      const preload = preloads.get(dir);
+      if (import.meta.env?.LOCAL_PLAY) { lists.clear(); preloads.clear(); }
+      else { lists.delete(dir); preloads.delete(dir); }
       const starter = level === 'LA1.1' && ((opening && ride === null) ||
         (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
           ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier' &&
@@ -1253,8 +1263,30 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const need = starter ? deferCommon : commonFor(ride?.meta?.start ?? start);
       selectCommon(need);
       const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), need !== allCommon);
-      const ready = common.then(() => starter || completeCommon(parts, need));
-      return Promise.all([ready, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([held, stood]) => held && stood);
+      const ready = common.then(() => starter || completeCommon(parts, need, turn));
+      const field = quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening, preload);
+      return Promise.all([ready, field]).then(([held, stood]) => turn === cancellations && held && stood);
+    },
+    cancelPending: (level) => {
+      if (asking?.level !== level) return;
+      cancellations++;
+      asking = null;
+      if (warmed?.level === level) warmed = null;
+      const dir = `${base}${packOf(level)}/`;
+      lists.delete(dir);
+      preloads.get(dir)?.abort();
+      preloads.delete(dir);
+      for (const pack of of(level)) {
+        const pending = coming.get(pack);
+        if (!pending || standing.has(pack)) continue;
+        // Detach before abort: a same-frame re-press must start fresh.
+        coming.delete(pack);
+        if (pack === SHARED) first = null;
+        pending.controller.abort();
+      }
+      const here = standing.get(SHARED);
+      if (here && pendingCommon(currentNeed).includes(EARNED_MOUNTS) && !here.loaded.keeps(EARNED_MOUNTS))
+        here.loaded.forget(EARNED_MOUNTS);
     },
     leave: (level) => {
       const pack = packOf(level);
@@ -1359,9 +1391,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     warm: (level, shown) => {
       const pack = packOf(level);
       if (pack === SHARED || !packs.includes(pack) || !canLoad() || coming.has(pack)) return;
+      const folder = `${base}${pack}/`;
       if (import.meta.env?.LOCAL_PLAY) {
         // Drop a superseded selection even if its list is still in flight.
-        for (const dir of lists.keys()) if (dir !== `${base}${pack}/`) lists.delete(dir);
+        for (const dir of preloads.keys()) if (dir !== folder) { lists.delete(dir); preloads.delete(dir); }
       }
       const here = standing.get(pack);
       const mine: Warmed = { level, files: null, said: 0 };
@@ -1372,8 +1405,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (!here) {
         warmed = mine;
         const opening = omitWallRuns(level);
+        const controller = preloads.get(folder) ?? new AbortController();
+        preloads.set(folder, controller);
         warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
-          !!import.meta.env?.LOCAL_PLAY && opening, opening);
+          !!import.meta.env?.LOCAL_PLAY && opening, opening, controller.signal);
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
