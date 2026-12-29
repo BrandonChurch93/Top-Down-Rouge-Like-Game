@@ -6,10 +6,39 @@ import { liveBoxFront, liveCapsuleFront } from '../../../src/world/marks/live-bo
 import { paintNumbers } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { inPart, item, recorder } from './raster';
+import { makeBed } from '../../sim/enemies/driver';
+import { SceneModel } from '../../../src/scenes/level/model';
 
 const n = paintNumbers();
 const w = widths(n, 0.02);
 const hurt = settingNumber('rider_hurt_radius_L');
+
+it('keeps the Dawn Lancer crest on the leading edge as the launch box lengthens', () => {
+  const bed = makeBed(undefined, undefined, 'LA8.4');
+  const { state } = bed;
+  const lancer = bed.put('enemy_la8_dawn_lancer', 'regular', { x: .15, y: 2.5 });
+  const scene = new SceneModel();
+  const axes = new Set<string>();
+  for (let i = 0; i < 200 && axes.size < 2; i++) {
+    bed.step();
+    scene.tick(state, bed.events.splice(0));
+    const hit = state.hazards.find(h => h.ownerId === lancer.id && h.phase === 'live');
+    if (!hit || hit.shape.kind !== 'box') continue;
+    expect(lancer.act?.dir).toEqual({ x: 0, y: -1 });
+    const row = scene.list(state, 1).find(q => q.kind === 'hazard' && q.id === hit.id && !q.line && !q.edges)!;
+    expect(row.contactLand).toBe('LA8');
+    const box = hit.shape;
+    const short = Math.abs(box.hx) > Math.abs(box.hy);
+    axes.add(short ? 'across' : 'along');
+    const { sink, parts } = recorder(.02, state.clock.tick);
+    expect(liveBoxFront(row, { kind: 'lane', x: .15, y: 2.5, x2: .15, y2: 0, r: .375 }, sink, n, w)).toBe(true);
+    const crest = parts.at(-1)!;
+    expect(crest.x).toBeCloseTo(box.x);
+    expect(crest.y - crest.sx/2).toBeCloseTo(box.y - (short ? box.w : Math.abs(box.hy)));
+    expect(crest.sy).toBeCloseTo(2 * (short ? Math.abs(box.hx) : box.w));
+  }
+  expect(axes.size).toBe(2);
+});
 
 it.each([0.12, 5, 10])('D2 shows only the current bank and rider contact at %s L', front => {
   const from = { x: 3, y: 8 };
