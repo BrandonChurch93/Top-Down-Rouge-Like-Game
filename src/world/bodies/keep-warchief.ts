@@ -6,6 +6,7 @@ import { WARCHIEF_PART, warchiefBody } from './big/warchief';
 
 const native = WARCHIEF_PART + '/';
 const command = 'command-la1/' + native;
+const first = 'first-la1/' + native;
 let resident: WorldPainter | undefined;
 let dedicated: WorldPainter | undefined;
 
@@ -24,7 +25,10 @@ function cut(key: string): string {
 }
 
 function mapped(name: string): string {
-  return name.startsWith(native) ? 'command-la1/' + name : name;
+  if (!name.startsWith(native)) return name;
+  if (name === native + 'roar-tell-1') return first + 'rest-1';
+  const full = 'command-la1/' + name;
+  return frameInfo(full) ? full : 'first-la1/' + name;
 }
 
 function commandPainter(): WorldPainter {
@@ -35,7 +39,14 @@ function commandPainter(): WorldPainter {
     ...body,
     poseAt(at, now) {
       const pose = body.poseAt!(at, now);
-      return { ...pose, frame: cut(pose.frame), plain: undefined, ease: undefined };
+      const key = cut(pose.frame);
+      // A cold ride has only the required sheet. Keep the native lean,
+      // recoil and release clock even when the action has no matching cut.
+      // The separate standard suppresses itself while held. Keep the low
+      // grip for the resting cut until the raised fist is available.
+      const frame = frameInfo(command + key) || frameInfo(first + key) ? key
+        : key === 'roar-strike-1' ? 'roar-tell-1' : 'rest-1';
+      return { ...pose, frame, plain: undefined, ease: undefined };
     },
   }, standardBody(STANDARD_PART), name => frameInfo(mapped(name)));
   return (item, sink) => paint(item, {
@@ -51,6 +62,6 @@ export function keepWarchiefFallback(look: string, form: string): WorldPainter |
   if (look !== 'enemy_la1_skull_banner_warchief' || form !== 'boss') return null;
   if (frameInfo(native + 'rest-1'))
     return dedicated ??= warchiefPainter(warchiefBody(), standardBody(STANDARD_PART), frameInfo);
-  if (!frameInfo(command + 'rest-1')) return null;
+  if (!frameInfo(command + 'rest-1') && !frameInfo(first + 'rest-1')) return null;
   return resident ??= commandPainter();
 }
