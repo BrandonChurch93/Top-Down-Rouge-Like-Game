@@ -417,9 +417,9 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   }
-  // Lance-Beak Dive: the Queen climbs out of view. Carry the flight
-  // direction on the advancing fill, not on the later live needle.
-  if (!live && it?.rushLand === 'LA3' && it.card === 'S1' && card.kind === 'lane') {
+  // Lance-Beak Dive and Cinder Swoop: the flier climbs out of view.
+  // Carry its direction on the advancing fill, not on the live hit.
+  if (!live && (it?.rushLand === 'LA3' || it?.rushLand === 'LA6') && it.card === 'S1' && card.kind === 'lane') {
     laneChevrons(card, p, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w,
       { train: false, filled: CHEVRON.filled, stepped: (it.flags & REDUCE_MOTION_BIT) !== 0 },
       layer(sink, n.palette.bright, CHEVRON.fillOf));

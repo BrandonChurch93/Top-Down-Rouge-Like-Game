@@ -5234,7 +5234,8 @@ export class SceneModel {
         if (front?.kind === 'box') it.liveBox = front;
         else if (front) it.liveCapsule = front;
       }
-      if (this.landCode === 'LA3' && fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
+      if ((this.landCode === 'LA3' || this.landCode === 'LA6') &&
+          fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
           h.phase === 'tell' && h.card === 'S1' && h.attack === 'Swoop' && it.mark === 'stampede') {
         it.rushLand = this.landCode;
       }
