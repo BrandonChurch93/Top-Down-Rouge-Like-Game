@@ -2,6 +2,38 @@ import { expect, it, vi } from 'vitest';
 import { cueDrop } from '../../tools/local-play/player-cues.mjs';
 import { createSoundDoor } from '../../src/app/sound-door';
 
+it('replaces recognition with private retry guidance when requested music fails to decode', async () => {
+  const decodeAudioData = vi.fn(async () => { throw new Error('private decoder detail'); });
+  const context = {
+    decodeAudioData, state: 'running', destination: {}, resume: async () => {},
+    createGain: () => ({ gain: { value: 0 }, connect() {} }),
+    createBufferSource(): never { throw new Error('unexpected playback'); },
+  };
+  const door = createSoundDoor({ suppliedCues: {}, setting: () => 100, makeContext: () => context });
+  let visible = '';
+  const canvas = Object.assign(new EventTarget(), { ownerDocument: {
+    createElement: () => ({ style: {}, setAttribute() {}, remove() { visible = ''; } }),
+    body: { append(node: { textContent: string }) { visible = node.textContent; } },
+  } });
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  try {
+    const file = new File([], 'S027.mp3');
+    canvas.dispatchEvent(Object.assign(new Event('drop'), { dataTransfer: { types: ['Files'], files: [file] } }));
+    await vi.dynamicImportSettled();
+    expect(visible).toContain('1 cue name recognized');
+    expect(decodeAudioData).not.toHaveBeenCalled();
+    door.hear({ fire: ['S027'], end: [], cut: [], low: [] });
+    door.tap();
+    await vi.waitFor(() => expect(door.localCues!.tracks.has('S027')).toBe(false));
+    expect(decodeAudioData).toHaveBeenCalledOnce();
+    expect(door.engine!.has('S027')).toBe(false);
+    expect(visible).toMatch(/could not play.*drop.*again.*this tab only/i);
+    expect(visible).not.toMatch(/recognized|S027|private/i);
+  } finally {
+    stop();
+  }
+});
+
 it('reports only distinct planned cue names, ignores catalog gaps and removes the quiet tab notice', async () => {
   const door = createSoundDoor({ suppliedCues: {}, setting: () => 100, makeContext: () => {
     throw new Error('A drop must not wake an audio context');

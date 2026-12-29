@@ -19,6 +19,13 @@ export function cueDrop(canvas, add) {
   // The game already imported this table before installing the drop handler.
   // Reuse the cached module, not a second cue list in the small boot entry.
   let latest = 0;
+  let stopped = false;
+  function failed() {
+    if (stopped || !canvas.ownerDocument) return;
+    // A fast rejection can arrive before the name lookup completes.
+    latest++;
+    show('Could not play a cue · Drop a replacement to try again · This tab only');
+  }
   async function report(ids, batch) {
     const { soundCues } = await import('../../src/data/sound');
     if (batch !== latest) return;
@@ -37,7 +44,7 @@ export function cueDrop(canvas, add) {
     event.preventDefault();
     if (event.type !== 'drop') return;
     const files = event.dataTransfer.files;
-    add(files);
+    add(files, failed);
     if (!files.length || !canvas.ownerDocument) return;
     // Only report name matches, not loading or playback. Decode can happen later.
     const ids = Array.from(files, file => /^([a-z]\d{3})\.(?:mp3|wav|m4a|ogg|flac)$/i.exec(file.name)?.[1]?.toUpperCase());
@@ -46,6 +53,7 @@ export function cueDrop(canvas, add) {
   canvas.addEventListener('dragover', accept);
   canvas.addEventListener('drop', accept);
   return () => {
+    stopped = true;
     latest++;
     clear();
     canvas.removeEventListener('dragover', accept);
