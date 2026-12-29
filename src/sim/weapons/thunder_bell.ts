@@ -8,9 +8,10 @@
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
 import { atan2, PI } from '../../core/math';
 import { proseNumber } from '../../data/index';
-import type { Json, JsonObject, Tick, Vec } from '../contract/index';
+import { enemyById } from '../contract/index';
+import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, aimable, animScale, beat, beatJump, byNearThenOld, cycle, foes, hit, inCircle, nameOf, nearest, nearestFirst, num,
+  addShock, aimable, animScale, beat, beatJump, byNearThenOld, cycle, dist, foes, hit, inCircle, nameOf, nearestFirst, num,
   ownList, ownNumber, periodS, row, rowFlag, rowHas, send, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -65,11 +66,18 @@ function impactWay(from: Vec, to: Vec): number {
 
 /** The bolt's one jump: to the nearest foe it has not struck within the chain's range of its target, or back. */
 function jump(f: Fire, b: Bolt): void {
-  const target = f.state.enemies.find((e) => e.id === b.target);
+  const target = enemyById(f.state, b.target);
   const alive = target !== undefined && !target.gone && target.hp > 0;
   // Measured from the body last hit (l.101); where that body is gone, from where the bolt struck.
   const from = alive ? target.pos : { x: b.x, y: b.y };
-  const next = nearest(foes(f.state), from, b.range, b.taken);
+  // Only the first target is needed. Read the live field for each jump:
+  // an earlier bolt in this peal may have killed its nearest candidate.
+  const compare = byNearThenOld(from);
+  let next: Enemy | undefined;
+  for (const e of f.state.enemies) {
+    if (e.gone || !e.targetable || b.taken.includes(e.id)) continue;
+    if (dist(e.pos, from) <= b.range && (!next || compare(e, next) < 0)) next = e;
+  }
   if (next) {
     b.taken.push(next.id);
     // The beat `jump` (game-plan/SOUND.md l.311): the bolt jumps to the next foe, or returns on a lone target.
@@ -91,8 +99,11 @@ function jump(f: Fire, b: Bolt): void {
 
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
-  const inReach = nearest(aimable(f.state), f.state.rider.pos, num('aim_reach_nearest_L')) !== undefined;
-  if (cycle(f, cooldown, inReach)) f.own['landed'] = false;
+  // The toll only needs a yes. Rank the targets at landing, not during cooldown.
+  if (cycle(f, cooldown, () => {
+    const reach = num('aim_reach_nearest_L');
+    return aimable(f.state).some((e) => dist(e.pos, f.state.rider.pos) <= reach);
+  })) f.own['landed'] = false;
   const startAt = ownNumber(f.own, 'startAt', -1);
   const scale = animScale(periodS(f, cooldown), num('w_bell_anim_s'));
   if (startAt >= 0 && f.own['landed'] === false && f.now >= startAt + f.ctx.ticks(num('w_bell_windup_s') * scale)) {
