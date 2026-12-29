@@ -1344,7 +1344,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         sink.picture(name, xAt(at), yAt(at), f.wL * upper, f.hL, rot * hand, tint, share, f.ax, f.ay, add ? true : undefined, undefined, bend);
       } else {
         const rider = at === seat || at === collar;
-        sink.picture(name, xAt(at), yAt(at), f.wL * (rider ? upper : w), f.hL, rot * (rider ? hand : side), tint, share, f.ax, f.ay, add ? true : undefined);
+        const span = name === farKey ? farSpan : 1;
+        sink.picture(name, xAt(at), yAt(at), f.wL * (rider ? upper : w) * span, f.hL * span, rot * (rider ? hand : side), tint, share, f.ax, f.ay, add ? true : undefined);
       }
     };
     // Part (a), HIS BODY, A LIGHT WITH A SIDE (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM
@@ -1451,6 +1452,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const open = wingOpen(swept);
     const up = pose.fall !== null ? 1 : wingRaised(pose.halted, pose.slack, item.gaitFrom, sink.now ?? 0);
     const lifted = pose.halted ? up - 1 : up;
+    // The Drake's long back and cape hide the far wing at a gallop.
+    // Open it about the shoulder pin without moving its root or the sweep.
+    const drakeRun = species === 'ride-mount_wingless_drake' ? 1 - up : 0;
+    const farKey = `${MOUNT}/${high.far}`;
+    const farSpan = 1 + .32 * drakeRun;
     // The two plain rings share the rayed ring's moving socket, not its art.
     // The first is worn before there are wings; the brighter one accompanies
     // the folded wing. All three sit behind the rider and turn with the horse.
@@ -1471,6 +1477,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           // Translate both roots together before the sweep and facing flip.
           x += shoulder[0] / 98.534446 - baseFrame.ax * baseFrame.wL - near[0]!;
           y += shoulder[1] / 98.534446 - baseFrame.ay * baseFrame.hL - near[1]!;
+          rot += (name === high.far ? .38 : .19) * drakeRun;
         }
       }
       const [sx, sy, srot] = sweep[name] as [number, number, number];
@@ -1510,7 +1517,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
           if (bend && part === KNIGHT && key === seated) {
             sink.shapeOf(cut(`${part}/${key}`), x, y, made.wL * upper, made.hL, rot * hand, tint, share, made.ax, made.ay, add, bend);
           } else {
-            sink.shapeOf(cut(`${part}/${key}`), x, y, made.wL * (part === KNIGHT ? upper : w), made.hL, rot * (part === KNIGHT ? hand : side), tint, share, made.ax, made.ay, add);
+            const span = part === MOUNT && key === high.far ? farSpan : 1;
+            sink.shapeOf(cut(`${part}/${key}`), x, y, made.wL * (part === KNIGHT ? upper : w) * span, made.hL * span, rot * (part === KNIGHT ? hand : side), tint, share, made.ax, made.ay, add);
           }
         }
         return;
