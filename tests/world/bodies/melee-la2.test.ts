@@ -1,4 +1,8 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { layItem } from '../../../src/scenes/level/table';
+import { hold, drop } from '../../../src/world/sheets/pack';
+import type { PictureBend } from '../../../src/contracts/world';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { recoilChart } from '../../../src/scenes/level/recoil';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -41,11 +45,34 @@ it.each([['Dire Wolf', 'Cut-in'], ['Briar Thrall', 'Hook']] as const)(
     state.rider.pos.y += 3*ax;
     advance();
     expect(e.act!.state).toBe('strike');
+    function jaw() {
+      model.tick(state, []);
+      const row = model.list(state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+      const { sink } = recorder(0, state.clock.tick);
+      let bend: PictureBend | undefined;
+      sink.picture = (...args) => {
+        if (args[0] === 'field-la2/enemy_la2_dire_wolf_strike') bend = args[12];
+      };
+      const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+      hold(pack);
+      try { layItem(row, sink); } finally { drop(pack); }
+      expect(bend?.pins).toBeDefined();
+      const at = (x: number, y: number) => bend!.pins!.points.find(p => p.u === x/192 && p.v === y/115)!;
+      const paw = at(166, 78);
+      expect(Math.hypot(paw.du, paw.dv)).toBe(0);
+      return at(166, 62);
+    }
+    const open = attack === 'Cut-in' ? jaw() : undefined;
     const first = pose()!;
     advance(.45);
     const hit = pose(true)!;
     expect(hit.dx*ax + hit.dy*ay).toBeGreaterThan(.085);
     expect(bendWeight(hit, -.14)).toBe(0);
+    if (open) {
+      const shut = jaw();
+      expect(shut.du - open.du).toBeGreaterThan(12/192);
+      expect(shut.dv - open.dv).toBeLessThan(-9/115);
+    }
     if (attack === 'Hook') {
       const claws = (bend: typeof hit) => {
         const { positions, uvs } = recoilChart(bend, -1, 1, 0, .5, 1);

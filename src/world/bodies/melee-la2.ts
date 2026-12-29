@@ -6,6 +6,19 @@ function ease(t: number) {
   return u * u * (3 - 2 * u);
 }
 
+// EN12-2: both wolf cuts paint the jaw hanging from (164,43).
+// Snap it under the muzzle during the lunge, then release into the skid.
+// The ruff and extended foreleg keep the original body bend.
+function snap(t: number) {
+  const bite = ease(t / .36) * (1 - ease((t - .62) / .38));
+  const cols = [0, 151, 166, 192];
+  const points = [0, 43, 51, 62, 66, 78, 93, 115].flatMap(y => cols.map(x => {
+    const close = x < 166 || y >= 78 ? 0 : bite * Math.max(0, Math.min(1, (y - 43) / 19));
+    return { u: x/192, v: y/115, du: 16*close/192, dv: -11*close/115 };
+  }));
+  return { columns: cols.length, points };
+}
+
 // EN12-1 strike: the lower talons (row 130) sit just above the foot
 // lock. Bring them through with the high hand, not back with the hips.
 function rake(t: number, aim: number, w: number, h: number, travel: number) {
@@ -80,7 +93,7 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
     to: wolf ? -64*h/115 : -90*h/179,
     dx: Math.cos(item.angle)*travel - Math.sin(rot)*sinkBy,
     dy: Math.sin(item.angle)*travel + Math.cos(rot)*sinkBy,
-    ...(!wolf && item.form === 'regular' && item.state === 'strike' && key.endsWith('_strike') && w && h
-      ? { pins: rake(t, item.angle-rot, w, h, travel) } : {}),
+    ...(item.form === 'regular' && item.state === 'strike' && key.endsWith('_strike') && w && h
+      ? { pins: wolf ? snap(t) : rake(t, item.angle-rot, w, h, travel) } : {}),
   };
 }
