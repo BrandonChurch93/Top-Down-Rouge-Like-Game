@@ -79,12 +79,44 @@ export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
   const hunter = card === vault || card === orbit;
   if (!hunter && card !== snare && card !== volley) return;
   const body = hunter ? 'huntsman_of_the_glade' : 'armillary_countess';
-  if (!key.endsWith('/enemy_la7_' + body + (strike ? '_strike' : '_tell'))) return;
+  const standing = hunter && key === 'field-la7/enemy_la7_huntsman_of_the_glade';
+  if (!standing && !key.endsWith('/enemy_la7_' + body + (strike ? '_strike' : '_tell'))) return;
   const veteran = key.startsWith('field-la7-veteran/');
   const start = it.stateSince ?? 0;
   const p = it.flags & FLAG.reduceMotion ? 0.75 :
     Math.max(0, Math.min(1, ((sink.now ?? start) - start) / Math.max(1, (it.until ?? start) - start)));
   const c = Math.cos(rot), s = Math.sin(rot);
+  if (standing) {
+    if (it.glamour || it.stateSince === undefined || it.until === undefined || sink.now === undefined ||
+        sink.now < start || sink.now >= it.until) return;
+    // The 297 × 320 field cut already carries the complete bronze spear
+    // and two wrist chains. Continue only the point or the lower loose end.
+    const spear = card === vault;
+    const dx = ((spear ? 289 : 242)/297 - .5)*w, dy = ((spear ? 258 : 211)/320 - 1)*h;
+    const px = x + dx*c - dy*s, py = y + dx*s + dy*c;
+    const scale = Math.min(Math.abs(w)/297, h/320);
+    if (spear) {
+      const a = it.angle, length = scale*(strike ? 76 : 24 + 44*p);
+      const cx = px + .5*length*Math.cos(a), cy = py + .5*length*Math.sin(a);
+      sink.add('diamond', cx, cy, length, 19*scale, a, ink, 1);
+      sink.add('diamond', cx, cy, .9*length, 12*scale, a, 0xe6b15d, 1);
+      if (strike || p >= .75) sink.add('diamond', cx, cy, .76*length, 6*scale, a, ivory, 1);
+    } else {
+      // Clockwise in world space even on the mirrored cut. The floor
+      // ring alone shows the dangerous band and its hollow centre.
+      const spin = it.angle + 2*Math.PI*(strike ? p : p*p);
+      let lx = px, ly = py;
+      for (let i = 0; i < 8; i++) {
+        const a = spin - i*.12;
+        sink.add('disc', lx, ly, 16*scale, 9*scale, a, ink, 1);
+        sink.add('disc', lx, ly, 13*scale, 6*scale, a, Math.abs(i-7*p) < 1.5 ? ivory : 0xaaa5a3, 1);
+        if (i % 2 === 0) sink.add('disc', lx, ly, 9*scale, 3*scale, a, ink, 1);
+        lx += 12*scale*Math.cos(a);
+        ly += 12*scale*Math.sin(a);
+      }
+    }
+    return;
+  }
   const unit = Math.min(Math.abs(w) / (hunter ? 223 : 183), h / 240);
   // Same 240-high cut coordinates as pipeline/art/veteran_la7.py. Apply
   // facing and lean to sockets, but never to an already world-space lock.

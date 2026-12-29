@@ -1,9 +1,56 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { eliteNumber } from '../../../src/sim/enemies/elites/index';
 import { eliteLA7 } from '../../../src/world/bodies/elite-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeEliteBed, PLAYS, start } from '../../sim/enemies/elites/bed';
 import { item, recorder } from '../marks/raster';
+
+it('distinguishes a locked spear from a rotating wrist chain on the standing Huntsman', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  const look = 'enemy_la7_huntsman_of_the_glade', key = 'field-la7/' + look, sheet = pack.frames[key]!.sheet;
+  showSheet(pack, sheet, true);
+  onTestFinished(() => { showSheet(pack, sheet, false); });
+  for (const move of ['Glamour Spear-Vault', 'Chain-Snare Orbit']) {
+    const play = PLAYS.find(p => p.heading.startsWith(move + ','))!;
+    const bed = makeEliteBed('Huntsman of the Glade');
+    const distance = play.rider(k => eliteNumber(play.heading, k)).x;
+    bed.rider(-.8*distance, .6*distance);
+    start(bed, play.heading);
+    const vault = move === 'Glamour Spear-Vault';
+    for (const state of ['tell', 'strike']) {
+      const act = bed.e.act!;
+      expect(act.state).toBe(state);
+      const angle = Math.atan2(act.dir.y, act.dir.x);
+      const draw = (p: number) => {
+        const { sink, parts } = recorder(0, act.since + p*(act.until-act.since));
+        const body = item('enemy', { look, form: 'namedElite', state: act.state, card: act.card, angle,
+          stateSince: act.since, until: act.until, flags: 0, facing: -1, size: .43 });
+        let root = { x: NaN, y: NaN };
+        let equipment = 0;
+        sink.picture = (frame, x, y, w, h, rot) => {
+          if (frame !== key) return;
+          equipment = parts.length; // Vault feathers are behind the body.
+          const dx = ((vault ? 289 : 242)/297-.5)*w, dy = ((vault ? 258 : 211)/320-1)*h;
+          root = { x: x + dx*Math.cos(rot) - dy*Math.sin(rot), y: y + dx*Math.sin(rot) + dy*Math.cos(rot) };
+        };
+        fieldPainter(look)!(body, sink);
+        const cue = parts.slice(equipment).filter(part => part.colour === 0x0b0913 && part.shape === (vault ? 'diamond' : 'disc'));
+        expect(cue.length).toBeGreaterThan(0);
+        const first = cue[0]!, offset = vault ? first.sx/2 : 0;
+        expect(first.x-offset*Math.cos(first.rot)).toBeCloseTo(root.x);
+        expect(first.y-offset*Math.sin(first.rot)).toBeCloseTo(root.y);
+        if (vault) expect(first.rot).toBeCloseTo(angle);
+        return first.rot;
+      };
+      const a = draw(.4), b = draw(.5);
+      if (!vault) expect(Math.sin(b-a)).toBeGreaterThan(0);
+      if (state === 'tell') while (bed.state.clock.tick < act.until) bed.step();
+    }
+  }
+});
 
 it('reads all four live Glade elite locks without painting the decoy or filling the split', () => {
   for (const [move, body] of [
