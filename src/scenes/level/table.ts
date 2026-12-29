@@ -1797,6 +1797,22 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       if (state && landBomb[state.meta.level.land]?.(state, it, asWorldSink(s))) return true;
     }
     if (state && broodBirth(asWorldItem(it), asWorldSink(s), state)) return true;
+    if (it.windPart && it.look === 'enemy_la8_marble_acolyte') {
+      if (!s.part) return true;
+      // The notched sword and guard occupy the same rows in both 88×192
+      // cuts. Clip before bending so they stay on the real loaded hands.
+      const blade: PictureSink = Object.create(s);
+      blade.add = () => {};
+      blade.shapeOf = undefined;
+      blade.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, add, cut, bend) => {
+        if (!key.endsWith('/enemy_la8_marble_acolyte_tell')) return;
+        const edge = x + w * (66 / 88 - .5);
+        s.part?.(key, x, y, w, h, rot, tint, alpha, ax, ay, !!add,
+          Math.min(x, edge), y - h, Math.max(x, edge), y - h * (1 - 55 / 192), cut, bend);
+      };
+      painter(asWorldItem(it), asWorldSink(blade));
+      return true;
+    }
     painter(asWorldItem(it), asWorldSink(s));
     if (state && it.kind === 'solid' && it.form === 'hot-slab' && it.brokenAt === undefined) {
       slabCoals(state, it.id, asWorldSink(s));

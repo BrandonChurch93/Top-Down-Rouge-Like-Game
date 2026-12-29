@@ -6574,8 +6574,8 @@ export class SceneModel {
 
     // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second
     // item of the body, which lays that part alone (table.ts, enemy). Only where the stand-in lays the body:
-    // a painted body's wind-up is its painter's own keys. The spent collar
-    // alone comes back over the rider, where the hit would be hidden.
+    // a painted body's wind-up is its painter's own keys, except for the
+    // returning collar and the Acolyte's blade behind the Hart's antlers.
     // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
     // warning") against game-plan/BALANCE-feel.md l.19 on (the knight is the first thing read): the plan
     // orders no part of a body over the knight; a warning that lies under him for its whole length warns
@@ -6583,8 +6583,17 @@ export class SceneModel {
     // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
     for (const b of winders) {
       if (lookFor('enemy', b.look, b.form)) {
-        // Only the returning collar crosses the rider. A dead or interrupted
-        // caster has no matching strike here; a later lash has a new start.
+        // No floor mark warns of a regular Hook. Keep the loaded blade
+        // readable over the Hart, never the whole statue or its shadow.
+        if (r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte' &&
+            b.form === 'regular' && b.card === 'Hook, Swarmer' && b.state === 'tell' &&
+            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size &&
+            !(b.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
+          const part = this.item('enemy', b.id, b.x, b.y, b.size);
+          Object.assign(part, b, { windPart: true });
+        }
+        // A dead or interrupted caster has no matching strike here;
+        // a later lash has a new start.
         if (b.card === 'Chain-Collar Lash, Houndmaster' && b.state === 'strike' &&
             this.lashHit?.owner === b.id && b.stateSince !== undefined && this.lashHit.at >= b.stateSince &&
             b.until !== undefined && now < b.until) {
