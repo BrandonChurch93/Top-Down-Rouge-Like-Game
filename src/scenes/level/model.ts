@@ -9853,7 +9853,7 @@ function over(e: Enemy, now: number): number {
 
 // Hammer is a second boss body, not an attachment. Its flinch belongs to the struck id, not the shared bar.
 function showsBossFlinch(it: DrawItem): boolean {
-  return it.form === BOSS_FORM || (it.form === 'giant' && /^enemy_la[2-8]_/.test(it.look))
+  return it.form === BOSS_FORM || (it.form === 'giant' && (it.look === 'enemy_la1_giant_boar_raider' || /^enemy_la[2-8]_/.test(it.look)))
     || (it.form === PART_FORM && it.look === 'enemy_la6_twin_forge_wardens');
 }
 
