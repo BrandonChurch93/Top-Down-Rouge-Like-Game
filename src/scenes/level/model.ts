@@ -2963,11 +2963,13 @@ export class SceneModel {
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
         const carried = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
-        // Placed iron and live Bell strikes move into Stormward's slot, but
-        // Big Hits still depends on the form that actually dealt the blow.
-        const parent = carried < 0 && !byEnemy && !tickOfStatus && (e.weapon === BELL_LOOK || e.weapon === 'iron_snares')
+        // A sweep, trap or bolt can outlive its slot. Route the hit through
+        // the new owner, but let the cast's original form decide Big Hits.
+        const owner = e.weapon === RAY_LOOK ? CATHEDRAL_LOOK
+          : e.weapon === BELL_LOOK || e.weapon === 'iron_snares' ? 'stormward_snares' : undefined;
+        const parent = carried < 0 && !byEnemy && !tickOfStatus && owner
           ? state.shapes.find(s => s.weapon === e.weapon && s.phase === SHAPE_LIVE &&
-            state.build.weapons[s.slot]?.item === 'stormward_snares')
+            state.build.weapons[s.slot]?.item === owner)
           : undefined;
         const slot = parent?.slot ?? carried;
         if (!byEnemy && !tickOfStatus && e.weapon !== 'keg') this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
