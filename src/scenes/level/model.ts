@@ -92,7 +92,7 @@ import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
-import { kitCard } from '../../data/index';
+import { behaviourAttackNumber, kitCard } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST, stoppedJavelin } from '../../world/marks/shatter-shards';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
@@ -150,6 +150,8 @@ const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
 const CHEST_OF_ELITE: ChestSource = 'elite';
 const RAM_TELL = 'Ram, Telegraphed Charger';
 const RAM_TICKS = ticksOf(enemyCardNumber(RAM_TELL, 'Tell', 'time_s'));
+const WISP_BOLT = 'Single Bolt, Skirmisher';
+const WISP_TICKS = ticksOf(behaviourAttackNumber(WISP_BOLT, 'tell_s'));
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -6168,6 +6170,10 @@ export class SceneModel {
       if (act) {
         it.state = act.state;
         it.stateSince = act.since;
+        // A hold shifts release, not since. Keep the Wisp's eyes and wind on active tell time.
+        const wispTell = e.form === 'regular' && it.look === 'enemy_la7_will_o_wisp' &&
+          act.card === WISP_BOLT && act.state === 'tell';
+        if (wispTell) it.stateSince = act.until - WISP_TICKS;
         it.until = act.until;
         it.card = act.card;
         if (act.card === 'Judgement Halberd-Cross, Judicator of the Gate' &&
@@ -6245,9 +6251,9 @@ export class SceneModel {
         if (WIND_UP_FORMS.includes(e.form)) {
           const ram = act.card === RAM_TELL && act.state === 'tell';
           const hound = act.card === HOUND_PAIR && act.state === 'tell' && e.body === 'enemy_la1_gargoyle_hound';
-          const start = hound ? act.until - HOUND_CUT_TICKS : ram ? act.until - RAM_TICKS : act.since;
+          const start = hound ? act.until - HOUND_CUT_TICKS : ram ? act.until - RAM_TICKS : it.stateSince;
           it.wind = windShare(act.state, start, act.until,
-            (hound || ram) && it.heldSince !== undefined ? now : now + a);
+            (hound || ram || wispTell) && it.heldSince !== undefined ? now : now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
           if (it.wind !== 0) winders.push(it);
