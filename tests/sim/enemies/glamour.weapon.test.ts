@@ -394,6 +394,24 @@ describe('Fae Glamour, a weapon\'s touch: what the copy does not do', () => {
 });
 
 describe('Fae Glamour, a weapon\'s touch: when and on whom', () => {
+  it.each([.99, 1.01])('checks a cone edge %s radii from the Hound copy on the last step', offset => {
+    const { bed, e, h } = whole(false);
+    lure(bed, e);
+    bed.step(bed.ctx.ticks(glamourMeasures().step));
+    expect(glamourStage(e)).toBe('step');
+    const feet = { ...e.pos }, c = at(h), rider = bed.state.rider.pos;
+    const d = gap(c, rider), halfAngle = Math.PI / 8;
+    const edge = Math.atan2(c.y - rider.y, c.x - rider.x) + Math.asin(offset * radius(h) / d);
+    wrote(bed, { kind: 'sector', ...rider, rInner: 0, rOuter: d, dir: edge + halfAngle, halfAngle });
+    bed.step(1);
+    expect(h.own['out']).toBe(offset < 1 ? 'pop' : 'used');
+    expect(gap(e.pos, offset < 1 ? feet : c)).toBeCloseTo(0, 8);
+    expect(e.act?.state).toBe('tell');
+    expect(e.act?.until).toBe(bed.state.clock.tick + bed.ctx.ticks(bodyDef(bed.data, e.body, e.form).cards[0]!.tellS));
+    expect(bed.events.some(ev => ev.type === 'enemyHit')).toBe(false);
+    expect(copyOf(bed.state, e)).toBeUndefined();
+  });
+
   it('a body on the move: the list is read against where the copy stood when the weapons wrote it (the weapons\' step stands after the enemies\')', () => {
     const { bed, e, h } = whole(false);
     const stood = at(h);

@@ -32,7 +32,7 @@
 // enemies' own bag is named at each reading (ruleland.ts, isGiant).
 import { CLOCKWISE, addHazard, isHoled, shapeHits, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec, WeaponShape } from '../contract/index';
-import { hypot } from '../../core/math';
+import { cos, hypot, sin } from '../../core/math';
 import { landRuleAttackNumber, landRuleCarriersOf, landRuleFightOf, type LandRuleCarrierRule } from '../../data/index';
 import { rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
@@ -392,8 +392,7 @@ function hitbox(state: State, ctx: Ctx, sh: WeaponShape): boolean {
  * PICK (the enemies' step stands before the weapons', src/sim/contract/modules.ts, step 6 and step 7): the
  * list read on a tick is the one written on the tick before, so it is asked against where the copy stood
  * then, and the pop comes one tick after the touch. To undo: a call of the frame's after the weapons' step.
- * A sector is read by the bearing of the circle's centre, as the enemies' hand reads every shape
- * (hand.ts, shapeTouches).
+ * For a regular Hound the copy's rim can also meet a cone's straight edge, as in weapons/frame.inSector.
  * THE WAY A SHAPE WENT (the map's row O1506; l.597, "a SWEPT rider weapon hitbox touching that circle";
  * l.594, "Check the swept copy on each update"). Some weapons hit by the whole way their ball or shot went
  * in the tick and say to the list only the circle where it ended (the flails' ball: spiked_flail.ts,
@@ -410,7 +409,7 @@ function hitbox(state: State, ctx: Ctx, sh: WeaponShape): boolean {
  * the knight (a smoke, a wave) is read so too and reaches past its two circles by the thin strip between
  * them. To undo: `WAYS` and the loop over `was`.
  */
-function weaponTouched(state: State, ctx: Ctx, h: Hazard, at: Vec, r: number): boolean {
+function weaponTouched(state: State, ctx: Ctx, e: Enemy, h: Hazard, at: Vec, r: number): boolean {
   const was = Array.isArray(h.own[WAYS]) ? (h.own[WAYS] as number[]) : NO_WAYS;
   const now: number[] = [];
   let touched = false;
@@ -418,6 +417,14 @@ function weaponTouched(state: State, ctx: Ctx, h: Hazard, at: Vec, r: number): b
     if (!hitbox(state, ctx, sh)) continue;
     const s = sh.shape;
     if (shapeTouches(s, at, r)) touched = true;
+    if (!touched && s.kind === 'sector' && e.form === 'regular' && rosterBody(ctx.data, e.body).name === GLAMOUR_FIGHT_HOUNDS.body) {
+      // Test finite edges: widening the angle alone would also catch misses beyond the tip.
+      const dx = s.x - at.x, dy = s.y - at.y;
+      for (const angle of [s.dir - s.halfAngle, s.dir + s.halfAngle]) {
+        const x = cos(angle), y = sin(angle);
+        if (nearest(dx + x * s.rInner, dy + y * s.rInner, dx + x * s.rOuter, dy + y * s.rOuter) <= r) touched = true;
+      }
+    }
     if (s.kind !== 'circle') continue;
     now.push(sh.id, s.x, s.y);
     for (let i = 0; i < was.length && !touched; i += WAY.length) {
@@ -541,7 +548,7 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
-  if (weaponTouched(state, ctx, h, from, r)) return popGlamour(state, ctx, e);
+  if (weaponTouched(state, ctx, e, h, from, r)) return popGlamour(state, ctx, e);
   const rider = state.rider;
   if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return popGlamour(state, ctx, e);
   if (wayOf(state, host, { ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
