@@ -6710,6 +6710,15 @@ export class SceneModel {
         continue;
       }
       if (lookFor('enemy', b.look, b.form)) {
+        // The regular Idol has no Clamp mark. Its bronze frame alone
+        // warns of Shell Snap when the mount overlaps the locked box.
+        if (b.look === 'enemy_la8_shattered_idol' && b.form === 'regular' &&
+            b.card === 'Shell Snap, Splitter' && (b.state === 'tell' || b.state === 'strike') &&
+            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size &&
+            !(b.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
+          const part = this.item('enemy', b.id, b.x, b.y, b.size);
+          Object.assign(part, b, { windPart: true });
+        }
         // No floor mark warns of a regular Hook. Keep the loaded blade
         // readable over the Hart, never the whole statue or its shadow.
         if (r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte' &&
