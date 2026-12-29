@@ -612,6 +612,8 @@ export interface WeaponShape {
   show?: true;
   /** Positions at the instant a one-tick effect selects its recipients, not a new hit test. */
   cast?: readonly { x: number; y: number; r: number; recipient?: number }[];
+  /** Blightborn's triggering corpse, distinct from the living recipients in cast. */
+  spreadFrom?: number;
   /** On the last snap tick, the bodies caught by this iron. The scene can keep the jaws, not the hit. */
   snared?: readonly number[];
   /** Blight Curse endpoints. A cast from the rider has no previous foe. */
