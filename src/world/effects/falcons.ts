@@ -215,6 +215,15 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
+    if (item.state === 'rise') {
+      // Rise above the perch, folding into the dive. No floor paint or
+      // strike at the target until the real bird arrives.
+      const bird = wears(item);
+      if (!bird || item.endAt !== undefined) return;
+      const lift = settingNumber('shot_flight_height_L') * FALCONS.low + item.size * Math.sin(Math.PI * item.t);
+      layBird(sink, bird, item.x, item.y - lift, item.size / facts.partRadiusL, item.angle, 1);
+      return;
+    }
     if (item.state === FALCON_WAITS) {
       // Waiting birds leave from these exact perches. Show only
       // the bird and its rim, never a strike, a trail or a spent perch.
@@ -284,7 +293,9 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
         sink.add('fade', mx, my, long, FALCONS.traceWide * r, way + Math.PI, w.line, alpha);
         sink.add('fade', mx, my, long, FALCONS.traceWide * r * FALCONS.traceCore, way + Math.PI, w.pale, alpha);
       }
-      if (left * on > 0) layBird(sink, w, bx, by, k, way, left * on);
+      // A Hunt bird already visible on the rise must not fade back in.
+      const visibility = item.falconApproach === undefined ? on : 1;
+      if (left * visibility > 0) layBird(sink, w, bx, by, k, way, left * visibility);
       return;
     }
     // Strike where the weapon landed, even if the target died. Only the bird

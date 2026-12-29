@@ -9,7 +9,7 @@
 // pierce do nothing; a crit rolls for each foe of each dive.
 import { cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
-import type { Enemy, Json, JsonObject, Slot, Tick, Vec } from '../contract/index';
+import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec, WeaponShape } from '../contract/index';
 import {
   addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, flash, foes, hit, inCircle, isBig, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, TURN,
@@ -94,6 +94,20 @@ function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
   const at = f.state.rider.pos;
   const a = facingAngle(f.state) + (d.falcon * TURN) / d.count;
   return { x: at.x + num('w_falcons_orbit_L') * cos(a), y: at.y + num('w_falcons_orbit_L') * sin(a) };
+}
+
+// The Hunt's rising bird and its target both give a tell circle. Identify
+// the bird by its actual dive, even when it launched before the fusion.
+export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
+  const slot = state.build.weapons[sh.slot];
+  if (slot?.item !== 'the_wild_hunt') return;
+  const flock = slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject | undefined;
+  const ids = state.build.own['shapeIds'] as JsonObject | undefined;
+  const dives = flock?.['dives'] as Dive[] | undefined;
+  const d = dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
+  if (!d || sh.phase !== 'tell') return;
+  const foe = state.enemies.find(e => e.id === d.target);
+  return { flyAt: d.flyAt, target: standing(foe) ? foe.pos : { x: d.tx, y: d.ty } };
 }
 
 /** A dive's tick. False when the dive is over. */
