@@ -79,6 +79,17 @@ function giantClaws(state: string, t: number) {
   return { columns: 6, points };
 }
 
+// Both unmarked warnings must read on the first frame. Keep the standing
+// claws splayed and pull the wrists back; coil the wolf above planted paws.
+const heldClaws = giantClaws('tell', 1);
+const crouch = {
+  columns: 6,
+  points: [0, 29, 53, 70, 84, 104, 115].flatMap(y => [0, 64, 100, 136, 185, 192].map(x => {
+    const gather = ease((x - 64)/100) * (1 - ease((y - 53)/51));
+    return { u: x/192, v: y/115, du: -.105*gather, dv: .18*gather };
+  })),
+};
+
 export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look === 'enemy_la2_giant_dire_wolf') return direWolfLane(item, sink.now, key, _x, _y, w, h, rot);
@@ -91,11 +102,18 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
       (item.form !== 'regular' && item.form !== 'helper' && item.form !== 'event')) return;
   }
   if (item.deadAt !== undefined || item.pale !== undefined || key.endsWith('_fall') ||
-    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
+    item.flags & (FLAG.stunned | FLAG.leaving)) return;
   const { stateSince, until } = item;
   if (stateSince === undefined || until === undefined) return;
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;
+  if (item.flags & FLAG.reduceMotion) {
+    if (item.form !== 'regular' || item.state !== 'tell' || item.heldSince !== undefined ||
+        item.flags & (FLAG.untargetable | FLAG.open) || key !== 'field-la2/' + item.look) return;
+    if (wolf) return { from: 0, to: 0, dx: 0, dy: 0, pins: crouch };
+    const width = Math.abs(w);
+    return { from: -35*width/192, to: -90*width/192, dx: -.135*w, dy: -.06*width, pins: heldClaws };
+  }
   const t = (now - stateSince) / (until - stateSince);
   let reach: number, drop: number;
   if (wolf) {
