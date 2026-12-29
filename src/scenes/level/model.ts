@@ -8512,6 +8512,13 @@ export class SceneModel {
         lane = keptLane(lane, h.shape, owner ? this.runner : null);
       }
       it = this.item('hazard', h.id, lane.x0, lane.y0, lane.r);
+      // The shot cache starts at release. Identify locked bearings during
+      // the tell too, before the rider reaches the edge of the ring.
+      if (h.owner === 'boss' && (h.card === 'M1' || h.card === 'M2')) {
+        const caster = h.phase === 'tell' ? ownerOf(enemies, h.ownerId) : null;
+        const by = caster ? bodyLook(caster.body).id : this.shotBy.of(h.id);
+        if (by === 'enemy_la8_arbiter_of_rays') it.by = by;
+      }
       // The role saves its full boltLine only when the quills launch.
       if (quill && h.shape.kind === 'capsule') {
         if (h.phase === 'tell') it.mark = 'boltLine';

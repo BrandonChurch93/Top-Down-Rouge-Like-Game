@@ -434,6 +434,24 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   }
+  // Fixed Angles ends at the wall. Keep a bearing inside the rider's
+  // silhouette distance from the rim and retire it as the ray passes.
+  if (it?.by === 'enemy_la8_arbiter_of_rays' && it.mark === 'boltLine' &&
+      (it.form === 'tell' || it.form === 'live') && card.kind === 'lane') {
+    const { len, turn } = laneFrame(card);
+    const c = Math.cos(turn), s = Math.sin(turn);
+    for (const inset of [1.55, .85]) {
+      if (len < inset + .25) continue;
+      for (const side of [-1, 1]) {
+        const x = card.x2 - inset*c - side*.075*s, y = card.y2 - inset*s + side*.075*c;
+        const a = turn - side*.65;
+        sink.add('box', x, y, .34, .14, a, n.edge, 1);
+        sink.add('box', x, y, .26, .075, a, n.palette.bright, 1);
+      }
+    }
+    sink.add('disc', card.x2, card.y2, .12, .12, 0, n.edge, 1);
+    sink.add('disc', card.x2, card.y2, .075, .075, 0, n.palette.bright, 1);
+  }
   // B1 carries two travelling chevrons over the Ogre's swept fill.
   // Keep them off waiting cross lanes and the live hit.
   if (!live && card.kind === 'lane' && it?.rushLand &&
