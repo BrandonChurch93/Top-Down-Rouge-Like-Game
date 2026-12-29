@@ -24,7 +24,7 @@ import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
-import { paintHuntHand, paintWolfCount } from '../wolf-count';
+import { commandGlove, paintHuntHand, paintWolfCount } from '../wolf-count';
 import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
@@ -695,6 +695,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (turning) bend = turnHalberd(item, w, phase, quiet);
+  if (counting && item.huntAim !== undefined && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
@@ -760,7 +761,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (rising) duchessHem(item, sink, false);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (rising) duchessHem(item, sink, true);
-  if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
+  if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot, bend);
   if (!dead && !figure) {
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
       hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);

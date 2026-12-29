@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import type { Enemy, State } from '../sim/contract/index';
 import { makerOf } from '../sim/contract/maker';
 import { warlordOwn } from '../sim/boss/warlord';
@@ -16,11 +16,33 @@ export function huntHand(fight: NonNullable<State['boss']>): WorldItem['huntHand
   return hunt.counted.length === 1 && role.inter.part === 'recovery' ? 'interrupt' : 'held';
 }
 
-// Bracket the raised glove without covering its claws. Both tell cuts use
-// the same socket (195,310 on the 423x510 painting), mirrored by signed w.
-export function paintHuntHand(sink: WorldSink, x: number, y: number, w: number, h: number, rot: number): void {
-  const u = w * (195/423 - .5), v = h * (310/510 - 1);
-  const cx = x + u*Math.cos(rot) - v*Math.sin(rot), cy = y + u*Math.sin(rot) + v*Math.cos(rot);
+// The lane disappears before the glove can be hit. The count keeps its owner.
+export function orderedWolf(fight: NonNullable<State['boss']>): number {
+  return huntOwn(fight).counted.at(-1) ?? -1;
+}
+
+// Both tell cuts share the free glove at (195,310). Move its painted claws
+// as a unit and taper the pull to zero before the staff, muzzle and knees.
+const palm = 195/423, wrist = 310/510;
+export function commandGlove(angle: number, w: number, h: number, rot: number, bend?: PictureBend): PictureBend {
+  const reach = h * .078;
+  const du = Math.cos(angle - rot) * reach / w, dv = Math.sin(angle - rot) * reach / h;
+  const points = [];
+  for (const y of [0, 220, 293, 310, 329, 409, 510]) {
+    for (const x of [0, 94, 174, 195, 218, 307, 423]) {
+      const hand = x >= 174 && x <= 218 && y >= 293 && y <= 329;
+      points.push({ u: x/423, v: y/510, du: hand ? du : 0, dv: hand ? dv : 0 });
+    }
+  }
+  return { ...(bend ?? { from: 0, to: 0, dx: 0, dy: 0 }), pins: { columns: 7, points } };
+}
+
+export function paintHuntHand(sink: WorldSink, x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const pin = bend?.pins?.points.find(p => p.u === palm && p.v === wrist);
+  const u = w * (palm - .5 + (pin?.du ?? 0)), v = h * (wrist - 1 + (pin?.dv ?? 0));
+  const weight = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (h*(wrist-1)-bend.from)/(bend.to-bend.from))) : 0;
+  const cx = x + u*Math.cos(rot) - v*Math.sin(rot) + weight*(bend?.dx ?? 0);
+  const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + weight*(bend?.dy ?? 0);
   const unit = Math.max(h/68, sink.pointL ?? 0, sink.pixelL ?? 0);
   for (let i = 0; i < 4; i++) {
     const a = rot + i * Math.PI/2;
