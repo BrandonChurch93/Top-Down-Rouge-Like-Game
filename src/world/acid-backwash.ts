@@ -54,8 +54,14 @@ export const paintAcidBackwash: WorldPainter = (it, sink) => {
   } else {
     const dx = it.x2 - x, dy = it.y2 - y;
     const length = Math.hypot(dx, dy);
-    for (let d = r + .21; d < length; d += .42) {
-      stroke(x + dx * d / length, y + dy * d / length, .26, Math.atan2(dy, dx));
+    // The landing ring is the coil's width, not the wake's cutoff. The
+    // final fraction inside it can be the only part that crosses acid.
+    // Anchor the last dash at the centre; never extend beyond either end.
+    for (let d = 0; d < length; d += .42) {
+      const span = Math.min(.26, length - d);
+      if (span <= .04) break;
+      const t = (d + span / 2) / length;
+      stroke(x + dx * t, y + dy * t, span, Math.atan2(dy, dx));
     }
   }
   for (let i = 0; i < 10; i++) {
