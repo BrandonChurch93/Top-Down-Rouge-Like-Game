@@ -14,7 +14,7 @@ const slabs = 'R4. Marble Sentence, The Dawn Archon';
 const firstOff = ticksOf(lordNumber(slabs, 'firstOff_s'));
 const secondOn = ticksOf(lordNumber(slabs, 'secondOn_s'));
 const edicts = 'R5. The Three Edicts, The Dawn Archon';
-const sides = [
+export const edictSides = [
   [0, ticksOf(lordNumber(edicts, 'firstOff_s')), -.105],
   [ticksOf(lordNumber(edicts, 'secondOn_s')), ticksOf(lordNumber(edicts, 'secondOff_s')), .105],
   [ticksOf(lordNumber(edicts, 'thirdOn_s')), ticksOf(lordNumber(edicts, 'thirdOff_s')), 0],
@@ -96,7 +96,7 @@ export function lordBendLA8(item: WorldItem, sink: WorldSink, key: string,
         const stops = ease(t/.21)+ease((t-.31)/.2)+ease((t-.62)/.2);
         return pose(.055*stops-.08, -.03*stops, .87, .48);
       }
-      for (const [start, end, shift] of sides) {
+      for (const [start, end, shift] of edictSides) {
         if (age < start) return pose(shift*ease(1-(start-age)/(end-start)), -.065);
         if (age < end) return pose(shift, .125-.045*ease((age-start)/(end-start)));
       }
