@@ -239,6 +239,13 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
     if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
     const f = book(`${LONGBOW_PART}/arrow`);
     if (!f) return;
+    const { x, y, width, rot, ax } = arrowPose(item, f, arrowRadiusL);
+    sink.picture(`${LONGBOW_PART}/arrow`, x, y, width, f.hL * item.size / arrowRadiusL, rot, WHITE, 1, ax, f.ay, false);
+  };
+}
+
+/** Shared with the Hunt so its trace and sparks leave on the painted shaft. */
+export function arrowPose(item: WorldItem, f: NonNullable<ReturnType<FrameBook>>, arrowRadiusL: number) {
     const k = item.size / arrowRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const rot = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : item.angle;
@@ -266,6 +273,5 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
       const room = Math.max(0, Math.min(xRoom, yRoom));
       ax = Math.max(ax, 1 - room / width);
     }
-    sink.picture(`${LONGBOW_PART}/arrow`, x, y, width, f.hL * k, rot, WHITE, 1, ax, f.ay, false);
-  };
+    return { x, y, width, rot, ax };
 }
