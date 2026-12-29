@@ -310,14 +310,15 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 export const EARNED_MOUNTS = 'ride-mounts';
 export const KEEP_RUNS = 'keep-courtyard-runs';
 
-// Only opt in fields with no map perimeter. Keep's first wait also has
-// a separate fresh-save condition; other openers need no timing changes.
+// Perimeter art is independent of the fresh Keep enemy staging.
 const perimeterStrip = /^run_(?:top|low|left|right)(?:_foot)?$/;
 const openFields = [
-  { level: 'LA1.1', pack: 'la1', freshOnly: true, run: /^run_(?:top|low|left|right)_[0-3](?:_foot)?$/ },
+  { level: 'LA1.1', pack: 'la1', freshOnly: false, run: /^run_(?:top|low|left|right)_[0-3](?:_foot)?$/ },
   { level: 'LA4.1', pack: 'la4', freshOnly: false, run: perimeterStrip },
   { level: 'LA5.1', pack: 'la5', freshOnly: false, run: perimeterStrip },
   { level: 'LA6.1', pack: 'la6', freshOnly: false, run: perimeterStrip },
+  { level: 'LA7.1', pack: 'la7', freshOnly: false, run: perimeterStrip },
+  { level: 'LA8.1', pack: 'la8', freshOnly: false, run: perimeterStrip },
 ];
 export function omitWallRuns(level: string | null, fresh = true): boolean {
   return openFields.some(field => field.level === level && (fresh || !field.freshOnly));
@@ -376,7 +377,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // gateposts, never the closed gate. Share its sheet and release cycle.
   const gate = source.frames['walls-la7/gate'];
   const glove = source.frames['field-la7/enemy_la7_spore_duchess_tell'];
-  const json: PackJson = source.pack === 'la7' ? { ...source, frames: {
+  const withCuts: PackJson = source.pack === 'la7' ? { ...source, frames: {
     ...source.frames,
     ...(gate?.w === 384 && gate.h === 138 ? {
       'walls-la7/braid': { ...gate, x: gate.x + 104, y: gate.y + 21, w: 179, h: 34,
@@ -387,7 +388,8 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       'field-la7/lob-cap': { ...glove, x: glove.x + 223, w: 28, h: 18, ax: .5, ay: .56,
         wL: glove.wL * 28 / glove.w, hL: glove.hL * 18 / glove.h },
     } : {}),
-  } } : starter && source.pack === 'common' ? starterPack(source) : starter ? openingKeep(source) : source;
+  } } : source;
+  const json = !starter ? withCuts : source.pack === 'common' ? starterPack(source) : openingKeep(withCuts);
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);

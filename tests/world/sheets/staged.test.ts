@@ -112,6 +112,8 @@ it.each([
   ['Wastes', 'la4', 'sand_skitterer'],
   ['Frostpeak', 'la5', 'frost_draugr'],
   ['Citadel', 'la6', 'ash_thrall'],
+  ['Glade', 'la7', 'redcap_cutthroat'],
+  ['Highdawn', 'la8', 'marble_acolyte'],
 ])('skips %s perimeter strips on warm and first ride, restoring them for the courtyard', async (_, pack, enemy) => {
   const land = JSON.parse(readFileSync(join(ROOT, 'public/assets', pack, 'pack.json'), 'utf8')) as PackJson;
   const field = pack.toUpperCase() + '.1';
@@ -124,6 +126,10 @@ it.each([
     door.warm?.(field);
     await settle();
     expect(await door.enter(field)).toBe(true);
+    if (pack === 'la7') {
+      expect(frameInfo('walls-la7/braid')).not.toBeNull();
+      expect(frameInfo('field-la7/lob-cap')).not.toBeNull();
+    }
     for (const key of [`floor-${pack}/base`, `props-${pack}/small`, `walls-${pack}/gate`,
       `arena-${pack}/rim_0`, `field-${pack}/enemy_${pack}_${enemy}`]) {
       expect(frameInfo(key), key).not.toBeNull();
@@ -425,6 +431,10 @@ describe('fresh Keep opening', () => {
     await door.enter(level, undefined, start);
     expect(requests.filter(f => f === filesOf([captain])[0])).toHaveLength(1);
     expect(draw([lookOf(captain), lookOf(ogre)])).toEqual([true, true]);
+    expect(requests).not.toContain(wallFile);
+    expect(frameInfo('walls-la1/ring_gate_barred')).not.toBeNull();
+    expect(await door.enter('LA1.3')).toBe(true);
+    expect(frameInfo(run)).not.toBeNull();
   });
 
   it('joins the full load for a jump, and leaves no Captain behind on leaving the land', async () => {
