@@ -4514,6 +4514,7 @@ export class SceneModel {
     it.arbiterWall = undefined;
     it.sandGlasses = undefined;
     it.firstLightSpent = undefined;
+    it.terraceBearing = undefined;
     it.firstLightPreview = undefined;
     it.antlerFork = undefined;
     it.backdraftBloom = undefined;
@@ -6257,6 +6258,11 @@ export class SceneModel {
           const side = h.own['part'];
           if (side === 'near' || side === 'far') it.sandGlasses[side] = h.phase;
         }
+      }
+      if (it.look === 'enemy_la8_the_dawn_archon' && it.card === 'R8') {
+        const held = state.hazards.find(h => h.ownerId === e.id && h.card === 'R8' &&
+          h.own['dotted'] === true && h.phase === 'live' && !seenSpent(h));
+        if (held?.shape.kind === 'sector') it.terraceBearing = held.shape.dir;
       }
       // The Archon keeps his cast clock after a hit. Count the future
       // pair too: during a normal handover neither pair is live.
