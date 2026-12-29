@@ -128,7 +128,7 @@ export interface Forms {
   picture(): void;
   /**
    * A layout DID NOT COME (row O1494 (C)): it is not held, it is not on its way, and its last asking failed, so it
-   * waits on its clock. A live Settings screen can also offer Back during a prolonged unanswered import.
+   * waits on its clock. A live Settings or Level Select screen can also offer Back during a prolonged unanswered import.
    */
   owed(id: string, moment: string, family: Family, textPct: number): boolean;
   /**
@@ -140,8 +140,8 @@ export interface Forms {
 }
 
 type RequestKind = 'preload' | 'demand' | 'retry';
-interface Ask { coming: Promise<boolean> | null; tries: number; left: number; preloadOnly: boolean; settingsWait?: { last: number; start: number } }
-const SETTINGS_WAIT = 300;
+interface Ask { coming: Promise<boolean> | null; tries: number; left: number; preloadOnly: boolean; demandWait?: { last: number; start: number } }
+const DEMAND_WAIT = 300;
 const TABLE = 'the widths\' table';
 
 const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
@@ -223,11 +223,11 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const held = io.loaded(id, moment, family, textPct);
       if (held !== null) return held;
       const pending = askForm(id, moment, family, textPct, 'demand');
-      if (pending && deferStopped && id === SETTINGS_SCREEN) {
-        // Count only consecutive pictures asking to show Settings, never the background warm-up.
+      if (pending && deferStopped && (id === SETTINGS_SCREEN || id === 'land_view')) {
+        // Count only consecutive pictures asking to show this layout, never the background warm-up.
         const at = asks.get(layoutPath(id, moment, family, textPct))!;
-        if (!at.settingsWait || at.settingsWait.last < frame - 1) at.settingsWait = { start: frame, last: frame };
-        else at.settingsWait.last = frame;
+        if (!at.demandWait || at.demandWait.last < frame - 1) at.demandWait = { start: frame, last: frame };
+        else at.demandWait.last = frame;
       }
       return held;
     },
@@ -260,12 +260,12 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const at = asks.get(layoutPath(id, moment, family, textPct));
       if (!at) return false;
       if (at.coming === null) return at.tries > 0;
-      return at.settingsWait?.last === frame && frame - at.settingsWait.start >= SETTINGS_WAIT;
+      return at.demandWait?.last === frame && frame - at.demandWait.start >= DEMAND_WAIT;
     },
     again() {
       for (const at of asks.values()) {
         if (at.coming === null) at.left = 0;
-        delete at.settingsWait;
+        delete at.demandWait;
       }
     },
   };
