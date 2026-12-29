@@ -32,7 +32,7 @@ export function paintHuntHand(sink: WorldSink, x: number, y: number, w: number, 
 
 // A guard can die, have no room for its lane, or lose its turn when the
 // Thane is interrupted. Only a laid lane confirms the next counted wolf.
-export function wolfCount(state: State, wolf: Enemy): Count | undefined {
+export function wolfCut(state: State, wolf: Enemy) {
   const fight = state.boss;
   if (!fight || fight.stage !== 'fight' || !fight.own[BROKEN_HUNT_COUNT_KEY] ||
       wolf.gone || wolf.hp <= 0) return;
@@ -40,8 +40,15 @@ export function wolfCount(state: State, wolf: Enemy): Count | undefined {
   if (hunt.blank) return;
   const index = hunt.counted.indexOf(wolf.id);
   if (index !== 0 && index !== 1) return;
-  if (state.hazards.some(h => h.owner === 'boss' && h.attack === BROKEN_HUNT_COUNT &&
-      h.phase !== 'spent' && makerOf(h) === wolf.id)) return index === 0 ? 1 : 2;
+  const lane = state.hazards.find(h => h.owner === 'boss' && h.attack === BROKEN_HUNT_COUNT &&
+      h.phase !== 'spent' && makerOf(h) === wolf.id);
+  if (!lane) return;
+  const count: Count = index === 0 ? 1 : 2;
+  return { count, lane, from: warlordOwn(fight).from };
+}
+
+export function wolfCount(state: State, wolf: Enemy): Count | undefined {
+  return wolfCut(state, wolf)?.count;
 }
 
 // Four toes and one broad pad. Stagger a pair behind the shoulder,

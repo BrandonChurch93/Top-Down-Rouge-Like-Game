@@ -35,7 +35,7 @@ import { pinShadowOf } from '../../world/pin-shadow';
 import { platformPose } from '../../world/platform-crew';
 import { SPORE_BUD, sporeBuds } from '../../world/spore-buds';
 import { FALSE_MOORINGS_KEY, mooringsOwn } from '../../sim/boss/bombardier-la3';
-import { wolfCount } from '../../world/wolf-count';
+import { wolfCut } from '../../world/wolf-count';
 import { forgePose } from './forge-roles';
 import { FLAG, type DrawItem } from './kinds';
 
@@ -62,7 +62,22 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
   else if (e.form === 'helper' && fight.own['warlord']) it.emptyBanner = captainMuster(state, e);
-  if (it.look === 'enemy_la2_dire_wolf') it.wolfCount = wolfCount(state, e);
+  if (it.look === 'enemy_la2_dire_wolf') {
+    // Broken Hunt belongs to the boss. The guard's ordinary act can still be
+    // recovering, and its feet can move away from the already locked bite.
+    const cut = wolfCut(state, e);
+    if (cut && cut.lane.shape.kind === 'box') {
+      const box = cut.lane.shape, live = cut.lane.phase === 'live';
+      it.wolfCount = cut.count;
+      it.card = 'Cut-in, Pack Flanker';
+      it.state = live ? 'strike' : 'tell';
+      it.stateSince = cut.from;
+      it.until = live ? cut.lane.endAt : cut.lane.liveAt;
+      it.angle = Math.atan2(box.hy, box.hx);
+      if (box.hx !== 0) it.facing = box.hx < 0 ? -1 : 1;
+      if (live) it.liveBox = box;
+    }
+  }
   if (e.form === 'helper' && fight.own['bombardier.la4']) {
     const t = cinderHuskOf(state, e.id, alpha);
     if (t !== undefined) {
