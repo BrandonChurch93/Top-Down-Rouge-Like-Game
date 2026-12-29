@@ -625,7 +625,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
       const targets = open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most);
-      const cast = targets.map(castTarget);
+      const cast = targets.map(e => ({ ...castTarget(e), recipient: e.id }));
       for (const e of targets) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
       flash(f, `${SPREAD}${index}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, cast);

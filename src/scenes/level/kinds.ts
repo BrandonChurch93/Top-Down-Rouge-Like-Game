@@ -737,6 +737,7 @@ export interface BoardBox {
 
 /** One disc of a cast (DrawItem.cast): a live patch's printed circle, in L. */
 export interface CastDisc {
+  recipient?: number;
   x: number;
   y: number;
   r: number;

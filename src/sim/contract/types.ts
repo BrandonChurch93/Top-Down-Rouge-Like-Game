@@ -611,7 +611,7 @@ export interface WeaponShape {
   flight?: true;
   show?: true;
   /** Positions at the instant a one-tick effect selects its recipients, not a new hit test. */
-  cast?: readonly { x: number; y: number; r: number }[];
+  cast?: readonly { x: number; y: number; r: number; recipient?: number }[];
   /** On the last snap tick, the bodies caught by this iron. The scene can keep the jaws, not the hit. */
   snared?: readonly number[];
   sinceTurn?: number;
