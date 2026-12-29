@@ -8,6 +8,50 @@ import { statusRow } from '../../../src/sim/weapons/frame';
 import { weaponLines } from '../../../src/world/effects/index';
 import { HUNT_ARROW } from '../../../src/world/effects/hunt';
 import { data, level } from '../../sim/integration/bed';
+import { FALCON_CUT, FALCON_FRAME, FALCON_STRIKE } from '../../../src/world/effects/falcons';
+import { recorder } from './run';
+
+it('keeps the Hunt falcon pointed along its dive at the marked hit while the rider moves', () => {
+  const start = firstRideStart(), hunt = 'the_wild_hunt';
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: ['storm_falcons'],
+    loadout: { ...start.loadout, starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies } = ctx.modules;
+  for (const id of ['longbow', 'storm_falcons']) {
+    for (let rank = Number(id === 'longbow'); rank < data.number('rank_cap'); rank++) cards.grant(state, ctx, id);
+  }
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === hunt)!);
+  const foe = enemies.spawn(state, ctx, { body: taughtBodies(data, level)[0]!.id, form: 'regular',
+    pos: { x: state.rider.pos.x + .4, y: state.rider.pos.y + 3 }, hpMult: 1, hp: 500, slot: -1 });
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
+  let last: { id: number; x: number; y: number } | undefined;
+  let landing: number | undefined;
+  for (let n = 0; n < ctx.ticks(2); n++) {
+    const { events } = sim.step([{ type: 'steer', x: -1000, y: 0 }, { type: 'face', side: 1, x: 1000, y: 0 }]);
+    scene.tick(state, events);
+    const rows = scene.list(state, 1);
+    const dive = state.shapes.find(s => s.weapon === hunt && s.flight && s.shape.kind === 'circle');
+    if (dive?.shape.kind === 'circle') last = { id: dive.id, x: dive.shape.x, y: dive.shape.y };
+    if (!last) continue;
+    const bird = rows.find(r => r.kind === 'shape' && r.id === last!.id)!;
+    if (events.some(e => e.type === 'weaponFired' && e.weapon === hunt && e.beat === 'land')) {
+      expect(events.some(e => e.type === 'enemyHit' && e.weapon === hunt && e.id === foe.id)).toBe(true);
+      expect([bird.x, bird.y]).toEqual([foe.pos.x, foe.pos.y]);
+      expect(rows.some(r => r.look === hunt && r.what === 'mark' && r.x === bird.x && r.y === bird.y)).toBe(true);
+      landing = Math.atan2(bird.y - last.y, bird.x - last.x);
+    }
+    if (landing === undefined) continue;
+    const rec = recorder();
+    paint(bird, { ...rec.sink, now: state.clock.tick });
+    const falcon = rec.pictures.find(p => p.frame === FALCON_FRAME)!;
+    expect(rec.pictures.some(p => p.frame === FALCON_STRIKE && p.x === bird.x)).toBe(true);
+    expect(Math.cos(falcon.rot + Math.sign(falcon.sy) * FALCON_CUT.ownRad - landing)).toBeCloseTo(1, 7);
+    if (state.clock.tick === bird.until) return;
+  }
+  throw Error('No Hunt strike completed');
+});
 
 it('keeps Winter’s airborne Freeze and points the first Hunt impacts along the new Chill arrows', () => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';

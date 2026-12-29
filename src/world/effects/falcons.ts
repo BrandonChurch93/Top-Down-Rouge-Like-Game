@@ -304,7 +304,7 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
       const c = ((2 * r * FALCONS.burst) / crackle.wL) * (FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent);
       twice(sink, w.crackle, crackle, sx, sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
     }
-    const way = home > 0 ? Math.atan2(dy, dx) : Math.atan2(-dy, -dx);
+    const way = home > 0 ? Math.atan2(dy, dx) : item.falconApproach ?? Math.atan2(-dy, -dx);
     const lift = height * (FALCONS.low - FALCONS.strikeLow);
     layBird(sink, w, sx + dx * home, sy + (dy - lift) * home, k, way, left);
   };

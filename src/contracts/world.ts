@@ -403,6 +403,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly bowShot?: { angle: number; pull: number } | undefined;
   /** Seated draw-hand offset and the remaining share of the release into flight. */
   readonly bowLaunch?: { x: number; y: number; share: number } | undefined;
+  /** Final dive heading in radians, held while a Hunt falcon strikes. */
+  readonly falconApproach?: number | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */
   readonly lanceAngle?: number | undefined;
   /** Shared by the active thrust only, never its retained ground image. */
