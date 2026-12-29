@@ -8,6 +8,7 @@
 // (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { flareShare, paintUnder } from './flare';
 import { effects } from './said';
 import { flailHand, lanceGrip, riderPlan } from '../rider/index';
@@ -35,6 +36,28 @@ const TURN = Math.PI * 2;
 /** The names of the thrust's three pictures: a painter that lays only with the thrust asks the book for them. */
 export const LANCE_FRAMES: readonly string[] = [`${LANCE_PART}/thrust-tip`, `${LANCE_PART}/thrust-body`, `${LANCE_PART}/after`];
 
+// KN1-1 (173 x 126) is resident even if the thrust sheet failed. Take
+// only the clear red shaft beyond the glove and its original gold point.
+// Turn each cut out of its painted slope after stretching the wood.
+function seatedThrust(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number,
+  angle: number, length: number, scale: number, alpha: number): void {
+  if (!sink.part || !(length > 0) || !(alpha > 0)) return;
+  const head = Math.min(length, Math.hypot(48, 5) * scale);
+  const shaft = length - head;
+  if (shaft > 0) {
+    const rise = Math.min(4 * scale, shaft * .2);
+    const width = Math.sqrt(shaft * shaft - rise * rise);
+    sink.part('rider/knight', x, y, 173 * width / 36, 126 * rise / 4,
+      angle + Math.atan2(rise, width), WHITE, alpha, 89 / 173, 57 / 126, false,
+      x, y - 3 * rise, x + width, y + 2 * rise);
+  }
+  const px = x + length * Math.cos(angle), py = y + length * Math.sin(angle);
+  const pixel = head / Math.hypot(48, 5);
+  sink.part('rider/knight', px, py, 173 * pixel, 126 * pixel,
+    angle + Math.atan2(5, 48), WHITE, alpha, 1, 48 / 126, false,
+    px - 48 * pixel, py - 6 * pixel, px, py + 14 * pixel);
+}
+
 /**
  * The Knight's Lance's thrust on its lane. It reads: x, y = the lane's near end (at the knight); x2, y2 = its
  * far end (the middle of the capsule's round end); size = the lane's HALF width; t = the share of the thrust's
@@ -49,7 +72,6 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const lane = Math.hypot(dx, dy);
     if (!(lane > 0) || !(item.size > 0) || !(laneWidthL > 0)) return;
     const tip = book(`${LANCE_PART}/thrust-tip`), body = book(`${LANCE_PART}/thrust-body`), after = book(`${LANCE_PART}/after`);
-    if (!tip || !body || !after) return;
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
     const k = (item.size * 2) / laneWidthL;
@@ -69,13 +91,18 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     // Raise only the active steel to saddle height. The ground band and
     // afterimage remain the actual lane and never follow the next aim.
     const rider = item.lanceRider;
-    const seat = rider && book('rider/knight');
+    const seat = rider || !tip || !body || !after ? book('rider/knight') : null;
     const grip = rider && seat && lanceGrip(rider, sink, seat);
     // All live thrusts hit the cap immediately. Measure from the ground along the
     // aim axis, keeping the shaft parallel to the mounted lance at the glove.
     const shift = grip && (liveLane || item.look === 'unbroken_charge')
       ? (grip.x - item.x) * ux + (grip.y - item.y) * uy : 0;
     const out = Math.max(0, extension - shift);
+    if (!tip || !body || !after) {
+      if (seat && liveLane) seatedThrust(sink, grip?.x ?? item.x, grip?.y ?? item.y,
+        rot, out, seat.hL / 126 * k, light);
+      return;
+    }
     const tipL = Math.min(tip.wL * k, out);
     const px = (grip?.x ?? item.x) + ux * out, py = (grip?.y ?? item.y) + uy * out;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
