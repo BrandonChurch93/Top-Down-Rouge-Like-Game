@@ -1,6 +1,6 @@
 import type { WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
-import { LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
+import { drumLanding, LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
 import { chord } from '../sim/boss/role';
 import { stepHz } from '../sim/contract/ticks';
 import type { BossFight } from '../sim/contract/index';
@@ -26,6 +26,28 @@ export function looseDrum(fight: BossFight): LooseDrum | undefined {
     });
   }
   return cues.length ? cues : undefined;
+}
+
+/** Follow the piece knocked off the capital until the field takes over.
+ * No roll line yet: only approaching the resting drum reveals that. */
+export function paintDrumRelease(fight: BossFight, sink: WorldSink): void {
+  const { phase, from, until } = fight.own;
+  const now = sink.now;
+  if (fight.stage !== 'fight' || phase !== 'strike' || !fight.own[LOOSE_DRUM_KEY] ||
+      typeof from !== 'number' || typeof until !== 'number' || now === undefined || now < from || now >= until) return;
+  const drum = looseDrumOwn(fight);
+  if (!drum.armed) return;
+  const key = 'props-la8/long';
+  const frame = frameInfo(key);
+  if (!frame) return;
+  const width = settingNumber('titan.drum_long_L');
+  const height = settingNumber('titan.drum_across_L');
+  const end = drumLanding(fight, width);
+  const t = Math.min(1, (now - from) / Math.max(1, until - from - 1));
+  const roll = t * (2 - t);
+  const x = drum.x + (end.x - drum.x) * roll;
+  const y = drum.y + (end.y - drum.y) * roll;
+  sink.picture(key, x, y, width, height, end.rollsX ? Math.PI / 2 : 0, 0xffffff, 1, frame.ax, .5);
 }
 
 /** The solid and its line are already gone on the contact tick. Use the

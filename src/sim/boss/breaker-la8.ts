@@ -101,6 +101,36 @@ export function looseDrumOwn(fight: BossFight): LooseDrumOwn {
   return signOwn<LooseDrumOwn>(fight, LOOSE_DRUM_KEY);
 }
 
+/** Share the ring-clamped landing and compass axis with the departing drum's picture. */
+export function drumLanding(fight: BossFight, length: number) {
+  const own = looseDrumOwn(fight);
+  // PICK (l.56 "It rolls to a stop at the far edge of the Landing ring" names no tick and no place
+  // where the ring of light is nearer than that edge): the drum lies from the tick the Smash ends, its
+  // middle on the ring's edge at the point farthest from the Titan along its line; where that point
+  // would put a part of the drum outside the ring of light, its middle is drawn straight toward the
+  // middle of the ring of light until its whole length is inside. The roll to that stop is the
+  // picture's. To undo: the three lines of `reach`.
+  let x = own.x + cos(own.line) * own.r;
+  let y = own.y + sin(own.line) * own.r;
+  const ring = fight.ring;
+  if (ring) {
+    const reach = ring.r - length / 2;
+    const away = hypot(x - ring.x, y - ring.y);
+    if (away > reach) {
+      x = ring.x + ((x - ring.x) / away) * reach;
+      y = ring.y + ((y - ring.y) / away) * reach;
+    }
+  }
+  // "its long axis on the compass axis nearest to across the Titan's line" (l.56): so it rolls along
+  // the compass axis nearest to the line itself.
+  // PICK (l.57 "It rolls along its compass axis" could name the long axis, and l.58 "the drum lies
+  // between you and the Titan on the drum's roll line. The Titan walks at you along that line" has it
+  // roll along the Titan's line): it rolls square to its long axis, as a drum does; and on a line that
+  // lies evenly between the two compass axes it rolls east and west. To undo: `rollsX`.
+  const rollsX = Math.abs(cos(own.line)) >= Math.abs(sin(own.line));
+  return { x, y, rollsX };
+}
+
 /** The drum's body on the floor: as long and as far across as the card says, its long axis square to its roll. */
 export function drumShape(ctx: Ctx, drum: { x: number; y: number; rollsX: boolean }): SolidShape {
   return solidCapsule(drum.x, drum.y, ctx.data.number('titan.drum_long_L'), ctx.data.number('titan.drum_across_L'), drum.rollsX ? QUARTER : 0);
@@ -301,30 +331,7 @@ export function looseDrum(): BreakerSignature {
         const own = looseDrumOwn(fight);
         if (now.attack !== SMASH || !own.armed) return;
         own.armed = false;
-        // PICK (l.56 "It rolls to a stop at the far edge of the Landing ring" names no tick and no place
-        // where the ring of light is nearer than that edge): the drum lies from the tick the Smash ends, its
-        // middle on the ring's edge at the point farthest from the Titan along its line; where that point
-        // would put a part of the drum outside the ring of light, its middle is drawn straight toward the
-        // middle of the ring of light until its whole length is inside. The roll to that stop is the
-        // picture's. To undo: the three lines of `reach`.
-        let x = own.x + cos(own.line) * own.r;
-        let y = own.y + sin(own.line) * own.r;
-        const ring = fight.ring;
-        if (ring) {
-          const reach = ring.r - ctx.data.number('titan.drum_long_L') / 2;
-          const away = hypot(x - ring.x, y - ring.y);
-          if (away > reach) {
-            x = ring.x + ((x - ring.x) / away) * reach;
-            y = ring.y + ((y - ring.y) / away) * reach;
-          }
-        }
-        // "its long axis on the compass axis nearest to across the Titan's line" (l.56): so it rolls along
-        // the compass axis nearest to the line itself.
-        // PICK (l.57 "It rolls along its compass axis" could name the long axis, and l.58 "the drum lies
-        // between you and the Titan on the drum's roll line. The Titan walks at you along that line" has it
-        // roll along the Titan's line): it rolls square to its long axis, as a drum does; and on a line that
-        // lies evenly between the two compass axes it rolls east and west. To undo: `rollsX`.
-        const rollsX = Math.abs(cos(own.line)) >= Math.abs(sin(own.line));
+        const { x, y, rollsX } = drumLanding(fight, ctx.data.number('titan.drum_long_L'));
         const until = state.clock.tick + ctx.ticks(ctx.data.number('titan.drum_life_s'));
         // A knight or a body that stands where it comes to lie passes it until once clear (the contract's S1).
         const solid = ctx.modules.field.raise?.(state, ctx, {
