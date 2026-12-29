@@ -156,6 +156,49 @@ const readers = new WeakMap<object, ReturnType<typeof armMerlon> | null>();
 // Presentation only: account flags alone cannot prove this ride showed both.
 const openingPair = new WeakSet<object>();
 
+// Keep the submitted first deal's seats while its Banish question is
+// reversible. Only carry the faces and boxes, never the tool states.
+const banishSeats = new WeakMap<LayoutFile, { deal: object; source: LayoutFile }>();
+export function seatedBanish(core: Parameters<typeof tablet>[1]['core'], prior: LayoutFile, current: LayoutFile) {
+  const ui = core.ui(), hand = core.state()?.run.overlay;
+  if (hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 || hand.cards.some(c => c.held || !c.item)
+      || ui.lesson?.device !== 'touch' || ui.handMoment?.name !== 'rest' || ui.handDetail || ui.handFocus
+      || current.text_scale !== 1 || prior.text_scale !== 1 || prior.shape !== 'ipad'
+      || core.window().deviceScale !== 1 || core.layout().scale !== 1 || ui.controllerLost) return current;
+  const ref = referenceSize('ipad'), win = core.window();
+  if (win.width !== ref.width || win.height !== ref.height || !win.touch) return current;
+  const saved = banishSeats.get(prior);
+  if (saved) {
+    if (saved.deal !== hand.cards || (ui.handMode !== 'banish' && ui.handMode !== 'pick')) return current;
+  } else if (ui.handMode !== 'banish' || prior.screen_id !== HAND_STANDARD.id
+      || !prior.elements.some(e => e.name === 'head pill') || platesOf(prior.elements).length !== 2) return current;
+  const source = saved?.source ?? prior;
+  const seats = handCards(source.elements), rows = handCards(current.elements);
+  if (rows.length !== 3 || seats.length !== rows.length) return current;
+  const changes = new Map<LayoutElement, LayoutElement>();
+  for (const [i, row] of rows.entries()) {
+    const seat = seats[i]!;
+    if (seat.name !== row.name || row.name !== 'card ' + hand.cards[i]?.item || !seat.children || !seat.box) return current;
+    const children = [...seat.children];
+    if (ui.handMode === 'banish') {
+      const mark = row.children?.find(e => e.name === 'banish mark');
+      const well = children.find(e => e.part === 'well.art')?.box;
+      if (!mark?.box || !well) return current;
+      const w = mark.box[2]!, h = mark.box[3]!;
+      children.push({ ...mark, box: [well[0]! + well[2]! - w, well[1]! + well[3]! - h, w, h] });
+    }
+    changes.set(row, { ...row, box: seat.box, children });
+  }
+  for (const tool of current.elements.filter(e => e.kind === 'tool')) {
+    const box = source.elements.find(e => e.name === tool.name && e.kind === 'tool')?.box;
+    if (!box || !tool.box || box[2] !== tool.box[2] || box[3] !== tool.box[3]) return current;
+    changes.set(tool, { ...tool, box });
+  }
+  const result = { ...current, elements: current.elements.map(e => changes.get(e) ?? e) };
+  banishSeats.set(result, { deal: hand.cards, source });
+  return result;
+}
+
 export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1],
   keyOf: Parameters<typeof tablet>[2], options: ComposeOptions): {
     fitted: ReturnType<typeof tablet>;
