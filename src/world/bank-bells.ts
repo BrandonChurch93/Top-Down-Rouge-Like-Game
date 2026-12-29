@@ -69,6 +69,14 @@ const ink = 0x151311, wet = 0x484438, bronze = 0x916740, brass = 0xc09961;
 const plank = 'floor-la3/boards_0';
 const bell = 'field-la3/enemy_la3_drowned_colossus_strike';
 
+// Only a confirmed inside hit releases the striker. Kick toward the
+// empty bank, rebound through plumb, then hang still before play resumes.
+function recoil(t: number): number {
+  if (t < .08) return .18 + .51 * Math.sin(t / .08 * Math.PI / 2);
+  const rest = Math.min(1, (t - .08) / .62);
+  return .69 * Math.cos(rest * 3 * Math.PI) * (1 - rest) ** 2;
+}
+
 export const paintBankBell: WorldPainter = (it, sink: WorldSink & Pick<PictureSink, 'part'>) => {
   const { x, y, size, form } = it;
   const chosen = form === 'toll' || form === 'transfer';
@@ -119,21 +127,22 @@ export const paintBankBell: WorldPainter = (it, sink: WorldSink & Pick<PictureSi
   }
   beam(0, -1.42, 1.93, .18, 0, bronze, true);
   const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
-  const angle = chosen ? -it.facing * (form === 'toll' && !still ? .28 + .34*Math.sin(Math.PI*it.t) : .38) : 0;
+  const rung = form === 'rung';
+  const angle = chosen ? -it.facing * (form === 'toll' && !still ? .28 + .34*Math.sin(Math.PI*it.t) : .38)
+    : rung ? -it.facing * (still ? .29 : recoil(it.t)) : 0;
   const dx = -Math.sin(angle), dy = Math.cos(angle);
   const u = (d: number) => dx*d;
   const v = (d: number) => dy*d - 1.37;
   const metal = chosen ? brass : bronze;
-  const twist = form === 'rung' ? .29 : 0;
-  const glint = twist && !still && it.t < .08;
-  beam(u(.76)+twist/2, v(.76), 1.24, .08, angle+Math.PI/2-twist, ink);
-  const cx = x + size*(u(1.37) + twist), cy = y+size*v(1.37);
+  const glint = rung && !still && it.t < .08;
+  beam(u(.76), v(.76), 1.24, .08, angle+Math.PI/2, ink);
+  const cx = x + size*u(1.37), cy = y+size*v(1.37);
   const art = sink.part && frameInfo(bell);
   if (sink.part && art && art.w === 281 && art.h === 320) {
     // Straighten the slant of the painted rim about its own clapper.
     // Keep the hit at the target centre until the blow kicks it aside.
     const scale = size/64;
-    sink.part(bell, cx, cy, art.w*scale, art.h*scale, angle+.39-twist,
+    sink.part(bell, cx, cy, art.w*scale, art.h*scale, angle+.39,
       chosen ? 0xffffff : 0xffd79d, 1, 218/art.w, 267/art.h, false,
       cx-36*scale, cy-65*scale, cx+36*scale, cy+19*scale);
     if (pale || glint) {
