@@ -597,7 +597,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (shadow) {
-    const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL;
+    // Last Court: only the real caster plants a shadow. Set it before
+    // the doubles bow, and keep it planted through the gap between fans.
+    const court = item.card === 'G8' && item.look === 'enemy_la7_the_gloaming_queen';
+    const plant = court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
+      : court && item.state === 'strike' ? 1 : 0;
+    const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL * (1 + .45 * plant);
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
