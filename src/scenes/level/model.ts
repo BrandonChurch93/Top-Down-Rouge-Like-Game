@@ -4352,6 +4352,7 @@ export class SceneModel {
     it.digProgress = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
+    it.orbIndex = undefined;
     it.hungChain = undefined;
     it.censerOut = undefined;
     it.seraphHeadOut = undefined;
@@ -5834,6 +5835,10 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (act.card === 'Tri-Orb Barrage, Brimstone Warlock') {
+          const slot = (e.ai['elite'] as { act?: number } | undefined)?.act;
+          if (slot === 0 || slot === 1 || slot === 2) it.orbIndex = slot;
+        }
         if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la2_dire_wolf') {
           // The regular has no lane mark. Its paws trail only the ground already swept.
           const cut = state.hazards.find(h => h.owner === 'enemies' && h.ownerId === e.id &&
