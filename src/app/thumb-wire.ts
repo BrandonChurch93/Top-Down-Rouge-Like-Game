@@ -37,6 +37,7 @@ export interface ThumbPage {
 export class ThumbWire {
   /** The touches told and not lifted. */
   private readonly down = new Set<number>();
+  private readonly interrupted = new Map<number, { aim: boolean; at: { x: number; y: number } }>();
   /** A low touch landed since the last reading while no thumb rode: its rest is told, once. */
   private landedLow = false;
   /** O4498: the count of the core's layings that asked the Pause, as it was told last (`turned`). */
@@ -50,6 +51,7 @@ export class ThumbWire {
    * (1) of Dec 16, 2026; src/app/inputs/touch.ts `Thumbs.lands`).
    */
   landed(id: number, x: number, y: number, heightPx: number, onButton = false): void {
+    this.interrupted.delete(id);
     this.down.add(id);
     this.thumbs.lands(id, x, y, heightPx, onButton);
     if (y < stickZoneTop(heightPx) || this.thumbs.rides() !== null || this.landedLow) return;
@@ -71,6 +73,7 @@ export class ThumbWire {
 
   /** A touch is up. The riding thumb's lift tells a rest; a finger that waited for the ride and has the stick is that thumb. */
   lifted(id: number): void {
+    this.interrupted.delete(id);
     this.down.delete(id);
     const rode = this.thumbs.rides() === id;
     this.thumbs.lifts(id);
@@ -81,11 +84,35 @@ export class ThumbWire {
   read(): void {
     this.landedLow = false;
     this.thumbs.step(this.page.restAt());
+    for (const [id, held] of this.interrupted) {
+      if ((held.aim ? this.thumbs.aims() : this.thumbs.rides()) !== null) this.interrupted.delete(id);
+    }
+  }
+
+  interruptedContact(id: number): boolean { return this.interrupted.has(id); }
+  forgetContact(id: number): void { this.interrupted.delete(id); }
+
+  /** Pause motion only updates the baseline. Only a deliberate post-Resume drag owns input again. */
+  recover(id: number, at: { x: number; y: number }, live: boolean): boolean {
+    const held = this.interrupted.get(id);
+    if (!held) return false;
+    if (!live) { held.at = at; return false; }
+    if (this.thumbs.stick.rests(at.x - held.at.x, at.y - held.at.y)) return false;
+    this.interrupted.delete(id);
+    if (!this.thumbs.regrip(id, held.aim, held.at, this.page.restAt())) return false;
+    this.down.add(id);
+    return true;
   }
 
   /** No finger is held any more (the page's `letGo`): every touch is lifted. The rest is the page's to tell. */
-  letGo(): void {
+  letGo(graphicsLoss = false): void {
     const rides = this.thumbs.rides();
+    this.interrupted.clear();
+    if (graphicsLoss) {
+      const aims = this.thumbs.aims(), left = this.thumbs.stick.finger(), right = this.thumbs.aimFinger();
+      if (rides !== null && left) this.interrupted.set(rides, { aim: false, at: left });
+      if (aims !== null && right) this.interrupted.set(aims, { aim: true, at: right });
+    }
     if (rides !== null) this.thumbs.lifts(rides);
     for (const id of this.down) this.thumbs.lifts(id);
     this.down.clear();
