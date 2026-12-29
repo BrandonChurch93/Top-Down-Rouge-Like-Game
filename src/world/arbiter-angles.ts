@@ -38,6 +38,27 @@ export function paintArbiterAngles(item: WorldItem & { arbiterAngles?: number | 
   const scale = Math.min(Math.abs(w) / 182, h / 320);
   const moving = mask === grind && !(item.flags & FLAG.reduceMotion);
   const shift = mask === jam ? step/2 : moving ? (sink.now ?? 0) * 0.046 : 0;
+  if (mask < 0) {
+    // The halo grinds, but the floor's compass never does. Keep the eight
+    // stops outside the moving notches, round and dim unlike firing tips.
+    const point = Math.max(sink.pointL ?? 0, sink.pixelL ?? 0);
+    const radius = Math.max(4*scale, 1.2*point);
+    for (let i = 0; i < 8; i++) {
+      const dx = cx + 58*scale*Math.cos(i*step), dy = cy + 58*scale*Math.sin(i*step);
+      sink.add('disc', dx, dy, radius*1.6, radius*1.6, 0, 0x130f12, 1);
+      sink.add('disc', dx, dy, radius, radius, 0, 0xd8ba82, 1);
+    }
+    // Sparks drop from the lower stuck blades, never along a bearing.
+    if (mask === jam) {
+      const time = item.flags & FLAG.reduceMotion ? 0 : (sink.now ?? 0)/30;
+      for (let i = 0; i < 4; i++) {
+        const a = (i % 2 ? 2.5 : .5)*step;
+        const t = (time + (i + .5)/4) % 1;
+        const sx = cx + 40*scale*Math.cos(a), sy = cy + (40*Math.sin(a) + 12 + 50*t*t)*scale;
+        sink.add('diamond', sx, sy, 7*scale, 15*scale, 0, 0xffbd54, 1 - t*t);
+      }
+    }
+  }
   for (let i = 0; i < 8; i++) {
     if (mask > 0 ? !(mask & (1 << i)) : i % 2 !== 0) continue;
     const a = i * step + shift;

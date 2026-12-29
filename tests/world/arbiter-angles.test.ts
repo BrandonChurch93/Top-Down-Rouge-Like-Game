@@ -4,6 +4,10 @@ import { fixedAngles, fixedAnglesOwn } from '../../src/sim/boss/marksman-la8';
 import { arbiterAngles, paintArbiterAngles } from '../../src/world/arbiter-angles';
 import { rideTo, roleFixture, tick } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import pack from '../../public/assets/la8/pack.json';
 
 function fan(angle = 0) {
   const f = roleFixture(frame => marksman(frame, [fixedAngles()]), 'Marksman', true, 8);
@@ -21,6 +25,48 @@ function draw(arbiterAngles: number | undefined, face = 1) {
     sink, 'field-la8/enemy_la8_arbiter_of_rays_tell', 0, 0, face*182, 320, 0);
   return parts.filter(p => p.colour === 0xfff7cf);
 }
+
+it('keeps eight fixed stops while riding the wedge, then sheds sparks until the owed Fan is skipped', () => {
+  const f = fan(Math.PI/8), scene = new SceneModel();
+  const land = pack as unknown as PackJson;
+  const r = f.data.number('marksman.keep_L');
+  const sign = fixedAnglesOwn(f.fight);
+  const drawHalo = () => {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
+    const { sink, parts } = recorder(.025, f.state.clock.tick);
+    let picture = '';
+    sink.picture = key => { if (key.includes('arbiter_of_rays')) picture = key; };
+    layItem(body, sink);
+    const stops = parts.filter(p => p.colour === 0xd8ba82);
+    expect(stops).toHaveLength(sign.skipped ? 0 : 8);
+    if (stops.length) {
+      const x = (stops[0]!.x + stops[4]!.x)/2, y = (stops[0]!.y + stops[4]!.y)/2;
+      for (let i = 0; i < 8; i++) {
+        const a = Math.atan2(stops[i]!.y-y, stops[i]!.x-x);
+        expect(Math.cos(a-i*Math.PI/4)).toBeCloseTo(1);
+      }
+    }
+    expect(parts.some(p => p.colour === 0xfff7cf)).toBe(false);
+    return { picture, sparks: parts.filter(p => p.colour === 0xffbd54).length };
+  };
+  hold(land);
+  try {
+    expect(drawHalo().sparks).toBe(0);
+    const rideWedge = () => {
+      rideTo(f, { x: f.body.pos.x + r*Math.cos(Math.PI/8), y: f.body.pos.y + r*Math.sin(Math.PI/8) });
+      tick(f);
+      expect(f.state.hazards).toEqual([]);
+    };
+    for (let i = 0; i < f.ctx.ticks(2) && !f.fight.open; i++) rideWedge();
+    expect(drawHalo()).toEqual({ picture: 'field-la8/enemy_la8_arbiter_of_rays_open', sparks: 4 });
+    for (let i = 0; i < f.ctx.ticks(3) && !sign.skipped; i++) rideWedge();
+    expect(sign.skipped).toBe(1);
+    expect(drawHalo().sparks).toBe(0);
+  } finally {
+    drop(land);
+  }
+});
 
 it('keeps the five locked fan blades fixed through a mirror and extinguishes them at launch', () => {
   const f = fan();
