@@ -38,6 +38,11 @@ export function placesAs(
   if (under !== null && under.of === stands) return { at: { ...under.at }, under: null };
   // A prompt comes, or its next moment: what stands under it is kept until it closes.
   if (prompt(screenOf(stands))) return { at: { ...fresh }, under: prompt(screenOf(stood)) ? under : { of: stood, at: { ...at } } };
+  // Phone detail replaces both the grid and the land strip. Focus returns to
+  // the tile, so it cannot also bring the still-selected filter back into view.
+  if (screenOf(stands) === 'codex_bestiary' && screenOf(stood) === 'codex_bestiary' && at['land chips'] !== undefined) {
+    return { at: { 'land chips': at['land chips'], ...fresh }, under: null };
+  }
   return { at: { ...fresh }, under: null };
 }
 
