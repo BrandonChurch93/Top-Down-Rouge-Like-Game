@@ -536,6 +536,8 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
   const mode = ui.handMode, armed = mode === 'hold' || mode === 'banish';
   const question = source.screen_id === 'banish_confirm';
+  const steering = (ui.lesson?.device === 'mouse_hold' || ui.lesson?.device === 'mouse_point')
+    && !question && !!m && (m.name === 'rest' || m.name === 'entrance' || m.name === 'swap' || m.name === 'settle');
   // Alcove rebinds without a presenter to verify every non-tooltip element.
   if ((!presenter && !(m && focus && 'tool' in focus)) || ui.handDetail || ui.handOpen != null
       || ui.controllerLost || (!armed && mode !== 'pick')
@@ -545,21 +547,17 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.stats.cards !== 0
       || state.run.pause || state.run.frozen || state.run.end
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
-      || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)) return null;
+      || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && (!c.held || (steering && c.item === state.xp.held)))) return null;
   if (question) {
     const ask = h.banishAsk;
     if (!presenter || mode !== 'banish' || !ui.handChain || focus || h.level !== h.handNo + 1
         || ask === null || !Number.isInteger(ask) || !h.cards[ask] || ui.promptCaps?.by !== 'keys') return null;
   } else if (h.banishAsk !== null) return null;
-  if (armed && (ui.lesson?.device !== 'keys' || h.op !== 1 || state.run.gateTick < h.inputFrom
+  if (armed && ((!steering && ui.lesson?.device !== 'keys') || h.op !== 1 || state.run.gateTick < h.inputFrom
       || ui.handLessonBefore || (m && m.name !== 'rest')
       || !file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === 'tool ' + mode
         && e.text_key === 'run.card.tool_cancel' && !e.off && e.state !== 'disabled'))) return null;
   if (!ui.lesson) return null;
-  // Steering changes the lesson device before the first hover. The
-  // ordinary mouse deal still uses the same pinned homes and card rims.
-  const steering = (ui.lesson.device === 'mouse_hold' || ui.lesson.device === 'mouse_point')
-    && mode === 'pick' && h.op === 1 && !question && !!m && (m.name === 'rest' || m.name === 'entrance');
   // Pad navigation changes the lesson device, not the gear. The prompt's
   // underlay keeps the same resting deal even after it clears card focus.
   if (!steering && ui.lesson.device !== 'keys' && (ui.lesson.device !== 'controller' || !presenter
@@ -575,7 +573,7 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const paid = presenter && !focus && h.op === 2;
   const exchange = paid && m?.name === 'swap' && m.by === 'reroll' && m.before?.length === h.cards.length;
   const outgoing = exchange && m.parts.swap !== null && m.parts.swap >= 0 && !laysNew(m.parts)
-    && m.before?.every(c => c.item && c.isNew && !c.held) === true;
+    && m.before?.every(c => c.item && c.isNew && (!c.held || (steering && c.item === state.xp.held))) === true;
   const swapping = outgoing || (exchange && laysNew(m.parts));
   const returning = swapping || (paid && m?.name === 'settle' && m.by === null && !ui.handLessonBefore);
   // Without a moment the mouse may still be reading the now disabled Reroll.
@@ -599,7 +597,7 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
         || (live.window.name !== 'wide' && (live.window.name !== null || !m))) return null;
     const built = formMoment(screen.id, screen.moment, 'computer', live.textPct);
     if (built === screen.moment || source !== loadedLayout(screen.id, built, 'computer', live.textPct)) return null;
-  } else if (screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
+  } else if (screen.moment !== (armed ? 'hand_pick_' + mode : h.cards.some(c => c.held) ? 'hand_held_card' : HAND_STANDARD.moment)
       || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
   const rounded = !fullComputerBlock(layout);
@@ -664,7 +662,10 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
         || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
     if ((rounded || opening) && !fitOpeningRims(elements, source, state, h.cards, layout, opening)) return null;
-    if (steering && !rounded && !opening) fitOpeningRims(elements, source, state, h.cards, layout, entering);
+    // Held replaces the rim's New tag; only its neighbours can lose a
+    // duplicate. During the exchange measure the cards actually on screen.
+    if (steering && !rounded && !opening)
+      fitOpeningRims(elements, source, state, outgoing ? m.before! : h.cards, layout, entering);
     if (presenter && !armed && !question && m?.name === 'rest' && focus && 'card' in focus
         && live.window.deviceScale === 1 && (layout.scale < 1 || h.op === 2) && state.run.gateTick >= h.inputFrom)
       mountReading(file, elements, state, focus.card);
