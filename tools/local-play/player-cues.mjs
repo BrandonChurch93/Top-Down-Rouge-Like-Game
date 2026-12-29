@@ -1,6 +1,8 @@
+import { canAssign, chooseMusic, musicFile } from './player-music.mjs';
+
 // Only installed on the loopback player. Never follow a dropped URL.
-export function cueDrop(canvas, add) {
-  let notice, timer;
+export function cueDrop(canvas, add, makeReader) {
+  let notice, timer, assignment;
   function clear() {
     clearTimeout(timer);
     notice?.remove();
@@ -18,7 +20,7 @@ export function cueDrop(canvas, add) {
   let stopped = false;
   function failed() {
     if (stopped || !canvas.ownerDocument) return;
-    show('Could not play a cue · Choose or drop a working file with the same cue ID · This tab only');
+    show('Could not play this file · Choose a different file for the same place · This tab only');
   }
   function report({ accepted, present, duplicate, unknown }) {
     const parts = [];
@@ -26,14 +28,25 @@ export function cueDrop(canvas, add) {
     if (present) parts.push(present + ' already present');
     if (duplicate) parts.push(duplicate + (duplicate === 1 ? ' duplicate' : ' duplicates'));
     if (unknown) parts.push(unknown + ' unknown');
-    if (!accepted && !present) parts.push('Use a cue ID like S027 with MP3, WAV, M4A, OGG or FLAC');
+    if (!accepted && !present) parts.push('Pick one track in Sound or use a cue ID like S027.mp3');
     parts.push('This tab only');
     show(parts.join(' · '));
   }
-  function select(files) {
-    if (stopped || !files?.length) return;
-    const counts = add(files, failed);
-    if (canvas.ownerDocument) report(counts);
+  function select(files, picked = false) {
+    if (stopped || assignment || !files?.length) return;
+    const inputs = Array.from(files, file => musicFile(file));
+    // Only an explicit single-file pick in Sound can open a question.
+    // Dropping a batch in combat must never interrupt a ride.
+    if (picked && inputs.length === 1 && canAssign(inputs[0])) {
+      clear();
+      assignment = chooseMusic(doc, inputs[0], makeReader, track => {
+        assignment = undefined;
+        if (track && picker && !stopped) select([track]);
+      });
+      if (assignment) return;
+    }
+    const counts = add(inputs, failed);
+    if (doc) report(counts);
   }
   function accept(event) {
     if (!event.dataTransfer?.types.includes('Files')) return;
@@ -62,7 +75,7 @@ export function cueDrop(canvas, add) {
   canvas.addEventListener('drop', accept);
   let picker, fromSound = false, focused = false;
   function tab(event) {
-    if (event.key !== 'Tab' || !fromSound || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey
+    if (assignment || event.key !== 'Tab' || !fromSound || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey
         || event.target !== doc.body || event.repeat) return;
     event.preventDefault();
     event.stopPropagation();
@@ -79,6 +92,7 @@ export function cueDrop(canvas, add) {
   // A real file input receives the touch; Cancel leaves the panel unchanged.
   function sound(back, fromTab = false) {
     if (!back || stopped) {
+      assignment?.cancel();
       if (picker) doc.defaultView?.removeEventListener('keydown', tab, true);
       picker?.remove();
       picker = undefined;
@@ -110,15 +124,16 @@ export function cueDrop(canvas, add) {
           return;
         }
         event.stopPropagation();
+        if (event.repeat) event.preventDefault();
         press(event.type === 'keydown');
       };
       // Return keys to the game rather than leaving an invisible file control
       // focused after the native dialog closes.
       input.oncancel = () => input.blur();
       input.onchange = () => {
-        if (picker === input.parentNode) select(input.files);
-        input.value = '';
         input.blur();
+        if (picker === input.parentNode) select(input.files, true);
+        input.value = '';
       };
       picker.append(input);
       doc.body.append(picker);
@@ -132,5 +147,5 @@ export function cueDrop(canvas, add) {
     picker.style.height = Math.max(44, back.height * sy) + 'px';
     return focused;
   }
-  return Object.assign(stop, { sound });
+  return Object.assign(stop, { sound, panel: () => assignment });
 }

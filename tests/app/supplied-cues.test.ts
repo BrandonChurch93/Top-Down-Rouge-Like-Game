@@ -4,6 +4,7 @@ import { firstRideStart } from '../../src/sim/contract/index';
 import { createCore } from '../../src/app/core';
 import { SEED, windowOf } from './helpers';
 import { cueDrop } from '../../tools/local-play/player-cues.mjs';
+import { canAssign, musicFile } from '../../tools/local-play/player-music.mjs';
 import type { SuppliedCues } from '../../src/app/supplied-cues';
 import type { GainLike, SourceLike } from '../../src/sound/engine';
 
@@ -33,6 +34,51 @@ function setup(files?: SuppliedCues, setting: (name: string) => number = () => 1
   }
   return { door, hear, voices, decodeAudioData, outputLevel };
 }
+
+it('assigns an ordinary file without renaming, pre-reading or overriding an existing destination', async () => {
+  const file = new File([], 'Night Ride.M4A');
+  const read = vi.spyOn(file, 'arrayBuffer');
+  const { door, hear, voices } = setup({});
+  const cues = door.localCues!;
+  expect(canAssign(file)).toBe(true);
+  const track = musicFile(file, 'S005');
+  expect(file.name).toBe('Night Ride.M4A');
+  expect(track.name).toBe('S005.M4A');
+  expect(cues.addFiles([track, new File([], 's005.wav')])).toEqual({ accepted: 1, duplicate: 1, present: 0, unknown: 0 });
+  expect(cues.addFiles([track]).present).toBe(1);
+  door.tap();
+  hear(['S001']);
+  expect(read).not.toHaveBeenCalled();
+  hear(['S005'], ['S001']);
+  await vi.waitFor(() => expect(voices).toHaveLength(1));
+  expect(read).toHaveBeenCalledOnce();
+});
+
+it('accepts exact music-plan names in a drop, never a near-match or a guessed destination', async () => {
+  const { door, hear, voices } = setup({});
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const files = ['Land 1 Borderland Keep', 'Menu', 'Boss', 'Lord', 'Win', 'Loss', 'Land 1 Ashen Citadel']
+    .map(place => new File([], 'Dusk Knight - Music - ' + place + '.mp3'));
+  const keep = vi.spyOn(files[0]!, 'arrayBuffer');
+  const wrong = vi.spyOn(files.at(-1)!, 'arrayBuffer');
+  const alias = new File([], 'S001.wav');
+  const duplicate = vi.spyOn(alias, 'arrayBuffer');
+  canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files: [...files, alias, new File([], 'Night Ride.mp3')] },
+  }));
+  stop();
+  expect([...door.localCues!.tracks].sort()).toEqual(['S001', 'S018', 'S020', 'S024', 'S026', 'S027']);
+  door.tap();
+  hear(['S001']);
+  await vi.waitFor(() => expect(voices).toHaveLength(1));
+  expect(keep).toHaveBeenCalledOnce();
+  expect(wrong).not.toHaveBeenCalled();
+  expect(duplicate).not.toHaveBeenCalled();
+  for (const name of ['S001.mp3', 'u001.wav', 'S099.ogg', 'track.flac.txt']) {
+    expect(canAssign(new File([], name))).toBe(false);
+  }
+});
 
 it('mixes a dropped S001 through Music and Master on the first Ride, independently of effects', async () => {
   const levels: Record<string, number> = {
