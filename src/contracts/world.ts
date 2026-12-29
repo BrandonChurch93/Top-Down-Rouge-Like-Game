@@ -85,6 +85,7 @@ export interface BossCues {
   armourBreak?: true | undefined;
   /** Painted sun-disc on Outrider ribbons and shards; x2/y2 remain the standard's foot. */
   khanDisc?: { x: number; y: number } | undefined;
+  ribbonTautAtBreak?: number | undefined;
   arbiterAngles?: number | undefined;
   /** Actual M2 launch tick, independent of the next halo preview. */
   arbiterRelease?: number | undefined;

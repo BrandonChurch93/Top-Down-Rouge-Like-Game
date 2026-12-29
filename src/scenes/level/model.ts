@@ -3031,6 +3031,11 @@ export class SceneModel {
         // that came in later) gives the picture one registered before it gives. So the dead body and the
         // burst are both kept at every death, and the list lays what the painters of the picture call for.
         const fallen = this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
+        // The next tick slackens the survivor, not the pieces already in flight.
+        if (fallen && state.boss) {
+          const fork = forkOf(state.boss, e.tick, 0);
+          if (fork?.riders.includes(e.id)) fallen.ribbonTautAtBreak = fork.taut;
+        }
         // A lethal blow can remove the Judicator before the scene sees his
         // first strike pose. Only a released Cross, never a cancelled tell.
         if (fallen?.didCard === 'Judgement Halberd-Cross, Judicator of the Gate' &&
@@ -4238,6 +4243,7 @@ export class SceneModel {
     for (const id of fork.riders) {
       if (typeof id !== 'number') continue;
       const e = enemyById(state, id);
+      let ribbonTautAtBreak: number | undefined;
       let x: number;
       let y: number;
       let size: number;
@@ -4259,10 +4265,12 @@ export class SceneModel {
         y = d.y;
         size = d.radius;
         t = snapShare(d.at, d.until, now, a);
+        ribbonTautAtBreak = d.ribbonTautAtBreak;
         look = OUTRIDER_SNAP;
       }
       if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
       const it = this.item(OUTRIDER_KIND, id, x, y, size);
+      it.ribbonTautAtBreak = ribbonTautAtBreak;
       if (e && !e.gone && pausedAt(e, now)) it.state = 'paused';
       it.look = look;
       it.x2 = fx;
@@ -4652,6 +4660,7 @@ export class SceneModel {
     it.rackVent = undefined;
     it.armourBreak = undefined;
     it.khanDisc = undefined;
+    it.ribbonTautAtBreak = undefined;
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.arbiterRelease = undefined;
