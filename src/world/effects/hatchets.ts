@@ -176,11 +176,14 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     // a hatchet the rules have let go stands where it ended; a live one goes from the capsule's first end to its
     // second by the share between two ticks, so it is never outside the capsule the rules hit with
     const gone = item.endAt !== undefined;
-    const share = gone ? 1 : now - Math.floor(now);
+    // A full-step draw (including hit stop) still shows this capsule's tip,
+    // not the beginning of a new step. Its until is the tick it swept.
+    const tick = item.endAt ?? item.until ?? Math.floor(now);
+    const share = gone ? 1 : clamp01(now - tick);
     const gx = item.x + dx * share, gy = item.y + dy * share;
     // endAt is the tick of the final capsule. Its second end is reached
     // one step later. The kept picture fades there; it is no longer flying.
-    const age = Math.max(0, (item.endAt ?? Math.floor(now)) - (item.stateSince ?? now) + share);
+    const age = Math.max(0, tick - (item.stateSince ?? now) + share);
     const step = Math.max(long, stepL);
     const flying = cos < 0 ? -1 : 1;
     const lift = settingNumber('shot_flight_height_L') * HATCHETS.low;
