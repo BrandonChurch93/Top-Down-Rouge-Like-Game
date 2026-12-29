@@ -484,14 +484,19 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // Watch silence, not elapsed time, including the required knight sheets
   // on both the initial load and the automatic retry. Optional effects
   // still retry through the normal loader on the first live step.
-  const watchStarter = starter && pack === 'common' && import.meta.env?.LOCAL_PLAY &&
+  const watchStarter = starter && import.meta.env?.LOCAL_PLAY &&
     !onLoopback() && typeof createImageBitmap === 'function';
+  // Later lands warm the browser cache, not a compressed-byte handoff.
+  // Bound the opening floor and selected foes even if that warm stalled.
+  const nextLand = watchStarter && pack !== 'la1' && openFields.some(field => field.pack === pack);
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
     const attempt = retries.get(url) ?? 0;
     const group = json.sheets[i]!.group;
     const src = attempt ? `${url}?retry=${attempt}` : url;
-    if (watchStarter && (group === undefined || (!attempt && group.startsWith('fx-') && first.includes(group)))) {
+    const common = watchStarter && pack === 'common' &&
+      (group === undefined || (!attempt && group.startsWith('fx-') && first.includes(group)));
+    if (common || (nextLand && (group === undefined || first.includes(group)))) {
       return download(src, answer => {
         if (!answer.ok) throw new Error(`The sheet ${url} did not load (${answer.status}).`);
         return answer.blob();
