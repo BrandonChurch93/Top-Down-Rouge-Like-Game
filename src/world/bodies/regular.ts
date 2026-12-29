@@ -281,8 +281,14 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const heldRam = frozen && item.card === 'Ram, Telegraphed Charger' && item.state === 'tell';
     const heldHound = frozen && item.look === 'enemy_la1_gargoyle_hound' &&
       item.card === 'Crossing Pair, elite Pack Flanker' && item.state === 'tell';
-    const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item),
+    let pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item),
       heldRam || heldHound ? Math.floor(now) : now);
+    // A sword already crossing the spawn circle can hit on the birth tick.
+    // Keep Kennel Call's landing keys under the recoil and hit flash.
+    if (pose.clip === 'hit' && item.raiseRise !== undefined && body.part === 'body-la1-gargoyle-hound') {
+      const landing = poseAt(body.clips, { ...momentOf(item), hitAt: undefined }, now);
+      if (landing.clip === 'arrival') pose = { ...landing, tilt: pose.tilt, squash: pose.squash };
+    }
     // A DEAD BODY WHOSE OWN DEATH IS SPENT LAYS NOTHING (src/contracts/world.ts, WorldItem.deadAt: "A painter draws
     // nothing of it once its own death is spent"; the lead's word of Dec 7, 2026, 9:35 PM MT). The scene lists every
     // dead regular for the longest death of the plan's table (src/scenes/level/bodies.ts, deadBodyListedTicks); a
