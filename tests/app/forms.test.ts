@@ -105,6 +105,62 @@ function io(comes: () => boolean): { io: FormsIo; asks: Map<string, number[]>; p
 /** The promises of a door settle. */
 const settle = async (): Promise<void> => { for (let n = 0; n < FAMILIES.length; n += 1) await Promise.resolve(); await new Promise<void>((done) => setTimeout(done, 0)); };
 
+describe('stopped screen preloads', () => {
+  const family = 'computer';
+  const pct = 100;
+  const defeats = rideForms(family, pct).filter(([id]) => id === 'defeat');
+  const pathOf = (moment: string) => layoutPath('defeat', moment, family, pct);
+
+  it('stops at one failed request per screen without delaying the first real use', async () => {
+    let net = false;
+    const bed = io(() => net);
+    const forms = formsOf(bed.io, true);
+    forms.warmStopped(family, pct);
+    await settle();
+    forms.warmStopped(family, pct);
+    await settle();
+    for (const screen of ['victory', 'defeat', 'settings', 'remap_keys', 'credits']) {
+      const requests = [...bed.asks].filter(([path]) => path.startsWith('./layouts/' + screen + '/'));
+      expect(requests.flatMap(([, times]) => times), screen).toHaveLength(1);
+    }
+    const [, moment] = defeats.find(([, name]) => bed.asks.has(pathOf(name)))!;
+    expect(forms.owed('defeat', moment, family, pct)).toBe(false);
+    net = true;
+    forms.get('defeat', moment, family, pct);
+    await settle();
+    expect(bed.asks.get(pathOf(moment))).toHaveLength(2);
+    expect(forms.get('defeat', moment, family, pct)).not.toBeNull();
+  });
+
+  it('keeps the retry clock if a player joins an in-flight preload', async () => {
+    let net = false;
+    const bed = io(() => net);
+    const forms = formsOf(bed.io, true);
+    forms.warmStopped(family, pct);
+    const [, moment] = defeats.find(([, name]) => bed.asks.has(pathOf(name)))!;
+    forms.get('defeat', moment, family, pct);
+    await settle();
+    expect(forms.owed('defeat', moment, family, pct)).toBe(true);
+    forms.get('defeat', moment, family, pct);
+    expect(bed.asks.get(pathOf(moment))).toHaveLength(1);
+    forms.again();
+    net = true;
+    forms.get('defeat', moment, family, pct);
+    await settle();
+    expect(forms.get('defeat', moment, family, pct)).not.toBeNull();
+    expect(bed.asks.get(pathOf(moment))).toHaveLength(2);
+  });
+
+  it('still caches the other Defeat screens when the first request works', async () => {
+    const bed = io(() => true);
+    const forms = formsOf(bed.io, true);
+    forms.warmStopped(family, pct);
+    await settle();
+    expect(defeats.length).toBeGreaterThan(1);
+    for (const [, moment] of defeats) expect(bed.io.loaded('defeat', moment, family, pct)).not.toBeNull();
+  });
+});
+
 describe('O1392 (3): a failed load is asked again on a slowing clock, never every picture', () => {
   const family: Family = FAMILIES[0]!;
   const pct = SIZES[0]!;
