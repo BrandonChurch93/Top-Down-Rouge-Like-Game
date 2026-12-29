@@ -22,6 +22,7 @@ import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
+import { levelName, openLevel } from '../ui/binders/g2/account';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
@@ -1236,7 +1237,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // A restored result already has its field and overlay.
       if (core.state() === null) {
         const read = saves?.canResume() ? saves.run() : null;
-        world.warm(read?.kind === 'ready' ? read.state.meta.start.level : firstRideStart(core.data).level);
+        if (read?.kind === 'ready') world.warm(read.state.meta.start.level);
+        else if (import.meta.env.LOCAL_PLAY && saves && saves.account().rides > 0) {
+          // Follow Main's campaign selection rather than fetching land one
+          // while the player heads to a later level's Loadout.
+          const next = openLevel(saves.account());
+          world.warm(levelName(next.land, next.level));
+        } else world.warm(firstRideStart(core.data).level);
         // Local Title already warms the ride in kit.take(). Starting the menus
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
