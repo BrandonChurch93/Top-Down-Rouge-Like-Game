@@ -5639,9 +5639,10 @@ export class SceneModel {
            ((this.landCode === 'LA4' || this.landCode === 'LA7') && h.card === 'S4' && h.attack === 'Cross Swoop'))) {
         it.rushLand = this.landCode;
       }
-      if (this.landCode === 'LA1' && fight?.role === 'boss' && h.owner === 'boss' &&
-          h.ownerId === fight.enemyId && h.phase === 'tell' && h.card === 'B1' &&
-          h.attack === 'Breaker Charge' && it.mark === 'lane' && !h.mark?.preview) {
+      if (fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
+          h.phase === 'tell' && it.mark === 'lane' && !h.mark?.preview &&
+          ((this.landCode === 'LA1' && h.card === 'B1' && h.attack === 'Breaker Charge') ||
+           (this.landCode === 'LA5' && h.card === 'B4' && h.attack === 'Twin Charge'))) {
         it.rushLand = this.landCode;
       }
       if (fight && h.owner === 'boss' && h.ownerId === fight.enemyId && h.phase === 'live' && !it.seen) {
