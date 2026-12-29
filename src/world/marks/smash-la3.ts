@@ -1,4 +1,9 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const wash = 'floor-la3/pool_3';
+const press = 'floor-la3/pool_2';
 
 // Sunken Bell Fall: a shallow press in the mud, not the dashed sinkhole
 // boundary. The near lip and the clapper leave separate dents.
@@ -6,9 +11,19 @@ export function smashLA3(sink: WorldSink, x: number, y: number, r: number, t: nu
   if (!(r > 0 && t >= 0 && t < 1)) return;
   const fade = 1 - t * t;
   const throwOut = t * (2 - t);
+  // Water squeezes past the bell's edge. The darker ripples inside the
+  // print stay put under the clapper. Pictures cannot take a wall cut.
+  const width = (.74 + .28 * throwOut) * r;
+  const height = .55 * width;
+  const painted = frameInfo(wash) && frameInfo(press) && !cutting(sink, x, y, Math.hypot(width, height) / 2);
+  if (painted) sink.picture(wash, x, y, width, height, -.15, 0xbdd6cf, .83 * fade, .5, .5);
   sink.add('disc', x, y, .34 * r, .18 * r, -.15, 0x231f19, .8 * fade);
   sink.add('half', x, y + .024 * r, .165 * r, .33 * r, Math.PI / 2 - .15, 0xa08c61, .72 * fade);
-  sink.add('disc', x, y - .018 * r, .289 * r, .132 * r, -.15, 0x252924, .94 * fade);
+  if (painted) {
+    sink.picture(press, x, y - .018 * r, .6 * r, .28 * r, -.15, 0x939f90, .94 * fade, .5, .5);
+  } else {
+    sink.add('disc', x, y - .018 * r, .289 * r, .132 * r, -.15, 0x252924, .94 * fade);
+  }
   sink.add('disc', x, y + .016 * r, .067 * r, .044 * r, -.15, 0x716753, .9 * fade);
 
   // Water slips sideways off the lip; heavier chips fall short. Fixed

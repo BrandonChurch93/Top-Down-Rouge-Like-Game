@@ -1,8 +1,14 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const strike = 'field-la6/enemy_la6_basalt_behemoth_strike';
+const dread = 'field-la6-dread/enemy_la6_basalt_behemoth_strike';
 
 /** Magma Rush and Twin Magma Rush: the two fluted ends of the Behemoth's
  * crosswise battering column. Keep the middle of the live wash uncovered. */
-export function driveLA6(sink: WorldSink, x: number, y: number, angle: number,
+export function driveLA6(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number,
   depth: number, width: number, t: number): void {
   if (!(depth > 0 && width > 0)) return;
   const c = Math.cos(angle), s = Math.sin(angle);
@@ -10,6 +16,24 @@ export function driveLA6(sink: WorldSink, x: number, y: number, angle: number,
   // in the local box axes so neither shoulder projects beyond contact.
   const thick = Math.min(depth * .52, width * .22);
   const end = depth * .46 - thick * (.5 + .28 * (1 - t*t));
+  if (sink.part && thick >= width * .14) {
+    // Both strike poses carry the same column. Turn its shaft across the
+    // moving front, keeping the broken edges outboard and the fists off it.
+    const key = frameInfo(strike) ? strike : dread;
+    const art = frameInfo(key);
+    if (art && art.w === 297 && art.h === 320 && !cutting(sink, x, y, Math.hypot(depth, width) / 2)) {
+      const across = width * .18;
+      for (const side of [-1, 1]) {
+        const cx = x + c * end - s * side * .394 * width;
+        const cy = y + s * end + c * side * .394 * width;
+        const left = side < 0;
+        sink.part(key, cx, cy, art.w * across / 32, art.h * thick / (left ? 76 : 58),
+          angle + Math.PI / 2, 0xffffff, 1, (left ? 36 : 278) / art.w, (left ? 115 : 149) / art.h,
+          false, cx - across / 2, cy - thick / 2, cx + across / 2, cy + thick / 2);
+      }
+      return;
+    }
+  }
   for (const side of [-1, 1]) {
     const bar = (u: number, v: number, d: number, w: number, colour: number): void => {
       const along = end + u * thick, across = side * v * width;
