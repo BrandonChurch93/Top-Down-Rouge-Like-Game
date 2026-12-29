@@ -1804,7 +1804,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The form of the two plates (the kit's recovery panel) for the window's family and the Text size, when it has come; asked for when it has not. */
   function plateForm(): LayoutFile | null {
-    return forms.get(PLATE_FORM.id, PLATE_FORM.moment, core.layout().family, textPct());
+    return forms.get(PLATE_FORM.id, PLATE_FORM.moment, core.layout().family, textPct(), 'ahead');
   }
 
   /**
@@ -2088,14 +2088,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Until one asked for has come the screen is not laid, as a screen whose own layout has not come.
     let owed = false;
     let lost = false;
-    const sibling = (from: string): LayoutFile | null => {
-      if (!hasLayout(screen.id, from, lay.family, pct)) return null;
-      const held = borrow(screen.id, from, pct);
-      if (held === null) owed = true;
-      // A sibling that did not come holds the screen as its own file does: the plate stands for it too (row O1494 (C)).
-      if (held === null && forms.owed(screen.id, from, lay.family, pct)) lost = true;
+    const requiredForm = (id: string, from: string): LayoutFile | null => {
+      const held = borrow(id, from, pct);
+      if (held === null) {
+        owed = true;
+        if (forms.owed(id, from, lay.family, pct)) lost = true;
+      }
       return held;
     };
+    const sibling = (from: string): LayoutFile | null =>
+      hasLayout(screen.id, from, lay.family, pct) ? requiredForm(screen.id, from) : null;
     // THE TURNED FIGURE'S FILE IS ASKED AHEAD (row O2786 of work/OWED.md; tests/app/turn-twice-check.mjs): the first
     // turn of a plinth from its front makes the screen's binder take the stand-in of a turned figure from a sibling
     // (src/ui/binders/g2/turn.ts `showTurn`, `standTurned`). Asked for at that press alone it was owed, the screen
@@ -2103,13 +2105,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it is asked for as the screen is laid, at the front too, on every screen that holds such a moment; this asking
     // holds nothing (no `owed`). A tap made before it has come is taken as before: the figure turns, and no
     // control is told until the file is there.
-    if (!plated) for (const turnedOf of [TURNED.moment, ...Object.values(STANDS).map((stand) => stand.turned)]) if (hasLayout(screen.id, turnedOf, lay.family, pct)) borrow(screen.id, turnedOf, pct);
+    if (!plated) for (const turnedOf of [TURNED.moment, ...Object.values(STANDS).map((stand) => stand.turned)]) if (hasLayout(screen.id, turnedOf, lay.family, pct)) forms.get(screen.id, turnedOf, lay.family, pct, 'ahead');
     // THE FORMS A REST MAY BRING ARE ASKED AHEAD TOO (the keeper's row O3256; `Core.restForms`: Main's forms with a
     // lock tip open): the mouse come onto a locked door opens its tip and the click that follows is the door's
     // (src/app/lock-tip.ts `held`); asked for at the rest alone the form was on its way at that click, the screen
     // took no press and the click was lost (tests/app/notice-tap-check.mjs, the door's two taps, MEASURED red on
     // the built page, Dec 11, 2026). This asking holds nothing, as the one above.
-    if (!plated) for (const form of core.restForms()) borrow(screen.id, form, pct);
+    if (!plated) for (const form of core.restForms()) forms.get(screen.id, form, lay.family, pct, 'ahead');
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
@@ -2188,8 +2190,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // form of this window's family and Text size, last of all that is laid. Until that form has come the screen
     // is not laid, as with a sibling's file. A file that holds its own banner (above) is left as it is.
     const changedState = troubled !== null && core.saveChanged();
-    const bannerForm = (id: string, from: string): LayoutFile | null => { const held = borrow(id, from, pct); if (held === null) owed = true; return held; };
-    if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm, changedState) ?? laid;
+    if (troubled !== null) laid = underSaveBanner(laid, troubled, requiredForm, changedState) ?? laid;
     if (owed) { stale = true; if (lost && !plated && composed !== null) core.formAnswer(false); return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -2596,7 +2597,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         let rest = bound(screen.id, room.file, state, resting, true, room.sibling, view, flashing);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
-        rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
+        rest = underSaveBanner(rest, troubled, requiredForm, changedState) ?? rest;
         composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
         // The key of no screen: the screen that comes is composed as any other.
         composedKey = `${key}${AT_REST}`;
@@ -2823,13 +2824,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (deed !== 'make' || state === null) return;
     if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
-    const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
+    const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct, 'ahead');
     if (file === null) return;
     // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
     // a control's own word and a card's rank words stay.
     // What the hand lays that no sample of its file holds is laid with it (src/app/hand-ahead-dress.ts): the lessons' file of
     // the hand the account still owes, where the page holds it (a ride's own forms, src/app/forms.ts `rideForms`).
-    const lessons = (moment: string): LayoutFile | null => (hasLayout(LESSONS, moment, lay.family, pct) ? forms.get(LESSONS, moment, lay.family, pct) : null);
+    const lessons = (moment: string): LayoutFile | null => (hasLayout(LESSONS, moment, lay.family, pct) ? forms.get(LESSONS, moment, lay.family, pct, 'ahead') : null);
     const ahead = compose(handAheadFile(file, core.ui(), lessons, state.charges), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
