@@ -308,10 +308,18 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // The Courtier's open arch uses the flowering braid between the two
   // gateposts, never the closed gate. Share its sheet and release cycle.
   const gate = source.frames['walls-la7/gate'];
-  const json: PackJson = gate && gate.w === 384 && gate.h === 138 ? { ...source, frames: {
+  const glove = source.frames['field-la7/enemy_la7_spore_duchess_tell'];
+  const json: PackJson = source.pack === 'la7' ? { ...source, frames: {
     ...source.frames,
-    'walls-la7/braid': { ...gate, x: gate.x + 104, y: gate.y + 21, w: 179, h: 34,
-      wL: gate.wL * 179 / gate.w, hL: gate.hL * 34 / gate.h },
+    ...(gate?.w === 384 && gate.h === 138 ? {
+      'walls-la7/braid': { ...gate, x: gate.x + 104, y: gate.y + 21, w: 179, h: 34,
+        wL: gate.wL * 179 / gate.w, hL: gate.hL * 34 / gate.h },
+    } : {}),
+    // Only the bonnet above the Duchess's fingers, not the glove below it.
+    ...(glove?.w === 265 && glove.h === 320 ? {
+      'field-la7/lob-cap': { ...glove, x: glove.x + 223, w: 28, h: 18, ax: .5, ay: .56,
+        wL: glove.wL * 28 / glove.w, hL: glove.hL * 18 / glove.h },
+    } : {}),
   } } : source;
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
