@@ -2412,6 +2412,16 @@ export class SceneModel {
     for (const d of state.departed) {
       const blast = d.blast;
       if (blast) this.moments.blasted(d.enemyId, d.tick, d.pos.x, d.pos.y, blast.strikeUntil, blast.recoverUntil);
+      // A Sapper felled by another keg has no credited kill event. Keep
+      // the first fall cut under the neutral spark until its delayed pop.
+      if (!blast && !d.credit && d.tick === now && d.body === 'enemy_la1_siege_sapper') {
+        const pop = state.hazards.find(h => h.ownerId === d.enemyId && h.phase === 'tell' && siegeLink(h));
+        const at = pop?.own['at'];
+        if (typeof at === 'number' && at > now) {
+          const link = this.moments.killed(d.enemyId, now, d.pos.x, d.pos.y, undefined, state.rider.pos.x);
+          if (link) link.until = at;
+        }
+      }
       const split = splitSource(state, d);
       if (split) this.moments.split(split);
     }
