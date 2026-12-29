@@ -96,20 +96,23 @@ export type ThornOwn = {
   until: Tick;
   /** True from the cut of the tether to the end of that Burst. */
   earned: boolean;
+  /** Fraction along the vine cut by the completed shot, not a later lock. */
+  snap?: { tick: Tick; along: number };
 };
 
 export function thornOwn(fight: BossFight): ThornOwn {
   return signOwn<ThornOwn>(fight, THORN_STAKES_KEY);
 }
 
-/** True when two stretches cross (a touch at an end counts). */
-function crosses(a: Bolt, b: Bolt): boolean {
+/** Where the shot crosses the vine, including either end but not collinear travel. */
+export function thornCrossing(a: Bolt, b: Bolt): number | undefined {
   const side = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
   const d1 = side(b.x0, b.y0, b.x1, b.y1, a.x0, a.y0);
   const d2 = side(b.x0, b.y0, b.x1, b.y1, a.x1, a.y1);
   const d3 = side(a.x0, a.y0, a.x1, a.y1, b.x0, b.y0);
   const d4 = side(a.x0, a.y0, a.x1, a.y1, b.x1, b.y1);
-  return d1 * d2 <= 0 && d3 * d4 <= 0 && (d1 !== d2 || d3 !== d4);
+  if (d1 * d2 > 0 || d3 * d4 > 0 || d3 === d4) return;
+  return d3 / (d3 - d4);
 }
 
 /** Thorn Stakes, for the Marksman's role: `marksman(frame, [thornStakes()])`. */
@@ -173,6 +176,7 @@ export function thornStakes(): Signature<MarksmanSeams> {
           if (hypot(stakes[k]!.x - stakes[k - 1]!.x, stakes[k]!.y - stakes[k - 1]!.y) < 2 * radius) return null;
         }
         own.offered = true;
+        delete own.snap;
         own.lines = nths;
         own.stakes = stakes;
         const also: { shape: Shape; class: null }[] = stakes.map((s) => ({ shape: { kind: 'circle', x: s.x, y: s.y, r: radius }, class: null }));
@@ -226,7 +230,9 @@ export function thornStakes(): Signature<MarksmanSeams> {
           for (let k = 1; k < own.stakes.length; k++) {
             const a = own.stakes[k - 1]!;
             const b = own.stakes[k]!;
-            if (!crosses(bolt, { x0: a.x, y0: a.y, x1: b.x, y1: b.y })) continue;
+            const along = thornCrossing(bolt, { x0: a.x, y0: a.y, x1: b.x, y1: b.y });
+            if (along === undefined) continue;
+            own.snap = { tick, along };
             own.tether = false;
             own.earned = true;
             sayMoment(ctx, body, 'B087');
@@ -278,6 +284,7 @@ export function thornStakes(): Signature<MarksmanSeams> {
         own.reserved = false;
         own.tether = false;
         own.earned = false;
+        delete own.snap;
         own.until = state.clock.tick;
       },
 
@@ -297,6 +304,8 @@ export function thornStakes(): Signature<MarksmanSeams> {
         const own = thornOwn(fight);
         if (!own.earned) return null;
         own.earned = false;
+        // The final shot can cut on this very tick. Let its visual tail
+        // finish independently of consuming the opening.
         return { openS: ctx.data.number('huntmistress.stake_open_s') };
       },
     },

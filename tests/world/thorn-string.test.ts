@@ -24,10 +24,15 @@ it('shows both future roots at lock and releases the bow thread on a cross-shot,
     const body = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
     const { sink, parts } = recorder(.02, f.state.clock.tick);
     const roots: number[][] = [];
-    sink.picture = (key, x, y) => { if (key === 'floor-la2/growth_7') roots.push([x, y]); };
+    const pictures: string[] = [];
+    sink.picture = (key, x, y) => {
+      pictures.push(key);
+      if (key === 'floor-la2/growth_7') roots.push([x, y]);
+    };
     thornString(f.state, sink);
+    const vineInk = parts.slice();
     layItem(body, sink);
-    return { roots, thread: parts.filter(p => p.colour === 0xe0e6b1), tie: body.thornTie };
+    return { roots, thread: parts.filter(p => p.colour === 0xe0e6b1), tie: body.thornTie, vineInk, pictures };
   };
   const land = pack as unknown as PackJson;
   hold(land);
@@ -47,11 +52,25 @@ it('shows both future roots at lock and releases the bow thread on a cross-shot,
     const first = loop.shots[0]!;
     rideTo(f, at(mid, dir + Math.PI / 2, 1));
     until(f, () => f.state.clock.tick === first.endAt - 1, 'last flying tick');
-    expect(draw().thread.length).toBeGreaterThan(0);
+    const before = draw();
+    expect(before.thread.length).toBeGreaterThan(0);
+    const crossing = before.vineInk.find(p => p.shape === 'sector')!;
     until(f, () => vine.earned, 'cut');
     expect(f.state.clock.tick).toBeLessThan(vine.until);
-    expect(draw().thread).toHaveLength(0);
+    const snapped = draw();
+    expect(snapped.thread).toHaveLength(0);
+    expect(f.fight.open).toBe(false);
+    const ends = snapped.vineInk.filter(p => p.shape === 'box' && p.colour === 0xc6d698);
+    expect(ends).toHaveLength(2);
+    for (const p of ends) {
+      const gap = Math.hypot(p.x - crossing.x, p.y - crossing.y) - p.sx / 2;
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(.5);
+    }
     until(f, () => f.fight.open, 'counter after the burst');
+    const open = draw();
+    expect(open.vineInk).toHaveLength(0);
+    expect(open.pictures.some(key => key.endsWith('briar_huntmistress_open'))).toBe(true);
     expect(loop.burst.shown).toBe(f.kit.burst.count);
     expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('huntmistress.stake_open_s')));
   } finally {
@@ -115,6 +134,10 @@ it('agrees with real flown() on endpoints, hits, collinear travel, and a near mi
     thornStakes().seams.flown!(state, { emit() {} } as unknown as Ctx, fight,
       { id: 1, body: 'enemy_la2_briar_huntmistress' } as Enemy, { ...shot, hit: true });
     expect(marked).toBe(vine.earned);
-    expect(draw()).toHaveLength(vine.earned ? 0 : 2);
+    const after = draw();
+    if (vine.earned) {
+      expect(after.some(p => p.colour === 0xffdfa0)).toBe(true);
+      expect(after.every(p => p.sx < Math.hypot(10, 4))).toBe(true);
+    } else expect(after).toHaveLength(2);
   }
 });
