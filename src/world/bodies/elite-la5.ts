@@ -54,7 +54,7 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
   }
   const standing = key.endsWith(base);
   if (!tell && it.state !== 'strike') return;
-  if (standing ? !jarl && (!tell || it.card !== FAN) : !key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
+  if (!standing && !key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
   const width = standing ? (jarl ? 299 : 268) : (jarl ? 430 : 350);
   const height = standing ? 320 : (jarl ? 460 : 418);
   const unit = h / height;
@@ -92,7 +92,8 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
     }
     return;
   }
-  if (tell) {
+  // Only the native tell has baked hail to mute during a summon.
+  if (tell && (!standing || it.card === FAN)) {
     // Both veteran acts have the same heading and release duration. Only
     // their tell durations distinguish the three alternating and two gap rays.
     const split = veteran && it.card === FAN;
@@ -117,11 +118,15 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
   }
   if (it.card !== DRIFT) return;
   // Drift's tight snow gust follows the orb (or twin crescents), not a spawn site.
-  const cx = tell ? (veteran ? 82 : 101) : (veteran ? 294 : 272);
-  const cy = tell ? (veteran ? 56 : 69) : (veteran ? 188 : 209);
+  // A veteran awaiting its sheet still carries the standing orb. Neither
+  // standing staff moves to the casting hand on release.
+  const crescents = key.startsWith('field-la5-veteran/');
+  const cx = standing ? (crescents ? 46 : 53) : tell ? (veteran ? 82 : 101) : (veteran ? 294 : 272);
+  const cy = standing ? (crescents ? 40 : 48) : tell ? (veteran ? 56 : 69) : (veteran ? 188 : 209);
+  const scale = standing ? 320 / 418 : 1;
   for (let i = 0; i < 5; i++) {
     const a = 2 * Math.PI * (i / 5 + t * (tell ? 1 : 0.2));
-    const r = tell ? 54 : 51 - 19 * t;
-    facet(cx + r * Math.cos(a), cy + r * 0.65 * Math.sin(a), a, 36, 21, i % 2 ? ice : snow);
+    const r = (tell ? 54 : 51 - 19 * t) * scale;
+    facet(cx + r * Math.cos(a), cy + r * 0.65 * Math.sin(a), a, 36 * scale, 21 * scale, i % 2 ? ice : snow);
   }
 }
