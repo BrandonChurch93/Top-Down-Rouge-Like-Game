@@ -11,7 +11,8 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   const family = keys.prompts;
   const { confirm, back } = fixedPlaces(family);
   const enter = padCap(confirm, family), leave = padCap(back, family);
-  const result = screen === 'victory' || screen === 'defeat';
+  const mount = screen === 'mount_won';
+  const result = screen === 'victory' || screen === 'defeat' || mount;
   // The Results rivets and action lettering stay the same size at every text scale.
   const side = result ? 36 : 36 * file.text_scale;
   const face = (text: string, x: number, y: number): LayoutElement => ({
@@ -23,17 +24,22 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
       && (el.role === 'primary' || el.role === 'secondary'));
     if (!button?.box || !enter) return file;
     const cap = face(enter, button.box[0]! + 15 - side / 2, button.box[1]! + 15 - side / 2);
-    return { ...file, elements: [...file.elements, { ...cap, opacity: button.opacity }] };
+    const elements = mount ? file.elements.map(el => {
+      if (el.name !== 'key legend' || !el.children) return el;
+      return { ...el, children: el.children.map(c => {
+        if (c.name === 'cap Esc' && leave) return { ...c, text: leave };
+        if (c.name === 'cap Enter') return { ...c, text: enter };
+        if (c.name === 'legend CONTINUE') return { ...c, text_key: button.text_key };
+        return c;
+      }) };
+    }) : file.elements;
+    return { ...file, elements: [...elements, { ...cap, opacity: button.opacity }] };
   }
   const primary = land ? START : RIDE_OUT;
   const starts = focus === primary || (land && level !== undefined && focus === sealControl(level));
   const elements = file.elements.map((el): LayoutElement => {
-    if (el.name === 'key legend' && el.children) {
-      return { ...el, children: el.children.map(c => {
-        if (c.name === 'cap Esc' && leave) return { ...c, text: leave };
-        if (c.name === 'cap Enter' && enter) return { ...c, text: enter };
-        return c;
-      }) };
+    if (el.name === 'key legend' && leave && el.children) {
+      return { ...el, children: el.children.map(c => c.name === 'cap Esc' ? { ...c, text: leave } : c) };
     }
     if (!el.box || !el.name.startsWith('turn cap ')) return el;
     const way = TURN_WAYS.find(w => el.name === (w.step < 0 ? 'turn cap [' : 'turn cap ]'));
