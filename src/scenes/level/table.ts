@@ -1836,6 +1836,19 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       blade.add = () => {};
       blade.shapeOf = undefined;
       blade.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, add, cut, bend) => {
+        if (it.rearReveal !== undefined) {
+          if (!key.startsWith('body-la1-boar-raider/')) return;
+          // Keep the inked head and weapon. Feather the shield into the
+          // cape before the legs so there is no second footing on the horse.
+          const left = x - w * (ax ?? .5), top = y - h * (ay ?? 1);
+          const edge = Math.min(left, left + w), end = Math.max(left, left + w);
+          const strength = alpha * it.rearReveal;
+          for (let i = 0; i < 4; i++) {
+            s.part?.(key, x, y, w, h, rot, tint, strength * (1 - i / 4), ax, ay, !!add,
+              edge, top + h * (i ? .41 + .07 * i : 0), end, top + h * (.48 + .07 * i), cut, bend);
+          }
+          return;
+        }
         // The Raider raises the cleaver on W2 and draws it back on W3.
         // Clip the actual mirrored cel above the ears, before its lean.
         if (key === 'body-la1-boar-raider/windup-2' || key === 'body-la1-boar-raider/windup-3') {
