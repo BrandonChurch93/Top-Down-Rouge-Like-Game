@@ -7225,21 +7225,25 @@ export class SceneModel {
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
     if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a, this.bowRelease);
-    if (r.starterId === 'knight_lance') {
-      r.lanceAngle = aimAngle(state);
+    const carriesLance = r.starterId === LANCE_LOOK;
+    if (carriesLance || r.starterId === 'greatsword') {
+      if (carriesLance) r.lanceAngle = aimAngle(state);
       for (let i = underKnight; i < endOfWeapons; i++) {
         const lane = this.pool[i]!;
         // Sunderlance keeps the starter id. Charge replaces it and may
         // also list a waiting shield lane that isn't the thrust.
         if ((lane.look !== 'knight_lance' && lane.look !== CHARGE_LOOK) || lane.shape !== 'capsule' ||
             lane.endAt !== undefined || lane.state === CHARGE_ARMED) continue;
+        // A picked lance borrows the sword grip only during the real thrust.
+        // A waiting lane or a retained streak must never displace the starter.
+        if (!carriesLance && lane.state !== SHAPE_LIVE) continue;
         r.lanceAngle = Math.atan2(lane.y2 - lane.y, lane.x2 - lane.x);
         if (lane.state === SHAPE_LIVE) lane.lanceRider = r;
         break;
       }
     }
     // Follow only the current sector, never a lingering flash of a previous cut.
-    if (r.starterId === 'greatsword') {
+    if (r.starterId === 'greatsword' && r.lanceAngle === undefined) {
       for (const sh of state.shapes ?? NO_SHAPES) {
         if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
         const seen = this.shapesSeen.get(sh.id);

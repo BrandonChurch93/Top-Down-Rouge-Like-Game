@@ -773,7 +773,7 @@ export function stormCrest(rider: WorldItem, sink: WorldSink, frames: FrameBook)
 export function lanceGrip(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>,
   pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing)) {
   const join = RIG.states[pose.state];
-  if (!join || pose.fall || rider.lanceAngle === undefined || rider.starterId !== 'knight_lance') return;
+  if (!join || pose.fall || rider.lanceAngle === undefined) return;
   const w = pose.width, lean = join.lean * (w < 0 ? -1 : 1);
   const u = (fist.x / 173 - frame.ax) * frame.wL * w;
   const v = (fist.y / 126 - frame.ay) * frame.hL;
@@ -1317,7 +1317,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // the row bend. The cape follows the collar separately; the saddle stays fixed.
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     // All seated passes use the same silhouette. The original key carries the lance.
-    const starter = item.starterId;
+    // The scene supplies a bearing only while the lance occupies the hand.
+    // Leave the actual loadout alone; the sword returns as the thrust ends.
+    const starter = item.lanceAngle !== undefined ? 'knight_lance' : item.starterId;
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
