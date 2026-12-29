@@ -2445,6 +2445,7 @@ export class SceneModel {
       const it = seen.item;
       const px = it.x;
       const py = it.y;
+      const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
       if (sh.snared) {
@@ -2501,6 +2502,15 @@ export class SceneModel {
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
+        // sinceTurn resets at the tip. The first return segment aims at this
+        // tick's rider, so undo just that segment to recover the exact corner.
+        if (sh.weapon === 'rime_glaive' && !seen.glaiveTurn && sh.sinceTurn !== undefined && sh.sinceTurn < previousArc) {
+          const dx = it.x - state.rider.pos.x, dy = it.y - state.rider.pos.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance > 0) seen.glaiveTurn = {
+            tick: now, x: it.x + dx * sh.sinceTurn / distance, y: it.y + dy * sh.sinceTurn / distance,
+          };
+        }
       } else if (!again) {
         // A NEWBORN STONE COMES FROM THE KNIGHT'S PLACE (row O2876; the effects' painter's ask of Dec 13, 2026,
         // 4:45 AM MT; the weapons' builder's word of 4:42 AM MT: on the tick the wind-up ends the stone is made
@@ -6719,6 +6729,22 @@ export class SceneModel {
           it.angle = Math.atan2(seen.dy, seen.dx);
           it.size2 = Math.hypot(seen.dx, seen.dy);
         }
+        const tip = seen.glaiveTurn;
+        if (tip?.tick === now && sh.shape.kind === 'circle') {
+          const end = sh.shape, x = end.x - seen.dx, y = end.y - seen.dy;
+          const out = Math.hypot(tip.x - x, tip.y - y), back = Math.hypot(end.x - tip.x, end.y - tip.y);
+          const travelled = a * (out + back);
+          if (travelled < out || back === 0) {
+            const t = out > 0 ? travelled / out : 0;
+            it.x = lerp(x, tip.x, t); it.y = lerp(y, tip.y, t);
+            it.angle = Math.atan2(tip.y - y, tip.x - x);
+          } else {
+            const t = (travelled - out) / back;
+            it.x = lerp(tip.x, end.x, t); it.y = lerp(tip.y, end.y, t);
+            it.angle = Math.atan2(end.y - tip.y, end.x - tip.x);
+          }
+          it.size2 = out + back;
+        }
       } else {
         it.facing = sweepSense(sh, aimAngle(state));
       }
@@ -8216,6 +8242,7 @@ function catchUntil(state: State, id: number): number | undefined {
 interface SeenShape {
   bow?: { x: number; y: number; x0: number; y0: number; span: number };
   glaiveBearing?: number;
+  glaiveTurn?: { tick: number; x: number; y: number };
   caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;

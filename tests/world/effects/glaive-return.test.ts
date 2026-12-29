@@ -19,7 +19,8 @@ const paint = weaponLines(key => pack.frames[key] ?? null).find(line => line.loo
 it('keeps Winter’s Crescent continuous across the saddle while its twin stops at a ridge', () => {
   const fx = fixtureOn(GLAIVE_LOOK, rows.at(-1)!, 'LA5.3');
   const { state, ctx, bounds } = fx;
-  const wall = bounds.y1!, y = wall - 1.9;
+  // Reach the wall partway through a tick so the remaining time is spent homing.
+  const wall = bounds.y1!, y = wall - 1.95;
   stand(fx, { x: 0, y }, { x: 0, y: 1 });
   const target = stillAt(fx, { x: 0, y: wall });
   const behind = stillAt(fx, { x: 0, y: y - 2.5 });
@@ -30,6 +31,7 @@ it('keeps Winter’s Crescent continuous across the saddle while its twin stops 
   const scene = new SceneModel();
   let age = 0, caught = false, stopped = false, jump = -1;
   let blockedId = -1, returningId = -1;
+  let previousY = y, turned = false;
   for (let tick = 0; tick < ctx.ticks(1) && !caught; tick++, state.clock.tick++) {
     const r = state.rider;
     r.prev = { ...r.pos };
@@ -71,15 +73,27 @@ it('keeps Winter’s Crescent continuous across the saddle while its twin stops 
       const row = scene.list(state, alpha).find(q => q.kind === 'shape' && q.id === shot.id)!;
       const rec = recorder();
       paint(row, { ...rec.sink, now: state.clock.tick + alpha });
-      return { offset: row.x - row.x2, x: rec.pictures.find(p => p.frame === GLAIVE_FRAME)!.x };
+      const ice = rec.pictures.find(p => p.frame === GLAIVE_FRAME)!;
+      return { offset: row.x - row.x2, x: ice.x, y: ice.y, angle: row.angle };
     };
     const a = sample(0), b = sample(1);
+    if (!turned && shot.sinceTurn! < previousY - y) {
+      const out = wall - previousY;
+      expect(out).toBeGreaterThan(0);
+      expect(shot.sinceTurn).toBeGreaterThan(0);
+      const tip = sample(out / (out + shot.sinceTurn!));
+      expect(tip.x).toBeCloseTo(0, 6);
+      expect(tip.y).toBeCloseTo(wall - settingNumber('shot_flight_height_L') * .5, 6);
+      expect(b.angle).toBeCloseTo(Math.atan2(r.pos.y - wall, r.pos.x), 6);
+      turned = true;
+    }
+    previousY = shot.shape.y;
     if (a.offset < 0 && b.offset > 0) {
       const t = -a.offset / (b.offset - a.offset);
       jump = Math.abs(sample(t + .0001).x - sample(t - .0001).x);
     }
   }
-  expect(stopped && caught).toBe(true);
+  expect(stopped && turned && caught).toBe(true);
   expect(fx.hits.filter(h => h.kind !== 'status').map(h => h.enemyId)).toEqual([target.id, target.id]);
   expect(jump).toBeGreaterThanOrEqual(0);
   expect(jump).toBeLessThan(.001);
