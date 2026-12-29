@@ -1823,7 +1823,12 @@ export function createCore(options: CoreOptions): Core {
     ours = true;
     steering = { x: 0, y: 0 };
     facing = undefined;
-    held.push(viewInput(), { type: 'steer', x: 0, y: 0 }, { type: 'face' });
+    // Clear the saved stick and aim before the first fresh device sample.
+    // A trailing reset in held would cancel a held direction indefinitely:
+    // steerSent and faceSent already remember the new sample.
+    const tick = taken.state.run.gateTick;
+    queued.push({ tick, type: 'steer', x: 0, y: 0 }, { tick, type: 'face' });
+    held.push(viewInput());
     // A background checkpoint can catch the old page in its window rest (LR515 h).
     // Its relay is gone. Thaw after this page's view, leaving Pause and any decision in place.
     if (taken.state.run.frozen) held.push({ type: 'thaw' });
