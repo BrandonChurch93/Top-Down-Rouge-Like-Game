@@ -2845,6 +2845,20 @@ export class SceneModel {
           (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
+        // Each dive, including a refresh, starts a new mark ID. Its first
+        // frame still travels with the marked feet, not a step ahead.
+        if (sh.weapon === HUNT_LOOK && sh.what === 'mark') {
+          const ids = state.build.own['shapeIds'];
+          const marks = state.build.weapons[sh.slot]?.own['marks'];
+          if (ids && typeof ids === 'object' && !Array.isArray(ids) && Array.isArray(marks)) {
+            for (const m of marks) {
+              if (!Array.isArray(m) || typeof m[0] !== 'number' || ids[`${HUNT_LOOK}|mark${m[0]}_${m[1]}`] !== sh.id) continue;
+              const prey = enemyById(state, m[0]);
+              if (prey) { seen.dx = it.x - prey.prev.x; seen.dy = it.y - prey.prev.y; }
+              break;
+            }
+          }
+        }
         // Collect gives the orbit a new shape id and a longer chain. Continue
         // from the old head on this side, not Morning Star's opposite twin.
         if (sh.weapon === COMET_LOOK && sh.phase === SHAPE_LIVE && it.size < num('f_comet_blast_radius_L')) {

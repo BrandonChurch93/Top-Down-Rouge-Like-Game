@@ -67,6 +67,44 @@ it('holds the mounted Hunt release when cover stops the lead shaft and the other
   throw Error('No Hunt release');
 });
 
+it('keeps the Hunt mark on the moving elite from the dive through the homing volley', () => {
+  const start = firstRideStart(), hunt = 'the_wild_hunt';
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: ['storm_falcons'],
+    loadout: { ...start.loadout, starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies } = ctx.modules;
+  for (const id of ['longbow', 'storm_falcons']) {
+    for (let rank = Number(id === 'longbow'); rank < data.number('rank_cap'); rank++) cards.grant(state, ctx, id);
+  }
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === hunt)!);
+  const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'elite',
+    pos: { x: 4, y: 2 }, hpMult: 1, hp: 1000, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
+  let fired = false;
+  for (let n = 0; n < ctx.ticks(2); n++) {
+    const { events } = sim.step([{ type: 'steer', x: 0, y: 1000 }]);
+    scene.tick(state, events);
+    const rows = scene.list(state, .25);
+    const mark = rows.find(q => q.look === hunt && q.what === 'mark' && q.endAt === undefined);
+    if (!mark) continue;
+    const body = rows.find(q => q.kind === 'enemy' && q.id === foe.id)!;
+    expect(mark.x).toBeCloseTo(body.x, 7);
+    expect(mark.y).toBeCloseTo(body.y, 7);
+    if (events.some(e => e.type === 'weaponFired' && e.weapon === hunt && e.beat === 'volley')) fired = true;
+    if (!fired) continue;
+    const hit = events.find(e => e.type === 'enemyHit' && e.id === foe.id && e.weapon === hunt && e.amount === 22);
+    if (hit?.type !== 'enemyHit') continue;
+    const rec = recorder();
+    for (const q of scene.list(state, 1)) if (q.look === hunt && q.shape === 'capsule') paint(q, rec.sink);
+    expect(rec.pictures.some(p => p.frame === HUNT_ARROW && Math.cos(p.rot - hit.arrowWay!) > .99999)).toBe(true);
+    return;
+  }
+  throw Error('Missing marked volley hit');
+});
+
 it('keeps the Hunt falcon pointed along its dive at the marked hit while the rider moves', () => {
   const start = firstRideStart(), hunt = 'the_wild_hunt';
   const sim = createSim({ ...start, firstRun: false, poolUnlocks: ['storm_falcons'],
