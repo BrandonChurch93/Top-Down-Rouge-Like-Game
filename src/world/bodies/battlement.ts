@@ -247,9 +247,10 @@ function alive(T: BattlementTimes, at: Moment, now: number): BattlementPose {
     case 'perch': {
       const crash = whole !== undefined && whole === T.crash && T.crash !== T.perch;
       if (crash) {
-        // the blow, the fall and the roll one entry key each; then he lies stunned, breathing
-        const tt = t ?? 0, k = Math.min(Math.floor(tt / times.entryKey), part.clips.crash - 1);
-        return pose(keyName('crash', k), 0, { squash: k === part.clips.crash - 1 ? breath(T, tt) : 0 });
+        // Stone on Stone: hold the legs-up stun; the roll to his feet signals the opening is ending.
+        const tt = t ?? 0, stunned = part.clips.crash - 2;
+        const k = tt >= T.crash - times.entryKey ? stunned + 1 : Math.min(Math.floor(tt / times.entryKey), stunned);
+        return pose(keyName('crash', k), 0, { squash: k === stunned ? breath(T, tt) : 0 });
       }
       const tt = t ?? 0, k = whole !== undefined ? Math.floor((tt * part.clips.perch) / Math.max(1, whole)) : 0;
       return pose(keyName('perch', k), 0, { squash: breath(T, tt) });
