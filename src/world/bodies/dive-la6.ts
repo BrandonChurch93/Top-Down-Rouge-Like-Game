@@ -6,6 +6,7 @@ import { frameInfo } from '../sheets/pack';
 import { wingBeat } from './wing-clock';
 import { musterBend, mustering } from './elite-la6';
 import { lowerObsidian, shieldDown } from './shove-la6';
+import { ramBend } from './ram-field';
 
 const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
@@ -54,6 +55,14 @@ export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   // This regional dispatch runs before regular and elite poses diverge.
   if (shieldDown(item)) return lowerObsidian(item, sink, key);
   if (mustering(item)) return musterBend(item, sink);
+  if (key === 'field-la6/enemy_la6_iron_juggernaut' && item.form === 'regular' &&
+      item.card === 'Ram, Telegraphed Charger' && (item.state === 'tell' || item.state === 'strike') &&
+      Math.abs(Math.sin(item.angle)) > .99) {
+    const ram = ramBend(item, sink, key, _x, y, w, h, rot);
+    // EN21-1: on a vertical run the wedge (190,65) projects beyond the
+    // lane. Tuck the shoulder by the brow's width, retaining the drive.
+    if (ram) return { ...ram, dx: ram.dx - w*30/192 };
+  }
   const recruit = item.fieldRecruit === true && (item.form === 'helper' || item.form === 'event');
   if (item.kind !== 'enemy' || item.look !== drake || item.deadAt !== undefined ||
       (item.form !== 'regular' && item.form !== 'elite' && !recruit) ||
