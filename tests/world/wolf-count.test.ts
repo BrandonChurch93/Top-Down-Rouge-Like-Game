@@ -50,9 +50,25 @@ it('holds the Thane’s glove through the lunge, lights it only for the counter 
   try {
     until(f, () => warlordOwn(f.fight).loop === 1 && lane()?.phase === 'live', 'first lunge');
     first = lane()!.ownerId;
+    const pounce = () => scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === first)!;
     const base = 'field-la2/enemy_la2_wolfmother_thane';
     expect(draw()).toEqual([base + '_tell', 0]);
+    const bearing = pounce().angle;
     until(f, () => !lane(), 'safe recovery');
+    draw();
+    const skid = pounce();
+    expect(skid.state).toBe('recover');
+    expect(skid.angle).toBeCloseTo(bearing);
+    expect(skid.until).toBe(warlordOwn(f.fight).until);
+    expect(skid.wolfCount).toBeUndefined();
+    expect(skid.liveBox).toBeUndefined();
+    const { sink } = recorder(.02, f.state.clock.tick);
+    let tucked = false;
+    sink.picture = (key, _x, _y, _w, _h, _rot, _tint, _alpha, _ax, _ay, _add, _cut, bend) => {
+      if (key.includes('dire_wolf') && bend) tucked = true;
+    };
+    layItem(skid, sink);
+    expect(tucked).toBe(true);
     // A high reach used to put the marked palm outside weapon contact.
     const wolf = f.state.enemies.find(e => e.id === first)!;
     wolf.pos = { x: f.body.pos.x, y: f.body.pos.y - 2 };

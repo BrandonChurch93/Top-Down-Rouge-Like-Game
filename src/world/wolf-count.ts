@@ -96,6 +96,17 @@ export function wolfCount(state: State, wolf: Enemy): Count | undefined {
   return wolfCut(state, wolf)?.count;
 }
 
+// A hit can spend the bite before the paws land. Keep the physical
+// follow-through and skid on the count's clock, never the spent mark.
+export function wolfFollowThrough(fight: NonNullable<State['boss']>, wolf: Enemy) {
+  if (wolf.gone || wolf.hp <= 0 || !huntHand(fight) || orderedWolf(fight) !== wolf.id) return;
+  const role = warlordOwn(fight), cut = huntOwn(fight).cut;
+  const phase = role.inter?.part;
+  if (!cut || (phase !== 'strike' && phase !== 'recovery')) return;
+  return { state: phase === 'strike' ? 'strike' : 'recover', from: role.from, until: role.until,
+    dx: cut.x1 - cut.x0, dy: cut.y1 - cut.y0 } as const;
+}
+
 // Four toes and one broad pad. Stagger a pair behind the shoulder,
 // clear of the feet and of the Cut-in lane projecting from them.
 export function paintWolfCount(item: WorldItem & { readonly wolfCount?: Count | undefined },
