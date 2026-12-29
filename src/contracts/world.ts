@@ -80,6 +80,8 @@ export interface BossCues {
   arbiterWall?: readonly number[] | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
   firstLightSpent?: true | undefined;
+  /** First Light's second pair can be previewing or starting its tell at zero progress. */
+  firstLightPreview?: boolean | undefined;
   /** Antler Rush has lifted its central hit; only the fork tips are live. */
   antlerFork?: true | undefined;
   backdraftBloom?: BloomCue | undefined;

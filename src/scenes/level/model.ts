@@ -4513,6 +4513,7 @@ export class SceneModel {
     it.arbiterAngles = undefined;
     it.arbiterWall = undefined;
     it.firstLightSpent = undefined;
+    it.firstLightPreview = undefined;
     it.antlerFork = undefined;
     it.backdraftBloom = undefined;
     it.wiltOwed = undefined;
@@ -8149,6 +8150,7 @@ export class SceneModel {
     if (h.attack === 'Chain Blast') it.state = 'cinderBurst';
     // R8 chooses at lock, not from the rider's position later in the tell.
     if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
+    if (h.card === 'R6' && h.strikeBeat === 2 && h.phase === 'tell') it.firstLightPreview = printed?.preview === true;
     let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
