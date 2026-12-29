@@ -375,11 +375,12 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
  * under one name on a later tick it would be one shape listed again with a later `until`, which the
  * contract's guard (shapeShowStrays) names as a fault.
  */
-export function flash(f: Fire, name: string, shape: AnyShape, cast?: WeaponShape['cast']): void {
+export function flash(f: Fire, name: string, shape: AnyShape, cast?: WeaponShape['cast'], thread?: WeaponShape['thread']): void {
   const out: Omit<WeaponShape, 'id'> = {
     slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape,
   };
   if (cast !== undefined) out.cast = cast;
+  if (thread !== undefined) out.thread = thread;
   said.push({ key: `${f.id}|${name}`, shape: out });
 }
 
@@ -952,10 +953,11 @@ export function deal(state: State, ctx: Ctx, e: Enemy, sent: EnemyHit, charge: C
  * For a guard it is a direct hit with no place on the ground: the returns of this pool are a bolt's and a
  * curse's (the lead's pick of Dec 2, 2026, 10:47 PM MT: such a strike carries no origin and passes).
  */
-export function send(f: Fire, e: Enemy, amount: number): HitResult {
+export function send(f: Fire, e: Enemy, amount: number, castForm?: Slot['form']): HitResult {
   const rotted = rotOn(f.state, e) > 0;
   const before = e.hp;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit: false, ...guardFacts(f.state, { from: null }) };
+  if (castForm !== undefined && castForm !== f.slot.form) sent.castForm = castForm;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
   credit(f.state, f.id, result.dealt);
   noteKills(f.state, e, rotted, before, result.killed);

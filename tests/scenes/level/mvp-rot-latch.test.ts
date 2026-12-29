@@ -22,6 +22,7 @@ it('carries live Curse Rot through Collect and jumps from the moving primary’s
   let marked = -1, evolved = -1, dead = -1;
   let origin = { x: 0, y: 0 }, first = origin;
   const bursts: number[] = [], links: number[] = [], spread: number[] = [];
+  const pending: number[] = [];
   for (let i = 0; i < ctx.ticks(5); i++) {
     const o = state.run.overlay;
     const inputs: InputBody[] = [];
@@ -56,6 +57,7 @@ it('carries live Curse Rot through Collect and jumps from the moving primary’s
         origin = e.pos;
       }
       if (e.type === 'weaponFired' && e.weapon === curse && e.beat === 'burst') {
+        expect(e.form).toBe('evolved');
         expect(e.pos).toEqual(origin);
         bursts.push(now);
       }
@@ -64,10 +66,21 @@ it('carries live Curse Rot through Collect and jumps from the moving primary’s
     const rows = scene.list(state, 1).filter(r => r.look === curse && r.kind === 'shape' && r.stateSince === now);
     const hits = events.filter(e => e.type === 'enemyHit' && e.weapon === curse);
     expect(rows).toHaveLength(hits.length);
-    for (const hit of hits) {
+    for (const [index, hit] of hits.entries()) {
       if (hit.type !== 'enemyHit') continue;
       expect(state.enemies.some(e => e.id === hit.id && !e.gone && e.hp > 0)).toBe(true);
-      if ((now - dead - 1) % gap === 0) spread.push(hit.id);
+      const original = (now - marked) % gap === 0;
+      const form = original ? 'base' : 'evolved';
+      expect(rows[index]).toMatchObject({ form, x2: hit.pos.x, y2: hit.pos.y });
+      expect(hit.castForm).toBe(original ? 'base' : undefined);
+      if (original || now !== dead + 1 + gap) {
+        expect(events).toContainEqual(expect.objectContaining({ type: 'weaponFired', weapon: curse, beat: 'jump', form, pos: hit.pos }));
+      }
+      if (original) pending.push(now);
+      else {
+        expect((now - dead - 1) % gap).toBe(0);
+        spread.push(hit.id);
+      }
     }
     for (const row of rows) {
       expect(hits).toContainEqual(expect.objectContaining({ pos: { x: row.x2, y: row.y2 } }));
@@ -83,6 +96,7 @@ it('carries live Curse Rot through Collect and jumps from the moving primary’s
   expect(dead).toBeGreaterThanOrEqual(evolved);
   expect(origin).not.toEqual(first);
   expect(bursts).toEqual([dead + 1]);
+  expect(pending).toEqual([1, 2, 3, 4].map(n => marked + n * gap));
   expect(spread).toHaveLength(1 + data.number('w_curse_pest_jumps_evolved'));
   expect(new Set(spread).size).toBe(spread.length);
   expect(links).toEqual([marked + gap, dead + 1 + gap]);

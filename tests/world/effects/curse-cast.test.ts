@@ -5,10 +5,61 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { weaponLines } from '../../../src/world/effects/index';
 import type { FrameFacts } from '../../../src/world/effects/steel';
 import { checkRows, run, still, weaponFixture } from '../../sim/weapons/helper';
+import { recorder } from '../../scenes/level/run';
 
 const id = 'blight_curse';
 const frames: Record<string, FrameFacts> = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
 const paint = weaponLines(name => frames[name]).find(line => line.look === id)!.painter;
+
+it.each(['base', 'evolved'])('keeps the %s vine on its moving recipient after the host dies between jumps', form => {
+  const row = checkRows(id).find(r => r.form === form)!;
+  const f = weaponFixture(id, row.rank, row.form);
+  const { state, ctx, modules } = f;
+  const host = still(f, 2, 0), other = still(f, 2.6, 0), target = still(f, 2.6, .6);
+  for (let i = 0; i < 18; i++) still(f, 3.3 + .5 * (i % 3), .5 * (Math.floor(i / 3) - 2));
+  for (const e of state.enemies) e.body = 'enemy_la1_boar_raider';
+  const model = new SceneModel();
+  const gap = ctx.ticks(settingNumber('w_curse_jump_gap_s'));
+  run(f, ctx.ticks(settingNumber('w_curse_windup_s')));
+  const jumps: { tick: number; recipient: number }[] = [];
+  for (let step = 0; step <= gap + 3; step++, state.clock.tick++) {
+    if (step === 1) {
+      host.pos.y += .4;
+      modules.enemies.damage(state, ctx, { weapon: 'longbow', enemyId: host.id, amount: host.hp, crit: false });
+    }
+    if (step === 2) state.enemies.splice(state.enemies.indexOf(host), 1);
+    if (step === 3) state.departed.length = 0;
+    if (step > gap) {
+      target.prev = { ...target.pos };
+      target.pos.x += .08;
+      if (step === gap + 3) other.pos = { x: 2.6, y: .6 }; // Occupy the stale contact point.
+    }
+    modules.weapons.fire(state, ctx);
+    model.tick(state, ctx.takeEvents());
+    const now = state.clock.tick;
+    if (step >= gap) {
+      const hit = f.hits.find(h => h.tick === now && h.weapon === id);
+      if (hit) {
+        // By the time Pestilence lands the original recipient has moved past the other foe.
+        expect(hit.enemyId).toBe(step === gap ? target.id : other.id);
+        jumps.push({ tick: now, recipient: hit.enemyId });
+      }
+      const alpha = hit ? 1 : .5;
+      const list = model.list(state, alpha);
+      for (const { tick, recipient } of jumps) {
+        const body = list.find(i => i.kind === 'enemy' && i.id === recipient)!;
+        const vine = list.find(i => i.kind === 'shape' && i.look === id && i.stateSince === tick)!;
+        expect([vine.x, vine.y]).toEqual([host.pos.x, host.pos.y]);
+        const rec = recorder();
+        paint(vine, { ...rec.sink, now: now + alpha });
+        const strike = rec.pictures.find(p => p.frame === 'fx-curse/strike' && p.alpha > 0)!;
+        expect(strike.x).toBeCloseTo(body.x);
+        expect(strike.y).toBeCloseTo(body.y);
+      }
+    }
+  }
+  expect(jumps).toHaveLength(form === 'base' ? 1 : 2);
+});
 
 it.each(['base', 'evolved'])('shows %s curse contact on the hit tick even when the target dies', form => {
   const row = checkRows(id).find(r => r.form === form)!;

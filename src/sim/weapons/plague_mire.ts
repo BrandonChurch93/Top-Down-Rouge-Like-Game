@@ -104,7 +104,7 @@ function tick(f: Fire): void {
       // For a guard: a field (l.939), an area hit from the pool's place.
       const dx = e.pos.x - at.x, dy = e.pos.y - at.y;
       const arrowWay = dx || dy ? atan2(dy, dx) : undefined;
-      hit(source, e, p.damage, { gain: p.gain, from: at, area: true, arrowWay });
+      hit(source, e, p.damage, { gain: p.gain, from: at, area: true, arrowWay, castForm: source.sourceForm });
       if (!ticked.includes(e)) ticked.push(e);
     }
   }
