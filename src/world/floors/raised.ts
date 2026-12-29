@@ -261,12 +261,16 @@ export const paintRaisedFalling: WorldPainter = (item: WorldItem, sink: WorldSin
 
 // Only the two rooted endpoints block movement, never the vine between them.
 const thornStake: WorldPainter = (item, sink) => {
-  if (item.brokenAt !== undefined) return;
+  if (item.brokenAt !== undefined || (item.until !== undefined && sink.now !== undefined && sink.now >= item.until)) return;
   const thorn = 'fx-thorn/thorn';
   const fern = 'floor-la2/growth_7';
   const width = 2 * item.size;
   const alpha = item.state === RAISED.passing ? 0.35 : 1;
   shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, 0, alpha);
+  // Keep the sprout's round footprint when the darts miss. The upright
+  // thorn and raised fern alone leave the near edge of the solid bare.
+  sink.add('disc', item.x, item.y, item.size, item.size, 0, 0x23251e, alpha);
+  sink.add('disc', item.x, item.y, item.size * .8, item.size * .8, 0, 0xc6ad79, alpha);
   if (frameInfo(thorn)) {
     sink.picture(thorn, item.x, item.y, width * 2.6, width, -Math.PI / 2, WHITE, alpha, 0.16, 0.5);
   }
