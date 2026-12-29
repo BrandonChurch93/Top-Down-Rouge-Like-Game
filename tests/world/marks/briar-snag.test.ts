@@ -33,6 +33,15 @@ it('forks from thin tips to held hooks without growing across the broken rim', (
   }
 });
 
+it('uncurls the Alpha’s final snag and flicks the amber leaf only on activation', () => {
+  const card = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const live = { card, form: 'live', liveAt: 80 };
+  expect(draw({ card, t: .8 })).toEqual(draw({ t: .8 }));
+  expect(draw(live, 80).some(p => p.shape === 'diamond')).toBe(true);
+  expect(draw(live, 97)).toEqual(draw({ form: 'live' }, 97));
+  expect(draw({ ...live, shape: 'box', mark: 'lane' }, 80)).toEqual([]);
+});
+
 it('uses the supplied cut sink for the bark and the ridges', () => {
   const { sink, parts } = recorder(0.01);
   briarSnag({ ...snag, form: 'live' }, cutSink(sink, keepOf([[1, 0, snag.x]]), 0.001));
