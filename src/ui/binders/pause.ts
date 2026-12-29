@@ -1,5 +1,5 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
-import { partnerLine } from '../card-lines';
+import { bodyLines, partnerLine } from '../card-lines';
 import { chestLuckShift } from '../../sim/chests/index';
 import type { Slot, State } from '../../sim/contract/index';
 import { NO_VALUE, bindHud, byKey, clockText, coins, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
@@ -136,6 +136,10 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
   // The room between two rows, as the file lays its first two.
   const gap = second?.box !== undefined ? second.box[ROW_TOP]! - first.box[ROW_TOP]! - first.box[ROW_TALL]! : 0;
   const slots: [Slot, boolean][] = [...state.build.weapons.map((s): [Slot, boolean] => [s, true]), ...state.build.relics.map((s): [Slot, boolean] => [s, false])];
+  // Evolved slots retain their base identity for fusion and damage totals.
+  // Only the relic readout should retire that completed evolution.
+  const evolved = state.build.weapons.filter(s => s.form === 'evolved').map(s => s.item);
+  const remaining = { ...state.build, closed: [...state.build.closed, ...evolved] };
   // What the pattern's own words need, taken before the held thing's words are laid; and the lines not shown.
   const composed: Composed = new Map();
   const gone: LayoutElement[] = [];
@@ -168,7 +172,9 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
       } else if (/ partner$/.test(k.name)) {
         // The partner line of the build (SCREENS-run.md l.764): the same words as a card's. An evolved or fused
         // weapon has taken its partner: the line is not shown again.
-        const partner = slot.form === undefined || slot.form === 'base' ? partnerLine(isWeapon ? 'weapon' : 'relic', slot.item, state.build) : null;
+        const partner = !isWeapon
+          ? partnerLine('relic', slot.item, remaining) ?? bodyLines('relic', slot.item, slot.rank, state.meta.level.land)[0] ?? null
+          : slot.form === 'base' ? partnerLine('weapon', slot.item, state.build) : null;
         if (partner === null) { k.hidden = true; gone.push(k); } else { k.text_key = partner.key; k.vars = partner.vars; }
       }
     }
