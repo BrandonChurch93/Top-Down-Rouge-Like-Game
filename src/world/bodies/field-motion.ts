@@ -638,7 +638,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
         length, item.size * (through ? .4 : .21), a, 0xffcf64, alpha * (through ? .95 : .72), 1, .5);
     }
   }
-  if (active && item.liveBox && item.look === 'enemy_la2_dire_wolf' && frameInfo('fx-pulse/streak')) {
+  const wheel = regular && item.look === 'enemy_la8_brazen_eye_wheel' && item.card === 'Cut-in, Pack Flanker';
+  if (active && item.liveBox && (item.look === 'enemy_la2_dire_wolf' || wheel) && frameInfo('fx-pulse/streak')) {
     // cardBox can put the long axis across the lane during takeoff.
     // Keep the pointed end at the swept rear, even on a vertical cut.
     const { x, y, hx, hy, w } = item.liveBox;
@@ -646,7 +647,20 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const across = Math.abs(hy * Math.cos(item.angle) - hx * Math.sin(item.angle));
     const depth = along > across ? along : w;
     const width = along > across ? w : across;
-    sink.picture('fx-pulse/streak', x, y, 2 * depth, width, item.angle, 0xffd89b, alpha * .85, .5, .5);
+    sink.picture('fx-pulse/streak', x, y, 2 * depth, wheel ? 2 * width : width, item.angle,
+      wheel ? 0xfff0cb : 0xffd89b, alpha * .85, .5, .5);
+  }
+  if (wheel && !quiet && item.state === 'recover' && duration > 0 && elapsed >= 0 && phase < 1/3) {
+    // Recovery borrows the rolling cut. Kick chips sideways from the stopped
+    // rim, never along the untravelled remainder of an interrupted Cut-in.
+    const t = 3*phase;
+    for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const a = item.angle + side*(Math.PI/2 + .36*i);
+      const d = item.size*(.55 + t*(1.1 + .35*i));
+      const px = item.x + d*Math.cos(a), py = item.y + d*Math.sin(a);
+      sink.add('diamond', px, py, .21, .092, a, 0x312330, 1-t);
+      sink.add('diamond', px, py, .16, .055, a, 0xffefc3, 1-t);
+    }
   }
   const land = item.look[8]!;
   let bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
