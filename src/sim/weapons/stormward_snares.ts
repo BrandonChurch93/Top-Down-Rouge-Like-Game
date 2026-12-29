@@ -74,7 +74,9 @@ function strike(f: Fire, b: Bolt): void {
     b.taken.push(e.id);
     // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's pick
     // of Dec 2, 2026, 10:47 PM MT; thunder_bell.ts).
-    const result = hit(f, e, b.damage, { gain: b.gain, from: null });
+    // The jaw hits from the trap; the discharge falls on the catch and
+    // spreads from there, even when the knight has ridden away.
+    const result = hit(f, e, b.damage, { gain: b.gain, from: null, arrowWay: impactWay(b, e.pos) });
     // The chain leaves from the bolt's target; with no target struck, from the first body the bolt struck.
     if (e.id === b.target || b.last < 0) {
       b.last = e.id;
