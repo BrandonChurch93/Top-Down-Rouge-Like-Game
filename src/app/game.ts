@@ -1929,8 +1929,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     const allowRide = core.layout().family === 'sideways_phone' && !otherCommand() && !ordinaryContact();
+    const hand = core.state()?.run.overlay;
+    const waiting = hand?.kind === 'hand' && core.layout().family === 'upright_phone' && !input.mixed
+      && !ordinaryContact() ? stick.waitingOn(hand) : null;
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: rideContact?.tablet ? null : ridePicture(),
-      ...ridingHand(stick.pointer, thumbs.aims(), allowRide, input.mixed || stick.pointer !== null || ordinaryContact()),
+      ...ridingHand(stick.pointer ?? waiting, thumbs.aims(), allowRide, input.mixed || stick.pointer !== null || ordinaryContact()),
       keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
         blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
           || !margin.noOtherPointer() || ordinaryContact() },
@@ -4626,7 +4629,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // A finger landed off the ride, in the stick's zone, on no control (a dimmed one is one) and on no list: it
     // waits for the ride (row O1929; src/app/inputs/touch.ts `waits`).
-    if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) stick.waits(e.pointerId, p.x, p.y);
+    if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) {
+      const hand = core.state()?.run.overlay;
+      const first = core.layout().family === 'upright_phone' && core.screen().id === HAND_SCREEN
+        && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && e.pointerType === 'touch';
+      // A waiting left thumb is not a card tap. Let the other thumb pick
+      // on this deal, but never arm the movement stick from the aim side.
+      if (!first || p.x < win.width / 2 || core.store.setting(SECOND_THUMB) !== flagWords()[0])
+        stick.waits(e.pointerId, p.x, p.y, first && e.isPrimary && !stale ? hand : null);
+    }
     // A touch on the ride, on no live control and on no list, is told to the thumbs: who rides and who aims is
     // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never
     // aims and may ride as it did (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1)). The rest of a low
