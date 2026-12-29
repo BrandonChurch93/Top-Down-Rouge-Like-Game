@@ -100,7 +100,12 @@ function clumpsOf(item: WorldItem): Clump[] {
 
 /** The ticks left of a row at `now`: to its end while it stands; of the sinking after an early end; none where neither is said. */
 function leftOf(item: WorldItem, now: number): number | undefined {
-  if (item.brokenAt !== undefined) return item.state === RAISED.shattered || item.state === RAISED.sunk ? item.brokenAt + PIKE_SINK_TICKS - now : 0;
+  if (item.brokenAt !== undefined) {
+    if (item.state !== RAISED.shattered && item.state !== RAISED.sunk) return 0;
+    // A sunk V3 still reports its end after its last low key. Never start
+    // a second descent on the first walkable tick.
+    return Math.min(item.until ?? Infinity, item.brokenAt + PIKE_SINK_TICKS) - now;
+  }
   return item.until === undefined ? undefined : item.until - now;
 }
 

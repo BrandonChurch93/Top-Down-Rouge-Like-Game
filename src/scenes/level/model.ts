@@ -4051,6 +4051,7 @@ export class SceneModel {
       if (gone !== undefined && gone.solid === so) {
         it.brokenAt = gone.at;
         it.state = gone.state;
+        if (gone.pikeUntil !== undefined) it.until = gone.pikeUntil;
         it.t = clamp01((this.listNow - gone.at) / BARRIER_SINK_TICKS);
         return it;
       }
