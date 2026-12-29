@@ -548,11 +548,11 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   if (rounded && (mode !== 'pick' || question || m?.by !== null || !roundingGutter(layout))) return null;
   // The first deal can show its homes before it can take input.
   const opening = layout.scale < 1 && entering && m.by === null && mode === 'pick' && !question;
-  // Below reference size the settled question must keep the guild's
-  // card treatment. Never replace the strip on a raw fallback.
+  // The exchange above owns the outgoing lesson and the input lock.
+  // On smaller screens measure the same homes while the faces swap.
   if (layout.scale < 1 && (!presenter || (question && underlay !== 'guild') || live.window.deviceScale !== 1
-      || ui.lesson?.device !== 'keys' || ui.handLessonBefore || h.op !== 1
-      || (!opening && (m?.name !== 'rest' || state.run.gateTick < h.inputFrom)))) return null;
+      || ui.lesson?.device !== 'keys' || (ui.handLessonBefore && !swapping)
+      || (!opening && !returning && (m?.name !== 'rest' || state.run.gateTick < h.inputFrom)))) return null;
   const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
   let list = file.elements;
   const keys = [FIRST_CARD, CARD_TOOLS];

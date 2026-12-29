@@ -1518,8 +1518,14 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
   // its actual safe rectangle too. Leave the largest setting to its fitted
   // reading and tool projection, and the question to its own underlay.
   if (lay.scale < 1 && fullComputerBlock(lay)) {
+    // A validated Reroll can still be showing the previous three faces.
+    // Fit the ribbons on that deal, not the one behind the input lock.
+    if (h.op === 2) {
+      fittedNewCaptions(elements, source, state, laid, false, width, height, lay);
+      return;
+    }
     if (source.text_scale === Math.max(...textScales()) || ui.lesson.device !== 'keys'
-        || h.op !== 1 || ask !== null || laid !== h.cards || (h.handNo === 2 && mode !== 'pick')
+        || ask !== null || laid !== h.cards || (h.handNo === 2 && mode !== 'pick')
         || ui.handDetail || ui.handLessonBefore || state.run.gateTick < h.inputFrom
         || frame?.name !== 'rest' || frame.by !== null || frame.parts.flight != null || frame.parts.slotLit
         || frame.parts.cards.length !== laid.length || !frame.parts.cards.every(c =>

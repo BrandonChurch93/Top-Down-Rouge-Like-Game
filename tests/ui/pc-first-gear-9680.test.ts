@@ -89,6 +89,54 @@ function press(c: Core, id: string) {
   expect(c.act(id)).not.toBe('none');
 }
 
+it('keeps both rows and one New ribbon per offer across a paid PC Reroll', () => {
+  const { c } = ride(100);
+  const first = draw(c).page;
+  const homes = slots(first);
+  expect(homes).toHaveLength(12);
+  const targets = (page: Composed) => page.controls.map(({ id, hit }) => ({ id, hit }));
+  const before = targets(first);
+  press(c, 'run.card.tool_reroll');
+  c.step();
+  const seen = new Set<string>();
+  const check = () => {
+    const { laid, page, paint, stock } = draw(c);
+    const phase = c.ui().handMoment!.name;
+    seen.add(phase);
+    const rows = laid.elements.filter(e => !e.hidden && e.role === 'row' && e.name.startsWith('card ') && (e.opacity ?? 1) > 0);
+    const state = c.state()!.run.overlay;
+    if (state?.kind !== 'hand') throw Error('Reroll closed the hand');
+    expect(state.op).toBe(2);
+    expect(targets(page)).toEqual(targets(paint(stock)));
+    if (phase === 'rest') {
+      expect(targets(page)).toEqual(before);
+      expect(rows.map(e => e.name)).toEqual(['card iron_bulwark', 'card longbow', 'card spiked_flail']);
+    }
+    for (const row of rows) {
+      const labels = row.children!.filter(k => !k.hidden && (k.text_key === 'run.card.badge_new' || k.text_key === 'run.card.rank_new'));
+      expect(labels.map(k => k.text_key), phase + ': ' + row.name).toEqual(['run.card.badge_new']);
+    }
+    expect(slots(page), phase).toEqual(homes);
+    return page;
+  };
+  for (let tick = 0; tick < 90; tick++) {
+    const phase = c.ui().handMoment!.name;
+    const page = check();
+    if (phase === 'rest') {
+      c.handFocus(page.controls.find(t => t.id === 'card:1')!);
+      check();
+      expect(c.ui().handFocus).toEqual({ card: 1 });
+      break;
+    }
+    c.step();
+  }
+  expect(seen).toContain('swap');
+  expect(seen).toContain('rest');
+  press(c, 'card:1');
+  for (let n = 0; n < 90 && c.state()!.run.overlay?.kind === 'hand'; n++) c.step();
+  expect(c.state()!.build.weapons.map(w => w.item)).toEqual(['greatsword', 'longbow']);
+});
+
 it('keeps both live HUD rows through first-hand tools and Cancel', () => {
   const { c, reach } = ride(100);
   const hud = loadedLayout('hud', 'hud_wave', 'computer', 100)!;
@@ -162,8 +210,9 @@ it('keeps both live HUD rows through first-hand tools and Cancel', () => {
   reach(2);
   expect(c.state()!.build.weapons.map(w => w.item)).toEqual(['greatsword', 'knight_lance']);
   const second = draw(c);
-  expect(slots(second.page)).toEqual(slots(second.paint(second.stock)));
-  expect(slots(second.page)).toHaveLength(12);
+  // The earned deal also uses the pinned HUD, not the sample single strip.
+  expect(slots(second.page)).toEqual(wanted);
+  expect(second.page.controls).toEqual(second.paint(second.stock).controls);
   expect(hud).toEqual(before);
   console.log('First hand', JSON.stringify(Object.entries(readings).map(([key, rows]) => [key, rows.length])), JSON.stringify(wanted));
   for (const [key, rows] of Object.entries(readings)) expect(rows, 'resident gear at ' + key).toEqual(wanted);
