@@ -136,7 +136,10 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
           marks.push({ kind: 'capsule', x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, r: wideL / 2 });
         }
         if (marks.length === 0) return target;
-        return { ...target, lines: { name: SLAB_SHARD, class: 'Graze', tellS, lifeS: kitCardDurationS('M1', 'Strike'), once: true, marks } };
+        // Each whole capsule can graze for its full live interval. Keep its
+        // footprint under the moving coal so its wake never reads as safe.
+        return { ...target, lines: { name: SLAB_SHARD, class: 'Graze', mark: 'boltLine',
+          tellS, lifeS: kitCardDurationS('M1', 'Strike'), once: true, marks } };
       },
 
       /**
