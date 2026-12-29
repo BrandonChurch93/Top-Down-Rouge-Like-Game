@@ -8,6 +8,39 @@ import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder } from '../../scenes/level/run';
 import { item } from '../marks/raster';
 
+it('paints the first Warchief warning from the required sheet before command or native arrival', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
+  const body = warchiefBody(), native = WARCHIEF_PART + '/', first = 'first-la1/' + native;
+  const call = body.clips.attacks.find(a => a.prefix === 'call')!;
+  const required = { ...pack, frames: {
+    ...Object.fromEntries(Object.entries(pack.frames).filter(([k]) => k.startsWith(STANDARD_PART + '/'))),
+    ...Object.fromEntries(['rest-1', 'call-tell-3'].map(k =>
+      [first + k, { ...pack.frames[native + k]!, baked: true }])),
+  } };
+  hold(required);
+  try {
+    const draw = (now: number, state = 'tell', card = 'W1') => {
+      const rec = recorder();
+      keepWarchiefFallback(body.id, 'boss')!(item('enemy', {
+        look: body.id, form: 'boss', x: 2, y: 3, facing: -1, size: body.radiusL,
+        state, card, stateSince: 100, until: 100 + call.tell.ticks,
+      }), { ...rec.sink, now });
+      if (card === 'W2') expect(rec.pictures.some(p => p.frame.startsWith(STANDARD_PART + '/stand-'))).toBe(true);
+      return rec.pictures.find(p => p.frame.includes(native) && !p.frame.includes('/edge-'))!;
+    };
+    const cut = pack.frames[native + 'call-tell-3']!;
+    const warning = draw(100);
+    expect(warning).toMatchObject({ frame: first + 'call-tell-3', x: 2, y: 3, sx: -cut.wL, ax: cut.ax, ay: cut.ay });
+    expect(draw(100 + call.tell.ticks - 1).rot).not.toBe(warning.rot);
+    expect(draw(100, 'recovery').frame).toBe(first + 'rest-1');
+    expect(draw(100, 'tell', 'W2').frame).toBe(first + 'rest-1');
+    hold(pack, ['keep-command']);
+    expect(draw(100).frame).toBe('command-la1/' + native + 'call-tell-3');
+    hold(pack, [WARCHIEF_PART]);
+    expect(draw(100).frame).toBe(native + 'call-tell-1');
+  } finally { drop(required); drop(pack); }
+});
+
 it('keeps the Warchief on the native combat clock with only command cuts and his separate standard', () => {
   const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
   const native = WARCHIEF_PART + '/', command = 'command-la1/' + native;
