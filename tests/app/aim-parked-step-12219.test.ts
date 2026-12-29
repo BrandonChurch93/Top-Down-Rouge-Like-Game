@@ -370,7 +370,7 @@ it.each(['release', 'fall', 'parked', 'click', 'click and aim'] as const)('first
   } finally { close(); }
 });
 
-it('uses the first field move after Retry and Ride Out, not the menu click, for the first live cut', async () => {
+it.each(['loading', 'field', 'click'] as const)('first live cut after Retry and Ride Out: %s', async when => {
   const { game, c, saves, win, frame, send, close } = await desktop();
   try {
     async function click(id: string) {
@@ -381,7 +381,7 @@ it('uses the first field move after Retry and Ride Out, not the menu click, for 
           const x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
           send('move', 1, x, y, false);
           send('down', 1, x, y); send('up', 1, x, y);
-          return;
+          return { x, y };
         }
         frame();
       }
@@ -400,7 +400,18 @@ it('uses the first field move after Retry and Ride Out, not the menu click, for 
     await saves.retry();
     await click('run.result.retry');
     expect(c.screen().id).toBe('loadout');
-    await click('menu.loadout.ride_out');
+    const button = await click('menu.loadout.ride_out');
+    expect(c.asking()).toBe(true);
+    frame();
+    expect(c.asking()).toBe(true);
+    // A single free move may be the only pointer event before the first attack.
+    // A second click and a one-pixel echo at its release are still menu input.
+    if (when === 'loading') send('move', 1, 1020, 145, false);
+    if (when === 'click') {
+      send('down', 1, button.x, button.y);
+      send('up', 1, 1020, 145);
+      send('move', 1, 1021, 145, false);
+    }
     for (let n = 0; n < handLimit() && (!c.state() || c.state() === old || game.world().entering); n++) {
       frame(); await game.draw();
     }
@@ -410,7 +421,7 @@ it('uses the first field move after Retry and Ride Out, not the menu click, for 
     expect(state.clock.tick).toBe(0);
     expect(LIVE_SCREENS).toContain(c.screen().id);
     expect(c.faceLaid()).toBeNull();
-    send('move', 1, 1020, 145, false);
+    if (when === 'field') send('move', 1, 1020, 145, false);
     win.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }),
       { code: 'KeyA', repeat: false, shiftKey: false }));
     for (let i = 0; i < 150; i++) {
@@ -418,6 +429,11 @@ it('uses the first field move after Retry and Ride Out, not the menu click, for 
       const cut = state.shapes.find(s => s.weapon === 'greatsword' && s.phase === 'live');
       if (cut?.shape.kind !== 'sector') continue;
       expect(state.rider.vel.x).toBeLessThan(0);
+      if (when === 'click') {
+        expect(state.rider.faceTold).toBeUndefined();
+        expect(Math.cos(cut.shape.dir)).toBeLessThan(0);
+        return;
+      }
       expect(state.rider.faceTold).toBe(1);
       expect(state.rider.faceToldDir!.y).toBeLessThan(0);
       const { view, rider } = state;

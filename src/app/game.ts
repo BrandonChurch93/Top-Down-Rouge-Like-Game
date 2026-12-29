@@ -805,6 +805,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // doesn't step or release the ride's thumbs before the core's decision.
   function cancelTurnPress(): void {
     loadingThumbs.clear();
+    if (taken) taken.aimFrom = undefined;
     rideContact = null;
     liftFlight = undefined;
     thumbReturn = null;
@@ -932,7 +933,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let uncountedAt: NonNullable<typeof mouse.at> | undefined;
   let roamedUnderLoss = false;
   function freeFaceMove(at: NonNullable<typeof mouse.at>, e: PointerEvent): boolean {
-    return e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
+    return e.type === 'pointermove' && e.buttons === 0 && !turning && !physical
       && at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height
       && core.store.setting(FACE_MODE) === MOUSE_FACE;
   }
@@ -953,10 +954,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const previous = facePoint?.client;
     const moved = !previous || previous.x !== clientX || previous.y !== clientY;
     // Count from the release, never from a hover on the open hand. A drag is still menu input.
-    const free = freeFaceMove(at, e);
-    if (!free || !e.isPrimary || spent || afterCancel !== undefined || aimBeforeLoss !== undefined
-        || !closingPick() || touchLanded || padUsed || thumbs.rides() !== null || thumbs.aims() !== null)
-      pickOrigin = undefined;
+    const motion = freeFaceMove(at, e);
+    const free = motion && !stale;
+    const unclaimed = motion && e.isPrimary && !spent && afterCancel === undefined && aimBeforeLoss === undefined
+      && !touchLanded && !padUsed && thumbs.rides() === null && thumbs.aims() === null;
+    // During a marked launch the menu is stale, but the player can already
+    // point into the new field. Keep the start of the move, not its destination.
+    if (taken && core.asking()) {
+      if (!unclaimed) taken.aimFrom = undefined;
+      else if (moved && taken.aimFrom === undefined) taken.aimFrom = previous ?? null;
+    }
+    if (!unclaimed || stale || !closingPick()) pickOrigin = undefined;
     else if (moved && pickOrigin === undefined) pickOrigin = previous ?? null;
     if (spent) {
       afterCancel = undefined;
@@ -1152,7 +1160,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let pairedRide: { offer: object; rider: number } | null = null;
   /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
-  let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
+  let taken: {
+    mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[];
+    /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */
+    kit: number;
+    /** As for pickOrigin, null means a first-ever move. Discarded with this launch. */
+    aimFrom?: MouseSample['client'] | null | undefined;
+  } | null = null;
   const TAKEN_KEY = 'the press taken';
 
   /**
@@ -1350,7 +1364,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   core.onRun = () => {
     retireTurn();
     const run = core.state()!.run;
-    if (loadingField() && !run.pause && !run.overlay && !run.frozen && !run.end) {
+    // A keyboard Restart keeps an active mouse, never the previous view's bearing.
+    voice.begin(keepRestartAim);
+    if (taken && !run.pause && !run.overlay && !run.frozen && !run.end) {
+      if (taken.aimFrom !== undefined && !loadingThumbs.size && !touchLanded && !padUsed
+          && !core.ui().controllerLost && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        if (taken.aimFrom === null) voice.firstMove();
+        else voice.liveAt(taken.aimFrom);
+      }
       for (const [id, { start, at }] of loadingThumbs) {
         thumbWire.landed(id, start.x, start.y, core.window().height);
         thumbWire.moved(id, at.x, at.y);
@@ -1359,9 +1380,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     loadingThumbs.clear();
     thumbReturn = null;
     scene.reset(); calmTold = null; tellCalm();
-    // A keyboard Restart leaves an active mouse parked on the field. Recompute
-    // its bearing in the new view; never carry the old reach or a menu press.
-    voice.begin(keepRestartAim);
     pickOrigin = undefined;
     keepRestartAim = false;
     touchLanded = false; aimBeforeLoss = undefined; chestAim = null; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
@@ -3121,7 +3139,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // between the head of this function and this line stands one way out, where no controller is found, and it
     // sets the flag false; so no true of a controller that went stands behind it.
     padUsed = read.active || read.aim.x !== 0 || read.aim.y !== 0;
-    if (padUsed) thumbReturn = null;
+    if (padUsed) {
+      thumbReturn = null;
+      if (taken) taken.aimFrom = undefined;
+    }
     // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
     // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
     const lean = stickStep(read.aim, aimLeaned);
@@ -3797,6 +3818,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.target !== canvas) { rideContact = null; retireFlight(); breakPen(); margin.down(e, null); }
   });
   const onPointerDown = caught((e: PointerEvent): void => {
+    if (taken) taken.aimFrom = undefined;
     rideContact = null;
     if (e.pointerType === 'mouse' && nativeDeal?.current() && core.ui().handMoment?.name === 'rest'
         && (!e.isPrimary || (e.button === MOUSE_LEFT && e.buttons !== 1))) return;
@@ -4322,6 +4344,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
+    // A lift can arrive without a final drag sample. Its jump is part of
+    // the menu click, not a free move into combat.
+    if (taken && core.asking() && e.pointerType === 'mouse' && e.isPrimary) {
+      taken.aimFrom = undefined;
+      if (up && !e.buttons && inMouseWindow(e) && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        facePoint = { client: { x: e.clientX, y: e.clientY }, at: toCanvas(e) };
+      }
+    }
     if (rideContact?.tablet) rideContact = null;
     if (rideContact) {
       // A cancel can preserve only the picture. It is still a cancellation
@@ -4483,6 +4513,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
     loadingThumbs.clear();
+    if (taken) taken.aimFrom = undefined;
     escapeTouch = null;
     pickOrigin = undefined;
     rideContact = null;
