@@ -306,7 +306,20 @@ const laid: Binder = (elements, ctx) => {
   // The rider's and the mounts' head portraits, from the kit (./g2/portraits.ts; row O1502).
   wearPortraits(elements);
   const view = viewIn<LoadoutView>(ctx);
-  if (view !== undefined) { show(elements, view, (moment) => ctx.sibling?.(moment) ?? null); return; }
+  if (view !== undefined) {
+    show(elements, view, (moment) => ctx.sibling?.(moment) ?? null);
+    // The badge moves with the equipped mount, but its sample paint
+    // order follows the Destrier. Later portraits would cover the tick.
+    if (ctx.file.shape === 'upright_phone') {
+      const row = named(elements, 'pickers')?.children;
+      if (row) {
+        const tick = row.findIndex(e => e.name === 'worn tick badge');
+        const chosen = row.findIndex(e => e.name === 'tile mount ' + nameOf(view.mount));
+        if (tick >= 0 && tick < chosen) row.splice(chosen, 0, ...row.splice(tick, 1));
+      }
+    }
+    return;
+  }
   // No view of the road: the first ride's start, with no wallet kept (the layouts' mark of no value).
   const start = shownStart();
   showFront(elements, start.loadout);
