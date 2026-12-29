@@ -101,7 +101,13 @@ export function releaseBendLA2(item: WorldItem & { readonly lobThrown?: number |
     // Wing roots and face above the log. The out-of-sight climb belongs
     // to the shadow; only a real perch folds the wings into touchdown.
     from = 32/223; to = 98/223;
-    if (state === 'perch' || state === 'flight' || state === 'recovery') {
+    if (card === 'Bare-Wing Volley') {
+      // Brace above the talons, snap the elbows down, then lean onto
+      // the stripped side only while the counter is still available.
+      push = tell ? -.045*load : hit ? .055*settle : 0;
+      drop = tell ? -.16*load : hit ? .08*settle : .045*arc;
+      if (state === 'recovery') bank = Math.sign(w)*Math.sin(item.arc)*.085*arc;
+    } else if (state === 'perch' || state === 'flight' || state === 'recovery') {
       push = 0;
       drop = state === 'perch' ? .115*(1-ease(t*3)) : -.12*arc;
     } else if (tell || hit) {
