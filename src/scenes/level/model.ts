@@ -2747,8 +2747,8 @@ export class SceneModel {
         seen.dy = it.y2 - it.y;
         it.angle = seen.dx || seen.dy ? Math.atan2(seen.dy, seen.dx) : heading;
         // Capture the lead lane on the simulation tick, even when no frame is drawn.
-        // Either form can spend its last pierce or hit cover before the release pose settles.
-        if (sh.weapon === 'longbow' && sh.from === now && this.bowRelease?.tick !== now) {
+        // The Hunt can turn or lose its lead shaft before the release pose settles.
+        if (sh.from === now && this.bowRelease?.tick !== now) {
           this.bowRelease = { tick: now, angle: it.angle };
         }
         // The first displayed frame may be several steps into the volley.
@@ -2771,7 +2771,7 @@ export class SceneModel {
             // glove offset into a short lane can start the point inside the solid.
             let span = BOW_LIFT_L;
             let coverAt: number | undefined;
-            if (sh.weapon === 'longbow' && state.field.barriers?.length) {
+            if (state.field.barriers?.length) {
               const cover = state.field.barriers.filter(b => b.stopsShots);
               const stop = firstHit(cover, x0, y0, x0 + ux * span, y0 + uy * span, it.size);
               if (stop) coverAt = span * stop.t;
@@ -9472,7 +9472,7 @@ export function mountedBowShot(state: State, alpha: number, release?: { tick: nu
     return { angle: dx || dy ? Math.atan2(dy, dx) : aimAngle(state), pull: clamp01((now + alpha - start) / span) };
   }
   // A cancelled draw has no flight. Older volleys cannot release a later draw.
-  if (slot?.item === 'longbow' && release && release.tick >= start && release.tick <= now && now - release.tick <= 2) {
+  if (release && release.tick >= start && release.tick <= now && now - release.tick <= 2) {
     return { angle: release.angle, pull: 0 };
   }
   const arrow = state.shapes?.find(sh => sh.weapon === slot?.item && isArrowStep(sh) && sh.from >= start);

@@ -10,6 +10,62 @@ import { HUNT_ARROW } from '../../../src/world/effects/hunt';
 import { data, level } from '../../sim/integration/bed';
 import { FALCON_CUT, FALCON_FRAME, FALCON_STRIKE } from '../../../src/world/effects/falcons';
 import { recorder } from './run';
+import { solidCircle } from '../../../src/sim/contract/index';
+
+it('holds the mounted Hunt release when cover stops the lead shaft and the other arrow flies on', () => {
+  const start = firstRideStart(), hunt = 'the_wild_hunt';
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: ['storm_falcons'],
+    loadout: { ...start.loadout, starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies, field } = ctx.modules;
+  for (const id of ['longbow', 'storm_falcons']) {
+    for (let rank = Number(id === 'longbow'); rank < data.number('rank_cap'); rank++) cards.grant(state, ctx, id);
+  }
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === hunt)!);
+  const { x, y } = state.rider.pos;
+  for (const dx of [-3, 4]) {
+    const foe = enemies.spawn(state, ctx, { body: taughtBodies(data, level)[0]!.id, form: 'regular',
+      pos: { x: x + dx, y }, hpMult: 1, hp: 500, slot: -1 });
+    foe.stunUntil = ctx.ticks(2);
+  }
+  field.raise!(state, ctx, { shape: solidCircle(x - 1.04, y, .5), until: ctx.ticks(2),
+    owner: 'enemies', stopsShots: true });
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
+  let released = -1;
+  let stopped = false;
+  for (let n = 0; n < ctx.ticks(1); n++) {
+    const { events } = sim.step(released < 0 ? [] : [{ type: 'steer', x: 1000, y: 0 }]);
+    scene.tick(state, events);
+    const rows = scene.list(state, 1);
+    const arrows = rows.filter(q => q.look === hunt && q.shape === 'capsule' && q.endAt === undefined);
+    if (!arrows.length) continue;
+    if (released < 0) {
+      expect(arrows).toHaveLength(2);
+      released = state.clock.tick;
+    }
+    const draw = rows.find(q => q.kind === 'rider')!.bowShot!;
+    expect(Math.cos(draw.angle)).toBeCloseTo(-1);
+    for (const arrow of arrows) {
+      const rec = recorder();
+      paint(arrow, { ...rec.sink, now: state.clock.tick });
+      const shaft = rec.pictures.find(p => p.frame === HUNT_ARROW)!;
+      if (Math.cos(shaft.rot) < 0 && arrow.x2 < x - .4) {
+        expect(shaft.x).toBeCloseTo(arrow.x2);
+        expect(shaft.y).toBeCloseTo(arrow.y2);
+        stopped = true;
+      }
+    }
+    if (state.clock.tick === released + 2) {
+      expect(stopped).toBe(true);
+      expect(arrows).toHaveLength(1);
+      expect(arrows[0]!.x2).toBeGreaterThan(x);
+      return;
+    }
+  }
+  throw Error('No Hunt release');
+});
 
 it('keeps the Hunt falcon pointed along its dive at the marked hit while the rider moves', () => {
   const start = firstRideStart(), hunt = 'the_wild_hunt';
