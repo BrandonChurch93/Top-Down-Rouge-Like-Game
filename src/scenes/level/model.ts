@@ -8917,7 +8917,7 @@ export class SceneModel {
       // Its way, and with the scene's memory of its flight the bow's mouth and the way flown (shot-flights.ts).
       const flight = this.shotFlights.of(h.id);
       // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
-      it.by = this.shotBy.of(h.id);
+      it.by = this.shotBy.of(h.id, h);
       // Elite fans share the regular shooters' body ids but not their release poses.
       if (h.attack === 'Single Bolt' &&
           (it.by === 'enemy_la1_brigand_crossbowman' || it.by === 'enemy_la4_sun_cult_archer' ||
@@ -9434,6 +9434,8 @@ export class SceneModel {
         const arrow = (shot.by === 'enemy_la4_sun_cult_archer' &&
           (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')) ||
           (shot.by === 'enemy_la1_brigand_crossbowman' && h.attack === 'Single Bolt');
+        if (shot.by === 'enemy_la3_venom_toad' && h.own['stopped'] && h.shape.kind === 'capsule')
+          shot.lineEnd = { x: h.shape.x1, y: h.shape.y1 };
         if (!shot.lineEnd && (arrow || (shot.by === 'enemy_la5_rime_javelineer' &&
             (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')))) {
           const reach = settingNumber('shot_body_max_len_L');

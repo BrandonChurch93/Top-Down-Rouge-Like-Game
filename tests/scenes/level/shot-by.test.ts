@@ -10,7 +10,7 @@
 // The rule reads no view: the bed is laid at no view by name.
 // No number of the game is typed: every length is the knight's radius, the ticks are the test's own.
 import { describe, expect, it } from 'vitest';
-import { ZOOM_NONE, addHazard } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, addHazard, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { riderRadius } from '../../../src/scenes/level/kinds';
@@ -35,14 +35,20 @@ it('restores all three painted acid globs from a paused snapshot after the Toad 
     h.own['hand'] === 'skirmisher.shot' && h.phase === 'live');
   for (let i = 0; i < ctx.ticks(5) && !volley().length; i++) step(run);
   expect(volley()).toHaveLength(3);
+  const side = volley()[2]!;
+  if (side.shape.kind !== 'capsule') throw Error('Expected fan ray');
+  const dx = side.shape.x1 - side.shape.x0, dy = side.shape.y1 - side.shape.y0;
+  run.modules.field.raise!(state, ctx, { owner: 'field', stopsShots: true, until: state.clock.tick + ctx.ticks(3),
+    shape: solidCircle(side.shape.x1 + 14*dx, side.shape.y1 + 14*dy, .14) });
   run.modules.enemies.kill(state, ctx, toad.id, null);
-  for (let n = 0; n < 4; n++) step(run);
+  for (let n = 0; n < 18 && !side.own['stopped']; n++) step(run);
+  expect(side.own['stopped']).toBe(true);
   step(run, [{ type: 'pause' }]);
   const resumed = resumeSim(run.sim.saved(), run.modules);
   const s = resumed.state;
   expect(s.enemies.some(e => e.id === toad.id)).toBe(false);
   const scene = new SceneModel();
-  scene.tick(s, resumed.step([{ type: 'resume' }]).events);
+  // Render the held snapshot before another tick can retire the blocked ray.
   const shots = scene.list(s, 1).filter(q => q.kind === 'shot');
   expect(shots).toHaveLength(3);
   const paint = shotPainter(k => pack.frames[k as keyof typeof pack.frames]);
@@ -50,10 +56,16 @@ it('restores all three painted acid globs from a paused snapshot after the Toad 
     const h = s.hazards.find(h => h.id === q.id)!;
     if (h.shape.kind !== 'capsule') throw Error('Expected airborne glob');
     expect(q).toMatchObject({ by: toad.body, x: h.shape.x1, y: h.shape.y1 });
+    if (q.id === side.id) expect(q.lineEnd).toEqual({ x: h.shape.x1, y: h.shape.y1 });
     const rec = recorder();
     paint(q, { ...rec.sink, now: s.clock.tick });
     expect(rec.pictures.some(p => p.frame === SPIT && p.alpha > 0)).toBe(true);
   }
+  scene.tick(s, resumed.step([{ type: 'resume' }]).events);
+  if (s.clock.tick === state.clock.tick) scene.tick(s, resumed.step([]).events);
+  const rest = scene.list(s, 1).filter(q => q.kind === 'shot');
+  expect(rest).toHaveLength(2);
+  expect(rest.every(q => q.by === toad.body && q.id !== side.id)).toBe(true);
 });
 
 /** A test's own limit: a demo state and a list, nothing rides the loop. */
