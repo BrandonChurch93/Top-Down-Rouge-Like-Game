@@ -11,7 +11,7 @@ function ease(t: number) {
 // Keep the top limb attached to the stake thread and the feet planted.
 // The painted wrist and grip on the 199x320 cuts have different slopes.
 // Project elevation into the side view, undoing the generic torso lean.
-function thornArms(tell: boolean, angle: number, w: number, h: number, rot: number, yank: number): PictureBend['pins'] {
+function thornArms(tell: boolean, angle: number, w: number, h: number, rot: number, yank: number, dread: boolean): PictureBend['pins'] {
   const wrist = tell ? 61 : 40, grip = tell ? 179 : 170;
   const back = tell ? 96 : 102, front = tell ? 108 : 133;
   const pitch = Math.asin(.35 * Math.sin(angle)) - Math.sign(w)*rot;
@@ -19,12 +19,14 @@ function thornArms(tell: boolean, angle: number, w: number, h: number, rot: numb
   const points = [];
   // The released string pulls the tip (119, 6) down and forward. Keep
   // the hood still and the wrist-to-grip line true for the remaining shots.
-  const columns = yank ? [0, wrist, 100, 119, grip, 199] : [0, wrist, grip, 199];
+  // The Dread strike has a second tip at (89, 10), just beyond the crown.
+  const tip = dread ? 89 : 119;
+  const columns = yank ? [0, wrist, tip - 19, tip, ...(dread ? [119] : []), grip, 199] : [0, wrist, grip, 199];
   for (const y of [0, back, front, 235, 320]) {
     for (const x of columns) {
       const along = Math.max(0, Math.min(1, (x-wrist)/(grip-wrist)));
       const dv = y === back || y === front ? rise * (along - .5) : 0;
-      const pull = y === 0 && x >= 119 ? yank : 0;
+      const pull = y === 0 && x >= tip ? yank : 0;
       points.push({ u: x/199, v: y/320, du: .095*pull, dv: dv + .11*pull });
     }
   }
@@ -130,7 +132,7 @@ export function bossBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   const snap = hit && item.thornSnap !== undefined ? (now - item.thornSnap) / ticksOf(.3) : -1;
   const yank = snap < 0 ? 0 : 1 - .42*ease(snap);
   return {
-    ...(thorn ? { pins: thornArms(tell, angle, w, h, rot, yank) } : {}),
+    ...(thorn ? { pins: thornArms(tell, angle, w, h, rot, yank, key.startsWith('field-la2-dread/')) } : {}),
     from: -from*h, to: -to*h,
     dx: Math.cos(angle)*drive - Math.sin(angle)*sweep - Math.sin(rot)*h*drop,
     dy: Math.sin(angle)*drive + Math.cos(angle)*sweep + Math.cos(rot)*h*drop,

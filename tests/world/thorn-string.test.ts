@@ -163,6 +163,8 @@ it('agrees with real flown() on endpoints, hits, collinear travel, and a near mi
     if (vine.earned) {
       expect(after.some(p => p.colour === 0xffdfa0)).toBe(true);
       expect(after.every(p => p.sx < Math.hypot(10, 4))).toBe(true);
+      state.clock.tick = vine.until;
+      expect(draw()).toHaveLength(0);
     } else expect(after).toHaveLength(2);
   }
 });
