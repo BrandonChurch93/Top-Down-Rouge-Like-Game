@@ -9,7 +9,8 @@ import { chestTold } from '../../sim/chests/told';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { needOf } from '../own-words';
 import { composedPicture } from '../item-art';
 import { layLights } from '../change-light';
 import { layPlainRule, paintMiddle, PLAIN_RULE, PLAIN_RULE_PT } from '../plain-rule';
@@ -220,6 +221,31 @@ function dressSample(card: LayoutElement): void {
   layLights(card, (picture) => !isCue(picture));
 }
 
+// A short recipe name can land in a two-line title slot with only one line
+// for its effect. Spend the spare title height before laying the dividers.
+function fitChoiceWords(card: LayoutElement, file: LayoutFile): void {
+  const rows = kids(card);
+  const row = (name: string) => rows.find(el => !el.hidden && el.name === name);
+  const title = row('new weapon'), uses = row('what it uses'), effect = row('what it does'), cue = row(CUE);
+  if (!title?.box || !uses?.box || !effect?.box) return;
+  const extra = (el: LayoutElement) => (needOf(el, file)?.height ?? el.box![3]!) - el.box![3]!;
+  const spare = -extra(title);
+  if (spare <= 0) return;
+  const description = Math.max(0, extra(effect));
+  const stage = cue?.box ? Math.max(0, extra(cue)) : 0;
+  const take = description + stage;
+  if (!take || take > spare) return;
+  title.box[3] -= take;
+  uses.box[1] -= take;
+  effect.box[1] -= take;
+  effect.box[3] += description;
+  if (stage && cue?.box) {
+    cue.box[1] -= stage;
+    cue.box[3] += stage;
+    for (const icon of rows) if (isCue(icon) && icon.picture && icon.box) icon.box[1] -= stage / 2;
+  }
+}
+
 // Use spare room for dividers only when the mount band is empty.
 // The other binders that borrow bindChange (the reveals) have different bands.
 const GOLD_SHARE = 0.6; // the composing file's rule_row, three fifths of the text measure
@@ -301,6 +327,7 @@ export const bind: Binder = (elements, { state, file, ui }) => {
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
+    if (file.shape === 'computer' && changes.length >= 3) fitChoiceWords(card, file);
     separateRows(card, file.shape === 'computer' || file.shape === 'ipad');
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
     // weapon picture, never behind the mount paintings.

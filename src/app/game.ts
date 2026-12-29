@@ -2732,7 +2732,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? pressedHandFrame(core, submittedFrame, pick.id, underMouse()) : submittedFrame;
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    const dressed = core.screen().id === HAND_SCREEN
+    // Recipe choices and their ingredients wear the same border. The reveal's
+    // special card.frame.evolved is deliberately not a wearable frame.
+    const face = core.screen().id;
+    const dressed = face === HAND_SCREEN || face === CHEST_SCREEN || face === 'evolve_fuse_choice' || face === 'evolution' || face === 'fusion'
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
     const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
     painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
