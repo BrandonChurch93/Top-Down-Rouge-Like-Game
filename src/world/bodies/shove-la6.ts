@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
 import { FLAG } from '../sheets/words';
 import { cardTicks } from './plan';
 
@@ -41,16 +42,50 @@ export function lowerObsidian(it: WorldItem, sink: WorldSink, key: string): Pict
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
 }
 
+// EN21-1: the furnace wedge ends at (190,65). The generic strike lean
+// throws it past the moving Ram front. Pull the shoulders in with it,
+// leaving the greaves on the simulation stride and the shadow untouched.
+function ironRam(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
+  const tell = item.state === 'tell';
+  const load = tell ? ease(2*t) : 1;
+  const heave = tell ? 0 : ease((t-.78)/.22);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const aim = Math.cos(item.angle), down = Math.sin(item.angle);
+  const tip = (190/192-.5)*w*c + (1-65/166)*h*s;
+  const front = settingNumber('enemy_giant_hurt_radius_L');
+  // A side-view sprite keeps its width on a vertical run. Only take
+  // out the overhang along the horizontal share of the locked lane.
+  const dx = tell ? -.105*Math.abs(w)*aim : (front*Math.sign(w)-tip)*Math.abs(aim);
+  const dy = h*((tell ? .105 : .07-.09*heave)*Math.abs(aim) + (tell ? -.12 : .14)*down);
+  const points = [];
+  for (const y of [0, 40, 65, 94, 119, 144, 166]) {
+    for (const x of [0, 48, 99, 138, 166, 190, 192]) {
+      const fist = (x <= 48 || x >= 166) && y >= 94 && y <= 119;
+      const weight = load * (fist ? 1 : 1-ease((y-94)/50));
+      const push = dx * (.45 + .55*Math.min(1,x/190));
+      const lift = dy - (fist ? h*(tell ? .13 : .11*heave) : 0);
+      points.push({ u: x/192, v: y/166, du: weight*(push*c + lift*s)/w,
+        dv: weight*(lift*c - push*s)/h });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 /** The top lip of the obsidian slab shares the visor row. Hinge from
  * above the planted greaves and low hammer head on both 176 x 192 cuts. */
 export function shoveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== knight || item.card !== shove || item.deadAt !== undefined ||
+  if (item.deadAt !== undefined ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
   const { state, stateSince, until } = item;
-  if ((state !== 'tell' && state !== 'strike') || !key.endsWith('/' + knight + '_' + state)) return;
+  if (state !== 'tell' && state !== 'strike') return;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  if (item.look === 'enemy_la6_giant_iron_juggernaut' && item.form === 'giant' &&
+      item.card === 'Giant Ram, inherited giant Telegraphed Charger move' &&
+      key.endsWith('/enemy_la6_iron_juggernaut') && item.pale === undefined && w && h)
+    return ironRam(item, (now-stateSince)/(until-stateSince), w, h, rot);
+  if (item.look !== knight || item.card !== shove || !key.endsWith('/' + knight + '_' + state)) return;
   // Stun advances until but not since. The remaining authored ticks, not
   // wall time since the lock, determine how far back the shield is held.
   const tell = state === 'tell';
