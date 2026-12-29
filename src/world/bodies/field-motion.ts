@@ -493,8 +493,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
     const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
     const stride = Math.sin(beat);
-    if (openBoss) {
-      // Hold the standing footprint through recovery; hits still register below.
+    if (openBoss || (item.state === 'break' && item.look === 'enemy_la7_the_gloaming_queen')) {
+      // Keep the standing footprint. The Queen's gate has its own veil
+      // and train bends, not the compressed silhouette of an opening.
       lean = 0;
     } else if (item.state === 'crouch') {
       lean = -0.1;

@@ -936,6 +936,9 @@ export class BodyMoments {
       // PICK: the turn's hold is not begun anew at the thaw; a body freed may turn on that very step (it
       // may walk on it, see the thaw above). To undo: `m.turnedAt = now` where `thawAt` is set.
       if (m.frozen) continue;
+      // The Queen parts her veil in place. Tracking the rider here swaps
+      // the raised train and mirror mid-tear, before the next tell locks.
+      if (e.body === 'enemy_la7_the_gloaming_queen' && fight?.enemyId === e.id && fight.pose === 'break') continue;
       // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES). On the wind-up's first
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
