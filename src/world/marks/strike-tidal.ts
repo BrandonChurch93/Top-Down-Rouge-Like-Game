@@ -1,12 +1,16 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { TOLL_SIGNS, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
 // The broken water lips and foam of the Baron's painted wake (finale_la3).
 const INK = 0x172a25, WATER = 0x94b29a, FOAM = 0xdee4c6;
+const wake = 'finale-la3/enemy_la3_the_drowned_baron_k6';
 
-export function tidalStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function tidalStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent' || it.line || it.edges) return;
   const gates = it.card === 'B2';
   if ((!gates && it.card !== 'B5') || card.kind !== 'wedge' || !it.part) return;
@@ -24,6 +28,7 @@ export function tidalStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   // The same bearings ride the actual band in either direction, including
   // the clipped first and last ticks. No separate clock or screen motion.
   const rider = sink.riderBox?.();
+  const art = sink.part && frameInfo(wake);
   const count = gates ? 16 : 9;
   const step = 2 * arc / count;
   for (let i = 0; i < count; i++) {
@@ -44,6 +49,16 @@ export function tidalStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     };
     stroke(r, lip, a, span, INK);
     stroke(r, lip * .57, a, span * .86, WATER);
+    // The upper bubble line of the Baron's wake, tangent to the live
+    // sector. Limit both its chord and thickness before laying the lip.
+    if (sink.part && art && art.w === 320 && art.h === 223) {
+      const scale = Math.min(r * span * 1.5 / 100, lip / 22);
+      const dx = 50 * scale, dy = 11 * scale;
+      if (!cutting(sink, x, y, Math.hypot(dx, dy))) {
+        sink.part(wake, x, y, art.w * scale, art.h * scale, a + Math.PI / 2, 0xffffff, .92,
+          198 / art.w, 171 / art.h, false, x - dx, y - dy, x + dx, y + dy);
+      }
+    }
     stroke(r - lip * .2, lip * .25, a - span * .32, span * .33, FOAM);
     const curl = a + span * .66;
     const px = card.x + r * Math.cos(curl), py = card.y + r * Math.sin(curl);
