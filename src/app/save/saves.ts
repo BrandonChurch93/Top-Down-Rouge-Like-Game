@@ -1785,11 +1785,11 @@ export function createSaves(options: SavesOptions): Saves {
             // code and Take over the return (`standAside`; fault 3a with the other page still open, MEASURED on
             // a built page by the tools builder, Dec 10, 2026, 4:02 PM MT: until then the banner stayed, over a
             // Retry that could not save while that page lived).
-            if (!(await tabs.claim.take())) {
-              await standAside('held');
-              return not('held');
-            }
             try {
+              if (!(await tabs.claim.take())) {
+                await standAside('held');
+                return not('held');
+              }
               // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:

@@ -34,7 +34,7 @@
 
 /** The claim, as ./saves asks for it. A store build with one page hands in none (game-plan/STORES.md l.934). */
 export interface WriterClaim {
-  /** Take the claim if no page holds it. True when this page now holds it. */
+  /** False means another page holds it. A browser that denies the request rejects instead. */
   take(): Promise<boolean>;
   /**
    * Wait until no page holds the claim and take it. With a time to reply in seconds (addendum 012, rule 5):
@@ -180,35 +180,38 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
   }
 
   /** Ask the browser for the lock. `answer` hears once whether this page now holds it. */
-  function ask(options: { ifAvailable?: boolean; signal?: AbortSignal; steal?: boolean }, answer: (got: boolean) => void): void {
+  function ask(
+    options: { ifAvailable?: boolean; signal?: AbortSignal; steal?: boolean },
+    answer: (got: boolean) => void,
+    refused: (error: unknown) => void = () => answer(false),
+  ): void {
     let mine: { letGo: () => void } | null = null;
-    locks
-      .request(name, options, (lock) => {
-        if (lock === null) {
-          answer(false);
-          return Promise.resolve();
-        }
-        return new Promise<void>((done) => {
-          mine = { letGo: done };
-          held = mine;
-          answer(true);
-        });
-      })
-      .then(
-        () => undefined,
-        () => {
-          // Never given: the wait was left, or the browser refused.
-          if (mine === null) return answer(false);
-          // Given and ended by the browser: another page took the claim from this one.
-          if (held !== mine || seizing) return;
-          held = null;
-          for (const listener of takenListeners) listener();
-        },
-      );
+    const grant = (lock: object | null) => {
+      if (lock === null) {
+        answer(false);
+        return Promise.resolve();
+      }
+      return new Promise<void>((done) => {
+        mine = { letGo: done };
+        held = mine;
+        answer(true);
+      });
+    };
+    let request: Promise<unknown>;
+    try { request = locks.request(name, options, grant); }
+    catch (error) { request = Promise.reject(error); }
+    request.catch((error: unknown) => {
+      // Only a null grant proves contention. A refusal on launch means
+      // temporary play; a cancelled or refused Take over still answers false.
+      if (mine === null) return refused(error);
+      if (held !== mine || seizing) return;
+      held = null;
+      for (const listener of takenListeners) listener();
+    });
   }
 
   return {
-    take: () => new Promise<boolean>((answer) => ask({ ifAvailable: true }, answer)),
+    take: () => new Promise<boolean>((answer, reject) => ask({ ifAvailable: true }, answer, reject)),
     wait(replyS = null) {
       if (waiting !== null) return waiting;
       const controller = new AbortController();
