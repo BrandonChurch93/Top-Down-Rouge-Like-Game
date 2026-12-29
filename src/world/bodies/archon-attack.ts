@@ -54,7 +54,27 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
 // both shoulders. The stock strike has one wing already raised.
 export function terraceWings(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, key: string,
   x: number, y: number, w: number, h: number, rot: number, tint: number, alpha: number, bend?: PictureBend): boolean {
-  const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
+  const guard = 'field-la8/enemy_la8_the_dawn_archon';
+  if (key === guard && it.picture === 3 && it.card === 'R8') {
+    const { state, stateSince, until } = it;
+    const now = sink.now;
+    if ((state !== 'tell' && state !== 'strike') || it.deadAt !== undefined ||
+        it.heldSince !== undefined || it.pale !== undefined || it.glamour ||
+        it.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.reduceMotion) ||
+        now === undefined || stateSince === undefined || until === undefined ||
+        now < stateSince || now >= until) return false;
+    // The resident guard holds an upright spear. Lift the grip and both
+    // wing roots, then stamp on the sectors' first live tick. Keep the
+    // ferrule and boots below the fold; neither follows the held sector.
+    const t = (now-stateSince)/(until-stateSince);
+    const tell = state === 'tell';
+    const shift = tell ? -.035*ease(t/.45) : .045*ease(t/.55);
+    const drop = tell ? .06*ease(t/.35)-.18*ease((t-.35)/.47) : .12*(1-ease((t-.6)/.4));
+    sink.picture(key, x, y, w, h, rot, tint, alpha, .5, 1, false, undefined,
+      { from: -.12*h, to: -.54*h, dx: h*(Math.sign(w)*shift-.54*Math.sin(rot)), dy: h*drop });
+    return true;
+  }
+  const base = guard + '_phase3';
   const lift = it.state === 'recovery', axis = it.terraceBearing;
   const strike = base + '_strike';
   if (!sink.part || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
