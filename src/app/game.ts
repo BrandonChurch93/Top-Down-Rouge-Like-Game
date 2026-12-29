@@ -60,6 +60,7 @@ import { iconWidth } from '../ui/beside';
 import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
+import { FOUND } from '../ui/binders/level_up';
 import { referenceWindow } from '../ui/window-rule';
 import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
@@ -422,6 +423,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // moment's end, so no stored still depends on a time"; no line names the driven page): a driven page (a
     // still's, a film's) counts none, so a step its caller asks is a step of the rules and a hand stands at rest.
     handMoment: !driven,
+    waitForFoundFrame: !driven,
     // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
@@ -2922,7 +2924,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1)))
         || (fittedSide && fittedTouch() && offer?.kind === 'hand' && offer.op === 1
           && open != null && Number.isInteger(open) && !!offer.cards[open]));
-    const losses = submit || watch || paired || portraitPage || (followsPage && state) ? target.context.losses() : -1;
+    const loan = state?.meta.start.loan;
+    const found = normal && !physical && !driven && offer?.kind === 'hand' && loan
+      && !core.ui().revealedNow && !saves?.account().revealed.includes(loan) && core.screen().id === HAND_SCREEN
+      && submittedFrame && submittedFrame === composed
+      && submittedFrame.items.some(item => item.kind === 'text' && item.alpha > 0 && item.text === words(FOUND));
+    const losses = submit || watch || paired || portraitPage || found || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
       return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
@@ -2978,6 +2985,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (normal && !driven && !stale) tabletInput.leave();
     }
     if (rendered && submittedFrame && !stale) shownReveal = core.ui().reveal ?? null;
+    if (found && rendered && state && visible()) core.foundPresented(state);
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && submittedFrame && submittedFrame === composed && visible()) rememberMouseGlass(submittedFrame, visible);
