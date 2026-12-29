@@ -69,6 +69,7 @@ it('beats back to the dust, searches both ways and clears below the next Swoop t
   onTestFinished(() => { unregister('ring', 'dustCloud', ANY); });
   const e = enter(f, level.fights.findIndex(plain));
   const wing = new Set<number>(), search = new Set<number>();
+  const tips: number[] = [];
   for (let i = 0; i < 600; ++i) {
     tick(f);
     const cloud = dustKept(f.state.boss!)?.clouds[0];
@@ -83,6 +84,14 @@ it('beats back to the dust, searches both ways and clears below the next Swoop t
       expect(wing.size).toBeGreaterThan(1);
       expect(search).toContain(-1);
       expect(search).toContain(1);
+      // Count full downstrokes of the painted forewing, not just a lift
+      // of the body before it leaves for S1.
+      let low = Infinity, strokes = 0;
+      for (const y of tips) {
+        low = Math.min(low, y);
+        if (y - low > .08) { strokes++; low = y; }
+      }
+      expect(strokes).toBe(3);
       expect(body.card).toBe('S1');
       expect(rows.findIndex(v => v.kind === 'hazard' && v.form === 'tell' && v.card === 'S1')).toBeGreaterThan(rows.indexOf(dust));
       const frames: string[] = [];
@@ -95,7 +104,14 @@ it('beats back to the dust, searches both ways and clears below the next Swoop t
     sink.picture = (frame, _x, _y, w, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
       if (!frame.includes(e.body) || !bend) return;
       if (body.pose === 'air') wing.add(bend.dy);
-      else if (frame.endsWith('_open')) search.add(Math.sign((bend.dx * Math.cos(rot) + bend.dy * Math.sin(rot)) / w));
+      else if (frame.endsWith('_open')) {
+        search.add(Math.sign((bend.dx * Math.cos(rot) + bend.dy * Math.sin(rot)) / w));
+        const age = (f.state.clock.tick - body.stateSince!) / (body.until! - body.stateSince!);
+        if (age >= .75) {
+          const share = Math.min(1, Math.max(0, (-.73 * _h - bend.from) / (bend.to - bend.from)));
+          tips.push(share * (bend.dy * Math.cos(rot) - bend.dx * Math.sin(rot)) / _h);
+        }
+      }
     };
     fieldPainter(body.look)!(body, sink);
   }
