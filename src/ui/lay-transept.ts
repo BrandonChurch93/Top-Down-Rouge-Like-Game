@@ -30,10 +30,10 @@ import { linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
-import { blockRect, layoutWindow, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { blockRect, designBox, pinnedRect, touchMin, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
 import { buildTransept125, pockets, transept125Window } from './lay-transept125';
-import { referenceEarn, referenceGrid } from './transept-reference';
+import { referenceEarn, referenceGrid, sidewaysCarrier } from './transept-reference';
 import { touchLesson } from './lay-transept-lesson';
 import { buildLargeSideways, largeSideways } from './lay-transept150';
 
@@ -55,10 +55,17 @@ type Face = ReturnType<typeof captureHandFaces>[number];
 function need(ok: unknown, reason: string): asserts ok {
   if (!ok) throw new Error(reason);
 }
+// Pinned gear follows the safe edges, while the deal follows the centred
+// block. Undo blockRect before comparing the two in design points.
+function inBlock(lay: WindowLayout, x: number, y: number) {
+  const box = designBox(family);
+  return { x: box.x + (x - lay.block.x) / lay.pxPerUnit, y: box.y + (y - lay.block.y) / lay.pxPerUnit };
+}
 function pinned(e: E, lay: WindowLayout) {
   const [x, y, width, height] = e.box!;
   const r = pinnedRect(lay, { x, y, width, height }, e.pin as Pin);
-  return { l: r.x / lay.pxPerUnit, r: (r.x + r.width) / lay.pxPerUnit, b: (r.y + r.height) / lay.pxPerUnit };
+  const end = inBlock(lay, r.x + r.width, r.y + r.height);
+  return { l: inBlock(lay, r.x, r.y).x, r: end.x, b: end.y };
 }
 function text(e: E, style: string, size: number, box: number[], lines = 1, line_height = 1): E {
   return { ...e, box, size, style, lines, line_height, scales: false, align: 'center' };
@@ -189,13 +196,9 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   return { name: 'card ' + id, role: 'row', part: host.part, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
 }
 
-// A physical unit window is not a rescaled receipt from the native phone.
-function firstAt(c: CisternDraw['core'], density: 1 | 3) {
+function firstAt(c: CisternDraw['core']) {
   const lay = c.layout(), win = c.window(), state = c.state(), hand = state?.run.overlay;
-  if (lay.family !== family || lay.pxPerUnit !== density || lay.scale !== 1 || !win.touch
-      || win.name !== null || win.deviceScale !== density || win.width !== W * density || win.height !== H * density
-      || !(['top', 'right', 'bottom', 'left'] as const).every(side => win.insets[side] === 0)
-      || !same(lay, layoutWindow(win))
+  if (!sidewaysCarrier(c)
       || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
       || state.xp.handsShown !== hand.handNo || hand.level !== hand.handNo + 1 || state.xp.level !== hand.level
       || !state.meta.start.firstRun || state.meta.start.modelWay || state.meta.capRow.name !== 'phone'
@@ -206,13 +209,13 @@ function firstAt(c: CisternDraw['core'], density: 1 | 3) {
 }
 
 export function nativeFirst(c: CisternDraw['core']) {
-  return firstAt(c, 3);
+  return firstAt(c) && c.layout().pxPerUnit === 3;
 }
 
 export function transeptWindow(c: CisternDraw['core']) {
   if (transept125Window(c) || largeSideways(c)) return true;
   const lay = c.layout(), win = c.window();
-  if (lay.pxPerUnit === 1) return firstAt(c, 1);
+  if (firstAt(c)) return true;
   return lay.family === family && c.store.textSizePct() === 100 && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
     && (Object.values(lay.insetsPx).every(v => v === 0)
@@ -223,7 +226,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const { core: c, facts: ui, state, room, contact } = draw;
   const file = room.file, lay = c.layout(), win = c.window(), screen = c.screen();
   const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
-  const unit = !keyed && k === 1 && firstAt(c, 1);
+  const unit = !keyed && firstAt(c) && !nativeFirst(c);
   const opening = !keyed && m?.name === 'entrance' && (unit || nativeFirst(c));
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && hand.handNo === 1
@@ -242,8 +245,8 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
       : m.name === 'rest' && m.parts.tools === 1
         && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)), 'outside touch hand');
   const inset = !keyed && referenceEarn(c) && clerestoryLook(ui);
-  need(win.touch && (unit || k === 3) && win.deviceScale === k && W * k === win.width && H * k === win.height
-    && (inset || Object.values(lay.insetsPx).every(v => v === 0)) && lay.family === family && pct === 100
+  need(win.touch && (unit || nativeFirst(c) || (k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
+    && (inset || Object.values(lay.insetsPx).every(v => v === 0)))) && lay.family === family && pct === 100
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && file.shape === family && file.text_scale === 1 && original !== file && original.screen_id === screen.id
     && !('lessonLane' in file), 'outside carrier');
@@ -268,8 +271,10 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   dim.light = m.parts.field;
   const gear = slots.filter(e => !e.hidden).map(e => pinned(e, lay));
   const gearEnd = Math.max(...gear.map(r => r.r)), gearFoot = Math.max(...gear.map(r => r.b));
-  const floor = (lay.safe.y + lay.safe.height) / k, margin = H - floor;
-  const edge = lay.safe.x / k, far = edge + lay.safe.width / k;
+  const end = inBlock(lay, lay.safe.x + lay.safe.width, lay.safe.y + lay.safe.height);
+  const design = designBox(family);
+  const floor = Math.min(design.y + design.height, end.y), margin = H - floor;
+  const edge = inBlock(lay, lay.safe.x, lay.safe.y).x, far = end.x;
   const L = f.letters_pt, head = key('run.card.title'), ink = capsOf(L, styles.styles.title.weight)!;
   const tw = wide(head, 'title', L) + 2 * p.plate_pad_pt[0];
   need(ink && margin >= pinned(xp, lay).b + clear && tw <= plan.heading.plate_max_pt
@@ -295,7 +300,11 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
   }
   for (const e of [title, pill, caption]) rows(e, file);
-  const countTop = floor - f.tool_pt - t.count_rise_pt - (keyed?.drop ?? 0);
+  // Reserve the touch minimum here so hitRects never has to expand the
+  // rendered buttons after the lesson and card lanes have been measured.
+  const minimum = touchMin(family);
+  const d = Math.max(f.tool_pt, half(Math.max(minimum.width, minimum.height) * win.deviceScale / k));
+  const countTop = floor - d - t.count_rise_pt - (keyed?.drop ?? 0);
   const top = Math.max(foot(plate) + gap, gearFoot + clear) + rise;
   const height = Math.floor((countTop - upper - top) * 2) / 2;
   const faces = captureHandFaces(state), hosts = handCards(file.elements);
@@ -307,7 +316,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
-  const d = f.tool_pt, r = d / 2, badge = t.count_pt, side = d * t.icon_share;
+  const r = d / 2, badge = t.count_pt, side = d * t.icon_share;
   const xpWidth = d + f.tool_gap_pt, riseOfCount = t.count_rise_pt;
   const offset = Math.round((r + Math.sqrt(r ** 2 - (r + riseOfCount - badge / 2) ** 2) - badge / 2) * 10) / 10;
   const stride = Math.ceil(Math.max(xpWidth, offset + badge + guard + xpWidth / 2 - r));

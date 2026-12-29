@@ -10,6 +10,7 @@ import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import handInputs from '../ui/lay-hand.inputs.json';
 import { backReadings } from '../ui/lay-nave';
+import { sidewaysCarrier } from '../ui/transept-reference';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
@@ -246,7 +247,9 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   // through the pick; singleDeal and the lesson checks identify the visit.
   const dense = sideways && pct === 100 && layout.pxPerUnit === referenceSize('sideways_phone').pxPerPt;
   const density = dense ? layout.pxPerUnit : 1;
-  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100, density);
+  const native = () => sideways && !returning && pct === 100
+    ? sidewaysCarrier(core) && core.store.textSizePct() === pct && !core.banner() && !core.review && !core.fixed()
+    : nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100, density);
   // The joint plate spends both keys. The split plate defers tools
   // even though the core records the same first-hand offer for both.
   const joint = fitted && pct === 125;

@@ -1,7 +1,19 @@
 // Eligibility, not ownership. Keep the physical reference distinct from the
 // uncropped carrier even where the device's own margin hides an extra inset.
 import type { Core } from '../app/core';
-import { designBox, referenceInsets, referenceSize, type WindowLayout } from './window-rule';
+import { designBox, layoutWindow, referenceInsets, referenceSize, type WindowLayout } from './window-rule';
+
+// The touch rule fits the whole design block before rounding its origin.
+// Never borrow a previous orientation's carrier while a resize is pending.
+export function sidewaysCarrier(c: Core) {
+  const lay = c.layout(), win = c.window();
+  if (!win.touch || lay.family !== 'sideways_phone' || c.windowPending()
+      || !(lay.pxPerUnit > 0) || lay.widthPx !== win.width || lay.heightPx !== win.height) return false;
+  const rule = layoutWindow(win);
+  return rule.family === lay.family && rule.pxPerUnit === lay.pxPerUnit && rule.scale === lay.scale
+    && (['x', 'y', 'width', 'height'] as const).every(k => rule.safe[k] === lay.safe[k] && rule.block[k] === lay.block[k])
+    && (['top', 'right', 'bottom', 'left'] as const).every(k => rule.insetsPx[k] === lay.insetsPx[k]);
+}
 
 export function referenceGrid(lay: WindowLayout) {
   const family = 'sideways_phone', ref = referenceSize(family), k = ref.pxPerPt;
