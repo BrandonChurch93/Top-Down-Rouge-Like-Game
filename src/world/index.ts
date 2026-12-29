@@ -46,7 +46,7 @@ import { GREED_TURN, paintGreedTurn } from './greed-turn';
 import { HERALD_STILTS, paintHeraldStilts } from './herald-stilts';
 import { HOST_SQUARE, paintHostSquare } from './host-square';
 import { SPORE_BUD, paintSporeBud } from './spore-buds';
-import { drop, dropGroup, framesOfGroup, groupOfLine, heldBy, hold, holdGroup, lookPainter } from './sheets/pack';
+import { drop, dropGroup, frameInfo, framesOfGroup, groupOfLine, heldBy, hold, holdGroup, lookPainter, showSheet } from './sheets/pack';
 
 export { frameInfo, lay, scaleFor } from './sheets/pack';
 export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
@@ -215,13 +215,36 @@ function park(pack: string, group: string, lines: readonly Line[], wait: number)
 /** A group's sheets came: its frames are held, its lines stand. */
 function arrive(here: Standing, group: string): void {
   holdGroup(here.loaded.json, group);
-  for (const [name, t] of here.loaded.textures) if (!textures.has(name)) textures.set(name, t);
+  for (const [name, t] of here.loaded.textures) if (!textures.has(name) && frameInfo(name)) textures.set(name, t);
   for (const l of here.groups.get(group) ?? []) { owesNot(l); register(l.kind, l.look, l.form, l.painter); }
   // a staged group that stands newly: its sheets are owed to the card (`tend` gives them back)
   const st = stagingOf(here);
   if (here.opening && LATER_KEEP.includes(group))
     for (const sheet of here.loaded.of(group)) here.opening.fresh.add(sheet);
   if (st !== null && (st.plan.early.includes(group) || st.plan.late.includes(group)) && typeof here.loaded.of === 'function') for (const sheet of here.loaded.of(group)) st.fresh.add(sheet);
+}
+
+/** Keep the sheet allocated for repair, but don't let a blank win over a visible fallback. */
+function restoreVisibility(here: Standing, slot: number, missing: ReadonlySet<number>): void {
+  const { loaded } = here;
+  const { json } = loaded;
+  const group = json.sheets[slot]!.group;
+  if (group && !loaded.has(group)) return;
+  const visible = !missing.has(slot);
+  for (const name of showSheet(json, slot, visible)) {
+    const texture = loaded.textures.get(name);
+    if (visible && texture) textures.set(name, texture);
+    else textures.delete(name);
+  }
+  // A boss can span several sheets. Use the field cut or the scene's
+  // silhouette until all its poses are back. Don't start a second group load.
+  if (!group) return;
+  const ready = !json.groups![group]!.sheets.some(i => missing.has(i));
+  for (const l of here.groups.get(group) ?? []) {
+    if (l.kind !== 'enemy') continue;
+    if (ready) register(l.kind, l.look, l.form, l.painter);
+    else unregister(l.kind, l.look, l.form);
+  }
 }
 
 /** A group's sheets leave a pack that stays: its frames are let go, its lines wait for a first sight. */
@@ -1166,8 +1189,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       for (const st of stagings.values()) st.fresh.delete(sheet);
       for (const here of standing.values()) if (typeof here.loaded.carded === 'function') here.loaded.carded(sheet);
     },
-    again: (retryMissing) => Promise.allSettled([...standing.values()].map((here) =>
-      typeof here.loaded.again === 'function' ? here.loaded.again(retryMissing) : Promise.resolve()
+    again: (retryMissing) => Promise.allSettled([...standing].map(([pack, here]) =>
+      typeof here.loaded.again === 'function' ? here.loaded.again(retryMissing, (slot, missing) => {
+        if (standing.get(pack) === here) restoreVisibility(here, slot, missing);
+      }) : Promise.resolve()
     )).then((got) => {
       for (const g of got) {
         if (g.status !== 'rejected') continue;

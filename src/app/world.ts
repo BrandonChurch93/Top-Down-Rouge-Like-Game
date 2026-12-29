@@ -11,6 +11,7 @@ import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
 import type { RunStart, State } from '../sim/contract/index';
+import { ticksOf } from '../sim/contract/ticks';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
 import type { LayoutElement } from '../ui/layouts';
@@ -401,6 +402,13 @@ export class WorldBoot {
   /** The card is back and the door's `again` has not answered (`returning`). */
   private awaited = false;
   private needsRepair = false;
+  private repairAt: number | null = null;
+  private repairDelay = 1;
+
+  private resetRepairClock(): void {
+    this.repairAt = null;
+    this.repairDelay = 1;
+  }
 
   /**
    * The door is told to ask for the shared pack (`WorldDoor.common`): by the page, at boot where it is driven
@@ -486,6 +494,7 @@ export class WorldBoot {
   lost(): void {
     this.returns += 1;
     this.needsRepair = false;
+    this.resetRepairClock();
   }
   /**
    * THE CARD IS BACK (the lead's order of Dec 7, 2026, 2:29 AM MT: "at the return of the card it calls
@@ -504,6 +513,7 @@ export class WorldBoot {
     this.returns += 1;
     const mine = this.returns;
     this.needsRepair = false;
+    this.resetRepairClock();
     const again = this.door.again;
     if (again === undefined) { this.awaited = false; return Promise.resolve(true); }
     this.awaited = true;
@@ -527,11 +537,14 @@ export class WorldBoot {
     if (!this.needsRepair || !this.door.again) return;
     const mine = this.returns;
     this.needsRepair = false;
+    this.repairAt = null;
     const ready = await this.door.again(sheet => {
       if (mine !== this.returns || !this.laid || this.level === null) return;
       if (this.door.sheets?.(this.level).includes(sheet)) this.sendEach([sheet]);
     }).catch(() => false);
-    if (mine === this.returns) this.needsRepair = !ready;
+    if (mine !== this.returns) return;
+    this.needsRepair = !ready;
+    if (ready) this.resetRepairClock();
   }
 
   /**
@@ -559,6 +572,7 @@ export class WorldBoot {
    */
   begin(level: string, ride: State | null = null, outfit: Promise<void> | null = null): Promise<boolean> {
     this.ridden = level;
+    this.resetRepairClock();
     this.outfit = outfit;
     // THE LEVEL STANDS ALREADY (it was asked for at the press, or it is the same level again: Retry, Restart):
     // the played game enters the door again with the ride's own state (`renew`).
@@ -616,6 +630,16 @@ export class WorldBoot {
    */
   tend(state: State, atRest: boolean): void {
     if (!this.tells || this.toCard === null || this.level === null || !this.laid || this.renewing() || this.door.tend === undefined) return;
+    // A host can recover without an online event. Keep riding, retrying only
+    // failed sheets after 1, 2, 4, then 8 seconds of actual play.
+    if (this.needsRepair) {
+      const tick = state.clock.tick;
+      this.repairAt ??= tick + ticksOf(this.repairDelay);
+      if (tick >= this.repairAt) {
+        this.repairDelay = Math.min(8, this.repairDelay * 2);
+        void this.retryMissingSheets();
+      }
+    }
     let due: readonly Texture[];
     try { due = this.door.tend(this.level, state, atRest); } catch { return; }
     this.sendEach(due);

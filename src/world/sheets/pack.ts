@@ -197,6 +197,18 @@ export function holdGroup(json: PackJson, group: string): void {
   for (const name of framesOfGroup(json, group)) frames.set(name, held(json, name, json.frames[name]!));
 }
 
+/** A failed restore hides only that sheet; the pack still owns the original textures. */
+export function showSheet(json: PackJson, slot: number, visible: boolean): string[] {
+  const changed: string[] = [];
+  for (const [name, f] of Object.entries(json.frames)) {
+    if (f.sheet !== slot) continue;
+    if (visible) frames.set(name, held(json, name, f));
+    else frames.delete(name);
+    changed.push(name);
+  }
+  return changed;
+}
+
 /** Let the frames of one group go: its sheets left, the pack stays. */
 export function dropGroup(json: PackJson, group: string): void {
   for (const name of framesOfGroup(json, group)) frames.delete(name);
