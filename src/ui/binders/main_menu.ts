@@ -208,8 +208,8 @@ export const WITH_NEW: Readonly<Partial<Record<Calm, Calm>>> = {
  * Resume card too, the gold card and the dark one, under each banner and under none (row O2838;
  * game-plan/SCREENS-menus.md l.576 and exact rules I3 except no Main that holds a ride): the build's own files,
  * not approved. So it stands beside VIEW VICTORY, under each banner and under none (the keeper's row of rev 278,
- * thing (a); the same two lines except no Main with a show owed): the build's own files, not approved. NOT
- * SHOWN, for no file of Main is composed with it: VIEW VICTORY beside the Resume card. A
+ * thing (a); the same two lines except no Main with a show owed): the build's own files, not approved.
+ * A saved run borrows VIEW VICTORY from its sibling when a presentation is owed. A
  * receipt of an abandoned ride stands on the Resume card's file, in the card's room (`layReceipt`), with the
  * lock tip that file holds, and what is not shown beside the card is not shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
@@ -240,7 +240,6 @@ function calmOf(view: MainView, moments: readonly string[]): Calm {
 function listed(view: MainView): Calm {
   // A ride the build cannot read: the dark card's own files (row O2618). The planning composes it under no banner
   // (`saved_unreadable`); under each banner the build's own, not approved (pipeline/compose/moments/main_menu.py).
-  // PICK (rule 24; no file composes VIEW VICTORY beside the dark card): as beside the gold card, it is not shown.
   // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
   const tip = view.tip === null ? null : TIP_END[view.tip];
   const card: CardHead | null = view.run && view.unread === true
@@ -259,7 +258,7 @@ function listed(view: MainView): Calm {
  * Lay a view over a copy of a file of Main: the wallet, the open level, and each earned door open or locked
  * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has),
  * and on the Resume card the ride kept: its land and that land's picture, its level, its clock, what it carries.
- * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
+ * The lock tip and the banner are the file's own: `momentOf` names the file that holds them.
  */
 export function show(elements: LayoutElement[], view: MainView, from?: Pick<BindContext, 'file' | 'sibling'>): void {
   // The dark card of a ride the build cannot read takes the press of the Resume card (LR390: "it can be pressed and
@@ -268,6 +267,7 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
   if (view.unread === true) for (const el of each(elements)) if (el.role !== undefined && (el.children ?? []).some((kid) => kid.text_key === RESUME_HEAD)) el.control = RESUME_CARD;
   const receipt = receiptOf(view);
   if (receipt !== null) layReceipt(elements, receipt, view, from);
+  if (view.run && view.victory && !readOnly(view) && from) besideResume(elements, from);
   if (view.notice !== undefined) layNotice(elements, view.notice, from);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === view.open.land);
@@ -284,6 +284,31 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
   if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
 }
 
+// F6: the pending presentation belongs to the earlier clear, never to the
+// saved ride. Keep Resume's focus and use the seal plate of this same window.
+function besideResume(elements: LayoutElement[], from: Pick<BindContext, 'file' | 'sibling'>): void {
+  const plate = from.sibling?.(VICTORY_BUILT)?.elements.find(el => el.text_key === VIEW_VICTORY);
+  const resume = elements.find(el => controlled(el, RESUME_CARD))?.box;
+  if (!plate?.box || !resume || elements.some(el => el.text_key === VIEW_VICTORY)) return;
+  const button = structuredClone(plate);
+  delete (button as { focus?: boolean }).focus;
+  const w = plate.box[W]!, h = plate.box[H]!;
+  const rider = elements.find(el => el.name.startsWith('rider layer'));
+  const portrait = from.file.shape === 'upright_phone';
+  const sideways = from.file.shape === 'sideways_phone';
+  const dock = named(elements, 'door CODEX')?.box;
+  if (!portrait && !dock) return;
+  const y = portrait ? resume[Y]! - h - 8 : sideways ? dock![Y]! - h - 8 : dock![Y]! + dock![H]! - h;
+  const center = portrait ? resume[X]! + resume[W]! / 2
+    : rider?.box ? rider.box[X]! + rider.box[W]! / 2 : dock![X]! + dock![W]! - w / 2;
+  button.box = [halfNear(center - w / 2), y, w, h];
+  if (rider?.box && rider.box[Y]! + rider.box[H]! > y - 8) {
+    const height = y - 8 - rider.box[Y]!;
+    const width = halfNear(rider.box[W]! * height / rider.box[H]!);
+    rider.box = [halfNear(center - width / 2), rider.box[Y]!, width, height];
+  }
+  elements.push(button);
+}
 
 /** The gold `NEW` over STORE, by its word's key in the data's text. */
 const NEW = 'menu.main.new';
