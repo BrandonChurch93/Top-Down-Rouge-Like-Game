@@ -3,6 +3,7 @@ import type { Hazard } from '../../sim/contract';
 import { settingNumber } from '../../data/settings';
 import { edgeAndShadow, iceBlock } from '../bodies/plan';
 import { frameInfo } from '../sheets/pack';
+import { cuttingCrop } from './hole';
 import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 
 export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
@@ -120,8 +121,18 @@ export function shatterShards(it: WorldItem, sink: WorldSink): void {
   const x = it.x + u * (root + span/2), y = it.y + v * (root + span/2);
   const back = clipped ? .10 * span : .16*r;
   sink.add('tri', x, y, span, 1.8*facet, a, ice.darkRgb, 1);
-  sink.add('tri', x - back*u, y - back*v, span*.72, 1.16*facet, a, ice.rgb, 1);
-  sink.add('tri', x - back*u + .26*facet*v, y - back*v - .26*facet*u, span*.72, .48*facet, a, ice.lightRgb, 1);
+  // The pane points from lower left to upper right. Fit that diagonal
+  // along the ray; either other corner lies less than w off its axis.
+  const pane = 'body-ice/pane-2';
+  const w = Math.min(.78*facet, .36*span);
+  const h = Math.sqrt(span*span - w*w);
+  const turn = a + Math.atan2(h, w);
+  if (frameInfo(pane) && !cuttingCrop(sink, x, y, w/2, h/2, turn)) {
+    sink.picture(pane, x, y, w, h, turn, 0xffffff, 1, .5, .5);
+  } else {
+    sink.add('tri', x - back*u, y - back*v, span*.72, 1.16*facet, a, ice.rgb, 1);
+    sink.add('tri', x - back*u + .26*facet*v, y - back*v - .26*facet*u, span*.72, .48*facet, a, ice.lightRgb, 1);
+  }
   if (key === 2 && !still) {
     const alpha = .65 * Math.sin((Math.min(1, it.t) * 3 - 2) * Math.PI);
     for (const turn of [a, a + Math.PI/2])
