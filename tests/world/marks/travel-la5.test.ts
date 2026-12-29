@@ -5,6 +5,44 @@ import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, outline, recorder } from './raster';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
+import { bossFixture, enter, until } from '../../sim/boss/helpers';
+import { fightOf } from '../../sim/boss/role-helpers';
+import { hazard } from '../../../src/world/marks/paint';
+
+it('keeps the Matriarch’s wing tips and braking claws on valid snow near the Crag Swoop rim', () => {
+  const where = fightOf('Skylord', false, 5);
+  const f = bossFixture({ level: where.level });
+  enter(f, where.fight);
+  const role = skylordOwn(f.state.boss!);
+  until(f, () => role.attack === 'swoop' && role.phase === 'strike' && f.state.clock.tick === role.until - 2, 'braking');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const ground = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === role.hazard && !i.edges && !i.line)!;
+  const ring = ground.paintCut!.ring!, box = ground.liveBox!;
+  expect(Math.hypot(box.x + box.hx - ring.x, box.y + box.hy - ring.y)).toBeLessThan(ring.r);
+  const key = 'field-la5/enemy_la5_crag_wyvern_matriarch_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8')) as PackJson;
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const cuts: number[] = [];
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, sx, _sy, rot, _tint, _alpha, ax, _ay, _add, l, t, r, b) {
+      expect(name).toBe(key);
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px - ring.x, py - ring.y)).toBeLessThan(ring.r);
+        expect(Math.abs(px - box.x)).toBeLessThan(Math.abs(box.hx));
+        expect(Math.abs(py - box.y)).toBeLessThan(box.w);
+      }
+      cuts.push(Math.round(320*(ax!+(r-x)/sx)));
+    } };
+  hold(sheet);
+  try { hazard(asWorldItem(ground), draw); } finally { drop(sheet); }
+  expect(cuts).toEqual([64, 145, 310, 145]);
+});
 
 it('carries the sled shoes or wing tips in the live band and opens talons only on braking', () => {
   const sled = 'field-la5/enemy_la5_draugr_sled_robber_strike';
@@ -53,7 +91,8 @@ it('carries the sled shoes or wing tips in the live band and opens talons only o
       expect(parts.length).toBeGreaterThan(0);
       parts.length = 0;
       rush(hit(1), cutSink(draw, lessOf([[1, 0, 1]]), .001));
-      expect(crops).toHaveLength(0);
+      // Only the first wing fits wholly to the right of this wall.
+      expect(crops).toEqual(runner ? [] : [[0,18,64,58]]);
       expect(parts.length).toBeGreaterThan(0);
       for (const p of parts) expect(p.x).toBeGreaterThanOrEqual(1 - 1e-7);
     } finally { drop(cut); }

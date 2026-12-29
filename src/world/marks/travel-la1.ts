@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 type Front = WorldSink & Pick<PictureSink, 'part'>;
 const claw = 'body-la1-battlement-gargoyle/swoop-strike-1';
@@ -24,20 +24,22 @@ const ink = 0x100e0c;
 /** EN5-1: paired stone claws, the long inner toe reaching past the outer. */
 export function swoopLA1(sink: Front, x: number, y: number, angle: number, depth: number, width: number, t: number): void {
   const reach = .10 * t * (1-t);
-  const art = sink.part && depth >= .4 && width >= .6 && !cutting(sink, x, y, Math.hypot(depth,width)/2) && frameInfo(claw);
-  if (sink.part && art && art.w === 216 && art.h === 96) {
-    // One outstretched foot (166,62)..(215,96), mirrored across the lane.
-    const px = Math.min(.76*depth/49, .40*width/34);
-    const u = (.09 + reach)*depth, c = Math.cos(angle), s = Math.sin(angle);
-    for (const side of [-1, 1]) {
-      const v = side*.29*width, cx = x + u*c - v*s, cy = y + u*s + v*c;
-      sink.part(claw, cx, cy, art.w*px, -side*art.h*px, angle, 0xffffff, 1,
-        190.5/art.w, 79/art.h, false, cx-24.5*px, cy-17*px, cx+24.5*px, cy+17*px);
-    }
-    return;
-  }
+  // Keep the cut fallback for a hole through the centre. At the rim the
+  // outside foot can cross the wall while its partner is entirely in play.
+  const px = Math.min(.76*depth/49, .40*width/34);
+  const art = sink.part && depth >= .4 && width >= .6 && !cutting(sink, x, y, px/2) && frameInfo(claw);
+  const u = (.09 + reach)*depth, c = Math.cos(angle), s = Math.sin(angle);
   const part = contact(sink, x, y, angle, depth, width);
   for (const side of [-1, 1]) {
+    if (sink.part && art && art.w === 216 && art.h === 96) {
+      // One outstretched foot (166,62)..(215,96), mirrored across the lane.
+      const v = side*.29*width, cx = x + u*c - v*s, cy = y + u*s + v*c;
+      if (!cuttingCrop(sink, cx, cy, 24.5*px, 17*px, angle)) {
+        sink.part(claw, cx, cy, art.w*px, -side*art.h*px, angle, 0xffffff, 1,
+          190.5/art.w, 79/art.h, false, cx-24.5*px, cy-17*px, cx+24.5*px, cy+17*px);
+        continue;
+      }
+    }
     part('tri', -.01 + reach, side*.405, .51, .116, ink);
     part('tri', -.04 + reach, side*.405, .34, .064, 0xaaa47c);
     part('tri', .09 + reach, side*.30, .73, .144, ink);
