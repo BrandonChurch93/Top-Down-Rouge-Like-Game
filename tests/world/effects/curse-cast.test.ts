@@ -11,6 +11,49 @@ const id = 'blight_curse';
 const frames: Record<string, FrameFacts> = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
 const paint = weaponLines(name => frames[name]).find(line => line.look === id)!.painter;
 
+it('sends one thorn out and back over the moving last victim per confirmed return gap', () => {
+  const f = weaponFixture(id, 1, 'base');
+  const { state, ctx, modules } = f;
+  const foe = still(f, 3, 0);
+  foe.body = 'enemy_la1_boar_raider';
+  const scene = new SceneModel();
+  const gap = ctx.ticks(settingNumber('w_curse_jump_gap_s'));
+  run(f, ctx.ticks(settingNumber('w_curse_windup_s')));
+  const heights: number[] = [];
+  for (let i = 0; i <= gap * 2; i++, state.clock.tick++) {
+    foe.prev = { ...foe.pos };
+    foe.pos.x -= .04;
+    modules.weapons.fire(state, ctx);
+    scene.tick(state, ctx.takeEvents());
+    const list = scene.list(state, 1);
+    const body = list.find(s => s.kind === 'enemy' && s.id === foe.id)!;
+    const rec = recorder();
+    for (const row of list) if (row.kind === 'shape' && row.look === id)
+      paint(row, { ...rec.sink, now: state.clock.tick, flashing: 'off' });
+    const thorns = rec.pictures.filter(p => p.frame === 'fx-thorn/thorn' && p.alpha > 0);
+    if (i < gap) {
+      expect(thorns).toHaveLength(0);
+      continue;
+    }
+    if (i % gap === 0) expect(f.hits.some(h => h.enemyId === foe.id && h.tick === state.clock.tick)).toBe(true);
+    expect(thorns).toHaveLength(1);
+    expect(thorns[0]!.x).toBeCloseTo(body.x);
+    heights.push(body.y - thorns[0]!.y);
+  }
+  const crest = Math.floor(gap / 2);
+  expect(heights[crest]).toBeGreaterThan(foe.hurtRadius);
+  expect(heights[gap - 1]).toBeCloseTo(heights[0]!);
+  expect(heights[gap - 1]).toBeLessThan(heights[crest]!);
+  scene.setReduceMotion(true);
+  modules.weapons.fire(state, ctx);
+  scene.tick(state, ctx.takeEvents());
+  const quiet = recorder();
+  for (const row of scene.list(state, 1)) if (row.kind === 'shape' && row.look === id)
+    paint(row, { ...quiet.sink, now: state.clock.tick, flashing: 'off' });
+  expect(quiet.pictures.some(p => p.frame === 'fx-curse/strike')).toBe(true);
+  expect(quiet.pictures.some(p => p.frame === 'fx-thorn/thorn')).toBe(false);
+});
+
 it('joins the rider to the first lethal contact while the curse sheet is absent, then uses it when ready', () => {
   const f = weaponFixture(id, 1, 'base');
   const foe = still(f, 1.6, 1.2);
