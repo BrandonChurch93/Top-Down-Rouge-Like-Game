@@ -4023,7 +4023,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never
     // aims and may ride as it did (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1)). The rest of a low
     // landing while no thumb rides is told here, in the event, as it was (src/app/thumb-wire.ts).
-    if (e.pointerType !== 'mouse' && ground() === 'ride') {
+    // A picked card can still be flying when the player starts aiming
+    // the new weapon. Only a fresh, unclaimed touch joins the rider.
+    const departing = core.ui().handMoment;
+    const choiceAim = e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
+      stick.pointer !== null && thumbs.aims() === null && departing?.name === 'choice' &&
+      departing.by === 'pick' && tellingNow() === 'choice';
+    if (e.pointerType !== 'mouse' && (ground() === 'ride' || choiceAim)) {
       if (e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 1
           && Number.isSafeInteger(e.pointerId) && e.pointerId > 0 && under === null && !stale
           && core.store.textSizePct() === 100
