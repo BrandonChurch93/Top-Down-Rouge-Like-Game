@@ -4701,6 +4701,7 @@ export class SceneModel {
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.arbiterRelease = undefined;
+    it.lureNocked = undefined;
     it.arbiterWall = undefined;
     it.horizonBarrage = undefined;
     it.sandGlasses = undefined;

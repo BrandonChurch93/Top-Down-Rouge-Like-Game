@@ -69,6 +69,7 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
   s.fightsDone = [0, 1];
   s.clock.wave = sim.ctx.ticks(data.level('LA7.3').fights[2]!.atS) - 1;
   const locks: number[] = [], fired: number[] = [];
+  const rearmed = new Set<number>();
   for (let k = 0; k < 540 && fired.length < 3; k++) {
     s.rider.hp = s.rider.maxHp;
     const step = sim.step(k >= 356 ? [{ type: 'steer', x: STEER_GRID, y: 0 }] : []);
@@ -76,6 +77,18 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     const e = s.enemies.find(v => v.id === s.boss?.enemyId);
     if (!e || e.act?.card !== 'M2') continue;
     const { shots, burst } = marksmanOwn(s.boss!);
+    const next = shots.find(v => v.attack === 'burst');
+    if (e.act.state === 'strike' && next && s.clock.tick < (next.bent?.from ?? next.liveAt)) {
+      const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
+      const { sink, parts } = recorder(0, s.clock.tick);
+      sink.picture = frame => {
+        if (frame === 'field-la7/' + e.body + '_strike') rearmed.add(next.nth);
+      };
+      fieldPainter(body.look)!(body, sink);
+      const shafts = parts.filter(p => p.shape === 'box' && p.colour === 0xffe3ab);
+      expect(shafts).toHaveLength(1);
+      expect(shafts[0]!.rot).toBeCloseTo(Math.atan2(next.y1 - next.y0, next.x1 - next.x0));
+    }
     const lock = burst.shown > locks.length;
     const shot = shots.find(v => v.attack === 'burst' && (lock ? v.nth === locks.length :
       (v.bent?.from ?? v.liveAt) === s.clock.tick));
@@ -83,11 +96,9 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     const side = Math.sign((shot.bent?.mx ?? shot.x0) - e.pos.x);
     const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
     const { sink, parts } = recorder(0, s.clock.tick);
-    let lean = 0;
     sink.picture = (frame, _x, _y, width, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
       if (frame !== 'field-la7/' + e.body + (lock ? '_tell' : '_strike')) return;
       expect(Math.sign(width)).toBe(side);
-      lean = rot;
       (lock ? locks : fired).push(side);
       if (!lock && !shot.bent) {
         expect(bend!.dy * Math.cos(rot) - bend!.dx * Math.sin(rot)).toBeCloseTo(0);
@@ -99,13 +110,13 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     expect(nocked).toHaveLength(lock ? 1 : 0);
     if (lock) {
       const shaft = nocked[0]!;
-      const curl = shot.bent ? (shot.nth % 2 ? -1 : 1) : 0;
-      expect(Math.sin(shaft.rot - lean)).toBeCloseTo(-side * curl * Math.sin(.4));
+      expect(shaft.rot).toBeCloseTo(Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0));
       expect(parts.filter(p => p.shape === 'diamond' && p.colour === 0xffb339)).toHaveLength(1);
     }
   }
   expect(locks).toEqual([-1, -1, 1]);
   expect(fired).toEqual(locks);
+  expect([...rearmed]).toEqual([1, 2]);
 });
 
 it('flicks the Courtier bow on each actual Lure release, reversing the middle tilt', () => {
