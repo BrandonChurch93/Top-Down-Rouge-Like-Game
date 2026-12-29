@@ -148,6 +148,8 @@ const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
 const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
 /** An elite's chest, by the contract's own word (types.ts, ChestSource). */
 const CHEST_OF_ELITE: ChestSource = 'elite';
+const RAM_TELL = 'Ram, Telegraphed Charger';
+const RAM_TICKS = ticksOf(enemyCardNumber(RAM_TELL, 'Tell', 'time_s'));
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -6233,7 +6235,9 @@ export class SceneModel {
         if (act.dir.x !== 0 || act.dir.y !== 0) it.angle = Math.atan2(act.dir.y, act.dir.x);
         // The wind-up a stand-in shows by code (kinds.ts, windShare): a regular's and an elite's own act.
         if (WIND_UP_FORMS.includes(e.form)) {
-          it.wind = windShare(act.state, act.since, act.until, now + a);
+          const ram = act.card === RAM_TELL && act.state === 'tell';
+          it.wind = windShare(act.state, ram ? act.until - RAM_TICKS : act.since, act.until,
+            ram && it.heldSince !== undefined ? now : now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
           if (it.wind !== 0) winders.push(it);
@@ -8319,6 +8323,12 @@ export class SceneModel {
       }
     }
     it.t = this.toldShare(h, printed, now, alpha);
+    if (h.owner === 'enemies' && h.card === RAM_TELL && h.phase === 'tell' && printed?.kind === 'lane' && !printed.preview) {
+      // A hold delays liveAt but leaves tellAt at the original stamp.
+      // Count down from release like the Ram's painted wind-up, even after thaw.
+      const step = this.moments.heldSinceOf(h.ownerId) === undefined ? alpha : 0;
+      it.t = clamp01((RAM_TICKS - (h.liveAt - now) + step) / RAM_TICKS);
+    }
     if (printed?.kind === 'spark' && siegeLink(h)) {
       // liveAt is the *end* of this harmless mark, not the enemy hit.
       const at = h.own['at'];
