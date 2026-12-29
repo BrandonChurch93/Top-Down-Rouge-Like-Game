@@ -7,6 +7,7 @@
 // - a fallback: its one line, with the share or the gold of the settings.
 import { rankCards, relicCardDescKey, relicCardLineKeys, relicTagStep, relics, settingNumber, strings, views, weapons } from '../data/index';
 import type { RelicId } from '../data/index';
+import type { Build } from '../sim/contract/index';
 
 export interface Line { key: string; vars: Record<string, string | number> }
 
@@ -77,10 +78,15 @@ const evolves = (relic: string): string[] => (relicRows[relic]?.cells['Evolves']
  * The partners of a card's item, as its partner line names them and in its order: a relic's are the weapons it
  * evolves, a weapon's is the relic that evolves it. None where the plan gives no line.
  */
-export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null): string[] {
+export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, build?: Build): string[] {
   if (item === null) return [];
   const byName = (name: string): string | undefined => Object.keys(weaponRows).find((id) => weaponRows[id]!.armoury['Shown name'] === name);
-  if (kind === 'relic') return evolves(item).slice(0, PARTNERS_TOLD).map(byName).filter((id): id is string => id !== undefined);
+  // A5/C4: a removed or rank-locked weapon cannot reach evolution. A carried
+  // max-rank base still qualifies. Catalogue/preload callers have no run.
+  if (kind === 'relic') return evolves(item).slice(0, PARTNERS_TOLD).map(byName)
+    .filter((id): id is string => id !== undefined)
+    .filter(id => !build?.banished.includes(id) || build.weapons.some(slot =>
+      slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap')));
   if (kind !== 'weapon') return [];
   const name = weaponRows[item]?.armoury['Shown name'];
   const relic = name === undefined ? undefined : Object.keys(relicRows).find((id) => evolves(id).includes(name));
@@ -90,10 +96,10 @@ export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: s
 const PARTNERS_TOLD = 2;
 
 /** The partner line of a card; null where the plan gives none (a fallback, an item with no recipe). */
-export function partnerLine(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null): Line | null {
+export function partnerLine(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, build?: Build): Line | null {
   if (item === null) return null;
   if (kind === 'relic') {
-    const [a, b] = evolves(item);
+    const [a, b] = partnerItems(kind, item, build).map(id => weaponRows[id]!.armoury['Shown name']);
     if (a === undefined) return null;
     return b === undefined ? { key: 'run.card.partner_evolves_one', vars: { base_weapon: a } } : { key: 'run.card.partner_evolves_two', vars: { base_weapon_a: a, base_weapon_b: b } };
   }

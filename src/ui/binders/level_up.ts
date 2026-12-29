@@ -730,7 +730,7 @@ function bindCard(card: LayoutElement, c: HandCard, state: State, form: CardForm
   // game-plan/GAME-PLAN-text.md l.151) where the rules' own door says the pick would show a new stage
   // (src/sim/cards/told.ts `cardTold`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: "the binder works out NO
   // rule"). The stage's name is the mutations' table's own (src/ui/binders/stable.ts `LINES`), by its text key.
-  const partner = partnerLine(c.kind, c.item);
+  const partner = partnerLine(c.kind, c.item, state.build);
   const stage = told.mount === null ? undefined : LINES[told.mount.element.toLowerCase()]?.[told.mount.stage - 1];
   const mount: Line | null = stage === undefined ? null : { key: MOUNT_LINE, vars: { stage: nameOf(stage) } };
   // PICK (research/round7/compose/look/level_up/RULES.md l.70, l.86: a hand gives way by its arrival, the
@@ -831,7 +831,7 @@ function bindCard(card: LayoutElement, c: HandCard, state: State, form: CardForm
     if (lower.foot.size !== undefined) foot.size = lower.foot.size;
     const pattern = p.pictures.find((el) => el.name.startsWith(`${foot.name} `)) ?? p.pictures[0];
     // Each picture of the foot is a partner's own, in the line's order (the pattern's is its sample's).
-    const partners = partnerItems(c.kind, c.item);
+    const partners = partnerItems(c.kind, c.item, state.build);
     if (pattern !== undefined) card.children.push(...lower.pictures.map((box, i) => { const made = { ...structuredClone(pattern), box, name: `${foot.name} picture ${i + 1}` }; if (partners[i] !== undefined) showItem(made, partners[i]); return made; }));
   }
   if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
