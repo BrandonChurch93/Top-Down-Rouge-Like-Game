@@ -693,6 +693,11 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
+    // The first swept disc is inset one radius from the gold lip. Start
+    // the painted bolt on the flare and ease up without moving its shadow.
+    if (item.mirrorLaunch) return {
+      travelled: item.flown, way: item.angle, muzzle: { forward: -item.size, up: 0 },
+    };
     // PICK S4: the list is this shot's line only where the head stands on it at the length the scene says, within
     // the collision disk's own radius; else (a list of another thing, a length counted otherwise) the tail is straight.
     const line = boltLine(item);

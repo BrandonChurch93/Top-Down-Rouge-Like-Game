@@ -4545,6 +4545,7 @@ export class SceneModel {
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
     it.glaivePose = undefined;
+    it.mirrorLaunch = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
     it.hatchetGrip = undefined;
@@ -7878,6 +7879,9 @@ export class SceneModel {
       const flight = this.shotFlights.of(h.id);
       // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
       it.by = this.shotBy.of(h.id);
+      // The two M2 halves share the bow leg's id as their hit group.
+      if (h.card === 'M2' && it.by === 'enemy_la4_jackal_sun_archer' &&
+          h.group !== undefined && h.group !== h.id) it.mirrorLaunch = true;
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
