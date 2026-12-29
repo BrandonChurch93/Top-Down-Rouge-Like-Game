@@ -24,7 +24,7 @@ import { ANY } from './sheets/words';
 import { groupsOf, levelAfter, stagesOf } from './sheets/levels';
 import type { Shown, Stages } from './sheets/levels';
 import { ticksOf } from '../sim/contract/ticks';
-import { ASSETS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
+import { ASSETS, EARNED_MOUNTS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { fieldPainter } from './bodies/field-motion';
@@ -553,7 +553,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     };
     // every staged group's files are kept packed for the level's stay: the turn and the way back ask the net for nothing
     const keep = (json: PackJson): readonly string[] | null => { const plan = planOf(json); return plan === null ? null : [...plan.early, ...plan.late]; };
-    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest).then((loaded) => {
+    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest, pack === SHARED && opening).then((loaded) => {
       over();
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
@@ -734,7 +734,7 @@ export interface WorldDoor {
    * stands answers true at once. A level's `enter` asks for it where no one has, waits for it and counts its
    * files in `coming`; `warm` and `ahead` leave it alone, as before.
    */
-  common?(): Promise<boolean>;
+  common?(starter?: boolean): Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
    * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
@@ -929,8 +929,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
    * Ask for the shared pack: a load on its way is joined and a pack that stands answers true, so it is one
    * asking however often it is called; one that did not come is asked for anew. `install` asks nothing itself.
    */
-  const shared = (tally: Tally | null = null): Promise<boolean> => {
-    const asked = quiet(SHARED, null, null, tally).then((stood) => {
+  const shared = (tally: Tally | null = null, starter = false): Promise<boolean> => {
+    const asked = quiet(SHARED, null, null, tally, undefined, undefined, starter).then((stood) => {
       // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
       // and only where it holds the kit's digits; else the scene's stand-in digits show
       if (stood && !field) { field = true; installField(); }
@@ -939,9 +939,29 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     first ??= asked;
     return asked;
   };
+  // Common outlives the land. A new press (including an imported save)
+  // must join the earned sheet even if common itself already stands.
+  let requireMounts = true;
+  const pendingMounts = (): Standing | undefined => {
+    const here = standing.get(SHARED);
+    return here?.groups.has(EARNED_MOUNTS) && !here.loaded.has(EARNED_MOUNTS) ? here : undefined;
+  };
+  const mounts = async (parts: Part[]): Promise<boolean> => {
+    const here = pendingMounts();
+    if (!here) return true;
+    try {
+      if (!await here.loaded.add(EARNED_MOUNTS, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
+      arrive(here, EARNED_MOUNTS);
+      return true;
+    } catch (e) {
+      here.loaded.forget(EARNED_MOUNTS);
+      fault(`${SHARED}/${EARNED_MOUNTS}: ${e instanceof Error ? e.message : String(e)}`);
+      return false;
+    }
+  };
   return {
     get ready() { return first ?? shared(); },
-    common: () => shared(),
+    common: (starter) => shared(null, starter),
     enter: (level, shown, ride, opening) => {
       const land = packOf(level);
       const parts: Part[] = [];
@@ -953,8 +973,13 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const dir = `${base}${land}/`;
       const manifest = import.meta.env?.LOCAL_PLAY ? lists.get(dir) : undefined;
       lists.delete(dir);
-      const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
-      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([, stood]) => stood);
+      const starter = level === 'LA1.1' && ((opening && ride === null) ||
+        (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
+          ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier'));
+      requireMounts = !starter;
+      const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), starter);
+      const ready = common.then(() => starter ? true : mounts(parts));
+      return Promise.all([ready, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([held, stood]) => held && stood);
     },
     leave: (level) => {
       const pack = packOf(level);
@@ -989,8 +1014,16 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       }
       return got.every((g) => g.status === 'fulfilled');
     }),
-    missing: (level) => of(level).filter((pack) => packs.includes(pack) && !entered(pack)),
+    missing: (level) => of(level).filter((pack) => packs.includes(pack) &&
+      (!entered(pack) || (pack === SHARED && requireMounts && pendingMounts() !== undefined))),
     ahead: (level) => {
+      // Only after the first step. Keep compressed for the next ride,
+      // without allocating another texture on the Destrier field.
+      const mounts = pendingMounts();
+      if (mounts && !requireMounts) {
+        if (typeof createImageBitmap === 'function') void mounts.loaded.keep(EARNED_MOUNTS).catch(() => {});
+        else fetchAhead(SHARED, mounts.loaded.json, [EARNED_MOUNTS], base, fetched);
+      }
       const pack = packOf(level);
       const here = standing.get(pack);
       const next = levelAfter(level);

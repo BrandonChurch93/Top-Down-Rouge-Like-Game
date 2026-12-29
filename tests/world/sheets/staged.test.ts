@@ -51,7 +51,8 @@ vi.mock('pixi.js', () => ({
   Rectangle: class { constructor(readonly x: number, readonly y: number, readonly width: number, readonly height: number) {} },
   Texture: class {
     readonly source: Source;
-    constructor(made: { source: Source }) { this.source = made.source; }
+    readonly frame: unknown;
+    constructor(made: { source: Source; frame?: unknown }) { this.source = made.source; this.frame = made.frame; }
     destroy(whole?: boolean): void { if (whole === true && this.source.resource) destroyed.push(this.source.resource.of); }
   },
   ImageSource: class {
@@ -81,8 +82,8 @@ const MIDDLE = (plan?.early ?? []).map(lookOf);
 
 /** Every address asked of the net, in order. */
 const asked: string[] = [];
-function page(): void {
-  vi.stubGlobal('document', {});
+function page(common: Pick<PackJson, 'sheets'> = shared): void {
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
   vi.stubGlobal('ImageData', class { constructor(readonly width: number, readonly height: number) {} });
   vi.stubGlobal('createImageBitmap', (from: { of?: string }) => {
     if (from.of !== undefined) decoded.push(from.of);
@@ -90,10 +91,10 @@ function page(): void {
   });
   vi.stubGlobal('fetch', (url: string) => {
     asked.push(url);
-    if (url.endsWith('.json')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(url.includes(`/${SHARED}/`) ? shared : json) });
+    if (url.endsWith('.json')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(url.includes(`/${SHARED}/`) ? common : json) });
     return Promise.resolve({ ok: true, status: 200, blob: () => Promise.resolve({ of: url }) });
   });
-  holdSide(Math.max(...json.sheets.map((s) => Math.max(s.width, s.height))));
+  holdSide(Math.max(...[...json.sheets, ...common.sheets].map((s) => Math.max(s.width, s.height))));
 }
 afterEach(() => {
   leave(PACK); leave(SHARED); holdSide(null); holdLeaving(true); vi.unstubAllGlobals();
@@ -112,8 +113,53 @@ describe('fresh Keep opening', () => {
   const early = ['body-la1-boar-raider', 'body-la1-gargoyle-hound'];
   const base = json.sheets.filter(s => !s.group).map(s => BASE + PACK + '/' + s.file);
   const first = [...base, ...filesOf(early)].sort();
-  const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: { firstRun: true } } } as unknown as State;
+  const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: { firstRun: true, loadout: { mount: 'mount_destrier' } } } } as unknown as State;
   afterEach(() => { beforeSheet = undefined; });
+
+  const mountsFile = BASE + 'common/ride-mounts.webp';
+  const earned = 'ride-mount_aurochs/gallop-1';
+  const commonPack = () => JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as PackJson;
+  it('only warms earned mounts after control and reuses the packed file after the land leaves', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    boot.common(true);
+    expect(await boot.ask(level, undefined, true), door.faults().join('; ')).toBe(true);
+    await boot.begin(level, start);
+    await settle();
+    boot.pictured();
+    expect(boot.renewing()).toBe(false);
+    expect(loaded.filter(f => f.includes('/common/')).sort()).toEqual(common.sheets.map(s => BASE + 'common/' + s.file).filter(f => f !== mountsFile).sort());
+    expect(asked).not.toContain(mountsFile);
+    expect(frameInfo('mount-destrier/horse-gallop-1')).not.toBeNull();
+    boot.stepped();
+    await settle();
+    expect(asked.filter(f => f === mountsFile)).toHaveLength(1);
+    expect(frameInfo(earned)).toBeNull();
+    door.leave(level);
+    await door.enter(level, undefined, null);
+    expect(decoded).toContain(mountsFile);
+    expect(frameInfo(earned)).not.toBeNull();
+    expect(asked.filter(f => f === mountsFile)).toHaveLength(1);
+  });
+
+  it('requires earned mounts on an import during Title preload and refuses on repeated failure', async () => {
+    page(commonPack());
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    boot.common(true);
+    beforeSheet = async src => { if (src.startsWith(mountsFile)) throw new Error('offline'); };
+    expect(await boot.ask(level)).toBe(false);
+    expect(loaded.filter(f => f.startsWith(mountsFile)), door.faults().join('; ')).toHaveLength(2);
+    expect(door.missing?.(level)).toContain(SHARED);
+    beforeSheet = undefined;
+    expect(await boot.ask(level)).toBe(true);
+    expect(frameInfo(earned)).not.toBeNull();
+    expect(door.missing?.(level)).toEqual([]);
+  });
 
   async function heldCaptain() {
     page();

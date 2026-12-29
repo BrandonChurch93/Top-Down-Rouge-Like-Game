@@ -290,16 +290,33 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * NOT decoded, until `add`. A kept group whose file does not come is named in `failed`. With no `keep`, or
  * where it answers null, nothing is kept and every sheet is loaded by the engine's loader, as before.
  */
-export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null, manifest?: Promise<PackJson | null>): Promise<LoadedPack> {
+export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
   if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
   if (tally) { tally.asked += 1; if (tally.bytes) tally.bytes.blind += 1; }
   let said = false;
   const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; if (tally.bytes) tally.bytes.blind -= 1; } };
-  return bringPack(pack, base, mipmaps, pick, tally, listed, keep, manifest).finally(listed);
+  return bringPack(pack, base, mipmaps, pick, tally, listed, keep, manifest, starter).finally(listed);
+}
+
+export const EARNED_MOUNTS = 'ride-mounts';
+// A standalone file in the shipped pack. Fail closed if a future pack
+// shares this sheet with any starter art or splits a part across sheets.
+function starterPack(source: PackJson): PackJson {
+  const index = source.sheets.findIndex(s => s.file === 'ride-mounts.webp');
+  const sheet = source.sheets[index];
+  if (!sheet || sheet.group || source.groups?.[EARNED_MOUNTS]) return source;
+  const parts = new Set<string>();
+  for (const [key, frame] of Object.entries(source.frames)) {
+    if (key.startsWith('ride-mount_') !== (frame.sheet === index)) return source;
+    if (frame.sheet === index) parts.add(key.split('/')[0]!);
+  }
+  if (!parts.size) return source;
+  return { ...source, sheets: source.sheets.map((s, i) => i === index ? { ...s, group: EARNED_MOUNTS } : s),
+    groups: { ...source.groups, [EARNED_MOUNTS]: { parts: [...parts], sheets: [index], memoryBytes: sheet.width * sheet.height * 4 } } };
 }
 
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
-async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>): Promise<LoadedPack> {
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
   const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
     if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
@@ -320,7 +337,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       'field-la7/lob-cap': { ...glove, x: glove.x + 223, w: 28, h: 18, ax: .5, ay: .56,
         wL: glove.wL * 28 / glove.w, hL: glove.hL * 18 / glove.h },
     } : {}),
-  } } : source;
+  } } : starter && source.pack === 'common' ? starterPack(source) : source;
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
@@ -490,6 +507,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const groups = [...new Set(json.sheets.flatMap((s) => (s.group === undefined ? [] : [s.group])))];
   const asked = pick?.(json) ?? null;
   const wanted = new Set<string>(asked === null ? groups : asked.filter((g) => groups.includes(g)));
+  if (starter && json !== source && source.pack === 'common') wanted.delete(EARNED_MOUNTS);
   /** The groups that stand, and the ones on their way: `add` twice is one load. */
   const here = new Set<string>();
   const coming = new Map<string, Promise<boolean>>();
