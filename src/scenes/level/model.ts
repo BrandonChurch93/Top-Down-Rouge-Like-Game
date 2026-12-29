@@ -8349,6 +8349,8 @@ export class SceneModel {
         rim.look = WARNING_NEUTRAL;
         rim.shape = 'ring';
         rim.size2 = ring.next.r;
+        rim.state = 'inward';
+        rim.angle = Math.atan2(state.rider.pos.y - ring.y, state.rider.pos.x - ring.x);
         rim.t = 1;
         rim.liveAt = state.clock.tick;
         rim.endAt = state.clock.tick + 1;
@@ -8383,6 +8385,10 @@ export class SceneModel {
       } else if (s.kind === 'ring') {
         it = this.item('warning', -1 - k, s.x, s.y, s.rOuter);
         it.size2 = s.rInner;
+        if (p.card === 'F3' && fight.ring?.next && state.clock.tick >= fight.ring.next.from) {
+          it.state = 'inward';
+          it.angle = Math.atan2(state.rider.pos.y - s.y, state.rider.pos.x - s.x);
+        }
       } else {
         throw new Error(`The scene has no row for the shape "${(s as { kind: string }).kind}" of a lord's prop (${p.kind}, ${p.card})`);
       }

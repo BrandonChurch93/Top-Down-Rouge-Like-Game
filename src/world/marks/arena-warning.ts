@@ -2,8 +2,8 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { NEUTRAL } from './numbers';
 
 // F3 Glacier Draws In: the prop spans the future wall (size2) to the
-// current one (size). Only the latter may be closed. Static even in motion:
-// the rider needs to read direction, not chase a moving safe sector.
+// current one (size). Only the latter may be closed. Keep the runs fixed;
+// during the close, cut a doorway in the future line under the mount.
 export function glacierWarning(it: WorldItem, sink: WorldSink): void {
   const r = it.size2;
   const room = it.size - r;
@@ -24,16 +24,8 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
   const tilt = Math.atan2(span, reach);
   const middle = r + room * 0.56;
 
-  for (let i = 0; i < 12; i++) {
-    const a = i * step;
+  const bracket = (a: number, doorway: boolean): void => {
     const c = Math.cos(a), s = Math.sin(a);
-    // Two narrow annular sectors per run. The dark inner edge sits exactly
-    // on the future boundary; neither stroke spills into the safe centre.
-    const outer = r + width;
-    sink.add('sector', it.x, it.y, outer, outer, a, NEUTRAL.outer, alpha, half, r / outer);
-    const pale = outer - width * 0.24;
-    sink.add('sector', it.x, it.y, pale, pale, a, NEUTRAL.inner, alpha, half - width * 0.24 / pale, (r + width * 0.24) / pale);
-
     // The arms meet at their inward ends. Lay both ink strokes before the
     // pale strokes so the join reads as one open bracket against the ice.
     for (let pass = 0; pass < 2; pass++) {
@@ -42,8 +34,32 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
       for (let side = -1; side <= 1; side += 2) {
         const offset = side * span / 2;
         sink.add('box', it.x + c * middle - s * offset, it.y + s * middle + c * offset,
-          length + (pass === 0 ? width * 0.85 : 0), broad, a + side * tilt, colour, alpha);
+          length + (pass === 0 ? width * 0.85 : 0), broad, a + side * tilt, colour, doorway ? 1 : alpha);
       }
     }
+  };
+
+  const closing = it.state === 'inward';
+  const gate = step * .57;
+  for (let i = 0; i < 12; i++) {
+    const a = i * step;
+    const offset = closing ? Math.atan2(Math.sin(a - it.angle), Math.cos(a - it.angle)) : Math.PI;
+    // Trim only the end facing the rider, even across the angle wrap.
+    const cut = Math.max(0, gate + half - Math.abs(offset));
+    const run = half - cut / 2;
+    if (run > width / r) {
+      const centre = a + Math.sign(offset) * cut / 2;
+      const outer = r + width;
+      sink.add('sector', it.x, it.y, outer, outer, centre, NEUTRAL.outer, alpha, run, r / outer);
+      const pale = outer - width * 0.24;
+      sink.add('sector', it.x, it.y, pale, pale, centre, NEUTRAL.inner, alpha, run - width * 0.24 / pale, (r + width * 0.24) / pale);
+    }
+    if (Math.abs(offset) > gate + 2.5 * span / r) bracket(a, false);
+  }
+  // The ordinary bracket directly under the sprite disappears behind
+  // the horse. Keep both shoulders of its route legible instead.
+  if (closing) {
+    bracket(it.angle - gate, true);
+    bracket(it.angle + gate, true);
   }
 }
