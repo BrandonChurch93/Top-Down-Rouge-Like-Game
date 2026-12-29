@@ -3,13 +3,15 @@ import { REDUCE_MOTION_BIT } from './numbers';
 
 // LA2's slow only. The scene carries Hazard.card, not the shorter attack name.
 const SNAGS = 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter';
+// The Alpha's final stop retains the lunge card on its neutral follow-up.
+const ALPHA = 'Triple Briar Lunge, Alpha Dire Wolf';
 const BARK = 0x30261f;
 const RIDGE = 0xb08248;
 const TIP = 0xd4a45a;
 
 /** Inside the existing broken rim, through warningOf's wall and hole cuts. */
 export function briarSnag(it: WorldItem, sink: WorldSink): void {
-  if (it.kind !== 'warning' || it.look !== 'neutral' || it.card !== SNAGS ||
+  if (it.kind !== 'warning' || it.look !== 'neutral' || (it.card !== SNAGS && it.card !== ALPHA) ||
       it.mark !== 'patch' || it.shape !== 'circle' || (it.form !== 'tell' && it.form !== 'live')) return;
   if (it.keptUntil !== undefined || (it.endAt !== undefined && sink.now !== undefined && sink.now >= it.endAt)) return;
   const r = it.size;
