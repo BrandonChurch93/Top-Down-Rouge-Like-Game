@@ -8396,6 +8396,11 @@ export class SceneModel {
           const span = shard.endAt - shard.liveAt;
           const was = (now - shard.liveAt) / span, head = was + alpha / span;
           it.angle = Math.atan2(shard.y1 - shard.y0, shard.x1 - shard.x0);
+          // At a clipped tip boltOn turns the capsule across the ray.
+          // Its cap radius alone would shrink the ground shadow even
+          // though the live slice still spans the full warned width.
+          const across = stepY * Math.cos(it.angle) - stepX * Math.sin(it.angle);
+          it.size = s.r + Math.abs(across) / 2;
           it.x2 = lerp(shard.x0, shard.x1, was);
           it.y2 = lerp(shard.y0, shard.y1, was);
           it.x = lerp(shard.x0, shard.x1, head);
