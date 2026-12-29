@@ -607,8 +607,13 @@ export const DEATH_AND_HIT_LINES = 4;
  * registered then, so no effect is left undrawn.
  */
 export function installEffects(register: Sheets = world as Sheets): number {
-  const { paint, frameInfo } = register;
-  if (!paint || !frameInfo) return 0;
+  const { paint: registerPaint, frameInfo } = register;
+  if (!registerPaint || !frameInfo) return 0;
+  let registered = 0;
+  const paint: NonNullable<Sheets['paint']> = (...args) => {
+    registerPaint(...args);
+    registered++;
+  };
   const any = register.ANY ?? '*';
   paint(PACK, 'burst', any, any, deathPainter(frameInfo));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
@@ -622,7 +627,6 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
   // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
   const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
-  let evolvedLines = 0;
   for (const l of lines) {
     paint(PACK, 'shape', l.look, any, l.painter);
     // a form with a painter of its own (ShapeLine.forms): the register finds it before the look's
@@ -630,10 +634,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
     // The armoury owns the evolved effect id. Its family still owns the streamed sheets;
     // share the actual form painter, including its dimInMark flag (notably the Eagles).
     const evolved = evolvedLook(l.look);
-    if (evolved) {
-      paint(PACK, 'shape', evolved, 'evolved', l.forms?.evolved ?? l.painter);
-      evolvedLines++;
-    }
+    if (evolved) paint(PACK, 'shape', evolved, 'evolved', l.forms?.evolved ?? l.painter);
   }
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
@@ -722,11 +723,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Built in your own part with what the scene hands a shot today"): the scene's bright head and tail stood in
   // for it (src/scenes/level/STAND-INS.md), and are laid no more for a shot this line answers.
   paint(PACK, 'shot', any, any, shotPainter(frameInfo));
-  // a line is one painter for every form and one more for each form it names a painter of its own for (the
-  // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
-  // that wait, `lines.length` answered the same)
-  const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, evolvedLines);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1 + 1;
+  return registered;
 }
 
 /** A cast keeps its family's simulation id even after evolution. Fusions have their own look already. */
