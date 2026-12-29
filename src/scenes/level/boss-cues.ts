@@ -67,6 +67,13 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  // Leap the Rail carries the horse past the rider. Keep its forelegs on
+  // the impact side when the attack card clears and the wheel lifts.
+  if (it.look === 'enemy_la8_treasury_chariot' && fight.own.runner &&
+      (it.state === 'gored' || (it.card === 'R3' && (it.state === 'tell' || it.state === 'strike')))) {
+    const dx = Math.cos(runnerOwn(fight).aim);
+    if (Math.abs(dx) > facingDeadShare()) it.facing = dx < 0 ? -1 : 1;
+  }
   // On equal release ticks keep the first leg: the Archer aims at the
   // mirror, not along the outgoing reflection or at the moving rider.
   const trackLock = it.look === 'enemy_la8_arbiter_of_rays' || it.look === 'enemy_la6_ruin_arbalester' ||

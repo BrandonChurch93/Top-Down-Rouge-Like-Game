@@ -24,7 +24,7 @@ export function vulnerableLA8(item: WorldItem, sink: WorldSink, key: string,
   if (look === 'enemy_la8_treasury_chariot') {
     // Rails renews open one tick at a time. The run/rest deadline isn't
     // the spoke out. Hold the driver's counterweight until the flag drops.
-    if (state !== 'run' && state !== 'rest') return;
+    if (state !== 'run' && state !== 'rest' && state !== 'gored') return;
     const roll = (sink.now-(item.since ?? stateSince)-(item.heldTicks ?? 0))*Math.PI*4/stepHz();
     return bend(.42, .83, -.093+.018*Math.cos(roll), -.039+.018*Math.sin(roll));
   }
