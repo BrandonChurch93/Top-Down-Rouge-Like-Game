@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -47,6 +48,39 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
   const brace = ease(1-(left-last)/reel);
   const rest = Math.sin(2*Math.PI*(age-first)/breath)*(1-brace);
   return pose(-.065*brace, .029+.009*rest-.113*brace);
+}
+
+// R8 uses the low feathered flight from the Phase III guard cut on
+// both shoulders. The stock strike has one wing already raised.
+export function terraceWings(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, key: string,
+  x: number, y: number, w: number, h: number, rot: number, tint: number, alpha: number, bend?: PictureBend): boolean {
+  const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
+  const lift = it.state === 'recovery', axis = it.terraceBearing;
+  const strike = base + '_strike';
+  if (!sink.part || axis === undefined || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
+      (!lift && it.state !== 'strike') || (key !== strike && !(lift && key === base))) return false;
+  const across = Math.cos(axis);
+  const held = Math.abs(across) < .001 ? -Math.sign(Math.sin(axis)) : Math.sign(w)*Math.sign(across);
+  const raiseLeft = lift && held > 0;
+  // Mirror about the breastplate. Use the same row bend on both
+  // flights so the spear lean cannot pull one tip through the floor.
+  const mx = x - 8/397*w*Math.cos(rot), my = y - 8/397*w*Math.sin(rot);
+  if (!lift || raiseLeft) {
+    sink.part(base, mx, my, -w, h, rot, tint, alpha, .5, 1, false,
+      mx + w*(.5-116/397), my-h, mx + w/2, my, undefined, bend);
+  }
+  if (lift) {
+    // The high flight on the strike sits clear of the spear above row 166.
+    const px = raiseLeft ? mx : x, py = raiseLeft ? my : y, sx = raiseLeft ? -w : w;
+    sink.part(strike, px, py, sx, h, rot, tint, alpha, .5, 1, false,
+      px + sx*(267/397-.5), py-h, px + sx/2, py - h*95/261, undefined, bend);
+  }
+  // Keep the original grip, grounded foot and spear in front of the flights.
+  const left = x + w*((raiseLeft ? 115 : 0)/397-.5);
+  const split = x + w*(273/397-.5), seam = y - h*88/261;
+  sink.part(key, x, y, w, h, rot, tint, alpha, .5, 1, false, left, y-h, split, y, undefined, bend);
+  sink.part(key, x, y, w, h, rot, tint, alpha, .5, 1, false, split, seam, x+w/2, y, undefined, bend);
+  return true;
 }
 
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
@@ -105,14 +139,11 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
     return;
   }
   const point = it.card === 'R1', tell = it.state === 'tell';
-  const axis = it.terraceBearing;
-  const terrace = it.card === 'R8' && axis !== undefined && it.picture === 3;
-  const lift = terrace && it.state === 'recovery';
-  if ((!point && !terrace && it.card !== 'R6') || it.firstLightSpent || (!tell && !lift && it.state !== 'strike') ||
+  if ((!point && it.card !== 'R6') || it.firstLightSpent || (!tell && it.state !== 'strike') ||
       it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
       it.stateSince === undefined || it.until === undefined) return;
   const cut = point ? '/enemy_la8_the_dawn_archon' : '/enemy_la8_the_dawn_archon_phase3';
-  if (!key.endsWith(cut + (tell ? '_tell' : '_strike')) && !(lift && key.endsWith(cut))) return;
+  if (!key.endsWith(cut + (tell ? '_tell' : '_strike'))) return;
   const now = sink.now ?? it.stateSince;
   const age = now - it.stateSince, left = it.until - now;
   if (age < 0 || left <= 0) return;
@@ -142,29 +173,6 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
     facet(.022, length-.074, width*.28, -.006, ivory);
   }
 
-  if (terrace) {
-    // The common strike cut carries one wing high. Plant both outer
-    // flights at impact, then raise only the one whose floor has gone.
-    // For a gate-aligned pair the lower painted wing is the near one.
-    const across = Math.cos(axis);
-    const held = Math.abs(across) < .001 ? -Math.sign(Math.sin(axis)) : Math.sign(w)*Math.sign(across);
-    const fold = lift ? (still ? .5 : ease(t)) : 0;
-    for (const side of [-1, 1]) {
-      const raised = lift && side !== held;
-      const root = side < 0 ? .29 : .69, v = .45;
-      const dy = (v-1)*h;
-      const k = bend && bend.from !== bend.to ? clamp((dy-bend.from)/(bend.to-bend.from)) : 0;
-      // Compensate the leaning shoulder so the two tips share a foot line.
-      const drop = -((root-.5)*w*s + dy*c + k*(bend?.dy ?? 0))/h;
-      for (let i = 2; i >= 0; i--) {
-        const out = side*(.30+.10*i);
-        const down = raised ? -.29+.14*i : drop-.04-.055*i;
-        const angle = Math.atan2(down, out)-Math.sign(w)*rot;
-        blade(root, v, angle, Math.hypot(out, down)*(1-.78*fold), .12, false);
-      }
-    }
-    return;
-  }
 
   if (point) {
     // The grip follows the cut, but the point must level along the locked

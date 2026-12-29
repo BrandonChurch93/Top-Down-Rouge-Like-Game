@@ -33,7 +33,7 @@ import { commandGlove, paintHuntHand, paintWolfCount } from '../wolf-count';
 import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
-import { archonAttack } from './archon-attack';
+import { archonAttack, terraceWings } from './archon-attack';
 import { baronAttack } from './baron-attack';
 import { cargoLA2 } from './cargo-la2';
 import { cargoLA3 } from './cargo-la3';
@@ -792,6 +792,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
   if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
   if ((openBoss && !dead && overturnedRoller(item, sink, key, x, y, w, h, tint, alpha)) ||
+      (item.card === 'R8' && terraceWings(item, sink, key, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
       (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
