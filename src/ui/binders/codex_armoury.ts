@@ -444,10 +444,15 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
   if (detail === null) return;
   const notice = named([detail], 'revealed');
   if (notice !== null) {
+    const label = named([notice], 'revealed words');
     if (chosen !== null && view.revealed.includes(chosen)) {
       delete notice.hidden;
-      const label = named([notice], 'revealed words');
-      if (label !== null) label.text_key = view.bought.includes(chosen) ? 'menu.loadout.owned' : 'menu.codex.found_on_sale';
+      if (view.bought.includes(chosen)) setText(label, `${words('menu.loadout.owned')}. Pick when offered at Level Up.`);
+      else if (label !== null) label.text_key = 'menu.codex.found_on_sale';
+    } else if (chosen !== null && sectionOf(chosen) === 'relic' && evolvesOf(chosen).some(id => view.revealed.includes(id))) {
+      // The linked relic comes from the hand, not the weapon's shop.
+      delete notice.hidden;
+      setText(label, 'Pick this relic when offered at Level Up.');
     } else notice.hidden = true;
   }
   // A tile the file composed dark and one it composed lit, as they stand before any is changed: what a link wears by.
