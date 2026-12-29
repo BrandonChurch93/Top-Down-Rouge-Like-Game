@@ -3,6 +3,7 @@ import { kitCardNumber, kitNumber, settingNumber } from '../data/index';
 import { TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import { ticksOf, type State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
+import { FLAG } from './sheets/words';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
 const ink = 0x1b101a, rust = 0x983f19, ochre = 0xe8942e, bone = 0xffe4af;
@@ -35,6 +36,24 @@ function cap(sink: WorldSink, x: number, y: number, r: number, angle: number, cr
       sink.add('box', x + u*r, y - .37*r, .36*r, wide, 1.92, colour, 1);
       sink.add('box', x + u*r, y - .10*r, .32*r, wide, 1.17, colour, 1);
     }
+  }
+}
+
+// The small caps push out of the moss on the first entry key and tuck
+// under the hem as the skirts unfold. No growth circles or trample buds.
+export function duchessHem(it: WorldItem, sink: WorldSink, front: boolean): void {
+  if (it.stateSince === undefined || it.until === undefined || it.until <= it.stateSince || sink.now === undefined) return;
+  const t = (sink.now - it.stateSince) / (it.until - it.stateSince);
+  if (t < 0 || t >= 1) return;
+  const still = it.flags & FLAG.reduceMotion;
+  const rise = still ? 1 : Math.min(1, t * 4);
+  const fold = still ? 0 : Math.max(0, Math.min(1, 2 * t - .75));
+  const radius = it.size * (1.27 - .46 * fold);
+  for (let i = 0; i < 6; i++) {
+    const a = (i + .5) * Math.PI / 6 + (front ? 0 : Math.PI);
+    const r = it.size * (i % 2 ? .16 : .2) * rise * (1 - fold);
+    if (r > 0) cap(sink, it.x + radius * Math.cos(a), it.y + .34 * radius * Math.sin(a) - .7 * r,
+      r, .2 * Math.cos(a));
   }
 }
 

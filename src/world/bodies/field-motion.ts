@@ -6,6 +6,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
+import { duchessHem } from '../glade-bomb';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { paintRackVent } from '../mire-bomb';
 import { crackedShoulder } from './vulnerable-la6';
@@ -746,7 +747,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const fists = key.slice(0, -5) + (quiet || beat % 1 >= .4 ? '_strike' : '_tell');
     if (frameInfo(fists)) key = fists;
   }
+  const rising = active && item.state === 'entry' && item.look === 'enemy_la7_spore_duchess';
+  if (rising) duchessHem(item, sink, false);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
+  if (rising) duchessHem(item, sink, true);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
