@@ -27,6 +27,8 @@ try {
     const page = await context.newPage();
     await page.addInitScript(deny => {
       window.denied = deny;
+      // Test the request even where the browser suppresses native UI.
+      window.wouldWarn = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
       const store = window.localStorage;
       Object.defineProperty(window, 'localStorage', { get() {
         if (window.denied) throw new DOMException('Denied', 'SecurityError');
@@ -40,8 +42,7 @@ try {
     await page.waitForFunction(() => window.player);
     return page;
   };
-  // Test the request itself, even where the browser suppresses native UI.
-  const warns = page => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+  const warns = page => page.evaluate(() => window.wouldWarn());
   const context = await browser.newContext();
   const page = await open(context, true);
   assert.equal(await page.evaluate(() => player.saves.status()), 'cannotSave');
@@ -73,7 +74,57 @@ try {
   await ride.evaluate(() => { window.denied = false; });
   assert.equal(await ride.evaluate(async () => (await player.saves.retry()).saved), true);
   assert.equal(await warns(ride), false, 'ride saved after Retry');
+  assert.deepEqual(await ride.evaluate(() => {
+    const { saves, game } = player;
+    void saves.checkpoint(game.core.state(), 'pause');
+    return [saves.hasPendingWrites(), window.wouldWarn()];
+  }), [true, false], 'ordinary checkpoint');
   await ride.close();
+
+  const shop = await open(await browser.newContext(), false);
+  const price = await shop.evaluate(async () => {
+    const { saves, game: { core } } = player;
+    const cost = core.data.number('price_starter_weapon');
+    await saves.changeAccount(a => { a.gold = 2 * cost; a.settings.show_mount_health_bar = false; });
+    core.openScreen('title', 'returning_main');
+    for (const id of ['menu.title.main_menu', 'menu.main.store', 'menu.store.item.knight_lance', 'menu.store.buy']) {
+      if (core.act(id) === 'none') throw new Error(id);
+    }
+    await saves.retry();
+    return cost;
+  });
+  const purchase = await shop.evaluate(async () => {
+    const { saves, game: { core } } = player;
+    const locks = navigator.locks;
+    // Block the ordinary setting write, not the purchase or its store.
+    let release;
+    const waiting = new Promise(entered => {
+      locks.query = () => new Promise(resolve => {
+        delete locks.query;
+        release = () => resolve(locks.query());
+        entered();
+      });
+    });
+    const pending = saves.setSetting('show_mount_health_bar', false);
+    await waiting;
+    const unchanged = window.wouldWarn();
+    core.act('menu.store.buy.confirm');
+    const result = { unchanged, status: saves.status(), gold: saves.account().gold,
+      lance: saves.account().unlocks.weapons.includes('knight_lance'), warned: window.wouldWarn() };
+    release();
+    await pending;
+    await saves.retry();
+    return result;
+  });
+  assert.deepEqual(purchase, { unchanged: false, status: 'saved', gold: price, lance: true, warned: true });
+  assert.equal(await warns(shop), false, 'purchase committed');
+  await shop.reload();
+  await shop.waitForFunction(() => window.player);
+  assert.deepEqual(await shop.evaluate(() => {
+    const a = player.saves.account();
+    return [a.gold, a.unlocks.weapons.filter(id => id === 'knight_lance').length];
+  }), [price, 1], 'one debit, one weapon after reload');
+  await shop.close();
 
   const update = await open(await browser.newContext(), true);
   await update.evaluate(() => {
