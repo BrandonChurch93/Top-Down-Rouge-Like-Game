@@ -20,7 +20,7 @@ import { cinderAsh, cinderFall } from './cinder-fall';
 import { ettinChunk } from './ettin-chunk';
 import { comingRidge, packedRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
-import { bileFade, lingeringBile } from './lingering-bile';
+import { BILE, bileFade, lingeringBile } from './lingering-bile';
 import { trollBileTell } from './troll-bile';
 import { shatterShards } from './shatter-shards';
 import { hailTell } from './hail-tell';
@@ -413,8 +413,11 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else if (!live && it?.mark === 'mooring' && card.kind === 'round' && !card.hole) {
-    // Each gas pocket closes from the fixed rim on its own warning clock.
+  else if (!live && it && (it.mark === 'mooring' || (it.mark === 'patch' && it.card === BILE)) &&
+      card.kind === 'round' && !card.hole) {
+    // Gas pockets and Lingering Bile close from the fixed rim. Keep
+    // the advancing line above the bubbles even at the pool's centre.
+    if (it.card === BILE) lingeringBile(it, sink);
     const progress = p < 1 && it.flags & REDUCE_MOTION_BIT ? chevronStep(p) : p;
     const outer = card.r + under;
     const inner = Math.max(w.pale + w.surround, outer * (1 - diskShare(progress)));
@@ -1745,7 +1748,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     }
     if (!spent) cinderFall(it, into);
     if (!spent && it.card === 'Two-Head Quarrel') ettinChunk(it, into);
-    lingeringBile(it, into);
+    if (patch) lingeringBile(it, into);
     shatterShards(it, into);
     paintRocRoll(it, into);
     firstLightTicks(it, card, into, n, w);
