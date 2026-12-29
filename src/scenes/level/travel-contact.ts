@@ -1,3 +1,5 @@
+import { bombardierOwn } from '../../sim/boss/bombardier';
+import { SNAG_KEY, snagOwn } from '../../sim/boss/bombardier-la8';
 import { RUNNER_KEY, runnerOwn } from '../../sim/boss/runner';
 import { SKYLORD_KEY, skylordOwn } from '../../sim/boss/skylord';
 import { seenSpent, type BossFight, type Hazard } from '../../sim/contract/index';
@@ -9,7 +11,11 @@ export function travelContact(fight: BossFight | null, h: Hazard): BoardBox | un
   if (!fight || fight.stage !== 'fight' || h.owner !== 'boss' || h.ownerId !== fight.enemyId ||
       h.phase !== 'live' || seenSpent(h) || h.mark?.preview || s.kind !== 'box' || s.w <= 0) return;
 
-  if (h.card === 'R3' && h.attack === 'Wheel and Gore' && fight.own[RUNNER_KEY]) {
+  if (fight.own[SNAG_KEY]) {
+    // Censer Bowl and its reversed haul retain the route ahead of the
+    // weapon. Only the moving band hits; the landing has its own ring.
+    if (h.id !== bombardierOwn(fight).roll.id && h.id !== snagOwn(fight).haul?.id) return;
+  } else if (h.card === 'R3' && h.attack === 'Wheel and Gore' && fight.own[RUNNER_KEY]) {
     const role = runnerOwn(fight);
     if (role.phase !== 'strike' || role.attack !== 'gore' || role.hazards[0] !== h.id) return;
   } else if (fight.own[SKYLORD_KEY]) {
