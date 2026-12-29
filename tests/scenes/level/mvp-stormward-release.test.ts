@@ -86,7 +86,9 @@ it('hands a live catch to Stormward with one closed jaw and the Bell pulse on th
     expect(hits).toMatchObject([{ pos: caught }, { pos: caught }]);
     // The first hit bursts out from the jaw; the second falls on the catch from above.
     expect(hits[0]!.arrowWay).toBeCloseTo(Math.atan2(caught.y - jaw.y, caught.x - jaw.x));
-    expect(hits[1]!.arrowWay).toBeUndefined();
+    expect(hits[1]!.arrowWay).toBeCloseTo(Math.PI / 2);
+    expect(model.list(state, 1).some(q => q.kind === 'spark' && q.x === caught.x && q.y === caught.y &&
+      Math.abs(q.angle - Math.PI / 2) < 1e-6)).toBe(true);
     expect(pictures()).toContainEqual(expect.objectContaining({ name: BELL_PART + '/strike', ...caught }));
     break;
   }
