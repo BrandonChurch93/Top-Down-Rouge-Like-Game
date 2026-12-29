@@ -83,6 +83,32 @@ function patchMiddle(core: Core): { x: number; y: number } {
   return middles[0]!;
 }
 
+it('keeps the four-point FALLEN outline on the live field at the rider’s ground pivot', () => {
+  const core = makeCore('wide', SEED, quietField);
+  core.rideAt(LEVEL);
+  rideUntilHeld(core, -STEER_GRID, 0);
+  const state = core.state()!;
+  state.rider.reviveLeft = settingNumber('revive_charges');
+  state.rider.hp = 0;
+  core.step();
+  expect(core.screen().id).toBe('revive_prompt');
+  const { widthPx, heightPx } = core.layout();
+  const pivot = shareOfView(state, state.rider.pos);
+  const diameter = settingNumber('revive_prompt_ring_across_L') * widthPx / state.view.w;
+  const items = composed(core).items;
+  const ring = items.find(i => i.kind === 'ring' && Math.abs(i.rect.width - diameter) < HAIR);
+  if (!ring || ring.kind !== 'ring') throw Error('missing FALLEN outline on live field');
+  expect(ring.fill).toBeNull();
+  const cx = pivot.x * widthPx, cy = pivot.y * heightPx;
+  expect(ring.rect.x + diameter / 2).toBeCloseTo(cx);
+  expect(ring.rect.y + diameter / 2).toBeCloseTo(cy);
+  const points = items.filter(i => i.kind === 'rect' && i.turn && i.fill?.color === ring.stroke?.color);
+  expect(points).toHaveLength(settingNumber('revive_prompt_ring_points'));
+  for (const { rect } of points) {
+    expect(Math.hypot(rect.x + rect.width / 2 - cx, rect.y + rect.height / 2 - cy)).toBeCloseTo(diameter / 2, 0);
+  }
+});
+
 describe("the FALLEN prompt: the clear patch stands on the rider's ground pivot", () => {
   for (const window of WINDOWS) {
     it(`${window}: in the upper left corner of ${LEVEL} the patch's middle, as a share of the window, is his pivot's share of the view`, () => {
