@@ -1204,7 +1204,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // To undo: `live` of the two rays.
     const t = trimOf(h);
     const split = (side: number, len: number, across: number): Mark => mark({
-      form: 'shot', cls: t ? trimCls(h, t) : cls(h, 1), group: 2, unless: 1, from: 'strike', lay: ticks(n('travel_s')),
+      // Only a clean stop can start the split. Check all rays together against the rider's route then.
+      form: 'shot', cls: t ? trimCls(h, t) : cls(h, 1), group: 2, unless: 1, asks: true, from: 'strike', lay: ticks(n('travel_s')),
       tell: ticks(t ? t.n('trimTell_s') : n('pause_s')), live: ticks(n('split_s')),
       make: (l) => { const u = turn(l.ux, l.uy, side); return shotLaid(l.ox + l.ux * n('travel_L'), l.oy + l.uy * n('travel_L'), u.x, u.y, len, across); },
     });

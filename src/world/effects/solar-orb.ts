@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { views } from '../../data/index';
 import type { Hazard } from '../../sim/contract/types';
 import { paintNumbers } from '../marks/numbers';
+import { FLAG } from '../sheets/words';
 import type { QuarrelFacts } from './shots';
 
 const CARD = 'Sunburst Split-Orb, Sun-Priestess';
@@ -15,7 +16,7 @@ export function solarPause(h: Hazard) {
   if (h.card !== CARD || h.phase !== 'tell' || h.group !== h.id || h.shape.kind !== 'capsule') return null;
   const { x0, y0, x1, y1, r } = h.shape;
   if (r !== sizes.splitShot_L! / 2) return null;
-  return { x: x0, y: y0, size: radius, angle: Math.atan2(y1 - y0, x1 - x0) };
+  return { x: x0, y: y0, size: radius, angle: Math.atan2(y1 - y0, x1 - x0), cross: h.class === 'Hit' };
 }
 
 // Borrow the shot painter's actual placement, shadow, tail and pixel rules.
@@ -63,7 +64,7 @@ export function solarOrb(it: WorldItem, sink: WorldSink, facts: QuarrelFacts | n
   }
 
   // Eight hammered teeth round an amber lens. While stopped the meridian
-  // opens across the locked pair, then two facets point down those lanes.
+  // opens across each locked pair, then the facets point down those lanes.
   const axis = held ? f.way : f.way + Math.PI / 2;
   for (let i = 0; i < 8; i++) {
     const a = axis + i * Math.PI / 4;
@@ -71,14 +72,16 @@ export function solarOrb(it: WorldItem, sink: WorldSink, facts: QuarrelFacts | n
       0.54 * r, 0.45 * r, a, i % 2 ? amber : light, 1);
   }
   shell(r * 0.57, ink);
-  shell(r * 0.46, amber);
+  shell(r * 0.46, n.palette.core);
   sink.add('disc', x - 0.1 * r, y - 0.1 * r, r * 0.24, r * 0.24, 0, light, 1);
-  if (held && it.t >= 1 / 3) {
-    sink.add('box', x, y, r * 0.23, r * 1.76, axis, ink, 1);
-    sink.add('box', x, y, r * 0.1, r * 1.55, axis, n.palette.bright, 1);
+  const pairs = it.flags & FLAG.veteran ? 2 : 1;
+  for (let i = 0; held && it.t >= 1 / 3 && i < pairs; i++) {
+    const way = axis + i * Math.PI / 2;
+    sink.add('box', x, y, r * 0.23, r * 1.76, way, ink, 1);
+    sink.add('box', x, y, r * 0.1, r * 1.55, way, n.palette.bright, 1);
     if (it.t >= 2 / 3) for (const sign of [-1, 1]) {
-      sink.add('tri', x + sign * c * 0.53 * r, y + sign * s * 0.53 * r,
-        0.82 * r, 0.74 * r, axis + (sign < 0 ? Math.PI : 0), light, 1);
+      sink.add('tri', x + sign * Math.cos(way) * 0.53 * r, y + sign * Math.sin(way) * 0.53 * r,
+        0.82 * r, 0.74 * r, way + (sign < 0 ? Math.PI : 0), light, 1);
     }
   }
   return true;

@@ -7808,6 +7808,7 @@ export class SceneModel {
         orb.card = h.card;
         orb.form = 'tell';
         orb.angle = sun.angle;
+        if (sun.cross) orb.flags |= FLAG.veteran;
         orb.t = this.toldShare(h, null, now, a);
         continue;
       }
