@@ -38,6 +38,18 @@ const swing: Record<string, Stroke | undefined> = {
   LA2: swingLA2, LA3: swingLA3, LA4: swingLA4,
   LA5: swingLA5, LA6: swingLA6, LA7: swingLA7, LA8: swingLA8,
 };
+// In span units, cutting() tests a square around the frame's half-diagonal.
+// Reserve the square's corners and any sideways travel of a tilted hitch.
+function chestFit(offset: number, width: number, height: number, tilt = 0) {
+  return { offset, inset: Math.hypot(width, height) / Math.SQRT2 + 2 * offset * Math.sin(tilt / 2) };
+}
+const railFit: Record<string, { offset: number; inset: number } | undefined> = {
+  LA2: chestFit(.07, .67, .46, .26),
+  LA3: { offset: .099, inset: .53 },
+  LA4: chestFit(.194, .38, .202, .27),
+  LA6: chestFit(.15, .52, .276),
+  LA7: { offset: .14, inset: .38 },
+};
 const hook: Record<string, Stroke | undefined> = {
   LA1: hookLA1, LA2: hookLA2, LA3: hookLA3, LA4: hookLA4,
   LA5: hookLA5, LA6: hookLA6, LA7: hookLA7, LA8: hookLA8,
@@ -108,15 +120,13 @@ export function contact(it: WorldItem, card: Card, sink: WorldSink): void {
   const side = artist === hookLA1 ? it.facing : 1;
   let angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
   const ring = it.paintCut?.ring;
-  if ((artist === swingLA7 || artist === swingLA3) && ring) {
+  const fit = ring && swingLand && it.card === 'R4' ? railFit[swingLand] : undefined;
+  if (fit && ring) {
     // Sweep only the part of the locked arc where the chest fits, or
     // it disappears before damage ends when the Runner hugs the rail.
     const dx = ring.x - x, dy = ring.y - y, distance = Math.hypot(dx, dy);
-    const toad = artist === swingLA3;
-    const orbit = reach + (toad ? .099 : .14) * span;
-    // Toadback's packed chest needs room for cutting()'s whole square
-    // around the tilted sprite (.65 wide, .344 high, half-diagonal .368).
-    const inside = ring.r - (toad ? .53 : .38) * span;
+    const orbit = reach + fit.offset * span;
+    const inside = ring.r - fit.inset * span;
     if (distance > 0 && distance + orbit > inside) {
       const cosine = (distance * distance + orbit * orbit - inside * inside) / (2 * distance * orbit);
       const arc = Math.acos(Math.min(1, cosine));
