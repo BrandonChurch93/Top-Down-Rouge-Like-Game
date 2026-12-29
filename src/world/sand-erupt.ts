@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { Enemy } from '../sim/contract/index';
+import { FLAG } from './sheets/words';
 
 export const SAND_ERUPT = 'sand-erupt';
 
@@ -64,8 +65,24 @@ export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
     } else {
       sink.add('disc', x, y, a, b, it.angle, dark, .85);
       sink.add('disc', x, y - .08 * scale, a * .89, b * .81, it.angle, mid, 1);
-      if (it.value === 3) sink.add('annulus', x, y, a * .76, b * .72, it.angle, light, .88, .74);
-      else sink.add('disc', x, y - .14 * scale, a * .57, b * .49, it.angle, light, .93);
+      if (it.value === 3) {
+        sink.add('annulus', x, y, a * .76, b * .72, it.angle, light, .88, .74);
+        // The Lurker's bubbles travel only while submerged. At lock the
+        // stationary ridge stays underneath the fixed Fissure instead.
+        if (!seam) {
+          const t = it.flags & FLAG.reduceMotion ? .5 : ((sink.now ?? 0) / 18 + i * .29) % 1;
+          const offset = (i % 2 ? -1 : 1) * b * .35;
+          const bx = x - s * offset, by = y + c * offset;
+          const size = a * (.29 + .36 * t);
+          if (t < .75) {
+            sink.add('disc', bx, by, size, size, 0, dark, 1);
+            sink.add('disc', bx, by, size * .74, size * .74, 0, light, 1);
+            sink.add('disc', bx - size * .22, by - size * .25, size * .28, size * .22, 0, 0xe0eee2, 1);
+          } else {
+            sink.add('annulus', bx, by, size, size * .68, it.angle, light, 4 * (1 - t), .69);
+          }
+        }
+      } else sink.add('disc', x, y - .14 * scale, a * .57, b * .49, it.angle, light, .93);
     }
   }
 }
