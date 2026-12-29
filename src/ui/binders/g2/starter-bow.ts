@@ -13,7 +13,7 @@ const grips: Record<string, readonly [number, number, number, number]> = {
   mount_wingless_drake: [362, 109, .44, -.36],
 };
 
-export function starterBow(ctx: CanvasRenderingContext2D, mount: string, bow: CanvasImageSource): void {
+export function starterBow(ctx: CanvasRenderingContext2D, mount: string, bow?: CanvasImageSource): void {
   const grip = grips[mount];
   if (!grip) return;
   const [x, y, scale, cant] = grip;
@@ -48,6 +48,21 @@ export function starterBow(ctx: CanvasRenderingContext2D, mount: string, bow: Ca
   mask.rect(-142, -211, 228, 432);
   mask.ellipse(0, 0, 17, 18, 0, 0, Math.PI * 2);
   ctx.clip(mask, 'evenodd');
-  ctx.drawImage(bow, -142, -211, 228, 432);
+  if (bow) ctx.drawImage(bow, -142, -211, 228, 432);
+  else {
+    // Trace the same recurved limbs while the item sheet is in flight.
+    // The stock lance belongs to a different starter.
+    const limbs = new Path2D('M69 -202 C100 -108 4 -134 16 -32 L-22 32 C-115 86 -45 166 -132 194');
+    const string = new Path2D('M69 -202 Q-71 -24 -132 194');
+    ctx.lineCap = 'round';
+    for (const [path, width, ink] of [
+      [string, 6, '#160e18'], [string, 2, '#ffe4a0'],
+      [limbs, 21, '#160e18'], [limbs, 14, '#89401a'], [limbs, 5, '#ffc468'],
+    ] as const) {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = width;
+      ctx.stroke(path);
+    }
+  }
   ctx.restore();
 }
