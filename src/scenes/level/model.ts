@@ -5853,6 +5853,10 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (it.look === 'enemy_la3_giant_marsh_leech' && fight?.enemyId === e.id &&
+          fight.own.attack === 'pounce' && fight.pose === 'strike' && typeof fight.own.aim === 'number') {
+        it.angle = fight.own.aim;
+      }
       if (fight?.stage === 'fight' && fight.enemyId === e.id && it.state === 'beat' &&
           it.look === 'enemy_la3_bloodfen_mosquito_queen') {
         const role = skylordOwn(fight), beat = role.inter;
