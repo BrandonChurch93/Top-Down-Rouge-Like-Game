@@ -774,7 +774,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (io === null) return Promise.resolve();
     const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
-    return Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    const taken = Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    // Queue Title first. On loopback the ride's required UI can decode
+    // alongside it, without making Title wait for those images. rest()
+    // joins these same loads, including any still in flight at Enter.
+    if (import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && queue === null) {
+      for (const address of heldIn(register, OVER_RIDE, family(), land(), pageTold)) {
+        if (!textures.has(address) && !faults.includes(address)) void load(io, address);
+      }
+    }
+    return taken;
   };
   const lacks = (addresses: readonly string[]): string[] => {
     if (io === null) return [];
