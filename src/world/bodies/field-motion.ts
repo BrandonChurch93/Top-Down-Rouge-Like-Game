@@ -17,7 +17,7 @@ import { paintRackVent } from '../mire-bomb';
 import { crackedShoulder, forgeBreath } from './vulnerable-la6';
 import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
-import { unburdened } from '../chain-snag';
+import { snagLink, unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
 import { rocTalons } from './release-la4';
 import { overturnedRoller, paintCinderHusk } from '../cinder-husk';
@@ -851,6 +851,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture('props-la7/pillar', gx, gy, .42 * h, .8 * h,
       rot + Math.sign(w) * (Math.PI / 2 - .18), tint, alpha, .5, .5);
   }
+  if (item.snagRoot && openBoss && key.endsWith('_open'))
+    snagLink(item.snagRoot, sink, x, y, w, h, rot);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (rising) duchessHem(item, sink, true);
   if (active && item.look === 'enemy_la7_lantern_courtier') nockLure(item, sink, key, x, y, w, h, rot, alpha, bend);

@@ -22,7 +22,16 @@ export function caughtChainOf(state: State, now: number) {
   if (!body) return null;
   const { x0, y0, x1, y1 } = bombardierOwn(fight).roll;
   return { id: body.id, x: x0 + (x1 - x0) * snagAt, y: y0 + (y1 - y0) * snagAt,
-    x2: body.pos.x, y2: body.pos.y, half: kitCardNumber('Bo2', 'Tell', 'wide_L') / 2 };
+    x2: x0, y2: y0, half: kitCardNumber('Bo2', 'Tell', 'wide_L') / 2 };
+}
+
+// The Bearer can step away during refill. Keep the floor run fixed and
+// take just the last links to the grounded censer on both 198 x 320 cuts.
+export function snagLink(root: { x: number; y: number }, sink: WorldSink,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  const u = (138 / 198 - .5) * w, v = (282 / 320 - 1) * h;
+  links({ ...root, x2: x + u*Math.cos(rot) - v*Math.sin(rot),
+    y2: y + u*Math.sin(rot) + v*Math.cos(rot) }, sink);
 }
 
 // A hit spends the once-only hazard, not the pull. Follow the surviving
