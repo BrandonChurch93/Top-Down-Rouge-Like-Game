@@ -103,6 +103,23 @@ export function contact(it: WorldItem, card: Card, sink: WorldSink): void {
   // The Boar's packed cut descends on either side. Mirror its travel and
   // bevel together about the locked cone, never about the moving rider.
   const side = artist === hookLA1 ? it.facing : 1;
-  const angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
+  let angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
+  const ring = it.paintCut?.ring;
+  if (artist === swingLA7 && ring) {
+    // The Hob runs along the rim. Sweep only the part of the locked arc
+    // where the silver case fits, or it disappears before damage ends.
+    const dx = ring.x - x, dy = ring.y - y, distance = Math.hypot(dx, dy);
+    const orbit = reach + .14 * span; // centre of the case beyond its last link
+    const inside = ring.r - .38 * span;
+    if (distance > 0 && distance + orbit > inside) {
+      const cosine = (distance * distance + orbit * orbit - inside * inside) / (2 * distance * orbit);
+      const arc = Math.acos(Math.min(1, cosine));
+      const delta = Math.atan2(dy, dx) - card.dir;
+      const inward = Math.atan2(Math.sin(delta), Math.cos(delta));
+      const start = Math.max(margin - card.half, inward - arc);
+      const end = Math.min(card.half - margin, inward + arc);
+      if (end > start) angle = card.dir + start + t * (end - start);
+    }
+  }
   artist(sink, x + Math.cos(angle)*reach, y + Math.sin(angle)*reach, angle, span, t, side);
 }
