@@ -235,6 +235,7 @@ export function phaseAttacks(id: string): string[][] {
 
 const TILE = 'tile ';
 const UNMET = 'unmet ';
+const ESCAPED_ART = 'escaped Runner silhouette';
 const BODY = /(enemy_[a-z0-9_]+)/;
 /** The body a picture shows: the body of the catalogue its file is named by (a picture's file may add its size or its phase to the id). */
 export function bodyOf(picture: string | null): string | null {
@@ -826,7 +827,7 @@ function veil(elements: LayoutElement[], opened: string, escapedRunner: boolean)
     const pictures = kids(tile).filter((k) => k.picture !== undefined && ART.test(k.picture)) as Loose[];
     for (const k of pictures) {
       k.picture = (k.picture as string).replace(ART, `${opened}.webp`);
-      k.name = escapedRunner ? 'escaped Runner silhouette' : `${head}${PICTURE_END}${PICTURE_END}`;
+      k.name = escapedRunner ? ESCAPED_ART : `${head}${PICTURE_END}${PICTURE_END}`;
       k['darken'] = SILHOUETTE.darken;
     }
     tile.name = `${TILE}${head}${PICTURE_END}`;
@@ -935,6 +936,13 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
       const name = nameIn(to);
       if (name !== undefined && look.style !== undefined) name.style = look.style;
     }
+  }
+  // Match the locked detail after a Runner gets away. Use the final land's
+  // tile IDs, not the template's, and leave unseen bodies and true kills alone.
+  if (view.escaped) for (const { tile, id } of tilesOf(elements)) {
+    if (!isDark(tile) || (view.escaped[id] ?? 0) <= 0 || !isRunner(id)) continue;
+    const art = kids(tile).find(k => k.picture !== undefined);
+    if (art) art.name = ESCAPED_ART;
   }
   const reopened = !locked && entry !== null && sample !== null && entry !== sample;
   if (reopened) retarget(elements, sample, entry);
