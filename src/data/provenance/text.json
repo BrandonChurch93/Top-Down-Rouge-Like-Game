@@ -12990,6 +12990,24 @@
     "source": "pick",
     "status": "PICK"
   },
+  "run.result.refused_head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Missing results heading",
+    "line": 25,
+    "pick": "PICK: distinguish an ended ride from a failed start.",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "run.result.refused_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Missing results notice",
+    "line": 26,
+    "pick": "PICK: describe the missing screen without promising a save.",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.result.retry": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

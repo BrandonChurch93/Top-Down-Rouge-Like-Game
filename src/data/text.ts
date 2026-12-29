@@ -803,6 +803,8 @@ export type TextKey =
   | "run.result.main_menu"
   | "run.result.mount_won"
   | "run.result.purse"
+  | "run.result.refused_head"
+  | "run.result.refused_notice"
   | "run.result.retry"
   | "run.result.survival_bonus"
   | "run.result.time"

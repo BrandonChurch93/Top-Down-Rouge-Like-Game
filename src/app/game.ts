@@ -2034,7 +2034,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && [...lifts.sources()].every(code => PAD_SOURCES.includes(code)) && forms.state(lay.family, pct) === 'held';
     // The fitted owner must still decide from its own unmodified binding.
     let stockHand: LayoutFile | undefined;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad,
+    let laid = plated ? plateView(whole, core.under().id, core.formRefused()) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad,
       fades || troubled ? false : driven ? 'driven' : stock => { stockHand = stock; });
     if (!plated && !core.fixed() && padThere && lastDevice === 'pad' && lay.family === 'computer'
         && (screen.id === 'land_view' || screen.id === 'loadout' || screen.id === 'victory' || screen.id === 'defeat'
