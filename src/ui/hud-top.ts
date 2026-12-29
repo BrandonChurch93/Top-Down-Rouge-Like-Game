@@ -402,6 +402,33 @@ export function blockPieceOf(el: LayoutElement): BlockPiece | undefined {
 
 const blockTold = new WeakMap<LayoutFile, WeakMap<WindowLayout, HudRect[]>>();
 
+// The Seraph perches directly behind the desktop clock after its northbound swoop.
+// Dock for the whole encounter, not just while its wings cross a plate. Keep the
+// carried layout intact: both the binder and the occlusion test read this version.
+const seraphBars = new WeakMap<LayoutFile, LayoutFile>();
+export function flightBar(file: LayoutFile, state: State): LayoutFile {
+  if (file.shape !== 'computer' || state.boss?.card !== 'Seraph of the Long Watch') return file;
+  const cached = seraphBars.get(file);
+  if (cached) return cached;
+  const elements = file.elements.map(el => {
+    if (!el.box) return el;
+    const [x, y, w, h] = el.box as [number, number, number, number];
+    // Reference desktop units: left of the flight path, just past the vitals.
+    if (/^clock\b/.test(el.name)) return { ...el, pin: 'top_left', box: [x - 304, y, w, h] };
+    const piece = blockPieceOf(el);
+    if (piece !== 'bossName' && piece !== 'bossBar') return el;
+    // Centre the full-size name below the counters and Pause. Scale the frame,
+    // its well and the Dread backing together about the top middle of the bar.
+    const scale = piece === 'bossBar' ? .864 : 1;
+    const box = [1615 + (x - 960) * scale, 199.5 + (y - 169.5) * scale, w * scale, h * scale];
+    const children = el.children?.map(child => child.box ? { ...child, box: child.box.map(n => n * scale) } : child);
+    return { ...el, pin: 'top_right', box, children };
+  });
+  const docked = { ...file, elements };
+  seraphBars.set(file, docked);
+  return docked;
+}
+
 /**
  * The pieces of the block as rectangles of the window, each side as its SHARE of the window (x and w of its
  * width, y and h of its height, from the upper left corner, y down): each the union of its laid pieces' boxes
