@@ -491,6 +491,54 @@ it('aims the first revived Lance from a new drag after Rise, with the riding thu
   throw Error('No revived Lance strike');
 });
 
+it('takes a new aim inside the departing Collect button while the left thumb keeps riding', async () => {
+  const { c, game, saves, frame, send, point } = await sideways(true);
+  const { firstRideStart, buildModules, createSim } = await import('../../src/sim/index');
+  const start = firstRideStart();
+  start.firstRun = false;
+  start.loadout.starter = 'knight_lance';
+  await saves.retry();
+  await game.draw(); frame();
+  game.startRun(start, SEED, c.capRow());
+  await game.draw();
+  const s = c.state()!, rider = s.rider;
+  const { modules, ctx } = createSim(start, SEED, c.capRow(), buildModules());
+  for (let i = 0; i < handLimit() && s.clock.tick < 15; i++) frame();
+  send('down', 10, [155, 340]); send('move', 10, [230, 340]);
+  send('down', 11, [770, 340]); send('move', 11, [685, 340]);
+  for (let i = 0; i < 12; i++) frame();
+  expect(rider.faceToldDir).toEqual({ x: -1, y: 0 });
+  modules.chests.drop(s, ctx, { x: rider.pos.x + 1, y: rider.pos.y }, 'elite');
+  for (let i = 0; i < 500 && !game.controls().some(t => t.id === 'run.chest.collect' && t.enabled); i++) frame();
+  const chest = s.run.overlay;
+  if (chest?.kind !== 'chest' || chest.stage !== 'summary') throw Error('Expected a chest summary');
+  for (let i = 0; i < 60 && s.run.gateTick <= chest.inputFrom; i++) frame();
+  send('up', 11, [685, 340]);
+  const collect = point('run.chest.collect');
+  send('down', 12, collect); send('up', 12, collect);
+  expect(c.closeOwed()).toBe(true);
+  const before = s.clock.tick, x = rider.pos.x;
+  const [cx, cy] = collect;
+  send('down', 13, [cx + 70, cy]);
+  send('move', 13, [cx + 70, cy - 15]);
+  send('move', 13, [cx + 70, cy - 95]);
+  frame();
+  expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
+  expect(rider.pos.x).toBeGreaterThan(x);
+  expect(rider.faceToldDir).toEqual({ x: 0, y: -1 });
+  for (let i = 0; i < 120; i++) {
+    const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+    if (lane?.kind === 'capsule') {
+      expect(rider.vel.x).toBeGreaterThan(0);
+      expect(lane.x1).toBeCloseTo(lane.x0);
+      expect(lane.y1).toBeLessThan(lane.y0);
+      return;
+    }
+    frame();
+  }
+  throw Error('No new Lance strike after Collect');
+});
+
 it('takes both new drags on the first step out of the chest summary', async () => {
   const { c, game, saves, frame, send, point } = await sideways(false);
   const { firstRideStart } = await import('../../src/sim/index');

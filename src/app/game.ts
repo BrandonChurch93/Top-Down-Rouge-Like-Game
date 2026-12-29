@@ -4118,6 +4118,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const win = core.window();
+    // Collect already owns its press. A second landing on the departing
+    // button belongs to the aim stick, not another chest command.
+    if (e.pointerType === 'touch' && under?.id === 'run.chest.collect' && closingChest()
+        && p.x >= win.width / 2 && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
+      if (carriedPromptAim !== null && thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
+      carriedPromptAim = null;
+      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+      return;
+    }
     // The final flight still draws card hits over the aim zone. A fresh
     // second thumb can start there, but never across a queued hand swap.
     if (e.pointerType === 'touch' && under?.id.startsWith('card:') && p.x >= win.width / 2
@@ -4448,11 +4457,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // just that contact; a thumb still on its stick keeps its anchor.
     if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId)) {
       const kind = core.state()?.run.overlay?.kind;
-      if ((kind === 'chest' && controlAt(p, true)?.id === 'run.chest.collect') ||
-          (kind === 'revive' && controlAt(p, true)?.id === 'run.revive.rise' &&
-            // A fresh aim anchored on the field after Rise was accepted
-            // can cross the old button before the next combat frame.
-            !(closingRise() && thumbs.aims() === e.pointerId && carriedPromptAim !== e.pointerId))) {
+      // A fresh aim after acceptance can cross the old button before
+      // the next combat frame. The original approach is still spent.
+      const freshAim = thumbs.aims() === e.pointerId && carriedPromptAim !== e.pointerId;
+      if ((kind === 'chest' && controlAt(p, true)?.id === 'run.chest.collect' && !(freshAim && closingChest())) ||
+          (kind === 'revive' && controlAt(p, true)?.id === 'run.revive.rise' && !(freshAim && closingRise()))) {
         thumbWire.lifted(e.pointerId);
         return;
       }
