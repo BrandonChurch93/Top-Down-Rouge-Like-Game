@@ -209,6 +209,9 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
 
   /** The pose of the form the item asks (STRONGER, PLAIN): `strong`, the item says the stronger picture. */
   const formed = (pose: BigPose, strong: boolean): BigPose => {
+    // The last Roar tell lives on its own sheet. Hold the preceding lift
+    // during repair so the body, outline and carried fist use the same key.
+    if (pose.frame === 'roar-tell-3') return { ...pose, plain: 'roar-tell-2' };
     const [of, nth] = keyOf(pose.frame);
     const further = STRONGER[of];
     if (further !== undefined) return strong ? { ...pose, frame: `${further}-${nth}`, plain: pose.frame } : pose;

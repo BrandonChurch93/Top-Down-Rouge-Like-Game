@@ -172,6 +172,21 @@ describe('the Warchief\'s painter lays the standard behind his body, in his fist
     expect(item.y - y).toBeGreaterThan(at.grip);
   });
 
+  it('holds the preceding Roar lift until the last tell sheet returns', () => {
+    let missing = true;
+    const paint = warchiefPainter(body, standard, name => missing && name.endsWith('roar-tell-3') ? null : book(name));
+    const now = tellAt(3) + 1, item = telling(roar);
+    const draw = () => {
+      const { calls, sink } = sinkOf(now);
+      paint(item, sink);
+      return calls.map(c => c.frame);
+    };
+    const key = standardKeyAt(standard, now)!;
+    expect(draw()).toEqual([SHADOW_FRAME, `${S}/${key}`, `${S}/edge-${key}`, `${P}/roar-tell-2`, `${P}/edge-roar-tell-2`]);
+    missing = false;
+    expect(draw()).toEqual(lay(item, now).map(c => c.frame));
+  });
+
   it('is shaken about his fist while it is lifted: to both sides, by the plan\'s whole lean at the most, and never still for a hold', () => {
     const turns: number[] = [];
     for (let now = T0; now < T0 + clips.times.hold; now++) turns.push(shakeAt(now, clips.times.hold));
