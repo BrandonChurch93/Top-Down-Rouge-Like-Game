@@ -10,6 +10,13 @@ Use the same browser and profile each time. Saves live in that browser, not in t
 
 When finished, return to Terminal and press Control-C. To play again, double-click the launcher.
 
+## Back up campaign progress
+
+1. If the browser can’t save, choose Export code on the warning, then Download before closing the tab. If copying fails under Settings → Save → Export Save Code, choose Download there instead.
+2. Check Downloads for `Dusk-Knight-campaign.txt`. Keep it private. It saves campaign progress only, not an unfinished ride.
+3. To restore, choose the gear on the title screen → Save → Import Save Code. Click the paste box, choose Open File, select the backup, then choose Continue.
+4. Check the preview. Choose Import only if you want to replace the current browser save with this backup.
+
 ## Optional local sound
 
 1. Make a copy of a track and rename the copy to a cue ID below, keeping its real extension. For example, use `S001.mp3` for the first land or `S027.wav` for the menus. The player accepts MP3, WAV, M4A, OGG and FLAC if your browser can decode them.
