@@ -333,7 +333,7 @@ function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, tol
       ...(kind === undefined || element === undefined ? [] : [lineOf(kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
     ],
     // Every stat line of the pick (src/ui/card-lines.ts: the plan's own lines of this rank).
-    bodyLines(c.kind, c.item, c.rank, state.meta.level.land, state.build.derived.goldMult).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
+    bodyLines(c.kind, c.item, c.rank, state.meta.level.land, state.build.derived.goldMult, state.gold.collected).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
     // THE STAGE CARD, WHOLE (the lead's ruling of Dec 6, 2026, 12:19 PM MT; game-plan/GAME-PLAN-text.md l.981:
     // "the stage name and one line [...], never a health number (LR56). The stage word sits above the name"):
     // under a rule of the card's own, the stage word, the stage's name, its one line.

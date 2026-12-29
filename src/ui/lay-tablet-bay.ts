@@ -63,7 +63,7 @@ function bayStrip(source: LayoutFile, state: State, ui: RunUiFacts, x: number, y
       : { key: 'run.card.rank_change', vars: { from: rank - 1, to: rank } });
     const element = kind === 'weapon' && item !== null ? factsOf(item)?.element : undefined;
     if (element !== undefined) head.push(key('card.element.' + element.toLowerCase()));
-    body.push(...bodyLines(kind, item, rank, state.meta.level.land, state.build.derived.goldMult));
+    body.push(...bodyLines(kind, item, rank, state.meta.level.land, state.build.derived.goldMult, state.gold.collected));
     if (!body.length) return null;
     const partner = partnerLine(kind, item), mount = cardTold(state, card).mount;
     if (mount) {
