@@ -68,11 +68,12 @@ it('PC150 Blight control: empty click then hovered pick flies to W2', () => ride
 it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => ride(false));
 
 it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
+it('counts only free mouse travel after Escape leaves Pause with A held', () => ride('escape'));
 it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 
-async function ride(bare: boolean | 'resume' | 'rise' | 'collect') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'rise' | 'collect') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -194,9 +195,14 @@ async function ride(bare: boolean | 'resume' | 'rise' | 'collect') {
       const resume = async () => {
         key('Escape'); frame(); key('Escape', 'keyup'); frame();
         await saves.retry(); frame();
-        const button = sink.rendered!.controls.find(k => k.id === 'run.pause.resume' && k.enabled)!.hit;
+        const id = bare === 'escape' ? 'run.pause.settings' : 'run.pause.resume';
+        const button = sink.rendered!.controls.find(k => k.id === id && k.enabled)!.hit;
         const x = cx(button), y = cy(button);
         pointer('move', x, y); frame();
+        if (bare === 'escape') {
+          key('Escape'); key('Escape', 'keyup');
+          return;
+        }
         pointer('down', x, y); pointer('up', x, y);
       };
       await resume();
@@ -210,7 +216,7 @@ async function ride(bare: boolean | 'resume' | 'rise' | 'collect') {
       expect(state.rider.pos.x).toBeLessThan(0);
       expect(state.rider.facing).toBe(1);
       key('KeyA', 'keyup'); frame();
-      // An already active mouse must not aim at the left-hand Resume button.
+      // An already active mouse must not aim at the parked menu control.
       await resume();
       frame(); frame();
       expect(state.run.pause).toBeNull();
