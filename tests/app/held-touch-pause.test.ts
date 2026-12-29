@@ -3,6 +3,8 @@
 import '../ui/fit/limit-loop';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { settingNumber } from '../../src/data/index';
+import { factsOf } from '../../src/sim/weapons/recipes';
 import type { Composed } from '../../src/ui/compose';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
@@ -146,6 +148,63 @@ async function ride() {
   return { game, c, live, frame, key, press, tap, finger, move, lift, log, current, zero, lean, dead,
     pad: (x: number | null) => { axis = x; frame(); } };
 }
+
+it.each(['card:0', 'run.chest.not_now'])('interrupted recipe choice: %s waits for restoration and returns both thumbs', async action => {
+  const { game, c, frame, tap, finger, current, zero, lean } = await ride();
+  try {
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800 - lean);
+    frame();
+    const s = c.state()!, weapon = s.build.weapons[0]!;
+    const { relic } = factsOf(weapon.item)!;
+    weapon.rank = settingNumber('rank_cap');
+    s.build.relics.push({ item: relic, rank: 1, form: 'base', since: s.clock.tick, own: {} });
+    s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
+    const waitFor = (id: string) => {
+      for (let i = 0; i < 500; i++) {
+        if (game.controls().some(k => k.id === id && k.enabled) && s.run.overlay?.kind === 'chest'
+          && s.run.gateTick > s.run.overlay.inputFrom && !c.ui().chestShow) return;
+        frame();
+      }
+      throw Error('Missing ' + id + ' on ' + game.screen().id);
+    };
+    waitFor(action);
+    expect(game.screen().id).toBe('evolve_fuse_choice');
+    const b = game.controls().find(k => k.id === action && k.enabled)!;
+    sink.change('lost');
+    for (const type of ['pointerdown', 'pointerup']) finger(2, type, b.x + b.width / 2, b.y + b.height / 2);
+    expect(c.holding()).toBe(true);
+    expect(s.run.overlay).toMatchObject({ stage: 'choice', places: [] });
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    if (game.screen().id === 'pause') {
+      await tap('run.pause.resume');
+      await game.draw();
+      frame(); frame();
+    }
+    waitFor(action);
+    await tap(action);
+    if (action === 'card:0') {
+      waitFor('run.evolve.continue');
+      await tap('run.evolve.continue');
+    }
+    waitFor('run.chest.collect');
+    // Not Now arms Collect only after the reward show has finished.
+    for (let i = 0; i <= Math.ceil(settingNumber('card_input_delay_s') / 0.04); i++) frame();
+    await tap('run.chest.collect');
+    frame(); frame();
+    expect(game.screen().id).toBe('hud');
+    expect(weapon.form).toBe(action === 'card:0' ? 'evolved' : 'base');
+    expect(c.replay()!.inputs.filter(i => i.type === 'prompt' && i.prompt === 'chestChoice')).toHaveLength(1);
+    expect(current()).toEqual(zero);
+    expect(s.rider.faceTold).toBeUndefined();
+    finger(1, 'pointermove', 480 - lean, 918);
+    finger(3, 'pointermove', 1450 + lean, 800 - lean);
+    frame();
+    expect({ steer: current().x < 0, aim: s.rider.faceToldDir?.x }).toEqual({ steer: true, aim: 1 });
+  } finally { game.destroy(); }
+});
 
 it('graphics loss on Treasure collection keeps both combat thumbs neutral until fresh drags', async () => {
   const { game, c, frame, tap, finger, current, zero, lean } = await ride();

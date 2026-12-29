@@ -5276,8 +5276,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
-        // An accepted reward can settle into Pause before its next frame. Keep only the combat contacts.
-        letGo(liveHead() || closingPick() || closingChest());
+        // A recipe stays pending; an accepted reward can settle into Pause. Neither owns the combat thumbs.
+        letGo(liveHead() || closingPick() || closingChest() || core.screen().id === 'evolve_fuse_choice');
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);
       });
