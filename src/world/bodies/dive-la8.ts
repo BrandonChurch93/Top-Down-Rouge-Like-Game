@@ -77,10 +77,13 @@ export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
       dx: dx*Math.cos(rot) - dy*Math.sin(rot), dy: dx*Math.sin(rot) + dy*Math.cos(rot) };
   }
   const tell = item.state === 'tell';
+  // The standing fan shares the action cuts' footprint. Regular Dive
+  // carries the air lift even when neither action sheet has arrived.
+  const standing = item.form === 'regular' && key === base;
   if (item.card !== dive || (!tell && item.state !== 'strike') ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       item.deadAt !== undefined || item.stateSince === undefined || item.until === undefined ||
-      key !== base + (tell ? '_tell' : '_strike')) return;
+      (!standing && key !== base + (tell ? '_tell' : '_strike'))) return;
   const age = (sink.now ?? item.stateSince) - item.stateSince;
   const span = item.until - item.stateSince;
   if (age < 0 || age >= span) return;
