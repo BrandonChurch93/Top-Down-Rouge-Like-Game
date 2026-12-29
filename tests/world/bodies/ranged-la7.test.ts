@@ -3,7 +3,7 @@ import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart, makeFixture, STEER_GRID } from '../../../src/sim/index';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import type { EnemyAct } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { rangedLA7 } from '../../../src/world/bodies/ranged-la7';
@@ -100,9 +100,11 @@ it('waits out Glamour, then focuses the lantern on the locked Single Bolt throug
   expect(draw(e.act!, bed.state.clock.tick)).toHaveLength(0);
 }, 15000);
 
-it('burns the Cap-Blight sparks inward until the single live contact, not through its smoke', () => {
+it.each(['standing', 'loaded'])('burns the %s Cap-Blight sparks inward until the single live contact, not through its smoke', mode => {
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
-  hold(pack);
+  const base = 'field-la7/enemy_la7_cap_blight_toadstool';
+  if (mode === 'standing') showSheet(pack, pack.frames[base]!.sheet, true);
+  else hold(pack);
   onTestFinished(() => drop(pack));
   const scene = new SceneModel();
   const { state, ctx, modules } = makeFixture({ modules: buildModules(), start: { level: 'LA7.3' } });
@@ -121,9 +123,25 @@ it('burns the Cap-Blight sparks inward until the single live contact, not throug
     const body = scene.list(state, 1).find(q => q.kind === 'enemy' && q.id === e.id)!;
     const { sink, parts } = recorder(0, state.clock.tick);
     const frames: string[] = [];
-    sink.picture = key => { frames.push(key); };
+    const caps: number[][] = [];
+    sink.picture = (key, px, py, w, h, rot) => {
+      frames.push(key);
+      if (key !== base) return;
+      for (const [u, v] of [[34, 74], [63, 43], [77, 91]] as const) {
+        const a = (u/109-.5)*w, b = (v/192-1)*h;
+        caps.push([px+a*Math.cos(rot)-b*Math.sin(rot), py+a*Math.sin(rot)+b*Math.cos(rot)]);
+      }
+    };
     fieldPainter(body.look)!(body, sink);
-    if (body.state === 'tell') expect(frames).toContain('field-la7/' + e.body + '_tell');
+    if (body.state === 'tell') {
+      expect(frames).toContain(mode === 'standing' ? base : base + '_tell');
+      if (mode === 'standing') {
+        const lit = parts.filter(p => p.shape === 'disc' && p.colour === 0xffea93);
+        expect(lit).toHaveLength(3);
+        for (const [cx, cy] of caps)
+          expect(lit.some(p => Math.hypot(p.x-cx!, p.y-cy!) < .015)).toBe(true);
+      }
+    }
     return parts.filter(p => p.shape === 'diamond' && p.colour === 0xffea93).map(p => p.sx);
   };
   state.rider.steer.x = STEER_GRID;
