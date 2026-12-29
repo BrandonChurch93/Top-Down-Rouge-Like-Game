@@ -922,6 +922,9 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
+      // The slipping wand and crown belong to the struck Queen. Her
+      // death keys must not turn to track the rider like a resting body.
+      if (e.body === 'enemy_la7_the_gloaming_queen' && fight?.enemyId === e.id && fight.pose === 'dying') continue;
       // HELD BY A FREEZE (the keeper's row O3323; the lead's ruling under LR80: "it keeps its side until
       // the thaw"): while the rules show it frozen (Enemy.shown, `frozen` above) no rule of the turn runs
       // for it: not its aim, not the way it is told or thrown, not the rider's side. From the first tick

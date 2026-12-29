@@ -701,7 +701,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const court = item.card === 'G8' && item.look === 'enemy_la7_the_gloaming_queen';
     const plant = court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
       : court && item.state === 'strike' ? 1 : 0;
-    const share = Math.min(length, item.size * 2.45) / s.edge.shadowWL * (1 + .45 * plant);
+    let share = Math.min(length, item.size * 2.45) / s.edge.shadowWL * (1 + .45 * plant);
+    if (finale && item.look === 'enemy_la7_the_gloaming_queen') {
+      // K5 loses the train. Only the bluebell's leaves (about a third
+      // of the cut) cast a shadow in K6, including the post-ring fade.
+      const fold = key.endsWith('_k6') ? 1 : !quiet && key.endsWith('_k5') ? clamp(elapsed / s.finaleStep - 4) : 0;
+      share += (Math.abs(w) / (3 * s.edge.shadowWL) - share) * fold;
+    }
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
