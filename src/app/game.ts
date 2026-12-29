@@ -3289,7 +3289,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.setRideDevice('touch');
   }
 
-  // A stick held through Rise or Collect, or newly landed after Collect, can steer the closing step.
+  // A stick held through Rise or Collect, or newly landed after either, can steer the closing step.
   let promptRider: number | null = null;
   let carriedPickRider: number | null = null;
   let carriedPromptAim: number | null = null;
@@ -4224,22 +4224,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
       carriedPromptAim = null;
     }
-    // Rise can resume combat and fire in the same step.
-    // Accept a new aim anchor before that step, never the button contact
-    // itself or a replacement for the riding thumb.
-    if (e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
-        rising && thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
-      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
-      return;
-    }
-    // Both thumbs can land after Collect or during the last flight, before the next reading
+    // Both thumbs can land after Rise or Collect or during the last flight, before the next reading
     // assigns the stick. Keep the original anchors: waiting would start the
     // stick at the end of the drag and lose the first steer.
-    if (e.pointerType === 'touch' && under === null && (closingPick() || closingChest())) {
+    if (e.pointerType === 'touch' && under === null && (rising || closingPick() || closingChest())) {
       const right = p.x >= win.width / 2;
       if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
                 : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-        if (!right && closingChest()) promptRider = e.pointerId;
+        if (!right && (rising || closingChest())) promptRider = e.pointerId;
         thumbWire.landed(e.pointerId, p.x, p.y, win.height);
         return;
       }
