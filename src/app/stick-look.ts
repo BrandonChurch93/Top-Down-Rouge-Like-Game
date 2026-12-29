@@ -226,12 +226,15 @@ function activeCircles(now: AimNow, viewport?: Viewport): StickCircle[] {
  * family it names no place for (the computer's, with a touch screen), the middle of the stick's zone, as the
  * stick rested everywhere before this. To undo: the first line.
  */
-export function stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout): { x: number; y: number } {
+export function stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout, splitAim = false): { x: number; y: number } {
   const place = touchStickPlace(lay.family);
   if (place === null) return { x: win.width / HALF, y: (stickZoneTop(win.height) + win.height) / HALF };
   const pxPerPt = lay.scale * win.deviceScale;
+  // In split portrait play the right half belongs to aim, including the
+  // old centre. Centre the fixed ring in the movement half instead.
+  const middle = splitAim && lay.family === 'upright_phone' ? win.width / 4 : lay.block.x + lay.block.width / HALF;
   return {
-    x: place.fromLeft_pt === undefined ? lay.block.x + lay.block.width / HALF : lay.block.x + place.fromLeft_pt * pxPerPt,
+    x: place.fromLeft_pt === undefined ? middle : lay.block.x + place.fromLeft_pt * pxPerPt,
     y: lay.block.y + lay.block.height - place.fromBottom_pt * pxPerPt,
   };
 }
