@@ -1632,6 +1632,15 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     }
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
     if (it.backdraftBloom) paintBackdraftBloom(it, into);
+    if (!spent && it.quakeStar && it.form === 'tell') {
+      const { x, y } = it.quakeStar;
+      const light = it.flags & REDUCE_MOTION_BIT ? 1 : .45 + .55 * it.t;
+      for (const angle of [0, Math.PI / 2]) {
+        into.add('diamond', x, y, .60, .19, angle, 0x473523, 1);
+        into.add('diamond', x, y, .50, .12, angle, 0xffcb5b, 1);
+      }
+      into.add('diamond', x, y, .19, .19, 0, 0xfff9d8, light);
+    }
     if (!spent) cinderFall(it, into);
     lingeringBile(it, into);
     shatterShards(it, into);

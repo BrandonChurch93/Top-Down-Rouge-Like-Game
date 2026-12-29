@@ -657,6 +657,7 @@ export interface DrawItem extends BossCues {
   swingLand?: string | undefined;
   contactLand?: string | undefined;
   crestLand?: string | undefined;
+  quakeStar?: { x: number; y: number } | undefined;
   basinArm?: 'stem' | 'back' | 'forth' | undefined;
   liveBox?: BoardBox | undefined;
   liveCapsule?: WorldItem['liveCapsule'];

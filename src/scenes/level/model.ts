@@ -44,6 +44,7 @@ import { digProgress } from '../../sim/enemies/burrower';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { SPORE_BUD } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
+import { solidsOf } from '../../sim/contract/index';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -4173,6 +4174,7 @@ export class SceneModel {
     it.line = true;
     // Only the ground pass carries the attack itself, never either rim pass.
     it.spillLand = it.swingLand = it.contactLand = it.crestLand = undefined;
+    it.quakeStar = undefined;
     it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
     if (!it.lordMark) it.liveBox = undefined;
     // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
@@ -4357,6 +4359,7 @@ export class SceneModel {
     it.swingLand = undefined;
     it.contactLand = undefined;
     it.crestLand = undefined;
+    it.quakeStar = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.lastMoveSpeed = it.lastMoveHeldTicks = undefined;
@@ -5044,6 +5047,20 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
+      if (ringStands && fight?.own['breaker.la8'] && h.owner === 'boss' && h.ownerId === fight.enemyId &&
+          h.card === 'B3' && h.phase === 'tell' && h.shape.kind === 'sector') {
+        // Each diagonal sector owns the next compass gap. Its 40° opening
+        // first fits the card's full 2.1 L escape width at 3.07 L.
+        const sector = h.shape, axis = sector.dir + Math.PI / 4;
+        const solids = solidsOf(state);
+        for (const r of [3.1, 3.85, 4.6, 5.35]) {
+          const x = sector.x + r * Math.cos(axis), y = sector.y + r * Math.sin(axis);
+          if (r > sector.rOuter || Math.hypot(x - ringStands.x, y - ringStands.y) + this.riderR > ringStands.size ||
+              solids.some(s => solidGap(s.shape, x, y) <= this.riderR)) continue;
+          it.quakeStar = { x, y };
+          break;
+        }
+      }
       if (h.owner === 'enemies' && !it.seen) {
         if (h.phase === 'live' && (h.card === 'Erupt, Burrower' || h.card === 'Raking Pair, elite Swarmer' ||
             h.card === 'Braced Shove, elite Heavy Shieldbearer' ||
