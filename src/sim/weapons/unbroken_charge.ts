@@ -3,6 +3,7 @@
 // Smite on couched hits, pierce all, f_unbroken_far_share past the Lance's reach) and the Bulwark's wave and
 // block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
+import { atan2 } from '../../core/math';
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json, JsonObject } from '../contract/index';
 import { ticksOf } from '../contract/index';
@@ -132,13 +133,16 @@ function tick(f: Fire): void {
     const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half)).sort(byNearThenOld(r.pos));
     strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
+    // Only the thrust follows the shaft. The later shield wave still
+    // strikes outward from the rider's position when it lands.
+    const arrowWay = atan2(way.y, way.x);
     for (const e of inLane) {
       if (taken.length >= most) break;
       taken.push(e.id);
       // For a guard: a thrust from the knight's place, direct; couched it pierces all, a jab by the Lance's
       // jab pierce.
-      if (couched) hit(f, e, row(f, 'couch_damage'), { local: dist(e.pos, r.pos) > near ? row(f, 'far_share') : 1, smite: true, from: r.pos, pierces: true });
-      else hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0 });
+      if (couched) hit(f, e, row(f, 'couch_damage'), { local: dist(e.pos, r.pos) > near ? row(f, 'far_share') : 1, smite: true, from: r.pos, pierces: true, arrowWay });
+      else hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0, arrowWay });
     }
     f.own['hitIds'] = taken as Json;
     if (taken.length > 0 && f.own['waved'] !== true) {
