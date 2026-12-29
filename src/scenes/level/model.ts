@@ -29,7 +29,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
-import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FIREBALL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -2919,7 +2919,7 @@ export class SceneModel {
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
         // A piercing pass, Sunderlance tip burst or orbiting head can hit
         // across the rider's bearing. Keep the lethal contact's direction.
-        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
+        if (e.weapon === FIREBALL_LOOK || e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
             e.weapon === FLAIL_LOOK || e.weapon === 'rime_glaive' || e.weapon === 'knight_lance' || e.weapon === CHARGE_LOOK) {
           for (let i = this.tickEvents.length - 1; i >= 0; i--) {
             const hit = this.tickEvents[i]!;

@@ -6,7 +6,7 @@
 // below), after evolving one more child blast on a diagonal, at quiver_extra_hit_share; of the Quiver's blasts
 // of one cast a foe takes no more hits than quiver_extra_same_target_cap (asQuiver, below). Flight speed
 // shortens the lob; Area scales the blast and the child offset.
-import { cos, sin } from '../../core/math';
+import { atan2, cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
 import {
   addBurn, animScale, beat, cycle, densestSpot, facingAngle, foes, hit, inCircle, nameOf, num, ownList, periodS,
@@ -98,8 +98,11 @@ function finishBlasts(current: Fire, blasts: Sent[]): Sent[] {
       // blasts of a cast land together and are read in the order they were thrown ("in spawn order").
       if (isQuiver(b) && blasts.filter((o) => isQuiver(o) && o.cast === b.cast && o.taken.includes(e.id)).length >= num('quiver_extra_same_target_cap')) continue;
       b.taken.push(e.id);
-      // For a guard: a burst, an area hit from the blast's centre.
-      const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: b, area: true });
+      // Each Hellfire child has its own centre. Record the radial before
+      // push; a direct centre hit has no radial, just as it has no push.
+      const dx = e.pos.x - b.x, dy = e.pos.y - b.y;
+      const arrowWay = f.id === 'fireball' && (dx || dy) ? atan2(dy, dx) : undefined;
+      const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: b, area: true, arrowWay });
       push(f, e, b, b.push);
       if (b.burn) addBurn(f, e, result.basis);
     }
