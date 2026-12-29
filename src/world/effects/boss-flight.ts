@@ -1,7 +1,9 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import type { Hazard } from '../../sim/contract/types';
 import { settingNumber } from '../../data/index';
 import { paintNumbers } from '../marks/numbers';
+import { frameInfo } from '../sheets/pack';
 import type { QuarrelFacts } from './shots';
 
 // Bare-Wing Volley keeps the full flight in its mark, not its swept hitbox.
@@ -61,8 +63,7 @@ interface Flight {
   heldBack(item: WorldItem, at: { x: number; y: number; height: number }, cos: number, sin: number, lead: number): number;
 }
 
-// The common stone is a runed medallion, not kicked gravel. Neither the
-// Owl's barred feathers nor the Hob's silver pins have a missile frame.
+// The common stone is a runed medallion, not kicked gravel.
 export function bossFlight(it: WorldItem, sink: WorldSink, f: QuarrelFacts, flight: Flight): boolean {
   if (it.kind !== 'shot' || !(it.size > 0)) return false;
   const kind = it.by === 'enemy_la2_hollowmoon_owl' ? 'quill' : flickMissile(it.by);
@@ -87,6 +88,38 @@ export function flightShape(kind: 'stone' | 'quill' | 'pin', size: number) {
   return { kind, half, w };
 }
 
+const feathers = ['field-la2/enemy_la2_hollowmoon_owl', 'field-la2-dread/enemy_la2_hollowmoon_owl'];
+const pins = ['field-la7/enemy_la7_hob_horse_thief_open', 'field-la7-dread/enemy_la7_hob_horse_thief_open'];
+
+function paintedCore(sink: WorldSink & Pick<PictureSink, 'part'>, shape: ReturnType<typeof flightShape>,
+  x: number, y: number, way: number): boolean {
+  if (!sink.part || shape.kind === 'stone') return false;
+  const { half, w } = shape;
+  const quill = shape.kind === 'quill';
+  const key = (quill ? feathers : pins).find(name => frameInfo(name));
+  const art = key && frameInfo(key);
+  if (!key || !art || art.w !== 320 || art.h !== (quill ? 223 : 290)) return false;
+  if (quill) {
+    // The fourth left primary points left in the atlas. Its entire
+    // window fits the existing ellipse (.80² + .58² < 1).
+    const a = .8*half, b = .58*w;
+    sink.part(key, x, y, -art.w*2*a/48, art.h*2*b/15, way, 0xffffff, 1,
+      24/art.w, 55.5/art.h, false, x-a, y-b, x+a, y+b);
+  } else {
+    // Separate the straight silver shaft from the fan below the muzzle.
+    // Take the free round head on its own so it stays on the rear boss.
+    const a = half - w/2, b = .44*w;
+    const cx = x + Math.cos(way)*.36*w, cy = y + Math.sin(way)*.36*w;
+    sink.part(key, cx, cy, -art.w*2*a/21, art.h*2*b/4, way, 0xffffff, 1,
+      259.5/art.w, 198/art.h, false, cx-a, cy-b, cx+a, cy+b);
+    const hx = x - Math.cos(way)*(half-w), hy = y - Math.sin(way)*(half-w);
+    const r = .68*w;
+    sink.part(key, hx, hy, art.w*2*r/5, art.h*2*r/4, way, 0xffffff, 1,
+      249.5/art.w, 221/art.h, false, hx-r, hy-r, hx+r, hy+r);
+  }
+  return true;
+}
+
 // Only a live shot wears the two danger outlines. The hand-to-root leg
 // shares the same painted core, without borrowing a shot's warning.
 export function flightBody(sink: WorldSink, shape: ReturnType<typeof flightShape>, x: number, y: number, way: number,
@@ -107,6 +140,7 @@ export function flightBody(sink: WorldSink, shape: ReturnType<typeof flightShape
     body(edge.bright, edge.light);
   }
   body(0, ink);
+  if (paintedCore(sink, shape, x, y, way)) return;
   if (stone) {
     sink.add('box', x, y, 1.34 * half, 1.16 * w, way + 0.22, 0x837e78, 1);
     sink.add('tri', x, y, 1.44 * half, w, way - 0.35, 0xe1d3af, 1);
