@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../sim/boss/bombardier-la5';
@@ -79,6 +80,26 @@ function sphere(s: WorldSink, x: number, y: number, r: number, a: number, mine: 
   s.add('disc', x - r*.31, y - r*.47, r*.26, r*.12, -.56, ice.lightRgb, 1);
 }
 
+// Glacier Bowl is the forward frost ball in the Mortarman's palm.
+// Cut in sheet coordinates before turning: the lower left is behind
+// the thumb. The dark rim below it keeps that bite out of the snow.
+const ball = 'field-la5/enemy_la5_icebound_mortarman';
+const slices = [
+  [37, 142, 53, 144], [35, 144, 55, 146], [34, 146, 57, 149],
+  [33, 149, 58, 155], [34, 155, 57, 158], [41, 158, 56, 160],
+  [43, 160, 54, 162], [44, 162, 52, 163],
+] as const;
+function bowl(s: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, a: number): void {
+  const frame = frameInfo(ball);
+  if (!s.part || frame?.w !== 255 || frame.h !== 320) return sphere(s, x, y, r, a, false);
+  s.add('disc', x, y, r, r, 0, iceBlock().darkRgb, 1);
+  const k = r / 13;
+  for (const [left, top, right, bottom] of slices) {
+    s.part(ball, x, y, frame.w*k, frame.h*k, a, 0xffffff, 1, 45.5/frame.w, 152.5/frame.h, false,
+      x + (left-45.5)*k, y + (top-152.5)*k, x + (right-45.5)*k, y + (bottom-152.5)*k);
+  }
+}
+
 // The bore sits forward of the feet, low when planted and raised on recoil.
 function muzzle(x: number, y: number, side: number, raised: boolean) {
   const r = settingNumber('enemy_boss_body_radius_L');
@@ -154,7 +175,7 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     // The scene supplies the leading point and the half-width of the lane.
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
     sink.add('disc', cx, cy, size, size*.46, 0, 0x101112, .45);
-    sphere(sink, cx, cy - 2*size*KEGS.rollLift, size, still ? 0 : (it.flown ?? 0)/size, false);
+    bowl(sink, cx, cy - 2*size*KEGS.rollLift, size, still ? 0 : (it.flown ?? 0)/size);
   } else if (it.look === 'keg_set') {
     const r = size*.21;
     sink.add('disc', x, y, r*1.3, r*.58, 0, 0x101112, .45);

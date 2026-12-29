@@ -3,6 +3,7 @@ import { kitCardDurationS, kitCardNumber, kitNumber, settingNumber } from '../da
 import { TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import { ticksOf, type State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
+import { frameInfo } from './sheets/pack';
 import { FLAG } from './sheets/words';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
@@ -102,7 +103,18 @@ export function gladeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   if (look === 'keg_lob') {
     const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
     const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: t });
-    cap(sink, at.x, at.y, .25*size*at.scale, still ? 0 : at.rot);
+    const r = .25 * size * at.scale, a = still ? 0 : at.rot;
+    const bonnet = 'field-la7/lob-cap';
+    if (!frameInfo(bonnet)) cap(sink, at.x, at.y, r, a);
+    else {
+      // The painted stem is occluded by her hand; expose it under the
+      // released cap and rotate both about the same point on the arc.
+      const sx = at.x - .59*r*Math.sin(a), sy = at.y + .59*r*Math.cos(a);
+      sink.add('disc', sx, sy, .31*r, .51*r, a, ink, 1);
+      sink.add('disc', sx, sy, .19*r, .4*r, a, bone, 1);
+      sink.add('disc', at.x, at.y, 1.04*r, .62*r, a-.2, ink, 1);
+      sink.picture(bonnet, at.x, at.y, 2*r, 1.29*r, a, 0xffffff, 1, .5, .56);
+    }
   } else if (look === 'keg_roll') {
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
     const spin = still ? 0 : (it.flown ?? 0) / size;

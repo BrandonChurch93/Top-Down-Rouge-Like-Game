@@ -83,7 +83,11 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
     // the existing spawn arcs, including their normal cuts at walls.
     warning({ ...it, mark: 'spot' }, sink);
     if (isLateBirth(h)) lateBrood(sink, it.x, it.y, it.size, it.t, 1, !!(it.flags & FLAG.reduceMotion));
-    else if (it.t >= 2 / 3) sink.add('disc', it.x, it.y, it.size * 0.46, it.size * 0.23, 0, 0x1e130d, 0.72);
+    else if (it.t >= 2 / 3 && h.own['body'] === 'enemy_la3_leech_broodmother' && sink.shapeOf) {
+      const tier = h.own['tough'] ? 'field-la3-tough/' : 'field-la3/';
+      sink.shapeOf(tier + 'enemy_la3_marsh_leech', it.x, it.y, 1.34*it.size, .74*it.size,
+        0, 0x1e130d, .86, .5, .5);
+    } else if (it.t >= 2 / 3) sink.add('disc', it.x, it.y, it.size * 0.46, it.size * 0.23, 0, 0x1e130d, 0.72);
     return true;
   }
   if (it.kind !== 'enemy') return false;

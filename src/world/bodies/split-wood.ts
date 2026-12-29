@@ -12,20 +12,20 @@ export function splitWood(look: string, sink: WorldSink, x: number, y: number, h
   const open = 1 - (1-t)**3, lift = 4*t*(1-t);
   const ground = y - .075*h;
   if (look === brood) {
-    // The two broken coils uncurl in opposite directions. Keep the wet
-    // highlights on the upper edge and a pale band across each fold.
+    // W1 leaves the authored fall intact. W2 parts the wet coils; W3
+    // folds them back toward the corpse as the hatchlings take shape.
+    if (t <= 1 / 3) return;
+    const part = Math.min(1, 3*t - 1);
+    const fold = Math.max(0, 3*t - 2);
+    const spread = part * (1 - .56*fold);
+    const frame = (tough ? 'field-la3-tough/' : 'field-la3/') + brood + '_fall';
     for (const side of [-1, 1]) {
-      for (let i = 0; i < 3; i++) {
-        const a = side*(i-1)*(.74 + .45*open) + side*.28*open;
-        const px = x + side*h*(.07 + .19*open + (i === 1 ? .103 : 0));
-        const py = ground + h*((i-1)*.1 + side*.042*open - .074*lift);
-        const w = h*(i === 1 ? .17 : .14), r = .092*h;
-        sink.add('disc', px, py, w, r, a, ink, fade);
-        sink.add('disc', px, py, .89*w, .79*r, a, tough ? 0x383337 : 0x976122, fade);
-        sink.add('disc', px, py, .23*w, .76*r, a, tough ? 0xe0cd91 : 0xd6ab37, fade);
-        sink.add('disc', px + .04*h*Math.sin(a), py - .04*h*Math.cos(a),
-          .4*w, .013*h, a, tough ? 0xebe9da : 0xffdf94, fade);
-      }
+      // Both tiers carry the jaw in the bottom quarter. Keep just the
+      // ridged back, cut edge inward, so no extra biting mouths appear.
+      const px = x + side*h*(.04 + .24*spread);
+      const py = ground - h*(.09*spread + .1*fade);
+      sink.picture(frame, px, py, .57*h, .92*h*fade, side*(1.1 + .42*spread),
+        0xffffff, fade*part, .5, .72, false, .28);
     }
     return;
   }

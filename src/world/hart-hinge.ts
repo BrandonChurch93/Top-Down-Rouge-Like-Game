@@ -4,6 +4,7 @@ import { settingNumber } from '../data/settings';
 import type { RunnerOwn } from '../sim/boss/runner';
 import type { CutoffOwn } from '../sim/boss/runner-la2';
 import type { BossFight, Enemy, Vec } from '../sim/contract/index';
+import { frameInfo } from './sheets/pack';
 
 export type HartHinge = 'latched' | 'ready' | 'open';
 
@@ -62,6 +63,18 @@ export function paintBramble(item: WorldItem, sink: WorldSink): void {
   if (item.what !== 'bramble' || item.form === 'foot' || item.brokenAt !== undefined) return;
   const { x, y, size: r } = item;
   sink.add('disc', x, y, r, r, 0, INK, 1);
+  if (frameInfo('arena-la2/rim_0')) {
+    // Fan the Weald hedge out from a shared root ball. The farthest
+    // painted corner stays inside the collider, even at the escape end.
+    sink.add('disc', x, y, r * .93, r * .93, 0, 0x444536, 1);
+    for (let i = 0; i < 4; i++) {
+      const angle = item.id * 2.4 + i * Math.PI / 2;
+      const frame = 'arena-la2/rim_' + ((item.id + 3*i) & 7);
+      sink.picture(frame, x + cos(angle)*r*.29, y + sin(angle)*r*.29,
+        r*.885, r*1.18, angle + Math.PI/2, 0xffffff, 1, .5, .5);
+    }
+    return;
+  }
   sink.add('disc', x, y, r * .92, r * .92, 0, 0x424524, 1);
   for (let i = 0; i < 9; i++) {
     const a = item.id * 2.4 + i * Math.PI * 2 / 9;
