@@ -147,6 +147,41 @@ async function ride() {
     pad: (x: number | null) => { axis = x; frame(); } };
 }
 
+it('graphics loss on Treasure collection keeps both combat thumbs neutral until fresh drags', async () => {
+  const { game, c, frame, tap, finger, current, zero, lean } = await ride();
+  try {
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800 - lean);
+    frame();
+    const s = c.state()!;
+    expect(s.rider.faceToldDir?.y).toBeLessThan(0);
+    s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
+    const collect = () => game.controls().find(k => k.id === 'run.chest.collect' && k.enabled);
+    for (let i = 0; i < 500 && !collect(); i++) frame();
+    for (let i = 0; i < 60 && s.run.overlay?.kind === 'chest' && s.run.gateTick <= s.run.overlay.inputFrom; i++) frame();
+    const button = collect()!;
+    for (const type of ['pointerdown', 'pointerup']) finger(2, type, button.x + button.width / 2, button.y + button.height / 2);
+    expect(c.closeOwed()).toBe(true);
+    sink.change('lost');
+    frame();
+    expect(game.screen().id).toBe('pause');
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    await tap('run.pause.resume');
+    await game.draw();
+    frame(); frame();
+    expect(game.screen().id).toBe('hud');
+    expect(current()).toEqual(zero);
+    expect(s.rider.faceTold).toBeUndefined();
+    finger(1, 'pointermove', 480 - lean, 918);
+    finger(3, 'pointermove', 1450 + lean, 800 - lean);
+    frame();
+    expect(c.replay()!.inputs.filter(i => i.type === 'prompt' && i.prompt === 'chestCollect')).toHaveLength(1);
+    expect({ steer: current().x < 0, aim: s.rider.faceToldDir?.x }).toEqual({ steer: true, aim: 1 });
+  } finally { game.destroy(); }
+});
+
 it('a graphics loss in card flight settles once and keeps the aim finger for a fresh drag', async () => {
   const { game, c, frame, tap, finger, lift, lean } = await ride();
   try {
