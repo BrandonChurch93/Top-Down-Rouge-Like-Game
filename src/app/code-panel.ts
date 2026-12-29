@@ -218,12 +218,16 @@ export function codePanel(action: Action, dismissed: () => void) {
       note.scrollTop = 0;
       let code = '';
       if (file.size > 0 && file.size <= BACKUP_LIMIT) {
-        try {
-          const raw = await file.text();
+        let raw: string;
+        try { raw = await file.text(); }
+        catch {
           if (ticket !== revision) return;
-          code = campaignText(raw);
+          message.textContent = words('menu.save.import_file_access');
+          note.scrollTop = 0;
+          return;
         }
-        catch { /* A moved or unreadable file leaves the player in the dialog. */ }
+        if (ticket !== revision) return;
+        code = campaignText(raw);
       }
       if (ticket !== revision) return; // Cancel, typing or a newer selection won.
       field.value = code;

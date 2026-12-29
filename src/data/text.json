@@ -2600,6 +2600,7 @@
     "menu.save.import_clipboard": "Code from clipboard. Continue to preview it, or open a different file.",
     "menu.save.import_entry": "Paste a save code or open a .txt backup. Continue to preview it.",
     "menu.save.import_file": "OPEN FILE",
+    "menu.save.import_file_access": "Can’t access this file. Download it to this device and open it again, or paste a code. Your save hasn’t changed.",
     "menu.save.import_file_error": "Can’t read this backup. Choose a Dusk Knight .txt file or paste a code.",
     "menu.save.import_gesture": "Click or tap Open File, or press Enter to choose a backup. You can also paste a code.",
     "menu.save.import_gold": "Gold",

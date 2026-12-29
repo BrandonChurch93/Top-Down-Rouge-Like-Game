@@ -147,6 +147,34 @@ it('offers a file alongside a good clipboard, clears damaged files and waits for
   expect(to.saves.account().gold).toBe(77);
 });
 
+it('explains a file access failure without previewing the previous backup', async () => {
+  const { core, saves } = await page();
+  const backup = saves.exportCode();
+  await saves.changeAccount(a => { a.gold = 83; a.rides = 1; });
+  const original = saves.exportCode();
+  const ui = controls();
+  vi.stubGlobal('navigator', { clipboard: { readText: async () => '' } });
+  core.act(SETTINGS);
+  core.act('menu.settings.group_save');
+  core.act('menu.settings.import');
+  const input = importCodeHand(core);
+  await input.press(BOX_CONTROL, true);
+  await ui.choose(new Blob([backup]));
+  const next = ui.button('CONTINUE');
+  expect(next.disabled).toBe(false);
+  await ui.choose({ size: backup.length, text: async () => { throw new DOMException('Offline', 'NotReadableError'); } });
+  expect(ui.help()).toMatch(/access.*download.*paste/i);
+  expect(ui.last('textarea').value).toBe('');
+  expect(next.disabled).toBe(true);
+  next.click();
+  expect(input.active()).toBe(true);
+  expect(core.view()).toMatchObject({ pasted: '', facts: null });
+  await ui.choose(new Blob([backup]));
+  next.click();
+  expect(core.view()).toMatchObject({ facts: { gold: 0 } });
+  expect(saves.exportCode()).toBe(original);
+});
+
 it('does not apply a pending file to a campaign taken over by a second tab', async () => {
   const web = browser(), disk = new Map<string, string>();
   const first = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
