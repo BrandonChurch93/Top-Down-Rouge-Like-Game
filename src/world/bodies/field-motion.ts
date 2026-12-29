@@ -15,7 +15,7 @@ import { paintEmptySeraph } from '../seraph-carry';
 import { paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
-import { ettinHeads, paintEttinSide } from '../ettin-side';
+import { ettinHeads, ettinRushFace, paintEttinSide } from '../ettin-side';
 import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { paintHartHinge } from '../hart-hinge';
@@ -285,7 +285,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
   const crossing = item.glamour?.step && !dead && !held && !quiet && !item.state
     ? glamourStep(item.glamour, item.x, item.y, item.facing) : undefined;
-  const face = crossing?.face ?? item.facing;
+  const face = crossing?.face ?? (active ? ettinRushFace(item) : undefined) ?? item.facing;
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
