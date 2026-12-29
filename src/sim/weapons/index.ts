@@ -1,6 +1,6 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
-import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
+import type { Ctx, Recipe, Slot, State, Vec, WeaponsModule } from '../contract/index';
 import { endDots, freezeFrom, openBooks, openShapes, openSmites, rotOn, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
@@ -39,9 +39,9 @@ function fireOf(state: State, ctx: Ctx, slot: Slot): Fire {
  * and before armour, so only for a hit that would take health. True when a weapon turns it to nothing: the
  * first in slot order that can, and it spends what its block spends.
  */
-function block(state: State, ctx: Ctx): boolean {
+function block(state: State, ctx: Ctx, from?: Vec): boolean {
   for (const slot of state.build.weapons) {
-    if (weaponOf(slot.item).block?.(fireOf(state, ctx, slot))) return true;
+    if (weaponOf(slot.item).block?.(fireOf(state, ctx, slot), from)) return true;
   }
   return false;
 }
@@ -79,8 +79,8 @@ export const weapons: WeaponsModule = {
 
   rebuild,
 
-  block(state, ctx, _hit) {
-    return block(state, ctx);
+  block(state, ctx, hit) {
+    return block(state, ctx, hit.pos);
   },
 
   /** The Stillwater Phial's Freeze on one body: the status bag is the weapons' (frame.ts, freezeFrom). */
