@@ -8,6 +8,18 @@ import { COPY, GLAMOUR_FIGHT_HOUNDS, copyOffset, glamourMeasures, glamourStage }
 // Exterior alpha traces of the approved LA7 field cuts, in unmirrored source pixels.
 // Preserve the open space inside each contour: a tinted sprite would hide the real carrier.
 const cuts: Record<string, { w: number; h: number; points: number[] }> = {
+  enemy_la7_huntsman_of_the_glade: { w: 474, h: 510, points: [
+    211,2, 214,26, 238,15, 218,41, 236,56, 246,36, 251,55, 289,63, 294,40, 305,61,
+    310,44, 291,26, 302,28, 300,13, 314,27, 319,4, 325,42, 343,27, 326,56, 338,62,
+    300,81, 301,104, 326,126, 314,136, 324,181, 311,171, 307,195, 419,310, 386,301,
+    340,246, 339,281, 388,328, 381,347, 302,262, 274,210, 304,287, 294,288, 299,324,
+    326,322, 423,371, 471,417, 333,361, 311,365, 292,348, 288,457, 331,493, 282,507,
+    249,493, 249,434, 231,397, 240,368, 231,382, 224,369, 205,406, 200,393, 183,414,
+    163,406, 170,460, 151,462, 127,449, 110,399, 152,364, 129,368, 134,353, 111,366,
+    115,343, 76,363, 102,319, 75,346, 72,307, 45,323, 53,290, 26,333, 21,283, 38,255,
+    2,235, 61,208, 33,213, 51,194, 42,190, 104,155, 94,148, 122,133, 103,124, 182,85,
+    174,74, 222,70, 173,51, 189,51, 174,9, 201,39, 211,2,
+  ] },
   enemy_la7_glamour_changeling: { w: 186, h: 192, points: [
     99,0, 119,0, 129,5, 133,11, 130,41, 143,44, 145,58, 157,58, 162,53, 160,39, 168,23,
     179,19, 186,30, 185,43, 168,71, 147,94, 134,99, 145,114, 155,119, 159,131, 152,142,
@@ -98,7 +110,8 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     // Queen's matching hounds keep their plain Cut-in.
     const hound = e.form === 'helper' && e.body === 'enemy_la7_gloam_hound' &&
       state.boss?.card === GLAMOUR_FIGHT_HOUNDS.fight;
-    if (!giant && !hound && !((e.form === 'regular' || e.form === 'elite') && cuts[e.body])) continue;
+    const hunter = e.form === 'namedElite' && e.body === 'enemy_la7_huntsman_of_the_glade';
+    if (!giant && !hound && !hunter && !((e.form === 'regular' || e.form === 'elite') && cuts[e.body])) continue;
     // Freeze moves formedAt forward. Measuring from it, not tellAt, holds the same thread key.
     const remaining = (formed - state.clock.tick) / ticksOf(glamourMeasures().appear);
     const step = glamourStage(e) === 'step';

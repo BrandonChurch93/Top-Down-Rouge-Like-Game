@@ -7,6 +7,32 @@ const orbit = 'Chain-Snare Orbit, Huntsman of the Glade';
 const snare = 'Fairy Ring Snare, Armillary Countess';
 const volley = 'Armillary Ring-Volley, Armillary Countess';
 
+export function spearVault(it: WorldItem): boolean {
+  return it.look === 'enemy_la7_huntsman_of_the_glade' && it.card === vault;
+}
+
+// Shed mantle feathers behind the locked bearing, never in front of the
+// spear. The last ones drop at his boots as the hurtbox goes away.
+export function vaultFeathers(it: WorldItem, sink: WorldSink, height: number, phase: number): void {
+  const skid = it.state === 'recover';
+  if ((!skid && it.state !== 'strike') || (skid && phase >= .4)) return;
+  const c = Math.cos(it.angle), s = Math.sin(it.angle);
+  const fall = skid ? phase / .4 : 0;
+  const spread = skid ? 1 : Math.min(1, phase * 3);
+  const r = it.size;
+  for (let i = 0; i < 4; i++) {
+    const side = i % 2 ? 1 : -1;
+    const back = r * (.55 + spread * (.43 * i + .38 + fall * .35));
+    const across = side * r * (.22 + .12 * i + fall * .3);
+    const x = it.x - c * back - s * across;
+    const y = it.y - s * back + c * across - height * (.56 - .08 * i) * (1 - fall);
+    const a = it.angle + side * (.22 + .62 * fall);
+    const length = r * (.78 - .09 * i);
+    sink.add('diamond', x, y, length, .22 * r, a, ink, 1 - fall);
+    sink.add('diamond', x, y, length * .81, .115 * r, a, 0x665a77, 1 - fall);
+  }
+}
+
 /** Equipment on the signed, feet-anchored field cut. No attack is inferred
  * from a silhouette: the Glamour step precedes the real body's card. */
 export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,

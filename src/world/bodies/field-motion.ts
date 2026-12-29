@@ -48,7 +48,7 @@ import { eliteLA3 } from './elite-la3';
 import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
-import { eliteLA7 } from './elite-la7';
+import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { chimeReforming, chimeStaff, eliteLA8 } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
@@ -405,7 +405,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   } else if (!held) {
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
-    const release = releasing(item.state, item.stateSince, now) || plantedCross(item, item.state);
+    const release = (releasing(item.state, item.stateSince, now) && !spearVault(item)) || plantedCross(item, item.state);
     if ((strike || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
@@ -561,6 +561,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     ({ h, rot } = cantorLaunch(w, h, rot, phase, quiet));
   }
   if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
+  if (active && !quiet && spearVault(item)) vaultFeathers(item, sink, h, phase);
   // Mirror Court and Last Court copies share the Queen's look and form.
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
