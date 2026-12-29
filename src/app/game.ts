@@ -844,10 +844,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let thumbReturn: ThumbReturn | null = null;
   let resumeButton: number | null = null;
   let padChoice: { slot: number; button: number; owner: unknown } | null = null;
-  let rideKey: { code: string; owner: unknown } | null = null;
+  let confirmPress: { code: string; owner: unknown; intent: Intent } | null = null;
   function releaseChoice(device: 'pad' | 'keys' = 'pad') {
     const screen = core.screen();
-    if (screen.id !== 'end_run_confirm' && screen.id !== (device === 'pad' ? 'import_save' : 'abandon_confirm')) return null;
+    if (screen.id !== 'end_run_confirm' && screen.id !== 'import_save'
+        && !(device === 'keys' && screen.id === 'abandon_confirm')) return null;
     refresh();
     const id = focus.peek(screen, controlsNow());
     if (screen.id === 'import_save') return id === IMPORT_BUTTON ? core.view() : null;
@@ -4167,7 +4168,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.act('pause');
   });
   const onKeyDown = caught((e: KeyboardEvent): void => {
-    if (!e.repeat) rideKey = null;
+    if (!e.repeat) confirmPress = null;
     if (stopCueDrop?.panel?.()) return;
     // Keep native Tab and button activation. Before Tab reaches the notice,
     // a confirm must not select the canvas menu item underneath it.
@@ -4216,9 +4217,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey, core.bindings(), browsers);
-    const owner = confirmKey && i?.kind === 'confirm' ? releaseChoice('keys') : null;
-    if (owner != null) {
-      if (!document.hidden && document.hasFocus()) rideKey = { code: e.code, owner };
+    // On Import a remapped Space can still fall back to Confirm. Let the
+    // normal intent reader resolve that binding, but only after release.
+    const importFallback = i?.confirms === true && core.screen().id === 'import_save';
+    const owner = confirmKey && (i?.kind === 'confirm' || importFallback) ? releaseChoice('keys') : null;
+    if (owner != null && i !== null) {
+      if (!document.hidden && document.hasFocus()) confirmPress = { code: e.code, owner, intent: i };
       e.preventDefault();
       return;
     }
@@ -4275,12 +4279,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   const onKeyUp = caught((e: KeyboardEvent): void => {
     preview = null; galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code);
-    if (rideKey?.code !== e.code) return;
-    const { owner } = rideKey;
-    rideKey = null;
+    if (confirmPress?.code !== e.code) return;
+    const { owner, intent: pressed } = confirmPress;
+    confirmPress = null;
     if (lastDevice === 'keys' && !withBrowsersKey(e) && !document.hidden && document.hasFocus()
         && !pageDialog() && !document.querySelector(updateButton) && core.pressed()
-        && releaseChoice('keys') === owner) intent({ kind: 'confirm' });
+        && releaseChoice('keys') === owner) intent(pressed);
   });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
@@ -5219,7 +5223,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (recoverTouches: boolean | 'retain' = false): void => {
-    rideKey = null;
+    confirmPress = null;
     padChoice = null;
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;
