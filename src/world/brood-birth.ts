@@ -188,6 +188,24 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
     const facet = (dx: number, dy: number, w: number, h: number, turn: number, rgb: number) =>
       sink.add('diamond', it.x + face * dx * r, y + dy * r * reach, w * r, h * r * reach, face * turn, rgb, alpha);
     if (child === 'shade') {
+      const live = it.deadAt === undefined && it.clearedAt === undefined && enemyById(state, it.id)?.contact;
+      // EN17-2: the first 124 columns keep the hood and funnel but
+      // leave the khopesh behind. Both strides share the same face.
+      const frame = (usesToughField(it) ? 'field-la4-tough/' : 'field-la4/') + it.look + (step > 0 ? '_stride' : '');
+      const cut = sink.part && frameInfo(frame);
+      if (sink.part && cut && cut.w === 192 && cut.h === 174) {
+        const sx = 2.24 * r / 124, sy = 2.46 * r * reach / cut.h;
+        const foot = y + r * reach, left = it.x - face * 76 * sx, right = it.x + face * 48 * sx;
+        sink.part(frame, it.x, foot, face * cut.w * sx, cut.h * sy, 0,
+          iced ? 0x93dfff : hit ? 0xffb477 : 0xffffff, alpha, 76 / cut.w, 1, false,
+          Math.min(left, right), foot - cut.h * sy, Math.max(left, right), foot);
+        // Cover the adult's painted eyes throughout grace and the fall.
+        const eye = it.x + face * 27 * sx, brow = foot - 154 * sy;
+        sink.add('disc', eye, brow, 9 * sx, 8 * sy, 0, 0x090912, alpha);
+        if (live) for (const side of [-1, 1])
+          sink.add('disc', eye + side * 5 * sx, brow, 3.6 * sx, 5.6 * sy, 0, glint, alpha);
+        return true;
+      }
       // EN17-2: a pinch of spinning sand still wears the indigo hood.
       for (let i = 0; i < 4; i++) {
         const dx = -0.15 + 0.19 * Math.sin(i + step);
@@ -199,7 +217,7 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
       oval(0.17, -0.21, 0.58, 0.54, -0.22, dark);
       // Dust Shades already walk during grace. Open the eyes on the
       // actual Graze handoff, not when the funnel stands up.
-      if (it.deadAt === undefined && it.clearedAt === undefined && enemyById(state, it.id)?.contact) {
+      if (live) {
         for (const side of [-1, 1]) oval(0.19 + side * 0.27, -0.25, 0.14, 0.18, 0, glint);
       }
       return true;
