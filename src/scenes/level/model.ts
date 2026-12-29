@@ -5147,6 +5147,7 @@ export class SceneModel {
     it.flailOrbit = undefined;
     it.flailNear = undefined;
     it.hatchetGrip = undefined;
+    it.rearReveal = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
@@ -6751,6 +6752,12 @@ export class SceneModel {
       layUpTo(m.level !== 0, m.y);
       this.effect(m.fx, flashNow, a, rx, ry);
     };
+    // Against the Mire bridge's upper wall, the Destrier hides the
+    // Bog Drowned's raised hook and the rider flash hides its release.
+    const mireRail = this.landCode === 'LA3' && bounds?.x0 === null && bounds.y0 !== null &&
+      ry - bounds.y0 <= this.riderR * 2 && state.meta.start.loadout.mount === 'mount_destrier';
+    const mireHook = (b: DrawItem, dy: number) => mireRail && b.look === 'enemy_la3_bog_drowned' &&
+      b.form === 'regular' && dy < 0 && Math.hypot(b.x - rx, b.y - ry) <= this.riderR * 3;
     let rearContact: DrawItem | undefined;
     for (const e of bodies) {
       // When the outline disappears, the regular's body is the only
@@ -6777,13 +6784,11 @@ export class SceneModel {
       const underTo = this.out.length;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
-      // A stationary raider can hit twice entirely under the cape. Keep only
-      // the last contact's actual sprite above it until the next hit is due.
+      // Keep his feet behind the mount even when he hits twice under the cape.
       if (e.id === this.riderContactId && now < rider.contactUntil && e.contact &&
           e.form === 'regular' && it.look === 'enemy_la1_boar_raider' && rider.hp > 0 &&
-          (rx - x) * rider.facing > e.radius && y <= ry &&
-          Math.hypot(x - rx, y - ry) <= this.riderR + e.radius) {
-        rearContact = this.out.pop();
+          (rx - x) * rider.facing > e.radius && y <= ry) {
+        rearContact = it;
       }
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
@@ -7315,7 +7320,8 @@ export class SceneModel {
         if (act.card === 'Hook, Swarmer' &&
             ((look === 'enemy_la1_boar_raider' && state.meta.start.loadout.mount === 'mount_destrier' &&
               y >= ry && act.dir.y < 0) ||
-             (look === 'enemy_la3_bog_drowned' && state.meta.start.loadout.mount === 'mount_war_wolf'))) {
+             (look === 'enemy_la3_bog_drowned' && state.meta.start.loadout.mount === 'mount_war_wolf') ||
+             mireHook(sw, act.dir.y))) {
           this.out.pop();
           winders.push(sw);
         }
@@ -7624,7 +7630,17 @@ export class SceneModel {
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
 
-    if (rearContact) this.out.push(rearContact);
+    if (rearContact) {
+      const b = rearContact;
+      // Ease back under the cape over the last fraction of contact, not
+      // all at once when the rider crosses the edge of the collision disc.
+      const room = this.riderR + b.size - Math.hypot(b.x - rx, b.y - ry);
+      const reveal = clamp01(Math.min(room, (rx - b.x) * rider.facing - b.size, ry - b.y) / (.4 * b.size));
+      if (reveal > 0) {
+        const part = this.item('enemy', b.id, b.x, b.y, b.size);
+        Object.assign(part, b, { windPart: true, rearReveal: reveal });
+      }
+    }
 
     // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
     // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
@@ -7706,7 +7722,6 @@ export class SceneModel {
         continue;
       }
       if (lookFor('enemy', b.look, b.form)) {
-        if (b === rearContact) continue; // Its loaded cleaver is already in front with the body.
         // The regular Idol has no Clamp mark. Its bronze frame alone
         // warns of Shell Snap when the mount overlaps the locked box.
         if (b.look === 'enemy_la8_shattered_idol' && b.form === 'regular' &&
@@ -7718,10 +7733,11 @@ export class SceneModel {
         }
         // No floor mark warns of a regular Hook. Keep the loaded blade
         // readable over the mount, never the whole attacker or its shadow.
-        if (((r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte') ||
+        const behindMount = ((r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte') ||
              (r.mountId === 'mount_destrier' && b.look === 'enemy_la1_boar_raider')) &&
+            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size;
+        if ((behindMount || mireHook(b, b.windY)) &&
             b.form === 'regular' && b.card === 'Hook, Swarmer' && b.state === 'tell' &&
-            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size &&
             !(b.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
           const part = this.item('enemy', b.id, b.x, b.y, b.size);
           Object.assign(part, b, { windPart: true });
