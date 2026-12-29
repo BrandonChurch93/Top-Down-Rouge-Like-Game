@@ -4525,6 +4525,7 @@ export class SceneModel {
     it.orbIndex = undefined;
     it.hungChain = undefined;
     it.censerOut = undefined;
+    it.snagWindow = undefined;
     it.drumOut = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
@@ -5746,6 +5747,7 @@ export class SceneModel {
     // and this tick's, on the ground among the bodies by that point. Only where a painter of the look answers.
     // And the censer hauled back (kegs.ts, THE CENSER HAULED BACK): the same item; told, it lies at the lane's far end.
     const bowl = chainSnagOf(state.boss, now);
+    let snagWindow: number | undefined;
     const rolls = this.rollsNow;
     let rollsCount = 0;
     const putRoll = (id: number, x: number, y: number, half: number, heading: number, flown: number, from: number, until: number): void => {
@@ -5771,6 +5773,10 @@ export class SceneModel {
       for (const h of state.hazards) {
         const roll = rollOf(h);
         if (roll === null || !(roll.rolls || roll.lies)) continue;
+        if (roll.lies && bowl && h.ownerId === state.boss?.enemyId && h.mark && now < h.liveAt) {
+          const from = h.mark.from;
+          snagWindow = clamp01((now + a - from) / Math.max(1, h.liveAt - from));
+        }
         const kept = this.kegRolls.get(h.id);
         const flown = kept && kept.tick === now ? kept.before + (roll.flown - kept.before) * a : roll.flown;
         const x = roll.x0 + roll.ux * flown;
@@ -6029,6 +6035,7 @@ export class SceneModel {
       if (e.form === BOSS_FORM) {
         if (e.body === HAUL_BOSS) {
           it.censerOut = !!bowl;
+          it.snagWindow = snagWindow;
           if (bowl) { it.x2 = bowl.x2; it.y2 = bowl.y2; }
         }
         if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = !!released || seraphHeadOut(fight);

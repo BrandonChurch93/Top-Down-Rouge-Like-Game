@@ -67,17 +67,35 @@ export function unburdened(item: WorldItem, sink: CutSink, x: number, y: number,
   const split = x + w * (132 / 198 - 0.5);
   const top = y + h * (96 / 320 - 1);
   const left = x - w / 2, right = x + w / 2;
+  // Brace only while crossing can cancel the haul. Bend both pieces above
+  // the planted hem; the wrist and the top of the chain move together.
+  const refill = item.snagWindow;
+  const pull = refill === undefined ? 0 : item.flags & FLAG.reduceMotion ? 1 :
+    1 - .72 * Math.max(0, 1 - 2 * refill) ** 2;
+  const bend = pull ? { from: -.12*h, to: -.6*h, dx: -.16*w*pull, dy: -.025*h*pull } : undefined;
   // The chain runs into the fist at row 96; remove the loose length too.
   sink.part(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
-    Math.min(left, split), y - h, Math.max(left, split), y);
+    Math.min(left, split), y - h, Math.max(left, split), y, undefined, bend);
   sink.part(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
-    Math.min(split, right), top, Math.max(split, right), y);
+    Math.min(split, right), top, Math.max(split, right), y, undefined, bend);
   // The fist can move during rest. Lift only the end above the locked
   // floor run; bronze catches distinguish it from the dark snag line.
   if (Number.isFinite(item.x2) && Number.isFinite(item.y2)) {
     const u = w * (157 / 198 - .5), v = h * (106 / 320 - 1);
-    const grip = { x: x + u*Math.cos(rot) - v*Math.sin(rot), y: y + u*Math.sin(rot) + v*Math.cos(rot) };
+    const grip = { x: x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0),
+      y: y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0) };
     links({ ...grip, x2: item.x2, y2: item.y2 }, sink);
+    if (bend) {
+      // Wind the same blackened links across the gold cuff, behind the fist.
+      const cuff = (px: number, py: number) => ({
+        x: grip.x + px*w/198*Math.cos(rot) - py*h/320*Math.sin(rot),
+        y: grip.y + px*w/198*Math.sin(rot) + py*h/320*Math.cos(rot),
+      });
+      for (const offset of [0, 7, 14]) {
+        const end = cuff(-4 - offset, 13 + offset*.4);
+        links({ ...cuff(-13 - offset, -8 + offset*.4), x2: end.x, y2: end.y }, sink);
+      }
+    }
     const dx = item.x2 - grip.x, dy = item.y2 - grip.y;
     const count = Math.ceil(Math.hypot(dx, dy) / .14);
     for (let k = 0; k < count; k++) {
