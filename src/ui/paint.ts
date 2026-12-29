@@ -671,7 +671,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
   const textures = new Map<string, Texture>();
-  // The opening ground, rider and wordmark have embedded previews. Keep them outside
+  // The opening ground, rider, wordmark and closed chest have embedded previews. Keep them outside
   // textures so normal loading, retries and the full-size cache stay intact.
   const opening = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register === COMMITTED
     && typeof createImageBitmap === 'function' ? family() : null;
@@ -681,6 +681,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const letteringAddress = lettering && addressOf(lettering.file);
   const rider = opening && register.parts['art.title.rider'];
   const riderAddress = rider && addressOf(rider.file);
+  const closed = register.parts['chest.front.closed'];
+  const closedAddress = opening && closed && addressOf(closed.file);
   const previews = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -739,7 +741,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         return;
       }
       // A preview may already have let the player leave the menu.
-      if (previews.has(address) && ((at !== null && at !== MENUS) || family() !== opening)) {
+      if (address !== closedAddress && previews.has(address) && ((at !== null && at !== MENUS) || family() !== opening)) {
         void from.unload(address).catch(() => undefined);
         return;
       }
@@ -760,11 +762,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
     // Keep the real promise for request sharing, retries and the late repaint.
     let shown = comes;
-    if (opening && (address === groundAddress || address === letteringAddress || address === riderAddress) &&
-        pageTold === 'title' && !retrying.has(address)) {
+    if (opening && !retrying.has(address) && (address === closedAddress ||
+        (pageTold === 'title' && (address === groundAddress || address === letteringAddress || address === riderAddress)))) {
       // Join the same first usable picture from take(), short() and hold().
       // A failed decode never counts as a painted layer.
-      const layer = address === letteringAddress ? 'lettering' : address === riderAddress ? 'rider' : opening;
+      const layer = address === closedAddress ? 'chest' : address === letteringAddress ? 'lettering' : address === riderAddress ? 'rider' : opening;
       const small = previews.has(address) ? Promise.resolve() : Promise.resolve().then(() => BROWSER.picture(titlePreview(layer)))
         .then(picture => { previews.set(address, picture); stamp += 1; }, () => comes);
       shown = Promise.race([small, comes.then(() => textures.has(address) ? undefined : small)]);
@@ -1283,7 +1285,6 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  const closed = register.parts['chest.front.closed'];
   // Only delay the chest upgrade, not its base slot or any partner icon
   // on Level Up. Share the first-step warmup and offline recovery below.
   const deferEvolutions = (pictures: readonly string[]): void => {
@@ -1331,7 +1332,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       promoted.add(address);
       void load(io, address, true);
     }
-    return textures.get(fallback);
+    return textures.get(fallback) ?? previews.get(fallback);
   };
   return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
