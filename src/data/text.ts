@@ -699,6 +699,7 @@ export type TextKey =
   | "run.chest.choice_uses_fuse"
   | "run.chest.collect"
   | "run.chest.gold"
+  | "run.chest.next_evolution"
   | "run.chest.not_now"
   | "run.chest.not_now_gold"
   | "run.chest.not_now_helper"

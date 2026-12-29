@@ -6,7 +6,7 @@
 import { pickNumber, relics, settingNumber, settings } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
-import { chestTold } from '../../sim/chests/told';
+import { chestGains } from '../../sim/chests/told';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, byKey, coins, each, find, kids, setText } from '../bind';
 import type { BindContext, Binder } from '../bind';
@@ -1792,9 +1792,9 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // A file that holds more rows than the chest gives ranks: its cards shown stand in the middle of their row.
   const noted = overlay.places.some((p) => p.kind === 'gold');
   if (form !== null && !form.list) centreCards(elements, rows, rewards.length, noted);
-  // chestTold follows every position, including gold; rewardsOf skips those.
+  // chestGains follows every position, including gold; rewardsOf skips those.
   const gains = overlay.stage === 'summary' && form && rows.length
-    ? chestTold(state, overlay).filter((_, i) => {
+    ? chestGains(state, overlay).filter((_, i) => {
       const place = overlay.places[i]!;
       return place.kind !== 'gold' && place.item !== null;
     }) : [];
@@ -1803,7 +1803,8 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     if (reward === undefined) { row.hidden = true; return; }
     const holder = [...each(elements)].find((el) => kids(el).includes(row));
     const lines: RewardLine[] = rewardLines(reward, land);
-    const [a, b] = gains[i] ?? [];
+    if (gains[i]?.ready) lines.push({ key: 'run.chest.next_evolution', vars: {} });
+    const [a, b] = gains[i]?.stages ?? [];
     if (a) lines.push(b
       ? { key: 'run.chest.choice_mount_two', vars: { stage: nameOf(a.id), stage_b: nameOf(b.id) }, cues: [a.id, b.id] }
       : { key: 'run.chest.choice_mount_one', vars: { stage: nameOf(a.id) }, cues: [a.id] });

@@ -2858,6 +2858,7 @@
     "run.chest.choice_uses_fuse": "Uses {weapon_a} and {weapon_b}. One weapon slot is freed.",
     "run.chest.collect": "COLLECT",
     "run.chest.gold": "+{amount}",
+    "run.chest.next_evolution": "Evolve at next chest",
     "run.chest.not_now": "NOT NOW",
     "run.chest.not_now_gold": "Take gold instead. The change stays ready for a later chest.",
     "run.chest.not_now_helper": "Take ranks instead. The change stays ready for a later chest.",
