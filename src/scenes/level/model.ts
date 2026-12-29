@@ -4512,6 +4512,7 @@ export class SceneModel {
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.arbiterWall = undefined;
+    it.horizonBarrage = undefined;
     it.sandGlasses = undefined;
     it.firstLightSpent = undefined;
     it.firstLightPreview = undefined;

@@ -237,6 +237,18 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   it.arbiterAngles = arbiterAngles(fight, now);
   if (it.card === 'M4') it.arbiterWall = arbiterWall(fight, now);
+  if (it.card === 'M4' && it.look === 'enemy_la4_jackal_sun_archer' && fight.own.marksman &&
+      it.state === 'tell') {
+    const wall = marksmanOwn(fight);
+    // The way-out check can switch sides or widen the gap. Keep the bow
+    // with the accepted lock even when the horse crosses during the draw.
+    if (wall.attack === 'wall' && wall.phase === 'tell') {
+      it.angle = wall.aim;
+      if (Math.abs(Math.cos(it.angle)) > facingDeadShare()) it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+      it.horizonBarrage = wall.shots.filter(s => s.attack === 'wall' && s.liveAt > now)
+        .map(s => Math.atan2(s.y1 - s.y0, s.x1 - s.x0));
+    }
+  }
   const breath = frostBreathStage(fight, e.id);
   if (breath) {
     const role = skylordOwn(fight);

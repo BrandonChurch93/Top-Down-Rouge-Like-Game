@@ -7,6 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
+import { horizonBarrage } from './boss-la4';
 import { paintRackVent } from '../mire-bomb';
 import { crackedShoulder } from './vulnerable-la6';
 import { paintBloomSeam } from '../backdraft-bloom';
@@ -785,6 +786,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key, phase, quiet);
     if (item.arbiterAngles || item.arbiterWall)
       paintArbiterAngles(item, sink, key, x + (bend?.dx ?? 0), y + (bend?.dy ?? 0), w, h, rot, phase);
+    if (item.horizonBarrage && key.endsWith('/enemy_la4_jackal_sun_archer_tell'))
+      horizonBarrage(item.horizonBarrage, sink, x, y, w, h, rot, bend, quiet ? 1 : phase);
     if (item.wolfCount) paintWolfCount(item, sink, Math.abs(w), h);
     if (item.card === 'G4') paintTreantSeam(item, sink);
   }

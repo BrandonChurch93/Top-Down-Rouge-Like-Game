@@ -78,6 +78,7 @@ export interface BossCues {
   khanDisc?: { x: number; y: number } | undefined;
   arbiterAngles?: number | undefined;
   arbiterWall?: readonly number[] | undefined;
+  horizonBarrage?: readonly number[] | undefined;
   /** D6: each fitted glass waits, pours, then disappears with its own disk. */
   sandGlasses?: { near?: 'tell' | 'live'; far?: 'tell' | 'live' } | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
