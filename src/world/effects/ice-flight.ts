@@ -28,10 +28,10 @@ export function iceFlight(item: WorldItem, sink: WorldSink, facts: QuarrelFacts 
   shell(r + bright, n.palette.bright);
   shell(r, ink);
   if (hail) {
-    // The Caller's sharp crystal: a glassy spine over two deep blue facets.
-    shell(.79 * r, 0x355b9c);
-    sink.add('tri', x + .41 * r * c, y + .41 * r * s, 1.26 * r, 1.56 * r, f.way, 0x76d4f6, 1);
-    sink.add('tri', x, y, 1.86 * r, .36 * r, f.way, 0xf0fdff, 1);
+    // EN25-2: carry the palm's wine-red facets and white spine into flight.
+    shell(.79 * r, 0x781440);
+    sink.add('tri', x + .41 * r * c, y + .41 * r * s, 1.26 * r, 1.56 * r, f.way, 0xd73765, 1);
+    sink.add('tri', x, y, 1.86 * r, .36 * r, f.way, 0xffedf0, 1);
   } else {
     // Two dark bites in the axe ice echo the notches on the Jarl's rays.
     shell(.79 * r, 0x9ad6e4);

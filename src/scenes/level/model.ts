@@ -7690,6 +7690,11 @@ export class SceneModel {
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
+      // Hail's first wave is still flying as the gap rays lock. Keep the
+      // current swept disk and its remaining path, not the safe road back.
+      if (printed?.kind === 'boltLine' && h.phase === 'live' && h.card === 'Crystal Hail Fan, Blizzard Caller') {
+        lane = keptLane(lane, h.shape);
+      }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
         // The body that runs it, where it is drawn in this picture: the cut never crosses it (keptLane).
         const owner = ownerOf(enemies, h.ownerId);
