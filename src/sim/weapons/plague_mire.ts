@@ -5,6 +5,7 @@
 // Area scales the radius and the growth; Duration lengthens the life; attack speed shortens the cast
 // cooldown only; Projectile count, Projectile speed and pierce do nothing; a crit rolls for each foe of each
 // tick. Pools stay on the ground.
+import { atan2 } from '../../core/math';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addRot, beat, byNearThenOld, cycle, densestSpot, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
@@ -101,7 +102,9 @@ function tick(f: Fire): void {
     // "each pool ticks every foe inside" (l.947); "a foe inside k pools takes k ticks" (l.948).
     for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, reach)).sort(byNearThenOld(at))) {
       // For a guard: a field (l.939), an area hit from the pool's place.
-      hit(source, e, p.damage, { gain: p.gain, from: at, area: true });
+      const dx = e.pos.x - at.x, dy = e.pos.y - at.y;
+      const arrowWay = dx || dy ? atan2(dy, dx) : undefined;
+      hit(source, e, p.damage, { gain: p.gain, from: at, area: true, arrowWay });
       if (!ticked.includes(e)) ticked.push(e);
     }
   }
