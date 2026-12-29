@@ -959,7 +959,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       (item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
       (active && item.card === 'Bo3' && latticeSwing(item, sink, key, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
-      (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
+      (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha, bend)) ||
       (item.card === 'D3' && paintPharaohSeam(item, sink, key, x, y, w, h, rot, tint, alpha))) {
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
