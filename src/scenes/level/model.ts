@@ -2647,6 +2647,12 @@ export class SceneModel {
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
+      if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule' && state.meta.start.loadout.mount === 'mount_ninth') {
+        // Only the named first arc leaves the Hart. A jump may start at a foe right under it.
+        const ids = state.build.own['shapeIds'];
+        if (ids && typeof ids === 'object' && !Array.isArray(ids))
+          seen.crestArc = ids[`mutation_storm|arc@${sh.from}`] === sh.id;
+      }
       // A released Fireball keeps its origin even when Collect transfers
       // the flying shot to Comet's slot and the rider turns away.
       if (sh.weapon === FIREBALL_LOOK && sh.phase === SHAPE_TELL && !seen.fireballLaunch
@@ -4757,6 +4763,7 @@ export class SceneModel {
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
     it.sweepRider = undefined;
+    it.stormRider = undefined;
     it.glaivePose = undefined;
     it.mirrorLaunch = undefined;
     it.flailRider = undefined;
@@ -7184,6 +7191,7 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
     for (let i = overStart; i < this.used; i++) {
       const shot = this.pool[i]!;
+      if (shot.look === 'mutation_storm' && this.shapesSeen.get(shot.id)?.crestArc) shot.stormRider = r;
       if (shot.endAt !== undefined && (shot.look === 'storm_falcons' || shot.look === 'the_wild_hunt')) {
         const perch = this.shapesSeen.get(shot.id)?.perch;
         if (perch) for (let j = overStart; j < i; j++) {
@@ -9370,6 +9378,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  crestArc?: boolean;
   perch?: string;
   fireballLaunch?: { x: number; y: number };
   cometLaunch?: { id: number; tick: number; x: number; y: number };

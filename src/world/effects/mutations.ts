@@ -26,6 +26,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { gryphonSweepRoot } from '../rider/gryphon-light';
 import { holyStage, MOUNT, poseAt, WING, wingState } from '../rider/index';
+import { hartCrestOffset } from '../rider/beast-marks';
 import { flareShare, paintUnder } from './flare';
 import { PART as GREATSWORD_PART, SWING } from './greatsword';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
@@ -818,7 +819,18 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
     };
     if (arc) {
       const bolt = book(`${BELL_PART}/bolt`);
-      const dx = item.x2 - item.x, dy = item.y2 - item.y;
+      let x = item.x, y = item.y;
+      const rider = item.stormRider;
+      if (rider) {
+        const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
+        const body = book('ride-mount_ninth/' + pose.state);
+        const offset = body && hartCrestOffset(pose.state, body);
+        if (offset && !pose.fall) {
+          x = rider.x + pose.width * offset.x;
+          y = rider.y + offset.y;
+        }
+      }
+      const dx = item.x2 - x, dy = item.y2 - y;
       const length = Math.hypot(dx, dy);
       if (bolt && length > 0) {
         const width = bolt.wL * Math.min(SPARKS.from, length / bolt.hL);
