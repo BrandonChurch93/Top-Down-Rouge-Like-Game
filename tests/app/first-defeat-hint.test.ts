@@ -25,6 +25,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
@@ -143,11 +144,20 @@ describe('the first defeat\'s results point to what the gold can buy (LR58; exac
     expect(wallet).toBe(settingNumber('first_defeat_least_gold'));
     const names = named(core);
     expect(names).toHaveLength(1);
-    press(core, TO_UPGRADES);
+    const focus = new Focus();
+    const current = () => focus.on(core.screen(), composed(core).controls);
+    const confirm = () => takeIntent(core, focus, composed(core).controls, { kind: 'confirm' });
+    for (let i = 0; i < live(core).length && current() !== TO_UPGRADES; i++) {
+      takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1 });
+    }
+    expect(current()).toBe(TO_UPGRADES);
+    confirm();
     const { selected } = core.view() as { selected: string };
     expect(nameInSentence(words(rowControl(selected)))).toBe(names[0]);
-    press(core, BUY_RANK);
-    press(core, CONFIRM);
+    expect(current()).toBe(rowControl(selected));
+    confirm();
+    expect(current()).toBe(CONFIRM);
+    confirm();
     await settled(saves);
     expect(saves.account().gold).toBe(wallet - rankPrice(selected, 1));
     press(core, 'back');

@@ -377,7 +377,7 @@ export class Focus {
     // pick of floor reader 7 that kept it to the prompt of a rank is undone. To undo: these two lines out.
     const buy = BUY_SCREENS.some((id) => id === screen.id) && FORGE_PROMPTS.includes(screen.moment ?? '') ? live.find((c) => c.id === PROMPT_BUY) : undefined;
     if (buy !== undefined) return buy.id;
-    // THE UPGRADES OPEN ON THE FIRST ROW OF THEIR LIST (game-plan/GAME-PLAN-settings.md l.314: "Focus order:
+    // THE UPGRADES OPEN ON THE SELECTED ROW OF THEIR LIST (game-plan/GAME-PLAN-settings.md l.314: "Focus order:
     // top-to-bottom, left-to-right matching visual layout ... into the content list or grid, then into the
     // primary action bar (Buy/Equip/Confirm), and finally Back"; floor reader 7's fault 26; the same yes of
     // 11:26 PM MT). The carried files of the Upgrades name `BUY`, and `REFUND` once a rank is bought, before
@@ -385,9 +385,14 @@ export class Focus {
     // above the Upgrades opened on them there, and the Confirm that opened the screen, pressed once more,
     // opened a prompt. A rule of the Focus, not the composed order: the focus first lands on the first
     // control that is neither of the header nor of the forge's action bar (`FORGE_BAR`). A return to the
-    // button that opened a prompt is no first landing (`opened`, above). To undo: these two lines out.
-    const row = UPGRADES_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.aside !== true && !FORGE_BAR.includes(c.id)) : undefined;
-    if (row !== undefined) return row.id;
+    // button that opened a prompt is no first landing (`opened`, above).
+    // First Defeat can recommend a later, affordable rank. Confirm must
+    // act on that recommendation rather than switching to the first row.
+    if (screen.id === UPGRADES_SCREENS[0]) {
+      const rows = live.filter(c => !c.aside && !FORGE_BAR.includes(c.id));
+      const row = rows.find(c => c.picked) ?? rows[0];
+      if (row !== undefined) return row.id;
+    }
     // THE WORLD MAP TAKES THE FOCUS ON THE LAND PICKED (game-plan/GAME-PLAN-exact-rules.md, I4: "Land view |
     // World Map | Returns to map with same land focused"; game-plan/SCREENS-menus.md l.581: "Back returns to
     // World Map with the same land focused"; floor reader 7's fault 28; the screens app builder's yes of Dec
