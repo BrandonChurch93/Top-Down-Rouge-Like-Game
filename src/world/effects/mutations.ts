@@ -704,11 +704,16 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     }
     let mendStart: MendOf | null = null, mendEnd: MendOf | null = null;
     for (let i = 0; i < stretches.length; i++) {
-      const st = stretches[i]!, len = st.to - st.from;
+      const st = stretches[i]!;
+      // A swept hoof burns one radius past either exposed end. Extend only the soft
+      // paint, not the spine used to join stamps or the seam shared with a neighbour.
+      const from = st.from <= SLACK && (item.joined === 'none' || item.joined === 'far') ? -item.size : st.from;
+      const to = way - st.to <= SLACK && (item.joined === 'none' || item.joined === 'near') ? way + item.size : st.to;
+      const len = to - from;
       // end for end from both ends of the stamp inward: its first and its last stretch meet its neighbours as the whole stamp would
       const over = turned !== (Math.min(i, stretches.length - 1 - i) % 2 !== 0);
       // the anchor's place along the way, so that the picture fills the stretch and nothing else
-      const at = st.from + (over ? 1 - f.ax : f.ax) * len;
+      const at = from + (over ? 1 - f.ax : f.ax) * len;
       const x = item.x + line.dx * at, y = item.y + line.dy * at;
       // a soft end: where this stretch reaches an end of the stamp that no stamp joins
       const softStart = soft !== null && !atStart && i === 0 && st.from <= SLACK;
@@ -734,7 +739,7 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
       if (pass) {
         // counted as its band alone (`bandOf`): the band lies about the seam, the anchor's own line
         const along = (st.from + st.to) / 2;
-        pass.laid.push({ cx: item.x + line.dx * along, cy: item.y + line.dy * along, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: band, alpha: st.alpha, of: key });
+        pass.laid.push({ cx: item.x + line.dx * along, cy: item.y + line.dy * along, dx: line.dx, dy: line.dy, halfLong: (st.to - st.from) / 2, halfHigh: band, alpha: st.alpha, of: key });
       }
     }
     if (!pass) return;
