@@ -8,7 +8,7 @@ import { mothDust as diveDust } from './dive-la7';
 import { sentinelLanding, sentinelRelease } from './dive-la8';
 import { rocChickLanding } from './dive-la4';
 import { lancerDust } from './ram-field';
-import { drakeLanding } from './dive-la6';
+import { drakeLanding, wyrmBank } from './dive-la6';
 import { wyvernDrop } from './dive-la5';
 import { owlLanding } from './dive-la2';
 import { mosquitoLanding } from './dive-la3';
@@ -314,6 +314,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       rocTalons(sink, strike, item.x - offset * Math.cos(turn), item.y - offset * Math.sin(turn),
         w, frame.h * scale, turn, 1);
     }
+    if (item.look === 'enemy_la6_ember_wyrm') wyrmBank(item, sink, key, bodyLength);
     return;
   }
   if (item.form === 'part' && item.look === 'enemy_la8_chime_caller') return chimeStaff(item, sink, frameInfo);
