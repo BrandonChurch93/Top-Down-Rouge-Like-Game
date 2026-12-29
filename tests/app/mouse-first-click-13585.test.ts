@@ -15,11 +15,12 @@ import { loadedLayout } from '../../src/ui/layouts';
 import { settingNumber } from '../../src/data/index';
 import { addHazard, ticksOf } from '../../src/sim/contract/index';
 import { reviveSingle } from './save/review-codes';
-const sink = vi.hoisted(() => ({ renders: 0, fields: 0, runReady: undefined as Promise<void> | undefined,
+const sink = vi.hoisted(() => ({ renders: 0, fields: 0, sizes: [] as [number, number][], runReady: undefined as Promise<void> | undefined,
   shown: null as Composed | null, rendered: null as Composed | null }));
 vi.mock('../../src/core/renderer', () => ({
   createStage: async () => ({
-    renderer: { resize() {}, render() { sink.renders++; sink.rendered = sink.shown; }, destroy() {} },
+    renderer: { resize(w: number, h: number) { sink.sizes.push([w, h]); },
+      render() { sink.renders++; sink.rendered = sink.shown; }, destroy() {} },
     context: { lost: () => false, losses: () => 0, onChange() {} },
     gl: { isContextLost: () => false },
   }),
@@ -69,6 +70,7 @@ const same = (a: Rect, b: Rect) => coords(a).every((v, i) => near(v, coords(b)[i
 it('PC150 Blight control: empty click then hovered pick flies to W2', () => ride(true));
 it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => ride(false));
 it('keeps the loading picture until the first field can accompany the HUD', () => ride('loading'));
+it('keeps the loading picture through a phone turn before the field is ready', () => ride('loading-turn'));
 
 it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
 it('counts only free mouse travel after Escape leaves Pause with A held', () => ride('escape'));
@@ -96,20 +98,22 @@ it('previews a mouse move during Reroll when the new hand unlocks without pickin
 
 it('cancels a drag off Reroll and leaves the held card playable after a fresh redraw', () => ride('drag'));
 
-async function ride(bare: boolean | 'loading' | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick' | 'steerResume',
+async function ride(bare: boolean | 'loading' | 'loading-turn' | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish' | 'hover' | 'drag' | 'steerCollect' | 'steerRise' | 'steerPick' | 'steerResume',
   mouseStart: 'hover' | 'first' | 'drag' = 'hover') {
   const noPriorMouse = mouseStart !== 'hover';
-  const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
+  const turn = bare === 'loading-turn';
+  const [width, height, pct] = turn ? [393, 852, 100] as const
+    : typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
   const win = Object.assign(new EventTarget(), { innerWidth: width, innerHeight: height, devicePixelRatio: 1,
-    matchMedia: (q: string) => Object.assign(new EventTarget(), { matches: q === '(pointer: fine)' }) });
+    matchMedia: (q: string) => Object.assign(new EventTarget(), { matches: !turn && q === '(pointer: fine)' }) });
   const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible',
     documentElement: new EventTarget(), body: { appendChild() {} }, createElement: () => ({ style: {}, remove() {} }) });
   const canvas = Object.assign(new EventTarget(), { width, height, style: {}, clientWidth: width,
     clientHeight: height, isConnected: true, hidden: false, checkVisibility: () => true,
-    getBoundingClientRect: () => ({ left: 0, top: 0, width, height }) });
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: win.innerWidth, height: win.innerHeight }) });
   let next!: FrameRequestCallback, time = 0;
   vi.stubGlobal('window', win);
   vi.stubGlobal('document', doc);
@@ -339,7 +343,7 @@ async function ride(bare: boolean | 'loading' | 'resume' | 'escape' | 'confirm' 
     key('Enter');
     key('Enter', 'keyup');
 
-    if (bare === 'loading') {
+    if (bare === 'loading' || turn) {
       let release!: () => void;
       sink.runReady = new Promise<void>(resolve => { release = resolve; });
       try {
@@ -352,15 +356,28 @@ async function ride(bare: boolean | 'loading' | 'resume' | 'escape' | 'confirm' 
           { timeout: 8000, interval: 10 });
         expect(game.world().entering).toBe(true);
         const { renders, fields } = sink;
+        const sizes = sink.sizes.length;
+        if (turn) {
+          Object.assign(win, { innerWidth: height, innerHeight: width });
+          win.dispatchEvent(new Event('resize'));
+          expect(c.windowPending()).toBe(true);
+          expect(canvas.style).toMatchObject({ width: '852px', height: '393px', objectFit: 'contain' });
+        }
         for (let i = 0; i < 6; i++) next(time += 16.667);
         expect(c.halted()).toBe(false);
         expect(game.taken()).toBeNull();
         expect(game.controls().some(k => k.id === 'menu.title.ride')).toBe(false);
         expect([sink.renders, sink.fields, c.state()!.clock.tick]).toEqual([renders, fields, 0]);
+        expect(sink.sizes).toHaveLength(sizes);
         release();
         await vi.waitFor(() => expect(game.world().entering).toBe(false), { interval: 10 });
         frame();
         expect([sink.renders, sink.fields, c.state()!.clock.tick]).toEqual([renders + 1, fields + 1, 0]);
+        if (turn) {
+          expect(sink.sizes.slice(sizes)).toEqual([[852, 393]]);
+          expect(canvas.style).toMatchObject({ objectFit: '' });
+          return; // The turn's automatic Pause follows the first field.
+        }
         for (let i = 0; i < 3; i++) frame();
         expect(c.state()!.clock.tick).toBeGreaterThan(0);
       } finally {

@@ -1747,8 +1747,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && submitted.banner === core.banner() && submitted.changed === core.saveChanged()
       && submitted.shut === core.shut('run.pause.resume');
   }
-  function sizeCanvas(win: WindowSpec) {
-    if (stage) stage.renderer.resize(win.width, win.height);
+  const waitingForField = () => core.state() !== null && world.entering() && !world.returning();
+  function sizeCanvas(win: WindowSpec, retain = false) {
+    // Resizing the WebGL buffer clears it. While Ride has no replacement
+    // frame, let CSS fit the last loading picture without stretching it.
+    if (stage && !retain) stage.renderer.resize(win.width, win.height);
+    canvas.style.objectFit = retain ? 'contain' : '';
     // A named window is shown whole in the page; the page's own window is shown point for point.
     const k = followsPage ? 1 / win.deviceScale : Math.min(window.innerWidth / win.width, window.innerHeight / win.height, 1);
     canvas.style.width = `${win.width * k}px`;
@@ -1770,7 +1774,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
   }
-  function fit(): void {
+  function fit(retain = false): void {
     retireTurn();
     retireMouseFit();
     handInput.interrupt();
@@ -1788,7 +1792,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       root.scale.set(1);
     }
     if (stage && (stage.context.lost() || stage.gl.isContextLost())) { fittedFor = null; return; }
-    sizeCanvas(physical?.target ?? win);
+    sizeCanvas(physical?.target ?? win, retain);
+    if (retain) { fittedFor = null; return; }
     if (physical) {
       const r = physical.drawn;
       root.position.set(r.x, r.y);
@@ -2673,6 +2678,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function paintPlate(): void {
     if (!stage || stage.context.lost() || stage.gl.isContextLost()) return;
     try {
+      if (fittedFor === null) fit();
       // Row O2202 (the lead's order of Dec 9, 2026, 2:35 AM MT): a window laid while the plate stands is never
       // told to the rules (no step is taken), so the scene, sized to it (`fit`), held the picture of the view
       // before. ONE drawing of the stilled ride with the view of the window as it stands (the core's `stilled`,
@@ -2703,7 +2709,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (barsOwed) { barsOwed = false; void everyBar(); }
     if (core.halted()) { paintPlate(); return; }
     // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
-    if (fittedFor !== core.layout()) fit();
+    if (fittedFor !== core.layout() && !(normal && waitingForField())) fit();
     tendForms();
     if (turning) {
       // This is not a new submission of the hand. Its receipts, inputs and
@@ -2741,7 +2747,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Ride has retired the menu controls but the field can still be waiting
     // for its pictures. Leave the last loading frame on the canvas instead
     // of submitting the HUD alone. A restored graphics context needs a draw.
-    if (normal && state !== null && world.entering() && !world.returning()) return;
+    if (normal && waitingForField()) return;
     if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(avalancheCamera(state, !!calmTold), alpha, fieldUi.look);
     if (shown) drawnFor = { lay: core.layout(), alpha };
@@ -5208,7 +5214,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // An immediate layout (menus, results, faults) needs no bridge. During
     // LR515(h) only the physical canvas moves. The scene keeps its old view.
-    if (!stage || !samePicture()) { fit(); return; }
+    if (!stage || !samePicture()) { fit(!driven && !core.halted() && waitingForField()); return; }
     retireMouseFit();
     handInput.interrupt();
     turning ??= turnPicture(stage, scene, root, core.window(), submitted!.items);
