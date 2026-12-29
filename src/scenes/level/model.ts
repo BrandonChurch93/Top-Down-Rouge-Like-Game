@@ -5226,6 +5226,10 @@ export class SceneModel {
         if (front?.kind === 'box') it.liveBox = front;
         else if (front) it.liveCapsule = front;
       }
+      if (this.landCode === 'LA3' && fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
+          h.phase === 'tell' && h.card === 'S1' && h.attack === 'Swoop' && it.mark === 'stampede') {
+        it.rushLand = this.landCode;
+      }
       if (fight && h.owner === 'boss' && h.ownerId === fight.enemyId && h.phase === 'live' && !it.seen) {
         const shape = wholeOf(h.shape).kind;
         if (fight.role === 'boss') {
