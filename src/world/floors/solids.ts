@@ -285,6 +285,26 @@ function wastesPillar(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part
     x-r, y-.8*height, x+r, y+.2*height);
 }
 
+// The Keep's loose wall blocks share sheet 0 with the field stones.
+// The lower courtyard wall on sheet 1 survives that loss.
+function keepStone(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
+  const { x, y, x2, y2, size: r } = item;
+  const wall = 'walls-la1/run_low_0';
+  const art = frameInfo(wall);
+  if (item.look === 'long') {
+    const turn = Math.atan2(y2, x2), span = 2 * Math.hypot(x2, y2);
+    keepPlinth(sink, x - x2, y - y2, r);
+    keepPlinth(sink, x + x2, y + y2, r);
+    sink.add('box', x, y, span, 2*r, turn, 0x332718, 1);
+    if (art) sink.picture(wall, x, y, span, 2*r, turn, WHITE, 1, .5, .5);
+    return;
+  }
+  keepPlinth(sink, x, y, r);
+  // A short section inscribed in the round footprint, not the whole curtain wall.
+  if (art && sink.part) sink.part(wall, x, y, 1.2*r * art.w/art.h, 1.2*r, 0, WHITE, 1, .5, .5, false,
+    x - .8*r, y - .6*r, x + .8*r, y + .6*r);
+}
+
 // The terrace gate lives on the walls sheet, separate from every prop.
 // Never span two obstacles: each gate ends at its own capsule tips.
 function terraceStone(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, rot: number): void {
@@ -331,6 +351,7 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
           rot, WHITE, 1, .5, long ? .5 : .68);
         return;
       }
+      if (row.frame.startsWith('floor-la1/') && item.clearedAt !== undefined) return;
       if (keepPillars) {
         for (const key of keepPillars) {
           const spare = frameInfo(key);
@@ -338,9 +359,8 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
           sink.picture(key, item.x, item.y, spare.wL, spare.hL, 0, WHITE, 1, spare.ax, spare.ay);
           return;
         }
-        keepPlinth(sink, item.x, item.y, item.size);
-        return;
       }
+      if (row.frame.startsWith('floor-la1/')) return keepStone(item, sink);
       if (!row.frame.startsWith('props-la2/') || row.class === 'long' || item.clearedAt !== undefined) return;
       // Only the round stones share a footprint. The pillar has no separate foot pass.
       const key = row.class === 'small' ? 'props-la2/medium' : 'props-la2/small';
