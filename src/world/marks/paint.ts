@@ -43,6 +43,7 @@ import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
 import { tollDrop, tollReturnAt, tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
+import { chainDelay, chainShare } from './tell-a6';
 import { lordStrike } from './lord-strikes';
 import { reave } from './reave';
 import { spill } from './spill';
@@ -386,7 +387,8 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const p = live ? 1 : t > 0 ? (t < 1 ? t : 1) : 0;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
-  const strength = n.washFrom + n.washClimb * p;
+  const wash = !live && it && chainDelay(it) > 0 ? chainShare(it, sink) : p;
+  const strength = n.washFrom + n.washClimb * wash;
   // Thorn Courtesy leaves clear ground behind the moving bloom. Keep the
   // locked outline, but don't tint the full fan after the thorns pass.
   if (live && it?.lordMark && it.card === 'G1' && liveBandFront(it, card, sink, n, w)) {
@@ -1509,7 +1511,7 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
 export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   const liveAt = it.liveAt;
   if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
-  const age = sink.now - liveAt;
+  const age = sink.now - liveAt - chainDelay(it);
   // The Toll keeps one locked footprint through the harmless drop. Its
   // returning crest becomes dangerous again without a new hazard id.
   if (it.lordMark && it.card === TOLL_SIGNS.card && age >= tollReturnAt)
