@@ -1305,7 +1305,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (chestStarted && core.state()) kit.openingChest?.('live');
     const { id, moment } = core.screen();
     if (id === 'resume_panel') retryResumeWeapons();
-    if (id === 'victory' || id === 'loadout' || id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
+    if (id === 'defeat' || id === 'victory' || id === 'loadout' || id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
       // Mount Won can still be waiting for its ground, with Victory underneath.
       if (composed && laidAs === screenKey()) retryResultArt(composed);
       else endingReconnect = screenKey();

@@ -636,6 +636,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
+  // Both knight variants belong to the shared over/menus hold, even on
+  // Retry. Keep requesting the real pictures, but never serialize live
+  // controls behind them. Driven captures still wait for the whole kit.
+  const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword']
+    .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
   const textures = new Map<string, Texture>();
   // Only the opening ground has an embedded substitute. Keep it outside
   // textures so normal loading, retries and the full-size cache stay intact.
@@ -884,7 +889,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (io === null) return [];
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
-      && !(address === groundAddress && preview && coming.has(address)));
+      && !(address === groundAddress && preview && coming.has(address))
+      && !(pageTold === 'defeat' && optionalResultArt.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
     let asked = 0, come = 0;
@@ -1069,7 +1075,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (!stays) await letGo();
       // The words of the time before go with its pictures, before the pictures of this time are made.
       if (turned) spillAll();
-      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map((address) => load(io, address)));
+      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map(address => {
+        const picture = load(io, address);
+        // A successful load changes the paint stamp, including after the rise.
+        return optionalResultArt.has(address) ? undefined : picture;
+      }));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       // The boot hold can finish after a turn during Ride/Resume. Keep the
       // fitted menu painting until the actual ride or the return to menus.
