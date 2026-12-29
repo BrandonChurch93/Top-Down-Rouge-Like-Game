@@ -10,7 +10,8 @@ let browser;
 try {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   await page.route('**/prompt', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
   await page.goto(site.resolvedUrls.local[0] + 'prompt');
   await page.evaluate(async () => {
@@ -89,6 +90,49 @@ try {
   assert.equal(core.state(), ride);
   assert.equal(saves.account().gold, 2);
   assert.equal(core.saveChanged(), true);
+
+  const dialog = page.locator('dialog.load-saved');
+  // Let switching tabs really blur the page instead of emulating permanent focus.
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+  await page.keyboard.down('Enter');
+  core.act('menu.save.load_saved');
+  await dialog.waitFor();
+  await page.keyboard.press('ArrowRight');
+  await page.evaluate(() => {
+    window.samplePad = button => window.promptUI.poll({ index: 0, id: 'same', axes: [0, 0, 0, 0],
+      buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: i === button })) }, {});
+    window.samplePad();
+  });
+  const other = await context.newPage();
+  await other.bringToFront();
+  assert.equal(await page.evaluate(() => document.hasFocus()), false);
+  await page.evaluate(() => window.samplePad(0));
+  assert.equal(await dialog.isVisible(), true, 'background Confirm must not answer the prompt');
+  await page.bringToFront();
+  await page.evaluate(() => window.samplePad(0));
+  await page.keyboard.down('Enter'); // Repeat of the opening key.
+  await page.keyboard.up('Enter');
+  const safe = () => dialog.evaluate(el => document.activeElement === el.querySelector('button'));
+  assert.equal(await safe(), true);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.down('Space');
+  await other.close();
+  const next = await context.newPage();
+  await next.bringToFront();
+  assert.equal(await page.evaluate(() => document.hasFocus()), false);
+  await page.bringToFront();
+  await page.keyboard.up('Space');
+  assert.equal(await safe(), true);
+  assert.equal(core.state(), ride);
+  assert.equal(saves.account().gold, 2);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await dialog.waitFor({ state: 'detached' });
+  await until(() => saves.status() === 'saved' && !core.shut('run.pause.settings'), 'fresh confirmation');
+  core.step();
+  assert.equal(core.screen().id, 'main_menu');
+  assert.equal(saves.account().gold, 3);
 } finally {
   await browser?.close();
   await site.close();

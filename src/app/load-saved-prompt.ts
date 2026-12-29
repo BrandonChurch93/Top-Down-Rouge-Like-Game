@@ -42,7 +42,17 @@ export function loadSavedPrompt() {
       load.textContent = words('menu.save.load_confirm');
       actions.append(cancel, load);
       dialog.append(style, note, actions);
+      const reader = new PadReader();
+      const away = () => document.hidden || !document.hasFocus();
+      function disarm() {
+        reader.forget();
+        cancel.focus();
+      }
+      window.addEventListener('blur', disarm);
+      document.addEventListener('visibilitychange', disarm);
       function finish(confirmed: boolean) {
+        window.removeEventListener('blur', disarm);
+        document.removeEventListener('visibilitychange', disarm);
         device = origin = dismiss = poll = undefined;
         dialog.close();
         dialog.remove();
@@ -50,17 +60,18 @@ export function loadSavedPrompt() {
       }
       dismiss = () => finish(false);
       cancel.onclick = dismiss;
-      load.onclick = () => finish(true);
+      load.onclick = () => { if (!away()) finish(true); };
       dialog.oncancel = e => { e.preventDefault(); finish(false); };
       dialog.onkeydown = e => {
         e.stopPropagation();
+        if (away() || e.repeat) { e.preventDefault(); return; }
         if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); finish(false); }
         else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') cancel.focus();
         else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') load.focus();
-        else if (e.repeat) e.preventDefault();
       };
-      const reader = new PadReader();
       poll = (pad, bindings) => {
+        // Do not consume the neutral sample while away: Confirm may be held on return.
+        if (away()) return;
         if (device?.index !== pad?.index || device?.id !== pad?.id) {
           // Only a loss or replacement should move an existing keyboard selection.
           if (device) cancel.focus();
