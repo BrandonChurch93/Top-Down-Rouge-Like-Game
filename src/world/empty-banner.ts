@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight, Enemy } from '../sim/contract/index';
 import type { BannerAuraOwn } from '../sim/boss/warlord-la6';
 import type { WarlordOwn } from '../sim/boss/warlord';
@@ -31,7 +31,8 @@ export function emptyBanner(fight: BossFight | null, body: Enemy, now: number): 
 }
 
 export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: EmptyBanner | undefined },
-  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number, ax: number, ay: number): void {
+  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number, ax: number, ay: number,
+  bend?: PictureBend): void {
   const mark = item.emptyBanner;
   if (!mark || item.deadAt !== undefined || item.state === 'dying') return;
   if ('haste' in mark) {
@@ -62,16 +63,20 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
     sink.add('box', item.x, foot - .12, .042, .32, 0, 0x382f25, 1);
     sink.add('tri', item.x + .13, foot - .19, .24, .16, 0, colour, 1);
   }
-  // Both dedicated opening cuts already paint the doused cloth and smoke.
-  if (mark.smoke && !key.endsWith('_open')) {
-    // Follow the banner side of the mirrored field cut through its kneel.
-    const u = w * .22, v = -h * .89;
-    const sx = x + u * Math.cos(rot) - v * Math.sin(rot);
-    const sy = y + u * Math.sin(rot) + v * Math.cos(rot);
-    for (let i = 0; i < 5; i++) {
-      const t = (now / ticksOf(1) + i / 5) % 1, radius = h * (.039 + .04 * t);
-      sink.add('disc', sx + h * .038 * Math.sin(8 * t), sy - h * .29 * t,
-        radius, radius * .85, 0, i % 2 ? 0x393735 : 0x211f21, .9 * (1 - t));
+  if (mark.smoke) {
+    // Both 214 x 320 kneeling cuts have the crossbar at (147, 74),
+    // above the bend's top row. The cloth is painted; its smoke isn't.
+    const open = key.endsWith('_open');
+    const u = w * (open ? 147/214 - ax : .22), v = h * (open ? 74/320 - ay : -.89);
+    const sx = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0);
+    const sy = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0);
+    // Empty the Banner: a curl every 0.20 s, starting on the snuff beat.
+    const age = quiet ? 0 : Math.max(0, now - (item.stateSince ?? now));
+    const phase = (age / ticksOf(.2)) % 1;
+    for (let i = 0; i < 4; i++) {
+      const t = (i + phase) / 4, size = h * (.14 + .16*t);
+      sink.picture('fx-steel/puff-3', sx + w*.07*Math.sin(7*t), sy - h*.36*t,
+        size, size*.93, Math.sign(w)*t, 0x332e31, .95*(1-t), .5, .5);
     }
   }
 }
