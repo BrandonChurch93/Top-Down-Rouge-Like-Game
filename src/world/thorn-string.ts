@@ -1,6 +1,7 @@
 import type { PictureBend, WorldSink } from '../contracts/world';
 import { marksmanOwn, MARKSMAN_KEY } from '../sim/boss/marksman';
-import { thornOwn, THORN_STAKES_KEY } from '../sim/boss/marksman-la2';
+import { thornCrossing, thornOwn, THORN_STAKES_KEY } from '../sim/boss/marksman-la2';
+import { ticksOf } from '../sim/contract/index';
 import type { BossFight, State, Vec } from '../sim/contract/index';
 
 /** Only the raised, uncut vine pulls on the bow. The solid posts outlive it. */
@@ -50,7 +51,7 @@ export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<Wor
     }
     return;
   }
-  if (!vine.tether || now >= vine.until) return;
+  if (vine.tether ? now >= vine.until : !vine.snap) return;
   const [a, b] = vine.stakes;
   if (!a || !b) return;
   const dx = b.x - a.x, dy = b.y - a.y;
@@ -59,25 +60,46 @@ export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<Wor
   const angle = Math.atan2(dy, dx);
   const width = Math.min(0.10, Math.max(0.065, 3 * (sink.pointL ?? 0)));
   const ink = 0x23251e;
+  if (!vine.tether) {
+    // Pull both severed ends back to their own posts. The gap starts at
+    // the marked crossing, never at the rider or the end of the bolt.
+    if (!vine.snap) return;
+    const t = (now - vine.snap.tick) / ticksOf(.3);
+    if (t < 0 || t >= 1) return;
+    const x = a.x + vine.snap.along * dx, y = a.y + vine.snap.along * dy;
+    for (const post of [a, b]) {
+      const run = Math.hypot(post.x - x, post.y - y);
+      const left = (run - 3 * width) * (1 - t) ** 2;
+      if (left <= width) continue;
+      const ux = (x - post.x) / run, uy = (y - post.y) / run;
+      const cx = post.x + ux * left / 2, cy = post.y + uy * left / 2;
+      sink.add('box', cx, cy, left, width, angle, ink, 1 - t);
+      sink.add('box', cx, cy, left, width * .48, angle, 0xc6d698, 1 - t);
+      const tipX = post.x + ux * left, tipY = post.y + uy * left;
+      for (const side of [-1, 1]) {
+        const twist = angle + side * .72;
+        sink.add('box', tipX, tipY, width * 3, width * 1.3, twist, ink, 1 - t);
+        sink.add('box', tipX, tipY, width * 2.5, width * .72, twist, 0xffdfa0, 1 - t);
+      }
+    }
+    return;
+  }
   const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
   sink.add('box', mx, my, length, width, angle, ink, 1);
   sink.add('box', mx, my, length, width * 0.48, angle, 0xc6d698, 1);
 
-  // marksman-la2.crosses: touching an end counts, collinear travel does not.
+  // The warning and the cut use the same segment test.
   // Tick expires the posts BEFORE clocks delivers shots; even a spent hit
   // still gets delivered at endAt. Use neither the rider nor the moving dart.
   let first = vine.until;
   let along = 0, span = 0, across = 0;
   for (const shot of loop.shots) {
     if (shot.attack !== 'burst' || shot.endAt <= now || shot.endAt >= first) continue;
-    const u = dx * (shot.y0 - a.y) - dy * (shot.x0 - a.x);
-    const v = dx * (shot.y1 - a.y) - dy * (shot.x1 - a.x);
+    const crossing = thornCrossing(shot, { x0: a.x, y0: a.y, x1: b.x, y1: b.y });
+    if (crossing === undefined) continue;
     const sx = shot.x1 - shot.x0, sy = shot.y1 - shot.y0;
-    const p = sx * (a.y - shot.y0) - sy * (a.x - shot.x0);
-    const q = sx * (b.y - shot.y0) - sy * (b.x - shot.x0);
-    if (u * v > 0 || p * q > 0 || p === q) continue;
     first = shot.endAt;
-    along = p / (p - q);
+    along = crossing;
     span = shot.wideL / 2;
     across = Math.atan2(sy, sx) + Math.PI / 2;
   }
