@@ -34,7 +34,7 @@ export function bowThread(tie: Vec, sink: Pick<WorldSink, 'add' | 'pointL'>, key
 
 /** Under the M2 warning. The fan's neutral preview is retired at recovery;
  * the real, passable string survives until flown() cuts it or the posts expire. */
-export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<WorldSink, 'add' | 'pointL' | 'picture'>): void {
+export function thornString(state: Pick<State, 'boss' | 'clock' | 'hazards'>, sink: Pick<WorldSink, 'add' | 'pointL' | 'picture'>): void {
   const fight = state.boss;
   if (fight?.stage !== 'fight' || !fight.own[THORN_STAKES_KEY] || !fight.own[MARKSMAN_KEY]) return;
   const vine = thornOwn(fight);
@@ -43,6 +43,14 @@ export function thornString(state: Pick<State, 'boss' | 'clock'>, sink: Pick<Wor
   // not a solid post or a taut string until both darts have actually missed.
   const loop = marksmanOwn(fight);
   if (vine.reserved && loop.attack === 'fan') {
+    // flown() settles the pair at endAt, but a hit spends its dart immediately.
+    // Only the two reserved shots can cancel the warning.
+    if (vine.flew > vine.missed) return;
+    for (const shot of loop.shots) {
+      if (shot.attack !== 'fan' || !vine.lines.includes(shot.nth) || now < shot.liveAt) continue;
+      const dart = state.hazards.find(h => h.id === shot.id);
+      if (!dart || dart.phase === 'spent') return;
+    }
     for (const mark of loop.neutral) {
       if (mark.kind !== 'circle') continue;
       sink.add('disc', mark.x, mark.y, mark.r, mark.r, 0, 0x23251e, .86);
