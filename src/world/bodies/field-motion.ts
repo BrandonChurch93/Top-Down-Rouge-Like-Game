@@ -126,6 +126,15 @@ export function fieldPainter(look: string): WorldPainter | null {
   if (!/^enemy_la[2-8]_/.test(look)) return null;
   const key = 'field-' + look.slice(6, 9) + '/' + look;
   const frame = frameInfo(key);
+  if (look === 'enemy_la8_the_dawn_archon' && !(frame && frame.w > 0 && frame.h > 0)) {
+    // The standing sheet can be absent while the other poses are resident.
+    // Keep the canonical stem for attacks, phase changes and the six death keys.
+    for (const suffix of ['_phase2', '_phase3', '_tell', '_strike', '_open', '_fall']) {
+      const alternate = key + suffix;
+      const cut = frameInfo(alternate);
+      if (cut && cut.w > 0 && cut.h > 0) return (item, sink) => draw(key, cut, item, sink, alternate);
+    }
+  }
   if (!frame || !(frame.w > 0 && frame.h > 0)) return null;
   let paint = painters.get(frame);
   if (!paint) {
@@ -246,7 +255,7 @@ function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number
   return { ...pose, dx: dx + restore * nx, dy: dy + restore * ny };
 }
 
-function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
+function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, alternate?: string): void {
   if (item.pose === 'under') return;
   const rocDive = item.look === 'enemy_la4_great_roc' && item.form === 'boss' &&
     (item.card === 'S1' || item.card === 'S4');
@@ -553,7 +562,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // A missing cut stays planted on that phase instead of replaying a hit.
     const openKey = key + '_open';
     const cut = canAct && frameInfo(openKey);
-    if (cut && cut.w > 0 && cut.h > 0) key = openKey;
+    if (cut && cut.w > 0 && cut.h > 0) {
+      key = openKey;
+      if (alternate) frame = cut;
+    }
     lift = 0;
   } else if (!held) {
     const strike = striking(item.state);
@@ -652,6 +664,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       key = baseKey + '_strike';
       frame = cut;
     }
+  }
+  if (alternate) {
+    if (key === baseKey) key = alternate;
+    anchor = frame;
   }
   // A planted arrival owns the standing footprint until the real grace
   // ends. Do not suppress a stride unless the regional pose actually exists.
