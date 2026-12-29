@@ -1048,15 +1048,29 @@ export const OUT = 'public/assets/ui';
  */
 export const LOSSLESS = 'lossless/index.json';
 const RUN_LOSSLESS = new Set([
+  'kit/banner.danger.png',
   'kit/banner.danger.tall.png',
+  'kit/bar.boss.dread.png',
+  'kit/bar.boss.track.png',
+  'kit/bar.escape.track.png',
+  'kit/bar.groove.track.png',
+  'kit/bar.health.track.png',
   'kit/button.disabled.png',
   'kit/button.iron.png',
   'kit/chest.front.closed.png',
   'kit/chest.front.half.not_approved.png',
   'kit/chest.front.open.png',
+  'kit/panel.frame.png',
   'kit/pill.dark.plain.h160.png',
+  'kit/pill.dark.riveted.png',
+  'kit/plate.boss_name.png',
   'kit/plate.lesson.png',
+  'kit/plate.notice.png',
+  'kit/slot.hud.final.png',
   'kit/strip.parchment.png',
+  'kit/tab.selected.png',
+  'kit/tab.unselected.png',
+  'kit/well.art.chosen.lock.png',
   'kit/well.art.png',
 ]);
 export function shipsLossless(file, hold) {

@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 18718760,
-  "bytes": 13348864,
+  "from_bytes": 20522229,
+  "bytes": 14602296,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -107,6 +107,18 @@
         72
       ]
     },
+    "kit/banner.danger.png": {
+      "ships": "kit/banner.danger.webp",
+      "file": "lossless/kit/banner.danger.webp",
+      "from_sha256": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
+      "from_bytes": 160504,
+      "sha256": "926d8db10ce38894be8a1202fd6e69ca30abb801b91ac5df86f3db774410629b",
+      "bytes": 117628,
+      "size": [
+        715,
+        153
+      ]
+    },
     "kit/banner.danger.tall.png": {
       "ships": "kit/banner.danger.tall.webp",
       "file": "lossless/kit/banner.danger.tall.webp",
@@ -153,6 +165,66 @@
       "size": [
         119,
         95
+      ]
+    },
+    "kit/bar.boss.dread.png": {
+      "ships": "kit/bar.boss.dread.webp",
+      "file": "lossless/kit/bar.boss.dread.webp",
+      "from_sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+      "from_bytes": 86315,
+      "sha256": "f03f0311de3956e7a948963691f1d518af86c6e09bee118d14c4447fa29a6f5a",
+      "bytes": 53560,
+      "size": [
+        1875,
+        152
+      ]
+    },
+    "kit/bar.boss.track.png": {
+      "ships": "kit/bar.boss.track.webp",
+      "file": "lossless/kit/bar.boss.track.webp",
+      "from_sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
+      "from_bytes": 130476,
+      "sha256": "a26e07376d443ae2c2d61160d4083d1bdaa7a0b3c0f248c6e9fd67ce198c5dc9",
+      "bytes": 94604,
+      "size": [
+        2048,
+        94
+      ]
+    },
+    "kit/bar.escape.track.png": {
+      "ships": "kit/bar.escape.track.webp",
+      "file": "lossless/kit/bar.escape.track.webp",
+      "from_sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
+      "from_bytes": 140275,
+      "sha256": "2741d110a462196e471c6d11825ad03fd8ed02aaf2991bf3986aeff3b78397d2",
+      "bytes": 98766,
+      "size": [
+        1651,
+        104
+      ]
+    },
+    "kit/bar.groove.track.png": {
+      "ships": "kit/bar.groove.track.webp",
+      "file": "lossless/kit/bar.groove.track.webp",
+      "from_sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
+      "from_bytes": 98949,
+      "sha256": "5a461c6c82df5925b788fd0f7f466b267eb3a684a656614edb63114458fd8122",
+      "bytes": 74318,
+      "size": [
+        1254,
+        73
+      ]
+    },
+    "kit/bar.health.track.png": {
+      "ships": "kit/bar.health.track.webp",
+      "file": "lossless/kit/bar.health.track.webp",
+      "from_sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+      "from_bytes": 108847,
+      "sha256": "a1eded492d1ef8fda23138ef218941f5303c5cb2f370fdba7afddd3102e0db61",
+      "bytes": 76474,
+      "size": [
+        943,
+        130
       ]
     },
     "kit/base.knight.png": {
@@ -971,6 +1043,18 @@
         183
       ]
     },
+    "kit/panel.frame.png": {
+      "ships": "kit/panel.frame.webp",
+      "file": "lossless/kit/panel.frame.webp",
+      "from_sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
+      "from_bytes": 149927,
+      "sha256": "6dd002f0cb5dcec135e31f90382dc66228331aaae488c367f3d2d6014086c4f4",
+      "bytes": 98254,
+      "size": [
+        752,
+        701
+      ]
+    },
     "kit/panel.gold.png": {
       "ships": "kit/panel.gold.webp",
       "file": "lossless/kit/panel.gold.webp",
@@ -1139,6 +1223,18 @@
         432
       ]
     },
+    "kit/pill.dark.riveted.png": {
+      "ships": "kit/pill.dark.riveted.webp",
+      "file": "lossless/kit/pill.dark.riveted.webp",
+      "from_sha256": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
+      "from_bytes": 126989,
+      "sha256": "7cc0b5672eef432cb412af5d2dbab0e9676c32d4e45aa5256c561c9713448a8b",
+      "bytes": 83996,
+      "size": [
+        821,
+        156
+      ]
+    },
     "kit/pips.dot.empty.png": {
       "ships": "kit/pips.dot.empty.webp",
       "file": "lossless/kit/pips.dot.empty.webp",
@@ -1175,6 +1271,18 @@
         681
       ]
     },
+    "kit/plate.boss_name.png": {
+      "ships": "kit/plate.boss_name.webp",
+      "file": "lossless/kit/plate.boss_name.webp",
+      "from_sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
+      "from_bytes": 121654,
+      "sha256": "500ad933937ae9b012f4024d789c4752733eeaca649f10e4f71d88f8a5265e5a",
+      "bytes": 85130,
+      "size": [
+        1021,
+        147
+      ]
+    },
     "kit/plate.boss_name.tall.png": {
       "ships": "kit/plate.boss_name.tall.webp",
       "file": "lossless/kit/plate.boss_name.tall.webp",
@@ -1209,6 +1317,18 @@
       "size": [
         1416,
         154
+      ]
+    },
+    "kit/plate.notice.png": {
+      "ships": "kit/plate.notice.webp",
+      "file": "lossless/kit/plate.notice.webp",
+      "from_sha256": "6c6f23f8d5873ae0b8d39d06bfa9abdbd5b19b49a97007bc195cc1e0768c40ad",
+      "from_bytes": 154641,
+      "sha256": "00fd529d4dad2ac51b22fc153441ee584336c3337abd42994c098beb537e6fe3",
+      "bytes": 100418,
+      "size": [
+        1391,
+        139
       ]
     },
     "kit/plate.wallet.png": {
@@ -1391,6 +1511,18 @@
         108
       ]
     },
+    "kit/slot.hud.final.png": {
+      "ships": "kit/slot.hud.final.webp",
+      "file": "lossless/kit/slot.hud.final.webp",
+      "from_sha256": "25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be",
+      "from_bytes": 125055,
+      "sha256": "db39db8f26b0959d45c1c7090a5638b6abdf72450f4a93cbf6f908e9bf727658",
+      "bytes": 86132,
+      "size": [
+        349,
+        349
+      ]
+    },
     "kit/strip.parchment.png": {
       "ships": "kit/strip.parchment.webp",
       "file": "lossless/kit/strip.parchment.webp",
@@ -1403,6 +1535,30 @@
         261
       ]
     },
+    "kit/tab.selected.png": {
+      "ships": "kit/tab.selected.webp",
+      "file": "lossless/kit/tab.selected.webp",
+      "from_sha256": "9f9202583b73c33217c10e1e6762ac91a1d186406a351511426054ef39d707c0",
+      "from_bytes": 127820,
+      "sha256": "740c122055ffe1ee3b3abb29fc6ee7a55094a1f6c8f2b03500606ea26798dbcd",
+      "bytes": 91758,
+      "size": [
+        608,
+        172
+      ]
+    },
+    "kit/tab.unselected.png": {
+      "ships": "kit/tab.unselected.webp",
+      "file": "lossless/kit/tab.unselected.webp",
+      "from_sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "from_bytes": 132289,
+      "sha256": "6c83e8169e26e3f87d9bb3985e755f778bc29232bad3383bcf1231195fa99a1c",
+      "bytes": 92726,
+      "size": [
+        603,
+        172
+      ]
+    },
     "kit/tag.new.png": {
       "ships": "kit/tag.new.webp",
       "file": "lossless/kit/tag.new.webp",
@@ -1413,6 +1569,18 @@
       "size": [
         240,
         87
+      ]
+    },
+    "kit/well.art.chosen.lock.png": {
+      "ships": "kit/well.art.chosen.lock.webp",
+      "file": "lossless/kit/well.art.chosen.lock.webp",
+      "from_sha256": "dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105",
+      "from_bytes": 139728,
+      "sha256": "4772a411b42494bde64d5d346d06b4285baadaff29531624ea9b86346b5b93db",
+      "bytes": 99668,
+      "size": [
+        400,
+        383
       ]
     },
     "kit/well.art.chosen.png": {
