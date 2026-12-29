@@ -142,6 +142,14 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const shield = carried(build, 'iron_bulwark')!;
     const { startAt, nextAt, couched, hitIds, burst } = lance.own;
     retimeCooldown(now, lance, build.derived, fused, build.derived);
+    // Collect doesn't interrupt a straight ride. The next step still checks
+    // speed and heading before the Charge can use the Lance's progress.
+    const { couchFrom, couchHeading } = lance.own;
+    if (typeof couchFrom === 'number' && couchFrom >= 0 && typeof couchHeading === 'number') {
+      own['couchFrom'] = couchFrom;
+      own['couchHeading'] = couchHeading;
+      own['rideFrom'] = couchFrom;
+    }
     if (typeof startAt === 'number' && startAt <= now && typeof nextAt === 'number' && nextAt > now) {
       own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
         hitIds: hitIds ?? [], burst: burst === true };

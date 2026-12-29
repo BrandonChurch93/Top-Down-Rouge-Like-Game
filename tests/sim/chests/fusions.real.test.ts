@@ -14,8 +14,8 @@
 // final stage, nothing takes effect before Collect), D5 (the other places are ranks of legal carried targets)
 // and D6 (a Redraw cannot change the chosen transformation). No number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
-import { catalogue, fusions, proseNumber, settingNumber } from '../../../src/data/index';
-import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
+import { catalogue, fusions, proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
+import { checkReplay, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import type { ChestOverlay, Ctx, DataId, InputBody, Modules, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
 import { legalPicks } from '../../../src/sim/cards/hand';
 import { ALWAYS_OPEN, partnerRelic } from '../../../src/sim/cards/pool';
@@ -105,6 +105,33 @@ function fusedRow(before: (readonly [DataId, string])[], parents: readonly DataI
   row.splice(at[at.length - FIRST]!, FIRST);
   return row;
 }
+
+it.each(['straight', 'turn'])('first Unbroken Charge thrust after Collect: %s', (way) => {
+  const modules = () => scripted({});
+  const sim = createSim(firstRideStart(), FIRST, 'computer', modules());
+  const { state, ctx } = sim;
+  const r: Ride = { sim, events: [], modules };
+  for (const parent of ['knight_lance', 'iron_bulwark']) carry(state, ctx, parent, CAP);
+  const east = { type: 'steer', x: STEER_GRID, y: 0 } as const;
+  // Ride long enough to couch, but leave less than a fresh couch interval before the next thrust.
+  for (let i = 0; i < ctx.ticks(1); i++) sim.step([east]);
+  ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  toDecision(r, toChest(r));
+  press(r, { type: 'prompt', prompt: 'chestChoice', choice: 'unbroken_charge' });
+  press(r, { type: 'prompt', prompt: 'chestCollect' });
+
+  const turn = way === 'turn';
+  const reach = turn ? settingNumbers('w_lance_jab_length_L').at(-1)! : settingNumber('f_unbroken_couch_length_L');
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    sim.step([turn ? { type: 'steer', x: 0, y: STEER_GRID } : east]);
+    const lane = state.shapes.find(s => s.weapon === 'unbroken_charge' && s.phase === 'live' && s.shape.kind === 'capsule')?.shape;
+    if (lane?.kind !== 'capsule') continue;
+    expect(lane.x1 - lane.x0).toBeCloseTo(turn ? 0 : reach);
+    expect(lane.y1 - lane.y0).toBeCloseTo(turn ? reach : 0);
+    return;
+  }
+  throw new Error('No live Unbroken Charge thrust after Collect');
+});
 
 describe('a chest fuses each fusion of the plan (exact-rules D3 to D6)', () => {
   for (const id of FUSION_IDS) {
