@@ -60,6 +60,7 @@ import type { Banner } from './binders/g2/trouble';
 import { CHANGED_OFFERS, CHANGED_SAYS, GROUNDS, noticeMoment, OFFERS, SAYS, screens as NOTICE_SCREENS } from './binders/save_notices';
 import { takesPress } from './compose';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { mountWonWarning } from './mount-won-warning';
 
 /** The part of the banner in a composed form, and the part of a view's header bar (the kit's names; src/ui/binders/g2/wallet.ts names the bar too). */
 export const BANNER_PART = 'banner.save';
@@ -266,5 +267,6 @@ export function underSaveBanner(laid: LayoutFile, trouble: Banner | null, form: 
   // A file that holds its own, and a screen the notices compose themselves, ask for no form.
   if (laid.elements.some((el) => el.part === BANNER_PART) || ownMoment(laid, trouble) !== null) return state(laid);
   const held = form(from.id, from.moment);
+  if (held && laid.screen_id === 'UI81') return state(mountWonWarning(laid, bannerIn(held)));
   return held === null ? null : state(standBanner(laid, trouble, held).file);
 }
