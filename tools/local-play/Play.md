@@ -19,11 +19,11 @@ When finished, return to Terminal and press Control-C. To play again, double-cli
 
 ## Optional local sound
 
-1. Make a copy of a track and rename the copy to a cue ID below, keeping its real extension. For example, use `S001.mp3` for the first land or `S027.wav` for the menus. The player accepts MP3, WAV, M4A, OGG and FLAC if your browser can decode them.
-2. In the Mac launcher's local game tab, drag the files from Finder onto the Title screen. Click or press a game control to enable sound. Choose Ride to hear the first land track. A file plays only when its cue comes up.
-3. Adjust Music and Master in Settings. To silence the music without leaving the ride, turn Music down to zero. To clear or replace working files, save and leave the ride before reloading the tab. If a file fails to decode, drop a working copy with the same cue name without reloading.
+1. In the Mac launcher's game tab, open Settings → Sound → Add music. Pick one track, choose where it plays, then select Use track. Your original file keeps its name. The player accepts MP3, WAV, M4A, OGG and FLAC if your browser can decode them.
+2. For several tracks at once, choose them together or drag them from Finder onto the title screen. Files named by cue ID (`S001.mp3`, `S027.wav`) or music-plan location (`Dusk Knight - Music - Land 1 Borderland Keep.mp3`, `Dusk Knight - Music - Menu.wav`) go straight to their places. The first file for a place wins.
+3. Click or press a game control to enable sound. Choose Ride to hear the first land track. Adjust Music and Master in Settings. To clear or replace a working track, save and leave the ride before reloading the tab. If a file fails to decode, choose another for the same place without reloading.
 
-Dragged files stay in this tab only. Nothing is uploaded or added to your save. Without supplied files the game stays silent.
+Files you pick or drop stay in this tab only. Nothing is uploaded or added to your save. Without supplied files the game stays silent.
 
 ### Keep music between launches
 

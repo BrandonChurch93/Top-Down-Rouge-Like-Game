@@ -2929,10 +2929,12 @@ export class SceneModel {
             pose.lanceAngle = Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0);
             this.riderMotion(pose, state);
             const key = frameInfo('rider/knight');
-            const grip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now);
-            // At zero interpolation the knight is at prev, but the capsule starts at pos.
+            fanGrip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now) || fanGrip;
+          }
+          if (fanGrip) {
+            // Both mounted gloves release at prev, while the capsule starts at pos.
             const { prev, pos } = state.rider;
-            if (grip) fanGrip = { x: grip.x + prev.x - pos.x, y: grip.y + prev.y - pos.y };
+            fanGrip = { x: fanGrip.x + prev.x - pos.x, y: fanGrip.y + prev.y - pos.y };
           }
         }
         if (fanGrip) it.hatchetGrip = fanGrip;
@@ -5177,6 +5179,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
+    it.graftReturn = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
     it.spit = undefined;
@@ -7888,8 +7891,17 @@ export class SceneModel {
       const seen = this.shapesSeen.get(shot.id);
       // No attachment to a moving rider after release. Keep one offset for the
       // whole flight, including sparks emitted during the initial ease.
-      const grip = seen?.item.hatchetGrip ?? hatchetGrip(r, shot.stateSince ?? now);
-      if (seen) seen.item.hatchetGrip = grip;
+      let grip = seen?.item.hatchetGrip;
+      if (!grip) {
+        grip = hatchetGrip(r, shot.stateSince ?? now);
+        // The capsule begins at the end of the rider step. The painted
+        // glove releases at its start, before the saddle moves across it.
+        if (grip && shot.stateSince === now) {
+          grip.x += rider.prev.x - rider.pos.x;
+          grip.y += rider.prev.y - rider.pos.y;
+        }
+        if (seen) seen.item.hatchetGrip = grip;
+      }
       shot.hatchetGrip = grip;
     }
     const glaive = state.build.weapons.find(w => w.item === 'rime_glaive');
@@ -8808,6 +8820,7 @@ export class SceneModel {
     it.value = g.side ?? 0;
     if (g.kind === SEAM_LOOK) {
       it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, a < 1, now);
+      it.graftReturn = this.seamRoots.returnOf(g);
       const boss = enemyById(state, fight.enemyId);
       if (boss) {
         it.from = { x: lerp(boss.prev.x, boss.pos.x, a), y: lerp(boss.prev.y, boss.pos.y, a) };

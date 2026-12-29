@@ -650,9 +650,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const sidePaintings = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge_card.'))
     .map(([, part]) => addressOf(part.file)) : []);
+  // The map can borrow a resident Resume thumbnail while its own terrain
+  // streams. Neither that fallback nor cards for other lands gate navigation.
+  const landCards = new Set(import.meta.env.LOCAL_PLAY && behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => /^picture\.LA\d+$/.test(key))
+    .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
-  const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
+  // The matching plain tool glyphs remain required run art.
+  const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory',
+    'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip', 'icon.tool.reroll']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   // The ride list preloads every possible mutation offer, not just earned
   // stages. Only the card cues are tiles; keep the stall paintings separate.
@@ -681,6 +688,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || (spareLooks.has(address) && pages?.() === 'loadout')
     || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
@@ -749,7 +757,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
       const lateReward = rewardBody === address && at === RIDE;
-      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address)) &&
+      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address) || landCards.has(address)) &&
           (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)))) {
         void from.unload(address).catch(() => undefined);
         return;
@@ -2816,6 +2824,20 @@ export class ScreenPainter {
     // Keep the seal and divider star without black rectangles beside them.
     if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
     if (!texture && laid.part === 'floor.parchment') return this.palePaper(item.rect, item.alpha);
+    // Keep the live icon's ink and fade (including spent tools) but fit the
+    // original non-square glyph in its place until the round version lands.
+    if (!texture && piece && laid.kind === 'whole' && laid.part.startsWith('icon.tool.') && this.kit.ask) {
+      const part = laid.part.replace('icon.tool.', 'icon.').replace(/\.light$/, '');
+      const plain = lay(this.kit.register, { ...piece, part }, item.rect);
+      if (plain.kind === 'whole') {
+        const glyph = this.kit.texture(plain.address);
+        if (glyph) {
+          const drawn = pictureOf({ ...plain, ...(laid.ink && { ink: laid.ink }) }, glyph);
+          drawn.alpha = item.alpha;
+          return [drawn];
+        }
+      }
+    }
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
