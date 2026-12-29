@@ -456,6 +456,19 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', gx, iy, tint.rgb, tint.alpha * alpha);
       }
     }
+    // EN1-5 Lit Fuse: burn from the painted ember (56,35) to the bung
+    // (55,44) in the 75x78 W3 cut. S1 has its own painted hot core.
+    if (body.part === 'body-la1-siege-sapper' && item.card === 'Lit Fuse, Sapper' &&
+        key === 'windup-3' && !frozen && !(item.flags & (FLAG.stunned | FLAG.reduceMotion)) &&
+        sink.flashing !== 'off' && frames('fx-steel/spark-1')) {
+      const t = keyShareOf(body.clips, item.card, pose);
+      const dx = ((56 - t) / 75 - f.ax) * f.wL * scale * facing;
+      const dy = ((35 + 9 * t) / 78 - f.ay) * f.hL * scale * (1 + pose.squash);
+      const c = Math.cos(rot), s = Math.sin(rot), size = (.17 - .09 * t) * scale;
+      const reduced = sink.flashing === 'reduced';
+      sink.picture('fx-steel/spark-1', gx + dx*c - dy*s, iy + dx*s + dy*c,
+        size, size * .85, rot, 0xffbc53, alpha * (reduced ? .35 : .88), .5, .52, !reduced);
+    }
     // THE BODY'S OWN SHAPES OVER ITS KEY (RegularBody.over: the sight's glint, sight.ts), over the body and its hit.
     if (body.over !== undefined && !frozen && item.deadAt === undefined) {
       const cos = Math.cos(rot), sin = Math.sin(rot), tall = 1 + pose.squash;
