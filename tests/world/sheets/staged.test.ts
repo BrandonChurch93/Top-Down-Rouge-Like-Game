@@ -1824,6 +1824,42 @@ describe('the sweep of the door: rules of the stages that no clause held', () =>
     expect(picture(door, r).sent).toEqual(LATE);
   });
 
+  it('replaces only Vane’s unreadable file at the warning and keeps the repair offline', async () => {
+    page();
+    const base = '/damaged/';
+    const files = LATE.map(file => file.replace(BASE, base));
+    const bad = files.at(-1)!;
+    const door = install(base, [SHARED, PACK]);
+    await expect(door.enter(LEVEL, undefined, null)).resolves.toBe(true);
+    const before = asked.length;
+    const decode = globalThis.createImageBitmap;
+    // This URL always returns the same damaged 200, even on a second read.
+    vi.stubGlobal('createImageBitmap', (from: Blob & { of?: string }) => from.of === bad
+      ? Promise.reject(new DOMException('The source image could not be decoded.', 'InvalidStateError'))
+      : decode(from));
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(lordHeld()).toEqual([]);
+    expect(asked).toHaveLength(before);
+
+    r.run.overlay = null;
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    picture(door, r);
+    await settle();
+    expect(asked.slice(before)).toEqual([bad + '?retry=1']);
+    expect(files.flatMap(() => picture(door, r).sent).sort()).toEqual(files);
+    r.boss = { fight: plan.last };
+    expect(picture(door, r, [LORD]).drawn).toEqual([true]);
+    const offline = vi.fn(async () => { throw new Error('offline'); });
+    vi.stubGlobal('fetch', offline);
+    expect(await door.again()).toBe(true);
+    expect(offline).not.toHaveBeenCalled();
+    expect(lordHeld()).toEqual(LORD_FRAMES);
+  });
+
   it('restores Vane before his entrance after a failed decode under the middle reward', async () => {
     const door = await begun();
     const decode = globalThis.createImageBitmap;
