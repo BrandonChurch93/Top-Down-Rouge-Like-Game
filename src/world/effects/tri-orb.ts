@@ -1,7 +1,11 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { paintNumbers } from '../marks/numbers';
+import { frameInfo } from '../sheets/pack';
 import type { QuarrelFacts } from './shots';
 import type { solarOrb } from './solar-orb';
+
+const palm = 'field-la6/enemy_la6_brimstone_warlock_tell';
 
 /** Each fresh lock releases one of the Warlock's crimson palm orbs. Key by
  * card even after the caster leaves; the veteran's Cinder Burst is not a shot. */
@@ -17,12 +21,22 @@ export function triOrb(item: WorldItem, sink: WorldSink, facts: QuarrelFacts | n
   flight.layShadow(item, sink);
   flight.layTail(item, sink, { ...f, travelled: Math.max(0, f.travelled - back) }, { x, y }, 2*r, 2*r, n.palette.core);
 
-  // Offset crescents wind around a fixed pearl, never pulsing or spinning.
   const disc = (radius: number, colour: number, u = 0, v = 0): void =>
     sink.add('disc', x + r*(u*c - v*s), y + r*(u*s + v*c), radius, radius, 0, colour, 1);
   disc(r + bright + dark, n.palette.rim);
   disc(r + bright, n.palette.bright);
   disc(r, 0x210e20);
+  // The forward orb floats clear of the other two and the glove. Keep
+  // even the crop corners inside the ink at a wall-shortened endpoint.
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(palm);
+  if (out.part && art && art.w === 319 && art.h === 250) {
+    const half = .7 * r, scale = half / 20;
+    out.part(palm, x, y, art.w * scale, art.h * scale, 0, 0xffffff, 1,
+      294 / art.w, 53 / art.h, false, x - half, y - half, x + half, y + half);
+    return true;
+  }
+  // Offset crescents wind around a fixed pearl when the sheet is absent.
   disc(.81*r, 0x951037);
   disc(.66*r, 0x490d2e, -.09, .08);
   disc(.54*r, 0xde1647, -.04, -.03);
