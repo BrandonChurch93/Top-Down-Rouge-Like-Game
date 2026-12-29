@@ -10,6 +10,61 @@ import { drop, hold } from '../../src/world/sheets/pack';
 import { StandRider } from '../sim/integration/bed';
 import { recorder } from './marks/raster';
 
+it('separates the Marshal’s protection from Warcry haste through Empty the Banner', ({ onTestFinished }) => {
+  for (const name of ['common', 'la6']) {
+    const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8'));
+    hold(pack);
+    onTestFinished(() => drop(pack));
+  }
+  const level = 'LA6.8';
+  const sim = createSim({ ...firstRideStart(), level, firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const scene = new SceneModel();
+  state.build.weapons = [];
+  const fights = ctx.data.level(level).fights, index = fights.findIndex(f => f.row.role === 'Warlord');
+  state.fightsDone = fights.map((_, i) => i).slice(0, index);
+  state.clock.wave = ctx.ticks(fights[index]!.atS) - 1;
+  const step = () => {
+    state.rider.hp = state.rider.maxHp;
+    scene.tick(state, sim.step([]).events);
+  };
+  for (let i = 0; i < 1200 && !(state.boss?.stage === 'fight' && warlordOwn(state.boss).guards.length); i++) step();
+  const fight = state.boss!, role = warlordOwn(fight);
+  const enemy = (id: number) => state.enemies.find(e => e.id === id)!;
+  const boss = enemy(fight.enemyId), guard = enemy(role.guards[0]!.id);
+  const pull = (distance: number) => {
+    const angle = Math.atan2(fight.ring.y - boss.pos.y, fight.ring.x - boss.pos.x);
+    role.guards.forEach(({ id }, i) => {
+      const a = angle + (i - 1.5) * .45;
+      enemy(id).pos = { x: boss.pos.x + distance * Math.cos(a), y: boss.pos.y + distance * Math.sin(a) };
+    });
+    step();
+  };
+  function rims() {
+    const row = scene.list(state, 1).find(q => q.kind === 'enemy' && q.id === guard.id)!;
+    const { sink } = recorder(1 / 48, state.clock.tick);
+    const colours = new Set<number>();
+    sink.picture = () => {};
+    sink.shapeOf = (_key, _x, _y, _w, _h, _rot, ink) => { colours.add(ink); };
+    layItem(row, sink, undefined, false, state);
+    return colours;
+  }
+  for (let i = 0; i < 500 && !(role.hasted.some(g => g.id === guard.id) && guard.takenMult); i++) pull(1.8);
+  expect(guard.takenMult).toBeLessThan(1);
+  const before = rims();
+  for (let i = 0; i < 180 && role.phase !== 'tell'; i++) pull(1.8);
+  expect(role.attack).toBe('muster');
+  const warnings = [...role.hazards];
+  expect(warnings.length).toBeGreaterThan(0);
+  for (let i = 0; i < 180 && !fight.open; i++) pull(4);
+  expect(role.phase).toBe('beat');
+  expect(state.hazards.some(h => warnings.includes(h.id) && h.phase !== 'spent')).toBe(false);
+  pull(1.8);
+  expect(guard.takenMult ?? 1).toBe(1);
+  expect(rims()).toEqual(new Set([0xffefb2]));
+  expect(before).toEqual(new Set([0xe8a941, 0xffefb2]));
+});
+
 it('keeps returning guards unshielded through the Marshal’s rekindle opening', ({ onTestFinished }) => {
   const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
   hold(pack);

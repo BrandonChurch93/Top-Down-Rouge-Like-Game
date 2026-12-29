@@ -46,9 +46,11 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
           ink, .86, ax, ay);
       }
     };
-    // Strike the Standard removes protection, not Rallying Roar. Keep the
-    // amber layer visible outside the pale haste rim until the pole falls.
-    if (mark.guarded && mark.haste && item.look.startsWith('enemy_la1_')) rim(2.4 * d, 0xe8a941);
+    // Strike the Standard and Empty the Banner remove protection, not haste.
+    // Show both until the guard loses the amber protection layer.
+    if (mark.guarded && mark.haste && (item.look.startsWith('enemy_la1_') || item.look.startsWith('enemy_la6_'))) {
+      rim(2.4 * d, 0xe8a941);
+    }
     rim(d, mark.haste ? 0xffefb2 : 0xe8a941);
     return;
   }
