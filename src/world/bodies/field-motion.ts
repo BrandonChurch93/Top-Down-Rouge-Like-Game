@@ -827,7 +827,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   const skidCut = regular && item.card === 'Cut-in, Pack Flanker' &&
-    (item.look === 'enemy_la8_brazen_eye_wheel' || item.look === 'enemy_la6_hellhound');
+    (item.look === 'enemy_la8_brazen_eye_wheel' || item.look === 'enemy_la6_hellhound' ||
+     item.look === 'enemy_la7_gloam_hound');
   const wideCut = skidCut || (regular && item.card === 'Cut-in, Pack Flanker' &&
     (item.look === 'enemy_la3_marsh_leech' || item.look === 'enemy_la4_jackal_raider'));
   if (active && item.liveBox && (item.look === 'enemy_la2_dire_wolf' || wideCut) && frameInfo('fx-pulse/streak')) {
