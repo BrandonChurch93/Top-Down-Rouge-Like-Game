@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { bootList, ridePictureBytes, scripts } from './pipeline/art/boot-list.mjs';
 import { layoutPacking } from './pipeline/art/layout-packing.mjs';
@@ -19,7 +19,10 @@ function openingArrow() {
   };
   const sheet = sheets.find(s => s.group === 'fx-longbow');
   if (!sheet) return null;
-  const bytes = readFileSync(at('public/assets/common/' + sheet.file));
+  // Offline ZIPs can stream images from Git outside a sparse checkout.
+  const file = at('public/assets/common/' + sheet.file);
+  if (!existsSync(file)) return null;
+  const bytes = readFileSync(file);
   if (bytes.length > 4096) return null;
   return { sha256: createHash('sha256').update(bytes).digest('hex'), data: bytes.toString('base64') };
 }
