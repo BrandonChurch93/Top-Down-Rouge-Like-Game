@@ -71,12 +71,12 @@ export function dunesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     return;
   }
 
-  // D3's seam is a separate prop. The final disk goes live halfway
-  // through the strike; two dusty shoulders rise either side of the crown.
+  // D3's seam is a separate prop. The disk clock starts at eruption,
+  // so the shoulders rise throughout the damaging half of the strike.
   if (card.kind !== 'round' || card.hole !== 0) return;
   const room = card.r - margin;
   if (!(room > 0)) return;
-  const rise = Math.max(0, 2 * age - 1);
+  const rise = age;
   for (const side of [-1, 1]) {
     for (let i = 0; i < 5; i++) {
       const t = i / 4;

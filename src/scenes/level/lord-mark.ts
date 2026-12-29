@@ -10,6 +10,9 @@ export function rootImpact(h: Hazard): number {
   return h.liveAt + rootBreach;
 }
 const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
+const beneath = 'D3. Beneath the Crown, Pharaoh of Dust';
+const eruption = ticksOf(enemyCardNumber(beneath, 'Keys', 'time_s'));
+const beneathTell = ticksOf(enemyCardNumber(beneath, 'Tell', 'time_s'));
 const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
 const glasses = 'D6. The Two Sand Glasses, Pharaoh of Dust';
 const glassDelay = ticksOf(enemyCardNumber(glasses, 'Keys', 'time_s'));
@@ -67,6 +70,16 @@ function breathClock(it: DrawItem, h: Hazard, now?: number, from = h.tellAt): vo
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
 function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
+  // The crown reaches the mouth before the column breaks the surface.
+  // Drain the spiral until damage, and ignite the rim on that same tick.
+  if (h.card === 'D3' && h.shape.kind === 'circle') {
+    it.liveAt = h.liveAt + eruption;
+    if (h.phase === 'tell' && now !== undefined) {
+      const from = h.tellAt ?? h.liveAt - beneathTell;
+      it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+    }
+    return;
+  }
   if (h.card === 'D4') {
     it.endAt = h.liveAt + jawCut;
     return;
