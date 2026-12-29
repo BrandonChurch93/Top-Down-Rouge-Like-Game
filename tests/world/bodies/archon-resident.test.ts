@@ -6,7 +6,50 @@ import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { bodyRadiusL } from '../../../src/world/bodies/plan';
 import { drop, hold, holdGroup, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { FLAG } from '../../../src/world/sheets/words';
+import { settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
 import { recorder } from '../../scenes/level/run';
+
+it('keeps the Archon on his knee until a late K4, then fades the ring without replaying the fall', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const look = 'enemy_la8_the_dawn_archon', base = 'field-la8/' + look;
+  const prefix = 'finale-la8/' + look + '_k';
+  const start = 80, step = ticksOf(settingNumber('lord_death_key_every_s'));
+  const end = start + ticksOf(settingNumber('lord_death_s'));
+  const item = blankItem();
+  Object.assign(item, { kind: 'enemy', look, form: 'boss', size: bodyRadiusL('Lord'), id: 1,
+    facing: -1, picture: 3, state: 'strike', card: 'R8', stateSince: 0, until: start });
+  function draw(now: number) {
+    const { sink, pictures } = recorder();
+    layItem(item, { ...sink, now });
+    return pictures.filter(p => p.frame.includes(look) && p.alpha > 0);
+  }
+  hold(pack, []);
+  try {
+    expect(draw(start - 1)[0]?.frame).toBe(base + '_phase3_strike');
+    item.state = 'dying'; item.card = undefined; item.stateSince = start; item.until = end;
+    const first = draw(start)[0]!;
+    const folding = draw(start + step)[0]!;
+    const at = start + 3 * step + 1;
+    const knee = draw(at - 1)[0]!;
+    expect(knee.frame).toBe(base + '_phase3');
+    expect(folding.sy).toBeLessThan(first.sy);
+    expect(knee.sy).toBeLessThan(folding.sy);
+    holdGroup(pack, 'lord-finale');
+    for (const [i, tick] of [at, start + 4 * step, start + 5 * step].entries()) {
+      const cuts = draw(tick);
+      expect(cuts.map(c => c.frame)).toEqual([prefix + (4 + i)]);
+      expect(cuts[0]!.sx).toBeLessThan(0);
+    }
+    const ring = draw(end - 1);
+    item.deadAt = end; item.state = undefined; item.picture = undefined;
+    expect(draw(end)).toEqual(ring);
+    expect(draw(end)[0]?.frame).toBe(prefix + 6);
+    const gone = end + ticksOf(settingNumber('boss_death_fall_s'));
+    expect(draw(gone - 1)[0]!.alpha).toBeLessThan(1);
+    expect(draw(gone)).toEqual([]);
+  } finally { drop(pack); }
+});
 
 function checkBody(look: string, base: string) {
   const rest = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'boss', size: bodyRadiusL('Lord'), id: 1 });

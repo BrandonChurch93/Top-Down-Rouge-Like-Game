@@ -461,7 +461,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     // Keep the struck pose through hitstop. All phases share a fallen cut
     // on the original footprint. It is already folded, so settle it at the
     // feet instead of flattening and rotating it a second time.
-    const landing = 0.35;
+    // The Archon is still on one knee in K3 and K4. A late finale
+    // must not lift him from the prone field cut back onto that knee.
+    const archon = lord && !dead && item.look === 'enemy_la8_the_dawn_archon';
+    const landing = archon && duration > 0 ? 4 * s.finaleStep / duration : 0.35;
     const cut = lord ? finaleCut(baseKey, dead ? 6 : 1 + Math.min(5, Math.floor(Math.max(0, elapsed) / s.finaleStep))) : undefined;
     // The pennants and pending births snap off on the lethal tick.
     const down = !cut && (fall >= landing || ruinSupport(item)) ? frameInfo(baseKey + '_fall') : undefined;
@@ -489,6 +492,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       frame = anchor = down;
       lift = 0;
       if (!quiet) stretch -= 0.08 * (1 - clamp((fall - landing) / 0.22));
+    } else if (archon && fall < landing) {
+      // Fold the guard immediately, keeping his feet planted and his
+      // shoulders high enough to meet the kneeling cuts until K5.
+      const step = Math.max(0, elapsed) / s.finaleStep;
+      stretch -= .09 * clamp(step / 2) + .12 * clamp(step - 2);
+      if (!quiet) lean = -.08 * clamp(step / 3);
     } else {
       // These slim Highdawn cuts otherwise stand straight through the first
       // impact flash. Start the fold immediately, keeping the painted
