@@ -4,6 +4,9 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const monarch = 'enemy_la6_the_ashen_monarch';
+const bellows = 'A3. Bellows Close, The Ashen Monarch';
+const outerOff = ticksOf(lordNumber(bellows, 'outerOff_s'));
+const innerOn = ticksOf(lordNumber(bellows, 'innerOn_s'));
 const draught = 'A7. Last Draught, The Ashen Monarch';
 const firstOff = ticksOf(lordNumber(draught, 'firstOff_s'));
 const secondOn = ticksOf(lordNumber(draught, 'secondOn_s'));
@@ -17,8 +20,9 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   if (!tell && it.state !== 'strike') return;
   const lance = it.card === 'A1';
   const chain = it.card === 'A6' && !tell && it.hungChain;
-  if (!lance && !chain && it.card !== 'A7') return;
-  const suffix = lance ? '_' : chain && it.picture === 2 ? '_phase2_' : '_phase3_';
+  const close = it.card === 'A3' && it.picture === 2;
+  if (!lance && !chain && !close && it.card !== 'A7') return;
+  const suffix = lance ? '_' : close || (chain && it.picture === 2) ? '_phase2_' : '_phase3_';
   if (!key.endsWith('/' + monarch + suffix + it.state)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
@@ -37,6 +41,30 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
     const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from)/(bend.to - bend.from))) : 0;
     sink.add('disc', x + c*u - s*v + k*(bend?.dx ?? 0), y + s*u + c*v + k*(bend?.dy ?? 0),
       length*scale, depth*scale, rot + a, colour, 1);
+  }
+
+  if (close) {
+    // Draw the heat up the hanging links to the clenched fist. The stamp
+    // and the wrist snap belong to separate fronts, never to the pullback.
+    if (tell) {
+      const links = quiet ? 5 : 1 + Math.floor(5*phase);
+      for (let i = 0; i < links; i++) {
+        seam(345 - i*2, 54 - i*7, 5, i % 2 ? 1.6 : 3, 1.3, 0xf39843);
+      }
+    } else if (t < outerOff) {
+      const spread = quiet ? 1 : 1 - t/outerOff;
+      for (let i = 0; i < 3; i++) {
+        seam(201 + i*2, 253 - i*12, 11 + 6*spread, 3, -.04, 0xc13a11);
+        seam(201 + i*2, 253 - i*12, 8 + 6*spread, 1.8, -.04, fire);
+      }
+    } else if (t >= innerOn) {
+      const aperture = quiet ? 1 : (end - now)/Math.max(1, end - start - innerOn);
+      for (let i = -1; i <= 1; i++) {
+        seam(357 + i*10, 151 - i, 12, 5, 1.48, iron);
+        seam(357 + i*10, 151 - i, 6 + 5*aperture, 3, 1.48, fire);
+      }
+    }
+    return;
   }
 
   if (chain) {
