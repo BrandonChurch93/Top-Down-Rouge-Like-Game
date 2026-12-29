@@ -8,6 +8,7 @@ import { settingFlag, settingNumber, weapons as weaponRows } from '../../../src/
 import { noteDeparture, stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
+import { place } from '../../../src/sim/cards/hand';
 import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
@@ -111,6 +112,24 @@ describe('the Blight Curse against the plan\'s check (check_weapons.py)', () => 
 });
 
 describe('the Blight Curse: the aim, the cast, the jumps, Rot', () => {
+  it('follows a moved target across a rank gain but finishes with the cast’s original damage, Rot and jump count', () => {
+    const start = rows[1]!;
+    const fx = weaponFixture(ID, start.rank);
+    const targets = line(fx, jumps(start) + 2);
+    run(fx, windup(fx) + 1);
+    place(fx.state, ID);
+    fx.modules.weapons.rebuild(fx.state, fx.ctx);
+    fx.state.build.derived.critChancePct = 0;
+    // Only the new position of the first victim can reach the rest of the line.
+    for (const target of targets) target.pos.y += range;
+    run(fx, gap(fx) * (jumps(start) + 1));
+    const struck = targets.slice(0, jumps(start) + 1);
+    expect(fx.hits.map(h => [h.enemyId, h.amount])).toEqual(struck.map(e => [e.id, damage(start)]));
+    for (const [i, target] of struck.entries()) {
+      expect(target.status['rot']).toMatchObject([{ until: fx.hits[i]!.tick + fx.ctx.ticks(rotS(start)) }]);
+    }
+  });
+
   for (const r of rows) {
     it(`${r.label}: strikes the nearest at the end of the wind-up, then jumps ${jumps(r)} times, one jump gap apart, outward along the line`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);

@@ -17,6 +17,7 @@ import { THREAD } from './shape_hits';
 
 /** One curse: a cast and its jumps, or a Pestilence burst and its jumps; one strike of LR78 with its own list. */
 interface Thread extends JsonObject {
+  damage: number; gain: number; rotS: number;
   /** The bodies it has struck, and the amount its hit sent to the body it struck last. */
   taken: number[]; amount: number;
   /** The body it struck last (-1 before its first strike) and where that body stood. */
@@ -27,6 +28,11 @@ interface Thread extends JsonObject {
   share: number; pest: boolean;
   /** While it returns (LR78): the amount of each return; -1 while it does not. */
   back: number;
+}
+
+// BALANCE-build.md:30. Each burst is a new curse; targeting and crit rolls stay live per strike.
+function launch(f: Fire) {
+  return { damage: row(f, 'damage'), gain: f.d.damageMult, rotS: row(f, 'rot_s') };
 }
 
 /** A cursed body: struck by this weapon, until its Rot time runs out. */
@@ -78,9 +84,9 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   const before = bossSteps(e);
   // For a guard: a curse, a direct hit with no place on the ground, on its first strike and on its jumps: it
   // passes (the lead's pick of Dec 2, 2026, 10:47 PM MT).
-  const result = hit(f, e, row(f, 'damage'), { local: t.share, from: null });
+  const result = hit(f, e, t.damage, { gain: t.gain, local: t.share, from: null });
   t.amount = result.amount;
-  addRot(f, e, row(f, 'rot_s'));
+  addRot(f, e, t.rotS);
   if (!rowHas(f, 'pestilence_share')) return;
   const at = marks.findIndex((m) => m.id === e.id);
   const old = at >= 0 ? marks.splice(at, 1)[0] : undefined;
@@ -90,7 +96,7 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   if (quiet && result.killed) return;
   // w_curse_pest_window_s is "the Rot timer" (BALANCE-weapons.md l.901): the row's own Rot time.
   marks.push({
-    id: e.id, until: f.now + f.ctx.ticks(row(f, 'rot_s')), x: e.pos.x, y: e.pos.y,
+    id: e.id, until: f.now + f.ctx.ticks(t.rotS), x: e.pos.x, y: e.pos.y,
     steps: quiet ? bossSteps(e) : old?.steps ?? before, all: bossSteps(e, 0),
   });
 }
@@ -182,6 +188,7 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
       // PICK (BALANCE-weapons.md l.899: the plan gives a burst no time of its own): a burst's first strike
       // lands one jump gap after the death is seen, as a jump from the dead foe; the dead foe is on its list.
       threads.push({
+        ...launch(f),
         taken: [m.id], amount: 0, last: m.id, x: origin.x, y: origin.y, left: 1 + row(f, 'pest_jumps'),
         nextAt: f.now + f.ctx.ticks(num('w_curse_jump_gap_s')), share: row(f, 'pestilence_share'), pest: true, back: -1,
       });
@@ -201,11 +208,14 @@ function tick(f: Fire): void {
     // PICK (BALANCE-weapons.md l.140): the cast chooses its first foe on the tick it strikes, not on the tick
     // the cast starts; a cast whose foes all left reach during the wind-up strikes nothing.
     threads.push({
+      ...launch(f),
       taken: [], amount: 0, last: -1, x: f.state.rider.pos.x, y: f.state.rider.pos.y, left: 1 + row(f, 'jumps'),
       nextAt: ownNumber(f.own, 'startAt', f.now) + f.ctx.ticks(num('w_curse_windup_s') * scale), share: 1, pest: false, back: -1,
     });
   }
   threads.forEach((t, n) => {
+    // Older checkpoints have only the remaining jump count and damage share.
+    if (t.damage === undefined) Object.assign(t, launch(f));
     // A moving target can die between jumps. Its departure record expires
     // before the gap is over, so keep the final origin for aim and paint.
     if (t.last >= 0 && t.back < 0) {
