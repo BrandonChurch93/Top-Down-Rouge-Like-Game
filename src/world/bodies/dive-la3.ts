@@ -2,12 +2,37 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import { wingBeat } from './wing-clock';
 
 const dive = 'Dive, Flier';
 const descent = ticksOf(behaviourAttackNumber(dive, 'descent_s'));
 const cut = '/enemy_la3_plague_mosquito';
 const clamp = (p: number) => Math.max(0, Math.min(1, p));
+
+// S1/S4: leave the middle of the bank to the moving shadow. The last
+// quarter brings the needle to the same height and lean as strike tick zero.
+export function queenDescent(item: WorldItem, sink: WorldSink, key: string, length: number): void {
+  const { stateSince, until } = item, now = sink.now;
+  if (stateSince === undefined || until === undefined || now === undefined ||
+      now < stateSince || now >= until) return;
+  const phase = (now - stateSince) / (until - stateSince);
+  const rise = phase < .25;
+  if (!rise && phase <= .75) return;
+  const base = item.picture === 2 ? key.replace('/', '-dread/') : key;
+  const action = base + (rise ? '_tell' : '_strike');
+  const pose = frameInfo(action) ? action : frameInfo(base) ? base : key;
+  const f = frameInfo(pose);
+  if (!f) return;
+  const scale = length / Math.max(f.h, f.w / 1.3);
+  const quiet = item.flags & FLAG.reduceMotion;
+  const altitude = 4 * (rise ? phase : 1 - phase);
+  const lift = (rise ? .42 : 0) + (quiet ? 0 : 1.3 * altitude * altitude);
+  const pitch = rise ? 0 : (quiet ? .35 : 1 - altitude);
+  sink.picture(pose, item.x, item.y - lift * length, item.facing * f.w * scale,
+    f.h * scale * (1 + .07 * pitch), item.facing * .24 * pitch,
+    0xffffff, clamp(3 * (1 - altitude)), f.ax, f.ay);
+}
 
 // A bite spends the ring before paint. Kick up wet silt at the planted
 // shadow for S2–S3 only, never along the descent or on a rooted recovery.

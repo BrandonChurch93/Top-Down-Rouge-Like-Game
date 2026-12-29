@@ -11,7 +11,7 @@ import { lancerDust } from './ram-field';
 import { drakeLanding, wyrmBank } from './dive-la6';
 import { matriarchDescent, wyvernDrop } from './dive-la5';
 import { owlLanding } from './dive-la2';
-import { mosquitoLanding } from './dive-la3';
+import { mosquitoLanding, queenDescent } from './dive-la3';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
 import { mendFrostbow, mortarSoot } from './vulnerable-la5';
@@ -272,6 +272,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     // The shadow travels to the launch rim. Follow the simulated
     // ground point, including a shortened lane or a cancelled second dive.
     if ((item.look !== 'enemy_la6_ember_wyrm' && item.look !== 'enemy_la2_hollowmoon_owl' &&
+        item.look !== 'enemy_la3_bloodfen_mosquito_queen' &&
         item.look !== 'enemy_la4_great_roc' && item.look !== 'enemy_la5_crag_wyvern_matriarch') ||
         item.form !== 'boss' ||
         (item.card !== 'S1' && item.card !== 'S4') || item.state !== 'tell' ||
@@ -290,6 +291,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
     if (item.look === 'enemy_la5_crag_wyvern_matriarch') matriarchDescent(item, sink, key, bodyLength);
+    if (item.look === 'enemy_la3_bloodfen_mosquito_queen') queenDescent(item, sink, key, bodyLength);
     // Foldwing and both legs of Four-Eye Cross Dive clear the field between
     // the high V and the talons-first descent. Keep the shadow on the ground.
     if (item.look === 'enemy_la2_hollowmoon_owl' &&
