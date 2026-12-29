@@ -2,6 +2,8 @@ import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { WARLORD_KEY, warlordOwn } from '../sim/boss/warlord';
 import { BETWEEN_THE_STILTS_KEY, stiltsOwn } from '../sim/boss/warlord-la7';
 import type { BossFight } from '../sim/contract/index';
+import { ticksOf } from '../sim/contract/ticks';
+import { FLAG } from './sheets/words';
 
 export const HERALD_STILTS = 'herald-stilts';
 
@@ -20,6 +22,35 @@ export function heraldStilts(fight: BossFight | null | undefined) {
 
 const INK = 0x201925;
 const BONE = 0xeadbbc;
+
+// The horse covers the kneeling cut at contact. Let the two severed
+// halves of the ivory arch kick clear of the saddle, then hang slack.
+// Keep the centre broken: there is no second crossing while it is down.
+export function fallenSilk(item: WorldItem, sink: WorldSink): void {
+  if (item.state !== 'beat' || !(item.flags & FLAG.open) || item.stateSince === undefined ||
+      item.until === undefined || sink.now === undefined) return;
+  const now = item.heldSince ?? sink.now;
+  const quiet = item.flags & FLAG.reduceMotion;
+  const kick = quiet ? 1 : Math.min(1, Math.max(0, now - item.stateSince) / ticksOf(.18));
+  const rise = quiet ? 1 : Math.min(1, Math.max(0, item.until - now) / ticksOf(.25));
+  const spread = (.45 + .43 * kick + .21 * Math.sin(Math.PI * kick)) * rise;
+  for (const side of [-1, 1]) {
+    let x = item.x + side * .18, y = item.y;
+    for (let i = 1; i <= 6; i++) {
+      const t = i / 6;
+      const nx = item.x + side * (.18 + spread * t);
+      const ny = item.y + rise * (.52 * t + .15 * Math.sin(2 * Math.PI * t) * kick);
+      const angle = Math.atan2(ny - y, nx - x);
+      const len = Math.hypot(nx - x, ny - y) + .015;
+      sink.add('box', (nx + x) / 2, (ny + y) / 2, len, .092, angle, INK, rise);
+      sink.add('box', (nx + x) / 2, (ny + y) / 2, len, .043, angle, BONE, rise);
+      x = nx;
+      y = ny;
+    }
+    sink.add('diamond', x, y, .24, .28, 0, INK, rise);
+    sink.add('diamond', x, y, .16, .2, 0, BONE, rise);
+  }
+}
 
 // Both 147 × 320 paintings (including Dread) have fixed feet. Keep
 // the tabard and horn bend, but steer each shin to its own planted tip.

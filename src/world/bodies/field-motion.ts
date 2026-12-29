@@ -10,7 +10,7 @@ import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
 import { duchessHem } from '../glade-bomb';
 import { nockLure } from './boss-la7';
-import { plantHerald } from '../herald-stilts';
+import { fallenSilk, plantHerald } from '../herald-stilts';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { horizonBarrage } from './boss-la4';
 import { paintRackVent } from '../mire-bomb';
@@ -850,6 +850,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.rackVent !== undefined && key.endsWith('_open'))
       paintRackVent(sink, item.rackVent, quiet, x, y, w, h, rot, bend);
     if (item.look === 'enemy_la7_deaths_head_moth') mothSearchEyes(item, sink, key, x, y, w, h, rot, bend);
+    if (item.look === 'enemy_la7_hollow_herald' && openBoss) fallenSilk(item, sink);
     if (item.look === 'enemy_la8_smoke_chain_bearer' && openBoss && key.endsWith('_open'))
       snagFace(item, sink, x, y, w, h, rot, alpha, bend);
     if (active && item.look === 'enemy_la7_spore_duchess') duchessSpores(item, sink, key, x, y, h, rot, bend);
