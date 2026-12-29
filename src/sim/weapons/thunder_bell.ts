@@ -19,6 +19,7 @@ import { sized } from './shapes';
 
 /** One bolt: one strike of LR78, with its own list of bodies hit. */
 interface Bolt extends JsonObject {
+  form: Fire['slot']['form'];
   x: number; y: number;
   /** The tick its strike circle ends, and the bodies it has struck. */
   until: Tick; taken: number[];
@@ -52,6 +53,7 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
     const t = targets[i] ?? targets[0]!;
     const extra = i >= own;
     bolts.push({
+      form: f.slot.form,
       x: t.pos.x, y: t.pos.y, until: f.now + f.ctx.ticks(liveS), taken: [], target: t.id, first: -1,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, peal: ownNumber(f.own, 'attackNo', 0),
       jumpAt: chains && !extra ? f.now + gap : -1, born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, radius: sized(f, num('w_bell_strike_radius_L')), shock: rowFlag(f, 'shock'), chain: chains ? row(f, 'chain_share') : 0, range: chains ? row(f, 'chain_range_L') : 0,
@@ -84,7 +86,7 @@ function jump(f: Fire, b: Bolt): void {
     beatJump(f, from, next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
     // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck. To undo: the `from` handed to this `hit`.
-    hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from, arrowWay: impactWay(from, next.pos) });
+    hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from, arrowWay: impactWay(from, next.pos), castForm: b.form });
     // PICK (BALANCE-weapons.md l.671, l.103): a jump is a hit of its bolt and lays the row's Shock; only a
     // return adds no status. To undo: this `addShock`.
     if (b.shock) addShock(f, next);
@@ -93,7 +95,7 @@ function jump(f: Fire, b: Bolt): void {
   // Nowhere to go: the one unused jump returns to the bolt's target, if it still stands and the bolt hit it.
   if (alive && b.first >= 0) {
     beatJump(f, target.pos, target.pos, true);
-    send(f, target, b.first * num('w_bell_lone_return_total_share'));
+    send(f, target, b.first * num('w_bell_lone_return_total_share'), b.form);
   }
 }
 
@@ -122,9 +124,12 @@ export function finishBolts(f: Fire): boolean {
   // range are each bolt's own, taken as it landed (`land`; BALANCE-build.md l.30; the note at the end of
   // this file): read from the bolt below and in `jump`.
   for (const b of bolts) {
+    // Older saves still have the landed chain share, even on extra bolts that cannot jump.
+    b.form ??= b.chain > 0 ? 'evolved' : 'base';
+    const source = b.form === (f.sourceForm ?? f.slot.form) ? f : { ...f, sourceForm: b.form };
     if (f.now < b.until) {
       // For the scene (contract 3, W1): the bolt's strike circle while it is live.
-      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1 });
+      show(source, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1 });
       strikeProps(f, (p) => inCircle(p, b.x, b.y, b.radius));
       // Its target first, then the others in its circle, the nearer to its centre first.
       const met = foes(f.state)
@@ -138,14 +143,14 @@ export function finishBolts(f: Fire): boolean {
         b.taken.push(e.id);
         // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's
         // pick of Dec 2, 2026, 10:47 PM MT).
-        const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: null, arrowWay: impactWay(b, e.pos) });
+        const result = hit(source, e, b.damage, { local: b.share, gain: b.gain, from: null, arrowWay: impactWay(b, e.pos), castForm: b.form });
         if (e.id === b.target) b.first = result.amount;
         if (b.shock) addShock(f, e);
       }
     }
     if (b.jumpAt >= 0 && f.now >= b.jumpAt) {
       b.jumpAt = -1;
-      jump(f, b);
+      jump(source, b);
     }
   }
   const remaining = bolts.filter((b) => f.now + 1 < b.until || b.jumpAt >= 0);
