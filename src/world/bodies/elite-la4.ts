@@ -26,6 +26,20 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
   if (bug) {
     const charge = it.card === 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
     if (!charge && it.card !== 'Horn-Toss Fissure, Obsidian Scarab-Guard') return;
+    if (it.state === 'recover') {
+      // Both recoveries expose the bronze joints under the rear wing-case.
+      // The hinge sits lower and farther forward on the braced strike cut.
+      const hinge = strike ? .315 : .255;
+      const lift = it.flags & FLAG.reduceMotion ? 1 : Math.min(1, t * 6, (1 - t) * 4);
+      for (let i = 0; i < 3; i++) {
+        const u = hinge - .064 - i * .047;
+        const v = (strike ? .445 : .39) - i * .035 - lift * .04;
+        const span = .09 + lift * .048 - i * .015;
+        part('diamond', u, v, span, .083, -1.08, INK);
+        part('diamond', u, v, span * .79, .056, -1.08, BRONZE);
+        part('diamond', u, v - .02, span * .47, .027, -1.08, GOLD);
+      }
+    }
     if (tell || (charge && it.state === 'recover')) {
       // Lance loads the dorsal seam; Fissure loads the forehead instead.
       // Only the lance keeps its armoured brow after impact.
@@ -35,8 +49,8 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
       const a = back ? -.64 : .82;
       const span = back ? .21 : .135;
       part('diamond', u, v, span, .079, a, INK);
-      part('diamond', u, v, span * .84, .054, a, tell ? 0x218b89 : BRONZE);
-      part('diamond', u, v, span * (.36 + .36 * t), .029, a, tell ? 0x92fff1 : GOLD);
+      part('diamond', u, v, span * .84, .054, a, 0x218b89);
+      part('diamond', u, v, span * (.36 + .36 * t), .029, a, 0x92fff1);
     } else if (!charge && it.state === 'strike' && strike && t >= .5 && t < .75) {
       // At the peak the throat is visible, but the guard is still up.
       part('diamond', .67, .67, .14, .045, -.36, INK);
