@@ -4811,10 +4811,10 @@ export class SceneModel {
     // of its own. To undo: these lines.
     const drop = droppedBlock(state);
     // S2 Heavy is live at the start of the strike. Use the last third of
-    // the warning for release, then keep the drum down until the roll.
-    const drum = this.landCode === 'LA4' ? drop?.block : undefined;
-    const release = drum ? drum.from - (drum.from - (drop?.hazard.tellAt ?? this.hazardSeen.get(drum.id) ?? drum.from)) / 3 : Infinity;
-    const released = drum && now + a >= release ? drum : undefined;
+    // the warning for release, then keep the clot or drum down until solid.
+    const load = this.landCode === 'LA3' || this.landCode === 'LA4' ? drop?.block : undefined;
+    const release = load ? load.from - (load.from - (drop?.hazard.tellAt ?? this.hazardSeen.get(load.id) ?? load.from)) / 3 : Infinity;
+    const released = load && now + a >= release ? load : undefined;
     if (drop !== null && now + a < drop.block.lands) {
       const shadowPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
       const d = drop.block;
@@ -4828,7 +4828,7 @@ export class SceneModel {
         it.y2 = d.hy;
         it.state = BARRIER_FALLING;
         it.stateSince = began;
-        it.until = drum ? d.from : d.lands;
+        it.until = load ? d.from : d.lands;
         const span = it.until - began;
         it.t = span > 0 ? clamp01((now + a - began) / span) : 0;
       }
@@ -6684,11 +6684,11 @@ export class SceneModel {
       const from = released ? release : falls.from;
       const until = released ? falls.from : falls.lands;
       const t = until > from ? clamp01((now + a - from) / (until - from)) : 1;
-      // Run-speed flight can leave the Roc short of the lock. Carry the
-      // stone across that gap, never the shadow or the damage footprint.
-      const roc = released && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
-      const x = roc ? lerp(lerp(roc.prev.x, roc.pos.x, a), falls.x, t) : falls.x;
-      const y = roc ? lerp(lerp(roc.prev.y, roc.pos.y, a), falls.y, t) : falls.y;
+      // Flight can leave the carrier short of the lock. Carry only the
+      // load across that gap, never the shadow or the damage footprint.
+      const carrier = released && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
+      const x = carrier ? lerp(lerp(carrier.prev.x, carrier.pos.x, a), falls.x, t) : falls.x;
+      const y = carrier ? lerp(lerp(carrier.prev.y, carrier.pos.y, a), falls.y, t) : falls.y;
       const it = this.item('solid', falls.id, x, y, falls.r);
       it.look = BARRIER;
       it.form = BARRIER_FALLING;
