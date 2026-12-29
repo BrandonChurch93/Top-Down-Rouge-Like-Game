@@ -10,13 +10,13 @@ const ease = (v: number): number => {
 // On the standing 169 × 192 cut the fist is at (73,108), the hooked
 // point at (162,117). Move the point through the locked fan from the
 // first damage tick; the shoe below the shaft stays on its support row.
-function giantHook(item: WorldItem, p: number, x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+function standingHook(item: WorldItem, p: number, x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const tell = item.state === 'tell', strike = item.state === 'strike';
-  if ((!tell && !strike && item.state !== 'recovery') || !w || !h) return;
+  if ((!tell && !strike && item.state !== 'recovery' && item.state !== 'recover') || !w || !h) return;
   const face = Math.sign(w);
   const sweep = strike ? ease(p * 1.2) : 1;
   const bearing = item.angle + face * (.6 * sweep - .3);
-  const front = settingNumber('enemy_giant_hurt_radius_L');
+  const front = item.form === 'giant' ? settingNumber('enemy_giant_hurt_radius_L') : item.size;
   const reach = h * (.25 + .055 * Math.sin(Math.PI * sweep));
   const weight = strike ? 1 : tell ? ease(p * 1.6) : 1 - ease(p * 1.6);
   const dx = tell ? -.12 * h * Math.cos(item.angle) : item.x - x + front * Math.cos(item.angle) + reach * Math.cos(bearing);
@@ -86,8 +86,10 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
     return giantBite(item, p, w, h, rot);
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_redcap_cutthroat' &&
       item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la7/enemy_la7_redcap_cutthroat')
-    return giantHook(item, p, x, y, w, h, rot);
+    return standingHook(item, p, x, y, w, h, rot);
   if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !reinforcement)) return;
+  if (!dog && reinforcement && key === 'field-la7/enemy_la7_redcap_cutthroat')
+    return standingHook(item, p, x, y, w, h, rot);
   const base = (key.startsWith('field-la7-tough/') ? 'field-la7-tough/' : 'field-la7/') + body;
   const tell = item.state === 'tell', strike = item.state === 'strike';
   const paleHunt = dog && item.form === 'helper' && key === base;
