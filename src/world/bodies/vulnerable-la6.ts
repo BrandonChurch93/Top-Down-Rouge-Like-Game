@@ -1,9 +1,38 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 
 const forge = 'enemy_la6_twin_forge_wardens';
 const pulse = ticksOf(.20); // LA6 card: the breath in the held opening.
+
+/** EN26-3: exhaust from the lowered visor, not the Cannon's idle chimney.
+ * Crossfire can leave the other Warden firing throughout this opening. */
+export function forgeBreath(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  const puff = 'fx-steel/puff-2';
+  const frame = frameInfo(puff);
+  if (!frame) return;
+  // Both tiers share the visor anchors on their 320 × 247 opening cuts.
+  const hammer = item.form === 'part';
+  const u = ((hammer ? 216 : 210) / 320 - .5) * w;
+  const v = ((hammer ? 111 : 109) / 247 - 1) * h;
+  const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const px = x + c*u - s*v + k*(bend?.dx ?? 0);
+  const py = y + s*u + c*v + k*(bend?.dy ?? 0);
+  const now = sink.now ?? 0;
+  const beat = item.flags & FLAG.reduceMotion ? .4 : Math.max(0, now - (item.stateSince ?? now)) / pulse;
+  // Roll back above the helm: the mounted rider can cover the entire
+  // front of the visor while striking. Keep the exhaust on this body.
+  for (const offset of [2, 1, 0]) {
+    const t = ((beat + offset) % 3) / 3;
+    const width = (.22 + .36*t) * h;
+    sink.picture(puff, px + w*(.045 - .28*t*t), py - h*(.035 + .68*t),
+      width, width*frame.h/frame.w, Math.sign(w)*(.3 + .8*t),
+      0x241c20, alpha*(1 - t*t*t), .5, .5);
+  }
+}
 
 // Follow the lower lip of the near pauldron on both 297 × 320 open cuts.
 // Leave the Dread grate clear. The plates stay attached as the joint settles.

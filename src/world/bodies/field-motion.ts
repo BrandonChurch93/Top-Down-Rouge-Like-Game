@@ -14,7 +14,7 @@ import { plantHerald } from '../herald-stilts';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { horizonBarrage } from './boss-la4';
 import { paintRackVent } from '../mire-bomb';
-import { crackedShoulder } from './vulnerable-la6';
+import { crackedShoulder, forgeBreath } from './vulnerable-la6';
 import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
@@ -890,6 +890,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), anchor.ax, anchor.ay, false, bend);
     }
   }
+  if (forge && openBoss && !dead && key.endsWith('_open'))
+    forgeBreath(item, sink, x, y, w, h, rot, alpha, bend);
   // The scene's frozen/thawed status item owns the crystal around this box.
   noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
 }
