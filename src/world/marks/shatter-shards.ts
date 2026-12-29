@@ -7,11 +7,11 @@ import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
 export const SHARD_DUST = 'shardDust';
 
-// Single Bolt has no printed line. Only the actual wall-clipped step of
-// the Rime Javelineer's throw supplies an end, never a pillar or a dodge.
+// Fan Shot releases three independent spears after its warning lines expire.
+// Only the wall-clipped step of each throw supplies its own break point.
 export function stoppedJavelin(h: Hazard): boolean {
   return h.phase === 'live' && h.own['stopped'] === true && h.own['by'] === 'enemy_la5_rime_javelineer'
-    && h.attack === 'Single Bolt';
+    && (h.attack === 'Single Bolt' || h.attack === 'Fan Shot');
 }
 
 // EN18-4: split the crimson head and kick the broken haft back down
