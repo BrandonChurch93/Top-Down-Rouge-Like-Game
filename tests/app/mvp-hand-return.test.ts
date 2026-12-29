@@ -1,5 +1,5 @@
 import '../ui/fit/limit-loop';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
@@ -43,6 +43,50 @@ it('keeps the paid Reroll and its new cards when focus loss pauses the same step
   expect(run.state.charges.reroll).toBe(before - 1);
   expect(run.state.run.overlay).toMatchObject({ kind: 'hand', cards: hand.cards, op: hand.op });
   expect(run.state.run.pause).toEqual(state.run.pause);
+});
+
+it.each(['pick', 'skip', 'hold', 'banish', 'cancel'] as const)('keeps the first accepted hand action before a step (%s)', async action => {
+  const { web, tab, store, saves, core, state, hand } = await firstHand();
+  presentHand(core);
+  const item = hand.cards[0]!.item;
+  const charges = { ...state.charges };
+  const leave = vi.spyOn(saves, 'leave');
+  if (action === 'banish' || action === 'cancel') {
+    expect(core.act('run.card.tool_banish')).toBe('screen');
+    expect(core.act('card:0')).toBe('input');
+    core.step();
+    expect(hand.banishAsk).toBe(0);
+    expect(leave).not.toHaveBeenCalled();
+    expect(core.act(action === 'cancel' ? 'run.card.cancel' : 'run.card.banish_confirm')).toBe('input');
+  } else {
+    if (action === 'hold') expect(core.act('run.card.tool_hold')).toBe('screen');
+    expect(core.act(action === 'skip' ? 'run.card.tool_skip' : 'card:0')).toBe('input');
+    expect(core.act('card:1')).toBe('input');
+  }
+  expect(state.charges).toEqual(charges);
+  expect(state.stats.cards).toBe(0);
+  expect(leave).toHaveBeenCalledTimes(action === 'cancel' ? 0 : 1);
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  core.step();
+  // Entering the choice animation must not checkpoint the same press again.
+  if (action === 'pick' || action === 'skip') expect(leave).toHaveBeenCalledTimes(1);
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  const { run } = await fresh.open();
+  if (run.kind !== 'ready') throw new Error('Expected a resumable ride');
+  const back = run.state;
+  if (action === 'hold' || action === 'banish') charges[action]--;
+  expect(back.charges).toEqual(charges);
+  expect(back.xp.held).toBe(action === 'hold' ? item : null);
+  expect(back.build.banished).toEqual(action === 'banish' ? [item] : []);
+  expect(back.stats.cards).toBe(action === 'pick' ? 1 : 0);
+  if (action === 'pick' || action === 'skip') {
+    expect(back.run.overlay).toBeNull();
+    if (action === 'skip') expect(back.xp.current).toBeGreaterThan(state.xp.current);
+    else expect([...back.build.weapons, ...back.build.relics].map(s => s.item)).toContain(item);
+  } else expect(back.run.overlay).toMatchObject({ kind: 'hand', cards: hand.cards, banishAsk: null });
 });
 
 it.each(['complete', 'blur', 'hide', 'mid-choice'] as const)('keeps the first Level Up pick across close and Resume (%s)', async (exit) => {
