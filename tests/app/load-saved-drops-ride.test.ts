@@ -17,7 +17,7 @@
 // goes on over the stored profile and its gold is banked into a wallet it was never ridden for.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -58,7 +58,7 @@ const live = (core: Core): string[] => composed(core).controls.filter((c) => c.e
 /** The steps of one second of the ride, by the core's own data. */
 const second = (core: Core): number => core.data.stepHz;
 
-interface At { core: Core; b: Page; stored(): Promise<number> }
+interface At { core: Core; b: Page; door: ReturnType<typeof faultyDoor>; stored(): Promise<number> }
 /**
  * A page that could not save at launch rides in memory and stands on its Pause; another page had the profile
  * meanwhile, changed the wallet and is gone; the storage answers again, and Retry save was pressed on the Pause
@@ -92,34 +92,53 @@ async function changedOnPause(window: string): Promise<At> {
   expect(core.saveChanged()).toBe(true);
   /** The wallet the store holds: read by a page opened now, and gone after its read. */
   const stored = async (): Promise<number> => { const page = await openPage(store.door(), web.tab()); const gold = page.saves.account().gold; page.tab.end(); return gold; };
-  return { core, b, stored };
+  return { core, b, door, stored };
 }
 
 it('keeps the paused ride when Load saved loses access, then drops it only after a successful retry', async () => {
-  const { core, b, stored } = await changedOnPause('wide');
+  const { core, b, door, stored } = await changedOnPause('wide');
   const ride = core.state()!;
-  let fail!: () => void;
-  const delayed = new Promise<Awaited<ReturnType<typeof b.saves.open>>>((resolve) => {
-    fail = () => resolve({ local: 'unreachable', status: 'cannotSave', run: { kind: 'none' } });
-  });
-  const open = vi.spyOn(b.saves, 'open').mockReturnValueOnce(delayed);
+  // Let the real load acquire its claim and read the account before losing the ride slot.
+  const read = door.read;
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  let readingProfile = false, waiting = false;
+  door.read = async key => {
+    if (key === 'device') readingProfile = true;
+    if (readingProfile && key.startsWith('run.')) {
+      waiting = true;
+      await blocked;
+      throw new Error('ride storage unavailable');
+    }
+    return read(key);
+  };
   expect(core.act(RETURN)).toBe('screen');
+  await until(() => waiting, 'Load saved reached the ride slot');
   for (const id of [RETURN, RESUME, 'run.pause.settings', 'run.pause.leave']) {
     expect(core.shut(id)).toBe(true);
     expect(core.act(id)).toBe('none');
   }
-  expect(open).toHaveBeenCalledTimes(1);
   core.step();
   expect(core.state()).toBe(ride);
-  fail();
-  await delayed;
+  door.read = read;
+  release();
+  await until(() => !core.shut(RESUME), 'the failed load released Pause');
   core.step();
   expect(core.state()).toBe(ride);
   expect(core.screen().id).toBe(PAUSE);
   expect(b.saves.account().gold).toBe(MEMORY);
   expect(live(core)).toEqual(expect.arrayContaining([...CHANGED_OFFERS, RESUME]));
+  const before = ride.clock.tick;
+  expect(core.act(RESUME)).toBe('input');
+  for (let n = 0; n < second(core); n++) core.step();
+  expect(core.screen().id).toBe(HUD);
+  expect(ride.clock.tick).toBeGreaterThan(before);
+  expect(core.act(PAUSE)).toBe('input');
+  core.step();
+  expect(core.screen().id).toBe(PAUSE);
+  expect(live(core)).toContain(RETURN);
   expect(core.act(RETURN)).toBe('screen');
-  await open.mock.results[1]!.value;
+  await until(() => b.saves.status() === 'saved' && !core.shut('run.pause.settings'), 'the stored profile has loaded');
   expect(core.state()).toBe(ride);
   // The new account is already live, but the old Pause is still on screen.
   const loaded = structuredClone(b.saves.account());
@@ -136,6 +155,8 @@ it('keeps the paused ride when Load saved loses access, then drops it only after
   expect(core.state()).toBeNull();
   expect(core.screen().id).toBe(MAIN);
   expect(b.saves.account().gold).toBe(MEANWHILE);
+  expect(b.saves.account().receipts).toEqual({});
+  expect(b.saves.hasRun()).toBe(false);
   expect(await stored()).toBe(MEANWHILE);
 }, TEST_MS);
 
