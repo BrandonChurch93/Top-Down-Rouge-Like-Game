@@ -10,12 +10,14 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { itemAddress } from '../../src/ui/item-art';
 import { type Composed } from '../../src/ui/compose';
 import type { Rect } from '../../src/ui/window-rule';
-import { handLimit, SEED } from './helpers';
+import { LIVE_SCREENS } from '../../src/ui/flow';
+import { handLimit, SEED, toDefeat } from './helpers';
 // Only render publishes a page; show alone is not a presentation.
 const sink = vi.hoisted(() => ({ renders: 0, shown: null as Composed | null, rendered: null as Composed | null }));
 vi.mock('../../src/core/renderer', () => ({
   createStage: async () => ({
-    renderer: { resize() {}, render() { sink.renders++; sink.rendered = sink.shown; }, destroy() {} },
+    renderer: { screen: { width: 852, height: 393 }, resolution: 1,
+      resize() {}, render() { sink.renders++; sink.rendered = sink.shown; }, destroy() {} },
     context: { lost: () => false, losses: () => 0, onChange() {} },
     gl: { isContextLost: () => false },
   }),
@@ -133,6 +135,43 @@ async function sideways(held: boolean, profile = new Map<string, string>()) {
   }
   return { c, game, saves, frame, send, point, win, now: () => time };
 }
+
+it('takes fresh drags during Ride Out loading into the first field step', async () => {
+  const { c, game, saves, send, frame, point } = await sideways(false);
+  async function tap(id: string) {
+    await game.draw(); frame();
+    for (let i = 0; i < 180 && !game.controls().some(b => b.id === id && b.enabled); i++) frame();
+    const at = point(id);
+    send('down', 9, at); send('up', 9, at);
+  }
+  await saves.retry();
+  await tap('menu.title.ride');
+  for (let i = 0; i < handLimit() && (c.state()?.clock.tick ?? 0) < 6; i++) {
+    if (c.asking() || game.world().entering) await game.draw();
+    frame();
+  }
+  toDefeat(c);
+  await saves.retry();
+  await tap('run.result.retry');
+  await tap('menu.loadout.ride_out');
+  frame();
+  expect(c.asking()).toBe(true);
+  // A repeat on Ride Out must not take the aim slot ahead of the field drag.
+  send('down', 12, point('menu.loadout.ride_out')); send('move', 12, [635, 343]);
+  send('down', 10, [145, 300]); send('move', 10, [231, 300]);
+  send('down', 11, [810, 242]); send('move', 11, [725, 242]);
+  frame();
+  for (let i = 0; i < 30 && (c.asking() || game.world().entering || !c.state()?.clock.tick); i++) {
+    await game.draw(); frame();
+  }
+  const s = c.state()!;
+  expect(LIVE_SCREENS).toContain(c.screen().id);
+  expect(s.clock.tick).toBe(1);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  send('up', 10, [231, 300]); send('up', 11, [725, 242]); frame();
+  expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
+  send('up', 12, [635, 343]);
+});
 
 it('rides and aims from the first field after loading a live checkpoint via Main Menu', async () => {
   const profile = new Map<string, string>();

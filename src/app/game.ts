@@ -150,6 +150,7 @@ import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import { RESUME as PANEL_RESUME } from '../ui/binders/resume_panel';
+import { RIDE_OUT } from '../ui/binders/loadout';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
@@ -1254,8 +1255,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
   /** The askings of a land so far: the last is the one whose answer the press that stands waits for. */
   let landAsk = 0;
-  // Keep new contacts separate from menu presses until the saved ride is
+  // Keep new contacts separate from menu presses until the ride is
   // known to be live. The pending request owns both ends of each drag.
+  const loadingField = () => taken?.mark.control === PANEL_RESUME || taken?.mark.control === RIDE_OUT;
   type TouchPoint = { x: number; y: number };
   const loadingThumbs = new Map<number, { start: TouchPoint; at: TouchPoint }>();
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
@@ -1349,7 +1351,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   core.onRun = () => {
     retireTurn();
     const run = core.state()!.run;
-    if (taken?.mark.control === PANEL_RESUME && !run.pause && !run.overlay && !run.frozen && !run.end) {
+    if (loadingField() && !run.pause && !run.overlay && !run.frozen && !run.end) {
       for (const [id, { start, at }] of loadingThumbs) {
         thumbWire.landed(id, start.x, start.y, core.window().height);
         thumbWire.moved(id, at.x, at.y);
@@ -4078,7 +4080,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
-    if (e.pointerType === 'touch' && core.asking() && taken?.mark.control === PANEL_RESUME) {
+    if (e.pointerType === 'touch' && core.asking() && loadingField()) {
       // Hit testing is normally asleep on this picture. Its visible
       // buttons still belong to the menu, even if pressed a second time.
       const button = composed?.controls.some(({ unseen, hit }) => !unseen &&
