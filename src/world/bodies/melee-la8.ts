@@ -128,7 +128,7 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
     return lancerPoint(item, key, w, h, rot);
   const wheel = item.card === 'Cut-in, Pack Flanker';
   if (item.deadAt !== undefined ||
-      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+      item.flags & (FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined) return;
   const tell = item.state === 'tell', strike = item.state === 'strike';
   const now = sink.now ?? item.stateSince;
@@ -139,8 +139,12 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
       item.card === 'Giant Hook, inherited giant Swarmer move' && (tell || strike || item.state === 'recovery');
     const regular = item.form === 'regular' && item.look === 'enemy_la8_marble_acolyte' &&
       item.card === 'Hook, Swarmer' && (tell || strike);
+    // The regular Hook has no ground mark. Hold the loaded sword, then
+    // the centre of the locked cut, without animating either pose.
+    if (item.flags & FLAG.reduceMotion) return regular ? standingHook(item, tell ? 1 : .5, w, h, rot) : undefined;
     if (giant || regular) return standingHook(item, t, w, h, rot);
   }
+  if (item.flags & FLAG.reduceMotion) return;
   if (key === 'field-la8/enemy_la8_brazen_eye_wheel' && now < item.until && w) {
     const giant = item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
       (tell || strike || item.state === 'crouch');
