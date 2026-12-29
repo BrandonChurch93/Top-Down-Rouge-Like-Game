@@ -36,6 +36,8 @@ export function stormwardJump(book: FrameBook, settings: SettingsOf): WorldPaint
         link(item.x, item.y, item.from.x - item.x, item.from.y - item.y);
       }
     }
+    // The live bolt already paints the strike at the snared spot.
+    if (item.state === 'snap') return;
     twice(sink, key, frame, item.x, item.y, frame.wL * BELL.from, frame.hL * BELL.from,
       turnOf(item.x, item.y + (item.stateSince ?? 0)), brightness, BELL.body, BELL.glow, fade);
   };

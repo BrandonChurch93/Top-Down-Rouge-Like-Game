@@ -3246,16 +3246,20 @@ export class SceneModel {
           break;
         }
         // Only the contact is new; never repeat a complete sky strike or shield wave here.
-        if ((e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
+        // A snap is reported at the iron, triggered from the victim.
+        // Paint in the opposite direction so the first jump continues it.
+        const catchAt = e.weapon === 'stormward_snares' && e.beat === 'snap' ? e.from : undefined;
+        if (catchAt || (e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
             ((e.weapon === 'stormward_snares' || e.weapon === BELL_LOOK) && e.beat === 'jump') ||
             (e.weapon === 'iron_bulwark' && e.beat === 'block')) {
           const born = e.tick + this.stoodBefore;
           const life = e.beat === MAELSTROM_SHATTER ? this.life.burst : this.life.spark;
           const impacts = this.fusionImpacts;
           while (impacts.length && (impacts[0]!.born + impacts[0]!.life <= born || impacts.length >= EFFECT_CAP)) impacts.shift();
-          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: e.pos.x, y: e.pos.y,
+          const end = catchAt ?? e.pos;
+          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: end.x, y: end.y,
             slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.impactCount,
-            from: e.from, returning: e.returning === true });
+            from: catchAt ? e.pos : e.from, returning: e.returning === true });
           this.impactCount = (this.impactCount + 1) % EFFECT_CAP;
           break;
         }
@@ -7609,6 +7613,7 @@ export class SceneModel {
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
+      if (it.look === 'mutation_blight') it.cast = spreadAt(state, it.cast, a);
       if (isArrowStep(sh)) {
         it.bounds = state.field.bounds;
         if (kept) it.angle = seen.item.angle;
@@ -7812,7 +7817,7 @@ export class SceneModel {
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       if (SNARES_SPRUNG_OVER_THE_BODIES.includes(it.look)) it.bounds = state.field.bounds;
-      it.cast = from.cast;
+      it.cast = it.look === 'mutation_blight' ? spreadAt(state, from.cast, a) : from.cast;
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       if (reach) it.state = SHAPE_REACH;
     }
@@ -9502,6 +9507,16 @@ function newbornFromKnight(sh: WeaponShape, it: DrawItem, knight: { x: number; y
   if (sh.weapon !== RUNE_STONES_LOOK || sh.flight !== true || sh.from !== now) return false;
   if (sh.sinceTurn === undefined) return false;
   return Math.abs(Math.hypot(it.x - knight.x, it.y - knight.y) - sh.sinceTurn) <= NEWBORN_WAY_SLACK_L;
+}
+
+// Only the tips follow the marked bodies. Never move the death origin or seek a replacement.
+function spreadAt(state: State, cast: DrawItem['cast'], a: number): DrawItem['cast'] {
+  return cast?.flatMap(target => {
+    if (target.recipient === undefined) return [target];
+    const e = enemyById(state, target.recipient);
+    if (!e || e.gone) return [];
+    return [{ ...target, x: lerp(e.prev.x, e.pos.x, a), y: lerp(e.prev.y, e.pos.y, a) }];
+  });
 }
 
 /**

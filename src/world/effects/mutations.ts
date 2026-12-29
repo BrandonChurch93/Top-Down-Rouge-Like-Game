@@ -1253,13 +1253,24 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     // the rider is standing on the corpse. No strike, additive light or second death burst.
     if (item.cast?.length) {
       const key = `${CURSE_PART}/vine`;
+      // The vine streams with Blight Curse, not with the mount. Use the base Rot
+      // spray along the same path on rides without that weapon.
       const vine = book(key);
-      if (vine) for (const target of item.cast) {
+      const thread = vine ?? book(ROT_BURSTING);
+      const tip = book(ROT_WHOLE);
+      for (const target of item.cast) {
         const dx = target.x - item.x, dy = target.y - item.y;
         const length = Math.hypot(dx, dy);
         if (!length) continue;
-        sink.picture(key, item.x + dx / 2, item.y + dy / 2, length, vine.hL * Math.min(1, length / vine.wL),
-          Math.atan2(dy, dx), WHITE, alpha * most, vine.ax, vine.ay, false);
+        const angle = Math.atan2(dy, dx);
+        if (thread) sink.picture(vine ? key : ROT_BURSTING, item.x + dx / 2, item.y + dy / 2,
+          length, Math.min(thread.hL * length / thread.wL, target.r), angle, WHITE, alpha * most,
+          thread.ax, thread.ay, false);
+        if (tip) {
+          const width = target.r * 3;
+          sink.picture(ROT_WHOLE, target.x, target.y, width, width * tip.hL / tip.wL,
+            angle, WHITE, alpha * most, tip.ax, tip.ay, false);
+        }
       }
     }
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
