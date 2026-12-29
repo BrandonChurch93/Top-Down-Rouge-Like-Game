@@ -35,7 +35,7 @@ import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { rushHeel, slagFan } from './boss-la6';
 import { titheExit } from './travel-la6';
-import { hobEscape, hobGate } from './travel-la7';
+import { hobEscape, hobGate, hobStride } from './travel-la7';
 import { chariotExit } from './travel-la8';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
@@ -617,7 +617,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     const speed = item.speed ?? 0;
     const entry = huntEntry(item);
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
-    const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
+    const strideSpeed = quiet ? speed : hobStride(item, speed);
+    const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + strideSpeed * 0.34) : 0.68) + item.id * 2.4;
     const stride = Math.sin(beat);
     if (openBoss || (item.state === 'break' && item.look === 'enemy_la7_the_gloaming_queen')) {
       // Keep the standing footprint. The Queen's gate has its own veil

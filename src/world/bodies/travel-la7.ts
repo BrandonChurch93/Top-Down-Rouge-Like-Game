@@ -1,6 +1,15 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
-import { stepHz } from './plan';
+import { gaitSpeedL, stepHz } from './plan';
+
+const hobRun = gaitSpeedL('Run');
+
+// A Sprint lengthens the horse's stride. Multiplying its entire age by
+// the new speed would skip a half-bound at the switch, saddle and all.
+export function hobStride(item: WorldItem, speed: number): number {
+  return item.look === 'enemy_la7_hob_horse_thief' && (item.state === 'run' || item.state === 'gate') && speed > 0
+    ? hobRun : speed;
+}
 
 export function hobGate(item: WorldItem): boolean {
   return item.look === 'enemy_la7_hob_horse_thief' && item.state === 'gate';
@@ -69,7 +78,7 @@ export function travelBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if (speed <= 0 || (!hobGate(item) && item.state !== (item.look === 'enemy_la7_hob_horse_thief' ? 'run' : 'rest'))) return;
   // Follow the field's lift clock, including time lost to holds. One full
   // weight transfer across both feet takes two successive lifts.
-  const beat = seconds * Math.PI * 2 * Math.min(4, 1.6 + speed * .34) + item.id * 2.4;
+  const beat = seconds * Math.PI * 2 * Math.min(4, 1.6 + hobStride(item, speed) * .34) + item.id * 2.4;
   const rise = Math.sin(beat), pass = Math.cos(beat), sway = Math.sin(beat / 2);
   let from: number, to: number, reach: number, drop: number;
   switch (item.look) {
