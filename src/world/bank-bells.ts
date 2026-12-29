@@ -23,6 +23,10 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
   const { x, y, r } = fight.ring;
   const reach = part ? x - part.pos.x : r - settingNumber('bellcaptain.bank.inset_L');
   const beat = bag.inter?.name === 'Empty-Bank Clapper' && !sign.rung ? bag.inter : null;
+  // A wiped crossing has no destination to point at. The promised clapper
+  // window on the opposite shore still runs independently of the guards.
+  const crossing = beat?.guardsTo && bag.guards.some(g =>
+    state.enemies.some(e => e.id === g.id && !e.gone && e.hp > 0));
   const line = beat?.part === 'tell' ? beat.neutral.find(s => s.kind === 'capsule') : null;
   // Only the first toll reserves an approach circle. Show where to ride
   // during the toll, but keep the striker bronze until a hit can count.
@@ -42,7 +46,7 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
     else if (side === -1 && sign.rung && fight.open) {
       bell.form = 'rung';
       bell.t = (tick - bag.from) / Math.max(1, bag.until - bag.from);
-    } else if (beat?.guardsTo && Math.sign(beat.guardsTo.x - x) === side) {
+    } else if (crossing && beat?.guardsTo && Math.sign(beat.guardsTo.x - x) === side) {
       bell.form = 'transfer';
       if (line?.kind === 'capsule') {
         bell.form = 'toll';
