@@ -1478,8 +1478,12 @@ const abreast = (a: LayoutElement, b: LayoutElement): boolean => a.box![X]! < ri
  * `WON_FORMS`, `bindEnded`): the Defeat inside a ring, a boss's or a lord's, and with a weapon revealed too.
  * A file that holds a line of the kind and a ride that won none: the sample's thing is not shown as this ride's.
  */
-function layWon(elements: LayoutElement[], forms: ResultForms, settled: Settled | null): Said[] {
+function layWon(elements: LayoutElement[], forms: ResultForms, settled: Settled | null, discovery: readonly Said[]): Said[] {
+  // The unopened-chest layout owns the gold breakdown but has no dedicated discovery strip.
+  // Reserve its first two reward rows for the same name and price as a normal first find.
+  const combined = discovery.length > 0 && byKey(elements, 'run.result.ground_chests').length > 0 && byKey(elements, REVEALED).length === 0;
   const things: Said[] = [
+    ...(combined ? discovery : []),
     ...(settled?.mounts ?? []).map((mount) => ({ key: MOUNT_WON, vars: { mount: nameOf(mount) } })),
     ...(settled?.lands ?? []).flatMap((code) => LANDS.filter((land) => land.code === code).map((land) => ({ key: LAND_OPEN, vars: { land: land.name } }))),
     ...(settled?.looks ?? []).map((look) => ({ key: LOOK_WON, vars: { look: nameOf(look) } })),
@@ -1493,6 +1497,10 @@ function layWon(elements: LayoutElement[], forms: ResultForms, settled: Settled 
     if (thing === undefined) { el.hidden = true; return; }
     el.text_key = thing.key;
     el.vars = thing.vars;
+    if (thing.key === REVEALED_PRICE) {
+      const small = byKey(elements, 'run.result.collected')[0];
+      if (small?.size !== undefined && small.style !== undefined) { el.size = small.size; el.style = small.style; }
+    }
   });
   return things.slice(lines.length);
 }
@@ -1590,7 +1598,12 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   const like = forms.rows;
   // What the settlement of this ride moved (./g2/settled.ts): the things it won stand in the strip, before a line of the file is read.
   const settled = settledOf(ui);
-  const told = layWon(elements, forms, settled);
+  const found = ui.revealedNow;
+  const price = found === undefined ? null : ITEMS.find((i) => i.id === found)?.price ?? null;
+  const discovery: Said[] = [];
+  if (found !== undefined) discovery.push({ key: REVEALED, vars: { weapon: nameOf(found) } });
+  if (price !== null) discovery.push({ key: REVEALED_PRICE, vars: { price: count(price) } });
+  const told = layWon(elements, forms, settled, discovery);
   // The hint of the first buy: what it names, and its place in a file that holds none (a defeat inside a ring).
   const buy = firstBuyName(state, ui);
   const shorter = new Set(buy !== null && !elements.some((el) => el.text_key === HINT) ? lineOfTheForm(elements, like, file) : []);
@@ -1696,10 +1709,10 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // The weapon this run was the first to reveal, and the price the Store sells it at (exact-rules l.71, E3;
   // game-plan/GAME-PLAN-text.md l.313, l.314: the catalogue's own price row, as src/ui/binders/store.ts reads it).
   // A file that holds the two lines and a run that revealed nothing: the sample's weapon is not shown as this run's.
-  const found = ui.revealedNow;
-  const price = found === undefined ? null : ITEMS.find((i) => i.id === found)?.price ?? null;
-  for (const el of byKey(elements, REVEALED)) { if (found === undefined) el.hidden = true; else el.vars = { weapon: nameOf(found) }; }
-  for (const el of byKey(elements, REVEALED_PRICE)) { if (found === undefined || price === null) el.hidden = true; else el.vars = { price: count(price) }; }
+  for (const key of [REVEALED, REVEALED_PRICE]) {
+    const line = discovery.find(row => row.key === key);
+    for (const el of byKey(elements, key)) { if (line === undefined) el.hidden = true; else el.vars = line.vars; }
+  }
   // The hint of the first buy: shown on the first defeat alone, naming a thing the wallet covers (firstBuyName).
   for (const el of byKey(elements, HINT)) { if (buy === null) el.hidden = true; else { delete el.hidden; el.vars = { [HINT_BLANK]: buy }; } }
   // NEXT LEVEL and UPGRADES are live, as composed (game-plan/SCREENS-run.md l.823, l.1358): the app opens the
