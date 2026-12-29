@@ -219,6 +219,14 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     const { row, spin } = worn(item);
     if (!frameInfo(row.frame)) return;
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    // The Keep tower and mound both end .57 L below centre, leaving
+    // more than a rider radius of apparently open deck at the rail.
+    if (row.class === 'medium' && row.frame.startsWith('floor-la1/') && item.clearedAt === undefined) {
+      const rubble = 'floor-la1/solid_medium_rubble';
+      const r = row.bodyL / 2;
+      if (frameInfo(rubble))
+        sink.picture(rubble, item.x, item.y + .48*r, -1.8*r, 1.04*r, 0, 0xdbc9ab, 1, .5, .5);
+    }
     if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
     if ((row.frame === 'props-la2/medium' || row.frame === 'props-la2/small') && item.clearedAt === undefined)
       wealdStoneFoot(item, sink);
