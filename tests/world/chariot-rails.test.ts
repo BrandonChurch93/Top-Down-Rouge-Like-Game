@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { rails, railsOwn, type Leg } from '../../src/sim/boss/runner-la8';
 import { solidCircle } from '../../src/sim/contract/index';
 import { chariotRails, paintChariotRails } from '../../src/world/chariot-rails';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { item, recorder, inPart } from './marks/raster';
 
@@ -51,6 +53,49 @@ it('omits the entire blocked spoke, both switch studs and any stale glint on tha
   expect(parts.filter(p => p.shape === 'diamond')).toHaveLength(6);
   expect(parts.some(p => inPart(p, x, y - 5.6))).toBe(false);
   expect(parts.some(p => inPart(p, x + 4.75, y))).toBe(true);
+});
+
+it('lays Highdawn gold only on connected legs and leaves the locked glint unchanged', () => {
+  const { f, own, ring } = setup();
+  const angle = -Math.PI/4;
+  f.state.field.solids = [{ id: 1, class: 'pillar',
+    shape: solidCircle(ring.x + 6.5*Math.cos(angle), ring.y + 6.5*Math.sin(angle), .1) },
+    { id: 2, class: 'pillar', shape: solidCircle(ring.x, ring.y - 4.75, .1) }];
+  own.on = true;
+  own.leg = { rail: 'spoke', at: 1, way: 1 };
+  own.glint = { rail: 'outer', at: 1, way: 1 };
+  const mark = item('ring', chariotRails(f.state)!);
+  const { sink, parts } = recorder();
+  paintChariotRails(mark, sink);
+  const glint = parts.slice(-3);
+  expect(glint[2]!.shape).toBe('tri');
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const arc = 'floor-la8/arc', star = 'floor-la8/star';
+  const art = { ...pack, frames: { [arc]: pack.frames[arc]!, [star]: pack.frames[star]! } };
+  const turns: number[] = [], studs: number[] = [];
+  sink.picture = (key, x, y, sx, sy, rot, _tint, _alpha, ax, ay) => {
+    if (key === arc) {
+      expect([x, y, ax, ay]).toEqual([ring.x, ring.y, 0, 0]);
+      expect(sx).toBe(sy);
+      if (sx > 5) turns.push(rot);
+    } else {
+      expect(key).toBe(star);
+      expect(y).toBeGreaterThanOrEqual(ring.y - .001);
+      studs.push(rot);
+    }
+  };
+  hold(art);
+  try {
+    parts.length = 0;
+    paintChariotRails(mark, sink);
+    expect(turns).toEqual([0, Math.PI/2, Math.PI]);
+    expect(studs).toHaveLength(6);
+    expect(parts.slice(-3)).toEqual(glint);
+    const rails = parts.slice(0, -3);
+    parts.length = 0;
+    paintChariotRails({ ...mark, t: 0 }, sink);
+    expect(parts).toEqual(rails);
+  } finally { drop(art); }
 });
 
 it.each<Leg>([
