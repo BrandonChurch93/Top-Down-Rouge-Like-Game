@@ -18,6 +18,9 @@ it('locks each sword side to its tell and carries Crimson Oath clockwise from it
   const ride = riderPainter(k => frames[k]);
   const paint = greatswordCut(k => frames[k],
     () => ({ brightness: 1, blood: false }), arcs, 1);
+  const unavailable = frames['rider/knight'].sheet;
+  const recovering = greatswordCut(k => frames[k]?.sheet === unavailable ? null : frames[k],
+    () => ({ brightness: 1, blood: false }), arcs, 1);
   const draws: Parameters<WorldSink['picture']>[] = [];
   const sink = { picture: (...args: Parameters<WorldSink['picture']>) => draws.push(args) } as unknown as WorldSink;
   for (const row of [rows[0]!, rows.at(-1)!]) {
@@ -55,8 +58,19 @@ it('locks each sword side to its tell and carries Crimson Oath clockwise from it
         }
         if (item.state !== 'live') continue;
         draws.length = 0;
+        recovering(item, sink);
+        const rim = draws.at(-1)!;
+        expect(rim?.[0]).toBe('fx-lance/after');
+        expect(Math.hypot(rim[1] - item.x, rim[2] - item.y)).toBeCloseTo(item.size);
+        expect(rim[7]).toBeGreaterThan(0);
+        draws.length = 0;
         paint(item, sink);
         const [name, x, y, w, h, rot] = draws[0]!;
+        const swept = [0.4, 0.7, 1][Number(name.split('-').at(-1)) - 1]!;
+        const arc = Number(name.split('-').at(-2)) * Math.PI / 180;
+        const edge = rot + Math.sign(h) * (swept - 0.5) * arc;
+        expect(rim[1]).toBeCloseTo(x + item.size * Math.cos(edge));
+        expect(rim[2]).toBeCloseTo(y + item.size * Math.sin(edge));
         expect([x, y, w]).toEqual([item.x, item.y, item.size * frames[name].wL]);
         if (!round) {
           expect(rot).toBe(lock);

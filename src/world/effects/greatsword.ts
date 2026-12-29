@@ -111,7 +111,7 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
     const key = round ? (swept >= 1 ? SWING.keys : keyAt(swept * SWING.wholeFrom)) : keyAt(t);
     const name = `${PART}/cut-${arc}-${key}`;
     const f = book(name);
-    if (!f) return;
+    if (!f && (item.look !== 'greatsword' || item.shape !== 'sector' || item.state !== 'live')) return;
     const scale = item.size / paintedRadiusL;
     const alpha = (round ? 1 : lightAt(t)) * settings(sink).brightness;
     if (alpha <= 0) return;
@@ -132,6 +132,24 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
       }
     }
     const light = alpha > 1 ? 1 : alpha;
+    if (!f) {
+      // Every sword key shares one atlas. Bend the separately painted
+      // Lance afterimage along the same rim, ending on the live blade.
+      const streak = 'fx-lance/after';
+      const trail = book(streak);
+      if (!trail) return;
+      const span = 2 * half * (BLADE_AT[key - 1] ?? 1);
+      const count = Math.ceil(span / (20 * DEG));
+      const step = span / count;
+      const chord = 2 * item.size * Math.sin(step / 2);
+      for (let n = 1; n <= count; n++) {
+        const edge = rot + sense * (step * n - half);
+        sink.picture(streak, item.x + item.size * Math.cos(edge), item.y + item.size * Math.sin(edge),
+          chord, sense * item.size * 0.1, edge + sense * (Math.PI - step) / 2, tint,
+          light * shares.body, 1, trail.ay, false);
+      }
+      return;
+    }
     const share = flareShare(sink);
     sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, paintUnder(light * shares.body, light * shares.glow, share), f.ax, f.ay, false);
     // the light, added: a bright strike flare by the plan, not laid under `flashing` reduced or off (flare.ts), where the paint above is laid at its own strength;
