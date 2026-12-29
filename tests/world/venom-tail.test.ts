@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { sprayOwn, threatens } from '../../src/sim/boss/breaker-la4';
 import { venomTail } from '../../src/world/venom-tail';
 import { at, bossFixture, enter, rideTo, tick, untilPhase } from '../sim/boss/helpers';
@@ -33,11 +36,74 @@ it('shows one pinned tip and only wedges that actually earn Stinger-Wrench, then
   expect(tips.some(p => Math.hypot(p.x - spray.x, p.y - spray.y) < .05)).toBe(true);
   expect(steps.some(p => p.x < boss.pos.x)).toBe(true);
   for (const step of steps) expect(threatens(f.ctx, spray, boss, lines, step)).toBe(true);
+  const locked = steps.slice();
   rideTo(f, steps[0]!);
   tick(f);
   expect(spray.wrench).toBe(true);
   expect(spray.lines.length).toBeGreaterThan(0);
   tips.length = steps.length = 0;
   draw();
-  expect([...tips, ...steps]).toEqual([]);
+  expect(tips).toEqual([]);
+  expect(steps).toEqual(locked);
+});
+
+it('seats one painted EN24-3 hook through the B2 handoff without changing a hoof gap', () => {
+  const f = bossFixture({ level: 'LA4.1' });
+  const boss = enter(f, 1), fight = f.state.boss!, ring = fight.ring!, spray = sprayOwn(fight);
+  untilPhase(f, 'rest', 'charge');
+  boss.pos = { x: ring.x, y: ring.y };
+  rideTo(f, at(boss.pos, .68, 3));
+  untilPhase(f, 'strike', 'smash');
+  const key = 'field-la4/enemy_la4_giant_dune_scorpion';
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const frame = pack.frames[key]!;
+  const cut = { ...pack, frames: { [key]: frame } };
+  const pins: number[] = [], steps: number[][] = [], sacs: number[] = [];
+  const sink: Pick<PictureSink, 'part' | 'add'> = {
+    part(name, x, y, sx, sy, _rot, _tint, alpha, ax, ay, _add, x0, y0, x1, y1) {
+      expect([name,x,y,alpha]).toEqual([key,spray.x,spray.y,1]);
+      expect([x0,x1].map(u => Math.round(frame.w*(ax!+(u-x)/sx)))).toEqual([124,180]);
+      expect([y0,y1].map(v => Math.round(frame.h*(ay!+(v-y)/sy)))).toEqual([21,72]);
+      expect(Math.hypot(x-x0,y-y0)).toBeLessThan(.6);
+      pins.push(sx);
+    },
+    add(shape, x, y, sx, sy, rot, colour) {
+      if (shape === 'sector') steps.push([x,y,sx,sy,rot,colour]);
+      if (colour === 0xb10932) sacs.push(sx);
+    },
+  };
+  const paint = () => {
+    pins.length = steps.length = sacs.length = 0;
+    for (const h of f.state.hazards) venomTail(f.state, h.id, sink);
+  };
+  hold(cut);
+  try {
+    paint();
+    expect(pins).toHaveLength(1);
+    const first = pins[0]!, empty = sacs[0]!;
+    const toward = Math.atan2(boss.pos.y - spray.y, boss.pos.x - spray.x);
+    rideTo(f, at(spray, toward + Math.PI / 2, 3.1));
+    untilPhase(f, 'recovery', 'smash');
+    paint();
+    expect(pins).toEqual([first]);
+    expect(steps.length).toBeGreaterThan(0);
+    const gaps = steps.slice();
+    const rays = f.state.hazards.filter(h => spray.lines.includes(h.id)).map(h => ({ ...h.shape }));
+    expect(rays).toHaveLength(8);
+    for (let i = 0; i < 12; i++) tick(f);
+    paint();
+    expect(pins).toHaveLength(1);
+    expect(sacs[0]).toBeGreaterThan(empty);
+    expect(steps).toEqual(gaps);
+    expect(f.state.hazards.filter(h => spray.lines.includes(h.id)).map(h => h.shape)).toEqual(rays);
+    steps.length = 0;
+    for (const id of spray.lines) venomTail(f.state, id, { add: sink.add });
+    expect(steps).toEqual(gaps);
+    rideTo(f, { x: gaps[0]![0]!, y: gaps[0]![1]! });
+    tick(f);
+    paint();
+    expect(spray.wrench).toBe(true);
+    expect(pins).toHaveLength(0);
+    expect(steps).toEqual(gaps);
+  } finally { drop(cut); }
 });
