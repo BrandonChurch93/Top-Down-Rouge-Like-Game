@@ -384,8 +384,14 @@ export const ENTER = 'menu.map.enter';
 export function viewOf(account: Kept, was?: MapView): MapView {
   const fresh = newSaveView();
   const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
+  const cleared = clearedOf(account);
+  // A reload during the first fog lift loses the map's transient selection.
+  // The paid receipt and equipped mount outlive it; never replay the grant.
+  const boarEntry = was?.picked === undefined && knight === 1 && !account.run &&
+    account.loadout?.mount === 'mount_giant_boar' && Object.values(account.receipts).at(-1)?.mount_awarded_id === account.loadout.mount &&
+    cleared[1] === LANDS[0]!.levels.length && !cleared[2];
   return {
-    gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
+    gold: account.gold, cleared, knight, picked: was?.picked ?? (boarEntry ? 2 : knight), lifting: was?.lifting ?? null,
     ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
     ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
   };
