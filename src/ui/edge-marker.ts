@@ -9,7 +9,7 @@ import { cos, sin } from '../core/math';
 import { proseNumber, settingNumber } from '../data/index';
 import { drawnHeightL } from '../scenes/level/bodies';
 import { stampedeFootprint } from '../scenes/level/footprint';
-import { enemyById } from '../sim/contract/index';
+import { enemyById, hudOverGround } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
 import { bossStands } from './bind';
 import { DIMMED_STATE } from './compose';
@@ -481,12 +481,17 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
   const out: LayoutElement[] = [];
   const add = (form: LayoutElement | null, name: string, things: { pos: { x: number; y: number } }[], keep: (child: LayoutElement) => boolean, dim: (marker: LayoutElement) => void): void => {
     if (form === null) return;
+    const tray = name === CHEST_MARKER && things.length ? hudOverGround(state) : [];
     for (const thing of things) {
-      // On the screen, no arrow: also in the band between the border and the screen's edge.
-      if (pinOnBorder(shown, thing.pos) === null) continue;
-      const pin = pinOnBorder(safe, thing.pos);
+      // A chest behind the slots is as hidden as one behind the top strip.
+      // Pin under the covering row; clearOfHud clears any lower row too.
+      const { x, y } = thing.pos;
+      const row = tray.find(p => x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h);
+      if (!row && pinOnBorder(shown, thing.pos) === null) continue;
+      const border = row ? { ...safe, top: row.y + row.h + (safe.top - shown.top) } : safe;
+      const pin = pinOnBorder(border, thing.pos);
       if (pin === null) continue;
-      const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep, safe);
+      const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep, border);
       dim(marker);
       out.push(marker);
     }
