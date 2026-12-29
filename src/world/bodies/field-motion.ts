@@ -8,6 +8,7 @@ import { mothDust } from './dive-la7';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { paintRackVent } from '../mire-bomb';
+import { crackedShoulder } from './vulnerable-la6';
 import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
@@ -718,6 +719,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
       hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);
+    if (item.armourBreak && key.endsWith('_open')) crackedShoulder(item, sink, x, y, w, h, rot, bend);
     if (item.rackVent !== undefined && key.endsWith('_open'))
       paintRackVent(sink, item.rackVent, quiet, x, y, w, h, rot, bend);
     if (item.look === 'enemy_la7_deaths_head_moth') mothSearchEyes(item, sink, key, x, y, w, h, rot, bend);
