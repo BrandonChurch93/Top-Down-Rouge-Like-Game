@@ -8723,8 +8723,9 @@ export class SceneModel {
         (h.card === 'M2' && this.shotBy.of(h.id) === 'enemy_la4_jackal_sun_archer');
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
-      // Bearing Shots lock separately, including the shot owed after a halo jam.
-      const bearing = h.card === 'M2' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays';
+      // Bearing Shots and Bolt Wall leave no trail. Each wall ray clears
+      // its own wake even though all ten leave the sceptre together.
+      const arbiterRay = (h.card === 'M2' || h.card === 'M4') && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays';
       // The six feathers travel different distances. Release the ground
       // beside each wing as its own feather passes, not at volley expiry.
       const quill = h.owner === 'boss' && h.attack === BARE_WING_VOLLEY;
@@ -8735,7 +8736,7 @@ export class SceneModel {
       // and free the ground behind its swept disk, not the dead caster.
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (h.card === SHATTER_CARD ||
-           splinter || quill || bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+           splinter || quill || arbiterRay || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            glacier || slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
