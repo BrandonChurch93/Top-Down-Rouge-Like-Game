@@ -71,7 +71,7 @@ import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, PAD, boundButton, fixedPlaces, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
-import { bound, ownKeys, QUICKS, ROW } from './inputs/keyboard';
+import { bound, ownKeys, QUICKS, ROW, TURN_WAYS } from './inputs/keyboard';
 import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
 import { MOUSE_FACE, STICK_FACE } from './inputs/face';
 import { SECOND_THUMB } from './inputs/touch';
@@ -4633,11 +4633,18 @@ export function createCore(options: CoreOptions): Core {
       if (fixed !== null || (sim !== null && !aside)) return undefined;
       if (menu.id === SETTINGS) return settingsView();
       if (menu.id === RECOVERY && answered !== null) return { ...noticeShown(), answer: answered };
-      // Resolve at display time, not when the map opens: a device switch need not change the selected land.
-      if (menu.id === 'world_map' && deviceTold === 'controller' && attached.controller && menuView && typeof menuView === 'object') {
+      // Resolve at display time so switching devices doesn't leave stale key hints.
+      const front = lay.family === 'computer' && (menu.id === 'title' || menu.id === MAIN || menu.id === OPENS.stable);
+      if ((menu.id === 'world_map' || front) && deviceTold === 'controller' && attached.controller) {
+        const view = menu.id === 'title' && menuView === undefined ? { fresh: !returning(), run: saves?.canResume() ?? false } : menuView;
+        if (!view || typeof view !== 'object') return menuView;
         const family = capsFamily();
         const { confirm, back } = fixedPlaces(family);
-        return { ...menuView, mapCaps: { enter: padCap(confirm, family), back: padCap(back, family) } };
+        const caps = { enter: padCap(confirm, family), back: padCap(back, family) };
+        if (menu.id === 'world_map') return { ...view, mapCaps: caps };
+        const turns = menu.id === OPENS.stable ? TURN_WAYS.map(({ action }) =>
+          (handed().controller?.[action] ?? ownButtons(family)[action])?.[0]) : undefined;
+        return { ...view, menuCaps: { ...caps, turns } };
       }
       return menuView;
     },

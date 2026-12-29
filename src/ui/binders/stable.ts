@@ -23,12 +23,14 @@ import { mountLock } from './g2/mount-lock';
 import { dressPreview, stageSeats } from './g2/loadout-rider';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { menuLegend, type MenuCaps } from './g2/menu-caps';
 import { pointed } from './g2/pointed';
 
 export const screens = ['stable'] as const;
 
 /** What the Stable shows of the account. */
 export interface StableView {
+  menuCaps?: MenuCaps;
   look?: Kept['look'];
   starter?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
@@ -304,7 +306,9 @@ export function newSaveView(): StableView {
 }
 
 const laid: Binder = (elements, ctx) => {
-  show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+  const view = viewIn<StableView>(ctx) ?? newSaveView();
+  show(elements, view, (moment) => ctx.sibling?.(moment) ?? null);
+  if (view.menuCaps) menuLegend(elements, view.menuCaps, ctx.file.text_scale);
   const stall = named(elements, 'stall art');
   if (stall?.children) stall.children = stall.children.filter(el => !el.name.startsWith('PLACEHOLDER storm layer'));
   // The mounts' bodies, from the kit, after the stall is set to the mount picked (./g2/portraits.ts).

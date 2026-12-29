@@ -23,6 +23,7 @@ import type { Banner } from './g2/trouble';
 import { holdsNew } from './store';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { menuLegend, type MenuCaps } from './g2/menu-caps';
 import { pointed } from './g2/pointed';
 
 export const screens = ['main_menu'] as const;
@@ -39,6 +40,7 @@ export const lockKey = (door: Door): string => `${doorKey(door)}_lock`;
 
 /** What Main reads of the account, and the lock tip that is open. */
 export interface MainView {
+  menuCaps?: MenuCaps;
   gold: number;
   /** The level to win next: the line under LEVEL SELECT. */
   open: { land: string; level: number };
@@ -688,6 +690,7 @@ function layNotice(elements: LayoutElement[], said: Said, from?: Pick<BindContex
 const laid: Binder = (elements, ctx) => {
   const view = viewIn<MainView>(ctx);
   if (view !== undefined) show(elements, view, ctx);
+  if (view?.menuCaps) menuLegend(elements, view.menuCaps, ctx.file.text_scale);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
