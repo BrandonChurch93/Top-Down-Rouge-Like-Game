@@ -2058,10 +2058,10 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
   /** Go to Main with the Title as its way back (game-plan/SCREENS-menus.md l.576). */
-  function toMain(notice?: PackNotice): void {
+  function toMain(notice?: PackNotice, receipt?: MainView['receipt']): void {
     trail = [stop('title', titleMoment())];
     const road = roads.main_menu!;
-    stand('main_menu', road, seen('main_menu', road, notice === undefined ? undefined : { notice }), null);
+    stand('main_menu', road, seen('main_menu', road, notice || receipt ? { notice, receipt } : undefined), null);
   }
   /**
    * The packs' notice owed to a screen of the menus (game-plan/PACKS.md l.170: "The notices of states 8 and 10
@@ -2082,7 +2082,7 @@ export function createCore(options: CoreOptions): Core {
    * (`toLoadout`, `toMap`) takes no notice, for Main's view is not kept there and a notice taken would be told
    * on no screen; it stays owed, to the next Main a run is left for or to a pack's own page.
    */
-  function leaveRun(onMain = true): void {
+  function leaveRun(onMain = true, receipt?: MainView['receipt']): void {
     handLessons = null;
     // A result left is no result left open (O2973; l.141, I1): the save lets the ended ride go. A page that reads
     // only is refused there and leaves all the same.
@@ -2099,7 +2099,7 @@ export function createCore(options: CoreOptions): Core {
     aside = false;
     store.setHasSave(true);
     fixed = null;
-    toMain(onMain ? packNotice() : undefined);
+    toMain(onMain ? packNotice() : undefined, receipt);
   }
 
   /** Open the Settings from the screen showing, which becomes their way back, on the first group of the rail. */
@@ -4342,12 +4342,9 @@ export function createCore(options: CoreOptions): Core {
       }
       keepRide();
     } else if (route === 'leave' || route === 'endRun') {
-      // END THE RUN GOES TO THE MAIN MENU (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3);
-      // game-plan/GAME-PLAN-exact-rules.md l.113: "End the run | Death share only | ... | Main menu with terminal
-      // receipt"; l.224, J18: "End the run banks 75 and goes Main"). The pay stays: the rules ended the ride and
-      // `settle` has taken its receipt above; no Defeat stands between. The line of what was kept on Main waits
-      // for its words (no key of src/data/text.json gives it).
-      leaveRun();
+      // End the run goes straight to Main. Only report a payment from this ride's own settlement.
+      const paid = settledUi === ui && settledRun !== null ? saves?.account().receipts[settledRun] : undefined;
+      leaveRun(true, paid?.route === 'endRun' ? { key: 'menu.end_run.receipt', amount: paid.gold } : undefined);
     }
   }
 
