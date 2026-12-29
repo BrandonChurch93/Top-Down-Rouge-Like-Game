@@ -35,6 +35,8 @@ export interface OutfitView {
   tab: string;
   /** The look picked, by its id; null or a look not of the tab picks the tab's first. */
   picked: string | null;
+  /** Previews on reward tabs for this visit only, separate from what is worn. */
+  previews?: Readonly<Record<string, string>>;
   /** The looks bought, by id (what is owned from the start need not be named). */
   owned: readonly string[];
   /** The levels cleared in a land, by the land's number: a land's set is sold once its lord falls. */
@@ -373,14 +375,17 @@ export function viewOf(account: Kept, was?: OutfitView): OutfitView {
   for (const tab of LOOK_TABS) { const id = account.look[kindOf(tab) ?? '']; if (id !== undefined) worn[tab] = id; }
   // A mount reveal leads straight to the map. Offer the accompanying achievement
   // look on entry, but leave it unworn until Equip and never override a tab change.
-  const reward = was ? undefined : [...(account.fresh ?? [])].reverse()
+  const rewards = was ? [] : (account.fresh ?? [])
     .map(id => ITEMS.find(item => item.id === id))
-    .find(item => item?.lock.kind === 'deed' && account.unlocks.cosmetics.includes(item.id) && worn[item.tab] !== item.id);
+    .filter((item): item is Item => item?.lock.kind === 'deed' && account.unlocks.cosmetics.includes(item.id) && worn[item.tab] !== item.id);
+  const reward = rewards.at(-1);
+  const previews = was?.previews ?? (rewards.length > 1 ? Object.fromEntries(rewards.map(item => [item.tab, item.id])) : undefined);
   return {
     gold: account.gold,
     ...(account.loadout && { loadout: account.loadout }),
     tab: was?.tab ?? reward?.tab ?? LOOK_TABS[0] ?? '',
     picked: was?.picked ?? reward?.id ?? null,
+    ...(previews && { previews }),
     owned: [...account.unlocks.cosmetics],
     cleared: clearedOf(account),
     deeds: { ...account.records.achievements },
@@ -390,7 +395,7 @@ export function viewOf(account: Kept, was?: OutfitView): OutfitView {
 }
 
 /**
- * A press. A tab opens its looks on its first; a tile picks its look; EQUIP asks the account to wear the look
+ * A press. A reward tab restores its preview; a tile picks its look; EQUIP asks the account to wear the look
  * picked and stays, and takes no press unless that look is owned and not worn.
  */
 export function press(view: OutfitView, control: string): Step<OutfitView> | null {
@@ -401,7 +406,9 @@ export function press(view: OutfitView, control: string): Step<OutfitView> | nul
   const turnedTo = turnView(view, control);
   if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
   const tab = LOOK_TABS.find((t) => tabControl(t) === control);
-  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
+  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: view.previews?.[tab] ?? null } };
   const item = looksOf(view.tab).find((i) => lookControl(i.id) === control);
-  return item === undefined ? null : { kind: 'stay', view: { ...view, picked: item.id } };
+  if (!item) return null;
+  const preview = view.previews?.[view.tab] ? { previews: { ...view.previews, [view.tab]: item.id } } : {};
+  return { kind: 'stay', view: { ...view, ...preview, picked: item.id } };
 }
