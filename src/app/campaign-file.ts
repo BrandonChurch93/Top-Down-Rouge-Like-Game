@@ -17,21 +17,28 @@ export function campaignText(raw: string): string {
   catch { return ''; }
 }
 
-// A click can request a download but can't tell if the player kept the file.
-export function downloadCampaign(code: string, parent: HTMLElement): boolean {
+function backupName(now: Date): string {
+  const two = (part: number) => String(part).padStart(2, '0');
+  const date = [now.getFullYear(), two(now.getMonth() + 1), two(now.getDate())].join('-');
+  const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(two).join('');
+  return `Dusk-Knight-campaign-${date}-${time}.txt`;
+}
+
+// Report the requested name, not a promise the player kept the file.
+export function downloadCampaign(code: string, parent: HTMLElement): string | null {
   const link = document.createElement('a');
-  if (!('download' in link) || !code || code.length > BACKUP_LIMIT) return false;
+  if (!('download' in link) || !code || code.length > BACKUP_LIMIT) return null;
   let url: string | undefined;
   try {
     url = URL.createObjectURL(new Blob([code], { type: 'text/plain;charset=utf-8' }));
     link.href = url;
-    link.download = 'Dusk-Knight-campaign.txt';
+    link.download = backupName(new Date());
     link.hidden = true;
     parent.append(link);
     link.click();
-    return true;
+    return link.download;
   } catch {
-    return false;
+    return null;
   } finally {
     link.remove();
     // Some browsers resolve the URL after the initiating click has returned.

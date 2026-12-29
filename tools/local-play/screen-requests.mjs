@@ -4,6 +4,7 @@ export function screenRequests(onFailure = () => {}) {
   // Only the opening plan and its selected pose can report a Title stall.
   // Let a single rejected import recover quietly on its next URL.
   const title = /^\.\/(?:map_title-|layouts-\w+-title-)/;
+  const worldMap = /^\.\/(?:map_world_map-|layouts-\w+-world_map-)/;
   const titleWait = name => {
     if (title.test(name)) {
       globalThis.dispatchEvent?.(new Event('dusk-title-wait'));
@@ -17,7 +18,10 @@ export function screenRequests(onFailure = () => {}) {
     let next = 0, held;
     const request = first => {
       if (held) return held;
-      const opening = next === 0 && title.test(name) && globalThis.document?.getElementById('boot');
+      // A silent first World Map otherwise reaches the form's Back / Try
+      // Again panel before the normal 12-second retry can help.
+      const opening = next === 0 && (worldMap.test(name) ||
+        (title.test(name) && globalThis.document?.getElementById('boot')));
       let timer, lost, retry;
       const loading = new Promise((resolve, reject) => {
         lost = () => reject(new Error('Screen did not load: ' + name));

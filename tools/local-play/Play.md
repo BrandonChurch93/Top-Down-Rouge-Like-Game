@@ -13,7 +13,7 @@ When finished, return to Terminal and press Control-C. To play again, double-cli
 ## Back up campaign progress
 
 1. If the browser can’t save, choose Export code on the warning, then Download before closing the tab. If copying fails under Settings → Save → Export Save Code, choose Download there instead.
-2. Check Downloads for `Dusk-Knight-campaign.txt`. Keep it private. It saves campaign progress only, not an unfinished ride.
+2. Check Downloads for `Dusk-Knight-campaign-YYYY-MM-DD-HHMMSS.txt`. The date and time are local to your device. Keep the file private. It saves campaign progress only, not an unfinished ride.
 3. To restore, choose the gear on the title screen → Save → Import Save Code. Click the paste box, choose Open File, select the backup, then choose Continue.
 4. Check the preview. Choose Import only if you want to replace the current browser save with this backup.
 

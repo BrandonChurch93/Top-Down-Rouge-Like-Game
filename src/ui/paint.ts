@@ -1271,6 +1271,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (outfitTile === 'spare') spareLooks.add(address);
       else spareLooks.delete(address);
     }
+    // Outfitter tries on several rider cuts. Loadout asks again for
+    // just the worn cuts, even when their first request is still pending.
+    if (behind && address.startsWith('assets/outfit/loadout/')) {
+      const page = pages?.();
+      if (page === 'outfitter') spareLooks.add(address);
+      else if (page === 'loadout') spareLooks.delete(address);
+    }
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
     // The tile is already coming. A paint pass must not add it to Ride Out's list.
     if (optionalTile(address) && coming.has(address)) return;

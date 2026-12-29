@@ -86,7 +86,7 @@ try {
     page.waitForEvent('download', { timeout: 5000 }),
     panel.getByRole('button', { name: 'DOWNLOAD' }).tap(),
   ]);
-  assert.equal(download.suggestedFilename(), 'Dusk-Knight-campaign.txt');
+  assert.match(download.suggestedFilename(), /^Dusk-Knight-campaign-\d{4}-\d{2}-\d{2}-\d{6}\.txt$/);
   const backup = readFileSync(await download.path());
   await download.delete();
   await panel.getByRole('button', { name: 'CLOSE' }).tap();

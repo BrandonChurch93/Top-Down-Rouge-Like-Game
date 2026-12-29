@@ -1546,6 +1546,9 @@ export function createCore(options: CoreOptions): Core {
    */
   function sync(): void {
     viewSettled();
+    // A second tab can take ownership without a focus change. The old
+    // preview no longer describes a destination this tab can replace.
+    if (menu.id === CODE_SCREEN && readsOnly()) clearImportPreview();
     // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
     // paused run gives way to the form composed for how the save stands now. A form with the "copied" tip stays
     // while it is the one composed for the way the save stands, and gives way with its tip when that way changes.
@@ -2303,19 +2306,30 @@ export function createCore(options: CoreOptions): Core {
       return true;
     }
     if (deed.type === NOTICE_DEED.takeOver) {
-      // The profile is read again when the claim is this page's: its settings are then the store's.
-      // The claim can arrive before the new profile finishes loading.
-      if (menu.id === 'abandon_confirm') abandonMark = undefined;
       if (takingOver) return true;
       takingOver = true;
-      // The preview authorized replacing the previous destination only. Keep the
-      // pasted code in memory, but require Continue again on the acquired save.
-      clearImportPreview();
-      void saves.takeOver().then(() => {
+      const take = async () => {
+        // Taking the claim reloads the stored profile and drops the displaced
+        // account code. Ask before even requesting the other tab to let go.
+        const backup = saves.temporaryExport();
+        if (backup !== null) {
+          const screen = core.screen().id;
+          try {
+            if (!await options.confirmLoadSaved?.(screen)) return;
+          } catch { return; }
+          if (halted || !readsOnly() || core.screen().id !== screen || saves.temporaryExport() !== backup) return;
+        }
+        // The claim can arrive before the new profile finishes loading.
+        if (menu.id === 'abandon_confirm') abandonMark = undefined;
+        // The preview authorized replacing the previous destination only. Keep the
+        // pasted code in memory, but require Continue again on the acquired save.
+        clearImportPreview();
+        await saves.takeOver();
         profileRead();
         if (menu.id === 'abandon_confirm' && saves.canResume() && saves.runMark() !== abandonMark) back();
         unreadFound();
-      }).finally(() => { takingOver = false; });
+      };
+      void take().finally(() => { takingOver = false; });
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {

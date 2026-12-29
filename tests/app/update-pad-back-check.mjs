@@ -98,6 +98,28 @@ try {
   assert.equal(await page.evaluate(() => game.screen().id), 'pause');
   assert.equal(await page.evaluate(() => saves.hasRun() && saves.status() === 'cannotSave'), true);
 
+  // A visible update question must not confirm END THE RUN underneath.
+  await hold(-1);
+  for (const id of ['run.pause.leave', 'run.pause.leave_end_btn']) {
+    await page.waitForFunction(id => game.controls().some(c => c.enabled && c.id === id), id);
+    await page.evaluate(id => game.pressControl(id), id);
+  }
+  await page.waitForFunction(() => game.screen().id === 'end_run_confirm' && game.controls().length > 0);
+  for (let i = 0; i < 5 && !await page.evaluate(() => game.focus() === 'run.pause.leave_end_btn'); i++) {
+    await hold(13);
+    await hold(-1);
+  }
+  assert.equal(await page.evaluate(() => game.focus()), 'run.pause.leave_end_btn');
+  await update();
+  await hold(0);
+  await hold(-1);
+  assert.equal(await notice.isVisible(), true);
+  assert.equal(await page.evaluate(() => game.screen().id), 'end_run_confirm');
+  assert.equal(await page.evaluate(() => saves.hasRun()), true);
+  await hold(1);
+  assert.equal(await notice.isVisible(), false);
+  assert.equal(await page.evaluate(() => game.screen().id), 'end_run_confirm');
+
   await hold(-1);
   await update();
   await page.evaluate(() => { window.dispatchEvent(new Event('blur')); window.button = 1; });
