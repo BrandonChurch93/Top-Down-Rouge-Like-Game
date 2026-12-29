@@ -10,7 +10,7 @@ it('fits a cancellable local file input opposite Back on touch Sound and ignores
   const door = createSoundDoor({ suppliedCues: {}, setting: () => 100, makeContext });
   const append = vi.fn();
   const input = { type: '', multiple: false, style: {}, setAttribute: vi.fn(), value: '', files: [] as {name: string}[],
-    parentNode: null as unknown, onchange() {} };
+    parentNode: null as unknown, blur: vi.fn(), oncancel() {}, onchange() {} };
   const label = { style: {} as Record<string, string>, remove: vi.fn(), append(child: typeof input) { child.parentNode = this; } };
   const canvas = Object.assign(new EventTarget(), { width: 0, height: 0, style: { width: '', height: '' }, ownerDocument: {
     body: { append }, createElement: (tag: string) => tag === 'input' ? input : tag === 'label' ? label :
@@ -35,13 +35,15 @@ it('fits a cancellable local file input opposite Back on touch Sound and ignores
         && y! - h! / 2 < r.y + r.height && y! + h! / 2 > r.y)).toHaveLength(0);
     }
     expect(append).toHaveBeenCalledOnce();
-    input.onchange(); // cancelled
+    input.oncancel();
+    expect(input.blur).toHaveBeenCalledOnce();
     expect(append).toHaveBeenCalledOnce();
     const read = vi.fn();
     const choice = { name: 'S027.mp3', arrayBuffer: read };
     input.files = [choice, { name: 'private.txt' }];
     input.value = 'selection';
     input.onchange();
+    expect(input.blur).toHaveBeenCalledTimes(2);
     expect(input.value).toBe('');
     expect(append.mock.lastCall![0].textContent).toBe('1 accepted · 1 unknown · This tab only');
     input.files = [choice];

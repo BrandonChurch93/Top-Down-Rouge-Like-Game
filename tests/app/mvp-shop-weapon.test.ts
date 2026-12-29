@@ -2,14 +2,16 @@ import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor, readCode, settingRules } from '../../src/app/save/index';
-import { quietField, SEED, toDefeat, windowOf } from './helpers';
-import { browser, rules, turn, unanswered } from './save/web';
+import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { browser, rules, turn, unanswered, until } from './save/web';
 
 it.each(['purchase', 'identical'])('takeover during a pending account write: %s', async scenario => {
   const web = browser(), first = web.tab(), disk = new Map<string, string>();
   const a = createSaves({ door: memoryDoor(disk), tabs: first.tabs });
   await a.open();
-  const core = createCore({ window: windowOf('wide'), seed: SEED, saves: a });
+  const prompts: ((confirmed: boolean) => void)[] = [];
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves: a,
+    confirmLoadSaved: () => new Promise<boolean>(resolve => prompts.push(resolve)) });
   const price = core.data.number('price_starter_weapon');
   const flag = settingRules().find(r => r.portable && typeof r.initial === 'boolean')!.name;
   await a.changeAccount(draft => { draft.gold = 2 * price; draft.settings[flag] = false; });
@@ -35,11 +37,37 @@ it.each(['purchase', 'identical'])('takeover during a pending account write: %s'
   expect(a.account().unlocks.weapons).not.toContain('knight_lance');
   expect(a.exportCode()).toBe(b.exportCode());
   expect(disk).toEqual(stored);
-  if (scenario === 'identical') return expect(a.temporaryExport()).toBeNull();
-  expect(a.temporaryExport()).toBe(displaced);
-  expect(readCode(a.temporaryExport()!, rules)).toMatchObject({
-    ok: true, account: { gold: price, unlocks: { weapons: ['knight_lance'] }, settings: { [flag]: true } },
-  });
+  const take = () => {
+    const id = 'menu.save.take_over';
+    expect(composed(core).controls.some(c => c.enabled && c.id === id)).toBe(true);
+    expect(core.act(id)).not.toBe('none');
+  };
+  if (scenario === 'purchase') {
+    expect(a.temporaryExport()).toBe(displaced);
+    expect(readCode(a.temporaryExport()!, rules)).toMatchObject({
+      ok: true, account: { gold: price, unlocks: { weapons: ['knight_lance'] }, settings: { [flag]: true } },
+    });
+    take();
+    take(); // A second press must not bypass the pending choice.
+    expect(prompts).toHaveLength(1);
+    prompts.shift()!(false);
+    await turn();
+    expect(b.status()).toBe('saved');
+    expect(a.status()).toBe('elsewhere');
+    expect(a.temporaryExport()).toBe(displaced);
+    expect(disk).toEqual(stored);
+    take();
+    prompts.shift()!(true);
+  } else {
+    expect(a.temporaryExport()).toBeNull();
+    take();
+    expect(prompts).toHaveLength(0);
+  }
+  await until(() => a.status() === 'saved' && b.status() === 'elsewhere' && a.temporaryExport() === null,
+    'stored profile reloaded after reclaiming the tab');
+  expect(a.temporaryExport()).toBeNull();
+  expect(a.account().gold).toBe(2 * price);
+  expect(a.account().unlocks.weapons).not.toContain('knight_lance');
 });
 
 it('freezing on Store confirmation keeps the weapon and debits its price once', async () => {

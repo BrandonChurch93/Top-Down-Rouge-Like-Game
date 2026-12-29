@@ -27,7 +27,7 @@ run.result.refused_notice	The results could not be loaded.	Missing results notic
 menu.screen.refused_head	PLEASE RETRY	Unavailable menu heading	PICK: distinguish a missing screen from a failed land launch.
 menu.screen.refused_notice	This screen could not be loaded.	Unavailable menu notice	PICK: describe an unavailable menu without naming the previous screen.
 menu.save.export_download	DOWNLOAD	Save the campaign code as a local file	PICK: keep local campaign recovery distinct from continuing a ride.
-menu.save.export_requested	Download requested. Check your downloads for Dusk-Knight-campaign.txt.	Download request, not a promise the file was saved	PICK: keep local campaign recovery distinct from continuing a ride.
+menu.save.export_requested	Download requested. Check your downloads for {filename}.	Download request, not a promise the file was saved	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.export_unavailable	Download unavailable. Keep a copy of the code instead.	Download fallback	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_clipboard	Code from clipboard. Continue to preview it, or open a different file.	Clipboard suggestion before import	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_entry	Paste a save code or open a .txt backup. Continue to preview it.	File and paste options	PICK: keep local campaign recovery distinct from continuing a ride.
