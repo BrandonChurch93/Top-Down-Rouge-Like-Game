@@ -4,6 +4,47 @@ import { buildModules } from '../../../src/sim/index';
 import { makeFixture } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { data, level } from '../integration/bed';
+import { checkRows, rowSetting } from './helper';
+import { SceneModel } from '../../../src/scenes/level/model';
+
+it('keeps the last painted Pyre contact at its original radius and damage after evolution and fusion', () => {
+  const { state, ctx, modules: { weapons, enemies } } = makeFixture({ modules: buildModules() });
+  const rank = settingNumber('rank_cap');
+  const base = checkRows('pyre_nova').find(r => r.rank === rank && r.form === 'base')!;
+  const radius = rowSetting('w_pyre_radius_L', base);
+  state.build.weapons = [
+    { item: 'pyre_nova', rank, form: 'base', since: 0, own: {} },
+    { item: 'frost_horn', rank, form: 'base', since: 0, own: {} },
+  ];
+  state.build.relics = [{ item: 'relic_hourglass', rank: 1, form: 'base', since: 0, own: {} }];
+  weapons.rebuild(state, ctx);
+  const damage = rowSetting('w_pyre_damage', base) * state.build.derived.damageMult;
+  const fire = () => { state.clock.tick++; weapons.fire(state, ctx); };
+  const ring = () => state.shapes.find(s => s.weapon === 'pyre_nova' && s.shape.kind === 'ring');
+  for (let i = 0; i < ctx.ticks(1) && !ring(); i++) fire();
+  const { id, until } = ring()!;
+  const take = (kind: 'evolve' | 'fuse') => weapons.applyRecipe(state, ctx,
+    weapons.readyRecipes(state, ctx).find(r => r.kind === kind && r.from.includes('pyre_nova'))!);
+  take('evolve');
+  fire();
+  take('fuse');
+  const edge = enemies.spawn(state, ctx, {
+    body: taughtBodies(data, level)[0]!.id, form: 'regular', pos: { x: -radius, y: 0 }, hpMult: 1, hp: 500, slot: -1,
+  });
+  edge.pos.x -= edge.hurtRadius - 0.01;
+  const contacts = () => ctx.events.flatMap(e => e.type === 'enemyHit' && e.weapon === 'pyre_nova' ? [e] : []);
+  while (state.clock.tick < until - 1) fire();
+  expect(contacts()).toHaveLength(0);
+  fire();
+  expect(ring()).toMatchObject({ id, until, form: 'base', shape: { rOuter: radius } });
+  const scene = new SceneModel();
+  scene.tick(state, []);
+  expect(scene.list(state, 0)).toContainEqual(expect.objectContaining({ look: 'pyre_nova', size: radius }));
+  const landed = contacts();
+  expect(landed).toHaveLength(1);
+  expect(landed[0]!.id).toBe(edge.id);
+  expect(landed[0]!.amount).toBeCloseTo(damage * (landed[0]!.crit ? settingNumber('crit_damage_mult') : 1));
+});
 
 it('keeps the live Pyre band and Horn cone through the Frostfire chest choice without repeating contacts', () => {
   const pyre = 'pyre_nova', horn = 'frost_horn', fusion = 'frostfire_maelstrom';
