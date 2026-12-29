@@ -128,6 +128,8 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     // the base weapon's id (exact-rules A1: its identity stays attached) with form 'evolved'.
     const slot = carried(build, ready.from[0]!)!;
     const before = { ...slot };
+    // Collect upgrades the next Lance cast, not a thrust already winding up or hitting.
+    if (slot.item === 'knight_lance' && typeof slot.own['startAt'] === 'number') slot.own['baseThrust'] = true;
     slot.form = 'evolved';
     retimeCooldown(now, before, build.derived, slot, build.derived);
     return [{ type: 'evolved', item: ready.from[0]!, into: ready.into }];
@@ -151,7 +153,7 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
       own['rideFrom'] = couchFrom;
     }
     if (typeof startAt === 'number' && startAt <= now && typeof nextAt === 'number' && nextAt > now) {
-      own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
+      own['pendingThrust'] = { form: lance.own['baseThrust'] ? 'base' : lance.form, startAt, nextAt, couched: couched === true,
         hitIds: hitIds ?? [], burst: burst === true };
     }
     const waves = shield.own['waves'];
