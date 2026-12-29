@@ -1412,7 +1412,11 @@ export function createSaves(options: SavesOptions): Saves {
     mustBeAccount(draft);
     // Continue can finish a lord reveal and retire the result in the same
     // turn. A close on the map must not offer that presentation again.
-    const confirmed = shopChanged(account, draft) || draft.pending.length < account.pending.length;
+    // Gryphon's Continue clears the mount but keeps the same Victory pending
+    // through the credits. Save that step before the player can close the page.
+    const confirmed = shopChanged(account, draft) || draft.pending.length < account.pending.length ||
+      draft.pending.some((entry, i) => entry.ending && entry.mount === '' &&
+        account.pending[i]?.run_id === entry.run_id && account.pending[i]!.mount !== '');
     account = draft;
     accountDirty = true;
     // A tab can close before the next lock reply. Bank the choice and any
