@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 const ink = 0x0b0c15;
 const matriarch = 'field-la5/enemy_la5_crag_wyvern_matriarch_strike';
@@ -11,7 +11,8 @@ type TravelSink = WorldSink & Pick<PictureSink, 'part'>;
 function ready(sink: TravelSink, key: string, x: number, y: number, depth: number, width: number) {
   if (!sink.part || depth < .16 * width) return false;
   const art = frameInfo(key);
-  return art?.w === 320 && art.h === (key === sled ? 212 : 179) && !cutting(sink, x, y, Math.hypot(depth, width) / 2);
+  return art?.w === 320 && art.h === (key === sled ? 212 : 179) &&
+    (key === matriarch || !cutting(sink, x, y, Math.hypot(depth, width) / 2));
 }
 
 function crop(sink: TravelSink, key: string, x: number, y: number, angle: number, w: number, h: number,
@@ -33,22 +34,27 @@ export function swoopLA5(sink: TravelSink, x: number, y: number, angle: number, 
     const edge = side * width * (.398 + .022 * flare);
     const bx = x + c * front - s * edge, by = y + s * front + c * edge;
     const back = angle + Math.PI;
-    if (painted) {
-      if (side < 0) crop(sink, matriarch, bx, by, angle, .76*d, .15*width, 0, 18, 64, 58);
-      else crop(sink, matriarch, bx, by, back, .58*d, .15*width, 261, 50, 310, 94);
-      if (flare > 0) {
-        // One hind foot spans the two toe positions as the wings brake.
-        const across = side * width * (.2725 + .0065 * flare);
-        const reach = depth / 2 - d * (.52 - .18 * flare);
-        crop(sink, matriarch, x + c*reach - s*across, y + s*reach + c*across,
-          angle - Math.PI/2, .12*width, .46*d, 115, 137, 145, 165);
-      }
-      continue;
+    // The sweep can touch the wall before the wing tips or braking claws.
+    const span = (side < 0 ? .76 : .58)*d, turn = side < 0 ? angle : back;
+    if (painted && !cuttingCrop(sink, bx, by, span/2, .075*width, turn)) {
+      if (side < 0) crop(sink, matriarch, bx, by, turn, span, .15*width, 0, 18, 64, 58);
+      else crop(sink, matriarch, bx, by, turn, span, .15*width, 261, 50, 310, 94);
+    } else {
+      sink.add('tri', bx, by, .86 * d, .15 * width, back, ink, 1);
+      sink.add('tri', bx + .07 * d * c, by + .07 * d * s, .61 * d, .103 * width, back, 0x414762, 1);
+      sink.add('tri', bx + .16 * d * c, by + .16 * d * s, .36 * d, .066 * width, back, 0xc16a2e, 1);
     }
-    sink.add('tri', bx, by, .86 * d, .15 * width, back, ink, 1);
-    sink.add('tri', bx + .07 * d * c, by + .07 * d * s, .61 * d, .103 * width, back, 0x414762, 1);
-    sink.add('tri', bx + .16 * d * c, by + .16 * d * s, .36 * d, .066 * width, back, 0xc16a2e, 1);
     if (flare === 0) continue;
+    if (painted) {
+      // One hind foot spans the two toe positions as the wings brake.
+      const across = side * width * (.2725 + .0065 * flare);
+      const reach = depth / 2 - d * (.52 - .18 * flare);
+      const px = x + c*reach - s*across, py = y + s*reach + c*across;
+      if (!cuttingCrop(sink, px, py, .06*width, .23*d, angle - Math.PI/2)) {
+        crop(sink, matriarch, px, py, angle - Math.PI/2, .12*width, .46*d, 115, 137, 145, 165);
+        continue;
+      }
+    }
     for (const toe of [0, 1]) {
       const across = side * width * (.245 + toe * (.055 + .013 * flare));
       const reach = depth / 2 - d * (.48 - .18 * flare + .08 * toe);
