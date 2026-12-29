@@ -24,6 +24,7 @@ import type { Barrier, SimEvent } from '../../../../src/sim/contract/index';
 import { VANE_LAND } from '../../../../src/sim/boss/lords/vane';
 import { lordRide } from './union-ride';
 import type { LordRide } from './union-ride';
+import { GoneBarriers, goneTicks } from '../../../../src/scenes/level/gone-barriers';
 
 /**
  * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
@@ -54,16 +55,22 @@ function standing(): { r: LordRide; stood: Barrier[] } {
 describe('the tick a pike row\'s end is told on, against its own until, on the real loop', () => {
   it('1. the plain end: told sunk with the word, once a row, ON the tick of the row\'s until; the field holds it to the tick before', () => {
     const { r, stood } = standing();
+    const paint = new GoneBarriers();
     const until = stood[0]!.until;
     expect(stood[1]!.until).toBe(until);
     // The last tick the field holds a row.
     let last = r.state.clock.tick;
     r.until(() => {
-      if (rows(r).length > 0) last = r.state.clock.tick;
+      if (rows(r).length > 0) {
+        last = r.state.clock.tick;
+        paint.tick(r.state);
+      }
       return rows(r).length === 0;
     }, 'the rows are taken off');
     const gone = r.state.clock.tick;
     const told = ended(r);
+    paint.tick(r.state, told);
+    expect(paint.gone).toHaveLength(0); // Already sank while solid; don't repaint a wall.
     expect(told.map((e) => e.id).sort()).toEqual(stood.map((b) => b.id).sort());
     for (const e of told) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     // The frame took them off at the recovery's end: he is in the recovery no more.
@@ -79,9 +86,11 @@ describe('the tick a pike row\'s end is told on, against its own until, on the r
 
   it('2. an early end, by a gate: told sunk with the word, BEFORE the row\'s until', () => {
     const { r, stood } = standing();
+    const paint = new GoneBarriers();
     const until = stood[0]!.until;
     r.step();
     expect(rows(r)).toHaveLength(2);
+    paint.tick(r.state);
     // The ride's hit is the test's lever, laid between two ticks: the gate takes the rows off in the call, and
     // what the call said comes with the next step's events, stamped with the tick the call was made on.
     r.strike();
@@ -89,6 +98,8 @@ describe('the tick a pike row\'s end is told on, against its own until, on the r
     expect(r.own().step).toBe('break');
     r.step();
     const told = ended(r);
+    paint.tick(r.state, told);
+    expect(paint.gone.map(goneTicks)).toEqual(stood.map(b => r.state.clock.tick - b.from!));
     expect(told.map((e) => e.id).sort()).toEqual(stood.map((b) => b.id).sort());
     for (const e of told) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     console.log(`PIKES END TICK 2: raised at tick ${stood[0]!.from}, until ${until}; told '${told[0]!.how}' on tick ${told[0]!.tick} by a gate, ${until - told[0]!.tick} ticks before; he is in '${r.own().step}'`);

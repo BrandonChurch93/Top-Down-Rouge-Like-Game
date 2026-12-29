@@ -78,6 +78,8 @@ export interface GoneBarrier {
   told: boolean;
   /** What it was (Barrier.what), where its maker said so. */
   what: BarrierWhat | undefined;
+  /** V3 may be partway through its rise or sink when a phase gate cuts it short. */
+  pikeUntil?: number;
   /**
    * The barrier as a solid of the field, as it last stood: what the scene stands among the bodies for a row
    * that sinks (model.ts, list). Its `until` is the tick it went: it blocks nothing and stands in no list
@@ -101,6 +103,7 @@ export function sinks(b: GoneBarrier): boolean {
 
 /** The ticks a barrier that is gone stays listed from the tick it went. */
 export function goneTicks(b: GoneBarrier): number {
+  if (b.pikeUntil !== undefined) return b.pikeUntil - b.at;
   return sinks(b) ? BARRIER_SINK_TICKS : BARRIER_GONE_TICKS;
 }
 
@@ -224,7 +227,16 @@ export class GoneBarriers {
         // it went, also on the very tick of its until, where the two ticks alone would say spent.
         const early = how === 'lowered' || now < was.until;
         const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : how === 'sunk' ? BARRIER_END.sunk : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
-        this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid });
+        const gone: GoneBarrier = { id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid };
+        if (was.what === 'pikes' && state === BARRIER_END.sunk) {
+          // The standing painter already lowered the row over its final
+          // keys. On a gate during rise, rewind only the keys actually seen.
+          if (now >= was.until) continue;
+          const start = this.raised.get(id);
+          const rise = start === undefined ? BARRIER_SINK_TICKS : Math.min(BARRIER_SINK_TICKS, now - start);
+          gone.pikeUntil = Math.min(was.until, now + rise);
+        }
+        this.gone.push(gone);
       }
     }
     // The ones that came in this tick: not held at the tick before, which the scene saw. One that stands keeps its tick.
@@ -236,7 +248,10 @@ export class GoneBarriers {
         if (!stands) this.raised.delete(id);
       }
     }
-    if (follows && barriers !== undefined) for (const b of barriers) if (!this.stood.has(b.id) && !this.raised.has(b.id)) this.raised.set(b.id, now);
+    if (barriers !== undefined) for (const b of barriers) {
+      if (b.what === 'pikes' && b.from !== undefined) this.raised.set(b.id, b.from);
+      else if (follows && !this.stood.has(b.id) && !this.raised.has(b.id)) this.raised.set(b.id, now);
+    }
     // The knight's passing: where he stands while the rules say he passes, and the tick they say it no longer.
     if (this.passed.size > 0) {
       for (const id of this.passed.keys()) {
