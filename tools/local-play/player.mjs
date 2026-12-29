@@ -20,7 +20,8 @@ async function play() {
   const tabs = pageTabs(config.slug);
   saves = createSaves({ door: webDoor(pageStore, config.slug + '.'), ...(tabs ? { tabs } : {}) });
   await saves.open();
-  game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves);
+  game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves,
+    { rideScreens: window.__duskScreen.ride });
   await game.ready;
   window.addEventListener('focus', checkUpdate);
   window.addEventListener('vite:preloadError', checkUpdate);

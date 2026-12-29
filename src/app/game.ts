@@ -389,7 +389,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * `dev.cardTold`: a driven page is told of its card as a played page is (src/app/mode.ts `GameAsk.cardTold`,
  * row O3102); unsaid, the driven drive is never told.
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
+  standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
+  rideScreens?: (action: 'back' | 'start') => void;
+} = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -1514,6 +1517,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // own asking is still owed.
     const mine = ++landAsk;
     const ask = (): void => {
+    if (!driven) dev.rideScreens?.('start');
     // With the land, the active ride's layouts and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
@@ -1555,6 +1559,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.onLandAsk = asksLand;
     if (!driven) core.onLandCancel = level => {
       landAsk++;
+      dev.rideScreens?.('back');
       landOwed = null;
       world.cancelPending(level);
     };
