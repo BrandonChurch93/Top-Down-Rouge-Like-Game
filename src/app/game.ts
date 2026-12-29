@@ -5277,7 +5277,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (physical) physical.shown = null;
         world.lost();
         // A recipe stays pending; an accepted reward can settle into Pause. Neither owns the combat thumbs.
-        letGo(liveHead() || closingPick() || closingChest() || core.screen().id === 'evolve_fuse_choice');
+        letGo(liveHead() || leavingPrompt() || core.screen().id === 'evolve_fuse_choice');
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);
       });
