@@ -13,13 +13,7 @@
 //      say a speed over none and he is not down, by the same two reads the item makes (model.ts, the rider's
 //      item: `speed` the length of Rider.vel, FLAG.down at no health). The fallen horse of a death is a down
 //      knight. To undo: drop `rides`.
-//   3. A TELL OF THE KEG LOB IS ON.
-//      PICK (LA1 l.93 "Through each throw's tell"; `bombardier.lob.tell_s`): a ring of the Keg Lob stands on
-//      the field in its phase `tell` on this tick (kegs.ts, isLobRing: a round mark of the boss under the kit
-//      card Bo1's name). The Bombardier's wind-up before the keg leaves the hand is NOT taken for the tell:
-//      the scene is handed no word for which attack a wind-up is of (Enemy.act.card is '' through it and
-//      BossFight.pose says the phase alone), and the role's bag is not read. The rings of the Split and of
-//      the Lit Fuse are not rings of the Keg Lob. To undo: change `lobTold`.
+//   3. Keg Lob is listening before the first lock, or a lob ring is in its tell.
 //   4. THE KNIGHT IS NOT STILL as the rules count it: the count `still` of the fight's kept Hold Still is 0,
 //      read through the bosses' builder's reader `holdStillKept(fight)` of src/sim/boss/bombardier-la1.ts
 //      ("the still knight read through the reader of the boss builder ..., never the bag by its key"). The
@@ -39,8 +33,9 @@ export function stoodTicks(fight: BossFight): number | null {
   return kept === null ? null : kept.still;
 }
 
-/** True while a ring of the Keg Lob stands in its tell (the PICK of 3). */
+/** A successful first Hold Still never draws a ring. */
 export function lobTold(state: State): boolean {
+  if (state.boss?.pose === 'windup' && holdStillKept(state.boss) !== null) return true;
   return state.hazards.some((h) => isLobRing(h) && h.phase === 'tell');
 }
 
