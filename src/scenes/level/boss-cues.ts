@@ -182,6 +182,9 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       if (Math.abs(dx) > facingDeadShare() * Math.hypot(dx, dy)) it.facing = dx < 0 ? -1 : 1;
       it.run = shot.nth;
       it.arc = shot.bent ? (shot.nth % 2 ? -1 : 1) : 0;
+      // The first segment is the actual flight direction at the string.
+      // A straight fallback supplies the same endpoints without a bend.
+      if (it.state === 'tell') it.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0);
     }
   }
   if (it.look === 'enemy_la6_the_ashen_monarch' && (it.picture === 2 || it.picture === 3) && it.card === 'A6' &&
