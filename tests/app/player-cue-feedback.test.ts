@@ -1,6 +1,65 @@
 import { expect, it, vi } from 'vitest';
 import { cueDrop } from '../../tools/local-play/player-cues.mjs';
 import { createSoundDoor } from '../../src/app/sound-door';
+import { composed, makeCore, windowOf } from './helpers';
+
+it('fits a cancellable local file input opposite Back on touch Sound and ignores a late choice after leaving', () => {
+  const network = vi.fn();
+  vi.stubGlobal('fetch', network);
+  const makeContext = vi.fn(() => { throw new Error('unexpected audio'); });
+  const door = createSoundDoor({ suppliedCues: {}, setting: () => 100, makeContext });
+  const append = vi.fn();
+  const input = { type: '', multiple: false, style: {}, setAttribute: vi.fn(), value: '', files: [] as {name: string}[],
+    parentNode: null as unknown, onchange() {} };
+  const label = { style: {} as Record<string, string>, remove: vi.fn(), append(child: typeof input) { child.parentNode = this; } };
+  const canvas = Object.assign(new EventTarget(), { width: 0, height: 0, style: { width: '', height: '' }, ownerDocument: {
+    body: { append }, createElement: (tag: string) => tag === 'input' ? input : tag === 'label' ? label :
+      { style: {}, setAttribute() {}, remove() {} },
+  } });
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  try {
+    expect(append).not.toHaveBeenCalled();
+    for (const name of ['phoneUpright', 'phoneSideways', 'ipad']) {
+      const core = makeCore(name);
+      const { width, height, deviceScale: scale } = windowOf(name);
+      Object.assign(canvas, { width, height, style: { width: width / scale + 'px', height: height / scale + 'px' } });
+      core.act('settings');
+      expect(core.screen().moment).toBe('group_sound');
+      const controls = composed(core).controls;
+      stop.sound(controls.find(c => c.id === 'back' && c.enabled)!.drawn);
+      expect(input).toMatchObject({ type: 'file', multiple: true, parentNode: label });
+      const [x, y, w, h] = ['left', 'top', 'width', 'height'].map(key => parseFloat(label.style[key]!) * scale);
+      expect(Math.min(w!, h!) / scale).toBeGreaterThanOrEqual(44);
+      expect(x! + w! / 2).toBeLessThanOrEqual(width);
+      expect(controls.filter(({hit: r}) => x! - w! / 2 < r.x + r.width && x! + w! / 2 > r.x
+        && y! - h! / 2 < r.y + r.height && y! + h! / 2 > r.y)).toHaveLength(0);
+    }
+    expect(append).toHaveBeenCalledOnce();
+    input.onchange(); // cancelled
+    expect(append).toHaveBeenCalledOnce();
+    const read = vi.fn();
+    const choice = { name: 'S027.mp3', arrayBuffer: read };
+    input.files = [choice, { name: 'private.txt' }];
+    input.value = 'selection';
+    input.onchange();
+    expect(input.value).toBe('');
+    expect(append.mock.lastCall![0].textContent).toBe('1 accepted · 1 unknown · This tab only');
+    input.files = [choice];
+    input.onchange();
+    expect(append.mock.lastCall![0].textContent).toBe('1 already present · This tab only');
+    stop.sound(undefined);
+    expect(label.remove).toHaveBeenCalledOnce();
+    input.files = [{ name: 'S001.mp3' }];
+    input.onchange();
+    expect([...door.localCues!.tracks]).toEqual(['S027']);
+    expect(read).not.toHaveBeenCalled();
+    expect(makeContext).not.toHaveBeenCalled();
+    expect(network).not.toHaveBeenCalled();
+  } finally {
+    stop();
+    vi.unstubAllGlobals();
+  }
+});
 
 function player() {
   const decodeAudioData = vi.fn(async () => ({}));

@@ -393,7 +393,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
 export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
   standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
   rideScreens?: (action: 'back' | 'start') => void;
-  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => () => void;
+  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => (() => void) & { sound?(back?: Rect): void };
 } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
@@ -608,9 +608,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // gave it (src/app/inputs/touch.ts); the fit follows where a finger lands and where the ride goes on.
   const thumbs = new Thumbs(1, (name) => core.store.setting(name), () => core.window().width);
   const stick = thumbs.stick;
+  const movementRest = () => stickRest(core.window(), core.layout(), core.store.setting(SECOND_THUMB) === flagWords()[0]);
   const thumbWire = new ThumbWire(thumbs, {
     rest: () => { restOfThumbs(); },
-    restAt: () => stickRest(core.window(), core.layout()),
+    restAt: movementRest,
     pxPerPt: () => core.layout().scale * core.window().deviceScale,
   });
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
@@ -2950,6 +2951,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
     const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
     painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    stopCueDrop?.sound?.(!stale && !physical && face === 'settings' && core.screen().moment === 'group_sound'
+      ? painted?.controls.find(c => c.id === BACK && c.enabled)?.drawn : undefined);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
@@ -3166,7 +3169,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return [
       ...stickDrawn({
         riding, touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
-        middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
+        middle: stick.middle(), finger: stick.finger(), rest: movementRest(), reachPx: stick.reach(), pxPerPt,
       }, win),
       // The ring and the knob under the aim thumb, in the stick's look and size, drawn over it (src/app/stick-look.ts `aimDrawn`).
       ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }, win),
@@ -3680,7 +3683,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // a thumb that held the stick has it anew where it rests, and a finger that waited begins it there.
     if (stick.turns(ground() === 'ride')) {
       stick.fit(core.layout().scale * core.window().deviceScale);
-      stick.anew(stickRest(core.window(), core.layout()));
+      stick.anew(movementRest());
     }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
     if (stick.pointer === promptRider && (closingChest() || closingRise()) && !core.steerWaits()) {
