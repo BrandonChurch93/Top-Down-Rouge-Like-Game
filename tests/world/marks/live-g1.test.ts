@@ -27,6 +27,16 @@ it('Thorn Courtesy paints the moving live thorns, not the ground left behind', (
     const at = (r: number, angle = live.dir) => parts.some(p => p.colour === n.palette.core &&
       inPart(p, live.x + Math.cos(angle) * r, live.y + Math.sin(angle) * r));
     const mid = (live.rInner + live.rOuter) / 2;
+    // The locked fan rim is not the moving contact line. Read both
+    // edges away from the central wand bud, across the open flank.
+    const edgeAt = (r: number, colour: number) => parts.some(p =>
+      p.shape === 'sector' && p.colour === colour && p.alpha === 1 &&
+      inPart(p, live.x + Math.cos(live.dir + .6) * r, live.y + Math.sin(live.dir + .6) * r));
+    expect(edgeAt(live.rOuter - .005, n.palette.bright)).toBe(true);
+    if (live.rInner > .01) {
+      expect(edgeAt(live.rInner + .005, n.edge)).toBe(true);
+      expect(edgeAt(live.rInner - .005, n.edge)).toBe(false);
+    }
     expect(at(mid)).toBe(true);
     expect(at(mid, live.dir + live.halfAngle + .01)).toBe(false);
     expect(at(live.rOuter + .01)).toBe(false);
