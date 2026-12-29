@@ -1316,6 +1316,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly contactLand?: string | undefined;
   /** Material carried by the moving Warcry, Bulwark or Quake band. */
   readonly crestLand?: string | undefined;
+  /** Clear spot on a compass gap during the Titan's Quake tell. */
+  readonly quakeStar?: { x: number; y: number } | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */
