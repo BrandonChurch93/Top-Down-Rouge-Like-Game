@@ -8,6 +8,23 @@ const pursuit = [0, ticksOf(gap), ticksOf(2 * gap)];
 const wall = [0, ticksOf(settingNumber('hydra.wall.second_volley_s'))];
 const fan = [0];
 const snap = ticksOf(0.16);
+const transferTicks = ticksOf(settingNumber('bellcaptain.clapper.window_s'));
+
+// The Captain's free fist is already raised in the standing cut. Pivot
+// the cage end of the hook about the lower glove, not the planted boots.
+function tollHook(p: number): PictureBend {
+  const lift = Math.sin(Math.PI * p) * Math.min(1, (1 - p) * 5);
+  const points = [];
+  for (const v of [0, .15, .32, .54, .65, .82, 1]) {
+    for (const u of [0, .25, .5, .68, .82, 1]) {
+      const lever = Math.max(0, u - .25);
+      // Lift the top of the outer cages with their bases, clear of the fist.
+      const raised = v > .65 ? 0 : v >= .32 || u >= .82 ? 1 : v === .15 ? .24 : 0;
+      points.push({ u, v, du: 0, dv: -.23 * lever * raised * lift });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
 
 // The Dread strike cut has two high jaws, two middle ones and two low.
 // Hold the middle pair against the first snap; the second uses all six.
@@ -29,7 +46,12 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
     item.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const t = sink.now - item.stateSince, span = item.until - item.stateSince;
-  if (t < 0 || t >= span || !item.card) return;
+  if (t < 0 || t >= span) return;
+  // Empty-Bank has no attack card. Its extended first toll and regular
+  // toll both precede the full-length transfer; never lift again as guards walk.
+  if (item.state === 'beat' && key.endsWith('/enemy_la3_drowned_bell_captain') && span < transferTicks)
+    return tollHook(t / span);
+  if (!item.card) return;
   const card = item.card;
   const hydra = card === 'M1' || card === 'M2' || card === 'M4';
   const bell = card === 'B1' || card === 'B2' || card === 'B3' || card === 'B4';
