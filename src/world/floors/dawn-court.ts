@@ -2,6 +2,38 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { proseNumber } from '../../data/views';
 import { frameInfo, lay } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
+import type { PictureSink } from '../../scenes/level/table';
+
+// The north stair in the approved Terrace. Follow the drawn arena even
+// during the walk in, before the locked compass has a floor of its own.
+// Four shallow courses end short of the outer inlay. No solid or raised lip.
+export function dawnSteps(ring: { x: number; y: number; size: number }, sink: PictureSink): void {
+  const stone = 'floor-la8/base';
+  if (!sink.part || !frameInfo(stone)) return;
+  const sweep = .164;
+  const cy = ring.y - ring.size - 1.64;
+  for (let row = 3; row >= 0; row--) {
+    const radius = 2.54 + row * .56;
+    const half = radius * Math.tan(sweep / 2);
+    for (let i = -3; i <= 3; i++) {
+      const a = i * sweep, c = Math.cos(a), s = Math.sin(a);
+      const x = ring.x + radius*s, y = cy + radius*c;
+      // Cut successive stones from the same blue-grey pavement rather
+      // than shrinking the whole ten-length texture onto each tread.
+      const u = .5 + .105*i, v = .25 + .13*row;
+      const lip = (offset: number, depth: number, colour: number, alpha: number) =>
+        sink.add('box', x + offset*s, y + offset*c, 2*half + .07, depth, -a, colour, alpha);
+      lip(.31, .14, 0x393443, .65);
+      sink.part(stone, x, y, 10, 10, -a, 0xfff8ea, 1, u, v, false,
+        x-half-.025, y-.33, x+half+.025, y+.24);
+      lip(.222, .045, 0xfff6dc, .86);
+      if (Math.abs(i) === 3) {
+        const side = Math.sign(i)*(half-.055);
+        sink.add('box', x + side*c, y - side*s, .045, .54, -a, 0xc0954b, .85);
+      }
+    }
+  }
+}
 
 /** Frame the four approaches without putting scenery on playable marble.
  * Returns the inward turn of each pair of links, never of the compass itself. */

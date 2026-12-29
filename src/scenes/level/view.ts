@@ -29,6 +29,7 @@ import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
 import { drumContact, looseDrum, paintDrumBreak, paintDrumRelease, paintLooseDrum } from '../../world/loose-drum';
+import { dawnSteps } from '../../world/floors/dawn-court';
 import { marshCounter, marshVent } from '../../world/marsh-counter';
 import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
 import { stepPlates } from '../../world/step-plates';
@@ -1345,6 +1346,7 @@ export class LevelView implements LevelScene {
         } else if (it.kind === 'enemy' && it.look === 'enemy_la5_icebound_mortarman' && !it.line) {
           frostPressure(asWorldItem(it), asWorldSink(sink));
         } else if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
+          if (this.litState.meta.level.land === 8 && this.litState.boss?.role === 'lord') dawnSteps(it, sink);
           marshCounter(this.litState, sink);
           stepPlates(this.litState, sink);
           feedingReach(this.litState, sink);
