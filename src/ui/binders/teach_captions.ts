@@ -58,6 +58,7 @@ export interface LessonFacts {
   /** The device that last steered (the app's). */
   device: RideDevice;
   secondThumb?: boolean;
+  mouseAim?: boolean;
   /** Whether the danger marks wear the default palette (the setting `danger_mark_palette`): the first boss's lesson names red only then. */
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
@@ -192,6 +193,19 @@ export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
   return { ...shown, ...given.lesson, seen: given.lessonsSeen ?? shown.seen };
 }
 
+/** Use the flourish's space for the mouse cue, keeping the movement keys and plate. */
+function showMouseAim(elements: LayoutElement[]): void {
+  for (const { plate, lines } of platesOf(elements)) {
+    const ride = lines.find(line => line.text_key === RIDE);
+    const trail = kids(plate).find(el => el.part === 'timer.flourish');
+    if (!ride?.box || !ride.size || !trail?.box) continue;
+    trail.hidden = true;
+    ride.box[2] = trail.box[0] + trail.box[2] - ride.box[0];
+    ride.size *= 0.69;
+    ride.text = 'Ride · Aim with mouse';
+  }
+}
+
 /** Keep the lesson's key and bounds. Pair its floating stick with a second one pointing the other way. */
 function showThumbs(elements: LayoutElement[]): void {
   for (const { plate, lines } of platesOf(elements)) {
@@ -237,5 +251,7 @@ export const bind: Binder = (elements, ctx) => {
   const facts = factsOf(elements, ctx.ui);
   const due = lessonNow(state, facts);
   show(elements, due);
-  if (facts.device === 'touch' && facts.secondThumb && due?.keys.includes(RIDE)) showThumbs(elements);
+  if (!due?.keys.includes(RIDE)) return;
+  if (facts.device === 'touch' && facts.secondThumb) showThumbs(elements);
+  if (facts.device === 'keys' && facts.mouseAim) showMouseAim(elements);
 };
