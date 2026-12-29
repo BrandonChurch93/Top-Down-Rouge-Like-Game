@@ -13,14 +13,17 @@ export function liveBoxFront(it: WorldItem, card: Card, sink: WorldSink, n: Pain
   const half = Math.hypot(hx, hy);
   if (!(half > 0 && halfWidth > 0) || !Number.isFinite(x + y + half + halfWidth)) return false;
   const angle = Math.atan2(hy, hx);
+  // Keep the Roc's contact wash and crest without a solid block under the bird.
+  const roc = it.rushLand === 'LA4' && (it.card === 'S1' || it.card === 'S4');
+  const strength = roc ? .4 * n.coreStrength : n.coreStrength;
   // Rounded contact margin for the rider's feet, not the larger clearance
   // pad. The parent paints the route's rim once, outside this fill.
   fill((shape, cx, cy, sx, sy, rot, p0, p1) => {
-    sink.add(shape, cx, cy, sx, sy, rot, n.palette.core, n.coreStrength, p0, p1);
+    sink.add(shape, cx, cy, sx, sy, rot, n.palette.core, strength, p0, p1);
   }, { kind: 'lane', x, y, x2: x, y2: y, square: true, way: angle, reach: half, r: halfWidth },
   settingNumber('rider_hurt_radius_L'));
 
-  sink.add('box', x, y, half * 2, halfWidth * 2, angle, n.palette.core, n.stripeStrength);
+  if (!roc) sink.add('box', x, y, half * 2, halfWidth * 2, angle, n.palette.core, n.stripeStrength);
   // Keep the bright crest inside even on the first thin slice of a wave.
   // Follow the brow, horns or lance point, not the flank of the short
   // launch box. Leave the swept footprint untouched.
