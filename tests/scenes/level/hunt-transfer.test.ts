@@ -5,6 +5,60 @@ import { buildModules, createSim, firstRideStart } from '../../../src/sim/index'
 import { weaponLines } from '../../../src/world/effects/index';
 import { HUNT_ARROW } from '../../../src/world/effects/hunt';
 import { recorder } from './run';
+import { EAGLE_FRAME, FALCON_FRAME } from '../../../src/world/effects/falcons';
+
+it('paints one returning bird per perch when Collect takes a moving-target dive into the Hunt', () => {
+  const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+    loadout: { ...start.loadout, starter: bow } }, 1, 'computer', buildModules());
+  const { state, ctx, data } = sim;
+  const { cards, enemies, chests } = ctx.modules;
+  for (const id of [bow, birds]) {
+    for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+  }
+  const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 5, y: 1 }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const lines = weaponLines(key => frames[key]);
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => scene.tick(state, sim.step(inputs).events);
+  const dive = () => state.shapes.find(s => s.weapon === birds && s.flight);
+  for (let n = 0; n < ctx.ticks(1) && !dive(); n++) step();
+  const id = dive()!.id;
+  const before = foe.pos.x;
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  for (let n = 0; n < ctx.ticks(5); n++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  expect(state.build.weapons.map(w => w.item)).toEqual([hunt]);
+  expect(dive()?.id).toBe(id);
+  let returned = false;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    step();
+    const rec = recorder();
+    for (const item of scene.list(state, 1)) {
+      if (item.kind !== 'shape' || (item.look !== birds && item.look !== hunt)) continue;
+      lines.find(l => l.look === item.look)!.painter(item, { ...rec.sink, now: state.clock.tick });
+      if (item.id === id && item.endAt !== undefined) {
+        expect(item.state).toBe('return');
+        returned = true;
+      }
+    }
+    const flock = rec.pictures.filter(p => p.alpha > 0 && (p.frame === FALCON_FRAME || p.frame === EAGLE_FRAME));
+    expect(flock, 'tick ' + state.clock.tick).toHaveLength(data.number('f_wildhunt_falcons'));
+    expect(flock.every(p => p.alpha === 1)).toBe(true);
+  }
+  expect(foe.pos.x).not.toBe(before);
+  expect(returned).toBe(true);
+});
 
 it('carries the Hunt through a marked elite and fires at the next pack', () => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';

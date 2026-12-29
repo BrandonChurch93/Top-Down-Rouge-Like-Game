@@ -2601,6 +2601,16 @@ export class SceneModel {
       const first = seen === undefined;
       if (!seen) {
         seen = { tick: now, dx: 0, dy: 0, sense: 1, firstAngle: undefined, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
+        // Keep the bird's ordinal across the slot change. The dive leaves
+        // the rules' list on the very tick its perch becomes available.
+        if ((sh.weapon === 'storm_falcons' || sh.weapon === 'the_wild_hunt') && sh.shape.kind === 'circle' && !sh.what) {
+          const ids = state.build.own['shapeIds'];
+          if (ids && typeof ids === 'object' && !Array.isArray(ids)) {
+            const key = Object.keys(ids).find(k => ids[k] === sh.id);
+            const bird = key?.match(/\|dive(\d+)@/);
+            if (bird) seen.perch = 'perch ' + bird[1] + ' of ';
+          }
+        }
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
@@ -7030,6 +7040,19 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
     for (let i = overStart; i < this.used; i++) {
       const shot = this.pool[i]!;
+      if (shot.endAt !== undefined && (shot.look === 'storm_falcons' || shot.look === 'the_wild_hunt')) {
+        const perch = this.shapesSeen.get(shot.id)?.perch;
+        if (perch) for (let j = overStart; j < i; j++) {
+          const home = this.pool[j]!;
+          if (home.look !== 'the_wild_hunt' || home.endAt !== undefined || home.state !== 'armed' || !home.what?.startsWith(perch)) continue;
+          // The live flock is listed before spent strikes. Keep one bird
+          // in transit until it reaches its own moving perch, not the saddle.
+          home.state = 'reserved';
+          shot.state = 'return';
+          shot.x2 = home.x; shot.y2 = home.y;
+          break;
+        }
+      }
       if ((shot.look === 'longbow' || shot.look === 'the_wild_hunt') && shot.shape === 'capsule' && shot.endAt === undefined && r.starterId === 'longbow') {
         // Use the same seated glove as the secondary throw. Capture it once:
         // the shaft must not follow the mount when the rider turns away.
@@ -9166,6 +9189,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  perch?: string;
   fireballLaunch?: { x: number; y: number };
   cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
