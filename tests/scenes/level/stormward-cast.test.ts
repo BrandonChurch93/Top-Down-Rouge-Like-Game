@@ -6,6 +6,43 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../src/world/effects/snares';
 import { ridden, still, weaponFixture } from '../../sim/weapons/helper';
 import { recorder } from './run';
+import { buildModules, makeFixture } from '../../../src/sim/index';
+import { taughtBodies } from '../../../src/sim/director/index';
+import { data, level } from '../../sim/integration/bed';
+
+it('shows the evolved damage when a second foe steps into a Doom Bell strike after Stormward takes its slot', () => {
+  const { state, ctx, modules: { weapons, enemies } } = makeFixture({ modules: buildModules() });
+  const rank = settingNumber('rank_cap');
+  state.build.weapons = [
+    { item: SNARE_LOOK, rank, form: 'base', since: 0, own: {} },
+    { item: 'thunder_bell', rank, form: 'evolved', since: 0, own: {} },
+  ];
+  weapons.rebuild(state, ctx);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = () => {
+    state.clock.tick++;
+    ctx.events.length = 0;
+    weapons.fire(state, ctx);
+    scene.tick(state, ctx.events);
+  };
+  const spawn = (y: number) => enemies.spawn(state, ctx, {
+    body: taughtBodies(data, level)[0]!.id, form: 'regular', pos: { x: 3, y }, hpMult: 1, hp: 500, slot: -1,
+  });
+  spawn(0);
+  const bolt = () => state.shapes.find(s => s.weapon === 'thunder_bell');
+  for (let i = 0; i < ctx.ticks(1) && !bolt(); i++) step();
+  const id = bolt()!.id;
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === 'stormward_snares')!);
+  state.build.derived.critChancePct = 0;
+  const late = spawn(settingNumber('w_bell_strike_radius_L') / 2);
+  step();
+  expect(bolt()).toMatchObject({ id, form: 'evolved', slot: 0 });
+  const hits = ctx.events.filter(e => e.type === 'enemyHit' && e.weapon === 'thunder_bell');
+  expect(hits).toHaveLength(settingNumber('w_bell_count_evolved'));
+  for (const hit of hits) expect(hit).toMatchObject({ id: late.id, crit: false });
+  expect(scene.list(state, 1).filter(i => i.kind === 'number')).toHaveLength(2);
+});
 
 it('closes the same armed Iron jaw under a living boss on the first tick of Stormward, only once', () => {
   const rank = settingNumber('rank_cap');

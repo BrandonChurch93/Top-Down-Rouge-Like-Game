@@ -2941,7 +2941,14 @@ export class SceneModel {
         // knight, who dealt nothing, no jolt of a weapon's hit, and it is credited to no slot, whatever
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
-        const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
+        const carried = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
+        // Placed iron and live Bell strikes move into Stormward's slot, but
+        // Big Hits still depends on the form that actually dealt the blow.
+        const parent = carried < 0 && !byEnemy && !tickOfStatus && (e.weapon === BELL_LOOK || e.weapon === 'iron_snares')
+          ? state.shapes.find(s => s.weapon === e.weapon && s.phase === SHAPE_LIVE &&
+            state.build.weapons[s.slot]?.item === 'stormward_snares')
+          : undefined;
+        const slot = parent?.slot ?? carried;
         if (!byEnemy && !tickOfStatus && e.weapon !== 'keg') this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below). A foe's blow
         // comes from the place its event names (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md
@@ -2968,7 +2975,7 @@ export class SceneModel {
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         if (!byEnemy && !tickOfStatus) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
+        const big = this.bigHit(state, e.id, parent?.form ?? state.build.weapons[slot]?.form ?? null, e.crit, e.smite === true);
         if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
@@ -3318,12 +3325,12 @@ export class SceneModel {
     g.at = now;
   }
 
-  private bigHit(state: State, enemyId: number, slot: number, crit: boolean, smite: boolean): boolean {
+  private bigHit(state: State, enemyId: number, weaponForm: string | null, crit: boolean, smite: boolean): boolean {
     const body = enemyById(state, enemyId);
     return isBigHit({
       crit,
       smite,
-      weaponForm: slot >= 0 ? state.build.weapons[slot]!.form : null,
+      weaponForm,
       bodyForm: body ? body.form : null,
       fightsBody: state.boss !== null && state.boss.enemyId === enemyId,
     });
