@@ -1,11 +1,13 @@
 import type { WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
+import { frameInfo } from './sheets/pack';
 import { marksmanOwn } from '../sim/boss/marksman';
 import { grooveOf, slagGrooveOwn, SLAG_GROOVE_KEY } from '../sim/boss/marksman-la6';
 import { kitNumber } from '../data/index';
 import type { BossFight } from '../sim/contract/types';
 
 type Heat = Exclude<ReturnType<typeof grooveOf>, 'cold'>;
-type Ink = Pick<WorldSink, 'add'>;
+type Ink = Pick<WorldSink, 'add'> & Pick<PictureSink, 'part'>;
 
 export function fusedGrooveState(fight: BossFight | null, id: number, now?: number): Heat | undefined {
   if (!fight || fight.stage !== 'fight' || fight.enemyId !== id || !fight.own[SLAG_GROOVE_KEY]) return;
@@ -61,6 +63,22 @@ export function fusedGroove(heat: Heat | undefined, sink: Ink, x: number, y: num
   const left = x + px * Math.cos(rot) - py * Math.sin(rot);
   const top = y + px * Math.sin(rot) + py * Math.cos(rot);
   const u = Math.cos(angle), v = Math.sin(angle);
+  // Copy the riveted stock band across the glowing channel, not the bolt
+  // box above it. The lowered stock has its own slant baked into the cut.
+  function shutter(): boolean {
+    const open = key.endsWith('_open');
+    if (!sink.part || (!open && !key.endsWith('_strike'))) return false;
+    const art = frameInfo(key);
+    if (art?.w !== 320 || art.h !== 268) return false;
+    const mx = open ? 149 : 133, my = open ? 163 : 90;
+    const hw = Math.abs(w) * 7/320, hh = h * 12/268;
+    // Scorch the stock in place, then shut the same iron over the breech.
+    sink.part(key, x, y, w, h, rot, 0x704335, alpha * .75, .5, 1, false,
+      x + px - 3*hw, y + py + hh*.5, x + px + 3*hw, y + py + 1.75*hh);
+    sink.part(key, left, top, w, h, rot, 0xffc498, alpha, mx/320, my/268, false,
+      left-hw, top-hh, left+hw, top+hh);
+    return true;
+  }
   // The third bolt is still dangerous on the strike cut. Only the lowered
   // jammed stock counts down the opening, clearing from tip to breech.
   if (heat === 'fused' && key.endsWith('_open')) {
@@ -70,6 +88,7 @@ export function fusedGroove(heat: Heat | undefined, sink: Ink, x: number, y: num
     sink.add('disc', xHot, yHot, hot * .5, length * .19, angle, 0xf78332, alpha * .55);
     sink.add('box', xHot, yHot, hot, length * .18, angle, 0xff742b, alpha);
     sink.add('box', xHot, yHot, hot, length * .085, angle, 0xfff4ce, alpha);
+    shutter();
     sink.add('diamond', left + u * hot, top + v * hot, length * .27, length * .35, angle, 0xfff5cf, alpha);
     return;
   }
@@ -79,7 +98,7 @@ export function fusedGroove(heat: Heat | undefined, sink: Ink, x: number, y: num
   sink.add('box', cx, cy, length, length * 0.068, angle, heat === 'glow' ? 0xd37737 : 0xffb353, alpha);
   if (heat === 'glow') return;
   sink.add('box', cx, cy, length * 0.92, length * (fused ? 0.064 : 0.035), angle, 0xfff4ce, alpha);
-  if (fused) sink.add('diamond', left, top, length * 0.24, length * 0.29, angle, 0xfff5cf, alpha);
+  if (fused && !shutter()) sink.add('diamond', left, top, length * 0.24, length * 0.29, angle, 0xfff5cf, alpha);
   for (let i = 0; i < 4; i++) {
     const t = (fused ? -0.08 : 0.68) + i * 0.09;
     sink.add('diamond', left + u * length * t, top + v * length * t - length * (0.12 + (i * 3 % 4) * 0.08),
