@@ -39,10 +39,12 @@ export function ridePictures(state: State): string[] {
   // A relic has no evolved form and is shown by itself; a weapon by its evolved form.
   const evolved = pool.map((item) => shownItem({ item, form: EVOLVED }));
   const fused = Object.keys(fusions).filter((id) => { const parents = fusionParents(id); return parents.length > 0 && parents.every((parent) => open.has(parent)); });
-  // Every pool weapon can evolve. A fusion can only show these same final stages.
+  // Pause shows the current stage from the first carry, not just the final
+  // evolution. Keep those cues ready without loading unrelated lines.
   const elements = new Set(pool.flatMap(item => factsOf(item)?.element ?? []));
-  const stage = proseNumber('mutation_final_stage');
-  const cues = [...elements].map(element => cueAddress(stageId(element, stage)));
+  const stages = proseNumber('mutation_final_stage');
+  const cues = [...elements].flatMap(element =>
+    Array.from({ length: stages }, (_, i) => cueAddress(stageId(element, i + 1))));
   return [...new Set([...pool, ...partners, ...evolved, ...fused].map(itemAddress).concat(cues))].sort();
 }
 
