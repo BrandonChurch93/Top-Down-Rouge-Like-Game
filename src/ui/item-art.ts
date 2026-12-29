@@ -153,7 +153,8 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
   }
   if (el.name?.startsWith('worn rider ') && (screen === 'loadout' || screen === 'store' || screen === 'buy_confirm' ||
       screen === 'outfitter' || screen === 'UI76' || screen === 'UI81' || screen === 'world_map' || screen === 'land_view' ||
-      screen === 'title' || screen === 'main_menu' || screen === 'resume_panel' || screen === 'abandon_confirm')) {
+      screen === 'title' || screen === 'main_menu' || screen === 'resume_panel' || screen === 'abandon_confirm' ||
+      (screen === 'UI63' && el.picture?.endsWith('-helm.webp')))) {
     const cut = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)(-helm)?(-left)?\.webp$/);
     if (cut && outfitIds.has(cut[1]!)) return { address: 'assets/outfit/loadout/' + cut[0].slice(COMPOSED_AT.length), fit: FIT_WHOLE };
   }

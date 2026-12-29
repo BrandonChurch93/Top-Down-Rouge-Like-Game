@@ -1826,7 +1826,30 @@ export const bind: Binder = (elements, ctx) => {
   layPointedRules(elements);
   layPlainRules(elements);
   if (ctx.screen === 'victory') hangStandard(elements, (ctx.ui as RunUiFacts).look);
+  if (ctx.screen === 'defeat') dressFallen(elements, (ctx.ui as RunUiFacts).look?.Armour);
 };
+
+function dressFallen(elements: LayoutElement[], armour?: string): void {
+  if (!armour || armour === 'armour_default' || itemOf(armour)?.tab !== 'armour') return;
+  const knight = elements.find(el => el.part === EDGE_ART || el.part === 'art.defeat.knight');
+  if (!knight?.box) return;
+  // Both fallen cuts share the same shoulder and visor, but the sword cut has
+  // extra ground below them. Register the hood after the edge and panel moves.
+  const [x, y, width, height] = knight.box;
+  const h = knight.part === EDGE_ART ? 194 : 153;
+  const scale = Math.min(width! / 410, height! / h);
+  const left = x! + width! / 2 - 205 * scale;
+  const top = y! + height! / 2 - h / 2 * scale;
+  // The mounted cut is 240 × 380. Turn its visor toward the ground and
+  // trim the upright cape and arm where they meet the fallen shoulder.
+  elements.splice(elements.indexOf(knight) + 1, 0, {
+    name: 'Fallen visor', clip: true, box: [left + 323 * scale, top + 4 * scale, 87 * scale, 109 * scale],
+    children: [{
+      name: 'worn rider ' + armour, picture: composedPicture(armour + '-helm'), fit: 'contain', rotate: 70,
+      box: [-112 * scale, -83 * scale, 192 * scale, 304 * scale],
+    }],
+  });
+}
 
 // Keep the pole on the frame, left of both the crest and title, above the first stat.
 const bannerKind = kindOf('banners');
