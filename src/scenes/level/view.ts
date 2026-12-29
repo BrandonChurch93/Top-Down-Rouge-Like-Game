@@ -2080,7 +2080,8 @@ export class LevelView implements LevelScene {
     pic.flat = flat;
     const anchor = texture.defaultAnchor;
     pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
-    if (this.bodyLaying || this.riderLaying || this.coverLaying || (this.solidLaying && !add)) {
+    // The chain crosses the saddle but must not cut danger marks as part of the rider.
+    if ((this.bodyLaying || this.riderLaying || this.coverLaying || (this.solidLaying && !add)) && name !== 'fx-flail/chain') {
       // A body's picture, for `sink.laidBox` (R123): the stretch the frame holds of the picture (a trimmed
       // frame's `trim`, as `piece` holds a piece to it), about the picture's place, mirrored where it is.
       // A standing solid's, for the cut of a mark's line (stood-cut.ts): the same stretch.

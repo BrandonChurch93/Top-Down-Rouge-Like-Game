@@ -460,6 +460,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly flailRider?: WorldItem | undefined;
   /** Screen angle of the lead ball; all links share the same painted grip. */
   readonly flailOrbit?: number | undefined;
+  /** Near-side head only. Its inner links pass over the mount, under the glove. */
+  readonly flailNear?: { x: number; y: number; size: number; look: string } | undefined;
   /** Committed glove offset at release, in world L from the cast centre. */
   readonly hatchetGrip?: { x: number; y: number } | undefined;
   /**
