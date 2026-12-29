@@ -407,6 +407,11 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
+  else if (live && it?.card === 'Resonant Chime-Staff, Chime Caller' && card.kind === 'wedge' && card.half < HALF) {
+    // The veteran echo hits the entire former entrance at once. Its twin
+    // crests travel over live floor; neither leaves a safe wake behind it.
+    fill(layer(sink, n.palette.core, n.coreStrength), card, 0);
+  }
   else if (!it || !(live
     ? liveBoxFront(it, card, sink, n, w) || liveCapsuleFront(it, card, sink, n, w) || liveBandFront(it, card, sink, n, w)
     : lordTell(it, card, sink, n, w))) {
