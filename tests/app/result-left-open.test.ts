@@ -40,7 +40,7 @@
 // "reopen the committed result"), RED 2 that Defeat is left by MAIN MENU to Main with nothing paid; GREEN,
 // the control and the account as it was closed. No press is taken in the moment (tests/app/
 // defeat-fresh.test.ts), so there is no "left by MAIN MENU" border of it.
-// WHAT IS NOT HELD HERE: a page closed in the result's rise (H5, "during the fly-in"); whether the moment
+// WHAT IS NOT HELD HERE: whether the moment
 // is played again before the Defeat opened again (the red asks the Defeat alone, the committed result);
 // what the result opened again shows line by line (the text holds `run.result.banked` for it, and its form
 // is its owner's); RETRY and NEXT of it; a page that reads only (H6); a Victory that owes a reveal (F6;
@@ -119,6 +119,35 @@ interface Held { gold: number; receipts: Record<string, unknown>; rides: number 
 const heldOf = (saves: Saves): Held => ({ gold: saves.account().gold, receipts: structuredClone(saves.account().receipts) as unknown as Record<string, unknown>, rides: saves.rides() });
 
 beforeAll(async () => { await widths(); });
+
+it('H5: closing on the first fly-in frame reopens Victory, not a discardable ride, with the same single payout', async () => {
+  const map = new Map<string, string>();
+  const { core, saves } = await page(map, 'wide');
+  core.act(RIDE);
+  const state = core.state()!;
+  const limit = core.data.level(firstRideStart().level).lengthS * core.data.stepHz * 2;
+  for (let n = 0; n < limit && state.run.phase === 'live'; n++) core.step();
+  expect(state.run.phase).toBe('settling');
+  expect(state.run.end).toBeNull();
+  expect(saves.hasRun()).toBe(false);
+  // End the task without another game step or an explicit save retry.
+  await new Promise<void>(resolve => setTimeout(resolve, 0));
+  const reopened = await page(new Map(map), 'wide');
+  expect(reopened.core.screen().id).toBe('victory');
+  expect(reopened.saves.run().kind).toBe(NO_RIDE);
+  const paid = reopened.saves.account();
+  expect(Object.keys(paid.receipts)).toHaveLength(1);
+  expect(paid.gold).toBeGreaterThan(0);
+  // Let the original animation finish too. It must not pay again.
+  const remaining = state.run.settleUntil - state.clock.tick;
+  for (let i = 0; i < remaining; i++) {
+    expect(state.run.phase).toBe('settling');
+    core.step();
+  }
+  expect(state.run.end).toEqual(reopened.core.state()!.run.end);
+  expect(state.run.end?.bankedGold).toBe(paid.gold);
+  expect(saves.account()).toEqual(paid);
+});
 
 describe.each(WINDOWS)('%s: a plain result left open (O2973; exact-rules l.141, I1; l.127, H5)', (window) => {
   describe.each(RESULTS)('$name', ({ id, ride }) => {
