@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
+import { gateTell } from './tell-gate';
 import { antlerTell } from './tell-w1';
 import { rootsTell } from './tell-roots';
 import { oakTell } from './tell-w6';
@@ -42,6 +43,7 @@ import { terraceTell } from './tell-r8';
 // Only the front changes. The parent painter still clips the whole mark,
 // lays the wash and rim once, and handles spent marks before dispatch.
 const tells = new Map<string, typeof oakTell>([
+  ['V2', gateTell], ['V4', gateTell],
   ['W1', antlerTell],
   ['W3', rootsTell],
   ['W5', rootsTell],
