@@ -1,9 +1,49 @@
 import { expect, it } from 'vitest';
-import { bombardier } from '../../src/sim/boss/bombardier';
+import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { chainBlast } from '../../src/sim/boss/bombardier-la4';
 import { wastesBomb } from '../../src/world/wastes-bomb';
-import { roleFixture } from '../sim/boss/role-helpers';
+import { hazardById, roleFixture, tick, untilPhase } from '../sim/boss/role-helpers';
+import { rollOf } from '../../src/scenes/level/kegs';
 import { item, recorder } from './marks/raster';
+
+it('shows the live Cinder Bowl front up to the landing ring and removes it on interrupt', () => {
+  const sign = chainBlast();
+  const f = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', false, sign.land);
+  const { state, fight, ctx, body } = f;
+  for (const interrupt of [true, false]) {
+    untilPhase(f, 'tell', 'roll');
+    const own = bombardierOwn(fight);
+    const lane = hazardById(f, own.roll.id);
+    const end = hazardById(f, own.blasts.find(b => b.attack === 'roll')!.id);
+    expect(rollOf(lane)?.rolls).toBe(false);
+    if (end.shape.kind !== 'circle') throw Error('Missing landing ring');
+    const landing = end.shape;
+    while (state.clock.tick < lane.endAt - 1) {
+      tick(f);
+      const roll = rollOf(lane);
+      if (!roll?.rolls) continue;
+      const { sink, parts } = recorder();
+      const x = roll.x0 + roll.ux * roll.flown, y = roll.y0 + roll.uy * roll.flown;
+      wastesBomb(state, item('burst', { look: 'keg_roll', x, y, flown: roll.flown, size: roll.half, angle: roll.heading }), sink);
+      const front = parts.find(p => p.shape === 'box' && Math.abs(p.sy - f.kit.roll.wideL) < 1e-8)!;
+      expect(front).toBeDefined();
+      expect(front.x + roll.ux * front.sx / 2).toBeCloseTo(own.roll.fx);
+      expect(front.y + roll.uy * front.sx / 2).toBeCloseTo(own.roll.fy);
+      expect(front.sx).toBeLessThanOrEqual(roll.flown);
+      if (interrupt && roll.flown > roll.length / 2) {
+        f.role.rest(state, ctx, fight, body, f.kit.roll.recoveryS);
+        break;
+      }
+    }
+    if (!interrupt) {
+      expect(own.roll.fx).toBeCloseTo(landing.x);
+      expect(own.roll.fy).toBeCloseTo(landing.y);
+      tick(f);
+    }
+    expect(rollOf(lane)).toBeNull();
+    expect(end.phase).toBe(interrupt ? 'spent' : 'live');
+  }
+});
 
 it('keeps the clod on its lob, rolls the cracked shell behind the lane front and isolates LA4 objects', () => {
   const sign = chainBlast();
