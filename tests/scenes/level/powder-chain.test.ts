@@ -1,7 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim';
 import { PICKUP } from '../../../src/sim/field';
+import { ringPainter } from '../../../src/world/effects';
+import { REDUCE_MOTION } from '../../../src/world/effects/rings';
+import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { recorder } from './run';
 
 it('one Powder Keg clears the crowd, clips the edge elite and misses a body beyond the corner', () => {
   const data = buildData();
@@ -32,6 +37,33 @@ it('one Powder Keg clears the crowd, clips the edge elite and misses a body beyo
   expect(events.filter(e => e.type === 'enemyHit')).toMatchObject([
     { id: elite.id, weapon: PICKUP.keg, amount: elite.maxHp * .12, crit: false },
   ]);
-  expect(frame.filter(i => i.kind === 'ring' && i.look === 'pickup')).toMatchObject([{ ...at, form: 'keg' }]);
+  const pickups = frame.filter(i => i.kind === 'ring' && i.look === 'pickup');
+  expect(pickups).toMatchObject([{ ...at, form: 'keg' }]);
   expect(frame.some(i => i.kind === 'trace')).toBe(false);
+
+  // No weapon sheets: the same collection still has to look like a blast, not gold.
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const keg = pickups[0]!;
+  hold(pack, []);
+  try {
+    const paint = ringPainter('pickup', frameInfo);
+    const draw = (t: number, flashing: string, flags = keg.flags) => {
+      const rec = recorder();
+      paint({ ...keg, t, flags }, { ...rec.sink, now: state.clock.tick, flashing });
+      return rec.pictures.filter(p => p.alpha > 0);
+    };
+    const first = draw(keg.t, 'on');
+    expect(first).toMatchObject([
+      { ...at, frame: 'fx-censer/curls', add: false },
+      { ...at, frame: 'fx-fireball/blast', add: true },
+    ]);
+    expect(draw(.2, 'reduced')[1]!.alpha).toBeLessThan(draw(.2, 'on')[1]!.alpha);
+    const still = keg.flags | REDUCE_MOTION;
+    const smoke = draw(0, 'off', still);
+    expect(smoke).toMatchObject([{ ...at, frame: 'fx-censer/curls', add: false }]);
+    expect(draw(.6, 'off', still)).toMatchObject([{ ...at, sx: smoke[0]!.sx, sy: smoke[0]!.sy }]);
+    expect(draw(1, 'on')).toEqual([]);
+  } finally {
+    drop(pack);
+  }
 });
