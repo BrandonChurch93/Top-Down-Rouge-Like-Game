@@ -67,7 +67,7 @@ const orbit = [
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look !== cut || item.deadAt !== undefined ||
-      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving)) return;
+      item.pale !== undefined || item.flags & (FLAG.stunned | FLAG.leaving)) return;
   // Once committed, the Dive clock sets touchdown, not targetability.
   if ((item.flags & FLAG.untargetable) && item.state !== 'strike') return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + cut;
@@ -100,6 +100,15 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
       return { u, v, du: plant*weight*spread/192, dv: plant*weight*reach*drop };
     }));
     return { ...pose, pins: { columns: xs.length, points } };
+  }
+  if (item.flags & FLAG.reduceMotion) {
+    // The tucked strike cut floats above its anchor. Keep a fixed planted
+    // pose from contact through the held recovery cut, without wing travel.
+    if (item.form !== 'regular' || item.card !== dive || key !== base + '_strike' ||
+        item.until === undefined || now >= item.until) return;
+    if (item.state === 'recover' || (item.state === 'strike' && item.until - now <= span - descent))
+      return land(bend(0, 0, -.29), 1);
+    return;
   }
   if (item.state === undefined && !item.card && (key === base || key === base + '_stride')) {
     if (item.form !== 'regular' && item.form !== 'elite' && item.form !== 'event' && item.form !== 'helper') return;
