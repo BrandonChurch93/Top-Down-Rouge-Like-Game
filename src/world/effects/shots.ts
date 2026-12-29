@@ -693,6 +693,9 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
+    // The reflected pair leaves a floor mark, not the raised bow.
+    if (item.by === 'enemy_la5_frostbow_draugr' && item.look === 'capsule.Graze')
+      return { travelled: item.flown, way: item.angle, muzzle: { forward: 0, up: 0 } };
     // The first swept disc is inset one radius from the gold lip. Start
     // the painted bolt on the flare and ease up without moving its shadow.
     if (item.mirrorLaunch) return {

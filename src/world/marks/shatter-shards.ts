@@ -73,6 +73,20 @@ export function shatterShards(it: WorldItem, sink: WorldSink): void {
     facet(reach, 2*r, ice.darkRgb);
     facet(.81*reach, 1.42*r, ice.rgb);
     facet(.64*reach, .72*r, ice.lightRgb);
+    // Break at the contact, not at the inset capsule. Each half of the
+    // fracture travels only inside its own arm before the point takes over.
+    const split = Math.min(1, it.t * 3);
+    if (split < 1) {
+      const spread = it.flags & REDUCE_MOTION_BIT ? .5 : split;
+      for (const side of [-1, 1]) {
+        const d = Math.min(length - 1.5*r, (1.5 + spread * (side < 0 ? 1.3 : 3.5)) * r);
+        const offset = side * .39 * r;
+        const x = it.from.x + u*d - v*offset, y = it.from.y + v*d + u*offset;
+        const turn = angle + side * .36;
+        sink.add('diamond', x, y, 3*r, 1.2*r, turn, ice.darkRgb, 1 - split);
+        sink.add('diamond', x, y, 2.4*r, .77*r, turn, ice.lightRgb, 1 - split);
+      }
+    }
     return;
   }
   if (it.card !== SHATTER_CARD || it.seen === 'spent' || !(it.size > 0)) return;
