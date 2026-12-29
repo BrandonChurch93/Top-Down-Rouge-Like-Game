@@ -40,6 +40,24 @@ def add_images(root: Path, archive: ZipFile, images: list) -> None:
             raise RuntimeError("Could not read committed images")
 
 
+def add_player(root: Path, archive: ZipFile) -> list:
+    # Release the temporary player before streaming the much larger art pack.
+    with TemporaryDirectory() as temp:
+        folder = Path(temp) / "Dusk Knight"
+        subprocess.run(["node", "tools/local-play/build.mjs", str(folder), "--stream-images"], cwd=root, check=True)
+        manifest = folder / ".images.json"
+        images = json.loads(manifest.read_text())
+        for file in sorted(folder.rglob("*")):
+            if file.is_symlink():
+                raise ValueError(f"Unexpected link in play folder: {file.name}")
+            if file == manifest or file.is_dir():
+                continue
+            info = entry(file.relative_to(folder).as_posix(), 0o755 if file.suffix == ".command" else 0o644)
+            with file.open("rb") as source, archive.open(info, "w") as dest:
+                copyfileobj(source, dest)
+        return images
+
+
 def package(output: Path) -> None:
     root = Path(__file__).resolve().parents[2]
     output = output.parent.resolve(strict=True) / output.name
@@ -48,23 +66,11 @@ def package(output: Path) -> None:
     if output.exists() or output.is_symlink():
         raise SystemExit(f"Already exists: {output}")
 
-    with TemporaryDirectory() as temp, TemporaryDirectory(dir=output.parent) as staging:
-        folder = Path(temp) / "Dusk Knight"
-        subprocess.run(["node", "tools/local-play/build.mjs", str(folder), "--stream-images"], cwd=root, check=True)
-        manifest = folder / ".images.json"
-        images = json.loads(manifest.read_text())
-        manifest.unlink()
+    with TemporaryDirectory(dir=output.parent) as staging:
         # Only expose the output once the final image has been checked and written.
         staged = Path(staging) / "play.zip"
         with ZipFile(staged, "x") as archive:
-            for file in sorted(folder.rglob("*")):
-                if file.is_symlink():
-                    raise ValueError(f"Unexpected link in play folder: {file.name}")
-                if file.is_dir():
-                    continue
-                info = entry(file.relative_to(folder).as_posix(), 0o755 if file.suffix == ".command" else 0o644)
-                with file.open("rb") as source, archive.open(info, "w") as dest:
-                    copyfileobj(source, dest)
+            images = add_player(root, archive)
             add_images(root, archive, images)
         output.hardlink_to(staged)
     print(f"Ready: {output} ({output.stat().st_size:,} bytes)")
