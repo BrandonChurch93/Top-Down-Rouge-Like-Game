@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { kitNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
+import { FEEDING_REACH } from '../../sim/boss/skylord-la3';
 import { FLAG } from '../sheets/words';
 
 const jarGap = kitNumber('Bo1', 'Tell', 'gap_s');
@@ -79,6 +80,9 @@ export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
       reach = 0.11 + 0.06 * kick; drop = 0.09 * p;
     } else if (card === 'S2' && air && (tell || strike)) {
       reach = 0; drop = tell ? 0.1 * load : -0.11 * kick;
+    } else if (card === FEEDING_REACH && air && (tell || strike)) {
+      reach = tell ? -0.08 * load : 0.12 + 0.09 * kick;
+      drop = tell ? -0.06 * load : 0.08 * kick - 0.055 * Math.sin(4 * Math.PI * p);
     } else if (card === 'S3' && !air && (tell || strike || state === 'recovery')) {
       reach = tell ? -0.08 * load : strike ? 0.09 * kick : 0;
       drop = tell ? -0.09 * load : strike ? 0.14 * kick : -0.08 * p;
