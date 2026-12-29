@@ -1011,6 +1011,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // THE PAGE IS READ HERE, in this telling's own turn (`ScreenTeller`): what the page before left held goes below, before any of this page's is fetched.
       if (pages !== null) pageTold = pages();
       const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || (coming.has(address) && !refitting.has(address))));
+      // After Credits, a failed ending painting must not retry on every
+      // step back to Ride Out. The next over-ride hold can ask again.
+      if (import.meta.env.LOCAL_PLAY && word === MENUS && mine !== null &&
+          (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout')) {
+        const ending = register.parts[`art.ending.${mine}`];
+        if (ending && faults.includes(addressOf(ending.file))) held.delete(addressOf(ending.file));
+      }
       // Next Level and Retry must not join unfinished Stable or Codex
       // downloads from the ride's byte prefetch. See pagedNow in game.ts.
       if (import.meta.env.LOCAL_PLAY && word === MENUS && pageTold === 'loadout' && mine !== null) {
