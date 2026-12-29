@@ -1362,7 +1362,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
         if (!titleMenusDeferred) void kit.rest?.();
-        world.common(!driven && !resume && core.screen().id === 'title' && saves?.account().rides === 0);
+        // Until Ride Out we don't know which mount, loans or purchases to load.
+        world.common(!driven);
         // Both manifests are in flight. Let this Title draw finish before
         // starting the bulk UI requests; a rapid Ride can take over first.
         if (titleMenusDeferred && !onLoopback()) queueMicrotask(() => { if (!dead) kit.warmRide?.(); });
@@ -1521,7 +1522,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const whole = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
     if (whole !== null) cutShort = true;
     const beside = Promise.all([formed, pictured, whole, preparePlate(saves?.account().look.Armour)]);
-    const land = world.ask(level, beside, opening);
+    const land = world.ask(level, beside, opening, start ?? undefined);
     const asked = Promise.all([land, beside]).then(async ([stands, [held]]) => {
       // A turn during the request can leave only the old family's files ready.
       // Keep the same land held while checking the new layout, before taking
@@ -1533,7 +1534,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           return;
         }
         const layouts = forms.hold(family, pct, true) ?? Promise.resolve(false);
-        [stands, held] = await Promise.all([world.ask(level, layouts, opening), layouts]);
+        [stands, held] = await Promise.all([world.ask(level, layouts, opening, start ?? undefined), layouts]);
       }
     });
     pending.add(asked);
@@ -5330,7 +5331,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // start loading the kit, and the result overlay itself waits for it.
     const reopening = !driven && !!core.state()?.run.end;
     if (reopening) {
-      world.common();
+      world.common(true);
       const overlay = kit.short?.() ?? kit.rest?.() ?? kit.ready;
       core.onRun?.();
       barsStand();

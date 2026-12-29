@@ -10,7 +10,7 @@ import { settingNumber } from '../data/index';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
-import type { State } from '../sim/contract/index';
+import type { RunStart, State } from '../sim/contract/index';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
 import type { LayoutElement } from '../ui/layouts';
@@ -53,7 +53,7 @@ export interface WorldDoor {
    * AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER ... THE DRIVEN DRIVE HANDS NOTHING"): `WorldBoot.begin` and
    * `ask` hand it where the page is the played game (`card`), and no third word at all where it is not.
    */
-  enter(level: string, shown?: readonly ShownBody[], ride?: State | null, opening?: boolean): Promise<boolean>;
+  enter(level: string, shown?: readonly ShownBody[], ride?: State | null, opening?: boolean, start?: RunStart): Promise<boolean>;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL, src/world/index.ts `WorldDoor.tend`: "Called by the one who holds
    * the renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card
@@ -108,7 +108,7 @@ export interface WorldDoor {
    * pack stands, false when it did not load; it never throws. Absent on a door that asks at its install, as
    * before the word: nothing is called then.
    */
-  common?(starter?: boolean): Promise<boolean>;
+  common?(starter?: boolean, start?: RunStart): Promise<boolean>;
   /**
    * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
    * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
@@ -339,7 +339,7 @@ export class WorldBoot {
   private readonly door: WorldDoor;
   private level: string | null = null;
   private waiting: Promise<boolean> | null = null;
-  private openingPress = false;
+  private pressArt = '';
   /** The presses sharing this enter also share its one silent retry, not their other waits. */
   private checking: { entry: Promise<boolean>; answer: Promise<boolean> } | null = null;
   private stands = false;
@@ -613,7 +613,7 @@ export class WorldBoot {
    * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
    * (`drop`) leaves the level that stands, once.
    */
-  private enter(level: string, ride: State | null = null, opening = false, commonOnly = false): Promise<boolean> {
+  private enter(level: string, ride: State | null = null, opening = false, start?: RunStart, commonOnly = false): Promise<boolean> {
     if (!commonOnly && this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
@@ -622,7 +622,8 @@ export class WorldBoot {
     this.renewed = null;
     this.anew = false;
     // The played game hands the ride's state, and null at the press; the driven drive hands no third word at all.
-    const asked = commonOnly && this.door.common ? this.door.common(opening)
+    const asked = commonOnly && this.door.common ? this.door.common(opening, start)
+      : this.tells && start ? this.door.enter(level, this.looks(level), ride, opening, start)
       : this.tells && opening ? this.door.enter(level, this.looks(level), ride, true)
       : this.tells ? this.door.enter(level, this.looks(level), ride) : this.door.enter(level, this.looks(level));
     const mine: Promise<boolean> = asked.then((painted) => {
@@ -655,12 +656,14 @@ export class WorldBoot {
    * Escape leaves the load running. RIDE again can join either enter. Only the owner of that exact
    * enter may read the missing packs or leave them: even the same level may have been entered anew.
    */
-  private checkLand(level: string, opening: boolean) {
-    // An imported save or another launch may replace a cancelled Title
-    // press before the next picture disposes of its shortened entry.
-    if (this.openingPress && !opening && this.level === level) this.drop();
-    this.openingPress = opening;
-    const entry = this.enter(level, null, opening);
+  private checkLand(level: string, opening: boolean, start?: RunStart) {
+    // After cancelling, a different loadout or imported save can enter
+    // the same level before the previous request has even answered.
+    const art = start ? JSON.stringify([opening, start.loadout.starter, start.loadout.mount,
+      start.loan, [...new Set(start.poolUnlocks)].sort()]) : opening ? 'opening' : '';
+    if (this.level === level && this.pressArt !== art) this.drop();
+    this.pressArt = art;
+    const entry = this.enter(level, null, opening, start);
     if (this.checking?.entry === entry) return this.checking;
     const missing = (): readonly string[] => this.door.missing?.(level) ?? [];
     const check = async (): Promise<boolean> => {
@@ -674,10 +677,10 @@ export class WorldBoot {
         // with incomplete groups still needs the normal full entry below.
         if (import.meta.env?.LOCAL_PLAY && !onLoopback() && this.door.common &&
             failed.length === 1 && failed[0] === world.SHARED && !world.entered(world.SHARED)) {
-          share.entry = this.enter(level, null, opening, true);
+          share.entry = this.enter(level, null, opening, start, true);
         } else {
           this.drop();
-          share.entry = this.enter(level);
+          share.entry = this.enter(level, null, opening, start);
         }
         await share.entry;
         if (this.waiting !== share.entry) return false;
@@ -705,10 +708,10 @@ export class WorldBoot {
    * beginning finds it entered and loads nothing again (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding
    * (2); MEASURED 5:41 AM MT: a land that answered first was let go by the next picture and entered twice).
    */
-  async ask(level: string, beside?: Promise<unknown>, opening = false): Promise<boolean> {
+  async ask(level: string, beside?: Promise<unknown>, opening = false, start?: RunStart): Promise<boolean> {
     this.asks += 1;
     try {
-      const share = this.checkLand(level, opening);
+      const share = this.checkLand(level, opening, this.tells ? start : undefined);
       const stands = await share.answer;
       if (stands && beside !== undefined) await beside.then(() => undefined, () => undefined);
       return stands && this.waiting === share.entry;
