@@ -646,7 +646,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...forgeArt]) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
-  const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address);
+  // The land plaques work without their flags and terrain. Leaving the
+  // map must not make Level Select or Ride Out wait for those paintings.
+  const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address)
+    || (behind && pages !== null && address.startsWith('assets/ui/world-map/'));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
