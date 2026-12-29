@@ -320,6 +320,27 @@ it('takes fresh steer and aim on the first step after Pause → Restart', async 
   expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
 });
 
+it('takes fresh steer and aim on the first step after End the Run and Ride Out', async () => {
+  const { c, game, send, frame, old, tap } = await pausedWithBothThumbs();
+  await tap('run.pause.leave');
+  await tap('run.pause.leave_end_btn');
+  await tap('run.pause.leave_end_btn');
+  frame();
+  expect(old.run.end?.route).toBe('endRun');
+  expect(c.screen().id).toBe('main_menu');
+  for (const id of ['level_select', 'menu.map.enter', 'menu.land.start', 'menu.loadout.ride_out']) await tap(id);
+  frame();
+  expect(c.asking()).toBe(true);
+  send('down', 10, [130, 335]); send('move', 10, [214, 335]);
+  send('down', 11, [810, 240]); send('move', 11, [730, 240]);
+  for (let i = 0; i < 30 && !c.state()?.clock.tick; i++) { await game.draw(); frame(); }
+  const s = c.state()!;
+  expect(s.clock.tick).toBe(1);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  send('up', 8, [64, 300]); send('up', 9, [810, 242]); frame();
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+});
+
 it('replaces held thumbs after Save and Leave in the same session', async () => {
   const { c, game, send, frame, old, tap } = await pausedWithBothThumbs();
   await tap('run.pause.leave');

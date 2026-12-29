@@ -1254,10 +1254,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (state.run.overlay?.kind !== 'chest') chestAim = null;
     else if (events.some(e => e.type === 'chestOpened'))
       chestAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
-    // Core reports the old ride's last step immediately before opening its replacement.
-    // Release held thumbs before fresh contacts land, even on a direct Restart.
-    const route = state.run.end?.route;
-    if (route === 'death' || route === 'clear' || route === 'restart') {
+    // A finished ride cannot own either thumb on the next one, whether
+    // we restart immediately, pass through results or return to Main.
+    if (state.run.end !== null) {
       thumbWire.letGo();
       stick.lifted();
     }
