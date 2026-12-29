@@ -100,7 +100,10 @@ if (git('status', '--porcelain', '--untracked-files=no', '--', 'public')) throw 
 // ZIPs can stream committed sheets, including those outside a sparse checkout.
 // Only text, the font and the live bundle need to be staged for the URL check.
 const images = process.argv[3] === '--stream-images' ? new Map() : null;
-const assets = git('ls-tree', '-rlz', 'HEAD', '--', 'public/assets', 'public/manifest.webmanifest');
+// -l can fetch every missing blob in a partial clone just to report sizes.
+// With a prior ZIP, package.py verifies the full Git blob ID (including size).
+const reuse = images && process.argv[4] === '--reuse-images';
+const assets = git('ls-tree', reuse ? '-rz' : '-rlz', 'HEAD', '--', 'public/assets', 'public/manifest.webmanifest');
 mkdirSync(dest, { mode: 0o700 });
 const site = join(dest, 'Game');
 for (const row of assets.split('\0').filter(Boolean)) {
@@ -111,7 +114,7 @@ for (const row of assets.split('\0').filter(Boolean)) {
   }
   const name = asset.slice('public/'.length);
   if (images && /\.(?:webp|png)$/.test(name)) {
-    images.set(name, { oid, bytes: Number(bytes) });
+    images.set(name, reuse ? { oid } : { oid, bytes: Number(bytes) });
     continue;
   }
   const src = join(root, asset);
@@ -168,6 +171,7 @@ for (let land = 1; land <= 8; land++) {
   if (!pack.sheets.length) throw Error('Empty land ' + land);
   for (const sheet of pack.sheets) {
     const image = images?.get('assets/la' + land + '/' + sheet.file);
+    if (reuse && image && Number.isSafeInteger(sheet.bytes) && sheet.bytes > 0) image.bytes = sheet.bytes;
     const size = images ? image?.bytes : statSync(join(dir, sheet.file)).size;
     if (size !== sheet.bytes) throw Error('Incomplete sheet ' + sheet.file);
     if (image) {

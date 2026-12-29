@@ -1,13 +1,14 @@
 """Build the private Mac play ZIP. Requires the checkout's Node dependencies, not a system zip utility."""
 
 import argparse
-from hashlib import sha256
+from contextlib import ExitStack
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 from shutil import copyfileobj
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 
 def entry(name: str, mode: int = 0o644, compression: int = ZIP_DEFLATED) -> ZipInfo:
@@ -19,32 +20,68 @@ def entry(name: str, mode: int = 0o644, compression: int = ZIP_DEFLATED) -> ZipI
     return info
 
 
-def add_images(root: Path, archive: ZipFile, images: list) -> None:
-    # One Git process, one image in memory. Never stage a second copy of the art.
-    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as git:
+def reused_image(previous: ZipFile, name: str, image: dict):
+    # The private packager stores images verbatim. Never extract or copy old metadata.
+    try:
+        member = previous.getinfo(name)
+        if (member.compress_type != ZIP_STORED or member.compress_size != member.file_size
+                or member.flag_bits & 1 or image.get("bytes", member.file_size) != member.file_size):
+            return None
+        data = previous.read(member)
+    except (KeyError, BadZipFile, OSError, EOFError, NotImplementedError, ValueError):
+        return None
+    oid = image["oid"]
+    digest = sha1() if len(oid) == 40 else sha256()
+    digest.update(f"blob {len(data)}\0".encode())
+    digest.update(data)
+    return data if digest.hexdigest() == oid else None
+
+
+def add_images(root: Path, archive: ZipFile, images: list, reuse=None) -> None:
+    with ExitStack() as stack:
+        previous = git = None
+        if reuse is not None:
+            try:
+                previous = stack.enter_context(ZipFile(reuse, "r"))
+            except (OSError, BadZipFile, ValueError, NotImplementedError):
+                print("Previous ZIP unreadable; using Git.")
         for name, image in images:
-            oid, size = image["oid"], image["bytes"]
-            git.stdin.write((oid + "\n").encode())
-            git.stdin.flush()
-            if git.stdout.readline() != f"{oid} blob {size}\n".encode():
-                raise ValueError(f"Missing image: {name}")
-            data = git.stdout.read(size)
-            if len(data) != size or git.stdout.read(1) != b"\n":
-                raise ValueError(f"Incomplete image: {name}")
+            info = entry("Game/" + name, compression=ZIP_STORED)
+            data = reused_image(previous, info.filename, image) if previous else None
+            if data is None:
+                if git is None:
+                    git = stack.enter_context(subprocess.Popen(["git", "cat-file", "--batch"], cwd=root,
+                                                               stdin=subprocess.PIPE, stdout=subprocess.PIPE))
+                oid = image["oid"]
+                git.stdin.write((oid + "\n").encode())
+                git.stdin.flush()
+                header = git.stdout.readline().split()
+                if len(header) != 3 or header[:2] != [oid.encode(), b"blob"]:
+                    raise ValueError(f"Missing image: {name}")
+                size = int(header[2])
+                data = git.stdout.read(size)
+                if len(data) != size or git.stdout.read(1) != b"\n":
+                    raise ValueError(f"Incomplete image: {name}")
+            if "bytes" in image and len(data) != image["bytes"]:
+                raise ValueError(f"Wrong image size: {name}")
             if "sha256" in image and sha256(data).hexdigest() != image["sha256"]:
                 raise ValueError(f"Image does not match its pack: {name}")
-            archive.writestr(entry("Game/" + name, compression=ZIP_STORED), data)
-        git.stdin.close()
-        if git.wait() != 0:
-            raise RuntimeError("Could not read committed images")
+            archive.writestr(info, data)
+            del data
+        if git is not None:
+            git.stdin.close()
+            if git.wait() != 0:
+                raise RuntimeError("Could not read committed images")
 
 
-def add_player(root: Path, archive: ZipFile) -> list:
+def add_player(root: Path, archive: ZipFile, reuse=False) -> list:
     # Release the temporary player before streaming the much larger art pack.
     with TemporaryDirectory() as temp:
         folder = Path(temp) / "Dusk Knight"
-        subprocess.run(["node", "tools/local-play/build.mjs", str(folder), "--stream-images"], cwd=root, check=True)
+        args = ["node", "tools/local-play/build.mjs", str(folder), "--stream-images"]
+        if reuse:
+            args.append("--reuse-images")
+        subprocess.run(args, cwd=root, check=True)
         manifest = folder / ".images.json"
         images = json.loads(manifest.read_text())
         for file in sorted(folder.rglob("*")):
@@ -58,7 +95,7 @@ def add_player(root: Path, archive: ZipFile) -> list:
         return images
 
 
-def package(output: Path) -> None:
+def package(output: Path, reuse=None) -> None:
     root = Path(__file__).resolve().parents[2]
     output = output.parent.resolve(strict=True) / output.name
     if root in output.parents or output.suffix.lower() != ".zip":
@@ -70,8 +107,8 @@ def package(output: Path) -> None:
         # Only expose the output once the final image has been checked and written.
         staged = Path(staging) / "play.zip"
         with ZipFile(staged, "x") as archive:
-            images = add_player(root, archive)
-            add_images(root, archive, images)
+            images = add_player(root, archive, reuse is not None)
+            add_images(root, archive, images, reuse)
         output.hardlink_to(staged)
     print(f"Ready: {output} ({output.stat().st_size:,} bytes)")
 
@@ -79,4 +116,6 @@ def package(output: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New ZIP filename outside the checkout")
-    package(parser.parse_args().output)
+    parser.add_argument("--reuse", type=Path, help="Read unchanged images from a previous private play ZIP")
+    args = parser.parse_args()
+    package(args.output, args.reuse)
