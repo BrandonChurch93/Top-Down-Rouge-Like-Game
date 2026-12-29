@@ -55,6 +55,7 @@ import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
 import { seraphHeadOut } from '../../world/seraph-head';
 import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
+import { ricochetOwn, WALL_SHATTER_RICOCHET_KEY, WALL_SHATTER_RICOCHET } from '../../sim/boss/marksman-la5';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver, splitterAge } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox, PaintedBox } from './measure';
@@ -7468,6 +7469,22 @@ export class SceneModel {
       else if (flight !== undefined) it.from = flight.mouth;
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
+      // At both ends of a rebound the clipped hit capsule runs across
+      // the shard. Follow its locked wall ray, not that cross-section.
+      if (h.attack === WALL_SHATTER_RICOCHET && this.fightNow?.own[WALL_SHATTER_RICOCHET_KEY]) {
+        const shard = ricochetOwn(this.fightNow).shards.find(s => s.hazard === h.id);
+        if (shard && shard.endAt > shard.liveAt) {
+          const span = shard.endAt - shard.liveAt;
+          const was = (now - shard.liveAt) / span, head = was + alpha / span;
+          it.angle = Math.atan2(shard.y1 - shard.y0, shard.x1 - shard.x0);
+          it.x2 = lerp(shard.x0, shard.x1, was);
+          it.y2 = lerp(shard.y0, shard.y1, was);
+          it.x = lerp(shard.x0, shard.x1, head);
+          it.y = lerp(shard.y0, shard.y1, head);
+          it.flown = shard.length * head;
+          it.lineEnd = { x: shard.x1, y: shard.y1 };
+        }
+      }
       // On short straight bolts, boltOn turns the clipped end slice across
       // the lane to keep its full width. Its ends are no longer a path.
       // The locked capsule is symmetric about the mouth-to-wall midpoint.
