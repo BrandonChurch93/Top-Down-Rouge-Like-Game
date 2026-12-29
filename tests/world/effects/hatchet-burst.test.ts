@@ -18,7 +18,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
-import { HATCHET_BURST, HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
+import { HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
 import { FIREBALL_ENDS_AT, FIREBALL_PAINT_REACH, FIREBALL_PART, FIREBALL_PART_SETTING, FIREBALL_RING_REACH } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -144,7 +144,7 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect((heldBy as Record<string, unknown>)[FIREBALL_PART]).toContain(HATCHET_LOOK);
   });
 
-  it('ON THE TICK THE RULES LAY THE CIRCLE the burst is laid at its middle: its flame at the first share of its size, so much smaller than the Fireball lays it that its farthest paint, whole, ends at the picked share of the burst\'s circle; and no shape of the scene\'s stand-in', () => {
+  it('shows the full Wildfire hit in the flame on the damage tick, before the embers ride out', () => {
     const got = lay(0);
     expect(got.length).toBeGreaterThan(0);
     expect(got).toEqual(own(0));
@@ -152,7 +152,8 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect(flame.length).toBeGreaterThan(0);
     const f = FRAMES.get(FLAME)!;
     const whole = (R * HATCHET_BURST_ENDS_AT) / (HATCHET_BURST_PAINT_REACH * settingNumber(FIREBALL_PART_SETTING));
-    for (const p of flame) { expect(p.sx).toBeCloseTo(f.wL * whole * HATCHET_BURST.from, 9); expect(p.sy).toBeCloseTo(f.hL * whole * HATCHET_BURST.from, 9); }
+    for (const p of flame) { expect(p.sx).toBeCloseTo(f.wL * whole, 9); expect(p.sy).toBeCloseTo(f.hL * whole, 9); }
+    expect(reach(flame) / R).toBeGreaterThanOrEqual(1 - TENTH);
     for (const p of got) { expect(p.x).toBe(AT.x); expect(p.y).toBe(AT.y); }
     const s = sink(LAID); line()(circle(0), s.sink);
     expect(s.shapes).toBe(0);
