@@ -42,6 +42,7 @@ import type { GreatFacts } from './great';
 import type { StrayFacts } from './strays';
 import type { KegFacts } from './kegs';
 import { shotPainter } from './shots';
+import { plainSplash, TOAD_STOP } from './toad-stop';
 import { pyreRing } from './pyre';
 import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
@@ -658,6 +659,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // data's own (`deathshead.cloud_life_s`), read by name. The steel part's two kept dust pieces of the shared pack: no new frame, no take.
   paint(PACK, 'ring', DUST_CLOUD_LOOK, any, dustCloud(frameInfo, ticksOf(settingNumber('deathshead.cloud_life_s'))));
   paint(PACK, 'ring', 'dustBall', any, dustBall(frameInfo));
+  paint(PACK, 'ring', TOAD_STOP, any, plainSplash);
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
