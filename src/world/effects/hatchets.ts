@@ -267,8 +267,10 @@ export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: num
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const [flameName, ringName] = HATCHET_BURST_FRAMES as readonly [string, string];
-    const flame = book(flameName), ring = book(ringName);
-    if (!flame || !ring) return;
+    // A burning death uses the flame alone. Only a damaging burst needs the ring.
+    const flame = book(flameName);
+    const ring = deathShare === undefined ? book(ringName) : null;
+    if (!flame || (deathShare === undefined && !ring)) return;
     const t = clamp01(item.t / (deathShare ?? 1));
     const { brightness } = settings(sink);
     const ends = (item.size * HATCHET_BURST_ENDS_AT) / radiusL;
@@ -277,8 +279,7 @@ export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: num
       : HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy);
     const s = (ends / HATCHET_BURST_PAINT_REACH) * scale;
     twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom, HATCHET_BURST.flameFall) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
-    // A burning death uses the flame alone. Only a damaging burst sends a ring.
-    if (deathShare !== undefined) return;
+    if (!ring) return;
     const e = (ends / HATCHET_BURST_RING_REACH) * (HATCHET_BURST.ringFrom + (1 - HATCHET_BURST.ringFrom) * flung(t));
     twice(sink, ringName, ring, item.x, item.y, ring.wL * e, ring.hL * e, rot, left(t, HATCHET_BURST.ringFadeFrom, HATCHET_BURST.ringFall) * brightness, HATCHET_BURST.ringBody, HATCHET_BURST.ringGlow);
   };

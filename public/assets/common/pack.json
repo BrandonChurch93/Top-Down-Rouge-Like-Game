@@ -64,8 +64,7 @@
    "width": 620,
    "height": 360,
    "bytes": 282466,
-   "sha256": "bfd369e005363b4d1b1ae0fb80f800fda07d03ebdfe4381ddb15f407f464a10b",
-   "group": "fx-fireball"
+   "sha256": "bfd369e005363b4d1b1ae0fb80f800fda07d03ebdfe4381ddb15f407f464a10b"
   },
   {
    "file": "common-8.webp",
@@ -9408,22 +9407,6 @@
    "weapons": [
     "storm_falcons",
     "the_wild_hunt"
-   ]
-  },
-  "fx-fireball": {
-   "parts": [
-    "fx-fireball"
-   ],
-   "sheets": [
-    7
-   ],
-   "memoryBytes": 892800,
-   "weapons": [
-    "cinder_hatchets",
-    "comet_flail",
-    "fireball",
-    "frostfire_maelstrom",
-    "pyre_nova"
    ]
   },
   "fx-flail": {

@@ -7,7 +7,7 @@
 // Until this file the line of the weapon laid NOTHING on that circle and, since a painter answers the look, the
 // scene's stand-in line was gone with it: a hit and its sound with nothing to see.
 // What the line lays now (hatchets.ts, hatchetBurst; the fit `hatchetsOf` of weapons.ts): THE FIREBALL'S OWN TWO
-// PICTURES, its blast and its ring of embers, which the common pack holds already and holds for this weapon
+// PICTURES, its blast and its ring of embers, which the common pack holds for all builds
 // (held-by.json, `fx-fireball`), on the burst's own circle, from the tick the circle was laid to the last tick
 // the scene lists it. No take, no frame more. Until the lead's fx92 the Fireball's own painter laid them, by the
 // Fireball's own shares; since then a painter of the burst's own does, with a soft end and a ring that rides out.
@@ -136,12 +136,12 @@ const FLAME = `${FIREBALL_PART}/blast`;
 const share = (age: number): number => age / (KEPT + 1);
 
 describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one tick is drawn', () => {
-  it('the frames it lays are the Fireball\'s blast and embers, which the pack makes and the common pack holds for this weapon already; its radius is the data\'s by name', () => {
+  it('uses the resident Fireball blast and embers at Wildfire Volley\'s own radius', () => {
     expect(HATCHET_BURST_SETTING).toBe('w_hatchets_burst_radius_L_evolved');
     expect(R).toBeGreaterThan(0);
     expect([...HATCHET_BURST_FRAMES]).toEqual([`${FIREBALL_PART}/blast`, `${FIREBALL_PART}/embers`]);
     for (const f of HATCHET_BURST_FRAMES) expect(FRAMES.get(f), f).toBeDefined();
-    expect((heldBy as Record<string, unknown>)[FIREBALL_PART]).toContain(HATCHET_LOOK);
+    expect(heldBy[FIREBALL_PART]).toBe('always');
   });
 
   it('shows the full Wildfire hit in the flame on the damage tick, before the embers ride out', () => {
