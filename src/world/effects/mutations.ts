@@ -1649,17 +1649,19 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // 2026, 7:24 PM MT ("you read muzzle only where it is there") and src/contracts/world.ts, WorldItem.muzzle ("By it a painter may stand the breath's
     // puff on the head while he rides."). THE GUARD of that ruling is kept: the word is read and never written, x2 and y2 are read as before where the
     // word is not there, and the cone above is laid before this line and does not know it, so the breath begins where it began. A drawn muzzle that
-    // does not stand over the cone's upper side has no fall, by the rule of every muzzle (below). To undo: `drawn` out, and the two reads of it below.
+    // lies inside the cone needs no fall. On steep turns the nearer edge may be the lower one in the key's frame.
     const drawn = item.muzzle;
     // the muzzle on the ground plane of the screen, and the same in the key's own frame (ahead, down)
     const mx = drawn ? drawn.x : named ? item.x2 : item.x + c * side * ox - s * oy, my = drawn ? drawn.y : named ? item.y2 : item.y + s * side * ox + c * oy;
     const ahead = side * (c * (mx - item.x) + s * (my - item.y)), down = -s * (mx - item.x) + c * (my - item.y);
     // how far over the cone's upper side a place stands; the cone as laid is `wide` times the key across
     const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
-    const ownOver = over(ox, oy), nowOver = over(ahead, down / wide);
+    // Mirror only the connecting plume across the strike axis, never the sector or its origin.
+    const across = drawn && down > 0 ? -1 : 1;
+    const ownOver = over(ox, oy), nowOver = over(ahead, across * down / wide);
     if (!(ownOver > 0) || !(nowOver > 0)) return;
     const scale = nowOver / ownOver;
-    sink.picture(names.fall, mx, my, side * fall.wL * scale, fall.hL * scale * wide, rot, WHITE, near, fall.ax, fall.ay, false);
+    sink.picture(names.fall, mx, my, side * fall.wL * scale, across * fall.hL * scale * wide, rot, WHITE, near, fall.ax, fall.ay, false);
   };
 }
 
