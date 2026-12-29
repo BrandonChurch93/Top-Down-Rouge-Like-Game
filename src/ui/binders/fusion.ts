@@ -6,10 +6,10 @@
 // choice and the summary, over a build that still carries both parents.
 // The reveal itself is no state of the rules (exact-rules D7: "Continue from the reveal is visual only"): how
 // far it has come is the app's (RunFacts.reveal), and its two buttons are no inputs of the rules.
-import { weapons } from '../../data/index';
+import { shownItem } from '../item-art';
 import { weaponsAfter as rowAfter } from '../../sim/chests/after';
 import type { DataId, State } from '../../sim/contract/index';
-import { bindHud, each, kids, setText, setVars } from '../bind';
+import { bindHud, each, isFinalForm, kids, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { RunFacts, RunUiFacts } from '../run-moments';
@@ -82,7 +82,7 @@ export function momentOf(state: State, ui: RunUiFacts): string | null {
 }
 
 /** What a slot of the build shows: the id of the weapon and whether it is a fusion. */
-export interface Carried { item: DataId; fused: boolean }
+export interface Carried { item: DataId; fused: boolean; final: boolean }
 /**
  * The weapons as they stand once the fusion is made, each by the id its picture is filed under: the rules' own
  * row (src/sim/chests/after.ts `weaponsAfter`, the weapons' own making of the change on a copy; exact-rules D4;
@@ -91,7 +91,7 @@ export interface Carried { item: DataId; fused: boolean }
  */
 export function weaponsAfter(state: State, change: Change): Carried[] {
   return rowAfter(state, change.into).map((slot) => ({
-    item: slot.form === 'evolved' ? weapons[slot.item]?.armoury['Evolved ID'] ?? slot.item : slot.item, fused: slot.form === 'fusion',
+    item: shownItem(slot), fused: slot.form === 'fusion', final: isFinalForm(slot),
   }));
 }
 
@@ -111,17 +111,17 @@ function bindSlots(card: LayoutElement, after: readonly Carried[]): void {
   const strip = kids(card).filter(isSlot);
   const filled = (el: LayoutElement): boolean => kids(el).some((k) => k.picture !== undefined);
   const weapon = strip.find((el) => el.part === SLOT && filled(el));
-  const fusion = strip.find((el) => el.part === SLOT_FINAL && filled(el));
+  const final = strip.find((el) => el.part === SLOT_FINAL && filled(el));
   const bare = strip.filter((el) => !filled(el));
   // As composed, the slot after the last weapon is the freed one and the last of the strip is empty.
   const freed = bare[0];
   const empty = bare[bare.length - 1];
-  if (weapon === undefined || fusion === undefined || freed === undefined || empty === undefined || after.length >= strip.length) return;
+  if (weapon === undefined || final === undefined || freed === undefined || empty === undefined || after.length >= strip.length) return;
   const names = strip.map((el) => el.name).filter((name) => name !== freed.name);
   names.splice(after.length, 0, freed.name);
   const made = strip.map((place, i) => {
     const held = after[i];
-    const own = structuredClone(held === undefined ? (i === after.length ? freed : empty) : held.fused ? fusion : weapon);
+    const own = structuredClone(held === undefined ? (i === after.length ? freed : empty) : held.final ? final : weapon);
     own.box = place.box;
     for (const k of kids(own)) k.name = k.name.replace(own.name, names[i]!);
     own.name = names[i]!;
