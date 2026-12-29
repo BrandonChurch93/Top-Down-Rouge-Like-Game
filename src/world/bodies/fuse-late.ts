@@ -6,7 +6,8 @@ export function fuseLate(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
   const { look, stateSince, until } = item, { now } = sink;
   const caps = look === 'enemy_la7_cap_blight_toadstool';
-  if ((!caps && look !== 'enemy_la8_votive_censer') || !key.endsWith('/' + look + '_tell') ||
+  const standing = key === (caps ? 'field-la7/' : 'field-la8/') + look;
+  if ((!caps && look !== 'enemy_la8_votive_censer') || (!standing && !key.endsWith('/' + look + '_tell')) ||
       item.kind !== 'enemy' || item.form !== 'elite' || item.card !== 'Deep Fuse, elite Sapper' ||
       item.state !== 'tell' || item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
       !w || !(h > 0) || stateSince === undefined || until === undefined || now === undefined ||
@@ -15,7 +16,7 @@ export function fuseLate(item: WorldItem, sink: WorldSink, key: string,
   const p = item.flags & FLAG.reduceMotion ? 1 : 1 - (until - now)/(.18*(until - stateSince));
   const bend = eliteVolleyBend(item, sink, key, x, y, w, h, rot);
   const c = Math.cos(rot), s = Math.sin(rot);
-  // Coordinates on the tell cuts, from bottom centre. Follow each row
+  // Coordinates on the painted cuts, from bottom centre. Follow each row
   // separately: the Censer's lower collar moves less than its lid.
   function pin(u: number, v: number) {
     const k = bend ? Math.max(0, Math.min(1, (-v*h - bend.from)/(bend.to - bend.from))) : 0;
@@ -32,7 +33,15 @@ export function fuseLate(item: WorldItem, sink: WorldSink, key: string,
       }
     }
   }
-  if (caps) {
+  if (standing && caps) {
+    // Follow the three crowns down to the gills on the 109 × 192 cut.
+    split(62/109-.5, 1-15/192, -(3+5*p)/109, 1/109, 28/192);
+    split(30/109-.5, 1-51/192, (2+4*p)/109, 4/109, 23/192);
+    split(78/109-.5, 1-73/192, -(2+3*p)/109, -1/109, 18/192);
+  } else if (standing) {
+    // Both star clasps line up at column 87 on the upright 170 × 192 cage.
+    split(87/170-.5, 1-79/192, (5+12*p)/170, 0, 45/192);
+  } else if (caps) {
     // The centre bell rises above both neighbours; start at each crown.
     split(.072, .804, -.035 - .043*p, .012, .119);
     split(-.257, .625, .025 + .033*p, -.012, .063);
