@@ -17,7 +17,7 @@ export function updatePhase(state, saves) {
   return state === null ? 'menu' : 'result';
 }
 
-export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
+export function playerUpdate(list, phaseNow, unsaved, exportProgress, discardAndReload = () => window.location.reload()) {
   const original = gameFile(list);
   let checking = false, showing = false, failedImport = false;
   return async function checkUpdate(event) {
@@ -74,7 +74,7 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
       const discard = button('Discard and reload', () => {
         const expected = pending;
         const { ready, code, phase } = present();
-        if (ready && expected !== null && code === expected.code && phase === expected.phase) window.location.reload();
+        if (ready && expected !== null && code === expected.code && phase === expected.phase) discardAndReload();
       });
       discard.style.background = '#762b25';
       function present(ask = false) {
