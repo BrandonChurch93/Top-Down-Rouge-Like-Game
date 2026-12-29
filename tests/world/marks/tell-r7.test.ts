@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
@@ -7,6 +11,42 @@ import { enter, hazards, lordFixture, untilStep } from '../../sim/boss/lords/hel
 import { item, recorder } from './raster';
 
 const n = paintNumbers(), w = widths(n, 1 / 96);
+
+it('carries the gate pins inside the bright tip unless the rider or a cut crosses it', () => {
+  const key = 'walls-la8/gate';
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const lane = { kind: 'lane', square: true, x: 1, y: -1, x2: -1, y2: 1, r: .35, reach: .35 } as const;
+  function draw(t: number, flags = 0, cover?: 'rider' | 'wall') {
+    const { sink, parts } = recorder();
+    const pins: number[] = [];
+    const part: PictureSink['part'] = (name, x, y, _w, _h, rot, _tint, _alpha, ax, ay, _add, l, top, right, bottom) => {
+      const tip = parts.at(-1)!;
+      expect([name, x, y, tip.colour]).toEqual([key, tip.x, tip.y, n.palette.bright]);
+      expect(ax! * 386).toBeCloseTo(116);
+      expect(ay! * 138).toBeCloseTo(111.5);
+      expect(rot + Math.PI/2).toBeCloseTo(tip.rot);
+      expect(right-l).toBeLessThan(tip.sy);
+      expect(bottom-top).toBeLessThan(tip.sx);
+      pins.push(x);
+    };
+    if (cover === 'rider') sink.riderBox = () => ({ x0: .02, y0: .02, x1: .5, y1: .5 });
+    const into = cover === 'wall' ? cutSink(sink, lessOf([[1, 0, 0]]), .001) : sink;
+    hingeTell(item('hazard', { form: 'tell', card: 'R7', mark: 'boltLine', t, flags }),
+      lane, Object.assign(into, { part }), n, w);
+    return { pins, parts };
+  }
+  const unpainted = draw(.5);
+  hold(cut);
+  try {
+    expect(draw(0).pins[0]).toBeGreaterThan(1);
+    expect(draw(1).pins[0]).toBeLessThan(-1);
+    expect(draw(.5).pins).toHaveLength(1);
+    expect(draw(.89, REDUCE_MOTION_BIT)).toEqual(draw(.5));
+    expect(draw(.5, 0, 'rider')).toEqual(unpainted);
+    expect(draw(.5, 0, 'wall').pins).toEqual([]);
+  } finally { drop(cut); }
+});
 
 it('seats the pivot on the real R7 lock and runs one rectangular tip all the way to its stop', () => {
   const f = lordFixture({ land: 8 });
