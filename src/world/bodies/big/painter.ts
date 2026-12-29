@@ -183,6 +183,15 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const tall = 1 + pose.squash, rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
+    if (lancer && pose.clip === 'ram-strike' && Math.abs(Math.sin(item.angle)) < 1e-6) {
+      // The three horizontal cuts pivot at different boots. Pin the bronze
+      // point (rows in the trimmed keys) to the advancing capsule, including
+      // the lean about the feet. Leave the ground shadow on the actual stride.
+      const tip = pose.frame === 'ram-strike-1' ? 21 / 165 : pose.frame === 'ram-strike-2' ? 31 / 152 : 29 / 141;
+      const ahead = (1 - f.ax) * f.wL * scale * item.facing * Math.cos(rot)
+        + (f.ay - tip) * f.hL * scale * tall * Math.sin(rot);
+      x += settingNumber('enemy_giant_hurt_radius_L') * Math.cos(item.angle) - ahead;
+    }
     if (jaw !== undefined) {
       // Pin the mouth end to the front radius instead of revolving the
       // feet anchor around the lane (which can put the jaw past the wall).
