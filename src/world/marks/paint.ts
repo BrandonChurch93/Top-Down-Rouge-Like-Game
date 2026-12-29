@@ -2512,16 +2512,21 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
         outer('disc', x + .085 * r * c - .10 * r * s, y + .085 * r * s + .10 * r * c, .046 * r, .046 * r, 0);
       }
       if (hunt) {
-        // A pad on each unbroken arc, toes towards the empty centre.
+        // Lay the graphite silhouette first: at phone scale the surround
+        // of a neighbouring toe can otherwise erase the preceding one.
         const c = Math.cos(mid), s = Math.sin(mid);
-        const pad = (along: number, side: number, size: number): void => {
+        const pad = (along: number, side: number, length: number, width: number, turn: number, edge: boolean): void => {
           const x = at.x + r * (along * c - side * s), y = at.y + r * (along * s + side * c);
-          const radius = size * r;
-          outer('disc', x, y, radius + w.surround, radius + w.surround, 0);
-          inner('disc', x, y, radius, radius, 0);
+          const border = edge ? w.surround : 0;
+          (edge ? outer : inner)('disc', x, y, length * r + border, width * r + border, mid + turn);
         };
-        pad(.94, 0, .105);
-        for (const toe of [-3, -1, 1, 3]) pad(.70 + Math.abs(toe) * .036, toe * .073, .057);
+        for (const edge of [true, false]) {
+          pad(.85, 0, .125, .215, 0, edge);
+          for (const sign of [-1, 1]) {
+            pad(.53, sign * .098, .11, .071, sign * .12, edge);
+            pad(.635, sign * .285, .102, .068, sign * .47, edge);
+          }
+        }
       }
     }
   }
