@@ -163,6 +163,9 @@ function striking(state: string | undefined): boolean {
 }
 
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
+  // Erupt already shows the whole breakout. Set the claws down when the
+  // fissure clears instead of holding a second rise over safe boards.
+  if (item.look === 'enemy_la3_mud_lurker' && item.card === 'Erupt, Burrower') return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
   // These are sustained attacks. Lower the blades at the Champion's pivot
