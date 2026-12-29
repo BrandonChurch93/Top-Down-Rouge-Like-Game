@@ -8,6 +8,7 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { createWayBack } from './way-back';
+import { avalancheCamera } from './avalanche-camera';
 import { turnPicture } from './turn-picture';
 import { wholeOf } from '../ui/art-fill';
 import type { WayBackDeed } from './way-back';
@@ -1429,7 +1430,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     retireAnswer();
     if (thumbReturn) watchThumbReturn(thumbReturn);
     promptRider = null;
-    tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
+    tellCalm(); scene.tick(avalancheCamera(state, !!calmTold), events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
   };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
@@ -2169,7 +2170,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     edgeCuesNow = { cued: [], markers: [] };
-    if (state !== null && LIVE.includes(screen.id)) {
+    const cameraState = state && avalancheCamera(state, !!calmTold);
+    if (cameraState !== null && LIVE.includes(screen.id)) {
+      const state = cameraState;
       // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
       // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
       const thin = thinUnder(laid.elements, core.slotsUnder(), screen.id);
@@ -2689,7 +2692,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const rest = shown ? restNow(state, { ui: fieldUi }, wholeBefore) : null;
     wholeBefore = rest !== null && rest.whole;
     if (rest !== null) world.tend(state!, rest.atRest);
-    if (shown) scene.draw(state, alpha, fieldUi.look);
+    if (shown) scene.draw(avalancheCamera(state, !!calmTold), alpha, fieldUi.look);
     if (shown) drawnFor = { lay: core.layout(), alpha };
     showScreen(normal && shown);
   }
@@ -3581,7 +3584,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const waits = core.steerWaits();
     const leans = state !== null && (!hold || mouse.held)
       && (ground() === 'ride' || waits || (hold && (resuming || leavingPrompt())));
-    const s = leans ? mouseSteer(groundOf(mouse.at, inputSize(), state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
+    const s = leans ? mouseSteer(groundOf(mouse.at, inputSize(), avalancheCamera(state, !!calmTold).view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
     if (!waits) steerTo(s.x, s.y);
     return s.x !== 0 || s.y !== 0;
   }
@@ -3644,7 +3647,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (lastDevice !== 'pointer' || fingerLed || mouse.at === null || !mouseSteers()) return false;
     const state = core.state();
     if (state === null || (mouseHolds() && !mouse.held)) return false;
-    const s = mouseSteer(groundOf(mouse.at, inputSize(), state.view), state.rider.pos, mouseRamp(core.data));
+    const s = mouseSteer(groundOf(mouse.at, inputSize(), avalancheCamera(state, !!calmTold).view), state.rider.pos, mouseRamp(core.data));
     return s.x !== 0 || s.y !== 0;
   }
 
@@ -3747,7 +3750,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // knight's x is handed on with his x itself, so the side that stood stands and no rounding turns it; then
     // the voice is asked, its dead zone and its memory its own. For the pointer alone, for the place the
     // stepped voice told and the place where the pointer lies alike, before the reach is told or remembered.
-    const reach = !mouseOn ? null : reachTold(voice, stepped && !tells ? null : combatPoint(), inputSize(), state.view, state.rider.pos, deadL);
+    const reach = !mouseOn ? null : reachTold(voice, stepped && !tells ? null : combatPoint(), inputSize(), avalancheCamera(state, !!calmTold).view, state.rider.pos, deadL);
     const pointer = reach === null ? null : { x: state.rider.pos.x + reach.x, y: state.rider.pos.y + reach.y };
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
