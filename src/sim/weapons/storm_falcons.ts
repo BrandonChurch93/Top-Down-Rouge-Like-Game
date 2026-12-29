@@ -108,7 +108,7 @@ function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
 export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
   const slot = state.build.weapons[sh.slot];
   if (!slot || sh.phase !== 'tell') return;
-  const flock = slot.item === 'storm_falcons' && slot.form === 'evolved' ? slot.own
+  const flock = slot.item === 'storm_falcons' ? slot.own
     : slot.item === 'the_wild_hunt' ? slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject
     : undefined;
   const ids = state.build.own['shapeIds'] as JsonObject | undefined;
