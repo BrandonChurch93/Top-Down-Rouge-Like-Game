@@ -1250,7 +1250,8 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
     if (!(most > 0)) return;
     const curls = alpha * most * PUFF.body;
-    sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, curls, smoke.ax, smoke.ay, false);
+    const linksOnly = item.state === 'rotLinks';
+    if (!linksOnly) sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, curls, smoke.ax, smoke.ay, false);
     // Blightborn marks, but does not hit. Join only the recipients recorded at death, even if
     // the rider is standing on the corpse. No strike, additive light or second death burst.
     if (item.cast?.length) {
@@ -1275,7 +1276,7 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
         }
       }
     }
-    if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
+    if (linksOnly || Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
     // the stain: in as the bright moment on the body goes, out with the shown life; under the cap with the curls
     const shown = clamp01(t / PUFF.stainBy) * (1 - t) * Math.min(1, settings(sink).brightness);
     const room = curls < most ? (most - curls) / (1 - curls) : 0;
