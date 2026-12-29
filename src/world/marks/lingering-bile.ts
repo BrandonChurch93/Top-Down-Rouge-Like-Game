@@ -16,7 +16,13 @@ export function bileFade(it: WorldItem, sink: WorldSink): boolean {
   // Pop the two largest bubbles, lower the surface, leave only dark wet ground.
   sink.add('disc', x, y + .08*r, .55*r, (.28 - .07*key)*r, 0, INK, .62*(1-p));
   if (key < 2) sink.add('disc', x, y + .05*r, .46*r, (.18 - .08*key)*r, 0, OLIVE, .56*(1-p));
-  if (key === 0) {
+  if (key === 0 && it.state === 'bileBreak') {
+    // Split the existing foam toward the hoof that spent the pool.
+    const u = Math.cos(it.angle) * r, v = Math.sin(it.angle) * r;
+    const lift = .42 + .36 * p;
+    sink.add('disc', x + u*lift - v*.14, y + v*lift + u*.14, .15*r, .06*r, it.angle + 1.25, FOAM, .9);
+    sink.add('disc', x + u*lift + v*.18, y + v*lift - u*.18, .1*r, .045*r, it.angle - 1.15, FOAM, .85);
+  } else if (key === 0) {
     sink.add('disc', x - .28*r, y - .08*r, .12*r, .045*r, 0, FOAM, .7);
     sink.add('disc', x + .05*r, y - .2*r, .18*r, .06*r, 0, FOAM, .7);
   }

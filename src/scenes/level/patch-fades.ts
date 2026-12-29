@@ -71,6 +71,8 @@ export interface PatchFade {
   seenAt: number;
   /** True from the tick the rules list it no more, having run out: it is listed on by the scene. */
   fading: boolean;
+  /** Where the rider broke the surface; absent on an untouched drain. */
+  breach?: number;
 }
 
 /** The scene's own copy of a hazard: nothing of the state is held, so a state that moves on moves nothing here. */
@@ -121,11 +123,11 @@ export class PatchFades {
         if (events.some(e => e.type === 'riderHit' && e.class === 'Graze' && e.from === h.ownerId &&
             e.attack === h.attack && e.pos?.x === x && e.pos.y === y)) {
           h.phase = 'live';
-          h.endAt = tick + 1;
+          h.endAt = tick;
           k.until = h.endAt + drain;
-          k.fading = true;
-          now.push(k);
-          continue;
+          k.breach = Math.atan2(state.rider.pos.y - y, state.rider.pos.x - x);
+          // Fall through to the harmless copy immediately. The pool is
+          // already spent; another live rim would promise another hit.
         }
       }
       // It ran out where the rules let it go on its own last tick or after it (the PICK above).
