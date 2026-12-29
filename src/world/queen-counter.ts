@@ -43,6 +43,9 @@ export function queenCounter(state: State, sink: Spray): void {
     const size = reach * (i === 0 ? .035 : .026);
     const px = x + d * u, py = y + d * v;
     const length = blood ? 1.88 * size : size;
+    // The cone was cut at the arena wall. Retire drops there as well.
+    const wall = fight.ring;
+    if (wall?.locked && Math.hypot(px - wall.x, py - wall.y) + length > wall.r) continue;
     sink.add('disc', px, py, length, size, angle, 0x251921, alpha);
     sink.add('disc', px, py, length * .79, size * .69, angle, blood ? 0x922d41 : 0x796950, alpha);
     sink.add('disc', px + .27 * size * u, py + .27 * size * v, .42 * size, .21 * size, angle,

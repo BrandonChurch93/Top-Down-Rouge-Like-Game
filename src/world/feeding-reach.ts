@@ -19,8 +19,24 @@ export function feedingReach(state: Pick<State, 'boss'>, sink: Pick<WorldSink, '
   const step = Math.PI * 2 / 24;
   const outer = rim.r + width / 2;
   const pale = rim.r + width / 5;
-  for (let i = 0; i < 24; i++) {
-    sink.add('sector', rim.x, rim.y, outer, outer, i * step, NEUTRAL.outer, 1, step * 0.32, 1 - width / outer);
-    sink.add('sector', rim.x, rim.y, pale, pale, i * step, NEUTRAL.inner, 1, step * 0.28, 1 - width * 0.4 / pale);
+  // The locked arena fits inside the rails. Intersect the outside edge of
+  // the ink with it, keeping the dash cadence fixed even across angle zero.
+  const wall = fight.ring;
+  const d = wall?.locked ? Math.hypot(wall.x - rim.x, wall.y - rim.y) : 0;
+  let lo = -step / 2, hi = 2 * Math.PI - step / 2;
+  if (wall?.locked && d + outer > wall.r) {
+    if (d + wall.r <= outer) return;
+    const inward = Math.atan2(wall.y - rim.y, wall.x - rim.x);
+    const arc = Math.acos((d * d + outer * outer - wall.r * wall.r) / (2 * d * outer));
+    lo = inward - arc;
+    hi = inward + arc;
+  }
+  for (let i = Math.round(lo / step); i <= Math.round(hi / step); i++) {
+    const a = i * step;
+    const start = Math.max(lo, a - step * .32), end = Math.min(hi, a + step * .32);
+    if (end <= start) continue;
+    sink.add('sector', rim.x, rim.y, outer, outer, (start + end) / 2, NEUTRAL.outer, 1, (end - start) / 2, 1 - width / outer);
+    const left = Math.max(lo, a - step * .28), right = Math.min(hi, a + step * .28);
+    if (right > left) sink.add('sector', rim.x, rim.y, pale, pale, (left + right) / 2, NEUTRAL.inner, 1, (right - left) / 2, 1 - width * .4 / pale);
   }
 }
