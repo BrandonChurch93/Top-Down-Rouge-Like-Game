@@ -93,7 +93,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       it.arc = shot.bent ? (shot.nth % 2 ? -1 : 1) : 0;
     }
   }
-  if (it.look === 'enemy_la6_the_ashen_monarch' && it.picture === 2 && it.card === 'A6' &&
+  if (it.look === 'enemy_la6_the_ashen_monarch' && (it.picture === 2 || it.picture === 3) && it.card === 'A6' &&
       (it.state === 'tell' || it.state === 'strike')) {
     // The disk stays on the lock even if the rider crosses behind him.
     // Only the live sector, not the whole printed fan, turns the lance.

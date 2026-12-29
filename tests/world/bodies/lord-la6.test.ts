@@ -8,10 +8,10 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordBody, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
 
-it('activates the phase II cage and reverse lance only on their respective live fronts', () => {
+it.each([2, 3])('activates the phase %i cage and reverse lance only on their respective live fronts', phase => {
   const f = lordFixture({ land: 6, rider: false }), body = enter(f);
   rideTo(f, { x: body.pos.x + 1, y: f.state.boss!.ring!.y });
-  toPhase(f, 2);
+  toPhase(f, phase);
   rideTo(f, { x: body.pos.x - 1, y: f.state.boss!.ring!.y });
   untilStep(f, 'strike', 'A6');
   const model = new SceneModel();
@@ -28,7 +28,7 @@ it('activates the phase II cage and reverse lance only on their respective live 
       sink.picture = (...args) => { cuts.push(args); };
       layItem(actor, sink);
       const [key, x, y, w, h, rot, , , , , , , bend] = cuts.at(-1)!;
-      expect(key).toMatch(/monarch_phase2_strike$/);
+      expect(key.endsWith(`monarch_phase${phase}_strike`)).toBe(true);
       const fire = parts.filter(p => p.colour === 0xffdb83);
       if (!live) {
         beats.add('gap');
@@ -38,11 +38,14 @@ it('activates the phase II cage and reverse lance only on their respective live 
         beats.add(sweep ? 'sweep' : 'disk');
         if (live.shape.kind === 'sector') expect(Math.sign(w)).toBe(Math.sign(Math.cos(live.shape.dir)));
         if (live.shape.kind === 'circle') expect(Math.sign(w)).toBe(Math.sign(live.shape.x - x));
-        // Strike cut: cage coals and lance point. Both rows take the full shoulder bend.
-        const u = ((sweep ? 410 : 357) - 254)*w/508, v = ((sweep ? 64 : 150) - 264)*h/264;
+        // The low phase III blade sits just below the full shoulder bend.
+        const px = phase === 2 ? (sweep ? 410 : 357) : (sweep ? 438 : 405);
+        const py = phase === 2 ? (sweep ? 64 : 150) : (sweep ? 152 : 179);
+        const u = (px - 254)*w/508, v = (py - 264)*h/264;
+        const weight = Math.min(1, (v - bend!.from)/(bend!.to - bend!.from));
         expect(fire).toHaveLength(1);
-        expect(fire[0]!.x).toBeCloseTo(x + u*Math.cos(rot) - v*Math.sin(rot) + bend!.dx, 6);
-        expect(fire[0]!.y).toBeCloseTo(y + u*Math.sin(rot) + v*Math.cos(rot) + bend!.dy, 6);
+        expect(fire[0]!.x).toBeCloseTo(x + u*Math.cos(rot) - v*Math.sin(rot) + weight*bend!.dx, 6);
+        expect(fire[0]!.y).toBeCloseTo(y + u*Math.sin(rot) + v*Math.cos(rot) + weight*bend!.dy, 6);
       }
       tick(f);
     }
