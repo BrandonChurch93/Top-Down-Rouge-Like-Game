@@ -378,9 +378,11 @@ function fire(m: M, stage: number, own: JsonObject): void {
   const pieces = ownList<Piece>(own, 'trail').filter((p) => p.until > m.now);
   // A stamp every stampS of valid travel, joined to the last by one swept capsule; a stop breaks the join.
   if (speedOf(m.state) >= minSpeed!) {
-    if (m.now >= ownNumber(own, 'stampAt', m.now)) {
+    // Resume clears the old ground and hoof point. Its saved deadline only
+    // spaces joined stamps, never the first print on a fresh field.
+    const last = own['last'] as { x: number; y: number } | undefined;
+    if (!last || m.now >= ownNumber(own, 'stampAt', m.now)) {
       own['stampAt'] = m.now + m.ctx.ticks(stampS!);
-      const last = own['last'] as { x: number; y: number } | undefined;
       pieces.push({ x0: last?.x ?? at.x, y0: last?.y ?? at.y, x1: at.x, y1: at.y, half: (width! * m.pw.G) / 2, born: m.now, until: m.now + m.ctx.ticks(life!), hp: hp! * m.pw.P, burn: burnBasis! * m.pw.P });
       own['last'] = { x: at.x, y: at.y };
       beat(f, 'fire', at);
