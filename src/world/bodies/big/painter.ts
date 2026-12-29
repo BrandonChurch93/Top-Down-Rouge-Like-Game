@@ -172,7 +172,14 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       : pose.frame === 'cutin-strike-1' ? 25 / 101
       : pose.frame === 'cutin-strike-2' ? 28 / 60
       : pose.frame === 'cutin-strike-3' ? 84 / 101
-      : at.state === 'strike' && item.run !== undefined ? .5 : undefined;
+      // G2 turns on landing. The crouch already faces the next lane;
+      // recovery and opening go back to the planted feet anchor.
+      : pose.frame === 'pounce-tell-4' ? 19 / 98
+      : pose.frame === 'pounce-crouch-1' ? 31 / 71
+      : pose.frame === 'pounce-strike-1' ? 23 / 96
+      : pose.frame === 'pounce-strike-2' ? 27 / 91
+      : pose.frame === 'pounce-strike-3' ? 80 / 96
+      : pose.frame === 'pounce-travel-1' ? 24 / 69 : undefined;
     const tall = 1 + pose.squash, rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
