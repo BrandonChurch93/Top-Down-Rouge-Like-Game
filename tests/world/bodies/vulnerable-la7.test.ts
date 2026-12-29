@@ -18,6 +18,43 @@ import { vulnerableLA7 } from '../../../src/world/bodies/vulnerable-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { bossFixture, enter, own, planNumber, rideRound, rideTo, tick, tickWithWall } from '../../sim/boss/helpers';
 import { recorder } from '../marks/raster';
+import { rideFight, steerRound } from '../../sim/boss/can-do-ride';
+import { data } from '../../sim/integration/bed';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+
+it('pounds twice in the earned Standing Stone window before hauling the slab', () => {
+  for (const name of ['common', 'la7']) {
+    const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    onTestFinished(() => drop(pack));
+  }
+  const scene = new SceneModel(), poses: string[] = [];
+  let earned = 0, haul = false;
+  rideFight({ level: 'LA7.2', fight: 1, stronger: false }, 20261202, 1, ({ state, fight, boss, events, p, body }) => {
+    const stone = standingStoneOwn(fight);
+    scene.tick(state, events);
+    if (fight.open && (fight.pose === 'tantrum' || fight.pose === 'opening')) {
+      const row = scene.list(state, 1).find(v => v.kind === 'enemy' && v.id === boss.id)!;
+      const { sink } = recorder(0, state.clock.tick);
+      sink.picture = key => {
+        if (!key.includes(boss.body)) return;
+        if (fight.pose === 'tantrum') {
+          earned++;
+          if (poses.at(-1) !== key) poses.push(key);
+        } else if (earned && key.endsWith('_open')) haul = true;
+      };
+      fieldPainter(row.look)!(row, sink);
+    }
+    if (stone.solid === undefined) return null;
+    const dir = stone.lee?.dir ?? Math.atan2(stone.y - boss.pos.y, stone.x - boss.pos.x);
+    const r = data.number('boggart.stone_across_L') / 2 + body;
+    const q = { x: stone.x + (r + body) * Math.cos(dir), y: stone.y + (r + body) * Math.sin(dir) };
+    return steerRound(p, q, stone, r);
+  });
+  expect(earned).toBe(ticksOf(data.number('boggart.tantrum_open_s')));
+  expect(poses.map(key => key.split('_').at(-1))).toEqual(['tell', 'strike', 'tell', 'strike']);
+  expect(haul).toBe(true);
+});
 
 it('beats back to the dust, searches both ways and clears below the next Swoop tell', () => {
   for (const name of ['common', 'la7']) {
