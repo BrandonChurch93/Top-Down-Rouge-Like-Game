@@ -20,7 +20,8 @@ import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP } from '../../src/ui/binders/credits';
 import { settledOf } from '../../src/ui/binders/g2/settled';
 import { VIEW_VICTORY } from '../../src/ui/binders/main_menu';
-import { RIDE_OUT, tileControl } from '../../src/ui/binders/loadout';
+import { OUTFITTER, RIDE_OUT, tileControl } from '../../src/ui/binders/loadout';
+import { EQUIP } from '../../src/ui/binders/outfitter';
 import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
 import { MAIN_MENU } from '../../src/ui/binders/title';
@@ -75,6 +76,24 @@ async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!, module
   expect(core.screen().id).toBe('victory');
   return { core, saves, store, last, level, id, lord };
 }
+
+it('offers the Unscathed helm for Equip after the same victory reveals the Giant Boar', async () => {
+  const { core, saves, lord } = await lordWin(undefined, LANDS[0]!);
+  const helm = 'armour_winged_helm';
+  expect(saves.account().fresh).toContain(helm);
+  for (const id of [CONTINUE, REVEAL, 'menu.map.enter', 'menu.land.start', tileControl('mount', lord.mount!), OUTFITTER]) {
+    expect(core.act(id), id).not.toBe('none');
+  }
+  expect(core.view()).toMatchObject({ tab: 'armour', picked: helm });
+  expect(saves.account().look.Armour).not.toBe(helm);
+  expect(composed(core).controls).toContainEqual(expect.objectContaining({ id: EQUIP, enabled: true }));
+  expect(core.act(EQUIP)).not.toBe('none');
+  expect(saves.account().fresh).not.toContain(helm);
+  core.act('back');
+  expect(core.view()).toMatchObject({ mount: lord.mount, look: { Armour: helm } });
+  core.act(RIDE_OUT);
+  expect(core.state()!.meta.start.loadout.mount).toBe(lord.mount);
+}, RIDES_LOOP_MS);
 
 it('clears First Light on its last live tick and reaches the ending with one Gryphon', async () => {
   const model = new SceneModel();
