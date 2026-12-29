@@ -15,7 +15,7 @@ import type { LayoutElement } from '../layouts';
 import type { RunFacts, RunUiFacts } from '../run-moments';
 import { nameOf } from '../words';
 import { chestOf } from './chest';
-import { madeChange } from './evolution';
+import { madeChange, revealCards } from './evolution';
 import { bindChange, bindRevealMount, changeName } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
 import { layPointedRules } from '../pointed-rule';
@@ -131,7 +131,7 @@ function bindSlots(card: LayoutElement, after: readonly Carried[]): void {
   card.children = kids(card).map((el) => (strip.includes(el) ? made[strip.indexOf(el)]! : el));
 }
 
-export const bind: Binder = (elements, { state }) => {
+export const bind: Binder = (elements, { state, ui }) => {
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), before all else, so that a file shown with no
   // run on hand wears it too.
@@ -159,5 +159,9 @@ export const bind: Binder = (elements, { state }) => {
       bindRevealMount(card, change, state);
       bindStrip(card, weaponsAfter(state, change));
     }
+  }
+  const reveal = (ui as RunUiFacts).reveal;
+  if (reveal && ui.revealLeft !== undefined && !state.options?.reduceMotion) {
+    revealCards(elements, reveal.step, ui.revealLeft, { fusion: change.into });
   }
 };

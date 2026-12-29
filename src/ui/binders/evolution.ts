@@ -71,8 +71,9 @@ function ease(t: number): number {
 }
 
 // The first two layouts have identical cards. Use the running reveal clock, not
-// combat time (frozen here), to bring them together and send the intact relic home.
-function revealCards(elements: LayoutElement[], step: number, left: number, slot: number): void {
+// combat time (frozen here). Only an evolution sends an intact relic home.
+export function revealCards(elements: LayoutElement[], step: number, left: number,
+  result: { relicSlot: number } | { fusion: DataId }): void {
   const duration = durations[step];
   if (!duration) return;
   const t = 1 - left / ticksOf(settingNumber(duration));
@@ -84,8 +85,10 @@ function revealCards(elements: LayoutElement[], step: number, left: number, slot
   const light = step === 0 ? ease(t) * .55 : step === 1 ? .55 + .45 * ease(t / .55) : 1 - ease(t) * .7;
   const size = w * (1 + light * .65);
   elements[at] = {
-    name: 'evolution gold', box: [cx - size / 2, cy - size / 2, size, size], opacity: light,
-    fill: 'radial-gradient(closest-side, #fff9cb, rgba(255,185,38,.68) 30%, rgba(255,151,15,0) 100%)',
+    name: 'transformation light', box: [cx - size / 2, cy - size / 2, size, size], opacity: light,
+    fill: 'fusion' in result
+      ? 'radial-gradient(closest-side, #fffde1, rgba(255,171,34,.88) 30%, rgba(233,62,5,0) 100%)'
+      : 'radial-gradient(closest-side, #fff9cb, rgba(255,185,38,.68) 30%, rgba(255,151,15,0) 100%)',
   };
   if (step === 2) {
     const card = elements.find(e => e.name === 'new card with its seal');
@@ -96,25 +99,37 @@ function revealCards(elements: LayoutElement[], step: number, left: number, slot
     return;
   }
   const pull = step === 0 ? .58 * ease(t) : .58 + .42 * ease(t / .42);
+  const out = step === 1 ? ease((t - .4) / .55) : 0;
+  let parentPicture: string | undefined;
   for (const card of elements.filter(e => PART.test(e.name))) {
     if (!card.box) continue;
     const [a, b, width] = card.box;
-    const relic = card.name === 'part 2';
-    const target = cx + (relic ? 1 : -1) * width / 2;
+    const right = card.name === 'part 2';
+    const target = cx + (right ? 1 : -1) * width / 2;
     card.box[0] += (target - a - width / 2) * pull;
     card.rotate = (card.rotate ?? 0) * (1 - pull);
     if (step !== 1) continue;
-    const out = ease((t - .4) / .55);
     card.opacity = 1 - out;
-    const home = relic ? elements.find(e => e.name === 'relic slot ' + (slot + 1))?.box : [cx, cy, 0, 0];
+    const relic = right && 'relicSlot' in result;
+    const home = relic ? elements.find(e => e.name === 'relic slot ' + (result.relicSlot + 1))?.box : [cx, cy, 0, 0];
     const frame = kids(card).find(e => e.name.startsWith('card '));
     const art = frame && find(kids(frame), e => !!e.picture);
     if (!home || !frame?.box || !art?.picture || !art.box || !out) continue;
     // Only the pictures leave the parchment; the two labels never cross.
     const start = [card.box[0] + frame.box[0] + art.box[0], b + frame.box[1] + art.box[1], art.box[2], art.box[3]];
-    elements.push({ name: relic ? 'kept relic' : 'evolving weapon', picture: art.picture, fit: 'contain',
+    parentPicture = art.picture;
+    elements.push({ name: relic ? 'kept relic' : 'joining ' + card.name, picture: art.picture, fit: 'contain',
       box: start.map((v, i) => v + (home[i] - v) * out), opacity: 1 - ease((out - .9) * 10) });
     art.hidden = true;
+  }
+  if ('fusion' in result && parentPicture && out > .5) {
+    // Meet the incoming card with its own painted weapon, not an empty glow.
+    const rise = ease((out - .5) * 2);
+    const side = w * .84 * rise;
+    const joined: LayoutElement = { name: 'joined weapon', picture: parentPicture, fit: 'contain',
+      box: [cx - side / 2, cy - side / 2, side, side], opacity: rise, rotate: -18 * (1 - rise) };
+    withPicture(joined, result.fusion);
+    elements.push(joined);
   }
 }
 
@@ -151,6 +166,6 @@ export const bind: Binder = (elements, { state, ui }) => {
   }
   const reveal = (ui as RunUiFacts).reveal;
   if (change.kind === 'evolve' && reveal && ui.revealLeft !== undefined && !state.options?.reduceMotion) {
-    revealCards(elements, reveal.step, ui.revealLeft, state.build.relics.findIndex(r => r.item === b));
+    revealCards(elements, reveal.step, ui.revealLeft, { relicSlot: state.build.relics.findIndex(r => r.item === b) });
   }
 };
