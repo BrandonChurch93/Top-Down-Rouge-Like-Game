@@ -35,6 +35,18 @@ function podLips(tell: boolean, t: number): NonNullable<PictureBend['pins']> {
   return { columns: 6, points };
 }
 
+// On the standing 185 × 192 cut the orange cleft runs from the crown
+// down to the lower husk. Hold the plates apart, not the four roots.
+const quietPod = {
+  columns: 6,
+  points: [0, 44, 97, 139, 192].flatMap(y => [0, 56, 96, 121, 153, 185].map(x => {
+    const open = y === 44 || y === 97;
+    const lip = x === 96 || x === 121 ? 1 : x === 56 || x === 153 ? .5 : 0;
+    return { u: x/185, v: y/192, du: open ? (x - 108) * .32/185 : 0,
+      dv: open ? (y === 44 ? -14 : 14) * lip/192 : 0 };
+  })),
+};
+
 export function ambushSnap(item: WorldItem): boolean {
   // Even the parent carries a splitter bag, so fieldRecruit is absent.
   return item.form === 'event' && item.splitterAge === undefined && item.look === 'enemy_la7_glamour_changeling' &&
@@ -66,13 +78,17 @@ function mirrorGuard(t: number): NonNullable<PictureBend['pins']> {
 export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.card !== 'Shell Snap, Splitter' || (item.form !== 'regular' && !ambushSnap(item)) || item.kind !== 'enemy' ||
-      item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+      item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined || item.until <= item.stateSince ||
       !key.includes('/' + item.look) || !w || !(h > 0)) return;
   const hinge = hinges[item.look];
   if (!hinge) return;
   const [foot, working, reach] = hinge;
   const t = ((sink.now ?? item.stateSince) - item.stateSince) / (item.until - item.stateSince);
+  if (item.flags & FLAG.reduceMotion) {
+    if (item.state !== 'tell' || t < 0 || t >= 1 || key !== 'field-la2/enemy_la2_bramble_pod') return;
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: quietPod };
+  }
   let drive: number, lift: number;
   if (item.state === 'tell') {
     // Root brace, open, hold the loaded silhouette for the last third.
