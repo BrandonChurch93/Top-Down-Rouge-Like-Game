@@ -76,11 +76,15 @@ describe('the knight\'s permanent ranks of health, Armour and healing come to wh
     return Number(m[1]);
   })();
   const startOf = (ranks: Record<string, number>, keptAlive = false): RunStart => ({ ...firstRideStart(data), permanentRanks: ranks, ...(keptAlive ? { keptAlive } : {}) }) as RunStart;
-  /** The build after the game's first step: the rider follows his build from the first tick on. */
+  /** Health must already be correct for the opening frame, before the first step. */
   const built = (ranks: Record<string, number>): { maxHp: number; armour: number; regenPerS: number; hp: number; riderMax: number } => {
     const sim = createSim(startOf(ranks), SEEDS[0]!, 'computer', buildModules());
+    const initialMax = sim.state.build.derived.maxHp;
+    expect(sim.state.rider.maxHp).toBe(initialMax);
+    expect(sim.state.rider.hp).toBe(initialMax);
     sim.step([{ type: 'steer', x: 0, y: 0 }]);
     const d = sim.state.build.derived;
+    expect(d.maxHp).toBe(initialMax);
     return { maxHp: d.maxHp, armour: d.armour, regenPerS: d.regenPerS, hp: sim.state.rider.hp, riderMax: sim.state.rider.maxHp };
   };
 

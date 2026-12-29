@@ -2420,11 +2420,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // STORES.md l.184: "The run save carries extra_try_used from day one, false when the Ride starts."
     state.run.extraTryUsed = false;
     state.stats.rises = 0;
-    // The start's ranks reach the rider through build.derived, which the weapons module makes from the
-    // start's permanent ranks in its own init, after this one (MODULE_NAMES). PICK (src/sim/contract/README.md,
-    // "rider.maxHp follows maxHp"): the rider does not work the stat order a second time; he starts on the
-    // derived stats as they stand and follows them from the first tick on (followMaxHp), so a start with
-    // Health ranks rides at full health of the larger pool.
+    // Start full. createSim calls follow after weapons.init applies the permanent ranks, still at tick 0.
     r.maxHp = state.build.derived.maxHp;
     r.hp = r.maxHp;
     // The single purchase Revive gives revive_charges; a new save owns none (exact-rules G1; LR21).

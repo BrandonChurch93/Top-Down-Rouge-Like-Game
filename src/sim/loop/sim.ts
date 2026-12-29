@@ -476,6 +476,8 @@ export function createSim(start: RunStart, seed: number, capRow: CapRow | CapRow
   const state = makeState(start, seed, row, { data, buildCommit: options.buildCommit ?? '' });
   const ctx = new SimCtx(state, data, modules);
   for (const name of MODULE_NAMES) modules[name].init(state, ctx);
+  // Weapons derives permanent Health after the rider initializes. Apply it before the first HUD frame.
+  modules.rider.follow(state, ctx);
   const sim = new Loop(state, ctx, data, modules, true);
   sim.rideStart();
   return sim;
