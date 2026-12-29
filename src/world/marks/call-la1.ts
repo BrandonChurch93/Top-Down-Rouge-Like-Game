@@ -1,4 +1,8 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const crouch = 'body-la1-gargoyle-hound/arrival-2';
 
 // Kennel Call: the shadow stays low at the promised spot. Only the real
 // hound gets to spring forward when the caller releases the chains.
@@ -10,6 +14,15 @@ export function callLA1(sink: WorldSink, x: number, y: number, r: number, t: num
   function part(shape: 'disc' | 'tri' | 'box', u: number, v: number, w: number, h: number,
     angle = 0, colour = ink, alpha = 1): void {
     sink.add(shape, x + u * r, y + v * r, w * r, h * r, angle, colour, alpha);
+  }
+  // Keep the feet down as the shadow rises. Even at full height the
+  // corners stay within .61r, behind the closing neutral rim.
+  const art = frameInfo(crouch);
+  if (art?.w === 90 && art.h === 45 && !cutting(sink, x, y, .61*r)) {
+    part('disc', 0, .18, .50, .10, 0, ink, .64);
+    sink.picture(crouch, x, y + .21*r, 1.04*r, (.28 + .24*rise)*r, 0,
+      0x494653, .64 + .18*rise, .5, 1);
+    return;
   }
   part('disc', 0, .21, .62, .15, 0, ink, .64);
   part('disc', -.24, .12, .24, .17);
