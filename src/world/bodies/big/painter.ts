@@ -217,7 +217,11 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       : pose.frame === 'pounce-strike-2' ? 27 / 91
       : pose.frame === 'pounce-strike-3' ? 80 / 96
       : pose.frame === 'pounce-travel-1' ? 24 / 69 : undefined;
-    const tall = 1 + pose.squash, rot = jaw !== undefined
+    // Keep the giant's striped flank as deep as strike 2 (91 rows)
+    // through travel and its first coast key (69 rows). Stretch across
+    // the lane only; the tooth ring stays pinned to the same front radius.
+    const depth = leech && pose.frame === 'pounce-travel-1' ? 91 / 69 : 1;
+    const tall = (1 + pose.squash) * depth, rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
     if (lancer && pose.clip === 'ram-strike' && Math.abs(Math.sin(item.angle)) < 1e-6) {
