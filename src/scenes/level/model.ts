@@ -4503,6 +4503,7 @@ export class SceneModel {
     it.backdraftBloom = undefined;
     it.wiltOwed = undefined;
     it.hostPosts = undefined;
+    it.astrolabe = undefined;
     it.smashLand = undefined;
     it.dropLand = undefined;
     it.passingClusters = undefined;

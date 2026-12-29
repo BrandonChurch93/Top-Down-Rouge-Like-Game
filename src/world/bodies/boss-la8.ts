@@ -54,6 +54,32 @@ export function titanImpact(item: WorldItem, sink: WorldSink): void {
 const arbiter = 'enemy_la8_arbiter_of_rays';
 const hierarch = 'enemy_la8_hierarch_of_the_host';
 
+/** Trace the three moving bands around the painted sun, inside the Dread
+ * mounting ring. The kneeling cut lowers the spindle, not just the robe. */
+export function hostRings(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (!item.astrolabe || item.look !== hierarch) return;
+  const { phase, t } = item.astrolabe;
+  const dread = key.startsWith('field-la8-dread/'), kneel = key.endsWith('_open');
+  const u = w * ((dread ? kneel ? 132 : 136 : kneel ? 147 : 150)/184 - .5);
+  const v = h * ((dread ? kneel ? 113 : 58 : kneel ? 107 : 49)/320 - 1);
+  const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+  const cx = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
+  const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
+  const still = item.flags & FLAG.reduceMotion;
+  const subdued = still || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const swing = phase === 'align' ? 1-ease(t) : 1;
+  const loose = phase === 'loose' && !still ? 2*Math.PI*ease(t) : 0;
+  const r = h * (dread ? .084 : .106) * (kneel ? .83 : 1);
+  for (let i = 0; i < 3; i++) {
+    const angle = rot + Math.sign(w) * (i*Math.PI/3*swing + (i+1)*loose);
+    const lit = phase !== 'call' || i === Math.min(2, Math.floor(t*3));
+    sink.add('annulus', cx, cy, r, .4*r, angle, 0x180f0c, 1, .57);
+    sink.add('annulus', cx, cy, .96*r, .35*r, angle,
+      !lit ? 0xab6727 : subdued ? 0xe8b665 : 0xffe397, 1, .76);
+  }
+}
+
 function ease(t: number) {
   const u = Math.min(1, Math.max(0, t));
   return u*u*(3-2*u);

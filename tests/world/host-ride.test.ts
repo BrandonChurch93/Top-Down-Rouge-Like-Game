@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { hold } from '../../src/world/sheets/pack';
 import { STEER_GRID, buildModules, createSim, ticksOf } from '../../src/sim/index';
 import { warlordOwn } from '../../src/sim/boss/warlord';
 import { squareOwn } from '../../src/sim/boss/warlord-la8';
@@ -19,6 +22,7 @@ it('rides the painted door and releases the posted guards before the next attack
   state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;
   const rider = new EveryTickRider(BED_SEEDS[0]);
   const model = new SceneModel();
+  for (const pack of ['common', 'la8']) hold(JSON.parse(readFileSync('public/assets/'+pack+'/pack.json','utf8')));
   register('ring', HOST_SQUARE, '', paintHostSquare);
   try {
     let posted = false, brokeInTell = false, struck = false, openTicks = 0;
@@ -27,7 +31,8 @@ it('rides the painted door and releases the posted guards before the next attack
       const fight = state.boss;
       if (fight?.stage === 'fight') {
         const sq = squareOwn(fight), role = warlordOwn(fight);
-        const floor = model.list(state, 1).find(r => r.look === HOST_SQUARE);
+        const rows = model.list(state, 1);
+        const floor = rows.find(r => r.look === HOST_SQUARE && !r.state);
         const posts = state.enemies.filter(e => !e.gone && e.post && e.post.x === e.pos.x && e.post.y === e.pos.y);
         expect(Boolean(floor)).toBe(sq.formed);
         if (floor) {
@@ -53,18 +58,29 @@ it('rides the painted door and releases the posted guards before the next attack
             input.y = posted ? Math.round((du*dy+dv*dx)*k) : 0;
           }
         } else if (sq.broke >= 0) {
+          const body = rows.find(r => r.kind === 'enemy' && r.id === fight.enemyId)!;
+          const { sink, parts } = recorder();
+          fieldPainter(body.look)!(body, { ...sink, now: state.clock.tick });
+          const bands = parts.filter(p => p.shape === 'annulus');
           expect(state.enemies.some(e => e.post)).toBe(false);
           if (role.attack === 'reave' && role.phase === 'tell') {
             expect(fight.open).toBe(false);
+            expect(body.astrolabe).toBeUndefined();
             brokeInTell = true;
           }
           if (role.attack === 'reave' && role.phase === 'strike') struck = true;
-          if (fight.open && role.phase === 'beat') openTicks++;
+          if (fight.open && role.phase === 'beat') {
+            expect(body.astrolabe?.phase).toBe('loose');
+            expect(new Set(bands.map(p => p.rot)).size).toBe(3);
+            openTicks++;
+          }
           if (openTicks && role.phase === 'tell') {
             expect(brokeInTell && struck).toBe(true);
             expect(openTicks).toBe(ticksOf(data.number('hierarch.broken_open_s')));
             expect(fight.open).toBe(false);
             expect(role.attack).toBe('call');
+            expect(body.astrolabe?.phase).toBe('call');
+            expect(bands.filter(p => p.colour === 0xffe397)).toHaveLength(1);
             return;
           }
         }

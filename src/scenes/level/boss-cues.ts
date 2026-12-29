@@ -87,6 +87,16 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (fight.own[BREAK_THE_SQUARE_KEY]) {
+    const square = squareOwn(fight), role = warlordOwn(fight);
+    // A broken door can still owe a marked Reave. Wait for the actual stand.
+    if (fight.open && role.inter?.part === 'stand' && square.broke === role.loop)
+      it.astrolabe = { phase: 'loose', t: progress(now, role) };
+    else if (square.formed && square.align)
+      it.astrolabe = { phase: 'align', t: progress(now, square.align) };
+    else if (role.phase === 'tell' && role.attack === 'call')
+      it.astrolabe = { phase: 'call', t: progress(now, role) };
+  }
   if (it.look === 'enemy_la8_treasury_chariot' && it.state === 'gate' && fight.own.runner) {
     // The wheels may steer around a pillar. The driver points at the exit.
     const { gate, from } = runnerOwn(fight);
