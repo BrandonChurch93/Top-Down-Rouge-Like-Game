@@ -64,11 +64,13 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   ctx.translate(pad, pad);
   ctx.drawImage(base ?? original, 0, 0);
   if (marshal) marshalCape(ctx, mount);
-  // The Gryphon painting includes the stock plume behind the lantern.
+  // Both paintings include the stock plume behind the lantern.
   // Follow the cape seam in the original cut, before the stand is turned.
   if (hidePlume && mount === 'mount_gryphon') {
     ctx.clearRect(170, 0, 124, 54);
     ctx.clearRect(202, 54, 32, 6);
+  } else if (hidePlume && mount === 'mount_war_wolf') {
+    ctx.clearRect(150, 0, 142, 58);
   }
   if (drawWeapon) eraseLance(ctx, mount);
   if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);

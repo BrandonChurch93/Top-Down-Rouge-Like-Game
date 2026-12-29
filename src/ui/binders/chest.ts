@@ -6,6 +6,7 @@
 import { pickNumber, relics, settingNumber, settings } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import { isRankTarget } from '../../sim/cards/hand';
+import { chestTold } from '../../sim/chests/told';
 import type { ChestOverlay, DataId, State } from '../../sim/contract/index';
 import { bindHud, byKey, coins, each, find, kids, setText } from '../bind';
 import type { BindContext, Binder } from '../bind';
@@ -15,7 +16,7 @@ import { CHEST_SHOW_DEPTHS, LOOK } from '../chest-show-look';
 import type { ChestShowShares } from '../chest-show-look';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
-import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
+import { composedPicture, ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import { heldLayout, layoutPath } from '../layouts';
@@ -361,7 +362,9 @@ function lineAs(pattern: LayoutElement, line: Line, name: string): LayoutElement
  * l.113, rule 24: "with no empty parchment"; l.100, rule 11: "cards of one set are one size", so the row
  * decides, in `stackCards`).
  */
-function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
+type RewardLine = Line & { cues?: string[] };
+const cueWidth = (line: RewardLine, pitch: number) => (line.cues?.length ?? 0) * pitch * 1.6;
+function layCard(row: LayoutElement, words: LayoutElement, lines: RewardLine[], form: RowForm, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
   const sample = kids(row).filter((k) => k !== words && k.text_key !== undefined);
   const rest = kids(row).filter((k) => !sample.includes(k));
   const faces = facesOf(row, words);
@@ -372,7 +375,8 @@ function layCard(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     const made = lines.map((line) => {
       // Named as a line of the list is (`layLine`): by its row and its key, no figure read off a name (O2546).
       const copy = lineAs(form.pattern, line, `${row.name} ${line.key}`);
-      const takes = linesDrawn(copy, file, said(line.key, line.vars), width, pitch);
+      const room = width - cueWidth(line, pitch);
+      const takes = linesDrawn(copy, file, said(line.key, line.vars), room, pitch);
       copy.box = [x, y, width, pitch * takes];
       if (takes > 1) copy.lines = takes;
       y += pitch * takes;
@@ -440,7 +444,7 @@ function nameRoom(row: LayoutElement, name: LayoutElement, form: RowForm, file: 
  * line, and its words and its picture stand at its middle (`wordsMid`, `lineHigh`). Returns what the line grew
  * by (less than nothing where it closed).
  */
-function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: RowForm, file: LayoutFile): number {
+function layLine(row: LayoutElement, words: LayoutElement, lines: RewardLine[], form: RowForm, file: LayoutFile): number {
   const rest = kids(row).filter((k) => k.text_key === undefined && !TAG_MARK.test(k.name));
   const pill = rest.find((k) => holds(k, words));
   const tall = boxOf(form.pattern)[H]!;
@@ -459,7 +463,9 @@ function layLine(row: LayoutElement, words: LayoutElement, lines: Line[], form: 
     // (`linesDrawn`); a tag whose words do not hold one line in the whole room takes the lines they take there.
     let wide = Math.min(room, Math.ceil((wordWidth(copy, file) ?? boxOf(form.pattern)[W]!) * HALF - HAIR) / HALF);
     while (wide < room - HAIR && linesDrawn(copy, file, text, wide, tall) > 1) wide = Math.min(room, wide + 1 / HALF);
-    const takes = linesDrawn(copy, file, text, wide, tall);
+    const inset = cueWidth(line, tall);
+    wide = Math.min(room, wide + inset);
+    const takes = linesDrawn(copy, file, text, wide - inset, tall);
     if (takes > 1) copy.lines = takes;
     if (i > 0) {
       const lead = form.mark === null ? Infinity : form.mark.before + boxOf(form.mark.el)[W]! + form.mark.after;
@@ -846,7 +852,7 @@ function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<
 }
 
 /** A row with its reward: the name, the picture, the rank change (or the kind of a chosen change), and the lines of the rank. Returns what the row grew by; `gave` takes what a card's picture field gave. */
-function bindRow(row: LayoutElement, reward: Reward, lines: Line[], form: RowForm | null, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
+function bindRow(row: LayoutElement, reward: Reward, lines: RewardLine[], form: RowForm | null, file: LayoutFile, grows: boolean, gave: Map<LayoutElement, number>): number {
   const name = kids(row).find((k) => k.name_id !== undefined)!;
   const words = rankWords(row)!;
   const art = find(kids(row), (k) => k.picture !== undefined);
@@ -858,7 +864,24 @@ function bindRow(row: LayoutElement, reward: Reward, lines: Line[], form: RowFor
   // A file whose rows hold no stat line (a peak's small card: "the foot one line, the rank change", RULES.md l.113) shows none.
   if (form === null) return 0;
   if (form.list) nameRoom(row, name, form, file);
-  return form.list ? layLine(row, words, lines, form, file) : layCard(row, words, lines, form, file, grows, gave);
+  const growth = form.list ? layLine(row, words, lines, form, file) : layCard(row, words, lines, form, file, grows, gave);
+  // Fit the dedicated mutation cut-outs after the row has centred its text.
+  const gain = lines.at(-1);
+  if (gain?.cues) {
+    const label = kids(row).find(k => k.text_key === gain.key);
+    if (label?.box) {
+      const [x, y, w, h] = label.box as [number, number, number, number];
+      const inset = cueWidth(gain, h / (label.lines ?? 1));
+      const slot = inset / gain.cues.length;
+      const side = Math.min(h, slot);
+      label.box = [x + inset, y, w - inset, h];
+      gain.cues.forEach((id, i) => kids(row).push({
+        name: row.name + ' mount cue ' + id, picture: composedPicture(id), fit: 'contain',
+        crop: [0, 0, side, side], box: [x + i * slot, y + (h - side) / 2, side, side],
+      }));
+    }
+  }
+  return growth;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1766,11 +1789,22 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // A file that holds more rows than the chest gives ranks: its cards shown stand in the middle of their row.
   const noted = overlay.places.some((p) => p.kind === 'gold');
   if (form !== null && !form.list) centreCards(elements, rows, rewards.length, noted);
+  // chestTold follows every position, including gold; rewardsOf skips those.
+  const gains = overlay.stage === 'summary' && form && rows.length
+    ? chestTold(state, overlay).filter((_, i) => {
+      const place = overlay.places[i]!;
+      return place.kind !== 'gold' && place.item !== null;
+    }) : [];
   rows.forEach((row, i) => {
     const reward = rewards[i];
     if (reward === undefined) { row.hidden = true; return; }
     const holder = [...each(elements)].find((el) => kids(el).includes(row));
-    const by = bindRow(row, reward, rewardLines(reward, land), form, file, isPane(holder), gave);
+    const lines: RewardLine[] = rewardLines(reward, land);
+    const [a, b] = gains[i] ?? [];
+    if (a) lines.push(b
+      ? { key: 'run.chest.choice_mount_two', vars: { stage: nameOf(a.id), stage_b: nameOf(b.id) }, cues: [a.id, b.id] }
+      : { key: 'run.chest.choice_mount_one', vars: { stage: nameOf(a.id) }, cues: [a.id] });
+    const by = bindRow(row, reward, lines, form, file, isPane(holder), gave);
     if (Math.abs(by) >= HAIR) grew.set(row, by);
   });
   // A list's lines are taken up in their frame; a file's cards by their rows.

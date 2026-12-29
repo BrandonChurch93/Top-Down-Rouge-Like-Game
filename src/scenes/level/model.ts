@@ -47,7 +47,7 @@ import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
-import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
+import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
 import { solidsOf } from '../../sim/contract/index';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
@@ -148,6 +148,8 @@ const OVERLAY_REVIVE: NonNullable<State['run']['overlay']>['kind'] = 'revive';
 const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
 /** An elite's chest, by the contract's own word (types.ts, ChestSource). */
 const CHEST_OF_ELITE: ChestSource = 'elite';
+const RAM_TELL = 'Ram, Telegraphed Charger';
+const RAM_TICKS = ticksOf(enemyCardNumber(RAM_TELL, 'Tell', 'time_s'));
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -1297,6 +1299,7 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
   private readonly budPuffs: BudPuff[] = [];
   private dueBud: ReturnType<typeof nextBud>;
@@ -1598,6 +1601,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.glamourSteps.clear();
     this.budPuffs.length = 0;
     this.dueBud = undefined;
     this.shotBy.reset();
@@ -2163,6 +2167,7 @@ export class SceneModel {
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
+    for (const [id, at] of this.glamourSteps) if (at < now - 1) this.glamourSteps.delete(id);
     if (worldNew) {
       const puff = budOutcome(state.boss, now, this.dueBud);
       if (puff) this.budPuffs.push(puff);
@@ -2353,6 +2358,8 @@ export class SceneModel {
     // it is done when the rules hold him no more, or have him come on again. To undo: `comingWay` asked
     // only while the rules have him not on screen (`e.onScreenTick < 0`), the way kept from their tick.
     for (const e of state.enemies) {
+      if (state.meta.level.land === 7 && e.form === 'regular' && glamourStage(e) === 'step')
+        this.glamourSteps.set(e.id, now);
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
       // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
@@ -5998,9 +6005,10 @@ export class SceneModel {
       this.effect(m.fx, flashNow, a, rx, ry);
     };
     for (const e of bodies) {
-      // The copy disappears on the tick the lane locks. Start the Hound's
-      // tell at its actual feet, not one interpolation step behind the mark.
-      const landed = e.body === 'enemy_la7_giant_gloam_hound' && e.act?.state === 'tell' && e.act.since === now;
+      // When the outline disappears, the regular's body is the only
+      // warning. Plant it at the real stop even if the step was cut short.
+      const landed = e.act?.state === 'tell' && e.act.since === now &&
+        (e.body === 'enemy_la7_giant_gloam_hound' || this.glamourSteps.get(e.id) === now - 1);
       const x = landed ? e.pos.x : lerp(e.prev.x, e.pos.x, a);
       const y = landed ? e.pos.y : lerp(e.prev.y, e.pos.y, a);
       // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part
@@ -6233,7 +6241,9 @@ export class SceneModel {
         if (act.dir.x !== 0 || act.dir.y !== 0) it.angle = Math.atan2(act.dir.y, act.dir.x);
         // The wind-up a stand-in shows by code (kinds.ts, windShare): a regular's and an elite's own act.
         if (WIND_UP_FORMS.includes(e.form)) {
-          it.wind = windShare(act.state, act.since, act.until, now + a);
+          const ram = act.card === RAM_TELL && act.state === 'tell';
+          it.wind = windShare(act.state, ram ? act.until - RAM_TICKS : act.since, act.until,
+            ram && it.heldSince !== undefined ? now : now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
           if (it.wind !== 0) winders.push(it);
@@ -8319,6 +8329,12 @@ export class SceneModel {
       }
     }
     it.t = this.toldShare(h, printed, now, alpha);
+    if (h.owner === 'enemies' && h.card === RAM_TELL && h.phase === 'tell' && printed?.kind === 'lane' && !printed.preview) {
+      // A hold delays liveAt but leaves tellAt at the original stamp.
+      // Count down from release like the Ram's painted wind-up, even after thaw.
+      const step = this.moments.heldSinceOf(h.ownerId) === undefined ? alpha : 0;
+      it.t = clamp01((RAM_TICKS - (h.liveAt - now) + step) / RAM_TICKS);
+    }
     if (printed?.kind === 'spark' && siegeLink(h)) {
       // liveAt is the *end* of this harmless mark, not the enemy hit.
       const at = h.own['at'];

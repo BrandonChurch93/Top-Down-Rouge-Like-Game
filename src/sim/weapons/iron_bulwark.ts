@@ -8,7 +8,7 @@
 // and before armour (BALANCE-build.md l.41), through index.ts, which asks each carried weapon in slot order.
 // `bulwarkBlock` below is this weapon's answer.
 import { proseNumber } from '../../data/index';
-import type { Ctx, Json, JsonObject, Slot, State, Tick } from '../contract/index';
+import type { Ctx, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 import { addBleed, animScale, beat, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
@@ -140,7 +140,7 @@ function fireOf(state: State, ctx: Ctx, slot: Slot): Fire {
  * PICK (BALANCE-weapons.md l.586, "Attack speed shortens pulse and recharge"): the recharge is scaled as a
  * period is (BALANCE-build.md l.35). To undo: the recharge read without the attack rate.
  */
-export function bulwarkBlock(state: State, ctx: Ctx): boolean {
+export function bulwarkBlock(state: State, ctx: Ctx, from?: Vec): boolean {
   const slot = state.build.weapons.find((s) => s.item === ID);
   if (!slot) return false;
   const f = fireOf(state, ctx, slot);
@@ -153,7 +153,7 @@ export function bulwarkBlock(state: State, ctx: Ctx): boolean {
   f.own['blocks'] = (typeof f.own['blocks'] === 'number' ? f.own['blocks'] : 0) + 1;
   // The beats of a block (game-plan/SOUND.md l.299, l.300): the shield turns the hit (`block`), and "the wave
   // then fires at once" (`fire`, as a pulse's wave).
-  beat(f, 'block', state.rider.pos);
+  beat(f, 'block', state.rider.pos, undefined, from);
   beat(f, 'fire', state.rider.pos);
   startWave(f);
   f.own['nextAt'] = f.now + ctx.ticks(periodS(f, row(f, 'pulse_s')));
@@ -161,6 +161,6 @@ export function bulwarkBlock(state: State, ctx: Ctx): boolean {
 }
 
 export const ironBulwark: WeaponDef = {
-  id: ID, key: KEY, prefix: 'w', tick, block: (f) => bulwarkBlock(f.state, f.ctx),
+  id: ID, key: KEY, prefix: 'w', tick, block: (f, from) => bulwarkBlock(f.state, f.ctx, from),
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
 };

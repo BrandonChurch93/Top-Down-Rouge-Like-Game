@@ -168,15 +168,14 @@ const chevronSide = (el: LayoutElement): Side | undefined => (Object.keys(OPPOSI
  * it (no window of the plan) it stays as it was laid.
  * A chevron that stands that room or more from the marker, or not level with it across the border, is not
  * touched; nor is one of another pin, or what is no chevron. Nothing handed is written on.
- * NOT BUILT, said: two chevrons moved to one side of one marker may lie on each other; a moved chevron may meet
- * a gate's mark. To undo: lay the chevrons as they are handed.
+ * A fan can put several arrows in one slot. Keep their crossing order on that edge and the marker fixed.
  */
 export function chevronsBeside(chevrons: readonly LayoutElement[], marker: LayoutElement | null, state: State, lay: WindowLayout, safe: SafeRect): LayoutElement[] {
   if (marker === null || marker.box === undefined) return [...chevrons];
   const HALF = 2; // the middle of a box: half its side
   const [mx, my, mw, mh] = marker.box as Box;
   const room = ((proseNumber('edge_marker_inset_below_top_hud_L') / state.view.h) * lay.heightPx) / lay.pxPerUnit;
-  return chevrons.map((chevron) => {
+  const placed = chevrons.map((chevron) => {
     const side = chevronSide(chevron);
     if (side === undefined || chevron.pin !== marker.pin || chevron.box === undefined) return chevron;
     const [cx, cy, cw, ch] = chevron.box as Box;
@@ -198,6 +197,40 @@ export function chevronsBeside(chevrons: readonly LayoutElement[], marker: Layou
     if (spot === null) return chevron;
     return { ...chevron, box: lying ? [spot, cy, cw, ch] : [cx, spot, cw, ch] };
   });
+  // Work from the marker outwards. All arrows on one edge are copies of
+  // the same form. Reserve room at the corner before moving a neighbour.
+  const moved = new Set(placed.flatMap((el, i) => el === chevrons[i] ? [] : [chevronSide(el)]));
+  for (const side of moved) {
+    if (!side) continue;
+    const axis = side === 'top' || side === 'bottom' ? 0 : 1;
+    const along = chevrons.flatMap((el, i) => el.pin === marker.pin && el.box && chevronSide(el) === side
+      ? [{ i, at: el.box[axis]! }] : []).sort((a, b) => a.at - b.at);
+    if (along.length < 2) continue;
+    const { low, high } = borderSpan(safe, side, state.view, lay);
+    const size = chevrons[along[0]!.i]!.box![axis + 2]!;
+    const start = marker.box[axis]!, end = start + marker.box[axis + 2]!;
+    const before = Math.max(0, Math.floor((start - room - low) / size));
+    const after = Math.max(0, Math.floor((high - end - room) / size));
+    if (before + after < along.length) continue;
+    const preferred = along.filter(({ i }) => placed[i]!.box![axis]! < start).length;
+    const split = Math.max(along.length - after, Math.min(preferred, before));
+    for (const step of [-1, 1]) {
+      let next = step < 0 ? start - room - size : end + room;
+      for (let j = step < 0 ? split - 1 : split; j >= 0 && j < along.length; j += step) {
+        const { i, at } = along[j]!;
+        const spot = step < 0 ? Math.max(low + j * size, Math.min(at, next))
+          : Math.min(high - (along.length - j) * size, Math.max(at, next));
+        const el = placed[i]!;
+        if (spot !== el.box![axis]) {
+          const box = el.box!.slice();
+          box[axis] = spot;
+          placed[i] = { ...el, box };
+        }
+        next = spot + step * size;
+      }
+    }
+  }
+  return placed;
 }
 
 /** The name of the one part of a chevron in the kit's look: an arrow, so `isChevronPart` keeps it where a chevron is laid again. */
