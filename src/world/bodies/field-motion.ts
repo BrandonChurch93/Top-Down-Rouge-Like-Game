@@ -582,8 +582,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // Resolve each tier independently. Missing Dread open falls back to
     // Dread standing, never a normal open or a lord's phase cut.
     const stand = dread ? baseKey.replace('/', '-dread/') : baseKey;
+    // The first opposing head pull catches the pine across the chest.
+    // Only then does the Ettin plant it in the snow for the stagger.
+    const wrench = item.look === 'enemy_la5_avalanche_ettin' && item.state === 'quarrel' &&
+      !quiet && phase < .2 && frameInfo(stand + '_strike');
     const cut = frameInfo(stand + '_open');
-    if (cut && cut.w > 0 && cut.h > 0) key = stand + '_open';
+    if (wrench && wrench.w > 0 && wrench.h > 0) key = stand + '_strike';
+    else if (cut && cut.w > 0 && cut.h > 0) key = stand + '_open';
     else if (dread) {
       const fallback = frameInfo(stand);
       if (fallback && fallback.w > 0 && fallback.h > 0) key = stand;
