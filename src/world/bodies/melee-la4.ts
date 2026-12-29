@@ -44,6 +44,23 @@ function scimitars(p: number): PictureBend['pins'] {
   return { columns: columns.length, points };
 }
 
+// EN16-1: on the raised head the long near mandible hangs lower than
+// its mate. On the dipped strike cut the two tips are nearly level.
+function mandibles(raised: boolean, close: number): PictureBend['pins'] {
+  const columns = raised ? [0, 115, 132, 145, 160, 192] : [0, 118, 135, 148, 166, 192];
+  const points = [];
+  for (const y of raised ? [0, 40, 54, 74, 95] : [0, 66, 76, 80, 95]) {
+    for (const x of columns) {
+      const side = x === columns[2] ? 1 : x === columns[3] ? -1 : 0;
+      const hinge = raised ? (y === 54 || y === 74) : (y === 76 || y === 80);
+      const curl = hinge && side ? close : 0;
+      points.push({ u: x / 192, v: y / 95, du: 5.5 * side * curl / 192,
+        dv: raised ? (64 - y) * .6 * curl / 95 : 0 });
+    }
+  }
+  return { columns: columns.length, points };
+}
+
 export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
   const jackal = item.look === 'enemy_la4_jackal_raider';
@@ -63,6 +80,7 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   // field-motion is still showing the strike cut: don't thrust again.
   const p = 1 - (item.until - sink.now) / beat[state];
   let drive: number, sag: number;
+  let jaws: PictureBend['pins'];
   if (state === 'tell') {
     const gather = ease((p - .12) / .54), set = ease((p - .68) / .32);
     if (jackal) {
@@ -72,11 +90,13 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
     } else {
       // Raise the fore-shell, then a short jaw click before the loaded hold.
       const click = ease((p - .57) / .09) - ease((p - .66) / .11);
+      if (key === 'field-la4/enemy_la4_sand_skitterer_tell') jaws = mandibles(true, click);
       drive = -.11 * gather + .068 * click + .024 * set;
       sag = .044 - .24 * gather + .074 * click + .035 * set;
     }
   } else if (state === 'strike') {
     const through = ease(2 * p), tuck = ease(2 * p - 1);
+    if (key === 'field-la4/enemy_la4_sand_skitterer_strike') jaws = mandibles(false, through - tuck);
     drive = jackal ? .08 + .09 * through - .16 * tuck : .092 + .044 * through - .11 * tuck;
     sag = jackal ? .035 - .11 * through + .16 * tuck : -.045 + .105 * through;
   } else {
@@ -89,6 +109,7 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const nip = !jackal && key === base + '_strike';
   const push = drive * h;
   return {
+    ...(jaws ? { pins: jaws } : {}),
     ...(jackal && state === 'strike' && key === 'field-la4/enemy_la4_jackal_raider_strike'
       ? { pins: scimitars(p) } : {}),
     dx: push * Math.cos(item.angle) - sag * h * Math.sin(rot),
