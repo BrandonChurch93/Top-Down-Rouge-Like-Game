@@ -710,6 +710,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   }
   const stallBody = (address: string) => stallHeads.has(address) && pages?.() === 'stable';
   const spareLooks = new Set<string>();
+  // Forge rows name the upgrade and show its price and rank separately.
+  // Keep the same grid responsive beneath its purchase and refund prompts.
+  const forgeIcons = new Set(import.meta.env.LOCAL_PLAY && behind && pages ? Object.entries(register.parts)
+    .filter(([name]) => name.startsWith('icon.stat.') || name.startsWith('icon.single.'))
+    .map(([, part]) => addressOf(part.file)) : []);
+  const forgeIcon = (address: string): boolean => {
+    if (!forgeIcons.has(address)) return false;
+    const page = pages?.();
+    return page === 'upgrades' || page === 'buy_confirm' || page === 'refund_confirm';
+  };
   // Main shares its hold with Title. Read the live page even before a new
   // hold, so the saved land's thumbnail never blocks its named Resume card.
   const resumeCard = (address: string): boolean => {
@@ -721,7 +731,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
     || resumeCard(address) || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
-    || stallBody(address)
+    || stallBody(address) || forgeIcon(address)
     || (spareLooks.has(address) && pages?.() === 'loadout')
     // Loadout already has the mounted painting and worn name. Ride Out
     // prepares its own helm; don't join the menu portrait or rider overlay.
@@ -987,7 +997,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         if (textures.has(head)) return;
         return faults.includes(head) ? body : Promise.race([body, load(io, head).then(() => textures.has(head) ? undefined : body)]);
       }
-      if (optionalArt.has(address) || resumeCard(address) || settingsIron(address) || (ornaments.has(address) && openingPage())) {
+      if (optionalArt.has(address) || resumeCard(address) || settingsIron(address) || forgeIcon(address) || (ornaments.has(address) && openingPage())) {
         void load(io, address);
         return;
       }
@@ -1015,7 +1025,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !optionalArt.has(address) && !resumeCard(address)
-      && !((settingsIron(address) || (ornaments.has(address) && openingPage())) && coming.has(address))
+      && !((settingsIron(address) || forgeIcon(address) || (ornaments.has(address) && openingPage())) && coming.has(address))
       && !(stallBody(address) && textures.has(stallHeads.get(address)!) && coming.has(address))
       && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
