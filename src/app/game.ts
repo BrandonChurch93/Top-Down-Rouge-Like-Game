@@ -3881,7 +3881,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lesson = core.ui().lesson;
     if (lesson) {
       const stick = stickOn && padAim !== null && (padAim.x !== 0 || padAim.y !== 0);
-      lesson.activeAim = thumbs.aims() !== null ? 'thumb' : thumbs.rides() !== null ? null
+      lesson.activeAim = thumbs.aims() !== null ? 'thumb' : thumbs.rides() !== null ? 'rideThumb'
         : stick ? 'stick' : byPointer ? 'mouse' : null;
     }
     riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));

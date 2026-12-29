@@ -61,7 +61,7 @@ export interface LessonFacts {
   mouseAim?: boolean;
   stickAim?: boolean;
   /** Live aim changes only the ride plate, not the steering device or card controls. */
-  activeAim?: 'stick' | 'mouse' | 'thumb' | null;
+  activeAim?: 'stick' | 'mouse' | 'thumb' | 'rideThumb' | null;
   /** Whether the danger marks wear the default palette (the setting `danger_mark_palette`): the first boss's lesson names red only then. */
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
@@ -200,6 +200,7 @@ export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
 function rideDevice(facts: LessonFacts): RideDevice {
   if (facts.activeAim === 'stick' && facts.stickAim) return 'controller';
   if (facts.activeAim === 'mouse' && facts.mouseAim) return 'keys';
+  if (facts.activeAim === 'rideThumb') return 'touch';
   if (facts.activeAim === 'thumb' && facts.secondThumb) return 'touch';
   return facts.device;
 }
@@ -235,12 +236,28 @@ function showSticks(elements: LayoutElement[]): void {
 }
 
 /** Keep the lesson's key and bounds. Pair its floating stick with a second one pointing the other way. */
-function showThumbs(elements: LayoutElement[], aiming: boolean): void {
+function showThumbs(elements: LayoutElement[], aiming: boolean, secondThumb: boolean): void {
   for (const { plate, lines } of platesOf(elements)) {
     const ride = lines.find(line => line.text_key === RIDE);
     const stick = kids(plate).filter(el => el.name.startsWith('touch icon:'));
     const trail = kids(plate).find(el => el.part === 'timer.flourish');
-    if (!plate.box || !plate.children || !ride?.box || !ride.size || !stick[0]?.box || !trail) continue;
+    if (!plate.box || !plate.children || !ride?.box || !ride.size || !trail) continue;
+    // A touchscreen PC has keycaps instead of stick art. Use their space for the same cue.
+    if (!stick[0]?.box) {
+      const keys = kids(plate).filter(el => el.name.startsWith('key cap '));
+      if (!keys[0]?.box) continue;
+      const inset = keys[0].box[0];
+      for (const key of keys) key.hidden = true;
+      trail.hidden = true;
+      ride.box = [inset, 0, plate.box[2] - 2 * inset, plate.box[3]];
+      ride.align = 'center';
+      if (secondThumb) {
+        ride.size *= 0.75;
+        ride.text = aiming ? 'Left: ride · Drag to aim' : 'Left: ride · Right: aim';
+      }
+      continue;
+    }
+    if (!secondThumb) continue;
     const half = plate.box[2] / 2;
     const [start,, diameter] = stick[0].box;
     const inset = start * 0.8;
@@ -281,7 +298,7 @@ export const bind: Binder = (elements, ctx) => {
   show(elements, due);
   if (!due?.keys.includes(RIDE)) return;
   const device = rideDevice(facts);
-  if (device === 'touch' && facts.secondThumb) showThumbs(elements, facts.activeAim === 'thumb');
+  if (device === 'touch') showThumbs(elements, facts.activeAim === 'thumb', !!facts.secondThumb);
   if (device === 'keys' && facts.mouseAim) showMouseAim(elements);
   if (device === 'controller' && facts.stickAim) showSticks(elements);
 };
