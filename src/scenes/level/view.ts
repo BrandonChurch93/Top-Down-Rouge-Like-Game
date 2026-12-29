@@ -27,7 +27,7 @@ import { queenCounter } from '../../world/queen-counter';
 import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
-import { looseDrum, paintDrumBreak, paintLooseDrum } from '../../world/loose-drum';
+import { looseDrum, paintDrumBreak, paintDrumRelease, paintLooseDrum } from '../../world/loose-drum';
 import { marshCounter, marshVent } from '../../world/marsh-counter';
 import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
 import { stepPlates } from '../../world/step-plates';
@@ -1322,6 +1322,7 @@ export class LevelView implements LevelScene {
           if (fight) {
             const head = seraphHead(fight);
             if (head) paintSeraphHead(head, asWorldSink(sink), !paintsHeadDrop(this.model.landInHand()));
+            paintDrumRelease(fight, asWorldSink(sink));
             const drum = looseDrum(fight);
             if (drum) paintLooseDrum(drum, asWorldSink(sink));
             paintDrumBreak(fight, asWorldSink(sink));
