@@ -5,6 +5,18 @@ import { HAND_STANDARD } from '../ui/flow';
 import { PRESSED } from '../ui/press-taken';
 import type { Core } from './core';
 
+function liftGlyph(page: Composed, tool: 'hold' | 'banish' | 'reroll' | 'skip', share: number): Composed {
+  if (!share) return page;
+  const part = 'icon.tool.' + tool;
+  const at = page.items.findIndex(i => i.kind === 'rect' && (i.piece?.part === part || i.piece?.part === part + '.light'));
+  const icon = page.items[at];
+  if (icon?.kind !== 'rect') return page;
+  const lift = icon.rect.height * 0.15 * share;
+  const items = page.items.slice();
+  items[at] = { ...icon, rect: { ...icon.rect, y: icon.rect.y - lift } };
+  return { ...page, items };
+}
+
 // Only move the painted glyph. Controls, captions and cached deal geometry
 // stay put, even when the player cancels halfway through the lift.
 export function toolLift() {
@@ -13,6 +25,18 @@ export function toolLift() {
   const liftTicks = 8;
   return (core: Core, page: Composed | null): Composed | null => {
     const run = core.state()?.run, hand = run?.overlay, ui = core.ui();
+    const moment = ui.handMoment;
+    if (moment?.name === 'swap' || moment?.name === 'choice') {
+      owner = undefined;
+      if (!page || ui.controllerLost || core.options().reduceMotion || (moment.by !== 'reroll' && moment.by !== 'skip')) return page;
+      // A chained Skip swaps; a closing Skip loses its tools before the
+      // choice ends. Complete the rebound within the visible portion.
+      const phase = moment.parts.swap ?? (1 - moment.parts.tools);
+      if (phase <= 0 || phase >= 1) return page;
+      const press = phase < 1 / 3;
+      const t = press ? phase * 3 : (phase * 3 - 1) / 2;
+      return liftGlyph(page, moment.by, (press ? -0.6 : 1) * Math.sin(Math.PI * t));
+    }
     if (!page || !run || hand?.kind !== 'hand' || ui.handMoment?.name !== 'rest' || core.options().reduceMotion
         || ui.controllerLost || hand.banishAsk !== null || run.gateTick < hand.inputFrom) {
       owner = undefined;
@@ -33,15 +57,8 @@ export function toolLift() {
       if (mode === 'pick') tool = undefined;
       return page;
     }
-    const part = 'icon.tool.' + tool;
-    const at = page.items.findIndex(i => i.kind === 'rect' && i.piece?.part === part);
-    const icon = page.items[at];
-    if (icon?.kind !== 'rect') return page;
     const t = progress / liftTicks;
-    const lift = icon.rect.height * 0.15 * t * t * (3 - 2 * t);
-    const items = page.items.slice();
-    items[at] = { ...icon, rect: { ...icon.rect, y: icon.rect.y - lift } };
-    return { ...page, items };
+    return liftGlyph(page, tool, t * t * (3 - 2 * t));
   };
 }
 

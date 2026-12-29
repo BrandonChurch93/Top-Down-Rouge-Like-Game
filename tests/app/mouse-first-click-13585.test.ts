@@ -78,7 +78,9 @@ it('takes the first free mouse move after keyboard Collect without a click', () 
 
 it('lifts the painted Hold icon and lowers it on cancel without moving the target', () => ride('tool'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool') {
+it('recoils the Reroll and Skip icons within the existing hand transitions', () => ride('redraw'));
+
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -126,18 +128,45 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim' || bare === 'tool') {
+    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
-      if (bare === 'tool') {
+      if (bare === 'tool' || bare === 'redraw') {
         const { xpNeed } = await import('../../src/sim/cards/xp');
         s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
         const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
         for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
+        if (bare === 'redraw') {
+          for (const tool of ['reroll', 'skip'] as const) {
+            const control = () => sink.rendered!.controls.find(k => k.id === 'run.card.tool_' + tool);
+            const icon = () => sink.rendered!.items.find(i => i.kind === 'rect'
+              && i.piece?.part.startsWith('icon.tool.' + tool) && i.alpha > 0);
+            const target = control()!.hit, base = icon()!.rect.y;
+            for (const kind of ['move', 'down', 'up'] as const) {
+              pointer(kind, cx(target), cy(target)); frame();
+            }
+            const offsets: number[] = [];
+            for (let i = 0; i < handLimit(); i++) {
+              const moment = c.ui().handMoment;
+              if (!moment || moment.name === 'rest') break;
+              const glyph = icon();
+              if (glyph) {
+                offsets.push(glyph.rect.y - base);
+                if (control()) expect(control()!.hit).toEqual(target);
+              }
+              frame();
+            }
+            expect(offsets[0], tool).toBeGreaterThan(0);
+            expect(Math.min(...offsets), tool).toBeLessThan(0);
+            expect(offsets.at(-1)!, tool).toBeGreaterThan(Math.min(...offsets));
+            if (tool === 'reroll') expect(icon()!.rect.y).toBe(base);
+          }
+          return;
+        }
         const target = button()!.hit;
         const height = () => {
           const icon = sink.rendered!.items.find(i => i.kind === 'rect' && i.piece?.part === 'icon.tool.hold');
