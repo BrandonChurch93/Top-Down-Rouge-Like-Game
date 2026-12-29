@@ -256,6 +256,10 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       // Later pieces have their own liveAt, but the arrow has already
       // left the string. Only rearm for the next whole bolt.
       const release = shot.bent?.from ?? shot.liveAt;
+      // End the short nock trace at this lock's mouth, not at the rider
+      // or the origin of a subsequent piece of the same curve.
+      it.x2 = shot.bent?.mx ?? shot.x0;
+      it.y2 = shot.bent?.my ?? shot.y0;
       if (it.state === 'strike' && now < release) it.lureNocked = true;
       if (now <= release) it.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0);
     }

@@ -43,9 +43,16 @@ export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: numbe
   // locked first chord, even when the rider crosses behind her.
   const angle = item.angle;
   const dx = h * Math.cos(angle), dy = h * Math.sin(angle);
-  const tx = gx + .16 * dx, ty = gy + .16 * dy;
-  sink.add('box', gx - .02 * dx, gy - .02 * dy, .36 * h, .033 * h, angle, 0x271727, alpha);
-  sink.add('box', gx - .02 * dx, gy - .02 * dy, .36 * h, .015 * h, angle, 0xffe3ab, alpha);
+  // Bring the wisp to the first chord on the last nocked frame. The
+  // flight painter takes over there; never advance into the lane early.
+  const start = rearm ? item.stateSince : item.until;
+  const release = (start ?? 0) + releases[item.run!]!;
+  const pass = start === undefined || sink.now === undefined || item.flags & FLAG.reduceMotion
+    ? 0 : ease(1 - (release - 1 - sink.now) / 5);
+  const tx = gx + .16 * dx + (item.x2 - gx - .16 * dx) * pass;
+  const ty = gy + .16 * dy + (item.y2 - gy - .16 * dy) * pass;
+  sink.add('box', tx - .18 * dx, ty - .18 * dy, .36 * h, .033 * h, angle, 0x271727, alpha);
+  sink.add('box', tx - .18 * dx, ty - .18 * dy, .36 * h, .015 * h, angle, 0xffe3ab, alpha);
   sink.add('diamond', tx, ty, .115 * h, .077 * h, angle, 0x47222b, alpha);
   sink.add('diamond', tx, ty, .097 * h, .06 * h, angle, 0xffb339, alpha);
   sink.add('diamond', tx, ty, .06 * h, .034 * h, angle, 0xffffd6, alpha);
@@ -122,10 +129,28 @@ export function bossBendLA7(item: WorldItem, sink: WorldSink, key: string,
       if (item.run === undefined) while (n + 1 < releases.length && t >= releases[n + 1]!) n++;
       const side = item.run === undefined ? (n % 2 ? -1 : 1) : item.arc;
       const age = t - releases[n]!;
-      if (age < 0) return bend(.38, .76, -.065, 0);
-      if (tell) return bend(.47, .81, -.07 * load + side * .065 * ease(age / flight), -.035 * load);
       const flick = 1 - ease(age / flight);
-      return bend(.38, .76, -.065 + .174 * flick, side * (.09 * flick - .028));
+      const shoulder = age < 0 ? bend(.38, .76, -.065, 0)
+        : tell ? bend(.47, .81, -.07 * load + side * .065 * (1 - flick), -.035 * load)
+        : bend(.38, .76, -.065 + .174 * flick, side * (.09 * flick - .028));
+      if (!side) return shoulder;
+      // Pivot the silver birch on the glove, not the entire veil. Both
+      // 193 × 320 cuts share the Dread bow's landmarks. Undo the mirror
+      // for the turn: left of the locked curve stays left on either face.
+      const hand = tell ? 152 : 141, wrist = tell ? 164 : 171;
+      const tip = tell ? 184 : 180, top = tell ? 70 : 58;
+      const turn = -face * side * (tell || age < 0 ? .18 : .18 * flick);
+      const c = Math.cos(turn), s = Math.sin(turn);
+      const points = [];
+      for (const y of [0, top, 118, wrist, 200, 235, 320]) {
+        for (const x of [0, 130, hand, tip, 193]) {
+          const weight = ease((x - 130) / (tip - 130)) * ease((235 - y) / 35);
+          const u = x - hand, v = y - wrist;
+          points.push({ u: x / 193, v: y / 320,
+            du: weight * ((c - 1) * u - s * v) / 193, dv: weight * (s * u + (c - 1) * v) / 320 });
+        }
+      }
+      return { ...shoulder, pins: { columns: 5, points } };
     }
     case 'M3':
       // The arch owns the disappearance and exit; only dip to the moss.

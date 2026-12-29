@@ -74,6 +74,7 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
   const locks: number[] = [], fired: number[] = [];
   let readySide = 0;
   const rearmed = new Set<number>();
+  const drawn = new Set<number>();
   for (let k = 0; k < 540 && fired.length < 3; k++) {
     s.rider.hp = s.rider.maxHp;
     const step = sim.step(k >= 356 ? [{ type: 'steer', x: STEER_GRID, y: 0 }] : []);
@@ -82,6 +83,16 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     if (!e || e.act?.card !== 'M2') continue;
     const { shots, burst } = marksmanOwn(s.boss!);
     const next = shots.find(v => v.attack === 'burst');
+    if (next && s.clock.tick + 1 === (next.bent?.from ?? next.liveAt)) {
+      const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
+      const { sink, parts } = recorder(0, s.clock.tick);
+      sink.picture = () => {};
+      fieldPainter(body.look)!(body, sink);
+      const flame = parts.find(p => p.colour === 0xffb339)!;
+      expect(flame.x).toBeCloseTo(next.x0);
+      expect(flame.y).toBeCloseTo(next.y0);
+      drawn.add(next.nth);
+    }
     if (e.act.state === 'tell' && next && s.clock.tick + 1 === next.liveAt) {
       const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
       readySide = body.facing;
@@ -109,6 +120,11 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
       if (frame !== 'field-la7/' + e.body + (lock ? '_tell' : '_strike')) return;
       expect(Math.sign(width)).toBe(side);
       (lock ? locks : fired).push(side);
+      if (shot.bent) {
+        const tip = bend!.pins!.points.find(p => p.u === (lock ? 184 : 180) / 193 &&
+          p.v === (lock ? 70 : 58) / 320)!;
+        expect(Math.sign(tip.du * width)).toBe(shot.nth === 1 ? 1 : -1);
+      }
       if (!lock && !shot.bent) {
         expect(bend!.dy * Math.cos(rot) - bend!.dx * Math.sin(rot)).toBeCloseTo(0);
         expect(bend!.dx).toBeGreaterThan(0);
@@ -143,6 +159,7 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
   expect(locks).toEqual([-1, -1, 1]);
   expect(readySide).toBe(fired[0]);
   expect(fired).toEqual(locks);
+  expect([...drawn]).toEqual([0, 1, 2]);
   expect([...rearmed]).toEqual([1, 2]);
 });
 
@@ -154,8 +171,15 @@ it('flicks the Courtier bow on each actual Lure release, reversing the middle ti
     if (f.state.boss!.pose !== 'strike') return true;
     for (const shot of marksmanOwn(f.state.boss!).shots) {
       if (shot.attack !== 'burst' || shot.bent?.from !== f.state.clock.tick || tilts.has(shot.nth)) continue;
-      expect(draw()!.dx).toBeGreaterThan(0);
-      tilts.set(shot.nth, Math.sign(draw()!.dy));
+      const bend = draw()!;
+      expect(bend.dx).toBeGreaterThan(0);
+      // Moving the entire shoulder row alone doesn't turn the birch bow.
+      const tip = bend.pins!.points.find(p => p.u === 180 / 193 && p.v === 58 / 320)!;
+      const hand = bend.pins!.points.find(p => p.u === 141 / 193 && p.v === 171 / 320)!;
+      expect(Math.hypot(hand.du, hand.dv)).toBe(0);
+      expect(Math.abs(tip.du)).toBeGreaterThan(.07);
+      expect(Math.sign(bend.dy)).toBe(-Math.sign(tip.du));
+      tilts.set(shot.nth, -Math.sign(tip.du));
     }
     return false;
   }, 'Lure Bolts end');
