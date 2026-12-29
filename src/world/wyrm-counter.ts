@@ -3,8 +3,10 @@ import { settingNumber, settingWord } from '../data/index';
 import { skylordOwn, type SkylordOwn } from '../sim/boss/skylord';
 import { HOT_SLAB_KEY, hotSlabOwn, SLAB_SHARD } from '../sim/boss/skylord-la6';
 import type { State, Vec } from '../sim/contract/index';
+import { frameInfo } from './sheets/pack';
 
-type Smoke = Pick<WorldSink, 'add' | 'now'>;
+type Smoke = Pick<WorldSink, 'add' | 'now'> & Partial<Pick<WorldSink, 'picture'>>;
+const puff = 'fx-steel/puff-1', ember = 'fx-cinder/cinder';
 const reach = settingNumber('ember_wyrm.slab_vent_range_L');
 const need = settingNumber('ember_wyrm.slab_break_hits');
 const hz = settingNumber('sim_step_hz');
@@ -20,6 +22,8 @@ function canVent(role: SkylordOwn, wyrm: Vec, block: Vec): boolean {
 function smoke(sink: Smoke, base: Vec, collar: Vec, time: number, heat: number, burst: boolean, alpha: number) {
   const steps = burst ? 18 : 11;
   const drift = burst ? 1 : .19 + .16 * heat;
+  const painted = sink.picture && frameInfo(puff);
+  const sparks = burst && sink.picture && frameInfo(ember);
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     // Even a Wyrm south of the slab must not pull the plume down into
@@ -31,10 +35,18 @@ function smoke(sink: Smoke, base: Vec, collar: Vec, time: number, heat: number, 
     const y = base.y + (burst ? dy : Math.min(0, dy)) * bend - (burst ? 3.4 : 1.8) * t * (1 - bend);
     const r = (burst ? .22 + .18 * t : .075 + .043 * heat) * (1 + .15 * curl);
     const a = alpha * (1 - .61 * t);
-    sink.add('disc', x, y, r * 1.34, r * 1.65, 0, charcoal, a * .82);
-    sink.add('disc', x, y, r, r * 1.32, 0, slag, a);
-    sink.add('disc', x - .18 * r, y, r * .58, r, 0, fire, a);
-    if (burst && i % 2 === 0) sink.add('box', x + r * curl, y, .04, .15, curl, hot, a);
+    if (painted && sink.picture) {
+      sink.picture(puff, x, y, r * 2.68, r * 3.3, 0, slag, a * .82, .5, .5);
+      sink.picture(puff, x - .18 * r, y, r * 1.16, r * 2, 0, fire, a, .5, .5);
+    } else {
+      sink.add('disc', x, y, r * 1.34, r * 1.65, 0, charcoal, a * .82);
+      sink.add('disc', x, y, r, r * 1.32, 0, slag, a);
+      sink.add('disc', x - .18 * r, y, r * .58, r, 0, fire, a);
+    }
+    if (burst && i % 2 === 0) {
+      if (sparks && sink.picture) sink.picture(ember, x + r * curl, y, .15, .04, curl - Math.PI / 2, 0xffffff, a, .5, .5);
+      else sink.add('box', x + r * curl, y, .04, .15, curl, hot, a);
+    }
   }
 }
 
@@ -87,9 +99,13 @@ export function slabCoals(state: State, solid: number, sink: Smoke): void {
   const ready = canVent(role, wyrm.pos, block);
   const left = need - slab.hits;
   const y = block.y - block.r * .72;
+  const painted = sink.picture && frameInfo(ember);
   for (let i = 0; i < left; i++) {
     const x = block.x + (i - (left - 1) / 2) * block.r * .48;
     sink.add('disc', x, y, .092, .12, .25, charcoal, 1);
-    sink.add('disc', x, y, .057, .084, .25, !ready ? slag : left === 1 ? hot : fire, 1);
+    if (painted && sink.picture) {
+      // Keep the charcoal socket legible over the slab's own molten seam.
+      sink.picture(ember, x, y, .21, .13, .25 - Math.PI / 2, !ready ? slag : left === 1 ? 0xffffff : fire, 1, .5, .5);
+    } else sink.add('disc', x, y, .057, .084, .25, !ready ? slag : left === 1 ? hot : fire, 1);
   }
 }
