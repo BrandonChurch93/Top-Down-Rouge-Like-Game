@@ -36,6 +36,8 @@ const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
 export const KEG_PART = 'fx-keg';
 const STEEL = 'fx-steel';
 const STAND = `${KEG_PART}/stand-1`;
+// Keep stand-1 cut dimensions, so sheet recovery doesn't shift the lit fuse.
+const LOB_CUT = { wL: .39, hL: .438233, ay: 1 };
 /** The two puffs of the blast's smoke: the young one and the old one (take 1; in the part's one scale by cut3.py). */
 export const KEG_PUFFS = [`${KEG_PART}/puff-1`, `${KEG_PART}/puff-2`] as const;
 const PUFF_YOUNG = KEG_PUFFS[0];
@@ -178,14 +180,24 @@ function lit(sink: WorldSink, book: FrameBook, x: number, y: number, sized: numb
  * `alone` (a sheet's measuring still): the keg's own picture and nothing else of it.
  */
 function standing(sink: WorldSink, book: FrameBook, gx: number, gy: number, lift: number, rot: number, scale: number, alone: boolean): boolean {
-  const f = book(STAND);
-  if (!f) return false;
+  const f = book(STAND) ?? LOB_CUT;
   const w = f.wL * scale, h = f.hL * scale;
   const mx = gx, my = gy - lift - (f.ay - 0.5) * h;
-  sink.picture(STAND, mx, my, w, h, rot, WHITE, 1, 0.5, 0.5);
-  if (alone) return true;
   const c = Math.cos(rot), s = Math.sin(rot);
   const at = (x: number, y: number): { x: number; y: number } => ({ x: mx + x * c - y * s, y: my + x * s + y * c });
+  if (f === LOB_CUT) {
+    const ink = edgeAndShadow().darkRgb;
+    sink.add('box', mx, my, w, h, rot, ink, 1);
+    sink.add('box', mx, my, w * .82, h * .86, rot, 0xb55f28, 1);
+    const stave = at(-.16 * w, 0);
+    sink.add('box', stave.x, stave.y, w * .18, h * .84, rot, 0xf0ae55, 1);
+    for (const side of [-1, 1]) {
+      const hoop = at(0, side * .28 * h);
+      sink.add('box', hoop.x, hoop.y, w, h * .2, rot, ink, 1);
+      sink.add('box', hoop.x, hoop.y, w * .86, h * .09, rot, 0xbac1c4, 1);
+    }
+  } else sink.picture(STAND, mx, my, w, h, rot, WHITE, 1, 0.5, 0.5);
+  if (alone) return true;
   const sized = h * KEGS.light, len = sized * KEGS.stub;
   const ux = Math.sin(KEGS.stubLean), uy = -Math.cos(KEGS.stubLean), ly = (KEGS.lidAt - 0.5) * h;
   const mid = at((ux * len) / 2, ly + (uy * len) / 2), end = at(ux * len, ly + uy * len);
@@ -208,7 +220,7 @@ export type KegLobPart = 'both' | 'keg' | 'shadow';
  * `part`: which of it is laid (KegLobPart); both where none is named. `alone` lays no shadow, whatever the part.
  */
 export function kegLob(sink: WorldSink, book: FrameBook, k: KegLob, shadowAlpha: number, alone = false, part: KegLobPart = 'both'): boolean {
-  const f = book(STAND);
+  const f = book(STAND) ?? (part === 'keg' && !alone && book('body-la1-powder-badger/lob-strike-1') ? LOB_CUT : null);
   // The other lands carry their own payloads, not the Keep's painted keg.
   // Their independently listed landing shadows still grow on the locked spot.
   if (!f && part !== 'shadow') return false;
