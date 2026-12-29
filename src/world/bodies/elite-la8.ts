@@ -141,20 +141,26 @@ export function chimeReleased(it: WorldItem): boolean {
     (it.state === 'tell' || it.state === 'strike' || chimeReforming(it));
 }
 
-// R3 of the broken recovery only. Grow the replacement from the open
-// palm on the 320 x 309 strike, never from the retired floor anchor.
-function knitStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
+// Both plain cuts release the staff for Bell-Arc. Cadence keeps it in
+// hand, at the same palm that knits the replacement in broken recovery.
+function heldStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const tell = it.state === 'tell';
+  const u = ((tell ? 119 : 133)/320-.5)*w, v = ((tell ? 155 : 164)/309-1)*h;
+  const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+  const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0);
+  const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0);
+  const height = .89*h, width = height*58/300;
+  if (it.card === cadence) {
+    sink.picture('field-la8/chime_staff', px, py, width, height, rot-.19*Math.sign(w),
+      0xffffff, 1, .5, .52);
+    return;
+  }
   if (!sink.part || sink.now === undefined || it.stateSince === undefined || it.until === undefined ||
       sink.now >= it.until || it.flags & FLAG.stunned) return;
   const t = 1 - 3*(it.until-sink.now)/Math.max(1, it.until-it.stateSince);
   if (t <= 0) return;
-  const u = (133/320-.5)*w, v = (164/309-1)*h;
-  const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
-  const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0);
-  const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0);
   const growth = it.flags & FLAG.reduceMotion ? 1 : Math.min(1, t*1.2);
-  const height = .89*h, width = height*58/300;
   sink.part('field-la8/chime_staff', px, py, width, height, rot-.19*Math.sign(w),
     0xffffff, .6+.4*growth, .5, .52, false, px-width/2, py-.52*height*growth,
     px+width/2, py+.48*height*growth);
@@ -165,7 +171,12 @@ function knitStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
 export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   if (chimeReforming(it) && key.endsWith('/enemy_la8_chime_caller_strike'))
-    return knitStaff(it, sink, x, y, w, h, rot, bend);
+    return heldStaff(it, sink, x, y, w, h, rot, bend);
+  // The veteran already carries its second bell. Include the plain
+  // strike carry into recovery until the staff-bearing idle takes over.
+  if (it.card === cadence && (key === 'field-la8/enemy_la8_chime_caller_tell' ||
+      key === 'field-la8/enemy_la8_chime_caller_strike'))
+    heldStaff(it, sink, x, y, w, h, rot, bend);
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined ||
     it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
