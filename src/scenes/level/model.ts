@@ -1367,6 +1367,8 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly hexerReleases: { id: number; at: number; x: number; y: number }[] = [];
+  private readonly hexerBeat = Math.ceil(ticksOf(behaviourAttackNumber('Raise, Summoner', 'strike_s')) / 3);
   private readonly wispOutlines = new Map<number, { x: number; y: number; r: number; at: number }>();
   private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
@@ -1673,6 +1675,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.hexerReleases.length = 0;
     this.wispOutlines.clear();
     this.glamourSteps.clear();
     this.budPuffs.length = 0;
@@ -2262,6 +2265,7 @@ export class SceneModel {
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
+    while (this.hexerReleases.length && this.hexerReleases[0]!.at + this.hexerBeat <= now) this.hexerReleases.shift();
     for (const [id, at] of this.glamourSteps) if (at < now - 1) this.glamourSteps.delete(id);
     if (worldNew) {
       const puff = budOutcome(state.boss, now, this.dueBud);
@@ -3009,6 +3013,10 @@ export class SceneModel {
       }
       case 'enemySpawned':
         if (e.form === 'regular') this.moments.spawned(e.id, e.tick, e.body, e.pos.x, e.pos.y);
+        // Raise S1 peaks at the actual birth, not on a cancelled tell or a wave arrival.
+        if (e.body === 'enemy_la2_briar_thrall' && enemyById(state, e.id)?.ai['summon']) {
+          this.hexerReleases.push({ id: this.nextEffectId++, at: e.tick, x: e.pos.x, y: e.pos.y });
+        }
         break;
       case 'eliteWithdrawn':
         this.startGoing(state, e.id, e.tick);
@@ -5595,6 +5603,14 @@ export class SceneModel {
       puff.state = b.state;
       puff.t = clamp01((now - b.at + a) / this.budPuffLife);
       if (this.reduceMotion) puff.flags = FLAG.reduceMotion;
+    }
+    // The spent warnings stay spent. Keep the release under the new feet and every Archer mark.
+    for (const pop of this.hexerReleases) {
+      const r = behaviourAttackNumber('Raise, Summoner', 'circleRadius_L');
+      if (!seen(pop.x, pop.y, r) || !lookFor('ring', 'hexerRelease', '')) continue;
+      const ring = this.item('ring', pop.id, pop.x, pop.y, r);
+      ring.look = 'hexerRelease';
+      ring.t = this.reduceMotion ? 0 : clamp01((now - pop.at + a) / this.hexerBeat);
     }
     for (const pop of this.threadPops) {
       if (!seen(pop.x, pop.y, 2 * pop.r) || !lookFor('ring', GLAMOUR_POP, '')) continue;

@@ -2131,6 +2131,12 @@ export function warning(it: WorldItem, sink: WorldSink): void {
   warningOf(it, sink, FADE.inGame);
 }
 
+/** Snap back to the promised radius, then settle without spinning the tell backwards. */
+export function hexerRelease(it: WorldItem, sink: WorldSink): void {
+  const r = it.size * (1 - (1 - SPOT.close) * it.t);
+  brokenMark({ kind: 'round', x: it.x, y: it.y, r, hole: 0 }, sink, NEUTRAL.inner, 'spot', 0, false);
+}
+
 /**
  * The row `warning` by hand, with the keys of a neutral patch's harmless fade laid (numbers.ts, FADE; the
  * mapper's row O1883): for the tests and the dev page, whatever `FADE.inGame` says (true since the lead's
