@@ -785,12 +785,12 @@ function restRows(groups: LayoutElement[][], room: number, after: LayoutElement[
  * frame's (`restack`).
  * The cards of a file keep their picture fields alike (`evenFields`).
  */
-function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, gave: Map<LayoutElement, number>, stood: Map<LayoutElement, number>, file: LayoutFile): void {
+function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<LayoutElement, number>, gave: Map<LayoutElement, number>, stood: Map<LayoutElement, number>, file: LayoutFile, lesson: LayoutElement | null): void {
   const cards = rows.filter((row) => row.hidden !== true);
   const evened = evenFields(cards, gave);
   // What a card asks of its height: what `layCard` said, less the room its field gave for the others' sake.
   const asks = (card: LayoutElement): number => (grew.get(card) ?? 0) - (evened.get(card) ?? 0);
-  if (!cards.some((row) => Math.abs(asks(row)) > HAIR)) return;
+  if (cards.length === 0 || (lesson === null && !cards.some((row) => Math.abs(asks(row)) > HAIR))) return;
   const holder = [...each(elements)].find((el) => kids(el).includes(cards[0]!));
   const beside = holder === undefined ? elements : kids(holder);
   const was = Math.max(...cards.map((row) => stood.get(row)!));
@@ -840,7 +840,10 @@ function stackCards(elements: LayoutElement[], rows: LayoutElement[], grew: Map<
   const stoodEnd = Math.max(was, ...notes.map((n) => bottom(n) - moved));
   const over = elements.filter((el) => !rows.includes(el) && el.hidden !== true && el.pin === undefined && across(el) && bottom(el) <= top + HAIR).map((el) => top - bottom(el));
   const keep = worded.length > 0 ? Math.max(0, Math.min(first - stoodEnd, ...gaps, ...over)) : 0;
-  const foot = first - keep;
+  // A pane made here (unlike a pane carried in the file) must also stop above the Collect lesson.
+  // Keep the cards' usual gap and let the last reward scroll clear of the instruction.
+  const foot = (lesson !== null && across(lesson) && boxOf(lesson)[Y]! > top + keep
+    ? Math.min(first, boxOf(lesson)[Y]!) : first) - keep;
   if (end <= foot + HAIR) return;
   // The cards ask more than the page has over its foot: a window that scrolls, from the cards' top to that foot.
   const inside = elements.filter((el) => cards.includes(el) || notes.includes(el));
@@ -1842,7 +1845,9 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // The lines of a list that are not shown give their room back to the frame.
   if (form?.list === true && !noted) closeLines(elements, rows, grew, stood);
   // A list's own window ends on the last thing it shows; on a file that holds no chest its frame stands centred in its room.
-  if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file); else restack(elements, rows, grew, stood, form?.list === true ? { centred: chestOn(file.elements) === null } : null);
+  const reserved = collectDue && file.shape === 'upright_phone' && summaryMoment(state, overlay) === SUMMARY_PLAIN
+    ? layFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]) : null;
+  if (form !== null && !form.list) stackCards(elements, rows, grew, gave, stood, file, reserved); else restack(elements, rows, grew, stood, form?.list === true ? { centred: chestOn(file.elements) === null } : null);
 
   // Redraw: absent when not bought (LR21); its count is the charges left; dim with the reason's line (exact-rules D6).
   const owned = state.meta.start.purchases.chestRedraw;
@@ -1872,7 +1877,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // The plate of Collect's lesson, when the summary's rows stand where they stay: as far from Collect as the
   // lessons' file of the family and Text size lays it.
   if (collectDue) {
-    const plate = layFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]);
+    const plate = reserved ?? layFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]);
     if (plate !== null) {
       /** What of the chest stands on the page beside the plate: shown, not pinned, with words of the text table. */
       const others = elements.filter((el) => el !== plate && el.hidden !== true && el.pin === undefined && el.box !== undefined && hasTableWords(el));
