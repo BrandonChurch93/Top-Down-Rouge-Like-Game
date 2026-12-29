@@ -1,5 +1,38 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { settingNumber } from '../../data/settings';
+
+// G3 before the giant sheets arrive. Separate the bronze head at the
+// glove with repeated UV seams: no stretched triangles across the tabard.
+function breakerPoint(item: WorldItem, key: string, w: number, h: number, rot: number): PictureBend | undefined {
+  const base = 'field-la8/enemy_la8_dawn_lancer';
+  // Grip, blade bounds and point on each 192x127 painting.
+  const cut = key === base ? [116, 45, 33, 55, 190, 40] as const
+    : key === base + '_tell' ? [117, 63, 53, 72, 190, 61] as const
+    : key === base + '_strike' ? [124, 70, 62, 82, 188, 76] as const : undefined;
+  if (!cut || !w || !h) return;
+  const [grip, row, top, bottom, tip, end] = cut;
+  const sx = w/192, sy = h/127;
+  // Undo the field lean and signed scale before turning the blade. During
+  // travel it stays high; on contact its target is the ring, not the feet.
+  const aim = item.angle - rot;
+  const planted = item.state === 'slam' || item.state === 'recovery';
+  const length = planted ? settingNumber('enemy_giant_hurt_radius_L') : (tip-grip)*Math.abs(sx);
+  const dx = length*Math.cos(aim) - (planted ? (grip-96)*sx : 0);
+  const dy = length*Math.sin(aim) - (planted ? (row-127)*sy : 0);
+  const normal = Math.sign(w)/Math.max(.001, Math.hypot(dx,dy));
+  const points = [];
+  for (const [j,y] of [0, top, top, bottom, bottom, 127].entries()) {
+    for (const [i,x] of [0, grip, grip, 192].entries()) {
+      const blade = i >= 2 && (j === 2 || j === 3);
+      const along = (x-grip)/(tip-grip), across = (y-row-along*(end-row))*sy;
+      points.push({ u: x/192, v: y/127,
+        du: blade ? (along*dx-across*dy*normal)/w - (x-grip)/192 : 0,
+        dv: blade ? (along*dy+across*dx*normal)/h - (y-row)/127 : 0 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 4, points } };
+}
 
 function ease(t: number): number {
   const p = Math.max(0, Math.min(1, t));
@@ -54,6 +87,10 @@ function giantRoll(item: WorldItem, t: number, w: number, h: number, rot: number
  * the Flanker's moving front is already the simulation's body position. */
 export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.form === 'giant' && item.look === 'enemy_la8_giant_dawn_lancer' && item.card === 'G3' &&
+      (item.state === 'tell' || item.state === 'strike' || item.state === 'slam' || item.state === 'recovery') &&
+      item.deadAt === undefined && !(item.flags & (FLAG.stunned | FLAG.leaving)))
+    return breakerPoint(item, key, w, h, rot);
   const wheel = item.card === 'Cut-in, Pack Flanker';
   if (item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
