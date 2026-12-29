@@ -575,7 +575,9 @@ describe('the painter (R5)', () => {
     }));
     const resident = new Set(tags.map(name => addressOf(COMMITTED.parts[name]!.file)));
     let ready = false;
+    let repaint!: () => void;
     const kit: Kit = { ...kitWith(COMMITTED, () => ready),
+      watch: redraw => { repaint = redraw; return () => {}; },
       texture: address => ready || resident.has(address) ? textures.get(address) : undefined,
       ask: () => { throw Error('Unexpected request'); } };
     const painter = new paint.ScreenPainter(kit);
@@ -585,7 +587,10 @@ describe('the painter (R5)', () => {
     painter.show(page, null, null);
     expect(painter.root.children.map(child => child.label)).toEqual(tags);
     expect(painter.root.children.every(child => child.alpha === 0.5)).toBe(true);
+    painter.show(page, null, null, [], true);
     ready = true;
+    repaint();
+    expect(painter.root.children.map(child => child.label)).toEqual(tags);
     painter.show(page, null, null);
     expect(painter.root.children.map(child => child.label)).toEqual(plates);
     painter.destroy();
