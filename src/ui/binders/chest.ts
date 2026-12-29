@@ -1724,6 +1724,13 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
   const spare = spareGold(overlay);
+  // Collect credits the base first, then overflow. The HUD floors the running balance, not each
+  // reward: a fraction from an earlier coin can cross a whole gold during either credit.
+  const before = state.gold.collected;
+  const afterBase = before + credited(state, chest?.baseGold ?? 0);
+  const afterCollect = afterBase + credited(state, spare);
+  const shownGold = Math.floor(afterCollect) - Math.floor(before);
+  const shownOverflow = Math.floor(afterCollect) - Math.floor(afterBase);
   // The ranks the chest brings: the summary's cards, and the show's risers, tiles and cards. A chest with a change
   // ready has no place before the choice, so it brings none yet (addendum 030, rule 6).
   const rewards = rewardsOf(state, overlay);
@@ -1736,7 +1743,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // end: the whole where the items stand locked or as cards (chest_lock_in, the peaks), nothing counted before.
   const moving = byKey(elements, KEY_SKIP).length > 0;
   const part = !moving ? 1 : show !== null ? (show.gold ?? 0) : tiles || rows.length > 0 ? 1 : 0;
-  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: coins((credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) * part) };
+  if (chest) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: coins(shownGold * part) };
 
   // The war chest's own gold (exact-rules D1: war_chest_gold is added to its base gold), on the files that hold its pill.
   for (const pill of [...each(elements)].filter((el) => find(kids(el), (k) => k.text_key === KEY_WAR) !== null && !kids(el).some((k) => find([k], (d) => d.text_key === KEY_GOLD) !== null))) {
@@ -1748,7 +1755,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
   for (const note of notes) {
-    if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: coins(credited(state, spare)) };
+    if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: coins(shownOverflow) };
   }
   // The rows, each with the lines of the rank it brings; then the rows that changed their height are taken up.
   const form = formOf(rows);
