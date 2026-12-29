@@ -686,13 +686,18 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * no tick (neither `from` nor `flown`: a state shown by hand) the way is the line from the place it was to
  * its head and the tail is whole; where those two places meet as well, no way is told and the shot is drawn
  * round (`roundShot`).
- * NOT TOLD by the item, so not drawn: the ease from the bow's mouth (no height of the mouth on a shot's item:
- * it is born at the flight height over its ground point). WHICH missile it is the item says since the contract's
+ * Without a measured muzzle the shot starts at flight height over its ground point.
+ * WHICH missile it is the item says since the contract's
  * ct86 (WorldItem.by): use the shooter's painted piece where the pack holds it (THROWN, FIGURES,
  * thrownShot). Unlisted shooters and missing pieces keep the arrow.
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
+    // Keep Single Bolt starts at the feet in the simulation. Project the
+    // painted S1 stock (body-la1-brigand-crossbowman/release.json) along
+    // the locked ray, leaving the shadow on the swept disc.
+    if (item.by === 'enemy_la1_brigand_crossbowman' && item.state === 'singleBolt')
+      return { travelled: item.flown, way: item.angle, muzzle: { forward: .3604, up: .3753 } };
     // Sun-Fan S1: the horn bow's grip is 1 L above the feet and .30 L
     // beyond the first swept centre. Settle onto each ray, not the rider.
     if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1')
