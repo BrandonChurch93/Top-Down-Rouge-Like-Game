@@ -841,10 +841,11 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   const command = want.some(g => COMMAND_BODIES.has(g));
   for (const group of here.groups.keys()) {
     if (group === KEEP_RESCUE || (group === KEEP_COMMAND && command) || FIELD_ANIMATIONS.includes(group)) continue;
-    // A body entering a staged fight now belongs to that stage. Join an
-    // in-flight load below instead of retaining a second retry clock.
+    // A staged fight decodes its own kept bytes. Don't let a stalled
+    // live request from the previous level hold the next ride open.
     if (plan) {
       const pending = liveLine(here, group);
+      if (pending?.coming && !here.loaded.has(group) && plan.early.includes(group)) here.loaded.drop(group);
       if (pending) here.live?.retries.delete(pending);
     }
     if (want.includes(group)) continue;
