@@ -60,9 +60,8 @@ interface Arrow extends JsonObject {
  * arrow at the nearest marked foe again, as the Longbow's spare arrows go at the nearest again; the nearest
  * foes are aimed at only when no marked foe is in reach. To undo: the list `aims` gives.
  */
-function aims(f: Fire, marks: Mark[]): Enemy[] {
-  const at = f.state.rider.pos;
-  const candidates = aimable(f.state);
+function aims(f: Fire, marks: Mark[], at: Vec = f.state.rider.pos, taken: readonly number[] = []): Enemy[] {
+  const candidates = aimable(f.state).filter(e => !taken.includes(e.id));
   const marked = nearestFirst(candidates.filter((e) => marks.some((m) => m[0] === e.id)), at, num('aim_reach_strongest_L'));
   return marked.length > 0 ? marked : nearestFirst(candidates, at, num('aim_reach_nearest_L'));
 }
@@ -94,12 +93,14 @@ function loose(f: Fire, arrows: Arrow[], marks: Mark[]): boolean {
 }
 
 /** One tick of an arrow's flight. False when the arrow is spent. */
-function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
-  // PICK (BALANCE-weapons.md l.1122, "home on marked foes (turning up to 360 deg a second), else on the
-  // nearest", says nothing of the end of the homing): an arrow homes on the foe it was loosed at, marked or
-  // nearest, while that foe stands and the arrow has not hit it; a mark that ends in the flight does not free
-  // it; after that it flies straight on. To undo: what this `if` asks of the foe.
-  const t = liveTarget(f, a.target);
+function fly(f: Fire, a: Arrow, quiver: [number, number][], marks: Mark[]): boolean {
+  // If prey falls before contact, seek from the shaft, not the moving saddle.
+  // After a successful hit the remaining pierce continues straight.
+  let t = liveTarget(f, a.target);
+  if (!t && !a.taken.includes(a.target)) {
+    t = aims(f, marks, a, a.taken)[0];
+    if (t) a.target = t.id;
+  }
   if (t !== undefined && !a.taken.includes(t.id) && dist(t.pos, a) > 0) {
     const off = wrap(atan2(t.pos.y - a.y, t.pos.x - a.x) - a.heading);
     a.heading += Math.max(-a.turn, Math.min(a.turn, off));
@@ -200,7 +201,7 @@ function tick(f: Fire): void {
   }
   // Quiver's hits on one foe in one volley: pairs of volley and foe, kept while an arrow of that volley flies.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));
-  f.own['arrows'] = arrows.filter((a) => fly(f, a, quiver)) as Json;
+  f.own['arrows'] = arrows.filter((a) => fly(f, a, quiver, marks)) as Json;
   f.own['quiver'] = quiver;
   // THE CIRCLE OF A MARK, for the scene (src/sim/contract/types.ts, WeaponShape.what; the effects painter's ask of
   // Dec 9, 2026, 6:33 PM MT, by the lead's fx26 of 3:23 PM MT and fx29 of 6:26 PM MT; BALANCE-weapons.md l.1122,
