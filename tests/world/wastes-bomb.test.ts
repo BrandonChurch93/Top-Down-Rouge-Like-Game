@@ -1,10 +1,53 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import type { WorldSink } from '../../src/contracts/world';
 import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { chainBlast } from '../../src/sim/boss/bombardier-la4';
 import { wastesBomb } from '../../src/world/wastes-bomb';
 import { hazardById, roleFixture, tick, untilPhase } from '../sim/boss/role-helpers';
 import { rollOf } from '../../src/scenes/level/kegs';
 import { item, recorder } from './marks/raster';
+
+it('carries the painted clod to its landing and crops the beetle out of both planted sizes', () => {
+  const sign = chainBlast();
+  const { state } = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', true, sign.land);
+  const packs = ['common', 'la4'].map(p => JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);
+  const pictures: Parameters<WorldSink['picture']>[] = [];
+  const sink: WorldSink = { ...recorder().sink, picture: (...args) => { pictures.push(args); } };
+  const paint = (look: string, size: number, t: number) => {
+    pictures.length = 0;
+    const obj = item('burst', { look, x: 4, y: 2, x2: -2, y2: 2, size, t });
+    expect(wastesBomb(state, obj, sink)).toBe(true);
+    const shells = pictures.filter(([name]) => name.includes('cinder_dung_roller'));
+    expect(shells).toHaveLength(2);
+    const great = look === 'great_barrel';
+    for (const [name, x, y, , height, , , , , ay, , cut] of shells) {
+      expect(name).toBe((great ? 'field-la4-dread/' : 'field-la4/') + 'enemy_la4_cinder_dung_roller_tell');
+      expect(1 - cut!).toBeCloseTo((great ? 86 : 58) / 235);
+      expect(ay).toBeCloseTo(1 - cut!);
+      if (look === 'keg_lob') {
+        expect(x).toBeCloseTo(t === 1 ? 4 : 1);
+        if (t === 1) expect(y).toBeCloseTo(2);
+        else expect(y).toBeLessThan(2);
+      } else {
+        expect(x).toBeCloseTo(4);
+        expect(y).toBeCloseTo(2 - size * .22 * (great ? .81 : .34));
+        expect(height * ay!).toBeCloseTo(size * .22);
+      }
+    }
+    expect(shells[0]![5] - shells[1]![5]).toBeCloseTo(Math.PI);
+  };
+  try {
+    for (const pack of packs) hold(pack);
+    paint('keg_lob', 1.4, .5);
+    paint('keg_lob', 1.4, 1);
+    paint('keg_set', 1.5, .5);
+    paint('great_barrel', 3.5, .5);
+  } finally {
+    for (const pack of packs) drop(pack);
+  }
+});
 
 it('shows the live Cinder Bowl front up to the landing ring and removes it on interrupt', () => {
   const sign = chainBlast();

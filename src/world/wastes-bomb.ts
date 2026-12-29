@@ -58,6 +58,25 @@ function bowlShell(sink: WorldSink, dread: boolean, x: number, y: number, r: num
   }
 }
 
+// Bo1 and Bo3 are loose clods even in the stronger fight. Reserve the
+// fire-crowned cut for Bo4's larger stone, clear of its three rim fuses.
+function clod(sink: WorldSink, x: number, y: number, r: number, turn: number, great: boolean, time: number): void {
+  if (!frameInfo((great ? 'field-la4-dread/' : 'field-la4/') + 'enemy_la4_cinder_dung_roller_tell')) {
+    cinder(sink, x, y, r, turn, great, time);
+    return;
+  }
+  const smoke = 'fx-steel/puff-1';
+  if (!great && frameInfo(smoke)) {
+    for (let i = 0; i < 3; i++) {
+      const t = (time * 1.4 + i / 3) % 1;
+      const span = r * (.32 + .3 * t);
+      sink.picture(smoke, x + Math.sin(t * 6) * r * .18, y - r * (.92 + .88 * t),
+        span, span, 0, SLATE, .65 * (1 - t), .5, .5);
+    }
+  }
+  bowlShell(sink, great, x, y, r, turn, 0, time);
+}
+
 export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const fight = state.boss;
   if (it.kind !== 'burst' || it.form === 'shadow' || fight?.stage !== 'fight' ||
@@ -68,7 +87,7 @@ export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   if (look === 'keg_lob') {
     const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
     const p = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
-    cinder(sink, p.x, p.y, size * .21 * p.scale, still ? 0 : p.rot, false, time);
+    clod(sink, p.x, p.y, size * .21 * p.scale, still ? 0 : p.rot, false, time);
   } else if (look === 'keg_roll') {
     const band = state.hazards.find(h => h.id === it.id && h.phase === 'live')?.shape;
     if (band?.kind !== 'box' || !band.w) return true;
@@ -90,7 +109,7 @@ export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   } else if (look === 'keg_set' || look === 'great_barrel') {
     const great = look === 'great_barrel', r = size * .22;
     sink.add('disc', x, y, r * 1.23, r * .47, 0, COAL, .56);
-    cinder(sink, x, y - r * (great ? .81 : .34), r, great ? 0 : it.id, great, time);
+    clod(sink, x, y - r * (great ? .81 : .34), r, great ? 0 : it.id, great, time);
   } else if (look === 'keg_blast' || look === 'great_burst') {
     // Only Bo2's own single Heavy tick breaks the stone. Neither a
     // neighbouring lob nor the lingering dust owns another contact.
