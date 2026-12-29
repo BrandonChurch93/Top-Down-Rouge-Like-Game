@@ -122,13 +122,22 @@ export function outriderFacts(): OutriderFacts {
 interface OutriderItem {
   readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
   readonly size: number; readonly t: number; readonly flags?: number;
+  readonly state?: string | undefined;
 }
 interface Point { readonly x: number; readonly y: number }
 
 /** Where the ribbon ties: on the pennant's staff top over the Outrider, and as high over the standard's foot (PICK O1, O2). */
-export function outriderTies(item: Pick<OutriderItem, 'x' | 'y' | 'x2' | 'y2' | 'size'>): { pennant: Point; standard: Point } {
+export function outriderTies(item: Pick<OutriderItem, 'x' | 'y' | 'x2' | 'y2' | 'size' | 'state'>): { pennant: Point; standard: Point } {
   const lift = item.size * OUTRIDER.staffTop;
-  return { pennant: { x: item.x, y: item.y - lift }, standard: { x: item.x2, y: item.y2 - lift } };
+  const standard = { x: item.x2, y: item.y2 - lift };
+  // The ribbon stays slack even after the surviving Jackal starts chasing again.
+  // Tip its staff away from the Khan only while the broken flank holds its feet.
+  if (item.state === 'paused') {
+    const staff = lift - item.size * OUTRIDER.staffFoot;
+    const side = item.x < item.x2 ? -1 : 1;
+    return { pennant: { x: item.x + side * .8 * staff, y: item.y - lift + .4 * staff }, standard };
+  }
+  return { pennant: { x: item.x, y: item.y - lift }, standard };
 }
 
 function rgb(word: string): number { return parseInt(word.replace('#', ''), 16); }
@@ -196,7 +205,8 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
     // on the painter's first sheet of Dec 11, 2026, and was dropped for this one. A `tri` is as long as its first
     // scale from its foot to its point and as broad as its second at its foot (src/scenes/level/shapes.ts).
     const staff = item.size * (OUTRIDER.staffTop - OUTRIDER.staffFoot);
-    if (staff > 0) sink.add('box', item.x, item.y - item.size * (OUTRIDER.staffTop + OUTRIDER.staffFoot) / 2, staff, facts.ribbonL * OUTRIDER.wood, -HALF_TURN / 2, p.dark, 1);
+    const foot = item.y - item.size * OUTRIDER.staffFoot;
+    if (staff > 0) sink.add('box', (item.x + P.x) / 2, (foot + P.y) / 2, staff, facts.ribbonL * OUTRIDER.wood, Math.atan2(P.y - foot, P.x - item.x), p.dark, 1);
     const cy = P.y + facts.pennantHighL / 2;
     sink.add('tri', P.x, cy, facts.pennantHighL + 2 * p.out, facts.pennantLongL + 2 * p.out, HALF_TURN / 2, p.dark, 1);
     sink.add('tri', P.x, cy, facts.pennantHighL, facts.pennantLongL, HALF_TURN / 2, p.bronze, 1);
