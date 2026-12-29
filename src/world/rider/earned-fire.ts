@@ -1,5 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
+import { aurochsLegs } from './aurochs-fire';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number,
   angle: number, ax: number, ay: number, tint?: number, alpha?: number) => void;
@@ -104,6 +105,7 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const rake = running ? .62 : 1.21;
   const legs = rank === 3 && (part === 'ride-mount_sabre_cat' ? catLegs[key]
     : part === 'ride-mount_war_wolf' ? wolfLegs[key]
+    : part === 'ride-mount_aurochs' ? aurochsLegs[key]
     : part === 'ride-mount_wingless_drake' && drakeLegs[key]);
   if (legs && flare) {
     legs.forEach(([x, y, kneeX, kneeY], i) => {
