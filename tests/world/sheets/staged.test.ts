@@ -109,6 +109,7 @@ const TURNS = 12;
 const settle = async (): Promise<void> => { for (let i = 0; i < TURNS; i += 1) await new Promise((done) => { setTimeout(done, 0); }); };
 
 it.each([
+  ['Blackwood', 'la2', 'briar_thrall'],
   ['Wastes', 'la4', 'sand_skitterer'],
   ['Frostpeak', 'la5', 'frost_draugr'],
   ['Citadel', 'la6', 'ash_thrall'],
