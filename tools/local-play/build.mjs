@@ -110,9 +110,16 @@ for (const row of assets.split('\0').filter(Boolean)) {
   copyFileSync(src, file);
 }
 process.env.VITE_REVIEW_COPY = '0';
+// holdAllBars always requests both sets for every window and text size
+// before the first step. Keep the other screens lazy by family and device.
+function playerLayout(id) {
+  const group = layoutScript(id);
+  return group && /-(?:hud|boss_bar)$/.test(group) ? 'layouts-ride-bars' : group;
+}
 await build({
   root,
   envDir: false,
+  define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
   plugins: [{
     name: 'local-play-only',
@@ -120,7 +127,7 @@ await build({
       // Keep each screen's layouts with their packed data rather than making
       // a separate request per pose. Leave live game initialization to Vite:
       // the other groups expect the replay entry to import the rules first.
-      config.build.rollupOptions.output.codeSplitting = { groups: [{ name: layoutScript, priority: 5 }] };
+      config.build.rollupOptions.output.codeSplitting = { groups: [{ name: playerLayout, priority: 5 }] };
     },
     transformIndexHtml: {
       order: 'pre',
