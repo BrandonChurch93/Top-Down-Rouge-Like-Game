@@ -62,8 +62,8 @@ import type { State } from '../sim/contract/index';
 import { radialOf } from './compose';
 import type { Radial } from './compose';
 import type { LayoutElement } from './layouts';
-import { referenceSize } from './window-rule';
-import type { WindowLayout } from './window-rule';
+import { pinnedRect, referenceSize } from './window-rule';
+import type { Pin, WindowLayout } from './window-rule';
 
 /** The middle of a length: half of it. */
 const HALF = 2;
@@ -177,5 +177,43 @@ export function reviveGround(elements: readonly LayoutElement[], pivot: State['r
     outline.push({ ...piece, bleed: true, box: [x + u * scale, y + v * scale, w * scale, h * scale],
       ...(piece.stroke_w === undefined ? {} : { stroke_w: piece.stroke_w * scale }) });
   }
-  return [...outline, ...moved];
+  return [...outline, ...clearFallen(moved, outline, lay, cover)];
+}
+
+/** At the south wall the lower phone panel can land on the rider. Keep the
+ * frozen field still; use the space below the gear strip when it is clearer. */
+function clearFallen(elements: LayoutElement[], outline: LayoutElement[], lay: WindowLayout, cover: number): LayoutElement[] {
+  if (lay.family !== 'upright_phone') return elements;
+  const panel = elements.find(el => el.name === 'FALLEN panel');
+  const crest = panel?.children?.find(el => el.name === 'FALLEN panel head crest')?.box;
+  if (!panel?.box || !crest) return elements;
+  const [x, y, width, height] = panel.box as [number, number, number, number];
+  const frame = pinnedRect(lay, { x, y, width, height }, 'centre');
+  const origin = (lay.heightPx - referenceSize(lay.family).height * cover) / 2;
+  const top = origin + cover * Math.min(...outline.map(el => el.box![1]!));
+  const bottom = origin + cover * Math.max(...outline.map(el => el.box![1]! + el.box![3]!));
+  const sealTop = frame.y + crest[1]! * lay.pxPerUnit;
+  if (sealTop >= bottom) return elements;
+
+  let strip = lay.safe.y;
+  for (const el of elements) {
+    if (!el.box || !el.pin?.startsWith('top')) continue;
+    const [x, y, width, height] = el.box as [number, number, number, number];
+    const rect = pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+    strip = Math.max(strip, rect.y + rect.height);
+  }
+  const dy = strip - sealTop;
+  if (top - (frame.y + frame.height + dy) <= sealTop - bottom) return elements;
+  // Move before composition so the two hit areas travel with their paint.
+  // The dim bleeds in cover units; its clear hole stays fixed on the rider.
+  return elements.map(el => {
+    if (!el.box || el.pin !== 'centre') return el;
+    const shift = dy / (el.bleed ? cover : lay.pxPerUnit);
+    const box = [...el.box];
+    box[1] = box[1]! + shift;
+    if (!el.hold) return { ...el, box };
+    const hold = [...el.hold];
+    hold[1] = hold[1]! - shift;
+    return { ...el, box, hold };
+  });
 }
