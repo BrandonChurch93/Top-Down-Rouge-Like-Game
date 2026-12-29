@@ -2032,10 +2032,9 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     diskHead(card, r, layer(into, n.edge, 1), layer(into, n.palette.bright, 1), w);
     cinderFall({ ...it, line: undefined, edges: undefined }, into);
   }
-  // A charging corpse or crossing foe can hide the entire low splash.
-  // Restore just that impact, never the fill or rim, over a covered disk.
-  // The rider and the same terrain cuts still take precedence.
-  if (!spent && it.card === CINDER_FALL && it.form === 'live' && card.kind === 'round' && boxes.length) {
+  // Gems and kill effects cover the feet without registering a body box.
+  // Restore only the unspent splash above them, still cut by rider and terrain.
+  if (!spent && it.card === CINDER_FALL && it.form === 'live' && card.kind === 'round') {
     const rider = sink.riderBox?.();
     const hole = rider && boxHole(rider.x0, rider.y0, rider.x1, rider.y1);
     const by = hole ? [...cuts, lessOf(sidesOf(hole))] : cuts;
