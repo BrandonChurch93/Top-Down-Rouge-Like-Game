@@ -293,6 +293,35 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     expect((await saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
   });
 
+  it.each([false, true])('Retry with a tab claim only repairs the damage shown before reset (changed: %s)', async changed => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    const key = keysOf('account')[1]!;
+    store.kept.set(key, 'interrupted copy');
+    door.failWrites = true;
+    const page = await openPage(door, web.tab());
+    expect(page.saves.local()).toBe('invalid');
+    expect((await page.saves.reset()).saved).toBe(false);
+    await page.saves.changeAccount(draft => { draft.gold = 21; });
+    if (changed) store.kept.set(key, 'different contents');
+    const before = whole(store.kept);
+    door.failWrites = false;
+    const retry = await page.saves.retry();
+    if (changed) {
+      expect(retry).toEqual({ saved: false, why: 'moved' });
+      expect(web.holder()).toBeNull();
+      expect(whole(store.kept)).toEqual(before);
+      expect(page.saves.account().gold).toBe(21);
+    } else {
+      expect(retry).toEqual({ saved: true });
+      page.tab.end();
+      const next = await openPage(store.door(), web.tab());
+      expect(next.saves.local()).toBe('loaded');
+      expect(next.saves.account().gold).toBe(21);
+    }
+  });
+
   it('Load saved releases its claim on a late read failure without writing the paused ride on hide', async () => {
     const store = lastingStore();
     const web = browser();

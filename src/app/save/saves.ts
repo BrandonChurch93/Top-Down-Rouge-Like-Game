@@ -566,12 +566,11 @@ export function createSaves(options: SavesOptions): Saves {
    * store's token alone and has no line on a holder whose name holds none; the lead's ruling of 9:01 AM MT,
    * Dec 4, on A7 of tests/app/save/old-build-check.mjs): the taking's own choice, by the taking's own code.
    */
-  async function accountShown(holder: string | null): Promise<{ kept: Kept | null; torn: boolean }> {
+  async function accountShown(holder: string | null): Promise<{ kept: Kept | null; torn: Placed[] }> {
     const at = await accountUnder(accountName(holder));
     const none = at.kept === null && at.torn.length === 0;
-    if (!none || tabs === undefined || holder === token || accountName(holder) === KEY.account) return { kept: at.kept, torn: at.torn.length > 0 };
-    const would = await accountBefore(holder, takingCount(holder));
-    return { kept: would.kept, torn: would.torn.length > 0 };
+    if (!none || tabs === undefined || holder === token || accountName(holder) === KEY.account) return at;
+    return accountBefore(holder, takingCount(holder));
   }
 
   // A browser without tab coordination may still have a named profile from a
@@ -724,13 +723,10 @@ export function createSaves(options: SavesOptions): Saves {
         return 'moved';
       }
     }
-    // A text that does not read whole where no record does, on a page that did not find the store so at its
-    // last reading (`held`): the profile there is another than the one this page knew, were it none (row
-    // O3130; exact-rules l.135, H9: "Invalid or future-version local data is not auto-replaced"). Without this
-    // line a page that knew no profile read "none" on both sides, took the store, and its next write of the
-    // account lay over a damaged copy. The return to the saved profile then reads it and shows its view.
-    // UNDO: this one line; tests/app/unread-save-turned-damaged.test.ts turns red in its second clause.
-    if (found.kept === null && found.torn && !held) return 'moved';
+    // A confirmed repair releases the write hold but only for the damage
+    // the player saw. A takeover can move the copies, preserving their order.
+    if (found.kept === null && (found.torn.length !== accountFragments.length ||
+      found.torn.some((at, i) => at.text !== accountFragments[i]))) return 'moved';
     // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
     // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
     const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
@@ -855,6 +851,7 @@ export function createSaves(options: SavesOptions): Saves {
   let held = false;
   let unread: Json | undefined;
   let accountKept: Kept | null = null;
+  let accountFragments: string[] = [];
   let runKept: Kept | null = null;
   /** What memory holds and the store does not yet. */
   let accountDirty = false;
@@ -973,6 +970,7 @@ export function createSaves(options: SavesOptions): Saves {
         accountKept = await mine.write(body, now.kept === null ? null : accountKept);
         wrote = true;
       }
+      accountFragments = [];
       if (body === accountBody()) accountDirty = false;
       // The first account under a token name: the plain name says so from here on (addendum 021, rule 7).
       if (first && tabs !== undefined) await move();
@@ -1226,6 +1224,7 @@ export function createSaves(options: SavesOptions): Saves {
     let nextLocal: LocalAccount = 'new';
     let nextUnread: Json | undefined;
     let nextAccountKept: Kept | null = null;
+    let nextFragments: string[] = [];
     let nextRideKept: Kept | null = null;
     let nextRun: RunRead = { kind: 'none' };
     let dirty = false;
@@ -1243,7 +1242,8 @@ export function createSaves(options: SavesOptions): Saves {
       const found = await accountShown(holder);
       nextAccountKept = found.kept;
       if (found.kept === null) {
-        nextLocal = found.torn ? 'invalid' : 'new';
+        nextFragments = found.torn.map(at => at.text);
+        nextLocal = nextFragments.length > 0 ? 'invalid' : 'new';
       } else {
         const wrapper = parseJson(found.kept.body);
         const inner = isObject(wrapper) ? wrapper['account'] : undefined;
@@ -1303,6 +1303,7 @@ export function createSaves(options: SavesOptions): Saves {
     held = local === 'invalid' || local === 'newer' || local === 'unreachable';
     unread = nextUnread;
     accountKept = nextAccountKept;
+    accountFragments = local === 'unreachable' ? [] : nextFragments;
     runKept = nextRideKept;
     accountDirty = dirty;
     runPending = null;
@@ -1731,6 +1732,7 @@ export function createSaves(options: SavesOptions): Saves {
           // With no account under a token name the plain name says nothing either (addendum 021, rule 7).
           if (accountName(token) !== KEY.account) await slot(guarded, KEY.account).clear();
           accountKept = null;
+          accountFragments = [];
           local = 'new';
           return done;
         } catch (e) {
@@ -1761,7 +1763,7 @@ export function createSaves(options: SavesOptions): Saves {
           // needs that choice so Open can offer recovery rather than an endless Retry.
           try {
             const found = await accountShown(await storedHolder());
-            if (found.kept !== null || found.torn) {
+            if (found.kept !== null || found.torn.length > 0) {
               if (tabs !== undefined && !(await tabs.claim.take())) await standAside('moved');
               else standChanged();
               return not('moved');

@@ -85,6 +85,51 @@ it.each(['new', 'damaged', 'named', 'same count', 'before next autosave'])(
   },
 );
 
+it.each(['retry', 'autosave', 'named reset'])('keeps a confirmed repair of the same damaged account on %s', async action => {
+  const { kept, store, saves, allow } = browser(true);
+  const named = action === 'named reset';
+  if (named) await store.write('claim', '1-old');
+  const keys = keysOf(named ? 'account.1-old' : 'account');
+  await store.write(keys[0]!, 'first fragment');
+  await store.write(keys[1]!, 'other fragment');
+  const initial = new Map(kept);
+  expect(await saves.open()).toMatchObject({ local: 'invalid', status: 'cannotSave' });
+  expect((await (named ? saves.reset() : saves.confirmImport(imported))).saved).toBe(false);
+  expect(kept).toEqual(initial);
+  expect(saves.changed()).toBe(false);
+
+  allow();
+  const result = action === 'autosave' ? await saves.changeAccount(a => { a.gold++; }) : await saves.retry();
+  expect(result).toEqual({ saved: true });
+  const again = createSaves({ door: store });
+  expect(await again.open()).toMatchObject({ local: 'loaded', status: 'saved' });
+  expect(again.account().gold).toBe(named ? 0 : action === 'autosave' ? 78 : 77);
+});
+
+it.each(['fragment changed', 'fragment missing', 'fragments swapped', 'newer account'])('protects damage changed after the repair decision: %s', async change => {
+  const { kept, store, saves, allow } = browser(true);
+  const [a, b] = keysOf('account');
+  await store.write(a!, 'first fragment');
+  await store.write(b!, 'second fragment');
+  expect((await saves.open()).local).toBe('invalid');
+  expect(await saves.confirmImport(imported)).toEqual({ ok: true, saved: false });
+  if (change === 'fragment changed') await store.write(b!, 'another fragment');
+  else if (change === 'fragment missing') await store.remove(b!);
+  else if (change === 'fragments swapped') {
+    await store.write(a!, 'second fragment');
+    await store.write(b!, 'first fragment');
+  } else {
+    const account = { ...wallet(123), account_schema_version: rules.accountVersion + 1 };
+    await slot(store, 'account').write(JSON.stringify({ account, active_run: null }), null);
+  }
+  const changed = new Map(kept);
+  allow();
+  expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+  expect(saves.exportCode()).toBe(imported);
+  expect(kept).toEqual(changed);
+  expect((await saves.open()).local).toBe(change === 'newer account' ? 'newer' : 'invalid');
+});
+
 it('saves temporary earnings if the readable wallet has not changed', async () => {
   const { store, saves, allow } = browser(true);
   await store.write('claim', '1-stale');

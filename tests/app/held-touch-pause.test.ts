@@ -5,6 +5,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { settingNumber } from '../../src/data/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
+import { addHazard } from '../../src/sim/contract/index';
+import { reviveSingle } from './save/review-codes';
 import type { Composed } from '../../src/ui/compose';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
@@ -55,7 +57,7 @@ afterEach(() => {
   sink.shown = sink.rendered = null;
 });
 
-async function ride() {
+async function ride(withRevive = false) {
   expect(COMMITTED_FAULTS).toEqual([]);
   let axis: number | null = null;
   vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => axis === null ? [] : [
@@ -79,6 +81,7 @@ async function ride() {
   const disk = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(disk) });
   await saves.open();
+  if (withRevive) await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -202,6 +205,42 @@ it.each(['card:0', 'run.chest.not_now'])('interrupted recipe choice: %s waits fo
     finger(1, 'pointermove', 480 - lean, 918);
     finger(3, 'pointermove', 1450 + lean, 800 - lean);
     frame();
+    expect({ steer: current().x < 0, aim: s.rider.faceToldDir?.x }).toEqual({ steer: true, aim: 1 });
+  } finally { game.destroy(); }
+});
+
+it('graphics loss on Rise revives once and accepts fresh drags from both held thumbs', async () => {
+  const { game, c, frame, tap, finger, current, zero, lean } = await ride(true);
+  try {
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800 - lean);
+    frame();
+    const s = c.state()!;
+    expect(s.rider.faceToldDir?.y).toBeLessThan(0);
+    s.rider.hp = 1;
+    addHazard(s, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
+      shape: { kind: 'circle', ...s.rider.pos, r: 10 }, liveAt: s.clock.tick, endAt: s.clock.tick + 300, once: false, own: {} });
+    const rise = () => game.controls().find(k => k.id === 'run.revive.rise' && k.enabled);
+    for (let i = 0; i < handLimit() && !rise(); i++) frame();
+    const button = rise()!;
+    for (const type of ['pointerdown', 'pointerup']) finger(2, type, button.x + button.width / 2, button.y + button.height / 2);
+    expect(c.riseOwed()).toBe(true);
+    sink.change('lost');
+    frame();
+    expect(game.screen().id).toBe('pause');
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    await tap('run.pause.resume');
+    await game.draw();
+    frame(); frame();
+    expect(game.screen().id).toBe('post_revive');
+    expect(current()).toEqual(zero);
+    expect(s.rider.faceTold).toBeUndefined();
+    finger(1, 'pointermove', 480 - lean, 918);
+    finger(3, 'pointermove', 1450 + lean, 800 - lean);
+    frame();
+    expect(s.stats.rises).toBe(1);
     expect({ steer: current().x < 0, aim: s.rider.faceToldDir?.x }).toEqual({ steer: true, aim: 1 });
   } finally { game.destroy(); }
 });
