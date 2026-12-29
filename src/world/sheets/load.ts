@@ -290,18 +290,18 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * NOT decoded, until `add`. A kept group whose file does not come is named in `failed`. With no `keep`, or
  * where it answers null, nothing is kept and every sheet is loaded by the engine's loader, as before.
  */
-export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null): Promise<LoadedPack> {
+export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null, manifest?: Promise<PackJson | null>): Promise<LoadedPack> {
   if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
   if (tally) { tally.asked += 1; if (tally.bytes) tally.bytes.blind += 1; }
   let said = false;
   const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; if (tally.bytes) tally.bytes.blind -= 1; } };
-  return bringPack(pack, base, mipmaps, pick, tally, listed, keep).finally(listed);
+  return bringPack(pack, base, mipmaps, pick, tally, listed, keep, manifest).finally(listed);
 }
 
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
-async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null): Promise<LoadedPack> {
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
-  const json = await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
+  const json = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
     if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
     return answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
   });
