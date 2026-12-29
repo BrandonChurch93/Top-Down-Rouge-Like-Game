@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { paintNumbers } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
 import { gateStrike } from '../../../src/world/marks/strike-gate';
@@ -26,6 +30,10 @@ it.each(['V2', 'V4'])('%s projects steel only inside the moving contact, behind 
   expect(parts).toHaveLength(0);
   const stop = lock.endAt!;
   untilStep(f, 'strike', code);
+  const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
+  const key = code === 'V2' ? 'body-la1-castellan-vane/p1-v2-strike-2' : 'body-la1-castellan-vane/p3-v4-strike-2';
+  const frame = pack.frames[key]!;
+  const cut = { ...pack, frames: { [key]: frame } };
   const depths = new Set<number>();
   while (f.state.clock.tick < stop) {
     const item = mark()!;
@@ -58,6 +66,36 @@ it.each(['V2', 'V4'])('%s projects steel only inside the moving contact, behind 
         expect(Math.abs(side)).toBeLessThan(across);
       }
     }
+    const tipX = point.x + .5 * point.sx * hx / half;
+    const tipY = point.y + .5 * point.sx * hy / half;
+    let heads = 0;
+    const draw: PictureSink = { ...sink, part(name, px, py, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+      heads++;
+      expect(name).toBe(key);
+      expect(px).toBeCloseTo(tipX);
+      expect(py).toBeCloseTo(tipY);
+      expect(rot).toBeCloseTo(Math.atan2(hy, hx));
+      const crop = [frame.w * (ax! + (x0 - px) / sx), frame.h * (ay! + (y0 - py) / sy),
+        frame.w * (ax! + (x1 - px) / sx), frame.h * (ay! + (y1 - py) / sy)].map(Math.round);
+      expect(crop).toEqual(code === 'V2' ? [291, 30, 346, 74] : [201, 38, 246, 65]);
+      expect(py - y0 > y1 - py).toBe(code === 'V2');
+      const along = ((px - x) * hx + (py - y) * hy) / half;
+      expect(along + x0 - px).toBeGreaterThan(-half);
+      expect(along + x1 - px).toBeLessThan(half - Math.min(w.pale, half / 2));
+      expect(Math.max(py - y0, y1 - py)).toBeLessThan(across);
+    } };
+    parts.length = 0;
+    hold(cut);
+    try {
+      gateStrike(item, card, draw, n, w);
+      expect(heads).toBe(1);
+      expect(parts).toHaveLength(0);
+      gateStrike(item, card, cutSink(draw, lessOf([[1, 0, tipX]]), .001), n, w);
+      expect(heads).toBe(1);
+    } finally { drop(cut); }
+    parts.length = 0;
+    gateStrike(item, card, draw, n, w);
+    expect(parts.some(p => p.shape === 'tri')).toBe(true);
     tick(f);
   }
   expect(depths.size).toBeGreaterThan(1);
