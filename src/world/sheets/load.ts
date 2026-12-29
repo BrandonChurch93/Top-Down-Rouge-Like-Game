@@ -190,8 +190,8 @@ export interface LoadedPack {
    * (b) (ii): "the files of the lords group are FETCHED at the levels start as today and only DECODED when
    * asked, so that nothing goes over the network in mid ride"). Each sheet file of the group is asked of the
    * net once and held as its bytes (a Blob): plain memory of the file's own size, no picture, nothing for the
-   * card. From then on `add(group)` decodes from those bytes and asks the net for nothing, as often as the
-   * group comes and goes (`drop` keeps them), and `again` reads them too. Answers true once every file is
+   * card. From then on `add(group)` reuses those bytes, replacing only files the bitmap decoder found
+   * unreadable. `drop` keeps the files, and `again` reads them too. Answers true once every file is
    * held (at once where they are); false where `forget` or `release` came first. Rejects where a file did not
    * come: nothing of the group is held then, and the call may be made again. Twice at once is one fetch.
    * `tally` counts the files asked for, each as it answers, and their bytes whole at the answer.
@@ -442,7 +442,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   let released = false;
   /** The groups whose files are kept packed (`keep`), the bytes held by the sheet's place, and the keepings on their way. */
   const keepers = new Set<string>();
-  const packed = new Map<number, Blob>();
+  // Keep the retry tied to the URL that supplied these bytes, even if a
+  // different load has already repaired the same file since then.
+  type KeptFile = { bytes: Blob; retry?: () => void };
+  const packed = new Map<number, KeptFile>();
   // The base knight and seated weapon poses already passed through a
   // compressed download. Keep it for offline restoration only on adoption.
   const riderBytes = new WeakMap<Texture, Blob>();
@@ -454,7 +457,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
    * loadTextures: a bitmap of the file's Blob, an ImageSource of it with `premultiply-alpha-on-upload`, a
    * Texture of that source), with this pack's own words (linear, the mipmaps asked for, the sheet's `repeat`).
    */
-  const decode = async (i: number, bytes: Blob): Promise<Texture> => {
+  const decode = async (i: number, bytes: Blob, unreadable?: () => void): Promise<Texture> => {
     const { ImageSource } = await import('pixi.js');
     const pending = createImageBitmap(bytes);
     // Download time does not count against decoding. A late bitmap belongs
@@ -462,7 +465,13 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const until = performance.now() + QUIET_MS;
     const picture = await bounded(pending, () => {
       void pending.then(shut, () => {});
-    }, () => until);
+    }, () => until).catch((error: unknown) => {
+      // A timeout, offline event or temporary allocation failure is not
+      // evidence of bad bytes. Let the next attempt reuse those offline.
+      if (error instanceof DOMException && (error.name === 'InvalidStateError' || error.name === 'EncodingError'))
+        unreadable?.();
+      throw error;
+    });
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
@@ -472,8 +481,6 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     own.add(sheet);
     return sheet;
   };
-  /** Whether a sheet is decoded from kept bytes: they are held, and the browser makes bitmaps. */
-  const fromBytes = (i: number): boolean => packed.has(i) && typeof createImageBitmap === 'function';
   /** The counts that wait for a sheet on its way, by the sheet's place, each with the bytes of the sheet it has been told of: each is told once that the sheet has answered. */
   const flight = new Map<number, Map<Tally, number>>();
   /** The bytes the list names of a sheet; null where it names none (a list made by another hand). */
@@ -566,7 +573,12 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
-      if (fromBytes(i)) return decode(i, packed.get(i)!);
+      const file = packed.get(i);
+      if (file && typeof createImageBitmap === 'function') return decode(i, file.bytes, () => {
+        if (!kept() || packed.get(i) !== file) return;
+        packed.delete(i);
+        file.retry?.();
+      });
       const run = sheetOf(i);
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
@@ -595,7 +607,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       slots[i] = sheet;
       const bytes = riderBytes.get(sheet);
       if (bytes) {
-        packed.set(i, bytes);
+        packed.set(i, { bytes });
         riderBytes.delete(sheet);
       }
     });
@@ -642,13 +654,14 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const coming = new Map<string, Promise<boolean>>();
   const failed: string[] = [];
   /** One sheet's file as its bytes, counted as one file asked and come, its bytes whole at the answer (a file that failed has answered). */
-  const bytesOf = (i: number, count: Tally | null): Promise<Blob> => {
+  const bytesOf = (i: number, count: Tally | null): Promise<KeptFile> => {
     const size = sizeOf(i);
     if (count) { count.asked += 1; if (count.bytes) { if (size === null) count.bytes.blind += 1; else count.bytes.asked += size; } }
     const over = (): void => { if (count) { count.come += 1; if (count.bytes && size !== null) count.bytes.come += size; } };
-    const run = download(urls[i]!, (answer) => {
+    const { src, retry } = sheetAttempt(urls[i]!);
+    const run = download(src, async (answer) => {
       if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
-      return answer.blob();
+      return { bytes: await answer.blob(), retry };
     });
     void run.then(over, over);
     return run;
@@ -661,9 +674,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     let run = keeping.get(group);
     if (!run) {
       const mine: Promise<boolean> = Promise.all(at.map((i) => (packed.has(i) ? Promise.resolve(packed.get(i)!) : bytesOf(i, count)))).then((got) => {
-        if (keeping.get(group) === mine) keeping.delete(group);
         // forgotten, or the pack released, while they came: these bytes are no one's
-        if (released || !keepers.has(group)) return false;
+        if (keeping.get(group) !== mine) return false;
+        keeping.delete(group);
         at.forEach((i, k) => packed.set(i, got[k]!));
         return true;
       }, (e: unknown) => { if (keeping.get(group) === mine) keeping.delete(group); throw e; });
@@ -759,7 +772,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         if (on) return on;
         const sheet = slots[i]!;
         // a sheet whose file is kept comes again from its bytes: the net is asked for nothing
-        const kept = packed.get(i);
+        const kept = packed.get(i)?.bytes;
         const { src, retry } = sheetAttempt(urls[i]!);
         let downloaded = false;
         const file = kept ? Promise.resolve(kept) : download(src, (answer) => {
