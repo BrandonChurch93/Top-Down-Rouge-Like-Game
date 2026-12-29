@@ -13,7 +13,7 @@ import { mixRgb } from './colour';
 import { chestOver } from './looter';
 import { FLASH, flashFrom } from './flash';
 import { glassForBody, glassStands, holdEndAt, iceTint, iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, HIT_LOOK, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { ELITE_CLASS, HIT_LOOK, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, stepHz, veteranRing } from './plan';
 import { sightOver } from './sight';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -320,7 +320,29 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // a body turned to its heading faces and turns by the way of its act; any other by the item's facing
     const heading = body.turned === true ? headingOf(item.angle) : null;
     const facing = heading ? heading.facing : item.facing;
-    const rot = pose.tilt * facing + (heading ? heading.rot : 0);
+    // EN1-2: the stone hound loads nose-down, not back like a raised axe.
+    const cut = body.part === 'body-la1-gargoyle-hound' && item.form === 'regular' &&
+      item.card === 'Cut-in, Pack Flanker';
+    const rot = (cut && pose.clip === 'windup' ? -pose.tilt : pose.tilt) * facing + (heading ? heading.rot : 0);
+    if (cut && !frozen && !(item.flags & (FLAG.stunned | FLAG.reduceMotion)) &&
+        (pose.clip === 'strike' || key === 'recovery-1') && frames('fx-pulse/streak')) {
+      if (pose.clip === 'strike') {
+        // A short wake behind the feet, never a preview of the lane.
+        const length = Math.min(.52, (item.speed ?? 0) * pose.t / stepHz());
+        if (length > 0) sink.picture('fx-pulse/streak', gx, gy, length, .12, item.angle, 0xeadabe, .8, 1, .5);
+      } else {
+        // Both foreclaws scuff on R1 only. The stop can be short of the
+        // intended intercept, so use the paw positions on the landing key.
+        const t = keyShareOf(body.clips, item.card, pose);
+        for (const side of [-1, 1]) {
+          const angle = item.angle + side * 1.18;
+          const paw = side < 0 ? .26 : .08;
+          const spread = .2 + .32 * t;
+          sink.picture('fx-pulse/streak', gx + facing * paw + spread * Math.cos(angle),
+            gy + spread * Math.sin(angle), .23, .085, angle, 0xffda8b, 1 - t, 1, .5);
+        }
+      }
+    }
     // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
     const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
