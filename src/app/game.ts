@@ -4128,13 +4128,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
-    // The final flight still draws card hits over the aim zone. A fresh
-    // second thumb can start there, but never across a queued hand swap.
-    if (e.pointerType === 'touch' && under?.id.startsWith('card:') && p.x >= win.width / 2
-        && stick.pointer !== null && thumbs.aims() === null && core.ui().handMoment?.name === 'choice'
-        && closingPick() && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
-      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
-      return;
+    // The last pick is committed, but the outgoing cards still cover both
+    // stick zones. Keep the first drag in either order, never on a hand swap.
+    if (e.pointerType === 'touch' && under?.id.startsWith('card:')
+        && core.ui().handMoment?.name === 'choice' && closingPick()) {
+      const right = p.x >= win.width / 2;
+      if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
+                : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
+        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        return;
+      }
     }
     // A departing card can still cover the left stick. Once the pick is
     // committed, a fresh ride-zone landing replaces only the old rider.

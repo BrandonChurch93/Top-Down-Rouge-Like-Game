@@ -66,7 +66,8 @@ vi.mock('../../../src/ui/paint', async () => {
 });
 
 
-it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut', 'aim after card detail', 'aim after giant Collect'])(
+it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut',
+  'aim after card detail', 'steer on departing card', 'aim first on departing card', 'aim after giant Collect'])(
   'contact lifetime at physical fit: %s', async route => {
   const width = 1024;
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -169,6 +170,33 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
         .toEqual([true, null, null, 'ipad']);
     };
     live();
+    const card = (position: number) => sink.shown!.controls.find(k => k.id === 'card:' + position && !k.unseen)!.hit;
+    if (route === 'steer on departing card' || route === 'aim first on departing card') {
+      const { xpNeed } = await import('../../../src/sim/cards/xp');
+      state.field.gems.push({ id: 1, xp: xpNeed(state.xp.level), tier: 1, pos: { ...state.rider.pos } });
+      for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
+      const tick = state.clock.tick, pick = card(1);
+      for (const kind of ['down', 'up'] as const) {
+        send(kind, 2, pick.x + pick.width / 2, pick.y + pick.height / 2);
+        frame();
+      }
+      expect(c.ui().handMoment?.name).toBe('choice');
+      const aimFirst = route === 'aim first on departing card';
+      if (aimFirst) {
+        const right = card(2), x = right.x + right.width / 2, y = right.y + right.height - 8;
+        send('down', 4, x, y);
+        send('move', 4, x, y - 70);
+      }
+      const left = card(0), x = left.x + left.width / 2, y = left.y + left.height - 8;
+      const rider = aimFirst ? 3 : 4;
+      send('down', rider, x, y);
+      send('move', rider, x - 80, y);
+      for (let n = 0; n < handLimit() && state.clock.tick === tick; n++) frame();
+      live();
+      expect([state.clock.tick, state.stats.cards, state.rider.steer.x]).toEqual([tick + 1, 1, -1000]);
+      if (aimFirst) expect(state.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+      return;
+    }
     send('down', 2, 170, 620);
     frame();
     send('move', 2, 248, 620);
@@ -187,7 +215,6 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
       state.field.gems.push({ id: 1, xp: xpNeed(state.xp.level), tier: 1, pos: { ...state.rider.pos } });
       for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
       const tick = state.clock.tick;
-      const card = (position: number) => sink.shown!.controls.find(k => k.id === 'card:' + position && !k.unseen)!.hit;
       const over = (kind: Parameters<typeof send>[0], position: number) => {
         const hit = card(position);
         send(kind, 3, hit.x + hit.width / 2, hit.y + hit.height / 2);
