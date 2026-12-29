@@ -52,7 +52,7 @@ import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-
 import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
 import { firstHit, solidsOf } from '../../sim/contract/index';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
-import { censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
+import { caughtChainOf, censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
@@ -5471,8 +5471,9 @@ export class SceneModel {
     // bodies over it): right over the kegs' shadows, by their own reason. To undo: move this one call.
     this.haulChains(state, now, a, seen);
     const returning = spentHaulOf(state, now, a);
-    if (returning && lookFor(KEG_KIND, KEG_CHAIN, '')) {
-      const { id, x, y, x2, y2, half } = returning;
+    const remnant = returning ?? caughtChainOf(state, now + a);
+    if (remnant && lookFor(KEG_KIND, KEG_CHAIN, '')) {
+      const { id, x, y, x2, y2, half } = remnant;
       const chain = this.item(KEG_KIND, id, x, y, half);
       chain.look = KEG_CHAIN;
       chain.x2 = x2;

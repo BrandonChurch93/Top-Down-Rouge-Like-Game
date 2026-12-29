@@ -280,6 +280,8 @@ export type SnagOwn = {
   hauls: number;
   snags: number;
   snagged: Tick;
+  /** Fraction along the locked lane where the barding caught the links. */
+  snagAt?: number;
   /** The files of the last call of helpers (l.117), as `calls` laid them; none after a call that laid none. */
   files: CalledFile[];
 };
@@ -314,16 +316,16 @@ export function snagTheChain(): Signature<BombardierSeams> {
    * his hand and the censer. PICK (l.113 names no part of the knight): his middle, a point; a knight who
    * stops on the chain and rides on has crossed it on the tick he leaves it, one who turns back has not.
    */
-  function crossed(haul: Hauling, rider: Vec): boolean {
+  function crossing(haul: Hauling, rider: Vec): number | null {
     const was = across(haul, haul.px, haul.py);
     const is = across(haul, rider.x, rider.y);
     const side = Math.sign(is.off);
-    let hit = false;
+    let hit: number | null = null;
     if (side !== 0 && haul.side !== 0 && side !== haul.side) {
       // Where the way from the last look meets the chain's line: at the last look itself if he stood on it.
       const share = was.off === 0 ? 0 : was.off / (was.off - is.off);
       const along = was.along + (is.along - was.along) * share;
-      hit = along >= 0 && along <= haul.length;
+      if (along >= 0 && along <= haul.length) hit = along / haul.length;
     }
     if (side !== 0) haul.side = side;
     haul.px = rider.x + 0;
@@ -431,13 +433,15 @@ export function snagTheChain(): Signature<BombardierSeams> {
           return;
         }
         if (tick >= haul.liveAt) return;
-        if (!crossed(haul, state.rider.pos)) return;
+        const at = crossing(haul, state.rider.pos);
+        if (at === null) return;
         // "The haul is cancelled before its lane goes live (cleared, no damage)" (l.113).
         spend(state, haul.id);
         own.haul = null;
         own.owed = true;
         own.snags += 1;
         own.snagged = tick;
+        own.snagAt = at;
         sayMoment(ctx, body, CLANK, GRUNT);
       },
 

@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../contracts/world';
 import { kitCardNumber } from '../data/index';
 import type { PictureSink } from '../scenes/level/table';
 import type { BossFight, State } from '../sim/contract';
+import { stepHz } from '../sim/contract/ticks';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { chainOf, snagOwn, SNAG_KEY } from '../sim/boss/bombardier-la8';
 import { haulChain } from './effects/haulchain';
@@ -9,6 +10,20 @@ import { FLAG } from './sheets/words';
 
 const BEARER = 'enemy_la8_smoke_chain_bearer';
 const links = haulChain();
+
+// Hold only the caught length through the first pitch. The spent lane
+// stays gone and the free rider cannot drag the line sideways.
+export function caughtChainOf(state: State, now: number) {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.open || !fight.own[SNAG_KEY]) return null;
+  const { snagged, snagAt } = snagOwn(fight);
+  if (snagAt === undefined || now < snagged || now - snagged >= .18 * stepHz()) return null;
+  const body = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
+  if (!body) return null;
+  const { x0, y0, x1, y1 } = bombardierOwn(fight).roll;
+  return { id: body.id, x: x0 + (x1 - x0) * snagAt, y: y0 + (y1 - y0) * snagAt,
+    x2: body.pos.x, y2: body.pos.y, half: kitCardNumber('Bo2', 'Tell', 'wide_L') / 2 };
+}
 
 // A hit spends the once-only hazard, not the pull. Follow the surviving
 // travel clock without restoring its danger paint. A snag or revive clears it.
