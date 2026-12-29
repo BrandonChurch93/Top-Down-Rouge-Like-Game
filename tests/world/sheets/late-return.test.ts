@@ -26,7 +26,8 @@ it('a cancelled add completing after retry leaves the carded replacement’s res
   const frame = common.frames[key]!;
   const manifest = { ...common, sheets: [common.sheets[frame.sheet]!], frames: { [key]: { ...frame, sheet: 0 } } };
   vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
-  vi.stubGlobal('fetch', async () => ({ ok: true, blob: async () => new Blob() }));
+  const fetch = vi.fn(async (_url: string) => ({ ok: true, blob: async () => new Blob() }));
+  vi.stubGlobal('fetch', fetch);
   vi.stubGlobal('ImageData', class {});
   const blank = { close: vi.fn() };
   const returns: ((picture: typeof blank) => void)[] = [];
@@ -64,6 +65,7 @@ it('a cancelled add completing after retry leaves the carded replacement’s res
     returns[0]!(fresh);
     await Promise.all([current, joined]);
     expect(second.source.resource).toBe(fresh);
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/late/common/' + manifest.sheets[0]!.file + '?retry=1']);
     expect(second.source.update).toHaveBeenCalledOnce();
     expect(fresh.close).not.toHaveBeenCalled();
     expect(stale.source.resource.close).toHaveBeenCalledOnce();

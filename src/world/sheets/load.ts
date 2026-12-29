@@ -129,6 +129,16 @@ function download<T>(url: string, read: (response: Response) => Promise<T>, prog
 // Pixi owns the fetch and shares its promise by URL. A timed-out attempt needs a
 // distinct successor: unloading the pending URL would itself wait for the download.
 const retries = new Map<string, number>();
+// A fresh URL that got a sheet onto the card must also bring it back.
+// A late failure cannot advance a different attempt's cache key.
+function sheetAttempt(url: string) {
+  const attempt = retries.get(url) ?? 0;
+  const src = attempt ? `${url}?retry=${attempt}` : url;
+  const retry = (): void => {
+    if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
+  };
+  return { attempt, src, retry };
+}
 const holdSheet = (url: string): void => { holders.set(url, (holders.get(url) ?? 0) + 1); };
 /** One load lets a sheet go: true where no other holds it (the sheet is the engine's to unload). */
 const letSheet = (url: string): boolean => {
@@ -509,14 +519,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const openingLand = watchStarter && openFields.some(field => field.pack === pack);
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
-    const attempt = retries.get(url) ?? 0;
+    const { attempt, src, retry } = sheetAttempt(url);
     const group = json.sheets[i]!.group;
-    const src = attempt ? `${url}?retry=${attempt}` : url;
     const common = watchStarter && pack === 'common' &&
       (group === undefined || (!attempt && group.startsWith('fx-') && first.includes(group)));
-    const retry = (): void => {
-      if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
-    };
     // Ride can overtake the title warm. Join it before starting a cold
     // request, but never reuse an interrupted or truncated response.
     const warm = !attempt && handoff?.get(url);
@@ -753,11 +759,15 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         if (on) return on;
         const sheet = slots[i]!;
         // a sheet whose file is kept comes again from its bytes: the net is asked for nothing
-        const file: Promise<Blob> = packed.has(i) ? Promise.resolve(packed.get(i)!) : download(urls[i]!, (answer) => {
-          if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not load again (${answer.status}).`);
+        const kept = packed.get(i);
+        const { src, retry } = sheetAttempt(urls[i]!);
+        let downloaded = false;
+        const file = kept ? Promise.resolve(kept) : download(src, (answer) => {
+          if (!answer.ok) throw new Error(`The sheet ${src} did not load again (${answer.status}).`);
           return answer.blob();
         });
         const mine: Promise<void> = file.then(async (bytes) => {
+          downloaded = !kept;
           // The download has finished, but a decoder interrupted by context
           // loss may never answer. Retry only that sheet from the same bytes.
           const pending = createImageBitmap(bytes);
@@ -793,6 +803,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         }, (e: unknown) => {
           if (returning.get(i) === mine) {
             returning.delete(i);
+            // Unreadable 200 responses can stick in the browser cache.
+            // Don't rotate on an offline request or a kept bitmap failure.
+            if (downloaded) retry();
             if (!failedRestore.has(i)) {
               failedRestore.add(i);
               visibility?.(i, failedRestore);
