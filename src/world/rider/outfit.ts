@@ -118,7 +118,7 @@ export class RiderOutfit {
     const plate = armour[id];
     const dye = dyes[look?.Dyes ?? ''];
     const fabric = ridingFabric(look?.['Horse Cloth']);
-    if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric || this.starter !== starter) this.clear();
+    if (this.plate !== plate || this.dye !== dye || this.fabric !== fabric || this.starter !== starter) this.clearClothes();
     if (this.starter !== starter) this.drop = loadDrop(starter);
     this.starter = starter;
     if (this.plate !== plate) this.helmet = plate ? loadPlate(id) : undefined;
@@ -127,16 +127,18 @@ export class RiderOutfit {
     this.fabric = fabric;
   }
 
+  warmBell(id: 'thunder_bell' | 'evolved_doom_bell'): void {
+    const name = 'rider/' + id;
+    if (this.bells.has(name) || typeof Image === 'undefined') return;
+    const image = new Image();
+    this.bells.set(name, { image });
+    image.src = 'assets/items/' + id + '.webp';
+  }
+
   frame(name: string, original: Texture | null): Texture | null {
     if (name === 'rider/thunder_bell' || name === 'rider/evolved_doom_bell') {
-      if (typeof Image === 'undefined') return null;
-      let bell = this.bells.get(name);
-      if (!bell) {
-        bell = { image: new Image() };
-        bell.image.src = 'assets/items/' + name.slice('rider/'.length) + '.webp';
-        this.bells.set(name, bell);
-      }
-      if (!bell.image.complete || !bell.image.naturalWidth) return null;
+      const bell = this.bells.get(name);
+      if (!bell?.image.complete || !bell.image.naturalWidth) return null;
       return bell.texture ??= new Texture({ source: new ImageSource({ resource: bell.image }), label: name });
     }
     // Virtual cuts share the base sheet and its lifetime. Cache them like
@@ -201,6 +203,10 @@ export class RiderOutfit {
   clear(): void {
     for (const bell of this.bells.values()) bell.texture?.source.unload();
     this.bells.clear();
+    this.clearClothes();
+  }
+
+  private clearClothes(): void {
     // Pooled sprites and cut windows can still reference a previous source.
     for (const copy of this.copies.values()) copy.dressed.source.unload();
     this.copies.clear();

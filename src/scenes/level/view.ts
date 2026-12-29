@@ -914,6 +914,15 @@ export class LevelView implements LevelScene {
   }
 
   tick(state: State, events: readonly SimEvent[]): void {
+    // A pick can start the first peal immediately. Use the hand's reading
+    // time for the base picture, then keep the evolution ready for Collect.
+    const hand = state.run.overlay;
+    if (state.build.weapons.some(w => w.item === 'thunder_bell')) {
+      this.outfit.warmBell('thunder_bell');
+      this.outfit.warmBell('evolved_doom_bell');
+    } else if (hand?.kind === 'hand' && hand.cards.some(c => c.item === 'thunder_bell')) {
+      this.outfit.warmBell('thunder_bell');
+    }
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;
     this.model.tick(state, events);
