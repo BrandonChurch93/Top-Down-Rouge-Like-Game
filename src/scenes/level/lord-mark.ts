@@ -19,7 +19,10 @@ const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
 const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
 const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
-const faultRise = ticksOf(lordNumber('F5. Glass Faults, The Winter Sovereign', 'live_s'));
+const faults = 'F5. Glass Faults, The Winter Sovereign';
+const faultRise = ticksOf(lordNumber(faults, 'live_s'));
+const faultTell = ticksOf(enemyCardNumber(faults, 'Tell', 'time_s'));
+const needleTell = ticksOf(enemyCardNumber(needles, 'Tell', 'time_s'));
 const crown = 'F7. Crown of Rime, The Winter Sovereign';
 const crownTell = ticksOf(enemyCardNumber(crown, 'Tell', 'time_s'));
 const crownCollapse = ticksOf(lordNumber(crown, 'outerOff_s'));
@@ -85,15 +88,18 @@ function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
 export function setLordMark(it: DrawItem, h: Hazard, now?: number, firstSeen?: number): void {
   it.lordMark = true;
   if (h.card === 'B3' && h.shape.kind === 'circle') breathClock(it, h, now, h.tellAt ?? firstSeen);
-  // The cast clock starts at wrist drop. Keep the sight closed during
-  // descent, but time the impact and breaking ice from contact with snow.
-  if (h.card === 'F2' && h.shape.kind === 'circle') {
-    it.liveAt = h.liveAt + needleHit;
-    it.endAt = h.liveAt + needleEnd;
+  // Wrist drop and staff tap start the motions, not the damage. Finish
+  // the spokes and glass seams at contact. Keep F5's extended endAt
+  // through the F2 overlap; only the needles break before cast end.
+  const needle = h.card === 'F2' && h.shape.kind === 'circle';
+  if (needle || (h.card === 'F5' && h.shape.kind === 'box')) {
+    it.liveAt = h.liveAt + (needle ? needleHit : faultRise);
+    if (needle) it.endAt = h.liveAt + needleEnd;
+    if (h.phase === 'tell' && now !== undefined) {
+      const from = h.tellAt ?? h.mark?.from ?? h.liveAt - (needle ? needleTell : faultTell);
+      it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+    }
   }
-  // The staff tap ends the tell, but both ridges ignite only at breakthrough.
-  // Keep the actual endAt: the live hold carries across the next F2 warning.
-  if (h.card === 'F5' && h.shape.kind === 'box') it.liveAt = h.liveAt + faultRise;
   if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
   // Each pair locks together, but the fronts have separate ignitions and cutoffs.
   if ((h.card === 'A7' && h.mark?.kind === 'cone.front') || (h.card === 'A3' && h.mark?.kind === 'ring.front')) {
