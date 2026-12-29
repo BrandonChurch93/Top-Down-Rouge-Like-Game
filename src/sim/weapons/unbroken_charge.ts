@@ -30,19 +30,12 @@ function rideClock(f: Fire, couchFrom: number): number {
 
 type ParentCast = JsonObject & { form: 'base' | 'evolved' };
 
-function finishParents(f: Fire, cooldown: number): void {
+function finishParents(f: Fire): void {
   const lance = f.own['pendingThrust'] as ParentCast | undefined;
   if (lance) {
     const live = finishThrust({ ...f, id: 'knight_lance', key: 'lance', prefix: 'w', own: lance,
       sourceForm: lance.form, evolved: lance.form === 'evolved' });
     if (!live) delete f.own['pendingThrust'];
-    else if (f.own['nextAt'] === undefined) {
-      // A thrust still in progress consumes this cast. Keep its elapsed
-      // cooldown fraction rather than immediately jabbing the same foe again.
-      const next = lance['nextAt'] as number, start = lance['startAt'] as number;
-      const left = (next - f.now) / (next - start);
-      f.own['nextAt'] = f.now + f.ctx.ticks(periodS(f, cooldown) * left);
-    }
   }
   const shield = f.own['pendingShield'] as ParentCast | undefined;
   if (shield) {
@@ -59,7 +52,7 @@ function tick(f: Fire): void {
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');
-  finishParents(f, cooldown);
+  finishParents(f);
   // The beats of the Lance it keeps (knight_lance.ts; game-plan/SOUND.md l.277 to l.279): `couched` on the
   // first tick the couch clock is full, and `couchedThrust` in place of `fire` for an attack that starts couched.
   const ready = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
