@@ -78,6 +78,31 @@ it('shows both future roots at lock and releases the bow thread on a cross-shot,
   }
 });
 
+it('withdraws both sprouts on an intercepted outer dart before the fan finishes, not on a middle hit', () => {
+  const f = roleFixture(frame => marksman(frame, [thornStakes()]), 'Marksman', false, 2);
+  const ring = f.fight.ring!, loop = marksmanOwn(f.fight);
+  f.body.pos = at(ring, 2 / 3, ring.r / 2);
+  f.body.prev = { ...f.body.pos };
+  rideTo(f, at(ring, 5 / 2, ring.r / 3));
+  tick(f);
+  const outer = loop.shots[0]!, inner = loop.shots[1]!;
+  until(f, () => f.state.clock.tick === outer.liveAt, 'fan release');
+  const sprouts = () => {
+    const { sink } = recorder(.02);
+    let count = 0;
+    sink.picture = () => { count++; };
+    thornString(f.state, sink);
+    return count;
+  };
+  f.state.hazards.find(h => h.id === inner.id)!.phase = 'spent';
+  expect(sprouts()).toBe(2);
+  const dart = f.state.hazards.find(h => h.id === outer.id)!;
+  dart.phase = 'spent';
+  expect(sprouts()).toBe(0);
+  f.state.hazards.splice(f.state.hazards.indexOf(dart), 1);
+  expect(sprouts()).toBe(0);
+});
+
 const burst: Shot = {
   id: 35, attack: 'burst', nth: 1, x0: 2, y0: -3, x1: 2, y1: 6,
   liveAt: 130, endAt: 145, wideL: 0.4,
