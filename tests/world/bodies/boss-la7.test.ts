@@ -3,7 +3,7 @@ import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
-import { shotPainter } from '../../../src/world/effects/shots';
+import { PAINTED, shotPainter, WISPBOLT } from '../../../src/world/effects/shots';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { levels } from '../../../src/data/index';
 import { marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -61,6 +61,8 @@ it('restarts the Dread Boggart coil on the next Twin Charge lane', () => {
 });
 
 it('turns the Courtier with each lock and its own release as the rider crosses right', () => {
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const paint = shotPainter(key => common.frames[key]);
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
   hold(pack);
   onTestFinished(() => drop(pack));
@@ -125,6 +127,17 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
       shotPainter()(arrow, flight.sink);
       const tip = flight.parts.find(p => p.shape === 'diamond' && p.colour === 0xffb339)!;
       expect(tip.rot).toBeCloseTo(body.angle);
+      const pictures: string[] = [];
+      flight.sink.picture = (key, x, y, width, _height, angle) => {
+        pictures.push(key);
+        if (key !== WISPBOLT) return;
+        expect(angle).toBeCloseTo(tip.rot);
+        // The flame points down this chord and stops at the existing tip.
+        expect(x + width / 2 * Math.cos(angle)).toBeCloseTo(tip.x + tip.sx / 2 * Math.cos(angle));
+        expect(y + width / 2 * Math.sin(angle)).toBeCloseTo(tip.y + tip.sx / 2 * Math.sin(angle));
+      };
+      paint(arrow, flight.sink);
+      expect(pictures).toEqual([PAINTED, WISPBOLT]);
     }
   }
   expect(locks).toEqual([-1, -1, 1]);
