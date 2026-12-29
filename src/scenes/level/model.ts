@@ -9073,8 +9073,8 @@ export class SceneModel {
     if (h.card === 'R6' && h.strikeBeat === 2 && h.phase === 'tell') it.firstLightPreview = printed?.preview === true;
     // The first frame of the second tell also has zero progress. The
     // locked preview flag, not the fill fraction, distinguishes them.
-    if (this.landCode === 'LA6' && h.card === 'S4' && h.attack === 'Cross Swoop' &&
-        h.phase === 'tell' && printed?.preview) it.state = 'cinderCrossPreview';
+    if ((this.landCode === 'LA4' || this.landCode === 'LA6') && h.card === 'S4' && h.attack === 'Cross Swoop' &&
+        h.phase === 'tell' && printed?.preview) it.state = 'crossSwoopPreview';
     let spawn = false;
     if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
       // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
