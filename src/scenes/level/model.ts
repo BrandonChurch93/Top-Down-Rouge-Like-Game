@@ -6089,6 +6089,10 @@ export class SceneModel {
       // while it stands (DrawItem.moveAngle; O2633).
       it.moveAngle = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      // Kennel Call births are already painted on their circles one step before
+      // the first visibility check. Start the arrival there, without an idle flash.
+      if (e.body === 'enemy_la1_gargoyle_hound' && e.form === 'regular' && e.ai['summon'] !== undefined &&
+          (now === e.spawnTick || e.onScreenTick === e.spawnTick + 1)) it.since = e.spawnTick;
       // THE TICKS IT HAS STOOD HELD SINCE THAT `since` (kinds.ts, DrawItem.heldTicks; row O3617; the lead's
       // ruling pr293): the scene's count, absent where it is 0 (a body with no `since` is not counted).
       const stood = this.moments.heldTicksOf(e.id);
