@@ -21,6 +21,7 @@ import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel, rideOf } from './g2/account';
 import { mountedFigure } from './g2/portraits';
+import { dressPreview } from './g2/loadout-rider';
 import { OPENS } from './g2/deeds';
 import findBadges from './g2/find-badges.json';
 import { FOUND_RULES, nearHalf, panelRules, smallPad } from './g2/level-panel';
@@ -204,7 +205,7 @@ function about(el: LayoutElement, to: LayoutElement): LayoutElement['box'] {
  * the find badge `badgeAt` gives its level, and none where it gives none; where `shownAt` gives the level a
  * weapon (one the account has revealed), the badge bears that weapon's own icon (`ownIcon`, LR418).
  */
-function bindLane(elements: LayoutElement[], selected: number, frontier: number, badgeAt: (level: number) => string | undefined, shownAt: (level: number) => string | undefined = () => undefined): void {
+function bindLane(elements: LayoutElement[], selected: number, frontier: number, badgeAt: (level: number) => string | undefined, shownAt: (level: number) => string | undefined = () => undefined, replayRider = false): void {
   const seals = new Map<number, LayoutElement>();
   for (const el of elements) { const n = sealNo(el); if (n !== null) seals.set(n, el); }
   const sample = new Map<string, { n: number; el: LayoutElement }>();
@@ -279,9 +280,9 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
     const ring = el.name.match(/^selected ring \(seal (\d+)\)$/);
     if (ring) { const from = was(Number(ring[1])); const to = seals.get(selected); if (from && to) { moveBy(el, from, to); el.name = `selected ring (seal ${selected})`; } }
     if (el.name.startsWith('knight ')) {
-      const to = seals.get(frontier);
+      // An equipped rider on a completed route follows the replay ring.
+      const to = seals.get(frontier) ?? (replayRider ? seals.get(selected) : undefined);
       if (to) moveBy(el, was(now[0])!, to);
-      // Once every seal is won, only the replay ring has a destination.
       // Don't leave the rider or its base over the layout's sample level.
       else el.hidden = true;
     }
@@ -323,7 +324,7 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
 }
 
 /** Lay a level of the data over a copy of a file of the Land view: the wallet as written, the panel of the level, the lane with the level to win next. */
-function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = [], records: Records | null = null): void {
+function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = [], records: Records | null = null, replayRider = false): void {
   const land = levels.find((l) => l.number === level.land);
   if (land !== undefined) {
     setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
@@ -403,7 +404,7 @@ function lay(elements: LayoutElement[], level: LevelData, wallet: string, fronti
     }
   }
   setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
-  bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))), (n) => (land?.code === undefined ? undefined : revealedOn(levelName(land.code, n), revealed)));
+  bindLane(elements, level.level, frontier, (n) => (land?.code === undefined ? undefined : findBadge(levelName(land.code, n))), (n) => (land?.code === undefined ? undefined : revealedOn(levelName(land.code, n), revealed)), replayRider);
 }
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -413,6 +414,7 @@ export interface LandView {
   mount?: string;
   starter?: string;
   cloth?: string;
+  look?: Kept['look'];
   savedMount?: { level: number; mount: string; starter?: string };
   gold: number;
   /** The land, by its code. */
@@ -517,10 +519,10 @@ export const START = 'menu.land.start';
 
 /** Lay a view over a copy of a file of the Land view. */
 export function show(elements: LayoutElement[], view: LandView): void {
-  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view), recordsOf(view));
   // Only the saved level previews the continuing ride. The marker still stands
   // at the frontier, even when the player inspects another seal.
   const ride = view.savedMount?.level === view.level ? view.savedMount : view;
+  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view), revealedIn(view), recordsOf(view), !!ride.mount);
   const marker = elements.find(el => el.name.startsWith('knight marker'));
   if (marker && ride.mount) {
     mountedFigure(marker, ride.mount);
@@ -528,6 +530,7 @@ export function show(elements: LayoutElement[], view: LandView): void {
     else delete marker.starter;
     if (view.cloth && view.cloth !== 'horse_cloth_crimson_sunbursts') marker.wears = view.cloth;
     else delete marker.wears;
+    if (view.look) dressPreview(elements, marker, ride.mount, view.look);
   }
 }
 
@@ -751,6 +754,7 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
     ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
     ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
+    ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),
     ...(saved?.land === land && saved.mount ? { savedMount: { level: saved.level, mount: saved.mount, ...(starter ? { starter } : {}) } } : {}),
     ...(revealed.length > 0 ? { revealed: [...revealed] } : {}),
     ...(Object.keys(longest).length > 0 ? { longest } : {}),
