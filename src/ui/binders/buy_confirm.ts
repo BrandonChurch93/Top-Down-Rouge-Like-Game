@@ -170,8 +170,12 @@ export function show(elements: LayoutElement[], view: BuyView): void {
   const { under, over } = split(elements);
   if (view.over === 'store') showStore(under, view.store);
   else if (view.over === 'upgrades') showForge(under, view.forge);
-  else if (view.loadout !== undefined) showLoadout(under, view.loadout, undefined, view.thing);
-  else {
+  else if (view.loadout !== undefined) {
+    showLoadout(under, view.loadout, undefined, view.thing);
+    // split returns slices. Keep the mounted rider layers inserted into the
+    // Loadout slice below the dim, just as in the Store confirmation.
+    elements.splice(0, elements.length, ...under, ...over);
+  } else {
     setText(named(under, 'wallet'), view.gold === null ? NO_VALUE : count(view.gold));
     showMount(under, view.mount);
     showStarter(under, view.starter);

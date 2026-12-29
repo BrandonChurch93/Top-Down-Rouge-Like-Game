@@ -147,7 +147,7 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     const id = el.picture.slice(COMPOSED_AT.length, -KIND.length).replace(CUT, '');
     if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
   }
-  if (screen === 'loadout' && el.name === 'rider picture') {
+  if ((screen === 'loadout' || screen === 'buy_confirm') && el.name === 'rider picture') {
     const id = el.picture?.match(/^art\/cache\/((?:armour|dye)_[a-z0-9_]+)-head\.webp$/)?.[1];
     if (id && outfitIds.has(id)) return { address: 'assets/outfit/loadout/' + id + '-head.webp', fit: 'cover' };
   }
