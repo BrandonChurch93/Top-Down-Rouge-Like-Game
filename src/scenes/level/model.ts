@@ -6566,10 +6566,12 @@ export class SceneModel {
         sw.until = act.until;
         sw.card = act.card;
         sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
-        // The Wolf's haunch and hit flash can hide the entire contact arc.
+        // The mount and hit flash can hide the entire contact arc.
         // Defer just the existing crescent to the foreground weapon pass.
-        if (look === 'enemy_la3_bog_drowned' && act.card === 'Hook, Swarmer' &&
-            state.meta.start.loadout.mount === 'mount_war_wolf') {
+        if (act.card === 'Hook, Swarmer' &&
+            ((look === 'enemy_la1_boar_raider' && state.meta.start.loadout.mount === 'mount_destrier' &&
+              y >= ry && act.dir.y < 0) ||
+             (look === 'enemy_la3_bog_drowned' && state.meta.start.loadout.mount === 'mount_war_wolf'))) {
           this.out.pop();
           winders.push(sw);
         }
