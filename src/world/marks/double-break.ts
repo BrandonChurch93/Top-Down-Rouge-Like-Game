@@ -1,7 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 import { REDUCE_MOTION_BIT } from './numbers';
 import { laneFrame, type Card } from './shapes';
 
@@ -43,6 +43,8 @@ export function doubleBreak(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
   const c = Math.cos(turn), s = Math.sin(turn);
   const [key, fw, fh, ax, ay, width, height] = crust[contactLand]!;
   const art = sink.part && frameInfo(key);
+  const claw = (it.picture === 2 ? 'field-la3-tough/' : 'field-la3/') + 'enemy_la3_mud_lurker_strike';
+  const paw = contactLand === 'LA3' && sink.part && frameInfo(claw);
   function exposed(u: number, v: number, lean: number): void {
     const px = x + c*u - s*v, py = y + s*u + c*v;
     if (!sink.part || !art || art.w !== fw || art.h !== fh || cutting(sink, px, py, unit*.5)) {
@@ -77,6 +79,20 @@ export function doubleBreak(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
       flake(u + unit*.31, side*unit*(.39 + .22*lift), shard, shard*.54, side*(.7 + lift), i % 2 ? face : lip);
     }
     // Paired digging talons on the clawed bodies; a saw of plates on the ice worm.
+    if (paw && sink.part && paw.w === 192 && paw.h === 145) {
+      // EN15-4: the near webbed hand, wrist to fingertips, without the
+      // jaw or barbels. Rake both hands down the seam as the peat parts.
+      const u = depth * (-.18 + .34 * t), v = side * .31 * unit;
+      const px = x + c*u - s*v, py = y + s*u + c*v;
+      const angle = turn - Math.PI / 2 + side * (.78 - .36 * t);
+      const scale = .66 * unit / Math.hypot(28, 26);
+      const hw = 28 * scale, hh = 26 * scale;
+      if (!cuttingCrop(sink, px, py, hw, hh, angle)) {
+        sink.part(claw, px, py, side * paw.w * scale, paw.h * scale, angle, 0xffffff, 1,
+          36/paw.w, 103/paw.h, false, px-hw, py-hh, px+hw, py+hh);
+        continue;
+      }
+    }
     const ice = contactLand === 'LA5';
     for (let j = 0; j < (ice ? 4 : 2); j++) {
       const u = -.25*depth + j*.54*unit;
