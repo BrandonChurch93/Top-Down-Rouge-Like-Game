@@ -283,13 +283,16 @@ it('rides and aims from the first field after loading a live checkpoint via Main
 });
 
 async function pausedWithBothThumbs() {
-  const { c, game, saves, send, frame, point } = await sideways(false);
-  async function tap(id: string) {
+  const { c, game, saves, send, frame, point, win } = await sideways(false);
+  async function target(id: string) {
     for (let i = 0; i < 180; i++) {
       await game.draw(); frame();
       if (page().controls.some(t => t.id === id && t.enabled && !t.unseen)) break;
     }
-    const at = point(id);
+    return point(id);
+  }
+  async function tap(id: string) {
+    const at = await target(id);
     send('down', 12, at); send('up', 12, at);
   }
   await saves.retry();
@@ -302,7 +305,7 @@ async function pausedWithBothThumbs() {
   const old = c.state()!;
   expect([Math.sign(old.rider.steer.x), old.rider.faceTold]).toEqual([-1, 1]);
   await tap('pause');
-  return { c, game, send, frame, old, tap };
+  return { c, game, send, frame, old, tap, target, win };
 }
 
 it('takes fresh steer and aim on the first step after Pause → Restart', async () => {
@@ -364,10 +367,17 @@ it('replaces held thumbs after Save and Leave in the same session', async () => 
   expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
 });
 
-it('takes a fresh aiming thumb on the departing Resume button without losing the dodge', async () => {
-  const { c, send, frame, old: s, tap } = await pausedWithBothThumbs();
+it.each(['touch', 'Escape'])('takes a fresh aiming thumb on the departing Resume button after %s without losing the dodge', async via => {
+  const { c, send, frame, old: s, tap, target, win } = await pausedWithBothThumbs();
   send('up', 8, [64, 300]); send('up', 9, [810, 242]);
-  await tap('run.pause.resume');
+  if (via === 'touch') await tap('run.pause.resume');
+  else {
+    await target('run.pause.resume');
+    for (const type of ['keydown', 'keyup']) {
+      win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code: 'Escape', repeat: false, shiftKey: false }));
+    }
+  }
+  expect(c.resumeOwed()).toBe(true);
   const before = s.clock.tick;
   const hit = page().controls.find(t => t.id === 'run.pause.resume' && t.enabled && !t.unseen)!.hit;
   // Only the right tip of the landscape Resume button is in the aiming half.

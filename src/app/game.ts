@@ -4123,10 +4123,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
-    // Once Resume is accepted, its outgoing controls must not take a second
-    // press from either new thumb before the first combat step.
-    if (e.pointerType === 'touch' && escapeTouch && escapeTouch.pause === core.state()?.run.pause &&
-        inPauseMenu() && core.resumeOwed() && !core.steerWaits()) {
+    // The close may come from Escape, a controller or the button. Route only
+    // new contacts to the field while this same pause is on its way out.
+    const closingPause = e.pointerType === 'touch' && core.state()?.run.pause;
+    if (closingPause && inPauseMenu() && core.resumeOwed() && !core.steerWaits()) {
+      if (escapeTouch?.pause !== closingPause) escapeTouch = { pause: closingPause, ids: new Set() };
       escapeTouch.ids.add(e.pointerId);
       thumbWire.landed(e.pointerId, p.x, p.y, core.window().height);
       e.preventDefault();
@@ -4317,10 +4318,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           dismissPointer = e.pointerId;
           roamedUnderLoss = false;
         }
-      }
-      if (usedHit === 'input' && hit.id === 'run.pause.resume' && e.pointerType === 'touch') {
-        const run = core.state()?.run;
-        if (run?.pause && !run.overlay && inPauseMenu()) escapeTouch = { pause: run.pause, ids: new Set() };
       }
       // Keep a held aim, but let the next fresh aim landing replace it.
       if (usedHit === 'input' && e.pointerType === 'touch' &&
