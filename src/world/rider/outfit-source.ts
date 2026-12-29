@@ -7,8 +7,14 @@ const paint = new WeakMap<Texture, HTMLCanvasElement>();
 // owns its frames. Don't keep the pack alive when the ride really ends.
 const mounted = new Map<string, WeakRef<Texture>>();
 
-export function mountedSource(name: string) {
+// Only use this as a key for the retained canvas, never to draw a lost atlas.
+export function mountedFrame(name: string): Texture | null {
   const frame = mounted.get(name)?.deref();
+  return frame && !frame.destroyed ? frame : null;
+}
+
+export function mountedSource(name: string) {
+  const frame = mountedFrame(name);
   const canvas = frame && paint.get(frame);
   const anchor = frame?.defaultAnchor;
   if (!canvas || !anchor) return null;
@@ -19,7 +25,7 @@ export function mountedSource(name: string) {
 
 export function keepOutfitSource(name: string, frame: Texture): void {
   const storm = /^mount-destrier\/storm-[123]-(?:mane|tail)-2$/.test(name);
-  const base = /^(?:mount-destrier\/(?:horse|mane|tail)-|rider\/(?:knight$|cape-|fall-))/.test(name);
+  const base = /^(?:mount-destrier\/(?:horse|mane|tail)-|rider\/(?:(?:edge-|rim-)?knight(?:$|-)|cape-|fall-))/.test(name);
   if (!base && !storm && !/^(?:rider\/(?:edge-|rim-)?(?:knight(?:$|-)|fall-)|ride-mount_)/.test(name)) return;
   const { x, y, width, height } = frame.frame;
   const canvas = document.createElement('canvas');

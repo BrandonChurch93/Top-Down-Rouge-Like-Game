@@ -1336,13 +1336,13 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const starter = gripWeapon(item);
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
-    const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
+    const seated = carry && (frames(`${KNIGHT}/${carry}`) ?? mountedSource(`${KNIGHT}/${carry}`)) ? carry : 'knight';
     const { bow, hand, upper, brace, lean, turn, reach } = seatedMotion(item, pose, seated, join.lean);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace || reach
       ? { dx: pose.dx + brace + hand * reach * cos, dy: pose.dy + reach * sin, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
           ...(bow ? { bowPull: bow.pull } : {}), ...(turn === undefined ? {} : { swordTurn: turn, swordReach: reach }) } : undefined;
-    const key = starter === 'knight_lance' && item.lanceAngle !== undefined && frames('rider/knight');
+    const key = starter === 'knight_lance' && item.lanceAngle !== undefined && (frames('rider/knight') ?? mountedSource('rider/knight'));
     const grip = key && lanceGrip(item, sink, key, pose);
     const cut = (name: string): string => grip && name.endsWith('knight') ? name + '-grip' : name;
     // The sword and both hands are painted into the seated key. Pivot about the
@@ -1353,7 +1353,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ? (pose.dx + brace) * COLLAR_SHARE + (at[0]! - seat[0]!) * (upper - w) : 0);
     const yAt = (at: readonly number[]): number => item.y + at[1]! + (at === collar ? pose.dy * COLLAR_SHARE : 0);
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
-      const f = frames(name) ?? (!liveBase ? mountedSource(name) : null);
+      const f = frames(name) ?? mountedSource(name);
       if (!f) return;
       if (at === seat) name = cut(name);
       if (bend && at === seat) {
@@ -1666,7 +1666,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const rot = grip.angle - paintedSlope;
       const ax = fist.x / 173, ay = fist.y / 126;
       sink.picture('rider/lance-shaft', grip.x, grip.y, key.wL, key.hL, rot, WHITE, 1, ax, ay);
-      const edge = frames('rider/edge-knight');
+      const edge = frames('rider/edge-knight') ?? mountedSource('rider/edge-knight');
       if (edge) sink.picture('rider/edge-lance-shaft', grip.x, grip.y, edge.wL, edge.hL, rot, WHITE, 1,
         edge.ax + (ax - key.ax) * key.wL / edge.wL, edge.ay + (ay - key.ay) * key.hL / edge.hL);
       // The white silhouette erases the fingers between the two lengths
