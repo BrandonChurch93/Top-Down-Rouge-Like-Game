@@ -3,6 +3,9 @@ import type { PictureSink } from '../../scenes/level/table';
 
 const rock = 'props-la6/medium', seam = 'floor-la6/fissure';
 const white = 0xffffff;
+// Source rows below the square cap, narrowing to the circular collision foot.
+// Each slice is [top, bottom, half-width] relative to the slab centre.
+const foot = [[18, 23, 19], [23, 27, 13], [27, 29, 7], [29, 30, 4]] as const;
 // Lateral offset, depth, width and tumble of each broken basalt face.
 const pieces = [[-.52, -.18, .62, -.56], [.33, -.21, .7, .41], [.61, .12, .43, -.68],
   [-.09, .17, .79, .23], [-.56, .28, .36, .85]] as const;
@@ -17,9 +20,14 @@ export function dropLA6(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, 
     // unlike the thin spires of the field obstacle used for rubble.
     const width = 2 * r;
     const scale = width / 60;
-    if (sink.part) sink.part('props-la6/pillar', x, y, 108 * scale, 198 * scale, 0, white, alpha,
-      44 / 108, 31 / 198, false, x - r, y - 31 * scale, x + r, y + 18 * scale);
-    else sink.picture(rock, x, y, width, width * .93, 0, white, alpha, .5, .68);
+    if (sink.part) {
+      sink.part('props-la6/pillar', x, y, 108 * scale, 198 * scale, 0, white, alpha,
+        44 / 108, 31 / 198, false, x - r, y - 31 * scale, x + r, y + 18 * scale);
+      if (phase === 'rest') for (const [top, bottom, half] of foot) {
+        sink.part('props-la6/pillar', x, y, 108 * scale, 198 * scale, 0, white, alpha,
+          44 / 108, 31 / 198, false, x - half * scale, y + top * scale, x + half * scale, y + bottom * scale);
+      }
+    } else sink.picture(rock, x, y, width, width * .93, 0, white, alpha, .5, .68);
     // The landing hit precedes the handoff to the standing obstacle.
     const open = cracked || phase === 'rest' || t >= 1;
     sink.picture(seam, x, y, width * .8, width * (open ? .47 : .29), 0, white, alpha, .5, .5);
