@@ -15,7 +15,7 @@ import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, n
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
-import { finishBolts } from './thunder_bell';
+import { finishBolts, impactWay } from './thunder_bell';
 import { sized } from './shapes';
 
 /** One bolt: one strike of LR78, with its own list of bodies hit. */
@@ -117,7 +117,7 @@ function chain(f: Fire, b: Bolt): void {
     if (b.jumps > 1) b.relay = { x: next.pos.x, y: next.pos.y };
     b.taken.push(next.id);
     // For a guard the jump is a direct hit from the place it leaves, as the Doom Bell's jump (thunder_bell.ts).
-    const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), gain: b.gain, from });
+    const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), gain: b.gain, from, arrowWay: impactWay(from, next.pos) });
     addShock(f, next);
     b.last = next.id;
     b.amount = result.amount;

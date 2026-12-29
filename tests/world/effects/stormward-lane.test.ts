@@ -8,6 +8,78 @@ import { recorder } from '../../scenes/level/run';
 import { fusionRow } from '../../sim/weapons/helper';
 import { made, put, step } from '../../sim/weapons/made_loop';
 import { settingNumber } from '../../../src/data/index';
+import { STEER_GRID } from '../../../src/sim/index';
+
+it('points both Stormward impacts along the moving relay after turning away from laid iron', () => {
+  const id = 'stormward_snares', iron = 'iron_snares', rank = settingNumber('rank_cap');
+  const run = made('LA1.5', { id: iron, rank, form: 'base' });
+  const { state, ctx } = run.sim;
+  state.build.weapons.push({ item: 'thunder_bell', rank, form: 'base', since: 0, own: {} });
+  run.modules.weapons.rebuild(state, ctx);
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === id)!.painter;
+  register('shape', id, ANY, paint);
+  try {
+    const scene = new SceneModel();
+    const tick = (inputs: Parameters<typeof run.sim.step>[0] = []) => {
+      const { events } = run.sim.step(inputs);
+      scene.tick(state, events);
+      return events;
+    };
+    const armed = (weapon: string) => state.shapes.filter(s => s.weapon === weapon && s.phase === 'armed').at(-1);
+    for (let i = 0; i < ctx.ticks(2) && !armed(iron); i++) tick();
+    const placed = armed(iron)!;
+    run.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+    tick();
+    for (let i = 0; i < ctx.ticks(5); i++) {
+      const chest = state.run.overlay;
+      if (chest?.kind !== 'chest') break;
+      if (state.run.gateTick < chest.inputFrom) tick();
+      else if (chest.stage === 'reveal') tick([{ type: 'skip' }]);
+      else if (chest.stage === 'choice') tick([{ type: 'prompt', prompt: 'chestChoice', choice: id }]);
+      else tick([{ type: 'prompt', prompt: 'chestCollect' }]);
+    }
+    for (let i = 0; i < ctx.ticks(2) && !armed(id); i++) tick([{ type: 'steer', x: 0, y: STEER_GRID }]);
+    expect(armed(iron)?.id).toBe(placed.id);
+    const trap = armed(id)!.shape;
+    if (trap.kind !== 'circle') throw Error('No Stormward trap');
+    const foe = (x: number, y: number) => put(run, 'enemy_la1_boar_raider', { x: trap.x + x, y: trap.y + y }, 100);
+    const caught = foe(.45, 0), first = foe(2.3, .3), next = foe(3.8, 1);
+    foe(2.4, -1.9);
+    const hops = [first, next];
+    let snaps = 0, origin = caught;
+    const start = { ...first.pos };
+    for (let i = 0; i < ctx.ticks(.5); i++) {
+      const events = tick([{ type: 'steer', x: -STEER_GRID, y: 0 }]);
+      snaps += events.filter(e => e.type === 'weaponFired' && e.beat === 'snap').length;
+      for (const e of events) {
+        if (e.type !== 'weaponFired' || e.weapon !== id || e.beat !== 'jump') continue;
+        const target = hops.shift()!;
+        expect(e.from).toEqual(origin.pos);
+        if (origin === first) expect(e.from).not.toEqual(start);
+        const hit = events.find(h => h.type === 'enemyHit' && h.weapon === id && h.id === target.id);
+        expect(hit).toMatchObject({ pos: e.pos });
+        const rows = scene.list(state, 1);
+        const rec = recorder();
+        for (const item of rows) {
+          if (item.look === id && (item.state === 'jump' || item.state === 'snap')) {
+            paint(asWorldItem(item), { ...rec.sink, now: state.clock.tick });
+          }
+        }
+        const links = rec.pictures.filter(p => !p.add && p.frame === 'fx-bell/bolt');
+        expect(links).toHaveLength(1);
+        const link = links[0]!;
+        expect([link.x, link.y]).toEqual([e.pos.x, e.pos.y]);
+        expect(link.x + link.sy * Math.sin(link.rot)).toBeCloseTo(origin.pos.x);
+        expect(link.y - link.sy * Math.cos(link.rot)).toBeCloseTo(origin.pos.y);
+        const spark = rows.find(r => r.kind === 'spark' && r.x === e.pos.x && r.y === e.pos.y);
+        expect(spark?.angle).toBeCloseTo(Math.atan2(e.pos.y - origin.pos.y, e.pos.x - origin.pos.x));
+        origin = target;
+      }
+    }
+    expect(snaps).toBe(1);
+    expect(hops).toHaveLength(0);
+  } finally { unregister('shape', id, ANY); }
+});
 
 it('links the first fused trap to a lethal catch, then leaves that contact for the nearest foe', () => {
   const id = 'stormward_snares', cap = settingNumber('rank_cap');
