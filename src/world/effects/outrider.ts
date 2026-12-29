@@ -56,18 +56,15 @@ export function outriderSnapS(): number {
 
 export const OUTRIDER = {
   /**
-   * PICK O1 (l.157 "carrying a small bronze pennant" names no place on the body; the bodies are stand-ins): the
-   * pennant's staff, from this many of the body's radius over its ground point up to this many: its foot on
-   * the body's upper rim (a staff that began higher stood loose over the stand-in on the sheet of Dec 11, 2026,
-   * 7:07 PM MT), its top clear of the head of a body drawn as high as the row's own "Light Jackal Raider" (the
-   * row's drawn size against the Light body's radius, `enemy_light_body_radius_L`: near three of the radius,
-   * STATED, this painter's arithmetic, held by no test). The ribbon ties to the staff's top.
+   * The fork delivers the Jackal behind a shield guard. Clear the guard's
+   * head with the whole bronze cloth, not just the bar. Keep the foot in
+   * the Jackal's silhouette and tie the ribbon and its snap to the same tip.
    * PICK O2 (PR15-2 "tether spans actual standard-to-pennant endpoints"; the standard's picture is not drawn and
    * the scene hands its foot): the ribbon ties to the standard as high over its foot as the pennant's tie stands
    * over the Outrider's, so a taut ribbon runs as the ground between the two runs. To undo, on the day the
    * standard's picture names where its disc is: a lift of its own in `outriderTies`.
    */
-  staffFoot: 1, staffTop: 3.4,
+  staffFoot: 1, staffTop: 5.5,
   /** PICK O3 (l.157 "sags between them" names no depth): how deep the slack ribbon hangs in its middle, of its span. */
   sag: 0.12,
   /** PICK O4 (a bound of the work and the grain of the curve, no look of its own): a piece of the ribbon, in ribbon widths, and the most pieces laid. */
