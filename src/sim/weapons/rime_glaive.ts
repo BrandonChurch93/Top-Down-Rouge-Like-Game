@@ -7,7 +7,7 @@
 // as it is; Area sizes the glaive, not the throw; pierce and Duration do nothing; a crit rolls on each pass.
 import { atan2, hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
-import type { Json, Vec } from '../contract/index';
+import type { Json, Slot, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, beat, byNearThenOld, cycle, wayForward, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
   ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps, wallStop,
@@ -23,7 +23,7 @@ interface Glaive {
   /** The foes hit on this leg: one list a leg. */
   taken: number[];
   /** Taken at the throw (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
-  damage: number; gain: number; step: number; radius: number; chill: boolean;
+  form: Slot['form']; damage: number; gain: number; step: number; radius: number; chill: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its throw. */
   share: number; extra: boolean; shot: number;
   /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
@@ -61,7 +61,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
     const dir = i === 0 ? first : opposite ? { x: -first.x, y: -first.y } : way(targets[i - own + 1] ?? targets[0]!);
     glaives.push({
       x: at.x, y: at.y, dx: dir.x, dy: dir.y, left: opposite ? row(f, 'second_throw_L') : row(f, 'throw_L'), back: false, taken: [],
-      damage: row(f, 'damage'), gain: f.d.damageMult, step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      form: f.slot.form, damage: row(f, 'damage'), gain: f.d.damageMult, step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f),
@@ -180,16 +180,18 @@ function tick(f: Fire): void {
     }
     // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
     // glaive is back in the knight's hand. Until then it is a shot in flight for the scene (W1).
-    if (home) beat(f, 'catch', at);
+    // Evolving the slot while the blade returns only changes later throws.
+    const cast = g.form === f.slot.form ? f : { ...f, sourceForm: g.form };
+    if (home) beat(cast, 'catch', at);
     else if (stopped) ended.push(g);
     else {
-      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true, sinceTurn: hypot(g.x - g.tx, g.y - g.ty) });
+      show(cast, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true, sinceTurn: hypot(g.x - g.tx, g.y - g.ty) });
       live.push(g);
     }
   }
   // The beat `end` (src/sim/contract/events.ts, WEAPON_BEATS): a glaive a barrier ended, where it ended; `last`
   // is true on the one after which no glaive of this weapon flies (contract 3, V8).
-  ended.forEach((g, i) => beat(f, 'end', g, live.length === 0 && i === ended.length - 1));
+  ended.forEach((g, i) => beat({ ...f, sourceForm: g.form }, 'end', g, live.length === 0 && i === ended.length - 1));
   f.own['glaives'] = live;
   f.own['quiver'] = quiver;
 }

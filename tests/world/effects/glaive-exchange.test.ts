@@ -53,6 +53,8 @@ it('keeps the returning Rime blade through Collect but retimes the first twin la
         expect(statusRow(foe, now).chill).toBe(hits.length);
       }
       if (e.type === 'weaponFired' && e.weapon === item && e.beat === 'catch') {
+        expect(e.form).toBe('base');
+        expect(rows[0]!.form).toBe('base');
         expect(caught).toBe(-1);
         caught = now;
         expect(rider.pos).not.toEqual(rider.prev);
@@ -69,12 +71,15 @@ it('keeps the returning Rime blade through Collect but retimes the first twin la
     if (caught === -1) {
       expect(blades.map(b => b.id)).toEqual([old]);
       if (collect >= 0) {
+        expect(blades[0]!.form).toBe('base');
+        expect(rows[0]!.form).toBe('base');
         expect(rows[0]!.size2).toBeCloseTo(speed / ctx.ticks(1));
         expect(Math.cos(rows[0]!.angle)).toBeCloseTo(-1);
       }
     } else {
       twins = now;
       expect(blades).toHaveLength(2);
+      expect(blades.map(b => b.form)).toEqual(['evolved', 'evolved']);
       expect(Math.cos(rows[0]!.angle - rows[1]!.angle)).toBeCloseTo(-1);
       for (const row of rows) expect(row.size2).toBeCloseTo(data.number('w_glaive_speed_L_s_evolved') / ctx.ticks(1));
     }
