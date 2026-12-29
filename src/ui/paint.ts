@@ -654,7 +654,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Live play can paint them late. Driven captures still need the full kit.
   // The matching plain tool glyphs remain required run art.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory',
-    'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip', 'icon.tool.reroll']
+    'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip', 'icon.tool.reroll', 'card.frame.default']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   // The ride list preloads every possible mutation offer, not just earned
   // stages. Only the card cues are tiles; keep the stall paintings separate.
@@ -2818,6 +2818,11 @@ export class ScreenPainter {
     // Keep the seal and divider star without black rectangles beside them.
     if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
     if (!texture && laid.part === 'floor.parchment') return this.palePaper(item.rect, item.alpha);
+    // A late gold outline must not take the reading surface with it.
+    if (!texture && laid.part === 'card.frame.default') {
+      const paper = this.floor(item, piece);
+      return paper.length ? paper : null;
+    }
     // Keep the live icon's ink and fade (including spent tools) but fit the
     // original non-square glyph in its place until the round version lands.
     if (!texture && piece && laid.kind === 'whole' && laid.part.startsWith('icon.tool.') && this.kit.ask) {

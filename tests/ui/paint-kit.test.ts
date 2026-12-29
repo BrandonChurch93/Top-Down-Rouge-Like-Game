@@ -574,17 +574,30 @@ describe('the painter (R5)', () => {
     }));
     const paper = addressOf(COMMITTED.parts['floor.parchment']!.file);
     const tag = addressOf(COMMITTED.parts['pill.pale']!.file);
-    let ready = false;
-    const kit: Kit = { ...kitWith(COMMITTED, () => ready),
-      texture: address => !ready && address === paper ? undefined : textures.get(address),
+    const frame = addressOf(COMMITTED.parts['card.frame.default']!.file);
+    const pending = new Set([paper, frame]);
+    let stamp = 0;
+    const kit: Kit = { ...kitWith(COMMITTED, () => true), stamp: () => stamp,
+      texture: address => pending.has(address) ? undefined : textures.get(address),
       ask: () => { throw Error('Unexpected request'); } };
     const painter = new paint.ScreenPainter(kit);
     const page = { items: [rect('card.frame.default', BOX), rect('floor.parchment', BOX)], controls: [], scrolls: [] };
     expect(paint.asksOf(kit, page)).not.toContain(tag);
     painter.show(page, null, null);
     const labels = () => painter.root.children.map(child => child.label);
+    expect(labels()).toEqual(['pill.pale', 'floor.edge', 'pill.pale']);
+    pending.delete(frame);
+    stamp++;
+    painter.show(page, null, null);
     expect(labels()).toEqual(['pill.pale', 'floor.edge', 'card.frame.default', 'pill.pale']);
-    ready = true;
+    pending.delete(paper);
+    pending.add(frame);
+    stamp++;
+    painter.show(page, null, null);
+    expect(labels().filter((name, i, all) => name !== all[i - 1]))
+      .toEqual(['floor.parchment', 'floor.edge', 'floor.parchment']);
+    pending.delete(frame);
+    stamp++;
     painter.show(page, null, null);
     // The full-size floor can use more than one mirrored tile per box.
     expect(labels().filter((name, i, all) => name !== all[i - 1]))
