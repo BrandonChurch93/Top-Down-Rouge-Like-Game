@@ -107,6 +107,8 @@ export interface FormsIo {
 }
 
 export interface Forms {
+  /** Exclude an impossible notice from the ride hold, never from direct reads. */
+  requireLandRules(required: boolean): void;
   /** Warm stopped screens after control. Drawing still waits on get() for the actual moment and its siblings. */
   warmStopped(family: Family, textPct: number, deferVictory?: boolean): void;
   /** Ask once, sharing any pending load. Ahead-of-time reads don't count as time spent waiting for controls. */
@@ -152,9 +154,10 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
   const asks = new Map<string, Ask>();
   let frame = 0;
   let tableHeld = false;
+  let landRules = true;
   const required = (family: Family, pct: number) => {
     const all = heldForms(family, pct);
-    return deferStopped ? all.filter(([id]) => !STOPPED.has(id)) : all;
+    return deferStopped ? all.filter(([id]) => !STOPPED.has(id) && (landRules || id !== 'land_rules')) : all;
   };
   const warmed = new Set<string>();
 
@@ -198,6 +201,7 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
   }
 
   return {
+    requireLandRules(required) { landRules = required; },
     warmStopped(family, textPct, deferVictory = false) {
       if (!deferStopped) return;
       // A player's screen variants share a chunk. Give each worker a whole
