@@ -16,7 +16,8 @@ export function liveBandFront(it: WorldItem, card: Card, sink: WorldSink, n: Pai
   }
   if (it.mark !== 'cone.front' || card.kind !== 'wedge') return false;
   if (angle === undefined || !Number.isFinite(angle) || arc === undefined || !(arc > 0 && arc <= Math.PI)) return false;
-  sink.add('sector', card.x, card.y, outer, outer, angle, n.palette.core, n.coreStrength, arc, inner / outer);
+  const crest = () => sink.add('sector', card.x, card.y, outer, outer, angle,
+    n.palette.core, n.coreStrength, arc, inner / outer);
 
   // The return stripes stay at the printed rim, not on the moving band.
   if (it.card === TOLL_SIGNS.card) {
@@ -24,8 +25,11 @@ export function liveBandFront(it: WorldItem, card: Card, sink: WorldSink, n: Pai
     if (room) {
       const ink = (colour: number): Lay => (shape, x, y, sx, sy, rot, p0, p1) =>
         sink.add(shape, x, y, sx, sy, rot, colour, 1, p0, p1);
-      tollSigns(card, { run: null }, room, ink(n.edge), ink(n.palette.bright), n.outsetL - w.dark - w.pale / 2, w);
+      tollSigns(card, { run: null }, room, ink(n.edge), ink(n.palette.bright),
+        n.outsetL - w.dark - w.pale / 2, w, crest);
+      return true;
     }
   }
+  crest();
   return true;
 }
