@@ -1816,7 +1816,7 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       painter(asWorldItem(it), asWorldSink(grip));
       return true;
     }
-    if (it.windPart && it.look === 'enemy_la8_marble_acolyte') {
+    if (it.windPart && (it.look === 'enemy_la8_marble_acolyte' || it.look === 'enemy_la1_boar_raider')) {
       if (!s.part) return true;
       // The notched sword and guard occupy the same rows in both 88×192
       // cuts. Clip before bending so they stay on the real loaded hands.
@@ -1824,6 +1824,16 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       blade.add = () => {};
       blade.shapeOf = undefined;
       blade.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, add, cut, bend) => {
+        // The Raider raises the cleaver on W2 and draws it back on W3.
+        // Clip the actual mirrored cel above the ears, before its lean.
+        if (key === 'body-la1-boar-raider/windup-2' || key === 'body-la1-boar-raider/windup-3') {
+          const loaded = key.endsWith('-3');
+          const left = x - w * (ax ?? .5), top = y - h * (ay ?? 1);
+          const end = left + w * (loaded ? 38 / 60 : 22 / 59);
+          s.part?.(key, x, y, w, h, rot, tint, alpha, ax, ay, !!add,
+            Math.min(left, end), top, Math.max(left, end), top + h * (loaded ? 21 / 88 : 22 / 78), cut, bend);
+          return;
+        }
         if (!key.endsWith('/enemy_la8_marble_acolyte_tell')) return;
         const edge = x + w * (66 / 88 - .5);
         s.part?.(key, x, y, w, h, rot, tint, alpha, ax, ay, !!add,

@@ -7230,8 +7230,9 @@ export class SceneModel {
           Object.assign(part, b, { windPart: true });
         }
         // No floor mark warns of a regular Hook. Keep the loaded blade
-        // readable over the Hart, never the whole statue or its shadow.
-        if (r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte' &&
+        // readable over the mount, never the whole attacker or its shadow.
+        if (((r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte') ||
+             (r.mountId === 'mount_destrier' && b.look === 'enemy_la1_boar_raider')) &&
             b.form === 'regular' && b.card === 'Hook, Swarmer' && b.state === 'tell' &&
             b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size &&
             !(b.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
