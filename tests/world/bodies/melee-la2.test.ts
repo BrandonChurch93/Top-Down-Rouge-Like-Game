@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
+import { recoilChart } from '../../../src/scenes/level/recoil';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { meleeBendLA2 } from '../../../src/world/bodies/melee-la2';
@@ -40,10 +41,27 @@ it.each([['Dire Wolf', 'Cut-in'], ['Briar Thrall', 'Hook']] as const)(
     state.rider.pos.y += 3*ax;
     advance();
     expect(e.act!.state).toBe('strike');
+    const first = pose()!;
     advance(.45);
     const hit = pose(true)!;
     expect(hit.dx*ax + hit.dy*ay).toBeGreaterThan(.085);
     expect(bendWeight(hit, -.14)).toBe(0);
+    if (attack === 'Hook') {
+      const claws = (bend: typeof hit) => {
+        const { positions, uvs } = recoilChart(bend, -1, 1, 0, .5, 1);
+        const hand = (row: number) => {
+          const u = 157/192, v = row/179;
+          const i = uvs.findIndex((x, j) => j%2 === 0 && x === Math.fround(u) && uvs[j+1] === Math.fround(v));
+          expect(i).toBeGreaterThanOrEqual(0);
+          return { x: positions[i]! + u - .5, y: positions[i+1]! + 1 - v };
+        };
+        return { high: hand(94), low: hand(130) };
+      };
+      const { high, low } = claws(pose()!);
+      for (const hand of [high, low]) expect(hand.x*ax + hand.y*ay).toBeGreaterThan(.085);
+      const start = claws(first);
+      expect(low.y-high.y).toBeLessThan(start.low.y-start.high.y);
+    }
     advance();
     expect(e.act!.state).toBe('recover');
     const skid = pose()!;

@@ -15,6 +15,35 @@ function ease(t: number) {
   return u * u * (3 - 2 * u);
 }
 
+// EN16-2, 192 × 127 strike cut. The rear blade lifts across the sash
+// while the leading tip sweeps down past the muzzle. Work in sheet space
+// so the two wrists change sides with the fighter, not with the camera.
+function scimitars(p: number): PictureBend['pins'] {
+  const slash = ease((p - .04) / .58) - ease((p - .66) / .34);
+  const columns = [0, 43, 67, 91, 116, 133, 155, 170, 192];
+  const points = [];
+  for (const y of [0, 27, 43, 58, 71, 89, 108, 127]) {
+    for (const x of columns) {
+      const back = Math.max(0, 1 - Math.abs(y - (42 + .62 * (x - 43))) / 32);
+      const wrist = Math.max(0, 1 - Math.abs(y - 69) / 15);
+      let dx = 0, dy = 0;
+      if (x === 43 || x === 67 || x === 91) {
+        dx = back * (5 + (x - 43) * .15);
+        dy = back * (2 - (x - 43) * .32);
+      } else if (x === 155 || x === 170) {
+        dx = 6 * wrist;
+        dy = (x === 155 ? 1 : 6) * wrist;
+      } else if (x === 192) {
+        const tip = Math.min(1, Math.max(0, (108 - y) / 50));
+        dx = 10 * tip;
+        dy = 26 * tip;
+      }
+      points.push({ u: x / 192, v: y / 127, du: dx * slash / 192, dv: dy * slash / 127 });
+    }
+  }
+  return { columns: columns.length, points };
+}
+
 export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
   const jackal = item.look === 'enemy_la4_jackal_raider';
@@ -60,6 +89,8 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const nip = !jackal && key === base + '_strike';
   const push = drive * h;
   return {
+    ...(jackal && state === 'strike' && key === 'field-la4/enemy_la4_jackal_raider_strike'
+      ? { pins: scimitars(p) } : {}),
     dx: push * Math.cos(item.angle) - sag * h * Math.sin(rot),
     dy: push * Math.sin(item.angle) + sag * h * Math.cos(rot),
     from: -(jackal ? .16 : .08) * h, to: -(jackal ? .51 : nip ? .29 : .5) * h,

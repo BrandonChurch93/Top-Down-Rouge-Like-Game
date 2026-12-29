@@ -6,6 +6,27 @@ function ease(t: number) {
   return u * u * (3 - 2 * u);
 }
 
+// EN12-1 strike: the lower talons (row 130) sit just above the foot
+// lock. Bring them through with the high hand, not back with the hips.
+function rake(t: number, aim: number, w: number, h: number, travel: number) {
+  const points = [];
+  const c = Math.cos(aim), s = Math.sin(aim);
+  const sweep = ease(t * 1.3);
+  for (const row of [0, 74, 94, 110, 130, 145, 179]) {
+    const carry = Math.min(1, Math.max(0, (144-row)/55));
+    const hook = .031 - .086 * ease((row-94)/36);
+    for (const col of [0, 102, 132, 157, 192]) {
+      const grip = row <= 74 || row === 179 ? 0 : ease((col-102)/55);
+      const forward = travel * (1-carry) * grip;
+      // High fingers cut down; the low hand hooks in from below.
+      const across = hook * (2*sweep-1) * w * grip;
+      points.push({ u: col/192, v: row/179,
+        du: (forward*c - across*s)/w, dv: (forward*s + across*c)/h });
+    }
+  }
+  return { columns: 5, points };
+}
+
 export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
   const wolf = item.look === 'enemy_la2_dire_wolf';
@@ -59,5 +80,7 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
     to: wolf ? -64*h/115 : -90*h/179,
     dx: Math.cos(item.angle)*travel - Math.sin(rot)*sinkBy,
     dy: Math.sin(item.angle)*travel + Math.cos(rot)*sinkBy,
+    ...(!wolf && item.form === 'regular' && item.state === 'strike' && key.endsWith('_strike') && w && h
+      ? { pins: rake(t, item.angle-rot, w, h, travel) } : {}),
   };
 }
