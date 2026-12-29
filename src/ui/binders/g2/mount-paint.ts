@@ -13,8 +13,12 @@ import { starterSword } from './starter-sword';
 import { starterBow } from './starter-bow';
 import { starterFlail } from './starter-flail';
 
-export const starterPaint = new Map([
-  ['greatsword', starterSword], ['longbow', starterBow], ['spiked_flail', starterFlail],
+// Only these grips can paint a weapon before its item picture arrives.
+export const waitingStarter = new Map([
+  ['greatsword', starterSword], ['longbow', starterBow],
+]);
+export const starterPaint = new Map<string, typeof starterFlail>([
+  ...waitingStarter, ['spiked_flail', starterFlail],
 ]);
 
 type Stages = Readonly<Record<string, number>>;
@@ -67,7 +71,8 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   hidePlume = false, marshal = false): HTMLCanvasElement | null {
   const base = cloth ? stallCloth(original, width, height, mount, cloth) : null;
   const drawWeapon = starter && weapon ? starterPaint.get(starter) : undefined;
-  if ((!ranks || !sheet) && !drawWeapon && !hidePlume && !marshal) return base;
+  const pending = starter && !weapon ? waitingStarter.get(starter) : undefined;
+  if ((!ranks || !sheet) && !drawWeapon && !pending && !hidePlume && !marshal) return base;
   // Allow sparks and the tips of the sword or wings to extend beyond the
   // original trim. The sprite grows by this same margin in layout pixels.
   const pad = 24;
@@ -89,9 +94,10 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
       if (mount === 'mount_aurochs') ctx.clearRect(303, 0, 18, 70);
     }
   }
-  if (drawWeapon) eraseLance(ctx, mount);
+  if (drawWeapon || pending) eraseLance(ctx, mount);
   if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);
   if (drawWeapon && weapon) drawWeapon(ctx, mount, weapon);
+  else pending?.(ctx, mount);
   return canvas;
 }
 

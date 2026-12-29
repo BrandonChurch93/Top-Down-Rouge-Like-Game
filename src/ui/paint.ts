@@ -37,7 +37,7 @@ import { textureImage } from '../core/texture-image';
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
-import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
+import { mountCanvas, starterPaint, waitingStarter } from './binders/g2/mount-paint';
 import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from './item-art';
 import { fetchPicture } from './fetch-picture';
 import { titlePreview } from './title-preview';
@@ -2155,7 +2155,7 @@ export class ScreenPainter {
       else if (!this.quiet) this.kit.ask?.(address);
     }
     const sheet = stages && this.kit.mutationSheet?.();
-    if (!cloth && !weapon && !sheet && !hidePlume && !marshal) return original;
+    if (!cloth && !weapon && !(starter && waitingStarter.has(starter)) && !sheet && !hidePlume && !marshal) return original;
     const key = JSON.stringify([mount, cloth, stages, starter, hidePlume, marshal]);
     for (const stall of this.stalls) {
       if (stall.original !== original || stall.key !== key || stall.weapon !== weapon || stall.sheet !== sheet) continue;
