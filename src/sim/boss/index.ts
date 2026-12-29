@@ -2732,14 +2732,16 @@ function stepBegan(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
 function ruleEnded(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const own = bossOwn(fight);
   const move = own.attack;
-  if (own.kind !== 'giant' || move === '' || !isInherited(move) || move !== inheritedOf(own) || !ctx.modules.enemies.landRuleEnded) return;
+  const gridSlam = move === 'wallbreaker' && boss.body === 'enemy_la8_giant_dawn_lancer';
+  if (own.kind !== 'giant' || move === '' || !ctx.modules.enemies.landRuleEnded) return;
+  if (!gridSlam && (!isInherited(move) || move !== inheritedOf(own))) return;
   const kit = kitFor(state, ctx);
   const dir = unitOf(own.aim);
   let at: Vec = { x: boss.pos.x, y: boss.pos.y };
   let blocked = false;
-  if (move === 'cutin' || move === 'ram') {
+  if (move === 'cutin' || move === 'ram' || move === 'wallbreaker') {
     const l = own.chain[own.run];
-    blocked = l !== undefined && l.travel < (move === 'cutin' ? kit.giant.cutin : kit.giant.ram).longL;
+    blocked = l !== undefined && l.travel < kit.giant[move].longL;
   } else {
     const fan = fanOf(boss, move, kit, own.aim);
     at = { x: fan.x + dir.x * fan.rOuter, y: fan.y + dir.y * fan.rOuter };
@@ -2836,6 +2838,14 @@ function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Atta
   const holds = move === 'pounce' ? pounceHolds(state, ctx, boss)
     : move === 'wallbreaker' ? wallBreakerHolds(state, ctx, boss)
     : bulwarkHolds(state, ctx, boss);
+  if (holds && move === 'wallbreaker' && boss.body === 'enemy_la8_giant_dawn_lancer') {
+    const kit = kitFor(state, ctx);
+    const bearing = unitOf(lungeAim(state, kit, bossOwn(fight), boss, move));
+    const axis = ctx.modules.enemies.landRuleAim?.(state, ctx, boss, kit.giant.wallbreaker.code, bearing);
+    if (!axis) return false;
+    startTell(state, ctx, fight, boss, move, true, atan2(axis.y, axis.x));
+    return true;
+  }
   if (holds) startTell(state, ctx, fight, boss, move);
   return holds;
 }
@@ -3832,10 +3842,19 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.
   const solids = solidsFor(state, boss);
-  const ux = (rider.x - from.x) / away;
-  const uy = (rider.y - from.y) / away;
-  const way = wayRound(solids, kit, own, boss, ux, uy, room);
-  const to = moveRound(solids, from.x, from.y, boss.radius, way.x * stride, way.y * stride);
+  let dx = rider.x - from.x, dy = rider.y - from.y;
+  let distance = away;
+  // Use the rest before G3 to step across to the nearest axis, not diagonally into minimum range.
+  if (boss.body === 'enemy_la8_giant_dawn_lancer' && own.phase === 'rest' && own.step === LAST_STEP - 1
+    && away >= kit.giant.wallbreaker.fromL) {
+    if (Math.abs(dx) >= Math.abs(dy)) dx = 0;
+    else dy = 0;
+    distance = Math.abs(dx || dy);
+    if (distance === 0) return;
+  }
+  const way = wayRound(solids, kit, own, boss, dx / distance, dy / distance, room);
+  const step = Math.min(distance, stride);
+  const to = moveRound(solids, from.x, from.y, boss.radius, way.x * step, way.y * step);
   boss.pos.x = to.x;
   boss.pos.y = to.y;
   holdInRing(fight, boss);
@@ -4254,6 +4273,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     case 'slam': {
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'spent';
+      ruleEnded(state, ctx, fight, boss);
       own.hazard = -1;
       const card = attackOf(kit, own.attack as AttackName);
       own.phase = 'recovery';

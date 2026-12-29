@@ -436,24 +436,28 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
  * plain Ram at once and never null: a giant holds no card to walk into an axis, and no lesson's beat is
  * read for it. To undo: the regular's `closing` test here.
  */
-function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
+function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec, breaker = false): Vec | null {
+  // Wall Breaker shares the Lancer's grid and cap, but only Ram permits a plain diagonal fallback.
+  const fallback = breaker ? null : plain;
   // A giant whose own card still stands on the field starts nothing; nothing is noted. A lane left open
   // with no hazard standing is a Ram that was cut short (LANE_STAGES): this asking closes it, where the
   // rule's own tick has not (giantLanes, `cutShort`).
   const old = e.ai[KEY] as Note | undefined;
-  if (old && old.at >= 0 && !e.gone && giantInCard(state, e, old.at)) return plain;
+  if (old && old.at >= 0 && !e.gone && giantInCard(state, e, old.at)) return fallback;
   const note = noteOf(e);
   note.at = -1;
   if (note[LANE_KEY] !== undefined) note[LANE_KEY] = laneAt('none');
-  if (formationInPlay(state, e.id) >= ruleCap(state, ctx, 'LandRule.GeometricFormationCap')) return plain;
+  if (formationInPlay(state, e.id) >= ruleCap(state, ctx, 'LandRule.GeometricFormationCap')) return fallback;
   const lanes = lanesInPlay(state, ctx, e.id);
-  if (lanes.length >= parallelLancers()) return plain;
+  if (lanes.length >= parallelLancers()) return fallback;
   const runsAlong = (a: Vec): boolean => lanes.every((l) => a.x * l.y - a.y * l.x === 0);
   const side = formationMeasures().ramSide;
   const from = proseNumber('giant_ram_from_L');
   const to = proseNumber('giant_ram_to_L');
-  const axis = pickAxis(e, state.rider.pos, plain, (a, along, off) => along > 0 && along >= from && along <= to && off <= side && runsAlong(a) && giantWay(state, e, a.x * along, a.y * along) >= 1);
-  if (axis === null) return plain;
+  // G3 checks its own minimum range and clips the lane and ring together in the boss loop.
+  const axis = pickAxis(e, state.rider.pos, plain, (a, along, off) => along > 0 && off <= side && runsAlong(a)
+    && (breaker || (along >= from && along <= to && giantWay(state, e, a.x * along, a.y * along) >= 1)));
+  if (axis === null) return fallback;
   note.at = state.clock.tick;
   note.x = axis.x;
   note.y = axis.y;
@@ -853,7 +857,8 @@ function called(state: State, ctx: Ctx, _host: Host, body: Enemy, born: readonly
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
   rule: FORMATION_RULE,
-  aim: (state, ctx, host, e, _heading, plain) => gridAim(state, ctx, host, e, plain),
+  aim: (state, ctx, host, e, heading, plain) => heading === 'G3' && onLand(state, ctx) && isGiant(e) && gridPart(ctx, e) === 'ram'
+    ? giantAim(state, ctx, e, plain, true) : gridAim(state, ctx, host, e, plain),
   tick,
   march,
   ended,
