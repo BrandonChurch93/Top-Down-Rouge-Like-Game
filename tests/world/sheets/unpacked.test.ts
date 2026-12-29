@@ -7,6 +7,7 @@
 // changed picture; a file that does not come leaves its sheet as it was and is named; a sheet parted with
 // while it came is no one's. The count in a real browser is tests/world/sheets/bitmaps-check.mjs.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { WorldBoot } from '../../../src/app/world';
 import { SHARED, install, leave } from '../../../src/world/index';
 import { holdSide, loadPack } from '../../../src/world/sheets/load';
 
@@ -271,5 +272,38 @@ describe('the door\'s words for the one who holds the renderer', () => {
     await expect(door.ready).resolves.toBe(false);
     await expect(door.again()).resolves.toBe(true);
     expect(door.faults()).toEqual([]);
+  });
+
+  it('retries only missing sheets on reconnect or Resume without holding the ride', async () => {
+    page();
+    const door = install('/door/', [SHARED, 'la1']);
+    const boot = new WorldBoot(() => door);
+    const sent: string[] = [];
+    boot.card(t => { sent.push(sourceOf(t).resource!.of); }, true);
+    await boot.begin(LEVEL);
+    const file = '/door/la1/land-1.webp';
+    const other = '/door/common/land-0.webp';
+    const sheet = door.sheets(LEVEL).find(t => sourceOf(t).of === file)!;
+    lost.add(file);
+    lost.add(other);
+    boot.lost();
+    expect(await boot.back()).toBe(true);
+    expect(again(file)).toHaveLength(2);
+    expect(again(other)).toHaveLength(2);
+    asked.length = sent.length = 0;
+    lost.delete(file);
+    const retry = boot.retryMissingSheets();
+    expect(boot.returning()).toBe(false);
+    await Promise.all([retry, boot.retryMissingSheets()]);
+    expect(asked.sort()).toEqual([other, file]);
+    expect(sent).toEqual([file]);
+    expect(sourceOf(sheet).updated).toBe(1);
+    expect(sourceOf(sheet).resource).toBe(blanks()[0]);
+    lost.clear();
+    asked.length = sent.length = 0;
+    await boot.retryMissingSheets();
+    await boot.retryMissingSheets();
+    expect(asked).toEqual([other]);
+    expect(sent).toEqual([other]);
   });
 });

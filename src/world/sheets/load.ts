@@ -80,7 +80,7 @@ const holders = new Map<string, number>();
 // Pixi's shared loads expose no progress. Keep their generous backstop;
 // for our own fetches count only silence, not time spent receiving bytes.
 const UNMETERED_MS = 120_000;
-const QUIET_MS = 30_000;
+export const QUIET_MS = 30_000;
 function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const clear = (): void => {
@@ -204,8 +204,9 @@ export interface LoadedPack {
    * its file and given to the engine anew. Answers once each holds its picture (at once where none was let
    * go); rejects where a file did not come, and that sheet stays as it was (ask again). The sender sends the
    * sheets after it and tells `carded` anew. Asked twice at once it is one load.
+   * With a retry callback, repair only failed slots and report each one as it returns.
    */
-  again(): Promise<void>;
+  again(retryMissing?: (sheet: Texture) => void): Promise<void>;
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -408,6 +409,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const whole: Texture[] = [];
   /** The places whose unpacked picture was let go (`carded`): the card holds the sheet, the source the blank. */
   const closed = new Set<number>();
+  // A successful upload also leaves a closed slot. Reconnecting must not
+  // download those healthy sheets or replace their GPU copies with blanks.
+  const failedRestore = new Set<number>();
   /** The sheets loading again after a lost card (`again`), by place: asked twice is one load. */
   const returning = new Map<number, Promise<void>>();
   askBlank();
@@ -612,6 +616,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       unload(i, sheet);
       slots[i] = null;
       closed.delete(i);
+      failedRestore.delete(i);
       returning.delete(i);
     }
     whole.length = 0;
@@ -740,8 +745,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       closed.add(i);
       shut(picture);
     },
-    again() {
-      return Promise.allSettled([...closed].map((i) => {
+    again(retryMissing) {
+      const due = retryMissing ? failedRestore : closed;
+      return Promise.allSettled([...due].map((i) => {
         const on = returning.get(i);
         if (on) return on;
         const sheet = slots[i]!;
@@ -778,10 +784,18 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
           if (returning.get(i) !== mine || slots[i] !== sheet) { shut(picture); return; }
           returning.delete(i);
           closed.delete(i);
+          failedRestore.delete(i);
           sheet.source.resource = picture;
           // the engine's own word for a picture changed by another hand: a card that holds the sheet takes it anew
           sheet.source.update();
-        }, (e: unknown) => { if (returning.get(i) === mine) returning.delete(i); throw e; });
+          retryMissing?.(sheet);
+        }, (e: unknown) => {
+          if (returning.get(i) === mine) {
+            returning.delete(i);
+            failedRestore.add(i);
+          }
+          throw e;
+        });
         returning.set(i, mine);
         return mine;
       })).then(results => {
