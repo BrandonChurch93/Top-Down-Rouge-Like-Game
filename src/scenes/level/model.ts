@@ -5861,8 +5861,11 @@ export class SceneModel {
       this.effect(m.fx, flashNow, a, rx, ry);
     };
     for (const e of bodies) {
-      const x = lerp(e.prev.x, e.pos.x, a);
-      const y = lerp(e.prev.y, e.pos.y, a);
+      // The copy disappears on the tick the lane locks. Start the Hound's
+      // tell at its actual feet, not one interpolation step behind the mark.
+      const landed = e.body === 'enemy_la7_giant_gloam_hound' && e.act?.state === 'tell' && e.act.since === now;
+      const x = landed ? e.pos.x : lerp(e.prev.x, e.pos.x, a);
+      const y = landed ? e.pos.y : lerp(e.prev.y, e.pos.y, a);
       // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part
       // laid by its boss (heldParts) stands in the order at his height, so nothing comes between the two.
       const holder = heldParts.get(e.id);
