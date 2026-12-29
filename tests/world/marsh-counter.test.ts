@@ -24,6 +24,11 @@ it('keeps the spent vent harmless, then vents the rack at the linked blast and l
   const own = mooringsOwn(state.boss!);
   const pocket = own.pockets[own.link[0]!]!;
   const partner = own.pockets[own.link[1]!]!;
+  const boil = (now: number, reduceMotion = false) => {
+    const { sink, parts } = recorder(1 / 96, now);
+    marshCounter({ boss: state.boss, hazards: state.hazards, clock: state.clock, options: { reduceMotion } }, sink);
+    return parts.filter(p => p.colour === 0xc2ef62);
+  };
   const hits: number[] = [];
   const ride = (x: number, y: number) => {
     const pos = state.rider.pos;
@@ -34,6 +39,8 @@ it('keeps the spent vent harmless, then vents the rack at the linked blast and l
   };
   // Draw the three jars to the rim, then double back onto the linked pocket.
   for (let i = 0; i < 200 && state.hazards.filter(h => h.card === 'Bo1').length < 3; i++) ride(-2.12, 5.07);
+  for (let i = 0; i < 160 && pocket.state === 'fresh'; i++) ride(pocket.x, pocket.y);
+  expect(boil(state.clock.tick)).toHaveLength(3);
   for (let i = 0; i < 160 && !hits.length; i++) ride(pocket.x, pocket.y);
   expect(hits).toHaveLength(1);
   expect(partner.by).toBe('trench');
@@ -74,6 +81,17 @@ it('keeps the spent vent harmless, then vents the rack at the linked blast and l
     expect(curls(pocket.endAt, true).jets).toEqual([]);
   } finally { drop(gas); }
   for (let t = state.clock.tick; t < pocket.endAt; t++) ride(pocket.x, pocket.y);
+  const start = state.clock.tick, last = partner.liveAt - 1;
+  const distances = (now: number) => boil(now).map(p => Math.hypot(p.x - partner.x, p.y - partner.y));
+  const early = distances(start), late = distances(last);
+  expect(early).toHaveLength(3);
+  expect(late).toHaveLength(3);
+  early.forEach((d, i) => {
+    expect(d).toBeLessThan(settingNumber('ferryman.pocket_radius_L'));
+    expect(late[i]).toBeLessThan(d);
+  });
+  expect(boil(start, true)).toEqual(boil(last, true));
+  expect(boil(partner.liveAt)).toEqual([]);
   expect(paint()).toEqual([]);
   for (let t = state.clock.tick; t < partner.liveAt; t++) ride(pocket.x, pocket.y);
   expect(state.hazards.some(h => h.id === partner.id && h.phase === 'live')).toBe(true);

@@ -23,15 +23,22 @@ function bubbles(sink: Ground, p: Pocket, time: number, width: number, touched: 
     const r = radius - width * 0.3;
     sink.add('sector', p.x, p.y, r, r, angle, NEUTRAL.inner, 0.94, 0.148, 1 - width * 0.4 / r);
   }
+  gasBubbles(sink, p, time, width, touched);
+}
+
+function gasBubbles(sink: Ground, p: Pocket, time: number, width: number, touched: boolean, gulp?: number): void {
   for (let i = 0; i < 3; i++) {
     const a = turn * i / 3 + 0.5;
     const bob = Math.sin(time * 4 + a);
     const swell = touched ? 1.7 : 1;
-    const x = p.x + Math.cos(a) * 0.23 * swell;
-    const y = p.y + (Math.sin(a) * 0.16 - bob * 0.046) * swell;
+    // Draw in from both sides of a rider standing over the lid. Keep
+    // the boil below the landing fill and leave its closing line intact.
+    const spread = gulp === undefined ? swell : 3.9 - 2.5 * gulp;
+    const x = p.x + Math.cos(a) * 0.23 * spread;
+    const y = p.y + Math.sin(a) * 0.16 * spread - bob * 0.046 * swell;
     const r = (i === 1 ? 0.16 : 0.105) * (1 + bob * 0.15) * swell;
     sink.add('disc', x, y, r + width * 0.24, r + width * 0.24, 0, NEUTRAL.outer, 0.93);
-    sink.add('disc', x, y, r, r, 0, touched ? 0xb3de4c : 0x719c81, 0.92);
+    sink.add('disc', x, y, r, r, 0, gulp !== undefined ? 0xc2ef62 : touched ? 0xb3de4c : 0x719c81, 0.92);
     sink.add('disc', x - 0.28 * r, y - 0.35 * r, r * 0.32, r * 0.32, 0, NEUTRAL.inner, 1);
   }
 }
@@ -84,6 +91,13 @@ export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock' | '
       // Match False Moorings' burst test, not the outset or the rolling lane.
       const touched = blasts.some(b => hypot(p.x - b.x, p.y - b.y) <= b.r + radius);
       bubbles(sink, p, still ? 0 : now / hz, width, touched);
+    } else if (p.state === 'told' && now < p.liveAt) {
+      const warning = state.hazards.find(h => h.id === p.id && h.phase === 'tell');
+      const start = warning?.tellAt ?? warning?.mark?.from;
+      if (start !== undefined && now >= start) {
+        const gulp = still ? .4 : (now - start) / (p.liveAt - start);
+        gasBubbles(sink, p, still ? 0 : now / hz, width, true, gulp);
+      }
     }
     // A hit spends the one-shot ring immediately. Finish only its harmless
     // gas curl here; a still-live ring paints its own vent above the fill.
