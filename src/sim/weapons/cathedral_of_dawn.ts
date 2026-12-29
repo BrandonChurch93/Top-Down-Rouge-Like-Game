@@ -53,9 +53,12 @@ function star(f: Fire): void {
   // "one on the facing and then every 60 deg ... turned with the facing" (l.1129, l.1130): angles are
   // measured from the facing, positive to the knight's left (l.120).
   const facing = facingAngle(f.state);
-  const crossed = (body: Body) => {
-    for (let b = 0; b < beams; b++) if (inBeam(body, at, facing + LEFT * b * step, length, half)) return true;
-    return false;
+  const contactAngle = (body: Body): number | undefined => {
+    for (let b = 0; b < beams; b++) {
+      const angle = facing + LEFT * b * step;
+      if (inBeam(body, at, angle, length, half)) return angle;
+    }
+    return undefined;
   };
   const beamAt = (b: number) => {
     const angle = facing + LEFT * b * step;
@@ -75,14 +78,17 @@ function star(f: Fire): void {
     if (f.now >= from && f.now < due) for (let b = 0; b < beams; b++) show(f, `tell${b}@${due}`, beamAt(b), { from, until: due - 1, phase: 'tell' });
     return;
   }
-  strikeProps(f, crossed);
+  strikeProps(f, body => contactAngle(body) !== undefined);
   // For the scene (contract 3, W1): the beams of this flash, each from the knight to its end, on its one tick.
   for (let b = 0; b < beams; b++) flash(f, `beam${b}@${f.now}`, beamAt(b));
   // PICK (BALANCE-weapons.md l.1129, "for 12 damage on each foe they cross"): a foe that two beams cross,
   // near the knight where they meet, is hit once a flash. To undo: one `hit` for each beam that crosses the foe.
   // Stable id order. For a guard, as the Ray's pass (saints_ray.ts): a direct hit from the beams' root, the
   // knight's place; no pierce.
-  for (const e of foes(f.state)) if (crossed(e)) hit(f, e, damage, { smite: true, from: at });
+  for (const e of foes(f.state)) {
+    const arrowWay = contactAngle(e);
+    if (arrowWay !== undefined) hit(f, e, damage, { smite: true, from: at, arrowWay });
+  }
 }
 
 function tick(f: Fire): void {

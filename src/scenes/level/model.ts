@@ -1159,6 +1159,7 @@ export class SceneModel {
   private readonly chestsHeld: { id: number; from: number; x: number; y: number }[] = [];
   /** The events of the tick in hand (tick), for a case that must read another event of its tick. */
   private tickEvents: readonly SimEvent[] = [];
+  private readonly impacts = new Map<number, Extract<SimEvent, { type: 'enemyHit' }>>();
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
   private readonly barBodies = new Map<number, DrawItem>();
   /** How far over its place the top of the health mark of each body is in the picture being listed, in L (list, the health marks and the rows of status marks): by a body's id. */
@@ -2061,6 +2062,7 @@ export class SceneModel {
     }
     this.tickEvents = events;
     for (const e of events) this.onEvent(state, e);
+    if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
     // A replay can open after the shell hit and spent its hazard but before
     // the ice rises. Restore only the unexpired picture, not a new strike.
@@ -2819,6 +2821,9 @@ export class SceneModel {
         break;
       }
       case 'enemyHit': {
+        // Only the last contact on this foe can account for its death.
+        if (e.arrowWay !== undefined) this.impacts.set(e.id, e);
+        else this.impacts.delete(e.id);
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
         // the body's next flash only when the rest of the word of `flashing` has passed (kinds.ts,
         // hitFlashMostPerS; the manager's BUILD-55: three starts a second on, one reduced). Under `off` the
@@ -2917,19 +2922,11 @@ export class SceneModel {
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
-        fx.angle = blowAngle(state, e.pos.x, e.pos.y);
-        // A piercing pass, Sunderlance tip burst or orbiting head can hit
-        // across the rider's bearing. Keep the lethal contact's direction.
-        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
-            e.weapon === FLAIL_LOOK || e.weapon === 'rime_glaive' || e.weapon === 'knight_lance' ||
-            e.weapon === CHARGE_LOOK || e.weapon === 'storm_falcons') {
-          for (let i = this.tickEvents.length - 1; i >= 0; i--) {
-            const hit = this.tickEvents[i]!;
-            if (hit.type !== 'enemyHit' || hit.tick !== e.tick || hit.id !== e.id || hit.weapon !== e.weapon) continue;
-            fx.angle = hit.arrowWay ?? fx.angle;
-            break;
-          }
-        }
+        // Keep the lethal strike's direction, even for an off-axis beam or a
+        // bird diving from behind. No repeated search through a crowd's hits.
+        const impact = this.impacts.get(e.id);
+        fx.angle = impact?.tick === e.tick && impact.weapon === e.weapon && impact.arrowWay !== undefined
+          ? impact.arrowWay : blowAngle(state, e.pos.x, e.pos.y);
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
         // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
         // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
