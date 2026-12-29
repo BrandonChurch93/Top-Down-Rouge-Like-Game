@@ -24,6 +24,8 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import type { Core } from '../../src/app/core';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
 import { settingNumber } from '../../src/data/index';
 import { FALL, MOMENT as PROMPT, RISE } from '../../src/ui/binders/revive_prompt';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -33,6 +35,46 @@ import { WINDOW_NAMES, composed, handLimit, makeCore } from './helpers';
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const RIDE = 'menu.title.ride';
 const BUTTONS = [RISE, FALL];
+
+it('returns from automatic Pause over Fallen with a fresh keyboard choice after disconnect', () => {
+  const core = fallenNow('wide');
+  const state = core.state()!;
+  const focus = new Focus();
+  const on = () => focus.on(core.screen(), composed(core).controls);
+  const key = (code: string) => takeIntent(core, focus, composed(core).controls, keyIntent(code, 'page')!);
+  expect(on()).toBeNull();
+  core.focusLost();
+  core.setControllerLost(true);
+  core.step();
+  expect(on()).toBe('run.ctrl.lost_resume');
+  expect(key('Enter')).toBe('screen');
+  core.step();
+  expect(core.screen().id).toBe('pause');
+  expect(on()).not.toBeNull();
+  expect(key('Escape')).toBe('input');
+  core.step();
+  expect(core.screen().id).toBe('revive_prompt');
+  expect(on()).toBeNull();
+  expect(live(core)).toEqual([]);
+  expect(key('Enter')).toBe('none');
+  for (let i = 0; !taken(core) && i < handLimit(); i++) core.step();
+  expect(live(core)).toEqual([...BUTTONS].sort());
+  expect(state.stats.rises).toBe(0);
+  expect(on()).toBe(RISE);
+  key('ArrowRight');
+  expect(on()).toBe(FALL);
+  key('Escape');
+  core.step();
+  expect(core.screen().id).toBe('revive_prompt');
+  expect(on()).toBe(FALL);
+  key('ArrowLeft');
+  expect(on()).toBe(RISE);
+  expect(key('Enter')).toBe('input');
+  core.step();
+  expect(state.stats.rises).toBe(1);
+  expect(state.rider.hp).toBeGreaterThan(0);
+  expect(state.run.overlay).toBeNull();
+});
 
 /** A ride of the first level with the prompt standing at its first step: the lethal hit by the test's hand, with the revives of the data left. */
 function fallenNow(window: string): Core {
