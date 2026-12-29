@@ -1,4 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { NEUTRAL, REDUCE_MOTION_BIT, SOLID } from './numbers';
 
 const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
@@ -50,13 +52,28 @@ export function comingRidge(it: WorldItem, sink: WorldSink): void {
   const ease = (x: number) => x * x * (3 - 2 * x);
   const drift = ease(time);
   const pack = ease(Math.max(0, (time * 3 - 1) / 2));
+  const wind = 'floor-la4/wind_0', grit = 'floor-la4/grit_0';
+  const painted = frameInfo(wind) && frameInfo(grit) &&
+    !cutting(sink, (it.x + it.x2) / 2, (it.y + it.y2) / 2, length / 2 + r);
   for (const side of [-1, 1]) {
     // Distances inward from each tip. Keep the dark lip below the cap
     // of each heap and leave a break even in the last, packed key.
-    const clod = (along: number, across: number, w: number, h: number, sand: number) => {
+    const clod = (along: number, across: number, w: number, h: number, sand: number, loose = false) => {
       const d = side * (.5 - along) * length;
       const x = (it.x + it.x2) / 2 + ux * d - uy * across;
       const y = (it.y + it.y2) / 2 + uy * d + ux * across;
+      if (painted) {
+        // The grit has its own shadow. Only the wind needs a dark lip;
+        // neither half may join its neighbour before collision starts.
+        const width = Math.min(w, 1.8 * Math.abs(d));
+        if (loose) {
+          sink.picture(grit, x, y, width, h, turn, 0xffffff, 1, .5, .5);
+        } else {
+          sink.picture(wind, x, y, width, h, turn, 0x593522, .93, .5, .5);
+          sink.picture(wind, x + uy*h*.05, y - ux*h*.05, width*.9, h*.8, turn, 0xffda98, 1, .5, .5);
+        }
+        return;
+      }
       sink.add('diamond', x, y, w, h, turn, NEUTRAL.outer, .93);
       sink.add('diamond', x + uy * h * .05, y - ux * h * .05, w * .78, h * .65, turn, sand, 1);
     };
@@ -67,7 +84,7 @@ export function comingRidge(it: WorldItem, sink: WorldSink): void {
     for (let i = 0; i < 3; i++) {
       const scatter = (i === 1 ? .15 : -.12) * side * r;
       clod(i * .11 + (.39 - i * .065) * drift, scatter * (1 - drift),
-        r * (i === 1 ? .46 : .37), r * .31, 0xd7b980);
+        r * (i === 1 ? .46 : .37), r * .31, 0xd7b980, true);
     }
   }
 }
