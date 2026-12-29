@@ -3,10 +3,24 @@ import type { Texture } from 'pixi.js';
 // The sheet loader retires CPU bitmaps after upload. Keep only the paint
 // needed for later outfit changes, with the lifetime of each packed frame.
 const paint = new WeakMap<Texture, HTMLCanvasElement>();
+// A failed restore hides the sheet from both registries, but the pack still
+// owns its frames. Don't keep the pack alive when the ride really ends.
+const mounted = new Map<string, WeakRef<Texture>>();
+
+export function mountedSource(name: string) {
+  const frame = mounted.get(name)?.deref();
+  const canvas = frame && paint.get(frame);
+  const anchor = frame?.defaultAnchor;
+  if (!canvas || !anchor) return null;
+  // Both base parts are cut at the same field zoom in the common pack.
+  const pxPerL = 131.379261;
+  return { canvas, wL: canvas.width / pxPerL, hL: canvas.height / pxPerL, ax: anchor.x, ay: anchor.y };
+}
 
 export function keepOutfitSource(name: string, frame: Texture): void {
   const storm = /^mount-destrier\/storm-[123]-(?:mane|tail)-2$/.test(name);
-  if (!storm && !name.startsWith('rider/cape-') && !/^(?:rider\/(?:edge-|rim-)?(?:knight(?:$|-)|fall-)|mount-destrier\/horse-|ride-mount_)/.test(name)) return;
+  const base = /^(?:mount-destrier\/(?:horse|mane|tail)-|rider\/(?:knight$|cape-|fall-))/.test(name);
+  if (!base && !storm && !/^(?:rider\/(?:edge-|rim-)?(?:knight(?:$|-)|fall-)|ride-mount_)/.test(name)) return;
   const { x, y, width, height } = frame.frame;
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -15,6 +29,7 @@ export function keepOutfitSource(name: string, frame: Texture): void {
   if (!ctx) return;
   ctx.drawImage(frame.source.resource, x, y, width, height, 0, 0, width, height);
   paint.set(frame, canvas);
+  if (base) mounted.set(name, new WeakRef(frame));
 }
 
 export function outfitSource(frame: Texture): HTMLCanvasElement | undefined {

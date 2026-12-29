@@ -15,6 +15,7 @@ import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
+import { mountedSource } from './outfit-source';
 import { fist, paintedSlope } from './lance-cut';
 import { drawLinks, FLAIL_SOCKET } from './flail-links';
 import { beastCrestOffset, beastMarks } from './beast-marks';
@@ -1286,7 +1287,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const species = selected ? requested : null;
     const basePart = species ?? MOUNT;
     const baseKey = species ? pose.state : `horse-${pose.state}`;
-    const baseFrame = selected ?? frames(`${basePart}/${baseKey}`);
+    const baseName = `${basePart}/${baseKey}`;
+    const liveBase = selected ?? frames(baseName);
+    const baseFrame = liveBase ?? mountedSource(baseName);
     if (!baseFrame) return;
     // The rider at no health is drawn whole, under the revive prompt as in the death moment (BUILD-37 10 (b),
     // the manager's word of Dec 3: `Faint is not the plan's`; game-plan/SCREENS-run.md l.1129, `nothing is
@@ -1350,7 +1353,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ? (pose.dx + brace) * COLLAR_SHARE + (at[0]! - seat[0]!) * (upper - w) : 0);
     const yAt = (at: readonly number[]): number => item.y + at[1]! + (at === collar ? pose.dy * COLLAR_SHARE : 0);
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
-      const f = frames(name);
+      const f = frames(name) ?? (!liveBase ? mountedSource(name) : null);
       if (!f) return;
       if (at === seat) name = cut(name);
       if (bend && at === seat) {
