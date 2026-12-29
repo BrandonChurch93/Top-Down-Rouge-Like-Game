@@ -12,9 +12,23 @@ When finished, return to Terminal and press Control-C. To play again, double-cli
 
 ## Optional local sound
 
-In the Mac launcher’s game tab, drag named audio files onto the game, then click or press a game control. For example, use `S027.mp3` for Title and menus, `S001.mp3` for the first land, or `S018.mp3` for boss fights.
+1. Make a copy of a track and rename the copy to a cue ID below, keeping its real extension. For example, use `S001.mp3` for the first land or `S027.wav` for the menus. The player accepts MP3, WAV, M4A, OGG and FLAC if your browser can decode them.
+2. In the Mac launcher's local game tab, drag the files from Finder onto the Title screen. Click or press a game control to enable sound. Choose Ride to hear the first land track. A file plays only when its cue comes up.
+3. Adjust Music and Master in Settings. To silence the music without leaving the ride, turn Music down to zero. To clear or replace working files, save and leave the ride before reloading the tab. If a file fails to decode, drop a working copy with the same cue name without reloading.
 
-If a file fails to decode, drop a working copy with the same cue name onto the game. No reload is needed. Working files stay in this tab only until you reload. Nothing is uploaded, and the game stays silent without files.
+Nothing is uploaded or added to your save. Files stay in the current tab only, and the game stays silent without them.
+
+| Music cue | When it plays |
+| --- | --- |
+| `S001` through `S008` | Lands 1 through 8, in order |
+| `S018` | Regular boss fights |
+| `S020` | Lord fights, including the Dawn Archon if no `S021` is supplied |
+| `S021` | Dawn Archon only |
+| `S024` / `S026` | Victory / Defeat |
+| `S027` / `S028` / `S029` | Title and menus / World Map / Store |
+| `S032` / `S033` | Campaign ending (plays once) / Credits |
+
+Short, one-time cues also use Music volume: `S019` boss beaten, `S022` lord beaten, `S023` victory, `S025` defeat, `S030` mount won and `S031` new land opened.
 
 ## If the game won’t open
 
