@@ -28,9 +28,13 @@ export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   // world space, so a left-facing cut must not flip the attack a second time.
   const row = tell ? .43 : .49;
   const star = (tell ? .06 : .33)*w;
+  // The strike cut already extends the shield sideways. Project that
+  // reach too, or a vertical shove punches across the locked cone.
+  // Spread the correction down to the planted sole on steep approaches.
+  const forward = Math.cos(item.angle);
   return {
-    from: -.19*h, to: -row*h,
-    dx: h*reach*Math.cos(item.angle) - row*h*Math.sin(rot) + star*(1-Math.cos(rot)),
+    from: -.19*h*Math.abs(forward), to: -row*h,
+    dx: (h*reach + Math.abs(star))*forward - row*h*Math.sin(rot) - star*Math.cos(rot),
     dy: h*(sinkIn + reach*Math.sin(item.angle)) - star*Math.sin(rot) - row*h*(1-Math.cos(rot)),
   };
 }
