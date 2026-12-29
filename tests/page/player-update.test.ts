@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { exportCodeHand } from '../../src/app/export-code';
 import { playerUpdate, updatePhase } from '../../tools/local-play/player-update.mjs';
 import { screenRequests } from '../../tools/local-play/screen-requests.mjs';
 
@@ -94,6 +95,10 @@ it('lets a stranded rider leave only after exporting the current campaign and se
   const [message, button, , backup, discard] = nodes[0].children;
   button.click!();
   expect(discard.hidden).toBe(true);
+  await backup.click!(); // A missing hand cannot offer the code.
+  button.click!();
+  expect(discard.hidden).toBe(true);
+  give.mockResolvedValue(true);
   await backup.click!();
   expect(give).toHaveBeenCalledWith('campaign');
   expect(discard.hidden).toBe(true);
@@ -110,6 +115,36 @@ it('lets a stranded rider leave only after exporting the current campaign and se
   await backup.click!();
   expect(give).toHaveBeenLastCalledWith('changed');
   button.click!();
+  expect(reload).not.toHaveBeenCalled();
+  discard.click!();
+  expect(reload).toHaveBeenCalledOnce();
+});
+
+it('keeps the ride after a dropped clipboard request and accepts a fresh copy', async () => {
+  const { nodes, reload, state, check, unsaved, give } = setup();
+  state.mockReturnValue({ run: { end: null } });
+  unsaved.mockReturnValue('campaign');
+  let moment = 'pause';
+  const hand = exportCodeHand({
+    screen: () => ({ id: 'ride', moment }), banner: () => null, exported: vi.fn(), tipLeaves: vi.fn(),
+  });
+  give.mockImplementation(hand.give);
+  const writeText = vi.fn().mockRejectedValueOnce(new Error('denied')).mockResolvedValueOnce(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  await check();
+  const [, button, , backup, discard] = nodes[0].children;
+  const pending = backup.click!();
+  moment = 'leave'; // No clipboard copy and no manual dialog on the new screen.
+  await pending;
+  expect(hand.active()).toBe(false);
+  button.click!();
+  expect(discard.hidden).toBe(true);
+  discard.click!();
+  expect(reload).not.toHaveBeenCalled();
+  await backup.click!();
+  expect(writeText).toHaveBeenLastCalledWith('campaign');
+  button.click!();
+  expect(discard.hidden).toBe(false);
   expect(reload).not.toHaveBeenCalled();
   discard.click!();
   expect(reload).toHaveBeenCalledOnce();

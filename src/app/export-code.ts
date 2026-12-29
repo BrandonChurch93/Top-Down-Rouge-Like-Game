@@ -8,8 +8,8 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
   return {
     active: () => dismiss !== undefined,
     destroy() { request++; dismiss?.(); },
-    async give(code: string) {
-      if (dismiss) return;
+    async give(code: string): Promise<boolean> {
+      if (dismiss) return false;
       const ticket = ++request;
       const from = core.screen();
       let copied = false;
@@ -20,7 +20,7 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
           copied = true;
         }
       } catch { /* Denied, unavailable, or still waiting for permission. */ }
-      if (ticket !== request || core.screen().id !== from.id || core.screen().moment !== from.moment) return;
+      if (ticket !== request || core.screen().id !== from.id || core.screen().moment !== from.moment) return false;
       core.exported(copied);
       // The storage banner replaces the normal Settings copy tip. Confirm
       // the clipboard write here without exposing the code or claiming a save.
@@ -28,6 +28,7 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
         core.tipLeaves();
         dismiss = codePanel(copied ? { copied: true } : { copy: code }, () => { dismiss = undefined; });
       }
+      return true;
     },
   };
 }

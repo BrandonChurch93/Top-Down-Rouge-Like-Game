@@ -60,7 +60,9 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress) {
         offered = null;
         const { code, phase } = present();
         if (code === null) return;
-        try { await exportProgress(code); } catch { return; }
+        // A newer request or a screen change can cancel the clipboard and
+        // manual handoff without throwing. Never unlock an exit on silence.
+        try { if (await exportProgress(code) !== true) return; } catch { return; }
         // Only the player can verify that they kept the manual copy.
         if (phase === 'ride' && failedImport) {
           offered = code;
