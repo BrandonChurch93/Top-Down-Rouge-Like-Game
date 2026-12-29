@@ -1,6 +1,6 @@
 import type { WorldSink } from '../contracts/world';
 import { settingNumber, settingWord } from '../data/index';
-import { skylordOwn } from '../sim/boss/skylord';
+import { skylordOwn, type SkylordOwn } from '../sim/boss/skylord';
 import { HOT_SLAB_KEY, hotSlabOwn, SLAB_SHARD } from '../sim/boss/skylord-la6';
 import type { State, Vec } from '../sim/contract/index';
 
@@ -9,6 +9,11 @@ const reach = settingNumber('ember_wyrm.slab_vent_range_L');
 const need = settingNumber('ember_wyrm.slab_break_hits');
 const hz = settingNumber('sim_step_hz');
 const charcoal = 0x302229, slag = 0xb3562a, fire = 0xff943c, hot = 0xffdf94;
+
+function canVent(role: SkylordOwn, wyrm: Vec, block: Vec): boolean {
+  return role.air !== 'ground' && role.phase !== 'strike' &&
+    Math.hypot(wyrm.x - block.x, wyrm.y - block.y) <= reach;
+}
 
 // Harmless, uneven curls, never a solid lane. Rise above the basalt first,
 // then bend toward the collar. Only a successful shatter gets a full column.
@@ -53,17 +58,9 @@ export function wyrmCounter(state: State, sink: Smoke): void {
     // A first-loop extension can keep these four real lines up longer.
     if (state.hazards.some(h => h.ownerId === wyrm.id && h.attack === SLAB_SHARD && h.phase !== 'spent' &&
       h.shape.kind === 'capsule' && Math.abs(Math.hypot(h.shape.x0 - block.x, h.shape.y0 - block.y) - block.r) < 1e-6)) continue;
-    const ready = role.air !== 'ground' && role.phase !== 'strike' && distance(block) <= reach;
+    const ready = canVent(role, wyrm.pos, block);
     const heat = slab.hits / need;
     smoke(sink, block, collar, time, heat, false, ready ? 1 : .48);
-    // Three coals just above the slab's crown. Each weapon hit consumes one;
-    // the last burns white only when the next blow can drop the Wyrm.
-    for (let i = 0; i < need - slab.hits; i++) {
-      const x = block.x + (i - (need - slab.hits - 1) / 2) * block.r * .48;
-      const y = block.y - block.r * 1.57 + .04 * Math.sin(i * 3 + time * 5);
-      sink.add('disc', x, y, .092, .12, .25, charcoal, 1);
-      sink.add('disc', x, y, .057, .084, .25, !ready ? slag : slab.hits === need - 1 ? hot : fire, 1);
-    }
   }
 
   // The role retains gone blocks. Join the shatter to the actual start tick
@@ -74,4 +71,25 @@ export function wyrmCounter(state: State, sink: Smoke): void {
   if (age < 0 || age >= .55) return;
   const broken = role.gone?.find(b => b.at === beat.began && b.ended === 'shattered' && distance(b) <= reach);
   if (broken) smoke(sink, broken, collar, time, 1, true, still ? .78 : Math.min(1, (.55 - age) / .28));
+}
+
+// Weapon hits count from touchdown, even before the shards fire. Keep the
+// coals on the rock itself, clear of all four lanes and the next swoop tell.
+export function slabCoals(state: State, solid: number, sink: Smoke): void {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.own[HOT_SLAB_KEY]) return;
+  const role = skylordOwn(fight);
+  const block = role.blocks.find(b => b.solid === solid);
+  if (!block || block.part === undefined || (sink.now ?? state.clock.tick) >= block.until) return;
+  const slab = hotSlabOwn(fight).slabs.find(s => s.block === block.id);
+  const wyrm = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
+  if (!slab || !wyrm) return;
+  const ready = canVent(role, wyrm.pos, block);
+  const left = need - slab.hits;
+  const y = block.y - block.r * .72;
+  for (let i = 0; i < left; i++) {
+    const x = block.x + (i - (left - 1) / 2) * block.r * .48;
+    sink.add('disc', x, y, .092, .12, .25, charcoal, 1);
+    sink.add('disc', x, y, .057, .084, .25, !ready ? slag : left === 1 ? hot : fire, 1);
+  }
 }
