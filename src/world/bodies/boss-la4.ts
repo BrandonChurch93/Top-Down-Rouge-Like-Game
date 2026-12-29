@@ -5,12 +5,14 @@ import { FLAG } from '../sheets/words';
 
 const scorpion = 'enemy_la4_giant_dune_scorpion';
 const archer = 'enemy_la4_jackal_sun_archer';
+const fanCount = kitNumber('M1', 'Tell', 'count');
+const fanArc = settingNumber('marksman.fan.angle_deg') * Math.PI / 180;
 
 // The Dread tell's sun-disc sits at (267,126) on the 320 x 266 cut.
 // Mirror the grip, never the fire shafts: their bearings are world-space.
 export function horizonBarrage(angles: readonly number[], sink: WorldSink, x: number, y: number,
-  w: number, h: number, rot: number, bend: PictureBend | undefined, phase: number): void {
-  const u = (267 / 320 - .5) * w, v = (126 / 266 - 1) * h;
+  w: number, h: number, rot: number, bend: PictureBend | undefined, phase: number, standing = false): void {
+  const u = ((standing ? 277 : 267) / 320 - .5) * w, v = ((standing ? 82 : 126) / 266 - 1) * h;
   const pull = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
   const gripX = x + u * Math.cos(rot) - v * Math.sin(rot) + pull * (bend?.dx ?? 0);
   const gripY = y + u * Math.sin(rot) + v * Math.cos(rot) + pull * (bend?.dy ?? 0);
@@ -58,7 +60,9 @@ export function bossBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const tell = state === 'tell', recovery = state === 'recovery' || state === 'recover';
   if (!tell && !recovery && state !== 'strike') return;
   const base = (key.startsWith('field-la4-dread/') ? 'field-la4-dread/' : 'field-la4/') + look;
-  if (recovery ? key !== base && key !== base + '_strike' : key !== base + (tell ? '_tell' : '_strike')) return;
+  const fan = look === archer && card === 'M1' && item.picture === 2;
+  if (!(fan && key === base) &&
+    (recovery ? key !== base && key !== base + '_strike' : key !== base + (tell ? '_tell' : '_strike'))) return;
   const elapsed = sink.now - stateSince, span = until - stateSince;
   const p = elapsed / span, load = ease(p * 1.45), settle = 1 - ease(p);
   const arc = Math.sin(Math.PI * p);
@@ -122,6 +126,13 @@ export function bossBendLA4(item: WorldItem, sink: WorldSink, key: string,
     }
   } else return;
   const dx = x * w, dy = y * h;
-  return { dx: dx * Math.cos(rot) - dy * Math.sin(rot), dy: dx * Math.sin(rot) + dy * Math.cos(rot),
+  const bend = { dx: dx * Math.cos(rot) - dy * Math.sin(rot), dy: dx * Math.sin(rot) + dy * Math.cos(rot),
     from: -from * h, to: -to * h };
+  if (fan && tell) {
+    // M1 locks an evenly spaced fan. Keep the shafts on the raised
+    // primary grip until the lower tell arrives; live bolts own release.
+    const angles = Array.from({ length: fanCount }, (_, i) => item.angle + (i / (fanCount - 1) - .5) * fanArc);
+    horizonBarrage(angles, sink, _x, _y, w, h, rot, bend, p, key === base);
+  }
+  return bend;
 }
