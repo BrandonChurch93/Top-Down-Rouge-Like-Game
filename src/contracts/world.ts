@@ -472,6 +472,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly snareCatches?: readonly { x: number; y: number }[] | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */
   readonly lanceAngle?: number | undefined;
+  /** Actual sector being blown, not a tell or retained gust. */
+  readonly hornBlast?: { angle: number; winter: boolean } | undefined;
   /** Shared by the active thrust only, never its retained ground image. */
   readonly lanceRider?: WorldItem | undefined;
   readonly glaivePose?: { rider: WorldItem; bearing: number } | undefined;

@@ -4963,6 +4963,7 @@ export class SceneModel {
     it.falconApproach = undefined;
     it.snareCatches = undefined;
     it.lanceAngle = undefined;
+    it.hornBlast = undefined;
     it.lanceRider = undefined;
     it.sweepRider = undefined;
     it.stormRider = undefined;
@@ -7224,6 +7225,12 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      if (sh.weapon !== 'frost_horn' || sh.shape.kind !== 'sector' || sh.phase !== SHAPE_LIVE ||
+          now < sh.from || now > sh.until) continue;
+      r.hornBlast = { angle: sh.shape.dir, winter: sh.form === 'evolved' };
+      break;
+    }
     if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a, this.bowRelease);
     const carriesLance = r.starterId === LANCE_LOOK;
     if (carriesLance || r.starterId === 'greatsword') {

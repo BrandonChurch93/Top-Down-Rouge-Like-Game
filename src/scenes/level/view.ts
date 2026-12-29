@@ -920,6 +920,12 @@ export class LevelView implements LevelScene {
     // A pick can start the first peal immediately. Use the hand's reading
     // time for the base picture, then keep the evolution ready for Collect.
     const hand = state.run.overlay;
+    if (state.build.weapons.some(w => w.item === 'frost_horn')) {
+      this.outfit.warmItem('frost_horn');
+      this.outfit.warmItem('evolved_horn_of_the_long_winter');
+    } else if (hand?.kind === 'hand' && hand.cards.some(c => c.item === 'frost_horn')) {
+      this.outfit.warmItem('frost_horn');
+    }
     if (state.build.weapons.some(w => w.item === 'thunder_bell')) {
       this.outfit.warmItem('thunder_bell');
       this.outfit.warmItem('evolved_doom_bell');

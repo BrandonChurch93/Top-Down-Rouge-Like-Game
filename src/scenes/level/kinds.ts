@@ -190,6 +190,7 @@ export interface DrawItem extends BossCues {
   falconApproach?: number | undefined;
   snareCatches?: WorldItem['snareCatches'];
   lanceAngle?: number | undefined;
+  hornBlast?: WorldItem['hornBlast'];
   lanceRider?: WorldItem | undefined;
   glaivePose?: WorldItem['glaivePose'];
   flailRider?: WorldItem | undefined;
