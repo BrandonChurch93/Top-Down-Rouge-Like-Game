@@ -265,6 +265,8 @@ export function fieldBend(item: WorldItem, sink: WorldSink, key: string, x: numb
     ?? ramBend(item, sink, key, x, y, w, h, rot);
   if (shared) return shared;
   if (elite) return echoDiveBend(item, sink, key, x, y, w, h, rot)
+    ?? (land === '8' && item.card === 'Braced Shove, elite Heavy Shieldbearer'
+      ? shoveBendLA8(item, sink, key, x, y, w, h, rot) : undefined)
     ?? (land === '3' ? graspBend(item, sink, key, w, h, rot) : undefined)
     ?? eliteCloseBend(item, sink, key, x, y, w, h, rot)
     ?? elitePairBend(item, sink, key, x, y, w, h, rot)

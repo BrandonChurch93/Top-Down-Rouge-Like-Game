@@ -8,13 +8,16 @@ const ease = (t: number) => t*t*(3-2*t);
 export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const tell = item.state === 'tell';
-  if (item.card !== 'Shield Shove, Heavy Shieldbearer' || (!tell && item.state !== 'strike') ||
+  const braced = item.form === 'elite' && item.card === 'Braced Shove, elite Heavy Shieldbearer';
+  if (braced && (item.glamour || item.flags & FLAG.untargetable)) return;
+  if ((!braced && item.card !== 'Shield Shove, Heavy Shieldbearer') || (!tell && item.state !== 'strike') ||
       !key.endsWith('/enemy_la8_marble_praetor' + (tell ? '_tell' : '_strike')) ||
-      item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+      item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
+      (!braced && item.flags & FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
-  const t = (now-item.stateSince)/(item.until-item.stateSince);
+  const t = item.flags & FLAG.reduceMotion ? .8 : (now-item.stateSince)/(item.until-item.stateSince);
 
   // Lower the top edge, load the back heel, then hold across the chest.
   // The shove lands on strike zero. Finish over the forward knee, not
@@ -22,12 +25,13 @@ export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   const load = ease(Math.min(1, Math.max(0, (t-.18)/.5)));
   const punch = ease(Math.min(1, t/.55));
   const reach = tell ? -.126*load : .09 + .076*punch;
-  const sinkIn = tell ? .065*ease(Math.min(1, t/.2)) - .052*load : .042*t;
+  const sinkIn = tell ? .065*ease(Math.min(1, t/.2)) - .052*load
+    : .042*t + (braced ? .055*ease(Math.max(0, 4*t-3)) : 0);
 
   // Subtract the generic lean at the star's row. The locked angle is in
   // world space, so a left-facing cut must not flip the attack a second time.
-  const row = tell ? .43 : .49;
-  const star = (tell ? .06 : .33)*w;
+  const row = braced ? (tell ? .44 : .51) : (tell ? .43 : .49);
+  const star = (tell ? .06 : braced ? .31 : .33)*w;
   // The strike cut already extends the shield sideways. Project that
   // reach too, or a vertical shove punches across the locked cone.
   // Spread the correction down to the planted sole on steep approaches.
