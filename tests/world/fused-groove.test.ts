@@ -1,4 +1,7 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { PictureSink } from '../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import type { WorldSink } from '../../src/contracts/world';
 import type { BossFight } from '../../src/sim/contract/types';
 import { fusedBand, fusedGroove, fusedGrooveState } from '../../src/world/fused-groove';
@@ -20,6 +23,36 @@ function ink() {
   const parts: Parameters<WorldSink['add']>[] = [];
   return { parts, add: (...part: Parameters<WorldSink['add']>) => parts.push(part) };
 }
+
+it('shuts the stock band over the breech only on a fused recoil and its lowered opening', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  const art = { ...pack, frames: Object.fromEntries(Object.entries(pack.frames).filter(([k]) => k.includes('ruin_arbalester'))) };
+  const parts: Parameters<NonNullable<PictureSink['part']>>[] = [];
+  const sink = { ...ink(), part: (...args: typeof parts[number]) => { parts.push(args); } };
+  hold(art);
+  try {
+    for (const group of ['field-la6', 'field-la6-dread']) {
+      for (const [pose, bx, by, mx, my] of [['strike',143,76,133,90], ['open',159,147,149,163]] as const) {
+        const key = group + '/enemy_la6_ruin_arbalester_' + pose;
+        for (const side of [-1,1]) {
+          parts.length = 0;
+          for (const heat of ['glow','flare'] as const) fusedGroove(heat, sink, 0, 268, side*320, 268, 0, 1, key);
+          expect(parts).toHaveLength(0);
+          fusedGroove('fused', sink, 0, 268, side*320, 268, 0, 1, key, .5);
+          expect(parts).toHaveLength(2);
+          const [name,x,y,w,h,,,alpha,ax,ay,,l,t,r,b] = parts[1]!;
+          expect(name).toBe(key);
+          expect(alpha).toBe(1);
+          expect(x).toBeCloseTo(side*(bx-160));
+          expect(y).toBeCloseTo(by);
+          expect([ax!*320, ay!*268]).toEqual([mx,my]);
+          expect((r-l)*320/w).toBeCloseTo(side*14);
+          expect((b-t)*268/h).toBeCloseTo(24);
+        }
+      }
+    }
+  } finally { drop(art); }
+});
 
 it('keeps the first lock as two faint broken sides, then removes the wedge during the jam', () => {
   const boss = fight(), sink = ink();
