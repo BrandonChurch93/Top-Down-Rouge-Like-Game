@@ -105,7 +105,8 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const roll = wheel && (at.state === 'tell' || at.state === 'strike' || at.state === 'crouch' || at.state === 'recovery');
     // The rider can cross the slab while the wave travels. The planted
     // shield still guards the original half through G4 recovery.
-    const slab = body.id === 'enemy_la7_giant_blackthorn_knight' && at.card === 'G4' &&
+    const slab = (body.id === 'enemy_la7_giant_blackthorn_knight' || body.id === 'enemy_la3_giant_mire_troll') &&
+      at.card === 'G4' &&
       (at.state === 'tell' || at.state === 'strike' || at.state === 'recovery');
     const side = (roll || slab) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
