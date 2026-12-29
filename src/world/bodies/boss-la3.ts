@@ -52,6 +52,31 @@ function tollHook(p: number): PictureBend {
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
 
+// M2 crosses the cut change: the second and third heads can still be
+// sighting while the first spits. Keep each pull on its own locked line.
+function pursuitHeads(lines: NonNullable<WorldItem['hydraPursuit']>, now: number,
+  strike: boolean, facing: number): PictureBend['pins'] {
+  const points = [];
+  const split = strike ? .64 : .42;
+  const moves = lines.map(line => {
+    const age = now - line.liveAt;
+    const lift = Math.min(1, (now - line.tellAt) / Math.max(1, line.liveAt - line.tellAt));
+    const strength = age < 0 ? Math.sqrt(Math.max(0, lift)) : Math.max(0, 1 - age / snap);
+    const reach = (age < 0 ? -.065 : .085) * strength;
+    return { neck: line.neck, du: reach * facing * Math.cos(line.angle),
+      dv: reach * .75 * Math.sin(line.angle) - (age < 0 ? .065 : 0) * strength };
+  });
+  for (const v of [0, .17, .26, .41, .6, .68, .8, .91, 1]) {
+    for (const u of [0, split - .19, split - .09, split + .09, .79, 1]) {
+      const neck = v <= .26 && u > 0 ? (u < split ? 0 : 1) :
+        v >= .68 && v < 1 && u >= .79 ? 2 : -1;
+      const move = moves.find(m => m.neck === neck);
+      points.push({ u, v, du: move?.du ?? 0, dv: move?.dv ?? 0 });
+    }
+  }
+  return { columns: 6, points };
+}
+
 // The Dread strike cut has two high jaws, two middle ones and two low.
 // Hold the middle pair against the first snap; the second uses all six.
 function wallHeads(spit: number, first: boolean): PictureBend['pins'] {
@@ -88,7 +113,11 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const settle = 1 - p;
   let reach: number, drop: number;
   let pins: PictureBend['pins'];
-  if (item.state === 'tell' && key.endsWith(cut + '_tell')) {
+  if (card === 'M2' && item.hydraPursuit && (item.state === 'tell' || item.state === 'strike') &&
+      key.endsWith(cut + '_' + item.state)) {
+    reach = drop = 0;
+    pins = pursuitHeads(item.hydraPursuit, sink.now, item.state === 'strike', Math.sign(w));
+  } else if (item.state === 'tell' && key.endsWith(cut + '_tell')) {
     // The bell is already overhead. Lower it into the lane on rushes only.
     switch (card) {
       case 'B1': case 'B4': reach = 0.09; drop = 0.15; break;

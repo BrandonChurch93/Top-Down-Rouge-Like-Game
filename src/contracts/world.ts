@@ -1162,6 +1162,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
   /** Five-Throat Fan: only the globs still leaving the jaws, indexed by locked ray. */
   readonly hydraFan?: readonly { ray: number; x: number; y: number; flown: number }[] | undefined;
+  /** M2: only locked lines, retaining the firing neck when earlier shots go away. */
+  readonly hydraPursuit?: readonly { neck: number; angle: number; tellAt: number; liveAt: number }[] | undefined;
   /** A landed Houndmaster collar returning to the fist. Never a live lane. */
   readonly lashReturn?: { readonly x: number; readonly y: number; readonly at: number } | undefined;
   /** Foreground copy: draw only the striking part, never the body. */
