@@ -5,19 +5,22 @@ import { layItem } from '../../src/scenes/level/table';
 import { bodyId } from '../../src/sim/enemies/bodies';
 import { num } from '../../src/sim/enemies/reads';
 import { ANY, register, unregister } from '../../src/world/index';
+import { installEffects } from '../../src/world/effects/index';
 import { installMarks } from '../../src/world/marks/index';
 import { NEUTRAL } from '../../src/world/marks/numbers';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { makeBed } from '../sim/enemies/driver';
 
-it('hands both LA2.4 Raise circles to visible, harmless Briar Thralls on the first strike tick', () => {
+it('peaks both harmless Raise circles under the newborn Thralls among LA2.4 Thorn Archer shots', () => {
   const bed = makeBed(0, undefined, 'LA2.4');
   const { state, data } = bed;
   const card = 'Raise, Summoner';
   const range = (num(card, 'rangeFrom_L') + num(card, 'range_L')) / 2;
   const { x, y } = state.rider.pos;
   const caster = bed.put(bodyId(data, 'LA2', 'Coven Hexer'), 'regular', { x: x + range, y });
+  const archers = [-1, 1].map(side => bed.put(bodyId(data, 'LA2', 'Thorn Archer'), 'regular',
+    { x: x + range, y: y + side * 2 }));
   const children = () => state.enemies.filter(e => e.parent === caster.id);
   const model = new SceneModel();
   let sent = 0;
@@ -29,10 +32,13 @@ it('hands both LA2.4 Raise circles to visible, harmless Briar Thralls on the fir
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   try {
     hold(pack);
+    installEffects({ ANY, frameInfo: () => null, paint: (_, kind, look, form, painter) => {
+      if (kind === 'ring' && look === 'hexerRelease') register(kind, look, form, painter);
+    } });
     installMarks((kind, look, form, painter) => {
       if (kind === 'warning' && look === ANY) register(kind, look, form, painter);
     });
-    for (let i = 0; i < bed.ctx.ticks(10) && !state.hazards.length; i++) step();
+    for (let i = 0; i < bed.ctx.ticks(10) && !caster.act; i++) step();
     const cues = state.hazards.filter(h => h.attack === 'Raise');
     expect(cues).toHaveLength(2);
     const birth = cues[0]!.liveAt;
@@ -53,6 +59,7 @@ it('hands both LA2.4 Raise circles to visible, harmless Briar Thralls on the fir
     const spots = tell();
     while (state.clock.tick < birth - 1) step();
     const last = tell();
+    expect(model.list(state, 0).some(r => r.look === 'hexerRelease')).toBe(false);
     for (const [i, spot] of spots.entries()) {
       expect(last[i]!.centre).toEqual(spot.centre);
       expect(last[i]!.radius).toBeLessThan(spot.radius);
@@ -71,7 +78,24 @@ it('hands both LA2.4 Raise circles to visible, harmless Briar Thralls on the fir
       return { x: row.x, y: row.y };
     });
     expect(born).toEqual(expect.arrayContaining(spots.map(s => s.centre)));
+    const releases = rows.filter(r => r.kind === 'ring' && r.look === 'hexerRelease');
+    expect(releases.map(r => ({ x: r.x, y: r.y }))).toEqual(born);
+    const bolt = state.hazards.find(h => h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
+      archers.some(e => e.id === h.ownerId));
+    const shot = rows.findIndex(r => r.kind === 'shot' && r.id === bolt?.id);
+    for (const r of releases) {
+      expect(shot).toBeGreaterThan(rows.indexOf(r));
+      const rec = recorder();
+      expect(layItem(r, rec.sink, undefined, false, state)).toBe(true);
+      expect(new Set(rec.parts.map(p => p.colour))).toEqual(new Set([NEUTRAL.outer, NEUTRAL.inner]));
+      const arc = rec.parts[0]!;
+      expect(Math.hypot(arc.x - r.x, arc.y - r.y)).toBeGreaterThan(last[0]!.radius);
+    }
+    const strike = caster.act!.until - birth;
+    for (let i = 0; i < Math.ceil(strike / 3); i++) step();
+    expect(model.list(state, 0).some(r => r.look === 'hexerRelease')).toBe(false);
   } finally {
+    unregister('ring', 'hexerRelease', ANY);
     unregister('warning', ANY, ANY);
     drop(pack);
   }
