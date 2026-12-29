@@ -50,6 +50,25 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
 
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, pose?: PictureBend): void {
+  if (it.card === 'R6' && it.state === 'recovery' && it.flags & FLAG.open &&
+      it.deadAt === undefined && key === 'field-la8/enemy_la8_the_dawn_archon_phase3_open') {
+    // The open and guarded cuts share the same dark slit. Carry the exposed
+    // inlay with the bowed helm and recoil, not with an independent FX clock.
+    const c = Math.cos(rot), s = Math.sin(rot);
+    function inset(col: number, row: number, width: number, height: number, tilt: number) {
+      const dx = (col/397 - .5)*w, dy = (row/261 - 1)*h;
+      const k = pose && pose.from !== pose.to ? clamp((dy - pose.from)/(pose.to - pose.from)) : 0;
+      const cx = x + dx*c - dy*s + k*(pose?.dx ?? 0);
+      const cy = y + dx*s + dy*c + k*(pose?.dy ?? 0);
+      const angle = rot + Math.sign(w)*tilt;
+      sink.add('diamond', cx, cy, (width+8)*h/261, (height+8)*h/261, angle, ink, 1);
+      sink.add('diamond', cx, cy, width*h/261, height*h/261, angle, gold, 1);
+      sink.add('diamond', cx, cy, (width-6)*h/261, (height-5)*h/261, angle, ivory, 1);
+    }
+    inset(220, 118, 26, 13, .29);
+    inset(207, 52, 16, 24, 0);
+    return;
+  }
   const point = it.card === 'R1', tell = it.state === 'tell';
   if ((!point && it.card !== 'R6') || it.firstLightSpent || (!tell && it.state !== 'strike') ||
       it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
