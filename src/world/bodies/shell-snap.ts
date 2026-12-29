@@ -41,6 +41,26 @@ export function ambushSnap(item: WorldItem): boolean {
     item.card === 'Shell Snap, Splitter';
 }
 
+// Both Glade tiers share the 186 x 192 tell. Turn the mirror over the
+// silver mask about the cuff, not about the boots with the torso. The
+// narrow seam above the cuff runs through clear air beside the cheek.
+function mirrorGuard(t: number): NonNullable<PictureBend['pins']> {
+  const turn = -.99 * ease((t - .09) / .48);
+  const c = Math.cos(turn) - 1, s = Math.sin(turn);
+  const points = [];
+  for (const y of [0, 30, 68, 79, 88, 101, 192]) {
+    const seam = y < 79 ? 154 : y === 79 ? 151 : 146;
+    const grip = 1 - ease((y - 79) / 22);
+    for (const x of [0, seam, seam + 5, 173, 186]) {
+      const weight = x > seam ? grip : 0;
+      const u = x - 157, v = y - 87;
+      points.push({ u: x / 186, v: y / 192,
+        du: weight * (c * u - s * v) / 186, dv: weight * (s * u + c * v) / 192 });
+    }
+  }
+  return { columns: 5, points };
+}
+
 /** Regular Shell Snap has no floor mark. Bend the tell/strike cuts, not
  * the whole sprite, and use the act's bearing even after the rider dodges. */
 export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
@@ -75,7 +95,9 @@ export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
   const push = h * reach * drive;
   const lips = item.look === 'enemy_la2_bramble_pod' &&
     (item.state === 'tell' || item.state === 'strike') && key.endsWith('_' + item.state);
+  const mirror = item.look === 'enemy_la7_glamour_changeling' && item.state === 'tell' && key.endsWith('_tell');
   return { from: -foot * h, to: -working * h,
+    ...(mirror ? { pins: mirrorGuard(t) } : {}),
     ...(lips ? { pins: podLips(item.state === 'tell', t) } : {}),
     dx: push * Math.cos(item.angle) - Math.sin(rot) * working * h,
     dy: push * Math.sin(item.angle) + lift * h };
