@@ -6,11 +6,13 @@ import { buildModules, createSim, firstRideStart, type InputBody } from '../../s
 import { partnerRelic } from '../../src/sim/cards/pool';
 import { xpNeed } from '../../src/sim/cards/xp';
 import { bind } from '../../src/ui/binders/pause';
-import { named } from '../../src/ui/bind';
+import { cellsOf } from '../../src/ui/binders/resume_panel';
+import { bound } from '../../src/ui/bound';
+import { named, SLOT_FINAL_PART } from '../../src/ui/bind';
 import { fileOf, showing } from '../ui/binders/screens3_helpers';
 import { composed, windowOf } from './helpers';
 
-it('keeps Comet, Doom Bell and the new sixth weapon distinct in Pause across Save and Leave', async () => {
+it('keeps Comet, Doom Bell and the new sixth weapon distinct in Resume and Pause across Save and Leave', async () => {
   const start = firstRideStart(), flail = 'spiked_flail', comet = 'comet_flail', bell = 'thunder_bell';
   const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: flail } }, 1, 'computer', buildModules());
   const { state, ctx, modules, data } = sim;
@@ -44,7 +46,18 @@ it('keeps Comet, Doom Bell and the new sixth weapon distinct in Pause across Sav
     const fresh = createSaves({ door });
     await fresh.open();
     const core = createCore({ window: windowOf('wide'), seed: 1, saves: fresh });
-    for (const action of ['menu.title.main_menu', 'resume_card', 'menu.resume.resume']) expect(core.act(action), action).toBe('screen');
+    for (const action of ['menu.title.main_menu', 'resume_card']) expect(core.act(action), action).toBe('screen');
+    const panel = fileOf('resume_panel', core.screen().moment!, 'computer');
+    const cells = cellsOf(bound('resume_panel', panel, null, core.ui(), true, undefined, core.view()).elements, 'weapons');
+    for (const [n, id] of [[1, comet], [2, 'evolved_doom_bell'], [6, sixth]] as const) {
+      const cell = cells.get(n)!;
+      expect(cell.name?.name_id).toBe(id);
+      const parts = [...showing([cell.tile!])];
+      expect(parts.some(k => k.picture === 'art/cache/' + id + '.webp')).toBe(true);
+      expect(cell.tile?.part === SLOT_FINAL_PART).toBe(n !== 6);
+      expect(parts.filter(k => k.part === 'pips'), id).toHaveLength(n === 6 ? data.number('rank_cap') : 0);
+    }
+    expect(core.act('menu.resume.resume')).toBe('screen');
     core.step();
     if (!core.state()!.run.pause) {
       expect(core.act('pause')).toBe('input');
