@@ -83,6 +83,8 @@ export interface BossCues {
   sandGlasses?: { near?: 'tell' | 'live'; far?: 'tell' | 'live' } | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
   firstLightSpent?: true | undefined;
+  /** R8's surviving dotted bearing, from the locked floor rather than the rider. */
+  terraceBearing?: number | undefined;
   /** First Light's second pair can be previewing or starting its tell at zero progress. */
   firstLightPreview?: boolean | undefined;
   /** Antler Rush has lifted its central hit; only the fork tips are live. */
