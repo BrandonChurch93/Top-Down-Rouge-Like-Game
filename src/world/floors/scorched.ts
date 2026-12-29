@@ -4,7 +4,7 @@ import type { WorldPainter } from '../../contracts/world';
 import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
 import { frameInfo, lay } from '../sheets/pack';
-import { keepShare } from './layout';
+import { deckOf, keepShare } from './layout';
 import { pharaohCourt } from './pharaoh-court';
 
 const part = 'floor-la4/';
@@ -38,9 +38,29 @@ export const paintScorched: WorldPainter = (item, sink) => {
     }
   }
   const ring = item.lordRing;
+  const deck = deckOf(item.bounds);
+  if (deck && !ring) {
+    // The bridge runs along X. Keep the broken courses bonded to the
+    // parapets, with wind-scoured gaps crossing several rows at a time.
+    const rows = Math.max(1, Math.round((deck.y1 - deck.y0) / 1.8));
+    const rise = (deck.y1 - deck.y0) / rows;
+    for (let j = 0; j < rows; j++) {
+      const y = deck.y0 + (j + .5) * rise;
+      if (y < top - 1 || y > bottom + 1) continue;
+      const offset = (j % 2) * 1.55;
+      for (let i = Math.floor((left - offset - 1.7) / 3.1); ; i++) {
+        const x = i * 3.1 + offset;
+        if (x > right + 1.7) break;
+        const h = mix32(mix32(i + 179) ^ Math.imul(j, 0x9e3779b1));
+        const drift = Math.sin(.38 * x + .57 * y) + .35 * Math.sin(.93 * y);
+        if (j > 0 && j < rows - 1 && drift + .48 * unit(h) > 1) continue;
+        lay(sink, part + 'flags_' + h%5, x, y, 1, !!(h & 16));
+      }
+    }
+  }
   // Short, interrupted runs of paving. Offset along the same axis as the
   // flags so missing stones open into the sand rather than a hard path edge.
-  scatter(8.6, 6, 179, .79, (x, y, h) => {
+  else scatter(8.6, 6, 179, .79, (x, y, h) => {
     const angle = -.58 + .18 * unit(h);
     if (ring && Math.hypot(x-ring.x, y-ring.y) <= ring.r + 2) return;
     lay(sink, part + 'flags_' + h%5, x, y, 1, false, angle);
