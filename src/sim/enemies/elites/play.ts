@@ -708,7 +708,10 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
     bag.later = bag.later.filter((l) => l.at > tick);
     // "Re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly without splinters"
     // (l.309): the marks that ask for themselves are asked together, once, on the tick they would be laid.
-    const asks = due.find((l) => cards[l.card]!.acts[l.act]!.marks[l.mark]!.asks === true);
+    const asks = due.find((l) => {
+      const m = cards[l.card]!.acts[l.act]!.marks[l.mark]!;
+      return m.asks === true && !spentBefore(bag, m, l.cast);
+    });
     // A tell that begins now, later in its card, begins whole in the window or not at all (`lateShown`): asked
     // before the way out, so that a tell the window hides asks the frame nothing.
     const hid = hiddenLate(state, ctx, bag, cards, due);

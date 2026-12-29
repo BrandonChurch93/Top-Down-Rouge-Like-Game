@@ -3,6 +3,8 @@ import { views, settingNumber } from '../../../src/data/index';
 import { isShot } from '../../../src/scenes/level/footprint';
 import { drawnAt, shotFacts } from '../../../src/world/effects/shots';
 import { solarOrb, solarPause } from '../../../src/world/effects/solar-orb';
+import { FLAG } from '../../../src/world/sheets/words';
+import { elites } from '../../../src/sim/enemies/elites/index';
 import { makeEliteBed, runOut, start } from '../../sim/enemies/elites/bed';
 import { item, recorder } from '../marks/raster';
 
@@ -15,6 +17,46 @@ const flight = {
 };
 
 describe('Sunburst Split-Orb', () => {
+  it('fades at the stop if the way out closed during flight', () => {
+    const bed = makeEliteBed('Sun-Priestess', true, true);
+    bed.rider(sizes.range_L!, 0);
+    const at = start(bed, card);
+    const stop = bed.hazards()[0]!.endAt;
+    bed.out = () => false;
+    expect(runOut(bed, at).laid).toHaveLength(1);
+    expect(bed.asked.at(-1)?.tick).toBe(stop);
+    expect(bed.asked.at(-1)?.laid).toHaveLength(4);
+    expect(bed.hits).toEqual([]);
+  });
+
+  it.each(['tell', 'live', 'finish'])('leaves the wall-side diagonal safe through %s', phase => {
+    const bed = makeEliteBed('Sun-Priestess', true, true);
+    bed.state.field.solids = [{ id: 1, class: 'wall', shape: { kind: 'circle', x: 3, y: 2, r: .5 } }];
+    bed.rider(sizes.range_L!, 0);
+    start(bed, card);
+    bed.step(bed.hazards()[0]!.endAt - bed.state.clock.tick);
+    const rays = bed.hazards();
+    expect(rays).toHaveLength(4);
+    expect(rays.some(h => h.shape.kind === 'capsule' && Math.abs(h.shape.y1 - 1.4) < .001)).toBe(true);
+    const ray = rays[0]!;
+    const warning = ray.liveAt - bed.state.clock.tick;
+    if (phase !== 'tell') for (let i = 1; i <= warning; i++) {
+      const t = i / warning;
+      bed.rider(sizes.range_L! * (1 - t) + 4 * t, t);
+      bed.step();
+    }
+    if (phase === 'finish') bed.step(ray.endAt - bed.state.clock.tick);
+    else {
+      expect(ray.phase).toBe(phase);
+      bed.e.hp = 0;
+      elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+      bed.leave();
+      expect(bed.bag().later).toEqual([]);
+    }
+    expect(bed.hazards().filter(h => h.phase !== 'spent')).toEqual([]);
+    expect(bed.hits).toEqual([]);
+  });
+
   it.each([false, true])('holds one sun for the real split group, veteran=%s', veteran => {
     const bed = makeEliteBed('Sun-Priestess', false, veteran);
     bed.rider(sizes.range_L!, 0);
@@ -28,6 +70,13 @@ describe('Sunburst Split-Orb', () => {
       if (pauses.length) {
         expect(pauses).toHaveLength(1);
         expect(pauses[0]!.x).toBeCloseTo(sizes.travel_L!);
+        expect(pauses[0]!.cross).toBe(veteran);
+        if (!held) {
+          const { parts, sink } = recorder();
+          const sun = item('shot', { ...pauses[0]!, card, form: 'tell', t: .9, flags: veteran ? FLAG.veteran : 0 });
+          solarOrb(sun, sink, null, flight);
+          expect(parts.filter(p => p.shape === 'box')).toHaveLength(veteran ? 4 : 2);
+        }
         expect(hazards.some(isShot)).toBe(false);
         held++;
       }
