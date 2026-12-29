@@ -3243,16 +3243,20 @@ export class SceneModel {
           break;
         }
         // Only the contact is new; never repeat a complete sky strike or shield wave here.
-        if ((e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
+        // A snap is reported at the iron, triggered from the victim.
+        // Paint in the opposite direction so the first jump continues it.
+        const catchAt = e.weapon === 'stormward_snares' && e.beat === 'snap' ? e.from : undefined;
+        if (catchAt || (e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
             ((e.weapon === 'stormward_snares' || e.weapon === BELL_LOOK) && e.beat === 'jump') ||
             (e.weapon === 'iron_bulwark' && e.beat === 'block')) {
           const born = e.tick + this.stoodBefore;
           const life = e.beat === MAELSTROM_SHATTER ? this.life.burst : this.life.spark;
           const impacts = this.fusionImpacts;
           while (impacts.length && (impacts[0]!.born + impacts[0]!.life <= born || impacts.length >= EFFECT_CAP)) impacts.shift();
-          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: e.pos.x, y: e.pos.y,
+          const end = catchAt ?? e.pos;
+          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: end.x, y: end.y,
             slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.impactCount,
-            from: e.from, returning: e.returning === true });
+            from: catchAt ? e.pos : e.from, returning: e.returning === true });
           this.impactCount = (this.impactCount + 1) % EFFECT_CAP;
           break;
         }

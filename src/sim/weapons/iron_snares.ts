@@ -199,7 +199,7 @@ function tick(f: Fire): void {
  * ones snap (the Maw pulls and bites). Returns the snares still alive; `sprung` is told of each snare on the
  * tick it springs, before its snap. A Bleed time of 0 lays no Bleed (a fusion's row with none).
  */
-export function spring(current: Fire, snares: Snare[], sprung?: (s: Snare) => void): Snare[] {
+export function spring(current: Fire, snares: Snare[], sprung?: (s: Snare) => Vec | undefined): Snare[] {
   // "a snap is live for 0.10 s" (l.134): the hit span of the row; a bite is a snap.
   const live = current.ctx.ticks(num('w_snares_hit_s'));
   const trigger = num('w_snares_trigger_radius_L');
@@ -228,12 +228,13 @@ export function spring(current: Fire, snares: Snare[], sprung?: (s: Snare) => vo
       }
       s.sprungAt = f.now;
       // The beats of a sprung snare (game-plan/SOUND.md l.304, l.306): it snaps shut; the Maw's jaws pull.
-      beat(f, 'snap', s);
+      // Keep the sound on the jaws, with the triggering contact captured
+      // before a lethal bite can remove the body from the field.
+      beat(f, 'snap', s, undefined, sprung?.(s));
       if (maw) {
         beat(f, 'pull', s);
         pull(f, s, pullTicks);
       }
-      sprung?.(s);
     } else if (maw && f.now - s.sprungAt < pullTicks) {
       pull(f, s, pullTicks);
     }

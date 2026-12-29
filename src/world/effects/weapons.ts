@@ -185,7 +185,7 @@ function huntOf(falcon: WorldPainter, arrow: WorldPainter, mark: WorldPainter): 
 function stormwardOf(snare: WorldPainter, bolt: WorldPainter, jump: WorldPainter): WorldPainter {
   return (item, sink): void => {
     if (item.shape !== 'circle') return;
-    if (item.state === 'jump') jump(item, sink);
+    if (item.state === 'jump' || item.state === 'snap') jump(item, sink);
     else if (item.what === undefined) snare(item, sink);
     else if (item.what === STORMWARD_BOLT) bolt(item, sink);
   };
