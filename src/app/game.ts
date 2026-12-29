@@ -1252,6 +1252,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const retryOnTitle = (): void => {
     if (twoParts && firstLaid && core.screen().id === 'title') retryTitleArt(kit, core.layout().family);
   };
+  const onOnline = (): void => {
+    retryOnTitle();
+    // Both the live warmup and first reveal can happen while offline.
+    // Rejoin only outstanding frames, without replaying the chest.
+    if (chestStarted && core.state()) kit.openingChest?.('live');
+  };
   /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
   function takes(next: Composed, owed: () => void, come: () => void): boolean {
     const lacks = kit.lacks?.(asksOf(kit, next)) ?? [];
@@ -5238,7 +5244,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('pointerleave', leavePreview);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
-    window.addEventListener('online', retryOnTitle);
+    window.addEventListener('online', onOnline);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
     // The pause runs under the frame's catch (`guarded`): where it throws in a ride the plate stands and nothing
@@ -5500,7 +5506,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('pointerleave', leavePreview);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
-      window.removeEventListener('online', retryOnTitle);
+      window.removeEventListener('online', onOnline);
       stopWatch?.();
       stopDoors?.();
       window.removeEventListener('resize', onResize);
