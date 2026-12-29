@@ -370,6 +370,36 @@ function settlePhases(elements: LayoutElement[], room: Room): void {
 
 const LAND_WORD = 'land name word';
 const CHIPS = 'land chips';
+
+/** At normal desktop size keep every filter in mouse reach. Preserve the
+ * plate heights and the authored scrolling row for enlarged type (LR247). */
+function landStrip(row: LayoutElement | null, file: Room): void {
+  if (!row?.box || file.shape !== 'computer' || file.text_scale !== 1) {
+    restCut(row, file);
+    return;
+  }
+  const chips = kids(row);
+  const start = chips[0]?.box?.[X] ?? 0;
+  const gap = 7;
+  const room = row.box[W]! - start - gap * (chips.length - 1);
+  const total = chips.reduce((sum, chip) => sum + (chip.box?.[W] ?? 0), 0);
+  const scale = room / total;
+  if (scale < 0.75 || scale >= 1) {
+    restCut(row, file);
+    return;
+  }
+  let x = start;
+  for (const chip of chips) {
+    if (!chip.box) continue;
+    const end = x + chip.box[W]! * scale;
+    chip.box[X] = Math.round(x);
+    chip.box[W] = Math.round(end) - Math.round(x);
+    if (chip.size) chip.size = Math.round(chip.size * scale);
+    x = end + gap;
+  }
+  row.content_w = row.box[W]!;
+  row.fade = [0, 0];
+}
 /** The land whose page a file's grid is: the land of its tiles, where the grid opens with a land's name. */
 export function landIn(elements: LayoutElement[]): string | null {
   if (!kids(named(elements, 'bodies') ?? { name: '' }).some((k) => k.name === LAND_WORD)) return null;
@@ -1045,8 +1075,7 @@ const bindView: Binder = (elements, ctx) => {
  */
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
-  // The land row rests with a cut chip at its edge where the nine do not fit (LR247 (19); ../chips-rest.ts).
-  restCut(named(elements, CHIPS), ctx.file);
+  landStrip(named(elements, CHIPS), ctx.file);
   layPointedRules(elements);
 });
 
