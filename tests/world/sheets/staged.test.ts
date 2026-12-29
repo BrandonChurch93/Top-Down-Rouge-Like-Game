@@ -1485,6 +1485,36 @@ describe('the sweep of the door: rules of the stages that no clause held', () =>
     expect(picture(door, r).sent).toEqual(LATE);
   });
 
+  it('restores Vane before his entrance after a failed decode under the middle reward', async () => {
+    const door = await begun();
+    const decode = globalThis.createImageBitmap;
+    let failed = false;
+    vi.stubGlobal('createImageBitmap', (from: Blob & { of?: string }) => {
+      if (!failed && from.of && LATE.includes(from.of)) {
+        failed = true;
+        return Promise.reject(new Error('temporary decode failure'));
+      }
+      return decode(from);
+    });
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    picture(door, r);
+    picture(door, r);
+    await settle();
+    expect(failed).toBe(true);
+    expect(lordHeld()).toEqual([]);
+
+    r.run.overlay = null;
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    picture(door, r);
+    await settle();
+    const sent = LATE.flatMap(() => picture(door, r).sent);
+    expect(sent.sort()).toEqual(LATE);
+    r.clock.wave = ticksOf(plan.atS);
+    r.boss = { fight: plan.last };
+    expect(picture(door, r, [LORD]).drawn).toEqual([true]);
+  });
+
   it('a turn whose decode fails asks for the lord\'s group ONCE: not again in the pictures after it, where no body of his is seen (never every picture)', async () => {
     const door = await begun();
     let tried = 0;

@@ -472,6 +472,16 @@ function tendStage(pack: string, st: Staging, state: State, atRest: boolean): re
       if (st.leaving.size > 0 && quiet && (stands || resort)) leaveEarly(pack, st, stands || leaveAllAtOnce);
       // the decode begins when the early groups have left; the lord at the gate waits for no one
       if (!st.lateAsked && (st.leaving.size === 0 || lordHere)) { st.lateAsked = true; for (const group of st.plan.late) fetchGroup(pack, st.here, group); }
+      // A failed reward decode must not leave Vane waiting for 1024
+      // sightings during his fight. Retry the first failure when due,
+      // even if it arrives mid-entrance. ask doubles wait on another
+      // failure, returning persistent faults to normal sight backoff.
+      else if (resort && st.lateAsked) {
+        for (const group of st.plan.late) {
+          const pending = owedOf(st.here.groups.get(group)?.[0]);
+          if (pending?.wait === ASK_AGAIN_AFTER && !pending.coming) ask(pending);
+        }
+      }
     }
   }
   // THE PICTURE AFTER THE FIRST AT REST. What stands on the glass through a long picture is the picture before
