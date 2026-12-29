@@ -45,17 +45,27 @@ export function boltBendLA5(item: WorldItem, sink: WorldSink, key: string,
     // Set the shoulder, lift the elbow, then hold the authored W3 cut.
     return bend(123, 54, .055*(1-a) - .035*(a-b), .09*(1-b) + .018*(a-b));
   }
+  // EN18-4 already paints the open fingers. Carry the whole cuff and hand
+  // through release, then let the wrist fall while the shoulder recoils.
+  function arm(reach: number, drop: number) {
+    const cols = [0, 123, 161, 192];
+    const points = [0, 68, 101, 192].flatMap(py => cols.map(px => {
+      const weight = px <= 123 || py === 0 || py === 192 ? 0 : 1;
+      return { u: px/192, v: py/192, du: reach*weight/192, dv: drop*weight/192 };
+    }));
+    return { columns: cols.length, points };
+  }
   if (state === 'strike') {
-    // EN18-4: hinge above rangedLA5's open hand (170,86), including
-    // its eight-pixel kick. Throw through, recoil, then lift the mantle.
-    return bend(78, 45, .035 + .035*a - .137*b + .018*c, .025*a - .038*b - .04*c);
+    const aim = item.angle - rot, kick = 9*(1-b);
+    return { ...bend(78, 45, .035 + .035*a - .137*b + .018*c, .025*a - .038*b - .04*c),
+      pins: arm(kick*Math.sign(w)*Math.cos(aim) - 5*b, kick*Math.sin(aim) + 6*c) };
   }
   // Sink the outstretched arm, reach back for the next shaft, settle.
   // The strike cut persists briefly into recovery before the shaft returns.
   const lower = ease(beat*2);
   const recover = bend(78 + 57*lower, 45, (-.049 - .04*a - .034*b)*(1-c),
     (-.053 + .137*a - .103*b)*(1-c));
-  if (key !== base) return recover;
+  if (key !== base) return { ...recover, pins: arm(-5 - 10*a, 6 + 18*a) };
 
   // The standing EN18-4 cut already holds the replacement javelin.
   // Pull that shaft up from behind the fur shoulder during R2 rather

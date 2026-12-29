@@ -178,6 +178,10 @@ function striking(state: string | undefined): boolean {
 
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
   if (sentinelLanding(item)) return false;
+  // The empty hand drops through R1. The standing cut carries the next shaft.
+  if (state === 'recover' && item.look === 'enemy_la5_rime_javelineer' &&
+      item.card === 'Single Bolt, Skirmisher' && since !== undefined && item.until !== undefined)
+    return at >= since && at - since < (item.until - since) / 3;
   // Keep the planted fork for R1, including a lethal flank hit during the stop.
   if (marchRecovery(item, state) && since !== undefined && item.until !== undefined)
     return at >= since && at - since < (item.until - since) / 3;
