@@ -76,11 +76,20 @@ function clumpsOf(item: WorldItem): Clump[] {
   const ux = item.x2 / half, uy = item.y2 / half;
   const len = 2 * (half + item.size);
   const count = Math.max(1, Math.ceil(len / PIKE_ROW.pitchL - 1e-9));
-  const step = len / count;
+  // V3's overlapping crossbars are wider than their pitch. Leave room for
+  // the widest key at both ends so no part of the row enters the open aisle.
+  let inset = len / count / 2;
+  if (item.what === 'pikes' && count > 1) {
+    for (const key of [...PIKE_ROW.rise, PIKE_ROW.stand, ...PIKE_ROW.band]) {
+      const f = frameInfo(named(PIKE_ROW.part, key));
+      if (f) inset = Math.max(inset, f.wL * Math.max(f.ax, 1 - f.ax));
+    }
+  }
+  const step = count > 1 ? (len - 2 * inset) / (count - 1) : len;
   const hole = item.hole;
   const out: Clump[] = [];
   for (let n = 0; n < count; n++) {
-    const along = -len / 2 + (n + 0.5) * step;
+    const along = -len / 2 + inset + n * step;
     const x = item.x + ux * along, y = item.y + uy * along;
     let born = item.since;
     if (hole !== undefined) {
@@ -91,7 +100,7 @@ function clumpsOf(item: WorldItem): Clump[] {
       const reachAcross = Math.abs(-ux * s + uy * c) * step / 2 + Math.abs(ux * c + uy * s) * item.size;
       const inside = Math.abs(dx * c + dy * s) <= hole.size2 + reachAlong && Math.abs(-dx * s + dy * c) <= hole.size + reachAcross;
       if (inside) {
-        if (item.state === RAISED.passing) continue;
+        if (item.state === RAISED.passing || item.state === RAISED.sunk) continue;
         if (item.stateSince !== undefined) born = item.stateSince;
       }
     }
