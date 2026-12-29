@@ -23,7 +23,7 @@ it('keeps only the final Rotcap rim between a landed hit and the cloud taking ov
   hold(land);
   register('burst', 'keg_blast', ANY, kegPainter('keg_blast', frameInfo, kegFacts));
   try {
-    let pending = false;
+    let pending = false, checkedResume = false;
     for (let i = 0; i < ctx.ticks(20); i++) {
       const fight = state.boss;
       const loop = fight?.own['bombardier'] ? bombardierOwn(fight) : undefined;
@@ -43,7 +43,24 @@ it('keeps only the final Rotcap rim between a landed hit and the cloud taking ov
         if (parts.some(p => p.shape === 'box' && p.colour === 0xffefcd)) striped.push(item.id);
       }
       expect(striped).toEqual(pending && last ? [last.id] : []);
+      if (pending && last && fight && state.clock.tick === last.endAt - 1) {
+        // A fresh scene has neither the spent hazard nor the earlier strike event.
+        const resumed = new SceneModel();
+        resumed.tick(state, []);
+        const burst = resumed.list(state, 1).find(q => q.look === 'keg_blast' && q.id === last.id);
+        expect(burst).toBeDefined();
+        const { sink, parts } = recorder(.02, state.clock.tick);
+        layItem(burst!, sink, undefined, false, state);
+        expect(parts.some(p => p.colour === 0xffefcd)).toBe(true);
+        // A kill before cloud takeover must not turn the pod into a generic keg.
+        const cleared = { ...state, boss: null };
+        resumed.tick(cleared, [{ type: 'bossKilled', tick: state.clock.tick,
+          fight: fight.fight, card: fight.card, last: false }]);
+        expect(resumed.list(cleared, 1).some(q => q.look === 'keg_blast')).toBe(false);
+        checkedResume = true;
+      }
       if (!last) {
+        expect(checkedResume).toBe(true);
         expect(items.some(q => q.backdraftBloom === 'cloud' && q.form === 'live')).toBe(true);
         return;
       }

@@ -42,6 +42,7 @@ import { ACID_BACKWASH, ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksm
 import { huntHand, orderedWolf, thaneEntry } from '../../world/wolf-count';
 import { BROKEN_HUNT_COUNT } from '../../sim/boss/warlord-la2';
 import { bloomCue } from '../../world/backdraft-bloom';
+import { BACKDRAFT_BLOOM_KEY } from '../../sim/boss/bombardier-la2';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf, sandPlungeOf } from '../../world/burrow-wake';
 import { hartSeeds } from '../../world/marks/hart-solid';
@@ -2186,13 +2187,14 @@ export class SceneModel {
     }
     if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
-    // A replay can open after impact but before the ice rises or the
-    // Duchess's missed cap sprouts. Her Great Cap also stays at its planted
+    // A replay can open between impact and the Bloom cloud, rising ice
+    // or the Duchess's sprouts. Her Great Cap also stays at its planted
     // spot while she runs away. Restore only the unexpired picture.
-    if (firstFrame && fight?.stage === 'fight' && (fight.own[ICE_SPIKE_BOX_IN_KEY] || fight.own[TRAMPLE_KEY])) {
+    if (firstFrame && fight?.stage === 'fight' &&
+        (fight.own[BACKDRAFT_BLOOM_KEY] || fight.own[ICE_SPIKE_BOX_IN_KEY] || fight.own[TRAMPLE_KEY])) {
       for (const b of bombardierOwn(fight).blasts) {
         if (!b.lit || now < b.liveAt) continue;
-        if (b.attack !== 'lob' && !(b.attack === 'barrel' && fight.own[TRAMPLE_KEY])) continue;
+        if (!fight.own[BACKDRAFT_BLOOM_KEY] && b.attack !== 'lob' && !(b.attack === 'barrel' && fight.own[TRAMPLE_KEY])) continue;
         const look = b.attack === 'barrel' ? GREAT_BURST : KEG_BLAST;
         const life = burstLifeTicks(look);
         if (now >= b.liveAt + life || this.effects.some(fx => fx.look === look && fx.itemId === b.id)) continue;
@@ -2680,13 +2682,13 @@ export class SceneModel {
     // of the steps before and those of the opening step's own hits. Every other mark runs its length.
     // A screen of the app's own, which the state does not carry, is told by its door (setFieldHalted).
     const cut = numbersCut(state) || this.haltedByApp;
-    // A killing hit can follow Bo4's strike beat on this same step. Once
-    // the ring falls neither Magma Boulder nor Molten Crucible has a live
-    // boss painter; don't leave a generic blast over the reward.
-    const barrelExit = (state.meta.level.land === 4 || state.meta.level.land === 6) &&
+    // A kill can follow impact on this same step. Without the boss painter
+    // a split Rotcap bulb or molten barrel becomes a generic keg over the reward.
+    const land = state.meta.level.land;
+    const barrelExit = (land === 2 || land === 4 || land === 6) &&
       events.some(e => e.type === 'ringFell' || e.type === 'bossKilled');
     for (const fx of this.effects) {
-      if (barrelExit && fx.kind === KEG_KIND && fx.look === GREAT_BURST) continue;
+      if (barrelExit && fx.kind === KEG_KIND && (fx.look === GREAT_BURST || (land === 2 && fx.look === KEG_BLAST))) continue;
       if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
     }
     this.effects.length = kept;
