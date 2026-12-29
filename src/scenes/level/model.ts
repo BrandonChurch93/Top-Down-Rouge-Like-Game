@@ -6692,9 +6692,12 @@ export class SceneModel {
           if (this.reduceMotion) arch.flags |= FLAG.reduceMotion;
         }
       }
-      if (it.look === 'enemy_la3_giant_marsh_leech' && fight?.enemyId === e.id &&
-          fight.own.attack === 'pounce' && fight.pose === 'strike' && typeof fight.own.aim === 'number') {
+      if (fight?.enemyId === e.id && fight.own.attack === 'pounce' && typeof fight.own.aim === 'number' &&
+          ((it.look === 'enemy_la3_giant_marsh_leech' && fight.pose === 'strike') ||
+           (it.look === 'enemy_la2_giant_dire_wolf' &&
+            (fight.pose === 'tell' || fight.pose === 'crouch' || fight.pose === 'strike')))) {
         it.angle = fight.own.aim;
+        if (it.look === 'enemy_la2_giant_dire_wolf') it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
       }
       if (fight?.stage === 'fight' && fight.enemyId === e.id &&
           it.look === 'enemy_la3_bloodfen_mosquito_queen') {

@@ -20,6 +20,15 @@ import { bigMomentOf, bigPoseAt, deathSprayShare } from './big';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 
+const wolfMuzzle: Readonly<Record<string, readonly [number, number]>> = {
+  'pounce-tell-4': [526 / 536, 128 / 260],
+  'pounce-crouch-1': [513 / 527, 149 / 269],
+  'pounce-strike-1': [484 / 495, 105 / 293],
+  'pounce-strike-2': [489 / 514, 90 / 303],
+  'pounce-strike-3': [502 / 515, 163 / 281],
+  'pounce-travel-1': [638 / 673, 120 / 264],
+};
+
 export interface BigBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
@@ -175,7 +184,10 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // centre the tooth ring on the locked act direction, not the feet.
     // Mouth heights measured from the top of each cropped LA3 key.
     const leech = body.id === 'enemy_la3_giant_marsh_leech';
-    const jaw = !leech ? undefined
+    // LA2 G2: the crouch warns the next committed lane. Measure the
+    // nose in each cropped key; the reaching paws can lead it in travel.
+    const muzzle = body.id === 'enemy_la2_giant_dire_wolf' ? wolfMuzzle[pose.frame] : undefined;
+    const jaw = !leech ? muzzle?.[1]
       : pose.frame === 'cutin-tell-3' ? 30 / 102
       : pose.frame === 'cutin-tell-4' ? 30 / 70
       : pose.frame === 'cutin-strike-1' ? 25 / 101
@@ -204,7 +216,8 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (jaw !== undefined) {
       // Pin the mouth end to the front radius instead of revolving the
       // feet anchor around the lane (which can put the jaw past the wall).
-      const along = (body.radiusL - (1 - f.ax) * f.wL) * scale * item.facing;
+      const nose = muzzle?.[0] ?? 1;
+      const along = (body.radiusL - (nose - f.ax) * f.wL) * scale * item.facing;
       const across = (f.ay - jaw) * f.hL * scale * tall;
       x += along * Math.cos(rot) - across * Math.sin(rot);
       y += along * Math.sin(rot) + across * Math.cos(rot);
