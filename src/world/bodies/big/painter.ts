@@ -14,6 +14,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import { paintTreantSeam } from '../treant-seam';
+import { wheelEye } from './eye-wheel';
 import type { BigClips, BigMoment, BigPose } from './big';
 import { bigMomentOf, bigPoseAt, deathSprayShare } from './big';
 import { hitPulseRgb } from './plan';
@@ -99,7 +100,11 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (asked.alpha <= 0) return;
     // the side it is drawn to (drawnSide): the item's own, but for a pose laid away from its aim; all that is
     // laid below, the keys, their edges, the shapes of a hit and the box of a hold, is laid on that one side
-    const side = drawnSide(given, asked.away);
+    // Standing between rolls can face the rider even after the next lane locked.
+    const wheel = body.id === 'enemy_la8_giant_brazen_eye_wheel';
+    const roll = wheel && (at.state === 'tell' || at.state === 'strike' || at.state === 'crouch' || at.state === 'recovery');
+    const side = roll && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
+      ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
     const item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
     const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
@@ -143,6 +148,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
     }
     if (item.card === 'G4') paintTreantSeam(item, sink);
+    if (wheel) wheelEye(item, sink, pose.frame, f, scale, tall, rot, own, at.open);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
     // here); under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the

@@ -53,6 +53,8 @@ import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
 import { listCommittedLanding } from '../../world/committed-landing';
 import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
+import { skylordOwn } from '../../sim/boss/skylord';
+import { FEEDING_REACH } from '../../sim/boss/skylord-la3';
 import { seraphHeadOut } from '../../world/seraph-head';
 import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver, splitterAge } from './bodies';
@@ -5851,6 +5853,21 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (fight?.stage === 'fight' && fight.enemyId === e.id && it.state === 'beat' &&
+          it.look === 'enemy_la3_bloodfen_mosquito_queen') {
+        const role = skylordOwn(fight), beat = role.inter;
+        if (beat?.name === FEEDING_REACH && (beat.part === 'tell' || beat.part === 'strike')) {
+          it.angle = role.aim;
+          it.facing = Math.cos(role.aim) < 0 ? -1 : 1;
+          it.stateSince = role.from;
+          it.until = role.until;
+          // Let releaseBendLA3 finish the lift from Swarm Whine before bracing in the air.
+          if (beat.part === 'strike' || now - role.from >= ticksOf(.16)) {
+            it.state = beat.part;
+            it.card = FEEDING_REACH;
+          }
+        }
+      }
       if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) it.huntHand = huntHand(fight);
       // The Archon keeps his cast clock after a hit. Count the future
       // pair too: during a normal handover neither pair is live.

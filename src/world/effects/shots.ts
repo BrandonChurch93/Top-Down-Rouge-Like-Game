@@ -620,6 +620,16 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
     for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
     if (arrowed && painted) sink.picture(PIECE, at.x, at.y, painted.wL, look() === 'arrowedwide' ? wide : painted.hL, f.way, WHITE, 1, painted.ax, painted.ay);
+    if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1') {
+      // Fire inside the existing head and shaft, not a longer hit or a second trail.
+      const head = (len - headLen) / 2;
+      const x = at.x + head * cos, y = at.y + head * sin;
+      sink.add('tri', x, y, headLen, r * QUARREL.headWide, f.way, 0xed7619, 1);
+      sink.add('tri', x - cos * headLen * .18, y - sin * headLen * .18,
+        headLen * .96, r * .72, f.way + Math.PI, 0xffd048, 1);
+      sink.add('disc', x - cos * headLen * .14, y - sin * headLen * .14,
+        headLen * .31, r * .21, f.way, 0xfff5bf, 1);
+    }
   };
 }
 

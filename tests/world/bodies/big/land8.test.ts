@@ -22,7 +22,8 @@ import { need } from '../../../../src/world/bodies/big/cards';
 import { GIANT_LANCER_PART, chargerGiantBody } from '../../../../src/world/bodies/big/charger';
 import { GIANT_STALKER_PART, GIANT_WHEEL_PART, flankerGiantBody } from '../../../../src/world/bodies/big/flanker';
 import { GIANT_ACOLYTE_PART, giantBody } from '../../../../src/world/bodies/big/giant';
-import type { BigBody } from '../../../../src/world/bodies/big/painter';
+import { bigPainter, type BigBody } from '../../../../src/world/bodies/big/painter';
+import { item, recorder } from '../../marks/raster';
 import { bigTimes, gaitLs, giantGait, giantMovePoseRate, kitOfLand, landOf, partKeys, regularOfGiant, walkPoseRate } from '../../../../src/world/bodies/big/plan';
 import { stepHz } from '../../../../src/world/bodies/plan';
 
@@ -192,6 +193,20 @@ describe('the Giant Brazen Eye-Wheel\'s Pounce Chain, each roll on the Cut-in\'s
   const boundOf = (run: number | undefined) => framesOf(wheel, { state: 'strike', card: g.pounce.code, run }, UNTIL - bound, UNTIL);
   // the card, LA8-dawnreach-terrace.md l.233: "Strike 3 per roll, the Cut-in set: drive; travel; skid entry"
   const SET = names(wheel, LENT);
+
+  it('turns the painted wheel and pupil to the next locked lane even while the skid key is held', () => {
+    const draw = bigPainter(wheel, () => ({ wL: 1, hL: 1, ax: .5, ay: 1 }));
+    const { sink, parts } = recorder(0, UNTIL-1);
+    const widths: number[] = [];
+    const angle = Math.PI * .75;
+    draw(item('enemy', { form: 'giant', look: wheel.id, state: 'crouch', card: g.pounce.code,
+      angle, facing: 1, until: UNTIL, stateSince: UNTIL-crouch }), {
+      ...sink, picture(key, _x, _y, w) { if (key.endsWith('/cutin-strike-3')) widths.push(w); },
+    });
+    expect(widths[0]).toBeLessThan(0);
+    const socket = parts[0]!, pupil = parts.find(p => p.shape === 'diamond')!;
+    expect(Math.atan2(pupil.y-socket.y, pupil.x-socket.x)).toBeCloseTo(angle);
+  });
 
   it('paints no strike, no travel and no landing key of the chain: the part holds the Cut-in\'s three strike keys and lends them', () => {
     expect(keys[BOUND]).toBeUndefined();
