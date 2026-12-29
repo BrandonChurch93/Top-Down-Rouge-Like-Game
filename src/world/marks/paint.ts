@@ -431,6 +431,21 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     sink.add('disc', x, y, rim, rim, 0, n.edge, 1);
     sink.add('disc', x, y, bead, bead, 0, n.palette.bright, 1);
   }
+  // Ten-Glob Wall: count the launch beat where the lanes have separated,
+  // inside each track so the two empty slots stay clear through both spits.
+  if (!live && it?.card === 'M4' && it.form === 'tell' && it.mark === 'boltLine' &&
+      (it.strikeBeat === 1 || it.strikeBeat === 2) && card.kind === 'lane') {
+    const { len, turn } = laneFrame(card);
+    const width = Math.min(.09, card.r * .7);
+    if (len > 8 * width) {
+      for (let i = 0; i < it.strikeBeat; i++) {
+        const d = Math.min(2.6, len * .58) + (i - (it.strikeBeat - 1) / 2) * width * 2.5;
+        const x = card.x + d * Math.cos(turn), y = card.y + d * Math.sin(turn);
+        sink.add('box', x, y, width * 1.8, card.r * 1.9, turn, n.edge, 1);
+        sink.add('box', x, y, width, card.r * 1.4, turn, n.palette.bright, 1);
+      }
+    }
+  }
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
   edgeLines(card, sink, n, w, accent, turning);
