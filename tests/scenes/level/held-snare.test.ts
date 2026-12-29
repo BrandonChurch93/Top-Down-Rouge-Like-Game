@@ -2,10 +2,55 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
-import { sharedStatus } from '../../../src/sim/contract/index';
+import { sharedStatus, STEER_GRID } from '../../../src/sim/contract/index';
 import { weaponLines } from '../../../src/world/effects/index';
 import { MAW_FRAME, SNARE_CUT, SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../src/world/effects/snares';
 import { recorder } from './run';
+import { partnerRelic } from '../../../src/sim/cards/pool';
+import { settingNumber } from '../../../src/data/index';
+
+it('links a late third-bite survivor to the planted Maw until release as the rider leaves', () => {
+  const sim = createSim({ ...firstRideStart(), firstRun: false, poolUnlocks: [SNARE_LOOK] }, 1, 'computer', buildModules());
+  const { state, modules, ctx } = sim;
+  for (let i = 0; i < settingNumber('rank_cap'); i++) modules.cards.grant(state, ctx, SNARE_LOOK);
+  modules.cards.grant(state, ctx, partnerRelic(SNARE_LOOK));
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.kind === 'evolve')!);
+  const scene = new SceneModel();
+  const step = () => {
+    const { events } = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+    scene.tick(state, events);
+    return events;
+  };
+  const armed = () => state.shapes.find(s => s.weapon === SNARE_LOOK && s.phase === 'armed' &&
+    s.shape.kind === 'circle' && s.shape.x < state.rider.pos.x);
+  for (let i = 0; i < ctx.ticks(1) && !armed(); i++) step();
+  const trap = armed()!;
+  if (trap.shape.kind !== 'circle') throw Error('Expected a planted Maw');
+  const { x, y } = trap.shape;
+  const spawn = (dx: number, hp: number) => {
+    const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x: x + dx, y }, hp, hpMult: 1, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    return foe;
+  };
+  spawn(0, 1);
+  // After the pull, the final bite can root a new arrival beyond the shut iron.
+  for (let i = 0; i < 2 * ctx.ticks(settingNumber('w_snares_bite_gap_s_evolved')); i++) step();
+  const foe = spawn(-.72, 500);
+  expect(step().some(e => e.type === 'enemyHit' && e.weapon === SNARE_LOOK && e.id === foe.id)).toBe(true);
+  const jaw = () => scene.list(state, 1).find(i => i.kind === 'shape' && i.id === trap.id);
+  for (let i = 0; i < ctx.ticks(.2) && jaw()?.state !== 'held'; i++) step();
+  expect(jaw()).toMatchObject({ state: 'held', x, y });
+  expect(sharedStatus(foe).rootUntil).toBeGreaterThan(state.clock.tick);
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const rec = recorder();
+  weaponLines(k => frames[k]).find(l => l.look === SNARE_LOOK)!.painter(jaw()!, { ...rec.sink, now: state.clock.tick });
+  expect(rec.pictures.filter(p => p.frame === 'fx-flail/chain')).toMatchObject([
+    { x: (x + foe.pos.x) / 2, y: (y + foe.pos.y) / 2, sx: Math.hypot(foe.pos.x - x, foe.pos.y - y) },
+  ]);
+  for (let i = 0; i < ctx.ticks(2) && sharedStatus(foe).rootUntil; i++) step();
+  expect(jaw()).toBeUndefined();
+});
 
 it('keeps first-cast jaws and surviving catches visible across missing snare and chain sheets', () => {
   const start = firstRideStart();
