@@ -34,6 +34,7 @@ import { FLAG } from '../../index';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
+import { firstStandard } from '../keep-standard';
 import type { BigMoment, BigPose } from './big';
 import { STRONGER_PICTURE, bigMomentOf } from './big';
 import type { BigBody } from './painter';
@@ -143,7 +144,9 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, st
     // every painting of him says anew whether he holds it
     forgetCarried(item.look);
   }
-  const at = carriedAt(frame, body.part as PartName, standard.part as PartName);
+  // The smaller resident cut has the native world dimensions and grip.
+  const at = carriedAt(frame, body.part as PartName, standard.part === 'first-la1/' + STANDARD_PART
+    ? STANDARD_PART : standard.part as PartName);
   if (!at) return;
   // the moment the standard is read at: this picture's; of a dead boss the tick he died (the freeze holds one picture)
   const now = item.deadAt ?? sink.now ?? 0, strong = item.picture === STRONGER_PICTURE;
@@ -187,7 +190,13 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, st
 export function warchiefPainter(body: BigBody, standard: StandardBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const hold = bigTimes(landOf(partKeys(body.part as PartName).look)).hold;
   const standing = layStandard(standard, frames);
-  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCarried(body, standard, frames, standing, hold, item, sink, pose, scale, alpha));
+  const first = firstStandard(standard), cold = layStandard(first, frames);
+  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => {
+    // The boss can arrive before his destructible part. The part suppresses
+    // its own draw while held, so choose its sheet here on every lift.
+    const backup = !frames(standard.part + '/stand-1') && frames(first.part + '/stand-1');
+    layCarried(body, backup ? first : standard, frames, backup ? cold : standing, hold, item, sink, pose, scale, alpha);
+  });
 }
 
 /**
