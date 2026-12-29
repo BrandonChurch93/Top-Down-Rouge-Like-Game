@@ -716,6 +716,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     || resumeCard(address) || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || stallBody(address)
     || (spareLooks.has(address) && pages?.() === 'loadout')
+    // Loadout already has the mounted painting and worn name. Ride Out
+    // prepares its own helm; don't join the menu portrait or rider overlay.
+    || (behind && address.startsWith('assets/outfit/loadout/armour_') && pages?.() === 'loadout')
     || settingsIron(address) || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
