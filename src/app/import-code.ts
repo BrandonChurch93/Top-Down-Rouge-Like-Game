@@ -5,13 +5,14 @@ import { campaignText } from './campaign-file';
 import type { Core } from './core';
 
 export function importCodeHand(core: Pick<Core, 'screen' | 'view' | 'paste' | 'act'>) {
-  let dismiss: (() => void) | undefined;
+  let panel: ReturnType<typeof codePanel> | undefined;
   let request = 0;
   return {
-    active: () => dismiss !== undefined,
-    destroy() { request++; dismiss?.(); },
+    active: () => panel !== undefined,
+    panel: () => panel,
+    destroy() { request++; panel?.dismiss(); },
     async press(id: string, _touch: boolean) {
-      if (dismiss || !asksAtLift(core, id)) return;
+      if (panel || !asksAtLift(core, id)) return;
       // A later tap, a normal paste, Cancel or leaving for the preview
       // supersedes a pending clipboard request, even on a return to Import.
       const ticket = ++request;
@@ -27,9 +28,9 @@ export function importCodeHand(core: Pick<Core, 'screen' | 'view' | 'paste' | 'a
         return initial !== '';
       } }, id, clip);
       if (!current()) return;
-      dismiss = codePanel({ initial, preview(value) {
+      panel = codePanel({ initial, preview(value) {
         if (current() && core.paste(value)) core.act(CONTINUE);
-      } }, () => { dismiss = undefined; });
+      } }, () => { panel = undefined; });
     },
   };
 }

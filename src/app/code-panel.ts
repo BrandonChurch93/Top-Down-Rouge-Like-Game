@@ -1,10 +1,12 @@
+import type { Bindings } from '../ui/binders/remap_keys';
 import { words } from '../ui/words';
 import { BACKUP_LIMIT, campaignText, downloadCampaign } from './campaign-file';
+import { PadReader } from './inputs/gamepad';
 
 type Action = { copy: string; copied: boolean } | { initial: string; preview: (value: string) => void };
 
 // Canvas controls cannot host the operating system's Copy and Paste commands.
-export function codePanel(action: Action, dismissed: () => void): () => void {
+export function codePanel(action: Action, dismissed: () => void) {
   const exporting = !('preview' in action);
   const copied = exporting && action.copied;
   let closed = false;
@@ -45,6 +47,7 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     .manual-code button:disabled { opacity:.48; cursor:default }
     .manual-import textarea { height:5em; -webkit-text-security:disc }
     .manual-code :focus-visible { outline:2px solid #ffe3a3; outline-offset:3px }
+    .manual-code button:focus { outline:3px solid #fff2bc; outline-offset:2px }
     .manual-code.short[open] { width:min(44rem,94vw); padding:8px; gap:8px; font-size:16px; line-height:1.2 }
     .manual-code.short header { padding-bottom:0; border:none }
     .manual-code.short h2 { font-size:18px }
@@ -175,8 +178,17 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     picker.hidden = true;
     panel.append(picker);
     fileAction.textContent = words('menu.save.import_file');
-    fileAction.onclick = () => {
-      if (!closed) picker.click();
+    fileAction.onclick = event => {
+      if (closed) return;
+      // A controller click need not count as a browser user gesture. showPicker
+      // reports this directly, while input.click() may silently do nothing.
+      try {
+        if (event.isTrusted) return picker.click();
+        if (picker.showPicker) return picker.showPicker();
+        if (navigator.userActivation?.isActive) return picker.click();
+      } catch { /* The player can still use a native gesture or paste. */ }
+      message.textContent = words('menu.save.import_gesture');
+      note.scrollTop = 0;
     };
     picker.onchange = async () => {
       const file = picker.files?.[0];
@@ -231,5 +243,43 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     field.focus();
     if (field.value) field.select();
   }
-  return dismiss;
+  const buttons = copied ? [fileAction, close] : [primary, fileAction, close];
+  const reader = new PadReader();
+  let device: Pick<Gamepad, 'index' | 'id'> | undefined;
+  const release = () => {
+    if (device && buttons.some(b => b === document.activeElement)) close.focus();
+    device = undefined;
+    reader.forget();
+  };
+  return {
+    dismiss,
+    disconnect(pad: Gamepad) {
+      // A disconnect and reconnect can both arrive between two polls.
+      if (!closed && device?.index === pad.index) release();
+    },
+    poll(pad: Gamepad | null | undefined, bindings: Bindings) {
+      if (closed) return;
+      if (!pad?.connected) {
+        if (device) release();
+        return;
+      }
+      if (device?.index !== pad.index || device.id !== pad.id) {
+        release();
+        device = { index: pad.index, id: pad.id };
+      }
+      // Do not activate anything behind the system's file chooser.
+      if (document.hasFocus?.() === false) { reader.forget(); return; }
+      const { intents } = reader.read(pad, false, false, bindings);
+      if (intents.some(i => i.kind === 'back')) return dismiss();
+      const move = intents.find(i => i.kind === 'focus');
+      if (move) {
+        const enabled = buttons.filter(b => !b.disabled);
+        const index = enabled.findIndex(b => b === document.activeElement);
+        const start = index < 0 && move.step < 0 ? 0 : index;
+        enabled[(start + move.step + enabled.length) % enabled.length].focus();
+      } else if (intents.some(i => i.kind === 'confirm')) {
+        buttons.find(b => !b.disabled && b === document.activeElement)?.click();
+      }
+    },
+  };
 }

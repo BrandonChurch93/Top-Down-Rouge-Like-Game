@@ -6,6 +6,7 @@ import { PadReader } from './inputs/gamepad';
 export function loadSavedPrompt() {
   let dismiss: (() => void) | undefined;
   let origin: string | undefined;
+  let device: Pick<Gamepad, 'index' | 'id'> | undefined;
   let poll: ((pad: Gamepad | null | undefined, bindings: Bindings) => void) | undefined;
 
   function ask(screen: string): Promise<boolean> {
@@ -24,9 +25,11 @@ export function loadSavedPrompt() {
         .load-saved::backdrop { background:#080605c9 }
         .load-saved p { margin:0 0 18px }
         .load-saved footer { display:flex; gap:14px }
-        .load-saved button { flex:1; min-height:46px; border:1px solid #c79b59; border-radius:5px;
+        .load-saved button { flex:1; min-height:46px; padding:6px; border:1px solid #c79b59; border-radius:5px;
           background:#30261f; color:inherit; font:700 17px Vollkorn,serif; cursor:pointer; touch-action:manipulation }
-        .load-saved button:first-child { color:#21170d; background:linear-gradient(#ffda82,#e79a26) }
+        .load-saved button:first-child:focus { color:#21170d; background:linear-gradient(#ffda82,#e79a26) }
+        .load-saved button:last-child { flex:1.6; background:#451f18; color:#ffded0; border-color:#df8d70 }
+        .load-saved button:last-child:is(:focus,:active) { color:#2b0c06; background:linear-gradient(#ffc7a5,#f58365) }
         .load-saved button:focus { outline:2px solid #ffe3a3; outline-offset:3px }
       `;
       const note = document.createElement('p');
@@ -36,11 +39,11 @@ export function loadSavedPrompt() {
       const cancel = document.createElement('button');
       const load = document.createElement('button');
       cancel.textContent = words('menu.common.cancel');
-      load.textContent = words('menu.save.load_saved');
+      load.textContent = words('menu.save.load_confirm');
       actions.append(cancel, load);
       dialog.append(style, note, actions);
       function finish(confirmed: boolean) {
-        origin = dismiss = poll = undefined;
+        device = origin = dismiss = poll = undefined;
         dialog.close();
         dialog.remove();
         resolve(confirmed);
@@ -57,11 +60,13 @@ export function loadSavedPrompt() {
         else if (e.repeat) e.preventDefault();
       };
       const reader = new PadReader();
-      let device: string | undefined;
       poll = (pad, bindings) => {
-        const id = pad ? pad.index + ':' + pad.id : undefined;
-        if (id !== device) reader.forget();
-        device = id;
+        if (device?.index !== pad?.index || device?.id !== pad?.id) {
+          // Only a loss or replacement should move an existing keyboard selection.
+          if (device) cancel.focus();
+          reader.forget();
+          device = pad ? { index: pad.index, id: pad.id } : undefined;
+        }
         if (!pad) return;
         const { intents } = reader.read(pad, false, false, bindings);
         const move = intents.find(i => i.kind === 'focus');
@@ -75,6 +80,8 @@ export function loadSavedPrompt() {
     });
   }
   return { ask, active: () => !!dismiss, cancel: () => dismiss?.(),
+    // A matching arrival also breaks continuity, even with no empty poll between pads.
+    disconnect: (pad: Gamepad) => { if (device?.index === pad.index) poll?.(undefined, {}); },
     checkScreen: (screen: string) => { if (screen !== origin) dismiss?.(); },
     poll: (pad: Gamepad | null | undefined, bindings: Bindings) => poll?.(pad, bindings) };
 }
