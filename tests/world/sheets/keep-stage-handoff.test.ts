@@ -94,3 +94,55 @@ it('enters the staged Keep from LA1.9 and paints Vane without waiting for the ol
     { now: 99, add() {}, picture: key => { drawn.push(key); } });
   expect(drawn).toContain(vane);
 });
+
+it('resumes at Vane without waiting for the defeated Ogre, retaining the standard for Retry', async ({ onTestFinished }) => {
+  const read = (pack: string): PackJson => JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8'));
+  const common = read(SHARED), land = read('la1'), level = 'LA1.10';
+  const plan = stagesOf(land, level)!;
+  const ogre = 'body-la1-siege-breaker-ogre';
+  const files = land.groups![ogre]!.sheets.map(i => '/test/la1/' + land.sheets[i]!.file);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  const wait = async (url: string) => { if (files.some(file => url.startsWith(file))) await pending; };
+  load.mockImplementation(async ({ src }) => {
+    await wait(src);
+    return { source: { label: src } };
+  });
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
+  vi.stubGlobal('ImageData', class {});
+  vi.stubGlobal('createImageBitmap', async () => ({ close() {} }));
+  vi.stubGlobal('fetch', async (url: string) => {
+    await wait(url);
+    return { ok: true, status: 200, json: async () => url.includes('/common/') ? common : land,
+      blob: async () => new Blob() };
+  });
+  onTestFinished(async () => {
+    release();
+    await vi.dynamicImportSettled();
+    leave('la1'); leave(SHARED); vi.unstubAllGlobals();
+  });
+  const door = install('/test/', [SHARED, 'la1']);
+  const start: RunStart = { ...firstRideStart(), level, firstRun: false };
+  const state = createSim(start, 1, 'computer', buildModules()).state;
+  state.fightsDone = Array.from({ length: plan.last }, (_, i) => i);
+  const resume = door.enter(level, undefined, state);
+  await vi.dynamicImportSettled();
+  expect(await Promise.race([resume, 'blocked'])).toBe(true);
+  const draw = (look: string, form: string, pose: string) => {
+    const drawn: string[] = [];
+    layItem(Object.assign(blankItem(), { kind: 'enemy' as const, look, form, size: 1,
+      picture: 1, state: pose, stateSince: 0, until: 100 }),
+      { now: 99, add() {}, picture: key => { drawn.push(key); } });
+    return drawn;
+  };
+  const vane = 'body-la1-castellan-vane/entry-1', standard = 'body-la1-warchief-standard/stand-1';
+  expect(draw('enemy_la1_castellan_vane', 'boss', 'entry')).toContain(vane);
+  expect(frame(standard)).toBeNull();
+
+  release();
+  await vi.dynamicImportSettled();
+  state.fightsDone = [];
+  expect(await door.enter(level, undefined, state)).toBe(true);
+  expect(frame(vane)).toBeNull();
+  expect(draw('enemy_la1_skull_banner_warchief', 'part', 'stand').some(k => k.startsWith('body-la1-warchief-standard/stand-'))).toBe(true);
+});
