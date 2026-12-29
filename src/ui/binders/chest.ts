@@ -16,7 +16,7 @@ import { CHEST_SHOW_DEPTHS, LOOK } from '../chest-show-look';
 import type { ChestShowShares } from '../chest-show-look';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
-import { composedPicture, ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
+import { composedPicture, ITEM_IDS, itemOf as pictureItem, showItem, supplyOf } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import { heldLayout, layoutPath } from '../layouts';
@@ -1685,6 +1685,23 @@ const bindChest: Binder = (elements, ctx) => {
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
   if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx, peak);
+  // All-gold summaries have no rank cards. Use the supply painting once
+  // in the vacated reward space, not one fictitious upgrade per position.
+  const overlay = ctx.state && chestOf(ctx.state);
+  if ((!stand || stand.hidden) && overlay?.stage === 'summary' && overlay.places.length &&
+      overlay.places.every(p => p.kind === 'gold') && byKey(elements, KEY_COLLECT).length) {
+    const note = elements.find(el => !el.hidden && find([el], d => d.text_key === KEY_OVERFLOW));
+    const rows = rewardRows(elements).filter(row => elements.includes(row));
+    if (note && rows.length) {
+      const top = Math.min(...rows.map(row => boxOf(row)[Y]!));
+      const room = boxOf(note)[Y]! - top;
+      const side = Math.min(room * 0.9, boxOf(note)[W]! / 2);
+      if (side > 0) elements.push({
+        name: 'Overflow gold', picture: composedPicture(supplyOf('gold')), fit: 'contain',
+        box: [boxOf(note)[X]! + (boxOf(note)[W]! - side) / 2, top + (room - side) / 2, side, side],
+      });
+    }
+  }
   layDrawnFrom(elements, stand, from, ctx);
   if (meet && stand && !stand.hidden && elements.includes(stand)) {
     elements.splice(elements.indexOf(stand), 0, { ...mark(CHEST_SHOW_DEPTHS.meet), box: meet });
