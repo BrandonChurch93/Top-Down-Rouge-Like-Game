@@ -9,6 +9,7 @@ import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
 import { swordSheaths } from './sword-sheaths';
 import { wingedCape } from './winged-cape';
+import { frostCape } from './frost-cape';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -155,7 +156,8 @@ export class RiderOutfit {
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const falling = name === 'rider/fall-1' || name === 'rider/fall-2';
     const hoodEdge = this.helmet?.hood && name.startsWith('rider/edge-fall-');
-    const helmet = (mounted || accent || falling || hoodEdge) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    const frost = name.startsWith('rider/cape-') && this.plate === armour.armour_frostpeak_pass;
+    const helmet = (mounted || accent || falling || hoodEdge || frost) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet && !split) return original;
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
@@ -163,7 +165,7 @@ export class RiderOutfit {
     const cape = name.startsWith('rider/cape-') && (
       this.plate === armour.armour_crowned_marshal ? marshalCape :
       this.plate === armour.armour_winged_helm ? wingedCape : undefined);
-    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !cape) return original;
+    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !cape && !frost) return original;
     const cached = this.copies.get(name);
     const dropped = !!drop?.image.naturalWidth && drop.image.complete;
     if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
@@ -188,7 +190,8 @@ export class RiderOutfit {
       ctx.putImageData(image, 0, 0);
     }
     if (cape) cape(ctx, name);
-    if (helmet) seatPlate(ctx, sourceKey, helmet);
+    if (frost && helmet) frostCape(ctx, name, helmet.image);
+    else if (helmet) seatPlate(ctx, sourceKey, helmet);
     if (mounted && helmet && this.plate === armour.armour_crown_of_swords) swordSheaths(ctx, helmet.image);
     if (drop) dropStarter(ctx, name, drop);
     if (split) splitLance(ctx, sourceKey, shaft);
