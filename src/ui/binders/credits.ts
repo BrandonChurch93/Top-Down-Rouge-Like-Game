@@ -4,6 +4,8 @@
 import { bindHud, named } from '../bind';
 import { composedPicture } from '../item-art';
 import { viewIn } from './g2/view';
+import type { Kept } from './g2/account';
+import { dressPreview } from './g2/loadout-rider';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
@@ -13,7 +15,7 @@ export const screens = ['credits'] as const;
 /** What the Credits show: the names, in their order. */
 export interface CreditsView {
   names: readonly string[];
-  cloth?: string;
+  look?: Kept['look'];
   reward?: { mount: string; starter?: string };
 }
 /** The view shown today. PICK (game-plan/LEAD-RULINGS.md LR103; game-plan/SCREENS-menus.md l.41): no name is written, so none is shown. */
@@ -51,10 +53,13 @@ export function show(elements: LayoutElement[], view: CreditsView, rideMount?: s
     ];
     // The plinth name requests the whole picture (menu-pictures.ts).
     // Draw it at the root so transparent pixels don't get a tile backing.
-    elements.push({ name: 'preview rider, mount and weapon', picture: composedPicture(rideMount), fit: 'contain',
+    const cloth = view.look?.['Horse Cloth'];
+    const figure: LayoutElement = { name: 'preview rider, mount and weapon', picture: composedPicture(rideMount), fit: 'contain',
       ...(starter ? { starter } : {}),
-      ...(view.cloth && view.cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: view.cloth } : {}),
-      box: [well.box[0]! + left, well.box[1]! + top + size * 0.21, size, size * 0.76] });
+      ...(cloth && cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: cloth } : {}),
+      box: [well.box[0]! + left, well.box[1]! + top + size * 0.21, size, size * 0.76] };
+    elements.push(figure);
+    if (view.look) dressPreview(elements, figure, rideMount, view.look);
     return;
   }
   well.children = [
