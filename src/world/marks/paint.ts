@@ -60,6 +60,7 @@ import { eliteContact } from './elite';
 import { jarlCore } from './jarl-core';
 import { orbitTell } from './chain-orbit';
 import { eliteCall, gateSeal } from './elite-calls';
+import { hexerRoots } from './call-la2';
 import { rankRaise as fairyRaise } from './rank-raise';
 import { cadence } from './cadence';
 import { hexCross } from './hex-cross';
@@ -2160,6 +2161,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
 /** Snap back to the promised radius, then settle without spinning the tell backwards. */
 export function hexerRelease(it: WorldItem, sink: WorldSink): void {
   const r = it.size * (1 - (1 - SPOT.close) * it.t);
+  if (it.state === 'hexerRaise') hexerRoots(sink, it.x, it.y, it.size, 1, it.t);
   brokenMark({ kind: 'round', x: it.x, y: it.y, r, hole: 0 }, sink, NEUTRAL.inner, 'spot', 0, false);
   if (it.look === 'prelateRelease') gateSeal(sink, it.x, it.y, r, 1);
 }
