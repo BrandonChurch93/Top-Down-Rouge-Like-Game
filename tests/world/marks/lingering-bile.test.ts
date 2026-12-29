@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { claimBile, leaveBile } from '../../../src/sim/enemies/lands/la3';
 import { boxHole, holedSink } from '../../../src/world/marks/hole';
@@ -7,6 +9,41 @@ import { lingeringBile } from '../../../src/world/marks/lingering-bile';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { makeBed } from '../../sim/enemies/driver';
 import { inPart, item, recorder } from './raster';
+
+it('keeps the slain Venom Toad’s patch live to cutoff, then leaves only the harmless stain', () => {
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA3.5', firstRun: false }, 20261202, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const scene = new SceneModel();
+  const toad = sim.modules.enemies.spawn(state, ctx, { body: bodyId(data, 'LA3', 'Venom Toad'),
+    form: 'regular', pos: { x: 5, y: 0 }, hpMult: 1, hp: null, slot: -1 });
+  const ride = (ticks: number, x = 0, y = 0) => {
+    for (let i = 0; i < ticks; i++) {
+      const step = sim.step([{ type: 'steer', x, y }]);
+      scene.tick(state, step.events);
+    }
+  };
+  ride(67);
+  ride(18, 0, 1000);
+  ride(17, 700, -710);
+  const patch = state.hazards.find(h => h.ownerId === toad.id && h.mark?.kind === 'patch')!;
+  expect(patch.liveAt - state.clock.tick).toBe(ctx.ticks(.6));
+  expect(patch.endAt - patch.liveAt).toBe(ctx.ticks(2.5));
+  ride(patch.liveAt - state.clock.tick, 970, -230);
+  toad.hp = 1;
+  ride(8, 840, -540);
+  expect(toad.hp).toBe(0);
+  const rows = () => scene.list(state, 0).filter(i => i.id === patch.id && i.mark === 'patch');
+  ride(patch.endAt - state.clock.tick - 1);
+  expect(patch.phase).toBe('live');
+  expect(rows().some(i => i.kind === 'hazard' && i.form === 'live')).toBe(true);
+  ride(1);
+  expect(state.hazards).not.toContain(patch);
+  expect(rows().map(i => i.kind)).toEqual(['warning']);
+  expect(rows()[0]).toMatchObject({ look: 'neutral', keptUntil: patch.endAt + ctx.ticks(.3) });
+  ride(ctx.ticks(.3));
+  expect(rows()).toHaveLength(0);
+});
 
 function landing() {
   const { data, state, ctx, put } = makeBed();
