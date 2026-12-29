@@ -23,7 +23,10 @@ import { ITEMS } from '../../src/ui/binders/store';
 import type { StoreView } from '../../src/ui/binders/store';
 import { count } from '../../src/ui/bind';
 import { nameOf, words } from '../../src/ui/words';
-import { composed, makeCore, SEED, stepTo, windowOf, toDefeat } from './helpers';
+import { composed, makeCore, quietField, SEED, stepTo, windowOf, toDefeat } from './helpers';
+import { settingNumbers } from '../../src/data/index';
+import { ALWAYS_OPEN } from '../../src/sim/cards/pool';
+import { receiptOf } from '../../src/sim/field/index';
 
 const LAND = LANDS_KEPT[0]!.code;
 /** The first level of the first land that lends a found weapon, by the reveal schedule. */
@@ -75,6 +78,47 @@ const loanShown = (core: Core): boolean => {
 };
 
 describe('the reveal flag of a found weapon (exact-rules E3)', () => {
+  it('keeps the first find beside unopened war chest gold with a full build, then offers it in the next Loadout', async () => {
+    const { saves } = await page();
+    const slots = settingNumbers('slot_counts')[0]!;
+    let chestGold = 0;
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: () => {
+      const field = quietField();
+      return { ...field, enemies: { ...field.enemies, move(state, ctx) {
+        if (chestGold) return;
+        if (!state.stats.cards) {
+          ctx.modules.cards.gainXp(state, ctx, ctx.modules.cards.xpForNextLevel(state, ctx), 'gem');
+          return;
+        }
+        for (const id of ALWAYS_OPEN) {
+          if (state.build.weapons.length >= slots) break;
+          if (id !== LENT.weapon && !state.build.weapons.some(w => w.item === id)) ctx.modules.cards.grant(state, ctx, id);
+        }
+        chestGold = ctx.modules.chests.drop(state, ctx, { x: state.rider.pos.x + 500, y: state.rider.pos.y }, 'war').baseGold;
+      } } };
+    } });
+    rideNext(core);
+    stepTo(core, 'level_up');
+    const hand = core.state()!.run.overlay!;
+    if (hand.kind !== 'hand' || !loanShown(core)) throw new Error('Expected first loan');
+    while (core.state()!.run.gateTick < hand.inputFrom) core.step();
+    expect(core.act('card:' + hand.cards.findIndex(c => c.item !== LENT.weapon))).toBe('input');
+    const state = core.state()!;
+    stepTo(core, 'victory', state.meta.level.lengthS * core.data.stepHz * 2);
+    expect(state.build.weapons).toHaveLength(slots);
+    expect(chestGold).toBeGreaterThan(0);
+    const receipt = receiptOf(state)!;
+    expect(receipt.chestGoldAtEnd).toBe(chestGold);
+    expect(saves.account().gold).toBe(receipt.total);
+    expect(says(core, words('run.result.ground_chests'))).toBe(true);
+    expect(says(core, REVEALED_LINE)).toBe(true);
+    expect(says(core, PRICE_LINE)).toBe(true);
+    press(core, 'run.victory.next');
+    expect(core.screen().id).toBe('loadout');
+    expect(core.view()).toMatchObject({ found: [LENT.weapon] });
+    expect(saves.account().gold).toBe(receipt.total);
+  });
+
   it('the first hand that shows the loan writes the flag and the NEW badge in the save, at that step and not before', async () => {
     const { saves, core } = await page();
     rideNext(core);
