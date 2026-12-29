@@ -42,7 +42,7 @@ export const CHAIN = {
 } as const;
 
 /** What the scene hands of the chain (src/contracts/world.ts, WorldItem). */
-interface ChainItem { readonly x: number; readonly y: number; readonly x2: number; readonly y2: number }
+interface ChainItem { readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly snagWindow?: number | undefined }
 
 /** The painter of the look `keg_chain`. */
 export function haulChain(): (item: ChainItem, sink: WorldSink) => void {
@@ -65,6 +65,13 @@ export function haulChain(): (item: ChainItem, sink: WorldSink) => void {
     for (let i = 0, d = step / 2; i < CHAIN.most && d + half <= long; i++, d += step) {
       // the bare line ends on the rim of the link's hole: the hole stays open
       bar(from, d - hook);
+      // A few heavier bronze links distinguish the crossable refill
+      // from the identical outgoing tether. Leave the centre hollow.
+      if (item.snagWindow !== undefined && i % 4 === 1 && d + 2 * half <= long) {
+        const x = item.x - ux * d, y = item.y - uy * d;
+        sink.add('annulus', x, y, half * 2, edge * 4, rot, e.darkRgb, 1, .25);
+        sink.add('annulus', x, y, half * 1.6, edge * 3.2, rot, 0xffd684, 1, .58);
+      }
       sink.add('annulus', item.x - ux * d, item.y - uy * d, half, (edge * CHAIN.linkWide) / 2, rot, e.darkRgb, 1, CHAIN.hole);
       from = d + hook;
     }

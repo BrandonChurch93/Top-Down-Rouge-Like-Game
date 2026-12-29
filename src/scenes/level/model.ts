@@ -4486,6 +4486,10 @@ export class SceneModel {
       if (!seen((x + x2) / 2, (y + y2) / 2, Math.hypot(x2 - x, y2 - y) / 2 + half)) continue;
       const it = this.item(KEG_KIND, h.id, x, y, half);
       it.look = KEG_CHAIN;
+      // Only the stationary floor run can catch the barding. The wrist,
+      // live return and snapped remnant use the ordinary dark links.
+      if (roll.lies && root && h.mark && now < h.liveAt)
+        it.snagWindow = clamp01((now + a - h.mark.from) / Math.max(1, h.liveAt - h.mark.from));
       it.x2 = x2;
       it.y2 = y2;
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
