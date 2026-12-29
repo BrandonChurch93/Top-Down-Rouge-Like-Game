@@ -2,13 +2,57 @@ import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
-import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
+import { hold, drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import pack from '../../../public/assets/la2/pack.json';
 import { wardenAttack } from '../../../src/world/bodies/warden-attack';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordFixture, tick, ticks, toGate, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('keeps the first Antler Rush on the standing brow and locked lane while both action sheets stream', ({ onTestFinished }) => {
+  const land = pack as unknown as PackJson;
+  const key = 'field-la2/enemy_la2_the_horned_warden';
+  hold(land);
+  onTestFinished(() => drop(land));
+  for (const suffix of ['_tell', '_strike']) showSheet(land, land.frames[key + suffix]!.sheet, false);
+  const f = lordFixture({ land: 2 }), lord = enter(f), model = new SceneModel();
+  untilStep(f, 'tell', 'W1');
+  const body = () => {
+    model.tick(f.state, []);
+    return model.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === lord.id)!;
+  };
+  const lock = body().angle;
+  expect(Math.sin(lock)).toBeCloseTo(1);
+  ticks(f, body().until! - f.state.clock.tick - 1);
+  for (const state of ['tell', 'strike']) {
+    const row = body();
+    expect(row.state).toBe(state);
+    for (const facing of [-1, 1] as const) {
+      const { sink, parts } = recorder(0, f.state.clock.tick);
+      let browX = NaN, browY = NaN;
+      sink.picture = (name, x, y, w, h, rot) => {
+        if (name !== key) return;
+        const u = (206 / 320 - .5) * w, v = (70 / 234 - 1) * h;
+        browX = x + u * Math.cos(rot) - v * Math.sin(rot);
+        browY = y + u * Math.sin(rot) + v * Math.cos(rot);
+      };
+      layItem({ ...row, facing }, sink);
+      // The bronze strokes begin on either side of the skull; the first
+      // bone stroke on each side reaches the end of that main beam.
+      const roots = parts.filter(p => p.colour === 0xe7b767);
+      const tips = parts.filter(p => p.colour === 0xffedc1).filter((_, i) => i % 2 === 0);
+      expect(roots).toHaveLength(2);
+      expect(tips).toHaveLength(2);
+      expect(roots.reduce((sum, p) => sum + p.x - Math.cos(p.rot) * p.sx, 0) / 2).toBeCloseTo(browX, 5);
+      const ends = tips.map(p => p.x + Math.cos(p.rot) * p.sx);
+      expect(Math.min(...ends)).toBeLessThan(browX);
+      expect(Math.max(...ends)).toBeGreaterThan(browX);
+      for (const p of tips) expect(p.y + Math.sin(p.rot) * p.sx).toBeGreaterThan(browY);
+    }
+    tick(f);
+  }
+});
 
 it('trades both live tines for harmless cloak roots, then sheds them before the next tell', ({ onTestFinished }) => {
   const land = pack as unknown as PackJson;

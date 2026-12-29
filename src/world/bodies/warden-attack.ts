@@ -57,8 +57,9 @@ export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: num
   const strike = state === 'strike';
   if (!open && state !== 'tell' && !strike) return;
   if (oak && !late) return;
-  const bx = open ? 202 : late ? (strike ? 218 : 200) : (strike ? 224 : 216);
-  const by = open ? 158 : late ? (strike ? 122 : 112) : (strike ? 87 : 94);
+  const standing = !oak && key === 'field-la2/enemy_la2_the_horned_warden';
+  const bx = standing ? 206 : open ? 202 : late ? (strike ? 218 : 200) : (strike ? 224 : 216);
+  const by = standing ? 70 : open ? 158 : late ? (strike ? 122 : 112) : (strike ? 87 : 94);
   const face = Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
   const u = (bx / 320 - .5) * w, v = (by / 234 - 1) * h;
   // Sample the unturned brow row; the combined displacement is already in world space.
@@ -87,6 +88,13 @@ export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: num
     rake = -.97 + lower * .94 - lift * .62 + pitch * .55;
     spread = .13 + lift * .16;
     reach = 73 + 24 * lower;
+    if (standing) {
+      // EN22's idle skull never turns into the rush. Undo the signed
+      // cut's stretch and lean so the beams lower onto the locked lane,
+      // not the idle facing. Lift off the lane by shortening at the fork.
+      rake = Math.atan2(pitch * Math.abs(w) / 320, forward * h / 234) - .65 * (1 - lower);
+      reach *= 1 - .32 * lift;
+    }
   }
   // Sculpt each beam in the cut's own plane. Preserve the dark underside,
   // the worn bronze ridge and narrow bone tips, including when mirrored.
