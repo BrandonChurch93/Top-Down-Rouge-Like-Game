@@ -57,6 +57,19 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       if (Math.abs(Math.cos(gust.dir)) > facingDeadShare()) it.facing = Math.cos(gust.dir) < 0 ? -1 : 1;
     }
   }
+  // The first lock drops the keg immediately, so there is no post-lock hunt.
+  // Show it during the wind-up only while the rider has held the entire count.
+  if (it.look === 'enemy_la1_powder_badger' && it.state === 'windup') {
+    const kept = holdStillKept(fight);
+    if (kept && kept.still > 0) {
+      const lob = bombardierOwn(fight);
+      if (lob.attack === 'lob' && kept.still >= state.clock.tick - lob.from) {
+        it.state = 'lost';
+        it.stateSince = lob.from;
+        it.until = lob.until;
+      }
+    }
+  }
   if (it.look === 'enemy_la1_powder_badger' && it.card === 'Bo1') {
     const lost = holdStillKept(fight)?.lost;
     if (lost !== undefined && lost >= 0) {
