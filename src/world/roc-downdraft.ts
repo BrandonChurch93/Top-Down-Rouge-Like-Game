@@ -3,6 +3,7 @@ import { settingNumber } from '../data/index';
 import { footingOf, toRingWall, toSolid, type Ring } from '../sim/boss/role';
 import type { State } from '../sim/contract/index';
 import { passed } from '../sim/rider/stand';
+import { frameInfo } from './sheets/pack';
 
 const close = settingNumber('greatroc.gust_close_L');
 const rider = settingNumber('rider_body_radius_L');
@@ -29,6 +30,8 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
   const beat = item.flags & 4096 ? 0 : item.t * 2;
   const pressure = 0.5 - 0.5 * Math.cos(beat * Math.PI * 2);
   const r = item.size;
+  const tail = 'fx-steel/dust-1', head = 'fx-steel/dust-2';
+  const painted = frameInfo(tail) && frameInfo(head);
   for (let i = -4; i <= 4; i++) {
     const angle = item.angle + item.arc * i * spacing;
     const limit = item.rocReach?.[4 + i] ?? r;
@@ -43,6 +46,13 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
       const x = item.x + d * c, y = item.y + d * s;
       // A narrow trailing streak and a grain at its leading tip read outward
       // even in a still frame, with no solid fill to hide other floor marks.
+      if (painted) {
+        // Centre the plumes on the stream rather than their ground anchors.
+        sink.picture(tail, x, y, 2 * length, 2 * width, angle, 0xffdbad, .79, .5, .5);
+        sink.picture(head, x + length * c * .39, y + length * s * .39,
+          length * 1.18, width * 1.44, angle, 0xffffff, .98, .5, .5);
+        continue;
+      }
       sink.add('disc', x, y, length, width, angle, 0xb18150, 0.79);
       sink.add('disc', x + length * c * 0.39, y + length * s * 0.39,
         length * 0.59, width * 0.72, angle, 0xffe5ac, 0.98);
