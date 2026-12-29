@@ -4,6 +4,7 @@ import { BROKEN_HUNT_COUNT, brokenHuntCount } from '../../src/sim/boss/warlord-l
 import { huntHand, paintWolfCount, wolfCount } from '../../src/world/wolf-count';
 import { roleFixture, standing, tick, until } from '../sim/boss/role-helpers';
 import { SceneModel } from '../../src/scenes/level/model';
+import { inCircle } from '../../src/sim/weapons/frame';
 import { layItem } from '../../src/scenes/level/table';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import pack from '../../public/assets/la2/pack.json';
@@ -29,13 +30,15 @@ it('holds the Thane’s glove through the lunge, lights it only for the counter 
       const pin = bend?.pins?.points.find(p => p.u === 195/423 && p.v === 310/510);
       expect(pin).toBeDefined();
       const dx = pin!.du*w, dy = pin!.dv*h;
-      expect(Math.atan2(dy*Math.cos(rot) + dx*Math.sin(rot), dx*Math.cos(rot) - dy*Math.sin(rot))).toBeCloseTo(aim);
+      if (body.huntHand === 'held')
+        expect(Math.atan2(dy*Math.cos(rot) + dx*Math.sin(rot), dx*Math.cos(rot) - dy*Math.sin(rot))).toBeCloseTo(aim);
       const u = (pin!.u - .5)*w + dx, v = (pin!.v - 1)*h + dy;
       glove = { x: x + u*Math.cos(rot) - v*Math.sin(rot), y: y + u*Math.sin(rot) + v*Math.cos(rot) };
     };
     layItem(body, sink);
     const marks = parts.filter(p => p.colour === 0xfff1ce);
     if (marks.length) {
+      expect(inCircle(f.body, glove!.x, glove!.y, 0)).toBe(true);
       expect(marks.reduce((sum, p) => sum + p.x, 0)/marks.length).toBeCloseTo(glove!.x);
       expect(marks.reduce((sum, p) => sum + p.y, 0)/marks.length).toBeCloseTo(glove!.y);
     }
@@ -50,6 +53,9 @@ it('holds the Thane’s glove through the lunge, lights it only for the counter 
     const base = 'field-la2/enemy_la2_wolfmother_thane';
     expect(draw()).toEqual([base + '_tell', 0]);
     until(f, () => !lane(), 'safe recovery');
+    // A high reach used to put the marked palm outside weapon contact.
+    const wolf = f.state.enemies.find(e => e.id === first)!;
+    wolf.pos = { x: f.body.pos.x, y: f.body.pos.y - 2 };
     expect(draw()).toEqual([base + '_tell', 4]);
     f.role.hit!(f.state, f.ctx, f.fight, f.body, 1);
     tick(f);

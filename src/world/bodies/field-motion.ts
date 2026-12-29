@@ -757,7 +757,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (turning) bend = turnHalberd(item, w, phase, quiet);
-  if (counting && item.huntAim !== undefined && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend);
+  if (counting && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend, item.huntReach);
   if (item.plantedStilts && !figure && !dead)
     bend = plantHerald(item.plantedStilts, key, x, y, w, h, rot, bend);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
