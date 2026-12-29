@@ -16,11 +16,15 @@ import type { Kept } from './g2/account';
 import { pointed } from './g2/pointed';
 import { dressPreview } from './g2/loadout-rider';
 import { firstRide } from './g2/ride';
+import { DEED } from './g2/deeds';
 
 export const screens = ['mount_won'] as const;
 
 /** What Mount won shows: the mount won, by its id in the Stable's table. */
-export interface MountWonView { mount: string; starter?: string; look?: Kept['look'] }
+export interface MountWonView { mount: string; starter?: string; look?: Kept['look']; equipped?: boolean }
+
+const BOAR = 'mount_giant_boar';
+const EQUIP = 'menu.stable.equip';
 
 /** The mounts in the Stable's order (the mounts' table of the data; game-plan/GAME-PLAN-catalogue.md, Stable). */
 export const MOUNTS: readonly string[] = dataTableIds('mounts');
@@ -56,6 +60,24 @@ export function momentOf(view: MountWonView, moments: readonly string[]): string
 /** Use the Stable's whole painted mount in the reveal's slot, not the cropped loadout portrait. */
 export function show(elements: LayoutElement[], view: MountWonView): void {
   setVars(elements, 'menu.mount_won.name', { mount_caps: nameOf(view.mount).toUpperCase() });
+  const next = elements.find(el => el.text_key === CONTINUE);
+  if (view.mount === BOAR && view.equipped !== undefined && next?.box) {
+    // Keep Continue the default. The phone layouts have only one plate's
+    // width below the name, so share that row without covering the mount.
+    const [x, y, w, h] = next.box as [number, number, number, number];
+    const compact = w < 300;
+    const gap = compact ? 8 : 16;
+    const width = Math.round(w * (compact ? .40 : .72));
+    const left = compact ? x : x - Math.round((width + gap) / 2);
+    next.box = [left + width + gap, y, compact ? w - width - gap : w, h];
+    if (compact) next.size = 21;
+    elements.push({
+      name: 'Equip Giant Boar', box: [left, y, width, h], part: 'button.iron',
+      style: 'button_on_iron', size: compact ? 18 : Math.round(h * .38), scales: false,
+      text_key: view.equipped ? 'menu.stable.equipped' : EQUIP,
+      ...(view.equipped ? {} : { role: 'secondary' }),
+    });
+  }
   const figure = find(elements, (el) => el.name.startsWith(ART) || el.name.startsWith(WON_MOUNT));
   if (!figure || !MOUNTS.includes(view.mount)) return;
   figure.name = WON_MOUNT + view.mount;
@@ -104,6 +126,7 @@ export const CONTINUE = 'menu.mount_won.continue';
  */
 export function viewOf(account: Kept, was?: MountWonView): MountWonView {
   const view: MountWonView = { mount: was?.mount ?? lastAwarded(account) ?? WON[0] ?? '' };
+  if (view.mount === BOAR && account.unlocks.mounts.includes(BOAR)) view.equipped = account.loadout?.mount === BOAR;
   if (account.loadout) view.starter = account.loadout.starter;
   if (account.look.Armour || account.look.Dyes || account.look['Horse Cloth']) view.look = account.look;
   return view;
@@ -111,5 +134,7 @@ export function viewOf(account: Kept, was?: MountWonView): MountWonView {
 
 /** A press: CONTINUE returns to the opener (the road goes on from there: GAME-PLAN-exact-rules.md l.89, F6). */
 export function press(view: MountWonView, control: string): Step<MountWonView> | null {
+  if (control === EQUIP && view.mount === BOAR && view.equipped === false)
+    return { kind: 'deed', view, deed: { type: DEED.equipMount, mount: BOAR }, then: 'stay' };
   return control === CONTINUE ? { kind: 'back', view } : null;
 }
