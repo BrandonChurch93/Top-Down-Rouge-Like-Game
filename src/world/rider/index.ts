@@ -809,7 +809,7 @@ export function hatchetGrip(rider: WorldItem, now: number) {
   const join = RIG.states[pose.state];
   if (!join || pose.fall) return;
   const w = pose.width;
-  const { bow, hand, upper, brace, lean, reach } = seatedMotion(rider, pose, `knight-${rider.starterId}`, join.lean);
+  const { bow, hand, upper, brace, lean, reach } = seatedMotion(rider, pose, rider.bowShot ? 'knight-longbow' : `knight-${rider.starterId}`, join.lean);
   const c = Math.cos(lean), s = Math.sin(lean) * hand;
   // (57, 60) on the 126-high carry, (58, 76) on the taller bow crop.
   const u = (0.15 + reach - (bow?.pull ?? 0) * 0.095) * upper, v = -0.15;
@@ -1320,7 +1320,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // The scene supplies a bearing only while the lance occupies the hand.
     // A zero sweep is still a committed cut. Leave the actual loadout alone.
     const starter = item.lanceAngle !== undefined ? 'knight_lance'
-      : item.swordSweep !== undefined ? 'greatsword' : item.starterId;
+      : item.swordSweep !== undefined ? 'greatsword' : item.bowShot ? 'longbow' : item.starterId;
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';

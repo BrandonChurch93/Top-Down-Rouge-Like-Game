@@ -2799,7 +2799,9 @@ export class SceneModel {
       // A frame may skip the throw. Capture the drawing archer's glove before
       // a cursor reversal or the next draw moves the fan's release point.
       const fan = sh.weapon === VOLLEY_LOOK && sh.flight && sh.shape.kind === 'capsule';
-      if ((arrow || fan) && sh.from === now && state.meta.start.loadout.starter === 'longbow' && !releaseGrip) {
+      const bowStarter = state.meta.start.loadout.starter === 'longbow';
+      const pickedBow = arrow && sh.weapon === 'longbow' && state.meta.start.loadout.starter === 'greatsword';
+      if ((pickedBow || (bowStarter && (arrow || fan))) && sh.from === now && !releaseGrip) {
         const pose = blankItem();
         pose.starterId = 'longbow';
         pose.mountId = state.meta.start.loadout.mount;
@@ -2807,10 +2809,10 @@ export class SceneModel {
         this.riderMotion(pose, state);
         releaseGrip = hatchetGrip(pose, now);
       }
-      if (fan && sh.from === now && releaseGrip) it.hatchetGrip = releaseGrip;
+      if (fan && bowStarter && sh.from === now && releaseGrip) it.hatchetGrip = releaseGrip;
       if (arrow) {
         if (sh.from === now && !seen.bow) {
-          const grip = releaseGrip;
+          const grip = bowStarter || pickedBow ? releaseGrip : undefined;
           if (grip) {
             const { x: x0, y: y0 } = state.rider.pos;
             const step = Math.hypot(seen.dx, seen.dy);
@@ -7261,6 +7263,12 @@ export class SceneModel {
       }
     }
     if (carriesLance && r.lanceAngle === undefined && r.swordSweep === undefined) r.lanceAngle = aimAngle(state);
+    // Borrow the free grip for a picked bow's draw and release, never for
+    // the rest of the arrow flight or over a committed melee attack.
+    if (r.starterId === 'greatsword' && r.lanceAngle === undefined && r.swordSweep === undefined
+        && state.build.weapons.some(w => w.item === 'longbow')) {
+      r.bowShot = mountedBowShot(state, a, this.bowRelease);
+    }
     // The links draw behind the rider, but follow the finished pose of this same picture.
     if (r.starterId === FLAIL_LOOK) {
       for (let i = underKnight; i < endOfWeapons; i++) {
@@ -7510,7 +7518,7 @@ export class SceneModel {
           break;
         }
       }
-      if ((shot.look === 'longbow' || shot.look === 'the_wild_hunt') && shot.shape === 'capsule' && shot.endAt === undefined && r.starterId === 'longbow') {
+      if ((shot.look === 'longbow' || shot.look === 'the_wild_hunt') && shot.shape === 'capsule' && shot.endAt === undefined) {
         // Use the same seated glove as the secondary throw. Capture it once:
         // the shaft must not follow the mount when the rider turns away.
         const seen = this.shapesSeen.get(shot.id);

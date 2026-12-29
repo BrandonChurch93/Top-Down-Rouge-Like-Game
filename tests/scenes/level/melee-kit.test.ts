@@ -83,3 +83,50 @@ it('grips a picked Greatsword between Lance thrusts, then returns to the equippe
   }
   throw Error('No Greatsword cut and return');
 });
+
+it('draws a picked Longbow between Greatsword cuts and looses from the glove', () => {
+  const sim = createSim(firstRideStart(), 1, 'computer', buildModules());
+  const { modules, state, ctx } = sim;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const ride = riderPainter(k => frames[k]);
+  const shoot = weaponLines(k => frames[k]).find(q => q.look === 'longbow')!.painter;
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 5, y: 0 }, hp: 500, hpMult: 1, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  let overlap = false, pulled = false, released = false;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    // Start drawing during the last two ticks of the first sword attack.
+    if (i === 32) modules.cards.grant(state, ctx, 'longbow');
+    const { events } = sim.step([]);
+    scene.tick(state, events);
+    const list = scene.list(state, 1);
+    const rider = asWorldItem(list.find(isKnight)!);
+    const keys: string[] = [];
+    ride(rider, { now: state.clock.tick, add() {}, picture(key, ...args) {
+      keys.push(key);
+      if (key === 'rider/knight-longbow' && (args[11]?.bowPull ?? 0) > 0) pulled = true;
+    } });
+    if (i >= 32 && rider.swordSweep !== undefined) {
+      expect(keys).toContain('rider/knight-greatsword');
+      overlap = true;
+    }
+    const arrow = list.find(q => q.look === 'longbow' && q.shape === 'capsule' && q.endAt === undefined);
+    if (arrow && !released) {
+      expect(keys).toContain('rider/knight-longbow');
+      expect(keys).not.toContain('rider/knight-greatsword');
+      let shaftY: number | undefined;
+      shoot(asWorldItem(arrow), { now: state.clock.tick, add() {}, picture(key, _x, y) {
+        if (key === 'fx-longbow/arrow') shaftY = y;
+      } });
+      expect(shaftY).toBeLessThan(rider.y - .25);
+      released = true;
+    }
+    if (events.some(e => e.type === 'enemyHit' && e.weapon === 'longbow' && e.id === foe.id)) {
+      expect(keys).toContain('rider/knight-greatsword');
+      expect({ overlap, pulled, released }).toEqual({ overlap: true, pulled: true, released: true });
+      return;
+    }
+  }
+  throw Error('No Longbow hit');
+});
