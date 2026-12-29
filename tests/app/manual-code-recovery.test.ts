@@ -4,7 +4,9 @@ import { BACKUP_LIMIT, campaignText, downloadCampaign } from '../../src/app/camp
 import { codePanel } from '../../src/app/code-panel';
 import { exportCodeHand } from '../../src/app/export-code';
 import { importCodeHand } from '../../src/app/import-code';
-import { createSaves } from '../../src/app/save/index';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { browser, turn, until } from './save/web';
+import { newRide } from './save/kit';
 import { BOX_CONTROL, IMPORT } from '../../src/ui/binders/import_save';
 import { SEED, windowOf } from './helpers';
 import { shutDoor } from './stand-ins';
@@ -143,6 +145,48 @@ it('offers a file alongside a good clipboard, clears damaged files and waits for
   expect(to.saves.account().gold).toBe(12);
   to.core.act(IMPORT);
   expect(to.saves.account().gold).toBe(77);
+});
+
+it('does not apply a pending file to a campaign taken over by a second tab', async () => {
+  const web = browser(), disk = new Map<string, string>();
+  const first = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  const second = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await first.open();
+  const old = first.exportCode();
+  await first.changeAccount(a => { a.gold = 83; a.rides = 1; });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves: first });
+  await second.open();
+  const ui = controls();
+  vi.stubGlobal('navigator', { clipboard: { readText: async () => '' } });
+  core.act(SETTINGS);
+  core.act('menu.settings.group_save');
+  core.act('menu.settings.import');
+  const entry = first.exportCode();
+  expect(core.paste(entry)).toBe(true);
+  const input = importCodeHand(core);
+  await input.press(BOX_CONTROL, true);
+  let finish!: (text: string) => void;
+  const reading = ui.choose({ size: old.length, text: () => new Promise<string>(resolve => { finish = resolve; }) });
+  await second.takeOver();
+  expect(first.status()).toBe('elsewhere');
+  await second.changeAccount(a => { a.gold = 700; });
+  expect((await second.beginRun(newRide().saved())).saved).toBe(true);
+  const kept = new Map(disk);
+  finish(old);
+  await reading;
+  ui.button('CONTINUE').click();
+  expect(core.act(IMPORT)).toBe('none');
+  await turn();
+  expect(disk).toEqual(kept);
+  expect(second.canResume()).toBe(true);
+  expect(core.view()).toMatchObject({ pasted: entry, facts: null });
+  expect(core.act('menu.save.take_over')).not.toBe('none');
+  await until(() => first.canResume(), 'the new campaign returned');
+  await turn();
+  expect(core.act(IMPORT)).toBe('none');
+  expect(first.account().gold).toBe(700);
+  expect(first.canResume()).toBe(true);
+  expect(core.view()).toMatchObject({ pasted: entry, facts: null });
 });
 
 it('does not expose unrelated clipboard contents or let a late file replace typing, another file or Cancel', async () => {
