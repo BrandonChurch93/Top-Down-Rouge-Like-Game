@@ -130,6 +130,7 @@ export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' 
   mapThumbnail?: string;
   weaponDiscovery?: true;
   bestiaryDetail?: true;
+  oppositeRider?: string;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }
@@ -1813,6 +1814,10 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         }
         if (art && wonMount && (el.name.startsWith(WON_MOUNT) || el.name.startsWith('worn rider '))) art.wonMount = wonMount;
         if (art && stallMount && el.name.startsWith('worn rider ')) art.wonMount = stallMount;
+        if (art && carried.screen_id === 'outfitter' && el.name.startsWith('worn rider ')) {
+          art.oppositeRider = art.address.endsWith('-left.webp')
+            ? art.address.replace(/-left\.webp$/, '.webp') : art.address.replace(/\.webp$/, '-left.webp');
+        }
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
