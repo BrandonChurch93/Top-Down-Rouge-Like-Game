@@ -49,6 +49,7 @@ import { reave } from './reave';
 import { spill } from './spill';
 import { contact } from './contact';
 import { firstLightTicks } from './first-light-ticks';
+import { rimWarning } from './fairy-snare';
 import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
@@ -398,6 +399,8 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   }
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   if (!live && it?.card === 'Fairy-ring Raise, LA7 Ring-Weaver') fairyRaise(it, card, sink);
+  if (!live && it?.card === 'Fairy Ring Snare, Armillary Countess' && card.kind === 'round' && card.hole > 0)
+    rimWarning(sink, card.x, card.y, card.hole, card.r, p);
   if (!live && it?.form === 'tell' && it.mark === 'patch' &&
       (it.card === 'Acid Stampede, Bile-Belly Troll' || it.card === 'Belly Belch, Bile-Belly Troll') &&
       card.kind === 'round' && !card.hole) {
