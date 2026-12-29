@@ -10,7 +10,7 @@
   "fx-eagle": ["storm_falcons", "the_wild_hunt"],
   "fx-eaglebolt": ["storm_falcons", "the_wild_hunt"],
   "fx-falcon": ["storm_falcons", "the_wild_hunt"],
-  "fx-fireball": ["cinder_hatchets", "comet_flail", "fireball", "frostfire_maelstrom", "pyre_nova"],
+  "fx-fireball": "always",
   "fx-flail": ["comet_flail", "spiked_flail"],
   "fx-frost": "always",
   "fx-glaive": ["rime_glaive"],
