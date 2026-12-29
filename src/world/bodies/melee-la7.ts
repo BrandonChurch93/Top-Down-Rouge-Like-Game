@@ -21,7 +21,8 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if (p < 0 || p >= 1) return;
   const base = (key.startsWith('field-la7-tough/') ? 'field-la7-tough/' : 'field-la7/') + body;
   const tell = item.state === 'tell', strike = item.state === 'strike';
-  if (tell ? key !== base + '_tell' : strike ? key !== base + '_strike' :
+  const paleHunt = dog && item.form === 'helper' && key === base;
+  if (tell ? !paleHunt && key !== base + '_tell' : strike ? !paleHunt && key !== base + '_strike' :
       item.state !== 'recover' || (key !== base && key !== base + '_strike')) return;
 
   let reach: number, drop: number;
@@ -63,12 +64,13 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if (dog && tell) {
     // Cut-in has no lane paint. Pull the ribs back horizontally, not
     // against the vertical aim: that lifted the nose on a downhill lock.
-    // Both 192x150 crouches have the jaw beyond the planted forepaw.
+    // The standing Hunt cut has its muzzle high and the extended paw
+    // directly below it. End the pitch above the paw until the crouch loads.
     const pitch = .14 * Math.sin(item.angle);
     const points = [];
     for (const v of [0, 1 + to, 1 + from, 1]) {
       for (const u of [0, .61, .82, 1]) {
-        const jaw = u === 1 ? 1 : u === .82 && v < .9 ? .48 : 0;
+        const jaw = paleHunt && v >= .71 ? 0 : u === 1 ? 1 : u === .82 && v < .9 ? .48 : 0;
         points.push({ u, v, du: 0, dv: jaw * pitch });
       }
     }

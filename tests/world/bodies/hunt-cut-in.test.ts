@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyDef } from '../../../src/sim/enemies/bodies';
 import { enemies } from '../../../src/sim/enemies/index';
@@ -7,12 +7,17 @@ import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { huntEntry } from '../../../src/world/bodies/hunt-entry';
 import { paceCycle } from '../../../src/world/bodies/pace-clock';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
-import { hold } from '../../../src/world/sheets/pack';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { enter, lordFixture, own, rideTo, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { recorder } from '../marks/raster';
 
-it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; both keep a solid shadow', land => {
-  for (const pack of ['common', 'la' + land]) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+it.each([{ land: 7, primary: true }, { land: 7, primary: false }, { land: 2, primary: false }])(
+  'LA$land primary=$primary: only the committed hunt helper coils before its strike; both keep a solid shadow', ({ land, primary }) => {
+  hold(JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')));
+  const art: PackJson = JSON.parse(readFileSync('public/assets/la' + land + '/pack.json', 'utf8'));
+  hold(primary ? { ...art, frames: Object.fromEntries(Object.entries(art.frames)
+    .filter(([, frame]) => art.sheets[frame.sheet]!.file === 'field-la7.webp')) } : art);
+  onTestFinished(() => drop(art));
   const f = lordFixture({ land });
   enter(f);
   toPhase(f, 2);
@@ -45,6 +50,15 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
       let bent = false;
       sink.picture = (frame, _x, _y, _w, _h, _r, _tint, _a, _ax, _ay, _add, _cut, bend) => {
         frames.push(frame);
+        if (primary && frame === base && (q.state === 'tell' || q.state === 'strike')) {
+          const dir = first.act!.dir;
+          expect(_w * dir.x).toBeGreaterThan(0);
+          if (q.state === 'tell') {
+            const edge = bend?.pins?.points.filter(p => p.u === 1);
+            expect((edge?.[0]?.dv ?? 0) * dir.y).toBeGreaterThan(0);
+            expect(edge?.at(-1)?.dv).toBeCloseTo(0);
+          } else expect(bend!.dx * dir.x + bend!.dy * dir.y).toBeGreaterThan(0);
+        }
         if (bend) bent = true;
       };
       fieldPainter(q.look)!(q, sink);
@@ -52,13 +66,13 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
       if (q.state === 'tell' || q.state === 'strike') {
         expect(q.id).toBe(first.id);
         expect(q.card).toBe('Cut-in, Pack Flanker');
-        expect(frames).toContain(base + '_' + q.state);
+        expect(frames).toContain(primary ? base : base + '_' + q.state);
         expect(bent).toBe(true);
         seen.add(q.state);
       } else if (!q.state) {
         if (land === 7 && q.huntEntry !== undefined) {
           const cycle = paceCycle(q, now);
-          const stride = cycle !== undefined && cycle < .5;
+          const stride = !primary && cycle !== undefined && cycle < .5;
           expect(frames.filter(key => key.startsWith('field-'))).toEqual([stride ? base + '_stride' : base]);
           if (stride) rising.add(q.id);
         }
@@ -77,5 +91,5 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
     enemies.cleanUp(f.state, f.ctx);
   }
   expect([...seen]).toEqual(['tell', 'strike']);
-  if (land === 7) expect(rising).toEqual(new Set(pack.map(e => e.id)));
+  if (land === 7 && !primary) expect(rising).toEqual(new Set(pack.map(e => e.id)));
 });
