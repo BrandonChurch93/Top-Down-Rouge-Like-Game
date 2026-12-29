@@ -263,18 +263,20 @@ const left = (t: number, from: number, power: number): number => Math.pow(1 - cl
  * hurts); nothing is cut. Under the player's `flashing` reduced and off the light is not laid and the paint
  * stays (open.ts, twice).
  */
-export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: number, deathShare?: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const [flameName, ringName] = HATCHET_BURST_FRAMES as readonly [string, string];
     const flame = book(flameName), ring = book(ringName);
     if (!flame || !ring) return;
-    const t = clamp01(item.t);
+    const t = clamp01(item.t / (deathShare ?? 1));
     const { brightness } = settings(sink);
     const ends = (item.size * HATCHET_BURST_ENDS_AT) / radiusL;
     const rot = turnOf(item.x, item.y);
     const s = (ends / HATCHET_BURST_PAINT_REACH) * (HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy));
     twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom, HATCHET_BURST.flameFall) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
+    // A burning death uses the flame alone. Only a damaging burst sends a ring.
+    if (deathShare !== undefined) return;
     const e = (ends / HATCHET_BURST_RING_REACH) * (HATCHET_BURST.ringFrom + (1 - HATCHET_BURST.ringFrom) * flung(t));
     twice(sink, ringName, ring, item.x, item.y, ring.wL * e, ring.hL * e, rot, left(t, HATCHET_BURST.ringFadeFrom, HATCHET_BURST.ringFall) * brightness, HATCHET_BURST.ringBody, HATCHET_BURST.ringGlow);
   };

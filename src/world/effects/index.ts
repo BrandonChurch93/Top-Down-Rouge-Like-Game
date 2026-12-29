@@ -230,7 +230,12 @@ export const bodyBoxOf: BodyBoxOf = (look, form) => {
 export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
   const death = steelDeath(book, effects, paintedForL(), deathFacts());
   const rot = rotBurst(book, effects, boxOf, deathClipShare());
-  return (item, sink): void => { death(item, sink); rot(item, sink); };
+  const fire = hatchetBurst(book, effects, settingNumber(FIREBALL_PART_SETTING), deathClipShare());
+  return (item, sink): void => {
+    if (item.what === 'burning') fire(item, sink);
+    else death(item, sink);
+    rot(item, sink);
+  };
 }
 
 /** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
