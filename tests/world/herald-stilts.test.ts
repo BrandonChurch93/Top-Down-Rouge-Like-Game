@@ -1,10 +1,58 @@
-import { assert, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { assert, expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../src/scenes/level/model';
+import { recoilChart } from '../../src/scenes/level/recoil';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { drop, hold } from '../../src/world/sheets/pack';
 import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
 import { betweenTheStilts, stiltsOwn } from '../../src/sim/boss/warlord-la7';
 import { HERALD_STILTS, heraldStilts, paintHeraldStilts } from '../../src/world/herald-stilts';
 import { rideTo, tick, until } from '../sim/boss/role-helpers';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { inPart, item, recorder } from './marks/raster';
+
+it('plants both painted tips on the actual Call to Arms crossing through recovery', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(), level: 'LA7.4', firstRun: false }, 20261202, 'computer', buildModules());
+  const { state } = sim, scene = new SceneModel();
+  state.clock.wave = sim.ctx.ticks(420) - 1;
+  state.fightsDone = [0];
+  const seen = new Set<string>();
+  for (let i = 0; i < 600; i++) {
+    const { events } = sim.step();
+    scene.tick(state, events);
+    const feet = heraldStilts(state.boss);
+    if (!feet) {
+      if (seen.has('recovery')) break;
+      continue;
+    }
+    const body = scene.list(state, 1).find(o => o.kind === 'enemy' && o.look === 'enemy_la7_hollow_herald')!;
+    const { sink } = recorder(0, state.clock.tick);
+    sink.picture = (key, x, y, w, h, rot, _tint, _alpha, ax, ay, _add, _cut, bend) => {
+      if (!key.includes(body.look)) return;
+      expect(bend?.pins, key).toBeDefined();
+      const { positions, uvs } = recoilChart(bend!, w, h, rot, ax!, ay!);
+      const width = Math.max(...uvs.filter((_, i) => i % 2 === 0));
+      const height = Math.max(...uvs.filter((_, i) => i % 2 === 1));
+      const tips = key.endsWith('_herald') ? [[36, 318], [91, 293]] as const : [[4, 317], [122, 318]] as const;
+      for (const [px, py] of [[feet.x0, feet.y0], [feet.x1, feet.y1]] as const) {
+        let distance = Infinity;
+        for (let j = 0; j < uvs.length; j += 2) {
+          const u = 147 * uvs[j]! / width, v = 320 * uvs[j + 1]! / height;
+          if (tips.some(([tx, ty]) => Math.hypot(tx - u, ty - v) < .01))
+            distance = Math.min(distance, Math.hypot(x + positions[j]! - px, y + positions[j + 1]! - py));
+        }
+        expect(distance).toBeLessThan(.001);
+      }
+      seen.add(body.state!);
+    };
+    fieldPainter(body.look)!(body, sink);
+  }
+  expect([...seen]).toEqual(['tell', 'recovery']);
+});
 
 it('the planted tips frame a real crossing; a topple draws them in and spends the glint for this loop', () => {
   const f = landFixture(frame => warlord(frame, [betweenTheStilts()]), 7, 'Warlord', false);

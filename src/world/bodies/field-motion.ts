@@ -7,6 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { duchessHem } from '../glade-bomb';
+import { plantHerald } from '../herald-stilts';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { horizonBarrage } from './boss-la4';
 import { paintRackVent } from '../mire-bomb';
@@ -696,6 +697,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (turning) bend = turnHalberd(item, w, phase, quiet);
   if (counting && item.huntAim !== undefined && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend);
+  if (item.plantedStilts && !figure && !dead)
+    bend = plantHerald(item.plantedStilts, key, x, y, w, h, rot, bend);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {

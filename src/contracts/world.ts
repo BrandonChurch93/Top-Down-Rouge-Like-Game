@@ -75,6 +75,7 @@ export interface BossCues {
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
   thornTie?: { x: number; y: number } | undefined;
+  plantedStilts?: { x0: number; y0: number; x1: number; y1: number } | undefined;
   /** Fraction of the Ferryman's trench-earned opening, absent on self-blasts. */
   rackVent?: number | undefined;
   /** Column Crush shattered a cooled plate, not the ordinary open haul. */
