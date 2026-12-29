@@ -34,7 +34,8 @@ import type { Saves } from '../../src/app/save/index';
 import { firstRideStart } from '../../src/sim/index';
 import { CONFIRM as BUY_YES } from '../../src/ui/binders/buy_confirm';
 import { START } from '../../src/ui/binders/land_view';
-import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { RIDE_OUT, show, type LoadoutView } from '../../src/ui/binders/loadout';
+import { starterSword } from '../../src/ui/binders/g2/starter-sword';
 import { LEVEL_SELECT, STORE } from '../../src/ui/binders/main_menu';
 import { BUY as STORE_BUY, itemOf, tileControl } from '../../src/ui/binders/store';
 import { MAIN_MENU as TITLE_MAIN } from '../../src/ui/binders/title';
@@ -42,7 +43,7 @@ import { ENTER } from '../../src/ui/binders/world_map';
 import { widths } from '../../src/ui/own-words';
 import { WINDOWS } from '../ui/binders/screens3_helpers';
 import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, quietField, SEED, windowOf } from './helpers';
+import { composed, layoutFile, quietField, SEED, windowOf } from './helpers';
 
 vi.setConfig({ testTimeout: RIDES_LOOP_MS });
 
@@ -111,6 +112,33 @@ async function boughtAtLoadout(window: string): Promise<Page & { thing: string; 
   expect(at.core.screen().id).toBe(LOADOUT);
   return { ...at, ...asked };
 }
+
+it('shows the equipped Greatsword before its item arrives and starts the next ride with it', async () => {
+  const at = await page('wide');
+  await toMainWithNoRide(at);
+  const { core } = at;
+  toLoadout(core);
+  const view = core.view() as LoadoutView;
+  const { elements } = layoutFile(LOADOUT, core.screen().moment!, core.layout().family);
+  show(elements, view);
+  const rider = elements.find(e => e.name === 'preview rider, mount and weapon')!;
+  expect(rider.starter).toBe('greatsword');
+  const ctx = {
+    save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, beginPath() {}, rect() {}, clip() {},
+    moveTo() {}, lineTo: vi.fn(), closePath() {}, fill: vi.fn(), stroke() {}, drawImage: vi.fn(),
+  };
+  const brush = ctx as unknown as CanvasRenderingContext2D;
+  starterSword(brush, view.mount, undefined);
+  expect(ctx.lineTo).toHaveBeenCalledWith(158, 0);
+  expect(ctx.fill).toHaveBeenCalled();
+  expect(ctx.drawImage).not.toHaveBeenCalled();
+  const item = {} as CanvasImageSource;
+  starterSword(brush, view.mount, item);
+  expect(ctx.drawImage.mock.calls[0]?.[0]).toBe(item);
+  press(core, RIDE_OUT);
+  core.step();
+  expect(core.state()!.meta.start.loadout.starter).toBe(rider.starter);
+});
 
 describe.each(WINDOWS)('%s: a starter bought at the Loadout is put on at once, bought in the Store it is not (O3000)', (window) => {
   beforeAll(async () => { await widths(); }, READS_FILES_MS);
