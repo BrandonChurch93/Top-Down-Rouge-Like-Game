@@ -111,7 +111,7 @@ import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn'
 import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { STICK_MODE, Thumbs, stickZoneTop } from './inputs/touch';
+import { SECOND_THUMB, STICK_MODE, Thumbs, stickZoneTop } from './inputs/touch';
 import { FaceSaid, FirstLiveStep, HeldKeys, RiddenTelling, SteerRest, sideTellingAtRise, sideTellingOn, stepIsLive, tellingOn } from './steer-rest';
 import type { Telling } from './steer-rest';
 import { aimDrawn, stickDrawn, stickRest } from './stick-look';
@@ -4016,6 +4016,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
+    // Both thumbs can land during the last flight, before the next reading
+    // assigns the stick. Keep the original anchors: waiting would start the
+    // stick at the end of the drag and lose the first steer.
+    const departing = core.ui().handMoment;
+    if (e.pointerType === 'touch' && under === null && departing?.name === 'choice' &&
+        departing.by === 'pick' && tellingNow() === 'choice') {
+      const right = p.x >= win.width / 2;
+      if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
+                : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
+        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        return;
+      }
+    }
     // A finger landed off the ride, in the stick's zone, on no control (a dimmed one is one) and on no list: it
     // waits for the ride (row O1929; src/app/inputs/touch.ts `waits`).
     if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) stick.waits(e.pointerId, p.x, p.y);
@@ -4023,13 +4036,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never
     // aims and may ride as it did (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1)). The rest of a low
     // landing while no thumb rides is told here, in the event, as it was (src/app/thumb-wire.ts).
-    // A picked card can still be flying when the player starts aiming
-    // the new weapon. Only a fresh, unclaimed touch joins the rider.
-    const departing = core.ui().handMoment;
-    const choiceAim = e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
-      stick.pointer !== null && thumbs.aims() === null && departing?.name === 'choice' &&
-      departing.by === 'pick' && tellingNow() === 'choice';
-    if (e.pointerType !== 'mouse' && (ground() === 'ride' || choiceAim)) {
+    if (e.pointerType !== 'mouse' && ground() === 'ride') {
       if (e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 1
           && Number.isSafeInteger(e.pointerId) && e.pointerId > 0 && under === null && !stale
           && core.store.textSizePct() === 100

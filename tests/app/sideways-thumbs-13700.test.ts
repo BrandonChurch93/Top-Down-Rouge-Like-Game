@@ -180,6 +180,7 @@ it.each([
   { route: 'held', calm: false, held: true },
   { route: 'held calm', calm: true, held: true },
   { route: 'released', calm: false, held: false },
+  { route: 'turnout', calm: false, held: false },
   { route: 'mixed', calm: false, held: true },
 ])('earned sideways Lance: $route', async ({ route, calm, held }) => {
   const { c, game, saves, frame, send, point, win, now } = await sideways(held);
@@ -330,7 +331,12 @@ it.each([
   }
   // The chosen card has flown home, but its last picture still stands.
   // Start a fresh aim before the new Lance commits its first thrust.
-  if (route === 'held') {
+  if (route === 'turnout') {
+    send('down', 10, [183, 312]);
+    send('move', 10, [135, 312]);
+  }
+  const earlyAim = route === 'held' || route === 'turnout';
+  if (earlyAim) {
     send('down', 13, [649, 310]);
     send('move', 13, [728, 310]);
   }
@@ -344,9 +350,17 @@ it.each([
   expect([rack(), pips(), rings(), seated.map(a => [box(a.rect), a.alpha, a.dark, a.clear])])
     .toEqual([homes, 1, [], [[[48, 61, 24, 24], 1, 0, true]]]);
   expect(state.shapes.find(s => s.weapon === sword && s.phase === 'live')?.id).toBe(cut);
-  if (route !== 'held') expect([rider.faceTold, rider.faceToldDir]).toEqual([undefined, undefined]);
+  if (!earlyAim) expect([rider.faceTold, rider.faceToldDir]).toEqual([undefined, undefined]);
   attack(538, sword, 'live', 1);
-  attack(538, id, 'tell', route === 'held' ? 1 : -1);
+  attack(538, id, 'tell', earlyAim ? 1 : -1);
+  if (route === 'turnout') {
+    // Neither thumb moves again: the drags during flight must reach combat.
+    expect.soft(rider.steer.x).toBeLessThan(0);
+    steps(6);
+    attack(544, id, 'live', 1);
+    expect([Math.sign(rider.steer.x), rider.faceTold, discs()]).toEqual([-1, 1, 2]);
+    return;
+  }
   if (route === 'mixed') {
     expect([discs(), rider.steer]).toEqual([1, steer]);
     send('up', 10, [167, 312]);
