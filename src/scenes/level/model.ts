@@ -4578,6 +4578,10 @@ export class SceneModel {
       if (!seen((x + x2) / 2, (y + y2) / 2, Math.hypot(x2 - x, y2 - y) / 2 + half)) continue;
       const it = this.item(KEG_KIND, h.id, x, y, half);
       it.look = KEG_CHAIN;
+      if (root) {
+        it.flown = flown;
+        it.angle = roll.heading;
+      }
       // Only the stationary floor run can catch the barding. The wrist,
       // live return and snapped remnant use the ordinary dark links.
       if (roll.lies && root && h.mark && now < h.liveAt)
@@ -5902,6 +5906,10 @@ export class SceneModel {
       const { id, x, y, x2, y2, half } = remnant;
       const chain = this.item(KEG_KIND, id, x, y, half);
       chain.look = KEG_CHAIN;
+      if (returning) {
+        chain.flown = returning.flown;
+        chain.angle = returning.heading;
+      }
       chain.x2 = x2;
       chain.y2 = y2;
       if (this.reduceMotion) chain.flags |= FLAG.reduceMotion;

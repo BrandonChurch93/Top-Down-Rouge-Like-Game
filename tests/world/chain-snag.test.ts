@@ -74,7 +74,10 @@ it.each([false, true])('uses the real Bo2 segment and releases the prop on a sna
   expect(add.mock.calls.some(call => call[0] === 'annulus')).toBe(true);
   const cut = part.mock.calls[0]!;
   expect(cut[0]).toBe('field-la8' + (strong ? '-dread' : '') + '/enemy_la8_smoke_chain_bearer_tell');
-  expect(cut.slice(1, 3)).toEqual([lane().fx, lane().fy]);
+  // The bronze rim, not the pivot, reaches the damage front.
+  const radius = cut[3] * 25 / 198;
+  expect(cut[1] + radius * Math.cos(lane().heading)).toBeCloseTo(lane().fx);
+  expect(cut[2] + radius * Math.sin(lane().heading)).toBeCloseTo(lane().fy);
   expect(cut[5]).toBe(0);
   expect(cut[14] - cut[12]).toBeCloseTo(cut[4] * 65 / 320);
   tick(f);
