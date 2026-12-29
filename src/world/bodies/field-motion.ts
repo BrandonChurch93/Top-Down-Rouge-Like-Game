@@ -406,6 +406,14 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const tuck = clamp(3 * p), plunge = clamp((3 * p - 1) / 2);
     lean = quiet ? .08 : .14 * tuck + .28 * plunge;
     stretch = quiet ? .82 : 1 - .12 * tuck - .53 * plunge * plunge;
+  } else if (item.digProgress !== undefined && !figure && item.look === 'enemy_la5_ice_burrower') {
+    // Coil, tip the toothed jaw down, then sink the dorsal plates into
+    // the seam. Keep the last vulnerable key above the travelling ice.
+    const beat = item.digProgress * 3;
+    const coil = clamp(beat), tip = clamp(beat - 1), sinkIn = clamp(beat - 2);
+    lift = 0;
+    lean = quiet ? .13 : -.08*coil + .42*tip - .13*sinkIn;
+    stretch = quiet ? .78 : 1 - .12*coil - .27*tip - .29*sinkIn;
   } else if (item.raiseRise !== undefined && !figure) {
     // Stay planted throughout the birth, including a hold mid-rise. Never
     // borrow a stride frame or a foot lift from the walking swarm.
