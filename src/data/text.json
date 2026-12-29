@@ -2886,7 +2886,7 @@
     "run.hud.gold": "{gold}",
     "run.hud.health": "{hp} / {max_hp}",
     "run.hud.kills": "{kills}",
-    "run.hud.land_rule_la2": "Root patches slow your horse. They do not hurt. Ride a clean path.",
+    "run.hud.land_rule_la2": "Root patches slow your mount. They do not hurt. Ride a clean path.",
     "run.hud.land_rule_la3": "Hits can leave pools. Stay clear until they dry.",
     "run.hud.land_rule_la4": "Ride around the sand ridge. Use it to block bolts.",
     "run.hud.land_rule_la5": "Ice shards fly on after a strike. Leave on a slant.",
