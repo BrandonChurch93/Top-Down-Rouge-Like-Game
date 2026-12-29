@@ -27,7 +27,6 @@
  * two colours is what a painter can lay of that with no frame.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { PictureSink } from '../../scenes/level/table';
 import { settingNumber, settingNumbers } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { eased, layShotShadow, saddleOfTheRig } from './hatchets';
@@ -43,25 +42,20 @@ export const GLAIVE_PART = 'fx-glaive';
 export const GLAIVE_PART_SETTING = 'w_glaive_radius_L';
 export const GLAIVE_FRAME = `${GLAIVE_PART}/flight`;
 
-// Frostpeak's base sheet stays loaded through a weapon-sheet retry. The
-// Huskarl's lifted crescent and wrapped haft clear the fur in this pose.
-const frostSteel = 'field-la5/enemy_la5_icebound_huskarl_strike';
-function frostBlade(part: NonNullable<PictureSink['part']>, x: number, y: number,
+// Both cuts live on common-0, even for a mid-ride purchase outside Frostpeak.
+const haft = 'fx-javelin/javelin';
+const hook = 'fx-knife/knife';
+function frostBlade(sink: WorldSink, x: number, y: number,
   radius: number, turn: number, alpha: number): void {
-  // 189 x 192. Turn the outer corner (5,15) about the short grip (41,40)
-  // onto the same rotating tip that sheds the return chips.
+  // Seat the knife's guard across the icy socket, its steel curling back
+  // toward the grip. Keep the javelin point on the returning chip orbit.
   const [tx, ty] = GLAIVE_CUT.tip;
-  const px = radius * Math.hypot(tx, ty) / Math.hypot(36, 25);
-  const rot = turn + Math.atan2(ty, tx) - Math.atan2(-25, -36);
-  // Split at the socket to exclude the shoulder below the grip.
-  part(frostSteel, x, y, 189*px, 192*px, rot, 0x9deaff, alpha, 41/189, 40/192, false,
-    x - 41*px, y - 32*px, x - 14*px, y + 23*px);
-  // Repeat the exposed binding down the haft, ending inside the shadow.
-  for (let i = 0; i < 3; i++) {
-    const u = 41 - 17*i, v = 40 - 9*i;
-    part(frostSteel, x, y, 189*px, 192*px, rot, WHITE, alpha, u/189, v/192, false,
-      x + (27-u)*px, y + (23-v)*px, x + (45-u)*px, y + (47-v)*px);
-  }
+  const reach = radius * Math.hypot(tx, ty);
+  const angle = turn + Math.atan2(ty, tx);
+  const socket = .52 * reach;
+  sink.picture(hook, x + socket * Math.cos(angle), y + socket * Math.sin(angle),
+    1.27 * reach, .42 * reach, angle + 1.88, 0x91eaff, alpha, .4, .5, false);
+  sink.picture(haft, x, y, 2 * reach, .43 * reach, angle, WHITE, alpha, .5, .5, false);
 }
 
 /**
@@ -140,11 +134,10 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
   const [seatX, seatY] = saddleOfTheRig();
   // Only a preview without flight history needs a fallback throw limit.
   const longest = Math.max(0, ...settingNumbers('w_glaive_throw_L'));
-  return (item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void => {
+  return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(partRadiusL > 0) || !(ticksASecond > 0)) return;
     const f = book(GLAIVE_FRAME);
-    const part = !f && sink.part;
-    if (!f && (!part || !book(frostSteel))) return;
+    if (!f && (!book(haft) || !book(hook))) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const r = item.size;
@@ -255,6 +248,6 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     // it turns with the clock on both sides of the knight: the scene hands no way of the throw, and a mirror by the
     // side of him the glaive is on would flip in mid flight as he rides past it
     if (f) sink.picture(GLAIVE_FRAME, at.x, at.y, f.wL * k, f.hL * k, turnAt(age), WHITE, left, f.ax, f.ay, false);
-    else if (part) frostBlade(part, at.x, at.y, r, turnAt(age), left);
+    else frostBlade(sink, at.x, at.y, r, turnAt(age), left);
   };
 }
