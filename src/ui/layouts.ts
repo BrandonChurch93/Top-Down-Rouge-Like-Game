@@ -203,8 +203,9 @@ interface ScreenMap {
 //   `maps`   a screen's own table (src/ui/layout-maps/map_<screen>.ts, made by the same tool), asked of the site
 //            when a file of that screen is first asked for, and held.
 // tests/ui/layout-names.test.ts holds both against the tree; tests/app/layouts-map-check.mjs reads the build.
+const screens: Record<string, Record<string, string>> = NAMES.screens;
 const files: Record<string, true> = {};
-for (const [id, moments] of Object.entries(NAMES.screens as Record<string, Record<string, string>>)) {
+for (const [id, moments] of Object.entries(screens)) {
   for (const [moment, marks] of Object.entries(moments)) {
     NAMES.tails.forEach((tail, at) => { if (marks[at] === NAME_THERE) files[`${HEAD}${id}/${moment}_${tail}.json`] = true; });
   }
@@ -286,15 +287,14 @@ export function layoutMoments(family: Family = 'computer'): string[] {
  */
 export function layoutsOf(ids: readonly string[], family: Family, textPct: number): [string, string][] {
   const base = textScales()[0]! * PCT;
-  const tail = `_${family}${textPct === base ? '' : `_t${textPct}`}.json`;
+  // Boot asks for the bar layouts before Title. Read the matching column of the
+  // screen index instead of scanning every layout path for each requested screen.
+  const column = NAMES.tails.indexOf(textPct === base ? family : `${family}_t${textPct}`);
+  if (column < 0) return [];
   const out: [string, string][] = [];
   for (const id of ids) {
-    const head = `./layouts/${id}/`;
-    for (const path of Object.keys(files)) {
-      if (!path.startsWith(head) || !path.endsWith(tail)) continue;
-      const moment = path.slice(head.length, -tail.length);
-      // A file of another family or size whose name ends alike is not this one: the path made of the moment is the file's own.
-      if (layoutPath(id, moment, family, textPct) === path) out.push([id, moment]);
+    for (const [moment, marks] of Object.entries(screens[id] ?? {})) {
+      if (marks[column] === NAME_THERE) out.push([id, moment]);
     }
   }
   return out.sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) : a[0] < b[0] ? -1 : 1));
