@@ -2465,6 +2465,16 @@ export class SceneModel {
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
+      // A Comet lob leaves the turning head after wind-up. Keep that point
+      // for the flight, not the moving rider or the next turn of the chain.
+      if (sh.weapon === COMET_LOOK && sh.phase === SHAPE_TELL && !seen.cometLaunch
+        && now >= sh.from + ticksOf(num('w_fireball_windup_s'))) {
+        const head = state.shapes.find(s => s.weapon === COMET_LOOK && s.slot === sh.slot
+          && s.shape.kind === 'circle' && s.shape.r < num('f_comet_blast_radius_L'));
+        if (head?.shape.kind === 'circle') {
+          seen.cometLaunch = { id: head.id, tick: now, x: head.shape.x, y: head.shape.y };
+        }
+      }
       if (sh.snared) {
         // Only a real root can hold the iron. Boss slows and lethal hits leave the ordinary short fade.
         const caught = sh.snared.flatMap(id => {
@@ -6933,6 +6943,12 @@ export class SceneModel {
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      if (seen?.cometLaunch && sh.phase === SHAPE_TELL) {
+        const launch = seen.cometLaunch;
+        const head = launch.tick === now ? this.shapesSeen.get(launch.id) : undefined;
+        it.x2 = launch.x - (head?.dx ?? 0) * (1 - a);
+        it.y2 = launch.y - (head?.dy ?? 0) * (1 - a);
+      }
       if (SNARES_SPRUNG_OVER_THE_BODIES.includes(it.look)) it.bounds = state.field.bounds;
       // Anchor only active rider attacks. A retained flash stays at its cast, even as he rides away.
       if (!ended && sh.phase === SHAPE_LIVE) {
@@ -8432,6 +8448,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number };
   glaiveBearing?: number;
   glaiveTurn?: { tick: number; x: number; y: number };

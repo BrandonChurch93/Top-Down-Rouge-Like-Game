@@ -31,6 +31,8 @@ export interface ShapeFacts {
   fireballHitTicks: number;
   /** The share of the time from the cast to the landing in which the ball is in the air (`w_fireball_lob_s` over it and `w_fireball_windup_s`). */
   fireballLobShare: number;
+  /** Comet uses a fixed wind-up even when Fletching shortens the flight. */
+  cometWindupTicks?: number;
   /** The ticks the Sunder's burst is shown from the tick its circle was laid (index.ts, `sunderLifeTicks`: the time a thrust hurts). */
   sunderLifeTicks: number;
   /**
@@ -270,7 +272,8 @@ function fireballOf(blast: WorldPainter, flight: WorldPainter, facts: ShapeFacts
     const landsAt = until + 1 - facts.fireballHitTicks;
     const now = sink.now ?? from;
     if (item.endAt === undefined && item.state === 'tell') {
-      const air = (landsAt - from) * facts.fireballLobShare;
+      const air = item.look === COMET_FLAIL && facts.cometWindupTicks !== undefined
+        ? landsAt - from - facts.cometWindupTicks : (landsAt - from) * facts.fireballLobShare;
       const t = air > 0 ? (now - (landsAt - air)) / air : 1;
       if (t < 0) return;
       const s = clamp01(t);
