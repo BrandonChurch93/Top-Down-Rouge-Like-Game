@@ -1388,6 +1388,11 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   function shopChanged(before: Account, after: Account): boolean {
+    // Seeing a Found tile can be the first write in a quick checkout. Don't
+    // leave Buy and Equip queued behind a browser lock reply for its NEW tag.
+    if (after.fresh.length < before.fresh.length &&
+        before.revealed.some(id => before.fresh.includes(id) && !after.fresh.includes(id))) return true;
+
     if (before.loadout?.starter !== after.loadout?.starter || before.loadout?.mount !== after.loadout?.mount ||
         Object.keys(after.look).some(kind => after.look[kind] !== before.look[kind])) return true;
 
