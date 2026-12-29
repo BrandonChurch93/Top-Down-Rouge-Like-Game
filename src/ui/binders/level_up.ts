@@ -722,10 +722,10 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   return { pill, under };
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[], largeComputer = false): void {
+function bindCard(card: LayoutElement, c: HandCard, state: State, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[], largeComputer = false): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
-  const lines = bodyLines(c.kind, c.item, c.rank, land);
+  const lines = bodyLines(c.kind, c.item, c.rank, state.meta.level.land, state.build.derived.goldMult);
   // The feet: the partner line where the plan gives one, and over it the mount's line ("Your mount gains {stage}.",
   // game-plan/GAME-PLAN-text.md l.151) where the rules' own door says the pick would show a new stage
   // (src/sim/cards/told.ts `cardTold`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: "the binder works out NO
@@ -1105,7 +1105,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   const largeComputer = file.shape === 'computer' && file.text_scale === Math.max(...rules.text_scales);
-  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen, largeComputer); });
+  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state, form, isLoan(state, c), tell(state, c), seen, largeComputer); });
   // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
@@ -1115,7 +1115,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // cards: the iPad at the largest Text), it is pressed by the id of the row it says again, so the app takes
   // the press as that row's. A pane of another role (the phones') takes no press and is given no id.
   handPane(elements, laid, (pane, c, pad) => {
-    bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
+    bindCard(pane, c, state, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
     if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
   }, (ui as RunUiFacts).handOpen);
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
