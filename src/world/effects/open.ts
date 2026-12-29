@@ -9,7 +9,8 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingNumbers } from '../../data/index';
+import { settingNumber, settingNumbers } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
 import { flareShare, paintUnder } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -429,9 +430,10 @@ export const CURSE = {
  * part.json names). Whole lengths of the vine are laid end to end, each a little longer or shorter than
  * painted so that they end on the struck body, every other one upside down; they show one after the other as
  * the vine grows; the strike is laid on the struck body when the vine arrives. Where the two places are one
- * (a return) the strike alone is laid, out and back (`CURSE.returnFrom`).
+ * the strike stays on the body. A confirmed return also sends a thorn out and back within one jump gap.
  */
 export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number): WorldPainter {
+  const gap = ticksOf(settingNumber('w_curse_jump_gap_s'));
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const reach = Math.hypot(dx, dy);
@@ -461,6 +463,17 @@ export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number)
       if (dx !== 0 || dy !== 0) return;
       const s = CURSE.returnFrom + (1 - CURSE.returnFrom) * Math.sin(Math.PI * t);
       hit(s, (1 - t * (1 - CURSE.fadeTo)) * brightness);
+      // Keep the hit under the moving victim. Only the thorn travels, never a new damage lane.
+      if (item.what === 'return' && item.stateSince !== undefined && sink.now !== undefined) {
+        const age = sink.now - item.stateSince;
+        const thorn = book('fx-thorn/thorn');
+        if (thorn && age >= 0 && age < gap) {
+          const phase = Math.min(1, (age + .5) / gap);
+          const lift = thorn.wL * Math.sin(Math.PI * phase);
+          sink.picture('fx-thorn/thorn', item.x, item.y - lift, thorn.wL, thorn.hL,
+            phase < .5 ? -Math.PI / 2 : Math.PI / 2, WHITE, brightness, thorn.ax, thorn.ay, false);
+        }
+      }
       return;
     }
     const rot = Math.atan2(dy, dx);

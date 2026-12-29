@@ -3010,7 +3010,7 @@ export class SceneModel {
           Math.cos(aimAngle(state) - seen.item.angle) < 0) seen.breathReleased = true;
       if (seen.thread && seen.tick < now) {
         // Remember the final contact even after the departure record expires.
-        placeThread(state, seen.thread, seen.item, 1);
+        placeThread(state, seen.thread, seen.item, 1, this.reduceMotion);
       }
       if (seen.caught && seen.tick < now) {
         // A new snap can refresh an existing root without clearing the flag between ticks.
@@ -8127,7 +8127,7 @@ export class SceneModel {
         if (sh.thread) {
           // New jumps have no prior shape to interpolate. Use the same
           // displayed bodies (or final death points) as the fading vine.
-          placeThread(state, sh.thread, it, a);
+          placeThread(state, sh.thread, it, a, this.reduceMotion);
         } else if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
           const { hx, hy } = sh.shape;
           it.x = rx + hx; it.y = ry + hy;
@@ -8207,10 +8207,10 @@ export class SceneModel {
       if (now - endAt > keptAfter) continue;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
-      if (seen.thread) placeThread(state, seen.thread, it, a);
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
       // The weapon's word of which of its shapes it is, kept as it was last said (WorldItem.what).
       it.what = from.what;
+      if (seen.thread) placeThread(state, seen.thread, it, a, this.reduceMotion);
       this.stampWords(it, id, now);
       it.state = from.state;
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
@@ -9868,7 +9868,9 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
 // Never reselect by proximity: another foe may have crossed the strike point.
-function placeThread(state: State, thread: NonNullable<WeaponShape['thread']>, it: DrawItem, a: number): void {
+function placeThread(state: State, thread: NonNullable<WeaponShape['thread']>, it: DrawItem, a: number, reduced: boolean): void {
+  // Only a return to the same victim travels out and back. Two foes can share a foot point.
+  if (thread.from === thread.to) it.what = reduced ? undefined : 'return';
   for (const end of ['from', 'to'] as const) {
     const id = thread[end];
     if (id === null) continue;
