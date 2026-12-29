@@ -803,10 +803,12 @@ function seatedMotion(rider: WorldItem, pose: RiderPose, seated: string, base: n
   const sword = seated === 'knight-greatsword' && !pose.fall && Math.abs(w) === 1 ? rider.swordFacing : undefined;
   const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
   const swing = moving && seated === 'knight-greatsword' ? rider.swordSweep ?? 0 : 0;
-  const lean = base + flailLean(rider, w) + hand * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0);
+  const swordLean = hand * swing * 0.28;
+  const lean = base + flailLean(rider, w) + swordLean + (bow ? Math.sin(bow.angle) * 0.32 : 0);
   // Project from the raised grip to chest height and remove the key's uphill rake.
   const aim = moving && sword !== undefined ? rider.swordAim : undefined;
-  const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach;
+  // The trail already supplies the sweep. Don't turn the steel a second time with the shoulder.
+  const turn = aim && (Math.atan2(Math.sin(aim.angle) + .5, Math.cos(aim.angle)) + .21) * aim.reach - swordLean;
   const reach = .09 * (aim?.reach ?? 0);
   return { bow, hand, upper: bow || sword !== undefined ? hand : w, brace: -hand * (bow?.pull ?? 0) * 0.04, lean, turn, reach };
 }

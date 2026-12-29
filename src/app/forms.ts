@@ -269,7 +269,17 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const at = asks.get(layoutPath(id, moment, family, textPct));
       if (!at) return false;
       if (at.coming === null) return at.tries > 0;
-      return at.demandWait?.last === frame && frame - at.demandWait.start >= DEMAND_WAIT;
+      if (at.demandWait?.last !== frame) return false;
+      const waited = frame - at.demandWait.start;
+      // Only a form blocking the visible screen gets to bring forward its
+      // existing chunk retry. Leave the other half for the answer to arrive.
+      if (waited === DEMAND_WAIT / 2 && import.meta.env.LOCAL_PLAY) {
+        const player = globalThis as typeof globalThis & {
+          __duskScreen?: { demand(id: string, family: Family, pct: number, moment: string): void };
+        };
+        player.__duskScreen?.demand(id, family, textPct, moment);
+      }
+      return waited >= DEMAND_WAIT;
     },
     again() {
       for (const at of asks.values()) {
