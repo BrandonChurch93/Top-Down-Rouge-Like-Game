@@ -19,6 +19,19 @@ const KEY = 'bulwark';
 /** A live wave: the tick it started and the bodies it has hit. */
 interface Wave extends JsonObject { at: Tick; hit: number[] }
 
+/** Hourglass keeps the fraction spent on each charge (BALANCE-build.md l.30).
+ * Leave completed timers for recharging() to announce and never grant a charge here. */
+export function retimeBulwarkRecharge(state: State, ctx: Ctx, previous: Fire['d']): void {
+  const slot = state.build.weapons.find(s => s.item === ID);
+  if (!slot || !Array.isArray(slot.own['recharge'])) return;
+  const f = fireOf(state, ctx, slot);
+  const seconds = row(f, 'recharge_s');
+  const before = ctx.ticks(periodS({ ...f, d: previous }, seconds));
+  const after = ctx.ticks(periodS(f, seconds));
+  slot.own['recharge'] = ownList<number>(slot.own, 'recharge').map(until =>
+    until <= f.now ? until : f.now + Math.ceil((until - f.now) * after / before));
+}
+
 /** The ticks at which the spent charges are whole again: one entry a spent charge. */
 function recharging(f: Fire): number[] {
   const all = ownList<number>(f.own, 'recharge');

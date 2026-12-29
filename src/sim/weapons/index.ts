@@ -9,9 +9,12 @@ import { weaponOf } from './registry';
 import { resumeWeapons } from './resumed';
 import { shapeHits } from './shape_hits';
 import { rebuildDerived } from './stats';
+import { retimeBulwarkRecharge } from './iron_bulwark';
 
 function rebuild(state: State, ctx: Ctx): void {
+  const previous = state.build.derived;
   rebuildDerived(state, ctx);
+  if (previous.attackRateMult !== state.build.derived.attackRateMult) retimeBulwarkRecharge(state, ctx, previous);
   updateMutation(state, ctx);
 }
 
