@@ -287,6 +287,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       item.card === 'Crossing Pair, elite Pack Flanker' && item.state === 'tell';
     let pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item),
       heldRam || heldHound ? Math.floor(now) : now);
+    // Rally lifts the linked Keep fighters about their planted feet, not
+    // their shadows. Keep the attack and recoil on the same raised pose.
+    if (item.rallyRise !== undefined && body.part.startsWith('body-la1-') && item.deadAt === undefined)
+      pose = { ...pose, squash: (1 + pose.squash) * item.rallyRise - 1 };
     // A sword already crossing the spawn circle can hit on the birth tick.
     // Keep Kennel Call's landing keys under the recoil and hit flash.
     if (pose.clip === 'hit' && item.raiseRise !== undefined && body.part === 'body-la1-gargoyle-hound') {
