@@ -66,7 +66,7 @@ vi.mock('../../../src/ui/paint', async () => {
 });
 
 
-it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut', 'aim after card detail'])(
+it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut', 'aim after card detail', 'aim after giant Collect'])(
   'contact lifetime at physical fit: %s', async route => {
   const width = 1024;
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -105,7 +105,7 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
   // to the window just as they do outside the canvas with a held contact.
   function send(kind: 'down' | 'move' | 'up' | 'cancel', id: number, x: number, y: number) {
     const e = Object.assign(new Event('pointer' + kind, { cancelable: true }), {
-      pointerId: id, pointerType: 'touch', isPrimary: id !== 3,
+      pointerId: id, pointerType: 'touch', isPrimary: route === 'aim after giant Collect' ? id === 2 : id !== 3,
       clientX: x, clientY: y, button: kind === 'move' ? -1 : 0, buttons: kind === 'up' || kind === 'cancel' ? 0 : 1,
     });
     Object.defineProperty(e, 'timeStamp', { value: time + 0.5 });
@@ -114,6 +114,41 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
   }
   try {
     await saves.retry();
+    if (route === 'aim after giant Collect') {
+      const { firstRideStart } = await import('../../../src/sim/index');
+      await game.draw(); frame();
+      game.startRun({ ...firstRideStart(), firstRun: false }, SEED, 'ipad');
+      await game.draw();
+      const s = c.state()!;
+      for (let i = 0; i < handLimit() && s.clock.tick < 31; i++) frame();
+      send('down', 2, 170, 620); frame();
+      send('move', 2, 248, 620);
+      send('down', 3, 960, 384); frame();
+      send('move', 3, 949, 384); frame();
+      expect(s.rider.faceToldDir).toEqual({ x: -1, y: 0 });
+      // SEED's boss drop 18 has five places, making the tablet summary scroll.
+      s.field.chests.push({ id: 18, source: 'boss', pos: { ...s.rider.pos }, baseGold: 250, opened: false, touched: false });
+      const collect = () => sink.shown?.controls.find(k => k.id === 'run.chest.collect' && k.enabled && !k.unseen);
+      for (let i = 0; i < 600 && !collect(); i++) frame();
+      const chest = s.run.overlay;
+      if (chest?.kind !== 'chest' || chest.count !== 5) throw Error('Expected five rewards');
+      for (let i = 0; i < 60 && s.run.gateTick <= chest.inputFrom; i++) frame();
+      const tick = s.clock.tick, b = collect()!.hit;
+      const list = sink.shown!.scrolls.find(row => row.over > 0)!.rect;
+      const x = list.x + list.width * 0.85, y = list.y + list.height * 0.75;
+      send('move', 2, 170, 540); frame();
+      send('down', 4, b.x + b.width / 2, b.y + b.height / 2);
+      expect(c.closeOwed()).toBe(true);
+      send('cancel', 3, 949, 384);
+      send('up', 4, b.x + b.width / 2, b.y + b.height / 2);
+      send('down', 5, x, y); send('move', 5, x, y - 64);
+      send('move', 2, 100, 620); frame();
+      expect([s.clock.tick, s.run.overlay]).toEqual([tick + 1, null]);
+      expect(c.replay()!.inputs.filter(i => i.type === 'prompt' && i.prompt === 'chestCollect')).toHaveLength(1);
+      expect(s.rider.steer.x).toBeLessThan(0);
+      expect(s.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+      return;
+    }
     game.seedNextRun(SEED);
     await game.draw();
     frame();
