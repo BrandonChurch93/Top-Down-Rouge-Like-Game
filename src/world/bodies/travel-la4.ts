@@ -18,13 +18,24 @@ function rocTravel(item: WorldItem, key: string, now: number, cycle: number,
   if (key !== 'field-la4/'+cut && key !== 'field-la4-dread/'+cut) return;
   let from: number, to: number, x: number, y: number;
   if (open) {
-    if (item.pose === 'air' || (state !== 'perch' && state !== 'opening')) return;
+    if (item.pose === 'air' || (state !== 'perch' && state !== 'opening' && state !== 'beat')) return;
     // The folded tips already drag on the sand in the open cut. Breathe
     // through the shoulders, leaving the column and lower feathers still.
     const breath = Math.sin(1.45 * cycle);
     from = .28; to = .57;
     x = .012 * breath;
     y = .034 * breath;
+    // Buck interrupts the wingbeat directly, without entering perch.
+    // Rock back on the planted talons, then lift into the next flight.
+    if (state === 'beat' && until !== undefined && until > stateSince) {
+      const p = (now - stateSince) / (until - stateSince);
+      const stall = Math.max(0, 1 - p / .16) ** 2;
+      const lift = Math.max(0, (p - .86) / .14) ** 2;
+      from = .24;
+      to = .68;
+      x += -.16 * stall + .035 * lift;
+      y += -.11 * stall + .07 * Math.sin(Math.PI * Math.min(1, p / .16)) - .18 * lift;
+    }
   } else {
     if (item.pose !== 'air' || (state !== 'flight' && state !== 'rest' && state !== 'toMiddle')) return;
     // High primaries above the shoulder (row 80/209), with the lower
