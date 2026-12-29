@@ -39,6 +39,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, lookFor, paint, register, unregister } from '../index';
 import { paintBramble } from '../hart-hinge';
+import { sinkholeEdge } from '../bellside';
 import { owlDrop } from '../owl-drop';
 import { dropLA3 } from './drop-la3';
 import { dropLA4 } from './drop-la4';
@@ -286,12 +287,14 @@ const sinkhole: WorldPainter = (item, sink) => {
   const alpha = item.state === RAISED.passing ? 0.45 : 1;
   if (!frameInfo(fen)) {
     sink.add('disc', item.x, item.y, r, r, 0, 0x202820, alpha);
+    sinkholeEdge(item, sink, alpha);
     return;
   }
   sink.picture(fen, item.x, item.y, 2 * r, 2 * r, 0, 0x756483, alpha, 0.5, 0.5);
   const rush = 'floor-la3/rush_3';
   if (frameInfo(rush)) sink.picture(rush, item.x - 0.45 * r, item.y + 0.63 * r,
     0.65 * r, 0.4 * r, 0, WHITE, alpha, 0.5, 0.5);
+  sinkholeEdge(item, sink, alpha);
 };
 
 // Ice-Spike Box-In: a steady cyan core, not a pulse. Leave the rider visible until clear.

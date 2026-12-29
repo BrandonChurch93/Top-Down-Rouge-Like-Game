@@ -13,6 +13,30 @@ export function bellside(fight: BossFight | null): Lip | undefined {
   return { x, y, r, lip, half, state: reached ? 'caught' : fight.pose === 'recovery' ? 'ready' : 'preview' };
 }
 
+// Half of the arc at radius r that lies inside the other circle, facing its centre.
+function inside(r: number, d: number, other: number): number {
+  if (d + r <= other) return Math.PI;
+  if (d === 0 || Math.abs(d - r) >= other) return 0;
+  return Math.acos(Math.max(-1, Math.min(1, (d*d + r*r - other*other) / (2*d*r))));
+}
+
+// The spiral's soft edge can cover the arena wall. Join the two real
+// collision arcs even after the brief bell-side opening has ended.
+export function sinkholeEdge(item: WorldItem, sink: WorldSink, alpha: number): void {
+  const wall = item.paintCut?.ring;
+  if (!wall) return;
+  const { x, y, size: r } = item;
+  const d = Math.hypot(wall.x - x, wall.y - y);
+  const a = Math.atan2(wall.y - y, wall.x - x);
+  const rim = (cx: number, cy: number, radius: number, dir: number, half: number) => {
+    if (half <= 0) return;
+    sink.add('sector', cx, cy, radius, radius, dir, 0x1a292a, alpha, half, 1 - .09 / radius);
+    sink.add('sector', cx, cy, radius, radius, dir, 0xc5cdc3, .85 * alpha, half, 1 - .04 / radius);
+  };
+  rim(x, y, r, a, inside(r, d, wall.r));
+  rim(wall.x, wall.y, wall.r, a + Math.PI, inside(wall.r, d, r));
+}
+
 export function paintBellside(item: WorldItem, sink: WorldSink): void {
   const { x, y, size: r, angle: mid, arc: half, state } = item;
   const ink = 0x1a292a;
@@ -20,8 +44,12 @@ export function paintBellside(item: WorldItem, sink: WorldSink): void {
   // run only around the remainder, leaving the chosen lip uninterrupted.
   if (state === 'preview') {
     const step = (Math.PI * 2 - 2 * half) / 24;
+    const wall = item.paintCut?.ring;
+    const dir = wall ? Math.atan2(wall.y - y, wall.x - x) : 0;
+    const limit = wall ? inside(r + .11, Math.hypot(wall.x - x, wall.y - y), wall.r) : Math.PI;
     for (let i = 0; i < 24; i++) {
       const a = mid + half + (i + .5) * step;
+      if (limit < Math.PI && Math.acos(Math.cos(a - dir)) + step * .28 > limit) continue;
       sink.add('sector', x, y, r + .11, r + .11, a, 0xc5cdc3, .85, step * .28, (r + .055) / (r + .11));
     }
   }
