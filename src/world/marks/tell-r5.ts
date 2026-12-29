@@ -18,12 +18,19 @@ export function edictsTell(it: WorldItem, card: Card, sink: WorldSink & Pick<Pic
   // Keep the complete train between the vertices, not in the round end caps.
   // The clear gap is measured *outside* the surrounds so all beats stay countable.
   const dash = 0.30 + 2 * w.surround;
-  const breadth = w.pale + 2 * w.surround;
-  const pitch = dash + 0.20;
+  const faceWidth = Math.max(w.pale, .10);
+  const breadth = faceWidth + 2 * w.surround;
+  const gap = 0.20;
+  const pitch = dash + gap;
   const train = dash + (count - 1) * pitch;
-  const margin = w.dark + w.pale;
+  // At each 60° vertex the neighbouring wash and rim cross the dash track.
+  // Clear their outside edge by one dash gap, including the near corner of
+  // the dark surround. The track already starts reach inside the vertex.
+  const clear = (2 * (card.r + n.outsetL + gap) + breadth / 2) / Math.sqrt(3);
+  const rim = w.dark + w.pale;
+  const margin = Math.max(rim, clear - (card.reach ?? 0));
   const travel = length - train - 2 * margin;
-  if (!(travel > 0 && breadth / 2 + margin <= card.r + n.outsetL && card.r > 0)) return false;
+  if (!(travel > 0 && breadth / 2 + rim <= card.r + n.outsetL && card.r > 0)) return false;
 
   const t = it.t > 0 ? Math.min(it.t, 1) : 0;
   const progress = t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t;
@@ -33,7 +40,7 @@ export function edictsTell(it: WorldItem, card: Card, sink: WorldSink & Pick<Pic
   // by the bright dash. Never bridge the gaps that give the count.
   const key = 'walls-la8/run_top';
   const art = sink.part && frameInfo(key);
-  const run = .8 * (dash - 2*w.surround), face = .56 * w.pale;
+  const run = .8 * (dash - 2*w.surround), face = .56 * faceWidth;
   const rider = art && sink.riderBox?.();
   const rx = (Math.abs(dx)*run + Math.abs(dy)*face) / (2*length);
   const ry = (Math.abs(dy)*run + Math.abs(dx)*face) / (2*length);
