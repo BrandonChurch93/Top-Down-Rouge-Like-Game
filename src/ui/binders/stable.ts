@@ -129,6 +129,16 @@ export function momentOf(view: StableView, moments: readonly string[] = []): str
   const own = ownOf(view);
   return own !== null && moments.includes(own) ? own : listed(view);
 }
+
+// Every owned alternative uses the same Equip layout. Resolve it without
+// pressing the tile: the first real press still owns the New badge.
+export function equipForm(view: StableView, moments: readonly string[]): string | null {
+  const ridden = riddenOf(view);
+  const other = MOUNTS.find(m => m !== ridden && isWon(view, m));
+  if (!other) return null;
+  const picked = formOf(view) === 'won' ? null : other.id;
+  return momentOf({ ...view, picked }, moments);
+}
 /** The planning's moment of a view. */
 function listed(view: StableView): string {
   const form = formOf(view);

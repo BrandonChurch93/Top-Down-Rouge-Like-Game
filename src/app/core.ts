@@ -107,7 +107,7 @@ import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { SEEN_NEW, stockOf, tileControl, type StoreView } from '../ui/binders/store';
-import { mountControl, type StableView } from '../ui/binders/stable';
+import { equipForm, mountControl, type StableView } from '../ui/binders/stable';
 import type { Control } from '../ui/compose';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
@@ -528,7 +528,7 @@ export interface Core {
   restOn(control: string | null, by: RestBy): boolean;
   /**
    * THE FORMS A REST MAY BRING TO THE SCREEN THAT STANDS (`restOn`): on Main, its form with the lock tip of each
-   * locked door open, where this window's family holds one; none on every other screen. The page asks for their
+   * locked door open; in Stable, the other side of Equip when an alternate mount is owned. The page asks for their
    * files as Main is laid (src/app/game.ts `layScreen`), so the tip is drawn at the rest itself and the click
    * that follows a rest meets a screen that is laid (while a form is on its way a screen takes no press).
    */
@@ -3813,8 +3813,13 @@ export function createCore(options: CoreOptions): Core {
     const step = road.press(view, asked.press, where(MAIN));
     return step !== null && take(road, step, view) === 'screen';
   }
-  /** `Core.restForms`: Main's forms with a lock tip open, named as `stand` would name them; it changes nothing. */
+  /** Nonblocking layout requests for immediate menu interactions. */
   function restForms(): string[] {
+    if (menu.id === OPENS.stable && menuView && fixed === null && !halted && !formless()) {
+      const { moments } = where(menu.id);
+      const form = equipForm(menuView as StableView, moments);
+      return form && form !== menu.moment && moments.includes(form) ? [form] : [];
+    }
     const road = roads[MAIN];
     if (!restsHeard() || road === undefined) return [];
     const here = where(MAIN);
