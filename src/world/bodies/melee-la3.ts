@@ -11,17 +11,20 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const span = item.until - item.stateSince, t = sink.now - item.stateSince;
   if (t < 0 || t >= span) return;
   const cut = hook ? '/enemy_la3_bog_drowned' : '/enemy_la3_marsh_leech';
+  // A regular Cut-in has no painted lane. Keep its jaw load and release
+  // on the standing EN14-2 cut while the action sheets stream.
+  const primaryBite = !hook && item.form === 'regular' && key.endsWith(cut);
   const p = t / span;
   let reach: number, drop: number;
   // Reinforcements can keep the standing cut during a tell. Only a real
   // Hook or Cut-in loads it; a touch-only brood leech has neither card.
-  if (item.state === 'tell' && (key.endsWith(cut + '_tell') || (reinforcement && key.endsWith(cut)))) {
+  if (item.state === 'tell' && (primaryBite || key.endsWith(cut + '_tell') || (reinforcement && key.endsWith(cut)))) {
     const plant = Math.min(1, 3 * p);
     const load = Math.max(0, Math.min(1, 3 * p - 1));
     // Draw the crook up behind the shoulder; gather the leech low against its tail.
     reach = hook ? -0.17 * load : 0.06 * plant - 0.25 * load;
     drop = hook ? 0.07 * plant - 0.13 * load : 0.07 * plant;
-  } else if (item.state === 'strike' && key.endsWith(cut + '_strike')) {
+  } else if (item.state === 'strike' && (primaryBite || key.endsWith(cut + '_strike'))) {
     // The Hook passes through centre and down. Cut-in travel belongs to the
     // simulation: straighten along the lane, then tuck before the skid.
     const extension = 4 * p * (1 - p);
@@ -34,8 +37,9 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
 
   // Cancel field lean at the painted grip (192x190) or jaw (192x105)
   // so the locked bearing, not the mirrored tilt, directs the release.
-  const u = w * (hook ? 12 : 70) / 192;
-  const v = -h * (hook ? 87 / 190 : 39 / 105);
+  // The standing mouth is raised at (174,27), above the attack jaw.
+  const u = w * (hook ? 12 : primaryBite ? 78 : 70) / 192;
+  const v = -h * (hook ? 87 / 190 : primaryBite ? 78 / 105 : 39 / 105);
   const c = Math.cos(rot), s = Math.sin(rot);
   // A steep lock plus a backwards flinch must not fold the jaw under the tail.
   const dy = h * (drop + reach * Math.sin(item.angle)) + v * (1 - c) - u * s;
