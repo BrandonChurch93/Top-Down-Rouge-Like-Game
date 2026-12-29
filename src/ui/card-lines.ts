@@ -82,13 +82,14 @@ const evolves = (relic: string): string[] => (relicRows[relic]?.cells['Evolves']
 export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, build?: Build): string[] {
   if (item === null) return [];
   const byName = (name: string): string | undefined => Object.keys(weaponRows).find((id) => weaponRows[id]!.armoury['Shown name'] === name);
-  // A5/C4: a removed or rank-locked weapon cannot reach evolution. A carried
-  // max-rank base still qualifies. Catalogue/preload callers have no run.
+  // A5/C4 applies to both the relic's list and the equipped weapon's own
+  // Pause row. A banished base can still evolve only if already at cap.
+  const canEvolve = (id: string) => !build?.banished.includes(id) || build.weapons.some(slot =>
+    slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap'));
   if (kind === 'relic') return evolves(item).slice(0, PARTNERS_TOLD).map(byName)
     .filter((id): id is string => id !== undefined)
-    .filter(id => !build?.banished.includes(id) || build.weapons.some(slot =>
-      slot.item === id && slot.form === 'base' && slot.rank === settingNumber('rank_cap')));
-  if (kind !== 'weapon') return [];
+    .filter(canEvolve);
+  if (kind !== 'weapon' || !canEvolve(item)) return [];
   const name = weaponRows[item]?.armoury['Shown name'];
   // A5: banning more ranks does not take a carried relic out of a recipe.
   const relic = name === undefined ? undefined : Object.keys(relicRows).find(id => evolves(id).includes(name)
