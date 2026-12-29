@@ -26,6 +26,7 @@ interface Hatchet {
   share: number; extra: boolean; shot: number;
   /** The tick it left, and its own number for the scene (frame.ts, nameOf). */
   born: number; n: number;
+  form: Fire['slot']['form'];
 }
 
 /**
@@ -54,6 +55,7 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
   for (const h of fan(f)) {
     const a = facingAngle(f.state) + LEFT * h.angle;
     hatchets.push({
+      form: f.slot.form,
       x: at.x, y: at.y, dx: cos(a), dy: sin(a), left: num('w_hatchets_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       lastX: at.x, lastY: at.y, share: h.extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra: h.extra, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f), damage: row(f, 'damage'), gain: f.d.damageMult, burn: rowFlag(f, 'burn'), step: num('w_hatchets_speed_L_s') * f.d.flightSpeedMult * stepSeconds(), radius: sized(f, num('w_hatchets_radius_L')), burst: rowHas(f, 'burst_share') ? row(f, 'burst_share') : 0, burstRadius: rowHas(f, 'burst_share') ? sized(f, row(f, 'burst_radius_L')) : 0,
@@ -129,8 +131,9 @@ function tick(f: Fire): void {
       h.y = wall.y;
       h.left = 0;
     }
-    // For the scene (contract 3, W1): the hatchet in flight, from where it was to where it is on this tick.
-    show(f, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius }, { from: h.born, until: f.now, flight: true });
+    // Collect can evolve the slot mid-flight. Keep the picture on the same row as the hit and burst.
+    const flight = h.form === f.slot.form ? f : { ...f, sourceForm: h.form };
+    show(flight, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius }, { from: h.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, h.radius)).sort(byNearThenOld(from));
     // A prop in the hatchet's path breaks and spends none of its hits (frame.ts, strikeProps).
     strikeProps(f, (b) => inCapsule(b, from.x, from.y, h.x, h.y, h.radius));
