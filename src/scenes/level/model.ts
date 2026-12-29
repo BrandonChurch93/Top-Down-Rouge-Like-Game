@@ -2826,11 +2826,14 @@ export class SceneModel {
             s => ids[`rune_stones|stone${s.n}`] === sh.id);
         }
       }
-      // Keep the visible chain on one side through a turn. Change hands
-      // behind the saddle at glove height, where the two chain lines overlap.
-      if (sh.weapon === FLAIL_LOOK && sh.form === 'base' && sh.shape.kind === 'circle' &&
-          state.meta.start.loadout.starter === FLAIL_LOOK) {
-        if ((!follows && !again) || sh.shape.y < state.rider.pos.y - .85 || !seen.flailHand)
+      // One head changes hands behind the saddle at glove height. With
+      // two heads one is always in front; wait until they trade sides.
+      if (sh.weapon === FLAIL_LOOK && sh.shape.kind === 'circle' && state.meta.start.loadout.starter === FLAIL_LOOK) {
+        const dy = sh.shape.y - state.rider.pos.y;
+        const transfer = sh.form === 'evolved'
+          ? follows && (py < state.rider.prev.y) !== (dy < 0)
+          : dy < -.85;
+        if ((!follows && !again) || transfer || !seen.flailHand)
           seen.flailHand = state.rider.facing;
       }
       if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule') {
@@ -7597,7 +7600,7 @@ export class SceneModel {
       }
       // An evolved pair turns one handle.
       r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
-      if (it.look === FLAIL_LOOK && it.form === 'base') r.flailFacing = this.shapesSeen.get(it.id)?.flailHand;
+      if (it.look === FLAIL_LOOK) r.flailFacing ??= this.shapesSeen.get(it.id)?.flailHand;
     }
     // A live thrust keeps its grip. A cut can overlap a bow draw, but the
     // brief loose must show the same glove we captured for the arrow.
