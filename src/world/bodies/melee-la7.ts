@@ -36,6 +36,39 @@ function giantHook(item: WorldItem, p: number, x: number, y: number, w: number, 
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 8, points } };
 }
 
+// The standing hound's teeth are high above its front paw. Pivot the
+// bound about the nose (187,55), not the foot: the live capsule grows
+// behind the giant's front and never extends past it.
+function giantBite(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const tell = item.state === 'tell', strike = item.state === 'strike';
+  if ((!tell && !strike && item.state !== 'recovery') || !w || !h) return;
+  const load = tell ? ease(p/.76) : strike ? 1 : 1-ease(p/.72);
+  const spring = strike ? Math.sin(Math.PI*p) : 0;
+  const face = Math.sign(w), aim = item.angle-rot;
+  const turn = load*Math.atan2(face*Math.sin(aim), face*Math.cos(aim));
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const reach = settingNumber('enemy_giant_hurt_radius_L') - (tell ? .13*h : 0);
+  const noseX = (1-load)*91*w/192 + load*reach*Math.cos(aim);
+  const noseY = (1-load)*-95*h/150 + load*reach*Math.sin(aim);
+  const points = [];
+  for (const y of [0, 24, 40, 55, 72, 95, 122, 150]) {
+    for (const x of [0, 48, 98, 126, 147, 165, 192]) {
+      const neck = ease((x-126)/39);
+      const legs = ease((y-72)/78);
+      // Level the eye to the teeth; tuck the paws and bunch the hind
+      // legs until the leap stretches out. The eye is at (172,45).
+      const back = ease((126-x)/78);
+      const along = (x-187 + load*(back*(19-25*spring)-legs*21))*w/192;
+      const pitch = neck*Math.min(16, (187-x)*10/15);
+      const across = (y-55 + load*(pitch-legs*34))*h/150;
+      points.push({ u: x/192, v: y/150,
+        du: (noseX+c*along-s*across)/w - (x-96)/192,
+        dv: (noseY+s*along+c*across)/h - (y-150)/150 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.card === 'Cut-in, Pack Flanker';
@@ -48,6 +81,9 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
       item.until <= item.stateSince) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);
   if (p < 0 || p >= 1) return;
+  if (item.form === 'giant' && item.look === 'enemy_la7_giant_gloam_hound' &&
+      item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la7/enemy_la7_gloam_hound')
+    return giantBite(item, p, w, h, rot);
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_redcap_cutthroat' &&
       item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la7/enemy_la7_redcap_cutthroat')
     return giantHook(item, p, x, y, w, h, rot);
