@@ -3,6 +3,7 @@ import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { edictSides } from './lord-la8';
 
 const light = 'R6. First Light, The Dawn Archon';
 const baseTell = ticksOf(enemyCardNumber(light, 'Tell', 'time_s'));
@@ -50,6 +51,40 @@ export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
 
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, pose?: PictureBend): void {
+  if (it.card === 'R5' && it.picture === 2 && it.look === 'enemy_la8_the_dawn_archon') {
+    if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
+        it.stateSince === undefined || it.until === undefined || sink.now === undefined ||
+        sink.now < it.stateSince || sink.now >= it.until) return;
+    const base = 'field-la8/'+it.look+'_phase2_';
+    // Follow the two halo crowns and their join on the 318x320 cuts.
+    // A wing can cover the next train of dashes on the marble.
+    const c = Math.cos(rot), s = Math.sin(rot);
+    function inlay(col: number, row: number, width: number, height: number, lit: boolean, tilt = 0) {
+      const dx = (col/318-.5)*w, dy = (row/320-1)*h;
+      const k = pose && pose.from !== pose.to ? clamp((dy-pose.from)/(pose.to-pose.from)) : 0;
+      const cx = x + dx*c - dy*s + k*(pose?.dx ?? 0);
+      const cy = y + dx*s + dy*c + k*(pose?.dy ?? 0);
+      const turn = rot + Math.sign(w)*tilt;
+      sink.add('diamond', cx, cy, (width+8)*h/320, (height+8)*h/320, turn, ink, 1);
+      sink.add('diamond', cx, cy, width*h/320, height*h/320, turn, lit ? ivory : gold, 1);
+    }
+    if (it.state === 'recovery' && it.flags & FLAG.open && key === base+'open') {
+      inlay(171, 90, 34, 12, true, .29);
+      return;
+    }
+    const tell = it.state === 'tell';
+    if ((!tell && it.state !== 'strike') || key !== base+it.state) return;
+    const age = sink.now-it.stateSince;
+    // Gold counts the pending side through both gaps. Turn ivory only
+    // during its hit, then go dark after the third cutoff, before open.
+    const side = tell ? 0 : edictSides.findIndex(([, end]) => age < end);
+    if (side < 0) return;
+    const live = !tell && age >= edictSides[side]![0];
+    const mid = tell ? 157 : 172, top = tell ? 12 : 21;
+    if (side !== 1) inlay(mid, top+14, 15, 22, live);
+    if (side !== 0) for (const sign of [-1, 1]) inlay(mid+sign*22, top, 15, 22, live);
+    return;
+  }
   if (it.card === 'R6' && it.state === 'recovery' && it.flags & FLAG.open &&
       it.deadAt === undefined && key === 'field-la8/enemy_la8_the_dawn_archon_phase3_open') {
     // The open and guarded cuts share the same dark slit. Carry the exposed
