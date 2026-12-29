@@ -271,6 +271,19 @@ function keepPlinth(sink: WorldSink, x: number, y: number, r: number): void {
   sink.add('disc', x, y, .94*r, .94*r, 0, 0x806441, 1);
 }
 
+// PR1 and the standing obelisk share a collision circle and a props sheet.
+// Use only the sandstone post at the left of the separate courtyard gate.
+function wastesPillar(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
+  const { x, y, size: r } = item;
+  sink.add('disc', x, y, r, r, 0, 0x392318, 1);
+  sink.add('disc', x, y, .93*r, .93*r, 0, 0x96603c, 1);
+  const gate = 'walls-la4/gate', art = frameInfo(gate);
+  if (!art || !sink.part) return;
+  const post = 88, scale = 2*r/post, height = art.h*scale;
+  sink.part(gate, x, y, art.w*scale, height, 0, WHITE, 1, post/(2*art.w), .8, false,
+    x-r, y-.8*height, x+r, y+.2*height);
+}
+
 // The terrace gate lives on the walls sheet, separate from every prop.
 // Never span two obstacles: each gate ends at its own capsule tips.
 function terraceStone(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, rot: number): void {
@@ -302,6 +315,8 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     if (!f) {
       // Only the courtyard pillar has no foot pass below the marks.
       if (row.frame === 'props-la3/pillar') return mireBlock(item, sink);
+      if ((row.frame === 'props-la4/pillar' || row.frame === 'props-la4/small') && item.clearedAt === undefined)
+        return wastesPillar(item, sink);
       if (row.frame.startsWith('props-la8/') && item.clearedAt === undefined) return terraceStone(item, sink, rot);
       if (keepPillars) {
         for (const key of keepPillars) {
