@@ -2098,13 +2098,16 @@ export class SceneModel {
     if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
     // A replay can open after impact but before the ice rises or the
-    // Duchess's missed cap sprouts. Restore only the unexpired picture.
+    // Duchess's missed cap sprouts. Her Great Cap also stays at its planted
+    // spot while she runs away. Restore only the unexpired picture.
     if (firstFrame && fight?.stage === 'fight' && (fight.own[ICE_SPIKE_BOX_IN_KEY] || fight.own[TRAMPLE_KEY])) {
-      const life = burstLifeTicks(KEG_BLAST);
       for (const b of bombardierOwn(fight).blasts) {
-        if (b.attack !== 'lob' || !b.lit || now < b.liveAt || now >= b.liveAt + life) continue;
-        if (this.effects.some(fx => fx.look === KEG_BLAST && fx.itemId === b.id)) continue;
-        this.add(KEG_KIND, KEG_BLAST, b.liveAt, life, b.x, b.y, 0, 0, b.r, 0, 0, false).itemId = b.id;
+        if (!b.lit || now < b.liveAt) continue;
+        if (b.attack !== 'lob' && !(b.attack === 'barrel' && fight.own[TRAMPLE_KEY])) continue;
+        const look = b.attack === 'barrel' ? GREAT_BURST : KEG_BLAST;
+        const life = burstLifeTicks(look);
+        if (now >= b.liveAt + life || this.effects.some(fx => fx.look === look && fx.itemId === b.id)) continue;
+        this.add(KEG_KIND, look, b.liveAt, life, b.x, b.y, 0, 0, b.r, 0, 0, false).itemId = b.id;
       }
     }
     // A held step ends the attack at the move reached. Only a fresh jolt may raise
