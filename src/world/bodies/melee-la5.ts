@@ -39,6 +39,33 @@ function broadsword(body: PictureBend, w: number, h: number, rot: number, angle:
   return { ...body, pins: { columns: xs.length, points } };
 }
 
+// EN18-2: both strike sheets leave the jaw open. Hinge at the back
+// tooth, compressing the dark mouth between the fangs, not the eye or
+// lead paw. The lower lip follows the sloping gum rather than a flat row.
+function hamstring(beat: number, drive: PictureBend, w: number, h: number, rot: number): PictureBend['pins'] {
+  const gape = ease(beat/.65) - ease((beat-.85)/.52);
+  const snap = ease((beat-.85)/.52) - ease((beat-2.12)/.88);
+  const turn = .32*gape - .42*snap;
+  if (!turn) return;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  // Carry the whole muzzle on the hinge row. Otherwise the torso bend
+  // shears the open mouth shut on a downward cut.
+  const weight = (y: number) => Math.max(0, Math.min(1, ((y/95-1)*h-drive.from)/(drive.to-drive.from)));
+  const dx = (drive.dx*Math.cos(rot) + drive.dy*Math.sin(rot))/w;
+  const dy = (drive.dy*Math.cos(rot) - drive.dx*Math.sin(rot))/h;
+  const xs = [0, 159, 166, 175, 181, 192];
+  const points = [0, 1, 2, 3, 4, 5].flatMap(row => xs.map(x => {
+    const d = Math.max(0, Math.min(15, x-166));
+    const y = [0, 42, 51 + .20*d, 56 + .51*d, 73, 95][row]!;
+    const jaw = row >= 3 && row <= 4 && x > 166;
+    const carry = x >= 166 && row > 0 && row < 5 ? weight(54)-weight(y) : 0;
+    return { u: x/192, v: y/95,
+      du: carry*dx + (jaw ? ((c-1)*d - s*(y-54))/192 : 0),
+      dv: carry*dy + (jaw ? (s*d + (c-1)*(y-54))/95 : 0) };
+  }));
+  return { columns: xs.length, points };
+}
+
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const wolf = item.look === 'enemy_la5_snow_stalker';
@@ -77,7 +104,11 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   // Plant, sink and hold; the sim itself supplies the travelling stride.
   if (wolf) {
     if (state === 'tell') return bend(.15, .55, .065*a - .17*b, .03*a + .095*b);
-    if (state === 'strike') return bend(.13, .56, .045 + .095*a + .02*b - .13*c, .035 - .07*a + .115*c);
+    if (state === 'strike') {
+      const drive = bend(.13, .56, .045 + .095*a + .02*b - .13*c, .035 - .07*a + .115*c);
+      const pins = hamstring(beat, drive, w, h, rot);
+      return pins ? { ...drive, pins } : drive;
+    }
     return bend(.15, .55, (.05 - .12*a + .07*b)*(1-c), (.09 - .06*b)*(1-c));
   }
 
