@@ -15,7 +15,7 @@ import type { SettingName } from '../../data/index';
 import { exp, hypot, pow } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
 import { SOLID_INSIDE, bodiesShare, passed, standOf } from './stand';
-import { resumed } from './resumed';
+import { resumed as restoreRider } from './resumed';
 import { tellWayOut, wayOut } from './way-out';
 
 export { SOLID_INSIDE };
@@ -2343,7 +2343,15 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
   wayOut,
   tellWayOut,
   // O158, the seventh clause: the knight at a take-up from the store (./resumed.ts).
-  resumed,
+  resumed(state) {
+    restoreRider(state);
+    const own = ownOf(state);
+    const overlay = state.run.overlay;
+    // A saved fall can reopen on Rise or on the reward behind it. Keep
+    // speed and heading, but don't let a fresh stick release look back
+    // through the decision to a turn made before death.
+    if (overlay && (overlay.kind === 'revive' || own.riseTick === state.clock.tick)) keepTold(own);
+  },
 
   /**
    * The door that moves the knight, the asking (OWED O885; LA7-gloaming-glade.md l.84, "The check is made

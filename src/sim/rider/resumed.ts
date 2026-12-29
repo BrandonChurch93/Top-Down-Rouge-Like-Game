@@ -40,7 +40,7 @@ import type { State } from '../contract/index';
  * addendum 042). Kept too: his health, place, last place, facing, way and speed (H4), his charges
  * (`reviveLeft`), `own.riseTick` (a Rise again whose safety starts with live play, G2), the counts of the
  * hits (`own.kinds`), what he touches (`own.bumped`: he stands where he stood; step 5 reads it anew), the
- * look back of the let-go (`own.rode`) and the camera (`own.cam`: it follows the fight as it finds it on
+ * look back of the let-go (`own.rode`, trimmed by the rider for a pending revive) and the camera (`own.cam`: it follows the fight as it finds it on
  * the first step; the boss's door runs after this one). To undo: lay the key anew here.
  * NOT HIS: the steer and the facing told before the take-up are the loop's and the app's (the app sends a
  * steer of nought and a facing told anew at its take-up); the build, the XP and the gold are their owners'.
