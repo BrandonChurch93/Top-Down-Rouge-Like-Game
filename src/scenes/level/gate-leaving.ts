@@ -133,7 +133,7 @@ export class GateLeavers {
       // These mounted exits must clear the outer face of the gate,
       // not fade inside the wall band reserved by runnerGateBlind.
       far: inside + p.radius + (p.body === 'enemy_la8_treasury_chariot' || p.body === 'enemy_la6_ashen_tithe_rider' ||
-        p.body === 'enemy_la1_fox_plunder_rider' ? arenaBandL() : 0),
+        p.body === 'enemy_la1_fox_plunder_rider' || p.body === 'enemy_la7_hob_horse_thief' ? arenaBandL() : 0),
       gone: 0, goneBefore: 0,
     });
   }
