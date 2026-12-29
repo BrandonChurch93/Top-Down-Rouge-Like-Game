@@ -34,6 +34,27 @@ export function lordBendLA5(item: WorldItem, sink: WorldSink, key: string,
   const phase = item.picture ?? 1;
   const standing = king + (phase === 1 ? '' : '_phase' + phase);
   const age = now-start, p = age/(end-start), tell = state === 'tell';
+  if (phase === 1 && card === 'F1' && key === king && (tell || state === 'strike') &&
+      !(item.flags & FLAG.untargetable) && w && h) {
+    // The standing EN25 staff runs from the gauntlet (244,124) to the
+    // crystal (288,48). Draw it up, then turn through the beam's full
+    // live interval. Cancel the generic squash and pitch at the boots.
+    const load = ease(1.4*p);
+    const sweep = age/Math.max(1, end-start-1);
+    const turn = tell ? -.24*load : .12 + .48*sweep;
+    const lift = tell ? -17*load : -7 + 19*sweep;
+    const c = Math.cos(rot), s = Math.sin(rot), unit = Math.abs(w)/320;
+    const xs = [0, 160, 209, 244, 288, 320];
+    const points = [0, 48, 94, 124, 172, 224, 272].flatMap(y => xs.map(x => {
+      const weight = ease((x-160)/84)*ease((224-y)/100);
+      const a = turn*weight, dx = x-244, dy = y-124;
+      const u = x/320, v = y/272;
+      const px = (84 + dx*Math.cos(a) - dy*Math.sin(a))*w/320;
+      const py = (-148 + dx*Math.sin(a) + dy*Math.cos(a) + lift*weight)*unit;
+      return { u, v, du: (c*px+s*py)/w - (u-.5), dv: (c*py-s*px)/h - (v-1) };
+    }));
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: xs.length, points } };
+  }
   if (item.flags & FLAG.untargetable) {
     if (item.form !== 'boss' || card || key !== standing) return;
     // Counter the generic lean at the carried part, not at the boots.
