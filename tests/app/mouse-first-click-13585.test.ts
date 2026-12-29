@@ -54,7 +54,6 @@ vi.mock('../../src/ui/paint', async () => {
 });
 
 const pair = [FIRST_CARD, CARD_TOOLS];
-const width = 960, height = 540;
 const first = ['knight_lance', 'blight_curse', 'relic_trolls_heart'];
 const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
   && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
@@ -67,8 +66,10 @@ const same = (a: Rect, b: Rect) => coords(a).every((v, i) => near(v, coords(b)[i
 it('PC150 Blight control: empty click then hovered pick flies to W2', () => ride(true));
 it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => ride(false));
 
-async function ride(bare: boolean) {
-  const pct = 150;
+it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
+
+async function ride(bare: boolean | 'resume') {
+  const [width, height, pct] = bare === 'resume' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -117,6 +118,39 @@ async function ride(bare: boolean) {
     // Title only. No card uses a key to aim, press or release.
     key('Enter');
     key('Enter', 'keyup');
+
+    if (bare === 'resume') {
+      for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 65; n++) {
+        if (c.asking() || game.world().entering) await game.draw();
+        frame();
+      }
+      const state = c.state()!;
+      const resume = async () => {
+        key('Escape'); frame(); key('Escape', 'keyup'); frame();
+        await saves.retry(); frame();
+        const button = sink.rendered!.controls.find(k => k.id === 'run.pause.resume' && k.enabled)!.hit;
+        const x = cx(button), y = cy(button);
+        pointer('move', x, y); frame();
+        pointer('down', x, y); pointer('up', x, y);
+      };
+      await resume();
+      const begin = c.replay()!.inputs.length;
+      pointer('move', 1169, 340);
+      key('KeyA');
+      for (let n = 0; n < 75; n++) frame();
+      const inputs = c.replay()!.inputs.slice(begin);
+      const aim = inputs.find(i => i.type === 'face');
+      expect(aim).toMatchObject({ side: 1, tick: inputs.find(i => i.type === 'resume')!.tick });
+      expect(state.rider.pos.x).toBeLessThan(0);
+      expect(state.rider.facing).toBe(1);
+      key('KeyA', 'keyup'); frame();
+      // An already active mouse must not aim at the left-hand Resume button.
+      await resume();
+      frame(); frame();
+      expect(state.run.pause).toBeNull();
+      expect(state.rider.facing).toBe(1);
+      return;
+    }
 
     const span = ticksOf(settingNumber('level_up_input_opens_s'));
     const choice = ticksOf(settingNumber('level_up_choice_s'));
