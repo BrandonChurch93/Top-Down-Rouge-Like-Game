@@ -5,7 +5,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/settings';
 import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { SHADOW_FRAME } from '../../../src/world/floors/things';
 
 // Enter successive shipped packs: finding a painter is not sufficient if it
@@ -39,6 +39,39 @@ function openPacks() {
   holdSide(2048);
   return install('/assets/');
 }
+
+it('keeps a Glade route blocker visible at its collision width while its props sheet is absent', async () => {
+  const door = openPacks();
+  const pack: PackJson = JSON.parse(readFileSync(join(import.meta.dirname, '../../../public/assets/la7/pack.json'), 'utf8'));
+  const stone = 'props-la7/medium';
+  const slot = pack.frames[stone]!.sheet;
+  try {
+    expect(await door.enter('LA7.5')).toBe(true);
+    const size = settingNumber('prop_medium_radius_L');
+    const item = { kind: 'solid', look: 'medium', form: '', id: 1, x: 9.43, y: 6.5, size } as WorldItem;
+    const body = lookFor('solid', item.look, '')!;
+    const picture = vi.fn<WorldSink['picture']>();
+    const sink: WorldSink = { now: 111, picture, add: () => {} };
+    showSheet(pack, slot, false);
+    body(item, sink);
+    expect(picture).toHaveBeenCalledTimes(1);
+    const [name, x, y, width, height, , , alpha] = picture.mock.calls[0]!;
+    expect(frameInfo(name)).not.toBeNull();
+    expect([x, y, width, alpha]).toEqual([item.x, item.y, 2 * size, 1]);
+    expect(height).toBeGreaterThan(0);
+    picture.mockClear();
+    body({ ...item, clearedAt: 110, t: .1 }, sink);
+    expect(picture).not.toHaveBeenCalled();
+    showSheet(pack, slot, true);
+    body(item, sink);
+    expect(picture.mock.calls.map(c => c[0])).toEqual([stone]);
+  } finally {
+    door.leave('LA7.5');
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
 
 it('keeps the Blackwood block readable through frame loss, sheet loss and recovery', async () => {
   const door = openPacks();
