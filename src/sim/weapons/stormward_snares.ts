@@ -11,7 +11,7 @@
 // Projectile speed and pierce do nothing. A crit rolls for each foe of each snap, each bolt and each jump.
 import { proseNumber } from '../../data/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
+import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, ownList, row, send, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
@@ -151,7 +151,7 @@ function finishIron(f: Fire, fresh: Snare[]): void {
     const [removed] = old.snares.splice(at, 1);
     beat(iron, 'end', removed!, old.snares.length === 0);
   }
-  old.snares = spring(iron, old.snares, row(iron, 'damage'), row(iron, 'bleed_s'));
+  old.snares = spring(iron, old.snares);
   if (!old.snares.length) delete f.own['pendingIron'];
 }
 
@@ -161,12 +161,9 @@ function tick(f: Fire): void {
   dropOnCooldown(f, row(f, 'cooldown_s'), snares);
   finishIron(f, snares);
   const bolts = ownList<Bolt>(f.own, 'bolts');
-  // PICK (BALANCE-weapons.md l.1106, "Keeps from the Snares: ... Bleed"; the fusion's row sets no Bleed time,
-  // as the Comet Flail's sets no Rot time): the Snares' at their last rank. To undo: what `bleedS` reads.
-  const bleedS = nums('w_snares_bleed_s').at(-1)!;
   // The snaps of this tick first, then the bolts they call ("Each snap calls a bolt", l.1107): a snap never
   // spends the Shock of the bolt it called.
-  f.own['snares'] = spring(f, snares, row(f, 'snap_damage'), bleedS, (s) => call(f, s, bolts)) as Json;
+  f.own['snares'] = spring(f, snares, (s) => call(f, s, bolts)) as Json;
   for (const b of bolts) {
     if (f.now < b.until) {
       // For the scene (contract 3, W1): the bolt's strike circle while it is live. The snares' shapes are

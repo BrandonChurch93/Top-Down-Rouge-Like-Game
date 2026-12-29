@@ -9,6 +9,7 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { Enemy, Fixture } from '../../../src/sim/contract/index';
 import { DEG, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
+import { cards } from '../../../src/sim/cards/index';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { checkRows, checkTolerance, crowdReads, forward, rideStraight, rowSetting, run, settled, still, testEnemies, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
@@ -38,6 +39,37 @@ const bleedTick = (r: CheckRow, hits: number) =>
 
 /** The place of snare `i` of a base row's drop, as an offset from the knight at the drop. */
 const behind = (fx: Fixture, i: number) => -(first + i * gap) * forward(fx).x;
+
+it('keeps the armed snap and its painted reach through rank and relic picks', () => {
+  const r = base[0]!;
+  const fx = weaponFixture(ID, r.rank);
+  run(fx, armAt(fx) + 1);
+  const armed = fx.state.shapes!.find(sh => sh.weapon === ID && sh.phase === 'armed')!;
+  const x = behind(fx, 0);
+  for (const item of [ID, ID, ID, 'relic_grimoire', 'relic_whetstone']) cards.grant(fx.state, fx.ctx, item);
+  expect(fx.slot.rank).toBe(4);
+  expect(fx.state.build.derived.areaMult).toBeGreaterThan(1);
+  const on = still(fx, x, 0);
+  const beyond = still(fx, x, snapL(r) * (1 + fx.state.build.derived.areaMult) / 2);
+  const now = fx.state.clock.tick;
+  run(fx, 1);
+  expect(blows(fx).map(hit => hit.enemyId)).toEqual([on.id]);
+  expect(beyond.status['rootUntil']).toBeUndefined();
+  expect(on.status['rootUntil']).toBe(now + fx.ctx.ticks(rootS(r)));
+  expect(on.status['bleed']).toMatchObject([{ basis: damage(r), until: now + fx.ctx.ticks(bleedS(r)) }]);
+  expect(fx.state.shapes!.find(sh => sh.id === armed.id)).toMatchObject({
+    phase: 'live', shape: { kind: 'circle', r: snapL(r) },
+  });
+  const next = base[3]!;
+  const reach = snapL(next) * fx.state.build.derived.areaMult;
+  for (let i = 0; i < fx.ctx.ticks(cooldown(next)) + armAt(fx) && !beyond.status['rootUntil']; i++) run(fx, 1);
+  const caught = blows(fx).find(hit => hit.enemyId === beyond.id)!;
+  expect(beyond.status['rootUntil']).toBe(caught.tick + fx.ctx.ticks(rootS(next)));
+  expect(beyond.status['bleed']).toMatchObject([{
+    basis: damage(next) * fx.state.build.derived.damageMult, until: caught.tick + fx.ctx.ticks(bleedS(next)),
+  }]);
+  expect(fx.state.shapes!.find(sh => sh.weapon === ID && sh.phase === 'live')?.shape).toMatchObject({ r: reach });
+});
 
 /** The place of jaw `i` of the Maw's drop, as an offset from the knight. */
 function jaw(fx: Fixture, i: number, ring = planWord('w_snares_ring_L_evolved')): { x: number; y: number } {

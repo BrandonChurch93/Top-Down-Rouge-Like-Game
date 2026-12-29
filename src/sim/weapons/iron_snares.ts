@@ -9,7 +9,7 @@
 import { atan2, cos, sin } from '../../core/math';
 import type { Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addBleed, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, nameOf, num,
+  addBleed, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, nameOf, num, nums,
   ownList, ownNumber, periodS, push, root, row, rowHas, show, strikeProps, TURN,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -17,6 +17,7 @@ import { planWord, planWords } from './plan_words';
 import { sized } from './shapes';
 
 export interface Snare extends JsonObject {
+  placed: ReturnType<typeof placement>;
   x: number; y: number;
   /** The tick it arms, and the tick it vanishes when nothing has sprung it. */
   armAt: Tick; until: Tick;
@@ -24,6 +25,21 @@ export interface Snare extends JsonObject {
   sprungAt: Tick; bites: number; hit: number[];
   /** The tick it was dropped, and its own number for the scene (frame.ts, nameOf). */
   born: Tick; n: number;
+}
+
+// BALANCE-build, stat order: a trap keeps the row and gains it landed with.
+// A pending Iron trap in a Stormward slot still uses its own source form.
+function placement(f: Fire) {
+  const storm = f.id === 'stormward_snares';
+  return {
+    form: f.sourceForm ?? f.slot.form,
+    radius: sized(f, row(f, 'snap_radius_L')),
+    damage: row(f, storm ? 'snap_damage' : 'damage'), gain: f.d.damageMult,
+    rootS: row(f, 'root_s'),
+    // Stormward keeps the last base Bleed timer (BALANCE-weapons, l.1106).
+    bleedS: storm ? nums('w_snares_bleed_s').at(-1)! : row(f, 'bleed_s'),
+    bites: rowHas(f, 'bites') ? row(f, 'bites') : 1,
+  };
 }
 
 /** The places of one drop. */
@@ -117,14 +133,14 @@ export function drop(f: Fire, snares: Snare[]): void {
       beat(f, 'end', waiting[0]!, false);
       snares.splice(snares.indexOf(waiting[0]!), 1);
     }
-    snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [], born: f.now, n: nameOf(f) });
+    snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [], born: f.now, n: nameOf(f), placed: placement(f) });
   }
 }
 
 /** A live snap or bite: every foe in the snap radius once, the damage given, the row's root, and Bleed when it has a time. */
-function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
+function snap(f: Fire, s: Snare): void {
   const at: Vec = { x: s.x, y: s.y };
-  const radius = sized(f, row(f, 'snap_radius_L'));
+  const { radius, damage, gain, rootS, bleedS } = s.placed;
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => !s.hit.includes(b.id) && inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     s.hit.push(e.id);
@@ -132,9 +148,9 @@ function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
     // Throw the hit sparks out from the sprung iron, not from the departing rider.
     const arrowWay = f.id === 'iron_snares' && (e.pos.x !== at.x || e.pos.y !== at.y)
       ? atan2(e.pos.y - at.y, e.pos.x - at.x) : undefined;
-    const result = hit(f, e, damage, { from: at, area: true, arrowWay });
+    const result = hit(f, e, damage, { from: at, area: true, arrowWay, gain });
     // "a boss springs a snare like any foe and takes full damage; root becomes a short slow" (l.626): the frame's root.
-    root(f, e, row(f, 'root_s'));
+    root(f, e, rootS);
     if (bleedS > 0) addBleed(f, e, result.basis, bleedS, num('w_snares_bleed_stacks_per_hit'));
   }
 }
@@ -173,7 +189,7 @@ export function dropOnCooldown(f: Fire, cooldown: number, snares: Snare[]): void
 function tick(f: Fire): void {
   const snares = ownList<Snare>(f.own, 'snares');
   dropOnCooldown(f, row(f, 'cooldown_s'), snares);
-  f.own['snares'] = spring(f, snares, row(f, 'damage'), row(f, 'bleed_s')) as Json;
+  f.own['snares'] = spring(f, snares) as Json;
 }
 
 /**
@@ -181,19 +197,21 @@ function tick(f: Fire): void {
  * ones snap (the Maw pulls and bites). Returns the snares still alive; `sprung` is told of each snare on the
  * tick it springs, before its snap. A Bleed time of 0 lays no Bleed (a fusion's row with none).
  */
-export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number, sprung?: (s: Snare) => void): Snare[] {
-  const maw = rowHas(f, 'bites');
-  const bites = maw ? row(f, 'bites') : 1;
+export function spring(current: Fire, snares: Snare[], sprung?: (s: Snare) => void): Snare[] {
   // "a snap is live for 0.10 s" (l.134): the hit span of the row; a bite is a snap.
-  const live = f.ctx.ticks(num('w_snares_hit_s'));
-  const gap = maw ? f.ctx.ticks(num('w_snares_bite_gap_s_evolved')) : 0;
+  const live = current.ctx.ticks(num('w_snares_hit_s'));
   const trigger = num('w_snares_trigger_radius_L');
-  const pullTicks = maw ? f.ctx.ticks(planWord('w_snares_pull_s_evolved')) : 0;
   const kept: Snare[] = [];
   /** The unsprung snares whose time ran out on this tick: each sends the beat `end` once the tick's count is known. */
   const ended: Snare[] = [];
-  const snapRadius = sized(f, row(f, 'snap_radius_L'));
   for (const s of snares) {
+    // Older checkpoints lack the placement record. Adopt their row once.
+    const { form, bites, radius: snapRadius } = s.placed ??= placement(current);
+    const f = form === (current.sourceForm ?? current.slot.form) ? current :
+      { ...current, sourceForm: form, evolved: form === 'evolved' };
+    const maw = bites > 1;
+    const gap = maw ? f.ctx.ticks(num('w_snares_bite_gap_s_evolved')) : 0;
+    const pullTicks = maw ? f.ctx.ticks(planWord('w_snares_pull_s_evolved')) : 0;
     if (s.sprungAt < 0) {
       if (f.now >= s.until) {
         ended.push(s);
@@ -226,7 +244,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
       // The beat `bite` (game-plan/SOUND.md l.307, "each catch bites three times"): sent as each bite of the Maw begins.
       if (maw) beat(f, 'bite', s);
     }
-    if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
+    if (into < (s.bites - 1) * gap + live) snap(f, s);
     const stays = s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1;
     // For the scene: a sprung snare, live on its place until its last bite and its pull are through.
     show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, {
@@ -238,7 +256,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
   }
   // The beat `end` (game-plan/SOUND.md l.305, "A snare that was not sprung vanishes after 6 s"); `last` is
   // true on the one after which no snare of this weapon is on the field (contract 3, V8).
-  ended.forEach((s, i) => beat(f, 'end', s, kept.length === 0 && i === ended.length - 1));
+  ended.forEach((s, i) => beat({ ...current, sourceForm: s.placed.form }, 'end', s, kept.length === 0 && i === ended.length - 1));
   return kept;
 }
 
