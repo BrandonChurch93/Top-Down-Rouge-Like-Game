@@ -11,6 +11,23 @@ const queen = '/enemy_la3_bloodfen_mosquito_queen';
 const toad = '/enemy_la3_toadback_smuggler';
 const pole = '/enemy_la3_marsh_gas_ferryman';
 
+// The painted sac swings from below the wing in the tell to above it
+// in the strike. Pump only those segments, not the eye or the needle.
+function feedingSac(tell: boolean, pressure: number): PictureBend['pins'] {
+  const points = [];
+  const rows = tell ? [0, 68, 83, 109, 134, 149, 206] : [0, 15, 41, 69, 82, 206];
+  for (const y of rows) {
+    for (const x of [0, 36, 84, 118, 141, 320]) {
+      const weight = (x === 36 || x === 84 ? 1 : x === 118 ? .55 : 0) * pressure;
+      const active = tell ? y >= 83 && y <= 134 : y >= 15 && y <= 69;
+      const du = active && x === 36 ? -.026 * weight : 0;
+      const dv = active ? (y - (tell ? 109 : 41)) * .29 * weight / 206 : 0;
+      points.push({ u: x / 320, v: y / 206, du, dv });
+    }
+  }
+  return { columns: 6, points };
+}
+
 // The lock moves with the painted lid. Work in the original 320x292 cut,
 // before the rider's bend and facing; leave the eye, saddle and rear trunk fixed.
 export function strongbox(left: number, top: number, right: number, lift: number, pitch: number) {
@@ -101,8 +118,12 @@ export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
     } else if (card === 'S2' && air && (tell || strike)) {
       reach = 0; drop = tell ? 0.1 * load : -0.11 * kick;
     } else if (card === FEEDING_REACH && air && (tell || strike)) {
-      reach = tell ? -0.08 * load : 0.12 + 0.09 * kick;
-      drop = tell ? -0.06 * load : 0.08 * kick - 0.055 * Math.sin(4 * Math.PI * p);
+      pins = feedingSac(tell, tell ? load : .35 + .65 * Math.cos(4 * Math.PI * p));
+      // Translate the entire airborne thrust along the locked cone. A
+      // feet-anchored bend would leave the low needle tip behind the eye.
+      const thrust = (tell ? -.08 * load : .12) * h;
+      return { from: h, to: 0, pins,
+        dx: thrust * Math.cos(item.angle), dy: thrust * Math.sin(item.angle) };
     } else if (card === 'S3' && !air && (tell || strike || state === 'recovery')) {
       reach = tell ? -0.08 * load : strike ? 0.09 * kick : 0;
       drop = tell ? -0.09 * load : strike ? 0.14 * kick : -0.08 * p;
