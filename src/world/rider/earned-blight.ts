@@ -53,6 +53,13 @@ const drakePins: readonly (readonly [number, number, ScalePatch, ScalePatch, Sca
   [63,12,[54,32,-.88],[68,61,2.1],[55,89,1.5]],
 ];
 
+// MO7-1: eye centres in the cropped poses. On the rear the head pitches
+// independently of the body; keep MU9-4's cheek above the bridle.
+const boarEyes: readonly Offset[] = [
+  [102,24], [103,24], [104,24], [104,24], [104,23], [106,23],
+  [103,22], [103,24], [74,17], [49,17],
+];
+
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
   const patches = flanks[part];
@@ -87,6 +94,18 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
       stamp('fx-rings/spark', eyeX, eyeY, 8, 7, 0, .5, .5, 0x52ff26);
       return true;
     }
+  }
+  if (part === 'ride-mount_giant_boar' && rank === 3) {
+    const [x, y] = boarEyes[pose]!;
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      const tilt = rear ? (pose === 8 ? -.78 : -1.06) : 0;
+      const cx = x - 5 * Math.cos(tilt) - Math.sin(tilt);
+      const cy = y - 5 * Math.sin(tilt) + Math.cos(tilt);
+      stamp(skin, cx, cy, 10, 8, tilt + .24, .5, 44 / 87, 0xbaff62);
+    }
+    stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
+    stamp('fx-rings/spark', x, y, 8, 7, 0, .5, .5, 0x63ff26);
   }
   if (part === 'ride-mount_war_bear' && rank === 3) {
     const [ex, ey, fx, fy, turn] = bearPins[pose]!;
