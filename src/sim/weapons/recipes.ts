@@ -4,7 +4,7 @@
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { ticksOf } from '../contract/ticks';
-import { animScale, num } from './frame';
+import { animScale, num, nums } from './frame';
 import { relicHeld } from './stats';
 import { carryCurses } from './blight_curse';
 
@@ -153,9 +153,18 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const lance = carried(build, 'knight_lance')!;
     const shield = carried(build, 'iron_bulwark')!;
     const { startAt, nextAt, couched, hitIds, burst } = lance.own;
-    if (typeof startAt === 'number' && typeof nextAt === 'number' && nextAt > now) {
-      own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
-        hitIds: hitIds ?? [], burst: burst === true };
+    if (typeof nextAt === 'number' && nextAt > now) {
+      // Transfer the running clock on Collect, even after the hit span ends.
+      // Resume keeps nextAt but drops the cast; recover its period without reviving it.
+      const period = (seconds: number) => ticksOf(Math.max(num('cooldown_min_s'), seconds / build.derived.attackRateMult));
+      const beforeTicks = typeof startAt === 'number' && startAt <= now ? nextAt - startAt
+        : period(lance.form === 'evolved' ? num('w_lance_cooldown_s_evolved') : nums('w_lance_cooldown_s').at(-1)!);
+      const afterTicks = period(num('f_unbroken_cooldown_s'));
+      own['nextAt'] = now + Math.ceil((nextAt - now) * afterTicks / beforeTicks);
+      if (typeof startAt === 'number' && startAt <= now) {
+        own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
+          hitIds: hitIds ?? [], burst: burst === true };
+      }
     }
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
