@@ -103,7 +103,9 @@ const forkNow: ForkNow = { riders: [], planted: false, x: 0, y: 0, taut: 0 };
  * used again at its next call.
  */
 export function forkOf(fight: BossFight | null, now: number, share: number): ForkNow | null {
-  if (fight === null) return null;
+  // LA4.9 retains the final fight through the clear. Its planted coordinates
+  // outlive the sun-disc: neither a tether nor a snap can still tie to it.
+  if (fight === null || fight.stage === 'dead') return null;
   const fork = bagOf(fight.own[OUTRIDER_FORK_KEY]);
   const bag = bagOf(fight.own[WARLORD_KEY]);
   if (fork === null || bag === null) return null;

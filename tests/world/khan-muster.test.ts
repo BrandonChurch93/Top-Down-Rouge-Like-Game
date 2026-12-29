@@ -74,7 +74,9 @@ it('ties the fork and its snap to the moving sun-disc through Broken Flank and t
   check(false);
 });
 
-it.for([0, 1])('breaks the opposite flank when Outrider %i falls on arrival', (which, { onTestFinished }) => {
+it.for([
+  { level: 'LA4.4', which: 0 }, { level: 'LA4.4', which: 1 }, { level: 'LA4.9', which: 0 },
+] as const)('breaks the opposite flank when Outrider $which falls on arrival in $level', ({ level, which }, { onTestFinished }) => {
   const scene = new SceneModel();
   register('burst', 'outrider_ribbon', ANY, outriderRibbon());
   register('burst', 'outrider_snap', ANY, outriderSnap());
@@ -82,7 +84,7 @@ it.for([0, 1])('breaks the opposite flank when Outrider %i falls on arrival', (w
     unregister('burst', 'outrider_ribbon', ANY);
     unregister('burst', 'outrider_snap', ANY);
   });
-  const run = made('LA4.4', null);
+  const run = made(level, null);
   const { state, ctx } = run.sim;
   state.due.bossWarning = ctx.data.level(state.meta.start.level).fights.findIndex(f => f.card.includes('Sand-Khan'));
   run.modules.boss.warning(state, ctx);
@@ -117,6 +119,15 @@ it.for([0, 1])('breaks the opposite flank when Outrider %i falls on arrival', (w
     expect((guard.takenMult ?? 1) < 1).toBe(g.arm === arm);
     expect((guard.pausedUntil ?? 0) > state.clock.tick).toBe(g.arm !== arm);
   }
+  expect(warlordOwn(fight).planted).toBe(true);
+  const boss = state.enemies.find(e => e.id === fight.enemyId)!;
+  const beforeDeath = ctx.events.length;
+  expect(run.modules.boss.damage(state, ctx, boss, {
+    enemyId: boss.id, amount: boss.maxHp * 2, weapon: state.meta.start.loadout.starter, crit: false,
+  }).killed).toBe(true);
+  scene.tick(state, ctx.events.slice(beforeDeath));
+  expect(scene.list(state, .5).filter(r => r.look === 'outrider_ribbon' || r.look === 'outrider_snap')
+    .map(r => [r.look, r.id])).toEqual([]);
 });
 
 it('shatters only the loose ends when the paused second Outrider falls during Broken Flank', ({ onTestFinished }) => {
@@ -237,7 +248,11 @@ it.each(['Khan', 'last Outrider'])('shows guard and Sun-Disc Flare until the %s 
     if (target === 'Khan') {
       const boss = state.enemies.find(e => e.id === state.boss!.enemyId)!;
       const hit = { enemyId: boss.id, amount: boss.maxHp * 2, weapon: state.meta.start.loadout.starter, crit: false };
+      const beforeDeath = ctx.events.length;
       expect(run.modules.boss.damage(state, ctx, boss, hit).killed).toBe(true);
+      scene.tick(state, ctx.events.slice(beforeDeath));
+      expect(scene.list(state, .5).filter(r => r.look === 'outrider_ribbon' || r.look === 'outrider_snap')
+        .map(r => [r.look, r.id])).toEqual([]);
       scene.tick(state, step(run));
       expect(scene.list(state, 0).filter(r => r.look === 'outrider_ribbon' || r.emptyBanner).map(r => r.look)).toEqual([]);
       return;
