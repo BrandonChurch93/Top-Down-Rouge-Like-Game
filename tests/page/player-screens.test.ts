@@ -11,7 +11,7 @@ function stalled() {
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-it('shares the Level Up request across poses and a second Ride, even while the original script is silent', async () => {
+it('shares the Level Up request across poses and repeated lookups without a Back', async () => {
   vi.useFakeTimers();
   const screen = screenRequests();
   const first = stalled(), retry = stalled();
@@ -28,6 +28,53 @@ it('shares the Level Up request across poses and a second Ride, even while the o
   expect(await Promise.all([a, b])).toEqual(['ready', 'ready']);
   first.finish('old');
   expect(await load(first.load)).toBe('ready');
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it('retries a silent Level Up import on Ride after Back, not on Back or a passive lookup', async () => {
+  vi.useFakeTimers();
+  const failure = vi.fn(), screen = screenRequests(failure);
+  const first = stalled(), retry = stalled(), bars = stalled(), other = stalled();
+  const load = screen('./layouts-computer-level_up-hash.js', retry.load);
+  const original = load(first.load);
+  const ready = screen('./layouts-ride-bars-hash.js', retry.load)(bars.load);
+  screen.ride('start');
+  await vi.advanceTimersByTimeAsync(700);
+  screen.ride('back');
+  bars.finish('bars');
+  expect(await ready).toBe('bars');
+  const menu = screen('./map_settings-hash.js', retry.load)(other.load);
+  await vi.advanceTimersByTimeAsync(450);
+  expect(load(first.load)).toBe(original);
+  expect(retry.load).not.toHaveBeenCalled();
+  screen.ride('start');
+  expect(retry.load.mock.calls).toEqual([[1]]);
+  expect(load(first.load)).toBe(original);
+  other.finish('settings');
+  expect(await menu).toBe('settings');
+  screen.ride('back');
+  screen.ride('start');
+  first.fail(new Error('late original'));
+  await vi.advanceTimersByTimeAsync(12_000);
+  expect(retry.load).toHaveBeenCalledOnce();
+  retry.finish('hand');
+  expect(await original).toBe('hand');
+  expect(await load(first.load)).toBe('hand');
+  expect(failure).not.toHaveBeenCalled();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it('keeps the single retry deadline if Back and the next Ride straddle the timeout', async () => {
+  vi.useFakeTimers();
+  const screen = screenRequests(), first = stalled(), retry = stalled();
+  const load = screen('./map_level_up.js', retry.load);
+  const failed = expect(load(first.load)).rejects.toThrow('map_level_up');
+  screen.ride('back');
+  await vi.advanceTimersByTimeAsync(12_001);
+  screen.ride('start');
+  await vi.advanceTimersByTimeAsync(17_999);
+  await failed;
+  expect(retry.load.mock.calls).toEqual([[1]]);
   expect(vi.getTimerCount()).toBe(0);
 });
 
