@@ -3,6 +3,7 @@
 // V6 To the Gate a call of two Battering Rammers; V3 Pike Wall is his alone and is written here.
 // His order (I: V1, V1, V2. II: V3, V6, V2. III: V5, V2, V4), his fallback (V2), his signature (V4), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
+import { attackCard } from '../../../data/index';
 import type { Ctx, Vec } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
 import { laid, layLane, moment, sinkProps, spend, standProp } from './frame';
@@ -93,10 +94,14 @@ function pikeWall(code: string, heading: string): LordCard {
 
 export function vane(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
+  const ram = attackCard('behaviours', 'Ram, Telegraphed Charger');
   return {
     section,
     // "Two base Battering Rammers, cap two ... Post-call rest" (l.57), from the data's view of his fight.
     helpers: lordHelpers(ctx.data, section.land),
+    // V6 must leave room for the brake as well as the lane and charge.
+    // A late tell would be cut off and the Rammer frozen as Vane takes over.
+    helperAttackTicks: ctx.ticks(ram.tell_s!) + ctx.ticks(ram.strike_s!) + ctx.ticks(ram.recovery_s!),
     cards: {
       // PICK (V1 l.64 "A bright edge sweeps through the fill in the blade's direction" names no direction;
       // V5 l.108 "sweeps in the opposite direction to V1"): V1's blade crosses with the state's growing
