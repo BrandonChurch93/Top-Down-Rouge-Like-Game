@@ -636,15 +636,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
-  // Forge scenery shares the over/menu hold, including Defeat and Retry.
-  // Keep the actual controls mandatory and driven captures complete.
-  const forgeArt = new Set(behind && pages ? Object.entries(register.parts)
-    .filter(([key]) => key.startsWith('art.forge.'))
+  // The Forge and Stable backdrops can arrive after the controls.
+  // Keep mount bodies mandatory and driven captures complete.
+  const scenery = new Set(behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.'))
     .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
-    .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...forgeArt]) : []);
+    .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
@@ -709,7 +709,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
-      if (forgeArt.has(address) && (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
+      if (scenery.has(address) && (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
         void from.unload(address).catch(() => undefined);
         return;
       }
