@@ -134,7 +134,8 @@ function fly(frame: Fire, arrows: Arrow[]): void {
       // Remaining plus spent hits is the launch capacity, independent of the new weapon's row.
       hit(f, e, a.damage, {
         local: a.share * big, gain: a.gain, from, pierces: a.hits + a.taken.length > 1,
-        arrowWay: a.form === 'evolved' ? atan2(a.dy, a.dx) : undefined,
+        // The rider can retreat across the arrow's path before it strikes.
+        arrowWay: atan2(a.dy, a.dx),
       });
       // The row's Chill and Freeze, as the arrow took them at its release.
       if (a.chill > 0) addChill(f, e, a.chill);
