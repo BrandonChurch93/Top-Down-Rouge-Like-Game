@@ -24,8 +24,9 @@ const sockets = [
 export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const last = it.card === 'G8';
+  const courtLine = it.card === 'G2' && it.picture !== 2;
   const throughGlass = it.card === 'G6' && it.picture === 2;
-  if ((!last && !throughGlass && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
+  if ((!last && !courtLine && !throughGlass && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.stateSince === undefined || it.until === undefined) return;
@@ -55,6 +56,23 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
     const [px, py] = place(p), turn = rot + Math.atan2(Math.sin(angle), Math.sign(w) * Math.cos(angle));
     sink.add('diamond', px, py, (length + 9) * unit, (width + 5) * unit, turn, ink, 1);
     sink.add('diamond', px, py, length * unit, width * unit, turn, colour, 1);
+  }
+
+  // Mirror Court: the true wand alone grows a glass thorn along the
+  // locked bearing. Its root changes hands on the first veil's release;
+  // follow that cut, never the rider or the running floor spear.
+  if (courtLine) {
+    const [bx, by] = place(bud);
+    const p = t / duration;
+    const drive = quiet ? 1 : strike ? 1.35 - .95 * Math.min(1, 2 * p)
+      : .35 + .65 * Math.min(1, p * 1.5);
+    const length = 46 * unit * drive;
+    const ux = Math.cos(it.angle), uy = Math.sin(it.angle);
+    const cx = bx + .5 * length * ux, cy = by + .5 * length * uy;
+    sink.add('diamond', cx, cy, length + 8 * unit, 18 * unit, it.angle, ink, 1);
+    sink.add('diamond', cx, cy, length, 12 * unit, it.angle, 0x52777a, 1);
+    sink.add('diamond', cx - 2 * unit * uy, cy + 2 * unit * ux, length, 5 * unit, it.angle, 0xf0fffc, 1);
+    return;
   }
 
   // Thorn Through Glass: roll the light on the real mirror, then twist
