@@ -1084,7 +1084,13 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     }
     const loaded = await Promise.all(pendingCommon(need).map(async group => {
       try {
-        if (!await here.loaded.add(group, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
+        const count = countOf(SHARED, parts);
+        // A cold earned ride missed the Destrier's after-control warm.
+        // Decode its one download from kept bytes so a reset works offline.
+        if (group === EARNED_MOUNTS && need !== allCommon && typeof createImageBitmap === 'function') {
+          if (!await here.loaded.keep(group, count) || standing.get(SHARED) !== here) return false;
+        }
+        if (!await here.loaded.add(group, count) || standing.get(SHARED) !== here) return false;
         arrive(here, group);
         return true;
       } catch (e) {

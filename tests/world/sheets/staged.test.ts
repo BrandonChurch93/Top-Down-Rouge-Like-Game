@@ -395,8 +395,33 @@ describe('fresh Keep opening', () => {
     const same = boot.ask(level, undefined, false, structuredClone(mounted));
     expect(await Promise.all([first, second, same])).toEqual([false, true, true]);
     expect(frameInfo(earned)).not.toBeNull();
-    expect(loaded.filter(src => src.startsWith(mountsFile))).toHaveLength(1);
+    expect([...asked, ...loaded].filter(src => src.startsWith(mountsFile))).toHaveLength(1);
     expect(frameInfo('fx-mire/pool')).toBeNull();
+  });
+
+  it('restores a cold earned Giant Boar offline from its single ride download', async () => {
+    page(commonPack());
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const played = { ...firstRideStart(), firstRun: false };
+    const mounted = { ...played, loadout: { ...played.loadout, mount: 'mount_giant_boar' } };
+    expect(await boot.ask(level, undefined, false, mounted)).toBe(true);
+    expect(frameInfo('ride-mount_giant_boar/gallop-1')).not.toBeNull();
+    const sheet = door.sheets(level).find(s => fileOf(s) === mountsFile)!;
+    const source = (sheet as unknown as Sheet).source;
+    // The Pixi double, unlike the kept-byte decoder, supplies no bitmap.
+    source.resource ??= { of: mountsFile, close: () => {} };
+    source.update ??= () => {};
+    door.carded(sheet);
+    expect(source.resource.of).toBe('blank');
+    const offline = vi.fn(async () => new Response(null, { status: 503 }));
+    vi.stubGlobal('fetch', offline);
+    expect(await door.again()).toBe(true);
+    expect(offline).not.toHaveBeenCalled();
+    expect(source.resource?.of).toBe(mountsFile);
+    expect(decoded.filter(src => src === mountsFile)).toHaveLength(2);
+    expect([...asked, ...loaded].filter(src => src.startsWith(mountsFile))).toHaveLength(1);
   });
 
   it('retries a failed full-preload snare after cancelling Title and paints the armed trap', async () => {
