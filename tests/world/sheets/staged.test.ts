@@ -272,11 +272,15 @@ describe('fresh Keep opening', () => {
   });
 
   it('restores required courtyard geometry on Keep reuse and refuses a missing wall until retry', async () => {
+    const perimeter = Object.keys(json.frames).filter(key => key.startsWith('walls-la1/run_'));
+    expect(perimeter).toContain('walls-la1/run_left_0');
+    expect(new Set(perimeter.map(key => json.frames[key]!.sheet))).toEqual(new Set([courtyard]));
     page();
     const door = install(BASE, [SHARED, PACK]);
     expect(await door.enter(level, undefined, null, true)).toBe(true);
     expect(loaded).not.toContain(wallFile);
     expect(frameInfo(run)).toBeNull();
+    expect(frameInfo('walls-la1/run_left_0')).toBeNull();
     expect(frameInfo('walls-la1/ring_gate_barred')).not.toBeNull();
     expect(frameInfo('floor-la1/base')).not.toBeNull();
     beforeSheet = async src => { if (src === wallFile) throw Error('wall offline'); };
@@ -287,6 +291,7 @@ describe('fresh Keep opening', () => {
     expect(await door.enter('LA1.3')).toBe(true);
     expect(door.missing?.('LA1.3')).toEqual([]);
     expect(frameInfo(run)).not.toBeNull();
+    expect(frameInfo('walls-la1/run_left_0')).not.toBeNull();
     expect(sheetsOf(door.sheets('LA1.3'))).toContain(wallFile);
     expect(await door.enter('LA1.3')).toBe(true);
     expect(loaded.filter(url => url === wallFile)).toHaveLength(2);
