@@ -2603,8 +2603,13 @@ export class SceneModel {
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
-      // A Comet lob leaves the turning head after wind-up. Keep that point
-      // for the flight, not the moving rider or the next turn of the chain.
+      // A released Fireball keeps its origin even when Collect transfers
+      // the flying shot to Comet's slot and the rider turns away.
+      if (sh.weapon === FIREBALL_LOOK && sh.phase === SHAPE_TELL && !seen.fireballLaunch
+        && now >= sh.from + ticksOf(num('w_fireball_windup_s'))) {
+        seen.fireballLaunch = { ...state.rider.pos };
+      }
+      // A Comet lob leaves the turning head after wind-up.
       if (sh.weapon === COMET_LOOK && sh.phase === SHAPE_TELL && !seen.cometLaunch
         && now >= sh.from + ticksOf(num('w_fireball_windup_s'))) {
         const head = state.shapes.find(s => s.weapon === COMET_LOOK && s.slot === sh.slot
@@ -7479,7 +7484,10 @@ export class SceneModel {
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
-      if (seen?.cometLaunch && sh.phase === SHAPE_TELL) {
+      if (seen?.fireballLaunch && sh.phase === SHAPE_TELL) {
+        it.x2 = seen.fireballLaunch.x;
+        it.y2 = seen.fireballLaunch.y;
+      } else if (seen?.cometLaunch && sh.phase === SHAPE_TELL) {
         const launch = seen.cometLaunch;
         const head = launch.tick === now ? this.shapesSeen.get(launch.id) : undefined;
         it.x2 = launch.x - (head?.dx ?? 0) * (1 - a);
@@ -9130,6 +9138,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  fireballLaunch?: { x: number; y: number };
   cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
   glaiveBearing?: number;
