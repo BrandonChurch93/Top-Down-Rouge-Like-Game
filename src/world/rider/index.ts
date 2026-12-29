@@ -1417,8 +1417,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       wear.push(name);
     }
     // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
-    // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
-    // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
+    // on; '' where the item names none or none is cut. The brow sits in front of the mane (MU8-4), or
+    // Living Lightning covers the Winter Crown. The frost holds the union's one edge already
     // and wears none of its own. PICK: the gold light of a rise is not laid on the frost, which has no `rim-` frame.
     let frost = '';
     for (let rank = species ? 0 : frostRank(item); rank > 0 && frost === ''; rank--) {
@@ -1530,8 +1530,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (tail) lay(MOUNT, tail, dock, pose.tailRot);
       lay(basePart, baseKey, here, pose.turn);
       for (const key of wear) lay(MOUNT, key, here, pose.turn);
-      if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       if (mane) lay(MOUNT, mane, poll, maneRot);
+      if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
@@ -1572,8 +1572,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     if (tail) rig.push([MOUNT, tail, dock, pose.tailRot, tail === pose.tail]);
     rig.push([basePart, baseKey, here, pose.turn, !species]);
     for (const key of wear) rig.push([MOUNT, key, here, pose.turn, false]);
-    if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     if (mane) rig.push([MOUNT, mane, poll, maneRot, mane === pose.mane]);
+    if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);
     if (nearWing) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false]);
     if (halo) rig.push([MOUNT, halo[0], halo[1], halo[2], false]);
