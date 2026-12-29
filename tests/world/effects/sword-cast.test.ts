@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { asWorldItem, isKnight } from '../../../src/scenes/level/kinds';
+import { riderPainter } from '../../../src/world/rider';
 import type { WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -11,7 +14,9 @@ import { checkRows, still, weaponFixture } from '../../sim/weapons/helper';
 it('locks each sword side to its tell and carries Crimson Oath clockwise from its first hit despite a turn', () => {
   const rows = checkRows('greatsword');
   const arcs = [...settingNumbers('w_greatsword_arc_deg'), settingNumber('w_greatsword_arc_deg_evolved')];
-  const paint = greatswordCut(() => ({ wL: 2, hL: 2, ax: 0.5, ay: 0.5 }),
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const ride = riderPainter(k => frames[k]);
+  const paint = greatswordCut(k => frames[k],
     () => ({ brightness: 1, blood: false }), arcs, 1);
   const draws: Parameters<WorldSink['picture']>[] = [];
   const sink = { picture: (...args: Parameters<WorldSink['picture']>) => draws.push(args) } as unknown as WorldSink;
@@ -39,7 +44,8 @@ it('locks each sword side to its tell and carries Crimson Oath clockwise from it
       target.pos = { x: at.x + Math.cos(lock ?? 0), y: at.y + Math.sin(lock ?? 0) };
       weapons.fire(state, ctx);
       model.tick(state, ctx.takeEvents());
-      for (const item of model.list(state, 0)) {
+      const list = model.list(state, 0);
+      for (const item of list) {
         if (item.kind !== 'shape' || item.look !== 'greatsword' || item.endAt !== undefined) continue;
         const round = item.arc >= Math.PI - 1e-9;
         if (item.state === 'tell' && !round) {
@@ -51,7 +57,7 @@ it('locks each sword side to its tell and carries Crimson Oath clockwise from it
         draws.length = 0;
         paint(item, sink);
         const [name, x, y, w, h, rot] = draws[0]!;
-        expect([x, y, w]).toEqual([item.x, item.y, item.size * 2]);
+        expect([x, y, w]).toEqual([item.x, item.y, item.size * frames[name].wL]);
         if (!round) {
           expect(rot).toBe(lock);
           if (!sides.size && item.t === 0) expect(fx.hits.some(hit => hit.tick === state.clock.tick)).toBe(true);
@@ -69,6 +75,17 @@ it('locks each sword side to its tell and carries Crimson Oath clockwise from it
         // The actual art keys end 40%, 70%, 100% along the widest arc.
         const lead = ([0.4, 0.7, 1][key - 1]! - 0.5) * Math.max(...arcs) * Math.PI / 180;
         expect(rot + lead).toBeCloseTo(-Math.PI / 4 + item.t * 2 * Math.PI, 5);
+        const knight = asWorldItem(list.find(isKnight)!);
+        expect(knight.swordAim?.reach).toBe(1);
+        expect(Math.sin(knight.swordAim!.angle)).toBeCloseTo(Math.sin(rot + lead), 5);
+        const grips: string[] = [];
+        ride(knight, { now: state.clock.tick, add() {}, picture(key, _x, _y, width) {
+          if (key === 'rider/knight-greatsword') {
+            expect(Math.sign(width) * Math.cos(knight.swordAim!.angle)).toBeCloseTo(Math.cos(rot + lead), 5);
+            grips.push(key);
+          } else if (key === 'rider/lance-shaft') grips.push(key);
+        } });
+        expect(grips).toEqual(['rider/knight-greatsword']);
         finished = item.t === 1;
       }
       if (sides.size === 2 && (row.form === 'base' || finished)) break;
