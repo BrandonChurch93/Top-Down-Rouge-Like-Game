@@ -6,12 +6,14 @@ import { at, fightOf, rideTo, roleFixture, tick, until } from '../sim/boss/role-
 import { recorder } from './marks/raster';
 import { SceneModel } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
+import { installMarks } from '../../src/world/marks/index';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import pack from '../../public/assets/la4/pack.json';
 import { bossFixture, enter, rideTo as move, tick as advance, until as wait } from '../sim/boss/helpers';
 
 it('digs, disappears and breaches on the live ring, but takes the open cut when rushed', ({ onTestFinished }) => {
   const land = pack as unknown as PackJson;
+  installMarks();
   hold(land);
   onTestFinished(() => drop(land));
   const { level, fight } = fightOf('Runner', false, 4);
@@ -36,12 +38,40 @@ it('digs, disappears and breaches on the live ring, but takes the open cut when 
   expect(draw()).toEqual([base + '_tell', 'burrow']);
   wait(f, () => bag.inter?.name === SAND_PLUNGE_BREACH, 'dive');
   expect(draw()).toEqual(['', 'burrowWake']);
+  const ridge = () => {
+    const row = scene.list(f.state, 1).find(r => r.look === 'burrowWake')!;
+    const fallback = recorder();
+    paintBurrowWake(row, fallback.sink);
+    const sand = fallback.parts.filter(p => p.colour === 0xd6a161);
+    const { sink, parts } = recorder();
+    let placed = 0;
+    layItem(row, { ...sink, part(key, x, y, sx, sy, rot, _tint, alpha, ax, ay, _add, x0, y0, x1, y1) {
+      expect(key).toBe('floor-la4/grit_0');
+      const frame = land.frames[key]!;
+      expect([x0, x1].map(u => Math.round(frame.w * (ax! + (u - x) / sx)))).toEqual([28, 66]);
+      expect([y0, y1].map(v => Math.round(frame.h * (ay! + (v - y) / sy)))).toEqual([7, 45]);
+      const old = sand[placed++]!;
+      expect([x, y, rot, alpha]).toEqual([old.x, old.y, old.rot, old.alpha]);
+      expect(x1 - x0).toBeCloseTo(2 * old.sx);
+      expect(y1 - y0).toBeCloseTo(2 * old.sy);
+    } });
+    expect(placed).toBe(sand.length);
+    expect(parts).toEqual(fallback.parts.filter(p => p.colour !== 0xd6a161));
+    return placed;
+  };
+  expect(ridge()).toBe(1);
+  wait(f, () => f.state.clock.tick === bag.until - 1, 'end of travel');
+  scene.tick(f.state, f.ctx.takeEvents());
+  expect(ridge()).toBeGreaterThan(1);
   wait(f, () => f.state.hazards.some(h => h.attack === SAND_PLUNGE_BREACH && h.phase === 'live'), 'breach');
   expect(draw()).toEqual([base + '_strike', undefined]);
   dig();
   move(f, thief.pos);
   advance(f);
-  expect(draw()).toEqual([base + '_open', undefined]);
+  expect(draw()).toEqual([base + '_open', 'burrow']);
+  const folded = scene.list(f.state, 1);
+  expect(folded.find(r => r.look === 'burrow')?.sandPlunge).toBe('collapse');
+  expect(folded.some(r => r.look === 'burrowWake')).toBe(false);
 });
 
 it('moves from the dig to the locked breach while the buried body stays put, then clears on contact', () => {
