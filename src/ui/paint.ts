@@ -2797,6 +2797,18 @@ export class ScreenPainter {
     }
     if (texture === undefined) {
       if (!this.quiet) this.kit.ask?.(art.address, art.outfitTile);
+      // While turning, borrow only the other facing of this exact rider layer.
+      // Never retain a prior selection or request an extra cut.
+      if (art.oppositeRider) {
+        const facing = this.kit.texture(art.oppositeRider);
+        if (facing) {
+          const layer = art.wears ? this.dressedMount(facing, 'hart-rider', art.wears) : facing;
+          const rider = artSprite(layer, item.rect, false, undefined, facing);
+          rider.label = art.oppositeRider;
+          rider.alpha = item.alpha;
+          return mirrored(item.rect, 'h', [rider]);
+        }
+      }
       // Borrow the familiar rider, never another land. The real painting
       // replaces it on the kit's next stamp without changing the hit area.
       if (this.kit.resumeCard?.(art.address)) {
