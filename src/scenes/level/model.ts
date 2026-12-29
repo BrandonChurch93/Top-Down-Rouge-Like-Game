@@ -7270,7 +7270,7 @@ export class SceneModel {
       r.bowShot = mountedBowShot(state, a, this.bowRelease);
     }
     // The links draw behind the rider, but follow the finished pose of this same picture.
-    if (r.starterId === FLAIL_LOOK) {
+    if (r.starterId === FLAIL_LOOK || r.starterId === 'greatsword') {
       for (let i = underKnight; i < endOfWeapons; i++) {
         const it = this.pool[i]!;
         // Comet's thrown fireballs are circles too. Only the orbiting iron gets a chain.
