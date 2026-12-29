@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { hollowmoonDive } from './hollowmoon-dive';
 
 function ease(t: number) {
   const u = Math.min(1, Math.max(0, t));
@@ -47,6 +48,9 @@ export function bossBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;
   const elapsed = now - stateSince, t = elapsed / (until-stateSince);
+  if (look === 'enemy_la2_hollowmoon_owl' && hit && card === 'S1' &&
+      key === 'field-la2/enemy_la2_hollowmoon_owl' && w && h)
+    return hollowmoonDive(angle, elapsed, until - stateSince, w, h, rot);
   const load = ease(t*1.35), arc = Math.sin(Math.PI*t), settle = 1-ease(t);
   let from: number, to: number, reach: number, drop: number, cross = 0;
   if (look === 'enemy_la2_hollow_sentinel') {
