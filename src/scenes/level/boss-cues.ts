@@ -8,6 +8,7 @@ import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
+import { CRACKED_STEP_PLATES_KEY, platesOwn } from '../../sim/boss/breaker-la6';
 import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
@@ -43,6 +44,8 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  if (it.look === 'enemy_la6_basalt_behemoth' && fight.open && fight.own[CRACKED_STEP_PLATES_KEY] &&
+      platesOwn(fight).broke) it.armourBreak = true;
   if (it.card === 'W1' && it.state === 'strike' && it.look === 'enemy_la2_the_horned_warden' &&
       state.hazards.some(h => h.owner === 'boss' && h.ownerId === e.id && h.card === 'W1' &&
         h.phase === 'live' && (h.own['part'] === 'left' || h.own['part'] === 'right'))) {

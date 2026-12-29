@@ -5,6 +5,34 @@ import { FLAG } from '../sheets/words';
 const forge = 'enemy_la6_twin_forge_wardens';
 const pulse = ticksOf(.20); // LA6 card: the breath in the held opening.
 
+// Follow the lower lip of the near pauldron on both 297 × 320 open cuts.
+// Leave the Dread grate clear. The plates stay attached as the joint settles.
+const lip = [[31, 139], [47, 132], [63, 142], [78, 138], [92, 150], [111, 132]] as const;
+export function crackedShoulder(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (sink.now === undefined || item.stateSince === undefined || item.until === undefined) return;
+  const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+  if (!(t >= 0 && t < 1)) return;
+  const still = item.flags & FLAG.reduceMotion;
+  const gap = still ? 1 : 1 - .8 * ease((t - .8) / .2);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const ox = x + (bend?.dx ?? 0), oy = y + (bend?.dy ?? 0);
+  for (let i = 1; i < lip.length; i++) {
+    const [a, b] = lip[i-1]!, [u, v] = lip[i]!;
+    const dx = ((a + u) / 594 - .5) * w, dy = ((b + v) / 640 - 1) * h;
+    const px = ox + c*dx - s*dy, py = oy + s*dx + c*dy;
+    const du = (u-a)*w/297, dv = (v-b)*h/320;
+    const angle = rot + Math.atan2(dv, du), length = Math.hypot(du, dv);
+    sink.add('box', px, py, length + .018*h, .052*h*gap, angle, 0x1c1110, 1);
+    sink.add('box', px, py, length + .006*h, .021*h*gap, angle, 0xffc261, 1);
+    if (still || t >= .24) continue;
+    const p = 1 - (1 - t/.24) ** 2;
+    const ex = px + (.5 - i*.035)*w*(1-p), ey = py + h*(.52 - .06*(i%3))*(1-p);
+    sink.add('diamond', ex, ey, .044*h, .073*h, angle, 0x301815, 1-p);
+    sink.add('diamond', ex, ey, .028*h, .052*h, angle, 0xff9e2c, 1-p);
+  }
+}
+
 function ease(t: number): number {
   const p = Math.min(1, Math.max(0, t));
   return p*p*(3 - 2*p);

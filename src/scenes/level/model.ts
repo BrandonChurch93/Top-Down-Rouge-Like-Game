@@ -4495,6 +4495,7 @@ export class SceneModel {
     it.groove = undefined;
     it.thornTie = undefined;
     it.rackVent = undefined;
+    it.armourBreak = undefined;
     it.khanDisc = undefined;
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
