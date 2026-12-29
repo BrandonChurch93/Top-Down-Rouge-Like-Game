@@ -60,6 +60,21 @@ const boarEyes: readonly Offset[] = [
   [103,22], [103,24], [74,17], [49,17],
 ];
 
+// White Hart in ride-mounts. The cape hides the upper haunch; follow
+// the exposed thigh and foreleg below the cloth like the Stable's MU7 cut.
+const hartPins: readonly (readonly [number, number, ScalePatch, ScalePatch])[] = [
+  [93,47,[21,81,2.1],[65,78,.95]],
+  [89,49,[20,83,2.1],[65,82,.85]],
+  [119,50,[40,81,2.48],[90,82,.65]],
+  [118,48,[40,81,2.6],[92,83,.85]],
+  [98,47,[24,84,2.6],[69,82,1.4]],
+  [89,48,[19,85,2.25],[65,83,.88]],
+  [86,48,[20,94,2.04],[62,91,1.2]],
+  [92,49,[21,89,2.08],[63,86,1.25]],
+  [65,46,[21,131,2.05],[68,106,.05]],
+  [45,26,[19,126,2.1],[61,74,-.2]],
+];
+
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
   const patches = flanks[part];
@@ -76,6 +91,20 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   const pose = start + Number(key.slice(-1)) - 1;
   const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_ninth' && rank === 3) {
+    const [x, y, thigh, leg] = hartPins[pose]!;
+    stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
+    stamp('fx-rings/spark', x, y, 8, 7, 0, .5, .5, 0x63ff26);
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      const patch = ([u, v, slope]: ScalePatch, span: number) =>
+        stamp(skin, u, v, span, span * 87 / 108, slope + Math.atan2(52, 80), .5, 44 / 87, 0xaaff74);
+      patch(thigh, 19);
+      patch([thigh[0], thigh[1], thigh[2] + Math.PI - .68], 12);
+      patch(leg, 15);
+      return true;
+    }
+  }
   if (part === 'ride-mount_wingless_drake' && rank === 3) {
     const skin = 'mount-destrier/blight-3-horse-halt-1';
     if (frames(skin)) {
