@@ -152,6 +152,7 @@ function styles() {
   const rows = ['Fodder', 'Medium', 'Heavy', 'Elite', 'Boss', 'Lord'].map(name =>
     ({ r: bodyRadiusL(name), h: drawnLengthL(name) }));
   return {
+    giant: { r: bodyRadiusL('Giant'), h: drawnLengthL('Giant') },
     rows, edge: edgeAndShadow(), lines: eliteLines(), hit: reducedHitTint(), hz: stepHz(),
     arrival: ticksOf(settingNumber('arrival_grace_s')),
     flinch: ticksOf(settingNumber('boss_flinch_s')),
@@ -336,7 +337,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
   const dead = item.deadAt !== undefined;
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const boss = item.form === 'boss' || !!forge;
-  const big = boss || item.form === 'giant' || item.form === 'lord';
+  const giant = item.form === 'giant';
+  const big = boss || giant || item.form === 'lord';
   const lord = item.form === 'lord' || (!forge && item.form === 'boss' && item.size >= s.lordRadius);
   // Picture 2 on an ordinary boss means stronger, not a second phase.
   let anchor = frame;
@@ -391,7 +393,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
   // warns from its first tick (wind is still zero), including named veterans.
   if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
-      : boss || reinforcement || (targetable && ambushSnap(item)) ||
+      : boss || reinforcement || (targetable && (giant || ambushSnap(item))) ||
         ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
       // The rush braces the pine across the chest; a raised club warns of the slam.
@@ -404,7 +406,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       }
     }
   }
-  const row = s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
+  const row = giant ? s.giant : s.rows.find(v => v.r >= item.size) ?? s.rows[s.rows.length - 1]!;
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
   const crossing = item.glamour?.step && !dead && !held && !quiet && !item.state
@@ -427,7 +429,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
   const orbit = roaming && isFlier(item.look, elite);
   const free = roaming && !held && !quiet && item.heldSince === undefined;
   const bossBody = boss || lord;
-  const hitAt = bossBody ? item.flinchAt ?? item.hitAt : item.hitAt;
+  const hitAt = big ? item.flinchAt ?? item.hitAt : item.hitAt;
   const canReact = canAct && targetable && !quiet && item.heldSince === undefined &&
     item.state !== 'entry' && item.state !== 'break' && item.state !== 'dying';
   const hitAge = canReact && hitAt !== undefined ? now - hitAt : -1;
@@ -699,7 +701,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     ? sentinelRelease(phase) : undefined;
   if (takeoff) lift = takeoff.lift;
   const stroke = flight?.cycle ?? cycle ?? lastStroke ?? (item.huntStride ? paceCycle(item, now) : undefined);
-  if (!arrival && (takeoff?.folded || (stroke !== undefined && stroke < .5))) {
+  // Giants follow their own travel beat, not the regular's wave gait.
+  const giantStep = giant && !quiet && travelStride !== undefined && travelStride < 0;
+  if (!arrival && (takeoff?.folded || giantStep || (stroke !== undefined && stroke < .5))) {
     const next = key + '_stride';
     const cut = frameInfo(next);
     if (cut && cut.w > 0 && cut.h > 0) key = next;

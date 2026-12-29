@@ -98,7 +98,11 @@ export const lookFor: LookFor = (kind, look, form) => {
   // a thing with no painter whose line waits for its group's sheets: this asking is its sight (`sight`)
   if (found === null && owedLines !== 0) sight(kind, look, form);
   // A base-sheet cut may show while the dedicated group streams, never instead of it.
-  if (found === null && kind === 'enemy') return fieldPainter(look);
+  if (found === null && kind === 'enemy') {
+    // Borrow only the matching field cuts. Keep the giant's own identity for
+    // motion, facing, stream retries and the handoff to the dedicated group.
+    return fieldPainter(form === 'giant' ? look.replace(/^(enemy_la[2-8]_)giant_/, '$1') : look);
+  }
   return found;
 };
 
