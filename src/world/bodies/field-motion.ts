@@ -739,7 +739,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot, bend);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
-    if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key);
+    if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key, phase, quiet);
     if (item.arbiterAngles) paintArbiterAngles(item, sink, key, x + (bend?.dx ?? 0), y + (bend?.dy ?? 0), w, h, rot);
     if (item.wolfCount) paintWolfCount(item, sink, Math.abs(w), h);
     if (item.card === 'G4') paintTreantSeam(item, sink);
