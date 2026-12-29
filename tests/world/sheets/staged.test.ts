@@ -132,7 +132,12 @@ it.each([
       expect(frameInfo('walls-la7/braid')).not.toBeNull();
       expect(frameInfo('field-la7/lob-cap')).not.toBeNull();
     }
-    if (pack === 'la3') expect(frameInfo('floor-la3/boards_0')).not.toBeNull();
+    if (pack === 'la3') {
+      expect(frameInfo('floor-la3/boards_0')).not.toBeNull();
+      const deck = land.sheets[land.frames['floor-la3/deck']!.sheet]!;
+      expect([...asked, ...loaded]).not.toContain(BASE + 'la3/' + deck.file);
+      expect(frameInfo('floor-la3/deck')).toBeNull();
+    }
     for (const key of [`floor-${pack}/base`, `props-${pack}/small`, `walls-${pack}/gate`,
       `arena-${pack}/rim_0`, `field-${pack}/enemy_${pack}_${enemy}`]) {
       expect(frameInfo(key), key).not.toBeNull();
@@ -146,6 +151,10 @@ it.each([
     expect(door.missing?.(courtyard)).toContain(pack);
     expect(await door.enter(courtyard)).toBe(true);
     for (const key of runs) expect(frameInfo(key)).not.toBeNull();
+    if (pack === 'la3') {
+      expect(await door.enter('LA3.5')).toBe(true);
+      expect(frameInfo('floor-la3/deck')).not.toBeNull();
+    }
   } finally { leave(pack); }
 });
 
