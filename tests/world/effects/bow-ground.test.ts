@@ -4,6 +4,53 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { ARROW_PART_SETTING, arrowFlight, arrowPose } from '../../../src/world/effects/starters';
 import { hatchetGrip } from '../../../src/world/rider/index';
+import { solidCircle, wayForward } from '../../../src/sim/contract/index';
+import { partnerRelic } from '../../../src/sim/cards/pool';
+
+it('keeps Winter’s release facing when a barrier catches the lead arrow and the other two fly away', () => {
+  const data = buildData(), start = firstRideStart(data), bow = 'longbow';
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: bow } },
+    20261202, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies, field } = ctx.modules;
+  for (let rank = 1; rank < data.number('rank_cap'); rank++) cards.grant(state, ctx, bow);
+  cards.grant(state, ctx, partnerRelic(bow));
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  const scene = new SceneModel(), at = state.rider.pos;
+  for (const [dx, dy] of [[-2, 0], [4, -1], [4, 1]] as const) enemies.spawn(state, ctx, {
+    body: 'enemy_la1_boar_raider', form: 'regular', pos: { x: at.x + dx, y: at.y + dy }, hpMult: 1, hp: 500, slot: -1,
+  });
+  field.raise!(state, ctx, { shape: solidCircle(at.x - .6, at.y, .15), until: ctx.ticks(1), owner: 'enemies', stopsShots: true });
+  let released: number | undefined;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const { events } = sim.step([{ type: 'steer', x: released === undefined ? 0 : 1000, y: 0 }, { type: 'face', side: 1, x: 800, y: -600 }]);
+    scene.tick(state, events);
+    const arrows = state.shapes.filter(s => s.weapon === bow && s.flight);
+    if (!arrows.length) continue;
+    const rows = scene.list(state, 1);
+    const rider = rows.find(r => r.kind === 'rider')!;
+    expect(wayForward(state).y).toBeCloseTo(-.6);
+    if (released === undefined) {
+      expect(arrows).toHaveLength(3);
+      released = rider.bowShot!.angle;
+      expect(Math.cos(released)).toBeLessThan(0);
+    } else if (arrows.length === 2) {
+      expect(state.clock.tick - arrows[0]!.from).toBeLessThanOrEqual(2);
+      for (const arrow of arrows) {
+        const lane = arrow.shape;
+        if (lane.kind !== 'capsule') throw Error('Missing arrow lane');
+        expect(lane.x1).toBeGreaterThan(lane.x0);
+        const shot = rows.find(r => r.kind === 'shape' && r.id === arrow.id)!;
+        const pose = arrowPose({ ...shot, x: shot.x2, y: shot.y2, x2: shot.x, y2: shot.y },
+          pack.frames['fx-longbow/arrow'], data.number(ARROW_PART_SETTING));
+        expect(pose.rot).toBeCloseTo(Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0));
+      }
+      expect(rider.bowShot?.angle).toBe(released);
+      return;
+    }
+  }
+  throw Error('Lead arrow never separated from the volley');
+});
 
 it('looses from the mounted glove while riding away, reaching the real lane before the hit', () => {
   const data = buildData(), start = firstRideStart(data);

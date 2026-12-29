@@ -747,6 +747,7 @@ export class SceneModel {
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
+  private bowRelease?: { tick: number; angle: number } | undefined;
   /** Centre line touched by a reflected stone on this tick, including a bounce on release. */
   private readonly stoneRails = new Map<number, number>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
@@ -1611,6 +1612,7 @@ export class SceneModel {
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
+    this.bowRelease = undefined;
     this.stoneRails.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
@@ -2498,6 +2500,11 @@ export class SceneModel {
         seen.dx = it.x2 - it.x;
         seen.dy = it.y2 - it.y;
         it.angle = seen.dx || seen.dy ? Math.atan2(seen.dy, seen.dx) : heading;
+        // Capture the lead lane on the simulation tick, even when no frame is drawn.
+        // A barrier can remove that arrow before the release pose has settled.
+        if (sh.weapon === 'longbow' && sh.form === 'evolved' && sh.from === now && this.bowRelease?.tick !== now) {
+          this.bowRelease = { tick: now, angle: it.angle };
+        }
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
@@ -6067,7 +6074,7 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
-    if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a);
+    if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a, this.bowRelease);
     if (r.starterId === 'knight_lance') {
       r.lanceAngle = aimAngle(state);
       for (let i = underKnight; i < endOfWeapons; i++) {
@@ -8162,7 +8169,7 @@ function isLineFlash(it: DrawItem): boolean {
 /** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
 const VOLLEY_LOOK = 'cinder_hatchets';
 
-export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot'] {
+export function mountedBowShot(state: State, alpha: number, release?: { tick: number; angle: number }): DrawItem['bowShot'] {
   const slot = state.build.weapons.find(w => w.item === 'longbow' || w.item === 'the_wild_hunt');
   const own = slot?.own;
   const start = own?.['startAt'], next = own?.['nextAt'];
@@ -8184,6 +8191,9 @@ export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot']
     return { angle: dx || dy ? Math.atan2(dy, dx) : aimAngle(state), pull: clamp01((now + alpha - start) / span) };
   }
   // A cancelled draw has no flight. Older volleys cannot release a later draw.
+  if (slot?.item === 'longbow' && release && release.tick >= start && release.tick <= now && now - release.tick <= 2) {
+    return { angle: release.angle, pull: 0 };
+  }
   const arrow = state.shapes?.find(sh => sh.weapon === slot?.item && isArrowStep(sh) && sh.from >= start);
   if (arrow?.shape.kind !== 'capsule' || now - arrow.from > 2) return;
   const { x0, y0, x1, y1 } = arrow.shape;
