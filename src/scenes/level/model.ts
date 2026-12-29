@@ -7260,6 +7260,17 @@ export class SceneModel {
         const sense = seen?.sense ?? sweepSense(sh, aimAngle(state));
         r.swordFacing = seen?.swordFacing;
         const t = clamp01((now + a - sh.from) / Math.max(1, sh.until - sh.from));
+        // Crimson Oath's full sector is centred opposite its starting aim.
+        // Follow the painted edge from the first live tick, not the turning mount.
+        const round = seen?.firstAngle ?? roundAngle(sh);
+        if (sh.phase === SHAPE_LIVE && round !== undefined) {
+          const bearing = round - Math.PI + sense * t * 2 * Math.PI;
+          const x = Math.cos(bearing);
+          r.swordFacing = x < 0 ? -1 : 1;
+          r.swordAim = { angle: Math.atan2(Math.sin(bearing), Math.abs(x)), reach: 1 };
+          r.swordSweep = 0; // Keep the grip without adding the side cut's lean.
+          break;
+        }
         // Draw back on the tell, pass through guard, then settle before the next tell.
         r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
           : t < 2 / 3 ? -Math.cos(t * 1.5 * Math.PI) : Math.sin((1 - t) * 1.5 * Math.PI));
