@@ -12,7 +12,7 @@ import { WorldBoot } from '../../../src/app/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { makeBed } from '../../sim/director/driver';
-import { blankItem } from '../../../src/scenes/level/kinds';
+import { blankItem, FLAG } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
@@ -158,6 +158,89 @@ it.each([
       expect(frameInfo('floor-la3/deck')).not.toBeNull();
     }
   } finally { leave(pack); }
+});
+
+describe('Highdawn field sheets without a separate look', () => {
+  const land = JSON.parse(readFileSync(join(ROOT, 'public/assets/la8/pack.json'), 'utf8')) as PackJson;
+  const level = 'LA8.10';
+  const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
+  const file = (key: string) => BASE + 'la8/' + land.sheets[land.frames[key]!.sheet]!.file;
+  const open = base + '_open';
+  const start = { ...firstRideStart(), firstRun: false, level } as const;
+  const state = createSim(start, 5, 'computer', buildModules()).state;
+  const step = (door: WorldDoor, tick: number) =>
+    door.tend!(level, { ...state, clock: { ...state.clock, tick } }).map(fileOf);
+  const paint = () => {
+    const keys: string[] = [];
+    const archon = Object.assign(blankItem(), {
+      kind: 'enemy' as const, look: 'enemy_la8_the_dawn_archon', form: 'lord', size: 2, picture: 3, flags: FLAG.open,
+    });
+    layItem(archon, { now: 1, add: () => {}, picture: key => { keys.push(key); } });
+    return keys;
+  };
+  afterEach(() => { beforeSheet = undefined; leave('la8'); });
+
+  it('recovers the Archon opening during play after an interrupted load without another sighting', async () => {
+    page(shared, land);
+    const door = install(BASE, [SHARED, 'la8']);
+    let attempts = 0;
+    beforeSheet = async src => {
+      if (src.startsWith(file(open)) && ++attempts <= 2) throw Error('offline');
+    };
+    expect(await door.enter(level, undefined, null)).toBe(true);
+    expect(await door.enter(level, undefined, state)).toBe(true);
+    expect(frameInfo(open)).toBeNull();
+    expect(paint()).toContain(base);
+    step(door, 1);
+    await settle();
+    expect(attempts).toBe(2);
+    step(door, 2);
+    await settle();
+    expect(attempts).toBe(2);
+    step(door, 1 + ticksOf(1));
+    await settle();
+    expect(paint()).toContain(open);
+    expect(frame(open)).not.toBeNull();
+    const uploads = [2, 3, 4].flatMap(t => step(door, ticksOf(1) + t));
+    expect(uploads.filter(src => src.startsWith(file(open)))).toHaveLength(1);
+    expect(attempts).toBe(3);
+    expect(loaded.filter(src => src.startsWith(file(base)))).toHaveLength(1);
+  });
+
+  it('drops the in-flight Archon retry when the next ride no longer needs the finale', async () => {
+    page(shared, land);
+    const door = install(BASE, [SHARED, 'la8']);
+    const field = 'LA8.1';
+    const regular = createSim({ ...start, level: field }, 5, 'computer', buildModules()).state;
+    let attempts = 0;
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    beforeSheet = async src => {
+      if (!src.startsWith(file(open))) return;
+      if (++attempts === 1) throw Error('offline');
+      await gate;
+    };
+    try {
+      expect(await door.enter(field, undefined, regular)).toBe(true);
+      expect(attempts).toBe(0);
+      expect(await door.enter(level, undefined, null)).toBe(true);
+      expect(await door.enter(level, undefined, state)).toBe(true);
+      expect(attempts).toBe(1);
+      step(door, 1);
+      expect(attempts).toBe(2);
+      expect(await door.enter(field, undefined, regular)).toBe(true);
+      release();
+      await settle();
+      const uploads = door.tend!(field, { ...regular, clock: { ...regular.clock, tick: ticksOf(10) } });
+      await settle();
+      expect(uploads).toHaveLength(0);
+      expect(frameInfo(open)).toBeNull();
+      expect(attempts).toBe(2);
+      expect(await door.enter(level, undefined, state)).toBe(true);
+      expect(paint()).toContain(open);
+      expect(attempts).toBe(3);
+    } finally { release(); }
+  });
 });
 
 describe('fresh Keep opening', () => {
