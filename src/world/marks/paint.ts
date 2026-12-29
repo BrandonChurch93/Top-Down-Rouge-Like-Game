@@ -50,6 +50,7 @@ import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
 import { eliteContact } from './elite';
+import { orbitTell } from './chain-orbit';
 import { eliteCall } from './elite-calls';
 import { rankRaise as fairyRaise } from './rank-raise';
 import { cadence } from './cadence';
@@ -411,6 +412,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
   if (live && it?.rushLand && card.kind === 'lane') rush(it, sink);
   if (live && it?.card) eliteContact(it, card, sink);
+  if (!live && it?.form === 'tell' && it.card === 'Chain-Snare Orbit, Huntsman of the Glade' &&
+      card.kind === 'round' && card.hole > 0) {
+    orbitTell(sink, card.x, card.y, card.hole, card.r, it.flags & REDUCE_MOTION_BIT ? 0 : p);
+  }
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);

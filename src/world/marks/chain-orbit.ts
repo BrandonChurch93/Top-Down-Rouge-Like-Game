@@ -1,5 +1,20 @@
 import type { WorldSink } from '../../contracts/world';
 
+// Finish one revolution at the two leading links of the live sweep.
+export function orbitTell(sink: WorldSink, x: number, y: number, inner: number, outer: number, t: number): void {
+  const mid = (inner + outer) / 2;
+  const band = outer - inner;
+  if (!(inner > 0 && band > 0)) return;
+  for (let i = 0; i < 12; i++) {
+    const a = (t + i / 12) * 2 * Math.PI;
+    const px = x + mid * Math.cos(a), py = y + mid * Math.sin(a);
+    const lead = i % 6 === 0;
+    const length = band * (lead ? .37 : .24);
+    sink.add('box', px, py, length, .13 * band, a, 0x0b0913, 1);
+    sink.add('box', px, py, length - .06 * band, .07 * band, a, lead ? 0xfff2cb : 0xeee2d3, 1);
+  }
+}
+
 // The two broken chains sweep clockwise at hoof height. The separately
 // warned veteran snap is a disk and has no hollow orbit.
 export function chainOrbit(sink: WorldSink, x: number, y: number, inner: number, outer: number, t: number): void {
