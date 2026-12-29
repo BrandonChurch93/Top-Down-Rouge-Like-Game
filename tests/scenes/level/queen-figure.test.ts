@@ -109,19 +109,32 @@ it('drops the empty Thorn Through Glass torso on the hit, then clears the Hunt o
     scene.tick(f.state, []);
     return scene.list(f.state, 1);
   };
-  const rows = draw();
-  const copy = rows.find(q => q.pale !== undefined && q.look === queen.body)!;
+  const pose = () => {
+    const copy = draw().find(q => q.pale !== undefined && q.look === queen.body)!;
+    let height = 0, wrist = -Infinity;
+    layItem(copy, { now: f.state.clock.tick, add() { throw new Error('false impact'); },
+      picture() { throw new Error('whole reflection'); },
+      part(_key, _x, y, _w, h, _rot, _tint, _alpha, _ax, _ay, _add, _left, top, _right, bottom) {
+        expect(bottom).toBeLessThan(y - .4 * h);
+        height = h;
+        if (bottom - top < .055 * h) wrist = Math.max(wrist, bottom);
+      } }, undefined, false, f.state);
+    return { height, wrist };
+  };
+  const start = pose();
+  ticks(f, queen.act!.until - f.state.clock.tick - 1);
+  const lowered = pose();
+  expect(lowered.wrist).toBeGreaterThan(start.wrist + .05 * start.height);
+  untilStep(f, 'strike', 'G6');
+  ticks(f, Math.floor((queen.act!.until - f.state.clock.tick) / 2));
+  expect(pose().height).toBeLessThan(.8 * lowered.height);
   const hounds = f.state.enemies.filter(e => e.form === 'helper' && !e.gone);
   expect(hounds).toHaveLength(2);
-  const parts: string[] = [];
-  layItem(copy, { now: f.state.clock.tick, add() {}, picture() { parts.push('whole'); },
-    part(_key, _x, y, _w, h, _rot, _tint, _alpha, _ax, _ay, _add, _left, _top, _right, bottom) {
-      expect(bottom).toBeLessThan(y - .4 * h);
-      parts.push('torso');
-    } }, undefined, false, f.state);
+  const line = hazards(f)[0]!;
   expect(hit(f, 1).dealt).toBeGreaterThan(0);
   expect(fight.figures).toBeUndefined();
-  expect(new Set(parts)).toEqual(new Set(['torso']));
+  expect(draw().some(q => q.pale !== undefined && q.look === queen.body)).toBe(false);
+  expect(line.phase).toBe('live');
   expect(hazards(f)).toHaveLength(1);
   expect(queen.targetable).toBe(true);
   toGate(f);
