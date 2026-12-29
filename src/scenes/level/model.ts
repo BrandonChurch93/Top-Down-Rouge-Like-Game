@@ -31,6 +31,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { sideBladeAt } from '../../world/effects/greatsword';
+import { mealLabel } from '../../world/effects/rings';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
 import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
@@ -1035,6 +1036,7 @@ export class SceneModel {
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
   private listNow = 0;
   private facingMarkAngle = 0;
+  private mealBox: LaidBox | undefined;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
   private readonly sweepLights: DrawItem[] = [];
@@ -5483,6 +5485,7 @@ export class SceneModel {
     // those two do NOT take it. They say whether there is a bar at all, not where; and rule 7 has the mark
     // "always" point where the forward weapons strike. To undo: `this.mountBarOn &&` before the rule's call.
     this.facingMarkAngle = 0;
+    this.mealBox = undefined;
     if (FACING_MARK && !this.mountBarHidden(state)) {
       const facingPainter = lookFor('warning', FACING_MARK_LOOK, '');
       if (facingPainter !== null && facingPainter !== lookFor('warning', '', '')) {
@@ -7981,6 +7984,18 @@ export class SceneModel {
       // Where the stack laid it at its birth (stackNumbers), before the strip's push.
       it.x += fx.ox;
       it.y += fx.oy;
+      // A meal can arrive one tick after the sword's numbers were stacked.
+      // Keep the receipt by the saddle; lift only ink that would cross it.
+      const meal = this.mealBox;
+      if (meal) {
+        const pointL = this.pointLOf(cam);
+        const top = meal.y0 - NUMBER_CLEAR_PX * pointL / this.screenPxPerPt;
+        const box = laidBoxOf(it, pointL, this.figuresPt, this.figureBox);
+        if (box && it.x + box.x1 > meal.x0 && it.x + box.x0 < meal.x1 &&
+            it.y + box.y0 < meal.y1 && it.y + box.y1 > top) {
+          it.y = top - box.y1;
+        }
+      }
       this.keepUnder(state, it, cam, fx);
     }
 
@@ -9989,7 +10004,13 @@ export class SceneModel {
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
-    it.angle = fx.kind === 'ring' && fx.look === 'heal' && fx.value > 0 ? this.facingMarkAngle : fx.angle;
+    it.angle = fx.angle;
+    if (fx.kind === 'ring' && fx.look === 'heal' && fx.value > 0) {
+      it.angle = this.facingMarkAngle;
+      const { x, y } = mealLabel(it), h = it.size;
+      this.mealBox = { x0: x - .35 * h, x1: x + (.7 * String(it.value).length + .35) * h,
+        y0: y - .5 * h, y1: y + .5 * h };
+    }
     if (fx.contactR) {
       // Keep the feet as the depth sort point. Put the glint on the near
       // shoulder, with less vertical travel on the foreshortened chest.
