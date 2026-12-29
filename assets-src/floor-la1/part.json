@@ -21,6 +21,7 @@
       "alone": true,
       "opaque": true,
       "repeat": true,
+      "lossy": 98,
       "from": "original/floor_base_t9.png"
     },
     {
