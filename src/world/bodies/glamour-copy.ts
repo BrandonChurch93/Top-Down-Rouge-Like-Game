@@ -1,4 +1,5 @@
-import type { WorldSink } from '../../contracts/world';
+import type { WorldPainter, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
 import { enemyById } from '../../sim/contract/state';
 import { ticksOf } from '../../sim/contract/ticks';
 import type { State } from '../../sim/contract/types';
@@ -64,6 +65,24 @@ export interface GlamourCopy {
   step: boolean;
   stepLength?: number;
 }
+
+export const GLAMOUR_POP = 'glamourPop';
+
+/** Broken pieces of the copy's two thread colours, never a solid silhouette or hit ring. */
+export const glamourPop: WorldPainter = (it, sink) => {
+  const t = it.t, r = it.size;
+  const p = it.flags & FLAG.reduceMotion ? .4 : t;
+  const spread = Math.min(1, p * 3), curl = Math.max(0, Math.min(1, p * 3 - 1));
+  const fade = Math.min(1, (1 - t) * 3);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const x = it.x + side * r * (.28 + spread * .76 - curl * (.24 + i * .07));
+      const y = it.y + r * (-.85 + i * .44 + .53 * curl - .15 * spread);
+      sink.add('box', x, y, r * .49, Math.max(.022, (sink.pixelL ?? 0) * 1.35),
+        side * (-.65 + i * .41 + curl * 1.85), i === 1 ? 0xe3fffa : 0x86eee3, .92 * fade);
+    }
+  }
+};
 
 /** Only suppress the neutral circle for carriers whose painters supply their own contour. */
 export function glamourCopies(state: State, a: number): Map<number, GlamourCopy> | undefined {
