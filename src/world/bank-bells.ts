@@ -24,6 +24,9 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
   const reach = part ? x - part.pos.x : r - settingNumber('bellcaptain.bank.inset_L');
   const beat = bag.inter?.name === 'Empty-Bank Clapper' && !sign.rung ? bag.inter : null;
   const line = beat?.part === 'tell' ? beat.neutral.find(s => s.kind === 'capsule') : null;
+  // Only the first toll reserves an approach circle. Show where to ride
+  // during the toll, but keep the striker bronze until a hit can count.
+  const approach = beat?.part === 'tell' ? beat.neutral.find(s => s.kind === 'circle') : null;
   const tick = state.clock.tick;
   const open = part?.targetable && !sign.rung && tick < sign.window;
   for (const side of [-1, 1] as const) {
@@ -35,6 +38,7 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
     bell.flags = reduceMotion ? REDUCE_MOTION_BIT : 0;
     bell.t = 0;
     if (side === -1 && open) bell.form = 'open';
+    else if (approach?.kind === 'circle' && Math.sign(approach.x - x) === side) bell.form = 'approach';
     else if (side === -1 && sign.rung && fight.open) {
       bell.form = 'rung';
       bell.t = (tick - bag.from) / Math.max(1, bag.until - bag.from);
@@ -67,12 +71,12 @@ export const paintBankBell: WorldPainter = (it, sink) => {
       sink.add('box', it.x2 + dx*t, it.y2 + dy*t, .24, .043, a, NEUTRAL.inner, 1);
     }
   }
-  if (pale) {
+  if (pale || form === 'approach') {
     const r = settingNumber('bellcaptain.clapper.range_L');
     for (let i = 0; i < 16; i++) {
       const angle = i * Math.PI / 8;
       sink.add('sector', x, y, r+.05, r+.05, angle, NEUTRAL.outer, 1, .135, (r-.05)/(r+.05));
-      sink.add('sector', x, y, r+.022, r+.022, angle, NEUTRAL.inner, 1, .11, (r-.022)/(r+.022));
+      sink.add('sector', x, y, r+.022, r+.022, angle, NEUTRAL.inner, 1, pale ? .11 : .065, (r-.022)/(r+.022));
     }
   }
 
