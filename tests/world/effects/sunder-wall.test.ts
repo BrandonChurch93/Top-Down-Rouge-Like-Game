@@ -8,7 +8,7 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { lanceThrust } from '../../../src/world/effects/starters';
 import { riderPainter } from '../../../src/world/rider/index';
 
-it.each([false, true])('holds the paused Lance at the wall, then turns the entire Sunderlance jab once on return (already hit: %s)', alreadyHit => {
+it.each([false, true])('finishes the outward Lance at the wall before the first inward Sunderlance (already hit: %s)', alreadyHit => {
   const data = buildData(), start = firstRideStart(data);
   const sim = createSim({ ...start, firstRun: false, level: 'LA5.3',
     loadout: { ...start.loadout, starter: 'knight_lance' } }, 1, 'computer', buildModules());
@@ -74,16 +74,39 @@ it.each([false, true])('holds the paused Lance at the wall, then turns the entir
     step(input);
   };
   if (chest.stage === 'reveal') press({ type: 'skip' });
-  step(turn);
   check(1);
+  step(turn);
+  // During wind-up the resting shaft can follow the pointer. The paused
+  // lane itself stays outward; once live the painted shaft must agree too.
+  const heldLane = state.shapes.find(s => s.weapon === 'knight_lance' && s.shape.kind === 'capsule')!;
+  if (heldLane.shape.kind !== 'capsule') throw Error('Missing paused Lance');
+  expect(heldLane.shape.y1).toBeGreaterThan(heldLane.shape.y0);
+  if (heldLane.phase === 'live') check(1);
   press({ type: 'prompt', prompt: 'chestChoice', choice: lance.evolvedId });
   expect(state.clock.tick).toBe(held);
   expect(hits).toBe(alreadyHit ? 1 : 0);
   press({ type: 'prompt', prompt: 'chestCollect' });
   expect(state.build.weapons[0]!.form).toBe('evolved');
-  for (let i = 0; i < ctx.ticks(.4); i++) {
-    step(turn, { type: 'steer', x: 0, y: -1000 });
-    if (state.shapes.some(s => s.weapon === 'knight_lance')) check(-1);
+  // Hold against the wall and aim back across the rider. Collect changes
+  // the slot immediately, but the active jab still owns its original lane.
+  let previous: number | undefined;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    step(turn, { type: 'steer', x: 0, y: 1000 });
+    const lane = state.shapes.find(s => s.weapon === 'knight_lance' && s.phase === 'live' && s.shape.kind === 'capsule');
+    if (!lane) continue;
+    if (lane.form === 'base') {
+      previous ??= lane.id;
+      expect(lane.id).toBe(previous);
+      check(1);
+      expect(hits).toBe(alreadyHit ? 1 : 0);
+      continue;
+    }
+    expect(previous).toBeDefined();
+    expect(lane.form).toBe('evolved');
+    expect(lane.id).not.toBe(previous);
+    check(-1);
+    expect(hits).toBe(alreadyHit ? 2 : 1);
+    return;
   }
-  expect(hits).toBe(1);
+  throw Error('No new Sunderlance after the committed base jab');
 });
