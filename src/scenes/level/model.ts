@@ -6240,10 +6240,11 @@ export class SceneModel {
           it.hydraPursuit = lines;
         }
         // Keep the locked ray number even if a neighbouring glob has already hit.
-        if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M1' && act.state === 'strike' && archer) {
+        if (it.look === 'enemy_la3_fen_hydra_spawn' && (act.card === 'M1' || act.card === 'M2') && act.state === 'strike' && archer) {
+          const volley = act.card === 'M2' ? 'burst' : 'fan';
           const fan: NonNullable<DrawItem['hydraFan']>[number][] = [];
           for (const shot of archer.shots) {
-            if (shot.attack !== 'fan' || now < shot.liveAt || now >= shot.liveAt + 3) continue;
+            if (shot.attack !== volley || now < shot.liveAt || now >= shot.liveAt + 3) continue;
             const glob = state.hazards.find(h => h.id === shot.id && h.ownerId === e.id && isShot(h) && !seenSpent(h));
             const p = glob?.shape;
             if (p?.kind !== 'capsule' || glob?.flown === undefined) continue;
