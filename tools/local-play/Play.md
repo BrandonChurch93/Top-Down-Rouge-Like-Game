@@ -14,4 +14,5 @@ When finished, return to Terminal and press Control-C. To play again, double-cli
 
 - If Terminal can’t load Game/index.html or a script in Game/assets, extract the entire ZIP into a new folder. Don’t merge it with an older copy. Run Play Dusk Knight.command next to the newly extracted Game folder.
 - If another copy is running, pause any active ride in the old tab and choose Leave, then Save and Leave. Close that tab, press Control-C in the old launcher’s Terminal window, then double-click the new launcher.
+- If you already switched launchers with the old tab open, Try Again may still ask for the old files. Save and Leave any active ride before reloading. Close any duplicate game tab, keep the new launcher running, then press Command-R in the old tab and choose Resume for a saved ride. Don’t clear browser data.
 - If the address is busy, leave unrelated programs alone. Wait for the address to become available rather than changing the port, which would hide your saves.
