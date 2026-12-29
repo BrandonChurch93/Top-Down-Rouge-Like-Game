@@ -77,8 +77,8 @@ print "Leave this window open while playing. Press Control-C to stop.\n" if $ser
 system('/usr/bin/open', "http://$host/") if $^O eq 'darwin';
 exit 0 unless $server;
 
-sub serve {
-    my ($socket, $request) = @_;
+sub response {
+    my ($request) = @_;
     return unless $request =~ m{\AGET (/[^\s?]*)(\?retry=[1-9][0-9]*)? HTTP/1\.[01]\r\n};
     my ($path, $retry) = ($1, $2);
     # Interrupted Pixi loads need a fresh URL, not a different sheet on disk.
@@ -103,21 +103,22 @@ sub serve {
         my $tag = 'W/"' . Digest::SHA::sha256_hex(join ':', $launch, $path, @info[0,1,7,9,10]) . '"';
         $validator = "ETag: $tag\r\n";
         if ($request =~ /\r\nIf-None-Match: *\Q$tag\E\r\n/i) {
-            print $socket "HTTP/1.1 304 Not Modified\r\n$validator", "Cache-Control: no-cache\r\nConnection: close\r\n\r\n";
-            return 1;
+            return { pending => "HTTP/1.1 304 Not Modified\r\n$validator" . "Cache-Control: no-cache\r\nConnection: close\r\n\r\n" };
         }
     }
-    print $socket "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n$validator",
-        "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
-    while (read($in, my $block, 65536)) { print $socket $block or last; }
-    return 1;
+    my $head = "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n$validator"
+        . "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
+    return { pending => $head, file => $in };
 }
 
 # A browser may open speculative connections before it sends a request.
 my $clients = IO::Select->new($server);
-my %headers;
+my $writers = IO::Select->new();
+my (%headers, %replies);
 while (1) {
-    for my $client ($clients->can_read) {
+    my ($readable, $writable) = IO::Select->select($clients, $writers, undef);
+    next unless $readable;
+    for my $client (@$readable) {
         if ($client == $server) {
             my $new = $server->accept;
             $clients->add($new) if $new;
@@ -126,12 +127,31 @@ while (1) {
         if (sysread($client, my $chunk, 8192)) {
             $headers{$client} .= $chunk;
             next if length($headers{$client}) < 16384 && index($headers{$client}, "\r\n\r\n") < 0;
-            unless (serve($client, $headers{$client})) {
-                print $client "HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n";
-            }
+            $replies{$client} = response(delete $headers{$client}) ||
+                { pending => "HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n" };
+            $clients->remove($client);
+            $client->blocking(0);
+            $writers->add($client);
+            next;
         }
         delete $headers{$client};
         $clients->remove($client);
+        close $client;
+    }
+    # A suspended tab must not block the next launch. Keep at most one
+    # chunk per reader and resume short writes before reading more.
+    for my $client (@$writable) {
+        my $reply = $replies{$client};
+        if (length($reply->{pending}) || ($reply->{file} && read($reply->{file}, $reply->{pending}, 65536))) {
+            my $sent = syswrite($client, $reply->{pending});
+            next if !defined($sent) && ($!{EAGAIN} || $!{EWOULDBLOCK} || $!{EINTR});
+            if ($sent) {
+                substr($reply->{pending}, 0, $sent, '');
+                next if length($reply->{pending}) || $reply->{file};
+            }
+        }
+        delete $replies{$client};
+        $writers->remove($client);
         close $client;
     }
 }

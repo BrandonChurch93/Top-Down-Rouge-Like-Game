@@ -35,6 +35,11 @@ const CARDS: readonly string[] = views.landRuleAttacks.order;
 const bile = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const drain = ticksOf(enemyCardNumber(bile, 'Recovery', 'duration_s'));
 
+// The Toad's glob and its deposited pool share an attack name. Only the
+// pool prints a patch, and it keeps that identity even after the Toad dies.
+const bilePatch = (h: Hazard): boolean => h.mark?.kind === 'patch' && h.shape.kind === 'circle' &&
+  (h.card === bile || h.attack === 'Acid Glob and Puddle');
+
 /**
  * How many ticks a hazard's patch is listed on after its live time: its card's Recovery (above), 0 for
  * every hazard that is no such patch.
@@ -46,7 +51,7 @@ export function fadeTicksOf(h: Hazard): number {
     return ticksOf(eliteAttackNumber(card, 'glyphFade_s'));
   // The leech's reservation and site cooldown also name this card, but
   // only a deposited pool that ran its live interval can leave a stain.
-  if (card === bile && h.phase === 'live' && h.mark?.kind === 'patch' && h.shape.kind === 'circle') return drain;
+  if (h.phase === 'live' && bilePatch(h)) return drain;
   if (card === undefined || !CARDS.includes(card) || !isPlainNeutral(h)) return 0;
   const printed = printedOf(h);
   if (printed === null || markFamilyOf(printed.kind) !== MARK_PATCH) return 0;
@@ -71,7 +76,7 @@ function copyOf(h: Hazard): Hazard {
   const kept: Hazard = { ...h, shape: { ...h.shape }, own: {} };
   // The scene lists this copy only after expiry. Route it below live marks
   // as a harmless warning, never as a lingering damage rim or edge.
-  if (h.card === bile) { kept.raw = 0; kept.effect = 'none'; }
+  if (bilePatch(h)) { kept.card = bile; kept.raw = 0; kept.effect = 'none'; }
   if (h.mark !== undefined) kept.mark = { ...h.mark, shape: { ...h.mark.shape } };
   return kept;
 }
