@@ -163,8 +163,25 @@ export function plagueMire(book: FrameBook, settings: SettingsOf, facts: MireFac
     if (frame && facts.partRadiusL > 0) {
       const k = r / facts.partRadiusL;
       sink.picture(name, item.x, item.y, frame.wL * k, frame.hL * k, rot, WHITE, alpha, frame.ax, frame.ay, false);
+    } else if (book('fx-rot/stain')) {
+      // Common sheet only. Give each base pool its own purple lip, but
+      // keep the Fen solid right to the join, even as it draws back.
+      sink.add('disc', item.x, item.y, r, r, 0, fen ? paint.murk : paint.deep, alpha);
+      if (!fen) {
+        sink.add('disc', item.x, item.y, .96*r, .96*r, 0, 0xa551b4, alpha);
+        sink.add('disc', item.x, item.y, .89*r, .89*r, 0, paint.murk, alpha);
+      }
+      const width = (fen ? 1.96 : 1.76) * r;
+      sink.picture('fx-rot/stain', item.x, item.y, width, width, rot, WHITE, alpha, .5, .5, false);
+      // Sulphur flecks follow the eddy even on the beat when bubbles pop.
+      for (let i = 0; i < 3; i++) {
+        const a = rot + i * TURN / 3;
+        for (let j = 0; j < 3; j++) {
+          const t = a + .27*j, d = (.32 + .15*j)*r, s = (.047 - .012*j)*r;
+          sink.add('disc', item.x + d*Math.cos(t), item.y + d*Math.sin(t), s, s, 0, paint.pale, alpha);
+        }
+      }
     } else {
-      // no picture in the pack: a pool of code, the take's own murk
       sink.add('disc', item.x, item.y, r, r, 0, paint.murk, alpha);
     }
 
