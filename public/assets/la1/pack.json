@@ -6,10 +6,10 @@
  "sheets": [
   {
    "file": "la1-0.webp",
-   "width": 1848,
+   "width": 1996,
    "height": 2032,
-   "bytes": 4540334,
-   "sha256": "1c63dfb20cf9267918f1a931297df236e38a9e234818300c308140a22d2bb577"
+   "bytes": 4766410,
+   "sha256": "a59c95b7b3705b7b2424c7cc599c8ac96c0c8407a04b5ca394589fd98649b89b"
   },
   {
    "file": "la1-1.webp",
@@ -39070,6 +39070,286 @@
    "from": [
     "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png"
    ]
+  },
+  "first-la1/body-la1-castellan-vane/p1-guard-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1,
+   "w": 79,
+   "h": 111,
+   "wL": 1.712315,
+   "hL": 2.387849,
+   "ax": 0.518987,
+   "ay": 0.9969740000000001,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p1march.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-guard-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 114,
+   "w": 94,
+   "h": 94,
+   "wL": 2.015764,
+   "hL": 2.015764,
+   "ax": 0.422939,
+   "ay": 0.9946239999999998,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p2march.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/death-6": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 210,
+   "w": 131,
+   "h": 27,
+   "wL": 2.824959,
+   "hL": 0.570772,
+   "ax": 0.459079,
+   "ay": 0.987342,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3death-b.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p1-v1-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 239,
+   "w": 129,
+   "h": 101,
+   "wL": 2.785222,
+   "hL": 2.163875,
+   "ax": 0.792477,
+   "ay": 0.9966609999999999,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p1sweepmid.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p1-v1-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 342,
+   "w": 115,
+   "h": 104,
+   "wL": 2.478161,
+   "hL": 2.236125,
+   "ax": 0.399417,
+   "ay": 0.998384,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p1sweep.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p1-v2-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 448,
+   "w": 118,
+   "h": 100,
+   "wL": 2.550411,
+   "hL": 2.138588,
+   "ax": 0.29745,
+   "ay": 0.9966220000000001,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p1thrust.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p1-v2-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 550,
+   "w": 141,
+   "h": 92,
+   "wL": 3.0525450000000003,
+   "hL": 1.983251,
+   "ax": 0.23668599999999998,
+   "ay": 0.996357,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p1thrust.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-guard-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 644,
+   "w": 75,
+   "h": 75,
+   "wL": 1.618391,
+   "hL": 1.614778,
+   "ax": 0.441964,
+   "ay": 0.993289,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3march.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v2-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 721,
+   "w": 112,
+   "h": 88,
+   "wL": 2.4203610000000007,
+   "hL": 1.900164,
+   "ax": 0.27462699999999995,
+   "ay": 0.996198,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p2thrusttell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v2-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 811,
+   "w": 143,
+   "h": 94,
+   "wL": 3.0742199999999995,
+   "hL": 2.019376,
+   "ax": 0.23031700000000002,
+   "ay": 0.994633,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p2thrusttell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v3-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 907,
+   "w": 79,
+   "h": 112,
+   "wL": 1.70509,
+   "hL": 2.420361,
+   "ax": 0.5,
+   "ay": 0.9970150000000001,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p2seam.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v3-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1021,
+   "w": 82,
+   "h": 123,
+   "wL": 1.759278,
+   "hL": 2.640722,
+   "ax": 0.410678,
+   "ay": 0.9972640000000002,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p2pike.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v6-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1146,
+   "w": 107,
+   "h": 122,
+   "wL": 2.304762,
+   "hL": 2.633498,
+   "ax": 0.680251,
+   "ay": 0.995885,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p2bannertell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p2-v6-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1270,
+   "w": 100,
+   "h": 160,
+   "wL": 2.15665,
+   "hL": 3.446305,
+   "ax": 0.603015,
+   "ay": 0.997904,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p2bannerside.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v2-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1432,
+   "w": 93,
+   "h": 76,
+   "wL": 2.001314,
+   "hL": 1.632841,
+   "ax": 0.32852,
+   "ay": 0.995575,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v2-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1510,
+   "w": 109,
+   "h": 73,
+   "wL": 2.344499,
+   "hL": 1.560591,
+   "ax": 0.274268,
+   "ay": 0.99537,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3thrusttell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v4-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1585,
+   "w": 86,
+   "h": 66,
+   "wL": 1.849589,
+   "hL": 1.430542,
+   "ax": 0.345703,
+   "ay": 0.9924240000000001,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3lasttell.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v4-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1653,
+   "w": 88,
+   "h": 68,
+   "wL": 1.900164,
+   "hL": 1.459442,
+   "ax": 0.205323,
+   "ay": 0.9925740000000001,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p3last.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v5-strike-1": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1723,
+   "w": 85,
+   "h": 71,
+   "wL": 1.8351399999999998,
+   "hL": 1.531691,
+   "ax": 0.21259800000000004,
+   "ay": 0.995283,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3hook.png"
+   ]
+  },
+  "first-la1/body-la1-castellan-vane/p3-v5-tell-3": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 1796,
+   "w": 64,
+   "h": 86,
+   "wL": 1.379967,
+   "hL": 1.838752,
+   "ax": 0.497382,
+   "ay": 0.996071,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p3tells.png"
+   ]
   }
  },
  "looks": [
@@ -44531,5 +44811,5 @@
    "memoryBytes": 1235968
   }
  },
- "memoryBytes": 203743824
+ "memoryBytes": 204946768
 }
