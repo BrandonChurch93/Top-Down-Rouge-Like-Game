@@ -1,5 +1,24 @@
 import type { WorldSink } from '../../contracts/world';
 
+// Snowslide Stomp: the two shoulders of the moving front frame the
+// escape wedge. Size against the inner chord so even the rear corners
+// stay clear of the gap; the half diagonal stays inside the live band.
+export function snowslide(sink: WorldSink, x: number, y: number, inner: number, outer: number,
+  dir: number, half: number): void {
+  const mid = (outer + inner) / 2;
+  const depth = Math.min(.78, .88 * (outer - inner));
+  const count = 32, slice = half / count;
+  const width = Math.min(.88, 1.94 * (mid - depth / 2) * Math.tan(slice),
+    2 * Math.sqrt(outer ** 2 - (mid + depth / 2) ** 2));
+  for (let i = 0; i < count; i++) {
+    const a = dir + (2 * i + 1 - count) * slice;
+    const shoulder = i === 0 || i === count - 1;
+    const h = shoulder ? depth : Math.min(depth * .82, width * 1.34);
+    sink.picture('arena-la5/rim_' + ((i * 5) % 8), x + mid * Math.cos(a), y + mid * Math.sin(a),
+      width, h, a + Math.PI / 2, 0xffffff, 1, .5, .5);
+  }
+}
+
 // A broken lip of blue ice, with snow on the outward-facing tips.
 export function crestLA5(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
   if (!(span > 0) || !Number.isFinite(x + y + angle + span + t)) return;
