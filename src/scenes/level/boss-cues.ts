@@ -159,6 +159,13 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la7_deaths_head_moth' && it.state === 'perch' && fight.own.skylord) {
+    // The attack card is gone at touchdown. Keep the last pass's bearing
+    // until lift-off; the separate dust search faces its cloud instead.
+    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
+    it.angle = Math.atan2(y1 - y0, x1 - x0);
+    if (Math.abs(x1 - x0) > facingDeadShare() * Math.hypot(x1 - x0, y1 - y0)) it.facing = x1 < x0 ? -1 : 1;
+  }
   if (it.look === 'enemy_la7_deaths_head_moth' && it.state === 'beat') {
     // Search the cloud even if the rider crosses behind the landed wings.
     // Only the next Swoop gets a fresh aim.
