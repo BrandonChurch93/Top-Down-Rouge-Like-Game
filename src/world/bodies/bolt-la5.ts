@@ -53,6 +53,23 @@ export function boltBendLA5(item: WorldItem, sink: WorldSink, key: string,
   // Sink the outstretched arm, reach back for the next shaft, settle.
   // The strike cut persists briefly into recovery before the shaft returns.
   const lower = ease(beat*2);
-  return bend(78 + 57*lower, 45, (-.049 - .04*a - .034*b)*(1-c),
+  const recover = bend(78 + 57*lower, 45, (-.049 - .04*a - .034*b)*(1-c),
     (-.053 + .137*a - .103*b)*(1-c));
+  if (key !== base) return recover;
+
+  // The standing EN18-4 cut already holds the replacement javelin.
+  // Pull that shaft up from behind the fur shoulder during R2 rather
+  // than popping straight back to a fully armed throwing silhouette.
+  // Both tiers share the diagonal shaft and the grip at (65, 34).
+  const pull = 1 - b, tilt = -.32 * pull - .10 * (b-c);
+  const co = Math.cos(tilt), si = Math.sin(tilt);
+  const xs = [0, 47, 65, 80, 119, 155, 192];
+  const points = [0, 1, 2, 3].flatMap(row => xs.map(px => {
+    const py = row === 0 ? 0 : row === 1 ? 61 - px*.246 : row === 2 ? 92 : 192;
+    const dx = px-65, dy = py-34;
+    return { u: px/192, v: py/192,
+      du: row < 2 ? ((co-1)*dx - si*dy - 20*pull)/192 : 0,
+      dv: row < 2 ? (si*dx + (co-1)*dy + 9*pull - 9*(b-c))/192 : 0 };
+  }));
+  return { ...recover, pins: { columns: xs.length, points } };
 }
