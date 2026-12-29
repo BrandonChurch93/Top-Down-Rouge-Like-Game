@@ -17,7 +17,7 @@ import { paintRackVent } from '../mire-bomb';
 import { crackedShoulder, forgeBreath } from './vulnerable-la6';
 import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
-import { snagLink, unburdened } from '../chain-snag';
+import { latticeSwing, snagLink, unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
 import { rocTalons } from './release-la4';
 import { overturnedRoller, paintCinderHusk } from '../cinder-husk';
@@ -824,6 +824,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if ((openBoss && !dead && overturnedRoller(item, sink, key, x, y, w, h, tint, alpha)) ||
       (item.card === 'R8' && terraceWings(item, sink, key, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
+      (active && item.card === 'Bo3' && latticeSwing(item, sink, key, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
       (item.card === 'D3' && paintPharaohSeam(item, sink, key, x, y, w, h, rot, tint, alpha))) {

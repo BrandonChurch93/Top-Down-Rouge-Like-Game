@@ -1,10 +1,49 @@
 import { expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import { item } from './marks/raster';
 import type { WorldItem, WorldSink } from '../../src/contracts/world';
 import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { chainOf, snagOwn, snagTheChain } from '../../src/sim/boss/bombardier-la8';
 import { chainSnagOf, snagCenser, unburdened } from '../../src/world/chain-snag';
 import { FLAG } from '../../src/world/sheets/words';
-import { rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
+import { rideTo, roleFixture, tick, until, untilPhase } from '../sim/boss/role-helpers';
+
+it.each([false, true])('swings the painted Lattice bowl on compass fuse beats, not facing (Dread %s)', strong => {
+  const f = roleFixture(frame => bombardier(frame, [snagTheChain()]), 'Bombardier', strong, 8);
+  untilPhase(f, 'tell', 'ring');
+  const own = bombardierOwn(f.fight);
+  const look = 'enemy_la8_smoke_chain_bearer';
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const paint = fieldPainter(look)!;
+    const draw = (now: number, facing: 1 | -1, flags = 0) => {
+      const part = vi.fn(), add = vi.fn(), picture = vi.fn();
+      paint(item('enemy', { look, form: 'boss', size: f.body.radius, card: 'Bo3', picture: strong ? 2 : 1,
+        state: own.phase, stateSince: own.from, until: own.until, facing, flags }),
+      { now, part, add, picture } as unknown as WorldSink);
+      return { cuts: part.mock.calls, links: add.mock.calls.filter(c => c[0] === 'annulus'), picture };
+    };
+    const span = own.until - own.from;
+    for (const facing of [-1, 1] as const) {
+      for (let k = 0; k < 4; k++) {
+        const { cuts, links } = draw(own.from + Math.floor(k*span/4), facing);
+        expect(cuts).toHaveLength(3);
+        expect(cuts[2]![0]).toBe('field-la8' + (strong ? '-dread' : '') + '/' + look + '_tell');
+        const angle = links[0]![5];
+        expect(Math.cos(angle)).toBeCloseTo([0, 1, 0, -1][k]!);
+        expect(Math.sin(angle)).toBeCloseTo([-1, 0, 1, 0][k]!);
+      }
+      const reduced = draw(own.from, facing, FLAG.reduceMotion);
+      expect(reduced.cuts).toHaveLength(0);
+      expect(reduced.picture).toHaveBeenCalled();
+    }
+    untilPhase(f, 'strike', 'ring');
+    expect(draw(f.state.clock.tick, 1).cuts).toHaveLength(0);
+  } finally { drop(pack); }
+});
 
 it.each([false, true])('uses the real Bo2 segment and releases the prop on a snag (Dread %s)', strong => {
   const f = roleFixture(frame => bombardier(frame, [snagTheChain()]), 'Bombardier', strong, 8);
