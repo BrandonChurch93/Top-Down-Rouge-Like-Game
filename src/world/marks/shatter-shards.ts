@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { Hazard } from '../../sim/contract';
 import { settingNumber } from '../../data/settings';
 import { edgeAndShadow, iceBlock } from '../bodies/plan';
 import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
@@ -6,12 +7,43 @@ import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
 export const SHARD_DUST = 'shardDust';
 
+// Single Bolt has no printed line. Only the actual wall-clipped step of
+// the Rime Javelineer's throw supplies an end, never a pillar or a dodge.
+export function stoppedJavelin(h: Hazard): boolean {
+  return h.phase === 'live' && h.own['stopped'] === true && h.own['by'] === 'enemy_la5_rime_javelineer'
+    && h.attack === 'Single Bolt';
+}
+
+// EN18-4: split the crimson head and kick the broken haft back down
+// the incoming path. Neither the point nor the fragments fly onward.
+function breakJavelin(it: WorldItem, sink: WorldSink, settle: number, melt: number): void {
+  const { x, y, angle, size: r } = it;
+  const u = r * Math.cos(angle), v = r * Math.sin(angle);
+  const ink = 0x111626;
+  const back = 2.1 + .9 * settle;
+  const a = angle - .36 * settle;
+  sink.add('box', x - back * u, y - back * v, 2.7*r, .78*r, a, ink, melt);
+  sink.add('box', x - back * u, y - back * v, 2.4*r, .36*r, a, 0xd5b28a, melt);
+  for (const side of [-1, 1]) {
+    const d = .65 + (side < 0 ? 1.1 : .45) * settle;
+    const spread = side * (.38 + 1.1 * settle);
+    const px = x - d*u - spread*v, py = y - d*v + spread*u;
+    const tilt = angle + side * (.32 + settle);
+    sink.add('diamond', px, py, 1.62*r, 1.14*r, tilt, ink, melt);
+    sink.add('diamond', px, py, 1.22*r, .79*r, tilt, 0xcd2449, melt);
+    sink.add('diamond', px, py, .95*r, .24*r, tilt, 0xffebef, melt);
+  }
+  sink.add('diamond', x, y, 1.32*r, .9*r, angle, 0x375370, melt);
+  sink.add('diamond', x, y, .97*r, .51*r, angle, 0xe2f8ff, melt);
+}
+
 /** Harmless recovery: broken ice, never a closed rim or a lingering bolt. */
 export function shardDust(it: WorldItem, sink: WorldSink): void {
   const { x, y, size: r, t } = it;
   const ice = iceBlock();
   const settle = it.flags & REDUCE_MOTION_BIT ? 1 : Math.min(1, t * 1.5);
   const melt = Math.min(1, (1 - t) * 3);
+  if (it.state === 'javelin') return breakJavelin(it, sink, settle, melt);
   for (const side of [-1, 0, 1]) {
     const u = x + side * r * (.55 + .8 * settle);
     const v = y + r * (.35 * side - (side ? .55 : 1) * (1 - settle));
