@@ -43,6 +43,8 @@ export interface BossCues {
   digProgress?: number | undefined;
   /** The Chime Caller is recovering without a staff, not recalling an intact one. */
   chimeBroken?: true | undefined;
+  /** Last locked foot of the intact staff, after the final pulse unplants it. */
+  chimeRecall?: { x: number; y: number } | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
   /** A blow from the rider's current position can interrupt the Matriarch. */

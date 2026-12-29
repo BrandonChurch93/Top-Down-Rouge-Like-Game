@@ -635,7 +635,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const fallback = frameInfo(stand);
       if (fallback && fallback.w > 0 && fallback.h > 0) key = stand;
     }
-  } else if (tier && !tierResolved && !(veteran && !dead && (chimeReleased(item) || bareHalberd(item)))) {
+  } else if (tier && !tierResolved && !(veteran && !dead && (chimeReleased(item) || bareHalberd(item) ||
+      (item.chimeRecall && key.endsWith('_strike'))))) {
     const tierKey = key.replace('/', '-' + tier + '/');
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
