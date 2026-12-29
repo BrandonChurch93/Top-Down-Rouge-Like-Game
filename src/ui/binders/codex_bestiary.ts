@@ -7,7 +7,7 @@ import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
-import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
+import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters, settingNumber } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { growHead, growOwnWords, needOf, ownNeeds, panesOf, reachHead, saidBy, wordWidth, type Way } from '../own-words';
 import type { FrameIn, Picked } from '../own-words';
@@ -24,7 +24,7 @@ import { layPointedRules } from '../pointed-rule';
 export const screens = ['codex_bestiary'] as const;
 
 /** What the tab shows: the wallet, the bodies met, and how many of each were slain (none where no tally is known). */
-export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; escaped?: Readonly<Record<string, number>>; opened?: string; land?: string }
+export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; kills?: number; escaped?: Readonly<Record<string, number>>; opened?: string; land?: string }
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.193, "header 5 of
@@ -46,6 +46,7 @@ export function shownView(): BestiaryView {
 export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
   const { bestiary: tallies = {}, escaped } = account.records;
   return {
+    kills: account.records.achievements.achievement_slayer_of_hosts ?? 0,
     wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined && (tallies[id] !== 0 || !isRunner(id))), slain: { ...tallies },
     ...(escaped === undefined ? {} : { escaped }),
     ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
@@ -933,7 +934,43 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   if (was !== null && pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(tilesOf(elements)) - footWas;
   for (const [held, foot] of feet) if (typeof held.content_h === 'number') held.content_h += footIn(held) - foot;
   const tally = named(elements, 'count');
-  if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
+  if (tally !== null) {
+    tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
+    if (room && pane?.box && tally.box && view.kills !== undefined) {
+      // Meeting a body isn't a kill. Count each roster ID once, regardless
+      // of variants, lord phases or which land the player has filtered to.
+      const roster = new Set(bodyIds());
+      const slain = [...roster].filter(id => (view.slain[id] ?? 0) > 0).length;
+      const target = settingNumber('achievement_kill_total');
+      const kills = count(Math.min(view.kills, target)) + '/' + count(target);
+      const bodies = count(slain) + '/' + count(roster.size);
+      const x = pane.box[X]!, width = pane.box[W]!;
+      const y = tally.box[Y]!, height = tally.box[H]!;
+      const gap = Math.ceil(height / 6);
+      const size = (s: string) => Math.ceil(wordWidth(tally, room, s) ?? width) + height;
+      const met = view.met.length === slain ? '' : ' · ' + saidBy(tally);
+      const full = ['Slayer of Hosts ' + kills, 'Keeper of the Bestiary ' + bodies + met] as const;
+      const short = ['Slayer ' + kills, 'Keeper ' + bodies] as const;
+      const [left, right] = full.every(s => size(s) <= width) ? full : short;
+      const separate = met !== '' && right === short[1];
+      const stacked = size(left) + size(right) + gap > width;
+      const first = { ...tally, name: 'Slayer of Hosts' };
+      const w = stacked ? width : Math.floor((width - gap - size(left) - size(right)) / 2) + size(left);
+      first.box = [x, y, w, height];
+      setText(first, left);
+      const rows = Number(stacked) + Number(separate);
+      if (rows) {
+        pane.box[Y] = pane.box[Y]! + rows * (height + gap);
+        pane.box[H] = pane.box[H]! - rows * (height + gap);
+      }
+      if (separate) {
+        elements.push({ ...tally, name: 'Bodies met', box: [x, y + rows * (height + gap), width, height] });
+      }
+      tally.box = stacked ? [x, y + height + gap, width, height] : [x + w + gap, y, width - w - gap, height];
+      setText(tally, right);
+      elements.splice(elements.indexOf(tally), 0, first);
+    }
+  }
   return picked;
 }
 
