@@ -1,9 +1,10 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
-import { lordNumber } from '../../data/index';
+import { lordNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const monarch = 'enemy_la6_the_ashen_monarch';
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 const bellows = 'A3. Bellows Close, The Ashen Monarch';
 const outerOff = ticksOf(lordNumber(bellows, 'outerOff_s'));
 const innerOn = ticksOf(lordNumber(bellows, 'innerOn_s'));
@@ -17,6 +18,31 @@ const rebound = ticksOf(lordNumber('A6. Hung Chain, The Ashen Monarch', 'diskOff
 export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.look !== monarch || it.deadAt !== undefined || it.flags & (FLAG.open | FLAG.stunned | FLAG.leaving)) return;
+  if (it.state === 'break' && it.picture === 2 && !it.card && it.flags & FLAG.untargetable &&
+      key === 'field-la6/' + monarch + '_phase2' && it.stateSince !== undefined &&
+      it.until !== undefined && sink.now !== undefined && sink.now >= it.stateSince && sink.now < it.until) {
+    // Gate I: draw the slack between the raised fist and the lance grip
+    // tight across the breastplate. No links on the retired floor lane.
+    const age = sink.now - it.stateSince;
+    const pull = it.flags & FLAG.reduceMotion ? 1 : Math.min(1, age / (2*gateKey));
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const point = (t: number) => {
+      const u = (196 - 67*t - 160)*w/320;
+      const v = (12 + 58*t + 4*t*(1-t)*39*(1-pull) - 166)*h/166;
+      const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+      return { x: x + u*c - v*s + k*(bend?.dx ?? 0), y: y + u*s + v*c + k*(bend?.dy ?? 0) };
+    };
+    let a = point(0);
+    for (let i = 1; i <= 9; i++) {
+      const b = point(i/9), dx = b.x-a.x, dy = b.y-a.y;
+      const angle = Math.atan2(dy, dx), length = Math.hypot(dx, dy);
+      const px = (a.x+b.x)/2, py = (a.y+b.y)/2, width = h*(i%2 ? .052 : .035);
+      sink.add('box', px, py, length*1.2, width, angle, 0x20181a, 1);
+      sink.add('box', px, py, length*.91, width*.55, angle, i%2 ? 0xffc36e : 0xcb753a, 1);
+      a = b;
+    }
+    return;
+  }
   const tell = it.state === 'tell';
   if (!tell && it.state !== 'strike') return;
   const lance = it.card === 'A1';
