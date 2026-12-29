@@ -87,13 +87,18 @@ function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   const inReach = nearest(aimable(f.state), f.state.rider.pos, num('aim_reach_nearest_L')) !== undefined;
   if (cycle(f, cooldown, inReach)) f.own['landed'] = false;
-  const bolts = ownList<Bolt>(f.own, 'bolts');
   const startAt = ownNumber(f.own, 'startAt', -1);
   const scale = animScale(periodS(f, cooldown), num('w_bell_anim_s'));
   if (startAt >= 0 && f.own['landed'] === false && f.now >= startAt + f.ctx.ticks(num('w_bell_windup_s') * scale)) {
     f.own['landed'] = true;
-    land(f, bolts, num('w_bell_hit_s') * scale);
+    land(f, ownList<Bolt>(f.own, 'bolts'), num('w_bell_hit_s') * scale);
   }
+  finishBolts(f);
+}
+
+/** Resolve only strikes already launched, including jumps due after the circle fades. */
+export function finishBolts(f: Fire): boolean {
+  const bolts = ownList<Bolt>(f.own, 'bolts');
   // Quiver's hits on one foe in one peal (quiver_extra_same_target_cap): pairs of peal and foe.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
   // The strike circle, the row's hit with the build's Damage, the row's Shock and the chain's share and
@@ -126,8 +131,10 @@ function tick(f: Fire): void {
       jump(f, b);
     }
   }
-  f.own['bolts'] = bolts.filter((b) => f.now + 1 < b.until || b.jumpAt >= 0) as Json;
+  const remaining = bolts.filter((b) => f.now + 1 < b.until || b.jumpAt >= 0);
+  f.own['bolts'] = remaining;
   f.own['quiver'] = quiver as Json;
+  return remaining.length > 0;
 }
 
 export const thunderBell: WeaponDef = {

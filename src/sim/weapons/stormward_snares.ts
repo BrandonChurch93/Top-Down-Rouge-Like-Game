@@ -15,6 +15,7 @@ import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, n
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
+import { finishBolts } from './thunder_bell';
 import { sized } from './shapes';
 
 /** One bolt: one strike of LR78, with its own list of bodies hit. */
@@ -156,6 +157,12 @@ function finishIron(f: Fire, fresh: Snare[]): void {
 }
 
 function tick(f: Fire): void {
+  const bell = f.own['pendingBell'] as (JsonObject & { form: 'base' | 'evolved' }) | undefined;
+  if (bell) {
+    const active = finishBolts({ ...f, id: 'thunder_bell', key: 'bell', prefix: 'w', own: bell,
+      sourceForm: bell.form, evolved: bell.form === 'evolved' });
+    if (!active) delete f.own['pendingBell'];
+  }
   // The drop on its cooldown, at the end of the Snares' wind-up: the Snares' own, from this row's cooldown.
   const snares = ownList<Snare>(f.own, 'snares');
   dropOnCooldown(f, row(f, 'cooldown_s'), snares);

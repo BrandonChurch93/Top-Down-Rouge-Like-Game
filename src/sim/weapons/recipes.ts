@@ -216,6 +216,11 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const iron = carried(build, 'iron_snares')!;
     const snares = iron.own['snares'];
     if (Array.isArray(snares) && snares.length) own['pendingIron'] = { form: iron.form, snares };
+    const bell = carried(build, 'thunder_bell')!;
+    const { bolts, quiver, attackNo } = bell.own;
+    if (Array.isArray(bolts) && bolts.length) {
+      own['pendingBell'] = { form: bell.form, bolts, quiver: quiver ?? [], attackNo: attackNo ?? 0 };
+    }
   }
   build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
