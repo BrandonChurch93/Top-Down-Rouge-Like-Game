@@ -1115,15 +1115,18 @@ export const field: BuiltField = {
       // line up, read ages directly; retain the ID lookup for mixed fields.
       const aligned = own.flyGems.length === f.gems.length && f.gems.every((g, i) => g.id === own.flyGems[i]);
       const flying = aligned ? null : agesOf(own.flyGems, own.flyGemAge);
-      const stay: Gem[] = [];
-      const fly: number[] = [];
-      const ages: number[] = [];
+      // Compact a full Horn pull in place. Both write cursors stay at or
+      // behind the current read, preserving field order and unread ages.
+      const stay: Gem[] = aligned ? f.gems : [];
+      const fly: number[] = aligned ? own.flyGems : [];
+      const ages: number[] = aligned ? own.flyGemAge ?? [] : [];
+      let kept = 0, pulled = 0;
       let lastAge: number | undefined, distance = 0;
       for (let i = 0; i < f.gems.length; i++) {
         const g = f.gems[i]!;
         const age = flying ? flying.get(g.id) : own.flyGemAge?.[i] ?? 0;
         if (age === undefined && distSq(g.pos, at) > reachSq) {
-          stay.push(g);
+          stay[kept++] = g;
           continue;
         }
         const flown = age ?? 0;
@@ -1137,11 +1140,16 @@ export const field: BuiltField = {
           ctx.modules.cards.gainXp(state, ctx, g.xp, 'gem');
           ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: at.x, y: at.y }, size: g.tier });
         } else {
-          stay.push(g);
-          fly.push(g.id);
-          ages.push(flown + 1);
+          if (stay !== f.gems || kept !== i) {
+            stay[kept] = g;
+            fly[pulled] = g.id;
+          }
+          kept++;
+          ages[pulled++] = flown + 1;
         }
       }
+      stay.length = kept;
+      fly.length = ages.length = pulled;
       f.gems = stay;
       own.flyGems = fly;
       own.flyGemAge = ages;
