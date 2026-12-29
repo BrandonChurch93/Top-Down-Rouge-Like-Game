@@ -2,10 +2,11 @@ import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { paintNumbers } from '../../../src/world/marks/numbers';
-import { cardOf, widths } from '../../../src/world/marks/paint';
+import { cardOf, hazard, widths } from '../../../src/world/marks/paint';
 import { wealdStrike } from '../../../src/world/marks/strike-weald';
 import { at, enter, lordFixture, rideTo, ticks, toPhase, until, untilStep } from '../../sim/boss/lords/helpers';
-import { recorder, type Part } from './raster';
+import { inPart, recorder, type Part } from './raster';
+import { inShape } from '../../../src/sim/boss/lords/geometry';
 
 function contact(card: string, phase: number) {
   const f = lordFixture({ land: 2 });
@@ -63,4 +64,25 @@ it('keeps the split soil inside the moving W5 head, not its locked path', () => 
     }
     expect(draw({ ...mark, seen: 'spent' })).toEqual([]);
   }
+});
+
+it('clears the diagonal W5 crossing behind the split while warning of the road ahead', () => {
+  const { f, row } = contact('W5', 2);
+  const start = row().liveBox!;
+  const angle = Math.atan2(start.hy, start.hx);
+  expect(Math.abs(Math.sin(2*angle))).toBeGreaterThan(.1);
+  const crossing = at(start, angle, 1);
+  rideTo(f, at(crossing, angle + Math.PI/2, 1.5));
+  ticks(f, 16);
+  const mark = row();
+  const head = mark.liveBox!;
+  const ahead = at(head, angle, 1);
+  const live = f.state.hazards.find(h => h.id === mark.id)!;
+  if (live.phase !== 'live' || live.shape.kind !== 'box') throw Error('Expected the moving W5 front');
+  expect(inShape(live.shape, crossing, f.data.number('rider_hurt_radius_L'))).toBe(false);
+  const { sink, parts } = recorder(.02, f.state.clock.tick);
+  hazard(mark, sink);
+  const tint = parts.filter(p => p.colour === paintNumbers().palette.fill);
+  expect(tint.some(p => inPart(p, ahead.x, ahead.y))).toBe(true);
+  expect(tint.some(p => inPart(p, crossing.x, crossing.y))).toBe(false);
 });
