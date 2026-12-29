@@ -53,6 +53,7 @@ import { fieldArrival, fieldBend, fieldFall, fieldHit, fieldPace } from './field
 import { gaitOf, isFlier, paceCycle } from './pace-clock';
 import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
+import { forgePrimary, isForgePrimary } from './forge-primary';
 import { chariotCues, hostMace, hostRings, titanImpact } from './boss-la8';
 import { fuseLate } from './fuse-late';
 import { fuseWood } from './fuse-wood';
@@ -181,7 +182,8 @@ function forgeStand(base: string, item: WorldItem) {
   if (base !== 'field-la6/enemy_la6_twin_forge_wardens') return;
   const role = item.form === 'part' ? '_hammer' : item.form === 'boss' ? '_cannon' : null;
   if (!role) return;
-  const key = (item.picture === 2 ? base.replace('/', '-dread/') : base) + role;
+  const dread = item.picture === 2 && base.replace('/', '-dread/') + role;
+  const key = dread && frameInfo(dread) ? dread : base + role;
   const frame = frameInfo(key);
   if (frame && frame.w > 0 && frame.h > 0) return { key, frame };
 }
@@ -297,7 +299,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       const altitude = rising ? phase * 2 : (1 - phase) * 4;
       if (altitude >= 1) return;
       const base = item.picture === 2 ? key.replace('/', '-dread/') : key;
-      const pose = base + (rising ? '_tell' : '_strike');
+      // Only the middle of the flight is shadow-only. Resolve on each draw
+      // so a newly resident wing pose takes over at the current altitude.
+      const action = base + (rising ? '_tell' : '_strike');
+      const pose = frameInfo(action) ? action : frameInfo(base) ? base : key;
       const cut = frameInfo(pose);
       if (!cut) return;
       const scale = bodyLength / Math.max(cut.h, cut.w / 1.3);
@@ -949,6 +954,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
       }
     }
   }
+  const splitForge = isForgePrimary(item, key);
   if (item.forgeRim && !dead && !figure) {
     // Trace the actual mirrored, bent pose. The broken rim stays at the
     // boots, not at the centre of the other Warden's landing ring.
@@ -957,7 +963,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     const d = Math.max(.026, (sink.pixelL ?? 0) * 1.5);
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4, u = Math.cos(a), v = Math.sin(a);
-      sink.shapeOf?.(key, x + d*u, y + d*v, w, h, rot, gold, alpha * (bright ? 1 : .7), anchor.ax, anchor.ay, false, bend);
+      if (!splitForge) sink.shapeOf?.(key, x + d*u, y + d*v, w, h, rot, gold, alpha * (bright ? 1 : .7), anchor.ax, anchor.ay, false, bend);
       if (item.forgeRim !== 'blast') {
         const r = item.size;
         sink.add('box', item.x + r*u, item.y + .48*r*v, r*.32, d*1.6, Math.atan2(.48*u, -v), gold, alpha);
@@ -1030,7 +1036,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
   }
   if (item.snagRoot && openBoss && key.endsWith('_open'))
     snagLink(item.snagRoot, sink, x, y, w, h, rot);
-  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
+  // Never stamp the pair, including its hit silhouette, over each individual target.
+  if (!splitForge || !forgePrimary(item, sink, key, x, y, w, h, rot, tint, alpha))
+    sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   // EN17-2: the khopesh holds back while the sand tail spins up. Keep
   // the curls on the painted hem; regular Shell Snap has no floor mark.
   if (regular && !quiet && item.look === 'enemy_la4_sand_wraith' && item.card === 'Shell Snap, Splitter' &&
@@ -1115,7 +1123,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     if (item.wolfCount) paintWolfCount(item, sink, Math.abs(w), h);
     if (item.card === 'G4') paintTreantSeam(item, sink);
   }
-  if (!finale && item.flags & (FLAG.flash | FLAG.hitTint)) {
+  if (!finale && !splitForge && item.flags & (FLAG.flash | FLAG.hitTint)) {
     const hit = hitLookOf(sink.flashing, item.form);
     const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;
     if (hit !== 'none' && (!capped || item.hitAt === undefined || now - item.hitAt < s.hit.ticks)) {
