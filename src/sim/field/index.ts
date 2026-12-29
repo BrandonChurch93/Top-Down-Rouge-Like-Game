@@ -747,8 +747,13 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     // body carries and the cap not (BALANCE-build.md l.124).
     const pairs = ctx.data.numbers('keg_large_hit_by_class');
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
+    const { x, y, w, h } = state.view;
     for (const e of [...state.enemies]) {
-      if (e.gone || !e.targetable || !inView(state, e.pos, e.radius)) continue;
+      if (e.gone || !e.targetable) continue;
+      // At a viewport corner the body's bounding box can enter before its circle.
+      const dx = Math.max(0, Math.abs(e.pos.x - x) - w / 2);
+      const dy = Math.max(0, Math.abs(e.pos.y - y) - h / 2);
+      if (dx * dx + dy * dy > e.radius * e.radius) continue;
       // A part is never killed by a keg: it takes one hit, as the body that holds it would. A boss's part (the
       // Warchief's planted standard) is the boss's to a reader that sorts by form: "aimed at and hit like the
       // boss", and "boss.damage ... never removes the body by its health". Contract 3A3 (the Chime Caller's
