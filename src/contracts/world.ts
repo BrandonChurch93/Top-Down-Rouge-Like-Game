@@ -58,6 +58,7 @@ export interface BossCues {
   snagWindow?: number | undefined;
   /** Great Roc S2: the column is no longer in the claws. */
   drumOut?: boolean | undefined;
+  rocGust?: number | undefined;
   /** LA8: the statue head belongs to the falling or landed obstacle, not the carrier. */
   seraphHeadOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;

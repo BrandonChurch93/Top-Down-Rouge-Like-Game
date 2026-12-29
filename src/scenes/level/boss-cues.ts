@@ -45,6 +45,16 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  if (it.look === 'enemy_la4_great_roc' && e.id === fight.enemyId && fight.own[BUCK_THE_DOWNDRAFT_KEY]) {
+    const role = skylordOwn(fight), beat = role.inter, gust = downdraftOwn(fight);
+    if (beat?.name === BUCK_THE_DOWNDRAFT && gust.shown && !gust.bucked &&
+        (beat.part === 'tell' || beat.part === 'recovery')) {
+      // The first loop may hold the cone before either downstroke.
+      it.rocGust = beat.part === 'tell' ? 0 : progress(now, role);
+      it.angle = gust.dir;
+      if (Math.abs(Math.cos(gust.dir)) > facingDeadShare()) it.facing = Math.cos(gust.dir) < 0 ? -1 : 1;
+    }
+  }
   if (it.look === 'enemy_la1_powder_badger' && it.card === 'Bo1') {
     const lost = holdStillKept(fight)?.lost;
     if (lost !== undefined && lost >= 0) {

@@ -4549,6 +4549,7 @@ export class SceneModel {
     it.censerOut = undefined;
     it.snagWindow = undefined;
     it.drumOut = undefined;
+    it.rocGust = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
