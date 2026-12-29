@@ -675,6 +675,20 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     return;
   }
   if (item.thornTie && !dead && !figure) bowThread(item.thornTie, sink, key, x, y, w, h, rot, bend);
+  // The Archon's braced wing becomes loose marble, then only the ring remains.
+  // All six cuts share one foot anchor. Dissolve in place before each change;
+  // the dead handoff still owns the final ring's fade.
+  if (finale && !dead && !quiet && item.look === 'enemy_la8_the_dawn_archon' &&
+      (key.endsWith('_k4') || key.endsWith('_k5'))) {
+    const age = elapsed / s.finaleStep;
+    const u = clamp(2 * (age - Math.floor(age)) - 1);
+    if (u > 0) {
+      const share = u*u*(3 - 2*u);
+      const next = key.slice(0, -1) + (key.endsWith('_k4') ? '5' : '6');
+      sink.picture(next, x, y, w, h, rot, tint, alpha * share, anchor.ax, anchor.ay);
+      alpha *= 1 - share;
+    }
+  }
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
