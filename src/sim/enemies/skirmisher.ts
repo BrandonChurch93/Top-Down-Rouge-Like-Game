@@ -603,7 +603,7 @@ export const skirmisher: Hand = {
     // only the spear: shotsEnded requires a living caster for new shards.
     const thorn = e.body === 'enemy_la2_thorn_archer' && e.form === 'regular';
     const spear = e.body === 'enemy_la5_rime_javelineer' && e.form === 'regular';
-    const bolt = e.form === 'regular' && (e.body === 'enemy_la6_cinder_acolyte' ||
+    const bolt = e.form === 'regular' && (e.body === 'enemy_la1_brigand_crossbowman' || e.body === 'enemy_la6_cinder_acolyte' ||
       e.body === 'enemy_la7_will_o_wisp' || e.body === 'enemy_la8_choir_cantor');
     if ((thorn || spear || bolt || e.body === 'enemy_la4_sun_cult_archer') && e.hp === 0) {
       for (const h of state.hazards) {
