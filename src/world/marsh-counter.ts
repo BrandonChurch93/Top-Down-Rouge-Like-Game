@@ -1,5 +1,7 @@
 import type { WorldSink } from '../contracts/world';
+import { hypot } from '../core/math';
 import { settingNumber, settingWord } from '../data/index';
+import { bombardierOwn } from '../sim/boss/bombardier';
 import { FALSE_MOORINGS_KEY, mooringsOwn, type Pocket } from '../sim/boss/bombardier-la3';
 import type { State } from '../sim/contract/index';
 import { NEUTRAL } from './marks/numbers';
@@ -11,7 +13,7 @@ const hz = settingNumber('sim_step_hz');
 const turn = Math.PI * 2;
 
 /** Harmless until the role lays a real warning. Leave the whole disk unfilled. */
-function bubbles(sink: Ground, p: Pocket, time: number, width: number): void {
+function bubbles(sink: Ground, p: Pocket, time: number, width: number, touched: boolean): void {
   for (let i = 0; i < 12; i++) {
     const angle = turn * i / 12;
     sink.add('sector', p.x, p.y, radius, radius, angle, NEUTRAL.outer, 0.91, 0.166, 1 - width / radius);
@@ -21,11 +23,12 @@ function bubbles(sink: Ground, p: Pocket, time: number, width: number): void {
   for (let i = 0; i < 3; i++) {
     const a = turn * i / 3 + 0.5;
     const bob = Math.sin(time * 4 + a);
-    const x = p.x + Math.cos(a) * 0.23;
-    const y = p.y + Math.sin(a) * 0.16 - bob * 0.046;
-    const r = (i === 1 ? 0.16 : 0.105) * (1 + bob * 0.15);
+    const swell = touched ? 1.7 : 1;
+    const x = p.x + Math.cos(a) * 0.23 * swell;
+    const y = p.y + (Math.sin(a) * 0.16 - bob * 0.046) * swell;
+    const r = (i === 1 ? 0.16 : 0.105) * (1 + bob * 0.15) * swell;
     sink.add('disc', x, y, r + width * 0.24, r + width * 0.24, 0, NEUTRAL.outer, 0.93);
-    sink.add('disc', x, y, r, r, 0, 0x719c81, 0.92);
+    sink.add('disc', x, y, r, r, 0, touched ? 0xb3de4c : 0x719c81, 0.92);
     sink.add('disc', x - 0.28 * r, y - 0.35 * r, r * 0.32, r * 0.32, 0, NEUTRAL.inner, 1);
   }
 }
@@ -59,11 +62,17 @@ export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock' | '
   const fight = state.boss;
   if (fight?.stage !== 'fight' || !fight.ring || !fight.own[FALSE_MOORINGS_KEY]) return;
   const { pockets, link } = mooringsOwn(fight);
+  const blasts = bombardierOwn(fight).blasts;
   const now = sink.now ?? state.clock.tick;
   const still = state.options?.reduceMotion ?? (settingWord('reduce_motion') === 'on');
   const width = Math.min(0.15, Math.max(0.09, (sink.pointL ?? 0) * 4));
   for (const p of pockets) {
-    if (p.state === 'fresh') bubbles(sink, p, still ? 0 : now / hz, width);
+    if (p.state === 'fresh') {
+      // The painted safety margin can cross a lid without touching it.
+      // Match False Moorings' burst test, not the outset or the rolling lane.
+      const touched = blasts.some(b => hypot(p.x - b.x, p.y - b.y) <= b.r + radius);
+      bubbles(sink, p, still ? 0 : now / hz, width, touched);
+    }
     // A hit spends the one-shot ring immediately. Finish only its harmless
     // gas curl here; a still-live ring paints its own vent above the fill.
     if (p.state === 'vented' && p.id >= 0 && now >= p.liveAt && now < p.endAt &&
