@@ -27,6 +27,18 @@ it('keeps the painted load on the landing and roll, dimming only spent rack shel
     const skin = draw('keg_roll')[0]!;
     expect(skin).toMatchObject({ frame: 'field-la3/ferry_skin', x: 1 });
     expect(draw('keg_roll', Math.PI/2)[0]!.rot - skin.rot).toBeCloseTo(Math.PI/2);
+    for (const spent of [0, 1, 2]) {
+      const jars = draw('great_barrel', 0, spent);
+      expect(jars.map(p => p.frame)).toEqual(Array(6).fill('field-la3/ferry_jar'));
+      for (const row of [0, 1, 2]) {
+        const left = jars[row*2]!, right = jars[row*2+1]!;
+        expect(left.x).toBeLessThan(2);
+        expect(right.x).toBeGreaterThan(2);
+        expect(left.y).toBe(right.y);
+        if (row) expect(left.y).toBeGreaterThan(jars[row*2-2]!.y);
+        expect([left.tint, right.tint]).toEqual(Array(2).fill(row < spent ? 0x45453e : 0xffffff));
+      }
+    }
     hold(pack, ['field-dread']);
     for (const spent of [0, 1, 2]) {
       const rack = draw('great_barrel', 0, spent);

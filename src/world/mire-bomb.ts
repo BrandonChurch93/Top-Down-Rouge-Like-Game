@@ -103,13 +103,19 @@ function cage(s: WorldSink, x: number, y: number, r: number, t: number, until?: 
   for (let row = 0; row < 3; row++) {
     const cy = y - (1.9 - row*.73)*r;
     const shelf = shelves[row]!;
+    const tint = row < spent ? 0x45453e : 0xffffff;
     if (frameInfo(shelf)) {
       // Each pair is a separate cut so a spent fuse darkens its own glass only.
-      s.picture(shelf, x, cy, 1.53*r, .79*r, -.16, row < spent ? 0x45453e : 0xffffff, 1, .5, .5);
+      s.picture(shelf, x, cy, 1.53*r, .79*r, -.16, tint, 1, .5, .5);
       continue;
     }
     for (const side of [-1, 1]) {
       const cx = x + side*.365*r;
+      // Until the paired cut arrives, stand two resident jars between the rails.
+      if (frameInfo(bottle)) {
+        s.picture(bottle, cx, cy, .63*r, .59*r, -.29, tint, 1, .5, .5);
+        continue;
+      }
       s.add('box', cx, cy, .53*r, .54*r, 0, glass, 1);
       s.add('box', cx, cy - .29*r, .38*r, .09*r, 0, bronze, 1);
       if (row < spent) continue;
