@@ -37,6 +37,20 @@ const divide = 'R2. Divide the Terrace, The Dawn Archon';
 const crossOn = ticksOf(lordNumber(divide, 'on_s'));
 const crossTell = ticksOf(enemyCardNumber(divide, 'Tell', 'time_s'));
 const slabTell = ticksOf(enemyCardNumber(marble, 'Tell', 'time_s'));
+const breath = 'B3. Mire Breath, The Drowned Baron';
+const nearEnd = ticksOf(lordNumber(breath, 'nearEnd_s'));
+const farAt = ticksOf(enemyCardNumber(breath, 'Keys', 'time_s'));
+
+// Both rings lock together. Only the far one keeps filling while the near
+// jet hits and drains; use the actual lock, including any extended tell.
+function breathClock(it: DrawItem, h: Hazard, now?: number, from = h.tellAt): void {
+  if (h.own['part'] === 'near') it.endAt = h.liveAt + nearEnd;
+  if (h.own['part'] !== 'far') return;
+  it.liveAt = h.liveAt + farAt;
+  if (h.phase === 'tell' && now !== undefined && from !== undefined && from < it.liveAt) {
+    it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+  }
+}
 
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
@@ -68,8 +82,9 @@ function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
 }
 
 /** Read the same locked parts used by each strike. Never change the saved fight. */
-export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
+export function setLordMark(it: DrawItem, h: Hazard, now?: number, firstSeen?: number): void {
   it.lordMark = true;
+  if (h.card === 'B3' && h.shape.kind === 'circle') breathClock(it, h, now, h.tellAt ?? firstSeen);
   // The cast clock starts at wrist drop. Keep the sight closed during
   // descent, but time the impact and breaking ice from contact with snow.
   if (h.card === 'F2' && h.shape.kind === 'circle') {
