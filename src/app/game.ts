@@ -1151,23 +1151,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
-  /**
-   * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (src/ui/hud-top.ts `WHOLE`; the lead's ruling of Dec 6,
-   * 2026, 12:48 AM MT, (3)). The rules are told the window's view by a call that does not wait (src/app/core.ts
-   * `viewNow`: at the press that begins a ride, at a Text size or a window changed inside one), and the view is
-   * measured on the bars' layouts. So on a page by the clock:
-   * - no screen is laid, and so nothing pressed, until the bars of the window's family at the page's Text size
-   *   are held (`barsStand`, in `refresh`): they are the first part's, 11 files where all 132 were;
-   * - every other is asked for when the first screen stands, behind it with the rest of the kit (`kitHolds`),
-   *   and a ride's first step waits for them (`asksLand`), so inside a ride every bar is held, as before.
-   * A file that did not come is asked again on the forms' slowing clock (src/app/forms.ts `waitAfter`, PICK 1).
-   * A driven page holds every one before its `ready`, as it holds the kit whole.
-   * PICK (the ruling: "by family and text size"; it names no time for the others): the others come behind and
-   * are not left out, since the core tells the view of a Text size changed inside a ride at the change itself.
-   * To hold the window's own alone, that telling must wait for its layouts: a change of the core, a row of its own.
-   */
-  // A resize can change the required files before the first screen stands.
-  // Keep the old request (or its retry clock) for a turn back, not as a gate on the new view.
+  // Warm the current HUD in parallel with Title. Neither menus nor the
+  // press's artwork need the combat camera. Keep each family's retry clock
+  // across rotation; asksLand joins every layout before measuring the view.
   const barRequests = new Map<string, { coming: boolean; tries: number; left: number }>();
   function barsStand(): boolean {
     const family = core.layout().family;
@@ -1495,7 +1481,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let painted = 0;
   const asksLand = (level: string, control: string | null = null): void => {
     loadingThumbs.clear();
-    const start = core.wantedStart();
+    const start = core.wantedArt();
     // Resume can carry the original firstRun bit too; only Title Ride starts empty.
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
       start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
@@ -1582,19 +1568,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // a press of the player, so the clocks of the failed files are not waited for (src/app/forms.ts `again`); the
   // screen's next laying asks for them at once, and raises the plate again where they fail again.
   core.onFormAsk = () => forms.again();
-  /**
-   * A TOOL'S PRESS THAT BEGINS A RIDE WHILE THE REST OF A KIT IN TWO PARTS COMES (`pressControl`; the lead's order
-   * of Dec 6, 2026, 5:32 AM MT; MEASURED 5:40 AM MT on the built page, the computer's window: the tool's door
-   * began the first ride 345 ms after the press with 9 of the kit's 224 pictures come, and 73 files of the
-   * menus were asked in the ride). The ride begins when the kit is whole; it waits for no land, as a tool's
-   * press waits for none (the pick at `pressControl`), so from there it goes as from every menu after.
-   */
+  // Tool launches skip the land, not the real HUD measurements.
   const toolWaits = (): void => {
-    // The rest is cut short for the ride, as at a player's press (`asksLand`).
-    cutShort = true;
     const mine = ++landAsk;
-    const whole = (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined)
-      .then(() => { if (mine === landAsk) core.landAnswer(true); });
+    const rest = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
+    if (rest) cutShort = true;
+    const whole = Promise.all([rest, everyBar()])
+      .then(([, bars]) => { if (!dead && mine === landAsk) core.landAnswer(bars); });
     pending.add(whole);
     void whole.finally(() => pending.delete(whole));
   };
@@ -2046,8 +2026,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const refitWait = taken !== null && taken.on.shape !== core.layout().family;
     if (refitWait) { stale = true; layTaken(); }
     if (!taken && world.holding() && !(early() && time === 'menus')) { stale = true; return; }
-    // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
-    if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
+    if (twoParts && riding === null) barsStand();
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
     // pressed, the look this page has for a screen that has not come (the PICK above).
     // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the
@@ -5654,9 +5633,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (!core.pressed()) return false;
       pressedOn(id);
       const ask = core.onLandAsk;
-      // While the rest of a kit in two parts comes the ride such a press begins stands when the kit is whole,
-      // not when the call returns (`toolWaits`); a driven page's kit is never in two parts.
-      if (core.refused() === null) core.onLandAsk = early() ? toolWaits : null;
+      if (core.refused() === null) core.onLandAsk = early() || !allBarsHeld() ? toolWaits : null;
       try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
     },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },

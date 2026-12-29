@@ -10,7 +10,7 @@ import { settingNumber } from '../data/index';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
-import type { RunStart, State } from '../sim/contract/index';
+import type { RideArt, State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
@@ -55,7 +55,7 @@ export interface WorldDoor {
    * AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER ... THE DRIVEN DRIVE HANDS NOTHING"): `WorldBoot.begin` and
    * `ask` hand it where the page is the played game (`card`), and no third word at all where it is not.
    */
-  enter(level: string, shown?: readonly ShownBody[], ride?: State | null, opening?: boolean, start?: RunStart): Promise<boolean>;
+  enter(level: string, shown?: readonly ShownBody[], ride?: State | null, opening?: boolean, start?: RideArt): Promise<boolean>;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL, src/world/index.ts `WorldDoor.tend`: "Called by the one who holds
    * the renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card
@@ -111,7 +111,7 @@ export interface WorldDoor {
    * pack stands, false when it did not load; it never throws. Absent on a door that asks at its install, as
    * before the word: nothing is called then.
    */
-  common?(starter?: boolean, start?: RunStart): Promise<boolean>;
+  common?(starter?: boolean, start?: RideArt): Promise<boolean>;
   /**
    * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
    * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
@@ -657,7 +657,7 @@ export class WorldBoot {
    * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
    * (`drop`) leaves the level that stands, once.
    */
-  private enter(level: string, ride: State | null = null, opening = false, start?: RunStart, commonOnly = false): Promise<boolean> {
+  private enter(level: string, ride: State | null = null, opening = false, start?: RideArt, commonOnly = false): Promise<boolean> {
     if (!commonOnly && this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
@@ -700,7 +700,7 @@ export class WorldBoot {
    * Unless explicitly detached, RIDE again can join either enter. Only the owner of that exact
    * enter may read the missing packs or leave them: even the same level may have been entered anew.
    */
-  private checkLand(level: string, opening: boolean, start?: RunStart) {
+  private checkLand(level: string, opening: boolean, start?: RideArt) {
     // After cancelling, a different loadout or imported save can enter
     // the same level before the previous request has even answered.
     const art = start ? JSON.stringify([opening, start.loadout.starter, start.loadout.mount,
@@ -752,7 +752,7 @@ export class WorldBoot {
    * beginning finds it entered and loads nothing again (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding
    * (2); MEASURED 5:41 AM MT: a land that answered first was let go by the next picture and entered twice).
    */
-  async ask(level: string, beside?: Promise<unknown>, opening = false, start?: RunStart): Promise<boolean> {
+  async ask(level: string, beside?: Promise<unknown>, opening = false, start?: RideArt): Promise<boolean> {
     this.asks += 1;
     try {
       const share = this.checkLand(level, opening, this.tells ? start : undefined);

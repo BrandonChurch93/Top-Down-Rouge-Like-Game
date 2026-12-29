@@ -73,7 +73,7 @@ function latch() {
 const a = 'ipad', b = 'upright_phone';
 const sizes = { ipad: [1024, 768], upright_phone: [390, 844] };
 
-it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family'])(
+it.each(['Ride', 'tool', 'pending', 'return', 'backoff', 'late failure', 'dispose', 'same family'])(
   'cold clock Title: %s', async mode => {
   vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => [] });
   // SSR eagerly supplies bars. At that I/O boundary only, gate each batch,
@@ -95,7 +95,18 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
     requests.push({ family, pct, files, gate, done });
     return done;
   });
-  const behind = vi.spyOn(hud, 'holdAllBars');
+  const all = latch();
+  let complete = false;
+  const behind = vi.spyOn(hud, 'holdAllBars').mockImplementation(async () => {
+    await all.wait;
+    complete = true;
+  });
+  vi.spyOn(hud, 'allBarsHeld').mockImplementation(() => complete);
+  const measure = hud.windowView;
+  const view = vi.spyOn(hud, 'windowView').mockImplementation((win, lay, data, pct, kind) => {
+    if (!held.has(lay.family + pct)) throw Error('measured combat before the current HUD arrived');
+    return measure(win, lay, data, pct, kind);
+  });
   const keys = () => requests.map(r => r.family);
   const reply = async (i: number, ok: boolean) => {
     const { gate, done } = requests[i]!;
@@ -137,24 +148,18 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
       expect(game.core.layout().family).toBe(family);
       frame();
     };
-    const waiting = () => {
-      expect(game.kitParts()).toMatchObject({ twoParts: true, first: false });
-      expect(sink.titles).toEqual([]);
-      expect(behind).not.toHaveBeenCalled();
-    };
     const title = async (family: keyof typeof sizes) => {
-      // Let the ordinary Title layout and widths imports finish between pictures.
+      // Wait only for Title's own files, never for the pending combat request.
       await vi.waitFor(() => {
         frame();
-        expect(sink.titles.length).toBeGreaterThan(0);
+        expect(sink.titles.at(-1)).toEqual([...sizes[family], 1]);
       }, { interval: 10, timeout: 10000 });
-      expect(behind).not.toHaveBeenCalled();
       frame(3);
       expect(behind).toHaveBeenCalledTimes(1);
       expect(game.screen().id).toBe('title');
-      expect(game.kitParts().first).toBe(true);
+      expect(game.kitParts()).toMatchObject({ twoParts: true, first: true });
       expect(sink.rest).toBe(1);
-      for (const submitted of sink.titles) expect(submitted).toEqual([...sizes[family], 1]);
+      expect(view).not.toHaveBeenCalled();
       expect(game.core.state()).toBeNull();
     };
     frame();
@@ -162,13 +167,46 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
     expect(game.core.store.textSizePct()).toBe(100);
     expect(keys()).toEqual([a]);
     expect(new Set(requests[0]!.files).size).toBe(11);
-    waiting();
+    await title(a);
+    expect(held.size).toBe(0);
+    if (mode === 'Ride' || mode === 'tool') {
+      const rides = saves.rides();
+      if (mode === 'Ride') {
+        for (const type of ['keydown', 'keyup']) win.dispatchEvent(Object.assign(
+          new Event(type, { cancelable: true }), { code: 'Enter', repeat: false, shiftKey: false }));
+      } else {
+        expect(game.pressControl('menu.title.ride')).toBe(true);
+      }
+      frame(4);
+      expect(behind).toHaveBeenCalledTimes(2);
+      expect(game.core.asking()).toBe(true);
+      expect(game.core.wantedArt()).toMatchObject({ level: 'LA1.1', firstRun: true,
+        loadout: { starter: 'greatsword', mount: 'mount_destrier' } });
+      expect(game.core.wantedStart()).toBeNull();
+      if (mode === 'Ride') expect(game.taken()?.control).toBe('menu.title.ride');
+      expect(game.core.state()).toBeNull();
+      expect(saves.rides()).toBe(rides);
+      expect(view).not.toHaveBeenCalled();
+      await reply(0, true);
+      frame(3);
+      expect(game.core.state()).toBeNull();
+      expect(view).not.toHaveBeenCalled();
+      all.open();
+      await game.draw();
+      frame();
+      expect(game.core.asking()).toBe(false);
+      expect(saves.rides()).toBe(rides + 1);
+      expect(view).toHaveBeenCalled();
+      expect(game.core.state()?.meta.start.view).toEqual(view.mock.results[0]!.value);
+      expect(game.core.state()?.meta.start.view.hudTop).toBeGreaterThan(0);
+      return;
+    }
     if (mode === 'same family') {
       resize(a, 1);
       resize(a);
       frame(35);
       expect(keys()).toEqual([a]);
-      waiting();
+      await title(a);
       await reply(0, true);
       await title(a);
       return;
@@ -178,15 +216,16 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
     expect(keys()).toEqual([a, b]);
     expect(requests[1]!.pct).toBe(100);
     expect(new Set(requests[1]!.files).size).toBe(11);
-    waiting();
     if (mode === 'dispose') {
       game.destroy();
       disposed = true;
+      const draws = sink.titles.length;
       await reply(1, true);
       await reply(0, false);
       win.dispatchEvent(new Event('resize'));
       next(time += 40);
-      waiting();
+      expect(sink.titles).toHaveLength(draws);
+      expect(view).not.toHaveBeenCalled();
       expect(keys()).toEqual([a, b]);
       return;
     }
@@ -194,7 +233,7 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
       resize(a);
       await reply(1, true);
       frame(35);
-      waiting();
+      await title(a);
       expect(keys()).toEqual([a, b]);
       await reply(0, true);
       await title(a);
@@ -203,7 +242,6 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
       await reply(1, true);
       resize(a);
       frame(27);
-      waiting();
       expect(keys()).toEqual([a, b]);
       frame();
       expect(keys()).toEqual([a, b, a]);
@@ -226,7 +264,7 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
       await title(b);
     } else {
       frame(35);
-      waiting();
+      await title(b);
       expect(keys()).toEqual([a, b]);
       await reply(1, true);
       await title(b);
@@ -237,6 +275,7 @@ it.each(['pending', 'return', 'backoff', 'late failure', 'dispose', 'same family
       expect(keys()).toEqual([a, b]);
     }
   } finally {
+    all.open();
     if (!disposed) game.destroy();
     for (const { gate } of requests) gate.open();
     await Promise.allSettled(requests.map(r => r.done));

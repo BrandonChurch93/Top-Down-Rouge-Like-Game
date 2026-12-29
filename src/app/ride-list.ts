@@ -23,7 +23,7 @@ import { poolOf } from '../sim/cards/hand';
 import { stageId } from '../sim/cards/told';
 import { factsOf } from '../sim/weapons/recipes';
 import { fusionParents, kindOf } from '../sim/cards/pool';
-import type { RunStart, Slot, State } from '../sim/contract/index';
+import type { RideArt, Slot, State } from '../sim/contract/index';
 import { partnerItems } from '../ui/card-lines';
 import { cueAddress, itemAddress, shownItem } from '../ui/item-art';
 
@@ -32,7 +32,12 @@ const EVOLVED = 'evolved' satisfies Slot['form'];
 
 /** The addresses of the single pictures a ride can show, from the pool of its start: each once, sorted. */
 export function ridePictures(state: State): string[] {
-  const pool = poolOf(state);
+  return startPictures(state.meta.start);
+}
+
+/** A press can request exactly the same list before a live state or a camera exists. */
+export function startPictures(start: RideArt): string[] {
+  const pool = poolOf({ meta: { start } });
   const open = new Set(pool);
   // What a card of each item shows beside its partner line.
   const partners = pool.flatMap((item) => partnerItems(kindOf(item), item));
@@ -46,15 +51,4 @@ export function ridePictures(state: State): string[] {
   const cues = [...elements].flatMap(element =>
     Array.from({ length: stages }, (_, i) => cueAddress(stageId(element, i + 1))));
   return [...new Set([...pool, ...partners, ...evolved, ...fused].map(itemAddress).concat(cues))].sort();
-}
-
-/**
- * The same list from a ride's START, before the ride is begun: the page asks for the pictures at the press,
- * beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press beside the
- * land"), when no state of the ride stands yet. The pool is the start's own (`poolOf` reads the starter, the
- * bought unlocks and the loan of `state.meta.start` and nothing else of the state), so the list is the one the
- * ride is told when it begins; tests/app/ride-at-press.test.ts holds the two equal on a ride begun.
- */
-export function startPictures(start: RunStart): string[] {
-  return ridePictures({ meta: { start } } as unknown as State);
 }

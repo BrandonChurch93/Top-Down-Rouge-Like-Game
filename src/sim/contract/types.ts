@@ -219,6 +219,9 @@ export interface RunStart {
   options?: PlayerGiven;
 }
 
+/** Enough to select the ride's pictures before the HUD can measure a live view. */
+export type RideArt = Pick<RunStart, 'level' | 'loadout' | 'poolUnlocks' | 'loan' | 'firstRun'>;
+
 // ---------------------------------------------------------------------------------------------------
 // The clock and the run
 
