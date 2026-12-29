@@ -14,6 +14,7 @@ import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { mountedFigure } from './g2/portraits';
+import { dressPreview } from './g2/loadout-rider';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -35,6 +36,7 @@ export interface MapView {
   mount?: string;
   starter?: string;
   cloth?: string;
+  look?: Kept['look'];
   /** The land picked: under the halo, and told in the land tip (game-plan/SCREENS-menus.md l.517). */
   picked: number;
   /** The land whose fog is lifting now, after its neighbour's lord fell (GAME-PLAN-exact-rules.md l.89, F6); else null. */
@@ -323,6 +325,11 @@ function showLands(elements: LayoutElement[], view: MapView, shape: Family): voi
     Object.assign(knight, { starter });
     if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') knight.wears = cloth;
     else delete knight.wears;
+    // Keep the returning rider's layers in the same scrolling group as the marker.
+    if (view.look) {
+      const group = find(elements, el => kids(el).includes(knight));
+      dressPreview(group?.children ?? elements, knight, view.mount, view.look);
+    }
   }
 
   // The land tip: the land picked; its count and ENTER, or the lord to beat first and where he stands.
@@ -388,6 +395,7 @@ export function viewOf(account: Kept, was?: MapView): MapView {
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
     ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
     ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
+    ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),
   };
   // Reload loses the fog lift's selection. Only the first lord clear awards a mount;
   // restore its destination, not the one-time presentation or the knight's position.
