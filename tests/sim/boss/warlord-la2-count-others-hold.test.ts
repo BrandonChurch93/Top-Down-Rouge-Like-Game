@@ -35,7 +35,7 @@ import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { BROKEN_HUNT_COUNT, huntOwn } from '../../../src/sim/boss/warlord-la2';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, State } from '../../../src/sim/contract/index';
-import { buildModules, createSim } from '../../../src/sim/index';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { fightOf } from './role-helpers';
 
@@ -49,6 +49,35 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The land whose Warlord plays the count: a place of the plan, no number of the game. */
 const LAND = 2;
+
+it('keeps only the announced lane dangerous after the lead wolf falls, then accepts the hand counter', () => {
+  const sim = createSim({ ...firstRideStart(), level: 'LA2.6', firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  state.clock.wave = ctx.ticks(ctx.data.level('LA2.6').fights[0]!.atS) - 1;
+  const step = () => {
+    state.rider.hp = state.rider.maxHp;
+    return sim.step([]).events.filter(e => e.type === 'riderHit');
+  };
+  const lane = () => state.hazards.find(h => h.attack === BROKEN_HUNT_COUNT);
+  for (let i = 0; i < 1000 && !lane(); i++) step();
+  const mark = lane()!;
+  const fight = state.boss!;
+  const lead = state.enemies.find(e => e.id === mark.ownerId)!;
+  const hit = (enemyId: number, amount: number) => modules.enemies.damage(state, ctx, { enemyId, amount, weapon: null, crit: false });
+  expect(mark.phase).toBe('tell');
+  expect(hit(lead.id, lead.hp).killed).toBe(true);
+  // A nearby guard touching the rider must not hit first and mask the announced bite with immunity.
+  for (let t = state.clock.tick + 1; t < mark.liveAt; t++) expect(step()).toEqual([]);
+  expect(step()).toMatchObject([{ attack: BROKEN_HUNT_COUNT, from: lead.id }]);
+  for (let t = mark.liveAt + 1; t <= mark.endAt; t++) expect(step()).toEqual([]);
+  expect(warlordOwn(fight).inter?.part).toBe('recovery');
+  hit(fight.enemyId, 1);
+  expect(huntOwn(fight).blank).toBe(true);
+  expect(fight.open).toBe(true);
+  for (let i = 0; i < ctx.ticks(ctx.data.number('wolfmother.hunt.open_s')); i++) step();
+  expect(fight.open).toBe(false);
+  expect(lane()).toBeUndefined();
+});
 
 /** The steps after a beat's first tick at which a word written on that tick is not yet asked: see the head. */
 const FREE_STEPS = 1;
