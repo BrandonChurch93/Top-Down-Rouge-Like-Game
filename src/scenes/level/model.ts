@@ -8328,6 +8328,7 @@ export class SceneModel {
       it.spillLand = this.landCode;
     }
     if (drum) { it.card = ROC_ROLL; it.mark = 'lane'; }
+    if (h.attack === 'Cracked Step Plates' && printed?.kind === 'patch') it.card = h.attack;
     if (h.attack === 'Acid Glob and Puddle' && printed?.kind === 'patch') {
       it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
     }
