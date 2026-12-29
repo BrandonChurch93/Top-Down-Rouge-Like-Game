@@ -9,6 +9,41 @@ import { enter, hazards, lordFixture, own, tick, toGate, toPhase, until } from '
 import { inRange, toTell } from '../sim/boss/lords/lord-suite';
 import { item, recorder } from './marks/raster';
 
+it('lights the resident Pharaoh stones only with the active Last Door pair while phase cuts stream', ({ onTestFinished }) => {
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const base = { ...pack, frames: Object.fromEntries(Object.entries(pack.frames)
+    .filter(([, f]) => pack.sheets[f.sheet]!.file === 'field-la4.webp')) };
+  hold(base);
+  onTestFinished(() => drop(base));
+  const f = lordFixture({ land: 4 });
+  const boss = enter(f);
+  toPhase(f, 3);
+  toTell(f, 'D7', () => inRange(f));
+  const scene = new SceneModel(), paint = fieldPainter(boss.body)!;
+  const seen = new Set<string>();
+  while (boss.act?.card === 'D7' && (boss.act.state === 'tell' || boss.act.state === 'strike')) {
+    const now = f.state.clock.tick;
+    scene.tick(f.state, f.ctx.takeEvents());
+    const row = scene.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === boss.id)!;
+    const { sink, parts } = recorder(.01, now);
+    const keys: string[] = [];
+    sink.picture = key => keys.push(key);
+    paint(row, sink);
+    expect(keys).toContain('field-la4/' + boss.body);
+    const pair = hazards(f).filter(h => h.card === 'D7' && h.phase === 'live');
+    const caps = parts.filter(p => p.shape === 'diamond' && p.colour === 0xfffcdf);
+    expect(caps).toHaveLength(pair.length);
+    if (pair.length) {
+      const box = pair[0]!.shape;
+      if (box.kind !== 'box') throw Error('Missing Last Door lane');
+      for (const cap of caps) expect(Math.abs(Math.cos(cap.rot - Math.atan2(box.hy, box.hx)))).toBeCloseTo(1);
+    }
+    seen.add(row.state === 'tell' ? 'tell' : String(pair[0]?.strikeBeat ?? 'gap'));
+    tick(f);
+  }
+  expect([...seen]).toEqual(['tell', '1', 'gap', '2']);
+});
+
 it('hands the safe second gate to the two D5 caps and lights only the firing diagonal', ({ onTestFinished }) => {
   const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
   hold(pack);
