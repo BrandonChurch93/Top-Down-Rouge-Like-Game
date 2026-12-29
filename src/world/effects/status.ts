@@ -359,6 +359,16 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
     // Cap the staff rather than covering the cloth or pointing at the floor.
     if (item.card === 'Harmonic Cadence, Chime Caller')
       cadenceStar(sink, fx, top - sizeL * .19, sizeL * .51, a);
+    // A planted standard can release one walker while keeping the others.
+    // Its sun goes with the link, not with the Priestess's cast animation.
+    if (item.card === 'Solar Standard, Sun-Priestess') {
+      const y = top - sizeL * .17;
+      for (const angle of [0, Math.PI / 2]) {
+        sink.add('diamond', fx, y, sizeL * .56, sizeL * .25, angle, NEUTRAL.outer, a);
+        sink.add('diamond', fx, y, sizeL * .43, sizeL * .14, angle, GOLD, a);
+      }
+      sink.add('disc', fx, y, sizeL * .08, sizeL * .08, 0, BONE_WHITE, a);
+    }
     // The Toll's pale barnacle stays on the cloth as the linked body runs.
     if (toll) {
       const shell = at(body * .5, high * .5);

@@ -6016,6 +6016,11 @@ export class SceneModel {
         it.until = act.until;
         it.card = act.card;
         if (it.look === 'enemy_la3_toadback_smuggler') it.liveAt = smugglerImpact(state);
+        if (act.card === 'Solar Standard, Sun-Priestess' && act.state === 'recover') {
+          const zone = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' &&
+            h.mark?.kind === 'aura.sun' && h.own['form'] === 'zone' && now < h.endAt);
+          if (zone) it.liveAt = zone.liveAt;
+        }
         if (act.card === 'Tri-Orb Barrage, Brimstone Warlock') {
           const slot = (e.ai['elite'] as { act?: number } | undefined)?.act;
           if (slot === 0 || slot === 1 || slot === 2) it.orbIndex = slot;
@@ -6193,6 +6198,7 @@ export class SceneModel {
         const source = typeof by === 'number' ? enemyById(state, by)?.body : undefined;
         if (source === 'enemy_la8_chime_caller') st.card = 'Harmonic Cadence, Chime Caller';
         if (source === 'enemy_la3_coven_mire_witch') st.card = 'Drowned Toll, Coven Mire-Witch';
+        if (source === 'enemy_la4_sun_priestess') st.card = 'Solar Standard, Sun-Priestess';
       }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.
