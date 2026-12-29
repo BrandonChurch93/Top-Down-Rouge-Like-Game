@@ -1499,6 +1499,8 @@ export interface WorldItem extends Readonly<BossCues> {
    * the scene saw them.
    */
   readonly roots?: readonly (readonly { readonly x: number; readonly y: number }[])[] | undefined;
+  /** Exact return through the Hollow Sentinel seam, before the hoof trail was sampled. */
+  readonly graftReturn?: { readonly x: number; readonly y: number } | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's

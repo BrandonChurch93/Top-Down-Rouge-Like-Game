@@ -31,6 +31,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { sideBladeAt } from '../../world/effects/greatsword';
+import { mealLabel } from '../../world/effects/rings';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
 import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
@@ -1035,6 +1036,7 @@ export class SceneModel {
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
   private listNow = 0;
   private facingMarkAngle = 0;
+  private mealBox: LaidBox | undefined;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
   private readonly sweepLights: DrawItem[] = [];
@@ -2929,10 +2931,12 @@ export class SceneModel {
             pose.lanceAngle = Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0);
             this.riderMotion(pose, state);
             const key = frameInfo('rider/knight');
-            const grip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now);
-            // At zero interpolation the knight is at prev, but the capsule starts at pos.
+            fanGrip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now) || fanGrip;
+          }
+          if (fanGrip) {
+            // Both mounted gloves release at prev, while the capsule starts at pos.
             const { prev, pos } = state.rider;
-            if (grip) fanGrip = { x: grip.x + prev.x - pos.x, y: grip.y + prev.y - pos.y };
+            fanGrip = { x: fanGrip.x + prev.x - pos.x, y: fanGrip.y + prev.y - pos.y };
           }
         }
         if (fanGrip) it.hatchetGrip = fanGrip;
@@ -5177,6 +5181,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
+    it.graftReturn = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
     it.spit = undefined;
@@ -5483,6 +5488,7 @@ export class SceneModel {
     // those two do NOT take it. They say whether there is a bar at all, not where; and rule 7 has the mark
     // "always" point where the forward weapons strike. To undo: `this.mountBarOn &&` before the rule's call.
     this.facingMarkAngle = 0;
+    this.mealBox = undefined;
     if (FACING_MARK && !this.mountBarHidden(state)) {
       const facingPainter = lookFor('warning', FACING_MARK_LOOK, '');
       if (facingPainter !== null && facingPainter !== lookFor('warning', '', '')) {
@@ -7990,6 +7996,18 @@ export class SceneModel {
       // Where the stack laid it at its birth (stackNumbers), before the strip's push.
       it.x += fx.ox;
       it.y += fx.oy;
+      // A meal can arrive one tick after the sword's numbers were stacked.
+      // Keep the receipt by the saddle; lift only ink that would cross it.
+      const meal = this.mealBox;
+      if (meal) {
+        const pointL = this.pointLOf(cam);
+        const top = meal.y0 - NUMBER_CLEAR_PX * pointL / this.screenPxPerPt;
+        const box = laidBoxOf(it, pointL, this.figuresPt, this.figureBox);
+        if (box && it.x + box.x1 > meal.x0 && it.x + box.x0 < meal.x1 &&
+            it.y + box.y0 < meal.y1 && it.y + box.y1 > top) {
+          it.y = top - box.y1;
+        }
+      }
       this.keepUnder(state, it, cam, fx);
     }
 
@@ -8817,6 +8835,7 @@ export class SceneModel {
     it.value = g.side ?? 0;
     if (g.kind === SEAM_LOOK) {
       it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, a < 1, now);
+      it.graftReturn = this.seamRoots.returnOf(g);
       const boss = enemyById(state, fight.enemyId);
       if (boss) {
         it.from = { x: lerp(boss.prev.x, boss.pos.x, a), y: lerp(boss.prev.y, boss.pos.y, a) };
@@ -9998,7 +10017,13 @@ export class SceneModel {
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
-    it.angle = fx.kind === 'ring' && fx.look === 'heal' && fx.value > 0 ? this.facingMarkAngle : fx.angle;
+    it.angle = fx.angle;
+    if (fx.kind === 'ring' && fx.look === 'heal' && fx.value > 0) {
+      it.angle = this.facingMarkAngle;
+      const { x, y } = mealLabel(it), h = it.size;
+      this.mealBox = { x0: x - .35 * h, x1: x + (.7 * String(it.value).length + .35) * h,
+        y0: y - .5 * h, y1: y + .5 * h };
+    }
     if (fx.contactR) {
       // Keep the feet as the depth sort point. Put the glint on the near
       // shoulder, with less vertical travel on the foreshortened chest.

@@ -523,21 +523,19 @@ export function createSaves(options: SavesOptions): Saves {
     const name = accountName(token);
     // An immediate account write may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
-    if (tabs !== undefined && name !== KEY.account) {
-      const holder = token;
-      const beforeRead = confirmation;
-      return slot({ ...guarded, write: async (key, text) => {
-        // Finish the slot read, then drop a stale draft even if it was
-        // itself confirmed (a refund can follow a purchase before it banks).
-        if (beforeRead !== confirmation) throw superseded;
-        await owns(atOnce, true);
-        if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
-        // The claim-token read can itself finish after a confirmed import.
-        if (beforeRead !== confirmation) throw superseded;
-        await door.write(key, text);
-      } }, name);
-    }
-    return slot(guarded, name);
+    const isolated = tabs !== undefined && name !== KEY.account;
+    const holder = token;
+    const beforeRead = confirmation;
+    return slot({ ...guarded, write: async (key, text) => {
+      // Even without Web Locks, a superseded purchase must not become
+      // the last good record if the replacement import fails.
+      if (beforeRead !== confirmation) throw superseded;
+      await owns(atOnce && isolated, isolated);
+      if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
+      // The claim-token read can itself finish after a confirmed import.
+      if (beforeRead !== confirmation) throw superseded;
+      await door.write(key, text);
+    } }, name);
   }
   /** What the line said of each holder's last write of the account (rule 3), by its token; null: it wrote none. */
   const said = new Map<string, number | null>();

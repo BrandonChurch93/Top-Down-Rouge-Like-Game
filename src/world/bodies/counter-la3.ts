@@ -41,11 +41,21 @@ export function counterLA3(item: WorldItem, sink: WorldSink, key: string,
     side = -.085 + .042 * inhale + .025 * exhale + .12 * free;
     down = .06 - .12 * heave - .14 * free;
   } else if (phase === 3 && item.card === 'B5') {
-    // Rock across the braced knee, leaving the wide flukes planted below it.
+    // Rock across the braced knee, keeping the iron buried until pickup.
     from = .36; to = .74;
     side = .085 - .15 * inhale + .095 * exhale - .105 * free;
     down = .065 - .135 * heave - .17 * free;
   } else return;
   const x = side * Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
-  return { from: -from * h, to: -to * h, dx: h * (x * c - down * s), dy: h * (x * s + down * c) };
+  const bend: PictureBend = { from: -from * h, to: -to * h, dx: h * (x * c - down * s), dy: h * (x * s + down * c) };
+  if (phase !== 3 || !free) return bend;
+  // The 320×223 open cut puts the flukes (x=55..175) beside the
+  // forward boot on the same rows. Rock the iron out under the fist
+  // without lifting the boot. Keep both hinges of the chest bend.
+  const cols = [0, 55, 110, 175, 198, 225, 320];
+  const points = [0, 1 - to, 100 / 223, 1 - from, 155 / 223, 1].flatMap(v => cols.map(col => {
+    const pull = col >= 55 && col <= 175 ? free * ease((v * 223 - 100) / 55) : 0;
+    return { u: col / 320, v, du: -8 * pull / 320, dv: (-17 + (col - 110) * .07) * pull / 223 };
+  }));
+  return { ...bend, pins: { columns: cols.length, points } };
 }

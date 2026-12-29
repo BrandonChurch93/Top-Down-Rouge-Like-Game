@@ -34,6 +34,7 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import { textureImage } from '../core/texture-image';
+import { frame as worldFrame } from '../world/index';
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
@@ -650,6 +651,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const sidePaintings = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge_card.'))
     .map(([, part]) => addressOf(part.file)) : []);
+  // The map can borrow a resident Resume thumbnail while its own terrain
+  // streams. Neither that fallback nor cards for other lands gate navigation.
+  const landCards = new Set(import.meta.env.LOCAL_PLAY && behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => /^picture\.LA\d+$/.test(key))
+    .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
   // The matching plain tool glyphs remain required run art.
@@ -683,6 +689,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || (spareLooks.has(address) && pages?.() === 'loadout')
     || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
@@ -751,7 +758,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
       const lateReward = rewardBody === address && at === RIDE;
-      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address)) &&
+      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address) || landCards.has(address)) &&
           (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)))) {
         void from.unload(address).catch(() => undefined);
         return;
@@ -2723,6 +2730,22 @@ export class ScreenPainter {
         const row = this.kit.register.parts['portrait.' + art.wonMount];
         const address = row && addressOf(row.file);
         const portrait = address && this.kit.texture(address);
+        // Borrow only a resident field pose. Preserve the normal painting
+        // request when neither menu picture has arrived.
+        const pose = 'ride-' + art.wonMount + '/halt-1';
+        const mounted = worldFrame(pose);
+        if (mounted) {
+          if (!portrait && !this.quiet) this.kit.ask(art.address, art.outfitTile);
+          const { x, y, width, height } = item.rect;
+          const preview = new Sprite(mounted);
+          // Field frames pivot at the hooves, not the centre of the reward slot.
+          preview.anchor.set(.5);
+          preview.position.set(x + width / 2, y + height / 2);
+          preview.scale.set(Math.min(width / mounted.width, height / mounted.height));
+          preview.label = pose;
+          preview.alpha = item.alpha;
+          return preview;
+        }
         if (address && portrait) {
           const { x, y, width, height } = item.rect;
           const side = Math.min(width, height) * .76;

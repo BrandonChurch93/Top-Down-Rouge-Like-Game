@@ -103,6 +103,41 @@ describe('the two words of the seam', () => {
   });
 });
 
+it('braids where the horse leaves the seam, not where it first touches the extended axis beyond the tip', () => {
+  const f = sentinel();
+  const { mid } = offered(f);
+  const model = new SceneModel();
+  installMarks();
+  model.tick(f.state, []);
+  const n = f.data.number;
+  const reach = n('rider_body_radius_L') + .05;
+  const past = n('sentinel.graft.seam_L') / 2 + .25;
+  const ride = (x: number, y: number) => {
+    const p = f.state.rider.pos;
+    const count = Math.ceil(Math.hypot(x - p.x, y - p.y) * f.data.stepHz / n('knight_ride_speed_L_s'));
+    const start = { ...p };
+    for (let i = 1; i <= count; i++) {
+      rideTo(f, i === count ? { x, y } : { x: start.x + (x - start.x) * i / count, y: start.y + (y - start.y) * i / count });
+      tick(f);
+      model.tick(f.state, []);
+    }
+  };
+  ride(mid.x + reach, mid.y);
+  ride(mid.x + reach, mid.y + past);
+  ride(mid.x, mid.y + past);
+  ride(mid.x, mid.y);
+  ride(mid.x - reach, mid.y);
+  const seam = model.list(f.state, 1).find(it => it.kind === 'warning' && it.look === GRAFT_SEAM.look)!;
+  expect(seam.state).toBe(RETURNED);
+  const rec = recorder(1 / 32, f.state.clock.tick);
+  lookFor('warning', GRAFT_SEAM.look, '')!(seam, rec.sink);
+  // The two inner joints of the braid lie on opposite sides of the crossing.
+  const bend = GRAFT_SEAM.tickLongL;
+  const joints = rec.parts.filter(p => p.shape === 'disc' && p.colour === NEUTRAL.outer &&
+    Math.abs(Math.abs(p.x - mid.x) - .63 * bend) < EPS);
+  expect(joints.map(p => p.y - mid.y).sort((a, b) => a - b)).toEqual([expect.closeTo(-bend), expect.closeTo(bend)]);
+});
+
 it('LA2.10: two neutral shoots grow from the Dread Sentinel’s hands without occupying the crossing', () => {
   const f = bossFixture({ level: 'LA2.10' });
   enter(f, 1);

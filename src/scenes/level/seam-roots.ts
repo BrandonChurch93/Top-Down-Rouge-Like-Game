@@ -52,6 +52,8 @@ interface Kept {
   first: RootPlace[];
   /** The second root's kept places; null until the return. */
   second: RootPlace[] | null;
+  previous: RootPlace;
+  crossing?: RootPlace;
   /** The tick the newest place of the growing root was kept at. */
   keptAt: number;
   /** The growing root as it is handed, and its last place: written again at every picture. */
@@ -83,10 +85,26 @@ export class SeamRoots {
       if (g.kind !== SEAM_KIND || (g.state !== CROSSED && g.state !== RETURNED)) continue;
       let k = this.kept.get(g.id);
       if (k === undefined || k.since !== g.since || (k.second !== null && g.state === CROSSED)) {
-        k = { since: g.since, said: true, first: [{ x, y }], second: null, keptAt: now, grown: [], tip: { x, y }, out: [] };
+        k = { since: g.since, said: true, first: [{ x, y }], second: null, previous: { x, y }, keptAt: now, grown: [], tip: { x, y }, out: [] };
         this.kept.set(g.id, k);
       }
       k.said = true;
+      // The horse may ride along the axis before leaving it. A chord
+      // between radius-spaced samples cuts that corner and moves the braid.
+      const s = g.shape;
+      if (!k.second && s.kind === 'capsule' && g.side) {
+        const a = k.previous, dx = s.x1 - s.x0, dy = s.y1 - s.y0;
+        const before = g.side * (dx * (a.y - s.y0) - dy * (a.x - s.x0));
+        const after = g.side * (dx * (y - s.y0) - dy * (x - s.x0));
+        if (before <= 0 && after > 0) {
+          const t = -before / (after - before);
+          const cx = a.x + t * (x - a.x), cy = a.y + t * (y - a.y);
+          const along = (cx - s.x0) * dx + (cy - s.y0) * dy;
+          if (along >= 0 && along <= dx * dx + dy * dy) k.crossing = { x: cx, y: cy };
+        }
+        a.x = x;
+        a.y = y;
+      }
       if (g.state === RETURNED && k.second === null) {
         // The return: the first root is closed with the knight's place of this tick; the second begins there.
         const last = k.first[k.first.length - 1]!;
@@ -103,6 +121,11 @@ export class SeamRoots {
       }
     }
     for (const [id, k] of this.kept) if (!k.said) this.kept.delete(id);
+  }
+
+  returnOf(g: FightGround): RootPlace | undefined {
+    const k = this.kept.get(g.id);
+    return g.state === RETURNED && k?.since === g.since ? k?.crossing : undefined;
   }
 
   /**
