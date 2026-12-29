@@ -1,4 +1,6 @@
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
+import { ANY, register, unregister } from '../../../src/world/index';
+import { hexerRelease } from '../../../src/world/marks/paint';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
@@ -8,6 +10,8 @@ import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from './raster';
 
 it('shows the locked Fairy-ring disk on the Graze tick but not its spent birth spots', () => {
+  register('ring', 'hexerRelease', ANY, hexerRelease);
+  onTestFinished(() => unregister('ring', 'hexerRelease', ANY));
   const modules = buildModules();
   const sim = createSim({ ...firstRideStart(), level: 'LA7.5', firstRun: false }, 20261202, 'computer', modules);
   const { state, ctx } = sim;
@@ -25,7 +29,11 @@ it('shows the locked Fairy-ring disk on the Graze tick but not its spent birth s
   const disk = state.hazards.find(h => h.ownerId === weaver.id && (h.raw ?? 0) > 0)!;
   if (disk.shape.kind !== 'circle') throw new Error('missing Fairy-ring disk');
   const { x: cx, y: cy, r } = disk.shape;
-  while (state.clock.tick < disk.liveAt - 1) advance(state.rider.pos.x < x + 2.35);
+  let tell = scene.list(state, 1);
+  while (state.clock.tick < disk.liveAt - 1) tell = advance(state.rider.pos.x < x + 2.35);
+  const wash = tell.findIndex(o => o.kind === 'hazard' && o.id === disk.id && !o.edges && !o.line);
+  expect(wash).toBeGreaterThanOrEqual(0);
+  expect(tell.slice(wash + 1).filter(o => o.mark === 'spot')).toHaveLength(2);
   const hp = state.rider.hp;
   const snap = advance();
   expect(state.rider.hp).toBeLessThan(hp);
@@ -33,7 +41,20 @@ it('shows the locked Fairy-ring disk on the Graze tick but not its spent birth s
   expect(snap.find(o => o.kind === 'hazard' && o.id === disk.id)).toMatchObject({
     form: 'live', look: 'circle.Graze', x: cx, y: cy, size: r,
   });
-  expect(advance().some(o => o.kind === 'hazard' && o.id === disk.id)).toBe(false);
+  // A weapon can kill a child on the birth tick. A promised spot is
+  // never reason to carry an empty ring after the snap.
+  for (let i = 0; i <= ctx.ticks(.6); i++) {
+    const rows = i === 0 ? snap : advance();
+    if (i) expect(rows.some(o => o.kind === 'hazard' && o.id === disk.id)).toBe(false);
+    const children = state.enemies.filter(e => e.ai['summon'] && !e.gone && e.hp > 0);
+    expect(children.length).toBeGreaterThan(0);
+    const cues = rows.filter(o => o.kind === 'ring' && o.look === 'hexerRelease');
+    expect(cues).toHaveLength(i < ctx.ticks(.6) ? children.length : 0);
+    for (const child of children) {
+      expect(child.contact).toBe(i === ctx.ticks(.6));
+      if (!child.contact) expect(cues.find(o => o.id === child.id)).toMatchObject(child.pos);
+    }
+  }
 });
 
 it('gathers the regular Ring-Weaver threads between the two birth spots and freezes them under Reduce Motion', () => {
