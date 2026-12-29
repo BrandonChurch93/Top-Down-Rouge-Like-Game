@@ -1675,8 +1675,9 @@ export function createCore(options: CoreOptions): Core {
   function retryableForm(): string | null {
     if (halted || fixed !== null || wanted !== null || landAsked) return null;
     if (sim === null || aside) return menu.id;
-    if (playback || sim.state.run.end === null) return null;
+    if (playback) return null;
     const { id } = beneath();
+    if (sim.state.run.end === null) return id === 'evolve_fuse_choice' ? id : null;
     return id === 'victory' || id === 'defeat' ? id : null;
   }
   const formless = (): boolean => unformed !== null && unformed === retryableForm();
@@ -4687,6 +4688,8 @@ export function createCore(options: CoreOptions): Core {
       // the screen under it, taken below as that screen takes it.
       if (formless()) {
         if (control !== TRY_AGAIN && control !== BACK) return 'none';
+        // Pause checkpoints the untouched chest and offers Save and Leave.
+        if (unformed === 'evolve_fuse_choice' && control === BACK) control = 'pause';
         unformed = null;
         if (control === TRY_AGAIN) { core.onFormAsk?.(); return 'screen'; }
       }
