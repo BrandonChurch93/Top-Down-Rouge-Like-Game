@@ -1,7 +1,8 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
+import { CHEVRON, chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
+import { laneChevrons } from './chevrons';
 import type { Widths } from './paint';
-import { laneFrame, type Card } from './shapes';
+import { laneFrame, type Card, type Lay } from './shapes';
 
 /** R3: the simulation already reverses the second chord. Never swap its ends again. */
 export function processionTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
@@ -35,6 +36,19 @@ export function processionTell(it: WorldItem, card: Card, sink: WorldSink, n: Pa
       sink.add('box', card.x + ux * along, card.y + uy * along, depth, breadth, turn,
         colour, pass === 0 ? n.stripeStrength : 1);
     }
+  }
+  // At release the stripes mark the exit, not where the blades emerge.
+  // An on-screen entry under the HUD has no border arrow. Once the train
+  // clears it, hold the FX6 pair just inside that end of the signed chord.
+  const entry = 1.6 - end;
+  const stop = entry + 2;
+  if (start > stop + n.outsetL) {
+    const ink = (colour: number, alpha: number): Lay => (shape, x, y, sx, sy, rot, p0, p1) =>
+      sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+    laneChevrons({ ...card, x: card.x + ux * entry, y: card.y + uy * entry,
+      x2: card.x + ux * stop, y2: card.y + uy * stop, square: true, reach: 0, way: turn },
+    .5, ink(n.edge, 1), ink(n.palette.bright, 1), n.outsetL, w,
+    { train: false, filled: CHEVRON.filled }, ink(n.palette.bright, CHEVRON.fillOf));
   }
   return true;
 }
