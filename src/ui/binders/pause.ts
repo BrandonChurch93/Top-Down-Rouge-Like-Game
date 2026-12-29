@@ -5,7 +5,8 @@ import type { Slot, State } from '../../sim/contract/index';
 import { NO_VALUE, bindHud, byKey, clockText, coins, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
-import { showItem, shownItem } from '../item-art';
+import { composedPicture, showItem, shownItem } from '../item-art';
+import { LINES } from './stable';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, growOwnWords, lineCount, needOf } from '../own-words';
 import type { Composed } from '../own-words';
@@ -171,6 +172,34 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
     }
     return row;
   });
+  // Mount stages persist even when a fusion spends a slot. Use the earned
+  // lines, not the remaining weapons, and keep them separate from gear ranks.
+  for (const [element, stage] of Object.entries(state.build.mutation)) {
+    const id = LINES[element.toLowerCase()]?.[stage - 1];
+    if (!id || !relicRow.box) continue;
+    const row = structuredClone(relicRow);
+    row.name = 'mount stage ' + id;
+    row.box = [first.box[0]!, top, first.box[2]!, relicRow.box[ROW_TALL]!];
+    top += row.box[ROW_TALL]! + gap;
+    const name = kids(row).find(k => / name$/.test(k.name));
+    for (const k of each([row])) {
+      if (k.picture) {
+        k.picture = composedPicture(id);
+        k.crop = [0, 0, 1, 1]; // Select the dedicated whole cue, not the Stable painting.
+      }
+      if (k.box && (k === name || / partner$/.test(k.name))) {
+        composed.set(k, { lines: k.lines ?? 1, height: k.box[ROW_TALL]! });
+        setText(k, k === name ? nameOf(id) : words(`card.mutation.${id}.line`));
+      } else if (/ rank marks$/.test(k.name)) k.hidden = true;
+      else if (k.text_key === 'run.pause.item_rank' && k.box && name?.box) {
+        k.text_key = 'card.mutation.stage';
+        k.vars = { n: stage };
+        k.box[0] = name.box[0]!;
+        k.box[2] = name.box[2]!;
+      }
+    }
+    made.push(row);
+  }
   list.children = [...kids(list).filter((r) => !r.name.startsWith('row ')), ...made];
   for (const k of gone) { composed.delete(k); closeRoom(elements, k); }
   growOwnWords(elements, file, (el) => composed.has(el), composed);
@@ -197,7 +226,7 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
  */
 function rowLines(elements: LayoutElement[], file: LayoutFile): void {
   const list = named(elements, 'build list');
-  for (const row of list === null ? [] : kids(list).filter((r) => r.name.startsWith('row '))) {
+  for (const row of list === null ? [] : kids(list).filter((r) => r.name.startsWith('row ') || r.name.startsWith('mount stage '))) {
     layLines(row, kids(row).filter((k) => !TILE.test(k.name) && !HAIRLINE.test(k.name)), file, 0, topIn(elements, row) ?? 0);
   }
 }
