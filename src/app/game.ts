@@ -4635,8 +4635,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && e.pointerType === 'touch';
       // A waiting left thumb is not a card tap. Let the other thumb pick
       // on this deal, but never arm the movement stick from the aim side.
-      if (!first || p.x < win.width / 2 || core.store.setting(SECOND_THUMB) !== flagWords()[0])
-        stick.waits(e.pointerId, p.x, p.y, first && e.isPrimary && !stale ? hand : null);
+      const aimSide = e.pointerType === 'touch' && p.x >= win.width / 2 && core.store.setting(SECOND_THUMB) === flagWords()[0];
+      if (aimSide && inPauseMenu()) {
+        if (!stale && !turning && !physical) thumbWire.waitForAim(e.pointerId, p);
+      } else if (!first || !aimSide) stick.waits(e.pointerId, p.x, p.y, first && e.isPrimary && !stale ? hand : null);
     }
     // A touch on the ride, on no live control and on no list, is told to the thumbs: who rides and who aims is
     // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never

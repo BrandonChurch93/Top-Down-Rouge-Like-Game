@@ -92,6 +92,13 @@ export class ThumbWire {
   interruptedContact(id: number): boolean { return this.interrupted.has(id); }
   forgetContact(id: number): void { this.interrupted.delete(id); }
 
+  /** A thumb resting on the aim side of Pause waits for a fresh drag, not the movement stick. */
+  waitForAim(id: number, at: { x: number; y: number }): void {
+    if (this.thumbs.aims() !== null) return;
+    for (const held of this.interrupted.values()) if (held.aim) return;
+    this.interrupted.set(id, { aim: true, at });
+  }
+
   /** Pause motion only updates the baseline. Only a deliberate post-Resume drag owns input again. */
   recover(id: number, at: { x: number; y: number }, live: boolean): boolean {
     const held = this.interrupted.get(id);
