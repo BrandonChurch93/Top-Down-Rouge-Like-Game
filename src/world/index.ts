@@ -96,6 +96,10 @@ export function unregister(kind: WorldKind, look: string, form: string): void {
 let watched: ReadonlySet<string> | null = null;
 let watchedAsked = 0;
 
+function giantBase(look: string): string {
+  return look.replace(/^(enemy_la[2-8]_)giant_/, '$1');
+}
+
 /** The painter of a thing, the most exact line first: (look, form), (look, ANY), (ANY, form), (ANY, ANY). Null where none. */
 export const lookFor: LookFor = (kind, look, form) => {
   if (watched !== null && watched.has(look)) watchedAsked += 1;
@@ -129,7 +133,7 @@ export const lookFor: LookFor = (kind, look, form) => {
     }
     // Borrow only the matching field cuts. Keep the giant's own identity for
     // motion, facing, stream retries and the handoff to the dedicated group.
-    return fieldPainter(form === 'giant' ? look.replace(/^(enemy_la[2-8]_)giant_/, '$1') : look);
+    return fieldPainter(form === 'giant' ? giantBase(look) : look);
   }
   return found;
 };
@@ -210,22 +214,36 @@ function firstCuts(json: PackJson, group: string, keys: readonly string[]): bool
 function hasStandard(json: PackJson): boolean {
   return firstCuts(json, STANDARD_PART, ['stand-1', 'dreadstand-1', 'lie-1', 'dreadlie-1']);
 }
-function liveKeep(json: PackJson, level: string, group: string): boolean {
+// Only detach a giant's own group. Its matching field painting has to
+// arrive with the land itself, never on another optional sheet.
+function fieldGiant(json: PackJson, group: string): boolean {
+  const parts = json.groups?.[group]?.parts;
+  if (!/^la[2-8]$/.test(json.pack) || parts?.length !== 1 || parts[0] !== group) return false;
+  const rows = json.looks.filter(row => row.part === group);
+  return rows.length > 0 && rows.every(({ kind, form, look }) => {
+    if (kind !== 'enemy' || form !== 'giant' || !look.startsWith(`enemy_${json.pack}_giant_`)) return false;
+    const frame = json.frames[`field-${json.pack}/${giantBase(look)}`];
+    const sheet = frame && json.sheets[frame.sheet];
+    return !!sheet && sheet.group === undefined && frame.w > 0 && frame.h > 0;
+  });
+}
+function liveBody(json: PackJson, level: string, group: string): boolean {
+  if (json.pack !== 'la1') return fieldGiant(json, group);
   // Vane's level keeps its own two-stage load and release order.
   return level === 'LA1.1' ? LATER_KEEP.includes(group) : /^LA1\.[2-9]$/.test(level) &&
     (BACKED_KEEP.has(group) || (group === STANDARD_PART && hasStandard(json)));
 }
 function openingGroups(json: PackJson, level: string, groups: string[] | null): string[] | null {
-  return groups?.filter(g => !liveKeep(json, level, g)) ?? null;
+  return groups?.filter(g => !liveBody(json, level, g)) ?? null;
 }
-function streamKeep(here: Standing, level: string, groups: readonly string[], fresh = false): void {
-  if (here.loaded.json.pack !== 'la1' || typeof here.loaded.has !== 'function') return;
+function streamBodies(here: Standing, level: string, groups: readonly string[], fresh = false): void {
+  if (typeof here.loaded.has !== 'function') return;
   const request = (group: string): void => {
     if (here.groups.has(group) && !here.loaded.has(group)) queueLive(here, group, true);
   };
   if (groups.some(g => COMMAND_BODIES.has(g))) request(KEEP_COMMAND);
   // Only the new-save lesson waits until the first step, then streams in order.
-  if (!fresh) for (const group of groups) if (liveKeep(here.loaded.json, level, group)) request(group);
+  if (!fresh) for (const group of groups) if (liveBody(here.loaded.json, level, group)) request(group);
 }
 /** The painters named for a pack by code, whether the pack stands or not. */
 const waiting = new Map<string, Line[]>();
@@ -361,9 +379,9 @@ function ask(o: Owed, live?: LiveSheets): Promise<void> | void {
       // A failed decode of the first ride's warm bytes needs a fresh file.
       here.loaded.forget(o.group);
     }
-    // A failed Title preload gets its first live retry on the first step.
+    // A failed Title preload or scheduled giant retries on the first step.
     // A miss once play has begun uses the same backoff as the other FX.
-    const preloadMiss = live?.tick === 0 && STARTER_FX.has(o.group);
+    const preloadMiss = live?.tick === 0 && (STARTER_FX.has(o.group) || fieldGiant(here.loaded.json, o.group));
     if (!preloadMiss) o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     // Visibility is a bad retry clock for off-screen arrivals. Retry on
     // the live field, even if the next enemy hasn't been drawn once.
@@ -835,7 +853,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
-      if (now && level && selected) streamKeep(now, level, selected, fresh);
+      if (now && level && selected) streamBodies(now, level, selected, fresh);
       if (opening && pack === SHARED && now && typeof loaded.has === 'function') {
         for (const group of STARTER_FX)
           if (now.groups.has(group) && !loaded.has(group)) queueLive(now, group, true);
@@ -917,7 +935,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     if (st !== null && out.includes(group)) sendOff(pack, st, group);
     else depart(pack, here, group);
   }
-  streamKeep(here, level, want);
+  streamBodies(here, level, want);
   if (st !== null && plan !== null) {
     st.leaving.clear();
     if (!after) for (const group of plan.early) st.leaving.add(group);
