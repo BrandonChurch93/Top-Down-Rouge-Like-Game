@@ -26,7 +26,9 @@ const seats: Record<string, { depth: number; poses: readonly Seat[] }> = {
     [24,82,73,72], [24,74,72,65], [23,110,69,91], [24,108,61,66],
   ] },
   'ride-mount_sabre_cat': { depth: .65, poses: [
-    [51,33,108,31], [44,37,101,33], [41,38,94,36], [38,38,94,36], [46,33,101,31], [54,34,109,32],
+    // MO9-3: the high rump stays by the back hem while the paws cross.
+    // The breast tucks back under the forward point of the cloth.
+    [57,29,106,35], [50,29,96,35], [40,28,86,35], [39,28,84,35], [50,29,93,35], [59,29,108,34],
     [44,41,96,38], [41,35,93,33], [47,85,86,45], [48,97,78,53],
   ] },
   // The bear's haunch drops into the stride. Hang the mail from the
