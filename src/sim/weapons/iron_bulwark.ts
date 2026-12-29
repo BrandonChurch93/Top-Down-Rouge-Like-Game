@@ -113,7 +113,7 @@ export function finishWaves(current: Fire): void {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;
       w.hit.push(e.id);
       // For a guard: a burst, an area hit; the wave's centre is the knight's place.
-      const result = hit(f, e, damage, { from: at, area: true, gain });
+      const result = hit(f, e, damage, { from: at, area: true, gain, castForm: w.form });
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.575, "Evolved Bleed: 1 stack per wave hit"): the row names no Bleed time
       // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262). To undo: the time handed to this `addBleed`.
