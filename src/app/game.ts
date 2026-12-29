@@ -3974,6 +3974,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    // A player-update alert lives outside the canvas. Let native Tab / Shift+Tab
+    // reach its buttons before the game's menu can consume the first press.
+    if (e.key === 'Tab' && document.querySelector('body > aside > [role="alert"] ~ button:not([hidden])')) return;
     rideContact = null;
     preview = null;
     // The sole ride key already held at the mouse press can repeat
