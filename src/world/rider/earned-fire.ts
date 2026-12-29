@@ -2,6 +2,7 @@ import { hartHocks } from './hart-fire';
 import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
 import { aurochsLegs } from './aurochs-fire';
+import { boarRestLegs } from './boar-fire';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number,
   angle: number, ax: number, ay: number, tint?: number, alpha?: number) => void;
@@ -122,6 +123,7 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const rake = running ? .62 : 1.21;
   const hart = part === 'ride-mount_ninth';
   const legs = rank === 3 && (hart ? hartHocks[key]
+    : part === 'ride-mount_giant_boar' ? boarRestLegs[key]
     : part === 'ride-mount_sabre_cat' ? catLegs[key]
     : part === 'ride-mount_war_bear' ? bearLegs[key]
     : part === 'ride-mount_war_wolf' ? wolfLegs[key]

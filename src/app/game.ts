@@ -4178,6 +4178,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     retireGalleryPad();
     if (e.target !== canvas) { rideContact = null; retireFlight(); breakPen(); margin.down(e, null); }
   });
+  // Keep a native context menu from taking the next tap during a held drag.
+  // Attach only to the canvas: native code fields still need Copy and Paste.
+  const onCanvasMenu = (e: MouseEvent): void => e.preventDefault();
   const onPointerDown = caught((e: PointerEvent): void => {
     thumbWire.forgetContact(e.pointerId);
     if (taken) taken.aimFrom = undefined;
@@ -5348,6 +5351,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('paste', onPaste);
     window.addEventListener('pointerdown', outside, true);
     canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('contextmenu', onCanvasMenu);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
@@ -5612,6 +5616,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('paste', onPaste);
       window.removeEventListener('pointerdown', outside, true);
       canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('contextmenu', onCanvasMenu);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
