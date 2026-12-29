@@ -639,9 +639,13 @@ export function press(view: ArmouryView, control: string): Step<ArmouryView> | n
   if (tab !== null) return tab;
   const section = SECTION_CHIPS[control];
   if (section !== undefined) return { kind: 'stay', view: { ...view, section } };
-  const entry = entries().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control) ?? linkOf(control);
-  return entry !== undefined && entry !== null && isMet(view, entry) ? { kind: 'stay', view: { ...view, chosen: entry } } : null;
+  const link = linkOf(control);
+  const entry = link ?? entries().find((id) => entryControl(id) === control);
+  if (entry === undefined || !isMet(view, entry)) return null;
+  const target = link && sectionOf(link);
+  return { kind: 'stay', view: { ...view, chosen: entry, ...(target ? { section: target } : {}) } };
 }
+export const entryControl = (id: string): string => controlOf(`${TILE}${nameOf(id)}`);
 /** The three links of a recipe's box, in the order the lists composed them. */
 const LINKS = [0, 1, 2] as const;
 /**
@@ -649,6 +653,7 @@ const LINKS = [0, 1, 2] as const;
  * matching relic and evolved form"; l.523, "link targets"), or null for what is no link.
  */
 export function linkOf(control: string): string | null {
+  if (!/^tile_(evolve|fuse)_/.test(control)) return null;
   const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
   for (const recipe of recipes) for (const at of LINKS) if (controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`) === control) return linksOf(recipe)[at];
   return null;

@@ -5,6 +5,7 @@
 import { ACROSS, ROUND_KNOB, SLIDER_TRACK, barDrag, barOf, barTo } from '../../ui/compose';
 import type { Item, Scroll } from '../../ui/compose';
 import type { Rect } from '../../ui/window-rule';
+import { entryControl, linkOf } from '../../ui/binders/codex_armoury';
 import { listsFor } from './intents';
 import type { Intent } from './intents';
 import type { Taken } from '../core';
@@ -137,6 +138,14 @@ export function pressedAt(
   controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string; bringsTo?: { list: string; reach: number } }[],
   at: Readonly<Record<string, number>>,
 ): Record<string, number> | null {
+  // Both ends can show the same recipe. Follow the destination tile, not
+  // the old link, and show the new portrait above the shared recipe.
+  const link = linkOf(id);
+  if (link) {
+    const tile = entryControl(link);
+    const target = controls.find(c => c.id === tile);
+    if (target) return { ...(placesFor(target, at) ?? at), detail: 0 };
+  }
   const pressed = controls.find((control) => control.id === id);
   const own = placesFor(pressed, at);
   // A control that BRINGS another (`Control.brings`, src/ui/compose.ts: a section chip of the Armoury brings the
