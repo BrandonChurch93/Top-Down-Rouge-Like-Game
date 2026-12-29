@@ -145,6 +145,20 @@ function logFoot(item: WorldItem, sink: WorldSink, spin: number, left: number): 
   layer(size * .78, 0x49392d);
 }
 
+// The mossy wall stands high on its pivot. Its loose stones show the
+// blocking toe on the approach from the bridge lane, below attack marks.
+function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
+  const { x, y, size: r } = item;
+  sink.add('disc', x, y, r, r, 0, 0x191b20, 1);
+  sink.add('disc', x, y, .95*r, .95*r, 0, 0x68643e, 1);
+  sink.add('disc', x, y, .87*r, .87*r, 0, 0x353943, 1);
+  const stone = 'props-la2/small';
+  if (!frameInfo(stone)) return;
+  sink.picture(stone, x - .32*r, y + .30*r, -.92*r, .65*r, 0, 0xbcc5ba, 1, .5, .5);
+  sink.picture(stone, x + .34*r, y + .36*r, .78*r, .55*r, 0, 0xabb7c1, 1, .5, .5);
+  sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
+}
+
 /** The contact shadow and grounded roots, only where the pack holds the stone. */
 function footOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
@@ -155,6 +169,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     if (!frameInfo(row.frame)) return;
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
+    if (row.frame === 'props-la2/medium' && item.clearedAt === undefined) wealdStoneFoot(item, sink);
   };
 }
 
