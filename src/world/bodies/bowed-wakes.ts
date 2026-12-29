@@ -13,16 +13,33 @@ function ease(t: number): number {
   return u * u * (3 - 2 * u);
 }
 
+// The crowned grille sits at x=198 on the 320 x 223 tell. As the
+// shoulders sink, keep it clear of the raised fist and dark cape.
+// The flukes, torque and foot stay on the original row bend.
+function exposedCrown(sink: number): PictureBend['pins'] {
+  const points = [];
+  for (const v of [0, .10, .19, .32, .45, 1]) {
+    for (const u of [0, .47, .58, .66, .73, 1]) {
+      const head = (u === .58 || u === .66) ? sink : 0;
+      const lift = v <= .10 ? .12 : v === .19 ? .055 : v === .32 ? .018 : 0;
+      points.push({ u, v, du: (u === .58 ? -.032 : .012) * head * lift / .12, dv: -lift * head });
+    }
+  }
+  return { columns: 6, points };
+}
+
 // lordBendLA3 supplies the live act interval, including the later rim cutoff.
 export function bowedWakes(item: WorldItem, key: string, w: number, h: number, rot: number,
   t: number, span: number): PictureBend | undefined {
   if (item.picture !== 2 || item.heldSince !== undefined || item.pale !== undefined) return;
   const p = t / span;
   let side: number, down: number, top = .65;
+  let pins: PictureBend['pins'];
   if (item.state === 'tell' && key === base + '_tell') {
     // Set the iron, sink to the hips, leave the grille up and torque.
     down = .07 * ease(p / .2) + .13 * ease((p - .2) / .25) + .08 * ease((p - .45) / .22);
     side = -.1 * ease((p - .72) / .2);
+    pins = exposedCrown(ease((p - .2) / .47));
   } else if (item.state === 'strike' && key === base + '_strike') {
     // The strike flukes span rows 97–181 of 223. Pull there first, then
     // surface the shoulders as the back of the live front clears the foot.
@@ -40,5 +57,6 @@ export function bowedWakes(item: WorldItem, key: string, w: number, h: number, r
     down = -.02 + .095 * slack - .075 * planted;
   } else return;
   const x = side * Math.sign(w), c = Math.cos(rot), s = Math.sin(rot);
-  return { from: -.055 * h, to: -top * h, dx: h * (x * c - down * s), dy: h * (x * s + down * c) };
+  return { ...(pins ? { pins } : {}), from: -.055 * h, to: -top * h,
+    dx: h * (x * c - down * s), dy: h * (x * s + down * c) };
 }
