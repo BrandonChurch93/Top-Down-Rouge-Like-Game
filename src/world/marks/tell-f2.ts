@@ -24,6 +24,18 @@ export function needlesTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const t = it.t > 0 ? Math.min(1, it.t) : 0;
   const progress = t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t;
   const radius = start + (stop - start) * progress;
+  // The falling needle's shadow closes inside the four spoke tips. The
+  // live shaft takes its place at contact; cancelled rings leave no ice.
+  const shadow = radius - length - border;
+  const rider = sink.riderBox?.();
+  if (it.lordMark && shadow > border && (!rider ||
+      card.x + shadow < rider.x0 || card.x - shadow > rider.x1 ||
+      card.y + shadow < rider.y0 || card.y - shadow > rider.y1)) {
+    sink.add('disc', card.x, card.y, .64 * shadow, .24 * shadow, 0, n.edge, .65);
+    sink.add('diamond', card.x, card.y, .73 * shadow, 1.84 * shadow, 0, n.edge, 1);
+    sink.add('diamond', card.x, card.y, .54 * shadow, 1.53 * shadow, 0, 0x78b6d7, 1);
+    sink.add('diamond', card.x - .06 * shadow, card.y, .21 * shadow, 1.14 * shadow, 0, 0xd2e8f0, 1);
+  }
   const ring = (half: number, colour: number) => {
     const r = radius + half;
     sink.add('annulus', card.x, card.y, r, r, 0, colour, 1, Math.max(0, radius - half) / r);
