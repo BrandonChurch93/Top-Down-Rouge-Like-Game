@@ -362,6 +362,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     rocDive ||
     (item.look === 'enemy_la5_crag_wyvern_matriarch' && (item.card === 'S1' || item.card === 'S4')) ||
     (item.look === 'enemy_la2_hollowmoon_owl' && (item.card === 'S1' || item.card === 'S4')) ||
+    (item.look === 'enemy_la3_bloodfen_mosquito_queen' && (item.card === 'S1' || item.card === 'S4')) ||
     (item.look === 'enemy_la7_deaths_head_moth' && (item.card === 'S1' || item.card === 'S4')) ||
     (item.look === 'enemy_la6_ember_wyrm' && (item.card === 'S1' || item.card === 'S4'))
   );
