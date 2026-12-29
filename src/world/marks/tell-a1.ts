@@ -1,9 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
+
+const lance = 'field-la6/enemy_la6_the_ashen_monarch_strike';
 
 function progress(t: number, flags: number): number {
   const p = t > 0 ? Math.min(1, t) : 0;
@@ -11,7 +16,7 @@ function progress(t: number, flags: number): number {
 }
 
 /** A1 locks two different origins: the lance starts at the foot, the fan at the predicted body stop. */
-export function furnaceTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function furnaceTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   const inset = Math.max(0, w.dark + w.pale - n.outsetL);
   const border = w.surround;
   const line = w.pale + 2 * border;
@@ -38,6 +43,19 @@ export function furnaceTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
       const depth = head - (1 + Math.SQRT2) * pad;
       sink.add('box', ...along(tail + shaft / 2 + pad), shaft, line - 2 * pad, turn, colour, 1);
       sink.add('tri', ...along(tip - Math.SQRT2 * pad - depth / 2), depth, 2 * depth, turn, colour, 1);
+      if (dark || !it.lordMark || !sink.part || it.hole || it.cut?.length) continue;
+      const blade = frameInfo(lance);
+      if (!blade || blade.w !== 320 || blade.h !== 166) continue;
+      // Same 36 × 20 point as the live thrust. Even the forward corners
+      // sit inside the bright slopes: .36 + .32 + .32*10/18 < 1.
+      const [x, y] = along(tail + shaft + pad + .36*depth);
+      const scale = .32*depth/18;
+      const radius = Math.hypot(18, 10)*scale;
+      const rider = sink.riderBox?.();
+      if (cutting(sink, x, y, radius) || (rider && x + radius >= rider.x0 && x - radius <= rider.x1 &&
+          y + radius >= rider.y0 && y - radius <= rider.y1)) continue;
+      sink.part(lance, x, y, blade.w*scale, blade.h*scale, turn, 0xffffff, 1,
+        302/blade.w, 94/blade.h, false, x-18*scale, y-10*scale, x+18*scale, y+10*scale);
     }
     return true;
   }
