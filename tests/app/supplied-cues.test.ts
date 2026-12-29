@@ -204,6 +204,46 @@ it('joins a late exact track on first tap only in the Archon ring that asked for
   }
 });
 
+it.each(['before', 'after'])('keeps the fallback and retries a corrupt exact track dropped %s ring lock', async timing => {
+  const fallback = new ArrayBuffer(0);
+  const { door, voices, decodeAudioData } = setup({ S020: { file: { arrayBuffer: async () => fallback } } });
+  const sounds = new HeardSession(door.hear, door.localCues!.tracks);
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const drop = (bytes: ArrayBuffer) => canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files: [{ name: 'S021.mp3', arrayBuffer: async () => bytes }] },
+  }));
+  const corrupt = new ArrayBuffer(0);
+  const valid = new ArrayBuffer(0);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  decodeAudioData.mockImplementation(async bytes => {
+    if (bytes === corrupt) throw new Error('invalid');
+    if (bytes === valid) await pending;
+    return { bytes };
+  });
+  door.tap();
+  if (timing === 'before') drop(corrupt);
+  sounds.signal({ trigger: 'ringLocked.lord', key: 'The Dawn Archon' });
+  if (timing === 'after') {
+    await vi.waitFor(() => expect(door.engine!.sounding('S020')).toBe(true));
+    drop(corrupt);
+  }
+  await vi.waitFor(() => expect(door.localCues!.tracks.has('S021')).toBe(false));
+  expect(door.engine!.sounding('S020')).toBe(true);
+  const end = vi.spyOn(voices[0]!, 'stop');
+  drop(valid);
+  await vi.waitFor(() => expect(decodeAudioData).toHaveBeenCalledTimes(3));
+  expect(end).not.toHaveBeenCalled();
+  expect(door.engine!.sounding('S020')).toBe(true);
+  release();
+  await vi.waitFor(() => expect(door.engine!.sounding('S021')).toBe(true));
+  expect(end).toHaveBeenCalledOnce();
+  expect(voices).toHaveLength(2);
+  expect(voices[1]!.buffer).toBe(await decodeAudioData.mock.results[2]!.value);
+  stop();
+});
+
 it('keeps the playing lord fallback until the exact replacement decodes, without replaying the ring', async () => {
   const { door, voices, decodeAudioData } = setup({ S020: { file: new File([], 'S020.mp3') } });
   const sounds = new HeardSession(door.hear, door.localCues!.tracks);
