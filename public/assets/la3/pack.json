@@ -4557,6 +4557,20 @@
     "assets-src/field-la3/chiefs/enemy_la3_bloodfen_mosquito_queen_tell.png"
    ]
   },
+  "field-la3/queen_peat": {
+   "sheet": 16,
+   "x": 1036,
+   "y": 483,
+   "w": 62,
+   "h": 36,
+   "wL": 0.629222,
+   "hL": 0.365355,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_bloodfen_mosquito_queen_tell.png"
+   ]
+  },
   "field-la3/enemy_la3_drowned_bell_captain_tell": {
    "sheet": 16,
    "x": 3,

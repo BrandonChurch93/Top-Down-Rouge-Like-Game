@@ -2,6 +2,10 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
 import { CINDER_FALL } from './cinder-card';
+import { cutting } from './hole';
+import { frameInfo } from '../sheets/pack';
+
+const coal = 'fx-cinder/cinder';
 
 // Shorten just the approach toward a wall. The visible coal must fit
 // before the capsule's tangent; its tail still clips like the floor fill.
@@ -58,6 +62,7 @@ export function cinderFall(it: WorldItem, sink: WorldSink): void {
   const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
   const bright = n.palette.bright;
   const ember = 0xff9b39;
+  const painted = frameInfo(coal);
   if (!live) {
     const t = Math.min(1, Math.max(0, it.t));
     const p = still && t < 1 ? chevronStep(t) : t;
@@ -71,6 +76,15 @@ export function cinderFall(it: WorldItem, sink: WorldSink): void {
       const cy = y + startY * share * (1 - p * p) + (startY + (.47 + .12 * i) * s) * p * p;
       const lean = -Math.PI / 2 + i * .32;
       const tail = 1 - .65 * p;
+      // The rock sits four fifths along the cut. Retract the flame behind
+      // it, keeping the rock on the original path. Pictures bypass cutSink.
+      const length = r * (1.8 + 1.3 * tail);
+      const back = .3 * length;
+      if (painted && !cutting(sink, cx + Math.cos(lean) * back, cy + Math.sin(lean) * back,
+          Math.hypot(length / 2, r))) {
+        sink.picture(coal, cx, cy, length, 2 * r, lean + Math.PI, 0xffffff, 1, .8, .5);
+        continue;
+      }
       const tx = cx + Math.cos(lean) * r * tail, ty = cy + Math.sin(lean) * r * tail;
       sink.add('tri', tx, ty, 2.9 * r * tail, 1.87 * r, lean, n.edge, 1);
       sink.add('disc', cx, cy, r, r, 0, n.edge, 1);
@@ -84,6 +98,15 @@ export function cinderFall(it: WorldItem, sink: WorldSink): void {
   const age = still ? 0 : ((now ?? liveAt) - liveAt) / (endAt - liveAt);
   const heat = 1 - age;
   const reach = s * (.57 + .23 * age);
+  if (painted && !cutting(sink, x, y, reach)) {
+    // Split the heat sideways at contact, flame ends meeting under the middle coal.
+    for (const side of [-1, 1]) {
+      sink.picture(coal, x + side * reach * .8, y, reach, .34 * s,
+        side < 0 ? Math.PI : 0, 0xffffff, heat, .8, .5);
+    }
+    sink.picture(coal, x, y, .52 * s, .42 * s, Math.PI / 2, 0xffffff, heat, .8, .5);
+    return;
+  }
   sink.add('disc', x, y, reach, .22 * s, 0, n.edge, heat);
   sink.add('disc', x, y, .88 * reach, .15 * s, 0, ember, heat);
   sink.add('disc', x, y, .65 * reach, .085 * s, 0, bright, heat);
