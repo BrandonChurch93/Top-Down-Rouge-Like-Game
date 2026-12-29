@@ -16,6 +16,10 @@ const guard = lineNumber('lord_open_guard_pct') / 100;
 const INK = 0x211619, BRASS = 0xc58842, SUN = 0xffe4a1, TILE = 0x237876;
 const grit = 'floor-la4/grit_2';
 // Inner shaft to outer ferrule, in each 285 x 320 cut, left then right.
+// Phase III can start on the upright stones, then switch to the horizontal
+// pair before the attack cuts arrive. Keep the sights on their brass bands.
+const upright = [[54, 88, 43, 132], [255, 87, 265, 126]] as const;
+const horizontal = [[87, 48, 51, 48], [228, 48, 261, 48]] as const;
 const rails = [
   { tell: [[79, 43, 43, 64], [221, 45, 258, 72]], strike: [[81, 119, 34, 117], [216, 110, 256, 105]] },
   { tell: [[61, 77, 39, 34], [233, 78, 248, 39]], strike: [[78, 86, 32, 81], [217, 75, 259, 70]] },
@@ -121,7 +125,9 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   const crossed = it.card === 'D5';
   if ((!door && !crossed && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
   const phase = key.includes('_phase3') ? 2 : key.includes('_phase2') ? 1 : 0;
-  if ((door || crossed) !== (phase === 2) || !key.endsWith(tell ? '_tell' : '_strike')) return;
+  const standing = (door || crossed) && it.picture === 3 &&
+    (key === 'field-la4/' + it.look || key === 'field-la4/' + it.look + '_phase3');
+  if (!standing && ((door || crossed) !== (phase === 2) || !key.endsWith(tell ? '_tell' : '_strike'))) return;
   const elapsed = (sink.now ?? it.stateSince) - it.stateSince;
   const span = it.until - it.stateSince;
   if (elapsed < 0 || elapsed >= span) return;
@@ -146,7 +152,8 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   }
   const scale = Math.abs(w) / 285, c = Math.cos(rot), s = Math.sin(rot);
   const length = door || crossed ? 51 : 34;
-  for (const [i, [u, v, tipX, tipY]] of rails[phase][tell ? 'tell' : 'strike'].entries()) {
+  const sockets = standing ? (phase === 2 ? horizontal : upright) : rails[phase][tell ? 'tell' : 'strike'];
+  for (const [i, [u, v, tipX, tipY]] of sockets.entries()) {
     if (crossed) {
       // The first and second stones keep the floor's single and twin inlays.
       // Drop each cap independently when its clipped chord is spent.
