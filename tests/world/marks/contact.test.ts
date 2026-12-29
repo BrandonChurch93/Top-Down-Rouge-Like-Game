@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldItem } from '../../../src/contracts/world';
 import { contact } from '../../../src/world/marks/contact';
 import { eliteContact } from '../../../src/world/marks/elite';
@@ -49,6 +51,33 @@ function inside(parts: Part[], card: Card) {
   const points = parts.flatMap(rim);
   expect(Math.max(...points.map(p => outside(card, p.x, p.y)))).toBeLessThan(1e-7);
 }
+
+it('paints the Highdawn Coffer Flare with the chest star only inside its live cone', () => {
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const key = 'fx-rings/star';
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const rear = { ...cone, half: Math.PI / 3 };
+  const attack = item('hazard', { form: 'live', swingLand: 'LA8', card: 'R4', liveAt: 30, endAt: 50 });
+  const { sink, parts } = recorder(.01, 40);
+  const pictures: string[] = [];
+  sink.picture = (name, x, y, w, h, rot, tint, alpha) => {
+    pictures.push(name);
+    sink.add('box', x, y, w, h, rot, tint, alpha);
+  };
+  hold(cut);
+  try {
+    contact(attack, rear, sink);
+    expect(pictures).toEqual([key]);
+    inside(parts, rear);
+    contact(attack, rear, cutSink(sink, lessOf([[1, 0, 0]]), .001));
+    contact({ ...attack, form: 'tell' }, rear, sink);
+    expect(pictures).toEqual([key]);
+  } finally { drop(cut); }
+  parts.length = 0;
+  contact(attack, rear, sink);
+  expect(pictures).toEqual([key]);
+  inside(parts, rear);
+});
 
 it('keeps real cuts, shields, cart weights and landing debris in the hitting shape', () => {
   for (const land of ['LA1','LA2','LA3','LA4','LA5','LA6','LA7','LA8']) {
