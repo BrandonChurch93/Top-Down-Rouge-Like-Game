@@ -25,6 +25,8 @@ export interface BigAttack {
   /** The clips' name in the part: frames are `<prefix>-tell-<n>`, `<prefix>-strike-<n>`, `<prefix>-recovery-<n>`. */
   readonly prefix: string;
   readonly tell: Clip;
+  /** Repeated painted beats within one windup, as for the Keep Rammer's three stamps. */
+  readonly tellKeys?: readonly number[];
   readonly strike: Clip;
   /**
    * The key shown from each start of the strike, where a strike plays a key more than once (the Ogre's Charge:
@@ -389,7 +391,8 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
     const whole = a.tell.ticks + extra;
     const t = clamp(whole - left, 0, whole);
-    const key = keyAt(a.tell, t), load = tellLoad(a.tell, Math.min(t, a.tell.ticks));
+    const beat = keyAt(a.tell, t), key = a.tellKeys?.[beat] ?? beat;
+    const load = tellLoad(a.tell, Math.min(t, a.tell.ticks));
     const holdFrom = a.tell.starts[a.tell.starts.length - 1]!;
     let tremble = 0;
     if (t >= holdFrom && whole > holdFrom) {

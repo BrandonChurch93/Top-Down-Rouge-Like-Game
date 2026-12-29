@@ -134,12 +134,18 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const iron = body.id === 'enemy_la6_giant_iron_juggernaut';
-    if ((iron || lancer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
+    const rammer = body.id === 'enemy_la1_giant_battering_rammer';
+    if ((iron || lancer || rammer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
         (at.state === 'slam' || at.state === 'recovery')) {
       // endRingOf stops the front, not the feet, on the landing mark.
       // Trace the midpoint between the Juggernaut's gauntlets in each
       // trimmed cut, just as the other chargers pin their spear or horn.
-      const contact = iron ? (
+      // The iron-banded foot of the Keep log, not the helmet or the hands.
+      const contact = rammer ? (
+        pose.frame === 'breaker-strike-2' ? 140 / 173
+        : pose.frame === 'breaker-recovery-1' ? 148 / 170
+        : pose.frame === 'breaker-recovery-2' ? 130 / 152 : 0
+      ) : iron ? (
         pose.frame === 'breaker-strike-2' ? 155 / 214
         : pose.frame === 'breaker-recovery-1' ? 108 / 186
         : pose.frame === 'breaker-recovery-2' ? 99 / 180 : 0
