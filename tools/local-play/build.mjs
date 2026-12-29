@@ -33,6 +33,13 @@ function showRetry() {
   help.id = 'retry-help';
   help.style.cssText = 'max-width:30em;margin:0 auto 1.5em';
   help.textContent = 'Keep the launcher’s Terminal window open and try again. If files are missing, extract the full ZIP again and run Play Dusk Knight.command. Use the same browser profile for your saves.';
+  const retry = retryButton(help);
+  box.append(heading, help, retry);
+  document.body.appendChild(box);
+  retry.focus();
+}
+
+function retryButton(help) {
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.textContent = 'Retry';
@@ -40,9 +47,34 @@ function showRetry() {
   retry.style.cssText = 'cursor:pointer;padding:10px 52px;border:2px solid #ffd679;border-radius:6px;background:linear-gradient(#f6ad35,#d18019);color:#1c1109;font:bold 22px Georgia,serif;outline-offset:4px';
   // A failed module import can stay failed for the document's lifetime. Reload at the same save origin.
   retry.addEventListener('click', () => window.location.reload());
-  box.append(heading, help, retry);
-  document.body.appendChild(box);
-  retry.focus();
+  return retry;
+}
+
+// A stalled module may never fire load or error. Offer a way out without
+// cancelling the transfer: a large file can arrive after a long quiet spell.
+function watchPlayerBoot() {
+  const boot = document.getElementById('boot');
+  const fill = boot.querySelector('i');
+  let timer;
+  const offer = document.createElement('aside');
+  offer.style.cssText = 'position:fixed;inset:62% 0 0;overflow:auto;text-align:center;color:#f4ecd8;font:18px/1.5 Georgia,serif';
+  const help = document.createElement('p');
+  help.id = 'slow-boot-help';
+  help.setAttribute('role', 'status');
+  help.textContent = 'Still loading. Keep the launcher open and wait, or retry.';
+  offer.append(help, retryButton(help));
+  const progress = () => {
+    clearTimeout(timer);
+    offer.remove();
+    if (!boot.isConnected) { observer.disconnect(); return; }
+    timer = setTimeout(() => document.body.append(offer), 30_000);
+  };
+  const observer = new MutationObserver(changes => {
+    if (!boot.isConnected || changes.some(change => change.target === fill)) progress();
+  });
+  observer.observe(document.body, { childList: true });
+  observer.observe(fill, { attributes: true, attributeFilter: ['style'] });
+  progress();
 }
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -105,7 +137,8 @@ await build({
       handler(html) {
         const entry = '<script type="module"';
         if (html.split(entry).length !== 2) throw Error('Expected one player entry.');
-        return html.replace(entry, () => `<script>${showRetry}</script>\n    ${entry} onerror="showRetry()"`);
+        return html.replace(entry, () => `<script>${retryButton}\n${showRetry}</script>\n    ${entry} onerror="showRetry()"`)
+          .replace('</body>', () => `<script>(${watchPlayerBoot})();</script>\n  </body>`);
       },
     },
   }],

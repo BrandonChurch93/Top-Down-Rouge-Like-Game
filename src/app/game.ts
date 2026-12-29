@@ -123,7 +123,7 @@ import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS } from '../ui/hand-moment';
-import { revivePatch } from '../ui/revive-patch';
+import { reviveGround } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
@@ -1836,7 +1836,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
     // holds for as long as the screen is laid.
-    if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: revivePatch(laid.elements, state.rider.pos, state.view, lay) };
+    if (!plated && (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null) laid = { ...laid, elements: reviveGround(laid.elements, state.rider.pos, state.view, lay) };
     // THE BANNER OF A STORE THAT REFUSES STANDS OVER THE LEAVE PROMPT (row O2619; src/app/leave-banner.ts; exact-rules
     // l.103, G6; l.131, H7; LR365): the kit's own banner, laid last on the prompt as its binder left it. Until the
     // banner's form has come the screen is not laid, as with a sibling's file; never on a screen opened from outside.

@@ -18,6 +18,7 @@ import { buildModules, levelId, ticksOf, type Modules } from '../../src/sim/inde
 import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP } from '../../src/ui/binders/credits';
+import { settledOf } from '../../src/ui/binders/g2/settled';
 import { VIEW_VICTORY } from '../../src/ui/binders/main_menu';
 import { RIDE_OUT, tileControl } from '../../src/ui/binders/loadout';
 import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
@@ -336,6 +337,9 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   const level = core.data.level(state.meta.start.level);
   for (let i = 0; !state.run.end && i < ticksOf(level.lengthS) * 2; ++i) if (!core.step()) break;
   expect(core.screen().id).toBe('victory');
+  const earned = settledOf(core.ui());
+  expect(earned?.deeds).toContainEqual({ deed: 'achievement_unscathed', done: 1 });
+  expect(earned?.looks).toContain('armour_winged_helm');
   tab.freeze();
   await turn();
   const disk = new Map(store);
@@ -354,9 +358,11 @@ it('LA1.1: closing at ordinary Victory saves the receipt without a pending lord 
   const reopened = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: quietField, resultLeftOpen: true });
   expect(reopened.screen().id).toBe('victory');
   expect(reopened.state()!.run.end).toEqual(state.run.end);
+  expect(settledOf(reopened.ui())).toEqual(earned);
   reopened.step();
   expect(fresh.account().receipts).toEqual(saved.receipts);
   expect(fresh.account().gold).toBe(saved.gold);
+  expect(fresh.account().unlocks.cosmetics.filter(id => id === 'armour_winged_helm')).toHaveLength(1);
 
   const main = 'run.result.main_menu';
   expect(presentHand(reopened).controls).toContainEqual(expect.objectContaining({ id: main, enabled: true }));

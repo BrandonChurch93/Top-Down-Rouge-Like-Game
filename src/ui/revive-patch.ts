@@ -57,6 +57,7 @@
 // the dim where it is still strong. Cost: between the clear stop and the rim the dim is weaker than the file
 // draws it. To undo: write `clear` for `whole` in `held` (the dim then ends hard at the clear stop).
 // No number of the game is typed here.
+import { settingNumber } from '../data/index';
 import type { State } from '../sim/contract/index';
 import { radialOf } from './compose';
 import type { Radial } from './compose';
@@ -153,4 +154,28 @@ export function revivePatch(elements: readonly LayoutElement[], pivot: { x: numb
   });
   const about = patch;
   return about === null ? moved : moved.map((el) => (dimOf(el) === null ? el : held(el, about)));
+}
+
+/** The sample battlefield is skipped over a real ride. Keep only its FALLEN
+ * strokes and diamonds, projected from the rider rather than the sample. */
+export function reviveGround(elements: readonly LayoutElement[], pivot: State['rider']['pos'], view: State['view'], lay: WindowLayout): LayoutElement[] {
+  const moved = revivePatch(elements, pivot, view, lay);
+  const pieces = elements.flatMap(el => el.children ?? []).find(el => el.name.startsWith('red ring round the fallen rider'))?.children;
+  const ring = pieces?.find(el => el.name === 'FALLEN ring')?.box;
+  if (!pieces || !ring) return moved;
+  // Top-level bleed faces use the centred cover transform, not the safe HUD block.
+  const ref = referenceSize(lay.family);
+  const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
+  const unitX = lay.widthPx / view.w / cover, unitY = lay.heightPx / view.h / cover;
+  const scale = settingNumber('revive_prompt_ring_across_L') * unitX / ring[2]!;
+  const x = ref.width / 2 + (pivot.x - view.x) * unitX - (ring[0]! + ring[2]! / 2) * scale;
+  const y = ref.height / 2 + (pivot.y - view.y) * unitY - (ring[1]! + ring[3]! / 2) * scale;
+  const outline: LayoutElement[] = [];
+  for (const piece of pieces) {
+    if (!piece.box) continue;
+    const [u, v, w, h] = piece.box as [number, number, number, number];
+    outline.push({ ...piece, bleed: true, box: [x + u * scale, y + v * scale, w * scale, h * scale],
+      ...(piece.stroke_w === undefined ? {} : { stroke_w: piece.stroke_w * scale }) });
+  }
+  return [...outline, ...moved];
 }

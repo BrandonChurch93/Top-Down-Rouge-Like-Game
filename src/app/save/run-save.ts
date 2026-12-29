@@ -43,7 +43,7 @@ import type { SaveRules } from './numbers';
  */
 export type RunRead =
   | { kind: 'none' }
-  | { kind: 'ready'; runId: string; why: string; state: State; tallies: RideTallies; revealedLoan?: true }
+  | { kind: 'ready'; runId: string; why: string; state: State; tallies: RideTallies; revealedLoan?: true; resultIds?: string[] }
   | { kind: 'newer' | 'corrupt' | 'otherData'; why: string };
 
 export { rideOf, runIdOf } from './run-id';
@@ -99,13 +99,13 @@ function talliesOf(value: Json | undefined): RideTallies | null {
 }
 
 /** The run's record body. The state is written as it stands (the rules' own order of keys). */
-export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies, revealedLoan = false): string {
+export function runBody(runId: string, why: string, state: State, rules: SaveRules, tallies?: RideTallies, revealedLoan = false, resultIds?: string[]): string {
   const kills = tallies?.kills !== undefined && tallies.kills > 0 ? { kills: tallies.kills } : {};
   const lists: { evolved?: string[]; fused?: string[] } = {};
   for (const key of LISTS) { const ids = tallies?.[key]; if (ids !== undefined && ids.length > 0) lists[key] = ids; }
   const escaped = tallies?.escaped && Object.keys(tallies.escaped).length ? { escaped: tallies.escaped } : undefined;
   const counted = tallies !== undefined && (escaped !== undefined || Object.keys(tallies.slain).length > 0 || Object.keys(kills).length > 0 || Object.keys(lists).length > 0);
-  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...escaped, ...kills, ...lists } } : {}), ...(revealedLoan ? { revealedLoan } : {}), state });
+  return JSON.stringify({ run_schema_version: rules.runVersion, run_id: runId, data: state.meta.dataHash, why, ...(counted ? { tallies: { slain: tallies.slain, ...escaped, ...kills, ...lists } } : {}), ...(revealedLoan ? { revealedLoan } : {}), ...(resultIds?.length ? { resultIds } : {}), state });
 }
 
 /** The id a record body names, when it can be read at all. */
@@ -134,5 +134,7 @@ export function readRun(body: string, rules: SaveRules): RunRead {
   if (o['data'] !== DATA_SET_HASH || state['meta']['dataHash'] !== DATA_SET_HASH) return { kind: 'otherData', why: `the ride was made on the data set ${String(o['data'])}; the data set here is ${DATA_SET_HASH}` };
   const tallies = talliesOf(o['tallies']);
   if (tallies === null) return { kind: 'corrupt', why: 'the ride\'s count of its kills is no table of whole counts' };
-  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State, tallies, ...(o['revealedLoan'] === true ? { revealedLoan: true } : {}) };
+  const ids = o['resultIds'];
+  const resultIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+  return { kind: 'ready', runId: o['run_id'], why: o['why'], state: state as unknown as State, tallies, ...(o['revealedLoan'] === true ? { revealedLoan: true } : {}), ...(resultIds.length ? { resultIds } : {}) };
 }

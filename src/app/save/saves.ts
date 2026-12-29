@@ -203,6 +203,8 @@ export interface Settlement {
   state?: State;
   /** This result alone introduced the loan. Later rides can offer the same weapon. */
   revealedLoan?: boolean;
+  /** Presentation only: achievement and cosmetic IDs moved by this settlement, filled by also. */
+  resultIds?: string[];
   /** The ride's evidence for the deeds that count over all rides (src/app/save/account.ts, Evidence), kept in the receipt; left out where the settlement tells none. */
   evidence?: Evidence;
   /** The tallies, result, unlocks and pending presentations of the same commit (H5: "together"). */
@@ -294,7 +296,7 @@ export interface Saves {
    * record at every call, so the state handed is the caller's own; ask it when the page opens, not at every
    * frame. Null on a page that reads only, whose loop has thrown, or that cannot save.
    */
-  result(): { runId: string; state: State; revealedLoan?: true } | null;
+  result(): { runId: string; state: State; revealedLoan?: true; resultIds?: string[] } | null;
   /**
    * The result is left: the ended ride goes from memory at the call and from the store with the next commit.
    * Nothing where none is kept. A write refused does not bring it back in this page.
@@ -1177,7 +1179,7 @@ export function createSaves(options: SavesOptions): Saves {
     if (read.kind !== 'ready' || owner.receipts[read.runId] === undefined) return null;
     const run = (read.state as { run?: { end?: unknown } | null }).run;
     if (run?.end == null) return null;
-    return { runId: read.runId, state: read.state, ...(read.revealedLoan ? { revealedLoan: true } : {}) };
+    return { runId: read.runId, state: read.state, ...(read.revealedLoan ? { revealedLoan: true } : {}), ...(read.resultIds ? { resultIds: read.resultIds } : {}) };
   }
 
   /** Memory is what the store holds. Nothing is written here. */
@@ -1573,7 +1575,7 @@ export function createSaves(options: SavesOptions): Saves {
       accountDirty = true;
       // The ended ride of a result that stands takes the ride's place in this pass, where the removal was
       // (O2973); with no state handed the record goes, as before.
-      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules, undefined, end.revealedLoan);
+      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules, undefined, end.revealedLoan, end.resultIds);
       runClearPending = end.state === undefined;
       // An exit can be the last action before the tab closes, even if there
       // is no result screen. Bank the receipt and retire the old ride in the
