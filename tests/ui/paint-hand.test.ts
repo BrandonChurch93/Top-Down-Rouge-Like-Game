@@ -305,6 +305,33 @@ describe('the painter tells the kit the single pictures it has laid, once a show
     return { register: NO_KIT, texture: (address) => pictures.get(address), face: () => paint.STAND_IN_FACE, stamp: () => 0, ready: Promise.resolve(), faults: () => [], ask: () => undefined, beat: (laid) => { beats.push([...laid].sort()); } };
   };
 
+  it('identifies a missing Spiked Flail on the first card and HUD until its art arrives', () => {
+    const address = 'assets/items/spiked_flail.webp';
+    const kit = hearing([address], []);
+    const texture = kit.texture;
+    let ready = false;
+    const labels: string[] = [];
+    class Reader extends paint.ScreenPainter {
+      protected override word(row: Item & { kind: 'text' }): InstanceType<typeof pixi.Text> {
+        labels.push(row.text);
+        return new pixi.Text({ text: row.text });
+      }
+    }
+    const painter = new Reader({ ...kit, stamp: () => Number(ready), faults: () => ready ? [] : [address],
+      texture: key => ready ? texture(key) : undefined });
+    const view = screen(address, address);
+    view.items[0]!.rect = { ...BOX, width: 128, height: 128 };
+    view.items[1]!.rect = { ...BOX, x: 160, width: 28, height: 28 };
+    painter.show(view, null, null);
+    expect(labels).toEqual(['Spiked Flail', 'SF']);
+    labels.length = 0;
+    ready = true;
+    painter.show(view, null, null);
+    expect(labels).toEqual([]);
+    expect(painter.root.getChildrenByLabel(address, true)).toHaveLength(2);
+    painter.destroy();
+  });
+
   it('a screen shown: the kit hears each single picture laid, once', () => {
     const beats: string[][] = [];
     const painter = new paint.ScreenPainter(hearing([ONE, TWO], beats));

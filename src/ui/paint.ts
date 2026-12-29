@@ -37,7 +37,8 @@ import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
-import { ITEMS_AT, itemAddress } from './item-art';
+import { ITEM_IDS, ITEMS_AT, itemAddress } from './item-art';
+import { nameOf } from './words';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -2423,7 +2424,29 @@ export class ScreenPainter {
    */
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
-    if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
+    if (texture === undefined) {
+      if (!this.quiet) this.kit.ask?.(art.address);
+      // A failed weapon picture otherwise leaves an anonymous plate in
+      // both the hand and its destination slot. Never count it as loaded.
+      if (!art.address.startsWith(ITEMS_AT) || !this.kit.faults().includes(art.address)) return null;
+      const id = art.address.slice(ITEMS_AT.length).replace(/\.webp$/, '');
+      const { x, y, width, height } = item.rect;
+      const side = Math.min(width, height);
+      if (!ITEM_IDS.has(id) || side <= 0) return null;
+      const name = nameOf(id);
+      const words = name.split(/\s+/);
+      const short = words.length === 1 ? name.slice(0, 2) : words.map(word => word[0]).join('').slice(0, 3);
+      const full = width >= Math.max(80, name.length * 6);
+      const plate = new Graphics().roundRect(x, y, width, height, side / 8).fill(styles.icon_colors.dark);
+      plate.alpha = item.alpha;
+      plate.addChild(this.word({
+        kind: 'text', text: full ? name : short.toUpperCase(), color: parsePaint(styles.icon_colors.light)!,
+        rect: { x: x + width * 0.06, y, width: width * 0.88, height },
+        sizePx: full ? Math.min(22, side * 0.4) : side * 0.48, weight: 700,
+        align: 'center', valign: 'middle', lines: 1, lineHeight: 1, alpha: 1,
+      }));
+      return plate;
+    }
     this.arts.add(art.address);
     // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
     const cloth = art.wears?.startsWith('horse_cloth_') ? art.wears : undefined;
