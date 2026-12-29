@@ -1,11 +1,16 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const strike = 'field-la6/enemy_la6_basalt_behemoth_strike';
 
 // Uneven breaks in the floor, not a second landing ring: bearing, reach, chip width.
 const breaks = [[.22, .62, .12], [1.32, .46, .08], [2.62, .67, .105],
   [3.47, .53, .14], [5.48, .59, .09]] as const;
 
 /** Column Crush contact. The live disk owns the perimeter and the clock. */
-export function smashLA6(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+export function smashLA6(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, t: number): void {
   if (!(r > 0 && t >= 0 && t <= 1)) return;
   const ink = 0x241b1a;
   const spread = t * (2 - t);
@@ -22,6 +27,16 @@ export function smashLA6(sink: WorldSink, x: number, y: number, r: number, t: nu
 
   // Foreshortened limestone flutes behind the iron-bound foot. Seat it on contact.
   const base = y - .075 * r * (1 - spread);
+  // Just the flutes and collar before the fist: (178,124)..(232,166).
+  // Turn the collar down, keeping the old top and bottom as it settles.
+  const art = sink.part && frameInfo(strike);
+  const cy = base - .14 * r;
+  if (sink.part && art?.w === 297 && art.h === 320 && !cutting(sink, x, cy, .225 * r)) {
+    const scale = .45 * r / 54;
+    sink.part(strike, x, cy, art.w * scale, art.h * scale, Math.PI / 2, 0xffffff, 1,
+      205 / art.w, 145 / art.h, false, x - 27 * scale, cy - 21 * scale, x + 27 * scale, cy + 21 * scale);
+    return;
+  }
   sink.add('box', x, base - .17 * r, .31 * r, .39 * r, 0, ink, 1);
   for (const offset of [-.09, 0, .09]) {
     sink.add('box', x + offset * r, base - .17 * r, .069 * r, .33 * r, 0,
