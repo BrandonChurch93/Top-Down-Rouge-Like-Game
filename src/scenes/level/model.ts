@@ -7327,6 +7327,21 @@ export class SceneModel {
     }
     // Show each impact above the struck body, only where a painter answers the weapon's look.
     if (!reach && layer === SHAPE_LAYER.over) {
+      // The pulse is independent of protection. Even a second Aegis
+      // charge cannot block during the short gap after a contact.
+      const ward = state.build.weapons.findIndex(w => w.item === 'iron_bulwark');
+      const shield = state.build.weapons[ward];
+      if (shield && lookFor('shape', shield.item, shield.form)) {
+        const { charges, blockAt } = shield.own;
+        if (typeof charges === 'number' && charges > 0 &&
+            (typeof blockAt !== 'number' || now >= blockAt + ticksOf(num('w_bulwark_block_gap_s')))) {
+          const it = this.item('shape', -1 - ward, rx, ry, 0);
+          it.x2 = rx; it.y2 = ry;
+          it.look = shield.item; it.form = shield.form; it.value = ward;
+          it.shape = 'circle'; it.state = charges > 1 ? 'doubleReady' : 'ready';
+          it.t = 0;
+        }
+      }
       for (const s of this.fusionImpacts) {
         const age = now + stood - s.born;
         if (age < 0 || age >= s.life || !lookFor('shape', s.look, s.form)) continue;
