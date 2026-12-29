@@ -3,6 +3,7 @@ import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { lineNumber } from './plan';
+import { doorTurn } from './pharaoh-attack';
 
 const pharaoh = 'enemy_la4_pharaoh_of_dust';
 const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
@@ -102,6 +103,12 @@ export function lordBendLA4(item: WorldItem, sink: WorldSink, key: string,
       x = -.16 + .075 * ease((t - second) / (span - second));
       y = -.105 * settle - .055;
     }
+  } else if (card === 'D7' && phase === 3 && !recovery) {
+    // Lift the mask over the first corridor. Swing the shoulders across
+    // during the safe crossing, then brace under the return pair.
+    const turn = tell ? 0 : doorTurn(t);
+    x = tell ? -.065 * load : -.065 + .13 * turn;
+    y = tell ? -.085 * load : -.04 + .11 * Math.sin(Math.PI * turn);
   } else if (card === 'D6' && (phase === 2 || phase === 3)) {
     const turn = item.sandGlasses && !item.sandGlasses.far ? 0 : 1;
     if (tell) {
