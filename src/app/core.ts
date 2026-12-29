@@ -1876,11 +1876,14 @@ export function createCore(options: CoreOptions): Core {
     last = { start: structuredClone(start), capRow: capRow.name };
     ui = runUi();
     if (kept.revealedLoan && start.loan && saves.account().revealed.includes(start.loan)) ui.revealedNow = start.loan;
-    // Only the paid account supplies ownership and counts. The ended ride selects which
-    // lines to repaint; old results without that selection cannot identify new rewards.
-    if (kept.resultIds?.length) {
+    // Lord rewards live on the paid receipt and its presentation, even
+    // when no deed or cosmetic moved. Never borrow another run's reveal.
+    const earned = saves.account();
+    const receipt = earned.receipts[kept.runId];
+    const mount = receipt?.mount_awarded_id;
+    const land = earned.pending.find((entry) => entry.run_id === kept.runId)?.land;
+    if (kept.resultIds?.length || mount || land) {
       const ids = new Set(kept.resultIds);
-      const earned = saves.account();
       const deeds = [...ids].flatMap((deed) => {
         const done = earned.records.achievements[deed];
         return knownIds().deeds.has(deed) && done !== undefined && done > 0 ? [{ deed, done }] : [];
@@ -1888,7 +1891,8 @@ export function createCore(options: CoreOptions): Core {
       (ui as SettledUi).settled = {
         deeds,
         looks: earned.unlocks.cosmetics.filter((look) => ids.has(look)),
-        mounts: [], lands: [],
+        mounts: mount && earned.unlocks.mounts.includes(mount) ? [mount] : [],
+        lands: land ? [land] : [],
       };
     }
     bar = { told: barKindAhead(data.level(start.level).fights, ended.state.boss === null ? null : ended.state.boss.fight, ended.state.fightsDone), owedSince: null };
