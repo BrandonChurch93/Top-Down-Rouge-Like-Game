@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { REDUCE_MOTION_BIT } from './numbers';
+import { cutting } from './hole';
 import { driveLA1 } from './drive-la1';
 import { pounceLA1 } from './pounce-la1';
 import { goreLA1, swoopLA1 } from './travel-la1';
@@ -46,8 +47,8 @@ const artists: Record<string, RushArt | undefined> = {
 /** The art rides inside the actual hit. The long forecast, repeated rims,
  * and a second lane waiting for the first pass carry none of it. */
 export function shortPounce(it: WorldItem): boolean {
-  return it.liveBox !== undefined && ((it.rushLand === 'LA6' && it.card === 'G2') ||
-    ((it.rushLand === 'LA3' || it.rushLand === 'LA8') && (it.card === 'G2' || it.card === 'Giant Cut-in, inherited giant Pack Flanker move')));
+  return it.liveBox !== undefined && !!it.rushLand && (it.card === 'G2' ||
+    ((it.rushLand === 'LA3' || it.rushLand === 'LA8') && it.card === 'Giant Cut-in, inherited giant Pack Flanker move'));
 }
 
 export function rush(it: WorldItem, sink: WorldSink): void {
@@ -67,7 +68,12 @@ export function rush(it: WorldItem, sink: WorldSink): void {
   if (!liveBox) return;
   if (shortPounce(it)) {
     const { x, y, hx, hy, w } = liveBox;
-    const span = 2 * Math.min(w, Math.hypot(hx, hy));
+    const r = Math.min(w, Math.hypot(hx, hy));
+    // Most pounce cuts reserve an axis-aligned square. At a diagonal
+    // fence its corners can cross the rim. Inscribe that square in the
+    // hit instead; Hellhound and Eye-Wheel check individual rotated crops.
+    const inset = it.card === 'G2' && rushLand !== 'LA6' && rushLand !== 'LA8' && it.paintCut?.ring && cutting(sink, x, y, r);
+    const span = 2 * r * (inset ? Math.SQRT1_2 : 1);
     art.pounce(sink, x, y, Math.atan2(hy, hx), span, t);
     return;
   }

@@ -1,10 +1,55 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { PictureSink } from '../../../src/scenes/level/table';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { cardOf, hazard } from '../../../src/world/marks/paint';
+import { at, bossBody, bossFixture, enter, own, rideTo, tick, until } from '../../sim/boss/helpers';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, outline, recorder } from './raster';
+
+it('keeps the Dire Wolf muzzle and both rims on a diagonal G2 box up to the fence', ({ onTestFinished }) => {
+  const f = bossFixture({ level: 'LA2.1' });
+  enter(f, 0);
+  const s = f.state, ring = s.boss!.ring!, wolf = bossBody(f);
+  until(f, () => {
+    rideTo(f, wolf.pos);
+    const o = own(f);
+    return o.phase === 'rest' && o.step === 1 && o.until === s.clock.tick + 1;
+  }, 'before the chain');
+  const angle = Math.PI/4;
+  wolf.pos = at(ring, angle, ring.r - wolf.hurtRadius - 5.5);
+  wolf.prev = { ...wolf.pos };
+  rideTo(f, at(ring, angle, ring.r - .55));
+  until(f, () => own(f).chain.length === 3, 'third lock');
+  const third = own(f).chain[2]!;
+  const scene = new SceneModel();
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  scene.tick(s, []);
+  until(f, () => s.clock.tick === third.liveAt, 'launch');
+  const h = s.hazards.find(v => v.id === third.hazard)!;
+  do {
+    scene.tick(s, []);
+    const layers = scene.list(s, 0).filter(i => i.kind === 'hazard' && i.id === h.id);
+    const hit = h.shape;
+    if (hit.kind !== 'box') throw Error('expected the shortened G2 box');
+    expect(layers.some(it => it.edges)).toBe(true);
+    const jaws: string[] = [];
+    const draw: PictureSink = { ...recorder(.02, s.clock.tick).sink, part(key, x, y) {
+      expect([x, y]).toEqual([hit.x, hit.y]);
+      jaws.push(key);
+    } };
+    for (const layer of layers) {
+      expect(cardOf(layer)).toMatchObject({ kind: 'lane', x: hit.x, y: hit.y, reach: Math.hypot(hit.hx, hit.hy) });
+      hazard(layer, draw);
+    }
+    expect(jaws).toEqual([expect.stringMatching(/^body-la2-giant-dire-wolf\/pounce-strike-/)]);
+    tick(f);
+  } while (s.clock.tick < h.endAt);
+});
 
 it('closes the painted Dire Wolf jaws inside the live cap and clips the teeth at cover', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;

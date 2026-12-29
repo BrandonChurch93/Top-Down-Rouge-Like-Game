@@ -4837,7 +4837,7 @@ export class SceneModel {
     it.glacierEdge = undefined;
     // The shortened bite's rims need the same growing box as its fill.
     // rush() rejects line items, so neither rim repeats the teeth.
-    if (!(it.rushLand === 'LA6' && it.card === 'G2' && it.liveBox)) {
+    if (!(it.rushLand && it.card === 'G2' && it.liveBox)) {
       it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
       if (!it.lordMark) it.liveBox = undefined;
     }
@@ -5940,8 +5940,8 @@ export class SceneModel {
           const front = lungeFront(fight, h);
           if (front?.kind === 'box') {
             it.liveBox = front;
-            if (((this.landCode === 'LA3' || this.landCode === 'LA8') && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) ||
-                (this.landCode === 'LA6' && h.attack === 'Pounce Chain')) {
+            if ((h.card === 'G2' && h.attack === 'Pounce Chain') ||
+                ((this.landCode === 'LA3' || this.landCode === 'LA8') && h.attack === 'Giant Cut-in')) {
               it.rushLand = this.landCode;
             }
           }
