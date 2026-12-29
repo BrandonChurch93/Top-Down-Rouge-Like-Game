@@ -1512,12 +1512,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
     // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
     // were asked only when the land stood, and the first step waited for them after it). The list is the one
-    // the ride is told when it begins (src/app/ride-list.ts `startPictures`), so the telling finds each come
-    // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
-    // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
-    // and refuses no ride).
+    // the ride is told when it begins (src/app/ride-list.ts `startPictures`). The live hand and HUD can
+    // use a named plate while an item streams. A driven picture still joins every request.
     for (const address of list) kit.ask?.(address);
-    const pictured = kit.asked?.() ?? Promise.resolve();
+    const pictured = kit.asked?.('launch') ?? Promise.resolve();
     // Fetch the land alongside the ride UI. Keep it until the layouts,
     // pictures and shortened kit have all answered, even on a failed load.
     const whole = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
