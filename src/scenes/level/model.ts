@@ -3861,6 +3861,18 @@ export class SceneModel {
           columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
           for (let c = across.from; c <= across.to; c++) if (standsOver(g, c)) wantLoss[c] = loss;
         }
+        // The border guide hands off to the ground chest as its centre enters
+        // the view. Keep the lid visible behind tall scenery, not the solid foot.
+        for (const chest of state.field.chests) {
+          const { x, y } = chest.pos;
+          if (chest.opened || y >= anchor || this.chestHidden(chest.id, now)) continue;
+          const b = inFrame(g, x - this.loose, y - this.loose, x + this.loose, y);
+          if (b.y1 <= g.y0 || b.y0 >= g.y1 || b.x1 <= g.footLeft || b.x0 >= g.footRight) continue;
+          columnsAcross(g, Math.max(b.x0, g.footLeft), Math.min(b.x1, g.footRight), across);
+          for (let c = across.from; c <= across.to; c++) {
+            if (standsOver(g, c) && b.y1 > standTop(g, c) && b.y0 < g.line[c]!) wantLoss[c] = loss;
+          }
+        }
         // (c) The knight behind it: the columns his picture lies behind.
         if (ry < anchor) {
           const b = inFrame(g, rx - MOUNT_HALF_LENGTH_L, ry - this.riderR, rx + MOUNT_HALF_LENGTH_L, ry + this.riderR);
