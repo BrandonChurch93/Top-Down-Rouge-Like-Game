@@ -981,7 +981,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (!address.startsWith(ITEMS_AT) || !wanted.has(address) || !faults.includes(address) ||
           coming.has(address) || now < (retryItemAt.get(address) ?? 0)) continue;
       retrying.add(address);
-      const retry = load(io, address).then(() => {
+      // A failed Treasure evolution still has its base fallback. Retry as a
+      // reveal so that deferral doesn't suppress the visible item's request.
+      const retry = load(io, address, true).then(() => {
         retrying.delete(address);
         const picture = textures.get(address);
         if (!picture) { retryItemAt.set(address, performance.now() + 2000); return; }
