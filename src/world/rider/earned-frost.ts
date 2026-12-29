@@ -40,7 +40,10 @@ export function earnedFrost(_sink: WorldSink, frames: FrameBook, part: string, k
     // MO15-1: the back of the brow sits under the weapon and antler
     // beam. Seat MU6 in the forward pocket, clear of both outer forks.
     const hart = part === 'ride-mount_ninth';
-    const along = hart ? 6 : -3, above = hart ? 5 : 7;
+    // MO2-2: the broad horn roots sit directly under the carried blade.
+    // Seat the Winter Crown on the forward brow, clear of that overlap.
+    const ox = part === 'ride-mount_aurochs' && rank === 3;
+    const along = hart || ox ? 6 : -3, above = ox ? 9 : hart ? 5 : 7;
     const crownX = brow + along * Math.cos(pitch) + above * Math.sin(pitch);
     const crownY = top + along * Math.sin(pitch) - above * Math.cos(pitch);
     const sx = width * (cut.ax - cut.root[0]), sy = height * (cut.ay - cut.root[1]);
