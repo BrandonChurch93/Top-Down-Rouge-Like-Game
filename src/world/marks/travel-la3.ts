@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cuttingCrop } from './hole';
 
 const ink = 0x100b09;
 type Sink = WorldSink & Pick<PictureSink, 'part'>;
@@ -21,10 +21,11 @@ function limb(sink: Sink, crop: typeof beak, x: number, y: number, angle: number
   const d = front - diameter / 2;
   const px = x + d*Math.cos(angle) - across*Math.sin(angle);
   const py = y + d*Math.sin(angle) + across*Math.cos(angle);
-  if (cutting(sink, px, py, diameter / 2)) return false;
   const scale = diameter / Math.hypot(w, h);
   const hw = w*scale/2, hh = h*scale/2;
-  sink.part(key, px, py, art.w*scale, side*art.h*scale, angle + side*turn, 0xffffff, 1,
+  const rotation = angle + side*turn;
+  if (cuttingCrop(sink, px, py, hw, hh, rotation)) return false;
+  sink.part(key, px, py, art.w*scale, side*art.h*scale, rotation, 0xffffff, 1,
     (left+w/2)/art.w, (top+h/2)/art.h, false, px-hw, py-hh, px+hw, py+hh);
   return true;
 }

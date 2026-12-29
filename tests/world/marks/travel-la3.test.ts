@@ -57,6 +57,19 @@ it.each(['R3', 'S1', 'S4'])('keeps the painted Mire %s attack inside the moving 
     rush(row, cutSink(draw, keepOf([[u, v, 2*u + 3*v + .25]]), .001));
     expect(parts.length).toBeGreaterThan(0);
     expect(crops).toHaveLength(0);
+    if (key === toad) {
+      // Final live step: the outer web reaches .937 across this lane.
+      // A wall at .96 cuts the bounding square but clears the foot.
+      const last = { ...draw, now: 49 };
+      const wall = (offset: number) => keepOf([[-v, u, box.y*u - box.x*v + offset]]);
+      parts.length = 0;
+      rush(row, cutSink(last, wall(.96), .001));
+      expect(crops.splice(0)).toEqual([[-1,204,231,88,50], [1,204,231,88,50]]);
+      expect(parts).toHaveLength(0);
+      rush(row, cutSink(last, wall(.92), .001));
+      expect(crops.splice(0)).toEqual([[-1,204,231,88,50]]);
+      expect(parts.length).toBeGreaterThan(0);
+    }
   } finally { drop(cut); }
   parts.length = 0;
   rush(row, draw);
