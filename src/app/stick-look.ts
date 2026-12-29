@@ -155,8 +155,7 @@ export interface AimNow {
  * rule 7: "Under the aim thumb a ring and a knob are drawn by code in the look of the touch control
  * (`BALANCE-feel.md`, lines 274 and 275): no red, no gold. They float where the thumb lands, also when
  * `touch_stick_mode` is `fixed`: no second fixed place is drawn."; rule 5: "Its dead zone and its size are those
- * of the touch control"). The circles are the stick's own (`stickCircles`), at the plan's strength: the half
- * strength above is the fixed stick's at rest, and the aim thumb has no rest. With no aim thumb, nothing.
+ * of the touch control"). The circles are the stick's own (`stickCircles`). With no aim thumb, nothing.
  * WHERE THE RING STANDS is the page's to say (`middle`): the lead's pr530 of Dec 16, 2026, 5:18 PM MT, the
  * anchor (`Thumbs.aimMiddle`), "the point the bearing and the dead zone are taken from".
  * PICKS (rule 7 gives the look and the place, and not when it goes nor how the knob moves), each by likeness to
@@ -172,7 +171,16 @@ export interface AimNow {
  */
 export function aimDrawn(now: AimNow, viewport?: Viewport): StickCircle[] {
   if (!now.riding) return [];
-  return activeCircles(now, viewport);
+  const circles = activeCircles(now, viewport);
+  // Let charge arrows show through the moving knob. Keep the rim at full
+  // strength and use thumb travel, not the edge-clamped paint position.
+  if (now.middle && now.finger && now.reachPx > 0) {
+    const distance = Math.hypot(now.finger.x - now.middle.x, now.finger.y - now.middle.y);
+    const travel = Math.min(1, distance / now.reachPx);
+    const disc = circles.find(c => c.part === 'disc');
+    if (disc?.fill) disc.fill.alpha *= 1 - travel / HALF;
+  }
+  return circles;
 }
 
 // PICK: both thumbs need the whole rim visible without changing the bearing. Fit only the
@@ -218,12 +226,15 @@ function activeCircles(now: AimNow, viewport?: Viewport): StickCircle[] {
  * family it names no place for (the computer's, with a touch screen), the middle of the stick's zone, as the
  * stick rested everywhere before this. To undo: the first line.
  */
-export function stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout): { x: number; y: number } {
+export function stickRest(win: { width: number; height: number; deviceScale: number }, lay: WindowLayout, splitAim = false): { x: number; y: number } {
   const place = touchStickPlace(lay.family);
   if (place === null) return { x: win.width / HALF, y: (stickZoneTop(win.height) + win.height) / HALF };
   const pxPerPt = lay.scale * win.deviceScale;
+  // In split portrait play the right half belongs to aim, including the
+  // old centre. Centre the fixed ring in the movement half instead.
+  const middle = splitAim && lay.family === 'upright_phone' ? win.width / 4 : lay.block.x + lay.block.width / HALF;
   return {
-    x: place.fromLeft_pt === undefined ? lay.block.x + lay.block.width / HALF : lay.block.x + place.fromLeft_pt * pxPerPt,
+    x: place.fromLeft_pt === undefined ? middle : lay.block.x + place.fromLeft_pt * pxPerPt,
     y: lay.block.y + lay.block.height - place.fromBottom_pt * pxPerPt,
   };
 }
