@@ -3,23 +3,61 @@ import pack from '../../../public/assets/common/pack.json';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { solidCapsule } from '../../../src/sim/contract/index';
 import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
-import { HATCHET_BURST_FRAMES, HATCHET_FRAME, HATCHET_LOOK } from '../../../src/world/effects/hatchets';
 import { weaponLines } from '../../../src/world/effects/index';
-import { checkRows, still, weaponFixture } from '../../sim/weapons/helper';
+import { HATCHET_BURST_FRAMES, HATCHET_FRAME, HATCHET_LOOK } from '../../../src/world/effects/hatchets';
+import { checkRows, ridden, run, still, weaponFixture } from '../../sim/weapons/helper';
 import { stand, watch } from '../../sim/weapons/wall_bed';
 import { item } from '../marks/raster';
 
-it('seats stopped iron on the LA4.3 ridge contact, not the saddle or the last foe’s Wildfire burst', () => {
+function pictures(row: WorldItem, now: number) {
   const frames = pack.frames;
   const paint = weaponLines(k => frames[k as keyof typeof frames]).find(l => l.look === HATCHET_LOOK)!.painter;
-  const pictures = (row: WorldItem, now: number) => {
-    const out: { key: string; x: number; y: number; rot: number; alpha: number }[] = [];
-    const sink: WorldSink = { now, add() {}, picture(key, x, y, _w, _h, rot, _rgb, alpha) {
-      out.push({ key, x, y, rot, alpha });
-    } };
-    paint(row, sink);
-    return out;
-  };
+  const out: { key: string; x: number; y: number; rot: number; alpha: number }[] = [];
+  const sink: WorldSink = { now, add() {}, picture(key, x, y, _w, _h, rot, _rgb, alpha) {
+    out.push({ key, x, y, rot, alpha });
+  } };
+  paint(row, sink);
+  return out;
+}
+
+it('lands on the final pass through a moving foe without snapping down after the rider turns', () => {
+  const rows = checkRows(HATCHET_LOOK);
+  for (const rank of [rows[0]!, rows.at(-1)!]) {
+    const fx = weaponFixture(HATCHET_LOOK, rank.rank, rank.form);
+    ridden(fx, 1, 0);
+    run(fx, fx.ctx.ticks(fx.data.number('w_hatchets_windup_s')) + 1);
+    const shot = fx.state.shapes.find(s => s.flight)!;
+    const start = shot.shape;
+    if (start.kind !== 'capsule') throw Error('No outbound fan');
+    const angle = Math.atan2(start.y1 - start.y0, start.x1 - start.x0);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    still(fx, 2*c, 2*s);
+    const foe = still(fx, 4*c - s, 4*s + c);
+    ridden(fx, -1, 0);
+    let last = shot;
+    for (let i = 0; i < fx.ctx.ticks(.5); i++) {
+      fx.state.rider.pos.y -= .04;
+      foe.pos.x += .04*s;
+      foe.pos.y -= .04*c;
+      run(fx, 1);
+      const next = fx.state.shapes.find(sh => sh.id === shot.id);
+      if (!next) break;
+      last = next;
+    }
+    expect(fx.hits.some(h => h.enemyId === foe.id && h.tick === last.until)).toBe(true);
+    expect(fx.state.shapes.some(sh => sh.id === shot.id)).toBe(false);
+    const end = last.shape;
+    if (end.kind !== 'capsule') throw Error('No final flight');
+    const row = item('shape', { id: last.id, look: HATCHET_LOOK, form: last.form, state: 'live',
+      stateSince: last.from, until: last.until, what: last.what, shape: end.kind,
+      x: end.x0, y: end.y0, x2: end.x1, y2: end.y1, size: end.r });
+    const blade = pictures(row, last.until + .99999).find(p => p.key === HATCHET_FRAME)!;
+    expect(blade.x).toBeCloseTo(end.x1, 4);
+    expect(blade.y).toBeCloseTo(end.y1, 4);
+  }
+});
+
+it('seats stopped iron on the LA4.3 ridge contact, not the saddle or the last foe’s Wildfire burst', () => {
   const rows = checkRows(HATCHET_LOOK);
   for (const rank of [rows[0]!, rows.at(-1)!]) {
     const fx = weaponFixture(HATCHET_LOOK, rank.rank, rank.form, { start: { level: 'LA4.3' } });
