@@ -117,8 +117,18 @@ export function vulnerableLA6(item: WorldItem, sink: WorldSink, key: string,
       return hammer
         ? bend(.24, .58, -.07*fall - .05*rise, -.096*fall + .02*pant*held - .12*rise)
         : bend(.29, .66, -.082*fall + .012*pant*held - .068*rise, -.063*fall + .024*heave*held - .09*rise);
-    case 'enemy_la6_marshal_of_ruin': // Fan the spent standard above the sword.
+    case 'enemy_la6_marshal_of_ruin': {
+      // Empty the Banner only: hoist slowly and drive the dead shaft
+      // down twice before fanning it. Keep the kneeling leg planted.
+      const banner = item.emptyBanner;
+      const beat = age / pulse - 1;
+      if (banner && 'smoke' in banner && banner.smoke && beat >= 0 && beat < 2) {
+        const t = beat % 1;
+        const lift = ease(t / .65) - ease((t - .65) / .35);
+        return bend(.22, .68, -.054*lift, -.12*lift);
+      }
       return bend(.26, .55, -.052*fall + .018*pant*held - .038*rise, -.106*fall + .019*heave*held - .09*rise);
+    }
     case 'enemy_la6_ashen_tithe_rider': // Skid back in the saddle; gather the reins.
       return bend(.32, .7, .105*fall + .015*pant*held + .068*rise, -.04*fall + .02*pant*held - .077*rise);
   }
