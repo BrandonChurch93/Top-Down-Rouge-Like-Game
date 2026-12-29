@@ -46,12 +46,16 @@ const breath = 'B3. Mire Breath, The Drowned Baron';
 const nearEnd = ticksOf(lordNumber(breath, 'nearEnd_s'));
 const farAt = ticksOf(enemyCardNumber(breath, 'Keys', 'time_s'));
 
+export function breathImpact(h: Hazard): number {
+  return h.own['part'] === 'far' ? h.liveAt + farAt : h.liveAt;
+}
+
 // Both rings lock together. Only the far one keeps filling while the near
 // jet hits and drains; use the actual lock, including any extended tell.
 function breathClock(it: DrawItem, h: Hazard, now?: number, from = h.tellAt): void {
   if (h.own['part'] === 'near') it.endAt = h.liveAt + nearEnd;
   if (h.own['part'] !== 'far') return;
-  it.liveAt = h.liveAt + farAt;
+  it.liveAt = breathImpact(h);
   if (h.phase === 'tell' && now !== undefined && from !== undefined && from < it.liveAt) {
     it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
   }
