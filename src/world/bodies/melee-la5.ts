@@ -66,8 +66,39 @@ function hamstring(beat: number, drive: PictureBend, w: number, h: number, rot: 
   return { columns: xs.length, points };
 }
 
+// EN18-1 standing cut: the blade trails down-left from the fist at
+// (70,80). Split through the clear strip between the arm and the coat,
+// then behind the rear boot. Draw right-to-left so the sword passes over it.
+function giantHook(item: WorldItem, now: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { state, stateSince, until } = item;
+  if (item.card !== 'Giant Hook, inherited giant Swarmer move' || item.deadAt !== undefined ||
+      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const t = (now - stateSince) / (until - stateSince);
+  const aim = Math.atan2(Math.sin(item.angle - rot), Math.sign(w) * Math.cos(item.angle - rot));
+  const impact = .28 + .68 * aim - Math.atan2(67, -68);
+  let turn: number;
+  if (state === 'tell') turn = .85 * ease(t / .72);
+  else if (state === 'strike') turn = impact + .48 * ease(t);
+  else if (state === 'recovery') turn = (impact + .48) * (1 - ease(t / .72));
+  else return;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const rows = [[157, 60], [112, 64], [92, 85], [80, 85], [72, 89], [57, 98], [53, 99], [53, 99], [0, 99]] as const;
+  const points = rows.flatMap(([y, seam], row) => [192, seam, seam, 0].map((x, col) => {
+    const u = x / 192, v = y / 157;
+    if (row >= 7 || col < 2) return { u, v, du: 0, dv: 0 };
+    // Turn in world proportions even while the charge compresses the torso.
+    const dx = (x - 91) * Math.abs(w) / 192, dy = (y - 53) * h / 157;
+    return { u, v, du: ((c - 1) * dx - s * dy) / Math.abs(w), dv: (s * dx + (c - 1) * dy) / h };
+  }));
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 4, points } };
+}
+
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look === 'enemy_la5_giant_frost_draugr' && item.form === 'giant' &&
+      key === 'field-la5/enemy_la5_frost_draugr' && sink.now !== undefined && w && h)
+    return giantHook(item, sink.now, w, h, rot);
   const wolf = item.look === 'enemy_la5_snow_stalker';
   if (!wolf && item.look !== 'enemy_la5_frost_draugr') return;
   const move = wolf ? cut : hook;
