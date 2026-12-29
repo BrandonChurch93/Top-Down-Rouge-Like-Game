@@ -8,6 +8,42 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { makeEliteBed, PLAYS, start } from '../../sim/enemies/elites/bed';
 import { item, recorder } from '../marks/raster';
 
+it('keeps the standing Countess volley open between two rim pairs instead of snapping the Snare', () => {
+  const look = 'enemy_la7_armillary_countess';
+  for (const move of ['Armillary Ring-Volley', 'Fairy Ring Snare']) {
+    const play = PLAYS.find(p => p.heading.startsWith(move + ','))!;
+    const bed = makeEliteBed('Armillary Countess');
+    const rider = play.rider(k => eliteNumber(play.heading, k));
+    bed.rider(-rider.x, rider.y);
+    start(bed, play.heading);
+    for (const phase of ['tell', 'strike']) {
+      const act = bed.e.act!;
+      expect(act.state).toBe(phase);
+      const { sink, parts } = recorder(0, act.until - 1);
+      const body = item('enemy', { look, form: 'namedElite', state: act.state, card: act.card,
+        stateSince: act.since, until: act.until, flags: 0, facing: -1 });
+      eliteLA7(body, sink, 'field-la7/' + look, 243/2, 320, -243, 320, 0);
+      const motes = parts.filter(p => p.colour === 0xed3852);
+      const snap = parts.filter(p => p.shape === 'diamond');
+      if (move === 'Armillary Ring-Volley') {
+        expect(motes).toHaveLength(4);
+        expect(snap).toHaveLength(0);
+        for (const side of [-1, 1]) for (const row of [-1, 1]) {
+          // Mirrored orb centre (42,82), with a 32-pixel outer hoop.
+          expect(motes.some(p => (p.x-42)*side > 18 && (p.y-82)*row > 10 &&
+            Math.abs(Math.hypot(p.x-42, p.y-82)-32) < 3)).toBe(true);
+        }
+      } else {
+        expect(motes).toHaveLength(0);
+        expect(snap).toHaveLength(1);
+        expect(snap[0]!.x).toBeCloseTo(42);
+        expect(snap[0]!.y).toBeGreaterThan(82);
+      }
+      if (phase === 'tell') while (bed.state.clock.tick < act.until) bed.step();
+    }
+  }
+});
+
 it('distinguishes a locked spear from a rotating wrist chain on the standing Huntsman', ({ onTestFinished }) => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
   const look = 'enemy_la7_huntsman_of_the_glade', key = 'field-la7/' + look, sheet = pack.frames[key]!.sheet;
