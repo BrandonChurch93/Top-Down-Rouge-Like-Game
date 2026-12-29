@@ -6,10 +6,10 @@
 // Evolved (Pestilence): a cursed foe that dies bursts into a new curse of the row's share of the damage,
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
-import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
+import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 import {
   addRot, aimable, animScale, beat, bossSteps, cycle, flash, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
-  rowHas, send, stepped,
+  rotUntilBy, rowHas, send, stepped,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
@@ -39,6 +39,19 @@ interface Mark extends JsonObject {
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
+
+/** Collect keeps living Curse victims inside their original Rot window.
+ * Blight Veins and Mire are not Curse hits. Don't replay earlier boss steps. */
+export function carryCurses(state: State, slot: Slot): void {
+  const marks: Mark[] = [];
+  for (const e of state.enemies) {
+    if (!standing(e)) continue;
+    const until = rotUntilBy(e, slot.item);
+    if (until === undefined || until <= state.clock.tick) continue;
+    marks.push({ id: e.id, until, x: e.pos.x, y: e.pos.y, steps: bossSteps(e), all: bossSteps(e, 0) });
+  }
+  slot.own['marks'] = marks;
+}
 
 /** A thread has no width of its own (the PICK below). */
 const NO_WIDTH = 0;
@@ -193,6 +206,12 @@ function tick(f: Fire): void {
     });
   }
   threads.forEach((t, n) => {
+    // A moving target can die between jumps. Its departure record expires
+    // before the gap is over, so keep the final origin for aim and paint.
+    if (t.last >= 0 && t.back < 0) {
+      const left = f.state.departed.find(d => d.enemyId === t.last);
+      if (left) { t.x = left.pos.x; t.y = left.pos.y; }
+    }
     if (t.left > 0 && f.now >= t.nextAt) advance(f, t, marks, n);
   });
   f.own['threads'] = threads.filter((t) => t.left > 0) as Json;

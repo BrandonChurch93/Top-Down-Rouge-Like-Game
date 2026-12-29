@@ -947,6 +947,11 @@ export function send(f: Fire, e: Enemy, amount: number): HitResult {
 // Statuses (BALANCE-build.md l.77 to l.115). They live in enemy.status, the weapons' own bag of a body.
 
 interface Dot { until: Tick; next: Tick; basis: number; weapon: DataId; born: Tick }
+/** The original timer of a specific weapon's Rot, not the strongest overlapping mark. */
+export function rotUntilBy(e: Enemy, weapon: DataId): Tick | undefined {
+  return bag(e).rot?.find(m => m.weapon === weapon)?.until;
+}
+
 /** One Burn laid on a body: its own strength (the basis) and its own timer. */
 interface BurnShot { until: Tick; basis: number; weapon: DataId; born: Tick }
 /** The Burn of a body: the one tick cadence, and every unexpired Burn in the order they would pay. */

@@ -5,6 +5,7 @@ import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponR
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { num } from './frame';
 import { relicHeld } from './stats';
+import { carryCurses } from './blight_curse';
 
 interface WeaponFacts { relic: DataId; element: string; evolvedId: DataId }
 
@@ -197,5 +198,6 @@ export function recipeAfter(build: Build, now: Tick, recipe: Recipe): BuildAfter
 /** For the chests: make a ready recipe. The caller (index.ts) rebuilds after it. */
 export function applyRecipe(state: State, ctx: Ctx, recipe: Recipe): void {
   for (const event of makeRecipe(state.build, state.clock.tick, recipe)) ctx.emit(event);
+  if (recipe.into === 'evolved_pestilence') carryCurses(state, carried(state.build, 'blight_curse')!);
   if (state.stats.firstEvolutionTick < 0) state.stats.firstEvolutionTick = state.clock.tick;
 }
