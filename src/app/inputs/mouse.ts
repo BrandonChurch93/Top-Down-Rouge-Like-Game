@@ -23,9 +23,10 @@ export const mouseRamp = (data: { number(name: string): number }): MouseRamp => 
 const HALF = 2;
 /** The float's own slack under a whole place of the grid (a rounding of arithmetic, not a number of the game). */
 const GRID_SLACK = 1e-9;
-/** A point of the window (its own pixels) on the ground, in L: the view's rectangle fills the window (src/ui/edge-marker.ts, `place`). */
+/** Invert LevelView.lay: the centred field fills the window at one scale, cropping the excess. */
 export function groundOf(p: { x: number; y: number }, win: { width: number; height: number }, view: { x: number; y: number; w: number; h: number }): { x: number; y: number } {
-  return { x: view.x - view.w / HALF + (p.x / win.width) * view.w, y: view.y - view.h / HALF + (p.y / win.height) * view.h };
+  const scale = Math.max(win.width / view.w, win.height / view.h);
+  return { x: view.x + (p.x - win.width / HALF) / scale, y: view.y + (p.y - win.height / HALF) / scale };
 }
 
 /**
