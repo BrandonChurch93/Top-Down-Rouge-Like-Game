@@ -641,6 +641,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const scenery = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.'))
     .map(([, part]) => addressOf(part.file)) : []);
+  // Both paintings are in the shared over/menu kit, but neither is drawn
+  // on the road from Victory to Ride Out. Their own screens still wait.
+  const sidePaintings = new Set(behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => key.startsWith('art.forge_card.') || key.startsWith('art.ending.'))
+    .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
@@ -709,7 +714,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
-      if (scenery.has(address) && (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
+      if ((scenery.has(address) || sidePaintings.has(address)) &&
+          (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
         void from.unload(address).catch(() => undefined);
         return;
       }
@@ -1113,6 +1119,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map(address => {
         const picture = load(io, address);
         // A successful load changes the paint stamp, including after the rise.
+        if ((pageTold === 'victory' || pageTold === 'loadout') && sidePaintings.has(address)) return;
         return background(address) || optionalTile(address) ? undefined : picture;
       }));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
