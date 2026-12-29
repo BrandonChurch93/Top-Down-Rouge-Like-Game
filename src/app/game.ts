@@ -29,6 +29,8 @@ import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
 import type { LoadoutView } from '../ui/binders/loadout';
+import type { StableView } from '../ui/binders/stable';
+import { BODY, PORTRAIT } from '../ui/binders/g2/portraits';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { allBarsHeld, barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
@@ -1253,8 +1255,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const retryOnTitle = (): void => {
     if (twoParts && firstLaid && core.screen().id === 'title') retryTitleArt(kit, core.layout().family);
   };
+  // A mount won offline can still have a failed body when its tile is
+  // equipped. Retry just the visible preview, once per selection or turn,
+  // never per frame or as part of the next ride's wait.
+  let lastPreview = '';
+  function retryMountPreview(reconnected = false): void {
+    const id = core.screen().id;
+    if ((id !== 'loadout' && id !== 'stable') || !kit.faults().length) { lastPreview = ''; return; }
+    const view = core.view() as LoadoutView | StableView | undefined;
+    const mount = view && 'picked' in view ? view.picked ?? view.mount : view?.mount;
+    if (!mount) return;
+    const key = `${id}:${mount}:${view?.turn ?? 0}`;
+    if (!reconnected && lastPreview === key) return;
+    lastPreview = key;
+    kit.retryMenu?.([BODY + mount, PORTRAIT + mount]);
+  }
   const onOnline = (): void => {
     retryOnTitle();
+    retryMountPreview(true);
     // Both the live warmup and first reveal can happen while offline.
     // Rejoin only outstanding frames, without replaying the chest.
     if (chestStarted && core.state()) kit.openingChest?.('live');
@@ -1272,6 +1290,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function kitHolds(next: Composed, key: string): boolean {
     if (!twoParts) return true;
+    retryMountPreview();
     if (titleMenusDeferred) {
       // Both roads to a ride take each screen's pictures below. Starting
       // the whole menu kit at Main makes Ride Out join unrelated downloads.
