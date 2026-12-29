@@ -345,6 +345,21 @@ export function ringLight(look: RingLook, book: FrameBook, settings: SettingsOf,
       case 'heal':
         motes(sink, book, item, RINGS.heal, t, brightness, still);
         motes(sink, book, item, RINGS.healGlints, t, brightness, still);
+        if (item.value > 0) {
+          // Keep the meal receipt beside the mount, clear of the rider and bar.
+          const digits = String(item.value), ink = 0x141516, green = RINGS.healGlints.tint;
+          const h = item.size, x = item.x + h * 2, y = item.y - h * (still ? 1 : .8 + .4 * t);
+          const alpha = held(t, .65) * brightness;
+          const names = Array.from(digits, d => `ui-kit/digit_${d}`);
+          const frames = names.map(name => book(name));
+          if (frames.some(f => !f || !f.hL)) return;
+          for (const border of [.12, 0]) {
+            const tint = border ? ink : green;
+            sink.add('box', x, y, h * (.58 + border), h * (.16 + border), 0, tint, alpha);
+            sink.add('box', x, y, h * (.16 + border), h * (.58 + border), 0, tint, alpha);
+          }
+          frames.forEach((f, i) => lay(sink, names[i]!, f!, x + (i + 1) * h * .7, y, h / f!.hL, 0, alpha, green, false));
+        }
         return;
       case 'level':
         across(sink, book, 'burst', lifted(item, RINGS.levelBurst.lift), RINGS.levelBurst.across, 0, fade(t / RINGS.levelBurst.ends) * brightness);

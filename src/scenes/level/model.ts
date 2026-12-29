@@ -2171,7 +2171,19 @@ export class SceneModel {
           h.mark?.kind === 'patch')) {
       this.add('ring', TOAD_STOP, flashTick, splashTicks, contact.x, contact.y, 0, 0, contact.shot.shape.r, 0, 0, false);
     }
-    for (const e of events) this.onEvent(state, e);
+    let meal = 0;
+    for (const e of events) {
+      if (e.type === 'riderHealed' && e.source === 'food') meal += e.amount;
+      else this.onEvent(state, e);
+    }
+    if (meal > 0) {
+      // The pickup names the whole haunch. Show only the health restored,
+      // combining simultaneous meals on the same whole-HP scale as the HUD.
+      const { hp, pos } = state.rider;
+      const shown = (v: number) => Math.max(1, Math.floor(v + 1e-9));
+      const value = shown(hp) - shown(hp - meal);
+      this.add('ring', 'heal', flashTick, this.life.ring, pos.x, pos.y, 0, 0, this.riderR, value, 0, true);
+    }
     if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
     // A replay can open after impact but before the ice rises or the
