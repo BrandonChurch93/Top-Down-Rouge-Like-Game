@@ -7,7 +7,10 @@ import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card, type Lay } from './shapes';
 
-const glass = 'field-la7/enemy_la7_the_gloaming_queen_phase2_strike';
+const queen = 'field-la7/enemy_la7_the_gloaming_queen';
+const glass = { key: queen + '_phase2_strike', x: 194, y: 57, rx: 12, ry: 19 };
+// On the standing painting the mirror sits lower, just above the fingers.
+const standing = { key: queen, x: 191, y: 94, rx: 15, ry: 21 };
 
 /** Glass rooted in the one damaging line. The core and crest belong to the parent. */
 export function glassStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
@@ -43,7 +46,8 @@ export function glassStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
   const step = ribbon ? .66 : .55;
   const radius = Math.min(room * .88, step * .42);
   const count = 1 + Math.floor((end - start - 2 * (inset + radius)) / step);
-  const art = sink.part && frameInfo(glass);
+  const tip = ribbon && !frameInfo(glass.key) ? standing : glass;
+  const art = sink.part && frameInfo(tip.key);
   for (let i = 0; i < count; i++) {
     const along = start + inset + radius + i * step;
     const side = i % 2 ? -1 : 1;
@@ -55,10 +59,10 @@ export function glassStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<Pi
     if (sink.part && art && art.w === 206 && art.h === 320 && !cutting(sink, x, y, radius)) {
       // The pointed mirror above the Queen's grip. Align its diagonal
       // with the thorn and keep the entire crop inside the root's radius.
-      const scale = long / Math.hypot(24, 38);
-      const dx = 12 * scale, dy = 19 * scale;
-      sink.part(glass, x, y, art.w * scale, art.h * scale, way + 1.11, 0xffffff, 1,
-        194 / art.w, 57 / art.h, false, x - dx, y - dy, x + dx, y + dy);
+      const scale = long / (2 * Math.hypot(tip.rx, tip.ry));
+      const dx = tip.rx * scale, dy = tip.ry * scale;
+      sink.part(tip.key, x, y, art.w * scale, art.h * scale, way + 1.11, 0xffffff, 1,
+        tip.x / art.w, tip.y / art.h, false, x - dx, y - dy, x + dx, y + dy);
       continue;
     }
     headSurround(dark, x, y, way, long, wide, w.surround);

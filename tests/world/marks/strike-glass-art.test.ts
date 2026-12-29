@@ -8,6 +8,35 @@ import { glassStrike } from '../../../src/world/marks/strike-glass';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder } from './raster';
 
+it('uses the standing mirror behind the G2 damage front while the strike sheet is late', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  const key = 'field-la7/enemy_la7_the_gloaming_queen';
+  const frame = pack.frames[key]!;
+  const cut = { ...pack, frames: { [key]: frame } };
+  const n = paintNumbers(), w = widths(n, 1/48);
+  const { sink, parts } = recorder(0, 14);
+  const tips: number[][] = [];
+  const out: PictureSink = { ...sink,
+    part(name, x, y, sx, sy, _rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+      expect(name).toBe(key);
+      const radius = Math.hypot(x1-x, y1-y);
+      expect(x - radius).toBeGreaterThan(0);
+      expect(x + radius).toBeLessThan(2);
+      tips.push([frame.w*(ax!+(x0-x)/sx), frame.h*(ay!+(y0-y)/sy),
+        frame.w*(ax!+(x1-x)/sx), frame.h*(ay!+(y1-y)/sy)].map(Math.round));
+    },
+  };
+  hold(cut);
+  try {
+    glassStrike(item('hazard', { form: 'live', lordMark: true, card: 'G2', mark: 'boltLine',
+      liveBox: { x: 1, y: 0, hx: 1, hy: 0, w: .45 } }),
+    { kind: 'lane', square: true, way: 0, reach: .45, r: .45, x: .45, y: 0, x2: 5.55, y2: 0 }, out, n, w);
+    expect(tips.length).toBeGreaterThan(0);
+    for (const tip of tips) expect(tip).toEqual([176, 73, 206, 115]);
+    expect(parts).toHaveLength(0);
+  } finally { drop(cut); }
+});
+
 it('roots one painted mirror tip per true G2/G6 thorn without crossing the live front or border', () => {
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
   const key = 'field-la7/enemy_la7_the_gloaming_queen_phase2_strike';
