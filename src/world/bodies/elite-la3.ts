@@ -4,12 +4,39 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const ink = 0x181411;
+const stampede = 'Acid Stampede, Bile-Belly Troll';
+const troll = '/enemy_la3_bile_belly_troll';
 const grasp = 'Mire Grasp, Coven Mire-Witch';
 const first = ticksOf(eliteAttackNumber(grasp, 'tell_s'));
 const second = ticksOf(eliteAttackNumber(grasp, 'tell2_s')) - first;
 const third = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimTell_s')) - first;
 const beat = ticksOf(eliteAttackNumber(grasp, 'strike_s'));
 const lastBeat = ticksOf(eliteTrimNumber('Coven Mire-Witch', 'trimStrike_s'));
+
+// EN23-1: both 280-high cuts plant the front foot below row 242.
+// Drive the brow above the belt; the simulation alone moves the feet.
+export function stampedeBend(it: WorldItem, sink: WorldSink, key: string,
+  w: number, h: number, rot: number): PictureBend | undefined {
+  if (it.card !== stampede || it.deadAt !== undefined || it.stateSince === undefined ||
+      it.until === undefined || sink.now === undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
+  const age = sink.now - it.stateSince, span = it.until - it.stateSince;
+  if (age < 0 || age >= span) return;
+  const p = age / span;
+  const ramp = (start: number) => Math.min(1, Math.max(0, 4 * p - start));
+  let reach: number, drop: number;
+  if (it.state === 'tell' && key.endsWith(troll + '_tell')) {
+    // Heel down, strain back, sight along the lane, coil over the rear foot.
+    reach = -.07 * ramp(1) + .12 * ramp(2) - .13 * ramp(3);
+    drop = .09 * ramp(0) - .06 * ramp(1) + .08 * ramp(2) + .035 * ramp(3);
+  } else if (it.state === 'strike' && key.endsWith(troll + '_strike')) {
+    // Launch and lead with the tusks, then rock back as the heels brake.
+    reach = .04 + .12 * ramp(0) - .19 * ramp(2) + .05 * ramp(3);
+    drop = .065 - .06 * ramp(0) + .055 * ramp(1) - .09 * ramp(2) + .1 * ramp(3);
+  } else return;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { from: -38/280*h, to: -155/280*h,
+    dx: w * reach * c - h * drop * s, dy: w * reach * s + h * drop * c };
+}
 
 /** One strike cut spans every eruption, including the harmless gaps.
  * Bend through the pale wrist above the lashed raft, not the staff tip. */
@@ -44,6 +71,18 @@ export function eliteLA3(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving)) return;
+  if (it.card === stampede && strike && key.endsWith(troll + '_strike') &&
+      it.stateSince !== undefined && it.until !== undefined && sink.now !== undefined) {
+    const p = (sink.now - it.stateSince) / (it.until - it.stateSince);
+    if (!(p >= 0 && p < .25)) return;
+    const kick = it.flags & FLAG.reduceMotion ? .5 : p * 4;
+    // The rear heel is at (49, 244), well behind the leading hit box.
+    const u = -.35 * w, v = -.13 * h;
+    sink.picture('fx-steel/dust-1', x + u * Math.cos(rot) - v * Math.sin(rot),
+      y + u * Math.sin(rot) + v * Math.cos(rot), -w * (.35 + .19 * kick),
+      h * .19, rot, 0x967957, 1 - kick * kick, .25, .72);
+    return;
+  }
   const belch = it.card === 'Belly Belch, Bile-Belly Troll';
   if (!belch && it.card !== 'Drowned Toll, Coven Mire-Witch') return;
   const body = belch ? 'enemy_la3_bile_belly_troll' : 'enemy_la3_coven_mire_witch';
