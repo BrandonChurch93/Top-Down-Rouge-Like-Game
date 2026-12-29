@@ -7,7 +7,7 @@
 //   SoundDoor     the engine (src/sound/engine.ts) made over the page's audio context: started by the first
 //                 press, silent while the page is hidden with Mute in background on, its three volumes the
 //                 store's.
-// Nothing sounds yet: the engine holds no buffer until a file exists (src/sound/engine.ts, `hold`). No number
+// Silent unless the caller supplies local cue files (src/sound/engine.ts, `hold`). No number
 // of the game stands here: the volumes and the flag are the data's settings, read by their names.
 import type { RunStart, SimEvent } from '../sim/contract/index';
 import type { Moves } from '../sound/count';
@@ -16,6 +16,7 @@ import type { ContextLike, SoundLevels } from '../sound/engine';
 import { SoundSession } from '../sound/session';
 import type { Signal } from '../sound/triggers';
 import { flagWords, isChoice } from '../ui/settings-rows';
+import { suppliedCues, type SuppliedCues } from './supplied-cues';
 
 /** The settings of the three volumes, by the engine's names of them (game-plan/GAME-PLAN-settings.md, the Sound group; src/sound/engine.ts, planLevels). */
 export const LEVEL_SETTINGS = { masterPct: 'audio_master_pct', sfxPct: 'audio_sfx_pct', musicPct: 'audio_music_pct' } as const;
@@ -54,6 +55,7 @@ export class HeardSession extends SoundSession {
 export interface SoundDoorOptions {
   makeContext: (() => ContextLike) | null;
   setting(name: string): string | number;
+  suppliedCues?: SuppliedCues;
 }
 
 export interface SoundDoor {
@@ -100,7 +102,8 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
   // The frame loop calls ahead repeatedly. After one attempt, retry only on user input.
   let canPrewarm = true;
   const make = options.makeContext;
-  const engine = make === null ? null : new SoundEngine(() => { const context = made ?? make(); made = null; return context; });
+  const engine = make === null ? null : new SoundEngine(() => (made ??= make()));
+  const cues = engine && options.suppliedCues ? suppliedCues(options.suppliedCues, engine) : null;
   let away = false;
   let muted = false;
   /**
@@ -123,6 +126,8 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
       canPrewarm = false;
       if (!engine.started) engine.setLevels(levels());
       engine.tap();
+      if (made && engine.started) cues?.start(made);
+      made = null;
     },
     ahead() {
       if (!canPrewarm || make === null || engine === null || engine.started) return;
@@ -132,6 +137,6 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
     hidden(is) { away = is; lay(); },
     covered(is) { if (is) engine?.cover(COVER.fullScreen); else engine?.uncover(COVER.fullScreen); },
     settingsMoved() { engine?.setLevels(levels()); lay(); },
-    hear(moves) { engine?.hear(moves); },
+    hear(moves) { engine?.hear(moves); cues?.hear(moves); },
   };
 }
