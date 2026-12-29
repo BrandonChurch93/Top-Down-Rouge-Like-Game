@@ -60,6 +60,8 @@ export interface BossCues {
   /** Great Roc S2: the column is no longer in the claws. */
   drumOut?: boolean | undefined;
   rocGust?: number | undefined;
+  /** Passable length of each Great Roc sand stream, in angular order. */
+  rocReach?: readonly number[] | undefined;
   /** LA8: the statue head belongs to the falling or landed obstacle, not the carrier. */
   seraphHeadOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;
