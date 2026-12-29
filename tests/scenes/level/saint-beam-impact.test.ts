@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { weaponLines } from '../../../src/world/effects/index';
@@ -44,6 +44,7 @@ it('keeps the painted Eye sweep and its evolved hit when Collect moves it into C
     pos: { x: 3, y: 2 }, hpMult: 1, hp: 500, slot: -1 });
   foe.onScreenTick = foe.spawnTick = -100;
   foe.stunUntil = until;
+  let contact = false;
   for (let n = 0; n < data.stepHz; n++) {
     const events = step();
     const items = scene.list(state, 1);
@@ -55,9 +56,29 @@ it('keeps the painted Eye sweep and its evolved hit when Collect moves it into C
     const hit = events.find(e => e.type === 'enemyHit' && e.weapon === ray && e.id === foe.id);
     if (hit?.type !== 'enemyHit') continue;
     expect(items.some(i => i.kind === 'number' && i.value === Math.round(hit.amount))).toBe(true);
-    return;
+    contact = true;
+    break;
   }
-  throw Error('No Ray contact after Collect');
+  expect(contact).toBe(true);
+  for (let tick = state.clock.tick; tick < until - 1; tick++) step();
+  const last = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: state.rider.pos.x + 3, y: state.rider.pos.y }, hpMult: 1, hp: 500, slot: -1 });
+  const final = step();
+  expect(final.filter(e => e.type === 'enemyHit' && e.id === last.id && e.weapon === ray)).toHaveLength(1);
+  expect(final.filter(e => e.type === 'weaponFired' && e.weapon === ray && e.beat === 'end'))
+    .toMatchObject([{ tick: until, form: 'evolved' }]);
+  const glints = () => {
+    const rec = recorder();
+    for (const i of scene.list(state, 1)) {
+      if (i.kind === 'shape' && i.look === ray && i.id === id) {
+        paint(i, { ...rec.sink, now: state.clock.tick + shareOf(state, 1) });
+      }
+    }
+    return rec.pictures.filter(p => p.frame === RAY_GLINT && p.alpha > 0);
+  };
+  expect(glints()).toHaveLength(1);
+  step();
+  expect(glints()).toHaveLength(0);
 });
 
 it.each([false, true])('aims edge sparks and death along the contacting Ray (Eye of Dawn: %s)', evolved => {
