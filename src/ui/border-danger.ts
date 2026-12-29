@@ -12,6 +12,7 @@
 // (tests/ui/border-danger.test.ts). Pure: no Pixi, no page, no clock.
 import { proseNumber } from '../data/index';
 import type { State } from '../sim/contract/index';
+import type { BombardierOwn } from '../sim/boss/bombardier';
 import { borderSpan, bossMarker, bossSafe, entryChevrons, OPPOSITE } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import { GATE_MARKER, gateMarks } from './gate-marks';
@@ -40,7 +41,7 @@ const HALF = 2; // the middle of a box: half its side
  * app's clearOfHud moves onto another after this.
  */
 function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, lay: WindowLayout, safe: SafeRect): LayoutElement {
-  const side = SIDES.find((s) => gate.name === `${GATE_MARKER}, ${s}`);
+  const side = SIDES.find((s) => gate.name === `${GATE_MARKER}, ${s}` || gate.name === `boss edge marker, ${s}`);
   if (side === undefined || gate.pin !== marker.pin || gate.box === undefined || marker.box === undefined) return gate;
   const [gx, gy, gw, gh] = gate.box as Box;
   const [mx, my, mw, mh] = marker.box as Box;
@@ -87,7 +88,14 @@ function besideMarker(gate: LayoutElement, marker: LayoutElement, state: State, 
  */
 export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLayout, barShown: boolean, row: number, settle: (marker: LayoutElement) => LayoutElement = (m) => m, rows?: Readonly<Record<string, { size: readonly [number, number] } | undefined>>, flashing?: string): LayoutElement[] {
   const share = barShown ? undefined : row;
-  const bare = barShown ? bossMarker(form, state, lay) : null;
+  const cannon = barShown ? bossMarker(form, state, lay) : null;
+  // Molten Crucible is shared. Hammer has a separate foot and can be
+  // offscreen even when Cannon (the fight's primary body) is visible.
+  const loop = barShown && state.boss?.own['bombardier.la6']
+    ? state.boss.own.bombardier as unknown as BombardierOwn : undefined;
+  const hammer = loop?.twin && loop.attack === 'barrel' && (loop.phase === 'tell' || loop.phase === 'strike')
+    ? bossMarker(form, state, lay, undefined, loop.twin.id) : null;
+  const bare = cannon ?? hammer;
   const gates = gateMarks(form, state, lay, share);
   const look = rows === undefined ? entryChevrons(form, state, lay, share) : chevronsInKitLook(entryChevrons(form, state, lay, share), CHEVRON_KIT_ROW, rows[CHEVRON_KIT_ROW]);
   const chevrons = chevronsBeating(look, chevronStrength(state.clock.tick, flashing));
@@ -96,6 +104,10 @@ export function dangerOnBorder(form: LayoutElement, state: State, lay: WindowLay
   // O1811: the lord's marker stands aside from the start of his own mark (floor reader 6's src/ui/marker-aside.ts);
   // `settle` is where the page brings a marker clear of the HUD, so the marker is judged where it will stand.
   const marker = markerAside(bare, state, lay, safe, settle) ?? bare;
+  if (cannon && hammer) {
+    const other = markerAside(hammer, state, lay, safe, settle) ?? hammer;
+    return [...chevrons, ...gates, besideMarker(other, marker, state, lay, safe), marker];
+  }
   // O1371: a chevron on the lord's marker, or nearer it than the plan's inset, stands beside it along its own border (src/ui/lane-entry.ts `chevronsBeside`).
   return [...chevronsBeside(chevrons, marker, state, lay, safe), ...gates.map((gate) => besideMarker(gate, marker, state, lay, safe)), marker];
 }
