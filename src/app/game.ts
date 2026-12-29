@@ -1844,7 +1844,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       fades || troubled ? false : driven ? 'driven' : stock => { stockHand = stock; });
     if (!plated && !core.fixed() && padThere && lastDevice === 'pad' && lay.family === 'computer'
         && (screen.id === 'land_view' || screen.id === 'loadout' || screen.id === 'victory' || screen.id === 'defeat'
-          || screen.id === 'mount_won')) {
+          || screen.id === 'mount_won' || screen.id === 'campaign_ending'
+          || (screen.id === 'credits' && screen.moment === 'first_viewing'))) {
       const level = screen.id === 'land_view' ? (core.view() as { level?: number } | undefined)?.level : undefined;
       laid = rideCaps(laid, screen.id, core.bindings(), focus.peek(screen, controlsNow()), level);
     }
