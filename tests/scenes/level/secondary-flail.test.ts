@@ -48,3 +48,42 @@ it('anchors a picked flail to its handle and then the sword glove through a Grea
   }
   throw Error('No flail-to-sword handoff');
 });
+
+it('keeps the orbit and arrow painted while a picked bow borrows the Flail starter grip', () => {
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'spiked_flail' } },
+    1, 'computer', buildModules());
+  const { state, modules, ctx } = sim;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const ride = riderPainter(k => frames[k]);
+  const lines = weaponLines(k => frames[k]);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 5, y: 0 }, hp: 500, hpMult: 1, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  modules.cards.grant(state, ctx, 'longbow');
+  let released = false;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    scene.tick(state, sim.step([]).events);
+    const list = scene.list(state, 1), rider = asWorldItem(list.find(isKnight)!);
+    const keys: string[] = [];
+    const sink: WorldSink = { now: state.clock.tick, add() {}, picture(key) { keys.push(key); } };
+    for (const item of list) {
+      if ((item.look === 'longbow' || item.look === 'spiked_flail') && item.endAt === undefined)
+        lines.find(l => l.look === item.look)!.painter(asWorldItem(item), sink);
+    }
+    ride(rider, sink);
+    if (!keys.includes('fx-longbow/arrow')) continue;
+    expect(keys).toContain('fx-flail/ball');
+    expect(keys).toContain('fx-flail/chain');
+    if (!released) {
+      expect(keys).toContain('rider/knight-longbow');
+      expect(keys).not.toContain('rider/knight-spiked_flail');
+      released = true;
+    } else if (keys.includes('rider/knight-spiked_flail')) {
+      expect(keys).not.toContain('rider/knight-longbow');
+      return;
+    }
+  }
+  throw Error('No bow release and return to the flail during arrow flight');
+});

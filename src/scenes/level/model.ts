@@ -2800,8 +2800,7 @@ export class SceneModel {
       // a cursor reversal or the next draw moves the fan's release point.
       const fan = sh.weapon === VOLLEY_LOOK && sh.flight && sh.shape.kind === 'capsule';
       const bowStarter = state.meta.start.loadout.starter === 'longbow';
-      const pickedBow = arrow && sh.weapon === 'longbow' && state.meta.start.loadout.starter === 'greatsword';
-      if ((pickedBow || (bowStarter && (arrow || fan))) && sh.from === now && !releaseGrip) {
+      if ((arrow || (bowStarter && fan)) && sh.from === now && !releaseGrip) {
         const pose = blankItem();
         pose.starterId = 'longbow';
         pose.mountId = state.meta.start.loadout.mount;
@@ -2812,7 +2811,7 @@ export class SceneModel {
       if (fan && bowStarter && sh.from === now && releaseGrip) it.hatchetGrip = releaseGrip;
       if (arrow) {
         if (sh.from === now && !seen.bow) {
-          const grip = bowStarter || pickedBow ? releaseGrip : undefined;
+          const grip = releaseGrip;
           if (grip) {
             const { x: x0, y: y0 } = state.rider.pos;
             const step = Math.hypot(seen.dx, seen.dy);
@@ -7233,26 +7232,28 @@ export class SceneModel {
       r.hornBlast = { angle: sh.shape.dir, winter: sh.form === 'evolved' };
       break;
     }
-    if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a, this.bowRelease);
-    const carriesLance = r.starterId === LANCE_LOOK;
-    if (carriesLance || r.starterId === 'greatsword') {
-      for (let i = underKnight; i < endOfWeapons; i++) {
-        const lane = this.pool[i]!;
-        // Sunderlance keeps the starter id. Charge replaces it and may
-        // also list a waiting shield lane that isn't the thrust.
-        if ((lane.look !== 'knight_lance' && lane.look !== CHARGE_LOOK) || lane.shape !== 'capsule' ||
-            lane.endAt !== undefined || lane.state === CHARGE_ARMED) continue;
-        // A picked lance borrows the sword grip only during the real thrust.
-        // A waiting lane or a retained streak must never displace the starter.
-        if (!carriesLance && lane.state !== SHAPE_LIVE) continue;
-        r.lanceAngle = Math.atan2(lane.y2 - lane.y, lane.x2 - lane.x);
-        if (lane.state === SHAPE_LIVE) lane.lanceRider = r;
-        break;
+    // Bind live effects independently of the grip: the chain and head
+    // keep orbiting even while the glove is committed to another weapon.
+    for (let i = underKnight; i < endOfWeapons; i++) {
+      const it = this.pool[i]!;
+      if (it.endAt !== undefined) continue;
+      if ((it.look === LANCE_LOOK || it.look === CHARGE_LOOK) && it.shape === 'capsule' && it.state === SHAPE_LIVE) {
+        r.lanceAngle ??= Math.atan2(it.y2 - it.y, it.x2 - it.x);
+        it.lanceRider = r;
       }
+      // Comet's thrown fireballs are circles too. Only the orbiting iron gets a chain.
+      if (it.shape !== 'circle' || (it.look !== FLAIL_LOOK &&
+          !(it.look === COMET_LOOK && it.size < num('f_comet_blast_radius_L')))) continue;
+      it.flailRider = r;
+      if (it.y >= ry - r.size && (!r.flailNear || it.y > r.flailNear.y)) {
+        r.flailNear = { x: it.x, y: it.y, size: it.size, look: it.look };
+      }
+      // An evolved pair turns one handle.
+      r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
     }
     // A real lance lane keeps the grip. Between thrusts a picked sword
     // borrows it for the current sector, never a retained flash.
-    if ((carriesLance || r.starterId === 'greatsword') && r.lanceAngle === undefined) {
+    if (r.lanceAngle === undefined) {
       for (const sh of state.shapes ?? NO_SHAPES) {
         if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
         const seen = this.shapesSeen.get(sh.id);
@@ -7269,29 +7270,10 @@ export class SceneModel {
         break;
       }
     }
-    if (carriesLance && r.lanceAngle === undefined && r.swordSweep === undefined) r.lanceAngle = aimAngle(state);
-    // Borrow the free grip for a picked bow's draw and release, never for
-    // the rest of the arrow flight or over a committed melee attack.
-    if (r.starterId === 'greatsword' && r.lanceAngle === undefined && r.swordSweep === undefined
-        && state.build.weapons.some(w => w.item === 'longbow')) {
+    if (r.lanceAngle === undefined && r.swordSweep === undefined) {
       r.bowShot = mountedBowShot(state, a, this.bowRelease);
-    }
-    // The links draw behind the rider, but follow the finished pose of this same picture.
-    if (r.starterId === FLAIL_LOOK || r.starterId === 'greatsword') {
-      for (let i = underKnight; i < endOfWeapons; i++) {
-        const it = this.pool[i]!;
-        // Comet's thrown fireballs are circles too. Only the orbiting iron gets a chain.
-        if (it.shape !== 'circle' || it.endAt !== undefined) continue;
-        if (it.look !== FLAIL_LOOK && !(it.look === COMET_LOOK && it.size < num('f_comet_blast_radius_L'))) continue;
-        it.flailRider = r;
-        // Only the nearer head passes in front of the horse. Do not
-        // point back to the pooled shape: it already references this rider.
-        if (it.y >= ry - r.size && (!r.flailNear || it.y > r.flailNear.y)) {
-          r.flailNear = { x: it.x, y: it.y, size: it.size, look: it.look };
-        }
-        // An evolved pair turns one handle. Sample the first displayed ball, not a
-        // separate attack clock or the sum of two opposing pulls.
-        r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
+      if (!r.bowShot && r.flailOrbit === undefined && r.starterId === LANCE_LOOK) {
+        r.lanceAngle = aimAngle(state);
       }
     }
     // The mount's mutation, a word a line (kit/REQUESTS.md R120; mount-look.ts).

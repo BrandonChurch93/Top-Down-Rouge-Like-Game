@@ -748,18 +748,19 @@ const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY /
 const LANCE_SHARE = flinchShare(RIG.lance[1]!);
 const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
-// The chain stays live through a sword cut. Give the painted handle back
-// to the glove between cuts, without changing the equipped starter.
-function carriesFlail(rider: WorldItem): boolean {
-  return rider.starterId === 'spiked_flail' || (rider.starterId === 'greatsword' &&
-    rider.flailOrbit !== undefined && rider.swordSweep === undefined && rider.lanceAngle === undefined && !rider.bowShot);
+// The seated cut, glove anchor and chain lean must agree even at zero sweep.
+function gripWeapon(rider: WorldItem) {
+  if (rider.lanceAngle !== undefined) return 'knight_lance';
+  if (rider.swordSweep !== undefined) return 'greatsword';
+  if (rider.bowShot) return 'longbow';
+  return rider.flailOrbit !== undefined ? 'spiked_flail' : rider.starterId;
 }
 
 // Raise the handle on the far half of the orbit and follow through on the near
 // half. The fore/aft weight shift mirrors with the seat, not with the orbit.
 function flailLean(rider: WorldItem, width: number): number {
   const angle = rider.flailOrbit;
-  if (angle === undefined || !carriesFlail(rider) || rider.state === 'down' ||
+  if (angle === undefined || gripWeapon(rider) !== 'spiked_flail' || rider.state === 'down' ||
       (rider.flags & world.FLAG.reduceMotion) !== 0) return 0;
   return 0.24 * Math.sin(angle) + 0.09 * width * Math.cos(angle);
 }
@@ -816,7 +817,7 @@ export function hatchetGrip(rider: WorldItem, now: number) {
   const join = RIG.states[pose.state];
   if (!join || pose.fall) return;
   const w = pose.width;
-  const { bow, hand, upper, brace, lean, reach } = seatedMotion(rider, pose, rider.bowShot ? 'knight-longbow' : `knight-${rider.starterId}`, join.lean);
+  const { bow, hand, upper, brace, lean, reach } = seatedMotion(rider, pose, `knight-${gripWeapon(rider)}`, join.lean);
   const c = Math.cos(lean), s = Math.sin(lean) * hand;
   // (57, 60) on the 126-high carry, (58, 76) on the taller bow crop.
   const u = (0.15 + reach - (bow?.pull ?? 0) * 0.095) * upper, v = -0.15;
@@ -832,8 +833,8 @@ export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<
   const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
   const join = RIG.states[pose.state];
   if (!join || pose.fall) return;
-  if (!carriesFlail(rider)) {
-    if (rider.starterId !== 'greatsword' || rider.flailOrbit === undefined) return;
+  if (gripWeapon(rider) !== 'spiked_flail') {
+    if (rider.flailOrbit === undefined) return;
     const glove = hatchetGrip(rider, sink.now ?? 0);
     return glove && { x: rider.x + glove.x, y: rider.y + glove.y };
   }
@@ -1329,11 +1330,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // the row bend. The cape follows the collar separately; the saddle stays fixed.
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     // All seated passes use the same silhouette. The original key carries the lance.
-    // The scene supplies a bearing only while the lance occupies the hand.
-    // A zero sweep is still a committed cut. Leave the actual loadout alone.
-    const starter = item.lanceAngle !== undefined ? 'knight_lance'
-      : item.swordSweep !== undefined ? 'greatsword' : item.bowShot ? 'longbow'
-      : carriesFlail(item) ? 'spiked_flail' : item.starterId;
+    const starter = gripWeapon(item);
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
