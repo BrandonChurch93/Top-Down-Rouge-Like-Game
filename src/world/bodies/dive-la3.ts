@@ -9,6 +9,23 @@ const descent = ticksOf(behaviourAttackNumber(dive, 'descent_s'));
 const cut = '/enemy_la3_plague_mosquito';
 const clamp = (p: number) => Math.max(0, Math.min(1, p));
 
+// A bite spends the ring before paint. Kick up wet silt at the planted
+// shadow for S2–S3 only, never along the descent or on a rooted recovery.
+export function mosquitoLanding(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
+  if (item.card !== dive || item.state !== 'strike' || elapsed < descent || elapsed >= duration) return;
+  const t = (elapsed - descent) / (duration - descent);
+  const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+  const alpha = 1 - t * t;
+  for (const side of [-1, 1]) {
+    const x = item.x + side * (.4 + .14 * spread);
+    sink.picture('fx-steel/dust-1', x, item.y, side * .64, .26 - .1 * spread,
+      -.09 * side, 0xbdd6cf, alpha, .5, .5);
+    sink.add('disc', x, item.y, .23, .032, 0, 0xdee4c6, .82 * alpha);
+    sink.add('disc', x + side * .14, item.y - .07 - .09 * spread,
+      .08, .03, -.42 * side, 0xbdd6cf, alpha);
+  }
+}
+
 // The simulation already moves the ground shadow to the lock. Regulars
 // don't receive the boss-only air lift. Lift the entire painted needle with
 // the wings, then hold its tip at the foot anchor once the disk goes live.
