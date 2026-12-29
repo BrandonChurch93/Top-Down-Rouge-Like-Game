@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCard } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { standingRally } from './rally-la5';
 
 function motion(heading: string) {
   const c = attackCard('behaviours', heading);
@@ -125,6 +126,7 @@ function stalkerSpring(item: WorldItem, now: number, w: number, h: number, rot: 
 
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look === 'enemy_la5_runecarver') return standingRally(item, sink.now, key, w, h, rot);
   if (item.look === 'enemy_la5_giant_snow_stalker' && item.form === 'giant' &&
       key === 'field-la5/enemy_la5_snow_stalker' && sink.now !== undefined && w && h)
     return stalkerSpring(item, sink.now, w, h, rot);
