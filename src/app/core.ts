@@ -604,6 +604,8 @@ export interface Core {
    * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
    */
   onLandAsk: ((level: string, control: string | null) => void) | null;
+  /** Only a player's Back during entry, never a completed launch or a visibility change. */
+  onLandCancel: ((level: string) => void) | null;
   /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
   asking(): boolean;
   /**
@@ -4460,6 +4462,7 @@ export function createCore(options: CoreOptions): Core {
     onResumeTouch: null,
     onRun: null,
     onLandAsk: null,
+    onLandCancel: null,
     asking: () => landAsked,
     sinceEnd: () => (sim !== null && sim.state.run.end !== null ? sinceEnd : null),
     refused: () => (wanted !== null && plate ? wanted.level : null),
@@ -4673,12 +4676,13 @@ export function createCore(options: CoreOptions): Core {
       // way back ... Escape or the back control returning to the Title with the load going on behind"): the way
       // back lets the press go. The screen the press came from stands as it stood and takes presses again;
       // nothing of a ride was begun, counted or written; the answer that comes afterwards begins nothing and
-      // raises no plate (`landAnswer`); the same press asks again. What the page had asked for goes on coming.
+      // raises no plate (`landAnswer`); the page can detach pending downloads before the same press asks again.
       // PICK (the ruling names the wait after RIDE; the plate's own asking, Try again, waits the same way and is
       // not named): the way back out of that asking is the plate's own BACK, to the screen the press came from.
       // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
       if (landAsked) {
         if (control !== BACK) return 'none';
+        if (wanted) core.onLandCancel?.(wanted.level);
         cancelLaunch();
         return 'screen';
       }
