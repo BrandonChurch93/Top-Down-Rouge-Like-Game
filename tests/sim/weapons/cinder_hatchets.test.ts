@@ -13,7 +13,7 @@ import { settingColumns, settingNumber, settingNumbers } from '../../../src/data
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, dist, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, checkTolerance, forward, readPlan, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, forward, readPlan, rowSetting, run, runWhile, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'cinder_hatchets';
@@ -28,6 +28,23 @@ const burns = (r: CheckRow) => rowSetting('w_hatchets_burn', r) as unknown as bo
 const burstShare = (r: CheckRow) => (r.form === 'evolved' ? settingNumber('w_hatchets_burst_share_evolved') : 0);
 const radius = settingNumber('w_hatchets_radius_L');
 const range = settingNumber('w_hatchets_range_L');
+
+it('keeps the centre hatchet on its launch form through contact when Collect grants Wildfire Volley', () => {
+  const base = rows.at(-2)!;
+  const fx = weaponFixture(ID, base.rank);
+  const { state, ctx } = fx;
+  state.build.relics = [{ item: 'relic_quiver', rank: 1, form: 'base', since: 0, own: {} }];
+  weapons.rebuild(state, ctx);
+  const target = at(fx, 0, range * 2 / 3);
+  const centre = () => state.shapes.find(s => s.weapon === ID && s.shape.kind === 'capsule' && s.shape.y0 === s.shape.y1);
+  runWhile(fx, () => !centre());
+  const { id, from } = centre()!;
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  expect(fx.slot.form).toBe('evolved');
+  runWhile(fx, () => !fx.hits.length);
+  expect(centre()).toMatchObject({ id, from, form: 'base' });
+  expect(fx.hits).toMatchObject([{ enemyId: target.id, amount: damage(base) }]);
+});
 
 /** The angle of hatchet `i` of a row's volley from the facing, to the knight's left, in degrees. */
 const angleOf = (r: CheckRow, i: number) => (count(r) > 1 ? fanDeg(r) / 2 - (i * fanDeg(r)) / (count(r) - 1) : 0);
