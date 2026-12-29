@@ -230,7 +230,17 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       if (lob && ring && Math.hypot(cx-ring.x, cy-ring.y) + len*.6 > ring.r) continue;
       const alpha = lob ? 1 - .45*t : 1-t;
       if (chunk && i % 3 === 0) sink.picture('body-ice/chunk', cx, cy, len, len*chunk.h/chunk.w, a, 0xffffff, alpha, .5, .5);
-      else shard(sink, cx, cy, a, len, alpha);
+      else {
+        // The fine splinters radiate between the three heavy shell pieces.
+        // Fit the whole painted diagonal inside the same wall clearance.
+        const key = i % 3 === 1 ? 'body-ice/pane-1' : 'body-ice/pane-2';
+        const pane = frameInfo(key);
+        if (pane) {
+          const scale = len * 1.18 / Math.hypot(pane.w, pane.h);
+          sink.picture(key, cx, cy, pane.w*scale, pane.h*scale, a + Math.atan2(pane.h, pane.w),
+            0xffffff, alpha, .5, .5);
+        } else shard(sink, cx, cy, a, len, alpha);
+      }
     }
   } else return false;
   return true;
