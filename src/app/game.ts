@@ -3787,7 +3787,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const pause = fromTouch && (i.kind === 'pause' || (i.kind === 'back' && i.pauses));
       const resume = pausedThumb !== null && pausedThumb === stick.pointer && inPauseMenu()
         && (i.kind === 'pause' || i.kind === 'back' || i.kind === 'confirm');
-      if (intent(i) && (pause || resume) && galleryKeys.size === 1 && stick.pointer !== null && keepsThumb(stick.pointer))
+      const escape = e.code === 'Escape' && i.kind === 'back' && inPauseMenu();
+      const accepted = intent(i);
+      if (accepted && escape && facePoint && !mouse.held && !mouse.out && !fingerLast
+          && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        const run = core.state()?.run;
+        if (run?.pause && !run.overlay) {
+          // Escape has no pointer lift. Spend the menu hover as the origin
+          // so only motion after the key can replace the last field aim.
+          resumeMouse = { pause: run.pause, lift: facePoint.client };
+          aimBeforeLoss = pauseAim ?? null;
+        }
+      }
+      if (accepted && (pause || resume) && galleryKeys.size === 1 && stick.pointer !== null && keepsThumb(stick.pointer))
         thumbReturn = { id: stick.pointer, phase: pause ? 'pause' : 'resume' };
     }
     if (!browsers && (steers || i !== null)) e.preventDefault();
