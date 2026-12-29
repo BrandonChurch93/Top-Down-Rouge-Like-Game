@@ -341,7 +341,9 @@ function thornThroughGlass(code: string, heading: string): LordCard {
       const length = Math.max(0, Math.min(far, toWall(c.fight.ring!, at, c.own.aim)));
       const of = c.ctx.ticks(strikeS);
       // "Tell: One true Bolt line" (l.620): its rectangle is its mark (frame.ts, layLane).
-      layLane(c, this, 'boltLine', at, c.own.aim, length, wide, strikeAt, of);
+      // A hit on the first live tick spends the damage, not the glass.
+      // Keep its harmless outline at the lock until the mirror closes.
+      seenToItsEnd(layLane(c, this, 'boltLine', at, c.own.aim, length, wide, strikeAt, of));
       // PICK (l.619 "at a legal 2.2 L offset across the line" names no point of the line and no side): 2.2 L
       // from her own body, square to the line, on the side of the state's growing angle; the other side when
       // that is no legal floor.
