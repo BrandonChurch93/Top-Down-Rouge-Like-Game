@@ -9,6 +9,83 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { COMET_BALL } from '../../../src/world/effects/comet';
 import { FIREBALL_PART } from '../../../src/world/effects/open';
 import { data, level } from '../../sim/integration/bed';
+import { settingNumbers } from '../../../src/data/index';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { recorder } from './run';
+
+it('lands the airborne base Fireball before showing Big Hits for the new Hellfire cluster', () => {
+  const fire = 'fireball', start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: fire } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, enemies, chests } = ctx.modules;
+  const facts = factsOf(fire)!;
+  for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, fire);
+  cards.grant(state, ctx, facts.relic);
+  const spawn = (x: number, hp: number) => {
+    const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x, y: 0 }, hpMult: 1, hp, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = ctx.ticks(4);
+    return foe;
+  };
+  const damage = settingNumbers('w_fireball_damage').at(-1)! * state.build.derived.damageMult;
+  let foe = spawn(4, damage);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(l => l.look === fire)!.painter;
+  const pictures = () => {
+    const rec = recorder();
+    for (const item of scene.list(state, 1)) {
+      if (item.kind === 'shape' && item.look === fire) paint(asWorldItem(item), { ...rec.sink, now: state.clock.tick });
+    }
+    return rec.pictures.filter(p => !p.add && p.alpha > 0).map(p => p.frame);
+  };
+  for (let i = 0; i < ctx.ticks(data.number('w_fireball_windup_s')) + 4; i++) step();
+  const shot = state.shapes.find(s => s.weapon === fire && s.phase === 'tell')!;
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  expect(state.build.weapons[0]?.form).toBe('evolved');
+  expect(pictures()).toContain('fx-fireball/ball');
+  state.build.derived.critChancePct = 0;
+  let landed = false;
+  for (let i = 0; i < ctx.ticks(3); i++) {
+    const hits = step().flatMap(e => e.type === 'enemyHit' && !e.kind && e.weapon === fire && e.id === foe.id ? [e] : []);
+    if (!hits.length) continue;
+    const live = state.shapes.filter(s => s.weapon === fire && s.phase === 'live');
+    const painted = pictures();
+    const numbers = scene.list(state, 1).filter(r => r.kind === 'number').map(r => r.value);
+    if (!landed) {
+      expect(live).toMatchObject([{ id: shot.id, form: 'base', shape: shot.shape }]);
+      expect(hits).toHaveLength(1);
+      expect(hits[0]!.amount).toBeCloseTo(damage);
+      expect(painted).toContain('fx-fireball/blast');
+      expect(numbers).toEqual([]);
+      // A fresh body keeps ongoing Burn ticks out of the cluster's number.
+      foe = spawn(-4, 500);
+      landed = true;
+      continue;
+    }
+    expect(live.filter(s => s.form === 'evolved')).toHaveLength(data.number('w_fireball_blasts_evolved'));
+    expect(painted.filter(p => p === 'fx-fireball/blast')).toHaveLength(live.length);
+    expect(numbers).toContain(hits.reduce((sum, hit) => sum + Math.round(hit.amount), 0));
+    return;
+  }
+  throw Error('Missing Fireball or Hellfire landing');
+});
 
 it('shows the whole airborne Hellfire hit after Comet Collect without a second flail contact', () => {
   const flail = 'spiked_flail', fire = 'fireball', comet = 'comet_flail';
