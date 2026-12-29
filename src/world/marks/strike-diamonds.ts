@@ -72,11 +72,32 @@ export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pa
   const span = card.half - Math.asin((size + inset) / radius);
   if (!(span > 0)) return;
   rimeRails(it, card, sink, n, w);
+  // Follow the same dive and collapse as the two guides, using each
+  // band's own ignition and cutoff. The whole wash stays live: these
+  // crystals settle inside it, never a travelling damage front.
+  const t = it.flags & REDUCE_MOTION_BIT || sink.now === undefined ||
+      it.liveAt === undefined || it.endAt === undefined ? .5
+    : Math.max(0, Math.min(1, (sink.now - it.liveAt) / Math.max(1, it.endAt - it.liveAt)));
+  const dive = Math.min(1, 4 * t), collapse = Math.max(0, 4 * t - 3);
+  const fall = Math.max(0, card.r - radius - size - inset) * (1 - dive) ** 2;
+  const reach = radius + fall;
   const count = Math.ceil(2 * span * radius / (4 * size));
   for (let i = 0; i < count; i++) {
     const angle = card.dir + span * ((2 * i + 1) / count - 1);
-    const length = i % 2 === 0 ? size : size * .72;
-    diamond(sink, card.x + radius * Math.cos(angle), card.y + radius * Math.sin(angle),
-      angle + Math.PI, length, length * .53);
+    const x = card.x + reach * Math.cos(angle), y = card.y + reach * Math.sin(angle);
+    const length = (i % 2 === 0 ? size : size * .72) * (.56 + .44 * dive);
+    if (it.strikeBeat === 2 && collapse > 0) {
+      // Split across the short axis, keeping both shards inside the
+      // original jewel's bounding circle until the staff brace.
+      for (const side of [-1, 1]) {
+        const offset = side * length * (.22 + .35 * collapse);
+        const shard = length * (.68 - .36 * collapse);
+        diamond(sink, x - offset * Math.sin(angle), y + offset * Math.cos(angle),
+          angle + Math.PI + side * collapse, shard, shard * .38);
+      }
+    } else {
+      const height = length * (1 - .72 * collapse);
+      diamond(sink, x, y, angle + Math.PI, height, height * .53);
+    }
   }
 }
