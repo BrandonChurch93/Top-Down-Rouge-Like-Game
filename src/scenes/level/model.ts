@@ -8082,11 +8082,12 @@ export class SceneModel {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
       const hex = h.card === 'Crossed Hex-Wands, Elder Briar Witch';
-      // Keep the swept disk and remaining path, not the safe road back.
+      // W5's split leaves the planted Warden behind. As with the flying
+      // bolts, keep only the moving front and the remaining path.
       // Clear the Priestess's split point and the Arbiter's common fan origin
       // as each ray passes. The five compass lanes have different lengths.
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
         lane = keptLane(lane, h.shape);
       }
