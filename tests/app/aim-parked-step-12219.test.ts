@@ -318,6 +318,58 @@ it('mouse Collect keeps the live Lance aim until the first free point', async ()
   } finally { close(); }
 });
 
+it.each(['release', 'fall', 'parked', 'click', 'click and aim'] as const)('first earned Lance takes only free aim after the pick: %s', async when => {
+  const { game, c, saves, win, frame, send, close } = await desktop();
+  try {
+    const key = (code: string, type = 'keydown') => win.dispatchEvent(Object.assign(
+      new Event(type, { cancelable: true }), { code, repeat: false, shiftKey: false }));
+    await saves.retry();
+    await game.draw(); frame();
+    key('Enter'); key('Enter', 'keyup');
+    for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame(c.state()?.run.overlay ? 1 : 5);
+    }
+    const s = c.state()!, hand = s.run.overlay;
+    if (hand?.kind !== 'hand') throw Error('No first hand');
+    expect(hand.cards[0]?.item).toBe('knight_lance');
+    const before = s.clock.tick;
+    // A silent pointer can cross the whole menu without taking over from D.
+    if (when !== 'release') { send('move', 1, 140, 115, false); frame(); }
+    key('KeyD');
+    if (when === 'click' || when === 'click and aim') {
+      const hit = sink.shown!.controls.find(i => i.id === 'card:0' && i.enabled && !i.unseen)!.hit;
+      const x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
+      send('down', 1, x, y);
+      send('up', 1, x, y);
+      // A pixel of jitter is still a click, not a decision to aim left.
+      send('move', 1, x + 1, y, false);
+      if (when === 'click and aim') send('move', 1, 210, 650, false);
+    } else {
+      key('Digit1'); key('Digit1', 'keyup');
+    }
+    if (when === 'release') send('move', 1, 210, 650, false);
+    frame();
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', by: 'pick', chosen: 0 });
+    if (when === 'fall') { frame(4); send('move', 1, 210, 650, false); }
+    for (let i = 0; i < 150; i++) {
+      frame();
+      const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+      if (lane?.kind !== 'capsule') continue;
+      expect(s.rider.vel.x).toBeGreaterThan(0);
+      if (when === 'parked' || when === 'click') {
+        expect(s.rider.faceTold).toBeUndefined();
+        expect(lane.x1).toBeGreaterThan(lane.x0);
+      } else {
+        expect(lane.x1).toBeLessThan(lane.x0);
+        expect(lane.y1).toBeGreaterThan(lane.y0);
+      }
+      return;
+    }
+    throw Error('No live Lance after the first hand');
+  } finally { close(); }
+});
+
 it('uses the first field move after Retry and Ride Out, not the menu click, for the first live cut', async () => {
   const { game, c, saves, win, frame, send, close } = await desktop();
   try {

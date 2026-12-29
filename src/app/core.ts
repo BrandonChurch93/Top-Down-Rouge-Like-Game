@@ -365,6 +365,8 @@ export interface Core {
    * steer-rest.ts `sideTellingOn`). It is read; nothing is changed by the asking.
    */
   closeOwed(): boolean;
+  /** A card was picked between frames and will close the last hand, not deal another. */
+  pickOwed(): boolean;
   /**
    * A RISE TAKEN WAITS FOR ITS STEP (row O4505): true from the press of the FALLEN prompt's Rise that this core
    * took itself (`act`: past the guard, with no Pause and no Controller lost over it), while that Rise is the
@@ -4432,6 +4434,7 @@ export function createCore(options: CoreOptions): Core {
     },
     faceLaid: () => faceLaid ?? null,
     closeOwed: () => !playback && closeTaken !== null && held.includes(closeTaken),
+    pickOwed: () => !playback && held[0]?.type === 'pick' && sim?.state.xp.handQueue.length === 0,
     riseOwed: () => !playback && riseTaken !== null && held[0] === riseTaken,
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),

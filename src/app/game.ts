@@ -904,6 +904,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   type MouseSample = { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> };
   let facePoint: MouseSample | null = null;
   let chestAim: MouseSample | null = null;
+  // Undefined until a free move after the pick; null if that move was the first mouse report.
+  let pickOrigin: MouseSample['client'] | null | undefined;
+  function closingPick(): boolean {
+    const moment = core.ui().handMoment;
+    if (!moment || ground() !== 'hand' || stopStands()) return false;
+    return moment.name === 'choice' ? moment.by === 'pick' : moment.name === 'rest' && core.pickOwed();
+  }
   let keepRestartAim = false;
   function inMouseWindow({ clientX, clientY }: PointerEvent): boolean {
     // Client coordinates are CSS pixels, not backing pixels or the borrowed picture's bounds.
@@ -926,7 +933,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function freeFaceMove(at: NonNullable<typeof mouse.at>, e: PointerEvent): boolean {
     return e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
       && at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height
-      && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead();
+      && core.store.setting(FACE_MODE) === MOUSE_FACE;
   }
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
     const { clientX, clientY } = e;
@@ -944,6 +951,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A refit can move the canvas point under a still mouse, or hide a real move.
     const previous = facePoint?.client;
     const moved = !previous || previous.x !== clientX || previous.y !== clientY;
+    // Count from the release, never from a hover on the open hand. A drag is still menu input.
+    const free = freeFaceMove(at, e);
+    if (!free || !e.isPrimary || spent || afterCancel !== undefined || aimBeforeLoss !== undefined
+        || !closingPick() || touchLanded || padUsed || thumbs.rides() !== null || thumbs.aims() !== null)
+      pickOrigin = undefined;
+    else if (moved && pickOrigin === undefined) pickOrigin = previous ?? null;
     if (spent) {
       afterCancel = undefined;
       if (aimBeforeLoss === undefined) aimBeforeLoss = facePoint;
@@ -951,25 +964,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (e.type !== 'pointerdown' && !drag && moved) roamedUnderLoss = true;
       uncountedAt = client;
     } else if (afterCancel !== undefined) {
-      const free = freeFaceMove(at, e);
-      if (!free || afterCancel !== e.pointerId) {
+      const returning = free && liveHead();
+      if (!returning || afterCancel !== e.pointerId) {
         // Spend the jump even if a reading already ran outside. Start the live
         // stretch here even if the next move beats the first reading.
         if (aimBeforeLoss === undefined && facePoint) aimBeforeLoss = facePoint;
-        afterCancel = free ? e.pointerId : null;
+        afterCancel = returning ? e.pointerId : null;
         uncountedAt = client;
-        if (free) voice.liveAt(client);
+        if (returning) voice.liveAt(client);
       } else if (moved) aimBeforeLoss = undefined;
     } else if (aimBeforeLoss !== undefined) {
       // Count from the spent contact in today's rectangle. After the first real move
       // even an echo must leave that origin alone: small moves can still add up.
       if (previous) uncountedAt = previous;
       if (moved) aimBeforeLoss = undefined;
-    } else if (previous && moved && e.isPrimary && core.state()?.clock.tick === 0 && freeFaceMove(at, e)) {
+    } else if (previous && moved && e.isPrimary && core.state()?.clock.tick === 0 && free && liveHead()) {
       // Ride Out can show the field before the first input step. Measure
       // the free move from the parked cursor, not from its destination.
       voice.liveAt(previous);
-    } else if (first && !previous && e.isPrimary && freeFaceMove(at, e)
+    } else if (first && !previous && e.isPrimary && free && liveHead()
         && !touchLanded && !padUsed && thumbs.rides() === null && thumbs.aims() === null) {
       // Enter can start a ride before the browser has ever reported a mouse position.
       // The first real move can have zero movementX/Y. It is not a parked menu cursor.
@@ -1331,6 +1344,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A keyboard Restart leaves an active mouse parked on the field. Recompute
     // its bearing in the new view; never carry the old reach or a menu press.
     voice.begin(keepRestartAim);
+    pickOrigin = undefined;
     keepRestartAim = false;
     touchLanded = false; aimBeforeLoss = undefined; chestAim = null; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
     afterCancel = undefined;
@@ -3335,7 +3349,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       voice.uncounted(uncountedAt);
       uncountedAt = undefined;
     }
-    const tells = fresh ? voice.step({ live, at: facePoint?.client ?? null, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
+    if (fresh && pickOrigin !== undefined) {
+      if (!closingPick() || touchLanded || padUsed) pickOrigin = undefined;
+      else if (pickOrigin === null) voice.firstMove();
+      else voice.liveAt(pickOrigin);
+    }
+    const tells = fresh ? voice.step({ live: live || pickOrigin !== undefined, at: facePoint?.client ?? null,
+      out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
     if (fresh && afterCancel !== undefined) {
       if (!live || padUsed) breakReturn();
       else if (tells && aimBeforeLoss === undefined) afterCancel = undefined;
@@ -3343,8 +3363,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (fresh) touchLanded = false;
     // WHILE THE CARDS OF A TAKEN HAND FALL THE SIDE IS TOLD TOO (row O4496; src/app/steer-rest.ts `tellingOn`):
     // the hand's moment keeps it and sends it on the closing step behind the pick, so the cut that winds up
-    // on that step takes the side of now. The voice above was told the REAL ground: nothing wakes under the
-    // cards, and a touch or a controller of this picture has silenced the pointer already.
+    // on that step takes the side of now. Only free movement after committing the pick can wake the mouse;
+    // the same touch and controller priority applies as on the open field.
     // AT THE HEAD WHOSE STEP CARRIES AN ACCEPTED COLLECT THE SIDE IS TOLD TOO (row O4504; src/app/steer-rest.ts
     // `sideTellingOn`; `Core.closeOwed`): the side of now goes to the rules ahead of the Collect, in its own
     // step, so the cut or the warning due on that step of the world takes it. Asked here, behind this
@@ -4025,10 +4045,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // landing while no thumb rides is told here, in the event, as it was (src/app/thumb-wire.ts).
     // A picked card can still be flying when the player starts aiming
     // the new weapon. Only a fresh, unclaimed touch joins the rider.
-    const departing = core.ui().handMoment;
     const choiceAim = e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
-      stick.pointer !== null && thumbs.aims() === null && departing?.name === 'choice' &&
-      departing.by === 'pick' && tellingNow() === 'choice';
+      stick.pointer !== null && thumbs.aims() === null && closingPick();
     if (e.pointerType !== 'mouse' && (ground() === 'ride' || choiceAim)) {
       if (e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 1
           && Number.isSafeInteger(e.pointerId) && e.pointerId > 0 && under === null && !stale
@@ -4386,6 +4404,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    pickOrigin = undefined;
     rideContact = null;
     preview = null;
     liftFlight = undefined;
