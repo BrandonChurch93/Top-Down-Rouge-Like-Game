@@ -197,7 +197,6 @@ describe('Outrider Fork: Sees (l.157)', () => {
       const k = atLock(strong);
       const marks = forkOwn(k.f.fight).fork.map((m) => ({ ...m }));
       until(k.f, () => k.bag.guards.length > 0, 'the call brings its guards');
-      tick(k.f);
       const ids = k.bag.guards.map((g) => g.id);
       expect(ids).toHaveLength(Math.min(k.f.kit.call.guards, k.f.kit.helperCap, marks.length * ['an Outrider', 'a regular guard'].length));
       const flank = forkOwn(k.f.fight).flank;
@@ -374,10 +373,9 @@ describe('Outrider Fork: Never (l.160)', () => {
 });
 
 describe('Outrider Fork, through the role', () => {
-  /** The role's call played, and one tick more: the signature has seen the guards arrive. */
+  /** W1 links both arms before weapons resolve on the arrival tick. */
   function forked(strong = false): Khan {
     const k = called(strong);
-    tick(k.f);
     expect(riders(k)).toHaveLength(['left', 'right'].length);
     expect(forkOwn(k.f.fight).from).toBe(k.f.state.clock.tick);
     return k;
@@ -408,8 +406,7 @@ describe('Outrider Fork, through the role', () => {
 
   it('with the fork laid: the broken flank\'s glow falls while he stands open, its guards are paused sandkhan.fork_pause_s, and the Roar that follows hastes no guard', () => {
     for (const strong of [false, true]) {
-      const k = called(strong);
-      tick(k.f);
+      const k = forked(strong);
       const flank = forkOwn(k.f.fight).flank.map((g) => ({ ...g }));
       const fell = riders(k)[0]!;
       const other = flank.filter((g) => g.arm !== flank.find((x) => x.id === fell)!.arm).map((g) => g.id);
@@ -463,8 +460,6 @@ describe('Outrider Fork, its moment said (src/sim/boss/beats.ts, rule 3 of the s
   it('the tether snap (l.157 "a resonant snapped bronze chime when an Outrider falls"): said once an Outrider, on the first tick the Khan is moved with it fallen; the other\'s fall chimes too', () => {
     const k = called();
     const snap = cue(k, SNAP);
-    // The signature sees the guards on the first tick the role is moved with them in its bag.
-    tick(k.f);
     expect(riders(k)).toHaveLength(['left', 'right'].length);
     expect(saidAt(k, snap)).toEqual([]);
     k.fells(riders(k)[0]!);
