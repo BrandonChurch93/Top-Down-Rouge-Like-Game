@@ -1,11 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { settingNumber } from '../../../src/data/settings';
 import { expect, it } from 'vitest';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { blankItem, bodyLook } from '../../../src/scenes/level/kinds';
 import { bombardierOwn } from '../../../src/sim/boss/bombardier';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { releaseBendLA5 } from '../../../src/world/bodies/release-la5';
 import { FLAG } from '../../../src/world/sheets/words';
-import { bossFixture, enter, ticks, until } from '../../sim/boss/helpers';
+import { bossFixture, enter, rideTo, ticks, until } from '../../sim/boss/helpers';
 import { fightOf } from '../../sim/boss/role-helpers';
 
 function fight(role: 'Bombardier' | 'Runner' | 'Skylord', dread = false) {
@@ -44,15 +48,37 @@ it('bucks on each Frost Shell throw, not at the later explosions', () => {
 });
 
 it('skims only during the live swoop, landing into the open perch', () => {
-  const { f, draw, seek, left } = fight('Skylord', true);
+  const { f, e, draw, seek, left } = fight('Skylord', true);
+  const ring = f.state.boss!.ring!;
+  until(f, () => f.state.boss!.pose === 'flight', 'return from boulder drop');
+  rideTo(f, { x: ring.x + ring.r - settingNumber('rider_body_radius_L'), y: ring.y });
   seek('S1', 'tell');
   expect(draw()).toBeUndefined();
   ticks(f, left());
-  expect(draw()!.dy).toBeLessThan(1);
-  ticks(f, left()-1);
-  const land = draw()!;
-  expect(land.dy*bendWeight(land, 0)).toBeCloseTo(.42*320/1.3);
-  ticks(f, 1);
+  const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const look = bodyLook(e.body).id;
+    const paint = fieldPainter(look)!;
+    const feet = (suffix: string) => {
+      const act = e.act!;
+      let foot = NaN;
+      paint({ ...blankItem(), kind: 'enemy', form: e.form, look, picture: 2, size: e.radius,
+        x: e.pos.x, y: e.pos.y, facing: 1, state: f.state.boss!.pose, pose: e.pose,
+        card: act.card, stateSince: act.since, until: act.until, flags: f.state.boss!.open ? FLAG.open : 0 },
+      { now: f.state.clock.tick, add() {}, picture(key, _x, y, _w, _h, _a, _t, _alpha, _ax, _ay, _add, _cut, bend) {
+        if (key.endsWith(suffix)) foot = y + (bend ? bend.dy * bendWeight(bend, 0) : 0);
+      } });
+      expect(foot).toBeCloseTo(e.pos.y, 5);
+    };
+    ticks(f, Math.floor(left()/2));
+    expect(f.state.hazards.some(h => h.card === 'S1' && h.phase === 'live')).toBe(true);
+    feet('_strike');
+    ticks(f, left()-1);
+    feet('_strike');
+    ticks(f, 1);
+    feet('_open');
+  } finally { drop(pack); }
   expect(f.state.boss!.open).toBe(true);
   expect(draw()).toBeUndefined();
 });

@@ -79,12 +79,11 @@ export function releaseBendLA5(item: WorldItem, sink: WorldSink, key: string,
     if (tell) return aim(.25, .78, 0, -.16*load);
     if (strike) return aim(.13, .68, 0, -.17*(1-ease(p)));
   }
-  // S1/S4 tell is shadow only. The live front already moves the body;
-  // bring the feet down through field-motion's air lift at the far end.
+  // S1/S4 skim at the live band's height. Brake with the wing roots
+  // above the talons, without lifting the contact point off the lane.
   if (strike && (card === 'S1' || card === 'S4')) {
     const land = ease(4*Math.min(1, (age+1)/(end-start))-3);
-    const lift = .42*Math.abs(w)/1.3;
-    return { from: -3*h, to: -.12*h, dx: side*h*.085*(1-land),
-      dy: lift*(.35*ease(5*p)*(1-land) + land) };
+    return { from: -.17*h, to: -.76*h, dx: side*h*.085*(1-land),
+      dy: h*(.09*ease(5*p)*(1-land) - .12*land) };
   }
 }
