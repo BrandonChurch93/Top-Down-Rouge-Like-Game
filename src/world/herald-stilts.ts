@@ -12,8 +12,10 @@ export function heraldStilts(fight: BossFight | null | undefined) {
   const { wide, down, x0, y0, x1, y1, fell } = stiltsOwn(fight);
   if (!wide || down) return null;
   const role = warlordOwn(fight);
-  const ready = fell !== role.loop && (role.phase === 'tell' || role.phase === 'recovery');
-  return { x0, y0, x1, y1, ready };
+  // The feet are sampled before the role advances. Don't advertise the
+  // previous tick's crossing on release, or a second topple in this loop.
+  if (fell === role.loop || (role.phase !== 'tell' && role.phase !== 'recovery')) return null;
+  return { x0, y0, x1, y1, ready: true };
 }
 
 const INK = 0x201925;

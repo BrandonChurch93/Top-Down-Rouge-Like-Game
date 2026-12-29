@@ -24,7 +24,6 @@ import { frostBreathStage } from '../../world/frost-throat';
 import { fusedGrooveState } from '../../world/fused-groove';
 import { thornTie } from '../../world/thorn-string';
 import { hartHinge } from '../../world/hart-hinge';
-import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { hostSquare } from '../../world/host-square';
 import { pinShadowOf } from '../../world/pin-shadow';
 import { platformPose } from '../../world/platform-crew';
@@ -167,16 +166,6 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
     const it = add('prop', -1, bud.x, bud.y, bud.r);
     it.look = SPORE_BUD;
     it.t = bud.grown;
-    it.flags = flags;
-  }
-  const legs = heraldStilts(fight);
-  if (legs) {
-    const { x0, y0, x1, y1, ready } = legs;
-    const it = add('prop', -1, x0, y0, Math.hypot(x1 - x0, y1 - y0));
-    it.look = HERALD_STILTS;
-    it.x2 = x1;
-    it.y2 = y1;
-    it.t = ready ? 1 : 0;
     it.flags = flags;
   }
   if (state.meta.level.land === 3) {

@@ -122,6 +122,7 @@ import { lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
+import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
@@ -5856,6 +5857,20 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      // A side-on approach puts the far tip behind the tabard. Lay the
+      // crossing with the Herald, above its painted legs, not under them.
+      if (fight?.enemyId === e.id && fight.own[BETWEEN_THE_STILTS_KEY]) {
+        const legs = heraldStilts(fight);
+        if (legs) {
+          const { x0, y0, x1, y1 } = legs;
+          const arch = this.item('prop', -1, x0, y0, Math.hypot(x1 - x0, y1 - y0));
+          arch.look = HERALD_STILTS;
+          arch.x2 = x1;
+          arch.y2 = y1;
+          arch.t = 1;
+          if (this.reduceMotion) arch.flags |= FLAG.reduceMotion;
+        }
+      }
       if (fight?.stage === 'fight' && fight.enemyId === e.id && it.state === 'beat' &&
           it.look === 'enemy_la3_bloodfen_mosquito_queen') {
         const role = skylordOwn(fight), beat = role.inter;
