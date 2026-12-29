@@ -8,8 +8,8 @@
    "file": "la1-0.webp",
    "width": 1848,
    "height": 2032,
-   "bytes": 4457212,
-   "sha256": "23a8a79f248da447e30c7c675dc286d4faacc8decb05affb1eb48a85258df154"
+   "bytes": 4515110,
+   "sha256": "8ed3cb6c0676a2e4a7ceea05552055f6c4c17c1bce05469368a6556de50b51e0"
   },
   {
    "file": "la1-1.webp",
@@ -38957,6 +38957,62 @@
    "ay": 0.101246,
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "first-la1/body-la1-siege-breaker-ogre/rest-1": {
+   "sheet": 0,
+   "x": 1151,
+   "y": 1897,
+   "w": 78,
+   "h": 124,
+   "wL": 1.163477,
+   "hL": 1.85,
+   "ax": 0.518634,
+   "ay": 0.994141,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_rest.png"
+   ]
+  },
+  "first-la1/body-la1-siege-breaker-ogre/charge-tell-4": {
+   "sheet": 0,
+   "x": 1231,
+   "y": 1897,
+   "w": 97,
+   "h": 73,
+   "wL": 1.445313,
+   "hL": 1.091211,
+   "ax": 0.3475,
+   "ay": 0.993377,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_chargetell.png"
+   ]
+  },
+  "first-la1/body-la1-ironclad-captain/idle-1": {
+   "sheet": 0,
+   "x": 1330,
+   "y": 1897,
+   "w": 67,
+   "h": 86,
+   "wL": 1.007086,
+   "hL": 1.285027,
+   "ax": 0.530466,
+   "ay": 0.994382,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t2_idle.png"
+   ]
+  },
+  "first-la1/body-la1-ironclad-captain/cleave-tell-4": {
+   "sheet": 0,
+   "x": 1399,
+   "y": 1897,
+   "w": 90,
+   "h": 103,
+   "wL": 1.339171,
+   "hL": 1.530481,
+   "ax": 0.485175,
+   "ay": 0.992925,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png"
    ]
   }
  },

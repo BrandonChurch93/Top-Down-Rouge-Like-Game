@@ -75,6 +75,8 @@ const first = {
   'skull-banner-warchief': ['rest-1', 'call-tell-3'],
   'powder-badger': ['move-1', 'lob-tell-3'],
   'brigand-quarrelmaster': ['rest-1', 'brace-1', 'hood-1', 'bow-1', 'bowdown-1'],
+  'siege-breaker-ogre': ['rest-1', 'charge-tell-4'],
+  'ironclad-captain': ['idle-1', 'cleave-tell-4'],
 };
 
 // A cold resume can reveal a boss before either optional sheet is ready.
@@ -86,9 +88,11 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
   if (base.group || base.lossy || base.repeat || json.frames['walls-la1/ring_gate_barred']?.sheet !== 0)
     throw Error('Keep first poses need the required lossless gate atlas');
   const keys = Object.entries(first).flatMap(([family, poses]) => poses.map(key => 'body-la1-' + family + '/' + key));
-  const frames = keys.map(key => json.frames['command-la1/' + key]);
-  const source = json.sheets[frames[0].sheet];
-  if (frames.some(f => f.sheet !== frames[0].sheet)) throw Error('Split Keep command source');
+  const frames = keys.map(key => {
+    const frame = json.frames['command-la1/' + key] ?? json.frames['rescue-la1/' + key];
+    if (!frame) throw Error('Missing Keep first pose: ' + key);
+    return frame;
+  });
   const row = Math.ceil((Math.max(...frames.map(f => f.h)) + 2) / 4) * 4;
   const height = base.height + row;
   if (height > maxSide || frames.reduce((w, f) => w + f.w + 2, 0) > base.width)
@@ -100,11 +104,13 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
     if (raw.status !== 0 || raw.stdout.length !== width * height * 4) throw Error('Cannot read ' + sheet.file);
     return { width, height, data: raw.stdout };
   };
-  const pic = blank(base.width, height), atlas = read(source);
+  const pic = blank(base.width, height), sources = new Map();
   pic.data.set(read(base).data);
   let x = 1;
   const y = base.height + 1;
   for (const [i, f] of frames.entries()) {
+    if (!sources.has(f.sheet)) sources.set(f.sheet, read(json.sheets[f.sheet]));
+    const atlas = sources.get(f.sheet);
     place(pic, crop(atlas, f.x, f.y, f.x + f.w, f.y + f.h), x, y, 1);
     json.frames['first-la1/' + keys[i]] = { ...f, sheet: 0, x, y };
     x += f.w + 2;

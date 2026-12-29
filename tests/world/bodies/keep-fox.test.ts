@@ -3,10 +3,36 @@ import { expect, it, onTestFinished } from 'vitest';
 import { deathTicks } from '../../../src/world/bodies/big/big';
 import { FOX_PART, foxBody, saddlesOf } from '../../../src/world/bodies/big/fox';
 import { keepFoxFallback } from '../../../src/world/bodies/keep-fox';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, hold, holdGroup, type PackJson } from '../../../src/world/sheets/pack';
 import { FLAG } from '../../../src/world/sheets/words';
 import { recorder } from '../../scenes/level/run';
 import { item } from '../marks/raster';
+
+it('rides the required Fox saddle on cold Resume until the command sheet can take over', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
+  hold(pack, []);
+  onTestFinished(() => drop(pack));
+  const fox = foxBody();
+  const draw = (state: string, card = '', facing: 1 | -1 = -1) => {
+    const rec = recorder();
+    keepFoxFallback(fox.id, 'boss')!(item('enemy', { look: fox.id, form: 'boss', size: fox.radiusL,
+      x: 2, y: 3, facing, state, card, stateSince: 923, until: 983 }), { ...rec.sink, now: 938 });
+    return rec.pictures.filter(p => p.frame.includes(FOX_PART));
+  };
+  const prefix = 'first-la1/' + FOX_PART + '/';
+  const ride = [prefix + 'move-1', prefix + 'rider-ride-1'];
+  const entry = draw('entry');
+  expect(entry.map(p => p.frame)).toEqual(ride);
+  expect(entry[0]).toMatchObject({ x: 2, y: 3, sx: -pack.frames[prefix + 'move-1']!.wL });
+  const stretch = entry[0]!.sy / pack.frames[prefix + 'move-1']!.hL;
+  expect(Math.hypot(entry[1]!.x - 2, entry[1]!.y - 3)).toBeCloseTo(saddlesOf(FOX_PART).down['move-1']! * stretch, 6);
+  expect(draw('tell', 'R2', 1).map(p => Math.sign(p.sx))).toEqual([-1, -1]);
+  expect(draw('tell', 'R3').map(p => p.frame)).toEqual([prefix + 'gore-tell-3']);
+  expect(draw('strike', 'R3').map(p => p.frame)).toEqual(ride);
+  holdGroup(pack, 'keep-command');
+  expect(draw('tell', 'R2').map(p => p.frame)).toEqual(['move-1', 'rider-knife-tell-3']
+    .map(k => 'command-la1/' + FOX_PART + '/' + k));
+});
 
 it('keeps the Fox on the command saddle through rear throws, Gore contact and the final fall', () => {
   const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
