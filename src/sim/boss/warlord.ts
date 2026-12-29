@@ -626,9 +626,9 @@ function nextGuard(kit: WarlordKit, guards: readonly { kind: string }[], none: S
 }
 
 /** Project W1 from its original locks, never from yesterday's shifted points.
- * The Herald has no reserved riders or named overrides. A guard dying during
+ * The Herald and Hierarch have no reserved riders or named overrides. A guard dying during
  * the tell frees the next slot; moving near a mark can shift its entry. */
-export function showHeraldEntries(state: State, ctx: Ctx, fight: BossFight,
+export function showGuardEntries(state: State, ctx: Ctx, fight: BossFight,
   arrival: (kind: string, mark: Vec) => Vec | null): void {
   const own = warlordOwn(fight);
   if (own.phase !== 'tell' || own.attack !== 'call' || !own.marks.length) return;

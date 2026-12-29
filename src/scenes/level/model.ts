@@ -132,6 +132,7 @@ import { lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
+import { BREAK_THE_SQUARE_KEY } from '../../sim/boss/warlord-la8';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
@@ -7828,8 +7829,8 @@ export class SceneModel {
       for (let k = 0; k < told.marks.length; k++) this.entryMark(fight, k, told.marks[k]!.x, told.marks[k]!.y, tell ? ENTRY_TELL : ENTRY_LIVE, t, told.liveAt, told.endAt).entryForm = form;
       return;
     }
-    // The Herald's projected call can be empty even with four raw locks.
-    if (fight.own[BETWEEN_THE_STILTS_KEY]) return;
+    // A projected call can be empty even with four raw locks.
+    if (fight.own[BETWEEN_THE_STILTS_KEY] || fight.own[BREAK_THE_SQUARE_KEY]) return;
     for (const key of ROLE_CALL_KEYS) {
       const bag = fight.own[key];
       if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
