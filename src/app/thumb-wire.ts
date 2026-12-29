@@ -105,10 +105,10 @@ export class ThumbWire {
   }
 
   /** No finger is held any more (the page's `letGo`): every touch is lifted. The rest is the page's to tell. */
-  letGo(graphicsLoss = false): void {
+  letGo(recoverTouches: boolean | 'retain' = false): void {
     const rides = this.thumbs.rides();
-    this.interrupted.clear();
-    if (graphicsLoss) {
+    if (!recoverTouches) this.interrupted.clear();
+    if (recoverTouches === true) {
       const aims = this.thumbs.aims(), left = this.thumbs.stick.finger(), right = this.thumbs.aimFinger();
       if (rides !== null && left) this.interrupted.set(rides, { aim: false, at: left });
       if (aims !== null && right) this.interrupted.set(aims, { aim: true, at: right });

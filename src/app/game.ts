@@ -5012,7 +5012,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stick.lifted(e.pointerId);
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
-  const letGo = (graphicsLoss = false): void => {
+  const letGo = (recoverTouches: boolean | 'retain' = false): void => {
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;
     escapeTouch = null;
@@ -5032,7 +5032,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     promptRider = null;
     carriedPickRider = null;
     carriedPromptAim = null;
-    thumbWire.letGo(graphicsLoss);
+    thumbWire.letGo(recoverTouches);
     stick.lifted();
     drag = null;
     slide = null;
@@ -5057,7 +5057,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
    * focus lost, which pauses where the player's switch is on (l.195, I6; core.focusLost).
    */
-  const onBlur = caught((): void => { letGo(); core.focusLost(); });
+  // Blur can pause the ride before visibilitychange/pagehide. Later notices
+  // must not erase the live contacts or pick up new contacts from the menu.
+  const releaseForFocusLoss = () => letGo(liveHead() ? true : 'retain');
+  const onBlur = caught((): void => { releaseForFocusLoss(); core.focusLost(); });
   /**
    * The game went out of sight (the page hidden or put away, the phone's pause): the held input goes, the
    * rules pause and checkpoint in this same task, every time, and the save's `leave` begins the write in it
@@ -5065,7 +5068,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const keep = (state: Parameters<Saves['leave']>[0], why: string): Promise<Saved> => (saves !== undefined ? saves.leave(state, why) : Promise.resolve({ saved: false }));
   const toBackground = (): void => {
-    letGo();
+    releaseForFocusLoss();
     const paused = core.away();
     if (paused !== null) void keep(paused.state, paused.why);
   };
@@ -5367,7 +5370,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // is handed to the save ("from the throw on the page writes no record of the ride").
     stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => {
       let paused: ReturnType<typeof core.away> = null;
-      guarded(() => { letGo(); paused = core.away(); });
+      guarded(() => { releaseForFocusLoss(); paused = core.away(); });
       return paused;
     }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
