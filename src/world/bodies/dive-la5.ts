@@ -6,6 +6,31 @@ import { wingBeat } from './wing-clock';
 
 const dive = 'Dive, Flier';
 const cut = 'enemy_la5_crag_wyvern';
+const descent = ticksOf(behaviourAttackNumber(dive, 'descent_s'));
+const span = ticksOf(behaviourAttackNumber(dive, 'strike_s'));
+
+// The mount can hide the entire flier, and a hit spends the ring before
+// paint. Keep the wing wash aloft until the feet actually reach the snow.
+export function wyvernDrop(item: WorldItem, sink: WorldSink): void {
+  if (item.card !== dive || item.state !== 'strike' || item.until === undefined || sink.now === undefined) return;
+  const age = span - (item.until - sink.now);
+  if (age < 0 || age >= span) return;
+  const quiet = item.flags & FLAG.reduceMotion;
+  for (const side of [-1, 1]) {
+    if (age < descent) {
+      const drop = quiet ? .5 : (age / descent) ** 2;
+      sink.picture('fx-pulse/streak', item.x + side * (.77 - .21 * drop), item.y - .87 + .56 * drop,
+        .52, .12, Math.PI / 2 + side * .34, 0xdaf6ff, .9, .5, .5);
+    } else {
+      const t = (age - descent) / (span - descent);
+      const spread = quiet ? .5 : t;
+      sink.picture('fx-steel/dust-1', item.x + side * (.53 + .18 * spread), item.y,
+        side * .65, .26 - .1 * spread, -.1 * side, 0x76ceff, 1 - t * t, .5, .5);
+      sink.picture('body-ice/chunk', item.x + side * (.64 + .19 * spread), item.y - .07 - .1 * spread,
+        side * .25, .185, side * (.22 + spread), 0xffffff, 1 - t * t, .5, .5);
+    }
+  }
+}
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
 const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 
@@ -60,8 +85,6 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
     return bend(-.05*stall + .17*bank*toward, .29 + .29*stall - .15*bank, .42 + .6*bank);
   }
   if (item.state === 'strike' && key === base + '_strike') {
-    const descent = ticksOf(behaviourAttackNumber(dive, 'descent_s'));
-    const span = ticksOf(behaviourAttackNumber(dive, 'strike_s'));
     const age = Math.max(0, span - (end - now));
     if (age < descent) {
       const drop = (age / descent) ** 2;
