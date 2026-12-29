@@ -2779,9 +2779,9 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
-        // A ricochet need not come from the rider. Use the lethal contact, not
-        // the outgoing bounce (which may not exist on the final target).
-        if (e.weapon === RUNE_STONES_LOOK) {
+        // Neither a ricochet nor a thrown hatchet or its burst necessarily
+        // comes from the rider's current position. Use the lethal contact.
+        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK) {
           for (let i = this.tickEvents.length - 1; i >= 0; i--) {
             const hit = this.tickEvents[i]!;
             if (hit.type !== 'enemyHit' || hit.tick !== e.tick || hit.id !== e.id || hit.weapon !== e.weapon) continue;
