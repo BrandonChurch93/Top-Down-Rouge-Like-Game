@@ -17,13 +17,22 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
   enter(f);
   toPhase(f, 2);
   f.ctx.modules.enemies.spawn = enemies.spawn;
+  const rising = new Set<number>();
+  if (land === 7) untilStep(f, 'tell', 'G4');
+  const scene = new SceneModel();
+  scene.tick(f.state, []);
+  const sites = scene.list(f.state, 0).filter(m => m.kind === 'warning' && m.look === 'entry' && m.card === 'G4')
+    .map(m => [m.x, m.y]);
   untilStep(f, 'strike', land === 7 ? 'G4' : 'W4');
   const pack = f.state.enemies.filter(e => e.form === 'helper');
   expect(pack).toHaveLength(2);
   const first = pack[0]!;
   const card = bodyDef(f.data, first.body, 'helper').cards[0]!;
-  const scene = new SceneModel();
   const base = 'field-la' + land + '/' + first.body;
+  if (land === 7) {
+    expect(base).toBe('field-la7/enemy_la7_gloam_hound');
+    expect(pack.map(e => [e.pos.x, e.pos.y])).toEqual(sites);
+  }
   const seen = new Set<string>();
   for (let i = 0; i < f.ctx.ticks(4) && own(f).step !== 'tell' && !seen.has('strike'); i++) {
     const now = f.state.clock.tick;
@@ -47,6 +56,12 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
         expect(bent).toBe(true);
         seen.add(q.state);
       } else if (!q.state) {
+        if (land === 7 && q.huntEntry !== undefined) {
+          const cycle = paceCycle(q, now);
+          const stride = cycle !== undefined && cycle < .5;
+          expect(frames.filter(key => key.startsWith('field-'))).toEqual([stride ? base + '_stride' : base]);
+          if (stride) rising.add(q.id);
+        }
         expect(frames).not.toContain(base + '_tell');
         expect(frames).not.toContain(base + '_strike');
         expect(bent).toBe(!huntEntry(q) && paceCycle(q, now) !== undefined);
@@ -62,4 +77,5 @@ it.each([7, 2])('LA%i: only the committed hunt helper coils before its strike; b
     enemies.cleanUp(f.state, f.ctx);
   }
   expect([...seen]).toEqual(['tell', 'strike']);
+  if (land === 7) expect(rising).toEqual(new Set(pack.map(e => e.id)));
 });

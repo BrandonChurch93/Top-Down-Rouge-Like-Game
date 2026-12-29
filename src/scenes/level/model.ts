@@ -6583,7 +6583,8 @@ export class SceneModel {
         if (call['step'] === 'strike' && (call['card'] === 'W4' || call['card'] === 'G4') &&
             e.spawnTick === call['from'] && typeof until === 'number') {
           it.huntEntry = (now + a - e.spawnTick) / Math.max(1, until - e.spawnTick);
-          if (call['card'] === 'W4' && it.look === 'enemy_la2_dire_wolf') it.huntStride = true;
+          if ((call['card'] === 'W4' && it.look === 'enemy_la2_dire_wolf') ||
+              (call['card'] === 'G4' && it.look === 'enemy_la7_gloam_hound')) it.huntStride = true;
         }
       }
       // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
