@@ -3,6 +3,8 @@
 // Or build and zip in one step: python3 tools/local-play/package.py "/absolute/path/to/Dusk Knight.zip"
 // Distribute only the new folder. Preserve the launcher's executable bit.
 import { execFileSync } from 'node:child_process';
+import { deepStrictEqual } from 'node:assert';
+import { compactFrames, expandFrames } from '../../src/world/sheets/frame-tuples.mjs';
 import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -117,8 +119,7 @@ const reuse = images && process.argv[4] === '--reuse-images';
 const assets = git('ls-tree', reuse ? '-rz' : '-rlz', 'HEAD', '--', 'public/assets', 'public/manifest.webmanifest');
 mkdirSync(dest, { mode: 0o700 });
 const site = join(dest, 'Game');
-// Only the world loader's manifests. Sheet sizes and digests describe the
-// images, not the whitespace in the JSON delivered alongside them.
+// Only the world loader's manifests. Keep every image, group and digest intact.
 const worldPacks = new Set(JSON.parse(readFileSync(join(root, 'src/world/sheets/packs.json'), 'utf8'))
   .packs.map(pack => `assets/${pack}/pack.json`));
 for (const row of assets.split('\0').filter(Boolean)) {
@@ -137,7 +138,10 @@ for (const row of assets.split('\0').filter(Boolean)) {
   const file = join(site, name);
   mkdirSync(dirname(file), { recursive: true });
   if (worldPacks.has(name)) {
-    writeFileSync(file, JSON.stringify(JSON.parse(readFileSync(src, 'utf8'))));
+    const pack = JSON.parse(readFileSync(src, 'utf8'));
+    const packed = JSON.stringify(compactFrames(pack));
+    deepStrictEqual(expandFrames(JSON.parse(packed)), pack);
+    writeFileSync(file, packed);
   } else copyFileSync(src, file);
 }
 process.env.VITE_REVIEW_COPY = '0';
