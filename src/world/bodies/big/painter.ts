@@ -119,7 +119,10 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const slab = ((shield || body.id === 'enemy_la3_giant_mire_troll') && at.card === 'G4' &&
       (at.state === 'tell' || at.state === 'strike' || at.state === 'recovery')) ||
       (shield && at.state === 'recovery' && asked.frame.startsWith('shove-recovery-'));
-    const side = (roll || slab) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
+    // The Fox points at the open gate before the gallop. Only this
+    // baked key follows the exit rather than the boar's path round a pillar.
+    const points = body.id === 'enemy_la1_fox_plunder_rider' && at.state === 'gate' && asked.frame === 'escape-1';
+    const side = (roll || slab || points) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
     let item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
