@@ -501,6 +501,33 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
   return elements.some((e, i) => e !== file.elements[i]) ? { ...file, elements } : null;
 }
 
+// A compact first deal can show the name on the card but lose the effect
+// under the two lessons. Use only empty space below the tools, never their hits.
+function mountReading(file: LayoutFile, elements: El[], state: State, index: number) {
+  if (elements.some(e => lit(e) && e.name === 'detail strip')) return;
+  const face = captureHandFaces(state)[index], row = handCards(elements)[index];
+  if (!face?.mount || !row || !lit(row) || row.name !== 'card ' + face.card.item) return;
+  const size = row.children?.find(e => e.text_key === 'run.card.badge_new' && lit(e))?.size;
+  if (!size) return;
+  const label = ({ key, vars }: Line, style = 'small'): El => ({
+    name: key, text_key: key, vars: { ...vars }, style, size, align: 'center', lines: 1, line_height: picks.line_height,
+  });
+  const stage = label(face.mount.stageWord, 'small_gold'), gain = label(face.mount.gains, 'small_gold');
+  const effect = label(face.mount.benefit);
+  const span = (e: El) => Math.ceil(wordWidth(e, file) ?? Infinity) + 2 * gap;
+  const a = span(stage), b = span(gain), heading = a + side + b;
+  const w = Math.max(heading, span(effect)) + 2 * side;
+  const line = Math.ceil(sizeAt(effect, file) * picks.line_height);
+  const h = 2 * line + 2 * pad, y = height - pad - h, x = (w - heading) / 2;
+  if (!(w <= width - 2 * side && y > 0 && line > 0)) return;
+  const strip = at({ ...ground, name: 'detail strip', role: 'read', children: [
+    at(stage, x, pad, a, line), at(gain, x + a + side, pad, b, line),
+    at(effect, side, pad + line, w - 2 * side, line),
+  ] }, (width - w) / 2, y, w, h);
+  const afterDim = elements.slice(elements.findIndex(e => e.dim === 'play') + 1);
+  if (!afterDim.some(e => lit(e) && underLesson([e], [strip], e))) elements.push(strip);
+}
+
 // H10 still retires the colliding strip. On a full computer block the HUD
 // and the hand share a coordinate system; test the whole bay before lending
 // any gear. Never bind a second set of bars, depths, choices or lessons.
@@ -632,6 +659,9 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
         || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
     if ((rounded || opening) && !fitOpeningRims(elements, source, state, h.cards, layout, opening)) return null;
+    if (presenter && !armed && !question && m?.name === 'rest' && focus && 'card' in focus
+        && live.window.deviceScale === 1 && (layout.scale < 1 || h.op === 2) && state.run.gateTick >= h.inputFrom)
+      mountReading(file, elements, state, focus.card);
     // Toggling the tool off restores the charges lesson under the same pointer.
     // Use the final occupied row; move only the caption, never the targets.
     if (!armed && h.op === 1 && (reading === 'tool hold' || reading === 'tool banish')) {

@@ -96,6 +96,21 @@ it('keeps both rows and one New ribbon per offer across a paid PC Reroll', () =>
   expect(homes).toHaveLength(12);
   const targets = (page: Composed) => page.controls.map(({ id, hit }) => ({ id, hit }));
   const before = targets(first);
+  const blight = 'card.mutation.mutation_blight_blight_veins.line';
+  const frost = 'card.mutation.mutation_frost_frost_breath.line';
+  function readMount(page: Composed, key: string) {
+    c.handFocus(page.controls.find(t => t.id === 'card:1')!);
+    const { laid, page: focused } = draw(c);
+    const strip = laid.elements.filter(e => !e.hidden && e.name === 'detail strip');
+    expect(strip).toHaveLength(1);
+    expect(strip[0]!.children!.map(k => k.text_key)).toEqual(['card.mutation.stage', 'run.card.mutation_line', key]);
+    const lines = focused.items.flatMap(i => i.kind === 'text' && i.alpha > 0 ? [i.text] : []);
+    expect(lines).toContain(words(key));
+    expect(lines).not.toContain(words(key === blight ? frost : blight));
+    expect(targets(focused)).toEqual(before);
+    expect(slots(focused)).toEqual(homes);
+  }
+  readMount(first, blight);
   press(c, 'run.card.tool_reroll');
   c.step();
   const seen = new Set<string>();
@@ -111,7 +126,7 @@ it('keeps both rows and one New ribbon per offer across a paid PC Reroll', () =>
     if (phase === 'rest') {
       expect(targets(page)).toEqual(before);
       expect(rows.map(e => e.name)).toEqual(['card iron_bulwark', 'card longbow', 'card spiked_flail']);
-    }
+    } else expect(laid.elements.some(e => !e.hidden && e.name === 'detail strip')).toBe(false);
     for (const row of rows) {
       const labels = row.children!.filter(k => !k.hidden && (k.text_key === 'run.card.badge_new' || k.text_key === 'run.card.rank_new'));
       expect(labels.map(k => k.text_key), phase + ': ' + row.name).toEqual(['run.card.badge_new']);
@@ -123,7 +138,7 @@ it('keeps both rows and one New ribbon per offer across a paid PC Reroll', () =>
     const phase = c.ui().handMoment!.name;
     const page = check();
     if (phase === 'rest') {
-      c.handFocus(page.controls.find(t => t.id === 'card:1')!);
+      readMount(page, frost);
       check();
       expect(c.ui().handFocus).toEqual({ card: 1 });
       break;
@@ -153,7 +168,9 @@ it('keeps both live HUD rows through first-hand tools and Cancel', () => {
   function check(label: string) {
     const { page, laid, stock, paint } = draw(c);
     const cells = laid.elements.filter(e => !e.hidden && e.part === 'slot.hud');
-    expect({ ...laid, elements: laid.elements.filter(e => !cells.includes(e)) }).toEqual(stock);
+    const additions = laid.elements.filter(e => e.role === 'read' && e.name === 'detail strip' && !e.hidden);
+    expect(additions).toHaveLength(label === 'focused' ? 1 : 0);
+    expect({ ...laid, elements: laid.elements.filter(e => !cells.includes(e) && !additions.includes(e)) }).toEqual(stock);
     expect(page.controls).toEqual(paint(stock).controls);
     const faces = page.controls.filter(t => t.id.startsWith('card:')).map(t => t.drawn);
     expect(faces).toHaveLength(3);
