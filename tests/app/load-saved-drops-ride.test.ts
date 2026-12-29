@@ -74,7 +74,7 @@ async function changedOnPause(window: string, confirmLoadSaved?: () => Promise<b
   door.failWrites = true;
   const b = await openPage(door, web.tab());
   expect(b.saves.status()).toBe('cannotSave');
-  expect((await b.saves.changeAccount((draft) => { draft.gold = MEMORY; })).saved).toBe(false);
+  expect((await b.saves.changeAccount((draft) => { draft.gold = MEMORY; draft.clears.LA1 = [1]; })).saved).toBe(false);
   const core = createCore({ window: windowOf(window), seed: SEED, saves: b.saves, modules: quietField,
     ...(confirmLoadSaved && { confirmLoadSaved }) });
   const c = await openPage(store.door(), web.tab());
@@ -119,6 +119,48 @@ it('guards temporary progress until a separate Load saved confirmation on phone 
   expect(core.screen().id).toBe(MAIN);
   expect(core.state()).toBeNull();
   expect(b.saves.account().gold).toBe(MEANWHILE);
+}, TEST_MS);
+
+it.each(['denied read', 'busy claim', 'lost claim'])('keeps temporary clears and Export through an interrupted Load saved: %s', async fault => {
+  const { core, b, door } = await changedOnPause('wide');
+  const ride = core.state();
+  const temporary = b.saves.exportCode();
+  const read = door.read;
+  const claim = b.tab.tabs.claim;
+  const take = claim.take;
+  let interrupted = false;
+  if (fault === 'busy claim') claim.take = async () => { interrupted = true; return false; };
+  door.read = async key => {
+    if (!interrupted && fault === 'denied read' && key.startsWith('account.')) {
+      interrupted = true;
+      throw new DOMException('Read denied', 'SecurityError');
+    }
+    if (fault === 'lost claim' && key === 'device') {
+      interrupted = true;
+      claim.release();
+    }
+    return read(key);
+  };
+  expect(core.act(RETURN)).toBe('screen');
+  await until(() => !core.shut(RETURN), 'interrupted load released Pause');
+  core.step();
+  expect(interrupted).toBe(true);
+  expect(core.state()).toBe(ride);
+  expect(b.saves.account().clears.LA1).toEqual([1]);
+  expect(b.saves.account().gold).toBe(MEMORY);
+  expect(live(core)).toEqual(expect.arrayContaining([...CHANGED_OFFERS, RESUME]));
+  let exported: string | undefined;
+  core.onExport = (code: string) => { exported = code; };
+  expect(core.act('menu.save.export_btn')).toBe('screen');
+  expect(exported).toBe(temporary);
+  door.read = read;
+  claim.take = take;
+  expect(core.act(RETURN)).toBe('screen');
+  await until(() => !core.shut(RETURN), 'second explicit load');
+  core.step();
+  expect(core.screen().id).toBe(MAIN);
+  expect(b.saves.account().gold).toBe(MEANWHILE);
+  expect(b.saves.account().clears.LA1 ?? []).toEqual([]);
 }, TEST_MS);
 
 it('keeps the paused ride when Load saved loses access, then drops it only after a successful retry', async () => {

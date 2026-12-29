@@ -1266,6 +1266,9 @@ export function createSaves(options: SavesOptions): Saves {
     let clear = false;
     let strays: string[] = [];
     try {
+      // A normal launch may fall back to read-only storage. An explicit return
+      // must not discard temporary earnings when acquiring the profile failed.
+      if (returning && status !== 'saved') throw new ClaimLost();
       const deviceText = await door.read(KEY.device);
       const deviceRead = deviceText === null ? undefined : parseJson(deviceText);
       // A device's settings that do not read are the plan's defaults again: nothing earned rides on them.
@@ -1315,10 +1318,13 @@ export function createSaves(options: SavesOptions): Saves {
           strays = ride.strays;
         }
       }
+      // A takeover during the reads can leave a coherent but obsolete snapshot.
+      if (returning) await owns();
     } catch {
       if (returning) {
         // Keep both the playable ride and every pending write. Only another
         // explicit Load saved may replace them; Retry must not write them back.
+        rereadDue = false;
         standChanged();
         return false;
       }
