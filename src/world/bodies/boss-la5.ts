@@ -77,8 +77,26 @@ export function bossBendLA5(item: WorldItem, sink: WorldSink, key: string,
       case 'W3':
         return tell ? trunk(-.085*load, .065*load) :
           strike ? trunk(.10, -.045*ease(2*p), .09*ease(2*p)) : trunk(.065*settle, .045*settle);
-      case 'W4':
-        return tell ? trunk(.04*load, .07*load) : trunk(.075*settle, .055*settle);
+      case 'W4': {
+        if (!tell) return trunk(.075*settle, .055*settle);
+        // Shieldwall March: scuff, raise, then point along the locked
+        // march before the row moves. The Bull stays behind the guards.
+        const raise = ease(4*p-1), point = ease(4*p-2);
+        const pose = trunk(.05*point, .05*ease(4*p) - .10*raise + .08*point);
+        // Turn the brow, curled trunk and tusks together about the neck
+        // on the 320x247 Dread cut. Leave the rail and hind feet planted.
+        const turn = .65*Math.sin(item.angle)*point - .14*raise*(1-point);
+        const c = Math.cos(turn), s = Math.sin(turn);
+        const xs = [0, 140, 190, 236, 278, 320];
+        const points = [];
+        for (const v of [0, 32, 82, 132, 185, 247]) for (const u of xs) {
+          const share = ease((u-140)/96) * (u >= 236 ? 1 : ease(v/82));
+          const dx = u-180, dy = v-106;
+          points.push({ u: u/320, v: v/247,
+            du: share*((c-1)*dx - s*dy)/320, dv: share*(s*dx + (c-1)*dy)/247 });
+        }
+        return { ...pose, pins: { columns: xs.length, points } };
+      }
     }
   }
 }
