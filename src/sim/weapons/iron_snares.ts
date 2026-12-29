@@ -228,7 +228,8 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
     // For the scene: a sprung snare, live on its place until its last bite and its pull are through.
     show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, {
       from: s.born, until: s.sprungAt + Math.max((bites - 1) * gap + live, pullTicks) - 1,
-      ...(!stays && !maw && s.hit.length ? { snared: s.hit } : {}),
+      // The final bite refreshes root beyond the attack. Keep only the shut jaws while it lasts.
+      ...(!stays && s.hit.length ? { snared: s.hit } : {}),
     });
     if (stays) kept.push(s);
   }
