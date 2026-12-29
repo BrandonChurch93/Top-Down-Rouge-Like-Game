@@ -63,7 +63,7 @@ function swordChop(t: number): PictureBend {
 // The resident Acolyte grips the upright blade at (61,81). Close the
 // folds behind it, then lay the blade over the gloves so a downward
 // hook crosses the robe instead of disappearing behind it.
-function giantHook(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
+function standingHook(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
   const tell = item.state === 'tell', strike = item.state === 'strike';
   const face = Math.sign(w), aim = item.angle - rot;
   const load = tell ? ease(t/.7) : strike ? 1 : 1-ease((t-.15)/.68);
@@ -134,9 +134,13 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now > item.until || item.until <= item.stateSince) return;
   const t = (now-item.stateSince)/(item.until-item.stateSince);
-  if (item.form === 'giant' && item.look === 'enemy_la8_giant_marble_acolyte' &&
-      item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la8/enemy_la8_marble_acolyte' &&
-      (tell || strike || item.state === 'recovery') && w && h) return giantHook(item, t, w, h, rot);
+  if (key === 'field-la8/enemy_la8_marble_acolyte' && w && h) {
+    const giant = item.form === 'giant' && item.look === 'enemy_la8_giant_marble_acolyte' &&
+      item.card === 'Giant Hook, inherited giant Swarmer move' && (tell || strike || item.state === 'recovery');
+    const regular = item.form === 'regular' && item.look === 'enemy_la8_marble_acolyte' &&
+      item.card === 'Hook, Swarmer' && (tell || strike);
+    if (giant || regular) return standingHook(item, t, w, h, rot);
+  }
   if (item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
       key === 'field-la8/enemy_la8_brazen_eye_wheel' && (tell || strike || item.state === 'crouch') &&
       now < item.until && w) return giantRoll(item, t, w, h, rot);
