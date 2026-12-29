@@ -41,8 +41,22 @@ it.each([[1, 'V6'], [2, 'W4'], [7, 'G4']] as const)(
       expect(on(0)).toBe(false);
       expect(on(.69 * (row.size + at.r) / 2)).toBe(true);
       expect(on(row.size)).toBe(false);
-      expect(parts.filter(p => p.shape === 'disc' && p.colour === NEUTRAL.inner))
-        .toHaveLength(card === 'V6' ? 0 : 10);
+      const pads = parts.filter(p => p.shape === 'disc' && p.colour === NEUTRAL.inner);
+      expect(pads).toHaveLength(card === 'V6' ? 0 : 10);
+      if (card !== 'V6') {
+        // A row of dots passes a count check. Read the finished paint:
+        // a wide heel and four longer toes on each rotating lip.
+        for (const side of [-1, 1]) {
+          const a = mid + side * 2 * Math.PI / 3;
+          const print = pads.filter(p => (p.x - at.x) * Math.cos(a) + (p.y - at.y) * Math.sin(a) > 0);
+          expect(print.filter(p => p.sy > 1.4 * p.sx)).toHaveLength(1);
+          expect(print.filter(p => p.sx > 1.3 * p.sy)).toHaveLength(4);
+          for (const p of print) {
+            expect(parts.filter(q => inPart(q, p.x, p.y)).at(-1)?.colour).toBe(NEUTRAL.inner);
+            expect(Math.hypot(p.x - at.x, p.y - at.y) - Math.max(p.sx, p.sy)).toBeGreaterThan(.35 * row.size);
+          }
+        }
+      }
     }
     untilStep(f, 'strike', card);
     const spawned = read().helpers.filter(b => b.huntEntry !== undefined);
