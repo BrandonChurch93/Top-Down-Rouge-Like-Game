@@ -445,7 +445,7 @@ function chargeOf(thrust: WorldPainter, wave: WorldPainter, block: WorldPainter)
     // the couched lane (the rules' capsule in the phase `armed`) is no thrust: it lays nothing (unbroken.ts)
     if (item.shape === 'capsule') { if (item.state !== CHARGE_ARMED) thrust(item, sink); }
     else if (item.shape === 'circle') wave(item, sink);
-    else if (item.shape === 'sector' && item.state === CHARGE_BLOCK) block(item, sink);
+    else if (item.shape === 'sector' && (item.state === CHARGE_BLOCK || item.state === CHARGE_ARMED)) block(item, sink);
   };
 }
 
@@ -530,7 +530,7 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
     // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
     // The shield's flash on a block is the scene's item of the state `block` (unbroken.ts, unbrokenBlock); the
-    // couched lane (phase `armed`) lays nothing; the shield ready has no shape of the rules yet.
+    // armed shield is a sector, never the waiting lance capsule.
     { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings), of.unbrokenBlock(settings))) },
     // THE COMET FLAIL (the fusion of the Flail and the Fireball; game-plan/BALANCE-weapons.md l.1134; the lead's
     // order of Dec 9, 2026, 3:57 AM MT): the ball's circle the comet on its chain with its tail (comet.ts); the

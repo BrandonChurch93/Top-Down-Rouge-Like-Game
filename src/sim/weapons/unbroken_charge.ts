@@ -5,6 +5,7 @@
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json, JsonObject } from '../contract/index';
+import { ticksOf } from '../contract/index';
 import {
   animScale, beat, byNearThenOld, cycle, dist, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
@@ -175,10 +176,13 @@ function tick(f: Fire): void {
  * The shield: while couched, one enemy hit every f_unbroken_block_every_s; not couched, none.
  * PICK (WPN l.1100): the block's clock is not shortened by Attack speed (the row names no stat for it).
  */
+export function chargeShieldReady(own: JsonObject, now: number): boolean {
+  const ride = ownNumber(own, 'rideFrom', -1);
+  return ride >= 0 && now - ride >= ticksOf(num('f_unbroken_couch_s')) && now >= ownNumber(own, 'blockAt', now);
+}
+
 function block(f: Fire): boolean {
-  const ride = ownNumber(f.own, 'rideFrom', -1);
-  if (ride < 0 || f.now - ride < f.ctx.ticks(row(f, 'couch_s'))) return false;
-  if (f.now < ownNumber(f.own, 'blockAt', f.now)) return false;
+  if (!chargeShieldReady(f.own, f.now)) return false;
   f.own['blockAt'] = f.now + f.ctx.ticks(row(f, 'block_every_s'));
   // The beat `block` (game-plan/SOUND.md l.346, "While couched, the shield also blocks one enemy hit").
   beat(f, 'block', f.state.rider.pos);

@@ -159,6 +159,13 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     }
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
+    // Bulwark stores the last block; Charge stores the next permitted one.
+    // Count time already ridden, using the fusion's interval, not the old recharge.
+    const last = shield.own['blockAt'];
+    if (typeof last === 'number' && shield.own['charges'] === 0) {
+      const next = last + ticksOf(num('f_unbroken_block_every_s'));
+      if (next > now) own['blockAt'] = next;
+    }
   } else if (ready.into === 'cathedral_of_dawn') {
     // The smoke continues its interval (BALANCE-build.md l.30); only the new star starts ready.
     const { startAt, nextAt } = carried(build, 'censer')!.own;

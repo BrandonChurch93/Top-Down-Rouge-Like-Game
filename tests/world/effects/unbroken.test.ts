@@ -279,10 +279,12 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
     }
   });
 
-  it('the couched lane (a capsule in the phase `armed`) lays nothing; a shield the rules do not say ready (a sector `armed`, or live) lays nothing; a wind-up nothing', () => {
+  it('only the armed shield sector paints a steady crescent, never the waiting lane or a wind-up', () => {
     for (const t of SHARES) {
       expect(lay({ shape: 'capsule', state: CHARGE_ARMED, t, x2: 11, y2: 6, size: 0.4 })).toEqual([]);
-      expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t })).toEqual([]);
+      const ready = lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t });
+      expect(ready.length).toBeGreaterThan(0);
+      expect(ready).toEqual(lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t: 0 }));
       expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: 'live', t })).toEqual([]);
       expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: TELL, t })).toEqual([]);
     }
@@ -292,4 +294,3 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
     expect(flash({ t: 0 }, undefined, () => null)).toEqual([]);
   });
 });
-
