@@ -13,6 +13,7 @@ import type { LevelLight, LevelLightView, LevelScene, SceneDiagnostic, SceneStan
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
 import { RiderOutfit } from '../../world/rider/outfit';
+import { bellToll } from './bell-toll';
 import type { Camera, ListedBar, WindowBox } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
@@ -1309,7 +1310,11 @@ export class LevelView implements LevelScene {
       // The live arena is below attacks and riders. Never repeat its cues on
       // the retreating ring, the ghost layer, or the over-body edge pass.
       if (layer === this.world && !this.litFlat && this.litState) {
-        if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
+        if (this.riderLaying) {
+          // The suspended weapon is not part of the rider's occlusion box.
+          this.riderLaying = false;
+          bellToll(this.litState, it, sink);
+        } else if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
           marshCounter(this.litState, sink);
           stepPlates(this.litState, sink);
           feedingReach(this.litState, sink);
