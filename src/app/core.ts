@@ -1965,6 +1965,7 @@ export function createCore(options: CoreOptions): Core {
       land, level: state.meta.level.level, clock: state.clock.wave, atBoss: BOSS_ON_HAND.includes(state.clock.held),
       weapons: carried(state.build.weapons), relics: carried(state.build.relics), mount: state.meta.start.loadout.mount,
       starter: state.meta.start.loadout.starter,
+      ...(read.tallies.fused?.length ? { fused: read.tallies.fused } : {}),
       stages: Object.fromEntries(Object.entries(state.build.mutation).map(([line, rank]) => [line.toLowerCase(), rank])),
       kept: Math.floor(state.gold.collected * data.number('gold_kept_on_death')),
     };

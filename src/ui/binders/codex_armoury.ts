@@ -7,6 +7,7 @@ import type { Binder } from '../bind';
 import { restCut } from '../chips-rest';
 import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
+import { rideOf } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
@@ -52,6 +53,8 @@ export function shownView(): ArmouryView {
  */
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   const made = new Set<string>();
+  // Save and Leave parks the grant on the ride until settlement writes its receipt.
+  for (const fusion of rideOf(account)?.fused ?? []) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
   for (const { evidence } of Object.values(account.receipts)) {
     if (!evidence) continue;
     for (const base of evidence.evolved) {
