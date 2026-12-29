@@ -172,6 +172,10 @@ function row(item: WorldItem, sink: WorldSink): void {
   pikes(sink, clumps, now, left);
 }
 
+// Stone on Stone: trace the cleft of walls-la1/block_cracked in frame
+// coordinates. The solid stays still; the light ends with the intact face.
+const STONE_CLEFT = [[.64, .30], [.58, .41], [.61, .49], [.55, .60], [.59, .64], [.55, .75], [.58, .90]] as const;
+
 function blockOf(item: WorldItem, sink: WorldSink): void {
   const now = sink.now ?? 0;
   if (item.brokenAt !== undefined) {
@@ -197,6 +201,14 @@ function blockOf(item: WorldItem, sink: WorldSink): void {
   }
   // No shadow here: it is the foot's, under every mark (paintRaisedFoot).
   sink.picture(frame, item.x, item.y, f.wL, f.hL, 0, WHITE, 1, f.ax, f.ay);
+  if (item.dropLand === 'LA1' && item.lanedAt !== undefined && now >= item.lanedAt) {
+    for (let i = 1; i < STONE_CLEFT.length; i++) {
+      const [x, y] = STONE_CLEFT[i - 1]!, [u, v] = STONE_CLEFT[i]!;
+      const dx = (u - x) * f.wL, dy = (v - y) * f.hL;
+      sink.add('box', item.x + ((x + u) / 2 - f.ax) * f.wL, item.y + ((y + v) / 2 - f.ay) * f.hL,
+        Math.hypot(dx, dy) + .018, .047, Math.atan2(dy, dx), 0xffedac, 1);
+    }
+  }
 }
 
 /** The picture of a block that lies: whole, and cracked from the tick a lane first ended at it, where the scene hands it (the contract's word `lanedAt`, src/contracts/world.ts). */
