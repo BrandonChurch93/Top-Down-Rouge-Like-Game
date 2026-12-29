@@ -22,7 +22,9 @@ let browser;
 try {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage({ acceptDownloads: false });
+  const context = await browser.newContext({ acceptDownloads: false });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
   let downloads = 0;
   page.on('download', () => { downloads++; });
   await page.addInitScript(() => {
@@ -55,6 +57,25 @@ try {
   await hold(RELEASE);
   const focused = item => item.evaluate(el => document.activeElement === el);
   assert.ok(await focused(dialog.locator('textarea')), 'manual export starts on the code field');
+  const away = async () => {
+    await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+    const other = await context.newPage();
+    await other.bringToFront();
+    assert.equal(await page.evaluate(() => document.hasFocus()), false);
+    return async () => {
+      await page.bringToFront();
+      await other.close();
+      assert.equal(await page.evaluate(() => document.hasFocus()), true);
+    };
+  };
+  const returnToField = await away();
+  await page.evaluate(value => { window.button = value; }, B);
+  await returnToField();
+  await hold(B);
+  await hold(RELEASE);
+  assert.ok(await dialog.locator('textarea').evaluate(el =>
+    document.activeElement === el && el.selectionStart === 0 && el.selectionEnd === el.value.length && !!el.value),
+    'returning with Back held preserves manual selection');
   for (const name of ['SELECT ALL', 'DOWNLOAD']) {
     await hold(RIGHT);
     await hold(RELEASE);
@@ -99,6 +120,39 @@ try {
   assert.match(prompt, /\bEnter\b/i);
   assert.ok(await focused(open), 'Enter can retry the blocked chooser');
   assert.ok(await entry.getByRole('button', { name: 'CONTINUE' }).isDisabled());
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), open.click()]);
+  const returnToPicker = await away();
+  await returnToPicker();
+  await chooser.setFiles({ name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('invalid') });
+  await entry.getByText(/can.t read this backup/i).waitFor({ timeout: 3000 });
+
+  // Drive the real panel without a game clock: a suspended tab gets no polls
+  // at all between the last neutral sample and returning with Confirm held.
+  await page.route('**/panel', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><body>' }));
+  await page.goto(site.resolvedUrls.local[0] + 'panel');
+  await page.evaluate(async () => {
+    const { codePanel } = await import('/src/app/code-panel.ts');
+    const panel = codePanel({ copy: 'synthetic', copied: false }, () => {});
+    window.sample = value => {
+      window.button = value;
+      panel.poll(navigator.getGamepads()[0], {});
+    };
+  });
+  const sample = button => page.evaluate(value => window.sample(value), button);
+  for (const button of [RELEASE, RIGHT, RELEASE, RIGHT, RELEASE]) await sample(button);
+  const download = dialog.getByRole('button', { name: 'DOWNLOAD' });
+  assert.ok(await focused(download));
+  await download.evaluate(el => { el.dataset.activations = '0'; el.addEventListener('click', () => el.dataset.activations++); });
+  const resume = await away();
+  await resume();
+  await sample(A);
+  await sample(RELEASE);
+  assert.equal(await download.getAttribute('data-activations'), '0', 'held Confirm on return must not download');
+  const background = await away();
+  for (const button of [A, RELEASE, RIGHT, RELEASE, B]) await sample(button);
+  await background();
+  assert.ok(await focused(download), 'background inputs must not move focus or close the panel');
+  assert.equal(downloads, 1);
 } finally {
   await browser?.close();
   await site.close();

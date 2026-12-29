@@ -335,11 +335,16 @@ function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
   const picked = pickedOf(view);
   if (!picked) return;
   const original = wornOf(view, 'armour')?.id ?? 'armour_default';
+  const worn = wornOf(view, view.tab)?.id;
   const picture = (id: string): string => `art/cache/${id === 'dye_default' ? original : id}.webp`;
   for (const tile of tilesOf(elements)) {
     const id = idOn(tile);
     if (!id) continue;
-    for (const child of kids(tile)) if (child.picture) child.picture = picture(id);
+    for (const child of kids(tile)) if (child.picture) {
+      child.picture = picture(id);
+      // Original Colours borrows the equipped armour's picture.
+      child.outfitTile = id === 'dye_default' || worn === id ? 'worn' : 'spare';
+    }
   }
   const art = elements.find(el => el.name.startsWith(STANDS.outfitter.art));
   if (!art) return;

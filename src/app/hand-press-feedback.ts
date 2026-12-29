@@ -24,12 +24,27 @@ export function toolLift() {
   const progress = { hold: 0, banish: 0 };
   let previous: string | undefined;
   const liftTicks = 8;
+  function pose(page: Composed, tool: 'hold' | 'banish', remaining: number): Composed {
+    if (remaining <= 0) return page;
+    const t = remaining / liftTicks;
+    return liftGlyph(page, tool, t * t * (3 - 2 * t));
+  }
   return (core: Core, page: Composed | null): Composed | null => {
     const run = core.state()?.run, hand = run?.overlay, ui = core.ui();
     const moment = ui.handMoment;
     if (moment?.name === 'swap' || moment?.name === 'choice') {
-      owner = undefined;
-      if (!page || ui.controllerLost || core.options().reduceMotion || (moment.by !== 'reroll' && moment.by !== 'skip')) return page;
+      if (!page || ui.controllerLost || core.options().reduceMotion || (moment.by !== 'reroll' && moment.by !== 'skip')) {
+        owner = undefined;
+        return page;
+      }
+      // The gate clock can stand still during the swap or exit. Continue
+      // the outgoing tools' return from the last rest frame on the show clock.
+      if (owner) {
+        const elapsed = (moment.step ?? 0) + 1;
+        page = pose(page, 'hold', progress.hold - elapsed);
+        page = pose(page, 'banish', progress.banish - elapsed);
+        if (elapsed >= Math.max(progress.hold, progress.banish)) owner = undefined;
+      }
       // A chained Skip swaps; a closing Skip loses its tools before the
       // choice ends. Complete the rebound within the visible portion.
       const phase = moment.parts.swap ?? (1 - moment.parts.tools);
@@ -59,9 +74,7 @@ export function toolLift() {
       if (!progress[tool] && (mode !== tool || previous !== tool)) continue;
       const step = mode === tool ? elapsed : -elapsed;
       progress[tool] = Math.min(liftTicks, Math.max(0, progress[tool] + step));
-      if (!progress[tool]) continue;
-      const t = progress[tool] / liftTicks;
-      painted = liftGlyph(painted, tool, t * t * (3 - 2 * t));
+      painted = pose(painted, tool, progress[tool]);
     }
     previous = mode;
     return painted;
