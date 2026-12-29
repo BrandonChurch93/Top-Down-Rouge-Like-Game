@@ -1213,9 +1213,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function kitHolds(next: Composed, key: string): boolean {
     if (!twoParts) return true;
-    if (titleMenusDeferred && core.screen().id !== 'title') {
-      titleMenusDeferred = false;
-      if (core.state() === null && !core.asking()) void kit.rest?.();
+    if (titleMenusDeferred) {
+      // The saved card and its panel take their own pictures below. Resume
+      // needs the same short load as a ride started directly from Title.
+      const id = core.screen().id;
+      if (id !== 'title' && !((id === MAIN_MENU || id === 'resume_panel') && saves?.canResume())) {
+        titleMenusDeferred = false;
+        if (core.state() === null && !core.asking()) void kit.rest?.();
+      }
     }
     if (early() && !takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
