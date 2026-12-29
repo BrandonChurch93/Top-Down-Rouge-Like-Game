@@ -127,10 +127,13 @@ export function fieldPainter(look: string): WorldPainter | null {
   const key = 'field-' + look.slice(6, 9) + '/' + look;
   const frame = frameInfo(key);
   if (!frame || !(frame.w > 0 && frame.h > 0)) {
-    if (!isLordLook(look)) return null;
     // The standing sheet can be absent while the other poses are resident.
-    // Keep the canonical stem for attacks, phase changes and the six death keys.
-    for (const suffix of ['_phase2', '_phase3', '_tell', '_strike', '_open', '_fall']) {
+    // Keep the canonical stem for actions. Prefer a stride for moving bodies;
+    // never stand a regular or boss on its fallen cut.
+    const poses = isLordLook(look)
+      ? ['_phase2', '_phase3', '_tell', '_strike', '_open', '_fall']
+      : ['_stride', '_tell', '_strike', '_open'];
+    for (const suffix of poses) {
       const alternate = key + suffix;
       const cut = frameInfo(alternate);
       if (cut && cut.w > 0 && cut.h > 0) return (item, sink) => draw(key, cut, item, sink, alternate);
@@ -673,7 +676,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     }
   }
   if (alternate) {
-    if (key === baseKey) key = alternate;
+    if (lord && key === baseKey) key = alternate;
     anchor = frame;
   }
   // A planted arrival owns the standing footprint until the real grace
@@ -737,6 +740,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
+  // Let a resident boss opening or tier-specific pose win before replacing
+  // the absent standing key. The alternate already supplied its own canvas.
+  if (alternate && key === baseKey) key = alternate;
   // Both feet and shoulders use the same cycle. Keep the planted foot
   // grounded; only unsupported cuts need the old whole-body bob.
   // Lords walk into range on the fight's own clock, not the wave stride.
