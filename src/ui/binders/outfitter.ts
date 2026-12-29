@@ -187,7 +187,18 @@ export function show(elements: LayoutElement[], view: OutfitView, sibling: (mome
   for (const el of elements) if (el.name === 'wallet') setText(el, view.gold === null ? NO_VALUE : count(view.gold));
 
   // The tabs: the view's is the one picked, in the look the file gives the two.
-  const fileTab = tabOn(elements);
+  let gridTab = tabOn(elements);
+  // The preview footer chooses a different layout for Equip and locks.
+  // Keep Armour on the worn view's four-column grid (UI8-2) throughout.
+  if (view.tab === 'armour' && file?.shape === 'computer' && file.text_scale === 1 && formOf(view) !== 'worn') {
+    const worn = sibling(WORN);
+    const grid = named(elements, 'looks');
+    const template = worn && named(worn.elements, 'looks');
+    if (grid && template && worn) {
+      grid.children = structuredClone(kids(template));
+      gridTab = tabOn(worn.elements);
+    }
+  }
   const tabs = [...each(elements)].filter((el) => el.role === 'tab');
   const look = (t: LayoutElement | undefined): { state?: string; style?: string } | undefined => (t === undefined ? undefined : { state: t.state, style: t.style });
   const [on, off] = [look(tabs.find((t) => t.state === 'selected')), look(tabs.find((t) => t.state !== 'selected'))];
@@ -210,7 +221,7 @@ export function show(elements: LayoutElement[], view: OutfitView, sibling: (mome
   const plainStyle = plainTiles.map((t) => nameCell(t)?.style).find((s) => s !== undefined);
   const well = { picked: wasPicked?.part, locked: plainTiles.find(isLocked)?.part, open: plainTiles.find((t) => !isLocked(t))?.part };
 
-  if (fileTab !== view.tab) lay(elements, looksOf(view.tab));
+  if (gridTab !== view.tab) lay(elements, looksOf(view.tab));
   const picked = pickedOf(view);
   for (const tile of tilesOf(elements)) {
     const id = idOn(tile), item = ITEMS.find((i) => i.id === id);
