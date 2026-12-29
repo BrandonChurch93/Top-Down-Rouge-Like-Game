@@ -1195,6 +1195,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const markStands = new Set<string>();
   let markOwed: string | null = null;
   let firstLaid = false;
+  let titleMenusDeferred = false;
   // Undefined until the first home composition, null once ready or timed out.
   let homePictures: Promise<void> | null | undefined;
   let firstUp: () => void = () => undefined;
@@ -1212,6 +1213,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function kitHolds(next: Composed, key: string): boolean {
     if (!twoParts) return true;
+    if (titleMenusDeferred && core.screen().id !== 'title') {
+      titleMenusDeferred = false;
+      if (core.state() === null && !core.asking()) void kit.rest?.();
+    }
     if (early() && !takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
       if (homePictures && (core.screen().id === 'title' || core.screen().id === MAIN_MENU)) return false;
@@ -1221,7 +1226,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (core.state() === null) {
         const read = saves?.canResume() ? saves.run() : null;
         world.warm(read?.kind === 'ready' ? read.state.meta.start.level : firstRideStart(core.data).level);
-        void kit.rest?.();
+        // Local Title already warms the ride in kit.take(). Starting the menus
+        // here makes Ride wait for in-flight shop art that short() can't skip.
+        titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
+        if (!titleMenusDeferred) void kit.rest?.();
         world.common();
       }
       barsOwed = true;
