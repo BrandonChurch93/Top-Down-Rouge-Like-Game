@@ -211,9 +211,7 @@ function tick(f: Fire): void {
   // the slot's own `marks`.
   // PICK (the ask names "the foe's own body radius"; the contract's Enemy holds one radius): `hurtRadius`. To
   // undo: the `r` of the circle.
-  // PICK (the ask: "gone on the tick the foe is gone"): said at the end of this weapon's tick, after its dives and
-  // arrows have hit, for a body that still stands then; a body another slot ends later on this tick keeps its
-  // circle for this tick, as every shape said before a later slot's hit does. To undo: the place of this block.
+  // A later slot can kill the target after launch. Recheck the mark at writeShapes, not the flying arrows.
   // PICK (the ask names no phase): `live`, as a thing that stands is said; the door tells a rule it is a picture.
   // To undo: a `phase` in the `show`.
   // A MARK LAID AGAIN IS A CIRCLE OF ITS OWN: its name holds the body and the mark's end, so a later dive at a
@@ -222,7 +220,8 @@ function tick(f: Fire): void {
   const stands = f.ctx.ticks(row(f, 'mark_s'));
   for (const m of marks) {
     const e = liveTarget(f, m[0]);
-    if (e !== undefined) show(f, `${MARK}${m[0]}_${m[1]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
+    if (e !== undefined) show(f, `${MARK}${m[0]}_${m[1]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius },
+      { from: m[1] - stands, until: m[1] - 1, what: MARK, attachedTo: e });
   }
 }
 

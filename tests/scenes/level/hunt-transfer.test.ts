@@ -127,10 +127,10 @@ it('counts both airborne evolved parents in Big Hits after Wild Hunt Collect', (
   expect(hits).toEqual(new Set([bow, birds]));
 });
 
-it('carries the Hunt through a marked elite and fires at the next pack', () => {
+it.each([false, true])('carries the Hunt through a marked elite and fires at the next pack (smoke kill: %s)', smoke => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
   const start = firstRideStart();
-  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds, 'censer'],
     loadout: { ...start.loadout, starter: bow } }, 1, 'computer', buildModules());
   const { state, ctx, data } = sim;
   const { cards, enemies, chests } = ctx.modules;
@@ -138,6 +138,7 @@ it('carries the Hunt through a marked elite and fires at the next pack', () => {
   for (const id of [bow, birds]) {
     for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
   }
+  if (smoke) cards.grant(state, ctx, 'censer');
   const step = (inputs: Parameters<typeof sim.step>[0]) => {
     const { events } = sim.step(inputs);
     scene.tick(state, events);
@@ -153,7 +154,7 @@ it('carries the Hunt through a marked elite and fires at the next pack', () => {
     else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
     else { step([{ type: 'prompt', prompt: 'chestCollect' }]); break; }
   }
-  expect(state.build.weapons.map(w => w.item)).toEqual([hunt]);
+  expect(state.build.weapons.map(w => w.item)).toEqual(smoke ? [hunt, 'censer'] : [hunt]);
   const spawn = (x: number, y: number, hp: number, elite = false) => {
     const foe = enemies.spawn(state, ctx, { body: elite ? 'enemy_la1_ironclad_captain' : 'enemy_la1_boar_raider',
       form: elite ? 'namedElite' : 'regular', pos: { x, y }, hpMult: 1, hp, slot: elite ? 0 : -1 });
@@ -161,18 +162,49 @@ it('carries the Hunt through a marked elite and fires at the next pack', () => {
     foe.stunUntil = 300;
     return foe;
   };
-  const captain = spawn(4, 0, 500, true);
+  // Let the second volley leave on the next smoke pulse, after the dive has marked the captain.
+  const pulse = Number(state.build.weapons[1]?.own['nextAt']);
+  const draw = ctx.ticks(data.number('f_wildhunt_arrow_cooldown_s')) + ctx.ticks(data.number('w_longbow_windup_s'));
+  if (smoke) for (let t = state.clock.tick; t < pulse - draw - 1; t++) step([]);
+  const captain = spawn(smoke ? 1.5 : 4, 0, 500, true);
   const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
   const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
   let released = -1, rear = -1, pack = -1;
   const victims: number[] = [];
   let firedAgain = false;
+  let resumed = false, flewOn = false;
   for (let n = 0; n < ctx.ticks(3); n++) {
+    if (smoke && state.clock.tick === pulse - 2) {
+      expect(state.shapes.some(s => s.weapon === hunt && s.what === 'mark')).toBe(true);
+      captain.hp = 1;
+      pack = spawn(-3, 2, 200).id;
+    }
+    const hand = state.run.overlay;
+    if (hand?.kind === 'hand') {
+      step(state.run.gateTick < hand.inputFrom ? [] : [{ type: 'skip' }]);
+      resumed = !state.run.overlay;
+      continue;
+    }
     const events = step([{ type: 'steer', x: 0, y: released < 0 || n - released > 19 ? 0 : 1000 }]);
     const rows = scene.list(state, 1);
     const marked = rows.some(q => q.look === hunt && q.what === 'mark' && q.endAt === undefined);
     const volley = events.some(e => e.type === 'weaponFired' && e.weapon === hunt && e.beat === 'volley');
-    if (volley && marked && released < 0) {
+    if (smoke && resumed && !flewOn) {
+      const flying = rows.filter(q => q.look === hunt && q.shape === 'capsule' && q.endAt === undefined);
+      expect(flying).toHaveLength(data.number('f_wildhunt_arrows'));
+      expect(flying.every(q => q.stateSince === pulse && q.x2 > q.x && q.x > 0)).toBe(true);
+      flewOn = true;
+    }
+    if (smoke && events.some(e => e.type === 'enemyKilled' && e.id === captain.id && e.weapon === 'censer')) {
+      expect(volley).toBe(true);
+      expect(marked).toBe(false);
+      const shafts = rows.filter(q => q.look === hunt && q.shape === 'capsule' && q.endAt === undefined);
+      expect(shafts).toHaveLength(data.number('f_wildhunt_arrows'));
+      expect(shafts.every(q => q.x2 > q.x)).toBe(true);
+      released = n;
+      continue;
+    }
+    if (!smoke && volley && marked && released < 0) {
       released = n;
       captain.hp = 1;
       rear = spawn(5.5, 0, 1).id;
@@ -193,7 +225,8 @@ it('carries the Hunt through a marked elite and fires at the next pack', () => {
       expect(shaft.rot).toBeCloseTo(hit.arrowWay, 6);
       if (hit.id === pack) {
         expect(firedAgain).toBe(true);
-        expect(victims).toEqual([captain.id, rear]);
+        if (smoke) expect(flewOn).toBe(true);
+        expect(victims).toEqual(smoke ? [] : [captain.id, rear]);
         expect(Math.cos(shaft.rot)).toBeLessThan(0);
         return;
       }
