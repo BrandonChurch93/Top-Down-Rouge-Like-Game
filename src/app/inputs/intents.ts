@@ -125,8 +125,11 @@ export function oneEach<C extends { id: string; enabled: boolean; unseen?: boole
   return [...by.values()];
 }
 
+const SAVE_RETRY = 'menu.save.retry';
+
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
+  private forgeRetryShown = false;
   private id: string | null = null;
   private screen = '';
   // The lead's ruling of Dec 4, 2026, 6:56 PM MT, (2): "after BACK the keys' focus returns to the control that
@@ -207,6 +210,16 @@ export class Focus {
     // rules below stand. To undo: these two lines out.
     const under = this.under;
     if (under !== null && screen.id === under.screen && live.some((c) => c.id === under.id)) return under.id;
+    // A refused write has already applied the rank in memory. Offer Retry
+    // instead of another Buy, without walking through unrelated upgrades.
+    if (screen.id === UPGRADES_SCREENS[0]) {
+      const retry = live.some(c => c.id === SAVE_RETRY);
+      if (retry && !this.forgeRetryShown && this.pressed?.id === PROMPT_BUY) return SAVE_RETRY;
+      if (!retry && this.id === SAVE_RETRY && this.screen === screen.id) {
+        const paid = live.find(c => c.picked && !c.aside);
+        if (paid) return paid.id;
+      }
+    }
     // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
     // map stays; no line says where the focus stands after a press that changes the moment of a screen and
     // leaves the screen; the lead's YES of Dec 3, 2026, 4:12 PM MT): a new screen takes its first control that
@@ -420,6 +433,7 @@ export class Focus {
     // holds controls and none that takes a press is read as before. To undo: this line out.
     if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
+    this.forgeRetryShown = screen.id === UPGRADES_SCREENS[0] && controls.some(c => c.enabled && c.id === SAVE_RETRY);
     // Wait through a stale picture, but never pull a later key or controller step back to the seal.
     if (controls.length !== 0) this.landHandoff = null;
     // What CONTROLLER LOST took the focus from (`under`): the control in focus as the prompt comes over its
