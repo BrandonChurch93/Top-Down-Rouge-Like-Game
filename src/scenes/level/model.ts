@@ -4306,6 +4306,7 @@ export class SceneModel {
     it.emptyBanner = undefined;
     it.cutLoose = undefined;
     it.groove = undefined;
+    it.thornTie = undefined;
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.firstLightSpent = undefined;

@@ -6,6 +6,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
+import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
 import { paintCinderHusk } from '../cinder-husk';
@@ -598,6 +599,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
   }
+  if (item.thornTie && !dead && !figure) bowThread(item.thornTie, sink, key, x, y, w, h, rot, bend);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
