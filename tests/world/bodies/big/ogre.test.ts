@@ -175,13 +175,12 @@ describe('the states of its own', () => {
   it('stumbles through the Wrong Foot\'s first keys, holds the knee as the opening and pushes up as it ends', () => {
     const c = clips.own!.wrongFoot!, n = keys.wrongfoot!;
     expect(c.clip.ticks).toBe(open);
-    expect(c.clip.starts).toEqual(Array.from({ length: n }, (_, k) => (k < n - 1 ? quick * k : open - quick)));
+    expect(c.clip.starts).toEqual([0, quick, open - quick]);
     const m = at({ state: 'wrongFoot', until: 500 + open, open: true });
-    expect(shown(m, 500, 500 + open)).toEqual(named('wrongfoot'));
+    expect(shown(m, 500, 500 + open)).toEqual(named('wrongfoot').slice(2));
     // the held key is the one before the last, and it stands longer than all the others together
-    const held = open - quick * (n - 1);
-    expect(held).toBeGreaterThan(quick * (n - 1));
-    expect(bigPoseAt(clips, m, 500 + quick * (n - 2)).frame).toBe(`wrongfoot-${n - 1}`);
+    expect(open - quick * 2).toBeGreaterThan(quick * 2);
+    expect(bigPoseAt(clips, m, 500 + quick).frame).toBe(`wrongfoot-${n - 1}`);
     expect(bigPoseAt(clips, m, 500 + open - quick - 1).frame).toBe(`wrongfoot-${n - 1}`);
     expect(bigPoseAt(clips, m, 500 + open - quick).frame).toBe(`wrongfoot-${n}`);
   });

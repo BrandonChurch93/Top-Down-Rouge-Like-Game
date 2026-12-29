@@ -56,15 +56,8 @@ function chargeStrike(keys: number, lengthL: number, paceLs: number, edgeL: numb
   return { clip: { name: 'strike', starts, ticks: run, loop: false }, keys: shown };
 }
 
-/**
- * The Wrong Foot's keys over the time the Ogre is open (the card, l.41: "1, a fast shuffle step ...; 2, a second
- * step ...; 3, the boots cross and it lurches ...; 4, down on one knee ..., held and breathing as the opening
- * pose; 5, it pushes up on the club (the opening ends)").
- * PICK (the line orders the keys and times none): each key but the held one stands `boss_flinch_s`, the plan's
- * one time of a body thrown off its feet, so three steps run faster than its walk and the knee is down for more
- * than half of the opening; the fourth holds what is left; the fifth ends with the opening. To undo: name
- * another time in `quick`.
- */
+// The first two keys belong to the approach. Only the lurch, kneel and rise
+// use the opening clock; each end takes one flinch, leaving the knee held.
 function wrongFoot(keys: number, openTicks: number, quick: number): Clip {
   if (keys < 3 || quick * (keys - 1) >= openTicks) return even(keys, openTicks);
   const starts = Array.from({ length: keys }, (_, k) => (k < keys - 1 ? quick * k : openTicks - quick));
@@ -151,7 +144,10 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     own: {
       // the card, l.42, orders the Wall Stun's four keys and times none: wallStun, above
       [WALL_STUN]: { prefix: 'wallstun', clip: stun },
-      [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(settingNumber('ogre.wrongfoot_open_s')), ticksOf(settingNumber('boss_flinch_s'))) },
+      shuffleFirst: { prefix: 'wrongfoot', clip: even(1, times.flinch), keys: [0] },
+      shuffleSecond: { prefix: 'wrongfoot', clip: even(1, times.flinch), keys: [1] },
+      [WRONG_FOOT]: { prefix: 'wrongfoot', keys: [2, 3, 4],
+        clip: wrongFoot(n('wrongfoot') - 2, ticksOf(settingNumber('ogre.wrongfoot_open_s')), ticksOf(settingNumber('boss_flinch_s'))) },
     },
     times,
     motion: codeMotionOfBig(),

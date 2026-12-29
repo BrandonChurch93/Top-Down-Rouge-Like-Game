@@ -161,6 +161,7 @@ const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
  * age read from the world's tick in tick() and list().
  */
 interface Effect {
+  shufflePose?: 'shuffleFirst' | 'shuffleSecond';
   kind: EffectKind;
   id: number;
   look: string;
@@ -2946,10 +2947,13 @@ export class SceneModel {
         const r = state.rider;
         const bearing = atan2(r.pos.y - body.pos.y, r.pos.x - body.pos.x);
         const before = atan2(r.prev.y - body.prev.y, r.prev.x - body.prev.x);
+        const prior = this.lastShuffle(body.id);
         const fx = this.add('ring', RING_SHUFFLE_DUST, e.tick + this.stoodBefore, this.dustLife, body.pos.x, body.pos.y, 0, 0, body.radius, 0, 0, false);
         fx.since = e.tick;
+        fx.owner = body.id;
         fx.angle = bearing;
         fx.way = halfTurn(bearing - before) < 0 ? -1 : 1;
+        fx.shufflePose = prior?.way === fx.way && prior.shufflePose === 'shuffleFirst' ? 'shuffleSecond' : 'shuffleFirst';
         break;
       }
       case 'weaponFired': {
@@ -3508,6 +3512,14 @@ export class SceneModel {
   /** A ring of the scene's own. `life`: its ticks, the ring's one life where none is said (the chest's alone says one). */
   private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean, life: number = this.life.ring, form = ''): void {
     this.add('ring', look, tick, life, x, y, 0, 0, size, 0, 0, follow).form = form;
+  }
+
+  private lastShuffle(owner: number): Effect | undefined {
+    for (let i = this.effects.length - 1; i >= 0; i--) {
+      const fx = this.effects[i]!;
+      if (fx.owner === owner && fx.shufflePose) return fx;
+    }
+    return undefined;
   }
 
   private add(
@@ -6000,6 +6012,12 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      // The boots move with B016, not two steps after the opening starts.
+      if (it.look === 'enemy_la1_siege_breaker_ogre' && fight?.enemyId === e.id && !fight.open &&
+          (it.state === 'rest' || it.state === 'recovery')) {
+        const step = this.lastShuffle(e.id);
+        if (step?.shufflePose) it.state = step.shufflePose;
+      }
       // A side-on approach puts the far tip behind the tabard. Lay the
       // crossing with the Herald, above its painted legs, not under them.
       if (fight?.enemyId === e.id && fight.own[BETWEEN_THE_STILTS_KEY]) {
