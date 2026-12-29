@@ -7,7 +7,7 @@ import { playerStick, Thumbs } from '../../src/app/inputs/touch';
 import { ThumbWire } from '../../src/app/thumb-wire';
 import { stickRest } from '../../src/app/stick-look';
 import { marginalia } from '../../src/app/hand-marginalia';
-import { clerestoryRoute } from '../../src/app/hand-clerestory-route';
+import { clerestoryRoute, ridingHand } from '../../src/app/hand-clerestory-route';
 import { tabletRoute, tabletTouch, tabletThumbs, type TabletLift } from '../../src/app/hand-terrace';
 import type { HandFrame } from '../../src/app/hand-submit';
 import type { LayoutFile } from '../../src/ui/layouts';
@@ -160,7 +160,9 @@ function surface(c: Core, focus: Focus) {
   const lastDevice = 'pointer' as const;
   const command = () => ({ mixed: tabletThumbs(thumbs) || mouse !== null, lastDevice, fingerLast, rest, taps, touch });
   function ordinaryContact(): boolean { return pointer.ordinaryRequested(); }
-  const route = clerestoryRoute(c, () => ({ ...base(), ...command(), mixed: command().mixed || stick.pointer !== null || ordinaryContact(), key: last?.key ?? '', onHand: !!last }));
+  let riding: ReturnType<typeof ridingHand> | undefined;
+  const route = clerestoryRoute(c, () => ({ ...base(), ...command(), mixed: command().mixed || stick.pointer !== null || ordinaryContact(),
+    ...riding, key: last?.key ?? '', onHand: !!last }));
   const tablet = tabletRoute(c, () => ({ ...base(), input: command() }));
   const mount = {};
   const margin = marginalia(c, () => ({ ...base(), input: command(), keysThere: false, mouseAt: mouse,
@@ -278,8 +280,8 @@ function surface(c: Core, focus: Focus) {
     expect(hit).toBeNull();
     return null;
   }
-  function up(end: Point | null, pointerId = 2, seconds = 0) {
-    const e = { pointerId, pointerType: 'touch', isPrimary: true, type: end ? 'pointerup' : 'pointercancel', button: 0, buttons: 0 };
+  function up(end: Point | null, pointerId = 2, seconds = 0, isPrimary = true) {
+    const e = { pointerId, pointerType: 'touch', isPrimary, type: end ? 'pointerup' : 'pointercancel', button: 0, buttons: 0 };
     margin.up(e, !!end);
     turn();
     if (rest?.pointer !== pointerId) return null;
@@ -294,6 +296,7 @@ function surface(c: Core, focus: Focus) {
     return tap ? act(tap.id, tap.along) : null;
   }
   return { refresh, draw, down, up, owner: () => rest, taps, glass: () => glass,
+    ride(steer: number | null, aim: number) { riding = ridingHand(steer, aim, true, true); },
     mixed(p: Point | null) { mouse = p; fingerLast = !p; },
     slide(p: Point, id = 2) { return taps.stays(id, p.x, p.y, (dx, dy) => stick.rests(dx, dy)); },
     leave() { last = glass = null; } };
@@ -405,6 +408,23 @@ it('Mixed first rest keeps its ordinary layout after touch resumes', async () =>
   app.draw(next);
   intact();
   console.info('MIXED727', next.fitted, next.shown);
+});
+
+it('lifting steer leaves the first card in place for a fresh non-primary tap while aim stays down', async () => {
+  const { c, app, rest, point } = await first();
+  app.ride(3, 4);
+  app.draw(rest);
+  app.ride(null, 4);
+  const next = app.refresh();
+  expect(pose(next)).toEqual(pose(rest));
+  app.draw(next);
+  expect(app.down(point, 4, false)).toBeNull();
+  expect(app.down(point, 5, false)).toBe('rest:card:0');
+  expect(app.up(null, 5, 0, false)).toBeNull();
+  expect(c.pickOwed()).toBe(false);
+  expect(app.down(point, 6, false)).toBe('rest:card:0');
+  expect(app.up(point, 6, 0, false)).toBe('card:0');
+  expect(c.pickOwed()).toBe(true);
 });
 
 it('Visible first deal admits seven stationary reads but only a fresh pick closes once', async () => {

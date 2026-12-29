@@ -69,7 +69,7 @@ import { marginalia, secondPaint } from './hand-marginalia';
 import { bayTapped } from './hand-bay-cue';
 import { denseOpening, tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { traceryRide } from '../ui/binders/g2/hand-tracery';
-import { clerestoryRoute } from './hand-clerestory-route';
+import { clerestoryRoute, ridingHand } from './hand-clerestory-route';
 import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
@@ -1900,21 +1900,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true, false, silent);
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
-    const state = core.state(), hand = state?.run.overlay, loan = state?.meta.start.loan;
-    // A riding thumb is not a menu command. Keep the first deal live
-    // through a held aim or its cancellation; only a new touch can pick.
-    const steer = hand?.kind === 'hand' && hand.handNo === 1
-      && (hand.op === 1 || (loan && (hand.cards.some(c => c.item === loan) || state?.build.banished.includes(loan))
-        && thumbs.aims() === null))
-      && core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
-      && !otherCommand() && !ordinaryContact()
-      ? stick.pointer : null;
+    const allowRide = core.layout().family === 'sideways_phone' && !otherCommand() && !ordinaryContact();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: rideContact?.tablet ? null : ridePicture(),
-      steer, aim: thumbs.aims(),
+      ...ridingHand(stick.pointer, thumbs.aims(), allowRide, input.mixed || stick.pointer !== null || ordinaryContact()),
       keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
         blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
           || !margin.noOtherPointer() || ordinaryContact() },
-      onHand: laidAs.startsWith(HAND_SCREEN + '/'), mixed: steer === null && (input.mixed || stick.pointer !== null || ordinaryContact()) };
+      onHand: laidAs.startsWith(HAND_SCREEN + '/') };
   });
   const handInput = handPointer(
     core, driven, HAND_SCREEN, upright, refresh, controlsNow, barStands, BACK,
