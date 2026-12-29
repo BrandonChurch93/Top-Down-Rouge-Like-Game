@@ -19,7 +19,7 @@ import { createCore, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { settingNumber } from '../../src/data/index';
 import { faultyDoor, lastingStore } from './save/kit';
-import { browser, openPage, within } from './save/web';
+import { browser, openPage, until, within } from './save/web';
 import type { Page } from './save/web';
 import { composed, quietField, SEED, windowOf } from './helpers';
 
@@ -46,7 +46,7 @@ const coreOf = (page: Page): { core: Core; given: string[] } => {
 };
 
 /** A page that held gold the store refused, and then lost the profile to another page: it reads only, and holds temporary progress. */
-async function blockedThenTaken(): Promise<{ a: Page; b: Page }> {
+async function blockedThenTaken() {
   const store = lastingStore();
   const web = browser();
   const door = faultyDoor(store.door());
@@ -57,10 +57,47 @@ async function blockedThenTaken(): Promise<{ a: Page; b: Page }> {
   const b = await openPage(store.door(), web.tab());
   expect((await within(b.saves.takeOver())).status).toBe('saved');
   expect(a.saves.status()).toBe('elsewhere');
-  return { a, b };
+  return { a, b, door, web, store };
 }
 
 describe('OWED O2531, H7: "offer export of temporary progress"', () => {
+  it('after a failed takeover read, Title and Settings export the displaced campaign without another takeover', async () => {
+    const { a, b, door, web, store } = await blockedThenTaken();
+    const temporary = a.saves.temporaryExport();
+    let prompts = 0;
+    const core = createCore({
+      window: windowOf('wide'), seed: SEED, saves: a.saves, modules: quietField,
+      confirmLoadSaved: async () => { prompts++; return true; },
+    });
+    const given: string[] = [];
+    core.onExport = code => given.push(code);
+    door.failReads = true;
+    expect(core.act('menu.save.take_over')).toBe('screen');
+    await until(() => a.saves.local() === 'unreachable', 'failed takeover read');
+    core.step();
+    expect(core.screen().id).toBe('title');
+    expect(composed(core).controls.some(c => c.id === 'menu.save.export_btn' && c.enabled)).toBe(true);
+    expect(core.act('menu.save.export_btn')).toBe('screen');
+    core.act(SETTINGS_GEAR);
+    core.act('menu.settings.group_save');
+    expect(drawnLive(core)).toBe(true);
+    expect(core.act(EXPORT)).toBe('screen');
+    expect(prompts).toBe(1);
+    expect(given.map(code => code === temporary)).toEqual([true, true]);
+    expect(b.saves.previewCode(given[0]!)).toMatchObject({ ok: true, preview: { gold: UNSAVED } });
+    core.act('back');
+    door.failReads = door.failWrites = false;
+    expect(core.act('menu.save.retry')).toBe('screen');
+    await until(() => a.saves.changed() || a.saves.status() !== 'cannotSave', 'Retry response');
+    core.step();
+    expect(core.act('menu.save.export_btn')).toBe('screen');
+    expect(given.length).toBe(3);
+    expect(given[2] === temporary).toBe(true);
+    const reader = await openPage(store.door(), web.tab());
+    expect(reader.saves.account().gold).toBe(KEPT);
+    expect(prompts).toBe(1);
+  });
+
   it('the page that reads only and holds temporary progress: the Settings\' Export is live and hands that progress, not the stored profile', async () => {
     const { a, b } = await blockedThenTaken();
     const temporary = a.saves.temporaryExport();
