@@ -60,6 +60,14 @@ const boarEyes: readonly Offset[] = [
   [103,22], [103,24], [74,17], [49,17],
 ];
 
+// The Boar's barding covers the high haunch. Follow the exposed foreleg
+// below the blanket as the knee folds, using MU7's two islands as in Stable.
+const boarLeg: readonly ScalePatch[] = [
+  [83,59,.76], [78,58,.97], [75,58,1.4], [76,58,1.36],
+  [81,58,1.06], [91,60,.68], [78,63,1.24], [80,59,1.17],
+  [84,56,.25], [68,57,.55],
+];
+
 // White Hart in ride-mounts. The cape hides the upper haunch; follow
 // the exposed thigh and foreleg below the cloth like the Stable's MU7 cut.
 const hartPins: readonly (readonly [number, number, ScalePatch, ScalePatch])[] = [
@@ -164,6 +172,10 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
       const cx = x - 5 * Math.cos(tilt) - Math.sin(tilt);
       const cy = y - 5 * Math.sin(tilt) + Math.cos(tilt);
       stamp(skin, cx, cy, 10, 8, tilt + .24, .5, 44 / 87, 0xbaff62);
+      const [u, v, slope] = boarLeg[pose]!;
+      const angle = slope + Math.atan2(52, 80);
+      stamp(skin, u, v, 21, 21 * 87 / 108, angle, .5, 44 / 87, 0xbaff62);
+      stamp(skin, u, v, 13, 13 * 87 / 108, angle + Math.PI - .62, .5, 44 / 87);
     }
     stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
     stamp('fx-rings/spark', x, y, 8, 7, 0, .5, .5, 0x63ff26);
