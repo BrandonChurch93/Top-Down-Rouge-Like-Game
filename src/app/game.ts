@@ -1210,6 +1210,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let markOwed: string | null = null;
   let firstLaid = false;
   let titleMenusDeferred = false;
+  // Title may see a different record after stage setup. Only re-read the
+  // in-memory ride if it changed; never guess its land from campaign progress.
+  let warmedRun: number | null = null;
+  function warmResume(): boolean {
+    if (!saves?.canResume()) return false;
+    const mark = saves.runMark();
+    if (mark === warmedRun) return true;
+    const read = saves.run();
+    if (read.kind !== 'ready') return false;
+    world.warm(read.state.meta.start.level);
+    warmedRun = mark;
+    return true;
+  }
   // Undefined until the first home composition, null once ready or timed out.
   let homePictures: Promise<void> | null | undefined;
   let firstUp: () => void = () => undefined;
@@ -1244,14 +1257,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Warm the level behind Resume, not the first land of a new game.
       // A restored result already has its field and overlay.
       if (core.state() === null) {
-        const read = saves?.canResume() ? saves.run() : null;
-        if (read?.kind === 'ready') world.warm(read.state.meta.start.level);
-        else if (import.meta.env.LOCAL_PLAY && saves && saves.account().rides > 0) {
+        const resume = warmResume();
+        if (!resume && import.meta.env.LOCAL_PLAY && saves && saves.account().rides > 0) {
           // Follow Main's campaign selection rather than fetching land one
           // while the player heads to a later level's Loadout.
           const next = openLevel(saves.account());
           world.warm(levelName(next.land, next.level));
-        } else world.warm(firstRideStart(core.data).level);
+        } else if (!resume) world.warm(firstRideStart(core.data).level);
         // Local Title already warms the ride in kit.take(). Starting the menus
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
@@ -4929,11 +4941,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
-    // A fresh local Title has only one destination. Overlap its file request
-    // with stage setup; the usual Title warm is deduplicated by WorldBoot.
-    if (import.meta.env.LOCAL_PLAY && !driven && core.screen().id === 'title'
-      && saves?.account().rides === 0 && !saves.canResume()) {
-      world.warm(firstRideStart(core.data).level);
+    // Overlap the local Title's Resume or first Ride with stage setup.
+    if (import.meta.env.LOCAL_PLAY && !driven && core.screen().id === 'title' && saves) {
+      if (saves.canResume()) warmResume();
+      else if (saves.account().rides === 0) world.warm(firstRideStart(core.data).level);
     }
     const loaded = await createStage(canvas, win.width, win.height);
     if (dead) { loaded.context.stop(); loaded.renderer.destroy(); return; }
