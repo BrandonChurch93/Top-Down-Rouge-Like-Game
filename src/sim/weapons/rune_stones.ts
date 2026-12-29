@@ -12,7 +12,7 @@ import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, animScale, beat, beatWay, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
+  addShock, animScale, beat, beatWay, byNearThenOld, cycle, DEG, facingAngle, flash, foes, hit, inCapsule, LEFT, nameOf, nearest,
   num, nums, ownList, ownNumber, periodS, row, rowFlag, shotMeets, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -267,6 +267,9 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
       beatWay(f, 'bounce', { x: s.x, y: s.y }, s.dx, s.dy);
       return true;
     }
+    // A first-step hit with no next target has no flight picture to leave
+    // behind. Show the stone at contact, not a new flight or a return.
+    if (s.born === f.now) flash(f, `contact${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius });
     // Nowhere to go: the bounces left return to this body, one a jump gap, all together the lone share of
     // what this stone's hit sent to it (l.102, l.103); dropped when the hit killed it (l.104).
     if (!standing(e)) return false;
