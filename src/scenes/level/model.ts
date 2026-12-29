@@ -11,7 +11,7 @@ import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, solidNormal, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
-import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
+import { aimable, animScale, inSector, nearest, num, row } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
 import { falconRelease, huntRise } from '../../sim/weapons/storm_falcons';
 import { factsOf } from '../../sim/weapons/recipes';
@@ -8115,8 +8115,14 @@ export class SceneModel {
       const ward = state.build.weapons.findIndex(w => w.item === 'iron_bulwark');
       const shield = state.build.weapons[ward];
       if (shield && lookFor('shape', shield.item, shield.form)) {
-        const { charges, blockAt } = shield.own;
-        if (typeof charges === 'number' && charges > 0 &&
+        // A pick or Collect can precede the very next bolt. The cached count
+        // isn't updated until weapons fire; read the block rule's timers now.
+        const { recharge, blockAt } = shield.own;
+        let charges = row({ id: shield.item, key: 'bulwark', prefix: 'w', slot: shield }, 'charges');
+        if (Array.isArray(recharge)) {
+          for (const until of recharge) if (typeof until === 'number' && until > now) charges--;
+        }
+        if (charges > 0 &&
             (typeof blockAt !== 'number' || now >= blockAt + ticksOf(num('w_bulwark_block_gap_s')))) {
           const it = this.item('shape', -1 - ward, rx, ry, 0);
           it.x2 = rx; it.y2 = ry;
