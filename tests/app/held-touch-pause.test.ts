@@ -147,6 +147,39 @@ async function ride() {
     pad: (x: number | null) => { axis = x; frame(); } };
 }
 
+it('a graphics loss in card flight settles once and keeps the aim finger for a fresh drag', async () => {
+  const { game, c, frame, tap, finger, lift, lean } = await ride();
+  try {
+    lift();
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800 - lean);
+    frame();
+    expect(c.state()!.rider.faceToldDir?.y).toBeLessThan(0);
+    for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) frame();
+    expect(c.ui().handMoment?.name).toBe('rest');
+    const before = c.state()!.stats.cards;
+    await tap('card:0');
+    for (let i = 0; i < handLimit() && !c.ui().handMoment?.parts.flight; i++) frame();
+    expect(c.ui().handMoment?.parts.flight).toBeGreaterThan(0);
+    sink.change('lost');
+    frame();
+    expect(game.screen().id).toBe('pause');
+    expect(c.state()!.stats.cards).toBe(before + 1);
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    await tap('run.pause.resume');
+    await game.draw();
+    frame(); frame();
+    expect(game.screen().id).toBe('hud');
+    expect(c.state()!.rider.faceTold).toBeUndefined();
+    finger(3, 'pointermove', 1450 + lean, 800 - lean);
+    frame();
+    expect(c.state()!.stats.cards).toBe(before + 1);
+    expect(c.state()!.rider.faceToldDir?.x).toBe(1);
+  } finally { game.destroy(); }
+});
+
 it('fresh movement of both held thumbs works after graphics recovery without re-touching', async () => {
   const { game, c, frame, tap, finger, current, zero, lean } = await ride();
   try {

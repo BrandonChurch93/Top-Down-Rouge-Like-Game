@@ -5276,7 +5276,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
-        letGo(liveHead());
+        // An accepted pick can settle into Pause during its flight. Its combat thumbs still belong to the ride.
+        letGo(liveHead() || closingPick());
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);
       });
