@@ -16,8 +16,11 @@ import { radial } from './shapes';
 const ID = 'iron_bulwark';
 const KEY = 'bulwark';
 
-/** A live wave: the tick it started and the bodies it has hit. */
-interface Wave extends JsonObject { at: Tick; hit: number[] }
+/** A placed wave follows the rider, but keeps its launch values even in Unbroken Charge. */
+interface Wave extends JsonObject {
+  at: Tick; hit: number[]; form: Slot['form']; from: number; span: number;
+  radius: number; damage: number; gain: number; reach: number; bleeds: boolean;
+}
 
 interface RechargeBasis extends JsonObject { at: Tick; period: number; deadlines: number[] }
 
@@ -59,7 +62,14 @@ function ready(f: Fire): number {
 }
 
 function startWave(f: Fire): void {
-  ownList<Wave>(f.own, 'waves').push({ at: f.now, hit: [] });
+  const scale = animScale(periodS(f, row(f, 'pulse_s')), num('w_bulwark_anim_s'));
+  ownList<Wave>(f.own, 'waves').push({
+    at: f.now, hit: [], form: f.slot.form,
+    from: f.ctx.ticks(num('w_bulwark_windup_s') * scale),
+    span: f.ctx.ticks(num('w_bulwark_hit_s') * scale),
+    radius: radial(f, row(f, 'radius_L')), damage: row(f, 'damage'), gain: f.d.damageMult,
+    reach: row(f, 'push_L'), bleeds: rowFlag(f, 'bleed'),
+  });
 }
 
 function tick(f: Fire): void {
@@ -67,21 +77,16 @@ function tick(f: Fire): void {
   if (cycle(f, pulse)) startWave(f);
   // Kept current for whoever reads the slot (the scene's shield, the riders): the charges ready now.
   f.own['charges'] = ready(f);
-  finishWaves(f, pulse);
+  finishWaves(f);
 }
 
 /** Already-started waves only. No new pulse, charge or opportunity to block. */
-export function finishWaves(f: Fire, pulse = row(f, 'pulse_s')): void {
-  const scale = animScale(periodS(f, pulse), num('w_bulwark_anim_s'));
-  const from = f.ctx.ticks(num('w_bulwark_windup_s') * scale);
-  const span = f.ctx.ticks(num('w_bulwark_hit_s') * scale);
-  const at = f.state.rider.pos;
-  const radius = radial(f, row(f, 'radius_L'));
-  const damage = row(f, 'damage');
-  const reach = row(f, 'push_L');
-  const bleeds = rowFlag(f, 'bleed');
-  const waves = ownList<Wave>(f.own, 'waves');
+export function finishWaves(current: Fire): void {
+  const at = current.state.rider.pos;
+  const waves = ownList<Wave>(current.own, 'waves');
   for (const w of waves) {
+    const { from, span, radius, damage, gain, reach, bleeds } = w;
+    const f = { ...current, sourceForm: w.form };
     const into = f.now - (w.at + from);
     if (into < 0) {
       // For the scene (contract 3, W1; src/sim/contract/types.ts, WeaponShape.phase: "'tell' before it can
@@ -108,14 +113,14 @@ export function finishWaves(f: Fire, pulse = row(f, 'pulse_s')): void {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;
       w.hit.push(e.id);
       // For a guard: a burst, an area hit; the wave's centre is the knight's place.
-      const result = hit(f, e, damage, { from: at, area: true });
+      const result = hit(f, e, damage, { from: at, area: true, gain });
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.575, "Evolved Bleed: 1 stack per wave hit"): the row names no Bleed time
       // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262). To undo: the time handed to this `addBleed`.
       if (bleeds) addBleed(f, e, result.basis, num('status_bleed_s'));
     }
   }
-  f.own['waves'] = waves.filter((w) => f.now < w.at + from + span - 1) as Json;
+  current.own['waves'] = waves.filter(w => current.now < w.at + w.from + w.span - 1) as Json;
 }
 
 function fireOf(state: State, ctx: Ctx, slot: Slot): Fire {
