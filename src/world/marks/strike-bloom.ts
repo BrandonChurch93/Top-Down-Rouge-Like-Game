@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
@@ -7,9 +10,10 @@ import type { Card } from './shapes';
 const bark = 0x171a23;
 const moss = 0x718269;
 const bronze = 0xc8ac79;
+const wand = 'field-la7/enemy_la7_the_gloaming_queen_strike';
 
 /** G1 ground detail only. No clock: the live leading edge unfurls the bloom. */
-export function bloomStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function bloomStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.card !== 'G1' || it.kind !== 'hazard' || it.form !== 'live' ||
       it.seen === 'spent' || it.mark !== 'cone.front' || card.kind !== 'wedge') return;
   const { inner, outer, angle, arc } = it.part ?? {};
@@ -25,6 +29,7 @@ export function bloomStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const room = Math.min((outer - inner) / 2, mid * Math.sin(arc)) - gutter;
   if (!(room > 0)) return;
 
+  const art = sink.part && frameInfo(wand);
   for (let i = -4; i <= 4; i++) {
     const rank = Math.abs(i);
     const growth = rank === 0 ? 1 : Math.min(1, 5 * outer / card.r - rank);
@@ -36,6 +41,15 @@ export function bloomStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     const x = card.x + ux * mid;
     const y = card.y + uy * mid;
     const side = i < 0 ? -1 : 1;
+    if (sink.part && art && art.w === 206 && art.h === 320 && !cutting(sink, x, y, size)) {
+      // Only the hooked bud below the glove. Its 32 x 58 window has
+      // half-diagonal < 34px; mirror the lean away from the centre.
+      const px = size / 34;
+      sink.part(wand, x, y, side * art.w * px, art.h * px, a - Math.PI/2 + side*.28,
+        rank ? 0xa5b9a3 : 0xd2c39e, 1, 188/art.w, 281/art.h, false,
+        x - 16*px, y - 29*px, x + 16*px, y + 29*px);
+      continue;
+    }
     // Local coordinates in units of the enclosing disc. Bend back at the
     // point and leave one hooked spur low on the stem.
     const thorn = (along: number, across: number, length: number, width: number, tilt: number, colour: number) => {
