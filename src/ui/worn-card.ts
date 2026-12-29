@@ -8,7 +8,8 @@ const borders = [
   'card_frame_castle_stone', 'card_frame_stitched_leather', 'card_frame_antler_bone',
 ];
 const side = 128, gutter = 2, pitch = side + 2 * gutter, corner = 26;
-const card = (part: string) => part === 'card.frame.default' || part === 'card.frame.gold';
+// Chest reward tiles use the dark kit frame; their border follows the hand (LR8).
+const card = (part: string) => part === 'card.frame.default' || part === 'card.frame.gold' || part === 'card.frame.dark';
 
 // Compact hands can rebuild their face rows after binding. Decorate only
 // the painter's copy, not the submitted choice or the flight's source.

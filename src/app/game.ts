@@ -2732,7 +2732,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? pressedHandFrame(core, submittedFrame, pick.id, underMouse()) : submittedFrame;
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    const dressed = core.screen().id === HAND_SCREEN
+    const dressed = core.screen().id === HAND_SCREEN || core.screen().id === CHEST_SCREEN
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
     const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
     painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
