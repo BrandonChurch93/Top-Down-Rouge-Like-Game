@@ -595,6 +595,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const watchStarter = starter && import.meta.env?.LOCAL_PLAY &&
     !onLoopback() && typeof createImageBitmap === 'function';
   const openingLand = watchStarter && openFields.some(field => field.pack === pack);
+  // The opening land already stands when a later courtyard first needs
+  // its perimeter. Back must retire that add, not the entire land.
+  let walls: AbortController | undefined;
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
     const { attempt, src, retry } = sheetAttempt(url);
@@ -626,7 +629,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const run = bounded(pending, () => {
       interrupted = true;
       retry();
-    }, undefined, signal);
+    }, undefined, group === KEEP_RUNS && walls ? walls.signal : signal);
     // held from the asking; a sheet that does not come is held by this load no more (`holders`)
     holdSheet(src);
     void run.then(sheet => { sources.set(sheet, src); }, () => {
@@ -655,12 +658,16 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       const run = sheetOf(i);
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
+      const waits = flight.get(i);
       join(i, count);
       // a file asked for ahead of this load that is still coming tells the counts as its bytes come
       const ahead = flows.get(urls[i]!);
       const tell = (): void => told(i);
       ahead?.tell.add(tell);
-      const over = (): void => { ahead?.tell.delete(tell); answered(i); };
+      const over = (): void => {
+        ahead?.tell.delete(tell);
+        if (flight.get(i) === waits) answered(i);
+      };
       void run.then(over, over);
       return run;
     }));
@@ -777,14 +784,22 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     if (run) for (const i of placesOf(group)) join(i, count);
     if (!run) {
       wanted.add(group);
+      const courtyard = group === KEEP_RUNS && !signal ? (walls = new AbortController()) : undefined;
       // a kept group waits for its bytes (held already: at once), and is decoded from them
       // (a group that is not kept is asked of the engine's loader in this very step, as before the keeping)
       const go = (): Promise<boolean> => bring(placesOf(group), () => !released && wanted.has(group) && coming.get(group) === mine, count);
       const mine: Promise<boolean> = (keepers.has(group) ? keepBytes(group, count).then(go) : go()).then((stood) => {
+        if (courtyard?.signal.aborted) return false;
+        if (courtyard) walls = undefined;
         if (coming.get(group) === mine) coming.delete(group);
         if (stood) here.add(group);
         return stood;
-      }, (e: unknown) => { if (coming.get(group) === mine) coming.delete(group); throw e; });
+      }, (e: unknown) => {
+        if (courtyard?.signal.aborted) return false;
+        if (courtyard) walls = undefined;
+        if (coming.get(group) === mine) coming.delete(group);
+        throw e;
+      });
       coming.set(group, run = mine);
     }
     return run;
@@ -824,6 +839,12 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     drop(group) {
       wanted.delete(group);
       coming.delete(group);
+      if (group === KEEP_RUNS && walls) {
+        // Finish the old meter before a same-frame retry joins these slots.
+        for (const i of placesOf(group)) answered(i);
+        walls.abort();
+        walls = undefined;
+      }
       if (!here.delete(group)) return;
       part(placesOf(group));
     },
@@ -843,6 +864,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     release() {
       if (released) return;
       released = true;
+      walls?.abort();
       here.clear();
       coming.clear();
       keepers.clear();
