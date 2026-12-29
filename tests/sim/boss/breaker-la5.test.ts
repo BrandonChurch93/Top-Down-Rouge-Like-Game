@@ -203,6 +203,7 @@ describe('Two-Head Quarrel: the blind side (LA5-frostpeak-pass.md l.28)', () => 
       rideTo(f, at(b.pos, own(f).face + (f.data.number('speed_run') * f.data.number('knight_ride_speed_L_s')) / f.data.stepHz / midBand(f), midBand(f)));
       if (own(f).phase !== 'rest') break;
       tick(f);
+      expect(q(f).mid).toBeCloseTo(blindMid(own(f).face), 8);
       expect(q(f).inside).toBe(false);
       expect(q(f).held).toBe(0);
     }
