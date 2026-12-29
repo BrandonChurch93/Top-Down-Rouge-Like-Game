@@ -3124,6 +3124,8 @@ export class SceneModel {
           for (const look of DEAD_FUSE_LOOKS_LISTED) {
             const fx = this.add(DEAD_FUSE_KIND, look, born, deadFuseLifeTicks(), pop.shape.x, pop.shape.y, 0, 0, pop.shape.r, 0, 0, false);
             fx.itemId = e.hazard;
+            // A delayed chain can outlive its carrier. Keep the material from the pop beat.
+            if (look === DEAD_FUSE_LOOK && e.body === 'enemy_la5_shatter_wisp') fx.form = e.body;
             fx.siegeLink = siegeLink(pop);
             fx.since = born;
           }
