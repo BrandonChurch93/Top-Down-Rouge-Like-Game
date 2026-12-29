@@ -28,6 +28,15 @@ const flanks: Record<string, Patch> = {
     [[2,0], [-3,6], [-5,4], [-3,5], [-2,2], [0,2], [-1,3], [-2,6], [9,-9], [7,-2]]],
 };
 
+// MO5-3: eye from brow, exposed near foreleg from paw, and its turn.
+// The planted leg folds back under the chest, then reaches on the rear.
+const bearPins: readonly (readonly [number, number, number, number, number])[] = [
+  [13,3,-40,-14,.51], [10,1,-30,-22,.61], [7,2,-8,-20,1.07],
+  [7,2,4,-16,1.94], [8,0,-21,-15,.79], [7,1,-39,-14,.41],
+  [10,0,-16,-28,1.32], [10,0,-16,-27,1.16],
+  [0,-5,-25,-16,.56], [1,-2,-32,-24,.57],
+];
+
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
   const patches = flanks[part];
@@ -41,8 +50,28 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   // cuts stand nearly upright already; never use the horse's ground anchor.
   const rear = key.startsWith('rear-');
   const start = rear ? 8 : key.startsWith('halt-') ? 6 : 0;
-  const offset = patches[2][start + Number(key.slice(-1)) - 1];
+  const pose = start + Number(key.slice(-1)) - 1;
+  const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_war_bear' && rank === 3) {
+    const [ex, ey, fx, fy, turn] = bearPins[pose]!;
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      // Align the two islands of the 108×87 halt cut along the limb.
+      // Reverse the second impression to fill the transparent saddle gap.
+      function coat(x: number, y: number, slope: number, width: number): void {
+        const angle = slope + Math.atan2(52, 80);
+        stamp(skin, x, y, width, width * 87 / 108, angle, .5, 44 / 87, 0x99ff88);
+        stamp(skin, x, y, width * .74, width * .74 * 87 / 108, angle + Math.PI - .52, .5, 44 / 87);
+      }
+      coat(marks[6], marks[7] + 6, rear ? 1.74 : 2.02, 26);
+      coat(marks[2] + fx, marks[3] + fy, turn, 21);
+      const x = marks[0] + ex, y = marks[1] + ey;
+      stamp('fx-rings/spark', x, y, 9, 8, 0, .5, .5, 0x08220b);
+      stamp('fx-rings/spark', x, y, 7, 6, 0, .5, .5, 0x54ff3c);
+      return true;
+    }
+  }
   const [dx, dy] = offset;
   const [span, slope] = patches[rear ? 1 : 0];
   const scale = span * (rank === 1 ? 1 : rank === 2 ? 1.15 : 1.28) / Math.hypot(frame.wL, frame.hL);
