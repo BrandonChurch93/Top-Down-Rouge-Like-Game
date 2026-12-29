@@ -19,6 +19,18 @@ export interface CodeTaker { screen(): { id: string }; view(): unknown; paste(te
 export interface Pasted { getData(kind: string): string }
 /** The clipboard as a browser gives it to a page (`navigator.clipboard`): a browser may give none, or one that cannot be read. */
 export interface ClipReader { readText?: () => Promise<string> }
+
+// A browser may leave a permission prompt unanswered. Race the native request
+// itself, before any paste or copy confirmation, so a late answer cannot take
+// over from the manual field. The request still starts in the user's gesture.
+export function clipboardReply<T>(request: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Clipboard did not respond')), 1500);
+  });
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+}
+
 /** A key as the browser tells it down (`KeyboardEvent`): its place on the board and the two keys that make a chord of it. */
 export interface KeyDown { code: string; ctrlKey: boolean; metaKey: boolean }
 /** The kind of a paste's words that the box takes: plain words. */
@@ -81,8 +93,9 @@ export function pasteHeard(core: CodeTaker, data: Pasted | null | undefined): bo
  */
 export function boxPressed(core: CodeTaker, control: string, clip: ClipReader | undefined): Promise<boolean> {
   const none = Promise.resolve(false);
-  if (control !== BOX_CONTROL || !boxTakes(core) || typeof clip?.readText !== 'function') return none;
-  let asked: Promise<string>;
-  try { asked = clip.readText(); } catch { return none; }
-  return Promise.resolve(asked).then((text) => { const words = wordsOf(text); return words !== null && core.paste(words); }, () => false);
+  if (control !== BOX_CONTROL || !boxTakes(core)) return none;
+  let asked: Promise<string> | undefined;
+  try { asked = clip?.readText?.(); } catch { return none; }
+  if (!asked) return none;
+  return clipboardReply(asked).then((text) => { const words = wordsOf(text); return words !== null && core.paste(words); }, () => false);
 }
