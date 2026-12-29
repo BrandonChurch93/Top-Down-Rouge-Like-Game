@@ -236,7 +236,13 @@ export function codePanel(action: Action, dismissed: () => void) {
   panel.append(actions);
   // Let native text selection, shortcuts and Escape work without also
   // moving the menu behind the panel. Native close restores prior focus.
-  panel.onkeydown = event => event.stopPropagation();
+  panel.onkeydown = event => {
+    event.stopPropagation();
+    // Enter held through the native picker must not reopen it after Cancel
+    // or activate Continue when a selected file hands focus back.
+    if (!exporting && event.repeat && event.key === 'Enter' && event.target instanceof HTMLButtonElement)
+      event.preventDefault();
+  };
   panel.oncancel = event => { event.preventDefault(); dismiss(); };
   document.body.append(panel);
   viewport?.addEventListener('resize', fit);

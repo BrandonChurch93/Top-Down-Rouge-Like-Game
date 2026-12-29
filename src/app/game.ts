@@ -101,6 +101,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, pasteHeard, pasteKeys } from './code-hand';
+import { IMPORT as IMPORT_BUTTON } from '../ui/binders/import_save';
 import { exportCodeHand } from './export-code';
 import { loadSavedPrompt } from './load-saved-prompt';
 import { importCodeHand } from './import-code';
@@ -821,7 +822,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
    * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
    */
-  let answer: { pointer: number; prompt?: () => boolean } | null = null;
+  let answer: { pointer: number; prompt?: () => boolean; importMouse?: boolean } | null = null;
   // Cancel can close and reopen the very same position without changing the deal.
   // Retire the old press at the intervening step, not just when its finger lifts.
   function retireAnswer(): void {
@@ -4516,13 +4517,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
     // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
     // A finger on the box of Import Save answers at its lift too: the browser gives the clipboard to a lift, not to a landing (src/app/code-hand.ts `asksAtLift`, a PICK with its undo there).
-    if (!byMouse && hit !== null && core.screen().id !== 'controller_lost' && (prompted() || asksAtLift(core, hit.id))) {
+    // Replacing a campaign needs a complete click on the same preview. Blur
+    // drops the pending answer, and leaving the button retires its tap.
+    const importMouse = byMouse && hit?.id === IMPORT_BUTTON;
+    if (importMouse && (!e.isPrimary || e.button !== MOUSE_LEFT || e.buttons !== 1)) return;
+    if (hit !== null && (importMouse || (!byMouse && core.screen().id !== 'controller_lost' && (prompted() || asksAtLift(core, hit.id))))) {
       // The first button owns the gesture, even after a drag has lost its tap.
       // A riding thumb is not an answer: the answering finger need not be primary.
       if (answer?.prompt) { e.preventDefault(); return; }
       const hand = core.state()?.run.overlay;
       answer = { pointer: e.pointerId };
-      if (hand?.kind === 'hand' && hand.banishAsk !== null && core.screen().id === 'banish_confirm') {
+      if (importMouse) {
+        const preview = core.view();
+        answer.importMouse = true;
+        answer.prompt = () => core.view() === preview;
+      } else if (hand?.kind === 'hand' && hand.banishAsk !== null && core.screen().id === 'banish_confirm') {
         const ask = hand.banishAsk, deal = handKey(), layout = core.layout();
         answer.prompt = () => core.state()?.run.overlay === hand && hand.banishAsk === ask
           && core.layout() === layout && handKey() === deal;
@@ -4923,6 +4932,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** End hover and free return travel, not the last in-window aim (065 rule 3). */
   const onPointerLeave = caught((e: PointerEvent): void => {
     if (e.pointerType === 'mouse') {
+      if (answer?.importMouse) { taps.lift(answer.pointer); answer = null; }
       rideContact = null;
       preview = null; breakReturn(); margin.reset(); mouse.out = true; tellMouseRest();
     }
@@ -5102,8 +5112,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     if (answer?.pointer === e.pointerId) {
-      const prompt = answer.prompt;
+      const { prompt, importMouse } = answer;
       answer = null;
+      if (importMouse && (!up || e.pointerType !== 'mouse' || !e.isPrimary || e.button !== MOUSE_LEFT || e.buttons !== 0)) {
+        taps.lift(e.pointerId);
+        return;
+      }
       // UP may be the first event away from the landing. Import Save keeps its
       // original landing check and synchronous clipboard gesture.
       if (prompt && !taps.waits(e.pointerId)) return;

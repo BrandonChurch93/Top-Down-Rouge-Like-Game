@@ -1,4 +1,4 @@
-// node tests/app/import-manual-page-check.mjs
+// node tests/app/import-manual-page-check.mjs [--cancel]
 // A touch tap, a denied read and a missing API. Only synthetic data and a
 // temporary browser download; neither a real clipboard nor a real profile.
 import assert from 'node:assert/strict';
@@ -20,11 +20,12 @@ const site = await createServer({
   }],
 });
 let browser;
-try {
+async function check() {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
-  await page.goto(site.resolvedUrls.local[0] + '?mode=capture&window=phoneUpright&scene=game&save=page');
+  const cancel = process.argv.includes('--cancel');
+  const page = await browser.newPage(cancel ? {} : { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
+  await page.goto(site.resolvedUrls.local[0] + `?mode=capture&window=${cancel ? 'wide' : 'phoneUpright'}&scene=game&save=page`);
   await page.evaluate(async () => {
     await window.showcase.ready;
     // Headless touch has no OS keyboard. Shrink just the visual viewport,
@@ -59,14 +60,15 @@ try {
     await game.draw();
   }, id);
   const panel = page.getByRole('dialog');
+  const center = id => page.evaluate(async id => {
+    await game.draw();
+    const box = game.controls().find(c => c.id === id);
+    const canvas = document.querySelector('canvas'), r = canvas.getBoundingClientRect();
+    return [r.left + (box.x + box.width / 2) * r.width / canvas.width,
+      r.top + (box.y + box.height / 2) * r.height / canvas.height];
+  }, id);
   const tapBox = async (paste = true) => {
-    const [x, y] = await page.evaluate(async () => {
-      await game.draw();
-      const box = game.controls().find(c => c.id === 'paste_box');
-      const canvas = document.querySelector('canvas'), r = canvas.getBoundingClientRect();
-      return [r.left + (box.x + box.width / 2) * r.width / canvas.width,
-        r.top + (box.y + box.height / 2) * r.height / canvas.height];
-    });
+    const [x, y] = await center('paste_box');
     await page.touchscreen.tap(x, y);
     await panel.waitFor({ timeout: 4000 });
     if (!paste) return;
@@ -81,6 +83,76 @@ try {
   };
   await press('settings');
   await press('menu.settings.group_save');
+  if (cancel) {
+    const enterCode = async () => {
+      await page.mouse.click(...await center('paste_box'));
+      await panel.waitFor({ timeout: 4000 });
+      await page.evaluate(() => window.insertFixture());
+    };
+    await press('menu.settings.import');
+    await enterCode();
+    const blur = () => page.evaluate(() => {
+      window.dispatchEvent(new Event('blur'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    const key = page.keyboard;
+    const open = panel.getByRole('button', { name: 'OPEN FILE' });
+    const chooser = page.waitForEvent('filechooser', { timeout: 5000 });
+    await open.focus();
+    await open.evaluate(b => b.addEventListener('click', () => b.dataset.clicks = String(Number(b.dataset.clicks || 0) + 1)));
+    await key.down('Enter');
+    await (await chooser).setFiles([]);
+    await blur();
+    await key.down('Enter');
+    assert.equal(await open.getAttribute('data-clicks'), '1');
+    await panel.getByRole('button', { name: 'CONTINUE' }).focus();
+    await key.down('Enter');
+    assert.ok(await panel.isVisible());
+    await key.up('Enter');
+    await key.down('Enter');
+    const preview = () => page.evaluate(() => game.screen().id === 'import_save' && game.core.view().facts?.gold === 77);
+    assert.ok(await preview());
+    await blur();
+    await key.down('Enter');
+    await key.up('Enter');
+    const entry = () => page.evaluate(() => game.screen().id === 'import_save' && !game.core.view().facts);
+    assert.ok(await entry());
+    await press('menu.common.continue');
+    const at = await center('menu.save.import_btn');
+    const down = async () => {
+      await page.mouse.move(...at);
+      await page.mouse.down();
+      assert.ok(await preview());
+    };
+    await down();
+    await blur();
+    await page.mouse.up();
+    assert.ok(await entry());
+    await press('menu.common.continue');
+    await down();
+    await key.press('Escape');
+    await page.mouse.up();
+    assert.equal(await page.evaluate(() => game.screen().id), 'settings');
+    await press('menu.settings.import');
+    await enterCode();
+    await panel.getByRole('button', { name: 'CONTINUE' }).click();
+    await page.evaluate(() => game.draw());
+    await down();
+    await page.mouse.move(1, 1);
+    await page.mouse.move(...at);
+    await page.mouse.up();
+    assert.ok(await preview());
+    await page.evaluate(() => window.addEventListener('pointerdown', e => { window.mouseId = e.pointerId; }, { once: true }));
+    await down();
+    await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointercancel', {
+      pointerType: 'mouse', pointerId: window.mouseId, isPrimary: true,
+    })));
+    await page.mouse.up();
+    assert.ok(await preview());
+    await page.mouse.click(...at);
+    assert.equal(await page.evaluate(() => game.screen().id), 'title');
+    return;
+  }
   await page.evaluate(() => window.backupFixture());
   const [download] = await Promise.all([
     page.waitForEvent('download', { timeout: 5000 }),
@@ -149,6 +221,9 @@ try {
     }
   }
   assert.equal(await page.evaluate(() => game.screen().id), 'title');
+}
+try {
+  await check();
 } finally {
   await browser?.close();
   await site.close();
