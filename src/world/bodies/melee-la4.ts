@@ -88,14 +88,19 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
     }
     return { from: 0, to: -h, dx: 0, dy: 0, pins: { columns: 6, points } };
   }
-  if (item.form === 'giant' && item.look === 'enemy_la4_giant_sand_skitterer' &&
-    item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la4/enemy_la4_sand_skitterer') {
+  // Both Hooks borrow the same standing jaws until their own cuts arrive.
+  const regularHook = item.form === 'regular' && item.look === 'enemy_la4_sand_skitterer' &&
+    item.card === hook.card && (item.state === 'tell' || item.state === 'strike');
+  const giantHook = item.form === 'giant' && item.look === 'enemy_la4_giant_sand_skitterer' &&
+    item.card === 'Giant Hook, inherited giant Swarmer move';
+  if ((regularHook || giantHook) && key === 'field-la4/enemy_la4_sand_skitterer') {
     const { state, stateSince, until } = item, now = sink.now;
     if (item.deadAt !== undefined || item.pale !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
       (state !== 'tell' && state !== 'strike' && state !== 'recovery') ||
       now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
-    const t = (now - stateSince) / (until - stateSince);
+    const t = regularHook && state !== 'recovery'
+      ? 1 - (until - now) / hook[state] : (now - stateSince) / (until - stateSince);
     // The standing cut tilts down on contact, even for a northbound Hook.
     // Drive the head along the locked cone while the feet stay planted.
     const wind = ease(t * 1.6), release = 1 - ease(t * 3);
