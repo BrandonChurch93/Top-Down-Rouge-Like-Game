@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { chevronStep, diskShare, REDUCE_MOTION_BIT, TOLL_SIGNS, type PaintNumbers } from './numbers';
@@ -8,6 +11,7 @@ import type { Card } from './shapes';
 const litany = 'A5. Ember Litany, The Ashen Monarch';
 const wind = ticksOf(enemyCardNumber(litany, 'Tell', 'time_s'));
 const delay = ticksOf(lordNumber(litany, 'secondOn_s'));
+const lance = 'field-la6/enemy_la6_the_ashen_monarch_phase3_strike';
 
 /** One fixed dotted rim from the second pair's lock through its surviving fire. */
 export function litanyRim(sink: WorldSink, x: number, y: number, room: number, n: PaintNumbers, w: Widths): void {
@@ -26,7 +30,7 @@ export function litanyRim(sink: WorldSink, x: number, y: number, room: number, n
 /** FX6-7 on the locked disks. The scene's t stops at the first fall, but
  * the second pair must still close through the harmless interval. Keep
  * liveAt unchanged: the landing sprays also read that shared clock. */
-export function litanyTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function litanyTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   const beat = it.strikeBeat;
   if (it.card !== 'A5' || it.form !== 'tell' || it.seen === 'spent' ||
       (beat !== 1 && beat !== 2) || card.kind !== 'round' || card.hole !== 0) return false;
@@ -48,11 +52,24 @@ export function litanyTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   if (beat === 2 && it.lingeringSector) litanyRim(sink, x, y, room, n, w);
   // One or two falling strokes remain countable even when the rings overlap.
   const width = Math.max(w.pale, room*.105), height = room*.4;
+  const steel = it.lordMark && sink.part && frameInfo(lance);
+  const rider = sink.riderBox?.();
+  const py = y - room*.45*(1 - p);
+  // Count the pair as a unit: never leave one painted ember beside a
+  // clipped dash. The hot point turns down inside the original ink.
+  const across = width/2 + (beat - 1)*(width + w.surround);
+  const paint = steel && steel.w === 320 && steel.h === 166 &&
+    Math.hypot(across, y - py + height/2) <= r &&
+    (!rider || x + across < rider.x0 || x - across > rider.x1 ||
+      py + height/2 < rider.y0 || py - height/2 > rider.y1) &&
+    !cutting(sink, x, py, Math.max(across, height/2));
   for (let i = 0; i < beat; i++) {
     const px = x + (2*i + 1 - beat)*(width + w.surround);
-    const py = y - room*.45*(1 - p);
     sink.add('box', px, py, width + 2*w.surround, height + 2*w.surround, 0, n.edge, 1);
-    sink.add('box', px, py, width, height, 0, n.palette.bright, 1);
+    if (paint && sink.part) {
+      sink.part(lance, px, py, steel.w*height/42, steel.h*width/12, Math.PI/2, 0xffffff, 1,
+        287/steel.w, 95/steel.h, false, px-height/2, py-width/2, px+height/2, py+width/2);
+    } else sink.add('box', px, py, width, height, 0, n.palette.bright, 1);
   }
   return true;
 }
