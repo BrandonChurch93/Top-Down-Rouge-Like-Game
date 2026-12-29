@@ -159,6 +159,20 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
+// PR4's skull sits high against its masonry. On the near approach the
+// bottom of the cut reaches just .28 L into the 1 L blocking radius.
+// Bed the ruin in broken sandstone below the marks, not on the rider.
+function wastesRuinFoot(item: WorldItem, sink: WorldSink): void {
+  const { x, y, size: r } = item;
+  const stone = 'props-la4/long';
+  if (!frameInfo(stone)) return;
+  sink.add('disc', x, y, r, r, 0, 0x392318, 1);
+  sink.add('disc', x, y, .95*r, .95*r, 0, 0x96603c, 1);
+  sink.picture(stone, x + .28*r, y + .26*r, 1.17*r, .47*r, -.39, 0xd6ae87, 1, .5, .5);
+  sink.picture(stone, x - .31*r, y + .41*r, -1.02*r, .41*r, .31, 0xecc594, 1, .5, .5);
+  sink.picture(stone, x + .12*r, y + .69*r, .83*r, .34*r, -.19, 0xffe4bd, 1, .5, .5);
+}
+
 /** The contact shadow and grounded roots, only where the pack holds the stone. */
 function footOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
@@ -170,6 +184,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
     if (row.frame === 'props-la2/medium' && item.clearedAt === undefined) wealdStoneFoot(item, sink);
+    if (row.frame === 'props-la4/medium' && item.clearedAt === undefined) wastesRuinFoot(item, sink);
   };
 }
 
