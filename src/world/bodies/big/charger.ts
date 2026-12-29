@@ -15,6 +15,7 @@ import { GLASS } from '../ice';
 import { FLAG } from '../../sheets/words';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
+import { ironStamp } from './iron-stamp';
 import type { PartName } from './plan';
 import { bigTimes, bossChargePoseRate, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLand, landOf, partKeys } from './plan';
 
@@ -130,6 +131,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     motion: codeMotionOfBig(),
   };
   const body = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
+  if (part === GIANT_JUGGERNAUT_PART) return ironStamp(body, breaker.tell);
   if (part === GIANT_RAM_PART) return { ...body, behind: glacialSnow(clips, g) };
   return { ...body, spray: part === GIANT_RAMMER_PART ? true : undefined };
 }
