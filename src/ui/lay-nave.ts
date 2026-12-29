@@ -33,7 +33,7 @@ import { lineMeasure, needOf, saidBy, wordWidth } from './own-words';
 import { inkAir, kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase } from './strip-words';
 import { sizeAt } from './text-size';
-import { blockRect, designBox, pinnedRect, textScales, type Rect } from './window-rule';
+import { blockRect, designBox, layoutWindow, pinnedRect, textScales, type Rect } from './window-rule';
 import { hasWords, nameOf, words } from './words';
 
 const family = 'upright_phone', safe = designBox(family);
@@ -116,6 +116,17 @@ function rect(e: E): Rect {
   return { x, y, width, height };
 }
 
+// The same block in points occupies different numbers of backing pixels.
+// Check its actual window placement, not a particular device density.
+type Window = ReturnType<TransitDraw['core']['window']>;
+type Layout = ReturnType<TransitDraw['core']['layout']>;
+export function firstCarrier(win: Window, lay: Layout) {
+  if (win.touch && win.name === null && lay.family === family && lay.scale === 1
+      && lay.pxPerUnit === win.deviceScale && Object.values(win.insets).every(n => n === 0)
+      && same(layoutWindow(win), lay)) return 'zero';
+  return uprightCarrier(win, lay);
+}
+
 function build(original: LayoutFile, draw: TransitDraw, opening = false): LayoutFile {
   const { core: c, state, facts: ui, room, view, flashing } = draw;
   const file = room.file, screen = c.screen(), lay = c.layout(), pct = c.store.textSizePct();
@@ -135,11 +146,34 @@ function build(original: LayoutFile, draw: TransitDraw, opening = false): Layout
         && m.parts.cards.every(a => !a.fall && a.pulse == null)
       : state.run.gateTick >= h.inputFrom && m.name === 'rest' && m.parts.tools === 1
         && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall && a.pulse == null)), 'wrong phase');
-  const win = c.window(), carrier = uprightCarrier(win, lay);
+  const win = c.window(), carrier = firstCarrier(win, lay);
   requireFit(win.name === null && (carrier === 'zero' || (!opening && carrier === 'reference')) && pct === 100 && within(lay.block, lay.safe)
     && file.shape === family && file.text_scale === textScales()[0] && pctOf(file.text_scale) === pct
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && same(original, bound(screen.id, file, state, ui, true, room.sibling, view, flashing)), 'wrong carrier');
+  return columns(original, file, state, ui, win, lay, flashing, opening, c.shut);
+}
+
+// The unit-density presenter binds its opening through ordinary upright
+// gear. Share only the paint and measurement; it cannot grant a press.
+export function unitEntrance(original: LayoutFile, file: LayoutFile, state: NonNullable<TransitDraw['state']>,
+  ui: TransitDraw['facts'], win: Window, lay: Layout, flashing: string) {
+  const h = state.run.overlay, m = ui.handMoment;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || ui.handOpen !== null || oneOpen(file.elements)
+      || !clerestoryLook(ui) || m?.name !== 'entrance' || m.step == null || m.steps == null
+      || m.step < 0 || m.step >= m.steps || state.run.gateTick > h.inputFrom
+      || firstCarrier(win, lay) !== 'zero' || !within(lay.block, lay.safe)) return null;
+  try {
+    return columns(original, file, state, ui, win, lay, flashing, true);
+  } catch {
+    return null;
+  }
+}
+
+function columns(original: LayoutFile, file: LayoutFile, state: NonNullable<TransitDraw['state']>,
+  ui: TransitDraw['facts'], win: Window, lay: Layout, flashing: string, opening: boolean, shut?: (id: string) => boolean) {
+  const screen = HAND_STANDARD, pct = 100, carrier = firstCarrier(win, lay), m = ui.handMoment!, h = state.run.overlay;
+  requireFit(h?.kind === 'hand', 'missing hand');
   const due = firstHandLesson(state, ui);
   requireFit(due?.moment === HAND_MOMENTS.first && same(due.keys, [FIRST_CARD, CARD_TOOLS])
     && same(handLessonLaid(state, ui, screen, family, pct), [FIRST_CARD])
@@ -155,12 +189,13 @@ function build(original: LayoutFile, draw: TransitDraw, opening = false): Layout
     && need?.lines === 1 && need.height <= lessonWord.box![3]
     && (wordWidth(lessonWord, lesson) ?? Infinity) <= lessonWord.box![2], 'lesson text');
   const faces = captureHandFaces(state), hosts = handCards(file.elements);
-  const items = ['knight_lance', 'blight_curse', 'relic_trolls_heart'];
-  requireFit(faces.length === items.length && hosts.length === faces.length
-    && faces.every((o, i) => o.card.item === items[i] && o.card.rank === 1 && o.card.isNew
-      && !o.card.held && !o.loan && !o.told.ready && o.partners.length === 1
-      && !!o.mount === (o.card.kind === 'weapon')
-      && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])])), 'outside offer');
+  // Free play deals different items and orders. Check the facts this face
+  // needs, then let the column solver measure the actual offer.
+  requireFit(faces.length === settingNumber('hand_size') && hosts.length === faces.length
+    && faces.every(o => !!o.card.item && (o.card.kind === 'weapon' || o.card.kind === 'relic')
+      && !o.card.held && !o.loan && !o.told.ready
+      && o.partners.length === 1 && !!o.partner && !!o.rankWord && o.body.length > 0
+      && same(o.badges, [...(o.card.isNew ? ['run.card.badge_new'] : []), ...(o.mount ? [MUTATION_TAG] : [])])), 'outside offer');
   const strip = structuredClone(hud.elements.filter(e => e.role !== 'pause' && (e.pin || e.role || e.style)));
   bindHud(strip, state);
   const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
@@ -279,9 +314,15 @@ function build(original: LayoutFile, draw: TransitDraw, opening = false): Layout
     const frame = frameIn(COMMITTED, host.part!, host.slice_pt), gold = frameIn(COMMITTED, 'card.frame.gold', host.slice_pt);
     requireFit(frame && gold && Math.max(frame.band, gold.band) + clear <= pad, 'widest frame');
     const cap = structuredClone(o.mount ? mutation : fresh);
+    if (!o.card.isNew && !o.mount) {
+      const rank = word(o.rankWord!);
+      const span = width(rank, 'badge_gold', sizeAt(cap, file)) + 2 * p.pill_pad_pt;
+      Object.assign(cap, rank);
+      cap.box![2] = span;
+    }
     cap.box = [(w - cap.box![2]) / 2, 0, cap.box![2], cap.box![3]];
     const kind = key(o.kindKey), kw = width(kind, 'ink_text', p.kind_pt);
-    if (o.mount) parts.push({ ...structuredClone(fresh), box: [(w - fresh.box![2]) / 2, tagY, fresh.box![2], fresh.box![3]] });
+    if (o.mount && o.card.isNew) parts.push({ ...structuredClone(fresh), box: [(w - fresh.box![2]) / 2, tagY, fresh.box![2], fresh.box![3]] });
     parts.push(label(file, kind, 'ink_text', p.kind_pt, [(w - kw) / 2, kindY, kw, kindH]));
     const pattern = host.children!.find(e => e.name.endsWith(' art'))!;
     const icon = (id: string, box: number[]): E => {
@@ -328,7 +369,7 @@ function build(original: LayoutFile, draw: TransitDraw, opening = false): Layout
 
   // Prove the same unposed layout as rest, but never construct a standing
   // offer or change the moment. Restore the live strip before its one fade.
-  preflight(home, draw);
+  preflight(home, win, lay, shut);
   for (const [i, e] of on.entries()) if (e !== strip[i]) {
     const at = elements.indexOf(e);
     requireFit(at >= 0, 'missing centre');
@@ -404,10 +445,10 @@ const equal = (r: Rect, b: Rect) => within(r, b) && within(b, r);
 const visible = (e: Item): e is Extract<Item, {kind: 'text'}> => e.kind === 'text' && e.alpha > 0 && e.color.alpha > 0;
 
 // Geometry only: no submission, no depth marks, no claim about loaded textures.
-function preflight(file: LayoutFile, draw: TransitDraw) {
-  const c = draw.core, layout = c.layout(), k = layout.pxPerUnit;
+function preflight(file: LayoutFile, win: Window, layout: Layout, shut?: (id: string) => boolean) {
+  const k = layout.pxPerUnit;
   const page = compose(structuredClone(file), layout, { overScene: true, words, nameOf, scroll: {},
-    deviceScale: c.window().deviceScale, shut: c.shut, cut: part => COMMITTED.parts[part] !== undefined,
+    deviceScale: win.deviceScale, shut, cut: part => COMMITTED.parts[part] !== undefined,
     well: (part, r) => wellOf(COMMITTED, part, r), iconWidth: (part, h) => iconWidth(COMMITTED, part, h) });
   const rows = handCards(file.elements), ink = page.items.filter(visible);
   const targets = page.controls.filter(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
@@ -491,7 +532,7 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
     && Math.abs(upper - gap) <= rule.within_pt * k, 'ink balance ' + upper / k + '/' + gap / k);
   if (sheet) {
     const read = bounds(sheet);
-    const above = uprightCarrier(c.window(), layout) === 'reference';
+    const above = firstCarrier(win, layout) === 'reference';
     const ceiling = above ? end(lessonBounds) : end(railBounds);
     const floor = above ? Math.min(...targets.map(t => t.hit.y)) : Math.min(...counts.map(v => v.rect.y));
     requireFit(within(read, layout.safe) && read.y >= ceiling + guard * k
@@ -544,7 +585,7 @@ export function nave(original: LayoutFile, draw: TransitDraw): Fit {
   try {
     const laid = build(original, draw), hand = state?.run.overlay;
     requireFit(state && hand?.kind === 'hand', 'hand gone');
-    const proof = preflight(laid, draw);
+    const proof = preflight(laid, core.window(), core.layout(), core.shut);
     const rows = handCards(laid.elements), edge = foot(rows[0]), source = room.file, lay = core.layout();
     const cards = hand.cards.slice();
     requireFit(!previous || previous.owns?.(previous, core, source, edge), 'unowned page');

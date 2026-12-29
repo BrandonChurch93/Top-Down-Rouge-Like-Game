@@ -10,6 +10,7 @@ import { takesPress } from './compose';
 import { formMoment, HAND_STANDARD, runScreen } from './flow';
 import { HAND_DEPTHS } from './hand-moment';
 import inputs from './lay-hand.inputs.json';
+import { firstCarrier, unitEntrance } from './lay-nave';
 import { loadedLayout, type LayoutElement as E, type LayoutFile } from './layouts';
 import { LiveLesson, type RunUiFacts } from './run-moments';
 import { layoutWindow, referenceSize } from './window-rule';
@@ -49,7 +50,7 @@ function portraitTablet({ window: win, layout: lay }: NonNullable<ReturnType<typ
 }
 
 export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, ui: RunUiFacts,
-  route: 'legacy' | 'live' | 'driven' = 'legacy'): LayoutFile {
+  route: 'legacy' | 'live' | 'driven' = 'legacy', flashing?: string): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode;
   const entering = m?.name === 'entrance';
   if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.cards.length !== 3
@@ -71,7 +72,9 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   // The ordinary 100% hand loses its strip to the lesson too. Keep the
   // field's own pins; the fitted presenter still receives stock.
   const livePhone = route === 'live' && m != null && live.window.deviceScale === 1 && zeroPhone(live);
-  const liveFirst = livePhone && h.handNo === 1 && (pct === 100 || pct === 125 || pct === 150);
+  const liveFirst = h.handNo === 1 && (pct === 100
+    ? route === 'live' && m != null && firstCarrier(live.window, live.layout) === 'zero'
+    : livePhone && (pct === 125 || pct === 150));
   // A fresh second pick inherits the rack as it stands after the first
   // award. Keep the single-hand, unheld and input checks below for it.
   const returning = livePhone && h.handNo === 2 && pct === 100 && ui.handOpen == null;
@@ -105,6 +108,10 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
       || moment !== (question ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)) return page;
   const native = loadedLayout(id, formMoment(id, moment, family, pct), family, pct);
   if (!native || (source !== native && JSON.stringify(source) !== JSON.stringify(native))) return page;
+  if (entering && liveFirst && live.layout.pxPerUnit === 1 && flashing !== undefined) {
+    const posed = unitEntrance(page, source, state, ui, live.window, live.layout, flashing);
+    if (posed) return posed;
+  }
   const hud = loadedLayout('hud', 'hud_wave', family, pct);
   if (!hud || hud.shape !== family || hud.text_scale !== source.text_scale) return page;
   const wave = structuredClone(hud.elements);

@@ -2,14 +2,14 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
-import { clerestoryLook, uprightCarrier } from '../ui/binders/level_up';
+import { clerestoryLook } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import handInputs from '../ui/lay-hand.inputs.json';
-import { backReadings } from '../ui/lay-nave';
+import { backReadings, firstCarrier } from '../ui/lay-nave';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
@@ -319,7 +319,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const fallRoom = sideways ? body.filter(e => e.kind === 'tool' && !e.hidden && e.box)
     .reduce((top, e) => Math.min(top, e.box![1]), Infinity) - handInputs.rule.rows_clear_pt : null;
   const roots = [...field, { ...shade }, ...gear, ...body];
-  const carrier = !sideways && !returning && pct === 100 ? uprightCarrier(core.window(), layout) : null;
+  const carrier = !sideways && !returning && pct === 100 ? firstCarrier(core.window(), layout) : null;
   const firstUpright = carrier !== null;
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
