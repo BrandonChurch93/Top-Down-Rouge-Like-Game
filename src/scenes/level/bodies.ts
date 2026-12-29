@@ -950,6 +950,8 @@ export class BodyMoments {
       // when the rider gets behind the Treant, not the rider's new side of the slab.
       // Threading a rear wedge extends B2, but never moves the pinned tip or its spray.
       const planted = e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant' ||
+        // Wall Breaker's gauntlets stay in the crater as the rider passes behind.
+        (e.body === 'enemy_la6_giant_iron_juggernaut' && fight?.own['attack'] === 'wallbreaker') ||
         (e.body === 'enemy_la4_giant_dune_scorpion' && act?.card === 'B2');
       if (act && planted && (act.state === 'recover' || m.open)) {
         const side = aimSide(act, this.deadShare);
