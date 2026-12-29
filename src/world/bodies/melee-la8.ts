@@ -27,24 +27,51 @@ function swordChop(t: number): PictureBend {
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
 
+// Only the upright 153x192 field painting is guaranteed during Resume.
+// Turn its rim around the axle, not the foot. The pupil inside the brass
+// bezel follows the locked lane even when the rider crosses behind it.
+function giantRoll(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
+  const turn = item.state === 'tell' ? -.23 * ease(t * 2) + .15 * ease((t - .5) * 3)
+    : item.state === 'strike' ? -.08 + .43 * ease(t) : .35;
+  const c = Math.cos(turn) - 1, s = Math.sin(turn);
+  const aim = item.angle - rot;
+  const points = [];
+  for (const y of [0, 56, 80, 96, 112, 136, 192]) {
+    for (const x of [0, 49, 72, 89, 106, 129, 153]) {
+      const eye = x === 89 && y === 96;
+      const rim = Math.max(Math.abs(x-89), Math.abs(y-96)) >= 40;
+      const dx = rim ? (x-76)*c - (y-96)*s : 0;
+      const dy = rim ? (x-76)*s + (y-96)*c : 0;
+      points.push({ u: x/153, v: y/192,
+        du: eye ? .032*h*Math.cos(aim)/w : dx/153,
+        dv: eye ? .032*Math.sin(aim) : dy/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 /** Work in the signed cut's rows. Neither attack translates the anchor:
  * the Flanker's moving front is already the simulation's body position. */
 export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const wheel = item.card === 'Cut-in, Pack Flanker';
-  if ((!wheel && item.card !== 'Hook, Swarmer') || item.deadAt !== undefined ||
+  if (item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined) return;
   const tell = item.state === 'tell', strike = item.state === 'strike';
+  const now = sink.now ?? item.stateSince;
+  if (now < item.stateSince || now > item.until || item.until <= item.stateSince) return;
+  const t = (now-item.stateSince)/(item.until-item.stateSince);
+  if (item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
+      key === 'field-la8/enemy_la8_brazen_eye_wheel' && (tell || strike || item.state === 'crouch') &&
+      now < item.until && w) return giantRoll(item, t, w, h, rot);
+  if (!wheel && item.card !== 'Hook, Swarmer') return;
   if (!tell && !strike && item.state !== 'recover') return;
   const body = wheel ? '/enemy_la8_brazen_eye_wheel' : '/enemy_la8_marble_acolyte';
   // Recovery borrows the strike picture at first, including on a stopped
   // Cut-in. Never infer a second thrust from the picture suffix.
   if (!key.endsWith(body + (tell ? '_tell' : strike ? '_strike' : '')) &&
       !(item.state === 'recover' && key.endsWith(body + '_strike'))) return;
-  const now = sink.now ?? item.stateSince;
-  if (now < item.stateSince || now > item.until || item.until <= item.stateSince) return;
-  const t = (now-item.stateSince)/(item.until-item.stateSince);
   if (!wheel && strike) return swordChop(t);
   if (now === item.until) return;
   const face = Math.sign(w);
