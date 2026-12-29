@@ -1,4 +1,4 @@
-// node tests/app/delete-save-focus-check.mjs
+// node tests/app/delete-save-focus-check.mjs [--keys]
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
@@ -17,7 +17,7 @@ const site = await createServer({
   }],
 });
 let browser;
-try {
+async function check() {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
   const context = await browser.newContext();
@@ -48,7 +48,65 @@ try {
     await hold(-1);
     assert.equal(await page.evaluate(() => game.focus()), 'menu.save.delete_btn');
   };
-  for (const id of ['settings', 'menu.settings.group_save', 'menu.settings.delete']) await press(id);
+  await press('settings');
+  if (process.argv.includes('--keys')) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+    const open = async () => {
+      await press('menu.common.continue');
+      await page.waitForFunction(() => game.controls().some(c => c.id === 'menu.save.delete_btn' && c.enabled));
+      if (await page.evaluate(() => game.focus() !== 'menu.save.delete_btn')) await page.keyboard.press('ArrowRight');
+      assert.equal(await page.evaluate(() => game.focus()), 'menu.save.delete_btn');
+    };
+    const gold = () => page.evaluate(() => saves.account().gold);
+    const interrupt = async key => {
+      await open();
+      await page.keyboard.down(key);
+      assert.equal(await gold(), 37);
+      const tab = await context.newPage();
+      await tab.bringToFront();
+      assert.equal(await page.evaluate(() => document.hasFocus()), false);
+      await page.bringToFront();
+      await page.keyboard.up(key);
+      await tab.close();
+      assert.equal(await gold(), 37);
+      assert.deepEqual(await page.evaluate(() => game.screen()), { id: 'delete_save', moment: 'step1' });
+    };
+    await press('menu.settings.group_save');
+    await press('menu.settings.delete');
+    await interrupt('Enter');
+    await interrupt('Space');
+    await page.keyboard.press('Escape');
+    await page.evaluate(async () => {
+      const { ROW, ownKeys, codeCap } = await import('/src/app/inputs/keyboard.ts');
+      const { slotControl } = await import('/src/ui/binders/remap_keys.ts');
+      const core = game.core;
+      core.act('menu.settings.group_controls');
+      core.act('menu.settings.key_bindings.label');
+      const slot = ownKeys()[ROW.pause].findIndex(cap => cap !== codeCap('Escape'));
+      core.act(slotControl(ROW.pause, slot));
+      core.heard(codeCap('Space'));
+      if (core.bindings().keyboard?.[ROW.pause]?.[slot] !== codeCap('Space')) throw Error('Pause binding not set');
+      core.act('back');
+    });
+    await press('menu.settings.group_save');
+    await press('menu.settings.delete');
+    await interrupt('Space');
+    await open();
+    await page.keyboard.down('Enter');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.up('Enter');
+    assert.equal(await gold(), 37);
+    assert.equal(await page.evaluate(() => game.focus()), 'menu.common.cancel');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.down('Space');
+    assert.equal(await gold(), 37);
+    await page.keyboard.up('Space');
+    assert.equal(await page.evaluate(() => game.screen().id), 'title');
+    assert.equal(await gold(), 0);
+    return;
+  }
+  for (const id of ['menu.settings.group_save', 'menu.settings.delete']) await press(id);
   await arm();
   const cdp = await context.newCDPSession(page);
   await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
@@ -129,6 +187,9 @@ try {
   await press('menu.common.continue');
   await press('menu.save.import_btn');
   assert.equal(await page.evaluate(() => saves.account().gold), 500);
+}
+try {
+  await check();
 } finally {
   await browser?.close();
   await site.close();

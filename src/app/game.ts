@@ -23,6 +23,7 @@ import { chestFile, pctOf } from '../ui/chest-extras';
 import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, runnerGlint, withdrawCues } from '../ui/edge-marker';
 import { ACTION as ABANDON_ACTION, MAIN_MENU } from '../ui/binders/abandon_confirm';
+import { GO_ON as DELETE_ACTION, deleteMoment } from '../ui/binders/delete_save';
 import { levelName, openLevel } from '../ui/binders/g2/account';
 import { atRest as revealAtRest, SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
 import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
@@ -847,10 +848,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let confirmPress: { code: string; owner: unknown; intent: Intent } | null = null;
   function releaseChoice(device: 'pad' | 'keys' = 'pad') {
     const screen = core.screen();
+    const finalDelete = device === 'keys' && screen.id === 'delete_save' && screen.moment === deleteMoment('second');
     if (screen.id !== 'end_run_confirm' && screen.id !== 'import_save'
-        && !(device === 'keys' && screen.id === 'abandon_confirm')) return null;
+        && !(device === 'keys' && screen.id === 'abandon_confirm') && !finalDelete) return null;
     refresh();
     const id = focus.peek(screen, controlsNow());
+    if (finalDelete) return id === DELETE_ACTION.second ? core.view() : null;
     if (screen.id === 'import_save') return id === IMPORT_BUTTON ? core.view() : null;
     if (screen.id === 'abandon_confirm') return id === ABANDON_ACTION ? core.view() : null;
     // Leave uses the same button to open the question. Only its final answer waits.
@@ -4217,10 +4220,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const held = keys.press(e.code, core.bindings());
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey, core.bindings(), browsers);
-    // On Import a remapped Space can still fall back to Confirm. Let the
+    // On Import and Delete a remapped Space can still fall back to Confirm. Let the
     // normal intent reader resolve that binding, but only after release.
-    const importFallback = i?.confirms === true && core.screen().id === 'import_save';
-    const owner = confirmKey && (i?.kind === 'confirm' || importFallback) ? releaseChoice('keys') : null;
+    const saveFallback = i?.confirms === true && (core.screen().id === 'import_save' || core.screen().id === 'delete_save');
+    const owner = confirmKey && (i?.kind === 'confirm' || saveFallback) ? releaseChoice('keys') : null;
     if (owner != null && i !== null) {
       if (!document.hidden && document.hasFocus()) confirmPress = { code: e.code, owner, intent: i };
       e.preventDefault();
