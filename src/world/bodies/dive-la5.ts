@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
+import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { wingBeat } from './wing-clock';
 
@@ -33,6 +34,25 @@ export function wyvernDrop(item: WorldItem, sink: WorldSink): void {
 }
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
 const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+
+// S1/S4: the fourth wind-up key is a held launch crouch. Track the
+// moving shadow but keep the feet clear until the live skim takes over.
+export function matriarchDescent(item: WorldItem, sink: WorldSink, key: string, length: number): void {
+  const { stateSince, until } = item;
+  const now = sink.now;
+  if (stateSince === undefined || until === undefined || now === undefined ||
+      until <= stateSince || now >= until) return;
+  const p = 1 - 4 * (until - now) / (until - stateSince);
+  if (p <= 0) return;
+  const pose = (item.picture === 2 ? key.replace('/', '-dread/') : key) + '_tell';
+  const cut = frameInfo(pose);
+  if (!cut) return;
+  const scale = length / Math.max(cut.h, cut.w / 1.3);
+  const quiet = item.flags & FLAG.reduceMotion;
+  const lift = quiet ? .38 : .18 + .98 * (1 - ease(p));
+  sink.picture(pose, item.x, item.y - length * lift, item.facing * cut.w * scale, cut.h * scale,
+    0, 0xffffff, quiet ? 1 : ease(4*p), cut.ax, cut.ay);
+}
 
 // Lower canvas: reach, downstroke, bottom flex. Raised: sweep back,
 // lift, high pause. The tail and claws follow less than the wing tips.

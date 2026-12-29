@@ -9,7 +9,7 @@ import { sentinelLanding, sentinelRelease } from './dive-la8';
 import { rocChickLanding } from './dive-la4';
 import { lancerDust } from './ram-field';
 import { drakeLanding } from './dive-la6';
-import { wyvernDrop } from './dive-la5';
+import { matriarchDescent, wyvernDrop } from './dive-la5';
 import { owlLanding } from './dive-la2';
 import { mosquitoLanding } from './dive-la3';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
@@ -281,6 +281,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     const share = (full + (rows[0]!.h - full) * t) / edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
+    if (item.look === 'enemy_la5_crag_wyvern_matriarch') matriarchDescent(item, sink, key, bodyLength);
     // Foldwing and both legs of Four-Eye Cross Dive clear the field between
     // the high V and the talons-first descent. Keep the shadow on the ground.
     if (item.look === 'enemy_la2_hollowmoon_owl' &&
