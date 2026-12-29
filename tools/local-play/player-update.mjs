@@ -34,6 +34,7 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress, discardAnd
       const current = gameFile(await page.text());
       if (!current || current === original) return;
       const notice = document.createElement('aside');
+      notice.id = 'player-update';
       notice.style.cssText = 'position:fixed;z-index:100;top:3vh;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(38rem,94vw);max-height:94vh;overflow:auto;display:flex;flex-wrap:wrap;gap:10px;padding:1rem;background:#201d1c;color:#f2e3c6;border:3px double #c79b59;box-shadow:0 8px 40px #000a;font:17px/1.35 Vollkorn,serif';
       const advice = document.createElement('p');
       advice.setAttribute('role', 'alert');
@@ -108,12 +109,16 @@ export function playerUpdate(list, phaseNow, unsaved, exportProgress, discardAnd
           : 'Reloading will lose unsaved progress. Use Export progress to download a .txt file or copy the code. Neither includes a ride.';
         return { ready, code, phase };
       }
+      function back(keyboard) {
+        if (pending === null) close();
+        else { present(); if (keyboard) reload.focus(); }
+      }
+      notice.addEventListener('controllerback', () => back(false));
       notice.addEventListener('keydown', event => {
         event.stopPropagation();
         if (event.key === 'Escape') {
           event.preventDefault();
-          if (pending === null) close();
-          else { present(); reload.focus(); }
+          back(true);
         }
       });
       present();

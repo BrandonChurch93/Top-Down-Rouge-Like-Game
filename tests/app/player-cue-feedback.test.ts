@@ -43,6 +43,20 @@ it('keeps loaded music and counts only the first occurrence of each known ID per
   }
 });
 
+it('explains the supported formats when a valid cue ID has an unsupported extension', () => {
+  const { stop, drop, notice } = player();
+  try {
+    const file = new File([], 'S027.aac');
+    const read = vi.spyOn(file, 'arrayBuffer');
+    drop(file);
+    expect(read).not.toHaveBeenCalled();
+    expect(notice()).toMatch(/^1 unknown.*S027.*MP3.*WAV.*M4A.*OGG.*FLAC.*This tab only/);
+    expect(notice()).not.toContain(file.name);
+  } finally {
+    stop();
+  }
+});
+
 it('replaces acceptance with private retry guidance when requested music fails to decode', async () => {
   const { door, decodeAudioData, stop, drop, notice } = player();
   decodeAudioData.mockRejectedValueOnce(new Error('private decoder detail'));
@@ -55,8 +69,12 @@ it('replaces acceptance with private retry guidance when requested music fails t
     await vi.waitFor(() => expect(door.localCues!.tracks.has('S027')).toBe(false));
     expect(decodeAudioData).toHaveBeenCalledOnce();
     expect(door.engine!.has('S027')).toBe(false);
-    expect(notice()).toMatch(/could not play.*drop.*again.*this tab only/i);
+    expect(notice()).toMatch(/could not play.*drop.*same cue ID.*this tab only/i);
     expect(notice()).not.toMatch(/accepted|S027|private/i);
+    drop(new File([], 'S027.mp3'));
+    expect(notice()).toBe('1 accepted · This tab only');
+    await vi.waitFor(() => expect(door.engine!.sounding('S027')).toBe(true));
+    expect(decodeAudioData).toHaveBeenCalledTimes(2);
   } finally {
     stop();
   }

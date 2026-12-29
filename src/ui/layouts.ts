@@ -121,6 +121,8 @@ export interface LayoutElement {
    * (src/ui/binders/level_up.ts `wearFrame`); told on to the piece by src/ui/compose.ts.
    */
   wears?: string;
+  /** Only catalogue tiles in the Outfitter; recomputed when a look is equipped. */
+  outfitTile?: 'worn' | 'spare';
   /** On the mounted figure only, never the catalogue tiles. */
   starter?: string;
   hidePlume?: boolean;

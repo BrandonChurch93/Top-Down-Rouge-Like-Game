@@ -3478,7 +3478,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     const riding = ground() === 'ride';
     // The shoulders are the tabs' on every screen that holds tabs (src/app/inputs/intents.ts `tabbed`: GAME-PLAN-settings.md l.288, l.294, l.296, l.297).
-    const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
+    // Read Back as a menu action while the update notice owns it, even
+    // over live play where that same button would otherwise pause.
+    const update = document.getElementById('player-update');
+    if (update && (padChanged || document.hidden || !document.hasFocus())) pad.forget();
+    const updateBack = update && found.buttons[fixedPlaces(core.bindings().prompts).back]?.pressed;
+    const read = pad.read(found, riding && !updateBack, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
+    if (update && updateBack) {
+      for (const place of read.lifted) lifts.drop(padSource(place));
+      if (read.intents.some(i => i.kind === 'back')) update.dispatchEvent(new Event('controllerback'));
+      return;
+    }
     padAim = read.aim;
     padLean = read.steer;
     // THE PRESS THAT PUTS CONTROLLER LOST AWAY IS THE ONLY ONE OF ITS READING (row O4508; exact-rules l.193, I5):
@@ -5173,7 +5183,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   // Blur can pause the ride before visibilitychange/pagehide. Later notices
   // must not erase the live contacts or pick up new contacts from the menu.
-  const releaseForFocusLoss = () => letGo(liveHead() ? true : 'retain');
+  const releaseForFocusLoss = () => {
+    if (document.getElementById('player-update')) pad.forget();
+    letGo(liveHead() ? true : 'retain');
+  };
   const onBlur = caught((): void => { releaseForFocusLoss(); core.focusLost(); });
   /**
    * The game went out of sight (the page hidden or put away, the phone's pause): the held input goes, the

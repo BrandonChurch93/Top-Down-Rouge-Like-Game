@@ -70,10 +70,10 @@ try {
   };
   const checkScope = async () => {
     const note = await dialog.locator('#manual-code-help').innerText();
-    assert.match(note, /keeps campaign progress, but not an unfinished ride/);
+    assert.match(note, /code and \.txt file.*campaign progress, not an unfinished ride/);
     assert.match(note, /gear on the title screen → Save → Import Save Code/);
     assert.match(note, /Importing replaces the save on this device/);
-    assert.match(note, /Keep the code private/);
+    assert.match(note, /Keep both private/);
     assert.equal(await dialog.evaluate(el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth), true);
     return note;
   };
