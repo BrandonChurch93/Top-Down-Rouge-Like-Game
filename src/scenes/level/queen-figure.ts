@@ -18,6 +18,7 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
   // the bow through both sweeps so neither launch reads as a new caster.
   let bow = 0;
   let offer = 0;
+  let fold = 0;
   if (card === 'G2' || card === 'G5') {
     const { step, from, until } = state.boss.own;
     const t = typeof from === 'number' && typeof until === 'number' && until > from
@@ -28,7 +29,12 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
     };
     // No cast from either reflection. G2 holds still through the lock
     // and bows late. G5 offers the hand on the second wind-up key.
-    if (it.flags & FLAG.reduceMotion) offer = card === 'G5' ? 1 : 0;
+    // A hit on the real Queen does not kill a reflection. Keep the
+    // late bow and fold it into the waist as Mirror Court winds down.
+    if (card === 'G2' && step === 'recovery') {
+      fold = ease(t);
+      if (!(it.flags & FLAG.reduceMotion)) bow = 1;
+    } else if (it.flags & FLAG.reduceMotion) offer = card === 'G5' ? 1 : 0;
     else {
       if (step === 'strike') bow = ease(card === 'G2' ? 3 * t - 1.5 : 2 * t);
       if (step === 'recovery') bow = 1 - ease(t);
@@ -47,8 +53,10 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
   const out = Object.create(sink) as PictureSink;
   out.picture = (key, x, y, w, h, rot, _tint, alpha, ax = .5, ay = 1) => {
     // Foreshorten around the faded waist, not the missing feet.
-    y += (0.56 - ay) * h * .42 * bow;
-    h *= 1 - .42 * bow;
+    const flatten = (.42 + .53 * fold) * bow;
+    y += (0.56 - ay) * h * flatten;
+    h *= 1 - flatten;
+    alpha *= 1 - fold;
     x += w * .12 * bow;
     // On the approved standing cut the wand sits left of the ribs and
     // the mirror beyond the right sleeve. Mirror the crop with the art.
