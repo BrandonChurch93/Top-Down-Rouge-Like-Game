@@ -127,7 +127,7 @@ export function updateMutation(state: State, ctx: Ctx): void {
 }
 
 /** The core of a recipe: makes a ready recipe in the build handed to it, in place, and returns what is to be told. `now` is the tick a fusion's slot joins on. */
-function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
+function makeRecipe(build: Build, now: Tick, recipe: Recipe, shapes?: State['shapes']): SimEventBody[] {
   const ready = readyIn(build).find((r) => r.into === recipe.into && r.kind === recipe.kind);
   if (!ready) throw new Error(`The recipe ${recipe.into} is not ready`);
   if (ready.kind === 'evolve') {
@@ -229,6 +229,13 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   }
   build.weapons[at[0]!] = fused;
   build.weapons.splice(at[1]!, 1);
+  // A queued hand can freeze the Collect checkpoint before weapons tick again.
+  // Resume restarts cooldowns by slot, so move both parents' casts to the fusion
+  // and shift later owners with the splice. Keep each cast's weapon and ID.
+  if (shapes) for (const shape of shapes) {
+    if (shape.slot === at[1]) shape.slot = at[0]!;
+    else if (shape.slot > at[1]!) shape.slot--;
+  }
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
   // so the two ids are added here.
   for (const p of ready.from) if (!build.closed.includes(p)) build.closed.push(p);
@@ -247,7 +254,7 @@ export function recipeAfter(build: Build, now: Tick, recipe: Recipe): BuildAfter
 
 /** For the chests: make a ready recipe. The caller (index.ts) rebuilds after it. */
 export function applyRecipe(state: State, ctx: Ctx, recipe: Recipe): void {
-  for (const event of makeRecipe(state.build, state.clock.tick, recipe)) ctx.emit(event);
+  for (const event of makeRecipe(state.build, state.clock.tick, recipe, state.shapes)) ctx.emit(event);
   if (recipe.into === 'evolved_pestilence') carryCurses(state, carried(state.build, 'blight_curse')!);
   if (state.stats.firstEvolutionTick < 0) state.stats.firstEvolutionTick = state.clock.tick;
 }
