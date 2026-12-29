@@ -3,27 +3,48 @@ import { settingNumber } from '../data/settings';
 import { drumLanding, LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
 import { chord } from '../sim/boss/role';
 import { stepHz } from '../sim/contract/ticks';
-import type { BossFight } from '../sim/contract/index';
+import { RIDER_PASSING, solidGap, type BossFight, type State } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
 export type LooseDrum = {
   x: number; y: number; length: number; angle: number;
   rolling: { x: number; y: number } | null;
+  guide?: { x: number; y: number; angle: number };
 }[];
 
 /** Only the signature knows whether the rider has approached a side.
  * Its axis is fixed even if the rider leaves or pushes from the other side. */
-export function looseDrum(fight: BossFight): LooseDrum | undefined {
+export function looseDrum(fight: BossFight, state?: State): LooseDrum | undefined {
   if (fight.stage !== 'fight' || !fight.ring || !fight.own[LOOSE_DRUM_KEY]) return;
   const cues: LooseDrum = [];
   for (const drum of looseDrumOwn(fight).drums) {
     if (!drum.shown) continue;
     const angle = drum.rollsX ? 0 : Math.PI / 2;
     const line = chord(fight.ring, drum, angle);
-    cues.push({
+    const cue: LooseDrum[number] = {
       x: (line.x0 + line.x1) / 2, y: (line.y0 + line.y1) / 2, length: line.length, angle,
       rolling: drum.way === 0 ? null : { x: drum.x, y: drum.y },
-    });
+    };
+    cues.push(cue);
+    // The rider's aim can point back along the same gold line. Show the
+    // push away from the approached side, then follow only the locked roll.
+    let way = drum.way;
+    const half = settingNumber('titan.drum_across_L') / 2;
+    if (!way && state) {
+      const barrier = state.field.barriers?.find(b => b.id === drum.solid);
+      if (!barrier || barrier.passing?.includes(RIDER_PASSING)) continue;
+      const pos = state.rider.pos;
+      const dx = drum.x - pos.x, dy = drum.y - pos.y;
+      const along = drum.rollsX ? dx : dy, across = drum.rollsX ? dy : dx;
+      if (Math.abs(across) <= settingNumber('titan.drum_long_L') / 2 &&
+          solidGap(barrier.shape, pos.x, pos.y) <= settingNumber('titan.drum_line_within_L')) way = Math.sign(along);
+    }
+    if (!way) continue;
+    const distance = half + .22;
+    const x = drum.x + (drum.rollsX ? way * distance : 0);
+    const y = drum.y + (drum.rollsX ? 0 : way * distance);
+    if (Math.hypot(x - cue.x, y - cue.y) + .18 < line.length / 2)
+      cue.guide = { x, y, angle: angle + (way < 0 ? Math.PI : 0) };
   }
   return cues.length ? cues : undefined;
 }
@@ -75,9 +96,13 @@ export function paintDrumBreak(fight: BossFight, sink: WorldSink): void {
 
 export function paintLooseDrum(cues: LooseDrum, sink: WorldSink): void {
   const stroke = Math.max(.025, 1.4 * (sink.pixelL ?? 0));
-  for (const { x, y, length, angle } of cues) {
+  for (const { x, y, length, angle, guide } of cues) {
     sink.add('box', x, y, length, 2*stroke, angle, 0x241b26, .75);
     sink.add('box', x, y, length, stroke, angle, 0xf0c266, 1);
+    if (guide) {
+      sink.add('tri', guide.x, guide.y, .34, .31, guide.angle, 0x241b26, 1);
+      sink.add('tri', guide.x, guide.y, .23, .18, guide.angle, 0xffd471, 1);
+    }
   }
   // raised.ts owns the stationary solid. On the push the field removes
   // that barrier; continue its picture, perpendicular to the roll line.
