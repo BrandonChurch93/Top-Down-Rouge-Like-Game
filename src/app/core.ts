@@ -24,7 +24,7 @@ import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
-import { CARD_TOOLS, FIRST_CARD, CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD, CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, RIDE as RIDE_LESSON, RIDE_POINT, hasSteered, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import { firstHandLesson, handLessonsAfter } from '../ui/binders/first-hand-lesson';
 import { hasBayPresenter } from './hand-bay-owner';
@@ -1139,9 +1139,13 @@ export function createCore(options: CoreOptions): Core {
    * on the next ride, and one that was never drawn (a window with no file of it, a banner over it for its whole
    * time) is not marked.
    */
-  function lessonStep(state: State): void {
+  function lessonStep(state: State, wasCovered: boolean): void {
     const { pause, overlay, end } = state.run;
-    if (ui.lesson === undefined || pause !== null || overlay !== null || end !== null) return;
+    if (ui.lesson === undefined || pause !== null || end !== null) return;
+    // I2: movement can collect the XP that opens Level Up. Finish the visible ride cue
+    // on that step, before the hand's release clears the evidence of steering.
+    if (overlay !== null && (wasCovered || overlay.kind !== 'hand' ||
+      !lessonBefore?.keys.some(key => key === RIDE_LESSON || key === RIDE_POINT) || !hasSteered(state))) return;
     const due = lessonStands(state, ui);
     // Every lesson kept in lessonBefore stood on a file the window holds: each was drawn.
     const over = lessonsOver(lessonBefore, due, () => true);
@@ -3672,7 +3676,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'));
     // The game's own Pause has ended, or the ride has: its cause is no longer the screen's (RunFacts.selfPause).
     if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
-    if (sim !== null) lessonStep(state);
+    if (sim !== null) lessonStep(state, hadOverlay !== null);
     if (sim !== null) chestLessonStep(state);
     if (sim !== null) handLessonStep(state);
     if (sim !== null) ruleStep(state, report.events);
