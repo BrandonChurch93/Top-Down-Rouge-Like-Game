@@ -11,6 +11,13 @@ export const SUN_SHADE = 'sunMirrorShade';
 // hypot(radius, lateral) + radius = reach.
 export const sunShade: WorldPainter = (item, sink) => {
   const ux = Math.cos(item.angle), uy = Math.sin(item.angle);
+  // Bridge the scallops between tangencies. Fade inward from the exact
+  // half-disc, keeping the stronger, uneven shadow off the lit side.
+  for (let i = 0; i < 6; i++) {
+    const inset = item.size * .012 * i;
+    const r = item.size - inset * 1.5;
+    sink.add('half', item.x + ux * inset, item.y + uy * inset, r, r, item.angle, 0x101112, .032);
+  }
   for (const side of [-.92, -.8, -.6, -.32, 0, .32, .6, .8, .92]) {
     const r = item.size * (1 - side * side) / 2;
     const x = item.x + ux * r - uy * side * item.size;
