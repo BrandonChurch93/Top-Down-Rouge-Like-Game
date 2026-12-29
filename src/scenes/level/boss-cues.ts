@@ -21,6 +21,7 @@ import { BREAK_THE_SQUARE_KEY, squareOwn } from '../../sim/boss/warlord-la8';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/boss/skylord-la2';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
 import { breathOwn, onBreathFlank } from '../../sim/boss/skylord-la5';
+import { dustKept } from '../../sim/boss/skylord-la7';
 import { lookFor } from '../../world/index';
 import { listAcidBackwash } from '../../world/acid-backwash';
 import { rocApproach } from '../../world/roc-downdraft';
@@ -146,6 +147,17 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la7_deaths_head_moth' && it.state === 'beat') {
+    // Search the cloud even if the rider crosses behind the landed wings.
+    // Only the next Swoop gets a fresh aim.
+    const dust = dustKept(fight);
+    const cloud = dust?.clouds.find(c => c.id === dust.lost?.cloud);
+    if (cloud) {
+      const dx = cloud.x - e.pos.x;
+      it.angle = Math.atan2(cloud.y - e.pos.y, dx);
+      it.facing = dx < 0 ? -1 : 1;
+    }
+  }
   if ((it.look === 'enemy_la1_fox_plunder_rider' || it.look === 'enemy_la7_hob_horse_thief' ||
        it.look === 'enemy_la6_ashen_tithe_rider') &&
       it.state === 'shied' && fight.own.runner) {
