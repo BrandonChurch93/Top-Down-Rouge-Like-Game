@@ -40,6 +40,23 @@ export function bossBendLA7(item: WorldItem, sink: WorldSink, key: string,
       // Each Twin lane gets a fresh tell clock and its own locked bearing.
       const twin = card === 'B4';
       if (tell) {
+        // The standing stone can stop the first charge without a stun.
+        // Only the next committed lane gets the wide turn. The chain hangs
+        // from the high fist on the right of the Dread tell cut (320 × 304).
+        if (twin && item.run === 1 && key.startsWith('field-la7-dread/')) {
+          const turn = ease((p - .08) / .62);
+          const sweep = Math.sin(turn * 2 * Math.PI);
+          const lift = Math.sin(turn * Math.PI) ** 2;
+          const points = [];
+          for (const v of [0, .12, .4, .68, 1]) {
+            for (const u of [0, .52, .71, .85, 1]) {
+              const chain = ease((u - .52) / .19) * ease((v - .12) / .56);
+              points.push({ u, v, du: chain * (.1 * sweep + .12 * lift), dv: -.19 * chain * lift });
+            }
+          }
+          return { ...bend(.18, .76, -.14 * aim * load - .075 * sweep,
+            .18 * ease(p / .34) - .13 * lift), pins: { columns: 5, points } };
+        }
         const wind = twin ? Math.sin(2 * Math.PI * load) : 0;
         return bend(.18, .76, .115 * wind - .12 * aim * load,
           .18 * ease(p / .34) - (twin ? .105 * Math.sin(Math.PI * load) : 0));
