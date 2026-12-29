@@ -39,8 +39,17 @@ it('uses packed MU7 cuts at the moving thigh, not the horse pivot or saddle', ()
   const [, x, y] = thigh('ride-mount_gryphon', 'rear-2', 3, [65, 11, 101, 53, 24, 138, 28, 91]);
   expect(x >= 34 && x <= 46 && y >= 98 && y <= 111).toBe(true);
   // At full extension the Hart's leg folds back behind the blanket.
-  const [, hx, hy] = thigh('ride-mount_ninth', 'gallop-5', 3, [96, 46, 75, 119, 9, 95, 31, 70]);
+  const [, hx, hy] = thigh('ride-mount_ninth', 'gallop-5', 2, [96, 46, 75, 119, 9, 95, 31, 70]);
   expect(hx >= 17 && hx <= 24 && hy >= 71 && hy <= 80).toBe(true);
+});
+
+it('carries Blightborn below the White Hart’s blanket at full extension', () => {
+  const cuts = paint('ride-mount_ninth', 'gallop-5', 3, [96, 46, 75, 119, 9, 95, 31, 70]);
+  const skin = 'mount-destrier/blight-3-horse-halt-1';
+  expect(cuts.map(([name, x, y]) => [name, x, y])).toEqual([
+    ['fx-rings/spark', 98, 47], ['fx-rings/spark', 98, 47],
+    [skin, 24, 84], [skin, 24, 84], [skin, 69, 82],
+  ]);
 });
 
 it('keeps the Boar cheek and thigh distinct from the Drake’s three scale beds at Blightborn', () => {

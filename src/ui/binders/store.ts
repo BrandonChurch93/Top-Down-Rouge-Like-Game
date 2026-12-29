@@ -155,7 +155,7 @@ export const holdsNew = (account: Pick<Kept, 'fresh' | 'revealed'>): boolean => 
  * that." The app takes the thing's id out of the account's list of the new (src/app/save/account.ts, `fresh`:
  * "who shows a thing takes its id out"; src/app/core.ts, `done`), so the tab's NEW and Main's entry clear
  * when nothing under them is new (LR430 (3)). The deed is `{ type: SEEN_NEW, thing }`.
- * The page also reports whole tiles after paint, without picking them (Core.storeShown).
+ * The page also reports whole tiles after paint, without picking them (Core.tilesShown).
  */
 export const SEEN_NEW = 'seen_new';
 /**
