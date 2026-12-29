@@ -15,6 +15,7 @@ import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs'; import { BOX_WORD, TEST_WORD, boxesAtCut, dangerRule, dangerWords, heldAtCut } from './lib/danger.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
+import { appendKeepRescue } from './keep-rescue.mjs';
 import { PICTURES, buildPictures, checkPictures, writePictures } from './pictures.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -545,6 +546,8 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
     json.originals = Object.fromEntries(Object.entries(json.originals).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
     json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
+    const rescue = appendKeepRescue(json, file => files.get(file));
+    if (rescue) files.set(rescue.file, rescue.bytes);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
     for (const sh of json.sheets) sizesOfOthers.set(`${sh.width}x${sh.height}`, name);
     packs.set(name, { files, json });

@@ -314,6 +314,14 @@
    "bytes": 334936,
    "sha256": "60d641556a0c23a4a78456ad2a1970f27e06fc21c20e0aeb44451363f829ad04",
    "group": "body-la1-warhorn-herald-tougher"
+  },
+  {
+   "file": "la1-39.webp",
+   "width": 324,
+   "height": 336,
+   "bytes": 167442,
+   "sha256": "80cf27e76c89e0947fc111841ebf2cfdb246474b779c9ec842105ab03bf75add",
+   "group": "keep-rescue"
   }
  ],
  "parts": {
@@ -622,6 +630,11 @@
    "unitL": 36,
    "setting": "courtyard_size_L",
    "pxPerL": 98.527778
+  },
+  "rescue-la1": {
+   "sizeL": 1.85,
+   "pxPerL": 67.00342328,
+   "edge": "baked"
   }
  },
  "frames": {
@@ -37619,6 +37632,230 @@
     "assets-src/walls-la1/original/wall_run_top_t1.png"
    ],
    "lies": "flat"
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/rest-1": {
+   "sheet": 39,
+   "x": 1,
+   "y": 1,
+   "w": 78,
+   "h": 124,
+   "wL": 1.163477,
+   "hL": 1.85,
+   "ax": 0.518634,
+   "ay": 0.994141,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_rest.png"
+   ]
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/smash-tell-3": {
+   "sheet": 39,
+   "x": 81,
+   "y": 1,
+   "w": 55,
+   "h": 205,
+   "wL": 0.820215,
+   "hL": 3.060449,
+   "ax": 0.502203,
+   "ay": 0.997639,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_smash.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/cleave-tell-4": {
+   "sheet": 39,
+   "x": 138,
+   "y": 1,
+   "w": 90,
+   "h": 103,
+   "wL": 1.339171,
+   "hL": 1.530481,
+   "ax": 0.485175,
+   "ay": 0.992925,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png"
+   ]
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/charge-strike-1": {
+   "sheet": 39,
+   "x": 138,
+   "y": 106,
+   "w": 118,
+   "h": 102,
+   "wL": 1.763281,
+   "hL": 1.524805,
+   "ax": 0.415984,
+   "ay": 0.992891,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t8_chargestrike.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/rally-tell-4": {
+   "sheet": 39,
+   "x": 230,
+   "y": 1,
+   "w": 82,
+   "h": 98,
+   "wL": 1.230882,
+   "hL": 1.461898,
+   "ax": 0.604106,
+   "ay": 0.995062,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png"
+   ]
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/smash-strike-1": {
+   "sheet": 39,
+   "x": 1,
+   "y": 127,
+   "w": 75,
+   "h": 95,
+   "wL": 1.120117,
+   "hL": 1.423633,
+   "ax": 0.354839,
+   "ay": 0.994924,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_smash.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/idle-1": {
+   "sheet": 39,
+   "x": 78,
+   "y": 210,
+   "w": 67,
+   "h": 86,
+   "wL": 1.007086,
+   "hL": 1.285027,
+   "ax": 0.530466,
+   "ay": 0.994382,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t2_idle.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/rally-strike-1": {
+   "sheet": 39,
+   "x": 147,
+   "y": 210,
+   "w": 73,
+   "h": 86,
+   "wL": 1.090107,
+   "hL": 1.292246,
+   "ax": 0.476821,
+   "ay": 0.99162,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t3_rallystrike.png"
+   ]
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/charge-tell-4": {
+   "sheet": 39,
+   "x": 222,
+   "y": 210,
+   "w": 97,
+   "h": 73,
+   "wL": 1.445313,
+   "hL": 1.091211,
+   "ax": 0.3475,
+   "ay": 0.993377,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_chargetell.png"
+   ]
+  },
+  "rescue-la1/body-la1-siege-breaker-ogre/death-3": {
+   "sheet": 39,
+   "x": 222,
+   "y": 285,
+   "w": 96,
+   "h": 50,
+   "wL": 1.427246,
+   "hL": 0.740723,
+   "ax": 0.498734,
+   "ay": 0.985366,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_death.png"
+   ]
+  },
+  "rescue-la1/body-la1-gargoyle-hound/move-1": {
+   "sheet": 39,
+   "x": 258,
+   "y": 101,
+   "w": 62,
+   "h": 35,
+   "wL": 0.696175,
+   "hL": 0.396539,
+   "ax": 0.569597,
+   "ay": 0.974277,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_move.png"
+   ]
+  },
+  "rescue-la1/body-la1-gargoyle-hound/death-3": {
+   "sheet": 39,
+   "x": 258,
+   "y": 138,
+   "w": 65,
+   "h": 24,
+   "wL": 0.728051,
+   "hL": 0.27541,
+   "ax": 0.530648,
+   "ay": 0.962963,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_death.png"
+   ]
+  },
+  "rescue-la1/body-la1-gargoyle-hound/strike-1": {
+   "sheet": 39,
+   "x": 258,
+   "y": 164,
+   "w": 63,
+   "h": 35,
+   "wL": 0.7051,
+   "hL": 0.388889,
+   "ax": 0.54792,
+   "ay": 0.97377,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t2_strike.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/cleave-strike-1": {
+   "sheet": 39,
+   "x": 1,
+   "y": 224,
+   "w": 75,
+   "h": 83,
+   "wL": 1.129813,
+   "hL": 1.234492,
+   "ax": 0.498403,
+   "ay": 0.994152,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png"
+   ]
+  },
+  "rescue-la1/body-la1-ironclad-captain/death-4": {
+   "sheet": 39,
+   "x": 78,
+   "y": 298,
+   "w": 98,
+   "h": 37,
+   "wL": 1.461898,
+   "hL": 0.563102,
+   "ax": 0.45679,
+   "ay": 0.762821,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t1_death.png"
+   ]
+  },
+  "rescue-la1/body-la1-gargoyle-hound/windup-3": {
+   "sheet": 39,
+   "x": 1,
+   "y": 309,
+   "w": 63,
+   "h": 24,
+   "wL": 0.70255,
+   "hL": 0.274135,
+   "ax": 0.566243,
+   "ay": 0.95814,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t17_windup.png"
+   ]
   }
  },
  "looks": [
@@ -43060,7 +43297,16 @@
     38
    ],
    "memoryBytes": 1141504
+  },
+  "keep-rescue": {
+   "parts": [
+    "rescue-la1"
+   ],
+   "sheets": [
+    39
+   ],
+   "memoryBytes": 435456
   }
  },
- "memoryBytes": 201067088
+ "memoryBytes": 201502544
 }
