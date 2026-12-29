@@ -8413,11 +8413,15 @@ export class SceneModel {
       // Clear the split point and each fan's common origin as the shots
       // pass. The Hydra's reserved landing disk is separate from its ray.
       const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
+      // Reflected Pursuit has two independently travelling fronts. Neither
+      // the bow nor the mirror stays dangerous after its arrow passes.
+      const sunArrow = fanOwner === 'enemy_la4_jackal_sun_archer' ||
+        (h.card === 'M2' && this.shotBy.of(h.id) === 'enemy_la4_jackal_sun_archer');
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
+           sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
