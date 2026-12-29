@@ -174,7 +174,7 @@ export const ANEW = 'anewFrom';
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
  * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
-export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
+export function cycle(f: Fire, rowSeconds: number, ready: boolean | (() => boolean) = true, named: WeaponBeat | null = 'fire'): boolean {
   // All awards at a frozen chest tick have now settled.
   delete f.own['cooldownBasis'];
   // O158, clause 6 (resumed.ts): a take-up from the store wrote its tick under ANEW where a shape of this
@@ -185,7 +185,7 @@ export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBe
     f.own['nextAt'] = anew + f.ctx.ticks(periodS(f, rowSeconds));
   }
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
-  if (f.now < next || !ready) {
+  if (f.now < next || !(typeof ready === 'function' ? ready() : ready)) {
     f.own['nextAt'] = next;
     return false;
   }
@@ -512,6 +512,17 @@ export function densestSpot(f: Fire, radius: number, skipSpots: readonly Vec[] =
     }
   }
   return best?.spot;
+}
+
+// The grid is only needed when a cast can start. Let cycle resolve resumed
+// cooldowns first, and keep retrying on every ready tick if the grid is empty.
+export function densestCast(f: Fire, cooldown: number, radius: number): Vec | undefined {
+  let spot: Vec | undefined;
+  cycle(f, cooldown, () => {
+    spot = densestSpot(f, radius);
+    return spot !== undefined;
+  });
+  return spot;
 }
 
 /**

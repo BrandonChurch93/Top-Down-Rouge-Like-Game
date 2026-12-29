@@ -9,7 +9,7 @@
 import { atan2, cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
 import {
-  addBurn, animScale, beat, cycle, densestSpot, facingAngle, foes, hit, inCircle, nameOf, num, ownList, periodS,
+  addBurn, animScale, beat, densestCast, densestSpot, facingAngle, foes, hit, inCircle, nameOf, num, ownList, periodS,
   push, row, rowFlag, rowHas, show, spotsNear, strikeProps, TURN,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -144,8 +144,8 @@ function tick(f: Fire): void {
   const radius = sized(f, row(f, 'radius_L'));
   const blasts = ownList<Blast>(f.own, 'blasts');
   // PICK (WPN l.128): the spot is chosen as the cast starts, the tick the cooldown is over. To undo: the tick `densestSpot` is asked on.
-  const spot = densestSpot(f, radius);
-  if (cycle(f, cooldown, spot !== undefined) && spot) {
+  const spot = densestCast(f, cooldown, radius);
+  if (spot) {
     const scale = animScale(periodS(f, cooldown), num('w_fireball_anim_s'));
     const landsAt = f.now + f.ctx.ticks(num('w_fireball_windup_s') * scale) + f.ctx.ticks(num('w_fireball_lob_s') / f.d.flightSpeedMult);
     const share = f.d.more['quiverHitShare'] ?? 1;

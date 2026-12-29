@@ -8,7 +8,7 @@
 import { atan2 } from '../../core/math';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addRot, beat, byNearThenOld, cycle, densestSpot, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
+  addRot, beat, byNearThenOld, densestCast, densestSpot, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
   show, spotsNear, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -53,8 +53,8 @@ function tick(f: Fire): void {
   const pools = ownList<Pool>(f.own, 'pools');
   // PICK (BALANCE-weapons.md l.141, l.968): the spots are chosen as the cast starts, the tick the cooldown
   // is over (as the Fireball's, fireball.ts). To undo: call `spots` on the tick `openAt`, where the pools open, not in the `cycle` branch.
-  const first = densestSpot(f, radius);
-  if (cycle(f, row(f, 'cooldown_s'), first !== undefined) && first) {
+  const first = densestCast(f, row(f, 'cooldown_s'), radius);
+  if (first) {
     // "A pool bubbles for 0.30 s ... then ticks every 0.50 s for its life" (l.141). "Attack speed shortens
     // the cast cooldown only" (l.968): the bubbling is not scaled. "Duration lengthens life" (l.968).
     const openAt = f.now + f.ctx.ticks(num('w_mire_windup_s'));
