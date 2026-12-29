@@ -10,13 +10,13 @@ import { thornOwn } from '../../../src/sim/boss/marksman-la2';
 import { bossBody, bossFixture, enter, rideTo, tick } from '../../sim/boss/helpers';
 import { at } from '../../sim/boss/role-helpers';
 
-it('yanks the upper limb on the cut without canceling the remaining shots', ({ onTestFinished }) => {
+it.for([1, 6] as const)('yanks every upper limb on the cut without canceling the remaining shots in LA2.%i', (level, { onTestFinished }) => {
   const land = pack as unknown as PackJson;
   hold(land);
   onTestFinished(() => drop(land));
-  const f = bossFixture({ level: 'LA2.1' });
+  const f = bossFixture({ level: `LA2.${level}` });
   const { state } = f;
-  enter(f, levels[1]!.levels[0]!.fights.findIndex(row => row.cardName === 'Briar Huntmistress'));
+  enter(f, levels[1]!.levels[level-1]!.fights.findIndex(row => row.cardName === 'Briar Huntmistress'));
   const fight = state.boss!, ring = fight.ring!, model = new SceneModel();
   const body = bossBody(f);
   body.pos = at(ring, 2/3, ring.r/2);
@@ -39,15 +39,18 @@ it('yanks the upper limb on the cut without canceling the remaining shots', ({ o
     model.tick(state, []);
     const bow = model.list(state, 0).find(o => o.kind === 'enemy' && o.id === fight.enemyId)!;
     const { sink } = recorder(0, state.clock.tick);
-    let dropAtTip = 0;
+    let dropAtTip = 0, innerDrop = 0;
     sink.picture = (key, _x, _y, _w, _h, _rot, _tint, _alpha, _ax, _ay, _add, _cut, bend) => {
-      if (key.endsWith('briar_huntmistress_strike'))
+      if (key.endsWith('briar_huntmistress_strike')) {
         dropAtTip = bend?.pins?.points.find(p => p.u === 119/199 && p.v === 0)?.dv ?? 0;
+        innerDrop = bend?.pins?.points.find(p => p.u === 89/199 && p.v === 0)?.dv ?? 0;
+      }
     };
     layItem(bow, sink);
     if (vine.earned) {
       expect(fight.open).toBe(false);
       expect(dropAtTip).toBeGreaterThan(0);
+      if (level === 6) expect(innerDrop).toBe(dropAtTip);
       cut = true;
     } else expect(dropAtTip).toBe(0);
   }

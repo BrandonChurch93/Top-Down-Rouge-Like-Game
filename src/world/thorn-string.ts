@@ -59,7 +59,7 @@ export function thornString(state: Pick<State, 'boss' | 'clock' | 'hazards'>, si
     }
     return;
   }
-  if (vine.tether ? now >= vine.until : !vine.snap) return;
+  if (now >= vine.until) return;
   const [a, b] = vine.stakes;
   if (!a || !b) return;
   const dx = b.x - a.x, dy = b.y - a.y;
