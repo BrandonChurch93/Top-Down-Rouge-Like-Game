@@ -189,17 +189,16 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
   // boss-cards/LA1-borderland-keep.md l.206), and the effects painter's spray of a body of stone is grit and dust, never
   // blood (src/world/effects/index.ts, STONE); the others' cards name elements that are not painted
   const body: BigBody = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_HOUND_PART ? true : undefined };
-  if (part === GIANT_LEECH_PART) return {
-    ...body,
-    poseAt: (at, now) => leechCrouch(bigPoseAt(clips, at, now), at, now),
-  };
-  if (part !== GIANT_WHEEL_PART) return body;
+  const leech = part === GIANT_LEECH_PART;
+  if (!leech && part !== GIANT_WHEEL_PART) return body;
   return {
     ...body,
     poseAt(at, now) {
-      // The ring can cut a roll short. Fit drive, travel and skid to that lane instead
-      // of starting partway through the clip; keep recoil on the real clock.
-      if (at.state === 'strike' && at.deadAt === undefined && at.stateSince !== undefined && at.until !== undefined) {
+      // A rim-shortened G2 can otherwise skip the Leech's lane-specific
+      // jaw strike entirely. Fit the keys to the run, not the recoil clock.
+      if (leech && at.state === 'crouch') return leechCrouch(bigPoseAt(clips, at, now), at, now);
+      if ((!leech || at.card === 'G2') && at.state === 'strike' && at.deadAt === undefined &&
+          at.stateSince !== undefined && at.until !== undefined) {
         const span = at.until - at.stateSince, full = attackOf(clips, at.card)?.strike.ticks;
         if (full !== undefined && span > 0 && span < full) {
           return bigPoseAt(clips, { ...at, until: now + (at.until - now) * full / span }, now);
