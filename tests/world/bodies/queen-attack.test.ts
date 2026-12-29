@@ -1,10 +1,56 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { queenAttack } from '../../../src/world/bodies/queen-attack';
 import { lordHitLA7 } from '../../../src/world/bodies/lord-hit-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordBody, lordFixture, own, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('swings the packed Last Court pleats only on the real Queen at each launch', ({ onTestFinished }) => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const f = lordFixture({ land: 7 });
+  const boss = enter(f);
+  toPhase(f, 3);
+  toTell(f, 'G8', () => inRange(f));
+  const cut = 'field-la7/enemy_la7_the_gloaming_queen_phase3_';
+  const draw = (face: number, pale?: number) => {
+    const act = boss.act!;
+    const { sink, parts } = recorder(0, f.state.clock.tick);
+    const tips: number[] = [];
+    const out: typeof sink & Pick<PictureSink, 'part'> = { ...sink,
+      part(key, x, y, sx, sy, turn, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+        expect(key).toBe(cut + 'tell');
+        expect([x0,x1].map(u => Math.round(206 * (ax! + (u-x)/sx))).sort((a,b) => a-b)).toEqual([6,66]);
+        expect([y0,y1].map(v => Math.round(320 * (ay! + (v-y)/sy)))).toEqual([114,151]);
+        tips.push(Math.round(-56 * sx / 206 * Math.cos(turn)));
+      },
+    };
+    queenAttack(item('enemy', { picture: 3, state: act.state, card: act.card, pale,
+      stateSince: act.since, until: act.until }), out, cut + act.state, 0, 0, face*206, 320, 0);
+    expect(parts.some(p => p.colour === 0x22505a)).toBe(false);
+    return tips;
+  };
+  expect(draw(1)).toHaveLength(2);
+  const seen = new Set();
+  untilStep(f, 'strike', 'G8');
+  while (own(f).step === 'strike') {
+    const beat = hazards(f).find(h => h.phase === 'live' && h.card === 'G8')?.own['part'] ?? 'gap';
+    if (!seen.has(beat)) {
+      seen.add(beat);
+      const tips = [beat === 'first' ? -52 : -16, beat === 'second' ? 52 : 16];
+      expect(draw(1)).toEqual(tips);
+      expect(draw(-1)).toEqual(tips.map(x => -x));
+      expect(draw(1, .5)).toEqual([]);
+    }
+    tick(f);
+  }
+  expect([...seen]).toEqual(['first', 'gap', 'second']);
+});
 
 it('pins the Queen’s wand, wrists and mirror to their own hit rows after mirror and lean', () => {
   const look = 'enemy_la7_the_gloaming_queen';
