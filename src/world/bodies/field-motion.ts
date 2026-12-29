@@ -416,6 +416,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const flight = free && orbit ? wingBeat(item, now) : undefined;
   let lean = 0, stretch = 1, lift = orbit ? .16 : air ? .42 : 0;
   let cycle: number | undefined, travelStride: number | undefined, idleBeat: number | undefined;
+  let walker = item;
   let fallProgress: number | undefined, lastStroke: number | undefined;
   let tierResolved = false;
   let finale = false;
@@ -531,13 +532,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     lean = quiet ? .13 : -.08*coil + .42*tip - .13*sinkIn;
     stretch = quiet ? .78 : 1 - .12*coil - .27*tip - .29*sinkIn;
   } else if (item.raiseRise !== undefined && !figure) {
-    // Ring Call's Thralls pursue before contact grace ends. Keep the rise
-    // at ground level and use the pursuit clock for their feet only.
+    // Contact grace doesn't stop pursuit. Apply the rise here, then give
+    // the stride clock and regional gait the same walking pose. Hit and
+    // freeze rendering still see the original birth state.
     key = baseKey;
     lift = 0;
     stretch = quiet ? 1 : item.raiseRise;
-    if (item.look === 'enemy_la2_briar_thrall')
-      cycle = paceCycle({ ...item, raiseRise: undefined }, now);
+    if (targetable && !quiet && (item.speed ?? 0) > 0) {
+      walker = { ...item, raiseRise: undefined };
+      cycle = paceCycle(walker, now);
+    }
   } else if (openLord) {
     // The open window starts on recovery tick zero, before the usual release
     // hold expires. These cuts share the standing phase's canvas and feet.
@@ -716,7 +720,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     ? fieldBend(item, sink, key, item.x, item.y, w, frame.h * scale * stretch * (item.rallyRise ?? 1),
       face * lean, lord, boss, elite) : undefined;
   const pace = march ?? arrival ?? (cycle === undefined ? undefined
-    : fieldPace(item, key, w, frame.h * scale * stretch, face * lean, cycle));
+    : fieldPace(walker, key, w, frame.h * scale * stretch, face * lean, cycle));
   if (!pace && travelStride !== undefined) {
     const amount = quiet ? .35 : 1;
     lean += .045 * (1 + travelStride) * amount;
