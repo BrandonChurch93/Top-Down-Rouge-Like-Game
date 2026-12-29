@@ -3,7 +3,7 @@ import type { PictureSink } from '../scenes/level/table';
 import { settingNumber } from '../data/index';
 import { RUNNER_KEY, runnerOwn } from '../sim/boss/runner';
 import { MOLTEN_TRAIL_KEY, moltenTrailOwn } from '../sim/boss/runner-la6';
-import type { State } from '../sim/contract/index';
+import { enemyById, type State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { frameInfo } from './sheets/pack';
 
@@ -54,26 +54,43 @@ export function greedTurn(state: State): Cue[] {
 
 const gold = 'field-loot/coin';
 
+// The skid can start across the ring, beyond the camera. Turn the banked
+// slots towards the open body until its own cut is in close reach.
+export function skidBearing(state: State): number | undefined {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.open || fight.pose !== 'shied' || !fight.own[MOLTEN_TRAIL_KEY]) return;
+  const target = enemyById(state, fight.enemyId)?.pos;
+  if (!target) return;
+  const dx = target.x - state.rider.pos.x, dy = target.y - state.rider.pos.y;
+  if (Math.hypot(dx, dy) > 4) return Math.atan2(dy, dx);
+}
+
 export function paintGreedTurn(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   if (it.kind !== 'prop' || it.look !== GREED_TURN || !(it.t > 0)) return;
   const need = settingNumber('tithe_rider.greed_coins');
-  const y = it.y;
+  const turn = it.state === 'shied';
   const ink = 0x241b1a, brass = 0xebbf70;
   const face = it.value > 0 && sink.part && frameInfo(gold);
   for (let i = 0; i < need; i++) {
-    const x = it.x + (i - (need - 1) / 2) * .16;
-    sink.add('diamond', x, y, .17, .17, 0, ink, 1);
+    const d = 1.5 + i * .34;
+    const x = it.x + (turn ? d * Math.cos(it.angle) : (i - (need - 1) / 2) * .16);
+    const y = it.y + (turn ? d * Math.sin(it.angle) : 0);
+    const size = turn ? .18 + i * .05 : .17;
+    sink.add('diamond', x, y, size, size, 0, ink, 1);
     // Banked slots only: a square of the top coin's face, turned inside
     // the ink diamond. Never stamp the stack or its pickup silhouette.
     if (i < it.value && sink.part && face && face.w === 40 && face.h === 32) {
-      const half = .035, scale = 2*half/8;
+      const half = turn ? size * .25 : .035, scale = 2*half/8;
       sink.part(gold, x, y, face.w*scale, face.h*scale, Math.PI/4, 0xffffff, 1,
         20/face.w, 6/face.h, false, x-half, y-half, x+half, y+half);
       continue;
     }
-    sink.add('diamond', x, y, .12, .12, 0, brass, 1);
+    const fill = turn ? size * .72 : .12;
+    sink.add('diamond', x, y, fill, fill, 0, brass, 1);
     if (i >= it.value) sink.add('diamond', x, y, .074, .074, 0, ink, 1);
   }
+  if (turn) return;
+  const y = it.y;
   sink.add('box', it.x, y + .1, .49, .063, 0, ink, .92);
   sink.add('box', it.x + .225 * (it.t - 1), y + .1, .45 * it.t, .032, 0, brass, 1);
 }
