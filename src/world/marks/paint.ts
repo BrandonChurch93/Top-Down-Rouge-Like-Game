@@ -419,6 +419,9 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     sink.add('annulus', card.x, card.y, outer, outer, 0, n.palette.core, n.coreStrength, inner / outer);
     diskHead(card, inner + w.pale / 2, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w);
   }
+  else if (live && it?.card === 'Cracked Step Plates' && card.kind === 'lane' && card.square) {
+    magmaPatch(card, spentOf(it, sink), sink, n, w);
+  }
   else if (live && it?.card === 'Resonant Chime-Staff, Chime Caller' && card.kind === 'wedge' && card.half < HALF) {
     // The veteran echo hits the entire former entrance at once. Its twin
     // crests travel over live floor; neither leaves a safe wake behind it.
@@ -820,6 +823,33 @@ export function paintPatch(card: Extract<Card, { kind: 'round' }>, spent: number
     arcLine(layer(sink, n.palette.bright, 1), card.x, card.y, at, from, to, line);
   }
   edgeLines(card, sink, n, w, accent);
+}
+
+// The rush has ended, but its full rectangle still burns. Clip the patch
+// stripes in lane coordinates; only the thin timer along the lip retreats.
+function magmaPatch(card: Extract<Card, { kind: 'lane' }>, spent: number, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  const { len, turn, reach } = laneFrame(card);
+  const length = len + 2 * reach, r = card.r;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const run = Math.hypot(PATCH.runX, PATCH.runY);
+  const dx = PATCH.runX / run, dy = -PATCH.runY / run;
+  const wide = Math.min(Math.max(n.darkL, n.darkPt * w.point) * PATCH.lineOfDark, PATCH.stepL * dy / 2);
+  const half = (r - wide * dx / 2) / dy;
+  const angle = turn - Math.atan2(dy, dx);
+  for (let mid = -half * dx; mid < length + half * dx; mid += PATCH.stepL) {
+    const a = Math.max(-half, (wide * dy / 2 - mid) / dx);
+    const b = Math.min(half, (length - wide * dy / 2 - mid) / dx);
+    if (b <= a) continue;
+    const centre = (a + b) / 2;
+    const x = mid - reach + dx * centre, y = -dy * centre;
+    sink.add('box', card.x + c*x - s*y, card.y + s*x + c*y, b-a, wide, angle, n.palette.core, n.stripeStrength);
+  }
+  const left = (length - 2 * PATCH.arcInsetL) * (1 - spent);
+  if (left <= 0) return;
+  const x = left / 2 + PATCH.arcInsetL - reach, y = PATCH.arcInsetL - r;
+  const px = card.x + c*x - s*y, py = card.y + s*x + c*y;
+  sink.add('box', px, py, left, w.pale + 2*w.surround, turn, n.edge, 1);
+  sink.add('box', px, py, left, w.pale, turn, n.palette.bright, 1);
 }
 
 // A piece between a chord and its arc is parted no deeper than this (each step leaves a quarter of the height).
