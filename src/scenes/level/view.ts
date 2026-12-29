@@ -28,7 +28,7 @@ import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
 import { fusedBand } from '../../world/fused-groove';
 import { looseDrum, paintLooseDrum } from '../../world/loose-drum';
-import { marshCounter } from '../../world/marsh-counter';
+import { marshCounter, marshVent } from '../../world/marsh-counter';
 import { paintSeraphHead, seraphHead } from '../../world/seraph-head';
 import { stepPlates } from '../../world/step-plates';
 import { venomTail } from '../../world/venom-tail';
@@ -1329,6 +1329,7 @@ export class LevelView implements LevelScene {
           bareWing(it, this.litState.boss, sink);
         } else if (!apart && it.kind === 'hazard' && !it.line && !it.edges) {
           venomTail(this.litState, it.id, sink);
+          if (it.form === 'live' && !it.seen) marshVent(this.litState, it.id, sink);
         }
       }
       if (i === 0 && layer === this.world && it.kind === 'ground' && !painted && !this.litFlat) this.drawnFloor = it.look;

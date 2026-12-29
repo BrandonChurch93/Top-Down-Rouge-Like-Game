@@ -29,6 +29,29 @@ function bubbles(sink: Ground, p: Pocket, time: number, width: number): void {
   }
 }
 
+// Only the lid with a released warning vents. The second lid has its own
+// clock, even while the first one's puff is still crossing the trench.
+export function marshVent(state: Pick<State, 'boss' | 'options' | 'clock'>, id: number, sink: Ground): void {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.own[FALSE_MOORINGS_KEY]) return;
+  const p = mooringsOwn(fight).pockets.find(pocket => pocket.id === id);
+  const now = sink.now ?? state.clock.tick;
+  if (!p || p.state !== 'vented' || now < p.liveAt || now >= p.endAt) return;
+  const still = state.options?.reduceMotion ?? (settingWord('reduce_motion') === 'on');
+  const t = still ? .45 : (now - p.liveAt) / (p.endAt - p.liveAt);
+  const alpha = 1 - t ** 3;
+  // Lift the jar gas in a short curling column inside the danger rim.
+  for (const side of [-1, 1, 0]) {
+    const x = p.x + side * radius * (.23 + .13 * t);
+    const y = p.y - radius * (side ? .17 * t : .12 + .43 * t);
+    const r = radius * (side ? .21 : .27) * (1 - .28 * t);
+    sink.add('disc', x, y, r, r, 0, 0x161312, alpha);
+    sink.add('disc', x, y, r*.88, r*.88, 0, 0x405543, alpha);
+    sink.add('disc', x, y - .12*r, r*.75, r*.72, 0, 0xb3de4c, alpha);
+    sink.add('disc', x - .24*r, y - .48*r, r*.31, r*.15, -.5, 0xf4ffce, alpha);
+  }
+}
+
 /** False Moorings (LA3): draw on the arena floor, before hazards and bodies.
  * The random turn and which lids still work belong to the fight, not the view. */
 export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock'>, sink: Ground): void {
