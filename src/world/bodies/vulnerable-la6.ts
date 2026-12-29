@@ -97,6 +97,9 @@ export function vulnerableLA6(item: WorldItem, sink: WorldSink, key: string,
   }
   switch (look) {
     case 'enemy_la6_ember_wyrm': {
+      // The vent knocks the hovering body straight down, without a dive's forward brake.
+      if (state === 'slabStagger') return bend(.15, .79, .045*rise,
+        -.18*fall + .042*pant*held - .31*rise);
       // S1 clears its card on impact. Only the open perch brakes on
       // the wing knuckles and gathers for lift; a slab vent is not a dive.
       if (state !== 'perch') return;
