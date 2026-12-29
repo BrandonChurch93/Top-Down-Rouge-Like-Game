@@ -8,6 +8,19 @@ const card = 'Dive, Flier';
 const descent = ticksOf(behaviourAttackNumber(card, 'descent_s'));
 const normal = 'field-la7/enemy_la7_gorget_moth';
 const tough = 'field-la7-tough/enemy_la7_gorget_moth';
+
+// A hit spends the disk before the marks painter sees it. The feet still
+// land, so let their strike clock carry the flat dust through touchdown.
+export function mothDust(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
+  if (item.card !== card || item.state !== 'strike' || elapsed < descent || elapsed >= duration) return;
+  const t = (elapsed - descent) / (duration - descent);
+  const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+  for (const side of [-1, 1]) {
+    sink.picture('fx-steel/dust-1', item.x + side * (.45 + .14 * spread), item.y,
+      side * .62, .25 - .08 * spread, -.09 * side, 0xffebc6, .96 * (1 - t * t), .5, .5);
+  }
+}
+
 const ease = (v: number): number => {
   const t = Math.min(1, Math.max(0, v));
   return t * t * (3 - 2 * t);

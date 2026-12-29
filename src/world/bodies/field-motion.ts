@@ -4,6 +4,7 @@ import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../cont
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
+import { mothDust } from './dive-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
@@ -534,6 +535,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
+  if (regular && item.look === 'enemy_la7_gorget_moth') mothDust(item, sink, elapsed, duration);
   if (active && item.liveBox && item.look === 'enemy_la2_dire_wolf' && frameInfo('fx-pulse/streak')) {
     // cardBox can put the long axis across the lane during takeoff.
     // Keep the pointed end at the swept rear, even on a vertical cut.
