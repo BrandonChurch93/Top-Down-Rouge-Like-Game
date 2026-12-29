@@ -1845,6 +1845,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && padThere && lastDevice === 'pad' && lay.family === 'computer'
         && (screen.id === 'land_view' || screen.id === 'loadout' || screen.id === 'victory' || screen.id === 'defeat'
           || screen.id === 'mount_won' || screen.id === 'campaign_ending'
+          || screen.id === CHEST_SCREEN || screen.id === 'evolve_fuse_choice' || screen.id === 'evolution' || screen.id === 'fusion'
           || (screen.id === 'credits' && screen.moment === 'first_viewing'))) {
       const level = screen.id === 'land_view' ? (core.view() as { level?: number } | undefined)?.level : undefined;
       laid = rideCaps(laid, screen.id, core.bindings(), focus.peek(screen, controlsNow()), level);
