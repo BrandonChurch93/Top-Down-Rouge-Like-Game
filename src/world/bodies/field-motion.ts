@@ -325,7 +325,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       : boss || reinforcement || (targetable && ambushSnap(item)) ||
         ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
-      const tellKey = key + (bareThornBow(item) && frameInfo(key + '_strike') ? '_strike' : '_tell');
+      // The rush braces the pine across the chest; a raised club warns of the slam.
+      const brace = bareThornBow(item) || ettinRushFace(item) !== undefined;
+      const tellKey = key + (brace && frameInfo(key + '_strike') ? '_strike' : '_tell');
       const cut = frameInfo(tellKey);
       if (cut && cut.w > 0 && cut.h > 0) {
         key = tellKey;
