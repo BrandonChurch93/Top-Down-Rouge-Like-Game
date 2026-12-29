@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 /** R4 Chest-Chain Whip: the caller sweeps the contact point, not the chain length. */
 export function swingLA6(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
@@ -17,8 +19,19 @@ export function swingLA6(sink: WorldSink, x: number, y: number, angle: number, s
 
   // The heavy coffer rolls slightly on the last link, with a brass lip and paired straps.
   const turn = angle + Math.PI / 2 + .34 * (t - .5);
-  const ux = Math.cos(turn) * span, uy = Math.sin(turn) * span;
   const cx = x + dx * .15, cy = y + dy * .15;
+  // Roll about the case, not the loot frame's ground anchor. A picture
+  // can't be cut, so keep the plates if even a rotated corner could clip.
+  const key = 'field-loot/chest_war';
+  const chest = frameInfo(key);
+  if (chest) {
+    const width = .52 * span, height = width * chest.hL / chest.wL;
+    if (!cutting(sink, cx, cy, Math.hypot(width, height) / 2)) {
+      sink.picture(key, cx, cy, width, height, turn, 0xffffff, 1, .5, .5);
+      return;
+    }
+  }
+  const ux = Math.cos(turn) * span, uy = Math.sin(turn) * span;
   function plate(u: number, v: number, w: number, h: number, colour: number): void {
     sink.add('box', cx + ux * u - uy * v, cy + uy * u + ux * v, w * span, h * span, turn, colour, 1);
   }
