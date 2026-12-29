@@ -2,8 +2,11 @@ import { readFileSync } from 'node:fs';
 import { expect, it, onTestFinished } from 'vitest';
 import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
 import { SceneModel } from '../../src/scenes/level/model';
+import { ANY, register, unregister } from '../../src/world/index';
+import { kegFacts } from '../../src/world/effects';
+import { kegPainter } from '../../src/world/effects/kegs';
 import { fieldPainter } from '../../src/world/bodies/field-motion';
-import { drop, hold } from '../../src/world/sheets/pack';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { trampleTheBuds } from '../../src/sim/boss/bombardier-la7';
 import { gladeBomb, lowerGreatCap } from '../../src/world/glade-bomb';
@@ -12,6 +15,53 @@ import { FLAG } from '../../src/world/sheets/words';
 import { SPORE_BUD } from '../../src/world/spore-buds';
 import { roleFixture, until } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('throws the painted cap from the resident Duchess while the phase sheet streams', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  const primary = { ...pack, frames: Object.fromEntries(Object.entries(pack.frames)
+    .filter(([, f]) => pack.sheets[f.sheet]!.file === 'field-la7.webp')) };
+  hold(primary);
+  register('burst', 'keg_lob', ANY, kegPainter('keg_lob', () => null, kegFacts));
+  onTestFinished(() => { unregister('burst', 'keg_lob', ANY); });
+  onTestFinished(() => drop(primary));
+  const sim = createSim({ ...firstRideStart(), level: 'LA7.5', firstRun: false }, 20261202, 'computer', buildModules());
+  const { state } = sim, scene = new SceneModel();
+  state.clock.wave = sim.ctx.ticks(600) - 1;
+  state.fightsDone = [0, 1];
+  const key = 'field-la7/enemy_la7_spore_duchess';
+  let thrown = false;
+  for (let i = 0; i < 600; i++) {
+    scene.tick(state, sim.step().events);
+    const rows = scene.list(state, 1);
+    const lob = rows.find(o => o.kind === 'burst' && o.look === 'keg_lob' && o.form !== 'shadow');
+    if (!lob) continue;
+    const body = rows.find(o => o.kind === 'enemy' && o.look === 'enemy_la7_spore_duchess')!;
+    const { sink } = recorder(0, state.clock.tick);
+    sink.picture = (name, _x, _y, w, _h, _rot, _tint, alpha, _ax, _ay, _add, _cut, bend) => {
+      if (name === key && alpha > 0 && bend && bend.dx * w > 0) thrown = true;
+    };
+    fieldPainter(body.look)!(body, sink);
+    if (lob.t < .4) continue;
+    let airborne = false;
+    sink.picture = (name, x, y, w, h, a, tint, alpha, ax, ay, _add, _cut, bend) => {
+      if (tint !== 0xffffff || !alpha) return;
+      expect(name).toBe(key);
+      const mesh = recoilChart(bend!, w, h, a, ax!, ay!);
+      expect(mesh.indices.length).toBeGreaterThan(0);
+      for (let j = 0; j < mesh.uvs.length; j += 2) {
+        expect(mesh.uvs[j]! * 265).toBeGreaterThan(242);
+        expect(mesh.uvs[j+1]! * 320).toBeLessThan(81);
+      }
+      expect(x).toBeCloseTo(lob.x2 + (lob.x - lob.x2) * lob.t);
+      expect(y).toBeLessThan(Math.min(lob.y, lob.y2));
+      airborne = true;
+    };
+    expect(gladeBomb(state, lob, sink)).toBe(true);
+    expect({ thrown, airborne }).toEqual({ thrown: true, airborne: true });
+    return;
+  }
+  throw Error('Missing Cap Lob');
+});
 
 it('raises the Duchess from a circle of hem caps that clears before her first cast', () => {
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
