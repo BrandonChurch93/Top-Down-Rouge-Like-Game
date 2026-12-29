@@ -1,4 +1,5 @@
 import { bombardierOwn } from '../../sim/boss/bombardier';
+import { CROSSFIRE_KEY } from '../../sim/boss/bombardier-la6';
 import { SNAG_KEY, snagOwn } from '../../sim/boss/bombardier-la8';
 import { RUNNER_KEY, runnerOwn } from '../../sim/boss/runner';
 import { SKYLORD_KEY, skylordOwn } from '../../sim/boss/skylord';
@@ -11,7 +12,11 @@ export function travelContact(fight: BossFight | null, h: Hazard): BoardBox | un
   if (!fight || fight.stage !== 'fight' || h.owner !== 'boss' || h.ownerId !== fight.enemyId ||
       h.phase !== 'live' || seenSpent(h) || h.mark?.preview || s.kind !== 'box' || s.w <= 0) return;
 
-  if (fight.own[SNAG_KEY]) {
+  if (fight.own[CROSSFIRE_KEY]) {
+    // Hammer launches the ingot under Cannon's shared owner ID. Follow
+    // the roll itself, not either Warden's pose or the delayed blast.
+    if (h.id !== bombardierOwn(fight).roll.id) return;
+  } else if (fight.own[SNAG_KEY]) {
     // Censer Bowl and its reversed haul retain the route ahead of the
     // weapon. Only the moving band hits; the landing has its own ring.
     if (h.id !== bombardierOwn(fight).roll.id && h.id !== snagOwn(fight).haul?.id) return;
