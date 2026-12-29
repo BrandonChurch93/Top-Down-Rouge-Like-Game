@@ -57,7 +57,7 @@ export class TouchStick {
   private at = { x: 0, y: 0 };
   private floating = false;
   /** A finger that landed off the ride and waits for it (`waits`): which it is, and where it rests. */
-  private waiting: { id: number; x: number; y: number } | null = null;
+  private waiting: { id: number; x: number; y: number; hand: object | null } | null = null;
   /** No step of a ride has been told since a step with none, or since a finger began to wait (`turns`). */
   private off = true;
   /** The finger that held the stick while a screen stood over the ride, as last told (`turns`, `waits`); null where none did. */
@@ -123,14 +123,16 @@ export class TouchStick {
    * alone. A second is never the stick, also once the first has lifted (l.279: no "snapping to a resting
    * second finger until a new touch lands").
    */
-  waits(id: number, x: number, y: number): void {
+  waits(id: number, x: number, y: number, hand: object | null = null): void {
     this.off = true;
     this.through = this.pointer;
-    if (this.pointer === null && this.waiting === null) this.waiting = { id, x, y };
+    if (this.pointer === null && this.waiting === null) this.waiting = { id, x, y, hand };
   }
+  /** Only the hand this thumb landed on can treat it as a waiting rider. */
+  waitingOn(hand: object): number | null { return this.waiting?.hand === hand ? this.waiting.id : null; }
   /** A finger that is not the stick's moved: the one that waits rests there now. */
   slid(id: number, x: number, y: number): void {
-    if (this.waiting !== null && this.waiting.id === id) this.waiting = { id, x, y };
+    if (this.waiting !== null && this.waiting.id === id) this.waiting = { ...this.waiting, x, y };
   }
   /** A finger that is not the stick's lifted: the one that waits, waits no more. With none named, no finger is held any more. */
   lifted(id?: number): void {
