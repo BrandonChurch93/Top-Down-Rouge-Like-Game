@@ -5,19 +5,23 @@ import { SPOT } from './numbers';
 
 // EN13-2: the two torn ends of a root meet under each coming Thrall.
 // The neutral rim still owns the full tell and its release peak.
-export function hexerRoots(sink: WorldSink, x: number, y: number, r: number, t: number): void {
-  const radius = r * (1 - (1 - SPOT.close) * t);
+export function hexerRoots(sink: WorldSink, x: number, y: number, r: number, t: number, release?: number): void {
+  const radius = r * (1 - (1 - SPOT.close) * (release ?? t));
   // Pictures bypass shape cuts. Never put a root past a wall.
   if (!frameInfo('arena-la2/rim_0') || cutting(sink, x, y, radius)) {
-    callLA2(sink, x, y, radius, t);
+    if (release === undefined) callLA2(sink, x, y, radius, t);
     return;
   }
   const angle = t * SPOT.turn * 2 * Math.PI;
-  const d = (.38 - .18*t) * radius;
+  // S1 tears the same two roots apart under the new feet. Hold the
+  // final tell bearing rather than winding the cast backwards.
+  const burst = release === undefined ? 0 : 1 - (1 - release) ** 2;
+  const d = release === undefined ? (.38 - .18*t) * radius : (.36 + .18*burst) * radius;
+  const size = radius * (1 - .42*burst);
   for (const side of [-1, 1]) {
     const key = side < 0 ? 'arena-la2/rim_0' : 'arena-la2/rim_3';
     sink.picture(key, x + side*d*Math.cos(angle), y + side*d*Math.sin(angle),
-      radius*.57, radius*.76, angle - side*Math.PI/2, 0xffe2b4, .85, .5, .5);
+      size*.57, size*.76, angle - side*(Math.PI/2 + .58*burst), 0xffe2b4, .85*(1-burst), .5, .5);
   }
 }
 

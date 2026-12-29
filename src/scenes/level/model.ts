@@ -5764,6 +5764,8 @@ export class SceneModel {
       if (!seen(pop.x, pop.y, r) || !lookFor('ring', pop.look, '')) continue;
       const ring = this.item('ring', pop.id, pop.x, pop.y, r);
       ring.look = pop.look;
+      // LA7 borrows the bare broken ring for grace, not the Weald roots.
+      if (pop.look === 'hexerRelease') ring.state = 'hexerRaise';
       ring.t = this.reduceMotion ? 0 : clamp01((now - pop.at + a) / this.raiseBeat);
     }
     for (const pop of this.threadPops) {

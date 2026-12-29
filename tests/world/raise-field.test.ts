@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
 import { bodyId } from '../../src/sim/enemies/bodies';
+import { enemies } from '../../src/sim/enemies';
 import { num } from '../../src/sim/enemies/reads';
 import { ANY, register, unregister } from '../../src/world/index';
 import { installEffects } from '../../src/world/effects/index';
@@ -12,7 +13,7 @@ import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { makeBed } from '../sim/enemies/driver';
 
-it('peaks both harmless Raise circles under the newborn Thralls among LA2.4 Thorn Archer shots', () => {
+it.each([false, true])('LA2.4 Coven Hexer among Thorn Archer shots: interrupted %s', interrupted => {
   const bed = makeBed(0, undefined, 'LA2.4');
   const { state, data } = bed;
   const card = 'Raise, Summoner';
@@ -62,6 +63,19 @@ it('peaks both harmless Raise circles under the newborn Thralls among LA2.4 Thor
       });
     }
     const spots = tell();
+    if (interrupted) {
+      while (state.clock.tick < birth - Math.floor(bed.ctx.ticks(.5))) step();
+      tell();
+      enemies.kill(state, bed.ctx, caster.id, null);
+      model.tick(state, bed.ctx.takeEvents());
+      while (state.clock.tick <= birth) {
+        step();
+        const rows = model.list(state, 0);
+        expect(rows.some(r => r.look === 'hexerRelease' || (r.kind === 'warning' && cues.some(h => h.id === r.id)))).toBe(false);
+        expect(children()).toHaveLength(0);
+      }
+      return;
+    }
     while (state.clock.tick < birth - 1) step();
     const last = tell();
     expect(model.list(state, 0).some(r => r.look === 'hexerRelease')).toBe(false);
@@ -92,6 +106,7 @@ it('peaks both harmless Raise circles under the newborn Thralls among LA2.4 Thor
       expect(shot).toBeGreaterThan(rows.indexOf(r));
       const rec = recorder();
       expect(layItem(r, rec.sink, undefined, false, state)).toBe(true);
+      expect(rec.pictures.map(p => p.frame)).toEqual(['arena-la2/rim_0', 'arena-la2/rim_3']);
       expect(new Set(rec.parts.map(p => p.colour))).toEqual(new Set([NEUTRAL.outer, NEUTRAL.inner]));
       const arc = rec.parts[0]!;
       expect(Math.hypot(arc.x - r.x, arc.y - r.y)).toBeGreaterThan(last[0]!.radius);
