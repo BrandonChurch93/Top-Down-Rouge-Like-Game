@@ -1649,6 +1649,11 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     // Every amount of the list has the room of its own words (roomForAmounts).
     if (list.some((el, i) => el.text_key !== undefined && el.text_key in lines && el.name.startsWith('line ') && isAmount(list[i + 1]))) for (const label of roomForAmounts(list, file)) gave.add(label);
   }
+  // On narrow results the purse note can be below the fold. Identify
+  // the temporary payout on its existing strip, beside the reward rows.
+  if (byKey(elements, 'menu.save.cannot_save').length) {
+    for (const strip of byKey(elements, 'run.result.gold')) setText(strip, 'UNSAVED GOLD');
+  }
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Upgrades can spend the award while the result remains open, even across a reload.

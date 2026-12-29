@@ -7,6 +7,7 @@ import { layoutPacking } from './pipeline/art/layout-packing.mjs';
 import { runtimeView } from './src/core/config.mjs';
 import { loadConfig, printResult } from './tools/config-env.mjs';
 import { at } from './tools/lib.mjs';
+import { playerPlans } from './tools/local-play/player-plans.mjs';
 import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
@@ -74,7 +75,12 @@ export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
   define: { __OPENING_ARROW__: JSON.stringify(openingArrow()) },
-  plugins: [showcaseConfig(), bootList(), layoutPacking()],
+  plugins: [showcaseConfig(), bootList(), layoutPacking(), {
+    // The local launcher already registers this check. Keep the full
+    // registry in dev and tests; only ship tables the web graph reads.
+    ...playerPlans(),
+    apply: (config, env) => env.command === 'build' && config.define?.['import.meta.env.LOCAL_PLAY'] !== 'true',
+  }],
   resolve: { preserveSymlinks: true },
   build: {
     target: 'es2022',

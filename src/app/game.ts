@@ -1495,6 +1495,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       kit.openingChest?.('cancel');
     }
     const list = start === null ? [] : startPictures(start);
+    // On a fresh Ride only the starter is in the HUD. Don't queue future
+    // offers and mutation cues ahead of the layout maps' own imports.
+    // onRun hands the full list to the kit before the first field frame.
+    const launchPictures = import.meta.env.LOCAL_PLAY && !driven && opening
+      ? [itemAddress(start.loadout.starter)] : list;
     if (opening && rewardsPending) {
       // Back can resume the kit's menu queue and clear the opening fallbacks.
       // A second Title Ride still needs only the closed chest and tall strip.
@@ -1510,7 +1515,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
-      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, launchPictures, config.ridePictureBytes) } : null;
     if (taken && control === RIDE_OUT && lastDevice === 'keys') taken.keyboardRideOut = true;
     if (taken && lastDevice === 'pad' && padThere) taken.padLaunch = true;
     // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
@@ -1529,7 +1534,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // were asked only when the land stood, and the first step waited for them after it). The list is the one
     // the ride is told when it begins (src/app/ride-list.ts `startPictures`). The live hand and HUD can
     // use a named plate while an item streams. A driven picture still joins every request.
-    for (const address of list) kit.ask?.(address);
+    for (const address of launchPictures) kit.ask?.(address);
     const pictured = kit.asked?.('launch') ?? Promise.resolve();
     // Fetch the land alongside the ride UI. Keep it until the layouts,
     // pictures and shortened kit have all answered, even on a failed load.

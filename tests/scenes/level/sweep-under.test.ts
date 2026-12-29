@@ -102,16 +102,18 @@ function begin(name: (typeof PHASE_1_WINDOWS)[number], look: string, kind: Kind)
 
 const shapeAt = (list: DrawItem[], id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
 
-it('keeps the boss and danger marks above Hellfire impacts and embers, not the incoming balls', () => {
+it.each(['evolved', 'base'] as const)('keeps the boss and danger marks above clustered %s Fireball impacts and embers, not the incoming balls', form => {
   const { state, events } = demoScene(aspectOf('wide'));
   const boss = state.enemies.find(e => e.id === state.boss!.enemyId)!;
   const { x, y } = boss.pos;
   const tick = state.clock.tick;
   const model = new SceneModel();
   state.shapes = [0, 1, 2, 3, 4].map(id => ({
-    id: id + 1, slot: 0, weapon: 'fireball', form: 'evolved', from: tick, until: tick + 1, phase: 'tell',
+    id: id + 1, slot: 0, weapon: 'fireball', form, from: tick, until: tick + 1, phase: 'tell',
     shape: { kind: 'circle', x: x + [0, R, -R, 0, 0][id]!, y: y + [0, 0, 0, R, -R][id]!, r: R * 2 },
   }));
+  // One Quiver ball lands clear of the cluster and retains the ordinary foreground hit.
+  if (form === 'base') state.shapes[4]!.shape = { kind: 'circle', x: x - R * 6, y, r: R * 2 };
   model.tick(state, events);
   for (const phase of ['tell', 'live', 'embers']) {
     if (phase !== 'tell') {
@@ -131,7 +133,7 @@ it('keeps the boss and danger marks above Hellfire impacts and embers, not the i
     for (const it of bursts) {
       const at = list.indexOf(it);
       expect(at).toBeLessThan(list.findIndex(isKnight));
-      if (phase === 'tell') expect(at).toBeGreaterThan(target);
+      if (phase === 'tell' || (form === 'base' && it.id === 5)) expect(at).toBeGreaterThan(target);
       else expect(at).toBeLessThan(Math.min(warning, target));
     }
   }

@@ -1,12 +1,13 @@
 import { parseSync, Visitor } from 'vite';
 
-// Only narrow the generated registry in the standalone player. Keep its
+// Narrow the generated registry in production builds only. Keep its
 // imports, lookup function and original cells; Vite drops unused JSON.
 const needed = new Set([
   'BALANCE-feel', 'ENEMIES-animation', 'ENEMIES-behaviours',
   'GAME-PLAN-settings', 'GAME-PLAN-systems', 'SCREENS-menus',
 ]);
 
+/** @returns {import('vite').Plugin} */
 export function playerPlans() {
   return {
     name: 'local-play-plan-tables',

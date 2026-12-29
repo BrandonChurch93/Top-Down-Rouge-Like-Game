@@ -164,6 +164,17 @@ export function takenView(file: LayoutFile, control: string, share: number, has:
   };
   const elements = file.elements.map((el) => wayBack(el) ?? el);
   elements.splice(at, 1, { ...file.elements[at]!, state: PRESSED }, bar, ...word);
+  // The last percent can be a decode or a layout, not necessarily a download.
+  // Name the existing exit without turning it into a second hit target.
+  const back = elements.find(el => el.name === TAKEN_BACK && el.icon === ARROW && !el.hidden);
+  if (pctOf(share) === 99 && back?.box && has('menu.common.back')) {
+    const [x, y, width, height] = back.box as [number, number, number, number];
+    elements.push({
+      name: 'press taken back label', role: 'read', text_key: 'menu.common.back',
+      box: [x - 2 * width - grooveHigh(file.shape), y, 2 * width, height],
+      style: QUIET, size: quietSize(file.shape), scales: true, align: 'right', valign: 'middle', lines: 1,
+    });
+  }
   // The returning title uses the space under Resume for Main Menu. Borrow it
   // for progress until Back brings the unmodified title back.
   return { ...file, elements: control === RESUME ? elements.filter(el => el.text_key !== MAIN_MENU) : elements };

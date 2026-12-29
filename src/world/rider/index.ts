@@ -74,7 +74,7 @@ export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME,
  * Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key.
  * `muzzle`: the front of the horse's nose on that key, measured on the key's picture (build-rig.py, `muzzle_of`).
  */
-interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; muzzle: number[]; maneRot: number; rise: number; lean: number }
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; muzzle: number[]; maneRot: number; rise: number; lean: number; touch: boolean }
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
@@ -999,8 +999,19 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   const down = !struck && (item.flags & world.FLAG.down) !== 0;
   const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
+  // A reversal can spend one tick at zero between two samples of the
+  // same planted key. Don't flash an upright seat and a hanging cape
+  // between them. Never hold a suspended hoof or delay a sustained halt.
+  let plant = false;
+  if (halted && !down && !fall && !struck && !m.steady && item.gaitFrom !== undefined &&
+      now >= item.gaitFrom && now < item.gaitFrom + 1) {
+    const at = item.gaitFrom, rate = p.gallopRate / stepHz();
+    const step = Math.floor((at - 1) * rate);
+    plant = step >= 0 && step === Math.floor((at + 1) * rate) &&
+      RIG.states[RIG.gallop[step % RIG.gallop.length]!]!.touch;
+  }
   let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0, slack = 0;
-  if (halted) {
+  if (halted && !plant) {
     const still = down || fall !== null;
     const step = still ? 0 : seconds * p.haltRate;
     state = fall ? fall.state : RIG.halt[Math.floor(step) % RIG.halt.length]!;
@@ -1468,7 +1479,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const swept = item.sweepAt === undefined ? undefined : (sink.now ?? 0) - item.sweepAt;
     const open = wingOpen(swept);
     const up = pose.fall !== null ? 1 : wingRaised(pose.halted, pose.slack, item.gaitFrom, sink.now ?? 0);
-    const lifted = pose.halted ? up - 1 : up;
+    // The wing clock follows velocity; its socket follows the painted key.
+    const lifted = pose.halted && !RIG.gallop.includes(pose.state) ? up - 1 : up;
     // The Drake's long back and cape hide the far wing at a gallop.
     // Open it about the shoulder pin without moving its root or the sweep.
     const drakeRun = species === 'ride-mount_wingless_drake' ? 1 - up : 0;
