@@ -128,7 +128,7 @@ export interface Forms {
   picture(): void;
   /**
    * A layout DID NOT COME (row O1494 (C)): it is not held, it is not on its way, and its last asking failed, so it
-   * waits on its clock. A live Settings or Level Select screen can also offer Back during a prolonged unanswered import.
+   * waits on its clock. Live screens in DEMAND_BACK can also offer Back during a prolonged unanswered import.
    */
   owed(id: string, moment: string, family: Family, textPct: number): boolean;
   /**
@@ -142,6 +142,7 @@ export interface Forms {
 type RequestKind = 'preload' | 'demand' | 'retry';
 interface Ask { coming: Promise<boolean> | null; tries: number; left: number; preloadOnly: boolean; demandWait?: { last: number; start: number } }
 const DEMAND_WAIT = 300;
+const DEMAND_BACK = new Set([SETTINGS_SCREEN, 'land_view', 'resume_panel']);
 const TABLE = 'the widths\' table';
 
 const browserIo: FormsIo = { loaded: loadedLayout, load: loadLayout, table: widths };
@@ -223,7 +224,7 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const held = io.loaded(id, moment, family, textPct);
       if (held !== null) return held;
       const pending = askForm(id, moment, family, textPct, 'demand');
-      if (pending && deferStopped && (id === SETTINGS_SCREEN || id === 'land_view')) {
+      if (pending && deferStopped && DEMAND_BACK.has(id)) {
         // Count only consecutive pictures asking to show this layout, never the background warm-up.
         const at = asks.get(layoutPath(id, moment, family, textPct))!;
         if (!at.demandWait || at.demandWait.last < frame - 1) at.demandWait = { start: frame, last: frame };
