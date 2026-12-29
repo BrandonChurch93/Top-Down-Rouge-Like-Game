@@ -36,6 +36,16 @@ import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, hitLookOf, hitPulseRg
 import type { FrameBook } from './regular';
 import { SHADOW_FRAME } from './regular';
 
+// EN6 loses the banner at the second gate. Follow the short hook instead:
+// the cutting edge folds back across the gauntlet in the last two V5 keys.
+// Coordinates are relative to each trimmed cut, before facing and breath.
+const reversalEdge: Readonly<Record<string, readonly [number, number, number, number, number, number]>> = {
+  'p3-v5-tell-1': [108/143, 93/163, 116/143, 83/163, 135/143, 81/163],
+  'p3-v5-tell-2': [102/124, 118/161, 111/124, 116/161, 121/124, 121/161],
+  'p3-v5-tell-3': [64/134, 109/180, 76/134, 99/180, 95/134, 99/180],
+  'p3-v5-tell-4': [13/110, 90/166, 14/110, 83/166, 23/110, 76/166],
+};
+
 /**
  * The lords that have painted keys: the id of the data (the item's look), the pack, the part, the land he is
  * the lord of. Each is named for the scene's form of a lord's body, `boss` (src/sim/boss/lords/frame.ts: the
@@ -360,6 +370,15 @@ export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
     sink.picture(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
     const edgeName = `${body.part}/edge-${pose.frame}`, edge = frames(edgeName);
     if (edge) sink.picture(edgeName, item.x, item.y, edge.wL * item.facing, edge.hL * (1 + pose.squash), 0, WHITE, alpha, edge.ax, edge.ay);
+    const hook = at.card === 'V5' && reversalEdge[pose.frame];
+    if (hook) {
+      const [u, v, midU, midV, endU, endV] = hook;
+      const x = item.x + (midU - f.ax) * w, y = item.y + (midV - f.ay) * h;
+      const bevel = (dx: number, dy: number) =>
+        sink.add('box', x + dx/2, y + dy/2, Math.hypot(dx, dy), .034, Math.atan2(dy, dx), 0xffedbf, alpha);
+      bevel((u - midU) * w, (v - midV) * h);
+      bevel((endU - midU) * w, (endV - midV) * h);
+    }
     // The hit (plan.ts, hitLookOf, hitPulseRgb, reducedHitTint): the key's own shape in the pulse's colour (the
     // setting HitFlash_rgb, kit/addenda/047-a-hits-pulse-is-warm-white.md, typed nowhere), made at the draw where
     // the sink has the word (the contract's WorldSink.shapeOf): his part holds no flash frame. Under `reduced`,
