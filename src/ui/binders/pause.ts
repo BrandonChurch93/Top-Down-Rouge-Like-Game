@@ -334,7 +334,13 @@ function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
   const amount = coins((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
-  if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
+  const writing = ui.leaveWrite === 'pending' || ui.leaveWrite === 'delayed';
+  if (!ui.leaveSaves || writing) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
+  if (writing) for (const el of byKey(elements, 'run.pause.leave_end_btn')) el.off = true;
+  if (ui.leaveWrite === 'pending') for (const el of byKey(elements, 'run.pause.leave_cancel')) el.off = true;
+  if (ui.leaveWrite) for (const line of byKey(elements, 'run.pause.leave_save_desc')) {
+    line.text = words(ui.leaveWrite === 'delayed' ? 'run.pause.leave_delayed' : 'run.pause.leave_saving');
+  }
 }
 const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   if (state === null) return;
@@ -365,7 +371,7 @@ export const bind: Binder = (elements, ctx) => {
   // G6, H6: keep the button and its room, but do not promise resumption while storage
   // refuses or another tab owns the save. The old tab can be ahead of the last checkpoint.
   const trouble = troubleOf(ctx.sibling);
-  if (ctx.screen === 'leave_prompt' && trouble !== null) {
+  if (ctx.screen === 'leave_prompt' && trouble !== null && !ctx.ui.leaveWrite) {
     for (const line of byKey(elements, 'run.pause.leave_save_desc')) line.hidden = true;
   }
   // H5–H7: a failed write still lets the owner bank gold in memory. A former owner

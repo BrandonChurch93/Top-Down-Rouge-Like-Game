@@ -4906,8 +4906,13 @@ export function createCore(options: CoreOptions): Core {
       } else delete ui.handPad;
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
-      const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };
+      const facts = ui as RunUiFacts & { firstBuy?: FirstBuy };
       if (leaveSaves()) facts.leaveSaves = true; else delete facts.leaveSaves;
+      if (parting) facts.leaveWrite = performance.now() >= parting.cancelAt ? 'delayed' : 'pending';
+      else if (sim?.state.run.pause?.stage === 'leave' && saves?.status() === 'saved' && saves.hasPendingWrites()) {
+        // Returning to Leave after Cancel does not mean the old checkpoint has finished.
+        facts.leaveWrite = 'background';
+      } else delete facts.leaveWrite;
       // What the first defeat's gold can buy (`firstBuy`): told as the save stands at the asking, and no key where it is not.
       const buys = firstBuy();
       if (buys !== null) facts.firstBuy = buys; else delete facts.firstBuy;
