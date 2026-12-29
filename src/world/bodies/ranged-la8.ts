@@ -13,7 +13,7 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
   const cantor = item.card === 'Single Bolt, Skirmisher';
   if (!cantor && item.card !== 'Lit Fuse, Sapper') return;
   const body = cantor ? 'enemy_la8_choir_cantor' : 'enemy_la8_votive_censer';
-  const standing = cantor && item.form === 'regular' && key === 'field-la8/' + body;
+  const standing = item.form === 'regular' && key === 'field-la8/' + body && (cantor || tell);
   if (!standing && !key.endsWith('/' + body + (tell ? '_tell' : '_strike'))) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
@@ -61,16 +61,18 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
 
   if (tell) {
     // Expose the amber core behind the actual pair of centre cage windows.
-    for (const u of [.405, .625]) {
-      part('disc', u, .607, .045, .084, 0x391e11);
-      part('disc', u, .607, .04, .076, tough ? ivory : amber);
-      part('disc', u, .607, .021+.018*t, .017+.058*t, hot);
+    // The upright 170×192 cage sits higher than the compressed tell.
+    const core = standing ? 103/192 : .607, lid = standing ? 77/192 : .39;
+    for (const u of standing ? [69/170, 105/170] : [.405, .625]) {
+      part('disc', u, core, .045, .084, 0x391e11);
+      part('disc', u, core, .04, .076, tough ? ivory : amber);
+      part('disc', u, core, .021+.018*t, .017+.058*t, hot);
     }
     const fuse = .11*(1-t);
-    part('box', .51, .39-fuse/2, .023, fuse, ink);
-    part('diamond', .51, .39-fuse, .095, .114, ink);
-    part('diamond', .51, .39-fuse, .068, .081, tough ? ivory : amber);
-    part('diamond', .51, .39-fuse, .039, .055, hot);
+    part('box', .51, lid-fuse/2, .023, fuse, ink);
+    part('diamond', .51, lid-fuse, .095, .114, ink);
+    part('diamond', .51, lid-fuse, .068, .081, tough ? ivory : amber);
+    part('diamond', .51, lid-fuse, .039, .055, hot);
   } else {
     // Only the scene's retained Lit Fuse body strikes. Dead Fuse has no
     // such beat and must not appear to fire a second rider-facing attack.
