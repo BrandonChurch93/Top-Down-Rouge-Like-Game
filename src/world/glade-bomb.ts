@@ -1,5 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { kitCardNumber, kitNumber, settingNumber } from '../data/index';
+import { kitCardDurationS, kitCardNumber, kitNumber, settingNumber } from '../data/index';
 import { TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import { ticksOf, type State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
@@ -37,6 +37,28 @@ function cap(sink: WorldSink, x: number, y: number, r: number, angle: number, cr
       sink.add('box', x + u*r, y - .10*r, .32*r, wide, 1.17, colour, 1);
     }
   }
+}
+
+function fissures(left: number): number {
+  const count = kitNumber('Bo4', 'Tell', 'count');
+  const every = ticksOf(kitCardNumber('Bo4', 'Tell', 'time_s'));
+  return Math.max(0, Math.min(count, count + 1 - Math.ceil(left / every)));
+}
+
+// The first fuse burns while the Duchess still holds the cap. Pass it to
+// the standing object at release, not one beat later on the next crack.
+export function lowerGreatCap(it: WorldItem, sink: WorldSink, now: number, x: number, y: number, w: number, h: number): void {
+  if (it.stateSince === undefined || it.until === undefined) return;
+  const age = now - it.stateSince;
+  const wind = ticksOf(kitCardDurationS('Bo4', 'Wind-up'));
+  if (age < 0 || age >= wind) return;
+  const t = it.flags & FLAG.reduceMotion ? 1 : age / wind;
+  const lift = Math.sin(Math.PI * t);
+  const drop = t * t * (3 - 2 * t);
+  const r = kitCardNumber('Bo4', 'Tell', 'radius_L') * .27;
+  const cx = x + w * (.61 * lift - .05 * (1 - drop));
+  const cy = y - h * (.98 * (1 - drop) + .23 * lift) - 1.42 * r * drop;
+  cap(sink, cx, cy, .87 * r * (.55 + .45 * drop), 0, fissures(it.until - now));
 }
 
 // The small caps push out of the moss on the first entry key and tuck
@@ -93,11 +115,9 @@ export function gladeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     else puffball(sink, x, y - .68*r, r, 0);
   } else if (look === 'great_barrel') {
     const r = size*.27;
-    const count = kitNumber('Bo4', 'Tell', 'count');
-    const every = ticksOf(kitCardNumber('Bo4', 'Tell', 'time_s'));
     const ring = state.hazards.find(h => h.id === it.id);
     const left = ring ? ring.liveAt - state.clock.tick : (1-t)*ticksOf(settingNumber('bombardier.barrel.tell_s'));
-    const lit = Math.max(0, Math.min(count, count + 1 - Math.ceil(left/every)));
+    const lit = fissures(left);
     sink.add('disc', x, y, 1.1*r, .42*r, 0, ink, .45);
     cap(sink, x, y - .68*r, r, 0);
     cap(sink, x, y - 1.42*r, .87*r, 0, lit);

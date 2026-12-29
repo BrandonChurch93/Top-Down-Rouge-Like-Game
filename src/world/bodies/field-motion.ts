@@ -9,7 +9,7 @@ import { drakeLanding } from './dive-la6';
 import { owlLanding } from './dive-la2';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
-import { duchessHem } from '../glade-bomb';
+import { duchessHem, lowerGreatCap } from '../glade-bomb';
 import { nockLure } from './boss-la7';
 import { fallenSilk, plantHerald } from '../herald-stilts';
 import { paintArbiterAngles } from '../arbiter-angles';
@@ -902,6 +902,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (frameInfo(hands)) key = hands;
   }
   const rising = active && item.state === 'entry' && item.look === 'enemy_la7_spore_duchess';
+  // The Dread cut has a fully lit crown baked into it. Once lifted,
+  // only the carried or planted cap should show the fuse count.
+  const lifting = dread && !dead && !figure && item.card === 'Bo4' && item.state === 'tell' &&
+    key === 'field-la7-dread/enemy_la7_spore_duchess_tell' && frameInfo(baseKey + '_tell');
+  if (lifting) key = baseKey + '_tell';
   if (rising) duchessHem(item, sink, false);
   // B2 and B3 share the raised-fists cut. Only Smash carries the stone.
   // Both fists (80,48 and 235,20 in 320×304) sit above the full bend
@@ -932,6 +937,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (rising) duchessHem(item, sink, true);
+  if (lifting) lowerGreatCap(item, sink, now, x, y, w, h);
   if (active && item.look === 'enemy_la7_lantern_courtier') nockLure(item, sink, key, x, y, w, h, rot, alpha, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot, bend);
   if (!dead && !figure) {
