@@ -53,7 +53,7 @@ import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
 import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
-import { listCommittedLanding } from '../../world/committed-landing';
+import { listCommittedLanding, smugglerImpact } from '../../world/committed-landing';
 import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
 import { skylordOwn } from '../../sim/boss/skylord';
@@ -5980,6 +5980,7 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (it.look === 'enemy_la3_toadback_smuggler') it.liveAt = smugglerImpact(state);
         if (act.card === 'Tri-Orb Barrage, Brimstone Warlock') {
           const slot = (e.ai['elite'] as { act?: number } | undefined)?.act;
           if (slot === 0 || slot === 1 || slot === 2) it.orbIndex = slot;

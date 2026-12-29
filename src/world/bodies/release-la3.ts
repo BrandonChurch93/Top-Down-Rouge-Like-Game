@@ -11,6 +11,21 @@ const queen = '/enemy_la3_bloodfen_mosquito_queen';
 const toad = '/enemy_la3_toadback_smuggler';
 const pole = '/enemy_la3_marsh_gas_ferryman';
 
+// The lock moves with the painted lid. Work in the original 320x292 cut,
+// before the rider's bend and facing; leave the eye, saddle and rear trunk fixed.
+export function strongbox(left: number, top: number, right: number, lift: number, pitch: number) {
+  const points = [];
+  for (const y of [0, top - 36, top, top + 29, top + 54, 292]) {
+    for (const x of [0, left - 30, left, right, right + 29, 320]) {
+      const box = (x === left || x === right) && (y === top || y === top + 29);
+      points.push({ u: x / 320, v: y / 292,
+        du: box ? (y - top - 29) * pitch / 320 : 0,
+        dv: box ? -(lift + (x - left) * pitch) / 292 : 0 });
+    }
+  }
+  return { columns: 6, points };
+}
+
 export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.form !== 'boss' || item.deadAt !== undefined || item.pose === 'out' || item.pose === 'under' ||
@@ -35,6 +50,7 @@ export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const cut = key.endsWith('_tell') ? '_tell' : key.endsWith('_strike') ? '_strike' : '';
   if (tell ? cut !== '_tell' : strike ? cut !== '_strike' : cut === '_tell') return;
   let reach: number, drop: number, u: number, v: number, base: number;
+  let pins: PictureBend['pins'];
   if (key.endsWith(pole + cut)) {
     // Bend above the planted pole heel through the throwing elbow.
     u = 0.14; v = 0.54; base = 0.18;
@@ -67,9 +83,13 @@ export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
     } else if (card === 'R2' && (tell || strike)) {
       reach = tell ? -0.1 * load : 0.18 * kick;
       drop = tell ? -0.06 * load : 0.04 * kick;
+      pins = tell ? strongbox(178, 94, 224, -4 * load, -.07 * load)
+        : strongbox(183, 82, 231, 4 * kick, .08 * kick);
     } else if (wheel && (tell || strike)) {
       reach = tell ? -0.09 * load : 0.14 * (1 - p);
       drop = tell ? 0.13 * load : -0.09 * Math.sin(Math.PI * p);
+      if (item.liveAt !== undefined) pins = tell ? strongbox(178, 94, 224, 10 * load, .09 * load)
+        : strongbox(183, 82, 231, 10 - 6 * p, .09 * (1 - p));
     } else if (card === 'R4' && (tell || strike)) {
       reach = tell ? -0.1 * load : 0.16 * Math.sin(Math.PI * p);
       drop = tell ? -0.06 * load : 0.13 * p - 0.06;
@@ -91,6 +111,7 @@ export function releaseBendLA3(item: WorldItem, sink: WorldSink, key: string,
 
   const c = Math.cos(rot), s = Math.sin(rot);
   return { from: -base * h, to: -v * h,
+    ...(pins && { pins }),
     dx: reach * h * Math.cos(item.angle) + u * w * (1 - c) - v * h * s,
     dy: (drop + reach * 0.4 * Math.sin(item.angle)) * h - v * h * (1 - c) - u * w * s };
 }
