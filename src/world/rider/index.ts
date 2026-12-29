@@ -1404,12 +1404,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       return frames(`${MOUNT}/${name}`) ? name : key;
     };
     const tail = species ? '' : hair(pose.tail), mane = species ? '' : hair(pose.mane);
-    // These cropped overlays share the horse key's origin and pivot. Keep
-    // veins under the plates, and hoof flames in front of the barding.
+    // The cropped hide is the exposed coat window in the barding. Laying
+    // the full Ironclad cut last buried Blightborn under the rump plates.
     const wear: string[] = [];
     // Only the Destrier wears full-frame layers. The other mounts use
     // their own shoulder, haunch and foot positions in beastMarks.
-    for (const line of species ? [] : ['blight', 'steel', 'fire']) {
+    for (const line of species ? [] : ['steel', 'blight', 'fire']) {
       const rank = item.look.split(' ').find(word => word.startsWith(line))?.slice(line.length);
       if (!rank) continue;
       const name = `${line}-${rank}-horse-${pose.state}`;
