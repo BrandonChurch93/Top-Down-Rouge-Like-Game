@@ -1,9 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, TOLL_SIGNS, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
 
-export function faultsTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function faultsTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (it.card !== 'F5' || it.mark !== 'boltLine' || it.seen === 'spent' ||
       (it.form !== 'tell' && it.form !== 'live') || card.kind !== 'lane') return false;
 
@@ -58,5 +61,26 @@ export function faultsTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
     sink.add('box', card.x, card.y, side, side, turn + Math.PI / 4, colour, 1);
   }
 
+  // The same right-pointing EN25 fork as the live ridge. Turn it back
+  // toward the elbow, with its tip on the advancing end of the seam.
+  const key = 'field-la5/enemy_la5_the_winter_sovereign_phase2_strike';
+  const art = it.lordMark && sink.part && p > 0 && frameInfo(key);
+  if (art && art.w === 320 && art.h === 272 && sink.part) {
+    const clear = held ? TOLL_SIGNS.dotL + 2 * w.surround : 0;
+    const px = Math.min(step / 78, (len - head) / 78, (.8 * room - clear) / 25.5);
+    if (!(px > 0)) return true;
+    const a = head + 39 * px;
+    const i = Math.min(count - 1, Math.floor(a / step));
+    const b = offset(i) + (offset(i + 1) - offset(i)) * (a / step - i);
+    const x = card.x + ux * a - uy * b, y = card.y + uy * a + ux * b;
+    const dx = (39 * Math.abs(ux) + 25.5 * Math.abs(uy)) * px;
+    const dy = (39 * Math.abs(uy) + 25.5 * Math.abs(ux)) * px;
+    const rider = sink.riderBox?.();
+    if (rider && x + dx >= rider.x0 && x - dx <= rider.x1 && y + dy >= rider.y0 && y - dy <= rider.y1) return true;
+    if (!cutting(sink, x, y, Math.hypot(39, 25.5) * px)) {
+      sink.part(key, x, y, art.w * px, art.h * px, turn + Math.PI, 0xffffff, 1,
+        278 / art.w, 131.5 / art.h, false, x - 39 * px, y - 25.5 * px, x + 39 * px, y + 25.5 * px);
+    }
+  }
   return true;
 }

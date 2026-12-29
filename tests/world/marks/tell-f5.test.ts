@@ -1,8 +1,14 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, vi } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { enter, lordFixture, rideTo, toPhase } from '../../sim/boss/lords/helpers';
+import { toTell } from '../../sim/boss/lords/lord-suite';
 import { laneOf } from '../../../src/scenes/level/footprint';
 import { laneBox } from '../../../src/sim/boss/lords/geometry';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
-import { cardOf, widths } from '../../../src/world/marks/paint';
+import { cardOf, hazard, widths } from '../../../src/world/marks/paint';
+import { laneFrame } from '../../../src/world/marks/shapes';
 import { faultsTell } from '../../../src/world/marks/tell-f5';
 import { item, outline, recorder } from './raster';
 
@@ -60,4 +66,55 @@ it('keeps only the inward dots over the ordinary live front through F2, on eithe
 it('steps instead of sliding in reduced motion and leaves collapsed lanes to the normal painter', () => {
   expect(arm(0, .05, 1, 'tell', REDUCE_MOTION_BIT)).toEqual(arm(0, .06, 1, 'tell', REDUCE_MOTION_BIT));
   expect(arm(0, .5, 1, 'tell', 0, .2)).toEqual({ claimed: false, parts: [] });
+});
+
+it('turns the packed ridge tips toward the F5 elbow without crossing the growing front or hold dots', () => {
+  const f = lordFixture({ land: 5 }), scene = new SceneModel();
+  enter(f);
+  toPhase(f, 2);
+  const ring = f.state.boss!.ring!;
+  toTell(f, 'F4', () => rideTo(f, ring));
+  toPhase(f, 3);
+  toTell(f, 'F5', () => rideTo(f, ring));
+  scene.tick(f.state, f.ctx.takeEvents());
+  const rows = scene.list(f.state, 0).filter(row => row.kind === 'hazard' && row.card === 'F5' &&
+    row.form === 'tell' && !row.line && !row.edges);
+  expect(rows).toHaveLength(2);
+  const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    for (const row of rows) {
+      const card = cardOf(row);
+      if (card.kind !== 'lane') throw Error('Expected an F5 ridge');
+      const { len, turn } = laneFrame(card), u = Math.cos(turn), v = Math.sin(turn);
+      const draw = (t: number, flags = 0) => {
+        const part = vi.fn(), rec = recorder(1/24, f.state.clock.tick);
+        const sink = { ...rec.sink, part };
+        hazard({ ...row, t, flags }, sink);
+        return part.mock.calls;
+      };
+      expect(draw(0)).toHaveLength(0);
+      expect(draw(.05, REDUCE_MOTION_BIT)).toEqual(draw(.06, REDUCE_MOTION_BIT));
+      for (const t of [.02, .5, 1]) {
+        const calls = draw(t);
+        expect(calls).toHaveLength(1);
+        const [key, cx, cy, , , rot, , , , , , left, top, right, bottom] = calls[0]!;
+        expect(key).toBe('field-la5/enemy_la5_the_winter_sovereign_phase2_strike');
+        expect(Math.cos(rot-turn)).toBeCloseTo(-1);
+        const along = (cx-card.x)*u + (cy-card.y)*v;
+        const across = (cy-card.y)*u - (cx-card.x)*v;
+        expect(along - (right-left)/2).toBeCloseTo(len*(1-t));
+        expect(along + (right-left)/2).toBeLessThanOrEqual(len + 1e-8);
+        const { sink, parts } = recorder();
+        const part = vi.fn();
+        faultsTell({ ...row, t }, card, { ...sink, part,
+          riderBox: () => ({ x0: left, y0: top, x1: right, y1: bottom }) }, n, w);
+        expect(part).not.toHaveBeenCalled();
+        const dots = parts.filter(p => p.shape === 'disc');
+        expect(dots.length).toBeGreaterThan(0);
+        const clear = Math.min(...dots.map(d => Math.abs((d.y-card.y)*u - (d.x-card.x)*v) - d.sx));
+        expect(Math.abs(across) + (bottom-top)/2).toBeLessThanOrEqual(clear + 1e-8);
+      }
+    }
+  } finally { drop(pack); }
 });
