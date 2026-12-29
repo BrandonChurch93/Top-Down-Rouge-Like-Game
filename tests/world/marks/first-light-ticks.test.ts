@@ -34,6 +34,19 @@ it('one ray row travels before the two hollow rows; both leave the refuge clear'
   }
 });
 
+it('keeps both rows of preview ticks clear of the first sweep’s grown sides', () => {
+  const preview = ticks(2, 0);
+  expect(preview.length).toBeGreaterThan(0);
+  for (const p of preview) {
+    const dx = p.x - fan.x, dy = p.y - fan.y;
+    for (const side of [-1, 1]) {
+      const a = fan.dir + side * fan.half;
+      const gap = side * (dx * Math.sin(a) - dy * Math.cos(a));
+      expect(gap - Math.max(p.sx, p.sy)).toBeGreaterThan(n.outsetL);
+    }
+  }
+});
+
 it('keeps the second pair hollow and still between reduced-motion steps', () => {
   const early = ticks(2, .01, REDUCE_MOTION_BIT);
   expect(early).toEqual(ticks(2, .02, REDUCE_MOTION_BIT));
