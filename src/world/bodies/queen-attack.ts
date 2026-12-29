@@ -24,7 +24,8 @@ const sockets = [
 export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const last = it.card === 'G8';
-  if ((!last && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
+  const throughGlass = it.card === 'G6' && it.picture === 2;
+  if ((!last && !throughGlass && it.card !== 'G1') || it.pale !== undefined || it.deadAt !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.stateSince === undefined || it.until === undefined) return;
@@ -54,6 +55,24 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
     const [px, py] = place(p), turn = rot + Math.atan2(Math.sin(angle), Math.sign(w) * Math.cos(angle));
     sink.add('diamond', px, py, (length + 9) * unit, (width + 5) * unit, turn, ink, 1);
     sink.add('diamond', px, py, length * unit, width * unit, turn, colour, 1);
+  }
+
+  // Thorn Through Glass: roll the light on the real mirror, then twist
+  // the matching wand bud at release. The full lane belongs to glassStrike.
+  if (throughGlass) {
+    const progress = quiet ? .5 : t / duration;
+    if (!strike) {
+      const key = Math.floor(5 * progress);
+      leaf(glass, -.9 + .27 * key, 13 + 5 * key, 6, silver);
+      return;
+    }
+    const twist = Math.min(1, progress * 2);
+    const draw = Math.max(0, progress * 2 - 1);
+    const ripple = quiet ? 0 : Math.sin(progress * Math.PI * 8) * .18;
+    leaf(bud, -.85 + twist * 1.6, 32 - draw * 14, 9, 0xffdda1);
+    leaf(glass, .26 + ripple, 42 - draw * 24, 9, silver);
+    leaf(glass, .26 + ripple + Math.PI / 2, 55 - draw * 30, 8, 0xf0fffc);
+    return;
   }
 
   // The bud opens on the wand itself; no ground thorns or fan borrowed
