@@ -258,17 +258,28 @@ export function eliteLA8(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'par
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined ||
     it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   if (it.card === 'Crossing Pair, elite Pack Flanker' && it.look === 'enemy_la8_brazen_eye_wheel') {
-    const blade = 'field-la8/enemy_la8_brazen_eye_wheel_strike';
-    if (!sink.part || !frameInfo(blade) || sink.now === undefined || it.stateSince === undefined ||
+    const base = 'field-la8/enemy_la8_brazen_eye_wheel';
+    if (!sink.part || sink.now === undefined || it.stateSince === undefined ||
         it.until === undefined || sink.now < it.stateSince || sink.now >= it.until ||
         (!strike && it.until-sink.now > (it.until-it.stateSince)/4)) return;
+    const blade = base + '_strike', upright = !frameInfo(blade);
+    if (upright && !frameInfo(base)) return;
     // W4 locks the high bronze tooth over the bladed rim. Follow the
     // bent hub, but never mirror the world bearing of the second cut.
-    const u = ((strike ? 84 : 82)/153-.5)*w, v = ((strike ? 98 : 103)/192-1)*h;
+    const u = ((key === base ? 89 : strike ? 84 : 82)/153-.5)*w;
+    const v = ((key === base ? 96 : strike ? 98 : 103)/192-1)*h;
     const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
     const reach = h*(strike ? .29 : .22);
     const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0)+reach*Math.cos(it.angle);
     const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0)+reach*Math.sin(it.angle);
+    if (upright) {
+      // Clip above the standing rim, from the socket (85,29) to the
+      // upper tooth (70,1). Match the reach of the shorter strike cut.
+      const scale = h/150 * Math.hypot(22,17)/Math.hypot(15,28);
+      sink.part(base, px, py, 153*scale, 192*scale, it.angle-Math.atan2(-28,-15),
+        0xffffff, 1, 85/153, 29/192, false, px-17*scale, py-29*scale, px+17*scale, py+scale);
+      return;
+    }
     // The 153×192 strike has its point at (54,18) and socket at (76,35).
     const scale = h/150;
     sink.part(blade, px, py, 153*scale, 192*scale, it.angle-Math.atan2(-17,-22),

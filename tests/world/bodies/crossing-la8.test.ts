@@ -2,17 +2,19 @@ import { readFileSync } from 'node:fs';
 import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { makeBed, toItsSide } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
 
-it('sets the elite Eye-Wheel tooth on each new lock and tucks it away at the skid', () => {
+it.each(['standing', 'full'])('sets the elite Eye-Wheel tooth on each new lock and tucks it away at the skid (%s)', mode => {
   const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
-  hold(pack);
+  const look = 'enemy_la8_brazen_eye_wheel', base = 'field-la8/'+look;
+  if (mode === 'standing') showSheet(pack, pack.frames[base]!.sheet, true);
+  else hold(pack);
   onTestFinished(() => drop(pack));
   const bed = makeBed(undefined, undefined, 'LA8.10');
   const { state } = bed, scene = new SceneModel();
-  const look = 'enemy_la8_brazen_eye_wheel', paint = fieldPainter(look)!;
+  const paint = fieldPainter(look)!;
   const wheel = toItsSide(bed, bed.put(look, 'elite', { x: 1, y: 0 }));
   const locks: number[] = [];
   for (let i = 0; i < 300; i++) {
@@ -26,7 +28,8 @@ it('sets the elite Eye-Wheel tooth on each new lock and tucks it away at the ski
     const { sink } = recorder(.01, state.clock.tick);
     sink.picture = () => {};
     paint(body, Object.assign(sink, { part(key: string, _x: number, _y: number, _w: number, _h: number, rot: number) {
-      if (key === 'field-la8/'+look+'_strike') teeth.push(rot + Math.atan2(-17, -22));
+      if (mode === 'standing' && key === base) teeth.push(rot + Math.atan2(-28, -15));
+      if (mode === 'full' && key === base+'_strike') teeth.push(rot + Math.atan2(-17, -22));
     } }));
     const braced = act.state === 'tell' && act.until-state.clock.tick <= (act.until-act.since)/4;
     if (braced || act.state === 'strike') {
