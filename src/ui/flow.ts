@@ -34,6 +34,8 @@ export interface RunUi {
   /** The tool armed on the open hand: the next card pressed is held or banished, not picked. */
   handMode: 'pick' | 'hold' | 'banish';
   pauseTab: 'build' | 'stats';
+  leaveSaves?: boolean;
+  leaveWrite?: 'pending' | 'delayed' | 'background';
   /** The controller that steered is gone (SETTINGS l.311): the app's own layer over whatever is open. */
   controllerLost: boolean;
   /**

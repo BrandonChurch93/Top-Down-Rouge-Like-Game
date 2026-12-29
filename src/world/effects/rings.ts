@@ -14,6 +14,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { CENSER_FRAME } from './open';
 import type { FrameBook, FrameFacts, SettingsOf } from './steel';
 import { LOOK } from './steel';
+import { bladeFoot, bladeNumbers, FACING } from '../marks/facing';
 
 const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
@@ -348,7 +349,21 @@ export function ringLight(look: RingLook, book: FrameBook, settings: SettingsOf,
         if (item.value > 0) {
           // Keep the meal receipt beside the mount, clear of the rider and bar.
           const digits = String(item.value), ink = 0x141516, green = RINGS.healGlints.tint;
-          const h = item.size, x = item.x + h * 2, y = item.y - h * (still ? 1 : .8 + .4 * t);
+          const h = item.size, y = item.y - h * (still ? 1 : .8 + .4 * t);
+          let x = item.x + h * 2;
+          // Only an up-right facing blade reaches the receipt. Test the full
+          // rise so the number won't jump sideways halfway through its life.
+          if (item.angle < 0 && item.angle > -Math.PI / 2) {
+            const n = bladeNumbers(), mid = bladeFoot(item.angle, n) + n.longL / 2;
+            const half = (n.longL + FACING.hairLong * n.hairL) / 2;
+            const wide = (n.wideL + FACING.hairWide * n.hairL) / 2;
+            const c = Math.cos(item.angle), up = -Math.sin(item.angle);
+            const tip = (mid + half) * c;
+            const low = (mid - half) * up - wide * c;
+            if (low < h * (still ? 1.5 : 1.7) && (mid + half) * up > h * (still ? .5 : .3)) {
+              x = Math.max(x, item.x + tip + n.gapL + .35 * h);
+            }
+          }
           const alpha = held(t, .65) * brightness;
           const names = Array.from(digits, d => `ui-kit/digit_${d}`);
           const frames = names.map(name => book(name));

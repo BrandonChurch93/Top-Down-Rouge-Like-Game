@@ -6,10 +6,10 @@ import { cutting } from './hole';
 const strike = 'body-la8-giant-marble-acolyte/hook-strike-2';
 
 /** Giant Marble Acolyte: carry the short sword tangent to the locked sweep. */
-export function hookLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
+export function hookLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number, side: 1 | -1 = 1): void {
   if (!(span > 0 && t >= 0 && t < 1)) return;
   const fade = Math.min(1, 4 * (1 - t));
-  const heading = angle + (t - .5) * .64;
+  const heading = angle + side * (t - .5) * .64;
   const c = Math.cos(heading) * span, s = Math.sin(heading) * span;
   // Strike two isolates the glove and blade at (108,34)..(184,62).
   // Pictures bypass the wall cutter; the bevel below can be trimmed.
@@ -17,7 +17,7 @@ export function hookLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, 
   if (sink.part && art && art.w === 184 && art.h === 166) {
     const px = x + c * .045, py = y + s * .045;
     const scale = .78 * span / 76;
-    sink.part(strike, px, py, art.w * scale, art.h * scale, heading + Math.PI / 2,
+    sink.part(strike, px, py, art.w * scale, side * art.h * scale, heading + side * Math.PI / 2,
       0xffffff, fade, 146 / art.w, 48 / art.h, false,
       px - 38 * scale, py - 14 * scale, px + 38 * scale, py + 14 * scale);
     return;

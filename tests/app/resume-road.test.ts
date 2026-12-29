@@ -355,8 +355,11 @@ describe('OWED O1360, G6 l.103, l.112, J23 l.229: Save and leave', () => {
       at.core.step();
       expect(at.core.act(SAVE_AND_LEAVE)).toBe('screen');
       await writing;
+      const choices = () => live(at.core).filter(id => [LEAVE_CANCEL, END, SAVE_AND_LEAVE].includes(id));
+      expect(choices()).toEqual([]);
       expect(at.core.act(LEAVE_CANCEL)).toBe('none');
       clock.mockReturnValue(5_101);
+      expect(choices()).toEqual([LEAVE_CANCEL]);
       at.core.setControllerLost(true);
       expect(at.core.act('back')).toBe('screen');
       expect(at.core.screen().id).toBe('leave_prompt');
@@ -365,6 +368,12 @@ describe('OWED O1360, G6 l.103, l.112, J23 l.229: Save and leave', () => {
       expect(at.core.act(LEAVE_CANCEL)).toBe('input');
       at.core.step();
       expect(at.core.screen().id).toBe('pause');
+      at.core.act(LEAVE);
+      at.core.step();
+      expect(at.core.ui().leaveWrite).toBe('background');
+      expect(choices()).toContain(LEAVE_CANCEL);
+      at.core.act(LEAVE_CANCEL);
+      at.core.step();
     } finally {
       clock.mockRestore();
       release();

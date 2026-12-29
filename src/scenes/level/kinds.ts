@@ -720,6 +720,7 @@ export interface DrawItem extends BossCues {
    * other item. A reader reads them and never writes or keeps them.
    */
   roots: readonly (readonly { readonly x: number; readonly y: number }[])[] | undefined;
+  graftReturn?: { readonly x: number; readonly y: number } | undefined;
 }
 
 /** The four words of a stamp's joined ends (DrawItem.joined): the contract's own (src/contracts/world.ts, WorldItem.joined). */

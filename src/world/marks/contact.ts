@@ -115,9 +115,9 @@ export function contact(it: WorldItem, card: Card, sink: WorldSink): void {
   const span = r * (push || swingLand ? .52 : .42);
   const margin = Math.asin(span / (2 * reach)) + .035;
   if (!(card.half > margin)) return;
-  // The Boar's packed cut descends on either side. Mirror its travel and
+  // The Boar and Acolyte cuts descend on either side. Mirror their travel and
   // bevel together about the locked cone, never about the moving rider.
-  const side = artist === hookLA1 ? it.facing : 1;
+  const side = artist === hookLA1 || artist === hookLA8 ? it.facing : 1;
   let angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
   const ring = it.paintCut?.ring;
   const fit = ring && swingLand && it.card === 'R4' ? railFit[swingLand] : undefined;
