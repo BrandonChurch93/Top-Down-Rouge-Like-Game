@@ -383,8 +383,16 @@ export class Thumbs {
   aims(): number | null { return this.aimer === null ? null : this.aimer.id; }
   /** The riding thumb's steer: the stick's. */
   steer(): { x: number; y: number } { return this.stick.steer(); }
-  /** What the aim thumb tells (rule 2): a direction of length 1, y down the screen; null while it tells nothing. */
-  aim(): { x: number; y: number } | null { return this.aimer === null || this.aimer.dir === null ? null : { ...this.aimer.dir }; }
+  /** A held thumb may keep its last bearing at rest, but that isn't a new turn after Resume. */
+  aim(since?: Place | null): Place | null {
+    if (!this.aimer?.dir) return null;
+    if (since) {
+      const { at, anchor } = this.aimer;
+      const moved = Math.min(Math.hypot(at.x - since.x, at.y - since.y), Math.hypot(at.x - anchor.x, at.y - anchor.y));
+      if (!(moved > 0) || moved / this.stick.reach() < Number(this.read(DEAD_ZONE))) return null;
+    }
+    return { ...this.aimer.dir };
+  }
   /** Where the aim thumb is anchored, in the px the finger is told in; null with none. For the drawn ring (rule 7) and for the tests. */
   aimMiddle(): { x: number; y: number } | null { return this.aimer === null ? null : { ...this.aimer.anchor }; }
   /** Where the aim thumb is now, in the same px; null with none. For the drawn knob (rule 7: "Under the aim thumb a ring and a knob"). */

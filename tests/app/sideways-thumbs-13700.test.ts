@@ -308,6 +308,28 @@ async function pausedWithBothThumbs() {
   return { c, game, send, frame, old, tap, target, win };
 }
 
+it.each(['aim', 'steer', 'both', 'jitter', 'center'] as const)('on Resume takes only deliberate new motion of a held thumb: %s', async motion => {
+  const { c, send, frame, old: s, tap } = await pausedWithBothThumbs();
+  await tap('run.pause.resume');
+  expect(c.resumeOwed()).toBe(true);
+  const before = s.clock.tick;
+  const aim = motion === 'aim' || motion === 'both';
+  const steer = motion === 'steer' || motion === 'both';
+  if (aim) send('move', 9, [725, 157]);
+  if (steer) send('move', 8, [230, 300]);
+  if (motion === 'center') send('move', 9, [725, 242]);
+  if (motion === 'jitter') {
+    send('move', 9, [810, 241]);
+    send('move', 8, [65, 300]);
+  }
+  frame();
+  expect([c.screen().id, s.clock.tick]).toEqual(['hud', before + 1]);
+  expect(Math.sign(s.rider.steer.x)).toBe(steer ? 1 : 0);
+  expect(s.rider.faceToldDir).toEqual(aim ? { x: 0, y: -1 } : undefined);
+  send('up', 9, [725, 157]); send('up', 8, [230, 300]); frame();
+  expect([s.rider.steer.x, s.rider.faceToldDir]).toEqual([0, undefined]);
+});
+
 it('takes fresh steer and aim on the first step after Pause → Restart', async () => {
   const { c, game, send, frame, old, tap } = await pausedWithBothThumbs();
   await tap('run.pause.restart');

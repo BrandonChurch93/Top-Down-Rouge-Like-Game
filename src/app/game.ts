@@ -3321,9 +3321,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return core.state()?.run.pause?.stage === 'menu' && core.screen().id === 'pause';
   }
 
-  // The Resume press and both old thumbs are spent. Only contacts that
-  // began after the press on this very pause may dodge on its closing step.
-  let escapeTouch: { pause: object; ids: Set<number> } | null = null;
+  // null marks a new landing. For a held thumb remember its position just
+  // before the first move after Resume, not the start of its pre-pause drag.
+  type ResumePoint = { x: number; y: number };
+  let escapeTouch: { pause: object; from: Map<number, ResumePoint | null> } | null = null;
+  function closingTouches() {
+    const pause = core.state()?.run.pause;
+    if (!pause || !core.resumeOwed() || !inPauseMenu() || core.steerWaits()) return null;
+    if (escapeTouch?.pause !== pause) escapeTouch = { pause, from: new Map() };
+    return escapeTouch.from;
+  }
   function takeClosingAim(): boolean {
     const lift = resumeMouse?.lift;
     if (lift === undefined || aimBeforeLoss !== undefined || padUsed || touchLanded || mouse.out
@@ -3347,13 +3354,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     if (!state || !escapeTouch || escapeTouch.pause !== state.run.pause || lastDevice !== 'pointer' || !fingerLast) return;
-    const { ids } = escapeTouch;
-    if (stick.pointer !== null && ids.has(stick.pointer)) {
-      const lean = stick.steer();
-      steerTo(lean.x, lean.y);
+    const { from } = escapeTouch;
+    if (stick.pointer !== null && from.has(stick.pointer)) {
+      const start = from.get(stick.pointer), at = stick.finger();
+      if (!start || (at && (start.x !== at.x || start.y !== at.y) && !stick.rests(at.x - start.x, at.y - start.y))) {
+        const lean = stick.steer();
+        steerTo(lean.x, lean.y);
+      }
     }
-    const id = thumbs.aims(), thumb = thumbs.aim();
-    if (id !== null && ids.has(id) && thumb) {
+    const id = thumbs.aims();
+    const thumb = id !== null && from.has(id) && thumbs.aim(from.get(id));
+    if (thumb) {
       const facts = { thumb, facing: state.rider.facing, mount: state.rider.pos,
         stickOn: false, aim: null, mouseOn: false, pointer: null };
       const way = faceBearing(facts);
@@ -4124,12 +4135,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
-    // The close may come from Escape, a controller or the button. Route only
-    // new contacts to the field while this same pause is on its way out.
-    const closingPause = e.pointerType === 'touch' && core.state()?.run.pause;
-    if (closingPause && inPauseMenu() && core.resumeOwed() && !core.steerWaits()) {
-      if (escapeTouch?.pause !== closingPause) escapeTouch = { pause: closingPause, ids: new Set() };
-      escapeTouch.ids.add(e.pointerId);
+    // A fresh contact belongs to the field even over the departing menu.
+    const contacts = e.pointerType === 'touch' && closingTouches();
+    if (contacts) {
+      contacts.set(e.pointerId, null);
       thumbWire.landed(e.pointerId, p.x, p.y, core.window().height);
       e.preventDefault();
       return;
@@ -4494,6 +4503,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Dragging a stick onto Collect or Rise is not a field direction. Spend
     // just that contact; a thumb still on its stick keeps its anchor.
     if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId)) {
+      const contacts = !physical && lastDevice === 'pointer' && fingerLast && closingTouches();
+      if (contacts && !contacts.has(e.pointerId)) {
+        const start = stick.pointer === e.pointerId ? stick.finger() : thumbs.aimFinger();
+        if (start) contacts.set(e.pointerId, start);
+      }
       const kind = core.state()?.run.overlay?.kind;
       // A fresh aim after acceptance can cross the old button before
       // the next combat frame. The original approach is still spent.
