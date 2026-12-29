@@ -712,6 +712,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   const cut = item.drumOut && !dead && !figure ? rocTalons(sink, key, x, y, w, h, rot, alpha) : undefined;
+  // The slab stays planted during the earned tantrum.
+  // Keep the open bend and foot anchor, but show the empty fists landing
+  // at both peaks of the hammer motion. The haul belongs to opening.
+  if (openBoss && item.look === 'enemy_la7_briar_boggart' && item.state === 'tantrum' &&
+      key.endsWith('_open') && item.stateSince !== undefined && item.until !== undefined &&
+      now >= item.stateSince && now < item.until) {
+    const beat = 2 * (now - item.stateSince) / (item.until - item.stateSince);
+    const fists = key.slice(0, -5) + (quiet || beat % 1 >= .4 ? '_strike' : '_tell');
+    if (frameInfo(fists)) key = fists;
+  }
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
