@@ -28,6 +28,7 @@ import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
+import type { LoadoutView } from '../ui/binders/loadout';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { allBarsHeld, barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
@@ -492,7 +493,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pagedWord = pageRows(kit.register, id).join('\n');
       // A starter purchase stays over Loadout. Keep its shorter menu hold
       // through confirmation, then restore the full kit when leaving.
-      if (import.meta.env.LOCAL_PLAY && onLoadout(id)) pagedWord += '\nloadout';
+      if (import.meta.env.LOCAL_PLAY && onLoadout(id)) {
+        pagedWord += '\nloadout';
+        // A lord's victory crosses packs, beyond the current land’s ahead list.
+        // Use the actual selection; warm already skips the title's prediction.
+        const level = id === 'loadout' && (core.view() as LoadoutView | undefined)?.level;
+        if (level) world.warm(level);
+      }
     }
     return pagedWord;
   };
