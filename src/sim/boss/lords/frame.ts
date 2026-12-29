@@ -662,6 +662,9 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
   for (const pos of places) {
     if (helpersAlive(c) >= helpers.cap) break;
     const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId, form: 'helper', pos: { ...pos }, hpMult, hp: null, slot: -1 });
+    // V6's step out is the painted arrival inside the hollow ring. Start
+    // walking only when the mark clears; the rider can still hit them.
+    if (own.card === 'V6') e.pausedUntil = own.until;
     // "Outside that window helpers never attack, deal contact damage or block the rider's escape" (l.41).
     e.contact = false;
     holdHelper(c, e);

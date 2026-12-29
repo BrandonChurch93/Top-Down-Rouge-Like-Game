@@ -6426,9 +6426,10 @@ export class SceneModel {
       // while it stands (DrawItem.moveAngle; O2633).
       it.moveAngle = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
-      // W4 paints both wolves on the paw marks at birth, before visibility
+      // V6 and W4 paint their helpers on the marks at birth, before visibility
       // is sampled. Don't replay the last arrival step as the call ends.
-      if (e.form === 'helper' && e.body === 'enemy_la2_dire_wolf' && fight?.own['kind'] === 'lord')
+      if (e.form === 'helper' && (e.body === 'enemy_la2_dire_wolf' || e.body === 'enemy_la1_battering_rammer') &&
+          fight?.own['kind'] === 'lord')
         it.since = e.spawnTick;
       // Kennel Call births are already painted on their circles one step before
       // the first visibility check. Start the arrival there, without an idle flash.
