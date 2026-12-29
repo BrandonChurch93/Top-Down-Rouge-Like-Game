@@ -22,9 +22,9 @@ export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: numbe
   const weight = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
   const gx = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0) * weight;
   const gy = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0) * weight;
-  // Left is relative to flight, not screen left. A straight fallback
-  // has zero arc even if the previous shot used a curve.
-  const angle = rot + (w < 0 ? Math.PI : 0) - item.arc * .4;
+  // Only the grip follows the mirrored cut. The tip points down the
+  // locked first chord, even when the rider crosses behind her.
+  const angle = item.angle;
   const dx = h * Math.cos(angle), dy = h * Math.sin(angle);
   const tx = gx + .16 * dx, ty = gy + .16 * dy;
   sink.add('box', gx - .02 * dx, gy - .02 * dy, .36 * h, .033 * h, angle, 0x271727, alpha);
