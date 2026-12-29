@@ -36,6 +36,10 @@ export const countBytes = (): Tally => ({ asked: 0, come: 0, bytes: { asked: 0, 
 interface Flow { got: number; readonly tell: Set<() => void> }
 /** The files asked for ahead of their load (fetchOnce), by the address: one that did not come is not here. */
 const flows = new Map<string, Flow>();
+// A single handoff with the Title manifest, not a URL cache. A fresh
+// manifest (including Retry) never inherits bytes from an earlier load.
+type Handoff = Map<string, Promise<Blob | null>>;
+const handoffs = new WeakMap<PackJson, Handoff>();
 /** The bytes that have come of a file asked for ahead of its load (`warm`, `ahead`): 0 where it was not asked for so, or did not come. */
 export const cameAhead = (url: string): number => flows.get(url)?.got ?? 0;
 
@@ -99,7 +103,7 @@ function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => numb
   });
 }
 
-function download<T>(url: string, read: (response: Response) => Promise<T>): Promise<T> {
+function download<T>(url: string, read: (response: Response) => Promise<T>, progress?: (n: number) => void): Promise<T> {
   const controller = new AbortController();
   let until = performance.now() + QUIET_MS;
   const options: RequestInit = { signal: controller.signal };
@@ -113,6 +117,7 @@ function download<T>(url: string, read: (response: Response) => Promise<T>): Pro
     const body = answer.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
       transform(chunk, out) {
         if (chunk.byteLength) until = performance.now() + QUIET_MS;
+        progress?.(chunk.byteLength);
         out.enqueue(chunk);
       },
     }));
@@ -383,9 +388,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
    * loadTextures: a bitmap of the file's Blob, an ImageSource of it with `premultiply-alpha-on-upload`, a
    * Texture of that source), with this pack's own words (linear, the mipmaps asked for, the sheet's `repeat`).
    */
-  const decode = async (i: number): Promise<Texture> => {
+  const decode = async (i: number, bytes = packed.get(i)!): Promise<Texture> => {
     const { ImageSource } = await import('pixi.js');
-    const picture = await createImageBitmap(packed.get(i)!);
+    const picture = await createImageBitmap(bytes);
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
@@ -429,32 +434,54 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       if (count.bytes && size !== null) count.bytes.come += size - given;
     }
   };
+  const handoff = handoffs.get(source);
+  handoffs.delete(source);
+  const sheetOf = (i: number): Promise<Texture> => {
+    const url = urls[i]!;
+    const attempt = retries.get(url) ?? 0;
+    const warm = handoff?.get(url);
+    if (warm && !attempt) {
+      handoff?.delete(url);
+      return warm.then((bytes) => {
+        // A failed or incomplete warm gets the ordinary load. Never
+        // wait for another sheet before decoding an answer in hand.
+        if (!bytes || bytes.size !== sizeOf(i)) return sheetOf(i);
+        const pending = decode(i, bytes);
+        return bounded(pending, () => {
+          void pending.then(sheet => unload(i, sheet), () => {});
+        }).catch(error => {
+          if (!retries.has(url)) retries.set(url, 1);
+          throw error;
+        });
+      });
+    }
+    const src = sources[i] = attempt ? `${url}?retry=${attempt}` : url;
+    const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
+    let interrupted = false;
+    const run = bounded(pending, () => {
+      interrupted = true;
+    });
+    // held from the asking; a sheet that does not come is held by this load no more (`holders`)
+    holdSheet(src);
+    void run.then(undefined, () => {
+      // A same-size local repair within one second can retain the bad
+      // sheet's validator. Retry a failed decode at a fresh URL too.
+      if ((interrupted || import.meta.env?.LOCAL_PLAY) && (retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
+      if (!letSheet(src) || !interrupted) return;
+      void pending.then((sheet) => {
+        const picture = sheet.source.resource;
+        const close = (): void => shut(picture);
+        void Assets.unload(alias(src)).then(close, close);
+      }, () => {});
+    });
+    return run;
+  };
   /** Load the sheets at these places and make the textures of their frames; rejects, with nothing kept, where one does not load. */
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
       if (fromBytes(i)) return decode(i);
-      const url = urls[i]!;
-      const attempt = retries.get(url) ?? 0;
-      const src = sources[i] = attempt ? `${url}?retry=${attempt}` : url;
-      const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
-      let interrupted = false;
-      const run = bounded(pending, () => {
-        interrupted = true;
-      });
-      // held from the asking; a sheet that does not come is held by this load no more (`holders`)
-      holdSheet(src);
-      void run.then(undefined, () => {
-        // A same-size local repair within one second can retain the bad
-        // sheet's validator. Retry a failed decode at a fresh URL too.
-        if ((interrupted || import.meta.env?.LOCAL_PLAY) && (retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
-        if (!letSheet(src) || !interrupted) return;
-        void pending.then((sheet) => {
-          const picture = sheet.source.resource;
-          const close = (): void => shut(picture);
-          void Assets.unload(alias(src)).then(close, close);
-        }, () => {});
-      });
+      const run = sheetOf(i);
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
       join(i, count);
@@ -579,6 +606,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     ...kept.filter((g) => !wanted.has(g)).map((g) => keepBytes(g, tally).catch(fails(g))),
   ];
   // every sheet of this load is asked for: its list has come
+  handoff?.clear();
   listed();
   const [stood] = await Promise.all(runs).catch((e: unknown) => {
     released = true;
@@ -653,13 +681,14 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
 }
 
 /**
- * Ask the net for one file and keep nothing: no picture is decoded, the browser's own store holds the bytes.
+ * Ask for a file without decoding. Only the opening player's handoff retains the compressed answer;
+ * otherwise the browser's own store holds the bytes.
  * `once` is the asker's memory of the files asked for this way: a file in it is not asked for again; a file
  * that did not come leaves it, and may be asked for anew. Never throws.
- * The answer is read piece by piece and each piece let go: the bytes that have come are counted (cameAhead),
+ * The answer is read piece by piece: the bytes that have come are counted (cameAhead),
  * for the count of the load that follows (Bytes).
  */
-function fetchOnce(url: string, once: Set<string> | null): void {
+function fetchOnce(url: string, once: Set<string> | null, handoff?: Handoff): void {
   if (once?.has(url)) return;
   once?.add(url);
   const flow: Flow = { got: 0, tell: new Set() };
@@ -667,6 +696,17 @@ function fetchOnce(url: string, once: Set<string> | null): void {
   const more = (n: number): void => { if (n > 0) { flow.got += n; for (const tell of [...flow.tell]) tell(); } };
   const lost = (): void => { once?.delete(url); if (flows.get(url) === flow) flows.delete(url); flow.tell.clear(); };
   try {
+    if (handoff) {
+      handoff.set(url, download(url, answer => {
+        if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
+        return answer.blob();
+      }, more).then(blob => {
+        more(blob.size - flow.got);
+        flow.tell.clear();
+        return blob;
+      }, () => { lost(); return null; }));
+      return;
+    }
     void download(url, async (answer) => {
       if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
       // read as it comes and kept nowhere: the browser's own store holds the file, the door counts its bytes
@@ -698,14 +738,14 @@ export function fetchAhead(pack: string, json: PackJson, groups: readonly string
 /**
  * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT; the door's `warm`): ask the net for a pack's
  * pack.json and for the sheets a load with this `pick` would ask for (the base and the picked groups; every
- * sheet where `pick` answers null), and leave them to the browser: no picture is decoded, no texture is made,
- * nothing is for the card. The load that follows asks for the same files and the browser's store answers.
+ * sheet where `pick` answers null). No picture is decoded, no texture is made. With passBytes the load
+ * takes compressed answers directly from this manifest; elsewhere it relies on the browser's store.
  * `lists` is the asker's memory of the packs' lists it asked for, by the pack's folder: a second warming of
  * the same pack (another level of the land) asks for no pack.json again; a list that did not come leaves it.
  * `once` as in fetchAhead. A pack this device would refuse (deviceSide) is not warmed. Nothing is thrown,
  * nothing is answered, no fault is written: what does not come is asked for by the load itself.
  */
-export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>): void {
+export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>, passBytes = false): void {
   if (!canLoad()) return;
   const dir = `${base}${pack}/`;
   let list = lists.get(dir);
@@ -724,9 +764,12 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     const most = deviceSide();
     if (most !== null && overSide(json, most)) return;
     const groups = pick(json);
+    const direct = passBytes && typeof createImageBitmap === 'function' && typeof TransformStream === 'function';
+    const handoff: Handoff | undefined = direct ? handoffs.get(json) ?? new Map() : undefined;
+    if (handoff) handoffs.set(json, handoff);
     for (const s of json.sheets) {
       if (s.group !== undefined && groups !== null && !groups.includes(s.group)) continue;
-      fetchOnce(`${dir}${s.file}`, once);
+      fetchOnce(`${dir}${s.file}`, once, handoff);
     }
   }).catch(() => undefined);
 }

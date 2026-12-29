@@ -1111,7 +1111,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       };
       if (!here) {
         warmed = mine;
-        warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists);
+        warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
+          !!import.meta.env?.LOCAL_PLAY && level === 'LA1.1');
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
