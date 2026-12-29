@@ -34,6 +34,28 @@ function willowHands(t: number): NonNullable<PictureBend['pins']> {
   return { columns: 6, points };
 }
 
+// Both 176 × 192 cuts end the staff at row 161, below the moving torso.
+// Continue the shoulder stroke along the shaft, not through the hem or
+// the two painted beetles. The strike grip sits further down the cut.
+function priestStaff(strike: boolean, root: number, shoulder: number, dy: number) {
+  const points = [];
+  // Follow the clear strip between the bent shaft and the trailing robe.
+  for (const [y, left, right] of [
+    [0, 118, 130], [52, 118, 130], [76, 118, 130], [104, 118, 130],
+    ...(strike ? [[138, 116, 123], [156, 118, 120], [161, 115, 118], [168, 114, 117]]
+      : [[138, 128, 132], [156, 134, 136], [161, 131, 135], [168, 129, 132]]),
+    [192, 130, 136],
+  ] as [number, number, number][]) {
+    const v = y / 192;
+    const free = Math.max(0, Math.min(1, (v - 1 + shoulder) / (shoulder - root)));
+    for (const x of [0, left, right, 176]) {
+      const lift = x >= right && y < 192 ? free : 0;
+      points.push({ u: x / 176, v, du: 0, dv: dy * lift });
+    }
+  }
+  return { columns: 4, points };
+}
+
 /** Keep the heel planted. Raise releases on the birth tick, not at the
  * end of the strike cut. Ground cues belong entirely to the hazards. */
 export function raiseBend(item: WorldItem, sink: WorldSink, key: string,
@@ -81,8 +103,14 @@ export function raiseBend(item: WorldItem, sink: WorldSink, key: string,
   // Cancel the field's generic lean at the shoulder while casting, then
   // hand it back as the caster returns to its walking pose.
   const counter = item.state === 'recover' ? 1 - ease(t / 0.83) : 1;
+  const dx = h * (Math.sign(w) * across - Math.sin(rot) * shoulder * counter), dy = h * down;
+  if (item.look === 'enemy_la4_mirage_priest' && item.form === 'regular' &&
+      item.state !== 'recover' && key.endsWith('_' + item.state)) {
+    return { from: -root * h, to: -shoulder * h, dx, dy,
+      pins: priestStaff(item.state === 'strike', root, shoulder, (dy * Math.cos(rot) - dx * Math.sin(rot)) / h) };
+  }
   return { from: -root * h, to: -shoulder * h,
     ...(hoop && item.form === 'regular' && item.state === 'tell' && key.endsWith('_tell')
       ? { pins: willowHands(t) } : {}),
-    dx: h * (Math.sign(w) * across - Math.sin(rot) * shoulder * counter), dy: h * down };
+    dx, dy };
 }
