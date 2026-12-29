@@ -82,8 +82,8 @@ sub response {
     my ($request) = @_;
     return unless $request =~ m{\AGET (/[^\s?]*)(\?retry=[1-9][0-9]*)? HTTP/1\.[01]\r\n};
     my ($path, $retry) = ($1, $2);
-    # Interrupted Pixi loads need a fresh URL, not a different sheet on disk.
-    return if defined $retry && $path !~ m{\A/assets/.*\.(?:webp|png)\z};
+    # Interrupted pictures and screen imports need a fresh URL, not a different file on disk.
+    return if defined $retry && $path !~ m{\A/assets/(?:.*\.(?:webp|png)|(?:map_|layouts-|face-table-)[\w-]+\.js)\z};
     return unless $request =~ /\r\nHost: *\Q$host\E\r\n/i;
     $path = '/index.html' if $path eq '/';
     return unless $path =~ m{\A/(?:index\.html|manifest\.webmanifest|assets/(?:[\w~-][\w.~-]*/)*[\w~-][\w.~-]*)\z};

@@ -12,6 +12,7 @@ import { build } from 'vite';
 import { playerPlans } from './player-plans.mjs';
 import { playerFirstRun } from './player-first-run.mjs';
 import { playerRecords } from './player-records.mjs';
+import { playerScreens } from './player-screens.mjs';
 import { playerLayout } from '../../pipeline/art/layout-packing.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
@@ -156,7 +157,7 @@ await build({
   envDir: false,
   define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
-  plugins: [playerPlans(), playerFirstRun(), playerRecords(), {
+  plugins: [playerPlans(), playerFirstRun(), playerRecords(), playerScreens(), {
     name: 'local-play-production-notes',
     enforce: 'pre',
     transform(code, id) {

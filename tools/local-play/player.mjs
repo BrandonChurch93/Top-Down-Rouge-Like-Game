@@ -1,7 +1,9 @@
 // The normal clock and browser save, without review, replay or capture entry points.
 import config from 'virtual:showcase-config';
 import { bootPage, watchBoot } from '../../src/app/boot-mark';
+import { screenRequests } from './screen-requests.mjs';
 
+window.__duskScreen = screenRequests();
 const boot = watchBoot(bootPage());
 document.documentElement.dataset.mode = 'live';
 
