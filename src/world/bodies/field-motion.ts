@@ -249,9 +249,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const share = (full + (rows[0]!.h - full) * t) / edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
-    // Foldwing clears the field between the high V and the talons-first
-    // descent. Leave the shadow alone at altitude, not for the whole tell.
-    if (item.look === 'enemy_la2_hollowmoon_owl' && item.card === 'S1' &&
+    // Foldwing and both legs of Four-Eye Cross Dive clear the field between
+    // the high V and the talons-first descent. Keep the shadow on the ground.
+    if (item.look === 'enemy_la2_hollowmoon_owl' &&
         stateSince !== undefined && until !== undefined && until > stateSince && sink.now !== undefined) {
       const phase = clamp((sink.now - stateSince) / (until - stateSince));
       const rising = phase < .5;

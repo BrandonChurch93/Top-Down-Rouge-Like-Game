@@ -65,6 +65,52 @@ it('hands the last stripped-wing counter to a grounded stagger on the hit tick',
   throw new Error('No volley recovery');
 });
 
+it('banks out of the first Cross Dive and drops facing the second locked lane before impact', () => {
+  const run = made('LA2.7', null);
+  const { state, ctx } = run.sim;
+  const model = new SceneModel();
+  const packs = ['common', 'la2'].map(p => JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);
+  state.due.bossWarning = ctx.data.level('LA2.7').fights.findIndex(f => f.card.includes('Hollowmoon Owl'));
+  run.modules.boss.warning(state, ctx);
+  const descents: number[] = [];
+  try {
+    for (const pack of packs) hold(pack);
+    for (let i = 0; i < ctx.ticks(60); i++) {
+      // Approach off centre so the two legs require opposite sprite facings.
+      const beat = state.boss?.stage === 'fight' ? skylordOwn(state.boss).inter : null;
+      const move = beat?.name === BARE_WING_VOLLEY && beat.part === 'recovery';
+      model.tick(state, step(run, [{ type: 'steer', x: 0, y: move ? -1000 : 0 }]));
+      const fight = state.boss;
+      if (fight?.stage !== 'fight') continue;
+      const own = skylordOwn(fight);
+      if (own.attack !== 'cross' || own.phase !== 'tell') continue;
+      const now = state.clock.tick;
+      if (now !== own.from && now !== own.until - 1) continue;
+      const body = model.list(state, 0).find(r => r.kind === 'enemy' && r.id === fight.enemyId)!;
+      const rec = recorder();
+      layItem(body, { ...rec.sink, now }, undefined, false, state);
+      const [shadow, cut] = rec.pictures;
+      expect(shadow).toMatchObject({ frame: 'body-common/shadow', x: body.x, y: body.y });
+      const prefix = 'field-la2-dread/enemy_la2_hollowmoon_owl_';
+      if (now === own.from) {
+        expect(cut?.frame).toBe(prefix + 'tell');
+        if (own.dive === 2) expect(Math.sign(cut!.sx)).toBe(descents[0]);
+        continue;
+      }
+      expect(cut?.frame).toBe(prefix + 'strike');
+      expect(cut!.y).toBeLessThan(body.y);
+      expect(Math.sign(cut!.sx)).toBe(Math.sign(own.lane.x1 - own.lane.x0));
+      descents.push(Math.sign(cut!.sx));
+      if (own.dive === 2) {
+        expect(descents).toHaveLength(2);
+        expect(descents[1]).toBe(-descents[0]!);
+        return;
+      }
+    }
+    expect.fail('no second Cross Dive descent');
+  } finally { for (const pack of packs) drop(pack); }
+});
+
 it.each(['approach', 'intercept', 'kill'])('draws the dive and sweeps the six perch quills: %s', route => {
   const run = made('LA2.4', null);
   const { state, ctx } = run.sim;
@@ -92,7 +138,10 @@ it.each(['approach', 'intercept', 'kill'])('draws the dive and sweeps the six pe
       expect(shadow).toMatchObject({ frame: 'body-common/shadow', x: body.x, y: body.y });
       if (!volley) {
         if (own.phase === 'tell') {
-          expect(cut).toBeUndefined();
+          const t = (state.clock.tick - own.from) / (own.until - own.from);
+          if (t < .5) expect(cut?.frame).toContain('hollowmoon_owl_tell');
+          else if (t <= .75) expect(cut).toBeUndefined();
+          else expect(cut?.frame).toContain('hollowmoon_owl_strike');
           widths.push(shadow!.sx);
         } else if (own.phase === 'strike') {
           expect(cut?.frame).toContain('hollowmoon_owl_strike');
