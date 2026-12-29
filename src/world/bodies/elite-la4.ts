@@ -37,11 +37,15 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
       part('diamond', u, v, span, .079, a, INK);
       part('diamond', u, v, span * .84, .054, a, tell ? 0x218b89 : BRONZE);
       part('diamond', u, v, span * (.36 + .36 * t), .029, a, tell ? 0x92fff1 : GOLD);
-    } else if (!charge && (it.state === 'recover' || (it.state === 'strike' && strike))) {
+    } else if (!charge && it.state === 'strike' && strike && t >= .5 && t < .75) {
+      // At the peak the throat is visible, but the guard is still up.
+      part('diamond', .67, .67, .14, .045, -.36, INK);
+      part('diamond', .67, .67, .112, .028, -.36, BRONZE);
+    } else if (!charge && it.state === 'recover') {
       // Cross-cut bronze throat below the horn, never a second ground mark.
       const u = strike ? .67 : .59, v = strike ? .67 : .575;
       for (let i = 0; i < 3; i++) {
-        const span = (.14 - i * .023) * (it.state === 'recover' ? 1 - .23 * t : 1);
+        const span = (.14 - i * .023) * (1 - .23 * t);
         part('diamond', u - i * .007, v + i * .046, span, .045, -.36, INK);
         part('diamond', u - i * .007, v + i * .046, span * .8, .028, -.36, i ? BRONZE : GOLD);
       }

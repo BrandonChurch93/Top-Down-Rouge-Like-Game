@@ -39,7 +39,7 @@ export interface EliteBag {
   /** The card a chain began with, or -1: its cooldown starts with the last card's (l.372). */
   first: number;
   cast: number;
-  /** The rush was cut at a solid. */
+  /** A solid cut the rush or stopped the fissure short of its ridge tip. */
   halt: number;
   hz: Rec[];
   /** The groups that landed, as 'cast:group'. */
@@ -585,6 +585,8 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   if (spentBefore(bag, m, cast)) return;
   const tick = state.clock.tick;
   const laid = shaped(state, m, lock);
+  // A clipped fissure never reaches the ridge site, even if the obstacle expires before recovery.
+  if (m.form === 'strip' && laid.line && card.ridge?.tip != null && laid.line.len < card.ridge.tip) bag.halt = 1;
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
   const printed = m.cls !== null && long(laid.shape) ? printedOf(m, sweep) : null;
