@@ -218,6 +218,7 @@ interface Effect {
   /** A burst: the mutation line whose circle the rules laid about the fallen body on the tick of its death (lineAbout). Else absent. */
   line?: string;
   burning?: boolean;
+  bellDeath?: boolean;
   /**
    * The ring of a stone's bounce (kinds.ts, RING_STONE_BOUNCE): whether the rules' event told the stone's new
    * way (then `angle` is that way), and the rules' tick of the bounce. Absent on every other mark.
@@ -3062,6 +3063,7 @@ export class SceneModel {
         fx.form = e.form;
         // The victim may already be gone, or its final Burn tick paid at expiry.
         if (e.burning) fx.burning = true;
+        else if (e.credit && e.weapon === BELL_LOOK) fx.bellDeath = true;
         // Keep the lethal strike's direction, even for an off-axis beam or a
         // bird diving from behind. No repeated search through a crowd's hits.
         const impact = this.impacts.get(e.id);
@@ -9167,6 +9169,7 @@ export class SceneModel {
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
     if (fx.burning) it.what = 'burning';
+    else if (fx.bellDeath) it.what = BELL_LOOK;
     if (fx.said !== undefined) it.state = fx.said;
     if (fx.siegeLink) fitSiegeLink(it, this.camera);
     return it;
