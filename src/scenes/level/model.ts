@@ -5941,7 +5941,7 @@ export class SceneModel {
     for (const h of state.hazards) {
       const row = rowFiguresOf(h);
       if (row.length === 0) continue;
-      if (this.landCode === 'LA5' && h.card === 'W4' && h.phase === 'live') shieldwallAt = h.liveAt;
+      if ((this.landCode === 'LA5' || this.landCode === 'LA6') && h.card === 'W4' && h.phase === 'live') shieldwallAt = h.liveAt;
       const facing = figureFacing(h);
       for (const f of row) {
         const look = figureLook(f.body);
@@ -5972,7 +5972,8 @@ export class SceneModel {
       it.form = f.form;
       it.facing = f.facing;
       it.pale = strength;
-      if (shieldwallAt !== undefined && f.look === 'enemy_la5_icebound_huskarl') {
+      if (shieldwallAt !== undefined &&
+          (f.look === 'enemy_la5_icebound_huskarl' || f.look === 'enemy_la6_obsidian_knight')) {
         it.stateSince = shieldwallAt;
         if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       }
