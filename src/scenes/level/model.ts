@@ -9574,11 +9574,14 @@ const NO_STAMP = -1;
  * Where a living body lies among the standing solids: 0 by its feet; 1 aloft, over every solid and under
  * the bodies that wind up (game-plan/GAME-PLAN-systems.md l.451, "fliers pass over"; BUILD-57, point 9 (e),
  * "A flyer is drawn over every solid"; Enemy.pose, the contract's own word since contract 3); 2 winding up
- * or striking, over all.
+ * or striking; 3 the planted Chime-Staff.
  * PICK (no line orders a flier against a body that winds up): the wind-up stays on top, as it was. To undo:
  * the two numbers.
  */
 function over(e: Enemy, now: number): number {
+  // The staff borrows its holder's tell, so winds() cannot see it. Keep
+  // the fracture bar and the toll above both the crowd and the Caller.
+  if (e.form === PART_FORM && e.body === 'enemy_la8_chime_caller' && e.parent !== undefined) return 3;
   return winds(e, now) !== 0 ? 2 : e.pose === POSE_ALOFT ? 1 : 0;
 }
 
