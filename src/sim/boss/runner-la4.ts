@@ -40,9 +40,9 @@
 // - The picture of the wake (l.187 "a harmless moving sand-ridge wake"): the beat's neutral line from the
 //   dig to the ring's place stands in the role's bag (`inter.neutral`); how it moves is the scene's.
 import { cos, hypot, sin } from '../../core/math';
-import type { BossFight, Ctx, Enemy, Json } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Json, State } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
-import { laySignOwn, signOwn, tellSeconds } from './role';
+import { footingOf, freeSpot, laySignOwn, signOwn, tellSeconds } from './role';
 import type { Beat, Signature } from './role';
 import { runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
@@ -91,7 +91,7 @@ const PASSED = ['gore'].length;
  * No way out of the ring in its fill (LR29; the role's check): the beat is not played, there is no dive and
  * no breach (l.189), and R3 follows the dig.
  */
-function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null {
+function dive(state: State, ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null {
   const bag = runnerOwn(fight);
   const own = plungeOwn(fight);
   const ring = fight.ring;
@@ -107,14 +107,17 @@ function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | nul
     x = ring.x + ((x - ring.x) / out) * most;
     y = ring.y + ((y - ring.y) / out) * most;
   }
+  // Resolve the same footing as beat.ts does at surfacing, before the
+  // wake and Landing lock. Don't strand the target across a solid cut.
+  const exit = freeSpot(footingOf(state), ring, body.radius, { x, y }, state.rider.pos);
   const diveS = ctx.data.number('goldthief.dive_s');
   // The first loop's longer tell, as the role will add it to this beat's tell.
   const longer = tellSeconds(ctx.data, bag, diveS) - diveS;
   return {
     name: SAND_PLUNGE_BREACH,
     marks: [
-      { class: null, shape: { kind: 'capsule', x0: body.pos.x + 0, y0: body.pos.y + 0, x1: x + 0, y1: y + 0, r: 0 } },
-      { class: 'Hit', shape: { kind: 'circle', x: x + 0, y: y + 0, r: ringL }, afterS: Math.max(0, diveS - fillS - longer) },
+      { class: null, shape: { kind: 'capsule', x0: body.pos.x + 0, y0: body.pos.y + 0, x1: exit.x + 0, y1: exit.y + 0, r: 0 } },
+      { class: 'Hit', shape: { kind: 'circle', x: exit.x + 0, y: exit.y + 0, r: ringL }, afterS: Math.max(0, diveS - fillS - longer) },
     ],
     clearOf: null,
     tellS: Math.max(0, diveS - longer),
@@ -125,7 +128,7 @@ function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | nul
     by: body.id,
     face: null,
     helpers: null,
-    under: { toward: { x: x + 0, y: y + 0 } },
+    under: { toward: { x: exit.x + 0, y: exit.y + 0 } },
   };
 }
 
@@ -185,7 +188,7 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
         const bag = runnerOwn(fight);
         if (joint.next === 'opening') return restart(fight, body, joint.loop);
         if (joint.next !== 'rest') return null;
-        if (joint.last === SAND_PLUNGE_COLLAPSE) return dive(ctx, fight, body, joint.loop);
+        if (joint.last === SAND_PLUNGE_COLLAPSE) return dive(state, ctx, fight, body, joint.loop);
         if (joint.last !== (bag.strong ? 'cart' : 'flick')) return null;
         const own = plungeOwn(fight);
         if (own.loop === joint.loop || bag.leaving) return null;
