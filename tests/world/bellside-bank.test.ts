@@ -2,8 +2,36 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { PictureSink } from '../../src/scenes/level/table';
 import { paintBellside } from '../../src/world/bellside';
+import { sinkhole } from '../../src/world/floors/raised';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { item, recorder } from './marks/raster';
+
+it('keeps the sinkhole surface inside its rim with only the LA3 sheet, including until the rider clears it', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const size = 2, ring = { x: 0, y: 0, r: 8 };
+  hold(pack);
+  try {
+    for (const state of ['', 'passing']) {
+      const alpha = state === 'passing' ? .45 : 1;
+      const { parts, sink } = recorder();
+      const keys = new Set<string>();
+      sinkhole(item('solid', { what: 'disk', x: 0, y: 0, size, state, paintCut: { ring } }), {
+        ...sink, picture(key, x, y, w, h, angle, _tint, opacity) {
+          keys.add(key);
+          expect(opacity).toBe(alpha);
+          if (!key.startsWith('floor-la3/pool_')) return;
+          for (const u of [-w/2, w/2]) for (const v of [-h/2, h/2]) {
+            expect(Math.hypot(x + u*Math.cos(angle) - v*Math.sin(angle),
+              y + u*Math.sin(angle) + v*Math.cos(angle))).toBeLessThan(size);
+          }
+        },
+      });
+      expect(keys).toEqual(new Set(['floor-la3/pool_0', 'floor-la3/rush_3']));
+      expect(parts.find(p => p.shape === 'disc')).toMatchObject({ sx: size, sy: size, alpha });
+      expect(parts.find(p => p.shape === 'sector')).toMatchObject({ sx: size, sy: size, alpha });
+    }
+  } finally { drop(pack); }
+});
 
 it('keeps the planted bell inside the disk without changing the approach or doubling a covered bell', () => {
   const key = 'field-la3/enemy_la3_drowned_colossus_strike';

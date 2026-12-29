@@ -308,17 +308,25 @@ const thornStake: WorldPainter = (item, sink) => {
 
 // Bellside Sinkhole is a harmless obstruction. Keep the spiral still and dark,
 // unlike the bright moving Mire effect, and keep the passable lip clear.
-const sinkhole: WorldPainter = (item, sink) => {
+export const sinkhole: WorldPainter = (item, sink) => {
   if (item.brokenAt !== undefined) return;
   const fen = 'fx-mire/fen';
   const r = item.size;
   const alpha = item.state === RAISED.passing ? 0.45 : 1;
-  if (!frameInfo(fen)) {
+  if (frameInfo(fen)) {
+    sink.picture(fen, item.x, item.y, 2 * r, 2 * r, 0, 0x756483, alpha, 0.5, 0.5);
+  } else {
     sink.add('disc', item.x, item.y, r, r, 0, 0x202820, alpha);
-    sinkholeEdge(item, sink, alpha);
-    return;
+    // The weapon sheet can lag behind the floor. Turn the Mire's ripples
+    // inward around a dark throat, keeping every corner inside the lip.
+    const pool = 'floor-la3/pool_0';
+    if (frameInfo(pool)) for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      const d = (.49 - .045*i) * r;
+      sink.picture(pool, item.x + d*Math.cos(a), item.y + d*Math.sin(a),
+        .97*r, .4*r, a + 1.15, 0xb9d6ca, alpha, .5, .5);
+    }
   }
-  sink.picture(fen, item.x, item.y, 2 * r, 2 * r, 0, 0x756483, alpha, 0.5, 0.5);
   const rush = 'floor-la3/rush_3';
   if (frameInfo(rush)) sink.picture(rush, item.x - 0.45 * r, item.y + 0.63 * r,
     0.65 * r, 0.4 * r, 0, WHITE, alpha, 0.5, 0.5);
