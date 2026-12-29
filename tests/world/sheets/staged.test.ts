@@ -1096,6 +1096,7 @@ async function turned(): Promise<{ door: WorldDoor; r: Ride }> {
 
 describe('Keep bosses during partial graphics recovery', () => {
   const vane = 'body-la1-castellan-vane';
+  const first = 'first-la1/' + vane + '/';
   const chief = 'body-la1-skull-banner-warchief';
 
   // Evict only the sheets carrying the named frames. The mock engine, like
@@ -1124,6 +1125,7 @@ describe('Keep bosses during partial graphics recovery', () => {
     const keys: string[] = [];
     layItem(item, { now: 99, add: () => {}, picture: name => {
       if (name.startsWith(vane + '/')) keys.push(name.slice(vane.length + 1));
+      if (name.startsWith(first)) keys.push(name);
     } });
     return keys;
   }
@@ -1137,27 +1139,34 @@ describe('Keep bosses during partial graphics recovery', () => {
     expect(pose(3, 'tell', 'V5')).toEqual(['p3-v5-tell-4', 'edge-p3-v5-tell-4']);
   });
 
-  it('uses an available guard for a missing phase without standing a dead Vane back up', async () => {
+  it('keeps Vane in his entry costume and shows the fallen cut until the native death returns', async () => {
     const door = await interrupted(vane + '/p1-guard-1');
-    expect(pose(1, 'entry')).toEqual(['p3-guard-1', 'edge-p3-guard-1']);
-    expect(pose(3, 'dying')).toEqual([]);
-    expect(pose(3, '', '', 99)).toEqual([]);
+    expect(pose(1, 'entry')).toEqual([first + 'p1-guard-1']);
+    expect(pose(2, 'rest')).toEqual([first + 'p2-guard-1']);
+    expect(pose(3, 'rest')).toEqual(['p3-rest-1', 'edge-p3-rest-1']);
+    expect(pose(3, 'dying')).toEqual([first + 'death-6']);
+    expect(pose(3, '', '', 99)).toEqual([first + 'death-6']);
     expect(await door.again(() => {})).toBe(true);
     expect(pose(1, 'entry')).toEqual(['entry-1', 'edge-entry-1']);
     expect(pose(3, '', '', 99)).toEqual(['death-6', 'edge-death-6']);
   });
 
-  it('keeps the matching phase guard and Warchief body when only attack sheets are missing', async () => {
+  it('uses the matching Vane strike and phase guard while retaining the Warchief body', async () => {
     await interrupted(vane + '/p2-v3-strike-1', chief + '/roar-tell-3');
-    expect(pose(2, 'strike', 'V3')).toEqual(['p2-guard-1', 'edge-p2-guard-1']);
-    expect(pose(3, 'rest')).toEqual(['p2-guard-1', 'edge-p2-guard-1']);
+    expect(pose(2, 'strike', 'V3')).toEqual([first + 'p2-v3-strike-1']);
+    expect(pose(3, 'rest')).toEqual([first + 'p3-guard-1']);
+    expect(pose(3, '', '', 99)).toEqual(['death-6', 'edge-death-6']);
     expect(draw([lookOf(chief)])).toEqual([true]);
   });
 
-  it('leaves the scene fallback available when no safe body remains', async () => {
+  it('keeps the resident warning, strike and death when both native guard sheets fail', async () => {
     const door = await interrupted(vane + '/p1-guard-1', vane + '/p3-guard-1', chief + '/rest-1');
-    expect(draw([LORD, lookOf(chief)])).toEqual([false, false]);
+    expect(draw([LORD, lookOf(chief)])).toEqual([true, true]);
+    expect(pose(3, 'tell', 'V5')).toEqual([first + 'p3-v5-tell-3']);
+    expect(pose(3, 'strike', 'V5')).toEqual([first + 'p3-v5-strike-1']);
+    expect(pose(3, 'dying')).toEqual([first + 'death-6']);
     expect(await door.again(() => {})).toBe(true);
+    expect(pose(3, 'tell', 'V5')).toEqual(['p3-v5-tell-4', 'edge-p3-v5-tell-4']);
     expect(draw([LORD, lookOf(chief)])).toEqual([true, true]);
   });
 });
