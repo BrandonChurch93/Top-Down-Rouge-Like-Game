@@ -43,7 +43,7 @@ import { pinShadowOf } from '../../world/pin-shadow';
 import { platformPose } from '../../world/platform-crew';
 import { SPORE_BUD, sporeBuds } from '../../world/spore-buds';
 import { FALSE_MOORINGS_KEY, mooringsOwn } from '../../sim/boss/bombardier-la3';
-import { wolfCut } from '../../world/wolf-count';
+import { wolfCut, wolfFollowThrough } from '../../world/wolf-count';
 import { forgePose } from './forge-roles';
 import { FLAG, type DrawItem } from './kinds';
 
@@ -138,6 +138,17 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       it.angle = Math.atan2(box.hy, box.hx);
       if (box.hx !== 0) it.facing = box.hx < 0 ? -1 : 1;
       if (live) it.liveBox = box;
+    } else {
+      const pose = wolfFollowThrough(fight, e);
+      if (pose) {
+        it.card = 'Cut-in, Pack Flanker';
+        it.state = pose.state;
+        it.stateSince = pose.from;
+        it.until = pose.until;
+        it.angle = Math.atan2(pose.dy, pose.dx);
+        if (pose.dx !== 0) it.facing = pose.dx < 0 ? -1 : 1;
+        it.liveBox = undefined;
+      }
     }
   }
   if (e.form === 'helper' && fight.own['bombardier.la4']) {
