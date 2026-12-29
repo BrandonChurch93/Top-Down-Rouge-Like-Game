@@ -86,6 +86,14 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la8_treasury_chariot' && it.state === 'gate' && fight.own.runner) {
+    // The wheels may steer around a pillar. The driver points at the exit.
+    const { gate, from } = runnerOwn(fight);
+    if (gate) {
+      it.angle = Math.atan2(gate.y - it.y, gate.x - it.x);
+      it.stateSince = from;
+    }
+  }
   // Leap the Rail carries the horse past the rider. Keep its forelegs on
   // the impact side when the attack card clears and the wheel lifts.
   if (it.look === 'enemy_la8_treasury_chariot' && fight.own.runner &&

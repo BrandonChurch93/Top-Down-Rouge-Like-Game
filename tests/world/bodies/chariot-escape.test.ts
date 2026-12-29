@@ -27,12 +27,22 @@ it('rides the Treasury Chariot through its open gate and releases the arena for 
       const arena = rows.find(row => row.kind === 'arena')!;
       expect(arena.gates?.filter(g => g.open)).toHaveLength(1);
       east = arena.x + arena.size;
+      const exit = arena.gates!.find(g => g.open)!;
+      const dx = arena.x + arena.size*Math.cos(exit.dir) - chariot.x;
+      const dy = arena.y + arena.size*Math.sin(exit.dir) - chariot.y;
+      let pointed = false;
       fieldPainter(chariot.look)!(chariot, {
-        now: state.clock.tick, add() {},
+        now: state.clock.tick,
+        add(shape, _x, _y, _w, _h, angle, colour) {
+          if (shape !== 'box' || colour !== 0xffdf88) return;
+          expect(Math.cos(angle)*dx + Math.sin(angle)*dy).toBeCloseTo(Math.hypot(dx, dy));
+          pointed = true;
+        },
         picture(key, ...args) {
           if (key === 'field-la8-dread/enemy_la8_treasury_chariot' && args[11]) gate = true;
         },
       });
+      expect(pointed).toBe(true);
     }
     if (!state.boss) {
       escaped = events.some(e => e.type === 'bossEscaped');
