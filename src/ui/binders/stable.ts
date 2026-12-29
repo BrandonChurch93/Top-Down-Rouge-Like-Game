@@ -9,7 +9,7 @@ import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
-import { ITEMS, kindOf, SEEN_NEW, stateOf as stockState } from './store';
+import { deedTarget, ITEMS, kindOf, SEEN_NEW, stateOf as stockState } from './store';
 import { STEPPER_ENDS } from '../compose';
 import type { Step } from '../road';
 import { clearedOf } from './g2/account';
@@ -341,7 +341,39 @@ const laid: Binder = (elements, ctx) => {
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
-export const bind: Binder = pointed(headed(walleted(laid)));
+const withHeader = headed(walleted(laid));
+export const bind: Binder = pointed((elements, ctx) => {
+  withHeader(elements, ctx);
+  const back = named(elements, 'Back')?.box, title = named(elements, 'screen title')?.box;
+  if (!back || !title) return;
+  // Only settlement advances these deeds. Neither the preview pips nor
+  // the unlocked mounts tell us what the rider took through a lord fight.
+  const deeds = viewIn<StableView>(ctx)?.deeds;
+  const progress = (id: string): string => {
+    const goal = deedTarget(id)!;
+    return `${Math.min(deeds?.[id] ?? 0, goal)}/${goal}`;
+  };
+  const lines = 'achievement_all_six_ablaze', beasts = 'achievement_rider_of_every_beast';
+  if (ctx.file.shape === 'upright_phone') {
+    const rule = named(elements, 'header rule');
+    if (!rule?.box) return;
+    const [x, y, width] = rule.box;
+    rule.hidden = true;
+    title[1] = title[1]! - 5;
+    elements.push({ name: 'Stable deeds', box: [x!, y! - 2, width!, 16], style: 'small_bold',
+      size: 12, scales: false, align: 'center', text: `Ablaze ${progress(lines)}   Beasts ${progress(beasts)}` });
+    return;
+  }
+  const seal = named(elements, 'header seal')?.box;
+  if (!seal) return;
+  const size = ctx.file.shape === 'computer' ? 30 : ctx.file.shape === 'ipad' ? 18 : 15;
+  const x = back[0]! + back[2]! + size, centre = back[1]! + back[3]! / 2;
+  [lines, beasts].forEach((id, i) => {
+    const height = size * 1.25;
+    elements.push({ name: id, box: [x, centre + (i - 1) * height, seal[0]! - x - 8, height],
+      style: 'small_bold', size, scales: false, align: 'left', text: `${nameOf(id)}  ${progress(id)}` });
+  });
+});
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
