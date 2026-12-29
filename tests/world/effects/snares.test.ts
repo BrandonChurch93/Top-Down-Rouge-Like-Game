@@ -354,6 +354,23 @@ describe('the snap', () => {
 });
 
 describe('the Maw of the Pit', () => {
+  it('plants the lower jaw through every bite and hold as the rider passes a warning', () => {
+    const rails: FrameBook = name => name === 'fx-flail/chain'
+      ? { wL: .92, hL: .14, ax: .5, ay: .5 } : null;
+    for (const frames of [book, trapOnly, rails]) {
+      const foot = (it: WorldItem, now: number) => {
+        const { pics } = lay(it, now, { markOver: () => true }, frames);
+        expect(pics.every(p => p.alpha <= MOST)).toBe(true);
+        return Math.max(...pics.map(p => p.y + p.sy * (1 - p.ay!)));
+      };
+      const planted = foot(maw({ state: 'armed', size: TRIGGER }), SPRUNG - 1);
+      for (let k = 0; k < MAW_SPAN; k++) {
+        expect(foot(maw({ x2: KNIGHT.x + k / MAW_SPAN }), SPRUNG + k)).toBeCloseTo(planted, 8);
+      }
+      expect(foot(maw({ state: 'held' }), SPRUNG + MAW_SPAN)).toBeCloseTo(planted, 8);
+    }
+  });
+
   it('BITES THREE TIMES (l.623, `w_snares_bites_evolved`, `w_snares_bite_gap_s_evolved`; SOUND.md l.307, W033): its jaws are shut for the live ticks of each bite and open between two bites, by the rules\' own ticks', () => {
     const whole = FRAMES.get(MAW_FRAME)!;
     let shuts = 0, was = false;

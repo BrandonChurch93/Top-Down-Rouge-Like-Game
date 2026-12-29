@@ -3512,7 +3512,14 @@ export function createCore(options: CoreOptions): Core {
       if (parting.saved === null) return false;
       const saved = parting.saved;
       parting = null;
-      if (saved) { ours = false; leaveRun(); return false; }
+      if (saved) {
+        // No rules runEnded event for a suspended ride. Stop its loops even
+        // when Main has no music file, without a death or victory stinger.
+        sounds.signal({ trigger: 'runEnded', key: 'saveAndLeave' });
+        ours = false;
+        leaveRun();
+        return false;
+      }
     }
     // Load saved succeeded over this ride: drop it without settling or writing.
     if (returned) { returned = false; ours = false; leaveRun(); return false; }
