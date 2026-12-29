@@ -2369,6 +2369,11 @@ export class SceneModel {
     for (const e of state.enemies) {
       if (state.meta.level.land === 7 && e.form === 'regular' && glamourStage(e) === 'step')
         this.glamourSteps.set(e.id, now);
+      // On a fresh scene the final step is missing from the history. Plant
+      // the first Shell Snap warning at the stop, not between the two feet.
+      else if (firstFrame && e.form === 'regular' && e.body === 'enemy_la7_glamour_changeling' &&
+          e.act?.card === 'Shell Snap, Splitter' && e.act.state === 'tell' && e.act.since === now &&
+          glamourStage(e) === 'over') this.glamourSteps.set(e.id, now - 1);
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
       // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
