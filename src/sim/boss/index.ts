@@ -4403,13 +4403,15 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   // A tick of the entry after its first (enter says the first): the sounds of the entry keys, counted from
   // the tick the ring locked. No Freeze holds an entry (frozen), so every tick of it is asked.
   if (own.phase === 'entry' && tick < own.until) sayEntryKeys(ctx, boss, tick, own.until - ctx.ticks((own.kind === 'giant' ? kit.giant : kit.breaker).entryS));
-  if (own.kind === 'breaker' && own.phase !== 'entry') signOf(state)?.seams.tick?.(state, ctx, fight, boss);
+  const breaker = own.kind === 'breaker' ? signOf(state)?.seams : undefined;
+  if (own.phase !== 'entry') breaker?.tick?.(state, ctx, fight, boss);
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
   if (frozen(state, fight, boss)) {
     // A stun begins on a held tick too (stuns: "on the hit's tick"); the Freeze holds it from the next, as
     // it holds every opening.
     if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
+    if (own.phase !== 'entry') breaker?.afterMove?.(state, ctx, fight, boss);
     boss.vel.x = 0;
     boss.vel.y = 0;
     return;
@@ -4525,6 +4527,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     default:
       break;
   }
+  if (own.phase !== 'entry') breaker?.afterMove?.(state, ctx, fight, boss);
   boss.vel.x = (boss.pos.x - boss.prev.x) * ctx.data.stepHz;
   boss.vel.y = (boss.pos.y - boss.prev.y) * ctx.data.stepHz;
 }

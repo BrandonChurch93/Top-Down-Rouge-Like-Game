@@ -162,7 +162,7 @@ export function twoHeadQuarrel(): BreakerSignature {
         const own: QuarrelOwn = { mid: blindMid(frameOf(fight).face), inside: false, held: 0, ready: false, quarrelled: false, chunks: [] };
         laySignOwn(fight, TWO_HEAD_QUARREL_KEY, own);
       },
-      tick(state, ctx, fight, boss) {
+      tick(state, _ctx, fight) {
         const own = quarrelOwn(fight);
         const tick = state.clock.tick;
         // The chunks keep their own time: a ring hurts from the end of its tell to the end of its strike.
@@ -173,6 +173,9 @@ export function twoHeadQuarrel(): BreakerSignature {
           else if (tick >= c.liveAt) h.phase = 'live';
         }
         own.chunks = own.chunks.filter((c) => tick < c.endAt);
+      },
+      afterMove(state, ctx, fight, boss) {
+        const own = quarrelOwn(fight);
         // The hold (l.29 "holds inside the blind-side arc for 1.5 s straight"): counted on every tick, from
         // where the Ettin faces. While it rests it faces the rider (ENEMIES-bosses.md l.249), so the rider
         // is on its flank only while its facing is locked: through a tell, a strike and while it is open.

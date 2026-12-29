@@ -74,6 +74,8 @@ export interface BreakerSeams {
    * none: what a signature laid on the floor keeps its own time.
    */
   tick?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /** Sample a riding counter at the body's final place and facing, even on a frozen tick. */
+  afterMove?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /**
    * Asked on every tick of an attack's recovery, open or not, before anything else of that tick. An answer
    * makes that recovery so many seconds long in all, counted from its first tick, and an open one stays
