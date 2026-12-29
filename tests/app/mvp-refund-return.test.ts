@@ -10,12 +10,14 @@ import { BUY, REFUND, rankPrice, rowControl } from '../../src/ui/binders/upgrade
 import { composed, SEED, windowOf } from './helpers';
 import { browser, turn } from './save/web';
 
-it('closing on a confirmed refund keeps the returned gold and removes the rank', async () => {
+it.each(['banked', 'reading'])('closing on a confirmed refund keeps the gold and removes the ranks: purchase %s', async phase => {
   const web = browser(), tab = web.tab();
   const store = new Map<string, string>();
-  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  const door = memoryDoor(store);
+  const saves = createSaves({ door, tabs: tab.tabs });
   await saves.open();
-  const kind = 'up_damage', price = rankPrice(kind, 1);
+  const kind = 'up_damage', next = phase === 'reading' ? rankPrice(kind, 2) : 0;
+  const price = rankPrice(kind, 1) + next;
   await saves.changeAccount(a => { a.rides = 1; a.gold = price; });
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
   const press = (id: string) => {
@@ -23,14 +25,42 @@ it('closing on a confirmed refund keeps the returned gold and removes the rank',
     expect(core.act(id)).toBe('screen');
   };
   for (const id of [MAIN_MENU, UPGRADES, rowControl(kind), BUY, PAY]) press(id);
-  await saves.retry(); // The purchase is durable; only the refund races the close.
-  expect(saves.account().gold).toBe(0);
+  await saves.retry();
+  expect(saves.account().gold).toBe(next);
   expect(saves.account().ranks[kind]).toBe(1);
+  const before = new Map(store);
+  let resume: (() => void) | undefined;
+  if (phase === 'reading') {
+    const read = door.read;
+    door.read = async key => {
+      door.read = read;
+      await new Promise<void>(resolve => { resume = resolve; });
+      return read(key);
+    };
+    tab.freeze();
+    press(BUY);
+    press(PAY);
+    await turn();
+    expect(resume).toBeDefined();
+    expect(saves.account().gold).toBe(0);
+    expect(saves.account().ranks[kind]).toBe(2);
+  }
   press(REFUND);
   press(RETURN);
-  tab.freeze();
+  if (phase === 'banked') tab.freeze();
+  else {
+    await turn();
+    expect(store).toEqual(before);
+    resume!();
+  }
   await turn();
   const disk = new Map(store);
+  if (phase === 'reading') {
+    await tab.wake();
+    await turn();
+    expect(store).toEqual(disk);
+    expect(saves.hasPendingWrites()).toBe(false);
+  }
   tab.end();
   const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
   await fresh.open();

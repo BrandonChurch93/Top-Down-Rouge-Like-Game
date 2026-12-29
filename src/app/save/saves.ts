@@ -527,9 +527,9 @@ export function createSaves(options: SavesOptions): Saves {
       const holder = token;
       const beforeRead = confirmation;
       return slot({ ...guarded, write: async (key, text) => {
-        // A purchase can arrive during the slot read, before a lock query
-        // exists to interrupt. Finish that read, then drop its stale draft.
-        if (!atOnce && beforeRead !== confirmation) throw superseded;
+        // Finish the slot read, then drop a stale draft even if it was
+        // itself confirmed (a refund can follow a purchase before it banks).
+        if (beforeRead !== confirmation) throw superseded;
         await owns(atOnce, true);
         if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
         await door.write(key, text);
