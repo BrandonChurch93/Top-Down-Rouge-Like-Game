@@ -5,6 +5,7 @@ import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
+import { LANDS_KEPT } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters, settingNumber } from '../../data/index';
@@ -76,6 +77,14 @@ const cellOf = (id: string, cell: string): string | null => {
 /** The land of a body, by its code (the catalogue's cell). */
 export const landOf = (id: string): string | null => cellOf(id, LAND);
 const isRunner = (id: string): boolean => cellOf(id, KIND) === 'Boss: Runner';
+
+/** The card name stays the same even when the stronger body's name changes. */
+function retryLevels(id: string): string {
+  const land = LANDS_KEPT.find(l => l.code === landOf(id));
+  const levels = land?.levels.filter(l => l.fights.some(f => f.cardName === nameOf(id)));
+  if (!levels?.length) return '';
+  return ' · ' + (levels.length === 1 ? 'LEVEL ' : 'LEVELS ') + levels.map(l => count(l.level)).join(', ');
+}
 /** The kind of a body, as the catalogue's cell opens: Regular, Named elite, Giant, Boss or Lord. */
 export const kindOf = (id: string): string | null => cellOf(id, KIND)?.split(':')[0]!.trim() ?? null;
 const [REGULAR, ELITE, LORD] = ['enemy_la1_boar_raider', 'enemy_la1_ironclad_captain', 'enemy_la1_castellan_vane'].map((id) => kindOf(id)) as [string, string, string];
@@ -956,7 +965,7 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
       const record = `ESCAPED ${count(escapes)}`;
       const both = `${saidBy(slain)} · ${record}`;
       const wraps = room && (wordWidth(slain, room, both) ?? 0) > slain.box![W]!;
-      setText(slain, locked ? record : wraps ? `${saidBy(slain)} ${record}` : both);
+      setText(slain, locked ? record + retryLevels(entry) : wraps ? `${saidBy(slain)} ${record}` : both);
       if (room) growOwnWords(elements, room, el => el === slain);
     }
   }
