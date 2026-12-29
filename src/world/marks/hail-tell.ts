@@ -1,9 +1,14 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { DangerPalette } from './numbers';
+
+const palm = 'field-la5/enemy_la5_blizzard_caller_tell';
 
 // EN25-2: a needle of the palm's fan rides behind each Bolt front.
 // Leave the converging roots bare and never dust a gap between rays.
-export function hailTell(sink: WorldSink, x: number, y: number, angle: number,
+export function hailTell(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number,
   head: number, room: number, palette: DangerPalette): void {
   const r = Math.min(.16, room * .32, (head - .65) / 7);
   if (!(r > .035)) return;
@@ -22,5 +27,14 @@ export function hailTell(sink: WorldSink, x: number, y: number, angle: number,
   sink.add('diamond', cx, cy, 3.14 * r, 1.86 * r, angle, ink, 1);
   sink.add('diamond', cx, cy, 2.68 * r, 1.43 * r, angle, palette.bright, 1);
   sink.add('diamond', cx, cy, 2.18 * r, 1.04 * r, angle, palette.core, 1);
+  // Match the released shard (192,16)..(208,49). Even its rectangular
+  // corners fit the ink diamond: .8415/1.57 + .408/.93 < 1.
+  const art = sink.part && frameInfo(palm);
+  if (sink.part && art?.w === 268 && art.h === 320 && !cutting(sink, cx, cy, .94*r)) {
+    const px = .051*r;
+    sink.part(palm, cx, cy, art.w*px, art.h*px, angle + Math.PI/2, 0xffffff, 1,
+      200/art.w, 32.5/art.h, false, cx-8*px, cy-16.5*px, cx+8*px, cy+16.5*px);
+    return;
+  }
   sink.add('tri', cx + .16 * u, cy + .16 * v, 1.84 * r, .32 * r, angle, 0xfff7fa, 1);
 }
