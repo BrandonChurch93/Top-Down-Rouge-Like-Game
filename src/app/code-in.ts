@@ -59,7 +59,7 @@ export function codeRead(view: bring.ImportView, answer: ImportPreview): bring.I
  * brings is what was shown; CANCEL is the way to another code).
  */
 export function laidIn(view: bring.ImportView, text: string): bring.ImportView | null {
-  // A copied single-line code may have been hard-wrapped in transit.
-  // Keep other interior characters for the strict H8 reader to validate.
-  return view.facts !== null ? null : bring.typed(view, text.trim().replace(/[\r\n]/g, ''));
+  // Notes and messages can indent wrapped lines or insert nonbreaking spaces.
+  // Whitespace is never part of a code. Leave every other character to the strict reader.
+  return view.facts !== null ? null : bring.typed(view, text.replace(/\s+/g, ''));
 }

@@ -242,7 +242,7 @@ describe('OWED O355, H8 l.133: CONTINUE has the save read the code', () => {
     const { code } = await early();
     toImport(at.core);
     const before = stored(at);
-    const wrap = (s: string) => s.match(/.{1,76}/g)!.join('\r\n');
+    const wrap = (s: string) => ' \n' + s.match(/.{1,76}/g)!.join('\r\n  \u00a0') + '\t';
     at.core.paste(wrap(code.slice(0, -1)));
     at.core.act(CONTINUE);
     expect(view(at.core).refusal).toBe('invalid');
