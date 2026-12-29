@@ -3281,7 +3281,7 @@ export function createCore(options: CoreOptions): Core {
     sync();
     // A takeover can bring in a checkpoint after Loadout opened. Ask the live
     // profile whether Ride Out needs the abandon prompt, not the old view.
-    if (menu.id === 'loadout' && control === RIDE_OUT && saves) menuView = seen(menu.id, road, menuView);
+    if (menu.id === 'loadout' && control === RIDE_OUT && saves?.canResume()) menuView = seen(menu.id, road, menuView);
     const view = menuView ?? seen(menu.id, road, undefined);
     // A press on the locked door of Main whose tip stands by a rest alone keeps the tip (src/app/lock-tip.ts, the
     // first PICK): the press is taken, the tip stands as one a press opened, and Main's reducer is not asked.
