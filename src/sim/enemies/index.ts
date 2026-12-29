@@ -1166,13 +1166,26 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
   if (met === null) {
     const ahead = Math.min(planNumber('feeler_ahead_L'), d);
     const rays = planNumber('feeler_rays');
+    // All feelers start within one radius of the body and travel at most
+    // ahead along the heading. Reject distant solids once for the whole fan;
+    // keep capsule endpoints, tangencies and original tie order for firstHit.
+    const reachX = Math.abs(ux) * ahead + Math.abs(uy) * e.radius + ROUNDING;
+    const reachY = Math.abs(uy) * ahead + Math.abs(ux) * e.radius + ROUNDING;
+    let nearby: Solid[] | undefined;
+    for (const solid of solids) {
+      const s = solid.shape;
+      if (Math.abs(s.x - e.pos.x) > reachX + s.r + (s.kind === 'capsule' ? Math.abs(s.hx) : 0)) continue;
+      if (Math.abs(s.y - e.pos.y) > reachY + s.r + (s.kind === 'capsule' ? Math.abs(s.hy) : 0)) continue;
+      (nearby ??= []).push(solid);
+    }
+    if (!nearby) return { x: ux, y: uy };
     // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
     let near: SolidHit | null = null;
     for (let i = 0; i < rays; i++) {
       const off = rays > 1 ? e.radius * ((2 * i) / (rays - 1) - 1) : 0;
       const x0 = e.pos.x - uy * off;
       const y0 = e.pos.y + ux * off;
-      const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
+      const hit = firstHit(nearby, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
       if (hit !== null && (near === null || hit.t < near.t)) near = hit;
     }
     if (near === null || goalIn(solids, near.solid, to, e.radius)) return { x: ux, y: uy };
