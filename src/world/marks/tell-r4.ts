@@ -33,7 +33,7 @@ export function marbleTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
     box(u, v, stud, stud, n.palette.bright);
   }
 
-  // Both pairs share the clock. Keep the second pair's dark slots open while the first rises.
+  // Keep the second pair's dark slots open while the first rises.
   const bar = half * 0.18;
   const height = half * 0.92;
   for (let i = 0; i < beat; i++) {
