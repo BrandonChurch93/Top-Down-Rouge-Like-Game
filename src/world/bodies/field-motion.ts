@@ -73,6 +73,7 @@ import { rangedLA8 } from './ranged-la8';
 import { iceTint, noteBody } from './ice';
 import { huntEntry } from './hunt-entry';
 import { cantorLaunch } from './bolt-la8';
+import { wispLaunch } from './bolt-la7';
 import {
   bodyRadiusL, drawnLengthL, edgeAndShadow, HIT_LOOK,
   hitLookOf, reducedHitTint, stepHz,
@@ -597,6 +598,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     h = frame.h * scale;
   }
   const x = item.x, y = item.y - lift * length;
+  if (regular && item.state === 'strike' && item.card === 'Single Bolt, Skirmisher' &&
+      key.endsWith('/enemy_la7_will_o_wisp_strike')) {
+    ({ h, rot } = wispLaunch(w, h, rot, phase, quiet));
+  }
   if (regular && item.state === 'strike' && item.card === 'Single Bolt, Skirmisher' &&
       key.endsWith('/enemy_la8_choir_cantor_strike')) {
     ({ h, rot } = cantorLaunch(w, h, rot, phase, quiet));
