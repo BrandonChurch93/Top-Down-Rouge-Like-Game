@@ -20,11 +20,7 @@
 // for it from the rules' beat `block` (src/scenes/level/kinds.ts, CHARGE_BLOCK: the fusion's look, a sector,
 // the state `block`, at the knight, `angle` his facing, `t` the share of its life gone), and `unbrokenBlock`
 // below lays the sheet's crescent on it (the sheet's U4 and U7).
-// THE SHIELD READY WHILE COUCHED is NOT here: the rules lay no shape that says the block would take the next
-// hit (that lies in the weapon's own bag: the ride clock and the block's own wait). What they lay in the
-// phase `armed` is the couched LANE, a capsule on the couch clock (src/sim/weapons/unbroken_charge.ts l.53 to
-// l.71): a shield drawn on it would promise a block that does not come and hide one that does. The sheet's
-// painter of the ready shield stays under dev/ (dev/unbroken.ts) until the rules say it.
+// The scene lists the steady ready crescent from the shield clock, separately from the couched lane.
 // THE COUCHED LANE LAYS NOTHING (CHARGE_ARMED; weapons.ts, chargeOf): the plan gives the couch no look
 // (game-plan/BALANCE-weapons.md l.193, l.1099 to l.1101: a clock and a longer thrust), and a thrust drawn on
 // a lane that hits nothing is one thing read as another (tests/world/effects/unbroken-couched.test.ts).
@@ -84,6 +80,7 @@ export const CHARGE_SHIELD = {
    */
   at: 3.1,
   lift: 1.5,
+  rest: 0.6,
   /** U4 (the same line; SOUND.md l.346 "the shield also blocks"): on a block the crescent stands at its whole paint with its light added at this share, thrown out by this share of its radius by the flash's middle and back by its end. */
   blockOut: 0.18,
   blockGlow: 0.9,
@@ -106,9 +103,7 @@ function clamp01(v: number): number { return v < 0 ? 0 : v > 1 ? 1 : v; }
  * How much of the block's flash stands at the share `t` of its life (1 whole, 0 nothing): it leaves evenly, so
  * the last picture the scene lists it on holds the least a life of that many ticks allows and no tick takes
  * more of it than another (kit/FAULTS.md, flicker or pop; the Thunder Bell's bolt, O2879, went the other way
- * first). PICK: the sheet's flash fell back to a READY crescent at its rest; no ready crescent is laid yet
- * (the head of this file), so the flash goes out whole. To undo once the rules say the shield ready: this
- * function and the weights in `unbrokenBlock`.
+ * first). The shield is spent after contact, so the flash goes out whole.
  */
 export function blockStands(t: number): number {
   return 1 - clamp01(t);
@@ -130,8 +125,9 @@ export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: numb
   return (item: WorldItem, sink): void => {
     const f = book(crescent);
     if (!f || !(bodyL > 0) || !(pulseL > 0)) return;
-    const t = clamp01(item.t);
-    const left = blockStands(t);
+    const ready = item.state === CHARGE_ARMED;
+    const t = ready ? 0 : clamp01(item.t);
+    const left = ready ? CHARGE_SHIELD.rest : blockStands(t);
     const bright = clamp01(settings(sink).brightness);
     if (!(left > 0) || !(bright > 0)) return;
     // out and back over the flash: thrown out by its middle, where it began by its end
@@ -149,6 +145,10 @@ export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: numb
     for (let i = 0; i < CHARGE_SHIELD.edgeCopies; i++) {
       const at = (i / CHARGE_SHIELD.edgeCopies) * TURN;
       sink.picture(crescent, item.x + Math.cos(at) * push, y + Math.sin(at) * push, f.wL * k, f.hL * k, rot, e.darkRgb, edge, f.ax, f.ay, false);
+    }
+    if (ready) {
+      sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * bright, f.ax, f.ay, false);
+      return;
     }
     const share = flareShare(sink);
     sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * paintUnder(bright, bright * CHARGE_SHIELD.blockGlow, share), f.ax, f.ay, false);

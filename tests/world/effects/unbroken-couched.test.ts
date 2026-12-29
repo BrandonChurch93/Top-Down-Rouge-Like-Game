@@ -84,7 +84,7 @@ function ride(): Picture[] {
 
 describe('the Unbroken Charge while it is couched (the keeper\'s row O2951, the effects\' own line)', () => {
   const seen = ride();
-  const armedOf = (p: Picture) => p.items.filter((i) => i.state === CHARGE_ARMED);
+  const armedOf = (p: Picture) => p.items.filter((i) => i.state === CHARGE_ARMED && i.shape === 'capsule');
   const couched = seen.filter((p) => armedOf(p).length > 0);
 
   it('the bed is true: the rules say the beat `couched` and list the lane as a capsule in the phase `armed`, the scene lists it from that tick, and a couched thrust follows', () => {

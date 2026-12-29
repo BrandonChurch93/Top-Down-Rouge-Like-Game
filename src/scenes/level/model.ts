@@ -12,6 +12,7 @@ import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
+import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
 import {
@@ -7063,20 +7064,26 @@ export class SceneModel {
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       if (reach) it.state = SHAPE_REACH;
     }
-    if (!reach && blocking && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE, undefined) === layer) {
+    // A thrust restarts the lance clock, not the mounted shield. Read the
+    // same ride and block clocks as contact, after any hit this tick.
+    const shieldLayer = !reach && shapeLayer(CHARGE_LOOK, CHARGE_SHIELD_SHAPE, undefined) === layer;
+    const shieldSlot = shieldLayer && !blocking
+      ? state.build.weapons.findIndex(w => w.item === CHARGE_LOOK && chargeShieldReady(w.own, now)) : -1;
+    if (shieldLayer && (blocking || shieldSlot >= 0)) {
+      const slot = blocking ? block.slot : shieldSlot;
       // An id no shape of the rules bears (theirs count up from 1): under 0, one for each slot.
-      const it = this.item('shape', -1 - block.slot, rx, ry, 0);
+      const it = this.item('shape', -1 - slot, rx, ry, 0);
       it.x2 = rx; it.y2 = ry;
       it.look = CHARGE_LOOK;
-      it.form = block.form;
-      it.value = block.slot;
+      it.form = blocking ? block.form : state.build.weapons[slot]!.form;
+      it.value = slot;
       it.shape = CHARGE_SHIELD_SHAPE;
-      it.state = CHARGE_BLOCK;
-      it.stateSince = block.tick;
+      it.state = blocking ? CHARGE_BLOCK : CHARGE_ARMED;
+      it.stateSince = blocking ? block.tick : now;
       // The way his forward weapons go, of any angle (aim.ts): the Charge's lanes lie on it, and so its block.
       it.angle = aimAngle(state);
       it.facing = 1;
-      it.t = clamp01((blockAge + a) / this.life.spark);
+      it.t = blocking ? clamp01((blockAge + a) / this.life.spark) : 0;
     }
     // Show each impact above the struck body, only where a painter answers the weapon's look.
     if (!reach && layer === SHAPE_LAYER.over) {

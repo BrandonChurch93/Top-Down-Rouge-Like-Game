@@ -3,6 +3,7 @@
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
+import { ticksOf } from '../contract/index';
 import { num } from './frame';
 import { relicHeld } from './stats';
 import { carryCurses } from './blight_curse';
@@ -141,6 +142,13 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     }
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
+    // Bulwark stores the last block; Charge stores the next permitted one.
+    // Count time already ridden, using the fusion's interval, not the old recharge.
+    const last = shield.own['blockAt'];
+    if (typeof last === 'number' && shield.own['charges'] === 0) {
+      const next = last + ticksOf(num('f_unbroken_block_every_s'));
+      if (next > now) own['blockAt'] = next;
+    }
   } else if (ready.into === 'cathedral_of_dawn') {
     const ray = carried(build, 'saints_ray')!;
     const sweeps = ray.own['sweeps'];
