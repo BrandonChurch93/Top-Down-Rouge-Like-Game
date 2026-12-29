@@ -3973,10 +3973,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * of the page put away and the doorways' Back and background are handed calls that run under `guarded`.
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
+  const updateButton = 'body > aside > [role="alert"] ~ button:not([hidden])';
+  const onUpdateFocus = caught((e: FocusEvent): void => {
+    if (!(e.target instanceof Element) || !e.target.matches(updateButton)) return;
+    const run = core.state()?.run;
+    if (!run || run.pause || run.end || run.overlay) return;
+    // Moving to the update controls doesn't blur the window. Stop combat
+    // before the clipboard request and leave Resume to the player.
+    letGo();
+    core.act('pause');
+  });
   const onKeyDown = caught((e: KeyboardEvent): void => {
     // A player-update alert lives outside the canvas. Let native Tab / Shift+Tab
     // reach its buttons before the game's menu can consume the first press.
-    if (e.key === 'Tab' && document.querySelector('body > aside > [role="alert"] ~ button:not([hidden])')) return;
+    if (e.key === 'Tab' && document.querySelector(updateButton)) return;
     rideContact = null;
     preview = null;
     // The sole ride key already held at the mouse press can repeat
@@ -5292,6 +5302,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (dead) return;
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    document.addEventListener('focusin', onUpdateFocus);
     window.addEventListener('blur', onBlur);
     window.addEventListener('paste', onPaste);
     window.addEventListener('pointerdown', outside, true);
@@ -5554,6 +5565,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      document.removeEventListener('focusin', onUpdateFocus);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('paste', onPaste);
       window.removeEventListener('pointerdown', outside, true);
