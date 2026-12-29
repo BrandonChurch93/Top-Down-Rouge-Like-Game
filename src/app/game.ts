@@ -48,7 +48,7 @@ import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow, layoutWindowAs } from '../ui/window-rule';
 import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { views } from '../data/views';
-import { ringOn } from './focus-ring';
+import { ringAt, ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { onLoopback } from '../loopback';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
@@ -393,7 +393,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
 export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
   standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
   rideScreens?: (action: 'back' | 'start') => void;
-  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => (() => void) & { sound?(back?: Rect): void };
+  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => (() => void) & { sound?(back?: Rect, fromTab?: boolean): boolean };
 } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
@@ -2950,9 +2950,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const dressed = face === HAND_SCREEN || face === CHEST_SCREEN || face === 'evolve_fuse_choice' || face === 'evolution' || face === 'fusion'
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
     const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
-    painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
-    stopCueDrop?.sound?.(!stale && !physical && face === 'settings' && core.screen().moment === 'group_sound'
-      ? painted?.controls.find(c => c.id === BACK && c.enabled)?.drawn : undefined);
+    const back = stopCueDrop?.sound && !stale && !physical && face === 'settings' && core.screen().moment === 'group_sound'
+      ? painted?.controls.find(c => c.id === BACK && c.enabled)?.drawn : undefined;
+    const picking = stopCueDrop?.sound?.(back, id === null || id === 'menu.settings.group_sound');
+    // Share the header's loaded dark plate, without the arrow or a new texture.
+    const plate = back && painted?.items.find(item => item.kind !== 'text' && item.piece?.part === 'button.iconbox');
+    const musicBox = back && { ...back, x: canvas.width - back.x - back.width };
+    const withMusic = musicBox && plate && painted ? { ...painted, items: [...painted.items, { ...plate, rect: musicBox }] } : painted;
+    const shownRing = picking && musicBox ? ringAt(musicBox, core.layout().pxPerUnit) : ring;
+    painter.show(withMusic, shownRing?.rect ?? null, shownRing === null ? null : { color: ringColor, width: shownRing.width }, picking ? undefined : on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({

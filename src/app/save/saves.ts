@@ -483,7 +483,7 @@ export function createSaves(options: SavesOptions): Saves {
    * The token checked on every write (H6). With no claim between pages there is nothing to check.
    * `atOnce`: the write may not wait for the browser (`leave`: addendum 015, rule 1).
    */
-  async function owns(atOnce = false): Promise<void> {
+  async function owns(atOnce = false, isolatedAccount = false): Promise<void> {
     if (tabs === undefined) return;
     // A page whose store did not answer at launch asked for no claim: it writes nothing until Retry save has
     // taken one, and the banner of H7 stays.
@@ -493,7 +493,16 @@ export function createSaves(options: SavesOptions): Saves {
     // is not enough: a page that ran no task while its claim was taken may still read its old token there
     // (MEASURED, ./claim, `heard` and `holds`). After the answer the token is read, and the write follows in
     // the same task.
-    if (!atOnce && !(await tabs.claim.holds())) throw new ClaimLost();
+    if (!atOnce) {
+      const check = tabs.claim.holds();
+      if (isolatedAccount) {
+        // Abandon only the browser query, never an issued store operation.
+        // The late reply has no continuation that can touch either slot.
+        const newer = new Promise<never>((_, reject) => { supersedeCheck = () => reject(superseded); });
+        try { if (!(await Promise.race([check, newer]))) throw new ClaimLost(); }
+        finally { supersedeCheck = null; }
+      } else if (!(await check)) throw new ClaimLost();
+    }
     if ((await door.read(KEY.claim)) !== token) throw new ClaimLost();
   }
   /** The doorway as this file writes through it: a write or a removal only under this page's token. */
@@ -502,6 +511,9 @@ export function createSaves(options: SavesOptions): Saves {
     write: async (key, text) => { await owns(); await door.write(key, text); },
     remove: async (key) => { await owns(); await door.remove(key); },
   };
+  const superseded = Symbol('confirmed account change');
+  let confirmation = 0;
+  let supersedeCheck: (() => void) | null = null;
   /**
    * The account's record under this page's own name (addendum 021, rule 1), through the guarded doorway. A
    * page of a shared profile that holds no token has no name to write: the guard refuses it first.
@@ -511,11 +523,15 @@ export function createSaves(options: SavesOptions): Saves {
     const name = accountName(token);
     // An immediate account write may use the same-task token check only on the holder's
     // isolated account. A late write to a former holder cannot replace a new one.
-    if (atOnce && tabs !== undefined && name !== KEY.account) {
+    if (tabs !== undefined && name !== KEY.account) {
       const holder = token;
+      const beforeRead = confirmation;
       return slot({ ...guarded, write: async (key, text) => {
-        await owns(true);
-        if (holder !== token || refuses() || movedAway) throw new ClaimLost();
+        // A purchase can arrive during the slot read, before a lock query
+        // exists to interrupt. Finish that read, then drop its stale draft.
+        if (!atOnce && beforeRead !== confirmation) throw superseded;
+        await owns(atOnce, true);
+        if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
         await door.write(key, text);
       } }, name);
     }
@@ -955,6 +971,7 @@ export function createSaves(options: SavesOptions): Saves {
   /** Write the account's record when memory is ahead of the store. True when the store now holds it. */
   async function writeAccount(atOnce: boolean): Promise<boolean> {
     const body = accountBody();
+    const holder = token;
     let first = false;
     try {
       const mine = ownAccount(atOnce);
@@ -988,6 +1005,12 @@ export function createSaves(options: SavesOptions): Saves {
       if (first && tabs !== undefined) await move();
       return true;
     } catch (e) {
+      // Keep accountWrite occupied. Re-read the slot and pack the latest
+      // wallet, purchase and settings together under the immediate guard.
+      if (e === superseded) {
+        if (holder !== token || status !== 'saved' || held || refuses() || movedAway) return false;
+        return writeAccount(true);
+      }
       failed(e);
       return false;
     }
@@ -1488,7 +1511,11 @@ export function createSaves(options: SavesOptions): Saves {
     accountDirty = true;
     // A tab can close before the next lock reply. Bank the choice and any
     // wallet change together under the same holder guard as a receipt.
-    if (confirmed && status === 'saved' && !held) void commitAccount(true);
+    if (confirmed && status === 'saved' && !held) {
+      confirmation++;
+      supersedeCheck?.();
+      void commitAccount(true);
+    }
     return queued(commitAll);
   }
 
