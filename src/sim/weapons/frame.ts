@@ -375,11 +375,12 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
  * under one name on a later tick it would be one shape listed again with a later `until`, which the
  * contract's guard (shapeShowStrays) names as a fault.
  */
-export function flash(f: Fire, name: string, shape: AnyShape, cast?: WeaponShape['cast']): void {
+export function flash(f: Fire, name: string, shape: AnyShape, cast?: WeaponShape['cast'], thread?: WeaponShape['thread']): void {
   const out: Omit<WeaponShape, 'id'> = {
     slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape,
   };
   if (cast !== undefined) out.cast = cast;
+  if (thread !== undefined) out.thread = thread;
   said.push({ key: `${f.id}|${name}`, shape: out });
 }
 

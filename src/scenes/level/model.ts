@@ -2647,6 +2647,7 @@ export class SceneModel {
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
+      if (sh.thread) seen.thread = sh.thread;
       if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule' && state.meta.start.loadout.mount === 'mount_ninth') {
         // Only the named first arc leaves the Hart. A jump may start at a foe right under it.
         const ids = state.build.own['shapeIds'];
@@ -2830,6 +2831,10 @@ export class SceneModel {
       }
     }
     for (const [id, seen] of this.shapesSeen) {
+      if (seen.thread && seen.tick < now) {
+        // Remember the final contact even after the departure record expires.
+        placeThread(state, seen.thread, seen.item, 1);
+      }
       if (seen.caught && seen.tick < now) {
         // A new snap can refresh an existing root without clearing the flag between ticks.
         // Its jaws take over immediately; the old iron must not inherit the longer timer.
@@ -7777,6 +7782,7 @@ export class SceneModel {
       if (now - endAt > keptAfter) continue;
       const it = this.item('shape', id, from.x, from.y, from.size);
       it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
+      if (seen.thread) placeThread(state, seen.thread, it, a);
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
       // The weapon's word of which of its shapes it is, kept as it was last said (WorldItem.what).
       it.what = from.what;
@@ -9373,6 +9379,22 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
+// Never reselect by proximity: another foe may have crossed the strike point.
+function placeThread(state: State, thread: NonNullable<WeaponShape['thread']>, it: DrawItem, a: number): void {
+  for (const end of ['from', 'to'] as const) {
+    const id = thread[end];
+    if (id === null) continue;
+    const body = enemyById(state, id);
+    const live = body && !body.gone && body.hp > 0;
+    const pos = live ? body.pos : state.departed.find(d => d.enemyId === id)?.pos;
+    if (!pos) continue;
+    const x = live ? lerp(body.prev.x, pos.x, a) : pos.x;
+    const y = live ? lerp(body.prev.y, pos.y, a) : pos.y;
+    if (end === 'from') { it.x = x; it.y = y; }
+    else { it.x2 = x; it.y2 = y; }
+  }
+}
+
 function catchUntil(state: State, id: number): number | undefined {
   const body = enemyById(state, id);
   return body && !body.gone && body.hp > 0 && body.shown?.includes('root') ? sharedStatus(body).rootUntil : undefined;
@@ -9380,6 +9402,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  thread?: WeaponShape['thread'];
   crestArc?: boolean;
   perch?: string;
   fireballLaunch?: { x: number; y: number };

@@ -72,8 +72,9 @@ const NO_WIDTH = 0;
  * of no radius, its two ends alone; a return's two ends are both on the one body. To undo: a width of the
  * data in `r`.
  */
-function thread(f: Fire, n: number, from: Vec, to: Vec): void {
-  flash(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
+function thread(f: Fire, n: number, from: Vec, previous: number, to: Enemy): void {
+  flash(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.pos.x, y1: to.pos.y, r: NO_WIDTH },
+    undefined, { from: previous < 0 ? null : previous, to: to.id });
 }
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
@@ -111,7 +112,7 @@ function advance(f: Fire, t: Thread, marks: Mark[], n: number): void {
     if (!standing(last)) { t.left = 0; return; }
     // The beat `jump` (game-plan/SOUND.md l.329, "with no other foe in reach the jumps return to the same body").
     beat(f, 'jump', last.pos);
-    thread(f, n, last.pos, last.pos);
+    thread(f, n, last.pos, last.id, last);
     send(f, last, t.back);
     t.left -= 1;
     t.nextAt = f.now + gap;
@@ -130,7 +131,7 @@ function advance(f: Fire, t: Thread, marks: Mark[], n: number): void {
     if (!opening) beat(f, 'jump', next.pos);
     // A cast's first strike leaves the knight; a jump, and a burst's first strike, the body last hit.
     const first = t.last < 0 && !t.pest;
-    thread(f, n, first ? f.state.rider.pos : from, next.pos);
+    thread(f, n, first ? f.state.rider.pos : from, t.last, next);
     // Use the painted jump before strike replaces the previous target.
     // The opening cast and coincident endpoints have no new bearing.
     const dx = next.pos.x - from.x, dy = next.pos.y - from.y;

@@ -614,6 +614,8 @@ export interface WeaponShape {
   cast?: readonly { x: number; y: number; r: number }[];
   /** On the last snap tick, the bodies caught by this iron. The scene can keep the jaws, not the hit. */
   snared?: readonly number[];
+  /** Blight Curse endpoints. A cast from the rider has no previous foe. */
+  thread?: { from: number | null; to: number };
   sinceTurn?: number;
   what?: string;
   shape: AnyShape;
