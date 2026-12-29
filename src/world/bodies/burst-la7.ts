@@ -1,9 +1,21 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+
+// The upright tell separates all three caps from their stalks. Split each
+// beside the point, retaining the bright underside on both torn edges.
+const caps = [
+  [[5, 65, 23, 89], [23, 59, 52, 86]],
+  [[34, 20, 66, 66], [66, 33, 91, 65]],
+  [[67, 77, 90, 100], [90, 82, 105, 100]],
+] as const;
 
 // The tall middle bell and its uneven neighbours break together. No stems:
 // even the held last pose should read as loose pieces, not another plant.
-export function burstLA7(sink: WorldSink, x: number, y: number, h: number, t: number, fade: number, tough: boolean): void {
+export function burstLA7(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, h: number, t: number, fade: number, tough: boolean): void {
   if (!(fade > 0 && h > 0)) return;
+  const key = (tough ? 'field-la7-tough/' : 'field-la7/') + 'enemy_la7_cap_blight_toadstool_tell';
+  const cut = sink.part && frameInfo(key);
   const ink = 0x100c12, rind = tough ? 0xe8dcc7 : 0xaa5520;
   const lip = tough ? 0xfff8cf : 0xffbd31, light = tough ? 0xffffff : 0xffef93;
   const out = t*(2 - t), drop = t*t;
@@ -22,6 +34,14 @@ export function burstLA7(sink: WorldSink, x: number, y: number, h: number, t: nu
       const a = turn - Math.PI/2 - flank*(.24 + (loose ? .45 : .1)*out);
       const px = cx + size*(c*u - s*v), py = cy + size*(s*u + c*v);
       const length = (loose ? .145 : .23)*size;
+      if (sink.part && cut?.w === 109 && cut.h === 192) {
+        const [left, top, right, bottom] = caps[i + 1]![flank < 0 ? 0 : 1];
+        const dx = .068*size, dy = length/2;
+        sink.part(key, px, py, 2*dx*cut.w/(right-left), length*cut.h/(bottom-top),
+          a + Math.PI/2, 0xffffff, fade, (left+right)/(2*cut.w), (top+bottom)/(2*cut.h),
+          false, px-dx, py-dy, px+dx, py+dy);
+        continue;
+      }
       sink.add('tri', px, py, length, .136*size, a, ink, fade);
       sink.add('tri', px, py, length*.76, .092*size, a, rind, fade);
       const gx = px - .38*length*Math.cos(a), gy = py - .38*length*Math.sin(a);
