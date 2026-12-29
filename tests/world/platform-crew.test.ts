@@ -15,9 +15,9 @@ it('two seated Javelineers expose the platform only while a real flank hit can s
   const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8'));
   const look = 'enemy_la5_mammoth_bull';
   const rider = 'field-la5/enemy_la5_rime_javelineer';
-  const draw = (facing = 1, deadAt?: number) => {
+  const draw = (facing = 1, deadAt?: number, platformLines?: number[]) => {
     const pics: Parameters<WorldSink['picture']>[] = [];
-    const item = { ...asWorldItem(blankItem()), form: 'boss', look, deadAt, platformCrew: platformPose(f.fight) };
+    const item = { ...asWorldItem(blankItem()), form: 'boss', look, deadAt, platformLines, platformCrew: platformPose(f.fight) };
     paintPlatformCrew(item, { picture: (...a) => pics.push(a), add: () => { throw Error('stand-in'); } },
       'field-la5/' + look, 0, 0, facing * 3.2, 2.47, 0, 1);
     return pics;
@@ -31,6 +31,15 @@ it('two seated Javelineers expose the platform only while a real flank hit can s
     expect(tell.map(a => a[0])).toEqual([rider + '_tell', rider + '_tell']);
     expect(tell[0]![1]).not.toBe(tell[1]![1]);
     expect(draw(-1).map(a => a[1])).toEqual(tell.map(a => -a[1]));
+    // A shallow crossing must still show one rising and one falling shaft
+    // even after mirroring the Bull (which also swaps the rail order).
+    for (const side of [1, -1]) {
+      const aim = side > 0 ? 0 : Math.PI;
+      const lines = [aim + .06, aim - .125];
+      const pair = draw(side, undefined, lines);
+      expect(Math.sin(pair[0]![5]) * side).toBeCloseTo(Math.sin(lines[side > 0 ? 1 : 0]!));
+      expect(Math.sin(pair[1]![5]) * side).toBeCloseTo(Math.sin(lines[side > 0 ? 0 : 1]!));
+    }
     expect(tell.every(a => a[11]! > 0 && a[11]! < 1)).toBe(true);
     until(f, () => bolts()[0]?.phase === 'live', 'release');
     expect(platformPose(f.fight)).toBe('strike');
