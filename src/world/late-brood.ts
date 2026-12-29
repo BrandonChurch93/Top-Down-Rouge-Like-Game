@@ -1,4 +1,6 @@
 import type { WorldSink } from '../contracts/world';
+import { cutting } from './marks/hole';
+import { frameInfo } from './sheets/pack';
 
 // Only the late footfall. The neutral broken circle and the child's
 // eventual rise belong to the birth painter, not to the dead Splitter.
@@ -21,9 +23,19 @@ export function lateBrood(sink: WorldSink, x: number, y: number, r: number,
         side * .35, shade, .72 * f * f);
     }
   }
+  const soil = frameInfo('fx-steel/dust-2') && frameInfo('fx-steel/grit') && !cutting(sink, x, y, r);
   for (const side of [-1, 1]) {
     const dx = side * (width + .07 + stir) * r;
     const dy = (.05 + .025 * key + side * stir) * r * f;
+    if (soil) {
+      // The grit leaves its lower inside corner as the slit widens.
+      // Mirror about the footfall, not the sheet's weapon anchor.
+      sink.picture('fx-steel/dust-2', x + dx * .82, base + dy, side * .42 * r, .29 * r * f,
+        0, 0xffffff, .54 * f, .5, .5);
+      if (key > 0) sink.picture('fx-steel/grit', x + dx, base - dy, side * .39 * r, .31 * r * f,
+        0, 0xffffff, .68 * f, .5, .5);
+      continue;
+    }
     sink.add('disc', x + dx, base - dy, .14 * r, .074 * r * f, side * .2, 0x817568, .62 * f);
     sink.add('disc', x + dx * .82, base + dy, .105 * r, .054 * r * f, 0, 0xc0ad8c, .54 * f);
     if (key > 0) sink.add('disc', x + dx * .89, base - 2.3 * dy, .057 * r, .044 * r * f,
