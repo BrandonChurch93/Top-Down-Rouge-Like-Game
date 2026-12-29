@@ -1,11 +1,16 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { headSurround } from './dive';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card, type Lay } from './shapes';
 
+const glass = 'field-la7/enemy_la7_the_gloaming_queen_phase2_strike';
+
 /** Glass rooted in the one damaging line. The core and crest belong to the parent. */
-export function glassStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function glassStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent'
     || it.line || it.edges || it.pale !== undefined || card.kind !== 'lane' || !card.square
     || (it.card !== 'G2' && it.card !== 'G6')) return;
@@ -38,6 +43,7 @@ export function glassStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const step = ribbon ? .66 : .55;
   const radius = Math.min(room * .88, step * .42);
   const count = 1 + Math.floor((end - start - 2 * (inset + radius)) / step);
+  const art = sink.part && frameInfo(glass);
   for (let i = 0; i < count; i++) {
     const along = start + inset + radius + i * step;
     const side = i % 2 ? -1 : 1;
@@ -46,6 +52,15 @@ export function glassStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     const way = turn + side * (ribbon ? .6 : 1.23 + .2 * ripple);
     const x = card.x + ux * along, y = card.y + uy * along;
     const long = radius * 1.72 * rise, wide = radius * .73;
+    if (sink.part && art && art.w === 206 && art.h === 320 && !cutting(sink, x, y, radius)) {
+      // The pointed mirror above the Queen's grip. Align its diagonal
+      // with the thorn and keep the entire crop inside the root's radius.
+      const scale = long / Math.hypot(24, 38);
+      const dx = 12 * scale, dy = 19 * scale;
+      sink.part(glass, x, y, art.w * scale, art.h * scale, way + 1.11, 0xffffff, 1,
+        194 / art.w, 57 / art.h, false, x - dx, y - dy, x + dx, y + dy);
+      continue;
+    }
     headSurround(dark, x, y, way, long, wide, w.surround);
     sink.add('tri', x, y, long, wide, way, 0x52777a, 1);
     const offset = side * wide * .17;
