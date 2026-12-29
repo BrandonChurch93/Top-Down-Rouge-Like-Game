@@ -1,7 +1,7 @@
 // The Burrower (game-plan/ENEMIES-behaviours.md l.460 to l.484): a body that digs, travels under the soil
 // to where the rider stood and breaks out along a warned strip. Its cards: Erupt (the regular) and Double
 // Break (the elite, a second strip turned crosswise).
-// "If terrain blocks the strip, clip it before the tell" (l.467; l.478): a strip ends at a map's wall
+// "If terrain blocks the strip, clip it before the tell" (l.467; l.478): a strip ends at a wall or standing ridge
 // (stripSpan), what hurts and what is painted both.
 // "Recheck ... route" of the second site (l.477) asks Keep a way out (l.39; Host.room, hasRoom below).
 // The Dune Wyrmling also rechecks HUD visibility at the second site (Host.clear).
@@ -68,11 +68,8 @@ export function stripSize(_state: State, _ctx: Ctx, e: Enemy, nth: number): { le
  * How far a strip reaches behind its seam and ahead of it along its bearing (l.466), cut at a wall (l.467,
  * "If terrain blocks the strip, clip it before the tell"; l.478, "Clip against terrain before either
  * tell"), and whether a wall cut it at all.
- * PICK (ENEMIES-behaviours.md l.467 and l.478 say "terrain" and name no class of a solid): the solids are
- * those the contract's key of the walls is cut by (clipWalls: a map's wall, and a gate as the wall; no prop,
- * pillar or barrier: l.25, "marks ... pass over them"), as the Sapper's blast (sapper.ts). The key itself
- * cuts nothing on a capsule or a box (clip.ts, clipCentre), so the hand shortens the strip. To undo: another
- * list here.
+ * Sand Ridges (l.564) count as terrain for new previews. Cut the box once at lock, not with a
+ * live mask: losing the crest during the tell must not extend the hit. Pillars still pass marks.
  * PICK (the same lines name no line of the strip the terrain is asked on): the strip's own middle line, a
  * line of no width from the seam each way, ends at the first wall it meets, and the strip is cut square
  * there over its whole width. To undo: this one function.
@@ -80,7 +77,8 @@ export function stripSize(_state: State, _ctx: Ctx, e: Enemy, nth: number): { le
 export function stripSpan(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): { back: number; ahead: number; cut: boolean } {
   const back = num(headingOf(e), 'seamBack_L');
   const ahead = stripSize(state, ctx, e, nth).len - back;
-  const walls = clipWalls(state);
+  const ridges = state.field.barriers?.filter(b => b.what === 'ridge' && state.clock.tick < b.until);
+  const walls = ridges?.length ? [...clipWalls(state), ...ridges] : clipWalls(state);
   if (walls.length === 0) return { back, ahead, cut: false };
   const fore = firstHit(walls, seam.x, seam.y, seam.x + dir.x * ahead, seam.y + dir.y * ahead);
   const aft = firstHit(walls, seam.x, seam.y, seam.x - dir.x * back, seam.y - dir.y * back);
