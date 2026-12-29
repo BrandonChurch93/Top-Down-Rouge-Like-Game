@@ -3020,12 +3020,12 @@ export function createCore(options: CoreOptions): Core {
       }
       if (overlay.stage === 'choice') {
         const card = HAND_CARD.exec(control);
-        if (card) {
-          const choice = overlay.choices[Number(card[1])];
-          return choice === undefined ? 'none' : send({ type: 'prompt', prompt: 'chestChoice', choice });
-        }
-        if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
-        return 'none';
+        const choice = card ? overlay.choices[Number(card[1])] : control === 'run.chest.not_now' ? null : undefined;
+        if (choice === undefined) return 'none';
+        const taken = send({ type: 'prompt', prompt: 'chestChoice', choice });
+        // An early press only restarts the delay. Leave the decision open.
+        if (run.gateTick >= overlay.inputFrom) checkpointAccepted(state);
+        return taken;
       }
       // The reveal of the change the chest made (kit/addenda/012 rule 9; SCREENS-run.md l.633, l.677): Skip lands
       // on the card at rest and CONTINUE there leaves it. Neither is an input of the rules (exact-rules D7:
@@ -4167,7 +4167,7 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  // Redraw, Collect or Rise Again can be the last task before a tab disappears. Run the
+  // A Treasure decision or Rise Again can be the last task before a tab disappears. Run the
   // queued inputs on a copy, stopping before combat, without advancing live tallies.
   function checkpointAccepted(state: State): void {
     const overlay = state.run.overlay;
@@ -4184,8 +4184,12 @@ export function createCore(options: CoreOptions): Core {
       }
       return;
     }
-    if (report.events.some(e => e.type === 'chestRedrawn' && e.id === overlay.chestId)) {
-      void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? 'afterTool');
+    // A recipe (including Not now) and a Redraw change only the pending
+    // preview. Neither the gold nor the new form is earned until Collect.
+    const preview = report.events.find(e => (e.type === 'chestChoice' || e.type === 'chestRedrawn') && e.id === overlay.chestId);
+    if (preview) {
+      const why = preview.type === 'chestChoice' ? 'afterRecipe' : 'afterTool';
+      void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? why);
       return;
     }
     if (!report.checkpoints.some(c => c.why === 'afterCollect')) return;

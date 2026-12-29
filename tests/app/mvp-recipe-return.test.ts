@@ -6,13 +6,19 @@ import { fusions, settingNumber } from '../../src/data/index';
 import { ALWAYS_OPEN } from '../../src/sim/cards/pool';
 import { buildModules, type Modules } from '../../src/sim/index';
 import { KEY_COLLECT } from '../../src/ui/binders/chest';
+import { CONTINUE } from '../../src/ui/binders/fusion';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
 import { RESUME } from '../../src/ui/binders/resume_panel';
 import { MAIN_MENU, RIDE } from '../../src/ui/binders/title';
 import { handLimit, SEED, windowOf } from './helpers';
 import { browser, turn } from './save/web';
 
-it('closing on recipe selection resumes the identical preview and permits exactly one Collect', async () => {
+it.each([
+  { action: 'card:0', close: 'before' },
+  { action: 'card:0', close: 'after' },
+  { action: 'run.chest.not_now', close: 'before' },
+  { action: 'card:0', close: 'early' },
+])('recipe return ($action, $close): restores the decision and permits one Collect', async ({ action, close }) => {
   const web = browser(), tab = web.tab();
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
@@ -36,18 +42,28 @@ it('closing on recipe selection resumes the identical preview and permits exactl
   const state = core.state()!;
   for (let i = 0; i < handLimit(); i++) {
     const chest = state.run.overlay;
-    if (chest?.kind === 'chest' && chest.stage === 'choice' && state.run.gateTick >= chest.inputFrom) break;
+    if (chest?.kind === 'chest' && chest.stage === 'choice' && (close === 'early' || state.run.gateTick >= chest.inputFrom)) break;
     core.step();
   }
   expect(state.run.overlay).toMatchObject({ kind: 'chest', stage: 'choice', choices: [id] });
   await saves.retry();
-  expect(core.act('card:0')).toBe('input');
-  core.step();
+  const choice = state.run.overlay!;
+  expect(state.run.gateTick < choice.inputFrom).toBe(close === 'early');
+  expect(core.act(action)).toBe('input');
+  if (close === 'after') core.step();
+  else expect(state.run.overlay).toMatchObject({ stage: 'choice', places: [] });
   tab.freeze();
-  const preview = structuredClone(state.run.overlay);
-  expect(preview).toMatchObject({ kind: 'chest', stage: 'summary', places: expect.arrayContaining([expect.objectContaining({ kind: 'fuse', item: id })]) });
   await turn();
   const disk = new Map(store);
+  // Don't let the live step write the reference preview into the closed tab's save.
+  if (close !== 'after') core.step();
+  const preview = structuredClone(state.run.overlay);
+  const fuse = action === 'card:0';
+  if (close === 'early') expect(preview).toMatchObject({ stage: 'choice', places: [] });
+  else {
+    expect(preview).toMatchObject({ kind: 'chest', stage: 'summary' });
+    if (fuse) expect(preview).toMatchObject({ places: expect.arrayContaining([expect.objectContaining({ kind: 'fuse', item: id })]) });
+  }
   tab.end();
   const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
   await fresh.open();
@@ -57,9 +73,20 @@ it('closing on recipe selection resumes the identical preview and permits exactl
   page.act(RESUME_CARD);
   expect(page.act(RESUME)).toBe('screen');
   const back = page.state()!;
+  if (back.run.pause) page.act('run.pause.resume');
+  if (close === 'early') {
+    for (let i = 0; i < handLimit() && back.run.overlay?.kind === 'chest' && back.run.overlay.stage === 'reveal'; ++i) page.step();
+  }
   expect(back.run.overlay).toEqual({ ...preview, inputFrom: expect.any(Number) });
   expect(back.gold.collected).toBe(state.gold.collected);
   expect(back.build.weapons.some(w => w.item === id)).toBe(false);
+  if (close === 'early') {
+    for (let i = 0; i < handLimit() && (back.run.pause || back.run.gateTick < back.run.overlay!.inputFrom); ++i) page.step();
+    expect(page.act(action)).toBe('input');
+    page.step();
+    for (let i = 0; i < handLimit() && page.ui().reveal?.step !== 3; ++i) page.step();
+    expect(page.act(CONTINUE)).toBe('screen');
+  }
   for (let i = 0; i < handLimit(); i++) {
     if (page.act(KEY_COLLECT) === 'input') break;
     page.step();
@@ -71,5 +98,5 @@ it('closing on recipe selection resumes the identical preview and permits exactl
   expect(page.act(KEY_COLLECT)).toBe('none');
   page.step();
   expect(back.gold.collected).toBe(gold);
-  expect(back.build.weapons.filter(w => w.item === id && w.form === 'fusion')).toHaveLength(1);
+  expect(back.build.weapons.filter(w => w.item === id && w.form === 'fusion')).toHaveLength(fuse ? 1 : 0);
 });
