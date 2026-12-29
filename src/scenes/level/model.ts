@@ -5563,10 +5563,10 @@ export class SceneModel {
     const settling = state.run.phase === 'settling';
     const stillLoot = settling && this.reduceMotion;
     this.pull.begin();
-    this.pull.track(state.field.own.flyGems);
+    const allFlying = this.pull.trackGems(state.field, settling);
     if (!stillLoot) for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
-      if (this.pull.liftGem(g, settling)) continue;
+      if (this.pull.liftGem(g, allFlying)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
     }
     if (fight) for (const cue of greedTurn(state)) {

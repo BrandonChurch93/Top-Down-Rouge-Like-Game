@@ -23,8 +23,18 @@ export class MagnetPull {
     if (Array.isArray(ids)) for (const id of ids) this.ids.add(id);
   }
 
-  liftGem(gem: Loot['gems'][number], settling: boolean) {
-    if (!settling && !this.ids.has(gem.id)) return false;
+  trackGems(field: Loot, settling: boolean): boolean {
+    // A Horn often pulls the whole field. Verify the exact IDs before
+    // skipping the per-frame Set: new drops can mix with flying gems.
+    const ids = field.own.flyGems;
+    if (settling || (Array.isArray(ids) && ids.length === field.gems.length &&
+        field.gems.every((g, i) => g.id === ids[i]))) return true;
+    this.track(ids);
+    return false;
+  }
+
+  liftGem(gem: Loot['gems'][number], allFlying: boolean) {
+    if (!allFlying && !this.ids.has(gem.id)) return false;
     this.gems.push(gem);
     return true;
   }
