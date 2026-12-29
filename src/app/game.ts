@@ -84,7 +84,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
-import { overRide, retryTitleArt, withPaintings } from './title-art';
+import { overRide, prepareHomeRider, retryTitleArt, withPaintings } from './title-art';
 import { underBanner } from './leave-banner';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
@@ -1195,6 +1195,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const markStands = new Set<string>();
   let markOwed: string | null = null;
   let firstLaid = false;
+  // Undefined until the first home composition, null once ready or timed out.
+  let homePictures: Promise<void> | null | undefined;
   let firstUp: () => void = () => undefined;
   const firstStands = new Promise<void>((up) => { firstUp = up; });
   /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
@@ -1212,6 +1214,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!twoParts) return true;
     if (early() && !takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
     if (!firstLaid) {
+      if (homePictures && (core.screen().id === 'title' || core.screen().id === MAIN_MENU)) return false;
       firstLaid = true;
       // Warm the level behind Resume, not the first land of a new game.
       // A restored result already has its field and overlay.
@@ -1942,6 +1945,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated) {
       const home = !core.fixed() && (screen.id === 'main_menu' || (screen.id === 'title' && !screen.moment?.startsWith('first_ride')));
       laid = riding === null ? withPaintings(laid, cut, kit.register, home ? saves?.account() : undefined) : overRide(laid);
+      if (home && riding === null && twoParts && !firstLaid && homePictures === undefined) {
+        homePictures = prepareHomeRider(laid, kit);
+        if (homePictures) void homePictures.then(() => { homePictures = null; });
+      }
     }
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.

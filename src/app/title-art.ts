@@ -61,9 +61,11 @@
 import rules from '../data/ui/rules.json';
 import type { Kept } from '../ui/binders/g2/account';
 import { dressPreview } from '../ui/binders/g2/loadout-rider';
+import { starterPaint } from '../ui/binders/g2/mount-paint';
 import { mountedFigure } from '../ui/binders/g2/portraits';
 import { firstRide } from '../ui/binders/g2/ride';
 import { viewOf } from '../ui/binders/loadout';
+import { artLaid, itemAddress } from '../ui/item-art';
 import { COMMITTED, lay } from '../ui/kit-register';
 import type { KitRegister } from '../ui/kit-register';
 import type { Kit } from '../ui/paint';
@@ -177,6 +179,33 @@ function homeRider(elements: LayoutElement[], rider: LayoutElement, account: Kep
     for (const layer of group) if (layer.box) layer.box[1] = layer.box[1]! + shift;
   }
   elements.splice(elements.indexOf(rider), 1, ...group);
+}
+
+// The mount is a kit row. Its equipped weapon, coat and helm are separate
+// pictures: request them before the background ride packs compete for the line.
+export function prepareHomeRider(file: LayoutFile, kit: Pick<Kit, 'takePicture'>): Promise<void> | null {
+  if (!kit.takePicture) return null;
+  const addresses = new Set<string>();
+  for (const el of file.elements) {
+    if (el.name === RIDER_AT && el.starter && starterPaint.has(el.starter)) addresses.add(itemAddress(el.starter));
+    if (el.name.startsWith('worn rider ')) {
+      const art = artLaid(el, file.screen_id);
+      if (art) addresses.add(art.address);
+    }
+  }
+  const loading: Promise<void>[] = [];
+  for (const address of addresses) {
+    try {
+      const picture = kit.takePicture(address);
+      if (picture) loading.push(picture);
+    } catch { /* An unavailable cosmetic must not block the title. */ }
+  }
+  if (!loading.length) return null;
+  return new Promise<void>(resolve => {
+    // Slow pictures can still repaint on arrival via the kit's texture stamp.
+    const limit = setTimeout(resolve, 1200);
+    void Promise.allSettled(loading).then(() => { clearTimeout(limit); resolve(); });
+  });
 }
 
 // LR246 (3), KIT 164: only the Title has a measured place for the cut. Main and the save

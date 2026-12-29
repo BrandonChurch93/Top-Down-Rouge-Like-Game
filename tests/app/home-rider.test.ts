@@ -1,7 +1,7 @@
-import { expect, it } from 'vitest';
-import { RIDER_AT, RIDER_ROW, withPaintings } from '../../src/app/title-art';
+import { expect, it, vi } from 'vitest';
+import { prepareHomeRider, RIDER_AT, RIDER_ROW, withPaintings } from '../../src/app/title-art';
 import { emptyKept } from '../../src/ui/binders/g2/account';
-import { artLaid } from '../../src/ui/item-art';
+import { artLaid, itemAddress } from '../../src/ui/item-art';
 import { COMMITTED, lay } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import title from '../../src/ui/layouts/title/returning_main_computer.json';
@@ -28,5 +28,47 @@ it('keeps the equipped Gryphon on the UI10 bank with the same starter and resolv
     expect(bank(worn)).toBeCloseTo(bank(original));
     expect(worn.elements.filter(el => el.name.startsWith('worn rider ')).map(el => artLaid(el, file.screen_id)?.address))
       .toEqual(['assets/outfit/loadout/dye_azure_and_gold.webp', 'assets/outfit/loadout/armour_lion_knight-helm.webp']);
+    const takePicture = vi.fn((_address: string) => undefined);
+    expect(prepareHomeRider(original, { takePicture })).toBeNull();
+    expect(takePicture).not.toHaveBeenCalled();
+    expect(prepareHomeRider(worn, { takePicture })).toBeNull();
+    expect(takePicture.mock.calls.flat()).toEqual([itemAddress('longbow'),
+      'assets/outfit/loadout/dye_azure_and_gold.webp', 'assets/outfit/loadout/armour_lion_knight-helm.webp']);
   }
+});
+
+it('does not fetch a weapon for the lance painted into the mount', () => {
+  const account = { ...emptyKept(), loadout: { mount: 'mount_ninth', starter: 'knight_lance' },
+    unlocks: { weapons: ['knight_lance'], mounts: ['mount_ninth'], cosmetics: [] } };
+  const file = withPaintings(title as LayoutFile, held, COMMITTED, account);
+  expect(file.elements.find(el => el.name === RIDER_AT)?.starter).toBe('knight_lance');
+  const takePicture = vi.fn();
+  expect(prepareHomeRider(file, { takePicture })).toBeNull();
+  expect(takePicture).not.toHaveBeenCalled();
+});
+
+it('waits for the equipped sword but still opens the title if a picture fails or stalls', async () => {
+  const account = { ...emptyKept(), loadout: { mount: 'mount_ninth', starter: 'greatsword' },
+    unlocks: { weapons: [], mounts: ['mount_ninth'], cosmetics: ['armour_crowned_marshal'] },
+    look: { Armour: 'armour_crowned_marshal' } };
+  const file = withPaintings(title as LayoutFile, held, COMMITTED, account);
+  vi.useFakeTimers();
+  try {
+    const done = vi.fn();
+    let finish!: () => void;
+    const sword = new Promise<void>(resolve => { finish = resolve; });
+    const loading = prepareHomeRider(file, { takePicture: address =>
+      address === itemAddress('greatsword') ? sword : Promise.reject(new Error('missing plate')) });
+    void loading!.then(done);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(done).not.toHaveBeenCalled();
+    finish();
+    await loading;
+    expect(done).toHaveBeenCalledOnce();
+    expect(vi.getTimerCount()).toBe(0);
+    const stalled = prepareHomeRider(file, { takePicture: () => new Promise<void>(() => {}) });
+    void stalled!.then(done);
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(done).toHaveBeenCalledTimes(2);
+  } finally { vi.useRealTimers(); }
 });
