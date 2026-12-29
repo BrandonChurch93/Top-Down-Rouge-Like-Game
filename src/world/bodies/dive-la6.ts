@@ -8,6 +8,18 @@ const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
 const ease = (t: number) => t*t*(3 - 2*t);
 
+// A landed hit can consume the disk before paint. Keep the ash at the
+// shadow, not on the wing bank or the harmless approach over the wall.
+export function drakeLanding(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
+  if (item.card !== 'Dive, Flier' || item.state !== 'strike' || elapsed < descent || elapsed >= duration) return;
+  const t = (elapsed - descent) / (duration - descent);
+  const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+  for (const side of [-1, 1]) {
+    sink.picture('fx-steel/dust-1', item.x + side * (.46 + .13 * spread), item.y,
+      side * .60, .24 - .09 * spread, -.08 * side, 0xf2c5a6, 1 - t * t, .5, .5);
+  }
+}
+
 /** Both signed cuts have the same wing roots, low jaw and claw rows.
  * Return a single transform for the picture and its hit silhouette. */
 export function diveBendLA6(item: WorldItem, sink: WorldSink, key: string,
