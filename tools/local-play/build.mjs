@@ -13,6 +13,7 @@ import { playerPlans } from './player-plans.mjs';
 import { playerFirstRun } from './player-first-run.mjs';
 import { playerRecords } from './player-records.mjs';
 import { playerScreens } from './player-screens.mjs';
+import { playerTables } from './player-tables.mjs';
 import { playerLayout } from '../../pipeline/art/layout-packing.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
@@ -182,7 +183,7 @@ await build({
       }
       return JSON.stringify(sound);
     },
-  }, {
+  }, playerTables(), {
     name: 'local-play-only',
     config(config) {
       // Keep each screen's layouts with their packed data rather than making

@@ -1,0 +1,42 @@
+import { pack, unpack } from '../../pipeline/art/layout-packing.mjs';
+
+// Eager, default-only JSON imports. Don't touch lazy screens, the named
+// exports of face-widths, or the separate enemy/boss record transform.
+const tables = new Set([
+  'attack-cards', 'catalogue', 'enemy-card-measures', 'first-run', 'kit-cards',
+  'levels', 'rosters', 'settings', 'sound', 'sound-triggers', 'tables', 'text',
+  'views', 'weapons',
+]);
+
+export function playerTables() {
+  const packed = new Map();
+  return [{
+    name: 'local-play-pack-tables',
+    enforce: 'pre',
+    transform(code, id) {
+      const data = /\/src\/data\/([^/]+)\.json$/.exec(id);
+      if (!tables.has(data?.[1]) && !id.endsWith('/src/ui/part-edges.json') &&
+          !id.endsWith('/public/assets/ui/kit/register.json')) return;
+      // Receive the player's already narrowed first-run, kit and cue data
+      // before Vite turns JSON into JS. Never reload the full disk versions.
+      // Leave non-round-trippable numbers to Vite.
+      let safe = true;
+      const value = JSON.parse(code, (_, v) => {
+        if (typeof v === 'number' && (!Number.isFinite(v) || Object.is(v, -0))) safe = false;
+        return v;
+      });
+      if (safe) packed.set(id, pack(value, 32));
+    },
+  }, {
+    name: 'local-play-unpack-tables',
+    enforce: 'post',
+    transform(_code, id) {
+      const payload = packed.get(id);
+      if (!payload) return;
+      packed.delete(id);
+      const { bytes, data } = payload;
+      const code = 'export default /* @__PURE__ */ (' + unpack.toString() + ')(' + bytes + ',"' + data + '");';
+      return { code, map: null, moduleSideEffects: false };
+    },
+  }];
+}
