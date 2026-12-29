@@ -77,7 +77,7 @@ export interface Kit {
   retryMenu?(parts: readonly string[]): void;
   /** Rejoin the visible ending's failed pictures, including the single land painting. */
   retryEnding?(addresses: readonly string[]): Promise<void>;
-  openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore'): void;
+  openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore', equipped?: readonly string[]): void;
   deferEvolutions?(pictures: readonly string[]): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
@@ -1297,7 +1297,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (upgrade !== base && list.has(upgrade) && !textures.has(upgrade)) deferred.set(upgrade, base);
     }
   };
-  const openingChest: NonNullable<Kit['openingChest']> = phase => {
+  const openingChest: NonNullable<Kit['openingChest']> = (phase, equipped) => {
     if (!behind || !io || !closed) return;
     if (phase === 'defer') {
       // Back may have finished these pictures on Title. Never cover a
@@ -1319,7 +1319,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       deferred.clear();
     } else {
       if (phase === 'restore') sendAll();
-      for (const address of deferred.keys()) void load(io, address, true);
+      for (const [address, base] of deferred) {
+        // Only an equipped weapon can evolve. Chest frames and ribbons
+        // still warm together, and texture() can promote any early reveal.
+        if (equipped && address.startsWith(ITEMS_AT) && !equipped.includes(base)) continue;
+        void load(io, address, true);
+      }
     }
   };
   const texture = (address: string): Texture | undefined => {

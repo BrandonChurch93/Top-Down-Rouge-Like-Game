@@ -497,11 +497,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     && core.screen().moment?.startsWith('first_ride') === true && saves?.account().rides === 0 && !saves.hasRun();
   if (rewardsPending) kit.openingChest?.('defer');
   let chestStarted = false;
+  let openingGear = false;
   let endingReconnect: string | null = null;
   function startChestFrames(): void {
     rewardsPending = false;
     chestStarted = true;
-    kit.openingChest?.('live');
+    kit.openingChest?.('live', openingGear ? core.state()?.build.weapons.map(slot => itemAddress(slot.item)) : undefined);
   }
   // After game JS and save selection, overlap stage setup with the font and
   // known Title layers. The composed screen joins these same kit requests.
@@ -1427,6 +1428,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
     if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
+    else if (openingGear && chestStarted && events.some(e => e.type === 'handPicked' || e.type === 'chestCollected')) startChestFrames();
     // A prompt answer is queued. Only Cancel uncovers the original deal;
     // Confirm refills the slot and advances op. Restore before the first paint.
     if (banishReturn) {
@@ -1507,7 +1509,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // onRun hands the full list to the kit before the first field frame.
     const launchPictures = import.meta.env.LOCAL_PLAY && !driven && opening
       ? [itemAddress(start.loadout.starter)] : list;
-    if (opening && rewardsPending) {
+    openingGear = opening && rewardsPending;
+    if (openingGear) {
       // Back can resume the kit's menu queue and clear the opening fallbacks.
       // A second Title Ride still needs only the closed chest and tall strip.
       kit.openingChest?.('defer');
