@@ -130,7 +130,7 @@ import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
 import { mouseLaunch, wideMouseBlock } from './hand-mouse-flight';
-import { pressedHandFrame } from './hand-press-feedback';
+import { pressedHandFrame, toolLift } from './hand-press-feedback';
 import { dressedHand } from '../ui/worn-card';
 import { openingBadges } from './hand-opening-badges';
 import { cardRiseShare } from '../ui/binders/hand-parts';
@@ -397,6 +397,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // What the core counts of the sitting is what the engine hears (HeardSession).
   // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
   let composed: Composed | null = null;
+  const liftTool = toolLift();
   let handFrame: HandFrame | null = null;
   let tabletTouch: ReturnType<typeof tabletDown> = null;
   let tabletEntry: { frame: HandFrame; source: LayoutFile; touch: NonNullable<ReturnType<typeof tabletDown>>;
@@ -2688,7 +2689,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     const dressed = core.screen().id === HAND_SCREEN
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
-    painter.show(dressed, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
+    painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
