@@ -371,8 +371,8 @@ function underBigBody(state: State, rects: readonly HudRect[]): string[] {
  *  - the bar: its track and fill with what is drawn on them (a stronger form's floor, a lord's notches, the
  *    hatch of `Guarded`, the Twins' pin);
  *  - each caption under the bar, with its pill: a lord's phase tag, `Guarded`, the Twins' line, the clear's
- *    caption; a Runner's gate as ONE (its tile, its clock in each state, `Escaping` and its chevrons: they
- *    stand in one row and read as one clock);
+ *    caption; a Runner's gate tile, clock and chevrons. Once the clock runs out, test the word
+ *    `Escaping` separately: the Runner can cross the tile while the word still lies over clear sand;
  *  - the passing notice that a boss got away.
  * PICK (the order says "each piece of the boss's block (the name plate, the bar with its fill and captions
  * ...; one piece is what reads as one thing)"; the screens and app builder's yes of 4:01 PM MT): a caption is
@@ -387,7 +387,8 @@ export const BLOCK_PIECES = {
   bossBar: /^(boss health bar$|Dread bar |phase notch |Guarded hatch |Twin pin )/,
   phaseTag: /^phase tag\b/,
   guarded: /^Guarded( pill)?$/,
-  gate: /^(gate |Escaping$|chevrons (before|after) Escaping$)/,
+  gate: /^(gate |chevrons (before|after) Escaping$)/,
+  escaping: /^Escaping$/,
   twinLine: /^One health for both\b/,
   levelClear: /^Level clear\b/,
   bossAway: /^boss got away\b/,
