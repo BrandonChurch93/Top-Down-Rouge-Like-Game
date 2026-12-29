@@ -557,7 +557,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const gait = gaitOf(item.look, false).move;
     if (gait && gait !== 'flight') cycle = (elapsed * gait.burst) % 1;
   }
-  const stroke = flight?.cycle ?? cycle ?? lastStroke;
+  // W4's rise owns the shoulders, not the feet. Use the chase clock for
+  // the paw cut so it keeps its phase when the summoning strike ends.
+  const stroke = flight?.cycle ?? cycle ?? lastStroke ?? (item.huntStride ? paceCycle(item, now) : undefined);
   if (!arrival && stroke !== undefined && stroke < .5) {
     const next = key + '_stride';
     const cut = frameInfo(next);
