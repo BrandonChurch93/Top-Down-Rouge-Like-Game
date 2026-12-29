@@ -13,6 +13,10 @@ const part = 'floor-la3/';
 const unit = (value: number): number => value / 0x100000000;
 const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
 
+// The packed planks run north–south. Stagger their butt joints along the
+// grain, keyed to world columns rather than the left side of the camera.
+const joints = [0, .42, -.21, .14, -.38, .27, -.08, .39, -.32, .04, -.23, .31, -.16] as const;
+
 // ENEMIES-lords:211,858. The phase changes before the flukes hit. Leave the
 // plug seated through the crown lift; the next key exposes the bed.
 const basin: WorldPainter = (item, sink) => {
@@ -95,12 +99,20 @@ export const paintMire: WorldPainter = (item, sink) => {
   // The bridge is open along x. Rails and gates are separate solid items.
   const board = frameInfo(part + 'deck');
   if (deck && board) {
-    const rows = Math.ceil((deck.y1 - deck.y0) / board.hL);
+    const rows = Math.ceil((deck.y1 - deck.y0) / (1.3 * board.hL));
     const height = (deck.y1 - deck.y0) / rows;
-    for (let row = 0; row < rows; row++) {
-      const start = row % 2 ? board.wL / 2 : 0;
-      for (let x = start + Math.floor((left - start) / board.wL) * board.wL; x < right; x += board.wL) {
-        sink.picture(part + 'deck', x, deck.y0 + row * height, board.wL, height, 0, 0xc1bfaf, 1, 0, 0);
+    for (let col = Math.floor(left / board.wL); col * board.wL < right; col++) {
+      const offset = joints[(col % joints.length + joints.length) % joints.length]! * height;
+      const x = col * board.wL;
+      let y = deck.y0;
+      for (let row = 0; row < rows; row++) {
+        // Cover the ragged transparent tips, never the water beyond the rails.
+        const last = row === rows - 1;
+        const next = last ? deck.y1 : deck.y0 + (row + 1) * height + offset;
+        const flip = (row + col) & 1;
+        sink.picture(part + 'deck', x, y, flip ? -board.wL : board.wL,
+          next - y + (last ? 0 : .12 * height), 0, 0xc1bfaf, 1, flip, 0);
+        y = next;
       }
     }
   }
