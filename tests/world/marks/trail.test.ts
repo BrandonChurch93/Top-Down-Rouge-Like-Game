@@ -38,6 +38,7 @@
 // Written BEFORE the painter (red first): `TRAIL` and `trail` did not stand when it was first run. The word
 // reaches the painter as an item of the row `warning` with the look `trail` and the places in `path`: no
 // builder of the scene lists one yet, so every item here is made by hand. No picture is read.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
@@ -47,6 +48,7 @@ import { warning } from '../../../src/world/marks/paint';
 import * as numbers from '../../../src/world/marks/numbers';
 import { TRAIL } from '../../../src/world/marks/numbers';
 import { trail } from '../../../src/world/marks/trail';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { inPart, item, outline, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -124,6 +126,40 @@ const LOBE_ALPHA = T2.lobeAlpha ?? NaN;
 const HEART_ALPHA = T2.heartAlpha ?? NaN;
 /** The land's one dust (numbers.ts, landDust): asked as a thing that may not be there yet. */
 const DUST = (numbers as unknown as { landDust?: (land?: string) => { dust: number; light: number } }).landDust?.('LA1') ?? { dust: NaN, light: NaN };
+
+it('replaces only the Fox’s dust lobes with stationary Keep grit inside the same bends', () => {
+  const key = 'floor-la1/wear_e';
+  const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8')) as PackJson;
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const route = pathOf();
+  const row = fox(route, { form: '' });
+  const plain = paint(row);
+  const lobes = plain.filter(p => p.colour === DUST.dust);
+  const pale = plain.filter(p => p.colour === DUST.light);
+  expect(lobes.length).toBeGreaterThan(0);
+  hold(sheet);
+  try {
+    for (const now of [0, 83]) {
+      const { sink, parts } = recorder(POINT_L, now);
+      let n = 0;
+      sink.picture = (name, x, y, sx, sy, rot, tint, alpha, ax, ay) => {
+        const l = lobes[n++]!;
+        expect([name, x, y, rot, tint, alpha, ax, ay]).toEqual([key, l.x, l.y, l.rot, 0xffffff, l.alpha, .5, .5]);
+        expect(Math.hypot(sx/(2*l.sx), sy/(2*l.sy))).toBeCloseTo(1);
+        expect(sx).toBeGreaterThan(sy);
+      };
+      warning(row, sink);
+      expect(n).toBe(lobes.length);
+      expect(parts).toEqual(pale);
+      // Even the transparent spaces within a patch cannot hide the route.
+      let gap = 0;
+      for (const p of route.path) {
+        gap = covered(parts, p.x, p.y) ? 0 : gap + STRIDE;
+        expect(gap).toBeLessThanOrEqual(TRAIL.gapMostL);
+      }
+    }
+  } finally { drop(sheet); }
+});
 // The test's own bounds, each the ruling's word made a figure:
 /** "longer along the path than across it": a lobe is at least so many times as long as it is broad. */
 const LOBE_LONG_LEAST = 1.5;

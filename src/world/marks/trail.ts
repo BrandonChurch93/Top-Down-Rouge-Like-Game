@@ -1,10 +1,10 @@
 // THE FOX'S DUST TRAIL (Q6; game-plan/boss-cards/LA1-borderland-keep.md l.175 to l.178, Head Off; numbers.ts,
 // TRAIL, PICK 47; the land's one dust, LAND_DUST): the path the Runner will ride, shown as dust on the
-// ground. All of it is code.
+// ground. The Keep's loose road grit fills each puff where the sheet is held.
 //
 // It reaches the painter as an item of the row `warning` with the look `trail`: `x`, `y` the Runner's shown
 // place, `size` its body's radius, and `path`, the places it will stand on, nearest first, as the rules hold
-// them (src/sim/boss/runner-la1.ts: fight.own['runner.la1'].trail). No builder of the scene lists one yet.
+// them (src/sim/boss/runner-la1.ts: fight.own['runner.la1'].trail; scene: foxTrailOf).
 //
 // THE DUST LIES STILL. The rules' trail is a promise (l.178, "the trail is never a lie"): a place once on it
 // stays, the Runner rides the places off its near end, and it grows at its far end alone. So the painter
@@ -24,12 +24,14 @@
 // and as it is: no line, band or edge travels over the floor (LR328 (7)). It reads no clock and no chance,
 // and keeps no memory. It never throws: a path that is no list of places lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
 import { TRAIL, landDust, type LandDust } from './numbers';
 
 const TURN = Math.PI * 2;
 const RAD = Math.PI / 180;
 /** The land's one dust (numbers.ts, LAND_DUST): no item names the land to this painter today, so land 1's. */
 const DUST = landDust();
+const grit = 'floor-la1/wear_e';
 /** No measure of the game: a place's two lengths are told apart to this share of one L when its number is made. */
 const GRAIN = 4096;
 
@@ -159,7 +161,13 @@ export function dustAlong(it: WorldItem, sink: WorldSink, dust: LandDust): void 
   }
 
   // The dust first, then its paler hearts: no heart lies under the dust of the puff beside it.
-  for (const l of lobes) if (!l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, dust.dust, l.alpha);
+  const keep = it.look === TRAIL.look && frameInfo(grit);
+  for (const l of lobes) if (!l.light) {
+    // Half-extents .8 and .6 inscribe the whole patch in the old ellipse,
+    // including at a bend. The other Runner's fork keeps its own dust.
+    if (keep) sink.picture(grit, l.x, l.y, 1.6*l.long, 1.2*l.broad, l.rot, 0xffffff, l.alpha, .5, .5);
+    else sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, dust.dust, l.alpha);
+  }
   for (const l of lobes) if (l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, dust.light, l.alpha);
 
   // The loose flecks: where a place's third number says so, thinning to nothing at the far end; and at

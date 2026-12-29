@@ -2,8 +2,7 @@
 // "A dashed seam `sentinel.graft.seam_L` = 1.6 L long has hoof ticks on both sides"; "Lock the seam on clear
 // floor ...; light the nearer side's ticks first"; l.33: "No damage, solid wall or slow. At the first
 // crossing through the seam, thin pale roots follow under the horse and the far ticks turn into return
-// arrows"; numbers.ts, GRAFT_SEAM, PICKS 204 to 206). All of it is code. A WORKING PICTURE (the GUARD of Dec
-// 9, 2026: Land 2's look is judged after the look sample): no look is called finished.
+// arrows"; numbers.ts, GRAFT_SEAM, PICKS 204 to 206).
 //
 // It reaches the painter as an item of the row `warning` whose look is the ground's word (src/contracts/
 // world.ts, "On a warning whose `look` is the kind of a fight's neutral ground"; src/sim/boss/breaker-la2.ts,
@@ -44,7 +43,10 @@
 // It never throws: an item with no two ends or of no length lays nothing; a word of state it does not know
 // is painted as the first state; a side that is none told lights both sides and lays no arrow.
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { drawnLengthL } from '../bodies/plan';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { CUE, GRAFT_SEAM, NEUTRAL, REDUCE_MOTION_BIT, paintNumbers } from './numbers';
 import { widths } from './paint';
 
@@ -100,7 +102,7 @@ function handShoots(it: WorldItem, now: number | undefined, clearance: number): 
 }
 
 /** The row `warning`, the look `seam`. */
-export function graftSeam(it: WorldItem, sink: WorldSink): void {
+export function graftSeam(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   const { x, y, x2, y2 } = it;
   if (!finite(x) || !finite(y) || !finite(x2) || !finite(y2)) return;
   const len = Math.hypot(x2 - x, y2 - y);
@@ -153,7 +155,10 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
     }
   }
   const shoots = handShoots(it, sink.now, off + g.tickLongL / 2 + wide);
+  const sentinel = 'field-la2/enemy_la2_hollow_sentinel';
+  const bark = sink.part && roots.length && frameInfo(sentinel);
   for (const at of [...shoots.map(placesOf), ...roots]) {
+    const ridden = bark && bark.w === 320 && bark.h === 260 && roots.includes(at);
     const longs: number[] = [];
     for (let i = 1; i < at.length; i++) longs.push(Math.hypot(at[i]!.x - at[i - 1]!.x, at[i]!.y - at[i - 1]!.y));
     const whole = longs.reduce((sum, l) => sum + l, 0);
@@ -172,7 +177,17 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
       // The off-white of the step: what of it lies a dark edge and more from both tips, along the line.
       const p0 = Math.max(from, dark) - from;
       const p1 = Math.min(from + long, whole - dark) - from;
-      if (p1 - p0 > 0) pale.push(() => sink.add('box', a.x + (rx * (p0 + p1)) / 2, a.y + (ry * (p0 + p1)) / 2, p1 - p0, wide - dark * 2, rot, NEUTRAL.inner, 1));
+      if (p1 - p0 > 0) pale.push(() => {
+        const cx = a.x + (rx * (p0 + p1)) / 2, cy = a.y + (ry * (p0 + p1)) / 2;
+        const length = p1 - p0, breadth = wide - dark * 2;
+        sink.add('box', cx, cy, length, breadth, rot, NEUTRAL.inner, 1);
+        // A knot on the Sentinel's right root finger, running toward the hoof.
+        // Keep pale wood visible through it, underneath the joint and tick ink.
+        if (!ridden || !sink.part || length < 2 * breadth || cutting(sink, cx, cy, Math.hypot(length, breadth) / 2)) return;
+        sink.part(sentinel, cx, cy, 320 * breadth / 16, 260 * length / 38, rot - Math.PI / 2,
+          0xffffff, .64, 294 / 320, 211 / 260, false,
+          cx - breadth / 2, cy - length / 2, cx + breadth / 2, cy + length / 2);
+      });
       // The joint on the step's first place, where it is no tip: its off-white as broad as the line's, and
       // no nearer to a tip along the line than a dark edge (it grows as the tip leaves it: nothing leaps).
       if (i > 1) {

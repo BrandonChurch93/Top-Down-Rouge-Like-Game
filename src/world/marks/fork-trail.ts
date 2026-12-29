@@ -2,8 +2,7 @@
 // boss-cards/LA4-scorched-wastes.md l.157, Outrider Fork: "two paired neutral tan sand-ripple trails race
 // inward from the ring wall for `sandkhan.fork_trail_s` = 1.6 s to two entry marks 4.0 L left and right of
 // the Khan, forming a readable V-fork"; l.151 "never danger colour"; l.160 "never deals damage from the sand
-// trails"; numbers.ts, FORK_TRAIL, PICKS 95 and 96). All of it is code. A WORKING PICTURE (the GUARD of Dec
-// 9, 2026: Land 4's look is judged after the look sample).
+// trails"; numbers.ts, FORK_TRAIL, PICKS 95 and 96).
 //
 // It reaches the painter as an item of the row `warning` whose look is the ground's word (src/contracts/
 // world.ts, "On a warning whose `look` is the kind of a fight's neutral ground"; the boss roles builder's
@@ -28,6 +27,7 @@
 // It reads no chance and keeps no memory. It never throws: an item with no two ends lays nothing; one with
 // no run of ticks, or under a sink that says no clock, lays the whole trail.
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
 import { FORK_TRAIL, REDUCE_MOTION_BIT, chevronStepAfter, landDust } from './numbers';
 import { dustAlong } from './trail';
 
@@ -61,5 +61,19 @@ export function forkTrail(it: WorldItem, sink: WorldSink): void {
     const d = FORK_TRAIL.clearL + i * FORK_TRAIL.stepL;
     path.push({ x: x + ux * d, y: y + uy * d });
   }
-  dustAlong({ ...it, size: 0, path }, sink, DUST);
+  // Keep the shared puff placement and fade, including its pale hearts
+  // and loose flecks. Only the tan lobes become wind-blown sand.
+  const sand = 'floor-la4/wind_0';
+  const trail = { ...it, size: 0, path };
+  if (!frameInfo(sand)) return dustAlong(trail, sink, DUST);
+  dustAlong(trail, {
+    ...sink,
+    add(shape, px, py, a, b, turn, colour, alpha) {
+      if (colour === DUST.dust) {
+        sink.picture(sand, px, py, 2*a, 2*b, turn, 0xffffff, alpha, .5, .5);
+      } else {
+        sink.add(shape, px, py, a, b, turn, colour, alpha);
+      }
+    },
+  }, DUST);
 }
