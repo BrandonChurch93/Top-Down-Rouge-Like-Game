@@ -122,6 +122,18 @@ describe('the Land view shown from a view of the road', () => {
 });
 
 describe('the road of the Land view', () => {
+  it('keeps the replay ring but retires the frontier knight after the last seal is won', () => {
+    const level = ALL.at(-2)!;
+    const replay = { ...NEW, level, cleared: ALL };
+    const file = FILES.find(f => f.moment === momentOf(replay))!.file;
+    const knight = (lane: LayoutElement[]) => lane.filter(el => el.name.startsWith('knight ') && !el.hidden);
+    const before = shown(file.elements, { ...replay, cleared: ALL.slice(0, -1) });
+    expect(knight(before).some(el => el.name.startsWith('knight marker'))).toBe(true);
+    const after = shown(file.elements, replay);
+    expect(knight(after)).toEqual([]);
+    expect(ringOn(after)).toBe(`selected ring (seal ${level})`);
+    expect(press(replay, START)).toMatchObject({ screen: OPENS.loadout, with: { level: levelName(replay.land, level) } });
+  });
   it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
     for (const of of FILES.filter((f) => f.family === family)) {
       const view = viewBy(of);
