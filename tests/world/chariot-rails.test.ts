@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { runner } from '../../src/sim/boss/runner';
+import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { rails, railsOwn, type Leg } from '../../src/sim/boss/runner-la8';
 import { solidCircle } from '../../src/sim/contract/index';
 import { chariotRails, paintChariotRails } from '../../src/world/chariot-rails';
@@ -20,6 +20,24 @@ function setup() {
   }
   return { f, own, ring, draw };
 }
+
+it('drops the branch signal before the wheels leave for Leap or escape, not for a dart throw', () => {
+  const { f, own, draw } = setup();
+  own.on = true;
+  own.leg = { rail: 'outer', at: 3, way: 1 };
+  const floor = draw();
+  own.glint = { rail: 'spoke', at: 0, way: -1 };
+  const route = runnerOwn(f.fight);
+  route.phase = 'tell';
+  route.attack = 'flick';
+  expect(draw().length).toBeGreaterThan(floor.length);
+  route.attack = 'gore';
+  expect(draw()).toEqual(floor);
+  route.attack = '';
+  route.phase = 'gate';
+  route.leaving = true;
+  expect(draw()).toEqual(floor);
+});
 
 it('omits the entire blocked spoke, both switch studs and any stale glint on that spoke', () => {
   const { f, own, ring, draw } = setup();
