@@ -3,8 +3,48 @@ import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim, firstRideStart, STEER_GRID, type InputBody } from '../../../src/sim/index';
 import { weaponLines } from '../../../src/world/effects/index';
-import { EAGLE_FRAME, FALCON_FRAME } from '../../../src/world/effects/falcons';
+import { EAGLE_BOLT, EAGLE_FRAME, FALCON_FRAME, FALCONS } from '../../../src/world/effects/falcons';
+import { factsOf } from '../../../src/sim/weapons/recipes';
 import { recorder } from './run';
+
+it('lands the Storm Eagle and lightning together when prey disappears during a mounted turn', () => {
+  const birds = 'storm_falcons', start = firstRideStart(), facts = factsOf(birds)!;
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+    loadout: { ...start.loadout, starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx, data, modules } = sim;
+  for (let i = 0; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, birds);
+  modules.cards.grant(state, ctx, facts.relic);
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 4, y: 2 }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const scene = new SceneModel();
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(l => l.look === birds)!.painter;
+  let id: number | undefined, lost: { x: number; y: number } | undefined;
+  for (let n = 0; n < ctx.ticks(1.5); n++) {
+    const { events } = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 },
+      { type: 'face', side: -1, x: lost ? 0 : -STEER_GRID, y: lost ? -STEER_GRID : 0 }]);
+    scene.tick(state, events);
+    const rows = scene.list(state, 0.25);
+    id ??= rows.find(q => q.look === birds && q.state === 'rise')?.id;
+    if (!lost && state.shapes.some(s => s.id === id && s.flight)) {
+      lost = { ...foe.pos };
+      foe.gone = true;
+    }
+    const land = events.find(e => e.type === 'weaponFired' && e.weapon === birds && e.beat === 'land');
+    if (land?.type !== 'weaponFired') continue;
+    expect(land.pos).toEqual(lost);
+    const points = new Map<string, number[]>();
+    for (const row of rows) if (row.look === birds && (row.id === id || row.stateSince === row.until)) {
+      paint(row, { now: state.clock.tick + 0.25, add() {}, picture(key, x, y) { points.set(key, [x, y]); } });
+    }
+    expect(points.get(EAGLE_BOLT)).toEqual([land.pos.x, land.pos.y]);
+    expect(points.get(EAGLE_FRAME)).toEqual([land.pos.x, land.pos.y - data.number('shot_flight_height_L') * FALCONS.strikeLow]);
+    return;
+  }
+  throw Error('Eagle never landed');
+});
 
 it('keeps the returning bird through Hunt Collect and releases the next from its turning perch', () => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
