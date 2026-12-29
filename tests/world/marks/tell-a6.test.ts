@@ -1,8 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, keepOf } from '../../../src/world/marks/hole';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { enter, lordFixture, ticks, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { notchMarks } from '../../../src/world/marks/notch';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
-import { widths } from '../../../src/world/marks/paint';
+import { hazard, widths } from '../../../src/world/marks/paint';
 import type { Card, Lay } from '../../../src/world/marks/shapes';
 import { chainTell } from '../../../src/world/marks/tell-a6';
 import { item, recorder } from './raster';
@@ -26,6 +32,49 @@ function draw(t: number, age: number, flags = 0, card: Card = fan, form = 'tell'
 }
 
 describe('Hung Chain', () => {
+  it('drops the packed cage to its live seat without taking over the landing front or rear crescent', () => {
+    const f = lordFixture({ land: 6, rider: false }), scene = new SceneModel();
+    enter(f);
+    toPhase(f, 2);
+    untilStep(f, 'tell', 'A6');
+    scene.tick(f.state, []);
+    const rows = scene.list(f.state, 0).filter(i => i.kind === 'hazard' && i.card === 'A6' && !i.edges && !i.line);
+    const first = rows.find(i => i.strikeBeat === 1)!;
+    const second = rows.find(i => i.strikeBeat === 2)!;
+    const paint = (row: typeof first, mode = '') => {
+      const { sink, parts } = recorder(.02, f.state.clock.tick);
+      const cages: number[][] = [];
+      const into: PictureSink = { ...sink,
+        riderBox: () => mode === 'rider' ? { x0: row.x-.1, x1: row.x+.1, y0: row.y-.1, y1: row.y+.1 } : null,
+        part(key, x, y, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+          if (key === 'field-la6/enemy_la6_the_ashen_monarch_phase3_open')
+            cages.push([x,y,sx,sy,rot,ax!,ay!,x0,y0,x1,y1]);
+        },
+      };
+      hazard(row, mode === 'wall' ? cutSink(into, keepOf([[1,0,row.x]]), .001) : into);
+      return { cages, parts };
+    };
+    const plain = paint(first), rear = paint(second);
+    const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    onTestFinished(() => drop(pack));
+    const start = paint(first);
+    expect(start.parts).toEqual(plain.parts);
+    expect(start.cages).toHaveLength(1);
+    expect(start.cages[0]![1]).toBeLessThan(first.y);
+    expect(paint(second)).toEqual(rear);
+    expect(paint(first, 'rider').cages).toHaveLength(0);
+    expect(paint(first, 'wall').cages).toHaveLength(0);
+    const dropAt = first.liveAt!;
+    const landed = paint({ ...first, t: 1 }).cages;
+    expect(paint({ ...first, flags: first.flags | REDUCE_MOTION_BIT }).cages).toEqual(landed);
+    ticks(f, dropAt - f.state.clock.tick);
+    scene.tick(f.state, []);
+    const disk = scene.list(f.state, 0).find(i => i.kind === 'hazard' && i.card === 'A6' &&
+      i.form === 'live' && i.strikeBeat === 1 && !i.edges && !i.line)!;
+    expect(paint(disk).cages).toEqual(landed);
+  });
+
   it('leaves the landing ring to the disk painter and the live head to sweepStrike', () => {
     const first = draw(.5, -45, 0, disk);
     expect(first.painted).toBe(false);
