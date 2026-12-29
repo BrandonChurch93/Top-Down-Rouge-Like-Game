@@ -15,7 +15,7 @@
 import { enemyById, makerOf } from '../../sim/contract/index';
 import type { State } from '../../sim/contract/index';
 import { isShot } from './footprint';
-import { bodyLook } from './kinds';
+import { bodyLook, landBodies } from './kinds';
 
 /** What the scene holds of one missile: its word, read once (undefined: none to say), and the last tick it was seen. */
 interface Loosed { by: string | undefined; seenAt: number }
@@ -38,7 +38,15 @@ export class ShotBy {
       let s = this.shots.get(h.id);
       if (s === undefined) {
         const maker = makerOf(h);
-        const body = maker === null ? undefined : enemyById(state, maker)?.body ?? sawBody(maker);
+        let body = maker === null ? undefined : enemyById(state, maker)?.body ?? sawBody(maker);
+        // A fresh scene over a paused snapshot has no previous body frame.
+        // Surviving skirmisher shots carry the launcher's catalogue id.
+        // Never infer one from a nearby enemy or recreate a cleared shot.
+        if (body === undefined && maker !== null && h.owner === 'enemies' &&
+            h.own['hand'] === 'skirmisher.shot' && h.own['stays'] === true) {
+          const by = h.own['by'];
+          if (typeof by === 'string' && landBodies().some(b => b.id === by)) body = by;
+        }
         s = { by: body === undefined ? undefined : bodyLook(body).id, seenAt: now };
         this.shots.set(h.id, s);
       }
