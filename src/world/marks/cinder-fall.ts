@@ -3,6 +3,24 @@ import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
 import { CINDER_FALL } from './cinder-card';
 
+// Shorten just the approach toward a wall. The visible coal must fit
+// before the capsule's tangent; its tail still clips like the floor fill.
+function approach(it: WorldItem, y: number, dx: number, dy: number, r: number): number {
+  const boxes = it.paintCut?.boxes;
+  if (!boxes) return 1;
+  let share = 1;
+  for (const b of boxes) {
+    const vx = b.x2 - b.x, vy = b.y2 - b.y;
+    const len2 = vx * vx + vy * vy;
+    const u = len2 ? Math.max(0, Math.min(1, ((it.x - b.x) * vx + (y - b.y) * vy) / len2)) : 0;
+    const nx = b.x + u * vx - it.x, ny = b.y + u * vy - y;
+    const d = Math.hypot(nx, ny);
+    const toward = dx * nx + dy * ny;
+    if (toward > 0) share = Math.min(share, Math.max(0, d - b.size - r) * d / toward);
+  }
+  return share;
+}
+
 /** Harmless ash below all marks. Never repeat the hot splash or its rim. */
 export function cinderAsh(it: WorldItem, sink: WorldSink): void {
   const { endAt, keptUntil, x, y, size } = it;
@@ -46,10 +64,11 @@ export function cinderFall(it: WorldItem, sink: WorldSink): void {
     for (let i = -1; i <= 1; i++) {
       // A tall middle coal and two shorter ones converge on the actual feet.
       const side = Math.abs(i);
-      const dx = i * (.49 - .24 * p);
-      const dy = -.46 + side * .34 + (.47 + .12 * i) * p * p;
-      const cx = x + dx * s, cy = y + dy * s;
       const r = s * (.15 - .035 * side);
+      const startX = i * .49 * s, startY = (-.46 + side * .34) * s;
+      const share = approach(it, y, startX, startY, r);
+      const cx = x + startX * share * (1 - p) + i * .25 * s * p;
+      const cy = y + startY * share * (1 - p * p) + (startY + (.47 + .12 * i) * s) * p * p;
       const lean = -Math.PI / 2 + i * .32;
       const tail = 1 - .65 * p;
       const tx = cx + Math.cos(lean) * r * tail, ty = cy + Math.sin(lean) * r * tail;
