@@ -10,8 +10,8 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Family } from '../window-rule';
 import type { Step } from '../road';
-import { nameOf } from '../words';
-import { clearedOf, lastLand } from './g2/account';
+import { nameOf, words } from '../words';
+import { clearedOf, lastLand, levelName } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { mountedFigure } from './g2/portraits';
@@ -42,6 +42,8 @@ export interface MapView {
   gold: number | null;
   /** The levels cleared in a land, by the land's number; a land not named has none. */
   cleared: Readonly<Record<number, number>>;
+  /** Lands with a committed, no-rise lord win. Ordinary clears alone cannot prove it. */
+  oath?: readonly string[];
   /** The land the knight stands on: the land last ridden (game-plan/SCREENS-menus.md l.499, LR412). */
   knight: number;
   /** The equipped mount, independent of the newest reward or the highlighted land. */
@@ -257,6 +259,43 @@ const digits = (n: number): number => String(n).length;
 /** The control a land's plaque and its flag press: the land picked. In the report: the app picks it. */
 export const landControl = (code: string): string => `menu.map.land.${code}`;
 
+const lordLevels = LANDS.flatMap(land => land.levels
+  .filter(level => level.fights.some(fight => fight.lord))
+  .map(level => ({ land: land.code, id: levelName(land.code, level.level) })));
+
+function oathOf(account: Kept): string[] {
+  // Match the settlement rule, including replays. Legacy receipts without
+  // evidence cannot tell a clean victory from one after a Revive.
+  const clean = new Set(Object.values(account.receipts)
+    .filter(r => r.route === 'clear' && r.evidence?.rises === 0).map(r => r.level));
+  return lordLevels.filter(lord => clean.has(lord.id)).map(lord => lord.land);
+}
+
+function oathProgress(elements: LayoutElement[], shape: Family, earned: number, cleared: number): void {
+  const title = named(elements, 'tip land name');
+  const tally = named(elements, 'tip count');
+  if (!title?.box || !tally?.box || !tally.size) return;
+  const text = `${nameOf('achievement_unbroken_oath')}  ${count(earned)}/${count(lordLevels.length)}`;
+  if (shape === 'upright_phone') {
+    setText(tally, `${words('menu.map.land_count', { n: cleared })}  ·  ${text}`);
+    return;
+  }
+  const line: LayoutElement = { name: 'Unbroken Oath progress', text, style: tally.style,
+    size: Math.round(tally.size * 0.85), scales: false, lines: 1 };
+  if (shape === 'sideways_phone') {
+    const [x, y, w, h] = tally.box;
+    line.box = [x!, y! - h!, w!, h!];
+  } else {
+    const [x, y, w, h] = title.box;
+    const top = Math.round(h! * 0.6);
+    title.box = [x!, y!, w!, top];
+    title.size = Math.min(title.size ?? top, Math.floor(top * 0.75));
+    line.box = [x!, y! + top, w!, h! - top];
+    line.align = title.align;
+  }
+  elements.push(line);
+}
+
 function showLands(elements: LayoutElement[], view: MapView, shape: Family): void {
   const lands = LANDS.flatMap((land) => {
     const parts = partsOf(elements, land.code);
@@ -294,6 +333,18 @@ function showLands(elements: LayoutElement[], view: MapView, shape: Family): voi
     if (parts.name.vars) parts.name.vars = { ...parts.name.vars, land_caps: land.name.toUpperCase() };
     parts.plaque.control = landControl(land.code);
     if (parts.flag) parts.flag.control = landControl(land.code);
+    // world-map-art replaces the flag's children. Keep the badge beside it
+    // in the same scrolling group, with the original flag as the hit target.
+    if (parts.flag?.box && view.oath?.includes(land.code)) {
+      const flag = parts.flag;
+      const [x, y, w, h] = parts.flag.box;
+      const side = Math.round(w! * 0.48);
+      const group = find(elements, el => kids(el).includes(flag));
+      (group?.children ?? elements).push({
+        name: `Unbroken Oath ${land.code}`, box: [x!, y! + h!, side, side],
+        part: 'badge', state: 'iron', icon: 'icon.tick', icon_h: Math.round(side * 0.6),
+      });
+    }
     // The pick.
     const picked = land.number === view.picked;
     if (was !== undefined) {
@@ -356,6 +407,7 @@ function showLands(elements: LayoutElement[], view: MapView, shape: Family): voi
     if (tipCount.style === apart || tipCount.style === plain) tipCount.style = land.number === view.knight ? apart : plain;
     tipCount.hidden = !isUp;
   }
+  if (isUp && view.oath?.includes(land.code)) oathProgress(elements, shape, view.oath.length, clearedIn(view, land.number));
   const enter = find(elements, (el) => el.text_key === 'menu.map.enter' && el.role === 'primary');
   if (enter) enter.off = !isUp;
   const prev = before(land.number);
@@ -431,7 +483,9 @@ export const ENTER = 'menu.map.enter';
 export function viewOf(account: Kept, was?: MapView): MapView {
   const fresh = newSaveView();
   const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
+  const oath = oathOf(account);
   const view: MapView = {
+    ...(oath.length ? { oath } : {}),
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
     ...roadRider(account),
   };
