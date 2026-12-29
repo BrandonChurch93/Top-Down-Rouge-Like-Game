@@ -5997,7 +5997,7 @@ export class SceneModel {
       if (fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
           h.phase === 'tell' && it.mark === 'lane' && !h.mark?.preview &&
           ((this.landCode === 'LA1' && h.card === 'B1' && h.attack === 'Breaker Charge') ||
-           (this.landCode === 'LA5' && h.card === 'B4' && h.attack === 'Twin Charge') ||
+           ((this.landCode === 'LA1' || this.landCode === 'LA5') && h.card === 'B4' && h.attack === 'Twin Charge') ||
            (this.landCode === 'LA5' && h.card === 'R3' && h.attack === 'Wheel and Gore'))) {
         it.rushLand = this.landCode;
       }
