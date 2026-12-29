@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../src/scenes/level/table';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { moltenTrail } from '../../src/sim/boss/runner-la6';
 import { GREED_TURN, greedTurn, paintGreedTurn } from '../../src/world/greed-turn';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { rideTo, tick, ticks } from '../sim/boss/role-helpers';
 import { landFixture } from '../sim/boss/signs-b-helpers';
 import { item, recorder } from './marks/raster';
@@ -36,6 +39,43 @@ it('counts only this trail, then yields to the real opening despite leftover gol
   expect(runnerOwn(f.fight).shied).toBe(true);
   expect(f.fight.open).toBe(true);
   expect(greedTurn(f.state)).toEqual([]);
+});
+
+it('inlays only banked diamonds above a remaining trail coin, never another pickup', () => {
+  const f = spill();
+  tick(f);
+  const coins = f.state.field.coins;
+  coins.splice(0, 2);
+  const [cue] = greedTurn(f.state);
+  const last = coins.find(c => c.id === 4)!;
+  expect(cue!.x).toBe(last.pos.x);
+  expect(cue!.y).toBeCloseTo(last.pos.y - .36);
+  const mark = item('prop', { look: GREED_TURN, x: cue!.x, y: cue!.y, t: cue!.left, value: cue!.swept });
+  const { sink, parts } = recorder();
+  const slots: number[] = [];
+  const key = 'field-loot/coin';
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const frame = pack.frames[key]!;
+  const art = { ...pack, frames: { [key]: frame } };
+  const draw: PictureSink = { ...sink, part(name, x, y, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+    expect(name).toBe(key);
+    expect(y).toBe(mark.y);
+    expect(rot).toBeCloseTo(Math.PI/4);
+    expect([x0, x1].map(u => Math.round(frame.w*(ax! + (u-x)/sx)))).toEqual([16, 24]);
+    expect([y0, y1].map(v => Math.round(frame.h*(ay! + (v-y)/sy)))).toEqual([2, 10]);
+    expect(Math.hypot(x1-x, y1-y)).toBeLessThan(.36*.17);
+    slots.push(x);
+  } };
+  paintGreedTurn(mark, draw);
+  expect(slots).toHaveLength(0);
+  const fallback = parts.splice(0);
+  hold(art);
+  try {
+    paintGreedTurn(mark, draw);
+    expect(slots).toEqual([last.pos.x - .16, last.pos.x]);
+    expect(parts).toEqual(fallback.filter(p => p.shape !== 'diamond' || p.x > last.pos.x || p.sx === .17));
+    expect(coins.map(c => c.id)).toEqual([3, 4, 5]);
+  } finally { drop(art); }
 });
 
 it.each([

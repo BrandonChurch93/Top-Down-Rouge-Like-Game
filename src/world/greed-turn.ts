@@ -1,9 +1,11 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { settingNumber } from '../data/index';
 import { RUNNER_KEY, runnerOwn } from '../sim/boss/runner';
 import { MOLTEN_TRAIL_KEY, moltenTrailOwn } from '../sim/boss/runner-la6';
 import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
+import { frameInfo } from './sheets/pack';
 
 export const GREED_TURN = 'greed-turn';
 const offset = .36;
@@ -50,14 +52,25 @@ export function greedTurn(state: State): Cue[] {
   return cues;
 }
 
-export function paintGreedTurn(it: WorldItem, sink: WorldSink): void {
+const gold = 'field-loot/coin';
+
+export function paintGreedTurn(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   if (it.kind !== 'prop' || it.look !== GREED_TURN || !(it.t > 0)) return;
   const need = settingNumber('tithe_rider.greed_coins');
   const y = it.y;
   const ink = 0x241b1a, brass = 0xebbf70;
+  const face = it.value > 0 && sink.part && frameInfo(gold);
   for (let i = 0; i < need; i++) {
     const x = it.x + (i - (need - 1) / 2) * .16;
     sink.add('diamond', x, y, .17, .17, 0, ink, 1);
+    // Banked slots only: a square of the top coin's face, turned inside
+    // the ink diamond. Never stamp the stack or its pickup silhouette.
+    if (i < it.value && sink.part && face && face.w === 40 && face.h === 32) {
+      const half = .035, scale = 2*half/8;
+      sink.part(gold, x, y, face.w*scale, face.h*scale, Math.PI/4, 0xffffff, 1,
+        20/face.w, 6/face.h, false, x-half, y-half, x+half, y+half);
+      continue;
+    }
     sink.add('diamond', x, y, .12, .12, 0, brass, 1);
     if (i >= it.value) sink.add('diamond', x, y, .074, .074, 0, ink, 1);
   }
