@@ -423,36 +423,54 @@ export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number)
     const reach = Math.hypot(dx, dy);
     if (!(rangeL > 0)) return;
     const vine = book(`${CURSE_PART}/vine`), strike = book(`${CURSE_PART}/strike`);
-    if (!vine || !strike) return;
+    // Both Rot and the thorn live on the common sheet. Resolve per picture
+    // so a delayed curse sheet can take over even during the retained hit.
+    const stem = vine ?? book('fx-thorn/thorn');
+    const sap = !vine && book('fx-rot/splash-sink');
+    const burst = strike ?? book('fx-rot/splash-burst');
+    const hit = (scale: number, alpha: number) => {
+      if (!burst) return;
+      const angle = turnOf(item.x2, item.y2);
+      if (strike) {
+        twice(sink, `${CURSE_PART}/strike`, strike, item.x2, item.y2, strike.wL * scale, strike.hL * scale, angle, alpha, CURSE.body, CURSE.glow);
+      } else {
+        // Opposed petals meet at the splash's bright core on the recipient.
+        const width = rangeL * .5 * scale;
+        for (const rot of [angle, angle + Math.PI])
+          twice(sink, 'fx-rot/splash-burst', burst, item.x2, item.y2, width, width * .64, rot, alpha, CURSE.body, CURSE.glow);
+      }
+    };
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
     if (!(reach > 0)) {
       // a return: from the body to the body
       if (dx !== 0 || dy !== 0) return;
       const s = CURSE.returnFrom + (1 - CURSE.returnFrom) * Math.sin(Math.PI * t);
-      twice(sink, `${CURSE_PART}/strike`, strike, item.x, item.y, strike.wL * s, strike.hL * s, turnOf(item.x, item.y), (1 - t * (1 - CURSE.fadeTo)) * brightness, CURSE.body, CURSE.glow);
+      hit(s, (1 - t * (1 - CURSE.fadeTo)) * brightness);
       return;
     }
     const rot = Math.atan2(dy, dx);
     const ux = dx / reach, uy = dy / reach;
     const late = clamp01((t - CURSE.fadeFrom) / (1 - CURSE.fadeFrom));
     const light = (1 - late * (1 - CURSE.fadeTo)) * brightness;
-    const n = Math.max(1, Math.round(reach / vine.wL));
+    const n = Math.max(1, Math.round(reach / (stem?.wL ?? rangeL)));
     const each = reach / n;
     // A one-tick thread records a hit, not a flight. Both ends must be visible before
     // the struck body can disappear; the retained frames only swell and fade the hit.
     const contact = item.stateSince !== undefined && item.stateSince === item.until;
     const arrival = contact ? 0 : CURSE.outBy;
     const out = contact ? n : thrown(t / CURSE.outBy) * n;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; stem && i < n; i++) {
       const shown = clamp01(out - i);
       if (shown <= 0) break;
       const at = each * (i + 0.5);
-      twice(sink, `${CURSE_PART}/vine`, vine, item.x + ux * at, item.y + uy * at, each, vine.hL * (i % 2 === 0 ? 1 : -1), rot, shown * light, CURSE.body, CURSE.glow);
+      const x = item.x + ux * at, y = item.y + uy * at, sign = i % 2 === 0 ? 1 : -1;
+      if (sap) twice(sink, 'fx-rot/splash-sink', sap, x, y, each, sign * stem.hL * 2.6, rot, shown * light, CURSE.body, CURSE.glow);
+      twice(sink, vine ? `${CURSE_PART}/vine` : 'fx-thorn/thorn', stem, x, y, each, stem.hL * sign, rot, shown * light, CURSE.body, CURSE.glow);
     }
     if (t >= arrival) {
       const s = CURSE.strikeFrom + (1 - CURSE.strikeFrom) * thrown((t - arrival) / (1 - arrival));
-      twice(sink, `${CURSE_PART}/strike`, strike, item.x2, item.y2, strike.wL * s, strike.hL * s, turnOf(item.x2, item.y2), light, CURSE.body, CURSE.glow);
+      hit(s, light);
     }
   };
 }

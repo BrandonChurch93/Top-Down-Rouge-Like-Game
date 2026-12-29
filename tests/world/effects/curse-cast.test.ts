@@ -11,6 +11,46 @@ const id = 'blight_curse';
 const frames: Record<string, FrameFacts> = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
 const paint = weaponLines(name => frames[name]).find(line => line.look === id)!.painter;
 
+it('joins the rider to the first lethal contact while the curse sheet is absent, then uses it when ready', () => {
+  const f = weaponFixture(id, 1, 'base');
+  const foe = still(f, 1.6, 1.2);
+  foe.body = 'enemy_la3_marsh_leech';
+  foe.hp = 1;
+  const model = new SceneModel();
+  run(f, f.ctx.ticks(settingNumber('w_curse_windup_s')));
+  const now = f.state.clock.tick;
+  f.modules.weapons.fire(f.state, f.ctx);
+  model.tick(f.state, []);
+  expect(foe.gone).toBe(true);
+  const shape = model.list(f.state, 0).find(i => i.kind === 'shape' && i.look === id && i.stateSince === now)!;
+  let ready = false;
+  const painter = weaponLines(name => !ready && name.startsWith('fx-curse/') ? null : frames[name])
+    .find(line => line.look === id)!.painter;
+  const draw = () => {
+    const pieces: { key: string; x: number; y: number; w: number; angle: number }[] = [];
+    painter(shape, { now, add() { throw Error('expected paint'); },
+      picture(key, x, y, w, _h, angle, _tint, alpha, _ax, _ay, add) {
+        if (!add && alpha > 0) pieces.push({ key, x, y, w, angle });
+      } });
+    return pieces;
+  };
+  const pieces = draw();
+  const vine = pieces.filter(p => p.key === 'fx-thorn/thorn');
+  expect(vine.length).toBeGreaterThan(0);
+  let tip = f.state.rider.pos;
+  for (const p of vine) {
+    const dx = Math.cos(p.angle)*p.w/2, dy = Math.sin(p.angle)*p.w/2;
+    expect(p.x - dx).toBeCloseTo(tip.x);
+    expect(p.y - dy).toBeCloseTo(tip.y);
+    tip = { x: p.x + dx, y: p.y + dy };
+  }
+  expect(tip.x).toBeCloseTo(foe.pos.x);
+  expect(tip.y).toBeCloseTo(foe.pos.y);
+  expect(pieces.find(p => p.key === 'fx-rot/splash-burst')).toMatchObject(foe.pos);
+  ready = true;
+  expect(draw().map(p => p.key)).toEqual(['fx-curse/vine', 'fx-curse/strike']);
+});
+
 it.each(['base', 'evolved'])('keeps the %s vine on its moving recipient after the host dies between jumps', form => {
   const row = checkRows(id).find(r => r.form === form)!;
   const f = weaponFixture(id, row.rank, row.form);
@@ -75,13 +115,16 @@ it.each(['base', 'evolved'])('shows %s curse contact on the hit tick even when t
     const now = f.state.clock.tick;
     f.modules.weapons.fire(f.state, f.ctx);
     model.tick(f.state, []);
-    const shapes = model.list(f.state, 0).filter(i => i.kind === 'shape' && i.look === id && i.stateSince === now);
+    const rows = model.list(f.state, 0);
+    const shapes = rows.filter(i => i.kind === 'shape' && i.look === id && i.stateSince === now);
     const hit = f.hits.find(h => h.tick === now);
     expect(shapes.length).toBe(hit ? 1 : 0);
     if (hit) {
       contacts.push(hit.enemyId);
       const from = step === 0 ? f.state.rider.pos : first.pos;
-      const to = step === 0 ? first.pos : next.pos;
+      // At alpha zero a moving survivor is drawn at its previous position.
+      // Only a lethal contact uses the fallen body's final place.
+      const to = step === 0 ? first.pos : rows.find(i => i.kind === 'enemy' && i.id === hit.enemyId)!;
       const shown: string[] = [];
       paint(shapes[0]!, { now, add: () => {}, picture(name, x, y, width, _h, _rot, _tint, alpha, _ax, _ay, add) {
         if (add || !alpha) return;
