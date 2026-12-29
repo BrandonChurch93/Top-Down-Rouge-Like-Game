@@ -255,7 +255,7 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     iron(item.y, biting ? SNARES.shut : 1, most * left);
     // A lethal catch leaves no root to hold the jaws. Fade only the
     // closed iron, not a full-radius strike after the last live bite.
-    if (gone && item.look === SNARE_LOOK) return;
+    if (gone) return;
 
     const bright = clamp01(settings(sink).brightness);
     const strength = most * bright * left;
@@ -264,7 +264,7 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     // The entire snap hurts on tick one. Only the loose splinters travel.
     const room = item.size - ironR;
     if (room > 0 && biting) {
-      const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((into - bite * gap) / (facts.hitTicks - 1));
+      const spent = facts.hitTicks <= 1 ? 1 : clamp01((into - bite * gap) / (facts.hitTicks - 1));
       const tip = ironR + room * (SNARES.burstFrom + (1 - SNARES.burstFrom) * spent);
       const wide = ironR * SNARES.spokeWide;
       const between = TURN / SNARES.spokes;
@@ -282,7 +282,7 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     }
     // THE MAW'S PULL: strokes running in from the pull's radius toward the jaws, for the ticks of the pull.
     const way = facts.pullRadiusL - facts.mawRadiusL;
-    if (maw && !gone && way > 0 && into < facts.pullTicks) {
+    if (maw && way > 0 && into < facts.pullTicks) {
       const v = (into + 1) / facts.pullTicks;
       const head = facts.pullRadiusL - way * eased(v);
       // New arrivals can still be pulled at the rim on the last tick. Only the inner end moves.
