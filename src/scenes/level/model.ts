@@ -6041,16 +6041,22 @@ export class SceneModel {
           fight.own.attack === 'pounce' && fight.pose === 'strike' && typeof fight.own.aim === 'number') {
         it.angle = fight.own.aim;
       }
-      if (fight?.stage === 'fight' && fight.enemyId === e.id && it.state === 'beat' &&
+      if (fight?.stage === 'fight' && fight.enemyId === e.id &&
           it.look === 'enemy_la3_bloodfen_mosquito_queen') {
         const role = skylordOwn(fight), beat = role.inter;
-        if (beat?.name === FEEDING_REACH && (beat.part === 'tell' || beat.part === 'strike')) {
+        // Do not turn the needle back toward a rider behind the landing.
+        if (it.state === 'perch' || (it.state === 'strike' && (it.card === 'S1' || it.card === 'S4'))) {
+          const { x0, y0, x1, y1 } = role.lane;
+          it.angle = Math.atan2(y1 - y0, x1 - x0);
+          if (x1 !== x0) it.facing = x1 < x0 ? -1 : 1;
+        }
+        if (it.state === 'beat' && beat?.name === FEEDING_REACH) {
           it.angle = role.aim;
           it.facing = Math.cos(role.aim) < 0 ? -1 : 1;
           it.stateSince = role.from;
           it.until = role.until;
           // Let releaseBendLA3 finish the lift from Swarm Whine before bracing in the air.
-          if (beat.part === 'strike' || now - role.from >= ticksOf(.16)) {
+          if (beat.part === 'strike' || (beat.part === 'tell' && now - role.from >= ticksOf(.16))) {
             it.state = beat.part;
             it.card = FEEDING_REACH;
           }

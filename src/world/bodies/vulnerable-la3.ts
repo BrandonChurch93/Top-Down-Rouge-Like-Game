@@ -47,6 +47,13 @@ export function vulnerableLA3(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from * h, to: -to * h, dx: x * c - y * s, dy: x * s + y * c };
   };
   switch (item.look) {
+    case 'enemy_la3_bloodfen_mosquito_queen': {
+      // Feeding Reach, not a normal dive perch. The two wing tips sit
+      // above the eye in the open cut; keep the low needle and legs still.
+      if (item.state !== 'beat') return;
+      const shake = Math.sin(age * 2 * Math.PI / ticksOf(.16));
+      return bend(.49, .72, 0, -slack * (.045 * fold + .023 * shake));
+    }
     case 'enemy_la3_drowned_colossus': {
       // Rock onto the free wrist, then pull away from the buried bell lip.
       const pose = bend(.26, .65, .085 * fold - .075 * ready, (.045 + .06 * fold + .017 * breath) * slack - .1 * ready);
