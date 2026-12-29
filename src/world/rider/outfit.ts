@@ -147,6 +147,7 @@ export class RiderOutfit {
   frame(name: string, original: Texture | null): Texture | null {
     // A retained rider is bare paint. Dress the standalone canvas like a
     // normal frame without reading or returning the lost atlas.
+    const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     const saved = !original && mountedSource(name);
     if (saved) {
       original = this.restored.get(saved.canvas) ?? null;
@@ -154,7 +155,7 @@ export class RiderOutfit {
         original = new Texture({ source: new CanvasSource({ resource: saved.canvas }), label: name });
         this.restored.set(saved.canvas, original);
       }
-      if (!name.startsWith('rider/') || !(this.plate || this.dye)) return original;
+      if (!fabric && (!name.startsWith('rider/') || !(this.plate || this.dye))) return original;
     }
     const item = this.items.get(name);
     if (item) {
@@ -184,7 +185,6 @@ export class RiderOutfit {
     if (accent && !helmet && !split) return original;
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
-    const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
     const cape = name.startsWith('rider/cape-') && (
       this.plate === armour.armour_crowned_marshal ? marshalCape :
       this.plate === armour.armour_winged_helm ? wingedCape : undefined);
