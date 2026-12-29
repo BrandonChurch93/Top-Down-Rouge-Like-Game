@@ -109,6 +109,7 @@ function tick(f: Fire): void {
   for (const h of hatchets) {
     // Each hit moves one from hits to taken; their sum stays at the launch budget across Collect.
     const pierces = h.hits + h.taken.length > 1;
+    const alreadyHit = h.taken.length > 0;
     const go = Math.min(h.step, h.left);
     const from: Vec = { x: h.x, y: h.y };
     h.x += h.dx * go;
@@ -151,10 +152,11 @@ function tick(f: Fire): void {
       const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces, arrowWay: atan2(h.dy, h.dx), castForm: h.form });
       if (h.burn) addBurn(f, e, result.basis);
     }
-    // Spending the last hit ends even a full stride. Only that blade
-    // settles into the contact; its piercing siblings keep flying.
+    // The first contact clears this blade from the glove even when it
+    // pierces. The other members of the fan keep their own release.
+    const what = h.hits === 0 ? 'impact' : alreadyHit ? 'pierced' : h.taken.length ? 'pierce' : undefined;
     show(flight, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius },
-      { from: h.born, until: f.now, flight: true, what: h.hits === 0 ? 'impact' : undefined });
+      { from: h.born, until: f.now, flight: true, what });
     if (h.hits > 0 && h.left > 0) live.push(h);
     else if (h.taken.length > 0 && h.burst > 0) burst(f, h);
   }

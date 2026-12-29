@@ -65,6 +65,41 @@ it('keeps the Wildfire release at the drawing Longbow glove even if the launch f
   throw Error('Missing Longbow hit');
 });
 
+it('keeps a close piercing blade on its hit lane after Wildfire evolution and an aim reversal', () => {
+  const id = 'cinder_hatchets', facts = factsOf(id)!;
+  const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
+  const { state, ctx } = run.sim;
+  run.modules.cards.grant(state, ctx, facts.relic);
+  const scene = new SceneModel();
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === id)!.painter;
+  let target: number | undefined, pierced = false;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const side = target === undefined ? 1 : -1;
+    const { events } = run.sim.step([{ type: 'face', side, x: side * 1000, y: 0 }]);
+    scene.tick(state, events);
+    const blade = scene.list(state, 1).find(b => b.look === id && b.shape === 'capsule' && b.x2 > b.x && b.y2 === b.y);
+    if (!blade) continue;
+    if (target === undefined) {
+      run.modules.weapons.applyRecipe(state, ctx, run.modules.weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+      target = put(run, 'enemy_la1_boar_raider', { x: blade.x + .89, y: blade.y }, 100).id;
+      continue;
+    }
+    const hit = events.some(e => e.type === 'enemyHit' && e.weapon === id && e.id === target && e.arrowWay === 0);
+    if (!hit && !pierced) continue;
+    expect(blade.form).toBe('base');
+    expect(blade.endAt).toBeUndefined();
+    const points: number[][] = [];
+    paint(blade, { now: state.clock.tick + 1, add() {}, picture(key, x, y) {
+      if (key === 'fx-hatchet/flight') points.push([x, y]);
+    } });
+    expect(points[0]![0]).toBeCloseTo(blade.x2);
+    expect(points[0]![1]).toBeCloseTo(blade.y2 - settingNumber('shot_flight_height_L') * HATCHETS.low);
+    if (pierced) return;
+    pierced = true;
+  }
+  throw Error('No piercing contact and onward flight');
+});
+
 it('keeps the old fan out of Big Hits when the rider turns after Wildfire Collect', () => {
   const id = 'cinder_hatchets', facts = factsOf(id)!;
   const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
