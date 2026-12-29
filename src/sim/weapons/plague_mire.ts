@@ -21,8 +21,8 @@ interface Pool extends JsonObject {
   radius: number; spread: number; damage: number; gain: number;
 }
 
-// BALANCE-build.md:30. Only placement and the one-time Fen conversion
-// take the current row. Crit rolls and effects on the foe stay per hit.
+// BALANCE-build.md:30. Existing zones keep their placement values.
+// Crit rolls and effects on the foe stay per hit.
 function placement(f: Fire, radius: number) {
   return {
     radius, spread: rowHas(f, 'spread_L') ? sized(f, row(f, 'spread_L')) : 0,
@@ -43,6 +43,10 @@ function spots(f: Fire, first: Vec, radius: number): Vec[] {
   return out;
 }
 
+function poolSource(f: Fire, pool: Pool): Fire {
+  return f.evolved && pool.fen === false ? { ...f, sourceForm: 'base', evolved: false } : f;
+}
+
 function tick(f: Fire): void {
   const radius = sized(f, row(f, 'radius_L'));
   const pools = ownList<Pool>(f.own, 'pools');
@@ -59,7 +63,7 @@ function tick(f: Fire): void {
       // "the oldest pool closes when a new one would pass this" (l.949).
       if (pools.length >= num('w_mire_max_pools')) {
         // The beat `end` (game-plan/SOUND.md l.333, "or a 9th pool closes the oldest"): another pool opens with it.
-        beat(f, 'end', pools[0]!, false);
+        beat(poolSource(f, pools[0]!), 'end', pools[0]!, false);
         pools.shift();
       }
       pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f), fen: f.evolved, ...values });
@@ -72,15 +76,10 @@ function tick(f: Fire): void {
   const kept: Pool[] = [];
   const ticked: Enemy[] = [];
   for (const p of pools) {
-    // Existing pools take Fen's art, reach and damage on evolution. Give them
-    // its lifetime once, without restarting their original age or pulse.
-    if (f.evolved && !p.fen) {
-      p.life = f.ctx.ticks(row(f, 'life_s') * f.d.durationMult);
-      p.fen = true;
-      Object.assign(p, placement(f, radius));
-    } else if (p.radius === undefined) {
+    const source = poolSource(f, p);
+    if (p.radius === undefined) {
       // Older saves lack placement stats. Adopt them once without retiming.
-      Object.assign(p, placement(f, radius));
+      Object.assign(p, placement(source, sized(source, row(source, 'radius_L'))));
     }
     const age = f.now - p.openAt;
     if (age >= p.life) {
@@ -90,7 +89,7 @@ function tick(f: Fire): void {
     kept.push(p);
     // For the scene (contract 3, W1): the pool, a tell while it bubbles, live while it ticks; it grows with its age.
     const reach = p.radius + (p.spread * Math.max(age, 0)) / p.life;
-    show(f, `pool${p.n}`, { kind: 'circle', x: p.x, y: p.y, r: reach }, {
+    show(source, `pool${p.n}`, { kind: 'circle', x: p.x, y: p.y, r: reach }, {
       from: p.born, until: p.openAt + p.life - 1, phase: age < 0 ? 'tell' : 'live',
     });
     if (f.now < p.nextAt) continue;
@@ -102,7 +101,7 @@ function tick(f: Fire): void {
     // "each pool ticks every foe inside" (l.947); "a foe inside k pools takes k ticks" (l.948).
     for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, reach)).sort(byNearThenOld(at))) {
       // For a guard: a field (l.939), an area hit from the pool's place.
-      hit(f, e, p.damage, { gain: p.gain, from: at, area: true });
+      hit(source, e, p.damage, { gain: p.gain, from: at, area: true });
       if (!ticked.includes(e)) ticked.push(e);
     }
   }
@@ -113,7 +112,7 @@ function tick(f: Fire): void {
   for (const e of ticked) addRot(f, e, rotS);
   // The beat `end` (game-plan/SOUND.md l.333, "A pool reaches the end of its life"); `last` is true on the
   // one after which no pool of this weapon is open (contract 3, V8; SOUND.md l.332, "While any pool is open").
-  ended.forEach((p, i) => beat(f, 'end', p, kept.length === 0 && i === ended.length - 1));
+  ended.forEach((p, i) => beat(poolSource(f, p), 'end', p, kept.length === 0 && i === ended.length - 1));
   f.own['pools'] = kept as Json;
 }
 
