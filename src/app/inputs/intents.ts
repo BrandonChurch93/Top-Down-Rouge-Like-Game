@@ -48,7 +48,7 @@ type Said =
    * `tab`: the key was Tab (./keyboard): it keeps the list's order where an arrow steps by the rows of a grid
    * (`takeIntent`, the Store's grid, the row O3024).
    */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true }
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true; spatial?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
@@ -897,8 +897,8 @@ function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | 
  * drawn at one height, the columns read from left to right; the things that wait under the list's window are
  * drawn at their places down the list (src/ui/compose.ts, `Control.unseen`) and are stops as the others are.
  */
-function gridStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1, across: boolean): { to: string | null; leaves: boolean } | undefined {
-  const things = new Set(STORE_ITEMS.map((item) => tileControl(item.id)));
+function gridStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1, across: boolean,
+  things = new Set(STORE_ITEMS.map((item) => tileControl(item.id)))): { to: string | null; leaves: boolean } | undefined {
   const grid = oneEach(controls.filter((c) => c.enabled && things.has(c.id))).flatMap((c) => (c.drawn === undefined ? [] : [{ id: c.id, x: c.drawn.x, y: c.drawn.y }]));
   const now = grid.find((c) => c.id === on);
   if (now === undefined) return undefined;
@@ -1081,11 +1081,15 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // moves over the lands ... the stops clamp, no wrap; the ring lies on plaques alone"). A step picks the
       // land beside the one in focus, as a tap on its plaque does, and the focus is on the land picked
       // (`Focus.peek`); at the first and at the last land a step that way is nothing.
-      // PICK (the ruling names no way for an arrow, and floor reader 7's test leaves it to the owner): the
-      // lands stand in the order of the data, Right and Down the next, Left and Up the one before. To undo:
-      // `mapStep` is the one place that order is read.
+      // Keyboard traversal keeps campaign order. The pad follows the plaques: the road doubles back
+      // at Frostpeak, so the next land on the lower row is to the left, not the right.
       if (MAP_SCREENS.some((m) => m === screen.id)) {
-        const to = mapStep(controls, focus.on(screen, controls), intent.step);
+        const from = focus.on(screen, controls);
+        if (intent.spatial) {
+          const way = gridStep(controls, from, intent.step, intent.across === true, new Set(mapStops(controls)));
+          if (way) return way.leaves || !way.to ? 'none' : core.act(way.to);
+        }
+        const to = mapStep(controls, from, intent.step);
         return to === undefined ? 'none' : core.act(to);
       }
       // Enter each Loadout row on the equipped tile, not the last lock in file order. Tab keeps list order.
