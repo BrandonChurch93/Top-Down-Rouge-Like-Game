@@ -1,9 +1,24 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { settingNumber } from '../../data/settings';
 
 function ease(t: number): number {
   const u = Math.max(0, Math.min(1, t));
   return u * u * (3 - 2 * u);
+}
+
+// S1's iron bridge between the two lit eyes, in the same cut as rangedLA7.
+export const wispSocket = { u: 123, v: 103.5 };
+
+export function wispLaunch(w: number, h: number, rot: number, phase: number, quiet: boolean) {
+  // Plant the cage over the first shot shadow, then ease into the shroud recoil.
+  const across = (wispSocket.u / 162 - .5) * w;
+  const height = settingNumber('shot_flight_height_L');
+  const up = Math.sqrt(Math.max(0, height * height - across * across));
+  const startH = up / (1 - wispSocket.v / 280);
+  const startRot = -Math.atan2(across, up);
+  const t = quiet ? 0 : ease(phase * 2);
+  return { h: startH + (h - startH) * t, rot: startRot + (rot - startRot) * t };
 }
 
 export function boltBendLA7(item: WorldItem, sink: WorldSink, key: string,

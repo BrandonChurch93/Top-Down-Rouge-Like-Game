@@ -6,7 +6,7 @@
 // the view's own hudTop (src/ui/hud-top.ts sends it). The form is the composed marker's, `boss edge marker,
 // right` of boss_warning (a dark backing with the guide arrow): no new form. Pure: no Pixi, no page.
 import { cos, sin } from '../core/math';
-import { proseNumber } from '../data/index';
+import { proseNumber, settingNumber } from '../data/index';
 import { drawnHeightL } from '../scenes/level/bodies';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
@@ -410,8 +410,13 @@ function eliteLook(forms: { chest: LayoutElement | null; elite: LayoutElement | 
   return { form: forms.elite, keep: isChevronPart, dim: (marker) => { marker.off = true; } };
 }
 const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
-/** The chests on the ground that are not opened, and the elites that stand. */
-export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] => state.field.chests.filter((c) => !c.opened);
+/** A locked ring stops the rider's body, but a chest just over the rim can still be touched. */
+export function chestsToFind(state: State): { pos: { x: number; y: number } }[] {
+  const ring = state.boss?.ring;
+  if (!ring?.locked) return state.field.chests.filter((c) => !c.opened);
+  const reach = Math.max(0, ring.r - settingNumber('rider_body_radius_L')) + settingNumber('pickup_collect_radius_L');
+  return state.field.chests.filter((c) => !c.opened && Math.hypot(c.pos.x - ring.x, c.pos.y - ring.y) <= reach);
+}
 export const elitesToFind = (state: State): { id: number; pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
 
 /**

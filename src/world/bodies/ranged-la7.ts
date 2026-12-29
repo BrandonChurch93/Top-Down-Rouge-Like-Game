@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { wispSocket } from './bolt-la7';
 import { codeMotionOfRegular } from './plan';
 
 const ink = 0x110e1c;
@@ -45,8 +46,9 @@ export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
       sink.add('disc', cx, cy, 13*unit, 11*unit, a, ink, 1);
       sink.add('diamond', cx, cy, (14 + 17*focus)*unit, (15 - 6*focus)*unit, a, hot, 1);
     }
-    const mask = socket(release ? 123 : 94, 111);
-    const d = (release ? 35 + 14*t : 22 + 12*focus) * unit;
+    const launch = release && item.form === 'regular';
+    const mask = launch ? socket(wispSocket.u, wispSocket.v) : socket(release ? 123 : 94, 111);
+    const d = (launch ? 49*t : release ? 35 + 14*t : 22 + 12*focus) * unit;
     const cx = mask.x + d*ux, cy = mask.y + d*uy;
     const len = (release ? 66 : 42)*unit*focus;
     sink.add('diamond', cx, cy, len + 12*unit, 24*unit, a, ink, 1);

@@ -167,12 +167,13 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   }
 
   if (point) {
-    // Follow the socket from the sloping waist grip to the level thrust.
-    // Keep the head attached even for a vertical aim in the ground plane.
+    // The grip follows the cut, but the point must level along the locked
+    // lane, not the cut's horizontal axis. Undo the lean before blade mirrors it.
     const reach = tell ? .134 + .045*clamp((t-.28)*2) : .16 + .12*(1-t*t);
-    const pitch = tell ? -.28 + .08*t : .05 + .06*t*t;
+    const pitch = Math.atan2(Math.sin(it.angle), Math.abs(Math.cos(it.angle))) - Math.sign(w)*rot;
+    const level = tell ? ease((t-.28)*2) : 1;
     blade(tell ? .765 : .80, tell ? .425 : .562,
-      pitch + .04*Math.sin(it.angle), reach, .076, true);
+      -.28 + (pitch + .28)*level, reach, .076, true);
     return;
   }
 
