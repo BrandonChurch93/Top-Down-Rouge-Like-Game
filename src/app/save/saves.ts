@@ -710,21 +710,32 @@ export function createSaves(options: SavesOptions): Saves {
    * PICK (exact-rules l.131, H7, names no way to tell "changed"): by the body of each record, letter for
    * letter, and not by its count: a taking gives a record another count and the same body.
    */
-  async function movedSince(): Promise<boolean> {
-    const holder = await door.read(KEY.claim);
+  async function profileConflict(): Promise<'moved' | 'held' | null> {
+    const holder = await storedHolder();
+    // Without a tab claim we cannot take a new holder's name, even if it
+    // contains a copy of the same wallet. Writing the old name would be lost.
+    if (tabs === undefined && holder !== token) return 'moved';
     const found = await accountShown(holder);
-    if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
+    if (found.kept?.body !== accountKept?.body) {
+      // The browser can keep a write but fail its readback. Let writeAccount
+      // adopt that exact record, not another writer's new or replaced wallet.
+      if (tabs !== undefined || !accountDirty || found.kept?.body !== accountBody()) {
+        if (tabs === undefined && accountKept && found.kept && found.kept.count > accountKept.count) return 'held';
+        return 'moved';
+      }
+    }
     // A text that does not read whole where no record does, on a page that did not find the store so at its
     // last reading (`held`): the profile there is another than the one this page knew, were it none (row
     // O3130; exact-rules l.135, H9: "Invalid or future-version local data is not auto-replaced"). Without this
     // line a page that knew no profile read "none" on both sides, took the store, and its next write of the
     // account lay over a damaged copy. The return to the saved profile then reads it and shows its view.
     // UNDO: this one line; tests/app/unread-save-turned-damaged.test.ts turns red in its second clause.
-    if (found.kept === null && found.torn && !held) return true;
+    if (found.kept === null && found.torn && !held) return 'moved';
     // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
     // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
     const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
-    return (ride.kept === null ? null : ride.kept.body) !== (runKept === null ? null : runKept.body);
+    if (ride.kept?.body === runKept?.body || (tabs === undefined && ride.kept?.body === runPending)) return null;
+    return 'moved';
   }
 
   /** The count of this page's token at a taking from `before`: one more than the highest it knows. */
@@ -1050,6 +1061,18 @@ export function createSaves(options: SavesOptions): Saves {
   /** The account first, then the ride, then the device's settings; the status says whether all of memory is kept. */
   async function commitAll(): Promise<Saved> {
     wrote = false;
+    // With no Web Locks, the first successful write can be an ordinary
+    // checkpoint, not just Retry. Check both records before clearing either.
+    if (tabs === undefined && status === 'cannotSave' && !held && !movedAway) {
+      try {
+        const conflict = await profileConflict();
+        if (conflict === 'moved') standChanged();
+        if (conflict === 'held') await standAside('held');
+        if (conflict) return { saved: false };
+      } catch {
+        return { saved: false };
+      }
+    }
     const saved = (await commitAccount()) && (await commitRun()) && (await commitDevice());
     // Neither a successful Retry probe nor a real write clears the warning while
     // anything is still owed, including a hiding that arrived during the write.
@@ -1755,7 +1778,7 @@ export function createSaves(options: SavesOptions): Saves {
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
               // no other page holds it, so the page stays one that cannot save, with what it holds, and says
               // that the stored profile changed (`standChanged`).
-              if (await movedSince()) {
+              if (await profileConflict()) {
                 standChanged();
                 return not('moved');
               }
@@ -1784,7 +1807,7 @@ export function createSaves(options: SavesOptions): Saves {
         }
         // Memory is not all in the store. The profile went to another page at a write (`lose`), or it holds a
         // record that is not replaced (`held`): held. Else the store did not answer or a write failed: shut.
-        return not(refuses() || held ? 'held' : 'shut');
+        return not(movedAway ? 'moved' : refuses() || held ? 'held' : 'shut');
       });
     },
 

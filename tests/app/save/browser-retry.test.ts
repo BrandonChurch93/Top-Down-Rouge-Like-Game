@@ -1,17 +1,59 @@
 import { expect, it } from 'vitest';
 import { createSaves, exportCode, keysOf, newAccount, readSaveRules, slot, webDoor, type WebStore } from '../../../src/app/save/index';
 
-function browser() {
+function browser(readable = false) {
   const kept = new Map<string, string>();
   const web: WebStore = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => { kept.set(k, v); }, removeItem: k => { kept.delete(k); } };
   let blocked = true;
-  const door = webDoor(() => blocked ? null : web, 'test.');
+  const deny = () => { throw new Error('Storage is read-only'); };
+  const readOnly: WebStore = { getItem: web.getItem, setItem: deny, removeItem: deny };
+  const door = webDoor(() => !blocked ? web : readable ? readOnly : null, 'test.');
   return { kept, store: webDoor(web, 'test.'), saves: createSaves({ door }), allow: () => { blocked = false; } };
 }
 
 const rules = readSaveRules();
 const wallet = (gold: number) => ({ ...newAccount(rules), gold });
 const imported = exportCode(wallet(77), rules);
+
+it.each(['new', 'damaged', 'named', 'same count', 'before next autosave'])(
+  'keeps both wallets when readable storage changes while writes are blocked: %s',
+  async scenario => {
+    const { kept, store, saves, allow } = browser(true);
+    const record = (gold: number) => JSON.stringify({ account: wallet(gold), active_run: null });
+    if (scenario === 'same count') await slot(store, 'account').write(record(12), null);
+    expect(await saves.open()).toMatchObject({ status: 'cannotSave', local: scenario === 'same count' ? 'loaded' : 'new' });
+    expect(await saves.confirmImport(imported)).toEqual({ ok: true, saved: false });
+
+    if (scenario === 'named') await store.write('claim', '1-other');
+    if (scenario === 'damaged') await store.write(keysOf('account')[0]!, 'damaged');
+    else await slot(store, scenario === 'named' ? 'account.1-other' : 'account').write(record(123), null);
+    const untouched = new Map(kept);
+    allow();
+    if (scenario === 'before next autosave') {
+      expect((await saves.changeAccount(draft => { draft.gold++; })).saved).toBe(false);
+    }
+    expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+    expect(saves.changed()).toBe(true);
+    expect(saves.status()).toBe('cannotSave');
+    expect(saves.exportCode()).toBe(scenario === 'before next autosave' ? exportCode(wallet(78), rules) : imported);
+    expect(kept).toEqual(untouched);
+    await saves.open();
+    if (scenario === 'damaged') expect(saves.local()).toBe('invalid');
+    else expect(saves.account().gold).toBe(123);
+  },
+);
+
+it('saves temporary earnings if the readable wallet has not changed', async () => {
+  const { store, saves, allow } = browser(true);
+  await store.write('claim', '1-stale');
+  await slot(store, 'account').write(JSON.stringify({ account: wallet(12), active_run: null }), null);
+  await saves.open();
+  expect((await saves.changeAccount(draft => { draft.gold += 5; })).saved).toBe(false);
+  allow();
+  expect(await saves.retry()).toEqual({ saved: true });
+  await saves.open();
+  expect(saves.account().gold).toBe(17);
+});
 
 it('Retry save keeps temporary progress when browser storage becomes available after launch', async () => {
   const { saves, allow, store } = browser();
