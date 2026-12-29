@@ -161,8 +161,12 @@ function bowChart(pull: number, sx: number, sy: number, ax: number, ay: number, 
 // steel as one rigid piece; only the short span of sleeve behind the glove
 // takes the reach. All landmarks are relative to the saddle, including on
 // the separately trimmed edge and safety light.
-function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number, dx: number) {
+function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number, dx: number, dy: number, reach: number) {
   const w = Math.abs(sx), gripX = .28, gripY = -.17;
+  // Reach belongs only to the arm. A simultaneous hit bends the whole
+  // torso, carrying the glove and rigid blade together at grip height.
+  const extension = reach * WIDTH / w;
+  const recoil = dx - extension;
   const c = Math.cos(turn), s = Math.sin(turn);
   const xs = [-ax * w, .07, .15, gripX, .31, (1 - ax) * w];
   const ys = [-ay * sy, -.245, -.205, gripY, -.11, -.07, (1 - ay) * sy];
@@ -172,9 +176,10 @@ function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number
     const u = x - gripX, v = y - gripY;
     const steel = x > gripX || (x === gripX && y >= -.205 && y <= -.11);
     const glove = x === .15 && y >= -.205 && y <= -.11;
+    const share = steel || glove ? gripY / HELM_Y : Math.max(0, Math.min(1, y / HELM_Y));
     vertices.push({ x: (ax + x / w) * WIDTH, y: (ay + y / sy) * HEIGHT,
-      dx: steel ? dx + ((c - 1) * u - s * v) * WIDTH / w : glove ? dx : 0,
-      dy: steel ? (s * u + (c - 1) * v) * HEIGHT / sy : 0 });
+      dx: recoil * share + (steel || glove ? extension : 0) + (steel ? ((c - 1) * u - s * v) * WIDTH / w : 0),
+      dy: dy * share + (steel ? (s * u + (c - 1) * v) * HEIGHT / sy : 0) });
     if (i >= n && i % n) faces.push([i - n - 1, i - n, i], [i - n - 1, i, i - 1]);
   }
   return { vertices, faces };
@@ -211,7 +216,7 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
   const hc = Math.cos(head) - 1, hs = Math.sin(head);
   const tc = Math.cos(lance) - 1, ts = Math.sin(lance);
   const weapon = bend.pins ? pinChart(bend, sy, ay, dx, dy)
-    : bend.swordTurn !== undefined ? swordChart(bend.swordTurn, sx, sy, ax, ay, dx)
+    : bend.swordTurn !== undefined ? swordChart(bend.swordTurn, sx, sy, ax, ay, dx, dy, bend.swordReach ?? 0)
     : bend.bowPull ? bowChart(bend.bowPull, sx, sy, ax, ay, dx, dy) : undefined;
   const vertices: Vertex[] = weapon?.vertices ?? rest.pins.map(({ x, y, part }) => {
     if (part === 'seat') return { x, y, dx: 0, dy: 0 };
