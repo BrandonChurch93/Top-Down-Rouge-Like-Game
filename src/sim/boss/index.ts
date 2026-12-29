@@ -5716,6 +5716,9 @@ const unsaid: BossModule = {
     if (role) {
       own.rose = true;
       role.rest(state, ctx, fight, body, seconds);
+      // Crossfire can open Hammer on the lethal hit. Publish his reset
+      // before the next live tick, even if a reward keeps play paused.
+      if (fight.openIds !== undefined) tellOpen(state, fight);
       showFight(state, ctx, fight);
       return;
     }
