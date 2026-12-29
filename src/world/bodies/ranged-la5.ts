@@ -14,10 +14,10 @@ export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: numb
   const bolt = item.card === 'Single Bolt, Skirmisher';
   if (!bolt && item.card !== 'Lit Fuse, Sapper') return;
   const tell = item.state === 'tell';
-  if (!tell && !(bolt && item.state === 'strike')) return;
+  if (!tell) return;
   const tough = key.startsWith('field-la5-tough/');
   const prefix = tough ? 'field-la5-tough/enemy_la5_' : 'field-la5/enemy_la5_';
-  if (key !== prefix + (bolt ? 'rime_javelineer' : 'shatter_wisp') + (tell ? '_tell' : '_strike')) return;
+  if (key !== prefix + (bolt ? 'rime_javelineer' : 'shatter_wisp') + '_tell') return;
   const from = item.stateSince, until = item.until, now = sink.now;
   if (from === undefined || until === undefined || now === undefined || now < from || now >= until) return;
   const t = (now - from) / (until - from);
@@ -35,19 +35,12 @@ export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: numb
     const aim = Math.atan2(Math.sin(item.angle - rot), face * Math.cos(item.angle - rot));
     const metal = tough ? 0xf3ead5 : 0xc28a60;
     const draw = quiet ? 1 : clamp(t * 1.5);
-    const kick = quiet ? 0 : Math.sin(Math.PI * t);
-    const handX = tell ? 54 - 3*draw : 170 + 8*kick*Math.cos(aim);
-    const handY = tell ? 43 : 86 + 8*kick*Math.sin(aim);
-    // Fingers draw back over the painted shaft. At S1 only the opening
-    // throwing hand remains; the travelling javelin belongs to the shot.
+    // Only the draw needs a grip. The release cut has its own open hand.
     for (let i = -1; i <= 1; i++) {
-      const a = tell ? 0.16 : aim + i*0.32;
-      const u = tell ? handX + i*6 : handX + 6*Math.cos(a) - i*5*Math.sin(aim);
-      const v = tell ? handY : handY + 6*Math.sin(a) + i*5*Math.cos(aim);
-      part('box', u, v, tell ? 7 : 17, tell ? 14 : 7, a, ink);
-      part('box', u, v, tell ? 4 : 13, tell ? 10 : 4, a, metal);
+      const u = 54 - 3*draw + i*6;
+      part('box', u, 43, 7, 14, .16, ink);
+      part('box', u, 43, 4, 10, .16, metal);
     }
-    if (!tell) return;
     // W3 sight glint at the raised crimson crystal, pointing along the
     // original act direction even when the signed field cut leans back.
     const lock = t >= 2/3;
