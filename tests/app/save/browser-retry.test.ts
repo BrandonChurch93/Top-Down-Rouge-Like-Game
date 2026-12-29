@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { createSaves, exportCode, keysOf, newAccount, readSaveRules, slot, webDoor, type WebStore } from '../../../src/app/save/index';
-import { newRide } from './kit';
+import { faultyDoor, newRide } from './kit';
+import { browser as withLocks } from './web';
 
 function browser(readable = false) {
   const kept = new Map<string, string>();
@@ -27,6 +28,35 @@ function browser(readable = false) {
 const rules = readSaveRules();
 const wallet = (gold: number) => ({ ...newAccount(rules), gold });
 const imported = exportCode(wallet(77), rules);
+
+it.each([false, true])('retries the first named wallet without replacing a new plain profile (other writer: %s)', async other => {
+  const { store, kept } = browser();
+  const door = faultyDoor(store);
+  const tab = withLocks().tab();
+  const saves = createSaves({ door, tabs: tab.tabs });
+  await saves.open();
+  door.failWrites = true;
+  expect(await saves.changeAccount(a => { a.gold = 17; })).toEqual({ saved: false });
+  if (other) {
+    const unlocked = createSaves({ door: store });
+    await unlocked.open();
+    expect(await unlocked.changeAccount(a => { a.gold = 123; })).toEqual({ saved: true });
+  }
+  const before = new Map(kept);
+  door.failWrites = false;
+  expect(await saves.retry()).toEqual(other ? { saved: false, why: 'moved' } : { saved: true });
+  expect(saves.changed()).toBe(other);
+  expect(saves.account().gold).toBe(17);
+  if (other) {
+    expect(kept).toEqual(before);
+    expect(await saves.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+    expect(saves.account().gold).toBe(123);
+  }
+  tab.end();
+  const reopened = createSaves({ door: store });
+  await reopened.open();
+  expect(reopened.account().gold).toBe(other ? 123 : 17);
+});
 
 it.each(['device', keysOf('run')[1]!])('keeps a temporary ride if Load saved fails reading %s', async key => {
   const { kept, store, saves, allow, failRead } = browser(true);
