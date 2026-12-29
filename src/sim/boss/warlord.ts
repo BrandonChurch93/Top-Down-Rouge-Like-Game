@@ -1293,8 +1293,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const grown = ring.r - span(formed);
     const share = grown > 0 ? Math.min(1, Math.max(0, (span(along) - span(formed)) / grown)) : 1;
     const figures: HazardFigure[] = [];
-    // LA6 Ash-Guard Line calls for six spectral Obsidian Knights, not the mixed Call to Arms helpers.
-    const knight = state.meta.level.land === 6 ? looks.find(l => l.body === 'enemy_la6_obsidian_knight') : undefined;
+    // Shieldwall March and Ash-Guard Line use one spectral shield troop, not the mixed W1 helpers.
+    const troop = state.meta.level.land === 5 ? 'enemy_la5_icebound_huskarl'
+      : state.meta.level.land === 6 ? 'enemy_la6_obsidian_knight' : null;
+    const spectral = troop && looks.find(l => l.body === troop);
     for (let turn = 0; turn < mine; turn++) {
       const wide = edge + (turn + 1 / 2) * space;
       const start = chord <= 0 ? wide : mine > 1 ? nearest + (turn * chord) / (mine - 1) : nearest + chord / 2;
@@ -1302,7 +1304,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const out = share < 1 ? start + (wide - start) * share : wide;
       // The place's turn along the whole row, from the march's left end.
       const p = k === 0 ? left - 1 - turn : left + turn;
-      const look = knight ?? looks[p % looks.length]!;
+      const look = spectral ?? looks[p % looks.length]!;
       const room = ring.r - look.radius;
       if (room < 0 || room * room < along * along + out * out) continue;
       const at = ringPoint(fight, aim, along, side * out);
