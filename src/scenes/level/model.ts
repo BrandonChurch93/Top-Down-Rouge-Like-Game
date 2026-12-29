@@ -6481,7 +6481,14 @@ export class SceneModel {
         if (blade.look !== 'rime_glaive') continue;
         const bearing = this.shapesSeen.get(blade.id)?.glaiveBearing ?? blade.angle;
         if (blade.state === 'catch') {
-          blade.x = rx; blade.y = ry;
+          // The catch spends the shot after sweeping one final segment.
+          // Finish it from the last live centre before following the saddle.
+          if (blade.endAt === now - 1) {
+            blade.x = lerp(blade.x, rider.pos.x, a);
+            blade.y = lerp(blade.y, rider.pos.y, a);
+          } else {
+            blade.x = rx; blade.y = ry;
+          }
         } else if (blade.stateSince === now) {
           // The first step starts at this tick's simulated rider. Move that
           // origin back to the interpolated seat before showing the step.
