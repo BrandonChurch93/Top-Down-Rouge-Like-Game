@@ -167,6 +167,9 @@ const OVERLAY_CHEST: NonNullable<State['run']['overlay']>['kind'] = 'chest';
 const CHEST_OF_ELITE: ChestSource = 'elite';
 const RAM_TELL = 'Ram, Telegraphed Charger';
 const RAM_TICKS = ticksOf(enemyCardNumber(RAM_TELL, 'Tell', 'time_s'));
+const LANCER_TRAVEL = ticksOf(behaviourAttackNumber(RAM_TELL, 'strike_s'));
+const LANCER_TOUGH_TRAVEL = ticksOf(behaviourAttackNumber(RAM_TELL, 'tougher_strike_s'));
+const LANCER_BRAKE = ticksOf(behaviourAttackNumber(RAM_TELL, 'recovery_s'));
 const WISP_BOLT = 'Single Bolt, Skirmisher';
 const WISP_TICKS = ticksOf(behaviourAttackNumber(WISP_BOLT, 'tell_s'));
 const CAPTAIN_CLEAVE = 'Heavy Cleave, Ironclad Captain';
@@ -6822,6 +6825,13 @@ export class SceneModel {
       if (act) {
         it.state = act.state;
         it.stateSince = act.since;
+        // A held Lancer delays its own release, not its partner's. Keep the
+        // painted tuck, thrust and skid on the same active clock as its lane.
+        if (e.body === 'enemy_la8_dawn_lancer' && act.card === RAM_TELL) {
+          if (act.state === 'tell') it.stateSince = act.until - RAM_TICKS;
+          if (act.state === 'strike') it.stateSince = act.until - (e.tougher ? LANCER_TOUGH_TRAVEL : LANCER_TRAVEL);
+          if (act.state === 'recover') it.stateSince = act.until - LANCER_BRAKE;
+        }
         // A hold shifts release, not since. Keep the Wisp's eyes and wind on active tell time.
         const wispTell = e.form === 'regular' && it.look === 'enemy_la7_will_o_wisp' &&
           act.card === WISP_BOLT && act.state === 'tell';
