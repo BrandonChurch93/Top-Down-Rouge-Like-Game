@@ -3001,7 +3001,7 @@ export class SceneModel {
       case 'pickupCollected':
         if (this.reduceMotion && state.run.phase === 'settling') break;
         this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false,
-          this.life.ring, e.kind === 'phial' || e.kind === 'horn' || e.kind === 'keg' ? e.kind : '');
+          this.life.ring, e.kind === 'phial' || e.kind === 'horn' || e.kind === 'keg' || e.kind === 'food' ? e.kind : '');
         break;
       case 'chestDropped':
         // The chest's ring alone lives longer: a burst's life and a ring's life, so that it stands a whole
