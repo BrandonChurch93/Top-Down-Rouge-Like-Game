@@ -7,6 +7,17 @@ type Stamp = (name: string, u: number, v: number, width: number, height: number,
 const plume = 'fx-trail/soft-ab';
 const crown = 'fx-trail/front';
 
+// MO7-1 / MU9-4: near hind, near fore, then the visible far soles.
+// On the tucked stride the near pair cross inside the far pair.
+const boarFeet: Record<string, readonly [number, number, number, number, number?, number?, number?, number?]> = {
+  'gallop-1': [8, 78, 106, 82, 34, 74],
+  'gallop-2': [16, 78, 93, 88, 46, 80, 69, 73],
+  'gallop-3': [46, 74, 66, 80],
+  'gallop-4': [49, 84, 63, 72, 26, 78, 87, 79],
+  'gallop-5': [22, 89, 100, 74, 6, 84, 75, 72],
+  'gallop-6': [9, 82, 110, 79],
+};
+
 // The War Wolf shows a third lit paw in the Stable. Its far hind leg
 // swings independently of the near one in the six trimmed gallop cuts.
 const wolfFarHind: Record<string, readonly [number, number]> = {
@@ -58,6 +69,17 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
     if (rank === 3) stamp(plume, u + 3, v - 3, width * .8, span * .72, angle + .55, .77, seam);
   }
   // Keep the far ember behind the near flames when the legs cross.
+  const boar = rank >= 2 && part === 'ride-mount_giant_boar' && boarFeet[key];
+  if (boar && flare) {
+    for (let i = 4; rank === 3 && i < boar.length; i += 2) {
+      const x = boar[i]!, y = boar[i + 1]! - 1;
+      stamp(plume, x, y, 19, 13, rake, .73, seam);
+      stamp(crown, x, y, 12, 13, i === 4 ? -.47 : -.28, flare.ax, flare.ay);
+    }
+    foot(boar[0], boar[1], true);
+    foot(boar[2], boar[3], false);
+    return true;
+  }
   const feet = rank === 3 && part === 'ride-mount_gryphon' && gryphonFeet[key];
   if (feet && flare) {
     const [hx, hy, bx, by, tx, ty] = feet;
