@@ -207,6 +207,22 @@ const held = (t: number, holds: number): number => (t <= holds ? 1 : fade((t - h
  * to `to` of the item's size, quicker at first; under Reduce Motion it stands at `to` and only fades.
  */
 function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RINGS.pickup, t: number, brightness: number, still: boolean): void {
+  // Break the Phial at the take, not on the moving rider. These are the
+  // same ice chips that fall at thaw, not a travelling damage front.
+  if (item.form === 'phial') {
+    const chip = book('body-ice/chunk');
+    if (chip && chip.wL > 0) {
+      const out = still ? 1 : t * (2 - t);
+      for (let i = 0; i < c.count; i++) {
+        const angle = (i + c.turn) * TURN / c.count;
+        const r = item.size * (1.1 + out * (i % 2 ? 1.3 : .9));
+        lay(sink, 'body-ice/chunk', chip, item.x + Math.sin(angle) * r,
+          item.y + c.drop * item.size - Math.cos(angle) * r,
+          item.size * (i % 2 ? .66 : .84) / chip.wL, angle, held(t, c.holds) * brightness, WHITE, false);
+      }
+      return;
+    }
+  }
   const name = `${RINGS_PART}/${c.piece}`;
   const f = book(name);
   if (!f || !(f.hL > 0) || t >= 1) return;

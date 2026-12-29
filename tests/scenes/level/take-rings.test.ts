@@ -55,6 +55,16 @@ function begin(name: (typeof PHASE_1_WINDOWS)[number]): { state: State; model: S
 }
 const ringsOf = (list: DrawItem[], look: string): DrawItem[] => list.filter((it) => it.kind === 'ring' && it.look === look);
 
+it('keeps the Stillwater Phial burst distinct from a coin taken on the same tick', () => {
+  const { state } = demoScene(aspectOf(PHASE_1_WINDOWS[0]!));
+  const model = new SceneModel();
+  const take = { type: 'pickupCollected', tick: state.clock.tick, amount: 1, pos: { ...state.rider.pos } } as const;
+  model.tick(state, [{ ...take, kind: 'phial' }, { ...take, kind: 'coin' }]);
+  const pickups = ringsOf(copy(model.list(state, 0)), 'pickup');
+  expect(pickups).toHaveLength(2);
+  expect(pickups.filter(p => p.form === 'phial')).toHaveLength(1);
+});
+
 describe('the rings of a take, and the chest\'s ring', () => {
   it('names every ring asked here among the ring\'s looks, and asks all of them', () => {
     for (const look of [...TAKEN, ...OVER_HIM, ...UNDER_MARKS, RING_REVIVE_FLOOR]) expect(RING_LOOKS, look).toContain(look);
