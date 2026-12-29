@@ -52,6 +52,7 @@ it('missed Cap Lob buds grow in three steps inside a fixed dotted rim and vanish
   until(f, () => { dodge(); return buds().length > 0; }, 'missed cap');
   for (const e of f.state.enemies) if (e.form === 'helper') e.gone = true;
   const first = own.buds[0]!;
+  const scene = new SceneModel();
   const sizes = new Set<number>();
   while (f.state.clock.tick < first.grows) {
     const b = buds().find(p => p.x === first.x && p.y === first.y)!;
@@ -62,9 +63,17 @@ it('missed Cap Lob buds grow in three steps inside a fixed dotted rim and vanish
     expect(at(first.r, Math.PI / 16)).toBe(false);
     expect(at(first.r * .8, 0)).toBe(false);
     sizes.add(Math.max(...parts.map(p => p.sx)));
+    scene.tick(f.state, []);
     dodge();
     tick(f);
   }
+  scene.tick(f.state, []);
+  const bloom = scene.list(f.state, 0).find(p => p.look === SPORE_BUD && p.state === 'bloom')!;
+  expect([bloom.x, bloom.y]).toEqual([first.x, first.y]);
+  const hatch = recorder();
+  paintSporeBud(bloom, hatch.sink);
+  expect(hatch.parts.some(p => p.colour === 0xffe2a0)).toBe(true);
+  expect(hatch.parts.some(p => p.colour === 0xc1aabd)).toBe(false);
   expect(sizes.size).toBe(3);
   expect(own.grew).toBeGreaterThan(0);
   expect(buds().some(p => p.x === first.x && p.y === first.y)).toBe(false);
