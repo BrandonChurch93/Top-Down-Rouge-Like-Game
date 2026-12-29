@@ -30,12 +30,38 @@ export function loadPlate(id: string) {
   if (!fit || typeof Image === 'undefined') return;
   const image = new Image();
   image.src = 'assets/outfit/loadout/'+id+'-helm.webp';
-  return { image, fit };
+  return { image, fit, hood: id === 'armour_gravewarden' };
 }
 
 export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: NonNullable<ReturnType<typeof loadPlate>>): void {
   const [visor, top] = plate.fit;
   ctx.save();
+  // The Gravewarden's lantern replaces the plume. The grounded plume
+  // touches the cape, so follow their seam instead of clearing a box.
+  if (plate.hood && name.includes('fall-')) {
+    const grounded = name.endsWith('-2');
+    const edge = name.startsWith('rider/edge-');
+    if (edge) ctx.translate(1, 1);
+    if (grounded) {
+      ctx.beginPath();
+      ctx.moveTo(-2, -2);
+      ctx.lineTo(34, -2);
+      ctx.lineTo(34, 20);
+      ctx.lineTo(25, 34);
+      ctx.lineTo(-2, 41);
+      ctx.closePath();
+      ctx.clip();
+      ctx.clearRect(-2, -2, 38, 45);
+    } else ctx.clearRect(-2, 39, 51, 42);
+    ctx.restore();
+    if (edge) return;
+    ctx.save();
+    ctx.translate(grounded ? 45 : 53, grounded ? 11 : 80);
+    ctx.rotate(grounded ? -1.07 : -.63);
+    ctx.drawImage(plate.image, 66, 72, 120, 122, -29, -29, 43, 43);
+    ctx.restore();
+    return;
+  }
   // The two fall paintings already carry the trailing plume, cape and raised
   // arms. Fit only the helm and gorget around the neck in each cut.
   if (name === 'rider/fall-1' || name === 'rider/fall-2') {

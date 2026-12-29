@@ -134,12 +134,13 @@ export class RiderOutfit {
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const falling = name === 'rider/fall-1' || name === 'rider/fall-2';
-    const helmet = (mounted || accent || falling) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    const hoodEdge = this.helmet?.hood && name.startsWith('rider/edge-fall-');
+    const helmet = (mounted || accent || falling || hoodEdge) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet && !split) return original;
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!drop && !palette && !fabric && !feather && !split) return original;
+    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge) return original;
     const cached = this.copies.get(name);
     const dropped = !!drop?.image.naturalWidth && drop.image.complete;
     if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
