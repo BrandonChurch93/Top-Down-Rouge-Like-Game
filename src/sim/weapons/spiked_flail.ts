@@ -58,9 +58,9 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
       // For a guard: a direct hit from the ball's place, no pierce.
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying or turning body's place at the
       // hit"): of the ball's path this tick, the place it came from (the tick's start), as the arrow's. To undo: the `from` of this `hit`.
-      // The blow travels across the chain. Use this head's sweep for the
-      // impact, not a radial line from the saddle to the struck body.
-      const arrowWay = f.id === 'spiked_flail' ? atan2(y1 - y0, x1 - x0) : undefined;
+      // Both iron and comet heads strike along the swept capsule,
+      // not along the chain or the rider's travel.
+      const arrowWay = atan2(y1 - y0, x1 - x0);
       const result = hit(f, e, damage, { from: { x: x0, y: y0 }, arrowWay });
       onHit(e, result.basis, x1, y1);
     }
