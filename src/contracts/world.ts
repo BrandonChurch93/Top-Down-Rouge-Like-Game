@@ -427,7 +427,7 @@ export interface WorldItem extends Readonly<BossCues> {
    * kind it is absent.
    */
   readonly gaitFrom?: number | undefined;
-  /** Knight only: the mount chosen at Ride. Mutation stages remain in look. */
+  /** Knight and wing-sweep boxes: the mount chosen at Ride. Mutation stages remain in look. */
   readonly mountId?: string | undefined;
   /** Knight only: the weapon equipped at Ride, independent of later pickups. */
   readonly starterId?: string | undefined;

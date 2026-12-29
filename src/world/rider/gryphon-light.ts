@@ -1,6 +1,10 @@
 export const GRYPHON = 'ride-mount_gryphon';
 export const FEATHERS = 'gryphon-light';
 
+// In L from the body pivot, inside the overlap of MO12-3's lit pinions
+// across the gallop and halt keys. The sweep stays at its launch pose.
+export const gryphonSweepRoot = { x: -.34, y: -.536 } as const;
+
 // Centre of the crown along the top edge of each trimmed mounted pose.
 // The horse's socket is lower, in the path of the rider's forward swing.
 export const gryphonCrown: Record<string, number> = {

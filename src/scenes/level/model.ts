@@ -7292,7 +7292,10 @@ export class SceneModel {
       // no sweep (no event of the line on its tick: wingSwept); it says neither word, for there is no sweep's
       // tick to say them of. To undo: lay the two words in wingSwept for every box of the look begun on a tick.
       const swept = this.wing.swept.get(sh.id);
-      if (swept !== undefined) { it.sweepFacing = swept.facing; it.sweepAngle = swept.angle; }
+      if (swept !== undefined) {
+        it.sweepFacing = swept.facing; it.sweepAngle = swept.angle;
+        it.mountId = state.meta.start.loadout.mount;
+      }
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
@@ -7400,7 +7403,10 @@ export class SceneModel {
       // time it is kept after its tick; the kept box says the two words still, so a reader finds them on
       // every picture the box is in. To undo: the two lines under this mark.
       const sweptKept = this.wing.swept.get(id);
-      if (sweptKept !== undefined) { it.sweepFacing = sweptKept.facing; it.sweepAngle = sweptKept.angle; }
+      if (sweptKept !== undefined) {
+        it.sweepFacing = sweptKept.facing; it.sweepAngle = sweptKept.angle;
+        it.mountId = state.meta.start.loadout.mount;
+      }
       it.t = 1;
       it.endAt = endAt;
       // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter), or
@@ -7488,6 +7494,7 @@ export class SceneModel {
           it.angle = Math.atan2(b.hy, b.hx);
           it.sweepFacing = b.facing;
           it.sweepAngle = b.angle;
+          it.mountId = state.meta.start.loadout.mount;
           it.look = WING_LOOK;
           it.form = b.form;
           it.value = b.slot;

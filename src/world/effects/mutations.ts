@@ -24,6 +24,7 @@
 // (kit/REQUESTS.md R70); the trail reads what it has laid so that a stamp gives way to the band of the stamps
 // it joins, and the fire runs on round a turn with neither a doubled band nor bare ground (`bandOf`).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { gryphonSweepRoot } from '../rider/gryphon-light';
 import { flareShare, paintUnder } from './flare';
 import { PART as GREATSWORD_PART, SWING } from './greatsword';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
@@ -1037,14 +1038,23 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
     }
     const said = wingWords(item);
     if (!said || !featherName) return;
-    const f = book(`${PULSE_PART}/streak`), wing = book(L.wingFrame), feather = book(featherName);
-    if (!f || !(f.wL > 0) || !wing || !feather || !(feather.wL > 0) || !(feather.hL > 0)) return;
+    const f = book(`${PULSE_PART}/streak`), feather = book(featherName);
+    if (!f || !(f.wL > 0) || !feather || !(feather.wL > 0) || !(feather.hL > 0)) return;
     const t = lightT(item, sink, facts);
     if (!(t >= 0) || t >= 1) return;
     const hx = item.x2 - item.x, hy = item.y2 - item.y;
-    // his place on the sweep's tick: the box's near end. The root: the middle of his spread wing as its frame is drawn about his place the way he faces
+    // MU9 lights the Gryphon's folded feathers, not the horse's spread wing.
     const px = item.x - hx, py = item.y - hy;
-    const rootX = px + said.facing * (0.5 - wing.ax) * wing.wL, rootY = py + (0.5 - wing.ay) * wing.hL;
+    let rootX: number, rootY: number;
+    if (item.mountId === 'mount_gryphon') {
+      rootX = px + said.facing * gryphonSweepRoot.x;
+      rootY = py + gryphonSweepRoot.y;
+    } else {
+      const wing = book(L.wingFrame);
+      if (!wing) return;
+      rootX = px + said.facing * (0.5 - wing.ax) * wing.wL;
+      rootY = py + (0.5 - wing.ay) * wing.hL;
+    }
     // the arm: from the root to the middle of the box's far short side, where the rules' hit ends
     const tipX = item.x2 - rootX, tipY = item.y2 - rootY;
     const reach = Math.hypot(tipX, tipY);
