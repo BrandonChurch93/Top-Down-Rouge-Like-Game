@@ -37,6 +37,17 @@ export async function createStage(canvas: HTMLCanvasElement, width: number, heig
   if (typeof WebGL2RenderingContext === 'undefined' || !(gl instanceof WebGL2RenderingContext)) {
     throw new Error('This browser gave no WebGL 2 context. WebGL 2 is the one render path of the build.');
   }
+  // Pixi generates a branch per sampler in its sprite shader. Software WebGL
+  // can advertise 32, but shading the opening field that way can take longer
+  // than the safety-pause threshold. Keep the pixels and split the batches
+  // instead. Unknown and hardware drivers keep Pixi's own limit.
+  const info = gl.getExtension?.('WEBGL_debug_renderer_info');
+  const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render Driver/i
+    .test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  function tuneBatches(): void {
+    if (software) renderer.limits.maxBatchableTextures = Math.min(2, renderer.limits.maxBatchableTextures);
+  }
+  tuneBatches();
   // After pixi.js took its own place on the canvas: on a return it has made its own state anew before a
   // listener of this watch is told.
   const context = watchContext(canvas);
@@ -50,7 +61,12 @@ export async function createStage(canvas: HTMLCanvasElement, width: number, heig
   // shots are drawn as black blocks in every frame after it; with it each frame is its picture of before
   // the loss, byte for byte (tests/core/context-page-check.mjs). UNKNOWN: why, of the ten pictures on
   // those units, only the shots showed it.
-  context.onChange((event) => { if (event === 'restored') renderer.resetState(); });
+  context.onChange((event) => {
+    if (event !== 'restored') return;
+    // Pixi has just queried the limits again. Match the original sprite shader.
+    tuneBatches();
+    renderer.resetState();
+  });
   return { renderer, gl, canvas, context };
 }
 
