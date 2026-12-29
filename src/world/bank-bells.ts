@@ -43,9 +43,11 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
     bell.t = 0;
     if (side === -1 && open) bell.form = 'open';
     else if (approach?.kind === 'circle' && Math.sign(approach.x - x) === side) bell.form = 'approach';
-    else if (side === -1 && sign.rung && fight.open) {
+    else if (side === -1 && sign.rung && (tick < sign.window || fight.open)) {
+      // Weapon contact closes the target before the Captain enters his
+      // opening next tick. Start the twist now, not on the transfer clock.
       bell.form = 'rung';
-      bell.t = (tick - bag.from) / Math.max(1, bag.until - bag.from);
+      bell.t = fight.open ? (tick - bag.from) / Math.max(1, bag.until - bag.from) : 0;
     } else if (crossing && beat?.guardsTo && Math.sign(beat.guardsTo.x - x) === side) {
       bell.form = 'transfer';
       if (line?.kind === 'capsule') {
