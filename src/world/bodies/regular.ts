@@ -6,6 +6,7 @@
 // squash and tilt by code); what moves between two keys is the code's squash and tilt (clip.ts).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
+import { paintEmptyBanner } from '../empty-banner';
 import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, keyShareOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
@@ -355,6 +356,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     const said = item as HoldSaid;
     const end = frozen ? holdEndAt(said.heldSince, said.heldUntil, sink.now ?? 0, (item.flags & FLAG.reduceMotion) !== 0) : null;
     if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back, end);
+    if (item.emptyBanner && alpha >= 1) {
+      paintEmptyBanner(item, sink, `${body.part}/${key}`, gx, iy, f.wL * scale * facing,
+        f.hL * scale * (1 + pose.squash), rot, f.ax, f.ay);
+    }
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.

@@ -1545,6 +1545,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     own.brokeOpening = own.phase === 'opening';
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.toppled = true;
+    // A weapon can hit the guards again before the next writeGuards step.
+    for (const g of own.guards) {
+      const guard = enemyById(state, g.id);
+      if (guard) delete guard.takenMult;
+    }
     own.raiseS = openS;
     own.attack = '';
     own.phase = 'toBanner';
