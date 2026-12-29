@@ -594,6 +594,38 @@ describe('fresh Keep opening', () => {
     expect(frameInfo('fx-mire/pool')).toBeNull();
   });
 
+  it('keeps the opening Boar Raider painted when the network is down at context restore', async () => {
+    page(commonPack());
+    vi.stubEnv('LOCAL_PLAY', 'true');
+    vi.stubGlobal('location', { hostname: 'play.example' });
+    try {
+      const door = install(BASE, [SHARED, PACK]);
+      expect(await door.enter(level, undefined, null, true)).toBe(true);
+      const file = filesOf(early)[0]!;
+      const sheet = door.sheets(level).find(s => fileOf(s) === file)!;
+      const source = (sheet as unknown as Sheet).source;
+      const group = early[0]!;
+      const item = Object.assign(blankItem(), lookOf(group), { kind: 'enemy' as const, size: 1 });
+      const paint = () => {
+        const pictures: string[] = [];
+        layItem(item, { now: 1, add() {}, picture(key) { if (key.startsWith(group + '/')) pictures.push(key); } });
+        return pictures;
+      };
+      const before = paint();
+      expect(before.length).toBeGreaterThan(0);
+      door.carded(sheet);
+      expect(source.resource?.of).toBe('blank');
+      const offline = vi.fn(async () => new Response(null, { status: 503 }));
+      vi.stubGlobal('fetch', offline);
+      const restored = await door.again();
+      expect(paint()).toEqual(before);
+      expect(restored).toBe(true);
+      expect(source.resource?.of).toBe(file);
+      expect(offline).not.toHaveBeenCalled();
+      expect(asked.filter(url => url === file)).toHaveLength(1);
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it('restores the cold knight and seated carry offline from their original downloads', async () => {
     const common = commonPack();
     page(common);
