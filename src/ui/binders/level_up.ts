@@ -1233,6 +1233,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
   const under = underLesson(elements, plates, stripOf(elements));
   if (under !== null) under.hidden = true;
+  if (carried?.shape === 'sideways_phone' && carried.text_scale === 1)
+    sidewaysEquipment(elements, state, facts);
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
@@ -1258,6 +1260,42 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   if (facts.holdReturn?.handNo === overlay.handNo && facts.handMode === 'pick' && overlay.banishAsk === null &&
       rested === null && !(focus && 'tool' in focus)) {
     holdNotice(elements, file, tools, nameOf(facts.holdReturn.item));
+  }
+}
+
+// An ordinary sideways rest can lose its build strip to the lesson.
+// The health-to-tool gap still fits the equipped HUD slots at full size.
+function sidewaysEquipment(elements: LayoutElement[], state: State, ui: RunUiFacts) {
+  if (ui.lesson?.device !== 'touch' || ui.handMoment?.name !== 'rest' || ui.handOpen != null
+      || state.run.overlay?.kind !== 'hand' || state.run.overlay.banishAsk !== null
+      || state.run.pause || state.run.end || ui.controllerLost) return;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (live?.layout.family !== 'sideways_phone' || live.textPct !== 100) return;
+  const strip = stripOf(elements);
+  if (strip && !strip.hidden) return;
+  const health = elements.find(e => e.name === 'health bar' && !e.hidden)?.box;
+  const tool = elements.find(e => e.kind === 'tool' && !e.hidden)?.box;
+  const hud = loadedLayout('hud', 'hud_wave', 'sideways_phone', live.textPct);
+  if (!health || !tool || !hud) return;
+  const row = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot /.test(e.name)));
+  bindHud(row, state);
+  const gear = row.filter(e => !e.hidden && e.box && / slot \d+$/.test(e.name) && e.children?.length);
+  if (!gear.length || gear.length !== state.build.weapons.length + state.build.relics.length) return;
+  const gap = 4, top = health[Y]! + health[HEIGHT]!, space = tool[Y]! - top;
+  const width = gear.reduce((n, e) => n + e.box![WIDTH]! + gap, -gap);
+  if (width > tool[WIDTH]! || gear.some(e => e.box![HEIGHT]! + gap > space)) return;
+  let x = tool[X]! + (tool[WIDTH]! - width) / 2;
+  for (const slot of gear) {
+    const [left, y, w, h] = slot.box!;
+    const dy = top + (space - h) / 2 - y;
+    for (const e of row) {
+      if (e.hidden || !e.box || (e !== slot && !e.name.startsWith(slot.name + ' ready '))) continue;
+      delete e.pin;
+      e.box[X] += x - left;
+      e.box[Y] += dy;
+      elements.push(e);
+    }
+    x += w + gap;
   }
 }
 
