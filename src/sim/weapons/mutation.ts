@@ -313,7 +313,9 @@ function steel(m: M, stage: number, own: JsonObject): void {
       if (riding) addBleed(f, e, bleedBasis! * m.pw.P, num('status_bleed_s'), stacks);
     }
   }
-  if (stage >= 3 && m.hurt) {
+  // A wound taken in War Barding still belongs to the shared hit ledger,
+  // but cannot spend Ironclad's first pulse when Collect resumes the ride.
+  if (stage >= 3 && m.hurt && m.state.stats.hitsTaken > ownNumber(own, 'hitsAtUnlock', 0)) {
     const [, radius, pushL, cooldown] = tuple('steel', 3);
     if (m.now >= ownNumber(own, 'pulseAt', m.now)) {
       own['pulseAt'] = m.now + m.ctx.ticks(cooldown!);

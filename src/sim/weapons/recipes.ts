@@ -2,7 +2,7 @@
 // of the pool, the fusions whose parents are carried, and the mount's mutation stage by element
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
-import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
+import type { Build, Ctx, DataId, JsonObject, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { ticksOf } from '../contract/ticks';
 import { num } from './frame';
 import { retimeCooldown } from './cooldown';
@@ -116,7 +116,14 @@ export function mutationAfter(build: Build): BuildAfter {
 
 /** The mutation stage each element has reached (BLD l.138): 1 carried, 2 at rank 3, 3 evolved or fused. Never falls. */
 export function updateMutation(state: State, ctx: Ctx): void {
-  for (const event of reachStages(state.build)) ctx.emit(event);
+  for (const event of reachStages(state.build)) {
+    if (event.type === 'mutationStage' && event.element.toLowerCase() === 'steel' && event.stage === stageFinal()) {
+      // A chest can open between rider damage and the next weapon step.
+      const steel = (state.build.own['mutation_steel'] ??= {}) as JsonObject;
+      steel['hitsAtUnlock'] = state.stats.hitsTaken;
+    }
+    ctx.emit(event);
+  }
 }
 
 /** The core of a recipe: makes a ready recipe in the build handed to it, in place, and returns what is to be told. `now` is the tick a fusion's slot joins on. */
