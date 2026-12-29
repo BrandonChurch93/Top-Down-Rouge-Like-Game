@@ -4294,6 +4294,7 @@ export class SceneModel {
     it.swordFacing = undefined;
     it.swordAim = undefined;
     it.bowShot = undefined;
+    it.bowLaunch = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
     it.glaivePose = undefined;
@@ -6279,6 +6280,29 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
     for (let i = overStart; i < this.used; i++) {
       const shot = this.pool[i]!;
+      if (shot.look === 'longbow' && shot.shape === 'capsule' && shot.endAt === undefined && r.starterId === 'longbow') {
+        // Use the same seated glove as the secondary throw. Capture it once:
+        // the shaft must not follow the mount when the rider turns away.
+        const seen = this.shapesSeen.get(shot.id);
+        if (!seen) continue;
+        if (!seen.bow && shot.stateSince === now) {
+          const grip = hatchetGrip(r, now);
+          const target = nearest(aimable(state), state.rider.pos, num('aim_reach_nearest_L'));
+          if (grip && target) {
+            const d = Math.hypot(target.pos.x - state.rider.pos.x, target.pos.y - state.rider.pos.y);
+            const span = Math.min(2.4, d - target.hurtRadius - shot.size);
+            if (span > 1.5) seen.bow = { ...grip, span, x0: state.rider.pos.x, y0: state.rider.pos.y };
+          }
+        }
+        if (seen.bow) {
+          const { x, y, x0, y0, span } = seen.bow;
+          const share = 1 - Math.hypot(shot.x2 - x0, shot.y2 - y0) / span;
+          if (share > 0) shot.bowLaunch = shot.stateSince === now
+            ? { x: x + rx - x0, y: y + ry - y0, share }
+            : { x, y, share };
+        }
+        continue;
+      }
       if (shot.look !== VOLLEY_LOOK || shot.shape !== 'capsule' || shot.endAt !== undefined) continue;
       const seen = this.shapesSeen.get(shot.id);
       // No attachment to a moving rider after release. Keep one offset for the
@@ -8133,6 +8157,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  bow?: { x: number; y: number; x0: number; y0: number; span: number };
   glaiveBearing?: number;
   caught?: readonly { id: number; until: number }[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;

@@ -400,6 +400,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly swordAim?: { readonly angle: number; readonly reach: number } | undefined;
   /** Aim in screen radians and string tension, only while drawing or loosing. */
   readonly bowShot?: { angle: number; pull: number } | undefined;
+  /** Seated draw-hand offset and the remaining share of the release into flight. */
+  readonly bowLaunch?: { x: number; y: number; share: number } | undefined;
   /** Mounted lance only: the seated grip turns independently of the mount. */
   readonly lanceAngle?: number | undefined;
   /** Shared by the active thrust only, never its retained ground image. */
