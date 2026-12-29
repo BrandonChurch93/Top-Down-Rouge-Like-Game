@@ -1266,6 +1266,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // weapons, so keep the full list for any interrupted overlay.
     const equipped = read.state.run.overlay === null
       ? new Set(read.state.build.weapons.map(slot => itemAddress(shownItem(slot)))) : null;
+    // Loopback warms ride art in the first Title take; remote play does it
+    // after the first layout. Keep a future chest out of both requests.
+    if (import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title') {
+      if (rewardsPending) kit.openingChest?.('cancel');
+      rewardsPending = equipped !== null;
+      if (rewardsPending) kit.openingChest?.('defer');
+    }
     warmedRun = { mark, equipped };
     return true;
   }
@@ -1493,7 +1500,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
       start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
       start.loan === null && start.poolUnlocks.length === 0;
-    if (!opening && (rewardsPending || chestStarted)) {
+    const equipped = import.meta.env.LOCAL_PLAY && twoParts && control === TITLE_RESUME &&
+      warmedRun && warmedRun.mark === saves?.runMark() ? warmedRun.equipped : null;
+    if (!opening && !equipped && (rewardsPending || chestStarted)) {
       rewardsPending = false;
       chestStarted = false;
       kit.openingChest?.('cancel');
@@ -1505,11 +1514,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       kit.openingChest?.('defer');
       kit.deferEvolutions?.(list);
     }
-    if (import.meta.env.LOCAL_PLAY && twoParts && control === TITLE_RESUME &&
-        warmedRun && warmedRun.mark === saves?.runMark() && warmedRun.equipped) {
+    if (equipped) {
       // Pause shows earned forms immediately. Only future upgrades can
       // wait for the first live step; the full list still owns the art.
-      const equipped = warmedRun.equipped;
+      kit.openingChest?.('defer');
       kit.deferEvolutions?.(list.filter(address => !equipped.has(address)));
       rewardsPending = true;
     }
