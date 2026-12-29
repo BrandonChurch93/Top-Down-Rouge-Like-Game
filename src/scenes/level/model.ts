@@ -4512,6 +4512,7 @@ export class SceneModel {
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.arbiterWall = undefined;
+    it.sandGlasses = undefined;
     it.firstLightSpent = undefined;
     it.firstLightPreview = undefined;
     it.antlerFork = undefined;
@@ -6248,6 +6249,15 @@ export class SceneModel {
       }
       if (it.look === 'enemy_la4_gold_thief_on_a_sand_strider' && fight?.enemyId === e.id)
         it.sandPlunge = sandPlungeOf(state);
+      if (it.card === 'D6' && it.look === 'enemy_la4_pharaoh_of_dust' &&
+          (it.state === 'tell' || it.state === 'strike')) {
+        it.sandGlasses = {};
+        for (const h of state.hazards) {
+          if (h.ownerId !== e.id || h.card !== 'D6' || h.phase === 'spent' || seenSpent(h)) continue;
+          const side = h.own['part'];
+          if (side === 'near' || side === 'far') it.sandGlasses[side] = h.phase;
+        }
+      }
       // The Archon keeps his cast clock after a hit. Count the future
       // pair too: during a normal handover neither pair is live.
       if (it.look === 'enemy_la8_the_dawn_archon' && it.card === 'R6' && it.state === 'strike' &&

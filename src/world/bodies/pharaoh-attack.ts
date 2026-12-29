@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -19,11 +19,57 @@ function ease(t: number): number {
   return u * u * (3 - 2 * u);
 }
 
+// The hourglass waist sits on each stone's turquoise band. Match the
+// notched far landing and let the actual disk, not the cast timer, pour.
+function sandGlasses(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  const tell = it.state === 'tell', phase = key.includes('_phase3') ? 2 : key.includes('_phase2') ? 1 : 0;
+  if (!phase || !it.sandGlasses || (!tell && it.state !== 'strike') ||
+      !key.endsWith(tell ? '_tell' : '_strike')) return;
+  const start = it.stateSince!, span = it.until! - start, age = (sink.now ?? start) - start;
+  if (age < 0 || age >= span) return;
+  const quiet = it.flags & FLAG.reduceMotion;
+  const t = quiet ? 1 : age / span, scale = Math.abs(w) / 285;
+  const sockets = rails[phase][tell ? 'tell' : 'strike'];
+  for (const side of ['near', 'far'] as const) {
+    const mark = it.sandGlasses[side];
+    if (!mark) continue;
+    const far = side === 'far', live = mark === 'live';
+    const [u,v,endU,endV] = sockets[far ? 1 : 0];
+    const dx = ((u + endU) / 570 - .5)*w, dy = ((v + endV) / 640 - 1)*h;
+    const lift = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (dy-bend.from)/(bend.to-bend.from))) : 0;
+    const px = x + dx*Math.cos(rot) - dy*Math.sin(rot) + lift*(bend?.dx ?? 0);
+    const py = y + dx*Math.sin(rot) + dy*Math.cos(rot) + lift*(bend?.dy ?? 0);
+    const turn = live ? 0 : far ? .62 * (tell ? ease((t-.2)*4) : 1) : Math.PI * (1-ease(t*4));
+    const a = rot + Math.sign(w)*turn, c = Math.cos(a), s = Math.sin(a);
+    // Bronze end plates and opposing glass bowls, as on the impact key.
+    for (const sign of [-1, 1]) {
+      const angle = a - sign*Math.PI/2;
+      const bx = px - sign*8*s*scale, by = py + sign*8*c*scale;
+      sink.add('tri', bx, by, 20*scale, 27*scale, angle, INK, 1);
+      sink.add('tri', bx, by, 15*scale, 18*scale, angle, sign === (live ? 1 : -1) ? SUN : TILE, 1);
+      const ex = px - sign*17*s*scale, ey = py + sign*17*c*scale;
+      sink.add('box', ex, ey, 32*scale, 8*scale, a, INK, 1);
+      sink.add('box', ex, ey, 28*scale, 4*scale, a, BRASS, 1);
+      if (far && sign < 0) {
+        sink.add('tri', ex, ey, 17*scale, 18*scale, angle, INK, 1);
+        sink.add('tri', ex, ey, 10*scale, 11*scale, angle, SUN, 1);
+      }
+    }
+    if (live) for (let i = 0; i < 6; i++) {
+      const fall = ((i + (quiet ? 0 : age*.55)) % 6) / 6;
+      sink.add('diamond', px - s*17*scale + Math.sin(i*4)*scale*3,
+        py + (c*17 + 8 + 36*fall)*scale, 8*scale, 5*scale, Math.PI/2, SUN, 1-.6*fall);
+    }
+  }
+}
+
 export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
-  w: number, h: number, rot: number): void {
+  w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.look !== 'enemy_la4_pharaoh_of_dust' || it.deadAt !== undefined ||
     it.flags & (FLAG.leaving | FLAG.stunned | FLAG.untargetable) ||
     it.stateSince === undefined || it.until === undefined) return;
+  if (it.card === 'D6') return sandGlasses(it, sink, key, x, y, w, h, rot, bend);
   const door = it.card === 'D7', tell = it.state === 'tell';
   if ((!door && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
   const phase = key.includes('_phase3') ? 2 : key.includes('_phase2') ? 1 : 0;

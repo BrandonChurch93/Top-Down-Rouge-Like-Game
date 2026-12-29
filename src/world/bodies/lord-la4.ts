@@ -103,17 +103,16 @@ export function lordBendLA4(item: WorldItem, sink: WorldSink, key: string,
       y = -.105 * settle - .055;
     }
   } else if (card === 'D6' && (phase === 2 || phase === 3)) {
+    const turn = item.sandGlasses && !item.sandGlasses.far ? 0 : 1;
     if (tell) {
-      x = -.12 * load + .19 * ease((p - .41) * 2);
+      x = -.12 * load + turn * .19 * ease((p - .41) * 2);
       y = -.105 * arc + .045 * load;
     } else if (recovery) {
       x = .075 * settle;
       y = -.055 * arc;
     } else {
-      // The body clock doesn't say whether the second disk fit. Right
-      // the wrist at the handoff; never add a second impact to the floor.
-      x = -.13 * (1 - ease(t / nearEnd)) + .075 * ease((t - nearEnd) / (far - nearEnd));
-      y = .115 * (1 - ease(t / nearEnd)) - .045 * ease((t - far) / (span - far));
+      x = -.13 * (1 - ease(t / nearEnd)) + turn * .075 * ease((t - nearEnd) / (far - nearEnd));
+      y = .115 * (1 - ease(t / nearEnd)) - turn * .045 * ease((t - far) / (span - far));
     }
   } else return;
   const dx = x * w, dy = y * h;
