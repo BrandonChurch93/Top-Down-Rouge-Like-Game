@@ -266,7 +266,11 @@ const KNEE_FALL = 2;
  * first tick (`start`) is a rest. No entry is played twice: the fight's own word says the entry, so the tick
  * he came on screen is left out.
  */
-function momentOf(at: BigMoment): BigMoment {
+function momentOf(at: BigMoment, fanRecovery: number): BigMoment {
+  // The last fan holds the lowered bow through the remaining wind. The clips
+  // count back from until, so don't stretch the recoil before lowering it.
+  if (at.state === 'recovery' && at.spin && at.stateSince !== undefined && at.until !== undefined)
+    return { ...at, since: undefined, until: Math.min(at.until, at.stateSince + fanRecovery) };
   const moving = at.speed !== undefined && at.speed > 0;
   if (at.state === 'rest' && moving) return { ...at, state: undefined, since: undefined, open: false };
   if (at.state === START) return { ...at, state: moving ? undefined : 'rest', until: undefined, since: undefined };
@@ -318,9 +322,10 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     motion: codeMotionOfBig(),
   };
   const all: Times = { clips, kit, burstGap: ticksOf(kit.burst.gapS), burstCount: kit.burst.count, wind: ticksOf(settingNumber('quarrel.crank_wind_s')) };
+  const fanRecovery = ticksOf(kit.fan.recoveryS);
   return {
     id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), layers: l,
-    lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
+    lay: layOf(l, all), momentOf: at => momentOf(at, fanRecovery), ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
     // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
     // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
     over(frames, body) {

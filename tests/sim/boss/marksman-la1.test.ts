@@ -368,6 +368,29 @@ describe('Crank Wind (LA1-borderland-keep.md l.64 to l.70), the Quarrelmaster\'s
     expect(crankSpins(f.fight)).toBe(true);
   });
 
+  it('lets a rider catch the last spin tick of the second fan before Reload, with no shot during the jam', () => {
+    const f = quarrel();
+    until(f, () => {
+      park(f);
+      return own(f).phase === 'recovery' && own(f).attack === 'fan' && own(f).step > 0;
+    }, 'the second Fan Volley recovery');
+    // Recovery already spent tick one. Ride across the threshold on the last tick.
+    for (let elapsed = 1; elapsed < spinTicks(f) - 1; elapsed++) {
+      tickAt(f, WITHIN + NEAR);
+      expect(crankSpins(f.fight), `spin tick ${elapsed + 1}`).toBe(true);
+    }
+    const before = idsOf(f);
+    tickAt(f, WITHIN - NEAR);
+    expect(crankSpins(f.fight)).toBe(false);
+    for (let i = 0; i < jamTicks(f); i++) {
+      expect(stands(f) && f.fight.open).toBe(true);
+      expect(idsOf(f)).toEqual(before);
+      expect(standing(f)).toEqual([]);
+      tick(f);
+    }
+    expect(own(f).phase).toBe('opening');
+  });
+
   it('The spin is the recovery\'s and the rest\'s: it is over when the Reload begins', () => {
     const f = quarrel();
     park(f);
