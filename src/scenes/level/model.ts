@@ -47,7 +47,7 @@ import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
-import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
+import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
 import { solidsOf } from '../../sim/contract/index';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
@@ -1297,6 +1297,7 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
   private readonly budPuffs: BudPuff[] = [];
   private dueBud: ReturnType<typeof nextBud>;
@@ -1598,6 +1599,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.glamourSteps.clear();
     this.budPuffs.length = 0;
     this.dueBud = undefined;
     this.shotBy.reset();
@@ -2163,6 +2165,7 @@ export class SceneModel {
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
+    for (const [id, at] of this.glamourSteps) if (at < now - 1) this.glamourSteps.delete(id);
     if (worldNew) {
       const puff = budOutcome(state.boss, now, this.dueBud);
       if (puff) this.budPuffs.push(puff);
@@ -2353,6 +2356,8 @@ export class SceneModel {
     // it is done when the rules hold him no more, or have him come on again. To undo: `comingWay` asked
     // only while the rules have him not on screen (`e.onScreenTick < 0`), the way kept from their tick.
     for (const e of state.enemies) {
+      if (state.meta.level.land === 7 && e.form === 'regular' && glamourStage(e) === 'step')
+        this.glamourSteps.set(e.id, now);
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
       // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
@@ -5998,9 +6003,10 @@ export class SceneModel {
       this.effect(m.fx, flashNow, a, rx, ry);
     };
     for (const e of bodies) {
-      // The copy disappears on the tick the lane locks. Start the Hound's
-      // tell at its actual feet, not one interpolation step behind the mark.
-      const landed = e.body === 'enemy_la7_giant_gloam_hound' && e.act?.state === 'tell' && e.act.since === now;
+      // When the outline disappears, the regular's body is the only
+      // warning. Plant it at the real stop even if the step was cut short.
+      const landed = e.act?.state === 'tell' && e.act.since === now &&
+        (e.body === 'enemy_la7_giant_gloam_hound' || this.glamourSteps.get(e.id) === now - 1);
       const x = landed ? e.pos.x : lerp(e.prev.x, e.pos.x, a);
       const y = landed ? e.pos.y : lerp(e.prev.y, e.pos.y, a);
       // Before a body aloft or one that winds up, every solid left: those are the last of the order. A part

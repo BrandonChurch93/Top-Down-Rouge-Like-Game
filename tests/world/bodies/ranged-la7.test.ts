@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { buildModules, makeFixture, STEER_GRID } from '../../../src/sim/index';
+import { buildModules, createSim, firstRideStart, makeFixture, STEER_GRID } from '../../../src/sim/index';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { EnemyAct } from '../../../src/sim/contract/index';
@@ -28,6 +28,35 @@ function encounter(name: string, distance: number) {
   }
   return { bed, e, draw };
 }
+
+it('plants the first Bolt tell at the Glamour landing under a second enemy without steering the rider', () => {
+  const modules = buildModules(), scene = new SceneModel();
+  const sim = createSim({ ...firstRideStart(), level: 'LA7.6', firstRun: false }, 20261202, 'computer', modules);
+  const { state, ctx } = sim;
+  const spawn = (body: string, x: number, y: number) => modules.enemies.spawn(state, ctx,
+    { body, form: 'regular', pos: { x, y }, hpMult: 1, hp: 500, slot: -1 });
+  const start = { ...state.rider.pos };
+  const e = spawn('enemy_la7_will_o_wisp', start.x + 7.2, start.y);
+  let stop: { x: number; y: number } | undefined;
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    scene.tick(state, sim.step().events);
+    const body = scene.list(state, 0).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    if (body.glamour?.step && !stop) {
+      stop = { x: body.glamour.x, y: body.glamour.y };
+      spawn('enemy_la7_blackthorn_knight', stop.x, stop.y + .35);
+    }
+    if (body.state !== 'tell') continue;
+    expect(stop).toBeDefined();
+    expect(e.pos).toEqual(stop);
+    expect(body.glamour).toBeUndefined();
+    expect([body.x, body.y]).toEqual([e.pos.x, e.pos.y]);
+    expect(state.rider.pos).toEqual(start);
+    sim.step([{ type: 'steer', x: 0, y: -STEER_GRID }]);
+    expect(state.rider.pos.y).toBeLessThan(start.y);
+    return;
+  }
+  throw new Error('No Wisp tell');
+});
 
 it('waits out Glamour, then focuses the lantern on the locked Single Bolt through release only', () => {
   const { bed, e, draw } = encounter("Will-o'-Wisp", 6);
