@@ -1,5 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { boltBendLA4 } from './bolt-la4';
 
 const INK = 0x19131b;
 // Branches of the same scorched dome on the two 192 x 174 cuts.
@@ -11,14 +12,18 @@ const cracks = [
 
 export function rangedLA4(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
-  if (item.state !== 'tell' || (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
-    item.deadAt !== undefined ||
-    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) || !key.endsWith('_tell') ||
-    item.stateSince === undefined || item.until === undefined) return;
   const bow = item.look === 'enemy_la4_sun_cult_archer' && item.card === 'Single Bolt, Skirmisher';
+  const standing = bow && key === 'field-la4/' + item.look;
+  if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+    item.deadAt !== undefined ||
+    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) || (!standing && !key.endsWith('_tell')) ||
+    item.stateSince === undefined || item.until === undefined) return;
   if (!bow && !(item.look === 'enemy_la4_cinder_scarab' && item.card === 'Lit Fuse, Sapper')) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
+  const fired = standing && (item.state === 'strike' ||
+    ((item.state === 'recover' || item.state === 'recovery') && now - item.stateSince < 6));
+  if (!fired && item.state !== 'tell') return;
   const t = item.flags & FLAG.reduceMotion ? 1 : (now - item.stateSince) / (item.until - item.stateSince);
   const c = Math.cos(rot), s = Math.sin(rot), dx = w / 192, dy = h / (bow ? 186 : 174);
   const scale = Math.abs(dx);
@@ -29,8 +34,20 @@ export function rangedLA4(item: WorldItem, sink: WorldSink, key: string, x: numb
       Math.hypot(vx, vy) + scale, thick * scale, rot + Math.atan2(vy, vx), rgb, 1);
   };
   if (bow) {
+    if (fired) {
+      // Standing art has a crimson shaft baked through the glove. Follow
+      // its recoil until the next nock; the projectile paints separately.
+      const bend = boltBendLA4(item, sink, key, x, y, w, h, rot);
+      x += bend?.dx ?? 0;
+      y += bend?.dy ?? 0;
+      line(92, 60, 186, 60, 6, INK);
+      line(171, 60, 185, 60, 14, INK);
+      line(170, 60, 184, 60, 5, 0xab7437);
+      return;
+    }
     const draw = Math.min(1, t / .78), pull = 111 - 48 * draw * (2 - draw);
-    for (const [u, v] of [[129, 12], [120, 104]] as const) {
+    const tips = standing ? [[139, 12], [127, 103]] as const : [[129, 12], [120, 104]] as const;
+    for (const [u, v] of tips) {
       line(u, v, pull, 61, 4, INK);
       line(u, v, pull, 61, 1.8, 0xffe4a2);
     }

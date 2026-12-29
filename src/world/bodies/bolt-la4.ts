@@ -20,7 +20,8 @@ export function boltBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const strike = item.state === 'strike';
   if (!strike && item.state !== 'recover' && item.state !== 'recovery') return;
   const base = (key.startsWith('field-la4-tough/') ? 'field-la4-tough/' : 'field-la4/') + archer;
-  if (key !== base + '_strike' && (strike || key !== base)) return;
+  // A first Single Bolt can leave before the release pose is resident.
+  if (key !== base + '_strike' && key !== base) return;
 
   // Holds extend the deadline, not the source animation. The first six
   // recovery ticks still use the released bow, never a second kick.
@@ -38,7 +39,7 @@ export function boltBendLA4(item: WorldItem, sink: WorldSink, key: string,
   }
   // EN16-4: the hand is on row 68 of the 186-high release cut. Hinge
   // above the knees and subtract the field lean at that row only once.
-  const grip = h * (186 - 68) / 186;
+  const grip = h * (186 - (strike && key === base ? 60 : 68)) / 186;
   const push = w * reach, sag = h * drop;
   return {
     from: -.26 * h, to: -grip,
