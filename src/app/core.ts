@@ -2996,6 +2996,8 @@ export function createCore(options: CoreOptions): Core {
         // own), so a press on either is a press on the open choice. On every other form a card is taken as it
         // was. A place past the hand answers nothing.
         if (position >= overlay.cards.length) return 'none';
+        // Supplies are rewards, never Hold or Banish targets, including direct quick picks.
+        if ((ui.handMode === 'hold' || ui.handMode === 'banish') && overlay.cards[position]?.item === null) return 'none';
         const open = openNow(state);
         // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
         if (tapped && open !== null && position !== open) { opens(position); mixed = 'finger'; return 'screen'; }

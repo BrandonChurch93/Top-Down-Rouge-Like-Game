@@ -1111,7 +1111,16 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   const largeComputer = file.shape === 'computer' && file.text_scale === Math.max(...rules.text_scales);
-  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state, form, isLoan(state, c), tell(state, c), seen, largeComputer); });
+  // B3: supplies stay on the hand, but only items can be Held or Banished.
+  const bindChoice = (el: LayoutElement, c: HandCard, shape: CardForm, fits?: CardFit[], large = false) => {
+    bindCard(el, c, state, shape, isLoan(state, c), tell(state, c), fits, large);
+    if (c.item !== null || (ui.handMode !== 'hold' && ui.handMode !== 'banish')) return;
+    el.off = true;
+    for (const part of kids(el)) {
+      if (part.name === 'hold mark' || part.name === 'banish mark' || part.name.startsWith('key cap ')) part.hidden = true;
+    }
+  };
+  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindChoice(el, c, form, seen, largeComputer); });
   // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
@@ -1121,7 +1130,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // cards: the iPad at the largest Text), it is pressed by the id of the row it says again, so the app takes
   // the press as that row's. A pane of another role (the phones') takes no press and is given no id.
   handPane(elements, laid, (pane, c, pad) => {
-    bindCard(pane, c, state, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
+    bindChoice(pane, c, { ...formOf([pane], file, []), pad });
     if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
   }, (ui as RunUiFacts).handOpen);
   // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
