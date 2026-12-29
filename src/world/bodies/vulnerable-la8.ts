@@ -25,6 +25,40 @@ export function snagFace(item: WorldItem, sink: WorldSink, x: number, y: number,
   sink.add('disc', cx, cy, .028*h, .025*h, rot, 0xffdf80, .78*light);
 }
 
+// The ordinary stuck capital and the earned stagger share the same cut.
+// Trace the gold repairs from shin to shoulder and back into the drum.
+// Both forms keep these joints in the same places on the 253 x 320 sheet.
+export function staggerSeams(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  if (item.deadAt !== undefined || item.stateSince === undefined || item.until === undefined ||
+      sink.now === undefined || sink.now < item.stateSince || sink.now >= item.until ||
+      item.flags & (FLAG.leaving | FLAG.untargetable)) return;
+  const t = (sink.now-item.stateSince)/(item.until-item.stateSince);
+  const quiet = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const light = quiet ? .72 : .72 + .24*Math.cos(6*Math.PI*t);
+  function point(col: number, row: number) {
+    const u = (col/253-.5)*w, v = (row/320-1)*h;
+    const k = bend && bend.from !== bend.to ? Math.min(1, Math.max(0, (v-bend.from)/(bend.to-bend.from))) : 0;
+    return { x: x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0),
+      y: y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0) };
+  }
+  function seam(delay: number, ...path: number[]) {
+    const lit = alpha*light*(quiet ? 1 : ease((t-delay)/.085)*ease((1-t)/.11));
+    let a = point(path[0]!, path[1]!);
+    for (let i = 2; i < path.length; i += 2) {
+      const b = point(path[i]!, path[i+1]!);
+      const dx = b.x-a.x, dy = b.y-a.y;
+      sink.add('box', (a.x+b.x)/2, (a.y+b.y)/2, Math.hypot(dx,dy)+.006*h,
+        .017*h, Math.atan2(dy,dx), 0xffda72, lit);
+      a = b;
+    }
+  }
+  seam(0, 42,286, 52,275, 49,269, 64,260, 69,247);
+  seam(.05, 72,153, 91,143, 101,148, 116,145);
+  seam(.12, 134,165, 143,178, 154,177, 164,191);
+  seam(.22, 187,228, 200,239, 195,249, 211,261, 212,270);
+}
+
 export function vulnerableLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, _rot: number): PictureBend | undefined {
   const { look, state, stateSince, until, flags } = item;
