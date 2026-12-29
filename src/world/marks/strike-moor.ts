@@ -48,15 +48,19 @@ export function moorStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
     const t = Math.max(0, Math.min(1, (sink.now - it.liveAt) / Math.max(1, it.endAt - it.liveAt)));
     lift = 0.46 + 0.54 * Math.sin(Math.PI * t);
   }
+  // At close range the Baron's anchor spans the centre of the first
+  // landing. Keep the jets on its flanks, inside the live rim.
+  const near = it.strikeBeat === 1;
+  const base = near ? 0.39 : 0.12;
   for (const side of [-1, 1]) {
-    const x = side * 0.35, height = (side === 1 ? 0.64 : 0.48) * lift;
-    const top = 0.12 - height;
+    const x = side * (near ? 0.56 : 0.35), height = (side === 1 ? 0.64 : 0.48) * lift;
+    const top = base - height;
     const tilt = -Math.PI / 2 - side * 0.13;
-    drop(x, 0.12, 0.21, 0.074, 0, water);
+    drop(x, base, 0.21, 0.074, 0, water);
     part('tri', x, top + height / 2, height + 0.16, 0.31, tilt, n.edge);
     part('tri', x, top + height / 2, height + 0.08, 0.23, tilt, peat);
     drop(x - side * 0.04, top, 0.105, 0.082, tilt, peat);
     part('disc', x - side * 0.07, top - 0.025, 0.035, 0.05, tilt, silt);
-    drop(side * (0.43 + 0.1 * lift), top - 0.07, 0.076, 0.044, tilt + side * 0.63, silt);
+    drop(x + side * (0.08 + 0.1 * lift), top - 0.07, 0.076, 0.044, tilt + side * 0.63, silt);
   }
 }
