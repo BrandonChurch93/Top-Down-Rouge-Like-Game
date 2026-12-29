@@ -1,10 +1,66 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { bendWeight } from '../../../src/scenes/level/bend';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim';
+import { lookFor } from '../../../src/world';
+import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { eliteLA6 } from '../../../src/world/bodies/elite-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { item, recorder } from '../marks/raster';
 
 const champion = 'enemy_la6_dread_champion', warlock = 'enemy_la6_brimstone_warlock';
 const cleave = 'X-Cleave Finish, Dread Champion', barrage = 'Tri-Orb Barrage, Brimstone Warlock';
+
+it('locks the standing fan and spends standing orbs in launch order on LA6.5', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  showSheet(pack, pack.frames['field-la6/' + warlock]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  for (const [body, form] of [['enemy_la6_cinder_acolyte', 'elite'], [warlock, 'namedElite']] as const) {
+    const sim = createSim({ ...firstRideStart(), level: 'LA6.5', firstRun: false }, 1, 'computer', buildModules());
+    const { state, ctx } = sim, scene = new SceneModel();
+    const enemy = ctx.modules.enemies.spawn(state, ctx, { body, form, pos: { x: 3, y: -1 },
+      hp: null, hpMult: 1, slot: -1 });
+    const fan = form === 'elite', count = fan ? 1 : 3;
+    let seen = 0;
+    for (let i = 0; i < 300 && seen < count; i++) {
+      scene.tick(state, sim.step([]).events);
+      const row = scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === enemy.id);
+      if (row?.state !== 'tell' || row.until !== state.clock.tick + 1) continue;
+      expect(row.card).toBe(fan ? 'Fan Shot, elite Skirmisher' : barrage);
+      const { sink, parts } = recorder(0, state.clock.tick);
+      const sockets: number[][] = [];
+      sink.picture = (key, x, y, w, h, rot, _rgb, _alpha, _ax, _ay, _add, _clip, bend) => {
+        expect(key).toBe('field-la6/' + body);
+        for (const [u, v] of fan ? [[155/175, 67/192]] : [[478/506, 144/396], [416/506, 177/396], [429/506, 99/396]]) {
+          const dx = (u! - .5)*w, dy = (v! - 1)*h, k = bend ? bendWeight(bend, dy) : 0;
+          sockets.push([x + dx*Math.cos(rot) - dy*Math.sin(rot) + k*(bend?.dx ?? 0),
+            y + dx*Math.sin(rot) + dy*Math.cos(rot) + k*(bend?.dy ?? 0)]);
+        }
+      };
+      lookFor(row.kind, row.look, row.form)!(row, sink);
+      if (fan) {
+        const rays = parts.filter(p => p.colour === 0xffedd5);
+        expect(rays).toHaveLength(3);
+        rays.forEach((p, j) => {
+          expect(p.rot).toBeCloseTo(row.angle + (j - 1)*Math.PI/10);
+          expect(p.x - p.sx/.88*Math.cos(p.rot)).toBeCloseTo(sockets[0]![0]!, 5);
+          expect(p.y - p.sx/.88*Math.sin(p.rot)).toBeCloseTo(sockets[0]![1]!, 5);
+        });
+      } else {
+        const marks = parts.filter(p => p.colour === 0x211724 || p.shape === 'annulus' && p.colour === 0x160f17);
+        expect(marks.map(p => p.shape)).toEqual([...Array(seen).fill('disc'), 'annulus']);
+        marks.forEach((p, j) => {
+          expect(p.x).toBeCloseTo(sockets[j]![0]!, 5);
+          expect(p.y).toBeCloseTo(sockets[j]![1]!, 5);
+        });
+        expect(parts.find(p => p.shape === 'diamond')!.rot).toBeCloseTo(row.angle);
+      }
+      seen++;
+    }
+    expect(seen).toBe(count);
+  }
+});
 
 function draw(look: string, card: string, now: number, angle = 0, flags = 0, state = 'tell') {
   const { sink, parts } = recorder(0, now);

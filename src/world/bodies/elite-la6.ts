@@ -4,6 +4,7 @@ import { FLAG } from '../sheets/words';
 import { shieldDown } from './shove-la6';
 
 const fan = 'Fan Shot, elite Skirmisher';
+const standingOrbs = [[478, 144], [416, 177], [429, 99]] as const;
 const spreadRad = views.behaviourAttacks.cards[fan].numbers.raySpread_deg! * Math.PI / 180;
 
 export function mustering(it: WorldItem): boolean {
@@ -57,7 +58,8 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   const cross = it.card === 'X-Cleave Finish, Dread Champion' && it.look === 'enemy_la6_dread_champion';
   const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
   const telling = it.state === 'tell' && key.endsWith('/' + it.look + '_tell');
-  const fork = telling && it.card === fan && it.look === 'enemy_la6_cinder_acolyte';
+  const standingTell = it.state === 'tell' && key.endsWith('/' + it.look);
+  const fork = (telling || standingTell) && it.card === fan && it.look === 'enemy_la6_cinder_acolyte';
   const spread = cross && spreadBlades(it) && key.endsWith('/' + it.look);
   if (!lock && !spread && !fork && !(cross && telling)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
@@ -65,12 +67,14 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
   const phase = (now - start) / (end - start);
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   if (fork) {
-    // W4 splits the palm ember, not the staff. Its row sits above the
-    // volley bend; mirror the socket but not the three locked bearings.
+    // Only the raised ember clears the volley bend. The standing palm
+    // sits inside it; mirror the socket but not the three locked bearings.
     if (phase < .75) return;
-    const u = (140/175 - .5)*w, v = (47/192 - 1)*h;
-    const px = x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0);
-    const py = y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0);
+    const u = ((telling ? 140 : 155)/175 - .5)*w, v = ((telling ? 47 : 67)/192 - 1)*h;
+    const weight = telling ? 1 : bend && bend.from !== bend.to
+      ? Math.max(0, Math.min(1, (v - bend.from)/(bend.to - bend.from))) : 0;
+    const px = x + u*Math.cos(rot) - v*Math.sin(rot) + weight*(bend?.dx ?? 0);
+    const py = y + u*Math.sin(rot) + v*Math.cos(rot) + weight*(bend?.dy ?? 0);
     const reach = h * (quiet ? .21 : .12 + .09*Math.min(1, (phase - .75)*6));
     for (const side of [-1, 0, 1]) {
       const a = it.angle + side*spreadRad;
@@ -112,30 +116,37 @@ export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
     bevel(192, 169, 281, 81);
     return;
   }
-  // The outboard orb always moves into the shot. The strike cut already
-  // omits that orb, but the standing and re-aim cuts carry all three.
+  // The dedicated re-aim rotates the next orb outboard. On the standing
+  // cut the gems stay fixed, so the focus must move instead.
   const slot = it.orbIndex ?? 0;
   function spent(px: number, py: number, fade = 1) {
     const p = point(px, py);
     sink.add('disc', p.x, p.y, 23*unit, 23*unit, 0, 0x211724, fade);
     sink.add('disc', p.x, p.y, 15*unit, 15*unit, 0, 0x53404b, fade);
   }
-  if (!telling) {
+  if (!telling && !standingTell) {
     if (it.state !== 'strike' && it.state !== 'recover') return;
     if (key.endsWith('/' + it.look + '_strike')) {
       if (slot >= 1) spent(411, 211);
       if (slot === 2) spent(425, 62);
     } else if (key.endsWith('/' + it.look)) {
       const fade = slot === 2 && !quiet ? Math.min(1, (1-phase)*2) : 1;
-      spent(478, 144, fade);
-      if (slot >= 1) spent(416, 177, fade);
-      if (slot === 2) spent(429, 99, fade);
+      for (let i = 0; i <= slot && i < standingOrbs.length; i++) {
+        const [ox, oy] = standingOrbs[i]!;
+        spent(ox, oy, fade);
+      }
     }
     return;
   }
-  if (slot >= 1) spent(412, 146);
-  if (slot === 2) spent(393, 39);
-  const orb = point(467, 84);
+  if (standingTell) {
+    if (slot >= 1) spent(...standingOrbs[0]);
+    if (slot === 2) spent(...standingOrbs[1]);
+  } else {
+    if (slot >= 1) spent(412, 146);
+    if (slot === 2) spent(393, 39);
+  }
+  const [ox, oy] = standingOrbs[slot] ?? standingOrbs[0];
+  const orb = telling ? point(467, 84) : point(ox, oy);
   const r = (quiet ? 37 : 37 + 10*Math.max(0, 1 - 2*phase))*unit;
   sink.add('annulus', orb.x, orb.y, r, r, 0, 0x160f17, 1, 0.69);
   sink.add('annulus', orb.x, orb.y, r*0.93, r*0.93, 0, 0xffb470, 1, 0.83);
