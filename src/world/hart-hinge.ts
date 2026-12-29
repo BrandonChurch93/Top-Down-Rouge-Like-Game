@@ -62,6 +62,18 @@ export function paintHartHinge(item: WorldItem & { readonly hartHinge?: HartHing
 export function paintBramble(item: WorldItem, sink: WorldSink): void {
   if (item.what !== 'bramble' || item.form === 'foot' || item.brokenAt !== undefined) return;
   const { x, y, size: r } = item;
+  // A disc raised under the horse lets it leave once. Keep the broken
+  // contour until that disc blocks re-entry, without fading its neighbours.
+  if (item.state === 'passing') {
+    for (let i = 0; i < 6; i++) {
+      const angle = i * Math.PI / 3;
+      sink.add('sector', x, y, r, r, angle, INK, .6, .39, .79);
+      sink.add('sector', x, y, r * .94, r * .94, angle, 0xc3ac65, .6, .35, .9);
+    }
+    const sprig = 'arena-la2/rim_0';
+    if (frameInfo(sprig)) sink.picture(sprig, x, y, r * .885, r * 1.18, 0, 0xffffff, .35, .5, .5);
+    return;
+  }
   sink.add('disc', x, y, r, r, 0, INK, 1);
   if (frameInfo('arena-la2/rim_0')) {
     // Fan the Weald hedge out from a shared root ball. The farthest
