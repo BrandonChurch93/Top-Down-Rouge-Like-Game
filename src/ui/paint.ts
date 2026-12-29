@@ -70,6 +70,7 @@ export interface Kit {
   faults(): readonly string[];
   /** Retry failed menu parts without putting the screen or the next ride on hold. */
   retryMenu?(parts: readonly string[]): void;
+  openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore'): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
    * every picture a ride never draws while it goes or stands still (the rows of hold "menus" and "over");
@@ -654,7 +655,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
-  const load = (from: KitIo, address: string): Promise<void> => {
+  // Only the two reveal frames may arrive late. The closed painting is
+  // always held for the HUD and doubles as the offline reveal fallback.
+  const deferred = new Set<string>();
+  const promoted = new Set<string>();
+  const load = (from: KitIo, address: string, reveal = false): Promise<void> => {
+    if (!reveal && deferred.has(address)) return Promise.resolve();
     const going = coming.get(address);
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
@@ -667,6 +673,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       stamp += 1;
       const failed = faults.indexOf(address);
       if (failed >= 0) faults.splice(failed, 1);
+      if (deferred.delete(address) && at === RIDE && !onCard.has(texture)) {
+        onCard.set(texture, texture.source.autoGarbageCollect);
+        texture.source.autoGarbageCollect = false;
+        try { toCard?.(texture); } catch { /* resent on restoration */ }
+      }
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
     coming.set(address, comes);
     return comes;
@@ -728,17 +739,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const begin = (): void => {
     const mine = family();
     const here = land();
-    const first = heldIn(register, RIDE, mine, here, pageTold);
+    const first = heldIn(register, RIDE, mine, here, pageTold).filter(address => !deferred.has(address));
     const seen = new Set(first);
     // A local ride launched from Title gets an explicit run hold. Don't
     // decode the ending and other over-only art just to release it again;
     // hold('over') waits for those pictures when a result actually opens.
     rides = import.meta.env.LOCAL_PLAY && pageTold === 'title' && cut
       ? seen : new Set(heldIn(register, OVER_RIDE, mine, here, pageTold));
-    queue = [...first, ...addressesOf(register, mine, here, pageTold).filter((address) => !seen.has(address))];
+    queue = [...first, ...addressesOf(register, mine, here, pageTold).filter((address) => !seen.has(address) && !deferred.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
+    if (deferred.size) {
+      queue?.push(...deferred);
+      deferred.clear();
+    }
     // Told again and not cut short: the same coming.
     if (queue !== null && !cut) return round;
     if (queue === null) begin();
@@ -883,7 +898,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // THE REST CUT SHORT (`Kit.short`): the menus told after a ride end the cut, and every row of the window
       // is loaded, as before; told first or at the menus while it stands (the boot's telling, answered when
       // the short rest has come) they ask for none of the rows left.
-      if (turned && word === MENUS && at !== null) { cut = false; skipped = []; }
+      if (turned && word === MENUS && at !== null) { cut = false; skipped = []; deferred.clear(); }
       const shortened = cut && word === MENUS;
       at = word;
       if (turned) turns += 1;
@@ -1050,7 +1065,33 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  const closed = register.parts['chest.front.closed'];
+  const openingChest: NonNullable<Kit['openingChest']> = phase => {
+    if (!behind || !io || !closed) return;
+    if (phase === 'defer') {
+      for (const name of ['chest.front.half.not_approved', 'chest.front.open']) {
+        const row = register.parts[name];
+        if (row?.hold === RIDE) deferred.add(addressOf(row.file));
+      }
+    } else if (phase === 'cancel') {
+      deferred.clear();
+    } else {
+      if (phase === 'restore') sendAll();
+      for (const address of deferred) void load(io, address, true);
+    }
+  };
+  const texture = (address: string): Texture | undefined => {
+    if (!io || !closed || !deferred.has(address)) return textures.get(address);
+    // Promote on the first painting, even before the first live step.
+    // Never hold input for a slow or missing frame. A successful load
+    // changes the stamp, replacing the fallback on the next draw.
+    if (!promoted.has(address)) {
+      promoted.add(address);
+      void load(io, address, true);
+    }
+    return textures.get(addressOf(closed.file));
+  };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
