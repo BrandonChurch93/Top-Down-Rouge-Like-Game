@@ -91,10 +91,14 @@ export function vulnerableLA7(item: WorldItem, sink: WorldSink, key: string,
       // head sweeps both ways, then the wings lift into the clearing beat.
       if (item.state !== 'beat') return;
       const k = t * fanKey / (t + left);
-      const turn = ease(k - (eyesKey - 2)), fan = ease(k - (fanKey - 1));
-      from = .24 + .34 * fan; to = .63 + .33 * fan;
+      const turn = ease(k - (eyesKey - 2)), last = k - (fanKey - 1);
+      const fan = ease(last);
+      // B317: three strokes before the Swoop takes the body off screen.
+      // The high forewing tip is .73 of the landed cut above the feet.
+      const beat = last > 0 ? Math.sin(3 * Math.PI * last) ** 2 : 0;
+      from = .24 + .24 * fan; to = .63 + .12 * fan;
       x = (-.102 * fall + .204 * turn) * (1 - fan) - .083 * fan;
-      y = .104 * (1 - fall) + .036 * Math.sin(Math.PI * k) - .128 * fan;
+      y = .104 * (1 - fall) + .036 * Math.sin(Math.PI * k) - .128 * fan + .133 * beat;
       break;
     }
     case 'enemy_la7_briar_boggart': {
