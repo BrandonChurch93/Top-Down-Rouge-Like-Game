@@ -16,11 +16,21 @@ export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pai
   // All tips and coals fit inside a circle of radius size. Let the fire
   // grow with the first slice rather than reaching ahead of the strike.
   const size = Math.min(0.27, (hi - lo) * 0.47);
-  if (size < 0.12) return;
+  if (!(size > 0)) return;
   const radius = (lo + hi) / 2;
   const count = Math.min(14, Math.ceil(card.hole * 3.6));
   for (let i = 0; i < count; i++) {
     const angle = (i + 0.5) * Math.PI * 2 / count;
+    // Both fronts hurt from the first sliver. Keep the coal visible along
+    // the arc until there is room for its inward flame, never ahead of it.
+    if (size < .12) {
+      const span = .21 / radius;
+      sink.add('sector', card.x, card.y, hi, hi, angle, n.edge, 1, span, lo / hi);
+      const lip = radius + size * .62;
+      sink.add('sector', card.x, card.y, lip, lip, angle, 0xffc265, 1,
+        span * .8, (radius - size * .62) / lip);
+      continue;
+    }
     const u = Math.cos(angle), v = Math.sin(angle);
     const s = i % 2 ? size * 0.83 : size;
     const x = card.x + radius * u, y = card.y + radius * v;
