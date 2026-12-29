@@ -67,8 +67,10 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
   const [nx, ny, tx, ty] = fit[stance];
   const [brow, top, , , , , hip, flank] = marks;
   const neckScale = 98.534446 * fit.mane, dockScale = 98.534446 * fit.tail;
+  // The Gryphon's tuft hangs below its folded wing even at full gallop.
+  const drop = part === 'ride-mount_gryphon' && stance === 'stride' ? .65 : 0;
   stamp(tail, hip + tx, flank + ty, tailFrame.wL * dockScale, tailFrame.hL * dockScale,
-    tailAngle, tailFrame.ax, tailFrame.ay);
+    tailAngle - drop, tailFrame.ax, tailFrame.ay);
   stamp(crest, brow + nx, top + ny, maneFrame.wL * neckScale, maneFrame.hL * neckScale,
     crestAngle, maneFrame.ax, maneFrame.ay);
   return true;
