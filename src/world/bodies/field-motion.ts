@@ -184,6 +184,9 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   if (item.card === 'Double Break, elite Burrower' && item.look === 'enemy_la2_root_creeper') return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
+  // Turnback can face back across the lane one tick into the skid.
+  // Settle on the planted fists, not a mirrored strike before the new tell.
+  if (item.look === 'enemy_la6_iron_juggernaut' && item.card === 'Turnback Ram, elite Telegraphed Charger') return false;
   // The Marshal can turn toward a rider behind him on recovery. Both
   // attacks already held the strike through the last live row or cone.
   if (item.look === 'enemy_la6_marshal_of_ruin' && (item.card === 'W4' || item.card === 'W3')) return false;
