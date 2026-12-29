@@ -3,14 +3,42 @@ import { FLAG } from '../sheets/words';
 
 const troll = '/enemy_la3_mire_troll';
 
+// EN14-3: the log runs from the rear fist to the cut end just below
+// the knee. Rotate the reach into the mirrored painting, not the rider's
+// current bearing. The first strike tick is already damaging.
+function logChop(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (!w || !h) return;
+  const load = item.state === 'tell' ? Math.min(1, t*1.45) : 0;
+  const hit = item.state === 'strike' ? .82 + .18*Math.min(1, t*3)
+    : item.state === 'recovery' ? Math.min(1, (1-t)*1.35) : 0;
+  if (!load && !hit) return;
+  const reach = .086*hit - .027*load, drop = .046*hit - .19*load;
+  const dx = h*reach*Math.cos(item.angle), dy = h*(reach*Math.sin(item.angle) + drop);
+  const du = (dx*Math.cos(rot) + dy*Math.sin(rot))/w;
+  const dv = (dy*Math.cos(rot) - dx*Math.sin(rot))/h;
+  const points = [];
+  // Fade back into the wrist above the heel and stop at the plank ropes.
+  for (const y of [0, 65, 118, 145, 177]) {
+    for (const x of [0, 30, 84, 101, 136, 192]) {
+      const weight = x < 30 || x >= 136 || y <= 65 ? 0
+        : (x === 30 ? (y === 118 ? .22 : 0) : y === 118 ? .78 : 1);
+      points.push({ u: x/192, v: y/177, du: du*weight, dv: dv*weight });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
+
 export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
-  if (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
-    item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+  const giant = item.form === 'giant' && item.look === 'enemy_la3_giant_mire_troll' &&
+    item.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
+  if (!giant && (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
+    (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)))) return;
+  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const elapsed = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (elapsed < 0 || elapsed >= span) return;
+  if (giant) return logChop(item, elapsed/span, w, h, rot);
   const beat = 3 * elapsed / span;
   let reach: number, drop: number;
   if (item.state === 'tell' && key.endsWith(troll + '_tell')) {
