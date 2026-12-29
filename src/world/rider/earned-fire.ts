@@ -14,6 +14,21 @@ const wolfFarHind: Record<string, readonly [number, number]> = {
   'gallop-4': [14, 59], 'gallop-5': [22, 55], 'gallop-6': [56, 56],
 };
 
+// MO12-3: far hind, near hind, near talon. The existing front pin
+// follows the far talon, hidden behind the near one in the first cut.
+const gryphonFeet: Record<string, readonly [number, number, number, number, number, number]> = {
+  'gallop-1': [40, 68, 60, 76, 122, 69],
+  'gallop-2': [22, 74, 35, 82, 117, 76],
+  'gallop-3': [17, 67, 8, 75, 133, 69],
+  'gallop-4': [23, 68, 8, 64, 116, 77],
+  'gallop-5': [32, 75, 13, 73, 77, 80],
+  'gallop-6': [60, 68, 46, 74, 94, 71],
+  'halt-1': [45, 81, 29, 84, 89, 83],
+  'halt-2': [45, 82, 29, 84, 91, 85],
+  'rear-1': [42, 102, 31, 109, 106, 62],
+  'rear-2': [31, 132, 20, 140, 94, 65],
+};
+
 /** MU5-4 to MU5-6. The destrier's four-hoof overlay would float between these
  * feet. Pin the hot seam of the tapered trail cut to each painted sole instead. */
 export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, key: string,
@@ -43,6 +58,20 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
     if (rank === 3) stamp(plume, u + 3, v - 3, width * .8, span * .72, angle + .55, .77, seam);
   }
   // Keep the far ember behind the near flames when the legs cross.
+  const feet = rank === 3 && part === 'ride-mount_gryphon' && gryphonFeet[key];
+  if (feet && flare) {
+    const [hx, hy, bx, by, tx, ty] = feet;
+    // MU9-3: smaller fires on the far pair so the near claws stay distinct.
+    stamp(plume, hx, hy - 1, 19, 12, rake, .73, seam);
+    stamp(crown, hx, hy - 1, 10, 11, -.47, flare.ax, flare.ay);
+    if (key !== 'gallop-1') {
+      stamp(plume, paw, toes - 1, 19, 13, rake + .19, .73, seam);
+      stamp(crown, paw, toes - 1, 11, 13, -.28, flare.ax, flare.ay);
+    }
+    foot(bx, by, true);
+    foot(tx, ty, false);
+    return true;
+  }
   const far = part === 'ride-mount_war_wolf' && wolfFarHind[key];
   if (far) stamp(plume, far[0], far[1] - 1, length * .7, span * .75, rake, .73, seam);
   foot(heel, pad, true);
