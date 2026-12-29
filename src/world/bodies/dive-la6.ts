@@ -2,12 +2,35 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import { wingBeat } from './wing-clock';
 import { musterBend, mustering } from './elite-la6';
 
 const descent = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
 const drake = 'enemy_la6_ash_drake';
 const ease = (t: number) => t*t*(3 - 2*t);
+
+// Cinder Swoop and each arm of Twin Cinder Cross. The moving shadow owns
+// the launch point; the live rake belongs to the strike, never to the tell.
+export function wyrmBank(item: WorldItem, sink: WorldSink, base: string, length: number): void {
+  const { stateSince, until } = item, now = sink.now;
+  if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const p = (now - stateSince) / (until - stateSince);
+  const rising = p < .5;
+  if (!rising && p < .75) return;
+  const key = (item.picture === 2 ? base.replace('/', '-dread/') : base) + '_tell';
+  const cut = frameInfo(key);
+  if (!cut) return;
+  const scale = length / Math.max(cut.h, cut.w / 1.3);
+  const quiet = !!(item.flags & FLAG.reduceMotion);
+  const high = rising ? ease(2*p) : 1 - ease(Math.min(1, (p - .75) * 5));
+  // Fold the wing into the skim, then hold the lowered collar at the rim.
+  // Pitch the mirrored cut about its feet without advancing the hit band.
+  const lift = quiet ? 0 : (rising ? .42 : 0) + 1.25 * high;
+  const pitch = quiet ? 0 : item.facing * high * (rising ? -.24 : .32 * Math.sin(item.angle));
+  sink.picture(key, item.x, item.y - lift * length, item.facing * cut.w * scale,
+    cut.h * scale, pitch, 0xffffff, Math.min(1, 2 * (1 - high)), cut.ax, cut.ay);
+}
 
 // A landed hit can consume the disk before paint. Keep the ash at the
 // shadow, not on the wing bank or the harmless approach over the wall.
