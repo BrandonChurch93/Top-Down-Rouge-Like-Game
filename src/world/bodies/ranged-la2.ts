@@ -27,9 +27,10 @@ export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: numb
   const bare = bareThornBow(item) && key.endsWith('_strike');
   // Without the bare cut the painted draw already carries the arrowhead.
   if (bareThornBow(item) && !bare) return;
-  if (now < stateSince || now >= until || (!bare && !key.endsWith('_tell'))) return;
   const archer = look === 'enemy_la2_thorn_archer' && card === 'Single Bolt, Skirmisher';
   const puff = look === 'enemy_la2_spore_puff' && card === 'Lit Fuse, Sapper';
+  const dome = puff && item.form === 'regular' && key === 'field-la2/enemy_la2_spore_puff';
+  if (now < stateSince || now >= until || (!bare && !dome && !key.endsWith('_tell'))) return;
   if (!archer && !puff) return;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
   const tough = key.startsWith('field-la2-tough/');
@@ -67,9 +68,11 @@ export function rangedLA2(item: WorldItem, sink: WorldSink, key: string, x: numb
   const width = w*(1 + .21*swell), height = h*(1 + .27*swell);
   sink.picture(key, cx, cy, width, height, rot, 0xffffff, 1, .5, .78, false, .22);
   // Follow the split from the top of the spotted dome toward its centre.
-  const u = width*(.01 + .16*t), v = height*(-.64 + .39*t);
+  // On the primary the split ends higher, just above the right eye (138,81).
+  const endU = dome ? .22 : .17, endV = dome ? .35 : .25;
+  const u = width*(.01 + (endU-.01)*t), v = height*(-.64 + (.64-endV)*t);
   const fx = cx + c*u - s*v, fy = cy + s*u + c*v;
-  line(fx, fy, cx + c*width*.17 + s*height*.25, cy + s*width*.17 - c*height*.25,
+  line(fx, fy, cx + c*width*endU + s*height*endV, cy + s*width*endU - c*height*endV,
     .023*h, tough ? 0xd7fc50 : 0xffcd49);
   sink.add('disc', fx, fy, .065*h, .065*h, 0, ink, 1);
   sink.add('disc', fx, fy, .044*h, .044*h, 0, ivory, 1);
