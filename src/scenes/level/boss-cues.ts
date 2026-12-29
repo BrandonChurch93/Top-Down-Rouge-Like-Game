@@ -129,6 +129,10 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.card === 'Bo1' && it.state === 'tell' && fight.own.bombardier) {
     it.lobThrown = bombardierOwn(fight).lob.thrown;
   }
+  if (it.look === 'enemy_la2_rotcap_sporemother' && fight.open && fight.own.bombardier) {
+    const stand = bombardierOwn(fight).inter;
+    if (stand?.part === 'stand' && stand.instead && stand.next === 'roll') it.backdraftBloom = 'seam';
+  }
   if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
   if (it.look === 'enemy_la5_mammoth_bull') it.platformCrew = platformPose(fight);
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);

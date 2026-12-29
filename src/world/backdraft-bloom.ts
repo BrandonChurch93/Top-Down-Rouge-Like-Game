@@ -1,9 +1,33 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight, Hazard } from '../sim/contract/index';
 import type { BombardierOwn } from '../sim/boss/bombardier';
 import { REDUCE_MOTION_BIT } from './marks/numbers';
 
-export type BloomCue = 'rim' | 'cloud';
+export type BloomCue = 'rim' | 'cloud' | 'seam';
+
+/** The rope on both 279 × 320 open cuts runs up the sack to the knot.
+ * Let the swallowed spores escape there, not in a second floor blast. */
+export function paintBloomSeam(it: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  const start = it.stateSince ?? 0;
+  const t = it.flags & REDUCE_MOTION_BIT ? 0 :
+    Math.min(1, Math.max(0, ((sink.now ?? start) - start) / Math.max(1, (it.until ?? start) - start) * 4));
+  const dx = -.21*w, dy = -.64*h;
+  const u = x + (bend?.dx ?? 0) + dx*Math.cos(rot) - dy*Math.sin(rot);
+  const v = y + (bend?.dy ?? 0) + dx*Math.sin(rot) + dy*Math.cos(rot);
+  const a = rot - Math.sign(w)*.85;
+  sink.add('disc', u, v, h*.113, h*.035, a, 0x291619, 1);
+  sink.add('disc', u, v, h*.088, h*.019, a, 0xbcbcc4, .85);
+  if (t === 1) return;
+  for (const side of [-1, 0, 1]) {
+    const along = side*h*(.065 + .08*t), out = h*(.026 + .21*t)*(side ? .72 : 1);
+    const px = u + along*Math.cos(a) + out*Math.sin(a);
+    const py = v + along*Math.sin(a) - out*Math.cos(a);
+    const r = h*(side ? .032 : .045)*(1 + .55*t);
+    sink.add('disc', px, py, r, r, 0, 0x292535, 1-t);
+    sink.add('disc', px, py, r*.8, r*.8, 0, 0xbcbcc4, 1-t);
+  }
+}
 
 /** LA2 card 86–89. The neutral print isn't another hazard. Match the actual
  * last throw by ID as earlier bulbs can lock on the very same spot. */

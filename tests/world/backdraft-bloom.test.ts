@@ -1,4 +1,10 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { boss } from '../../src/sim/boss/index';
+import { bossBodyCues } from '../../src/scenes/level/boss-cues';
+import { blankItem, FLAG } from '../../src/scenes/level/kinds';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import type { Hazard } from '../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../src/sim/boss/bombardier';
 import { BACKDRAFT_BLOOM, backdraftBloom, bloomOwn } from '../../src/sim/boss/bombardier-la2';
@@ -9,7 +15,7 @@ import { item, recorder } from './marks/raster';
 import { REDUCE_MOTION_BIT } from '../../src/world/marks/numbers';
 import { at, hazardById, rideTo, roleFixture, until } from '../sim/boss/role-helpers';
 
-it('stripes only the last locked lob, spins until the ball takes the cloud, then leaves the normal opening alone', () => {
+it('carries the last cloud to the end blast, popping the sack only for the earned opening', () => {
   const sign = backdraftBloom();
   const f = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', false, sign.land);
   Object.assign(f.kit, { keepFromL: null, keepToL: null, fleeL: null, stunS: null });
@@ -65,4 +71,33 @@ it('stripes only the last locked lob, spins until the ball takes the cloud, then
   for (const p of spores) expect(Math.hypot(p.x - skin.x, p.y - skin.y) + p.sx).toBeLessThan(ball.half);
   until(f, () => { aside(); return f.fight.open; }, 'opening after the regular blast');
   expect(rollOf(lane)).toBeNull();
+  f.fight.own.kind = 'role';
+  const hit = () => boss.damage(f.state, f.ctx, f.body,
+    { enemyId: f.body.id, amount: 10, weapon: 'test-weapon', crit: false }).dealt;
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  function sack() {
+    const row = Object.assign(blankItem(), { kind: 'enemy' as const, look: 'enemy_la2_rotcap_sporemother',
+      form: 'boss', size: f.body.radius, state: own().phase, stateSince: own().from, until: own().until,
+      flags: f.fight.open ? FLAG.open : 0 });
+    bossBodyCues(row, f.state, f.fight, f.body, 0);
+    const view = recorder(0, f.state.clock.tick);
+    fieldPainter(row.look)!(row, { ...view.sink, picture() {} });
+    return view.parts.filter(p => p.colour === spores[0]!.colour);
+  }
+  hold(pack);
+  try {
+    const end = f.state.clock.tick + f.ctx.ticks(1.8);
+    expect(hit()).toBeCloseTo(10 * (1 + f.ctx.data.number('open_bonus_boss')));
+    const burst = sack();
+    expect(burst.length).toBeGreaterThan(0);
+    until(f, () => f.state.clock.tick === end - 1, 'last vulnerable tick');
+    expect(sack().length).toBeLessThan(burst.length);
+    expect(hit()).toBeCloseTo(10 * (1 + f.ctx.data.number('open_bonus_boss')));
+    until(f, () => f.state.clock.tick === end, 'closed sack');
+    expect(hit()).toBe(10);
+    expect(sack()).toEqual([]);
+    until(f, () => own().phase === 'opening', 'regular loop opening');
+    expect(f.fight.open).toBe(true);
+    expect(sack()).toEqual([]);
+  } finally { drop(pack); }
 }, 60_000);
