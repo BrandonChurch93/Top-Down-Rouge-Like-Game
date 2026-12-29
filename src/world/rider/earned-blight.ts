@@ -2,7 +2,8 @@ import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number,
-  angle: number, ax: number, ay: number, tint?: number, alpha?: number) => void;
+  angle: number, ax: number, ay: number, tint?: number, alpha?: number,
+  halfWidth?: number, halfHeight?: number) => void;
 
 // Centre of the exposed thigh relative to the haunch mark. As in beast-marks,
 // six gallops, two halts, two rears. The blanket lifts on the last two.
@@ -81,6 +82,12 @@ const boarLeg: readonly ScalePatch[] = [
   [83,59,.76], [78,58,.97], [75,58,1.4], [76,58,1.36],
   [81,58,1.06], [91,60,.68], [78,63,1.24], [80,59,1.17],
   [84,56,.25], [68,57,.55],
+];
+
+// MU9-4: the hock below the mail, not the upper thigh hidden by Steel III.
+const boarHock: readonly Offset[] = [
+  [24,64], [31,65], [49,66], [46,68], [34,69], [27,66],
+  [35,73], [36,69], [42,96], [35,119],
 ];
 
 // White Hart in ride-mounts. The cape hides the upper haunch; follow
@@ -216,6 +223,11 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
       const angle = slope + Math.atan2(52, 80);
       stamp(skin, u, v, 21, 21 * 87 / 108, angle, .5, 44 / 87, 0xbaff62);
       stamp(skin, u, v, 13, 13 * 87 / 108, angle + Math.PI - .62, .5, 44 / 87);
+      // Enlarge only MU7's lower hide island. The other island would
+      // otherwise cross the saddle and paint veins on the purchased cloth.
+      const [hx, hy] = boarHock[pose]!;
+      stamp(skin, hx, hy, 54, 43.5, .2, 14 / 108, 67 / 87, 0xdfff73, 1, 6, 5);
+      stamp(skin, u, v, 56, 45, slope - 1.9, 14 / 108, 67 / 87, 0xdfff73, 1, 6, 6);
     }
     stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
     stamp('fx-rings/spark', x, y, 8, 7, 0, .5, .5, 0x63ff26);
