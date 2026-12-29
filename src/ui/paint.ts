@@ -639,10 +639,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
-  // The Forge and Stable backdrops can arrive after the controls.
+  // A pending menu plinth must not hold Ride Out after a Stable equip.
   // Keep mount bodies mandatory and driven captures complete.
   const scenery = new Set(behind && pages ? Object.entries(register.parts)
-    .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.'))
+    .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.') ||
+      (import.meta.env.LOCAL_PLAY && key === 'plinth'))
     .map(([, part]) => addressOf(part.file)) : []);
   // Both paintings are in the shared over/menu kit, but neither is drawn
   // on the road from Victory to Ride Out. Their own screens still wait.
