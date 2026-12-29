@@ -64,9 +64,9 @@ function followFill(mark: LayoutElement | null, sample: number | undefined, now:
   mark.box = [x, y, (width * now) / sample, height];
 }
 // The compositor reads a repeating gradient as its first solid colour.
-// Expand the Guarded plate's light stripes into hard stops on one sweep
-// across the held fill, leaving the red health visible between stripes.
-function guardedHatch(mark: LayoutElement | null): void {
+// Expand the held health or paused clock stripes into hard stops on one
+// sweep so the original fill stays visible between stripes.
+function heldFillHatch(mark: LayoutElement | null): void {
   if (!mark?.box || mark.hidden || !mark.fill) return;
   const pattern = /^repeating-linear-gradient\(120deg, (rgba\([^)]+\)) 0 ([\d.]+)px, (rgba\([^)]+\)) \2px ([\d.]+)px\)$/.exec(mark.fill);
   if (!pattern) return;
@@ -165,7 +165,7 @@ export const bind: Binder = (elements, { state, ui, file }) => {
   setVars(elements, 'run.boss.phase', { phase: state.boss?.phase ?? 1, phases: phasesOf(state.boss, fight) });
   const hatch = startsWith(elements, 'Guarded hatch');
   followFill(hatch, sample, health);
-  if (file.shape === 'upright_phone') guardedHatch(hatch);
+  if (file.shape === 'upright_phone') heldFillHatch(hatch);
   // A Runner's: what is left of its escape clock (l.975; BossFight.escapeLeft, the ticks left of
   // runner.escape_s), running or paused, and on the paused clock the hatch to the fill's end.
   // Before the Runner's role has said a clock (its entry) the clock stands whole (src/ui/flow.ts, standingBar, the PICK).
@@ -174,7 +174,9 @@ export const bind: Binder = (elements, { state, ui, file }) => {
   for (const name of ['gate clock fill', 'gate clock (paused) fill']) {
     const clock = named(elements, name);
     if (clock === null) continue;
-    followFill(startsWith(elements, 'gate clock hatch'), clock.amount, left);
+    const clockHatch = startsWith(elements, 'gate clock hatch');
+    followFill(clockHatch, clock.amount, left);
+    if (file.shape === 'upright_phone') heldFillHatch(clockHatch);
     clock.amount = left;
   }
   // The phase notches are of a fight of more than one phase (a lord's): the composed clear's bar carries
