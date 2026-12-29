@@ -16,12 +16,13 @@ export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: num
   pulseL: number, wave: WorldPainter): WorldPainter {
   const ink = edgeAndShadow();
   return (item, sink) => {
-    if (item.state !== 'block') return wave(item, sink);
+    const ready = item.state === 'ready' || item.state === 'doubleReady';
+    if (!ready && item.state !== 'block') return wave(item, sink);
     if (item.look !== 'iron_bulwark' || item.shape !== 'circle' || item.t < 0 || item.t >= 1) return;
     const arc = book(rim);
     if (!arc || !(bodyL > 0 && pulseL > 0)) return;
     const t = item.t;
-    const strength = settings(sink).brightness * (1 - t * t);
+    const strength = settings(sink).brightness * (ready ? CHARGE_SHIELD.rest : 1 - t * t);
     if (!(strength > 0)) return;
     const flare = flareShare(sink);
     const x = item.x2, y = item.y2 - bodyL * CHARGE_SHIELD.lift;
@@ -36,11 +37,12 @@ export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: num
         sink.picture(rim, x + offset, y, w, h, turn, ink.darkRgb, strength, arc.ax, arc.ay);
       }
       sink.picture(rim, x, y, w, h, turn, 0xffffff, strength, arc.ax, arc.ay);
-      // The doubled rim denotes the evolved form, not a count of charges remaining.
-      if (item.form === 'evolved') {
+      // At rest the inner edge is a second usable charge. On contact
+      // retain the evolved flash, never a persistent impact spark.
+      if (ready ? item.state === 'doubleReady' : item.form === 'evolved') {
         sink.picture(rim, x, y, w * 0.78, h * 0.78, turn, 0xffcd83, strength, arc.ax, arc.ay);
       }
-      if (!star) continue;
+      if (ready || !star) continue;
       const at = x + side * radius * 0.9;
       const k = (2.6 - t) * bodyL / star.wL;
       const light = strength * (1 - t);
