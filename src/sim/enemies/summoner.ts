@@ -22,6 +22,9 @@ const RAISE = 'Raise, Summoner';
 const RANK = 'Rank Raise, elite Summoner';
 const FAIRY = 'Fairy-ring Raise, LA7 Ring-Weaver';
 const FAIRY_RANK = 'Fairy-ring Rank Raise, LA7 elite Summoner';
+// S1 is a single simulation tick. Converting 1/60 s via rounded milliseconds
+// makes it 17 ms and incorrectly keeps the disk live for a second tick.
+const SNAP_TICKS = 1;
 
 /** The word a child's cue of this hand carries in Hazard.own.hand. */
 const CUE = 'summoner.cue';
@@ -184,7 +187,7 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   const c = diskAt(e, heading, dir);
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, liveAt: k.until, endAt: k.until + ctx.ticks(1 / ctx.data.stepHz), once: true, raw: host.raw(cls), own: {},
+    shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, liveAt: k.until, endAt: k.until + SNAP_TICKS, once: true, raw: host.raw(cls), own: {},
   }).id;
 }
 
@@ -314,7 +317,7 @@ export const summoner: Hand = {
           if (!ringed(heading)) return [];
           const c = diskAt(e, heading, aim);
           const from = tick + ctx.ticks(num(heading, 'tell_s'));
-          return [{ shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, from, to: from + ctx.ticks(1 / ctx.data.stepHz) }];
+          return [{ shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, from, to: from + SNAP_TICKS }];
         };
         if (spots.length > 0 && takePlace(host, e, laid)) {
           startCast(state, ctx, e, host, heading, aim, spots);
