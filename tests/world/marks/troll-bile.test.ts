@@ -38,3 +38,51 @@ it('both Bridge trail pools show their double acid rim from lock, not just after
   expect(warned.size).toBe(2);
   expect(live).toEqual(warned);
 });
+
+it('a pillar blocks one Belch flank; the other warns as bile and outlives the Troll until expiry', () => {
+  const data = buildData();
+  const sim = createSim({ ...firstRideStart(data), level: 'LA3.6', firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  // The east spill would land in the courtyard pillar at (7.5, 7.5).
+  state.rider.pos = { x: 5.5, y: 8.25 };
+  const troll = ctx.modules.enemies.spawn(state, ctx, {
+    body: bodyId(data, 'LA3', 'Bile-Belly Troll'), form: 'namedElite', slot: 1,
+    pos: { x: 5.5, y: 7.25 }, hp: null, hpMult: 1,
+  });
+  const model = new SceneModel();
+  const step = (x?: number) => {
+    model.tick(state, sim.step(x === undefined ? [] : [{ type: 'steer', x, y: 0 }]).events);
+    return model.list(state, 0);
+  };
+  for (let i = 0; i < ctx.ticks(3); i++) {
+    const rows = step();
+    const pools = state.hazards.filter(h => h.ownerId === troll.id && h.attack === 'Belly Belch' && h.mark?.kind === 'patch');
+    if (!pools.length) continue;
+    expect(pools).toHaveLength(1);
+    const pool = pools[0]!;
+    const row = rows.find(r => r.id === pool.id && r.kind === 'hazard' && !r.line && !r.edges)!;
+    expect(row).toMatchObject({ x: 3.5, size: .5, form: 'tell' });
+    const { sink, parts } = recorder(1 / 64, state.clock.tick);
+    hazard(row, sink);
+    expect(parts.filter(p => p.shape === 'annulus' && (p.colour === 0xc32642 || p.colour === 0xeb4353))).toHaveLength(2);
+    const hp = state.rider.hp;
+    const { liveAt, endAt } = pool;
+    state.rider.pos = { x: row.x + .3, y: row.y };
+    step(-1000);
+    step(0);
+    for (let tick = state.clock.tick + 1; tick < liveAt; tick++) step();
+    expect(state.rider.hp).toBe(hp);
+    step();
+    expect(state.clock.tick).toBe(liveAt);
+    expect(state.rider.hp).toBeLessThan(hp);
+    ctx.modules.enemies.kill(state, ctx, troll.id, null);
+    expect(step().some(r => r.kind === 'hazard' && r.id === pool.id && r.form === 'live')).toBe(true);
+    for (let tick = state.clock.tick + 1; tick < endAt; tick++) step();
+    expect(step().some(r => r.kind === 'hazard' && r.id === pool.id)).toBe(false);
+    expect(state.clock.tick).toBe(endAt);
+    expect(state.hazards.some(h => h.id === pool.id && h.phase === 'live')).toBe(false);
+    return;
+  }
+  throw new Error('No flank spill');
+});
