@@ -9,6 +9,27 @@ import { eliteRim, HIT_LOOK, hitLookOf, reducedHitTint } from './plan';
 const march = 'Cardinal Bastion March, Judicator of the Gate';
 const cross = 'Judgement Halberd-Cross, Judicator of the Gate';
 
+export function marchRecovery(it: WorldItem, state = it.state): boolean {
+  return it.card === march && state === 'recover';
+}
+
+// Both 228×320 paintings have the plate on the right. Keep its lower
+// edge down through the change from the planted fork to the raised one.
+export function settleBastion(phase: number, bend?: PictureBend): PictureBend {
+  const t = phase * 3;
+  const drop = t < 1 ? 14 * t : 20 * Math.min(1, 3 - t);
+  const lift = t < 1 ? 0 : 38 * Math.max(0, 2 - t);
+  const points = [];
+  for (const y of [0, 90, 160, 270, 320]) {
+    for (const x of [0, 48, 76, 135, 166, 228]) {
+      const arm = x <= 48 ? lift * Math.max(0, 1 - y / 230) : 0;
+      const shield = x >= 166 && y <= 270 ? drop : 0;
+      points.push({ u: x/228, v: y/320, du: 0, dv: (arm + shield)/320 });
+    }
+  }
+  return { ...(bend ?? { from: 0, to: 0, dx: 0, dy: 0 }), pins: { columns: 6, points } };
+}
+
 // The veteran star on the packed cut covers both teeth. Keep the double
 // elite rim, but expose the bronze fork for the cross and its planted turn.
 export function bareHalberd(it: WorldItem): boolean {
