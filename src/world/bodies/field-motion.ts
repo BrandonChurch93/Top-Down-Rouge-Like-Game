@@ -183,7 +183,13 @@ function lethalAttack(item: WorldItem, base: string): string | undefined {
   const { deadAt, diedIn, stateSince, until } = item;
   if (deadAt === undefined || !diedIn || (stateSince !== undefined && deadAt < stateSince) ||
       (until !== undefined && deadAt > until)) return;
-  if (diedIn === 'tell') return base + '_tell';
+  if (diedIn === 'tell') {
+    // EN16-4 has a crimson shaft baked into the draw. Once interrupted,
+    // collapse from the empty recurve instead; launched bolts paint separately.
+    if (item.look === 'enemy_la4_sun_cult_archer' && item.form === 'regular' &&
+        item.card === 'Single Bolt, Skirmisher') return base + '_strike';
+    return base + '_tell';
+  }
   if (!(item.flags & FLAG.stunned) && (striking(diedIn) || releasing(item, diedIn, stateSince, deadAt) || plantedCross(item, diedIn))) {
     return base + '_strike';
   }

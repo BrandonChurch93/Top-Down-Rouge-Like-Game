@@ -385,8 +385,7 @@ export function shotsEnded(state: State, ctx: Ctx, host: Host): void {
 
 /**
  * A shot that was cancelled and did not end: one a rise of the rider cleared ("Every enemy shot in flight
- * and every tell or mark is cleared", the rider's rise), and one that went with its shooter (every shot but
- * a Toad's glob, l.269: "Shooter death does not cancel a warned released glob").
+ * and every tell or mark is cleared", the rider's rise), and one that went with its shooter.
  */
 function cancelled(state: State, h: Hazard): boolean {
   if (h.own['rises'] !== state.stats.rises || h.own[END] === CLEARED) return true;
@@ -598,13 +597,15 @@ export const skirmisher: Hand = {
     for (const id of playOf(e).marks.slice(1)) holdHazard(state, id);
   },
 
-  /**
-   * The body leaves: the lines of a tell under way go with it.
-   * PICK (ENEMIES-behaviours.md l.246, l.257: the Bolt's cards do not say what a shot in flight does when its
-   * shooter falls; l.268 says it of the glob alone): a shot in flight goes with its shooter, as every hazard
-   * of a body that leaves does today (the module's own leaving).
-   */
   leave(state: State, _ctx: Ctx, e: Enemy): void {
+    // Lock and resolve: the Sun-Cult Archer's visible arrows survive a
+    // kill, not a withdrawal. A tell or a same-tick release was never seen in flight.
+    if (e.body === 'enemy_la4_sun_cult_archer' && e.hp === 0) {
+      for (const h of state.hazards) {
+        if (h.ownerId === e.id && h.own['hand'] === SHOT && h.phase === 'live' && h.liveAt < state.clock.tick)
+          h.own['stays'] = true;
+      }
+    }
     spendOwn(state, e);
     // A Toad that falls in its tell loosed no glob: its reservation goes with it. A loosed glob and its pool stay (l.268).
     for (const h of state.hazards) if (h.own['hand'] === RESERVE && h.ownerId === e.id && h.own['glob'] === -1) h.phase = 'spent';
