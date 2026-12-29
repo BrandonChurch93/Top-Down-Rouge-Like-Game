@@ -5,7 +5,7 @@ import { eliteContact } from '../../../src/world/marks/elite';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
-import { item, outline, recorder } from './raster';
+import { inPart, item, outline, recorder } from './raster';
 
 it('mirrors two isolated Champion edges inside the moving box only while the rush is live', () => {
   const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8')) as PackJson;
@@ -46,6 +46,12 @@ it('mirrors two isolated Champion edges inside the moving box only while the rus
     }
     expect(render(10)).not.toEqual(render(15));
     expect(render(10, 1, REDUCE_MOTION_BIT)).toEqual(render(15));
+    // A wall parallel to the lane clips one sword, not its mirror.
+    const beside = render(15, 1, 0, cutSink(draw, lessOf([[-.8, .6, -.39]]), .001));
+    expect(beside.filter(p => p.colour === 0xffffff)).toEqual([render(15)[1]]);
+    const covered = (across: number) => beside.some(p => inPart(p, -.06 - .8*across, -.08 + .6*across));
+    expect(covered(-.38)).toBe(true);
+    expect(covered(-.40)).toBe(false);
     const clipped = render(15, 1, 0, cutSink(draw, lessOf([[1, 0, 0]]), .001));
     expect(clipped.length).toBeGreaterThan(0);
     expect(clipped.some(p => p.colour === 0xffffff)).toBe(false);
