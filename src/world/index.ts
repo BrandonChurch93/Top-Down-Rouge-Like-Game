@@ -14,7 +14,7 @@
 // land's `enter` and `leave`. Nothing else of this folder is called by the app.
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldKind, WorldPainter } from '../contracts/world';
-import type { RunStart, State } from '../sim/contract/index';
+import type { RideArt, State } from '../sim/contract/index';
 import { poolOf } from '../sim/cards/hand';
 import { fusionParents } from '../sim/cards/pool';
 // The words first: a painter's file is read while this one is still being read (each of them imports this
@@ -159,9 +159,9 @@ const LATER_FX = new Set([
 type CommonNeed = (group: string, json: PackJson) => 'required' | 'live' | 'skip';
 const allCommon: CommonNeed = () => 'required';
 const deferCommon: CommonNeed = () => 'skip';
-function commonFor(start?: RunStart): CommonNeed {
+function commonFor(start?: RideArt): CommonNeed {
   if (!start) return allCommon;
-  const pool = new Set(poolOf({ meta: { start } } as State));
+  const pool = new Set(poolOf({ meta: { start } }));
   const earned = start.loadout.mount !== 'mount_destrier';
   const reachable = (weapon: string): boolean => {
     if (pool.has(weapon)) return true;
@@ -1085,7 +1085,7 @@ export interface WorldDoor {
    * stands answers true at once. A level's `enter` asks for it where no one has, waits for it and counts its
    * files in `coming`; `warm` and `ahead` leave it alone, as before.
    */
-  common?(starter?: boolean, start?: RunStart): Promise<boolean>;
+  common?(starter?: boolean, start?: RideArt): Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
    * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
@@ -1110,7 +1110,7 @@ export interface WorldDoor {
    * already. THE DRIVEN DRIVE HANDS NOTHING: with no third thing every level is loaded whole, as before, and
    * a recording is the same byte for byte. For a level that is not staged the third thing changes nothing.
    */
-  enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean, start?: RunStart): Promise<boolean>;
+  enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean, start?: RideArt): Promise<boolean>;
   /** Back during a press: detach the unfinished requests, never the standing land or its textures. */
   cancelPending?(level: string): void;
   /**

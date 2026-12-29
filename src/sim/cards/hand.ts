@@ -2,7 +2,7 @@
 // Everything here is a pure reading of the state and of one stream handed in by ctx.draw.
 import { settingNumber, settingNumbers } from '../../data/index';
 import type { Stream } from '../../core/rng';
-import type { DataId, HandCard, Slot, State } from '../contract/index';
+import type { DataId, HandCard, RideArt, Slot, State } from '../contract/index';
 import { ALWAYS_OPEN, RELIC_IDS, WEAPON_IDS, baseOf, cardWeights, fusionParents, kindOf, partnerRelic, stableIndex } from './pool';
 
 /** The guarantee of a hand (exact-rules B2): a new weapon in the early hands, a carried upgrade from the next. */
@@ -33,7 +33,7 @@ function closedSet(state: State): Set<DataId> {
 }
 
 /** The card pool of the run (exact-rules A3), fixed at Ride, in the stable order: weapons, then relics. */
-export function poolOf(state: State): DataId[] {
+export function poolOf(state: { meta: { start: RideArt } }): DataId[] {
   const start = state.meta.start;
   const open = new Set<DataId>([start.loadout.starter, ...ALWAYS_OPEN, ...start.poolUnlocks]);
   if (start.loan !== null) open.add(start.loan);

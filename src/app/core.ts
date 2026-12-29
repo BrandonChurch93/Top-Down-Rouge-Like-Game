@@ -14,7 +14,7 @@ import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
 import { capRule } from '../scenes/test/plan';
 import { buildData, firstRideStart, killKind, newSaveStart, OPTION_NAMES, OPTION_NUMBERS, optionNumber, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, CheckpointWhy, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import type { CapRowName, CheckpointWhy, EndRoute, HandCard, InputBody, InputEvent, PlayerGiven, ReplayFile, RideArt, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -41,7 +41,7 @@ import { gotAwayOf, LiveLesson, ruleMetAt } from '../ui/run-moments';
 import type { BayButtons, RunUiFacts } from '../ui/run-moments';
 import { keptOf, settledBetween } from '../ui/binders/g2/settled';
 import type { SettledUi } from '../ui/binders/g2/settled';
-import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
+import { barKindAhead, barMemoAtStart, barOwedNow, barsHeld, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
@@ -644,12 +644,9 @@ export interface Core {
   onFormAsk: (() => void) | null;
   formRefused(): string | null;
   formAnswer(came: boolean): void;
-  /**
-   * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
-   * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
-   * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
-   * beside the land"; src/app/ride-list.ts `startPictures`). Nothing is begun, counted or kept by reading it.
-   */
+  /** Pictures to request at the press, even when the combat layouts are still loading. */
+  wantedArt(): RideArt | null;
+  /** The pending start with its real camera, or null until it can be measured. Resume keeps its saved start. */
   wantedStart(): RunStart | null;
   /**
    * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
@@ -1657,9 +1654,10 @@ export function createCore(options: CoreOptions): Core {
   // 1. A tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once, as before (a
   //    proof, a check and a record are made by them, and they name their own start).
   // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
-  /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
+  type RidePlan = RideArt & ReturnType<typeof boughtOf>;
+  /** A new ride has no view yet. A saved ride already has its full, recorded start. */
   let wanted: {
-    level: string; go: () => void; start: () => RunStart;
+    level: string; go: () => void; plan: () => RidePlan | RunStart;
     interrupted: typeof BACKGROUND | 'focusLost' | null;
   } | null = null;
   let landAsked = false;
@@ -1684,10 +1682,10 @@ export function createCore(options: CoreOptions): Core {
   const formless = (): boolean => unformed !== null && unformed === retryableForm();
   /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
   let acting: string | null = null;
-  function atPress(level: string, go: () => void, start: () => RunStart): void {
+  function atPress(level: string, go: () => void, plan: () => RidePlan | RunStart): void {
     const ask = core.onLandAsk;
     if (ask === null) { go(); return; }
-    wanted = { level, go, start, interrupted: null };
+    wanted = { level, go, plan, interrupted: null };
     landAsked = true;
     ask(level, acting);
   }
@@ -1716,36 +1714,27 @@ export function createCore(options: CoreOptions): Core {
   function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
-    begin(startOf(first, asked, keptAlive), seed, capRowOfWindow());
+    begin(startOf(planOf(first, asked), keptAlive), seed, capRowOfWindow());
     // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
     // yet (RunStart has no place for a pack's thing: the contract's).
     if (packs !== null) packThings = packs.runStarts();
     keepRide();
   }
-  /**
-   * The start of a run a screen begins, as it stands now: read from the screen's deed, the account, the options
-   * and the window, and nothing is begun, counted or written by it (`ride` begins with it; `wantedStart` reads
-   * it at the press, before the land stands).
-   */
-  function startOf(first: boolean, asked?: Deed, keptAlive = false): RunStart {
-    // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
-    // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
-    const base = firstRideStart(data);
-    const level = asked === undefined ? base.level : String(asked.level) as RunStart['level'];
-    // The strip of the level's first bar (begin holds the same kind as told).
-    const view = viewNow(barMemoAtStart(data.level(level).fights).told);
-    const start = asked === undefined ? newSaveStart(level, base.loadout, view)
-      : newSaveStart(level, { starter: String(asked.starter), mount: String(asked.mount) }, view);
-    // What the account bought is the ride's (exact-rules l.13, A3: "Admission is fixed at Ride"): the permanent
-    // ranks, the three single purchases, the bought card-pool unlocks (src/app/bought.ts).
-    Object.assign(start, boughtOf(account()));
-    // The level's loan of a found weapon, laid once at Ride by the cards' one function (exact-rules l.67, E1: "If
-    // not bought at Ride, add only that level's loan"; l.75, E5). PICK (work/OWED.md O341, "`startRun` writes
-    // `RunStart.loan` at Ride"): written here, where a screen begins a ride, and not in `startRun`, whose start
-    // is its caller's own (a replay's, a capture's): a record made before would else play another run.
-    start.loan = loanAt(start.level, start.poolUnlocks);
-    // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
-    start.firstRun = first;
+  /** Resolve the weapon pool and mount without reading a HUD layout or spending a ride. */
+  function planOf(first: boolean, asked?: Deed): RidePlan {
+    const { level, loadout } = asked === undefined ? firstRideStart(data) : {
+      level: String(asked.level) as RunStart['level'],
+      loadout: { starter: String(asked.starter), mount: String(asked.mount) },
+    };
+    const bought = boughtOf(account());
+    return { level, loadout, firstRun: first, ...bought, loan: loanAt(level, bought.poolUnlocks) };
+  }
+
+  /** Measure the current window at launch, including a turn made since the press. */
+  function startOf(plan: RidePlan, keptAlive = false): RunStart {
+    const view = viewNow(barMemoAtStart(data.level(plan.level).fights).told);
+    const start = newSaveStart(plan.level, plan.loadout, view);
+    Object.assign(start, plan);
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
     start.options = optionsNow();
     // The rules' test switch, by `rideAt` alone: absent in every run a screen starts (RunStart.keptAlive).
@@ -1993,7 +1982,7 @@ export function createCore(options: CoreOptions): Core {
     if (asked.road === 'ride') {
       if (asked.ride === undefined) return 'none';
       const deed = rideDeed(asked.ride);
-      atPress(String(deed.level), () => { if (settleKept(mark) !== null) ride(false, deed); }, () => startOf(false, deed));
+      atPress(String(deed.level), () => { if (settleKept(mark) !== null) ride(false, deed); }, () => planOf(false, deed));
       return 'screen';
     }
     const amount = settleKept(mark);
@@ -2523,7 +2512,7 @@ export function createCore(options: CoreOptions): Core {
           // Over a ride the build cannot read no ride begins: its panel, with the reason and DISCARD RUN (`unread`).
           if (unread()) return openTo('resume_panel', { run: UNREADABLE }, true, step.view);
           const deed = step.deed, first = id === 'title';
-          atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
+          atPress(String(deed.level), () => ride(first, deed), () => planOf(first, deed));
           return 'screen';
         }
         // The kept ride's two deeds that lead to a ride or to Main by their own roads (OWED O1360).
@@ -2842,7 +2831,7 @@ export function createCore(options: CoreOptions): Core {
           // the loadout of the ride that ended (`state.meta.start`), not the first ride's.
           const ended = state.meta.start;
           const again: Deed = { type: DEED.ride, level: String(ended.level), starter: String(ended.loadout.starter), mount: String(ended.loadout.mount) };
-          atPress(String(ended.level), () => { store.setHasSave(true); ride(false, again); }, () => startOf(false, again));
+          atPress(String(ended.level), () => { store.setHasSave(true); ride(false, again); }, () => planOf(false, again));
         }
         return 'screen';
       }
@@ -4467,7 +4456,13 @@ export function createCore(options: CoreOptions): Core {
     sinceEnd: () => (sim !== null && sim.state.run.end !== null ? sinceEnd : null),
     refused: () => (wanted !== null && plate ? wanted.level : null),
     under: () => beneath(),
-    wantedStart: () => (wanted === null ? null : wanted.start()),
+    wantedArt: () => wanted?.plan() ?? null,
+    wantedStart() {
+      if (!wanted) return null;
+      const plan = wanted.plan();
+      if ('view' in plan) return plan;
+      return barsHeld(lay.family, store.textSizePct()) ? startOf(plan) : null;
+    },
     landAnswer(stands) {
       if (!landAsked || wanted === null) return;
       if (halted || readsOnly()) { cancelLaunch(); return; }
