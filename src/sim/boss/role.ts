@@ -44,8 +44,9 @@ export interface Frame {
    * `raised`: the shapes of the solids this mark will raise (BALANCE-feel.md l.326 "boss way-out checks
    * treat pillars as solid so an attack's only safe gap never hides behind one"). The check counts each as
    * a solid that already stands, from the lock on; the state's list is not written. Left out: none.
+   * `inGap`: restrict the counted disk centres to a card's required opening, not the whole safe floor.
    */
-  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[], raised?: readonly SolidShape[]): boolean;
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[], raised?: readonly SolidShape[], inGap?: (centre: Vec) => boolean): boolean;
   /** The damage of a class on this level before armour (Hazard.raw). */
   raw(state: State, ctx: Ctx, cls: DamageClass): number;
   /**

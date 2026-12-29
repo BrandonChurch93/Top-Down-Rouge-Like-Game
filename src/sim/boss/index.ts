@@ -2003,8 +2003,15 @@ function shapeMark(shape: AnyShape): (fromDamage: number) => Kept {
  * meet at an angle (the two sides of a fan wider than a half turn): every crossing of two of the edges is a
  * corner of the whole.
  */
-function shapesMark(shapes: readonly AnyShape[]): (fromDamage: number) => Kept {
-  return marksAsOne(shapes.map((shape) => shapeMark(shape)), shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector'));
+function shapesMark(shapes: readonly AnyShape[], inGap?: (centre: Vec) => boolean): (fromDamage: number) => Kept {
+  const all = marksAsOne(shapes.map((shape) => shapeMark(shape)), shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector'));
+  if (!inGap) return all;
+  // Test every candidate, not just the first clear disk: it may lie
+  // outside the fan even when the advertised opening is reachable.
+  return distance => {
+    const kept = all(distance);
+    return { ...kept, counts: p => inGap(p) && kept.counts(p) };
+  };
 }
 
 /** Marks checked as one (shapesMark): `cross` where the edges of the whole may meet at an angle. */
@@ -4947,7 +4954,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
 export const FRAME: Frame = {
   // The last word (`raised`, the solids a signature raises with the mark: counted as standing) is taken here
   // before role.ts names it in `Frame` (J2's line; the ruling of Dec 3, 2026, 10:28 PM MT).
-  wayOut: (state, ctx, fight, rider, tellS, marks, raised?: readonly SolidShape[]) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks), raised),
+  wayOut: (state, ctx, fight, rider, tellS, marks, raised, inGap) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks, inGap), raised),
   raw: (state, ctx, cls) => rawOf(state, ctx, cls),
   helper: (state, ctx, fight, behaviour, mark) => helperOn(state, ctx, fight, behaviour, mark),
 };

@@ -418,7 +418,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
   function lock(
     state: State, ctx: Ctx, fight: BossFight, body: Enemy,
     card: { name: string; class: DamageClass; wideL: number; strikeS: number },
-    attack: MarksmanVolley, nth: number, kitLines: Bolt[], tellS: number,
+    attack: MarksmanVolley, nth: number, kitLines: Bolt[], tellS: number, inGap?: (centre: Vec) => boolean,
   ): boolean {
     const own = marksmanOwn(fight);
     const seams = seamsFor(state);
@@ -440,7 +440,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const marks: AnyShape[] = [...told];
     // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
     for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
-    if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
+    if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks, undefined, inGap)) return false;
     const liveAt = state.clock.tick + ctx.ticks(tellS);
     const strike = Math.max(1, ctx.ticks(card.strikeS));
     const raw = frame.raw(state, ctx, card.class);
@@ -738,7 +738,13 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     for (const over of [c.over, c.over - 1]) {
       for (const s of [side, -side]) {
         const wall = wallLines(state, fight, kit, from, aim, away, s, over);
-        if (!lock(state, ctx, fight, body, c, 'wall', 0, wall.lines, tellS)) continue;
+        // The Arbiter's M4 is not a compass volley. Its two bordering
+        // rays already include the close-range swing and the retry side.
+        const firstBeyond = c.riderSlot + over;
+        const cross = (ray: Bolt, p: Vec) => (ray.x1 - from.x) * (p.y - from.y) - (ray.y1 - from.y) * (p.x - from.x);
+        const inGap = state.meta.level.land === 8 ? (p: Vec) =>
+          s * cross(wall.lines[firstBeyond - 1]!, p) > 0 && s * cross(wall.lines[firstBeyond]!, p) < 0 : undefined;
+        if (!lock(state, ctx, fight, body, c, 'wall', 0, wall.lines, tellS, inGap)) continue;
         own.aim = aim + 0;
         own.gap = { side: s, over, swing: wall.swing + 0 };
         tell(state, ctx, fight, own, 'wall', tellS);
