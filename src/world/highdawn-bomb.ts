@@ -3,9 +3,10 @@ import { settingNumber } from '../data/settings';
 import { SNAG_KEY } from '../sim/boss/bombardier-la8';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
+import { fuseCard } from './marks/numbers';
 import { frameInfo } from './sheets/pack';
 
-type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'until'> & { readonly kind: string };
 const ink = 0x160f0c, bronze = 0x805332, brass = 0xc28b48, amber = 0xffab26;
 
 function coal(sink: WorldSink, x: number, y: number, r: number, angle: number, alpha = 1) {
@@ -20,7 +21,7 @@ function coal(sink: WorldSink, x: number, y: number, r: number, angle: number, a
   }
 }
 
-function censer(sink: WorldSink, x: number, y: number, r: number, t: number) {
+function censer(sink: WorldSink, x: number, y: number, r: number, t: number, until?: number) {
   sink.add('disc', x, y, r, r, 0, ink, 1);
   sink.add('disc', x, y, r*.91, r*.91, 0, bronze, 1);
   sink.add('disc', x, y, r*.81, r*.84, 0, 0x34231c, 1);
@@ -29,11 +30,14 @@ function censer(sink: WorldSink, x: number, y: number, r: number, t: number) {
     sink.add('disc', x, y+side*r*.68, r*.72, r*.075, 0, brass, 1);
   }
   sink.add('annulus', x, y-r, r*.22, r*.24, 0, bronze, 1, .5);
-  // Great Censer lights its three holes in sequence, unlike the Keep's
-  // extinguishing fuses. Use the standing item's actual tell share.
+  // The first loop adds a hold before the fuses burn. Count back from
+  // impact like the rim and the three sounds, not in thirds of that longer tell.
+  const fuse = fuseCard();
+  const left = fuse && until !== undefined && sink.now !== undefined
+    ? (until - sink.now) / fuse.ticks : 3 * (1 - t);
   for (let i = 0; i < 3; i++) {
     const cx = x+(i-1)*r*.5, cy = y+(i === 1 ? .18 : -.13)*r;
-    const lit = t >= i/3;
+    const lit = left <= 3 - i;
     for (const rot of [0, Math.PI/4]) {
       sink.add('diamond', cx, cy, .57*r, .57*r, rot, ink, 1);
     }
@@ -59,7 +63,7 @@ export function highdawnBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const great = look === 'great_barrel';
     const r = size*(great ? .245 : .165);
     sink.add('disc', x, y, r*1.2, r*.42, 0, ink, .46);
-    if (great) censer(sink, x, y-.86*r, r, t);
+    if (great) censer(sink, x, y-.86*r, r, t, it.until);
     else coal(sink, x, y-.58*r, r, Math.PI/2);
   } else if (look === 'keg_blast' || look === 'great_burst') {
     const count = look === 'great_burst' ? 8 : 5;
