@@ -152,9 +152,10 @@ function tick(f: Fire): void {
         // For a guard: a direct hit from the glaive's place, and it pierces (w_glaive_pierce is all).
         // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
         // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow. To undo: the `from` of this `hit`.
-        // The returning spark follows the blade toward the rider, not away from the saddle.
+        // Steering can take the rider off the launch line. Both passes
+        // strike along the blade's current stretch, not from the saddle.
         hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true,
-          arrowWay: g.back ? atan2(g.dy, g.dx) : undefined });
+          arrowWay: atan2(g.dy, g.dx) });
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);
       }
