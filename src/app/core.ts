@@ -3542,7 +3542,9 @@ export function createCore(options: CoreOptions): Core {
         if (checkpoint) {
           const immediate = report.checkpoints.some(c => IMMEDIATE_CHECKPOINTS.has(c.why));
           if (immediate) void saves.leave(sim.saved(), checkpoint.why);
-          else void saves.checkpoint(sim.saved(), checkpoint.why);
+          // This step just checkpointed this exact state. The save serializes
+          // it before returning, so don't clone the sim's snapshot a second time.
+          else void saves.checkpoint(state, checkpoint.why);
         }
       }
     }
