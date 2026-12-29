@@ -9,6 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fusions, relics, settingNumber, weapons } from '../../../src/data/index';
 import { ALWAYS_OPEN, partnerRelic } from '../../../src/sim/cards/pool';
+import { chestTold } from '../../../src/sim/chests/told';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, Sim, State } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
@@ -97,21 +98,31 @@ function bound(state: State | null, file: LayoutFile): LayoutElement[] {
 /** The resting card of a file: the card that holds words. */
 const cardOf = (elements: LayoutElement[]): LayoutElement => visible(elements).find((el) => el.name.startsWith('card ') && visible(el.children ?? []).some(hasText))!;
 const banner = (elements: LayoutElement[]): string[] => visible(elements).filter((el) => /^run\.(evolve|fuse)\.title$/.test(el.text_key ?? '')).map(shown);
+const fileId = (el: LayoutElement): string => el.picture!.split('/').pop()!.split('.')[0]!;
 
 /** On every file: the banner says the kind, the card says the change's words and no other, its picture is the change's. */
 function check(sim: Sim, recipe: Recipe): void {
   const change = madeChange(sim.state)!;
   expect(change).toEqual(changeOf(recipe.into));
+  const stages = chestTold(sim.state, chestOf(sim.state)!)[0]!;
+  const [a, b] = stages;
+  const expected = [...SAID[recipe.into]!];
+  if (a) expected.push(b
+    ? words('run.chest.choice_mount_two', { stage: nameOf(a.id), stage_b: nameOf(b.id) })
+    : words('run.chest.choice_mount_one', { stage: nameOf(a.id) }));
   expect(FILES.length).toBeGreaterThan(0);
   for (const file of FILES) {
     const elements = bound(sim.state, file);
     expect(banner(elements)).toEqual([words(bannerKey(change))]);
     const card = cardOf(elements);
     const parts = visible(card.children ?? []);
-    expect(parts.filter(hasText).map(shown).sort()).toEqual([...SAID[recipe.into]!].sort());
-    const art = parts.filter((el) => el.picture !== undefined);
+    expect(parts.filter(hasText).map(shown).sort()).toEqual([...expected].sort());
+    const pictures = parts.filter((el) => el.picture !== undefined);
+    const cues = pictures.filter((el) => el.name.startsWith('mount cue cut-out'));
+    expect(cues.map(fileId)).toEqual(stages.map((stage) => stage.id));
+    const art = pictures.filter((el) => !cues.includes(el));
     expect(art.length).toBeGreaterThan(0);
-    for (const el of art) expect(el.picture!.split('/').pop()!.split('.')[0]).toBe(recipe.into);
+    for (const el of art) expect(fileId(el)).toBe(recipe.into);
     // The way on is the file's own.
     expect(visible(elements).filter((el) => el.text_key === 'run.evolve.continue').length).toBe(FIRST);
     // The HUD under the card is the run's.
@@ -177,7 +188,6 @@ describe('the binder of the resting card of a change', () => {
     const { state } = open([EVOLVE]);
     const used = [baseName(PARENT_A), relicName(partnerRelic(PARENT_A))];
     const made = weapons[PARENT_A]!.armoury['Evolved name']!;
-    const fileId = (el: LayoutElement): string => el.picture!.split('/').pop()!.split('.')[0]!;
     let recipes = 0;
     for (const { moment, files } of BEFORE) {
       expect(files.length, moment).toBeGreaterThan(0);

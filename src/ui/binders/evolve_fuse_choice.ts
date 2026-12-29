@@ -130,7 +130,10 @@ export function bindRevealMount(card: LayoutElement, change: Change, state: Stat
   const chest = chestOf(state);
   const first = chest?.places[0];
   if (chest?.stage !== 'summary' || first?.kind !== change.kind || first.item !== change.into) return;
-  paintMount(card, state, chest, first);
+  // At large text the short landscape card scrolls. Its cue and both
+  // cut-outs move together inside the words, not on the card itself.
+  const band = kids(card).find(el => el.name === 'resting card words') ?? card;
+  paintMount(band, state, chest, first);
 }
 
 function paintMount(card: LayoutElement, state: State, chest: ChestOverlay, place: ChestOverlay['places'][number]): void {
