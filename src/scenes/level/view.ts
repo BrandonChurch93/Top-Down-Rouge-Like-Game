@@ -452,6 +452,10 @@ export class LevelView implements LevelScene {
   private readonly riderGhost = new LaidBoxes();
   private riderLaid = this.riderWorld;
   private riderLaying = false;
+  // Each seated outline repeats the same local mesh at translated positions.
+  // Keep just the last full rider chart within this layer's draw.
+  private seatMesh?: { bend: PictureBend; texture: Texture; sx: number; sy: number; rot: number;
+    ax: number | undefined; ay: number | undefined; chart: RecoilChart; box: ReturnType<typeof recoilBounds> } | undefined;
   /**
    * The boxes a mark's edges are left out of (src/contracts/world.ts, WorldSink.coverBox; the lead's ruling of
    * Dec 7, 2026, 3:12 AM MT, row (a): "both lines left out of the box of EVERY body laid in the picture and of
@@ -1211,6 +1215,7 @@ export class LevelView implements LevelScene {
 
   /** Lays a list in a layer at the model's camera of that list; gives the device pixels of one L. */
   private lay(layer: Layer, list: readonly DrawItem[]): number {
+    this.seatMesh = undefined;
     const cam = this.model.camera;
     const box = layer.box;
     // The logical view fills the canvas with no bar: where the two shapes differ the larger scale holds.
@@ -2267,19 +2272,33 @@ export class LevelView implements LevelScene {
     if (v1 > ty + th) v1 = ty + th;
     if (!(u1 > u0) || !(v1 > v0)) return;
     if (meshed && bend) {
-      const chart = recoilChart(bend, sx, sy, rot, ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5,
-        u0 / w, v0 / h, u1 / w, v1 / h);
-      if (!chart.indices.length) return;
-      // Keep the geometry's original UVs intact across body, rim, edge and silhouette passes.
-      // Undo trim, then take the two axes of the actual atlas frame (including a packed turn).
-      const q = texture.uvs, uvs = new Float32Array(chart.uvs.length);
-      for (let i = 0; i < uvs.length; i += 2) {
-        const u = (Math.max(u0, Math.min(u1, chart.uvs[i]! * w)) - tx) / tw;
-        const v = (Math.max(v0, Math.min(v1, chart.uvs[i + 1]! * h)) - ty) / th;
-        uvs[i] = q.x0 + u * (q.x1 - q.x0) + v * (q.x3 - q.x0);
-        uvs[i + 1] = q.y0 + u * (q.y1 - q.y0) + v * (q.y3 - q.y0);
+      const wholeSeat = this.riderLaying && bend.seated && !bend.pins &&
+        u0 === tx && v0 === ty && u1 === tx + tw && v1 === ty + th;
+      const saved = wholeSeat ? this.seatMesh : undefined;
+      let chart: RecoilChart, bounds: ReturnType<typeof recoilBounds> | undefined;
+      if (saved && saved.bend === bend && saved.texture === texture && saved.sx === sx && saved.sy === sy &&
+          saved.rot === rot && saved.ax === ax && saved.ay === ay) {
+        chart = saved.chart;
+        bounds = saved.box;
+      } else {
+        chart = recoilChart(bend, sx, sy, rot, ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5,
+          u0 / w, v0 / h, u1 / w, v1 / h);
+        if (!chart.indices.length) return;
+        // This new chart belongs to this atlas window. Map the UVs once,
+        // before sharing it with any other outline sprites.
+        const q = texture.uvs, uvs = chart.uvs;
+        for (let i = 0; i < uvs.length; i += 2) {
+          const u = (Math.max(u0, Math.min(u1, uvs[i]! * w)) - tx) / tw;
+          const v = (Math.max(v0, Math.min(v1, uvs[i + 1]! * h)) - ty) / th;
+          uvs[i] = q.x0 + u * (q.x1 - q.x0) + v * (q.x3 - q.x0);
+          uvs[i + 1] = q.y0 + u * (q.y1 - q.y0) + v * (q.y3 - q.y0);
+        }
+        if (wholeSeat) {
+          bounds = recoilBounds(chart);
+          this.seatMesh = { bend, texture, sx, sy, rot, ax, ay, chart, box: bounds };
+        }
       }
-      const pic = this.sprite(texture, alpha, add, false, { positions: chart.positions, uvs, indices: chart.indices });
+      const pic = this.sprite(texture, alpha, add, false, chart);
       pic.flat = flat;
       pic.anchor.set(0, 0);
       pic.position.set(x, y);
@@ -2288,7 +2307,7 @@ export class LevelView implements LevelScene {
       pic.tint = tint;
       // Rotation, scale and displacement already live in the indexed vertices.
       if (this.coverLaying || this.bodyLaying || this.riderLaying || (this.solidLaying && !add)) {
-        const box = recoilBounds(chart);
+        const box = bounds ?? recoilBounds(chart);
         const { x0: left, y0: top, x1: right, y1: bottom } = box;
         if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, left, top, right, bottom, 0);
         if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, left, top, right, bottom, 0);
