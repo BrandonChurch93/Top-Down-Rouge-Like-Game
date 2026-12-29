@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo, lay } from '../sheets/pack';
+import { cutting } from './hole';
 
 const ink = 0x171215, bronze = 0xad642a, gold = 0xe6a23e, sun = 0xffda83;
 
@@ -23,11 +25,28 @@ export function swingLA4(sink: WorldSink, x: number, y: number, angle: number, s
     plate(u + .008, v - .022, .089, h - .102, 0x275962, tilt);
   }
 
-  // Dread chest: twin bronze skids, strapped gold lid and sun clasp.
+  // The chest rides across the twin bronze skids.
   for (const side of [-1, 1]) {
     plate(.194, side*.174, .42, .073, ink);
     plate(.194, side*.174, .386, .029, bronze);
   }
+  const key = 'field-loot/chest_war';
+  const chest = frameInfo(key);
+  if (chest) {
+    const cx = x + .194*c, cy = y + .194*s;
+    const scale = .38*span / Math.max(chest.wL, chest.hL);
+    const w = chest.wL*scale, h = chest.hL*scale;
+    // Pictures bypass wall cuts. Test the full rotated frame, centred on
+    // the runners rather than the loot sprite's ground anchor.
+    if (!cutting(sink, cx, cy, Math.hypot(w, h)/2)) {
+      const rot = turn + Math.PI/2;
+      const dx = (chest.ax - .5)*w, dy = (chest.ay - .5)*h;
+      lay(sink, key, cx + dx*Math.cos(rot) - dy*Math.sin(rot),
+        cy + dx*Math.sin(rot) + dy*Math.cos(rot), scale, false, rot);
+      return;
+    }
+  }
+  // Keep the strapped lid and clasp cuttable at walls or without the pack.
   plate(.208, 0, .345, .34, ink);
   plate(.208, 0, .292, .283, gold);
   plate(.208, 0, .235, .206, 0x71391f);
