@@ -60,6 +60,22 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   }
   const from = dog ? -.04 : -.17;
   const to = dog ? -.29 : strike || (!tell && key !== base) ? -.65 : -.39;
+  if (dog && tell) {
+    // Cut-in has no lane paint. Pull the ribs back horizontally, not
+    // against the vertical aim: that lifted the nose on a downhill lock.
+    // Both 192x150 crouches have the jaw beyond the planted forepaw.
+    const pitch = .14 * Math.sin(item.angle);
+    const points = [];
+    for (const v of [0, 1 + to, 1 + from, 1]) {
+      for (const u of [0, .61, .82, 1]) {
+        const jaw = u === 1 ? 1 : u === .82 && v < .9 ? .48 : 0;
+        points.push({ u, v, du: 0, dv: jaw * pitch });
+      }
+    }
+    return { from: from * h, to: to * h, pins: { columns: 4, points },
+      dx: h * (reach * Math.cos(item.angle) - drop * Math.sin(rot)),
+      dy: h * drop * Math.cos(rot) };
+  }
   // Reach is in the locked world bearing. Drop follows the painted body,
   // including the mirrored lean of the field cut.
   return { from: from * h, to: to * h,
