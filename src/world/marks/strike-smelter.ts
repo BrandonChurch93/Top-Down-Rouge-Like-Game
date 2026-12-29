@@ -1,11 +1,16 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { SPENT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
+const fire = 'fx-steel/spark-1';
+
 /** Bellows Close: small forks of furnace fire on the moving front, never
  * on the full warning annulus or between the two strokes. */
-export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'A3' || it.form !== 'live'
     || it.seen === SPENT.word || it.mark !== 'ring.front' || card.kind !== 'round' || !(card.hole > 0)) return;
   const { inner, outer } = it.part ?? {};
@@ -19,6 +24,7 @@ export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pai
   if (!(size > 0)) return;
   const radius = (lo + hi) / 2;
   const count = Math.min(14, Math.ceil(card.hole * 3.6));
+  const art = size >= .12 && sink.part && frameInfo(fire);
   for (let i = 0; i < count; i++) {
     const angle = (i + 0.5) * Math.PI * 2 / count;
     // Both fronts hurt from the first sliver. Keep the coal visible along
@@ -35,6 +41,16 @@ export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pai
     const s = i % 2 ? size * 0.83 : size;
     const x = card.x + radius * u, y = card.y + radius * v;
     const lean = i % 3 ? 1 : -1;
+    if (sink.part && art && art.w === 163 && art.h === 139 && !cutting(sink, x, y, s)) {
+      // The shared burst's lower-left fork (0,77)..(56,123), not its
+      // white centre. Turn its long tongue inward and mirror the side
+      // lick. The crop half-diagonal is 36.24 px, inside the 37 px fit.
+      const scale = s/37;
+      sink.add('disc', x + u*s*.34, y + v*s*.34, .49*s, .49*s, 0, n.edge, 1);
+      sink.part(fire, x, y, art.w*scale, lean*art.h*scale, angle + lean*.56, 0xffffff, 1,
+        28/art.w, 100/art.h, false, x-28*scale, y-23*scale, x+28*scale, y+23*scale);
+      continue;
+    }
     // Coal on the trailing edge, a long inward tongue and a shorter
     // side lick. Fixed angular stations keep both beats free of flicker.
     for (const dark of [true, false]) {
