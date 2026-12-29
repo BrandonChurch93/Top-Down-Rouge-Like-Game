@@ -11,6 +11,7 @@ import { mix32 } from '../../core/rng';
 import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { frameInfo, lookFor } from '../../world/index';
 import { snagCenser } from '../../world/chain-snag';
+import { paintVaneRest } from '../../world/bodies/vane-rest';
 import { broodBirth } from '../../world/brood-birth';
 import { slabCoals } from '../../world/wyrm-counter';
 import { blackwoodBomb } from '../../world/blackwood-bomb';
@@ -1784,6 +1785,16 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   if (!painter) {
     // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
     if (it.givePart === 'over') return false;
+    // The registered painter and field art both had first refusal. A lost
+    // sheet can leave another phase's outlined rest resident on the GPU.
+    if (!standIn && it.kind === 'enemy' && it.look === 'enemy_la1_castellan_vane' && !it.windPart) {
+      painting?.(true);
+      try {
+        if (paintVaneRest(asWorldItem(it), asWorldSink(s))) return true;
+      } finally {
+        painting?.(false);
+      }
+    }
     row.parts(it, s);
     return false;
   }
