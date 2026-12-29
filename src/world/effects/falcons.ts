@@ -180,6 +180,7 @@ export const FALCON_WAITS = 'armed';
 
 export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: FalconFacts, shadow: () => StoneShadow = planShadow): WorldPainter {
   type Frame = { wL: number; hL: number; ax: number; ay: number };
+  const wing = 'mount-destrier/raised-wing', body = 'fx-wispbolt/wispbolt';
   /**
    * WHICH BIRD (rev 2): the Eagles (the evolved form) fly as their own picture where the pack holds it, and as
    * the falcon's until it does (rev 1). Each bird's edge is the frame made of its own outline; the eagle's
@@ -189,7 +190,11 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     const eagle = item.form === FALCON_HELD_FORM ? book(EAGLE_FRAME) : null;
     if (eagle) return { name: EAGLE_FRAME, f: eagle, own: EAGLE_CUT.ownRad, rim: EAGLE_RIM, crackle: book(EAGLE_STRIKE) ? EAGLE_STRIKE : FALCON_STRIKE, line: EAGLE_CUT.light, pale: EAGLE_CUT.pale };
     const falcon = book(FALCON_FRAME);
-    return falcon ? { name: FALCON_FRAME, f: falcon, own: FALCON_CUT.ownRad, rim: FALCON_RIM, crackle: FALCON_STRIKE, line: FALCON_CUT.violet, pale: FALCON_CUT.pale } : null;
+    if (falcon) return { name: FALCON_FRAME, f: falcon, own: FALCON_CUT.ownRad, rim: FALCON_RIM, crackle: FALCON_STRIKE, line: FALCON_CUT.violet, pale: FALCON_CUT.pale };
+    // Both bird sheets can still be pending when the first Falcon dives.
+    // Keep the resident wings and storm core on the same flight and strike.
+    const core = item.look === FALCON_LOOK && book(body);
+    return core ? { name: body, f: core, own: 0, rim: wing, crackle: FALCON_STRIKE, line: FALCON_CUT.violet, pale: FALCON_CUT.pale } : null;
   };
   /**
    * The bird, beak first along `way`, over its pale edge; flying left both are mirrored top to bottom, so it is
@@ -200,7 +205,12 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     const flying = Math.cos(way) < 0 ? -1 : 1;
     const rot = flying > 0 ? way - w.own : way + w.own;
     const rim = book(w.rim);
-    if (rim) sink.picture(w.rim, x, y, rim.wL * k, rim.hL * k * flying, rot, WHITE, alpha * FALCONS.edge, rim.ax, rim.ay, false);
+    if (rim && w.name === body) {
+      // Mirror the feather cut across the flight axis, roots at the core.
+      const span = facts.partRadiusL * k;
+      for (const side of [-1, 1]) sink.picture(wing, x, y, span, side * span * rim.hL / rim.wL,
+        way + side * 1.4, 0xa4afff, alpha, .9, .23, false);
+    } else if (rim) sink.picture(w.rim, x, y, rim.wL * k, rim.hL * k * flying, rot, WHITE, alpha * FALCONS.edge, rim.ax, rim.ay, false);
     sink.picture(w.name, x, y, w.f.wL * k, w.f.hL * k * flying, rot, WHITE, alpha, w.f.ax, w.f.ay, false);
   };
   /** A picture as paint at `body`, then, where the player's `flashing` lays a blow's light, as light added at `glow`. */
@@ -264,11 +274,13 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     }
     const w = wears(item);
     if (!w) return;
-    const left = ringLeft(item, sink);
-    if (!(left > 0)) return;
     const r = item.size;
-    const k = r / facts.partRadiusL;
     const height = settingNumber('shot_flight_height_L');
+    const inLane = w.name === body && item.form !== FALCON_HELD_FORM &&
+      (sink.inMark?.(item.x, item.y) || sink.markOver?.(item.x - r, item.y - r - height, item.x + r, item.y + r));
+    const left = ringLeft(item, sink) * (inLane ? settingNumber('effect_in_mark_alpha') : 1);
+    if (!(left > 0)) return;
+    const k = r / facts.partRadiusL;
     if (flying) {
       // IN FLIGHT: at the rules' place of this tick, lifted; whole once it has flown the ease from its perch
       const way = item.size2 > 0 ? item.angle : Math.atan2(item.y - item.y2, item.x - item.x2);
