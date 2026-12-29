@@ -108,6 +108,8 @@ import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
+import { AcolyteBreak } from './acolyte-break';
+import { FILE_CARD } from '../../sim/director/file';
 import { arenaBandL } from './kinds';
 import { isSpentStone, stoneSpentTicks } from './kinds';
 import { isTrailStamp } from './kinds';
@@ -728,6 +730,7 @@ export class SceneModel {
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }[] = [];
   /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
   private readonly patchFades = new PatchFades();
+  private readonly acolyteBreak = new AcolyteBreak();
   // One Cinder per corpse. Only the scene keeps a consumed impact; never
   // extend its place in the rules' hazard list or the land's pulse cap.
   private readonly cinders = new Map<number, Hazard>();
@@ -1626,6 +1629,7 @@ export class SceneModel {
     this.kegRolls.clear();
     this.censerRolled.tick = -1;
     this.patchFades.reset();
+    this.acolyteBreak.reset();
     this.cinders.clear();
     this.clips.clear();
     this.shadows.clear();
@@ -2209,6 +2213,7 @@ export class SceneModel {
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
     // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
     this.patchFades.see(state);
+    this.acolyteBreak.tick(state, this.deathBurst);
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
     // A body that perished at its own live blast (Departure.blast, T48; O1608): kept for its card's strike
@@ -5006,6 +5011,16 @@ export class SceneModel {
     // shapes of the ground too, as dust of the floor itself: nothing that tells a player a thing is ever
     // veiled by it. To undo: move this one line.
     if (fight) this.foxTrail(state, fight, a);
+    if (this.landCode === 'LA8') this.acolyteBreak.list(state, a, this.deathBurst, (id, x, y, r, t) => {
+      if (!seen(x, y, r * 2)) return;
+      const it = this.item('warning', id, x, y, r);
+      it.card = FILE_CARD;
+      it.look = WARNING_NEUTRAL;
+      it.form = 'release';
+      it.shape = 'capsule';
+      it.x2 = x; it.y2 = y; it.t = t;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    });
     if (fight?.stage === 'fight') {
       const wake = burrowWakeOf(state, a);
       if (wake) Object.assign(this.item('warning', TRAIL_ID, wake.x, wake.y, .32), wake);
