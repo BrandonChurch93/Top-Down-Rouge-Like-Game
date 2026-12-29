@@ -134,6 +134,13 @@ export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: 
 function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flock['struck']): boolean {
   let first = false;
   if (d.until < 0) {
+    // Track the painted contact during the rise too. If an arrow kills
+    // the moving target before release, don't rewind to its opening spot.
+    const t = enemyById(f.state, d.target);
+    if (standing(t)) {
+      d.tx = t.pos.x;
+      d.ty = t.pos.y;
+    }
     // The rise (l.137): the falcon is still on its circle, which goes with the knight.
     if (f.now <= d.flyAt) {
       const p = perch(f, d);
@@ -147,11 +154,6 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // The flight: at its target's place of each tick.
     // PICK (BALANCE-weapons.md l.137, "flies to the target", says nothing of a target that is gone before the
     // falcon comes): the dive goes on to where the target last stood and strikes there. To undo: end the dive here where `standing(t)` says no.
-    const t = enemyById(f.state, d.target);
-    if (standing(t)) {
-      d.tx = t.pos.x;
-      d.ty = t.pos.y;
-    }
     const far = hypot(d.tx - d.x, d.ty - d.y);
     if (far > d.step) {
       d.x += ((d.tx - d.x) / far) * d.step;
@@ -266,12 +268,9 @@ function resolveDives(flock: Fire, dives: Dive[], quiver: [number, number][], st
     // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
     // PICK (the row names no place for a foe that is gone; BALANCE-weapons.md l.137 and the PICK of `advance`: the dive goes on
     // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
-    // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
-    // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
+    // (tx, ty), where the strike will open.
     if (d.until < 0) {
-      const t = enemyById(f.state, d.target);
-      const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
-      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
+      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: d.tx, y: d.ty, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
     }
   }
   return kept;
