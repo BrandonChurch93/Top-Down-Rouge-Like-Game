@@ -1299,13 +1299,17 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const openingChest: NonNullable<Kit['openingChest']> = phase => {
     if (!behind || !io || !closed) return;
     if (phase === 'defer') {
+      // Back may have finished these pictures on Title. Never cover a
+      // resident frame with a fallback that requires another successful load.
       for (const name of ['chest.front.half.not_approved', 'chest.front.open']) {
         const row = register.parts[name];
-        if (row?.hold === RIDE) deferred.set(addressOf(row.file), addressOf(closed.file));
+        if (row?.hold === RIDE && !textures.has(addressOf(row.file))) {
+          deferred.set(addressOf(row.file), addressOf(closed.file));
+        }
       }
       const tall = register.parts['section.strip.iron.tall'];
       const bare = register.parts['section.strip.iron.tall.bare'];
-      if (tall?.hold === RIDE && bare?.hold === RIDE && tall.file !== bare.file &&
+      if (tall?.hold === RIDE && bare?.hold === RIDE && tall.file !== bare.file && !textures.has(addressOf(bare.file)) &&
           tall.size.every((n, i) => bare.size[i] === n) &&
           tall.caps?.every((n, i) => bare.caps?.[i] === n)) {
         deferred.set(addressOf(bare.file), addressOf(tall.file));

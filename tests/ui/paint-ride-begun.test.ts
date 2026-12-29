@@ -201,6 +201,32 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
     expect(kit.texture(file(open))).not.toBe(kit.texture(file(closed)));
   });
 
+  it('Back then Ride keeps the chest frames and bare strip that finished loading on Title', async () => {
+    const tall = 'section.strip.iron.tall', bare = tall + '.bare';
+    const raw = JSON.parse(readFileSync('public/assets/ui/kit/register.json', 'utf8'));
+    const parts = Object.fromEntries([closed, half, open, tall, bare].map(name => [name, raw.parts[name]]));
+    const log: string[] = [], io = ioOf(log);
+    let offline = false;
+    const kit = paint.kitOf(readRegister({ ...RAW, parts }).register, {
+      ...io, load: address => offline ? Promise.reject() : io.load(address),
+    }, true, null, true, true, null, () => 'title');
+    kit.openingChest!('defer');
+    await kit.short!();
+    await kit.rest!();
+    const frames = [half, open, bare].map(name => [file(name), kit.texture(file(name))] as const);
+    offline = true;
+    kit.openingChest!('defer');
+    await kit.hold!(RUN, []);
+    kit.openingChest!('live');
+    await new Promise(resolve => setTimeout(resolve, 0));
+    // Even after the first-use promotion gets a chance to finish.
+    for (const [address] of frames) kit.texture(address);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(frames.filter(([address, texture]) => !texture || kit.texture(address) !== texture)
+      .map(([address]) => address)).toEqual([]);
+    expect(kit.faults()).toEqual([]);
+  });
+
   it('never defers Resume or a cancelled first opening', async () => {
     for (const cancel of [false, true]) {
       const log: string[] = [];
