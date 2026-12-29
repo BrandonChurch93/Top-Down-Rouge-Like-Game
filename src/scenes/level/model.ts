@@ -718,7 +718,7 @@ export class SceneModel {
   private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private readonly wispFlights = new Map<number, Hazard>();
   private readonly toadFlights = new Map<number, Hazard>();
-  private wispHit?: { shot: Hazard; at: number; x: number; y: number } | undefined;
+  private boltHit?: { shot: Hazard; at: number; x: number; y: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
   private flashing: string = FLASHING.on;
   private riderHitAngle = 0;
@@ -1702,7 +1702,7 @@ export class SceneModel {
     this.beadHit = undefined;
     this.wispFlights.clear();
     this.toadFlights.clear();
-    this.wispHit = undefined;
+    this.boltHit = undefined;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
     this.riderRoseAt = -1;
@@ -3259,9 +3259,11 @@ export class SceneModel {
         break;
       }
       case 'riderHit': {
-        if (e.attack === 'Single Bolt' && e.pos) {
-          const shot = this.wispFlights.get(e.from);
-          if (shot) this.wispHit = { shot, at: e.tick, x: e.pos.x, y: e.pos.y };
+        if (e.pos && (e.attack === 'Single Bolt' || e.attack === 'Acid Glob and Puddle')) {
+          // Match the missile, not a later Graze from its separate pool.
+          const shot = (e.attack === 'Single Bolt' ? this.wispFlights : this.toadFlights).get(e.from);
+          if (shot && (e.attack === 'Single Bolt' || (shot.attack === e.attack && e.class === 'Hit')))
+            this.boltHit = { shot, at: e.tick, x: e.pos.x, y: e.pos.y };
         }
         // A landed lash is spent before list(). Keep only the actual impact,
         // never the forecast or the rider's subsequent position.
@@ -9143,17 +9145,17 @@ export class SceneModel {
   private shots(state: State, now: number, a: number): void {
     const hazards = state.hazards;
     // A hit removes the last swept segment before the crowd is painted.
-    const wisp = this.wispHit;
-    if (wisp?.at === now && wisp.shot.shape.kind === 'capsule' && wisp.shot.mouth &&
-        !hazardPresent(hazards, wisp.shot.id)) {
-      const { x, y, shot } = wisp;
-      const bolt = this.item('shot', shot.id, x, y, wisp.shot.shape.r);
-      bolt.by = 'enemy_la7_will_o_wisp';
+    const impact = this.boltHit;
+    if (impact?.at === now && impact.shot.shape.kind === 'capsule' && impact.shot.mouth &&
+        !hazardPresent(hazards, impact.shot.id)) {
+      const { x, y, shot } = impact;
+      const bolt = this.item('shot', shot.id, x, y, impact.shot.shape.r);
+      bolt.by = shot.attack === 'Acid Glob and Puddle' ? 'enemy_la3_venom_toad' : 'enemy_la7_will_o_wisp';
       bolt.look = hazardLook('capsule', shot.class);
       bolt.form = 'live';
       bolt.x2 = x;
       bolt.y2 = y;
-      bolt.from = wisp.shot.mouth;
+      bolt.from = impact.shot.mouth;
       bolt.angle = Math.atan2(y - bolt.from.y, x - bolt.from.x);
       bolt.flown = Math.hypot(x - bolt.from.x, y - bolt.from.y);
     }
