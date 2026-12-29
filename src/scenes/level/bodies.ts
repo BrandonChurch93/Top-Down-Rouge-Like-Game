@@ -449,6 +449,7 @@ export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
+  ribbonStateAtBreak?: 'paused' | 'brokenFlank';
   ribbonTautAtBreak?: number | undefined;
   ribbonDiscAtBreak?: { x: number; y: number } | undefined;
   fieldRecruit?: boolean | undefined;
