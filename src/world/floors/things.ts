@@ -6,7 +6,7 @@
 // It reads the item and the moment and changes nothing; it keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/index';
-import { FLAG, frame, lay, paint, register, unregister } from '../index';
+import { FLAG, frame, frameInfo, lay, paint, register, unregister } from '../index';
 import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from './look';
 import made from './things.json';
 
@@ -87,8 +87,60 @@ export function breakAt(thing: Thing, spent: number): { frame: string; alpha: nu
   return { frame: wreck, alpha: Math.min(1, (1 - spent) / BREAK.fadeShare) };
 }
 
+// Only while both copies of the loot art are missing. Work in the painted
+// item's width, about its ground pivot (already lifted for a hovering gem).
+function lootSilhouette(t: Thing, s: WorldSink, x: number, y: number, open: boolean): void {
+  const w = t.wL, ink = 0x100c0b, gold = 0xffb735, light = 0xffebac;
+  if (t.kind === 'gem') {
+    const h = t.look === 'tier0' ? .31 : w;
+    const colour = t.look === 'tier0' ? 0x20cfff : t.look === 'tier1' ? 0xbc68ff : 0x26ed90;
+    s.add('diamond', x, y - h / 2, w * 1.4, h, 0, ink, 1);
+    s.add('diamond', x, y - h / 2, w, h * .76, 0, colour, 1);
+    s.add('diamond', x - .08 * w, y - .62 * h, .42 * w, .32 * h, 0, WHITE, 1);
+    return;
+  }
+  // Discs take radii, boxes and triangles take full spans.
+  const part = (shape: 'disc' | 'box' | 'tri', u: number, v: number, a: number, b: number, colour: number, rot = 0) => {
+    const edge = shape === 'disc' ? .05 : .10;
+    s.add(shape, x + u*w, y + v*w, (a+edge)*w, (b+edge)*w, rot, ink, 1);
+    s.add(shape, x + u*w, y + v*w, a*w, b*w, rot, colour, 1);
+  };
+  if (t.kind === 'chest') {
+    const trim = t.form === 'boss' ? gold : t.form === 'war' ? 0x9a9187 : 0xdb9551;
+    const h = t.form === 'war' ? .55 : .76;
+    part('box', 0, -.34*h, .9, .65*h, 0x874123);
+    part('box', 0, (open ? -.91 : -.66)*h, .92, (open ? .42 : .22)*h, trim);
+    if (open) part('box', 0, -.6*h, .71, .14, gold);
+    part('box', 0, -.29*h, .23, .25, trim);
+    s.add('disc', x, y - .29*h*w, .05*w, .07*w, 0, ink, 1);
+  } else if (t.kind === 'coin') {
+    if (t.look !== 'coin') {
+      part('disc', 0, -.34, .41, .38, 0xaf6332);
+      part('box', 0, -.74, .36, .18, gold);
+    }
+    part('disc', 0, -.12, t.look === 'coin' ? .43 : .28, .21, gold);
+    s.add('disc', x, y - .18*w, .17*w, .06*w, 0, light, 1);
+  } else if (t.look === 'food') {
+    part('box', .24, -.42, .48, .15, light, -.7);
+    part('disc', -.10, -.18, .34, .24, 0xdf6b29, -.7);
+  } else if (t.look === 'horn') {
+    part('tri', 0, -.28, .85, .53, light, -.3);
+    part('disc', -.36, -.17, .11, .25, gold, -.3);
+  } else if (t.look === 'phial') {
+    part('box', 0, -.88, .35, .49, light);
+    part('disc', 0, -.38, .42, .4, 0x39c4db);
+    s.add('disc', x - .16*w, y - .5*w, .09*w, .1*w, 0, WHITE, 1);
+  } else if (t.look === 'keg') {
+    part('disc', 0, -.31, .44, .29, 0xa3562e);
+    part('box', -.22, -.31, .11, .54, gold);
+    part('box', .22, -.31, .11, .54, gold);
+  }
+}
+
 function painterOf(thing: Thing): WorldPainter {
   const wide = SHADOW_WIDE[thing.kind] ?? 1;
+  const alternate = (name: string) => (name.startsWith('field-loot/') ? 'props-la1' : 'field-loot') + name.slice(name.indexOf('/'));
+  const other = alternate(thing.frame), otherOpen = thing.open && alternate(thing.open);
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.brokenAt !== undefined) {
       const seen = breakAt(thing, item.t);
@@ -108,8 +160,15 @@ function painterOf(thing: Thing): WorldPainter {
       lay(sink, 'fx-rings/chip', item.x + dx * (back + .2), item.y - up + dy * (back + .2), .22, false, 0, WHITE, .72 * alpha);
     }
     // a chest the rider touched stands open until the rules open its screen and take it off the field
-    const frame = thing.open && (item.flags & FLAG.set) ? thing.open : thing.frame;
-    lay(sink, frame, item.x, item.y - up);
+    const open = !!(item.flags & FLAG.set);
+    const name = open && thing.open ? thing.open : thing.frame;
+    if (thing.kind === 'prop' || frameInfo(name)) {
+      lay(sink, name, item.x, item.y - up);
+      return;
+    }
+    const spare = open && otherOpen ? otherOpen : other;
+    if (frameInfo(spare)) lay(sink, spare, item.x, item.y - up);
+    else lootSilhouette(thing, sink, item.x, item.y - up, open);
   };
 }
 
