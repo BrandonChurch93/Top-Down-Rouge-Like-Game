@@ -73,6 +73,7 @@ import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, PAD, boundButton, fixedPlaces, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys, QUICKS, ROW } from './inputs/keyboard';
 import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
+import { MOUSE_FACE } from './inputs/face';
 import { SECOND_THUMB } from './inputs/touch';
 import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
@@ -1080,6 +1081,7 @@ export function createCore(options: CoreOptions): Core {
   function lessonFacts(): NonNullable<RunUiFacts['lesson']> {
     const lesson: LiveLesson = new LiveLesson({
       get device(): RideDevice { return deviceNow(); },
+      get mouseAim(): boolean { return String(store.setting(MOUSE_MODE)) === MOUSE_FACE; },
       get secondThumb(): boolean { return String(store.setting(SECOND_THUMB)) === flagWords()[0]; },
       get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
       holds: (moment: string) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),

@@ -212,11 +212,12 @@ type ReadHand = NonNullable<Lesson['handGeometry']>;
 export class LiveLesson {
   declare readonly device: Lesson['device'];
   declare readonly secondThumb?: boolean;
+  declare readonly mouseAim?: boolean;
   declare readonly paletteDefault: boolean;
   declare readonly holds: NonNullable<Lesson['holds']>;
   readonly #read: ReadHand;
 
-  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>> & Pick<Lesson, 'secondThumb'>, read: ReadHand) {
+  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>> & Pick<Lesson, 'secondThumb' | 'mouseAim'>, read: ReadHand) {
     Object.defineProperties(this, Object.getOwnPropertyDescriptors(facts));
     this.#read = read;
   }
