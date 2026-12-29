@@ -413,9 +413,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   askBlank();
   /** A sheet is let go by the engine's loader, and its bitmap closed after it (the loader closes none). */
   const unload = (i: number, sheet: Texture | null): void => {
-    const picture: unknown = sheet === null || closed.has(i) ? null : sheet.source.resource;
-    closed.delete(i);
-    returning.delete(i);
+    // A cancelled add never owned the slot. Even the same Pixi texture
+    // can be shared with a newer add, so only part() clears its return.
+    const picture: unknown = sheet === null || (slots[i] === sheet && closed.has(i)) ? null : sheet.source.resource;
     // a sheet decoded from kept bytes is no one's but this loader's: it is destroyed with its source, and its bitmap closed
     if (sheet !== null && own.has(sheet)) { own.delete(sheet); sheet.destroy(true); shut(picture); return; }
     // another load holds the same sheet of the engine's loader (`holders`): it stays, picture and all
@@ -607,7 +607,13 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       textures.get(name)?.destroy(false);
       textures.delete(name);
     }
-    for (const i of mine) { const sheet = slots[i]!; slots[i] = null; unload(i, sheet); }
+    for (const i of mine) {
+      const sheet = slots[i]!;
+      unload(i, sheet);
+      slots[i] = null;
+      closed.delete(i);
+      returning.delete(i);
+    }
     whole.length = 0;
     for (const s of slots) if (s) whole.push(s);
   };
