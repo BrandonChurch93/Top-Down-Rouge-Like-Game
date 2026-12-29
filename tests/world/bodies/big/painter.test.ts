@@ -35,6 +35,19 @@ function worded(now: number): { laid: Laid[]; sink: WorldSink } {
 }
 
 describe('the painter of a big painted body', () => {
+  it('drops the Boar cleaver for the last resting snort before the Hook winds up', () => {
+    const rest = body.clips.rest;
+    const draw = (now: number, book: FrameBook = every) => {
+      const s = sink(now);
+      bigPainter(body, book)(item({ state: 'rest', until: rest.ticks }), s.sink);
+      return s.laid.slice(1).map(l => l.frame);
+    };
+    expect(draw(Math.ceil(rest.starts[1]!))[0]).toBe(`${P}/rest-2`);
+    const end = rest.ticks - 1;
+    expect(draw(end)).toEqual([`${P}/cry-recovery-2`, `${P}/edge-cry-recovery-2`]);
+    expect(draw(end, name => name.endsWith('cry-recovery-2') ? null : every(name))[0]).toBe(`${P}/rest-3`);
+  });
+
   it('lays the shadow, the key and the outline pair in that order, on the body\'s place', () => {
     const s = sink(0);
     bigPainter(body, every)(item(), s.sink);
@@ -204,8 +217,9 @@ describe('the painter of a big painted body', () => {
   });
 
   it('asks only for frames the part holds, through every state of a fight and the death', () => {
-    const part = JSON.parse(readFileSync(`assets-src/${P}/part.json`, 'utf8')) as { frames: { name: string }[] };
-    const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
+    const pack = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8'));
+    const keys = Object.keys(pack.frames).filter(name => name.startsWith(`${P}/`));
+    const held = new Set(keys);
     held.add(SHADOW_FRAME);
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
@@ -227,9 +241,11 @@ describe('the painter of a big painted body', () => {
     const beside = [...asked].filter((name) => !held.has(name));
     expect(beside.length).toBeGreaterThan(0);
     for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
+    // The original shoulder-high snort still stands if the low cut is missing.
+    bigPainter(body, name => name.endsWith('cry-recovery-2') ? null : book(name))(
+      item({ state: 'rest', until: body.clips.rest.ticks }), sink(body.clips.rest.ticks - 1).sink);
     // and every painted key is one a state shows
-    const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
-    for (const k of keys) expect(asked.has(`${P}/${k}`), k).toBe(true);
+    for (const k of keys) if (!k.startsWith(`${P}/edge-`) && !k.startsWith(`${P}/flash-`)) expect(asked.has(k), k).toBe(true);
     expect(bigPoseAt(body.clips, { id: 0, open: false }, 0).frame).toBe('move-1');
   }, FILE_MS);
 });

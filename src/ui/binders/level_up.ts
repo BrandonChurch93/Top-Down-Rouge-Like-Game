@@ -1213,7 +1213,15 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
   const travel = firstSidewaysTravel(elements, carried, state, facts);
   layPaint(elements, travel);
-  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment, capsOf, travel));
+  // A reserve that survives a redraw in the same seat never leaves the hand.
+  // Compare both deals so a released or replaced reserve still fades out.
+  const frame = moment?.name === 'swap' && (moment.by === 'reroll' || moment.by === 'confirm')
+    ? { ...moment, retained: overlay.cards.map((card, i) => {
+        const old = moment.before?.[i];
+        return card.held && card.item !== null && old?.held === true && old.item === card.item;
+      }) }
+    : moment;
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], frame, capsOf, travel));
   // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
   // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
