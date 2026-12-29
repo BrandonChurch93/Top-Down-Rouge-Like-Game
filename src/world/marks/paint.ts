@@ -1967,6 +1967,13 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // The fade's length, and the boxes near enough to cut a line of this mark or to fade one.
   const length = EDGE_FADE.inLines * (w.dark + w.pale);
   const boxes = read.filter((b) => reaches(b, card, n.outsetL, length));
+  // Last Draught's full funnel stays printed while only the coals move.
+  // Keep those live coals above circular cuts, never over a body or bar.
+  if (!spent && it.lordMark && it.card === 'A7' && it.form === 'live' && card.kind === 'wedge') {
+    const by = [...cuts, ...boxFade(boxes, 0, 0)[0]!.cutters];
+    const into = by.length ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+    lordStrike({ ...it, line: undefined, edges: undefined }, card, into, n, w);
+  }
   // The killing weapon can still cover the floor for much of the short tell.
   // Restore only the opaque moving edge and coals, never the wash or glow.
   if (!spent && it.card === CINDER_FALL && it.form === 'tell' && card.kind === 'round') {
