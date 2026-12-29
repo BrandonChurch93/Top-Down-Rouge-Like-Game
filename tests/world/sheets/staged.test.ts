@@ -399,6 +399,34 @@ describe('fresh Keep opening', () => {
     expect(frameInfo('fx-mire/pool')).toBeNull();
   });
 
+  it('restores the cold knight and seated carry offline from their original downloads', async () => {
+    const common = commonPack();
+    page(common);
+    vi.stubEnv('LOCAL_PLAY', 'true');
+    vi.stubGlobal('location', { hostname: 'play.example' });
+    try {
+      const door = install(BASE, [SHARED, PACK]);
+      expect(await door.enter(level, undefined, null, true)).toBe(true);
+      const bodies = ['rider/knight', 'rider/knight-greatsword'].map(key => {
+        const file = BASE + 'common/' + common.sheets[common.frames[key]!.sheet]!.file;
+        const sheet = door.sheets(level).find(s => fileOf(s) === file)!;
+        const source = (sheet as unknown as Sheet).source;
+        expect(source.resource?.of).toBe(file);
+        door.carded(sheet);
+        expect(source.resource?.of).toBe('blank');
+        return { file, source };
+      });
+      const offline = vi.fn(async () => new Response(null, { status: 503 }));
+      vi.stubGlobal('fetch', offline);
+      expect(await door.again()).toBe(true);
+      expect(offline).not.toHaveBeenCalled();
+      for (const { file, source } of bodies) {
+        expect(source.resource?.of).toBe(file);
+        expect([...asked, ...loaded].filter(src => src.startsWith(file))).toHaveLength(1);
+      }
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it('restores a cold earned Giant Boar offline from its single ride download', async () => {
     page(commonPack());
     const door = install(BASE, [SHARED, PACK]);
