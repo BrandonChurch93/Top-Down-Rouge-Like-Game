@@ -16,7 +16,45 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import { resumeSim } from '../../../src/sim/loop/sim';
+import { made, standOutStart, step } from '../../sim/weapons/made_loop';
+import { shotPainter, SPIT } from '../../../src/world/effects/shots';
+import pack from '../../../public/assets/common/pack.json';
+
+it('restores all three painted acid globs from a paused snapshot after the Toad dies', () => {
+  const run = made('LA3.6', null);
+  standOutStart(run);
+  const { state, ctx } = run.sim;
+  const { x, y } = state.rider.pos;
+  const toad = run.modules.enemies.spawn(state, ctx, {
+    body: 'enemy_la3_venom_toad', form: 'elite', pos: { x: x - 3.5, y },
+    hpMult: 1, hp: null, slot: -1,
+  });
+  const volley = () => state.hazards.filter(h => h.ownerId === toad.id &&
+    h.own['hand'] === 'skirmisher.shot' && h.phase === 'live');
+  for (let i = 0; i < ctx.ticks(5) && !volley().length; i++) step(run);
+  expect(volley()).toHaveLength(3);
+  run.modules.enemies.kill(state, ctx, toad.id, null);
+  for (let n = 0; n < 4; n++) step(run);
+  step(run, [{ type: 'pause' }]);
+  const resumed = resumeSim(run.sim.saved(), run.modules);
+  const s = resumed.state;
+  expect(s.enemies.some(e => e.id === toad.id)).toBe(false);
+  const scene = new SceneModel();
+  scene.tick(s, resumed.step([{ type: 'resume' }]).events);
+  const shots = scene.list(s, 1).filter(q => q.kind === 'shot');
+  expect(shots).toHaveLength(3);
+  const paint = shotPainter(k => pack.frames[k as keyof typeof pack.frames]);
+  for (const q of shots) {
+    const h = s.hazards.find(h => h.id === q.id)!;
+    if (h.shape.kind !== 'capsule') throw Error('Expected airborne glob');
+    expect(q).toMatchObject({ by: toad.body, x: h.shape.x1, y: h.shape.y1 });
+    const rec = recorder();
+    paint(q, { ...rec.sink, now: s.clock.tick });
+    expect(rec.pictures.some(p => p.frame === SPIT && p.alpha > 0)).toBe(true);
+  }
+});
 
 /** A test's own limit: a demo state and a list, nothing rides the loop. */
 const TEST_MS = 60_000;
