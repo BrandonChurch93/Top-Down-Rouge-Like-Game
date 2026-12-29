@@ -1,11 +1,12 @@
 import type { WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import type { PlatesOwn } from '../sim/boss/breaker-la6';
 import type { BossFight, Clock } from '../sim/contract/types';
 
 type Floor = { boss: Pick<BossFight, 'own'> | null; clock: Pick<Clock, 'tick'> };
 
 /** After the ash floor, before danger marks. The live B1 patch owns the entire hot interval. */
-export function stepPlates(state: Floor, sink: Pick<WorldSink, 'add'>): void {
+export function stepPlates(state: Floor, sink: Pick<WorldSink, 'add'> & Pick<PictureSink, 'part'>): void {
   const plates = state.boss?.own['breaker.la6'] as PlatesOwn | undefined;
   if (!plates) return;
   const now = state.clock.tick;
@@ -22,16 +23,20 @@ export function stepPlates(state: Floor, sink: Pick<WorldSink, 'add'>): void {
     const edge = Math.min(0.14 * r, length * 0.09);
     const mid = length / 2;
     // A fresh clinker loses its umber tint before the pale, baitable lip appears.
-    box(mid, 0, length, 2 * r, 0x302a30);
-    box(mid, 0, length - edge, 2 * r - edge, 0x846052);
-    box(mid, 0, length - edge, 2 * r - edge, 0x83888a, cool);
+    // Crop the Citadel's 760 × 328 basalt in lane space. A rush shortened by
+    // the arena wall exposes less paving, not a squeezed or extended crossing.
+    const x = (c.x0 + c.x1) / 2, y = (c.y0 + c.y1) / 2;
+    const scale = Math.max(length / 760, 2 * r / 328, 1 / 98.534446);
+    box(mid, 0, length, 2 * r, 0x846052);
+    sink.part?.('floor-la6/base', x, y, 760 * scale, 328 * scale, angle,
+      0xc2e3ff, .8, .5, .5, false, x - mid, y - r, x + mid, y + r);
+    box(mid, 0, length - edge, 2 * r - edge, 0xbec4c6, cool * .45);
     const rim = c.flash ? 0xfff9df : 0xc8c6b9;
     const count = Math.min(12, Math.max(1, Math.round(length / (1.8 * r))));
     const span = length / count;
     for (let i = 0; i < count; i++) {
       const x = (i + 0.5) * span;
       const side = (i + c.id) % 2 ? 1 : -1;
-      box(x, 0, span - edge, 1.52 * r, side > 0 ? 0x494852 : 0x595661, 0.46);
       // Broken highlights rather than a continuous warning outline. Only the rim
       // brightens at B2 lock; the landing ring is drawn on top, in its own ink.
       if (ready) {
