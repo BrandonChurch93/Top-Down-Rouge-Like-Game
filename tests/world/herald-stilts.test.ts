@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { assert, expect, it } from 'vitest';
 import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
 import { betweenTheStilts, stiltsOwn } from '../../src/sim/boss/warlord-la7';
 import { HERALD_STILTS, heraldStilts, paintHeraldStilts } from '../../src/world/herald-stilts';
@@ -12,7 +12,8 @@ it('the planted tips frame a real crossing; a topple draws them in and spends th
   const plant = (attack: string) => {
     until(f, () => stiltsOwn(f.fight).wide && warlordOwn(f.fight).phase === 'tell'
       && warlordOwn(f.fight).attack === attack, attack);
-    const feet = heraldStilts(f.fight)!;
+    const feet = heraldStilts(f.fight);
+    if (!feet) return null;
     const { x0, y0, x1, y1 } = feet;
     const { parts, sink } = recorder();
     paintHeraldStilts(item('prop', { look: HERALD_STILTS, x: x0, y: y0, x2: x1, y2: y1, t: +feet.ready }), sink);
@@ -22,6 +23,7 @@ it('the planted tips frame a real crossing; a topple draws them in and spends th
     return { feet, glint: parts.some(p => p.shape === 'diamond' && inPart(p, (x0 + x1) / 2, (y0 + y1) / 2)) };
   };
   const call = plant('call');
+  assert.isNotNull(call);
   expect(call.glint).toBe(true);
   const { x0, y0, x1, y1 } = call.feet;
   const dx = x1 - x0, dy = y1 - y0;
@@ -31,7 +33,9 @@ it('the planted tips frame a real crossing; a topple draws them in and spends th
   rideTo(f, f.state.rider.pos);
   expect(f.fight.open).toBe(true);
   expect(heraldStilts(f.fight)).toBeNull();
-  expect(plant('roar').glint).toBe(false);
+  expect(plant('roar')).toBeNull();
   until(f, () => warlordOwn(f.fight).loop === 1, 'next loop');
-  expect(plant('roar').glint).toBe(true);
+  const roar = plant('roar');
+  assert.isNotNull(roar);
+  expect(roar.glint).toBe(true);
 });
