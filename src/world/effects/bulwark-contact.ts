@@ -45,9 +45,20 @@ export function bulwarkContact(book: FrameBook, settings: SettingsOf, bodyL: num
       if (ready ? item.state === 'doubleReady' : item.form === 'evolved') {
         sink.picture(rim, x, y, w * 0.78, h * 0.78, turn, 0xffcd83, strength, arc.ax, arc.ay);
       }
-      if (ready || !star || (aimed && side < 0)) continue;
-      const at = x + ux * side * radius * 0.9, height = y + uy * side * radius * 0.9;
-      const k = (2.6 - t) * bodyL / star.wL;
+      if (ready || (aimed && side < 0)) continue;
+      // Only the light contracts. Keep the shield clear of the raised wing
+      // and strike its outside edge, even as the rider moves away.
+      const brace = bodyL * (CHARGE_SHIELD.at + 0.35);
+      if (aimed) {
+        const name = item.form === 'evolved' ? 'rider/evolved_aegis_of_the_last_keep' : 'rider/iron_bulwark';
+        const size = bodyL * 2;
+        sink.picture(name, x + ux * brace, y + uy * brace, size, size,
+          angle - (ux < 0 ? Math.PI : 0), 0xffffff, strength, 0.5, 0.5);
+      }
+      if (!star) continue;
+      const distance = aimed ? brace + bodyL * 0.42 : side * radius * 0.9;
+      const at = x + ux * distance, height = y + uy * distance;
+      const k = (aimed ? 1.45 - t * 0.6 : 2.6 - t) * bodyL / star.wL;
       const light = strength * (1 - t);
       sink.picture(spark, at, height, star.wL * k, star.hL * k, turn, 0xffdda4, paintUnder(strength, light, flare), star.ax, star.ay);
       if (flare > 0) sink.picture(spark, at, height, star.wL * k, star.hL * k, turn, 0xffdda4, light * flare, star.ax, star.ay, true);

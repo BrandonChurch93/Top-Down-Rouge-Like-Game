@@ -111,7 +111,7 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
 // Local to one level view. A frame is dressed once, never once per draw or
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
-  private readonly bells = new Map<string, { image: HTMLImageElement; texture?: Texture }>();
+  private readonly items = new Map<string, { image: HTMLImageElement; texture?: Texture }>();
   private starter: string | undefined;
   private drop: ReturnType<typeof loadDrop>;
   private helmet: ReturnType<typeof loadPlate>;
@@ -134,19 +134,19 @@ export class RiderOutfit {
     this.fabric = fabric;
   }
 
-  warmBell(id: 'thunder_bell' | 'evolved_doom_bell'): void {
+  warmItem(id: 'thunder_bell' | 'evolved_doom_bell' | 'iron_bulwark' | 'evolved_aegis_of_the_last_keep'): void {
     const name = 'rider/' + id;
-    if (this.bells.has(name) || typeof Image === 'undefined') return;
+    if (this.items.has(name) || typeof Image === 'undefined') return;
     const image = new Image();
-    this.bells.set(name, { image });
+    this.items.set(name, { image });
     image.src = 'assets/items/' + id + '.webp';
   }
 
   frame(name: string, original: Texture | null): Texture | null {
-    if (name === 'rider/thunder_bell' || name === 'rider/evolved_doom_bell') {
-      const bell = this.bells.get(name);
-      if (!bell?.image.complete || !bell.image.naturalWidth) return null;
-      return bell.texture ??= new Texture({ source: new ImageSource({ resource: bell.image }), label: name });
+    const item = this.items.get(name);
+    if (item) {
+      if (!item.image.complete || !item.image.naturalWidth) return null;
+      return item.texture ??= new Texture({ source: new ImageSource({ resource: item.image }), label: name });
     }
     // Virtual cuts share the base sheet and its lifetime. Cache them like
     // armour so neither turning nor thrusting reads back pixels per frame.
@@ -230,8 +230,8 @@ export class RiderOutfit {
   }
 
   clear(): void {
-    for (const bell of this.bells.values()) bell.texture?.source.unload();
-    this.bells.clear();
+    for (const item of this.items.values()) item.texture?.source.unload();
+    this.items.clear();
     this.clearClothes();
   }
 
