@@ -1054,7 +1054,7 @@
       "hold": "run"
     },
     "banner.danger.tall": {
-      "file": "kit/banner.danger.tall.png",
+      "file": "kit/banner.danger.tall.webp",
       "size": [
         715,
         240
@@ -1825,7 +1825,7 @@
       "hold": "menus"
     },
     "button.disabled": {
-      "file": "kit/button.disabled.png",
+      "file": "kit/button.disabled.webp",
       "size": [
         2048,
         210
@@ -2148,7 +2148,7 @@
       "hold": "run"
     },
     "button.iron": {
-      "file": "kit/button.iron.png",
+      "file": "kit/button.iron.webp",
       "size": [
         1500,
         156
@@ -2526,7 +2526,7 @@
       "hold": "run"
     },
     "button.warn": {
-      "file": "kit/button.iron.png",
+      "file": "kit/button.iron.webp",
       "size": [
         1500,
         156
@@ -7519,7 +7519,7 @@
       "hold": "run"
     },
     "pill.dark.plain.h160": {
-      "file": "kit/pill.dark.plain.h160.png",
+      "file": "kit/pill.dark.plain.h160.webp",
       "size": [
         594,
         432
@@ -8073,7 +8073,7 @@
       "hold": "menus"
     },
     "plate.lesson": {
-      "file": "kit/plate.lesson.png",
+      "file": "kit/plate.lesson.webp",
       "size": [
         1189,
         133
@@ -9687,7 +9687,7 @@
       "hold": "run"
     },
     "strip.parchment": {
-      "file": "kit/strip.parchment.png",
+      "file": "kit/strip.parchment.webp",
       "size": [
         758,
         261
@@ -10227,7 +10227,7 @@
       "hold": "over"
     },
     "well.art": {
-      "file": "kit/well.art.png",
+      "file": "kit/well.art.webp",
       "size": [
         564,
         540
@@ -10341,7 +10341,7 @@
       "hold": "run"
     },
     "well.art.field": {
-      "file": "kit/well.art.png",
+      "file": "kit/well.art.webp",
       "size": [
         564,
         540
