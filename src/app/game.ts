@@ -1288,7 +1288,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
         if (!titleMenusDeferred) void kit.rest?.();
-        world.common();
+        world.common(!driven && !resume && core.screen().id === 'title' && saves?.account().rides === 0);
       }
       barsOwed = true;
       firstUp();
@@ -1387,7 +1387,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     loadingThumbs.clear();
     const start = core.wantedStart();
     // Resume can carry the original firstRun bit too; only Title Ride starts empty.
-    const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true;
+    const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
+      start.loadout.mount === 'mount_destrier';
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
@@ -1428,7 +1429,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           return;
         }
         const layouts = forms.hold(family, pct, true) ?? Promise.resolve(false);
-        [stands, held] = await Promise.all([world.ask(level, layouts), layouts]);
+        [stands, held] = await Promise.all([world.ask(level, layouts, opening), layouts]);
       }
     });
     pending.add(asked);

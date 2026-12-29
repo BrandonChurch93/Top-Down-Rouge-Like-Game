@@ -107,7 +107,7 @@ export interface WorldDoor {
    * pack stands, false when it did not load; it never throws. Absent on a door that asks at its install, as
    * before the word: nothing is called then.
    */
-  common?(): Promise<boolean>;
+  common?(starter?: boolean): Promise<boolean>;
   /**
    * The files a level's `enter` asks of the net and how many of them have answered (asked of the sheets builder
    * Dec 5, 2026, 9:08 PM MT, for the mark of a press that starts a level, src/ui/press-taken.ts: "each
@@ -338,6 +338,7 @@ export class WorldBoot {
   private readonly door: WorldDoor;
   private level: string | null = null;
   private waiting: Promise<boolean> | null = null;
+  private openingPress = false;
   /** The presses sharing this enter also share its one silent retry, not their other waits. */
   private checking: { entry: Promise<boolean>; answer: Promise<boolean> } | null = null;
   private stands = false;
@@ -403,7 +404,7 @@ export class WorldBoot {
    * and when its first screen stands where it goes by the clock (src/app/game.ts). Nothing is waited for and
    * nothing is thrown; a door without the word asked at its install.
    */
-  common(): void { void this.door.common?.().catch(() => false); }
+  common(starter = false): void { void this.door.common?.(starter).catch(() => false); }
 
   /**
    * THE LAND A PLAYER IS LIKELY TO RIDE FIRST IS ASKED OF THE NET BEFORE THE PRESS (the lead's ruling of Dec 6,
@@ -655,6 +656,10 @@ export class WorldBoot {
    * enter may read the missing packs or leave them: even the same level may have been entered anew.
    */
   private checkLand(level: string, opening: boolean) {
+    // An imported save or another launch may replace a cancelled Title
+    // press before the next picture disposes of its shortened entry.
+    if (this.openingPress && !opening && this.level === level) this.drop();
+    this.openingPress = opening;
     const entry = this.enter(level, null, opening);
     if (this.checking?.entry === entry) return this.checking;
     const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
