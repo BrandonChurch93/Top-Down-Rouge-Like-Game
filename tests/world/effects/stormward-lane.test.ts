@@ -7,6 +7,57 @@ import { ANY, register, unregister } from '../../../src/world/index';
 import { recorder } from '../../scenes/level/run';
 import { fusionRow } from '../../sim/weapons/helper';
 import { made, put, step } from '../../sim/weapons/made_loop';
+import { settingNumber } from '../../../src/data/index';
+
+it('links the first fused trap to a lethal catch, then leaves that contact for the nearest foe', () => {
+  const id = 'stormward_snares', cap = settingNumber('rank_cap');
+  const run = made('LA1.5', { id: 'thunder_bell', rank: cap, form: 'base' });
+  const { state, ctx } = run.sim;
+  state.build.weapons.push({ item: 'iron_snares', form: 'base', rank: cap, since: state.clock.tick, own: {} });
+  const recipe = run.modules.weapons.readyRecipes(state, ctx).find(r => r.into === id)!;
+  run.modules.weapons.applyRecipe(state, ctx, recipe);
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === id)!.painter;
+  register('shape', id, ANY, paint);
+  try {
+    const scene = new SceneModel();
+    const armed = () => state.shapes.find(s => s.weapon === id && s.phase === 'armed')?.shape;
+    for (let i = 0; i < ctx.ticks(5) && !armed(); i++) scene.tick(state, step(run));
+    const trap = armed();
+    if (trap?.kind !== 'circle') throw Error('No new trap');
+    const foe = 'enemy_la1_boar_raider';
+    const caught = put(run, foe, { x: trap.x, y: trap.y - .55 }, .001);
+    const near = put(run, foe, { x: trap.x, y: trap.y - 2.3 }, 100);
+    put(run, foe, { x: trap.x, y: trap.y - 4.1 }, 100);
+    const links: number[][] = [];
+    let death = false;
+    for (let i = 0; i < ctx.ticks(.5); i++) {
+      const events = step(run);
+      scene.tick(state, events);
+      if (events.some(e => e.type === 'enemyKilled' && e.id === caught.id)) death = true;
+      for (const item of scene.list(state, 1)) {
+        if (item.look !== id || item.stateSince !== state.clock.tick) continue;
+        const rec = recorder();
+        paint(asWorldItem(item), { ...rec.sink, now: state.clock.tick });
+        const line = rec.pictures.find(p => p.frame === 'fx-bell/bolt' && p.rot !== 0);
+        if (line) links.push([line.x + line.sy * Math.sin(line.rot), line.y - line.sy * Math.cos(line.rot), line.x, line.y]);
+      }
+      const hit = events.find(e => e.type === 'enemyHit' && e.weapon === id && e.id === near.id);
+      if (hit?.type !== 'enemyHit') continue;
+      expect(death).toBe(true);
+      expect(links).toHaveLength(2);
+      const [snap, jump] = links;
+      expect(snap![0]).toBeCloseTo(trap.x);
+      expect(snap![1]).toBeCloseTo(trap.y);
+      expect(snap![2]).toBeCloseTo(caught.pos.x);
+      expect(snap![3]).toBeCloseTo(caught.pos.y);
+      expect(jump![0]).toBeCloseTo(snap![2]!);
+      expect(jump![1]).toBeCloseTo(snap![3]!);
+      expect(jump!.slice(2)).toEqual([hit.pos.x, hit.pos.y]);
+      return;
+    }
+    throw Error('No jump from the catch');
+  } finally { unregister('shape', id, ANY); }
+});
 
 it('keeps a Stormward jump across the saddle under the knight and Ram warning', () => {
   const id = 'stormward_snares';

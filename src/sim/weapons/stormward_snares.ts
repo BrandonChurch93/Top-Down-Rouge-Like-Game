@@ -51,7 +51,7 @@ const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gon
  * PICK (BALANCE-weapons.md l.1593 gives the strike radius in the setting's words alone; l.1239, "bolts as Bell"): the strike
  * circle and its span are the Bell's (w_bell_strike_radius_L, w_bell_hit_s), sized by Area as the Bell's. To undo: the two names read for the bolt.
  */
-function call(f: Fire, s: Snare, bolts: Bolt[]): void {
+function call(f: Fire, s: Snare, bolts: Bolt[]): Vec | undefined {
   const at: Vec = { x: s.x, y: s.y };
   const sprang = foes(f.state).filter((e) => inCircle(e, s.x, s.y, num('w_snares_trigger_radius_L'))).sort(byNearThenOld(at))[0];
   const spot = sprang ? sprang.pos : at;
@@ -61,6 +61,7 @@ function call(f: Fire, s: Snare, bolts: Bolt[]): void {
     jumps: row(f, 'jumps'), nextAt: f.now + f.ctx.ticks(proseNumber('bell_chain_jump_gap_s')), back: 0, each: 0,
     damage: row(f, 'bolt_damage'), radius: sized(f, num('w_bell_strike_radius_L')), gain: f.d.damageMult, born: f.now, n: nameOf(f),
   });
+  return sprang?.pos;
 }
 
 /** A bolt's strike circle while it is live: its target first, then the others in it, each once. */
