@@ -3,10 +3,18 @@ import { NEUTRAL, REDUCE_MOTION_BIT, SOLID } from './numbers';
 
 const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 
+// The Scarab-Guard keeps its parent attack name on the ridge. Only
+// the bracket is terrain, not the charge lane or fissure itself.
+function ridge(it: WorldItem): boolean {
+  return it.card === RIDGES || (it.mark === 'bracket' &&
+    (it.card === 'Obsidian Lance-Charge, Obsidian Scarab-Guard' ||
+     it.card === 'Horn-Toss Fissure, Obsidian Scarab-Guard'));
+}
+
 // The wind and grit on the standing barrier have transparent gaps. Replace
 // the broken preview underneath with packed sand only while the ridge blocks.
 export function packedRidge(it: WorldItem, sink: WorldSink): boolean {
-  if (it.look !== 'solid' || it.card !== RIDGES || it.shape !== 'capsule' || it.form !== 'live' ||
+  if (it.look !== 'solid' || !ridge(it) || it.shape !== 'capsule' || it.form !== 'live' ||
       it.seen === 'spent' || it.line || it.edges) return false;
   const dx = it.x2 - it.x, dy = it.y2 - it.y;
   const length = Math.hypot(dx, dy), r = it.size;
@@ -30,7 +38,7 @@ export function packedRidge(it: WorldItem, sink: WorldSink): boolean {
 /** Inside the stationary broken bracket only. The two capsule centres,
  * not it.angle (zero on a capsule), are the tips used by ridgeSolid. */
 export function comingRidge(it: WorldItem, sink: WorldSink): void {
-  if (it.kind !== 'warning' || it.look !== 'solid' || it.card !== RIDGES || it.shape !== 'capsule'
+  if (it.kind !== 'warning' || it.look !== 'solid' || !ridge(it) || it.shape !== 'capsule'
     || it.form !== 'tell' || it.seen === 'spent' || it.line || it.edges) return;
   const dx = it.x2 - it.x, dy = it.y2 - it.y;
   const length = Math.hypot(dx, dy), r = it.size;
