@@ -6,9 +6,7 @@
 // gate marks are always on"), l.540 (two gates, at the top and the bottom of the ring). work/CAMERA.md l.41
 // gives them to the app. On main 817cc4b7 no mark was drawn for a gate.
 //
-// THE FORM IS A WORKING LOOK, the screens app builder's PICK of Dec 10, 2026, 2:01 AM MT: the composed boss's
-// marker's backing and guide arrow with the kit's `icon.gate` where the boss's mark stands, the same for a
-// barred and an open gate; drawn from rows the kit holds, nothing new painted, not called finished.
+// Both pins show the gate. Only an open exit adds the coin.
 //
 // The fight is laid on the state by hand at places read from the view, with the Runner's own gates
 // (src/sim/boss/runner.ts, runnerGates) and the data's own radius; the last test rides the first Runner's fight
@@ -165,18 +163,25 @@ describe('O1372: the edge marks of a ring\'s gates, on the HUD-safe border', () 
       }
     }, READS_CARRIED_MS);
 
-    it(`${window}: the Runner's two gates, both beyond the screen: two marks, top and bottom, the same barred and open; at the top below the boss's block, or below the row where the app says so`, () => {
+    it(`${window}: the Runner's two gates stay pinned and only the open exit gains a coin`, () => {
       const both: Ring = (v, r) => ({ x: v.x, y: v.y, r: r + v.w + v.h, locked: true, gates: runnerGates() });
       const { state, lay, form, composed } = withRing(window, both);
       const barred = gateMarks(form, state, lay);
       expect(barred.map((m) => m.name)).toEqual([`${GATE_MARKER}, top`, `${GATE_MARKER}, bottom`]);
+      const coins = (mark: LayoutElement) => mark.children!.filter(c => c.part === 'icon.coin').length;
+      expect(barred.map(coins)).toEqual([0, 0]);
       // The places are the Runner's own two points on the wall.
       const points = runnerGatePoints(state.boss!.ring!);
       expect(gatesToMark(state).map((g) => ({ x: g.x, y: g.y, open: g.open }))).toEqual([{ ...points.top, open: false }, { ...points.bottom, open: false }].map((p) => ({ x: expect.closeTo(p.x, NEAR), y: expect.closeTo(p.y, NEAR), open: p.open })));
       for (const open of ['top', 'bottom'] as const) {
         state.boss!.ring!.gates = runnerGates(open);
         expect(gatesToMark(state).map((g) => g.open), open).toEqual(runnerGates(open).map((g) => g.open));
-        expect(gateMarks(form, state, lay), `${open} open`).toEqual(barred);
+        const marks = gateMarks(form, state, lay);
+        const exit = open === 'top' ? 0 : 1;
+        expect(marks.map(coins)).toEqual(open === 'top' ? [1, 0] : [0, 1]);
+        expect(marks[1 - exit]).toEqual(barred[1 - exit]);
+        expect(marks[exit]!.box).toEqual(barred[exit]!.box);
+        expect(marks[exit]!.children!.filter(c => c.part !== 'icon.coin')).toEqual(barred[exit]!.children);
       }
       // The top border: the view's own strip (the boss's block) with no share given, the row's with the row's share.
       const v = state.view;

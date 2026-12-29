@@ -13,13 +13,8 @@
 // gate"), written by the Runner's own module from the tick of the lock (src/sim/boss/runner.ts). No role is
 // asked: a ring that holds gates has their marks, and today the Runner's alone holds any.
 //
-// PICK, THE FORM, A WORKING LOOK AND NOT A FINISHED ONE (the screens app builder's pick of Dec 10, 2026, 2:01 AM
-// MT; BALANCE-feel.md l.127 and l.405 name the marks and no form, and no composed file holds one): the composed
-// boss's marker (`boss edge marker, right` of boss_warning), its backing and its guide arrow, with the kit's
-// `icon.gate` where the boss's mark stands. The Gold-Thief's chosen exit also carries his coin. Drawn from rows the kit
-// holds (public/assets/ui/kit/register.json, `icon.gate`, the portcullis the Runner's bar shows in its tile:
-// src/ui/layouts/boss_bar/bar_runner_*.json); nothing new is painted. It waits on the look sample. To undo:
-// GATE_PIECE and gateMarkForm.
+// Both pins use the same backing and arrow as the boss marker, with the portcullis from the Runner's bar.
+// Only the gate the Runner is escaping through carries a coin.
 //
 // Pure: the state, the window and the composed form in; the marks out. No Pixi, no page, no clock. The border,
 // the pin and the placing are src/ui/edge-marker.ts's own.
@@ -34,7 +29,7 @@ import type { WindowLayout } from './window-rule';
 export const GATE_MARKER = 'gate edge marker';
 /** The name of the part of a gate's mark that is its picture of a gate. */
 export const GATE_MARK = 'gate mark';
-/** The kit's piece a gate's mark shows: the PICK above. */
+/** The portcullis from the Runner's bar. */
 export const GATE_PIECE = 'icon.gate';
 
 /** A gate of the ring: its place on the wall in L of the ground, its bearing from the ring's centre, and whether it is open. */
@@ -58,10 +53,10 @@ export function gatesToMark(state: State): GatePlace[] {
  * (the one part with a picture of the kit that is neither the backing nor the arrow), which asks the gate's
  * piece in the same box. The composed form is not written on.
  */
-export function gateMarkForm(form: LayoutElement, thiefExit = false): LayoutElement {
+export function gateMarkForm(form: LayoutElement, open = false): LayoutElement {
   const made = structuredClone(form);
   made.children = (made.children ?? []).map((child) => (child.part !== undefined && !isChevronPart(child) ? { ...child, name: GATE_MARK, part: GATE_PIECE } : child));
-  if (thiefExit) {
+  if (open) {
     const box = made.children.find(child => child.name === GATE_MARK)?.box;
     if (box) {
       const [x, y, w, h] = box as [number, number, number, number];
@@ -79,8 +74,7 @@ export function gateMarkForm(form: LayoutElement, thiefExit = false): LayoutElem
  * `form` is the composed boss's marker (src/ui/edge-marker.ts, bossMarkerForm). `stripShare` as entryChevrons
  * takes it: the top row's share of the window's height where no boss's block stands on the screen; with none
  * given the border is laid from the view's own strip (the boss's block), as the boss's marker's is.
- * Both pins can be visible throughout the Smuggler's, Gold-Thief's or Tithe-Rider's last run. Badge the unbarred
- * one before placing it so the coin turns with the gate, clear of the guide arrow.
+ * Badge the unbarred gate before placement so the coin turns with the gate, clear of the guide arrow.
  */
 export function gateMarks(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const gates = gatesToMark(state);
@@ -91,9 +85,7 @@ export function gateMarks(form: LayoutElement, state: State, lay: WindowLayout, 
   for (const gate of gates) {
     const pin = pinOnBorder(safe, gate);
     if (pin === null) continue;
-    const level = state.meta.start.level;
-    const chosen = gate.open && (level.startsWith('LA3.') || level.startsWith('LA4.') || level.startsWith('LA6.'));
-    out.push(place(gateMarkForm(form, chosen), `${GATE_MARKER}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe));
+    out.push(place(gateMarkForm(form, gate.open), `${GATE_MARKER}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe));
   }
   return out;
 }
