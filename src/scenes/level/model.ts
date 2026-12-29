@@ -3896,6 +3896,13 @@ export class SceneModel {
       stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     const met = this.metNumbers;
+    // A phone-sized sweep can fill more than a whole stack across the knight.
+    // Open a lane for the mount before stacking, not on every frame of the rise:
+    // the offset then follows the struck body without flipping sides as it moves.
+    const crowded = state.meta.capRow.name === 'phone' && count + born.length > NUMBER_STEPS_MOST + 1;
+    const rider = state.rider.pos;
+    const gap = crowded ? Math.max(clear, NUMBER_CLEAR_PX * pointL) : 0;
+    const sideSpace = Math.max(clear, gap);
     for (const fx of born) {
       // Let go already (the cap of the marks, add()): nothing to lay.
       if (!this.effects.includes(fx)) continue;
@@ -3918,6 +3925,15 @@ export class SceneModel {
       const ownY = fx.y;
       const ownPx = fx.px;
       const ownPy = fx.py;
+      if (crowded && ownY + box.y1 > rider.y - MOUNT_HALF_LENGTH_L &&
+          ownY + box.y0 - rises < rider.y + this.riderR) {
+        const dx = ownX - rider.x;
+        const lane = MOUNT_HALF_LENGTH_L + (box.x1 - box.x0) / 2 + clear;
+        // Taper the shift so neighbouring labels don't all land on the same edge.
+        const shift = Math.max(0, lane - Math.abs(dx) / 3);
+        fx.ox = dx < 0 ? -shift : shift;
+      }
+      const ownOffset = fx.ox;
       for (;;) {
         const x = fx.x + fx.ox;
         const y = held(x, fx.y + fx.oy, box);
@@ -3934,7 +3950,7 @@ export class SceneModel {
         let under: StoodNumber | null = null;
         for (let i = 0; i < count; i++) {
           const s = stood[i]!;
-          if (s.gone || !(x0 < s.x1 - STACK_EPS && s.x0 < x1 - STACK_EPS && y0 < s.y1 - STACK_EPS && s.y0 < y1 - STACK_EPS)) continue;
+          if (s.gone || !(x0 < s.x1 + gap - STACK_EPS && s.x0 < x1 + gap - STACK_EPS && y0 < s.y1 - STACK_EPS && s.y0 < y1 - STACK_EPS)) continue;
           if (!met.includes(s)) met.push(s);
           if (!any || s.y0 > top) { top = s.y0; under = s; }
           if (!any || s.x1 > outRight) outRight = s.x1;
@@ -3976,7 +3992,7 @@ export class SceneModel {
           }
           out.gone = true;
           this.effects.splice(this.effects.indexOf(out.fx), 1);
-          fx.ox = 0;
+          fx.ox = ownOffset;
           fx.oy = 0;
           fx.x = ownX;
           fx.y = ownY;
@@ -3992,8 +4008,8 @@ export class SceneModel {
           fx.oy = y + up - fx.y;
         } else {
           // The side is taken once for a number: a second step beside goes on the same way, never back.
-          if (side === 0) side = outRight + clear + (x1 - x0) > right ? -1 : 1;
-          fx.ox += side > 0 ? outRight + clear - x0 : outLeft - clear - x1;
+          if (side === 0) side = outRight + sideSpace + (x1 - x0) > right ? -1 : 1;
+          fx.ox += side > 0 ? outRight + sideSpace - x0 : outLeft - sideSpace - x1;
         }
         // From here it stands by the number it stepped clear of: at that one's place, by the room it has.
         if (under && under.fx !== fx) {
