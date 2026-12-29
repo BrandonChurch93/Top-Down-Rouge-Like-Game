@@ -214,21 +214,49 @@ function firstCuts(json: PackJson, group: string, keys: readonly string[]): bool
 function hasStandard(json: PackJson): boolean {
   return firstCuts(json, STANDARD_PART, ['stand-1', 'dreadstand-1', 'lie-1', 'dreadlie-1']);
 }
-// Only detach a giant's own group. Its matching field painting has to
-// arrive with the land itself, never on another optional sheet.
-function fieldGiant(json: PackJson, group: string): boolean {
+function residentField(json: PackJson, look: string): boolean {
+  const frame = json.frames[`field-${json.pack}/${look}`];
+  const sheet = frame && json.sheets[frame.sheet];
+  return !!sheet && sheet.group === undefined && frame.w > 0 && frame.h > 0;
+}
+// Ranks and lord finales replace poses, not roster entries. Only stream a
+// whole group when every body it paints already stands on the base sheet.
+function fieldPoses(json: PackJson, group: string, part: string): boolean {
+  const field = 'field-' + json.pack;
+  const finale = group === 'lord-finale';
+  const expected = finale ? 'finale-' + json.pack : field + group.slice('field'.length);
+  if (part !== expected || json.looks.some(row => row.part === part)) return false;
+  const slots = json.groups?.[group]?.sheets;
+  if (!slots?.length || !slots.every(i => json.sheets[i]?.group === group) ||
+      json.sheets.some((s, i) => s.group === group && !slots.includes(i))) return false;
+  const names = framesOfGroup(json, group);
+  return names.length > 0 && names.every(name => {
+    if (group === 'field-dread' && /^field-la3-dread\/ferry_shelf_(top|mid|low)$/.test(name))
+      return json.pack === 'la3' && residentField(json, 'ferry_jar');
+    const opening = finale && name.startsWith(field + '/');
+    const prefix = (opening ? field : part) + '/';
+    if (!name.startsWith(prefix + 'enemy_' + json.pack + '_')) return false;
+    const pose = name.slice(prefix.length);
+    if (finale) {
+      const suffix = opening ? /(?:_phase[23])?_open$/ : /_k[1-6]$/;
+      return suffix.test(pose) && residentField(json, pose.replace(suffix, ''));
+    }
+    return residentField(json, pose.replace(/_(stride|tell|strike|open|fall)$/, ''));
+  });
+}
+function fieldStream(json: PackJson, group: string): boolean {
   const parts = json.groups?.[group]?.parts;
-  if (!/^la[2-8]$/.test(json.pack) || parts?.length !== 1 || parts[0] !== group) return false;
+  if (!/^la[2-8]$/.test(json.pack) || parts?.length !== 1) return false;
+  if (FIELD_POSES.has(group)) return fieldPoses(json, group, parts[0]!);
+  if (parts[0] !== group) return false;
   const rows = json.looks.filter(row => row.part === group);
   return rows.length > 0 && rows.every(({ kind, form, look }) => {
     if (kind !== 'enemy' || form !== 'giant' || !look.startsWith(`enemy_${json.pack}_giant_`)) return false;
-    const frame = json.frames[`field-${json.pack}/${giantBase(look)}`];
-    const sheet = frame && json.sheets[frame.sheet];
-    return !!sheet && sheet.group === undefined && frame.w > 0 && frame.h > 0;
+    return residentField(json, giantBase(look));
   });
 }
 function liveBody(json: PackJson, level: string, group: string): boolean {
-  if (json.pack !== 'la1') return fieldGiant(json, group);
+  if (json.pack !== 'la1') return fieldStream(json, group);
   // Vane's level keeps its own two-stage load and release order.
   return level === 'LA1.1' ? LATER_KEEP.includes(group) : /^LA1\.[2-9]$/.test(level) &&
     (BACKED_KEEP.has(group) || (group === STANDARD_PART && hasStandard(json)));
@@ -379,9 +407,9 @@ function ask(o: Owed, live?: LiveSheets): Promise<void> | void {
       // A failed decode of the first ride's warm bytes needs a fresh file.
       here.loaded.forget(o.group);
     }
-    // A failed Title preload or scheduled giant retries on the first step.
+    // A failed Title preload or scheduled field group retries on the first step.
     // A miss once play has begun uses the same backoff as the other FX.
-    const preloadMiss = live?.tick === 0 && (STARTER_FX.has(o.group) || fieldGiant(here.loaded.json, o.group));
+    const preloadMiss = live?.tick === 0 && (STARTER_FX.has(o.group) || fieldStream(here.loaded.json, o.group));
     if (!preloadMiss) o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     // Visibility is a bad retry clock for off-screen arrivals. Retry on
     // the live field, even if the next enemy hasn't been drawn once.
