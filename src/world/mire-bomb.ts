@@ -5,10 +5,14 @@ import { FALSE_MOORINGS_KEY } from '../sim/boss/bombardier-la3';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
 import { fuseCard } from './marks/numbers';
+import { frameInfo } from './sheets/pack';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'until'> & { readonly kind: string };
 const edge = 0x161312, bronze = 0x996437, brass = 0xe4bc72;
 const glass = 0x405543, gas = 0xb3de4c, glint = 0xf4ffce;
+const bottle = 'field-la3/ferry_jar', skin = 'field-la3/ferry_skin';
+const shelves = ['field-la3-dread/ferry_shelf_top', 'field-la3-dread/ferry_shelf_mid',
+  'field-la3-dread/ferry_shelf_low'] as const;
 
 // Both 196 x 320 opening cuts carry the rack above the shoulder. The
 // pressure goes up from the lids; no new danger mark under the Ferryman.
@@ -43,15 +47,16 @@ function jar(s: WorldSink, x: number, y: number, r: number, angle: number, lid: 
     s.add(shape, x + a*u - b*v, y + a*v + b*u, w*r, h*r, angle + tilt, colour, 1);
   }
   part('disc', 0, 0, .87, .93, edge);
-  part('box', 0, .37, 1.66, .98, edge);
-  part('box', 0, -.81, .94, .61, edge);
-  part('disc', 0, 0, .74, .79, glass);
-  part('box', 0, .34, 1.41, .78, glass);
-  part('disc', 0, .17, .6, .51, 0x7da134);
-  part('disc', -.05, .23, .49, .4, gas);
-  part('disc', .23, -.4, .14, .14, gas);
-  part('disc', -.39, -.31, .11, .27, glint, .46);
-  part('disc', -.27, .15, .1, .1, glint);
+  if (frameInfo(bottle)) {
+    // Straighten the rack's sloping strap into the foot of the loose jar.
+    s.picture(bottle, x, y, 1.76*r, 1.85*r, angle - .29, 0xffffff, 1, .5, .5);
+    part('disc', -.04, .29, .38, .24, gas);
+    part('disc', -.23, .19, .1, .09, glint);
+  } else {
+    part('disc', 0, 0, .74, .79, glass);
+    part('disc', -.05, .23, .49, .4, gas);
+    part('disc', -.39, -.31, .11, .27, glint, .46);
+  }
   part('box', 0, .78, 1.53, .16, bronze);
   part('box', -.3, .74, .66, .07, brass);
   part('box', 0, -1.04, 1.22, .43, edge, lid);
@@ -67,9 +72,15 @@ function bladder(s: WorldSink, x: number, y: number, r: number, turn: number): v
   s.add('tri', x + u*r, y + v*tall, r*.54, r*.54, turn + Math.PI/2, edge, 1);
   s.add('tri', x + u*r, y + v*tall, r*.4, r*.35, turn + Math.PI/2, brass, 1);
   s.add('disc', x, y, r, tall, 0, edge, 1);
-  s.add('disc', x, y, r*.91, tall*.91, 0, 0x76502d, 1);
-  s.add('disc', x - .1*r, y - .1*tall, r*.73, tall*.72, 0, 0x919434, 1);
-  s.add('disc', x - .17*r, y - .22*tall, r*.5, tall*.51, 0, gas, 1);
+  if (frameInfo(skin)) {
+    // The tied hide on the Ferryman's belt travels with the knot, not the shadow.
+    s.picture(skin, x, y, 1.64*r, 1.72*tall, turn - .32, 0xffffff, 1, .5, .5);
+    s.add('disc', x, y, r*.81, tall*.81, 0, gas, .38);
+  } else {
+    s.add('disc', x, y, r*.91, tall*.91, 0, 0x76502d, 1);
+    s.add('disc', x - .1*r, y - .1*tall, r*.73, tall*.72, 0, 0x919434, 1);
+    s.add('disc', x - .17*r, y - .22*tall, r*.5, tall*.51, 0, gas, 1);
+  }
   s.add('disc', x, y, r*.3, tall*.91, turn, 0x493223, 1);
   s.add('disc', x, y, r*.19, tall*.89, turn, bronze, 1);
   for (const d of [-.5, 0, .5]) s.add('box', x + u*r*d, y + v*tall*d, r*.51, r*.1, turn - .18, brass, 1);
@@ -91,6 +102,12 @@ function cage(s: WorldSink, x: number, y: number, r: number, t: number, until?: 
   s.add('box', x, y - 1.15*r, 1.68*r, 2.4*r, 0, edge, 1);
   for (let row = 0; row < 3; row++) {
     const cy = y - (1.9 - row*.73)*r;
+    const shelf = shelves[row]!;
+    if (frameInfo(shelf)) {
+      // Each pair is a separate cut so a spent fuse darkens its own glass only.
+      s.picture(shelf, x, cy, 1.53*r, .79*r, -.16, row < spent ? 0x45453e : 0xffffff, 1, .5, .5);
+      continue;
+    }
     for (const side of [-1, 1]) {
       const cx = x + side*.365*r;
       s.add('box', cx, cy, .53*r, .54*r, 0, glass, 1);
