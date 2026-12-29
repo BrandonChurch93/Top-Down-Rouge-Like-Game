@@ -15,6 +15,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { firstRide } from './g2/ride';
 import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
@@ -412,7 +413,9 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     fresh: MOUNTS.filter(m => account.fresh?.includes(m.id)).map(m => m.id),
     ...(was?.tagged ? { tagged: was.tagged } : {}),
     mount: account.loadout?.mount ?? null,
-    ...(account.loadout?.starter ? { starter: account.loadout.starter } : {}),
+    // Without a saved selection the mount painting carries a lance, not
+    // the starter Loadout will actually put in the rider's hand.
+    starter: account.loadout?.starter ?? firstRide().starter,
     picked: was?.picked ?? null,
     cloth: account.look[kindOf(CLOTH_TAB ?? '') ?? ''] ?? null,
     ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),

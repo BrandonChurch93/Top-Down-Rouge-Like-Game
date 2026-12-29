@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { RIDE_OUT, type LoadoutView } from '../../src/ui/binders/loadout';
-import { EQUIP, mountControl } from '../../src/ui/binders/stable';
+import { EQUIP, mountControl, type StableView } from '../../src/ui/binders/stable';
 import { quietField, SEED, windowOf } from './helpers';
 import { browser, turn } from './save/web';
 
@@ -65,9 +65,11 @@ it('freezing on Stable Equip keeps the chosen mount in the next tab’s loadout 
   });
   const options = { window: windowOf('wide'), seed: SEED, modules: quietField };
   const core = createCore({ ...options, saves });
-  for (const id of ['menu.title.main_menu', 'menu.main.stable', mountControl(mount), EQUIP]) {
+  for (const id of ['menu.title.main_menu', 'menu.main.stable', mountControl(mount)]) {
     expect(core.act(id), id).not.toBe('none');
   }
+  const previewStarter = (core.view() as StableView).starter;
+  expect(core.act(EQUIP)).not.toBe('none');
   tab.freeze();
   await turn();
   const disk = new Map(store);
@@ -83,4 +85,5 @@ it('freezing on Stable Equip keeps the chosen mount in the next tab’s loadout 
   const selected = (next.view() as LoadoutView).mount;
   expect(next.act(RIDE_OUT)).not.toBe('none');
   expect([selected, next.state()!.meta.start.loadout.mount]).toEqual([mount, mount]);
+  expect(previewStarter).toBe(next.state()!.meta.start.loadout.starter);
 });
