@@ -691,6 +691,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
     || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || (spareLooks.has(address) && pages?.() === 'loadout')
+    // Loadout already has the mounted painting and worn name. Ride Out
+    // prepares its own helm; don't join the menu portrait or rider overlay.
+    || (behind && address.startsWith('assets/outfit/loadout/armour_') && pages?.() === 'loadout')
     || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
