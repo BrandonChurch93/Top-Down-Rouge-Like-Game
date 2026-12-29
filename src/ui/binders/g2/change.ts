@@ -44,7 +44,11 @@ export function change(account: Kept, deed: Deed): Kept | null {
   }
   if (deed.type === DEED.equipLook) {
     const kind = text(deed, 'kind'), look = text(deed, 'look');
-    return kind === null || look === null ? null : { ...account, look: { ...account.look, [kind]: look } };
+    if (kind === null || look === null) return null;
+    const worn = { ...account, look: { ...account.look, [kind]: look } };
+    // An earned look can be equipped in Outfitter without visiting its Store tile.
+    if (worn.fresh?.includes(look)) worn.fresh = worn.fresh.filter((id) => id !== look);
+    return worn;
   }
   if (deed.type === DEED.equipMount) {
     const mount = text(deed, 'mount');
