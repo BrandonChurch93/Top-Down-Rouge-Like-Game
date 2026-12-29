@@ -47,12 +47,15 @@ export class HeardSession extends SoundSession {
     if (!(tracks instanceof LocalTracks)) return moves;
     // The fallback alone cannot tell an ordinary lord from the Archon.
     // Remember the original request, but never replay the ring's effects.
-    if (tracks.pending && moves.end.includes(tracks.pending.fallback)) tracks.pending = undefined;
+    const pending = tracks.pending;
+    if (pending && (moves.end.includes(pending.fallback) || moves.end.includes(pending.id))) tracks.pending = undefined;
     for (const [id, fallback] of alternatives) {
-      if (!moves.fire.includes(fallback)) continue;
-      tracks.pending = signals.some(signal => cuesOf(signal).includes(id)) ? {
+      // A file present at ring lock can still fail its first decode.
+      const exact = moves.fire.includes(id);
+      if (!exact && !moves.fire.includes(fallback)) continue;
+      tracks.pending = exact || signals.some(signal => cuesOf(signal).includes(id)) ? {
         id, fallback,
-        activate: () => this.take({ end: [fallback], fire: [id], cut: [], low: [] }),
+        switchTo: track => this.take({ end: [track === id ? fallback : id], fire: [track], cut: [], low: [] }),
       } : undefined;
     }
     return moves;
