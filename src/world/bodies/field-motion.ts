@@ -5,6 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
+import { owlLanding } from './dive-la2';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace } from './vulnerable-la8';
 import { duchessHem } from '../glade-bomb';
@@ -703,6 +704,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       sink.add('diamond', cx, cy, span * .76, radius * .077, tangent, 0xffedbf, .95);
     }
   }
+  if (regular && item.look === 'enemy_la2_night_owlkin') owlLanding(item, sink, elapsed, duration);
   // Rookery helpers spend their landing disk on a hit just like wave moths.
   if (item.look === 'enemy_la7_gorget_moth' && (regular || (item.form === 'helper' && reinforcement)))
     mothDust(item, sink, elapsed, duration);

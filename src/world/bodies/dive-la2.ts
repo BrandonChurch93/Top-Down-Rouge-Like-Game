@@ -4,6 +4,26 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { wingBeat } from './wing-clock';
 
+const touchdown = ticksOf(behaviourAttackNumber('Dive, Flier', 'descent_s'));
+
+// A hit consumes the disk before the ground pass. Keep one low kick at
+// the painted feet for the live beat, not a lingering second hazard.
+export function owlLanding(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
+  if (item.card !== 'Dive, Flier' || item.state !== 'strike' ||
+      elapsed < touchdown || elapsed >= duration) return;
+  const t = (elapsed - touchdown) / (duration - touchdown);
+  const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+  const alpha = 1 - t * t;
+  for (const side of [-1, 1]) {
+    const x = item.x + side * (.48 + .14 * spread);
+    sink.picture('fx-steel/dust-1', x, item.y, side * .56, .22 - .08 * spread,
+      -.08 * side, 0xffe2a9, alpha, .5, .5);
+    sink.picture(side < 0 ? 'floor-la2/leaf_4' : 'floor-la2/leaf_7',
+      x + side * .12, item.y - .08 - .09 * spread, .19, .19,
+      side * (.6 + spread), 0xffffff, alpha, .5, .5);
+  }
+}
+
 function ease(t: number) {
   const k = Math.max(0, Math.min(1, t));
   return k*k*(3-2*k);
