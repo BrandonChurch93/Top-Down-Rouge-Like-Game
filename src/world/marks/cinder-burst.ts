@@ -1,5 +1,9 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
+const palm = 'field-la6/enemy_la6_brimstone_warlock_tell';
 const iron = 0x210e20, crimson = 0xde1647, flare = 0xff5681, pearl = 0xfff2df;
 
 // The same eight iron points gather around the spent orb before they fly
@@ -16,12 +20,21 @@ export function cinderBurst(sink: WorldSink, x: number, y: number, r: number, t:
   const spread = t * (2 - t);
   spokes(sink, x, y, r, .17 + .22*spread, .57 + .22*spread, .19 - .07*spread);
 
-  // Same offset crimson crescents and bright kernel as the flying orb,
-  // contracting as the spokes separate rather than leaving a fire pool.
+  // Contract the flying orb as the spokes separate. Pictures bypass
+  // ground cuts, so keep the clipped crescents where a wall crosses it.
   const core = (.34 - .17*spread)*r;
   const disc = (size: number, colour: number, u = 0, v = 0) =>
     sink.add('disc', x + u*core, y + v*core, size*core, size*core, 0, colour, 1);
   disc(1, iron);
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(palm);
+  const half = .7 * core;
+  if (out.part && art && art.w === 319 && art.h === 250 && !cutting(sink, x, y, half)) {
+    const scale = half / 20;
+    out.part(palm, x, y, art.w * scale, art.h * scale, 0, 0xffffff, 1,
+      294 / art.w, 53 / art.h, false, x - half, y - half, x + half, y + half);
+    return;
+  }
   disc(.86, crimson);
   disc(.69, 0x490d2e, -.09, .08);
   disc(.55, flare, .04, -.04);
