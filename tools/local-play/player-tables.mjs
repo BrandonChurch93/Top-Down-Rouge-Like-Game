@@ -15,7 +15,8 @@ export function playerTables() {
     enforce: 'pre',
     transform(code, id) {
       const data = /\/src\/data\/([^/]+)\.json$/.exec(id);
-      if (!tables.has(data?.[1]) && !id.endsWith('/src/ui/part-edges.json') &&
+      if (!tables.has(data?.[1]) && !id.endsWith('/src/data/plan-tables/SCREENS-menus.json') &&
+          !id.endsWith('/src/data/ui/kit_parts.json') && !id.endsWith('/src/ui/part-edges.json') &&
           !id.endsWith('/public/assets/ui/kit/register.json')) return;
       // Receive the player's already narrowed first-run, kit and cue data
       // before Vite turns JSON into JS. Never reload the full disk versions.
