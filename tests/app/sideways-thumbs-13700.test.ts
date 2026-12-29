@@ -150,6 +150,10 @@ it('takes fresh drags during Ride Out loading into the first field step', async 
     if (c.asking() || game.world().entering) await game.draw();
     frame();
   }
+  // The old rider's finger still rests on the glass while another finger
+  // retries. Its last direction must not occupy the new ride's stick.
+  send('down', 8, [145, 300]); send('move', 8, [64, 300]); frame();
+  expect(c.state()!.rider.steer.x).toBeLessThan(0);
   toDefeat(c);
   await saves.retry();
   await tap('run.result.retry');
@@ -168,6 +172,8 @@ it('takes fresh drags during Ride Out loading into the first field step', async 
   expect(LIVE_SCREENS).toContain(c.screen().id);
   expect(s.clock.tick).toBe(1);
   expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  send('up', 8, [64, 300]); frame();
+  expect(s.rider.steer.x).toBeGreaterThan(0);
   send('up', 10, [231, 300]); send('up', 11, [725, 242]); frame();
   expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
   send('up', 12, [635, 343]);
