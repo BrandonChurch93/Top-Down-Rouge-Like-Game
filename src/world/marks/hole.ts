@@ -22,7 +22,7 @@ import type { WorldItem, WorldShape, WorldSink } from '../../contracts/world';
 import { laneFrame, type Bands, type Card, type Lay } from './shapes';
 
 /** The hole's rectangle: its middle, the way of its length, half its length and half its width. */
-export interface Hole { readonly x: number; readonly y: number; readonly ux: number; readonly uy: number; readonly half: number; readonly wide: number }
+export interface Hole { readonly x: number; readonly y: number; readonly ux: number; readonly uy: number; readonly half: number; readonly wide: number; readonly shelter?: boolean }
 
 /**
  * The hole of an item, or null where it has none that cuts: no word, a hole with no length or no width (the
@@ -38,7 +38,8 @@ export function holeOf(it: WorldItem): Hole | null {
   const ux = Math.cos(b.angle);
   const uy = Math.sin(b.angle);
   if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(ux) || !Number.isFinite(uy) || !Number.isFinite(b.size) || !Number.isFinite(b.size2)) return null;
-  return { x, y, ux, uy, half: b.size2, wide: b.size };
+  const box = { x, y, ux, uy, half: b.size2, wide: b.size };
+  return it.card === 'B3' && it.mark === 'ticks' && it.seen !== 'spent' ? { ...box, shelter: true } : box;
 }
 
 /**
@@ -843,6 +844,13 @@ export function sideLines(lay: Lay, hole: Hole, card: Card, grown: number, wide:
     const sy = hole.y + hole.ux * hole.wide * s;
     const lx = hole.x - hole.uy * (hole.wide - across / 2) * s;
     const ly = hole.y + hole.ux * (hole.wide - across / 2) * s;
+    // The Boggart checks the rider when the wave reaches the stone.
+    // Keep the full refuge visible even before the live band gets there
+    // and where the ordinary escape wedge overlaps one of its sides.
+    if (hole.shelter) {
+      lay('box', lx, ly, 2 * hole.half, across, rot);
+      continue;
+    }
     const inside = (t: number): boolean => away(card, sx + hole.ux * t, sy + hole.uy * t) <= grown;
     const edge = (a: number, b: number): number => {
       // `a` lies in the paint and `b` outside it, or the other way: where the paint ends between them.
