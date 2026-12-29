@@ -36,6 +36,7 @@ import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { lockLance } from '../../world/bodies/big/axis-lancer';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
+import { cutLooseOf } from '../../world/cut-loose';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
 import { ACID_BACKWASH, ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksman-la3';
@@ -1390,6 +1391,8 @@ export class SceneModel {
   private readonly boltPaths = new BoltPaths();
   /** The bodies that left through a gate and are drawn on (gate-leaving.ts; O1082). */
   private readonly gateLeavers = new GateLeavers();
+  // The gate fade and fallen sled outlive the role that released the team.
+  private unhitchedSled: number | undefined;
   /**
    * The bodies a fight named as its boss in the stronger form (pictureOf; kit/REQUESTS.md R164): each one's
    * id from the first tick the scene saw its fight say so (tick), kept until the model is made anew (reset),
@@ -1692,6 +1695,7 @@ export class SceneModel {
     this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
+    this.unhitchedSled = undefined;
     this.strongerSeen.clear();
     this.riderFlashUntil = 0;
     this.worldTickSeen = -1;
@@ -2505,6 +2509,10 @@ export class SceneModel {
     if (lobRelease) this.kegRings.get(lobRelease.id)!.pawSide = this.sideOf(lobRelease.owner);
     // The bodies that left through a gate (gate-leaving.ts): after the tick's events and the bodies' moments.
     this.gateLeavers.tick(state, this.sideOf);
+    if (state.boss?.own['runner.la5']) {
+      const pose = cutLooseOf(state, state.boss.enemyId);
+      if (pose && pose.phase !== 'raise') this.unhitchedSled = state.boss.enemyId;
+    }
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
       this.ringSeen = null;
       this.ringDiedAt = -1;
@@ -6209,6 +6217,7 @@ export class SceneModel {
           g.body === 'enemy_la7_hob_horse_thief'))
         it.flags |= FLAG.reduceMotion;
       it.picture = this.pictureOf(g.tougher, g.id, fight);
+      if (g.id === this.unhitchedSled) it.cutLoose = { phase: 'pole', t: 0 };
       it.t = g.far > 0 ? clamp01(lerp(g.goneBefore, g.gone, a) / g.far) : 1;
       it.thins = it.t;
     }
@@ -6241,6 +6250,7 @@ export class SceneModel {
       it.hitAt = d.hitAt;
       if (showsBossFlinch(it)) it.flinchAt = d.flinchAt;
       it.deadAt = d.at;
+      if (d.id === this.unhitchedSled) it.cutLoose = { phase: 'pole', t: 0 };
       it.flags |= this.veteranBit(state, d.form);
       // A body that died inside a Freeze (kit/REQUESTS.md R105; bodies.ts, DeadBody.frozen): its dead item
       // keeps the bit of the hold, so its painter plays the death in ice. On a dead item the bit says the
