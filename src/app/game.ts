@@ -149,6 +149,7 @@ import { rideFetch } from './ride-fetch';
 import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
+import { RESUME as PANEL_RESUME } from '../ui/binders/resume_panel';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
@@ -804,6 +805,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Replacing the hit transform also ends an unfinished UI press. It
   // doesn't step or release the ride's thumbs before the core's decision.
   function cancelTurnPress(): void {
+    loadingThumbs.clear();
     rideContact = null;
     liftFlight = undefined;
     thumbReturn = null;
@@ -1252,6 +1254,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
   /** The askings of a land so far: the last is the one whose answer the press that stands waits for. */
   let landAsk = 0;
+  // Keep new contacts separate from menu presses until the saved ride is
+  // known to be live. The pending request owns both ends of each drag.
+  type TouchPoint = { x: number; y: number };
+  const loadingThumbs = new Map<number, { start: TouchPoint; at: TouchPoint }>();
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
   /**
@@ -1269,6 +1275,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The pictures the loop has painted: the page's own count, no number of the game. */
   let painted = 0;
   const asksLand = (level: string, control: string | null = null): void => {
+    loadingThumbs.clear();
     const start = core.wantedStart();
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
@@ -1341,6 +1348,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   core.onRun = () => {
     retireTurn();
+    const run = core.state()!.run;
+    if (taken?.mark.control === PANEL_RESUME && !run.pause && !run.overlay && !run.frozen && !run.end) {
+      for (const [id, { start, at }] of loadingThumbs) {
+        thumbWire.landed(id, start.x, start.y, core.window().height);
+        thumbWire.moved(id, at.x, at.y);
+      }
+    }
+    loadingThumbs.clear();
     thumbReturn = null;
     scene.reset(); calmTold = null; tellCalm();
     // A keyboard Restart leaves an active mouse parked on the field. Recompute
@@ -1700,7 +1715,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function layScreen(): void {
     // The land has answered (the ride begins, or the view of a land that did not load stands): the mark is over.
-    if (taken !== null && !core.asking()) taken = null;
+    if (taken !== null && !core.asking()) { taken = null; loadingThumbs.clear(); }
     if (core.halted()) { layPlate(); return; }
     // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
     // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
@@ -4063,6 +4078,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
+    if (e.pointerType === 'touch' && core.asking() && taken?.mark.control === PANEL_RESUME) {
+      // Hit testing is normally asleep on this picture. Its visible
+      // buttons still belong to the menu, even if pressed a second time.
+      const button = composed?.controls.some(({ unseen, hit }) => !unseen &&
+        p.x >= hit.x && p.x < hit.x + hit.width && p.y >= hit.y && p.y < hit.y + hit.height);
+      if (under === null && !button) loadingThumbs.set(e.pointerId, { start: p, at: p });
+      return;
+    }
     if (e.pointerType === 'touch' && under === null && escapeTouch && escapeTouch.pause === core.state()?.run.pause &&
         inPauseMenu() && !core.ui().controllerLost && !core.steerWaits() && !core.state()?.run.frozen) {
       escapeTouch.ids.add(e.pointerId);
@@ -4172,6 +4195,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // even in a margin. The head that gathers face precedes the core's thaw:
   // applying the old inverse even once can latch a false direction (064 §5).
   function moveThumb(e: PointerEvent, p: { x: number; y: number }, r: DOMRect): void {
+    const loading = loadingThumbs.get(e.pointerId);
+    if (loading) { loading.at = p; return; }
     // Keep the rider (including an unsettled landing's trail) in the
     // anchor's units until fit. The borrowed picture's margins are not
     // thumb travel: even one such move can permanently chase the anchor.
@@ -4289,6 +4314,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    loadingThumbs.delete(e.pointerId);
     // Capture can end before up/cancel. Ignore the usual trailing loss and non-game contacts.
     if (e.type === 'lostpointercapture' && (e.pointerType !== 'touch'
         || (thumbs.rides() !== e.pointerId && thumbs.aims() !== e.pointerId))) return;
@@ -4455,6 +4481,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    loadingThumbs.clear();
     escapeTouch = null;
     pickOrigin = undefined;
     rideContact = null;
