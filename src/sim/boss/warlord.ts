@@ -181,6 +181,8 @@ export interface WarlordSeams extends BeatSeams {
    * follows (the bag's `noHaste`). Only this Warlord's own living guards are kept of the ids given.
    */
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Stagger | null;
+  /** A rider crossing is still live while Freeze holds the caster's recovery. */
+  staggerWhileHeld?: boolean;
   /**
    * Asked at the lock of a Call to Arms, after the kit's own entry marks are laid (the bag's `marks`): the
    * land's entry marks in their place (LA4-scorched-wastes.md l.157, the V-fork), the neutral shapes that
@@ -2347,10 +2349,12 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         tend(state, ctx, fight, body, false);
         ringClapper(state, ctx, fight, body);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
+        const frozen = own.phase !== 'start' && held(state, fight, body, own, committedOf(own));
+        if (frozen && !seamsFor(state)?.staggerWhileHeld) return;
         // The land's signature may stagger it; a strike under way is never broken.
         if (own.phase !== 'start' && own.phase !== 'toPlace' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
+          if (frozen && !stagger) return;
           if (stagger) {
             bt.stand(state, ctx, fight, body, stagger.openS, stagger.at ?? null, bt.cut(state, ctx, fight, body), true);
             if (stagger.toppled) {
@@ -2359,7 +2363,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             }
             takeFromGuards(ctx, own, stagger, tick);
           }
-        }
+        } else if (frozen) return;
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'back' && own.phase !== 'toBanner' && own.phase !== 'toPlace' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);

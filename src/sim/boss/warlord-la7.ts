@@ -178,6 +178,7 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
        * `toppled`). Once per loop. The role asks in a tell and a recovery, never in a strike, and clears
        * the call's or the roar's mark that is not yet live.
        */
+      staggerWhileHeld: true,
       staggers(_state, ctx, fight, body) {
         const own = stiltsOwn(fight);
         const role = warlordOwn(fight);
