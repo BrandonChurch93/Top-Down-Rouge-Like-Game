@@ -4541,6 +4541,7 @@ export class SceneModel {
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
     it.orbIndex = undefined;
+    it.hexCrossL = undefined;
     it.starTurn = undefined;
     it.hungChain = undefined;
     it.censerOut = undefined;
@@ -8028,11 +8029,12 @@ export class SceneModel {
     } else if (s.kind === 'capsule' || s.kind === 'box') {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
+      const hex = h.card === 'Crossed Hex-Wands, Elder Briar Witch';
       // Keep the swept disk and remaining path, not the safe road back.
       // Clear the Priestess's split point and the Arbiter's common fan origin
       // as each ray passes. The five compass lanes have different lengths.
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
         lane = keptLane(lane, h.shape);
       }
@@ -8048,6 +8050,10 @@ export class SceneModel {
         lane = keptLane(lane, h.shape, owner ? this.runner : null);
       }
       it = this.item('hazard', h.id, lane.x0, lane.y0, lane.r);
+      if (hex && h.phase === 'tell') {
+        const bag = ownerOf(enemies, h.ownerId)?.ai['elite'] as { lock?: { ax: number; ay: number } } | undefined;
+        if (bag?.lock) it.hexCrossL = Math.hypot(bag.lock.ax - lane.x0, bag.lock.ay - lane.y0);
+      }
       it.x2 = lane.x1;
       it.y2 = lane.y1;
       // A lane with square ends (a box): its half length and its way, the rectangle whole (footprint.ts,

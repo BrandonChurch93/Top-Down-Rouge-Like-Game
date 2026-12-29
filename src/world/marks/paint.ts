@@ -435,6 +435,16 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
       { train: false, filled: CHEVRON.filled, stepped: (it.flags & REDUCE_MOTION_BIT) !== 0 },
       layer(sink, n.palette.bright, CHEVRON.fillOf));
   }
+  if (!live && it?.form === 'tell' && it.hexCrossL !== undefined && card.kind === 'lane') {
+    // EN22's two faceted stones meet at the lock, not at the far ends of the bolts.
+    const { len, turn } = laneFrame(card);
+    const d = it.hexCrossL * (it.flags & REDUCE_MOTION_BIT ? 1 : p);
+    if (d <= len) {
+      const x = card.x + d * Math.cos(turn), y = card.y + d * Math.sin(turn);
+      sink.add('diamond', x, y, 2.6 * card.r, 1.8 * card.r, turn, n.edge, 1);
+      sink.add('diamond', x, y, 2 * card.r, 1.3 * card.r, turn, n.palette.bright, 1);
+    }
+  }
   if (!live && it?.form === 'tell' && it.card === 'Crystal Hail Fan, Blizzard Caller' && card.kind === 'lane') {
     const { len, turn, reach } = laneFrame(card);
     const head = laneHead(len, reach + under, p);
