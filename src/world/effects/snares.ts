@@ -81,10 +81,9 @@ export const SNARES = {
   /** PICK: a wedge of dark iron between two strokes: this share of the half angle between them, at this share of the strokes' strength. */
   wedge: 0.5,
   wedgeAlpha: 0.6,
-  /** PICK: the strokes of the Maw's pull, evenly round; each as wide as this share of the jaws' radius and as long as this share of the way from the pull's radius to the jaws. */
+  /** Strokes of the Maw's pull, evenly spaced; width as a share of the iron radius. */
   streaks: 8,
   streakWide: 0.12,
-  streakLong: 0.4,
 } as const;
 
 const WHITE = 0xffffff;
@@ -283,19 +282,16 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     }
     // THE MAW'S PULL: strokes running in from the pull's radius toward the jaws, for the ticks of the pull.
     const way = facts.pullRadiusL - facts.mawRadiusL;
-    if (maw && !gone && way > 0 && facts.pullTicks > 1 && into < facts.pullTicks - 1) {
+    if (maw && !gone && way > 0 && into < facts.pullTicks) {
       const v = (into + 1) / facts.pullTicks;
       const head = facts.pullRadiusL - way * eased(v);
-      const long = Math.min(way * SNARES.streakLong, facts.pullRadiusL - head);
-      const thin = strength * (1 - v * v);
-      if (long > 0 && thin > 0) {
-        const between = TURN / SNARES.streaks;
-        for (let k = 0; k < SNARES.streaks; k++) {
-          const a = turn + k * between;
-          const wide = ironR * SNARES.streakWide;
-          const len = reach(item, a, head+long, wide/2)-head;
-          if (len > 0) sink.add('fade', item.x + Math.cos(a) * (head + len / 2), item.y + Math.sin(a) * (head + len / 2), len, wide, a, k % 2 === 0 ? SNARE_CUT.pale : SNARE_CUT.dark, thin);
-        }
+      // New arrivals can still be pulled at the rim on the last tick. Only the inner end moves.
+      const between = TURN / SNARES.streaks;
+      const wide = ironR * SNARES.streakWide;
+      for (let k = 0; k < SNARES.streaks; k++) {
+        const a = turn + k * between;
+        const len = reach(item, a, facts.pullRadiusL, wide / 2) - head;
+        if (len > 0) sink.add('fade', item.x + Math.cos(a) * (head + len / 2), item.y + Math.sin(a) * (head + len / 2), len, wide, a, k % 2 === 0 ? SNARE_CUT.pale : SNARE_CUT.dark, strength);
       }
     }
   };
