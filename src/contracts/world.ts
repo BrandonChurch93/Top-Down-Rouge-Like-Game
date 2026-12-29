@@ -1344,6 +1344,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly lordMark?: true | undefined;
   /** Fraction of the calling strike elapsed, only for the beasts it just summoned. */
   readonly huntEntry?: number | undefined;
+  /** Warden's Dire Wolves start running while still rising out of the paw marks. */
+  readonly huntStride?: boolean | undefined;
   /** Land code of the Breaker's live Overhead Smash, not the Baron's B2. */
   readonly smashLand?: string | undefined;
   /** Skylord obstacle, from its first shadow to the last falling chip. */

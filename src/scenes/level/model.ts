@@ -4526,6 +4526,7 @@ export class SceneModel {
     it.reaveLand = undefined;
     it.lordMark = undefined;
     it.huntEntry = undefined;
+    it.huntStride = undefined;
     it.hartHinge = undefined;
     it.wolfCount = undefined;
     it.huntHand = undefined;
@@ -6094,6 +6095,7 @@ export class SceneModel {
         if (call['step'] === 'strike' && (call['card'] === 'W4' || call['card'] === 'G4') &&
             e.spawnTick === call['from'] && typeof until === 'number') {
           it.huntEntry = (now + a - e.spawnTick) / Math.max(1, until - e.spawnTick);
+          if (call['card'] === 'W4' && it.look === 'enemy_la2_dire_wolf') it.huntStride = true;
         }
       }
       // HOW A PART STANDS (T51; src/sim/contract/types.ts, Enemy.stand; the lead's order of Dec 6, 2026, 12:48
@@ -6112,6 +6114,10 @@ export class SceneModel {
       // while it stands (DrawItem.moveAngle; O2633).
       it.moveAngle = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      // W4 paints both wolves on the paw marks at birth, before visibility
+      // is sampled. Don't replay the last arrival step as the call ends.
+      if (e.form === 'helper' && e.body === 'enemy_la2_dire_wolf' && fight?.own['kind'] === 'lord')
+        it.since = e.spawnTick;
       // Kennel Call births are already painted on their circles one step before
       // the first visibility check. Start the arrival there, without an idle flash.
       if (e.body === 'enemy_la1_gargoyle_hound' && e.form === 'regular' && e.ai['summon'] !== undefined &&
