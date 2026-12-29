@@ -203,7 +203,10 @@ const isPane = (el: LayoutElement | undefined): boolean => el !== undefined && e
 const holds = (el: LayoutElement, d: LayoutElement): boolean => find([el], (k) => k === d) !== null;
 
 /** The rank words of a row. */
-const rankWords = (row: LayoutElement): LayoutElement | null => find(kids(row), (k) => k.text_key === KEY_RANK);
+// A change replaces the rank label before a phone row centres its words.
+// Keep its pill with the title when the mount gain wraps below them.
+const rankWords = (row: LayoutElement): LayoutElement | null => find(kids(row), (k) =>
+  k.text_key === KEY_RANK || k.text_key === 'run.chest.choice_badge_fuse' || k.text_key === 'run.chest.choice_badge_evolve');
 /** The stat lines a row holds as composed: its words by a key, the rank change's aside. */
 const statsOf = (row: LayoutElement): LayoutElement[] => [...each(kids(row))].filter((el) => el.text_key !== undefined && el.text_key !== KEY_RANK);
 /** The faces of a card that reach under its rank words: the parchment its lines stand on. */
