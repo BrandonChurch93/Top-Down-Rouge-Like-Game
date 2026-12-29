@@ -50,7 +50,7 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx, cy, r, r*(p.release ? .5 : .72), rot, 0xfff7cd, .29);
   if (p.toad) {
     sink.add('disc', cx - w*.045, cy - h*.053, r*.43, r*.18, rot - Math.sign(w)*.48, 0xffffee, .83);
-    if (p.release && item.spit && bend) toadRelease(sink, item.spit, x, y, w, h, rot, bend);
+    if (p.release && item.spit) toadRelease(sink, item.spit, x, y, w, h, rot, bend);
     return;
   }
   // The fuse burns down to the centre of the rope-bound belly. No new
@@ -68,22 +68,28 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
 // The same lip on both 192 x 163 strike cuts. The elite has a different
 // recoil hinge, so follow the bend used to draw that particular body.
 export function toadRelease(sink: WorldSink, spit: NonNullable<WorldItem['spit']>, x: number, y: number,
-  w: number, h: number, rot: number, bend: PictureBend): void {
+  w: number, h: number, rot: number, bend: PictureBend | undefined): void {
   const left = 1 - spit.flown / settingNumber('shot_settle_L');
   if (!(left > 0)) return;
   const u = w * (173 - 96) / 192, v = h * (32 - 163) / 163;
   const c = Math.cos(rot), s = Math.sin(rot);
-  const weight = bend.to === bend.from ? 0 : Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from)));
-  x += u*c - v*s + weight*bend.dx;
-  y += u*s + v*c + weight*bend.dy;
+  x += u*c - v*s;
+  y += u*s + v*c;
+  if (bend && bend.to !== bend.from) {
+    const weight = Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from)));
+    x += weight*bend.dx;
+    y += weight*bend.dy;
+  }
   const dx = spit.x - x, dy = spit.y - settingNumber('shot_flight_height_L') - y;
-  // A short arcing strand thins as the packed glob pulls free.
+  // Reduced motion keeps the launch direction from the unbent jaw,
+  // without the recoil or rising arc.
+  const arc = bend ? .42*h*left : 0;
   const width = .085 * h * Math.sqrt(left);
   for (const [scale, colour] of [[1, 0x382b06], [.58, 0xc3ac26]] as const) {
     let px = x, py = y;
     for (let i = 1; i <= 5; i++) {
       const t = i / 5;
-      const nx = x + dx*t, ny = y + dy*t - .42*h*t*(1-t)*left;
+      const nx = x + dx*t, ny = y + dy*t - arc*t*(1-t);
       const w = width * scale * (1 - .35*t);
       sink.add('box', (px+nx)/2, (py+ny)/2, Math.hypot(nx-px, ny-py) + w*.35, w,
         Math.atan2(ny-py, nx-px), colour, 1);
