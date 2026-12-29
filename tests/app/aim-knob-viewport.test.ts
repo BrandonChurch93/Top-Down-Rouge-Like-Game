@@ -18,6 +18,13 @@ function check(now: ReturnType<typeof pose>, x: number, y: number) {
   const scale = now.pxPerPt;
   const drawn = paint(now, { width: phone.width * scale, height: phone.height * scale });
   const original = stickCircles(now.middle, now.finger, now.reachPx, scale);
+  // Full-reach aim lets a lane show through, even when the viewport
+  // pulls the knob back. Neither the rim nor the ring should fade.
+  const face = original.find(c => c.part === 'disc')!.fill!;
+  const alpha = drawn.find(c => c.part === 'disc')!.fill!.alpha;
+  expect(alpha).toBeLessThan(face.alpha);
+  expect(alpha).toBeGreaterThanOrEqual(face.alpha / 2);
+  face.alpha = alpha;
   expect(aimDrawn(now)).toEqual(original);
   // Compare every other field, including the entire ring and the rim's stroke.
   const shape = (c: StickCircle) => c.part === 'disc' || c.part === 'rim' ? { ...c, x: 0, y: 0 } : c;
@@ -31,6 +38,15 @@ function check(now: ReturnType<typeof pose>, x: number, y: number) {
 }
 
 describe('aim knob at the viewport edge', () => {
+  it('keeps charge arrows visible through the aim disc without fading the rim', () => {
+    const middle = { x: 300, y: 562 };
+    for (const [x, alpha] of [[300, 0.75], [336.2, 0.5625], [380, 0.375]] as const) {
+      const drawn = paint(pose(middle, { x, y: middle.y }), phone);
+      expect(drawn.find(c => c.part === 'disc')!.fill!.alpha).toBeCloseTo(alpha);
+      expect(drawn.find(c => c.part === 'rim')!.line!.alpha).toBe(0.75);
+    }
+  });
+
   it('keeps the full aim knob inside the 393×852 right rim at x=364.04', () => {
     for (const scale of [1, 1.25, 2, 3]) {
       check(pose({ x: 298, y: 681 }, { x: 372, y: 681 }, scale), 364.04, 681);

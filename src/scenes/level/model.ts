@@ -723,6 +723,7 @@ export class SceneModel {
    * facing last changed (-1: it has not).
    */
   private riderHitAt = -1;
+  private riderContactId = -1;
   private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private readonly singleBoltFlights = new Map<number, Hazard>();
@@ -1712,6 +1713,7 @@ export class SceneModel {
     this.wing.boxes.length = 0;
     this.wing.swept.clear();
     this.riderHitAt = -1;
+    this.riderContactId = -1;
     this.lashHit = undefined;
     this.beadHit = undefined;
     this.singleBoltFlights.clear();
@@ -3430,6 +3432,7 @@ export class SceneModel {
         const ax = at ? r.x - at.x : 0;
         const ay = at ? r.y - at.y : 0;
         this.riderHitAt = e.tick;
+        this.riderContactId = e.attack === 'contact' ? e.from : -1;
         // The end of the safety this hit began (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md
         // rule 7: the hurt's outline lasts "to the end of the safety which that hit starts"): the rules write
         // it on the rider at the landing (src/sim/rider/index.ts, `rider.safetyUntil = tick + ...`, by
@@ -6748,6 +6751,7 @@ export class SceneModel {
       layUpTo(m.level !== 0, m.y);
       this.effect(m.fx, flashNow, a, rx, ry);
     };
+    let rearContact: DrawItem | undefined;
     for (const e of bodies) {
       // When the outline disappears, the regular's body is the only
       // warning. Plant it at the real stop even if the step was cut short.
@@ -6773,6 +6777,14 @@ export class SceneModel {
       const underTo = this.out.length;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
+      // A stationary raider can hit twice entirely under the cape. Keep only
+      // the last contact's actual sprite above it until the next hit is due.
+      if (e.id === this.riderContactId && now < rider.contactUntil && e.contact &&
+          e.form === 'regular' && it.look === 'enemy_la1_boar_raider' && rider.hp > 0 &&
+          (rx - x) * rider.facing > e.radius && y <= ry &&
+          Math.hypot(x - rx, y - ry) <= this.riderR + e.radius) {
+        rearContact = this.out.pop();
+      }
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
       // The tell retires at release. A prop can slide a runner sideways for
@@ -7612,6 +7624,8 @@ export class SceneModel {
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
 
+    if (rearContact) this.out.push(rearContact);
+
     // THE HEALTH BAR UNDER THE MOUNT (mount-bar.ts; the lead's ruling of Dec 5, 2026, 4:23 PM MT: "listed above
     // the bodies and under the damage numbers"): after every enemy's body and health mark, the shapes under
     // the knight and the rings of a take, and RIGHT AFTER THE KNIGHT'S OWN ITEM, over his picture; the numbers
@@ -7692,6 +7706,7 @@ export class SceneModel {
         continue;
       }
       if (lookFor('enemy', b.look, b.form)) {
+        if (b === rearContact) continue; // Its loaded cleaver is already in front with the body.
         // The regular Idol has no Clamp mark. Its bronze frame alone
         // warns of Shell Snap when the mount overlaps the locked box.
         if (b.look === 'enemy_la8_shattered_idol' && b.form === 'regular' &&
