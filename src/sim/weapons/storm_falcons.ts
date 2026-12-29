@@ -8,7 +8,7 @@
 // target. Quiver adds falcons; Area sizes the strike and the lightning; Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each dive.
 import { atan2, cos, hypot, PI, sin } from '../../core/math';
-import { stepSeconds } from '../contract/index';
+import { enemyById, stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec, WeaponShape } from '../contract/index';
 import {
   addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, flash, foes, hit, inCircle, isBig, num, ownList,
@@ -74,14 +74,21 @@ const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gon
 function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | undefined {
   const at = f.state.rider.pos;
   const near = byNearThenOld(at);
-  const inReach = aimable(f.state)
-    .filter((e) => dist(e.pos, at) <= num('aim_reach_strongest_L'))
-    .sort((a, b) => Number(isBig(b, f.state)) - Number(isBig(a, f.state)) || b.hp - a.hp || near(a, b));
-  const taken = (e: Enemy) => aimed.filter((a) => a[0] === round && a[1] === e.id).length;
+  const reach = num('aim_reach_strongest_L');
+  const cap = num('w_falcons_max_per_target');
+  const order = (a: Enemy, b: Enemy) => Number(isBig(b, f.state)) - Number(isBig(a, f.state)) || b.hp - a.hp || near(a, b);
   // An ordinary foe takes at most w_falcons_max_per_target falcons a round, unless it is the only target (l.769).
-  // PICK (BALANCE-weapons.md l.769 says nothing of a round in which every foe in reach has its two): the
-  // dive goes at the strongest again, as it does at an only target. To undo: the `?? inReach[0]` of this return.
-  return inReach.find((e) => isBig(e, f.state) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
+  // Keep the strongest as fallback when all are capped; only a candidate
+  // better than the current eligible winner needs its round count checked.
+  let strongest: Enemy | undefined, eligible: Enemy | undefined;
+  for (const e of aimable(f.state)) {
+    if (dist(e.pos, at) > reach || (eligible && order(e, eligible) >= 0)) continue;
+    if (!eligible && (!strongest || order(e, strongest) < 0)) strongest = e;
+    let taken = 0;
+    for (const a of aimed) if (a[0] === round && a[1] === e.id) taken++;
+    if (taken < cap || isBig(e, f.state)) eligible = e;
+  }
+  return eligible ?? strongest;
 }
 
 /**
@@ -127,7 +134,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // The flight: at its target's place of each tick.
     // PICK (BALANCE-weapons.md l.137, "flies to the target", says nothing of a target that is gone before the
     // falcon comes): the dive goes on to where the target last stood and strikes there. To undo: end the dive here where `standing(t)` says no.
-    const t = f.state.enemies.find((e) => e.id === d.target);
+    const t = enemyById(f.state, d.target);
     if (standing(t)) {
       d.tx = t.pos.x;
       d.ty = t.pos.y;
@@ -218,6 +225,7 @@ function launched(f: Fire, d: Dive): Fire {
 }
 
 function resolveDives(flock: Fire, dives: Dive[], quiver: [number, number][], struck?: Flock['struck']): Dive[] {
+  if (!dives.length) return dives;
   const kept = dives.filter((d) => advance(launched(flock, d), d, quiver, struck));
   // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
   for (const d of kept) {
@@ -247,7 +255,7 @@ function resolveDives(flock: Fire, dives: Dive[], quiver: [number, number][], st
     // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
     // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
     if (d.until < 0) {
-      const t = f.state.enemies.find((e) => e.id === d.target);
+      const t = enemyById(f.state, d.target);
       const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
       show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
     }
@@ -293,10 +301,13 @@ export function flock(f: Fire, spec: Flock, incoming: readonly Dive[] = []): voi
   };
   // A flock that has grown smaller than the place it had come to starts its next round.
   if (k >= count) turn();
-  const aimed = ownList<[number, number]>(f.own, 'aimed').filter((a) => a[0] === round);
+  // All departures in the list belong to one round. Clear it on the tick
+  // after the round turns, as before, not on its final departure.
+  const aimed = ownList<[number, number]>(f.own, 'aimed');
+  if (aimed.length && aimed[0]![0] !== round) aimed.length = 0;
   const due = roundAt + Math.floor((k * period) / count);
-  const busy = dives.some((d) => d.falcon === k) || incoming.some((d) => d.falcon === k);
-  const target = f.now >= due && !busy ? choose(f, round, aimed) : undefined;
+  const target = f.now >= due && !dives.some((d) => d.falcon === k) && !incoming.some((d) => d.falcon === k)
+    ? choose(f, round, aimed) : undefined;
   if (target) {
     // Held while nothing was in reach (aim_hold_when_empty, l.75), or while the falcon was still in its last
     // dive: the round's clock is held with it, so the dives after it keep their spacing.
@@ -325,7 +336,8 @@ export function flock(f: Fire, spec: Flock, incoming: readonly Dive[] = []): voi
     turn();
   }
   // Quiver's hits on one foe in one round: pairs of round and foe, kept while a dive of that round may fly.
-  const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= round - 1);
+  const entries = ownList<[number, number]>(f.own, 'quiver');
+  const quiver = entries.length ? entries.filter((q) => q[0] >= round - 1) : entries;
   const kept = resolveDives(f, dives, quiver, spec.struck);
   // THE BIRDS THAT WAIT (the keeper's row O2951, its first thing; the lead's wb127 of Dec 13, 2026, 2:25 AM MT:
   // "the birds are drawn by nothing today"). For the scene: on every tick the flock is carried, one shape for
