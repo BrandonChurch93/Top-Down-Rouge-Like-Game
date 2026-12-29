@@ -138,7 +138,7 @@ export function artAddress(el: { name?: string; picture?: string; crop?: unknown
  * research/round7/compose/SCHEMA.md l.96; row O2806). No `anchor` is told where the element names none: the
  * painter's default is the middle.
  */
-export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpot; fallenArm?: true }
+export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpot; fallenArm?: true; mapThumbnail?: string }
 
 /**
  * The single picture an element shows, with the fit its layout asks, or null where it shows none: whole in its
@@ -189,6 +189,8 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
   if (screen === 'world_map' && el.picture !== undefined &&
       (el.picture === 'assets/pictures/land1.webp' || /^assets\/ui\/world-map\/[\w.-]+\.webp$/.test(el.picture))) {
     const anchor = spotOf(el.anchor);
+    const land = /^assets\/ui\/world-map\/ground\.land([2-8])\.webp$/.exec(el.picture);
+    if (land && anchor) return { address: el.picture, fit: 'cover', anchor, mapThumbnail: 'picture.LA' + land[1] };
     return anchor ? { address: el.picture, fit: 'cover', anchor } : { address: el.picture, fit: 'cover' };
   }
   const fit = fitOf(el);

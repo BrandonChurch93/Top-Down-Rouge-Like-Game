@@ -2537,6 +2537,19 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) {
       if (!this.quiet) this.kit.ask?.(art.address);
+      // An opened land must not look like black fog while its terrain streams.
+      // Use only the matching resident card, never another request or a full-screen backdrop.
+      const card = art.mapThumbnail && this.kit.register.parts[art.mapThumbnail];
+      if (card) {
+        const address = addressOf(card.file);
+        const preview = this.kit.texture(address);
+        if (preview) {
+          const ground = artSprite(preview, item.rect, true);
+          ground.label = address;
+          ground.alpha = item.alpha;
+          return ground;
+        }
+      }
       // A failed weapon picture otherwise leaves an anonymous plate in
       // both the hand and its destination slot. Never count it as loaded.
       if (!art.address.startsWith(ITEMS_AT) || !this.kit.faults().includes(art.address)) return null;
