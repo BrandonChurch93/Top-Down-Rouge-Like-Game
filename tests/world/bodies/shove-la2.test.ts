@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it, onTestFinished } from 'vitest';
 import { lookFor } from '../../../src/world/index';
-import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
+import { hold, drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { bossFixture, enter, rideRound, until } from '../../sim/boss/helpers';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -9,6 +9,39 @@ import { bodyId } from '../../../src/sim/enemies/index';
 import { shoveBendLA2 } from '../../../src/world/bodies/shove-la2';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+it('drives the regular Treant’s resident root club on the first locked Shove tick', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const base = 'field-la2/enemy_la2_barkskin_treant';
+  showSheet(pack, pack.frames[base]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(), { state } = bed, model = new SceneModel();
+  const { x, y } = state.rider.pos;
+  const e = bed.put(bodyId(bed.data, 'LA2', 'Barkskin Treant'), 'regular', { x: x+.85, y });
+  for (let i = 0; i < 400 && e.act?.state !== 'tell'; i++) bed.step();
+  const { x: ax, y: ay } = e.act!.dir;
+  function club() {
+    model.tick(state, []);
+    const row = model.list(state, 1).find(r => r.kind === 'enemy' && r.id === e.id)!;
+    const { sink } = recorder(0, state.clock.tick);
+    const cuts: Parameters<typeof sink.picture>[] = [];
+    sink.picture = (...p) => { if (p[0] === base) cuts.push(p); };
+    lookFor(row.kind, row.look, row.form)!(row, sink);
+    expect(cuts).toHaveLength(1);
+    const [, , , w, h, rot, , , , , , , bend] = cuts[0]!;
+    const pins = bend!.pins!.points;
+    expect(pins.filter(p => p.u >= .55 || p.v === 1).every(p => !p.du && !p.dv)).toBe(true);
+    const tip = pins.find(p => p.u === 70/192 && p.v === 143/165)!;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return (c*tip.du*w - s*tip.dv*h)*ax + (s*tip.du*w + c*tip.dv*h)*ay;
+  }
+  state.rider.pos.y += 2;
+  bed.step(e.act!.until - state.clock.tick - 1);
+  expect(club()).toBeLessThan(0);
+  bed.step();
+  expect(e.act!.state).toBe('strike');
+  expect(club()).toBeGreaterThan(0);
+});
 
 it('rakes the Giant Treant’s root club into the first live cone without dragging the shield', () => {
   const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
