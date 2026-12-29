@@ -1,0 +1,88 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { weaponLines } from '../../../src/world/effects/index';
+import { HUNT_ARROW } from '../../../src/world/effects/hunt';
+import { recorder } from './run';
+
+it('carries the Hunt through a marked elite and fires at the next pack', () => {
+  const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+    loadout: { ...start.loadout, starter: bow } }, 1, 'computer', buildModules());
+  const { state, ctx, data } = sim;
+  const { cards, enemies, chests } = ctx.modules;
+  const scene = new SceneModel();
+  for (const id of [bow, birds]) {
+    for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+  }
+  const step = (inputs: Parameters<typeof sim.step>[0]) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step([]);
+  for (let n = 0; n < ctx.ticks(5); n++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') throw new Error('Chest did not open');
+    if (state.run.gateTick < chest.inputFrom) step([]);
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
+    else { step([{ type: 'prompt', prompt: 'chestCollect' }]); break; }
+  }
+  expect(state.build.weapons.map(w => w.item)).toEqual([hunt]);
+  const spawn = (x: number, y: number, hp: number, elite = false) => {
+    const foe = enemies.spawn(state, ctx, { body: elite ? 'enemy_la1_ironclad_captain' : 'enemy_la1_boar_raider',
+      form: elite ? 'namedElite' : 'regular', pos: { x, y }, hpMult: 1, hp, slot: elite ? 0 : -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = 300;
+    return foe;
+  };
+  const captain = spawn(4, 0, 500, true);
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
+  let released = -1, rear = -1, pack = -1;
+  const victims: number[] = [];
+  let firedAgain = false;
+  for (let n = 0; n < ctx.ticks(3); n++) {
+    const events = step([{ type: 'steer', x: 0, y: released < 0 || n - released > 19 ? 0 : 1000 }]);
+    const rows = scene.list(state, 1);
+    const marked = rows.some(q => q.look === hunt && q.what === 'mark' && q.endAt === undefined);
+    const volley = events.some(e => e.type === 'weaponFired' && e.weapon === hunt && e.beat === 'volley');
+    if (volley && marked && released < 0) {
+      released = n;
+      captain.hp = 1;
+      rear = spawn(5.5, 0, 1).id;
+      pack = spawn(-3, 2, 200).id;
+    }
+    if (volley && n > released && released >= 0) {
+      expect(marked).toBe(false);
+      firedAgain = true;
+    }
+    for (const hit of events) {
+      if (released < 0 || hit.type !== 'enemyHit' || hit.weapon !== hunt || hit.arrowWay === undefined) continue;
+      const foe = hit.id === captain.id ? captain : state.enemies.find(e => e.id === hit.id);
+      const arrow = rows.find(q => q.look === hunt && q.shape === 'capsule' && q.endAt === undefined &&
+        Math.hypot(q.x2 - hit.pos.x, q.y2 - hit.pos.y) <= q.size + (foe?.hurtRadius ?? .4));
+      const rec = recorder();
+      if (arrow) paint(arrow, { ...rec.sink, now: state.clock.tick });
+      const shaft = rec.pictures.find(p => p.frame === HUNT_ARROW)!;
+      expect(shaft.rot).toBeCloseTo(hit.arrowWay, 6);
+      if (hit.id === pack) {
+        expect(firedAgain).toBe(true);
+        expect(victims).toEqual([captain.id, rear]);
+        expect(Math.cos(shaft.rot)).toBeLessThan(0);
+        return;
+      }
+      expect(marked).toBe(false);
+      expect(firedAgain).toBe(false);
+      expect(shaft.rot).toBeCloseTo(0);
+      const death = rows.find(q => q.kind === 'burst' && q.x === hit.pos.x && q.y === hit.pos.y);
+      expect(death?.angle).toBeCloseTo(shaft.rot, 6);
+      victims.push(hit.id);
+    }
+  }
+  throw Error('No transfer');
+});

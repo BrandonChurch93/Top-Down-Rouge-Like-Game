@@ -2780,9 +2780,9 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
-        // Neither a ricochet nor a thrown hatchet or its burst necessarily
-        // comes from the rider's current position. Use the lethal contact.
-        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK) {
+        // A ricochet, hatchet blast or piercing Hunt arrow can hit from
+        // somewhere other than the rider's current position. Use the lethal contact.
+        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt') {
           for (let i = this.tickEvents.length - 1; i >= 0; i--) {
             const hit = this.tickEvents[i]!;
             if (hit.type !== 'enemyHit' || hit.tick !== e.tick || hit.id !== e.id || hit.weapon !== e.weapon) continue;
