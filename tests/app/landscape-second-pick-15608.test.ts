@@ -94,7 +94,7 @@ const art = (id: string) => page().items.flatMap(i =>
 const hud = () => ['bar.health.track', 'icon.coin', 'icon.boss_skull', 'button.iconbox.pause']
   .map(name => pieces(name).map(i => box(i.rect)));
 
-it('keeps the earned landscape row and carries Lance then Longbow to the next combat slot at DPR3', async () => {
+it('keeps the earned landscape row and carries Lance then Longbow to the next combat slot with steering held at DPR3', async () => {
   const dpr = 3;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -123,13 +123,13 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
     if (sink.renders === count || !sink.rendered || c.halted()) throw new Error('No live submission');
   };
 
-  let pointer = 1;
-  function send(type: 'pointerdown' | 'pointermove' | 'pointerup', [clientX, clientY]: Point) {
+  let pointer = 1, primary = 1;
+  function send(type: 'pointerdown' | 'pointermove' | 'pointerup', [clientX, clientY]: Point, other?: number) {
     const down = type === 'pointerdown', up = type === 'pointerup';
-    if (down) pointer++;
+    if (down && other === undefined) primary = ++pointer;
     const event = Object.assign(new Event(type, { cancelable: true }), {
-      clientX, clientY, pointerId: pointer, pointerType: 'touch',
-      isPrimary: true,
+      clientX, clientY, pointerId: other ?? primary, pointerType: 'touch',
+      isPrimary: other === undefined,
       button: type === 'pointermove' ? -1 : 0, buttons: up ? 0 : 1,
     });
     Object.defineProperty(event, 'timeStamp', { value: time + (up ? 11 : 1) });
@@ -140,10 +140,11 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
     if (!hit) throw new Error('No submitted target: ' + id);
     return [centre(hit) / dpr, (hit.y + hit.height / 2) / dpr];
   }
-  const tap = (id: string) => {
+  const tap = (id: string, secondThumb = false) => {
     const p = point(id);
-    send('pointerdown', p);
-    send('pointerup', p);
+    const other = secondThumb ? ++pointer : undefined;
+    send('pointerdown', p, other);
+    send('pointerup', p, other);
   };
 
   await game.draw();
@@ -165,11 +166,14 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
         for (let e = 0; e < handLimit() && c.ui().handMoment?.name === 'entrance'; e++) frame();
         expect(c.ui().handMoment?.name).toBe('rest');
         expect(held && !!game.stick().middle).toBe(true);
-        send('pointerup', held!);
+        if (n === 1) {
+          send('pointerup', held!);
+          held = null;
+        }
         frame();
-        expect(game.stick().middle).toBeFalsy();
+        expect(!!game.stick().middle).toBe(held !== null);
         expect(c.ui().handMoment?.name).toBe('rest');
-        return h;
+        return { hand: h, held };
       }
       const tick = s.clock.tick;
       if (tick === (n === 1 ? 144 : 1328) || tick === (n === 1 ? 1263 : 1799)) {
@@ -194,7 +198,7 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
   const deals = [['knight_lance', 'blight_curse', 'relic_trolls_heart'], ['censer', 'iron_bulwark', 'longbow']];
   for (const [index, deal] of deals.entries()) {
     const n = index + 1, chosen = index ? 2 : 0, item = deal[chosen];
-    const hand = await earn(n), s = c.state()!;
+    const { hand, held } = await earn(n), s = c.state()!;
     expect(hand.cards.map(card => card.item)).toEqual(deal);
     expect([c.window().deviceScale, canvas.width, canvas.height, c.layout().family, c.store.textSizePct(),
       c.ui().lesson?.device, c.flashing(), c.options().reduceMotion])
@@ -217,7 +221,8 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
     const before = structuredClone(inventory());
     const path: Rect[] = [], counts: number[] = [];
     const mesh = sink.guests.get(behindPip)!.children.find(i => i.label === 'pip') as Mesh;
-    tap('card:' + chosen);
+    const anchor = game.stick().middle, startX = s.rider.pos.x;
+    tap('card:' + chosen, held !== null);
     for (let step = 0; step < steps; step++) {
       frame();
       const check = (why: string, pass: boolean) => {
@@ -270,7 +275,7 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
     }
     frame();
     const seated = art(item), home = pieces('slot.hud')[n].rect;
-    expect([c.screen().id, s.run.overlay, s.clock.tick, s.stats.cards, c.replay()!.inputs.slice(actions)])
+    expect([c.screen().id, s.run.overlay, s.clock.tick, s.stats.cards, c.replay()!.inputs.slice(actions).filter(i => i.type === 'pick')])
       .toEqual(['hud', null, tick + 1, n, [{ type: 'pick', position: chosen, tick: gate }]]);
     expect(s.build.weapons.map(w => [w.item, w.rank])).toEqual([...owned, item].map(id => [id, 1]));
     expect(s.build.weapons[n].since).toBe(tick);
@@ -279,6 +284,15 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
     expect(pieces('pips').filter(i => inside(i.rect, home) && i.piece?.state === 'diamond filled')).toHaveLength(1);
     expect(rack()).toEqual(homes);
     if (path.length !== steps - fly || !same(path.at(-1)!, seated[0].rect)) faults['H' + n + ' landing'] = [steps - 1];
+    if (held) {
+      expect(game.stick().middle).toEqual(anchor);
+      expect(s.rider.steer.x).toBeGreaterThan(0);
+      expect(s.rider.pos.x).toBeGreaterThan(startX);
+      send('pointerup', held);
+      frame();
+      expect(game.stick().middle).toBeNull();
+      expect(s.rider.steer).toEqual({ x: 0, y: 0 });
+    }
     await saves.retry();
     expect(saves.account().first_ride.filter(k => k === FIRST_CARD || k === CARD_TOOLS)).toEqual([FIRST_CARD, CARD_TOOLS].slice(0, n));
     console.log(JSON.stringify({ n, gate, tick, counts, path, seated, home }));
