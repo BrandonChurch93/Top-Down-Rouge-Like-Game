@@ -118,6 +118,9 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, endY, half));
   // The shaft strikes along the live lane, even on an off-centre hit.
   const arrowWay = atan2(way.y, way.x);
+  // Collect can replace the slot while this lane still admits new targets.
+  // Credit contact to the same form that drew the shaft and its tip.
+  const castForm = f.sourceForm ?? f.slot.form;
   if (couched) {
     // The far part of Sunderlance's line starts "past 4.5 L from the knight" (WPN l.209), the data's view.
     const near = proseNumber('w_lance_far_past_L_evolved');
@@ -126,7 +129,7 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
       const far = sunder && dist(e.pos, r.pos) > near;
       // For a guard: a thrust from the knight's place, direct; a couched thrust pierces all
       // (w_lance_couch_pierce, BALANCE-weapons.md l.206).
-      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite'), from: r.pos, pierces: true, arrowWay });
+      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite'), from: r.pos, pierces: true, arrowWay, castForm });
     }
     if (sunder && f.own['burst'] !== true) {
       // The light burst at the far end of the line, once an attack. PICK (WPN l.221): it lands as the
@@ -142,7 +145,7 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
         if (!inCircle(e, endX, endY, radius)) continue;
         const dx = e.pos.x - endX, dy = e.pos.y - endY;
         hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: endY }, area: true,
-          arrowWay: dx || dy ? atan2(dy, dx) : arrowWay });
+          arrowWay: dx || dy ? atan2(dy, dx) : arrowWay, castForm });
       }
     }
   } else {
@@ -151,7 +154,7 @@ export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean 
       if (taken.length >= most) break;
       taken.push(e.id);
       // For a guard: a thrust from the knight's place, direct; a jab pierces by w_lance_jab_pierce (l.205).
-      hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0, arrowWay });
+      hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0, arrowWay, castForm });
     }
   }
   f.own['hitIds'] = taken as Json;
