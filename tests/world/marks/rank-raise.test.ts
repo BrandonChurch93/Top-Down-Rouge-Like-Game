@@ -1,10 +1,40 @@
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { rankRaise } from '../../../src/world/marks/rank-raise';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from './raster';
+
+it('shows the locked Fairy-ring disk on the Graze tick but not its spent birth spots', () => {
+  const modules = buildModules();
+  const sim = createSim({ ...firstRideStart(), level: 'LA7.5', firstRun: false }, 20261202, 'computer', modules);
+  const { state, ctx } = sim;
+  const scene = new SceneModel();
+  const { x, y } = state.rider.pos;
+  const weaver = modules.enemies.spawn(state, ctx, {
+    body: 'enemy_la7_ring_weaver', form: 'regular', pos: { x: x + 4, y }, hpMult: 1, hp: null, slot: -1,
+  })!;
+  const advance = (right = false) => {
+    const { events } = sim.step([{ type: 'steer', x: right ? STEER_GRID : 0, y: 0 }]);
+    scene.tick(state, events);
+    return scene.list(state, 1);
+  };
+  while (!weaver.act && state.clock.tick < 200) advance();
+  const disk = state.hazards.find(h => h.ownerId === weaver.id && h.raw > 0)!;
+  if (disk.shape.kind !== 'circle') throw new Error('missing Fairy-ring disk');
+  const { x: cx, y: cy, r } = disk.shape;
+  while (state.clock.tick < disk.liveAt - 1) advance(state.rider.pos.x < x + 2.35);
+  const hp = state.rider.hp;
+  const snap = advance();
+  expect(state.rider.hp).toBeLessThan(hp);
+  expect(snap.some(o => o.mark === 'spot')).toBe(false);
+  expect(snap.find(o => o.kind === 'hazard' && o.id === disk.id)).toMatchObject({
+    form: 'live', look: 'circle.Graze', x: cx, y: cy, size: r,
+  });
+  expect(advance().some(o => o.kind === 'hazard' && o.id === disk.id)).toBe(false);
+});
 
 it('gathers the regular Ring-Weaver threads between the two birth spots and freezes them under Reduce Motion', () => {
   const bed = makeBed(undefined, undefined, 'LA7.5');
