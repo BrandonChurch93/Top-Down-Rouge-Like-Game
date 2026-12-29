@@ -8415,8 +8415,10 @@ export class SceneModel {
       const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
+      // Bearing Shots lock separately, including the shot owed after a halo jam.
+      const bearing = h.card === 'M2' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays';
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
