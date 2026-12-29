@@ -65,14 +65,15 @@ async function loadout(more: (draft: Parameters<Parameters<Saves['changeAccount'
 const lines = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
 
 describe('a found weapon on the Loadout (exact-rules E3: "add the weapon to the Armoury and Store and Loadout sale")', () => {
-  it('after the last revealed weapon is bought, Loadout acknowledges ownership instead of denying the discovery', async () => {
+  it('after buying the first discovery, Loadout names the owned weapon instead of offering it again', async () => {
     const { core } = await loadout(draft => {
       draft.revealed.push(WEAPON);
       draft.unlocks.weapons.push(WEAPON);
     });
     const shown = lines(core);
     expect(shown).not.toContain(NONE);
-    expect(shown).toContain(`${words('menu.loadout.owned')}: 1`);
+    expect(shown).toContain(`${words('menu.loadout.owned')}: ${nameOf(WEAPON)}`);
+    expect(composed(core).controls.some(c => c.id.startsWith('buy_') && c.enabled)).toBe(false);
   });
 
   it('HOLDS: with no weapon revealed the Loadout says so in the Found weapons\' own empty line and names no found weapon', async () => {

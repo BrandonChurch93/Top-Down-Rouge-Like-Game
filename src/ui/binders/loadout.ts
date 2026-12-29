@@ -146,7 +146,7 @@ export interface LoadoutView {
   /** The found weapons for sale: revealed and not bought, by id, in the catalogue's order (`FOUND`). None where it is not told. */
   found?: readonly string[];
   /** Purchased discoveries no longer have sale tiles. */
-  foundOwned?: number;
+  foundOwned?: readonly string[];
 }
 
 /** The starters of the Loadout: the weapons of the Store the data tells are starters (`unlockOf(id).starter`), in the catalogue's order. */
@@ -196,7 +196,11 @@ function showFound(elements: LayoutElement[], view: LoadoutView, first?: string)
   const all = [...each(elements)];
   const none = find(elements, (el) => el.text_key === FOUND_NONE);
   if (none !== null) hide(none, found.length > 0);
-  if (!found.length && view.foundOwned) setText(none, `${words(OWNED)}: ${count(view.foundOwned)}`);
+  const owned = view.foundOwned;
+  if (!found.length && owned?.length) {
+    const label = owned.length === 1 ? nameOf(owned[0]!) : count(owned.length);
+    setText(none, `${words(OWNED)}: ${label}`);
+  }
   const order = first !== undefined && found.includes(first) ? [first, ...found.filter((id) => id !== first)] : found;
   // Every tile's pieces are found by the sample's name before any is renamed: a weapon may take the tile of another that is shown as well.
   const sets = all.filter((el) => el.name.startsWith(FOUND_TILE)).map((tile) => {
@@ -329,8 +333,8 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
   const revealed = account.revealed ?? [];
   const found = FOUND.filter((id) => revealed.includes(id) && !account.unlocks.weapons.includes(id));
   const view: LoadoutView = { gold: account.gold, level: was?.level ?? levelName(next.land, next.level), starter, mount, starters, mounts, focus, run: hasRun(account) === true, found };
-  const owned = FOUND.filter(id => account.unlocks.weapons.includes(id)).length;
-  if (owned) view.foundOwned = owned;
+  const owned = FOUND.filter(id => account.unlocks.weapons.includes(id));
+  if (owned.length) view.foundOwned = owned;
   if (account.look.Armour || account.look.Dyes || account.look['Horse Cloth']) view.look = account.look;
   return was?.turn === undefined ? view : { ...view, turn: was.turn };
 }
