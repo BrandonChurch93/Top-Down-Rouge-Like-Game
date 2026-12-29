@@ -3101,7 +3101,7 @@
       "hold": "run"
     },
     "chest.front.closed": {
-      "file": "kit/chest.front.closed.png",
+      "file": "kit/chest.front.closed.webp",
       "size": [
         860,
         537
@@ -3139,7 +3139,7 @@
       "hold": "run"
     },
     "chest.front.half.not_approved": {
-      "file": "kit/chest.front.half.not_approved.png",
+      "file": "kit/chest.front.half.not_approved.webp",
       "size": [
         816,
         674
@@ -3177,7 +3177,7 @@
       "hold": "run"
     },
     "chest.front.open": {
-      "file": "kit/chest.front.open.png",
+      "file": "kit/chest.front.open.webp",
       "size": [
         816,
         674

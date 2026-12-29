@@ -1044,9 +1044,19 @@ export const OUT = 'public/assets/ui';
  * pipeline/art/ui_kit.lossless.mjs made of it, byte for byte, and the register names that file. This is the index
  * of those files under assets-src/ui-kit/: each with the sha256 of the PNG it was made of, so a picture cut
  * otherwise since is a fault of the build and never an old file shipped. No pixel moves (the script's --check).
- * A picture of a run stays as it is: it is never let go, and its file's bytes count nowhere while it is loaded.
+ * The three chest poses stay resident but benefit from smaller transfers before the first ride.
  */
 export const LOSSLESS = 'lossless/index.json';
+const RUN_LOSSLESS = new Set([
+  'kit/chest.front.closed.png',
+  'kit/chest.front.half.not_approved.png',
+  'kit/chest.front.open.png',
+]);
+export function shipsLossless(file, hold) {
+  const [run, over, menus] = HOLDS;
+  return file.endsWith('.png') && !Object.hasOwn(LEFT_AS_PNG, file) &&
+    (hold === over || hold === menus || (hold === run && RUN_LOSSLESS.has(file)));
+}
 /** The pictures let go that stay PNG, each with why. */
 export const LEFT_AS_PNG = {
   'icon/icon-any-512.png': 'the app\'s icon: the page\'s manifest names this file by its path and its type (public/manifest.webmanifest, "image/png"), and it is an export of assets-src/ui-kit/icon/make.py held to that record byte for byte',
@@ -2697,10 +2707,9 @@ export function build(root = ROOT, given = {}) {
   if (given.lossless ?? whole) {
     const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
     const again = 'run node pipeline/art/ui_kit.lossless.mjs';
-    const [stays] = HOLDS;
     const swapped = new Map();
     for (const [was, hold] of [...held.holds]) {
-      if (hold === stays || !was.endsWith('.png') || Object.hasOwn(LEFT_AS_PNG, was) || !files.has(was)) continue;
+      if (!shipsLossless(was, hold) || !files.has(was)) continue;
       const row = index[was];
       const cut = files.get(was);
       if (!row || row.from_sha256 !== sha256(cut)) { if (whole) faults.push(`${was}: let go at a land's load, a PNG, and ${SRC}/${LOSSLESS} holds ${row ? 'a WebP made of another PNG than the kit cuts now' : 'no row of it'} (${again})`); continue; }

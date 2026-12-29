@@ -746,21 +746,21 @@
       "hold": "run"
     },
     {
-      "file": "kit/chest.front.closed.png",
-      "bytes": 935335,
-      "sha256": "527e37b976dad82cfcb7fa773b375977f4ed957c56ac4303db6e26def55318db",
+      "file": "kit/chest.front.closed.webp",
+      "bytes": 646982,
+      "sha256": "ce46ff334e905701e52c471f97ccc6ab2814a751bc07387caff4764fbc624900",
       "hold": "run"
     },
     {
-      "file": "kit/chest.front.half.not_approved.png",
-      "bytes": 938047,
-      "sha256": "3e46da37a677a823af3de9bc9cdfabf52b9dbbfcdcd30933d1e7c40881773d5f",
+      "file": "kit/chest.front.half.not_approved.webp",
+      "bytes": 671864,
+      "sha256": "ef22816116b1b80eebc15b9d610e1029595147e97168e6c2dd76e64cdc03f1be",
       "hold": "run"
     },
     {
-      "file": "kit/chest.front.open.png",
-      "bytes": 1008172,
-      "sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc",
+      "file": "kit/chest.front.open.webp",
+      "bytes": 707578,
+      "sha256": "e45e4022235f0cf3735bf8d1af1834a0d67041b3837171bc70a6b83bfdde0e9e",
       "hold": "run"
     },
     {
@@ -1767,8 +1767,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 448656,
-      "sha256": "c284d76d36c5bf30d54a4fb8c48c8d5146cbb0d4f2af7a08e73490a55267f601"
+      "bytes": 448659,
+      "sha256": "b0d6b66f4e49ceca2259438cdb341b11d31036ad1dbd7ce8c777f7c75669790e"
     },
     {
       "file": "kit/ribbon.card.png",

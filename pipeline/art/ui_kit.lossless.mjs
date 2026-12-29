@@ -11,8 +11,7 @@
 // ... are kept, so the menus come back with no network"), and the ledger of picture memory counts those bytes
 // beside the land (src/app/doorways/picture-memory.mjs). The same pixels as lossless WebP are fewer bytes.
 // WHAT IT TAKES. Every picture the kit ships with the hold `menus` or `over` whose file is a PNG, but the ones
-// `LEFT_AS_PNG` of ui_kit.mjs names with their reason. A picture of a run is never let go: its file's bytes
-// count nowhere while it is loaded, so it stays as it is.
+// `LEFT_AS_PNG` of ui_kit.mjs names with their reason. Also the three run-held chest poses.
 // HOW. The PNG as the kit cuts it (ui_kit.mjs `build` with the step left out) is read by Pillow and written as
 // WebP, lossless, `exact` (the colour under a clear pixel is kept as given), by the slowest search. The written
 // file is read back and held to the PNG px for px, and against this repo's own PNG reader too
@@ -25,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { decodePng } from './lib/png.mjs';
-import { HOLDS, LEFT_AS_PNG, LOSSLESS, ROOT, SRC, build, sha256, sizeOf } from './ui_kit.mjs';
+import { LOSSLESS, ROOT, SRC, build, sha256, shipsLossless, sizeOf } from './ui_kit.mjs';
 
 /** The folder of the made files under assets-src/ui-kit/: the index's own. */
 const FOLDER = dirname(LOSSLESS);
@@ -35,7 +34,6 @@ const fileOf = (was) => `${FOLDER}/${shipsAs(was)}`;
 /** The writer's search: libwebp's slowest method at its highest effort (the files are made once, not at a build). */
 const METHOD = 6;
 const EFFORT = 100;
-const [, OVER, MENUS] = HOLDS;
 
 const WRITE = `
 import sys, io, json, base64, hashlib
@@ -83,7 +81,7 @@ export function letGoPng(root = ROOT) {
   const plain = build(root, { lossless: false });
   const pack = JSON.parse(Buffer.from(plain.files.get('pack.json')).toString('utf8'));
   const out = new Map();
-  for (const s of pack.sheets) if ((s.hold === MENUS || s.hold === OVER) && s.file.endsWith('.png') && !(s.file in LEFT_AS_PNG)) out.set(s.file, plain.files.get(s.file));
+  for (const s of pack.sheets) if (shipsLossless(s.file, s.hold)) out.set(s.file, plain.files.get(s.file));
   return { set: out, faults: plain.faults };
 }
 
@@ -113,7 +111,7 @@ export function makeLossless(root = ROOT) {
   rmSync(join(root, SRC, FOLDER), { recursive: true, force: true });
   for (const [path, webp] of out) { mkdirSync(dirname(join(root, SRC, path)), { recursive: true }); writeFileSync(join(root, SRC, path), webp); }
   const index = {
-    note: 'Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land\'s load (hold `menus` or `over`), each as a lossless WebP of the PNG the kit cuts: `ships` is the file\'s place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG\'s (the script\'s --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).',
+    note: 'Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land\'s load (hold `menus` or `over`) and the three run-held chest poses, each as a lossless WebP of the PNG the kit cuts: `ships` is the file\'s place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG\'s (the script\'s --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).',
     made_by: { ...versions(), lossless: true, exact: true, method: METHOD, quality: EFFORT },
     from_bytes: from,
     bytes,

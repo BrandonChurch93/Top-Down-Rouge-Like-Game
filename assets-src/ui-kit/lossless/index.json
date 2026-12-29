@@ -1,5 +1,5 @@
 {
-  "note": "Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land's load (hold `menus` or `over`), each as a lossless WebP of the PNG the kit cuts: `ships` is the file's place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG's (the script's --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).",
+  "note": "Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land's load (hold `menus` or `over`) and the three run-held chest poses, each as a lossless WebP of the PNG the kit cuts: `ships` is the file's place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG's (the script's --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).",
   "made_by": {
     "pillow": "13.0.0",
     "libwebp": "1.6.0",
@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 13991339,
-  "bytes": 10060570,
+  "from_bytes": 16872893,
+  "bytes": 12086994,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -213,6 +213,42 @@
       "size": [
         312,
         102
+      ]
+    },
+    "kit/chest.front.closed.png": {
+      "ships": "kit/chest.front.closed.webp",
+      "file": "lossless/kit/chest.front.closed.webp",
+      "from_sha256": "527e37b976dad82cfcb7fa773b375977f4ed957c56ac4303db6e26def55318db",
+      "from_bytes": 935335,
+      "sha256": "ce46ff334e905701e52c471f97ccc6ab2814a751bc07387caff4764fbc624900",
+      "bytes": 646982,
+      "size": [
+        860,
+        537
+      ]
+    },
+    "kit/chest.front.half.not_approved.png": {
+      "ships": "kit/chest.front.half.not_approved.webp",
+      "file": "lossless/kit/chest.front.half.not_approved.webp",
+      "from_sha256": "3e46da37a677a823af3de9bc9cdfabf52b9dbbfcdcd30933d1e7c40881773d5f",
+      "from_bytes": 938047,
+      "sha256": "ef22816116b1b80eebc15b9d610e1029595147e97168e6c2dd76e64cdc03f1be",
+      "bytes": 671864,
+      "size": [
+        816,
+        674
+      ]
+    },
+    "kit/chest.front.open.png": {
+      "ships": "kit/chest.front.open.webp",
+      "file": "lossless/kit/chest.front.open.webp",
+      "from_sha256": "bb79b77032b60b4ee0671f3d7ec35bf514c6c27315a7c3f512e0c928e06c7abc",
+      "from_bytes": 1008172,
+      "sha256": "e45e4022235f0cf3735bf8d1af1834a0d67041b3837171bc70a6b83bfdde0e9e",
+      "bytes": 707578,
+      "size": [
+        816,
+        674
       ]
     },
     "kit/chip.selected.png": {
