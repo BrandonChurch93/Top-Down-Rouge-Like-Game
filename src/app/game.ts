@@ -29,7 +29,7 @@ import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
-import type { ResumeView } from '../ui/binders/resume_panel';
+import { RESUME as PANEL_RESUME, type ResumeView } from '../ui/binders/resume_panel';
 import { RIDE_OUT, viewOf as loadoutView, type LoadoutView } from '../ui/binders/loadout';
 import type { StableView } from '../ui/binders/stable';
 import { BODY, PORTRAIT } from '../ui/binders/g2/portraits';
@@ -1487,7 +1487,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
       start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
       start.loan === null && start.poolUnlocks.length === 0;
-    const equipped = import.meta.env.LOCAL_PLAY && twoParts && control === TITLE_RESUME &&
+    const equipped = import.meta.env.LOCAL_PLAY && twoParts && (control === TITLE_RESUME || control === PANEL_RESUME) &&
       warmedRun && warmedRun.mark === saves?.runMark() ? warmedRun.equipped : null;
     if (!opening && !equipped && (rewardsPending || chestStarted)) {
       rewardsPending = false;
