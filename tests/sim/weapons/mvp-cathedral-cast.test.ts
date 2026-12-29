@@ -5,6 +5,37 @@ import { makeFixture } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { data, level } from '../integration/bed';
 
+it('hits a circle touching a Cathedral tip, not one diagonally clear of it or entering after the flash', () => {
+  const { state, ctx, modules: { weapons, enemies } } = makeFixture({ modules: buildModules() });
+  const cathedral = 'cathedral_of_dawn';
+  state.build.weapons = ['censer', 'saints_ray'].map(item => ({
+    item, form: 'base', rank: settingNumber('rank_cap'), own: {}, since: 0,
+  }));
+  weapons.rebuild(state, ctx);
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === cathedral)!);
+  const length = settingNumber('f_cathedral_beam_length_L');
+  const half = settingNumber('f_cathedral_beam_width_L') / 2;
+  const nearTip = (side: number, share: number) => {
+    const foe = enemies.spawn(state, ctx, {
+      body: taughtBodies(data, level)[0]!.id, form: 'regular', pos: { x: side * length, y: half },
+      hpMult: 1, hp: 500, slot: -1,
+    });
+    const gap = share * foe.hurtRadius;
+    foe.pos.x += side * gap;
+    foe.pos.y += gap;
+    return foe;
+  };
+  // Both projections overlap, but only the second circle reaches a painted corner.
+  const clear = nearTip(1, .85), touching = nearTip(-1, .5);
+  state.clock.tick++;
+  weapons.fire(state, ctx);
+  clear.pos = { x: length, y: 0 };
+  state.clock.tick++;
+  weapons.fire(state, ctx);
+  expect(ctx.events.flatMap(e => e.type === 'enemyHit' && e.weapon === cathedral ? [e.id] : []))
+    .toEqual([touching.id]);
+});
+
 it('finishes the live Ray once in Cathedral without a second cast or a duplicated Thurible heal', () => {
   const ray = 'saints_ray', cathedral = 'cathedral_of_dawn';
   const { state, ctx, modules } = makeFixture({ modules: buildModules() });
