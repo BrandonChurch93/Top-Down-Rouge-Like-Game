@@ -5,7 +5,7 @@ import { createSaves, memoryDoor, readCode, settingRules } from '../../src/app/s
 import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser, rules, turn, unanswered, until } from './save/web';
 
-it.each(['purchase', 'identical', 'delayed query', 'lost writer'])('pending setting during Store confirmation: %s', async scenario => {
+it.each(['purchase', 'identical', 'delayed query', 'delayed read', 'lost writer'])('pending setting during Store confirmation: %s', async scenario => {
   const web = browser(), first = web.tab(), disk = new Map<string, string>();
   const door = memoryDoor(disk);
   const a = createSaves({ door, tabs: first.tabs });
@@ -26,7 +26,7 @@ it.each(['purchase', 'identical', 'delayed query', 'lost writer'])('pending sett
   // A blocked slot read cannot be superseded. Preserve the displaced-export
   // case even though the browser query alone no longer blocks confirmation.
   let resumeRead: (() => void) | undefined;
-  if (scenario === 'purchase') {
+  if (scenario === 'purchase' || scenario === 'delayed read') {
     const read = door.read;
     door.read = async key => {
       door.read = read;
@@ -36,7 +36,7 @@ it.each(['purchase', 'identical', 'delayed query', 'lost writer'])('pending sett
   }
   const pending = a.setSetting(flag, scenario !== 'identical');
   await turn();
-  if (scenario === 'purchase') expect(resumeRead).toBeDefined();
+  if (scenario === 'purchase' || scenario === 'delayed read') expect(resumeRead).toBeDefined();
   if (scenario === 'lost writer') {
     expect((await unanswered(web, b.takeOver())).status).toBe('saved');
     const stored = new Map(disk);
@@ -50,10 +50,16 @@ it.each(['purchase', 'identical', 'delayed query', 'lost writer'])('pending sett
     expect(disk).toEqual(stored);
     return;
   }
+  const before = new Map(disk);
   if (scenario !== 'identical') expect(core.act('menu.store.buy.confirm')).not.toBe('none');
   expect(a.status()).toBe('saved');
   expect(a.hasPendingWrites()).toBe(true);
-  if (scenario === 'delayed query') {
+  if (scenario === 'delayed read') {
+    await turn();
+    expect(disk).toEqual(before);
+    resumeRead!(); // Finish the slot read, but keep the browser query frozen.
+  }
+  if (scenario === 'delayed query' || scenario === 'delayed read') {
     await turn();
     const banked = new Map(disk);
     const fresh = createSaves({ door: memoryDoor(new Map(banked)), tabs: browser().tab().tabs });
