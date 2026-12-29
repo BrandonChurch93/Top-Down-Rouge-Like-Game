@@ -1525,8 +1525,8 @@ export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
  * tick), `value` the slot, `form` the slot's form. Its id is one no shape of the rules and no block bears:
  * MAELSTROM_SHATTER_ID_FROM and down, one for each show that stands.
  * PICKS: (1) its life is the scene's own burst's (standin-style.ts, LIFE_S.burst; the painter's words: "the
- * burst's life is the nearest thing you hold"). To undo: the life at model.ts, shapes. (2) It lies where
- * every other shape lies, over the bodies and the knight (the painter: "over the foe"). (3) It is listed
+ * burst's life is the nearest thing you hold"). To undo: the life at model.ts, shapes. (2) It lies over
+ * the struck foe but below the danger lines and knight. (3) It is listed
  * only where a painter answers the weapon's look: the scene has no stand-in for it.
  */
 export const MAELSTROM_LOOK = 'frostfire_maelstrom';

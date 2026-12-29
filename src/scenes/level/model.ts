@@ -954,6 +954,26 @@ export class SceneModel {
     slot: number; form: string; id: number; from: DrawItem['from']; returning: boolean;
   }[] = [];
   private impactCount = 0;
+  private listFusionImpacts(clock: number, a: number, rx: number, ry: number, belowWarnings: boolean): void {
+    for (const s of this.fusionImpacts) {
+      const onVictim = s.beat === MAELSTROM_SHATTER || s.look === 'stormward_snares';
+      if (onVictim !== belowWarnings) continue;
+      const age = clock - s.born;
+      if (age < 0 || age >= s.life || !lookFor('shape', s.look, s.form)) continue;
+      const it = this.item('shape', s.id, s.x, s.y, 0);
+      it.x2 = rx; it.y2 = ry;
+      it.look = s.look;
+      it.form = s.form;
+      it.value = s.slot;
+      it.shape = MAELSTROM_SHATTER_SHAPE;
+      it.state = s.beat;
+      it.from = s.from;
+      if (s.returning) it.what = 'return';
+      it.stateSince = s.tick;
+      it.facing = 1;
+      it.t = clamp01((age + a) / s.life);
+    }
+  }
   /**
    * THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the rules' tick of the
    * last event `weaponFired` of the Holy line (`fired`, -1: none), and the last SWEEP: its tick by the
@@ -6540,6 +6560,8 @@ export class SceneModel {
     // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
     // line below the lines'.
     for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
+    // Shards and Stormward links cross victims, not warning lines or the rider.
+    this.listFusionImpacts(flashNow, a, rx, ry, true);
     // THE TELL OF A HARMLESS PATCH ITS OWN MAKER STANDS ON (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): here
     // and not among the marks, the same item it would have been there, in the marks' own order.
     // PICK (no line of the plan or the kit orders it): over every body and the Dead Fuse's smoke, as a line
@@ -7572,22 +7594,7 @@ export class SceneModel {
           it.t = 0;
         }
       }
-      for (const s of this.fusionImpacts) {
-        const age = now + stood - s.born;
-        if (age < 0 || age >= s.life || !lookFor('shape', s.look, s.form)) continue;
-        const it = this.item('shape', s.id, s.x, s.y, 0);
-        it.x2 = rx; it.y2 = ry;
-        it.look = s.look;
-        it.form = s.form;
-        it.value = s.slot;
-        it.shape = MAELSTROM_SHATTER_SHAPE;
-        it.state = s.beat;
-        it.from = s.from;
-        if (s.returning) it.what = 'return';
-        it.stateSince = s.tick;
-        it.facing = 1;
-        it.t = clamp01((age + a) / s.life);
-      }
+      this.listFusionImpacts(now + stood, a, rx, ry, false);
     }
     // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
     // boxes of the last sweep, from its tick to the last step before the knight's wing begins to close, each
