@@ -19,8 +19,13 @@ export function dropLA3(sink: WorldSink, x: number, y: number, r: number,
   const burst = phase === 'shattered' ? t * (2 - t) : 0;
   const spread = r * scale * (1 + .98 * burst);
   const grit = 'fx-steel/grit';
-  if (!gone) sink.add('disc', x, y, .87 * r * scale, .82 * r * scale, turn, 0x180f10, alpha);
-  for (const [dx, dy, size] of clods) {
+  // The same wet load clasped under the Queen's abdomen in her tell.
+  // Keep its silhouette whole until the block actually breaks apart.
+  const peat = 'field-la3/queen_peat';
+  if (!gone && frameInfo(peat)) {
+    sink.picture(peat, x, y, 1.84*r*scale, (falling ? 1.29 : 1.66)*r*scale,
+      turn, 0xffffff, alpha, .5, .5);
+  } else for (const [dx, dy, size] of clods) {
     const px = x + spread * (c * dx - s * dy);
     const py = y + spread * (s * dx + c * dy) - r * .36 * burst * (1 - t);
     const h = r * size * scale * (gone ? .78 - .64 * t : 1);
