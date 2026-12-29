@@ -43,6 +43,49 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { casesOf } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 import { bound, checkRows, forward, still, weaponFixture } from '../../sim/weapons/helper';
+import { lordRide } from '../../sim/boss/lords/union-ride';
+
+it('keeps the incoming Wyrd Stone bearing on a lethal second contact while riding', () => {
+  const ride = lordRide(1, 1);
+  const { state, sim, ctx, slot } = ride;
+  state.build.weapons = [{ ...slot, item: RUNE_STONES_LOOK, form: 'evolved', rank: settingNumber('rank_cap'), own: {} }];
+  weapons.rebuild(state, ctx);
+  const model = new SceneModel();
+  const steer = { x: state.rider.pos.x + 5, y: state.rider.pos.y };
+  const step = () => {
+    const start = ride.events.length;
+    ride.step(steer);
+    const events = ride.events.slice(start);
+    model.tick(state, events);
+    return events;
+  };
+  for (let i = 0; i < ctx.ticks(1) && !state.shapes.some(s => s.weapon === RUNE_STONES_LOOK); i++) step();
+  const origin = { ...state.rider.pos };
+  const spawn = (dy: number) => sim.modules.enemies.spawn(state, ctx, {
+    body: 'enemy_la1_camp_looter', form: 'helper', pos: { x: origin.x + 2, y: origin.y + dy }, hpMult: 1, hp: 1, slot: -1,
+  });
+  const first = spawn(0), second = spawn(1.5);
+  let bearing: number | undefined;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    const events = step();
+    if (events.some(e => e.type === 'enemyKilled' && e.id === first.id && e.weapon === RUNE_STONES_LOOK)) {
+      const turn = events.find(e => e.type === 'weaponFired' && e.weapon === RUNE_STONES_LOOK && e.beat === 'bounce');
+      if (turn?.type === 'weaponFired') bearing = turn.way;
+      expect(model.list(state, 0)).toContainEqual(expect.objectContaining({ look: RING_STONE_BOUNCE, angle: bearing }));
+    }
+    const kill = events.find(e => e.type === 'enemyKilled' && e.id === second.id && e.weapon === RUNE_STONES_LOOK);
+    if (kill?.type !== 'enemyKilled') continue;
+    expect(state.rider.pos.x).toBeGreaterThan(origin.x);
+    expect(bearing).toBeDefined();
+    const items = model.list(state, 0);
+    for (const kind of ['spark', 'burst']) {
+      const contact = items.find(it => it.kind === kind && it.x === kill.pos.x && it.y === kill.pos.y);
+      expect(contact?.angle, kind).toBeCloseTo(bearing!);
+    }
+    return;
+  }
+  throw new Error('Missing lethal Wyrd Stone follow-up');
+});
 
 /** A made-up run that reads no file: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
 const TEST_MS = 60_000;

@@ -7,7 +7,7 @@
 // one a jump gap, together w_runestones_lone_return_total_share of the stone's hit on it. Evolved (Wyrd
 // Stones): three stones and Shock. Quiver adds stones at the fan's edges; Fletching's pierce becomes
 // bounces; Duration lengthens the life; Area sizes the stone, not the box.
-import { cos, hypot, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
@@ -226,7 +226,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // For a guard: a direct hit from the stone's place; a stone has no pierce (its Fletching is bounces).
     // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
     // of the stone's path this tick, the place it came from, as the Longbow's arrow. To undo: this `from`.
-    const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from });
+    // Capture the incoming leg before the stone turns or disappears on this contact.
+    const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from, arrowWay: atan2(s.dy, s.dx) });
     if (s.shock) addShock(f, e);
     // The hit after the last bounce ends the stone (l.718).
     if (s.bounces <= 0) return false;
