@@ -20,10 +20,22 @@ const firstOff = ticksOf(lordNumber(litany, 'firstOff_s'));
 const secondOn = ticksOf(lordNumber(litany, 'secondOn_s'));
 const diskOff = ticksOf(lordNumber(chain, 'diskOff_s'));
 const sweepOn = ticksOf(lordNumber(chain, 'sweepOn_s'));
+const pointLow = settingNumber('lord_recovery_key_2_pct') / 100;
+const guard = settingNumber('lord_recovery_key_3_pct') / 100;
 
 function ease(t: number): number {
   const p = Math.min(1, Math.max(0, t));
   return p*p*(3 - 2*p);
+}
+
+// The standing lance rises from the glove (202, 123) to the point
+// (501, 73). Bring it below level as the rear fan dies, then lift it
+// back into guard. This is a plain recovery, not an exposed grille.
+export function furnaceReturn(phase: number): number {
+  const level = Math.atan2(50, 299);
+  return phase < pointLow
+    ? level + .06 + .11 * ease(phase / pointLow)
+    : (level + .17) * (1 - ease((phase - pointLow) / (guard - pointLow)));
 }
 
 export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,

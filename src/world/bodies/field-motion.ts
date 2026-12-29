@@ -54,6 +54,7 @@ import { liveBurst } from './live-burst';
 import { glamourCopy, glamourStep } from './glamour-copy';
 import { ambushSnap } from './shell-snap';
 import { monarchAttack } from './monarch-attack';
+import { furnaceReturn } from './lord-la6';
 import { pharaohAttack } from './pharaoh-attack';
 import { paintPharaohSeam } from './pharaoh-seam';
 import { queenAttack } from './queen-attack';
@@ -512,7 +513,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   } else if (!held) {
     const strike = striking(item.state);
     // A single-tick release can pass between draws, or go straight from tell to recovery.
-    const release = releasing(item, item.state, item.stateSince, now) || plantedCross(item, item.state);
+    // Furnace Lance has already held its strike through the rear sparks.
+    const lanceDown = lord && item.look === 'enemy_la6_the_ashen_monarch' && item.card === 'A1' &&
+      item.state === 'recovery' && !phasedLord && targetable;
+    const release = !lanceDown && (releasing(item, item.state, item.stateSince, now) || plantedCross(item, item.state));
     if ((strike || release) && !spreadBlades(item) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + (release && item.card === 'W1' && item.look === 'enemy_la3_drowned_bell_captain'
         ? '_tell' : '_strike');
@@ -544,6 +548,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     } else if (strike) {
       lean = 0.24 - 0.13 * phase;
       stretch += 0.07 * (1 - phase);
+    } else if (lanceDown) {
+      lean = furnaceReturn(phase);
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
       lean = 0.11 * (1 - phase) - 0.12 * Math.sin(Math.PI * phase);
       stretch -= 0.08 * (1 - phase);
