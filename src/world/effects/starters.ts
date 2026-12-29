@@ -234,8 +234,17 @@ export function flailLinks(item: WorldItem, sink: WorldSink, book: FrameBook, ch
 export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
-    const f = book(`${LONGBOW_PART}/arrow`);
-    if (!f) return;
+    let name = `${LONGBOW_PART}/arrow`;
+    let f = book(name);
+    if (!f) {
+      // The resident quarrel is centred for enemy shots. At the Longbow's
+      // eight-radius length, leave one radius of steel ahead of the disc.
+      name = 'fx-quarrel/quarrel';
+      const bolt = book(name);
+      if (!bolt || !(bolt.wL > 0)) return;
+      const wL = 8 * arrowRadiusL;
+      f = { wL, hL: wL * bolt.hL / bolt.wL, ax: 7 / 8, ay: bolt.ay };
+    }
     const { x, y, width, rot, ax } = arrowPose(item, f, arrowRadiusL);
     if (item.form === 'evolved') {
       // Each lane locks separately. Trail the painted nock, not the moving
@@ -251,7 +260,7 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
         sink.add('fade', mx, my, length, item.size * .31, rot + Math.PI, 0xfdffff, .9 * light);
       }
     }
-    sink.picture(`${LONGBOW_PART}/arrow`, x, y, width, f.hL * item.size / arrowRadiusL, rot, WHITE, 1, ax, f.ay, false);
+    sink.picture(name, x, y, width, f.hL * item.size / arrowRadiusL, rot, WHITE, 1, ax, f.ay, false);
   };
 }
 
