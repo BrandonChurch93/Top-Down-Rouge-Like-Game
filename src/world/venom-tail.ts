@@ -1,5 +1,6 @@
 import type { WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
+import { kitCardNumber } from '../data/kit-cards';
 import { sprayOwn, VENOM_SPRAY_KEY } from '../sim/boss/breaker-la4';
 import type { State } from '../sim/contract/index';
 
@@ -29,10 +30,10 @@ export function venomTail(state: State, hazardId: number, sink: Ink): void {
   if (!fight?.ring || fight.stage !== 'fight' || !fight.own[VENOM_SPRAY_KEY]) return;
   const spray = sprayOwn(fight);
   const tick = state.clock.tick;
-  if (!spray.pinned) return;
   // B2 hurts before the rays exist. Keep the same pin through the handoff,
   // even when the wall clips the landing ring to a crescent.
   if (!spray.lines.length) {
+    if (!spray.pinned) return;
     const hit = state.hazards.find(h => h.id === hazardId);
     if (hit?.ownerId === fight.enemyId && hit.phase === 'live' && hit.shape.kind === 'circle'
       && hit.shape.x === spray.x && hit.shape.y === spray.y) pin(sink, spray.x, spray.y, 0);
@@ -42,8 +43,10 @@ export function venomTail(state: State, hazardId: number, sink: Ink): void {
     || spray.lines[0] !== hazardId) return;
   const boss = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
   if (!boss) return;
-  // Wrench frees the stinger, but the locked bolts still fire across the opening.
-  if (!spray.wrench) pin(sink, spray.x, spray.y, Math.min(1, (tick - spray.from) / (spray.liveAt - spray.from)));
+  // The longer first tell leaves live bolts after a plain unpin. Only
+  // the hook leaves with the tail; the hoof gaps belong to the bolts.
+  if (spray.pinned && !spray.wrench)
+    pin(sink, spray.x, spray.y, Math.min(1, (tick - spray.from) / (spray.liveAt - spray.from)));
 
   // Bisect adjacent locked rays, never a new direction inferred from the rider.
   // The wedge behind the body needs a longer ride than the two beside it.
@@ -51,16 +54,23 @@ export function venomTail(state: State, hazardId: number, sink: Ink): void {
   const flank = settingNumber('scorpion.spray_flank_within_L');
   const rider = settingNumber('rider_body_radius_L');
   const rays = spray.lines.map(id => state.hazards.find(h => h.id === id)?.shape);
+  // The last and first rays straddle the original body centre. Rebuild
+  // that flank from B2's front-edge offset so walking cannot drag the gaps.
+  const first = rays[0], last = rays[rays.length - 1];
+  if (first?.kind !== 'capsule' || last?.kind !== 'capsule') return;
+  const back = Math.atan2(first.y1 + last.y1 - 2 * spray.y, first.x1 + last.x1 - 2 * spray.x);
+  const reach = boss.radius + kitCardNumber('B2', 'Tell', 'centredInFront_L');
+  const bx = spray.x + reach * Math.cos(back), by = spray.y + reach * Math.sin(back);
   for (let i = 0; i < rays.length; i++) {
     const a = rays[i], b = rays[(i + 1) % rays.length];
     if (a?.kind !== 'capsule' || b?.kind !== 'capsule') continue;
     const angle = Math.atan2(a.y1 + b.y1 - 2 * spray.y, a.x1 + b.x1 - 2 * spray.x);
     const u = Math.cos(angle), v = Math.sin(angle);
-    const past = (boss.pos.x - spray.x) * u + (boss.pos.y - spray.y) * v;
+    const past = (bx - spray.x) * u + (by - spray.y) * v;
     const distance = Math.max(clear + .32, past + boss.radius + rider + .35);
     const x = spray.x + distance * u, y = spray.y + distance * v;
-    if (Math.hypot(x - boss.pos.x, y - boss.pos.y) > boss.radius + flank - .25) continue;
+    if (Math.hypot(x - bx, y - by) > boss.radius + flank - .25) continue;
     if (Math.hypot(x - fight.ring.x, y - fight.ring.y) > fight.ring.r - rider) continue;
-    hoof(sink, x, y, Math.atan2(boss.pos.y - y, boss.pos.x - x));
+    hoof(sink, x, y, Math.atan2(by - y, bx - x));
   }
 }
