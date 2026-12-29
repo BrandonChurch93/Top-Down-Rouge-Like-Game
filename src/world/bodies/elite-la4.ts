@@ -10,6 +10,7 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
   if (it.deadAt !== undefined || it.flags & (FLAG.leaving | FLAG.stunned | FLAG.untargetable)
     || it.stateSince === undefined || it.until === undefined) return;
   const tell = it.state === 'tell' && key.endsWith('_tell');
+  const standing = it.state === 'tell' && key === 'field-la4/enemy_la4_obsidian_scarab_guard';
   const strike = key.endsWith('_strike');
   const t = it.flags & FLAG.reduceMotion ? 1 : Math.min(1, Math.max(0,
     ((sink.now ?? it.stateSince) - it.stateSince) / Math.max(1, it.until - it.stateSince)));
@@ -40,12 +41,18 @@ export function eliteLA4(it: WorldItem, sink: WorldSink, key: string, x: number,
         part('diamond', u, v - .02, span * .47, .027, -1.08, GOLD);
       }
     }
-    if (tell || (charge && it.state === 'recover')) {
+    if (tell || standing || (charge && it.state === 'recover')) {
       // Lance loads the dorsal seam; Fissure loads the forehead instead.
       // Only the lance keeps its armoured brow after impact.
-      const back = tell && charge;
-      const u = back ? .38 : strike ? .63 : .55;
-      const v = back ? .23 : strike ? .51 : tell ? .42 : .36;
+      const back = (tell || standing) && charge;
+      const u = standing ? (back ? 112 : 182) / 320 : back ? .38 : strike ? .63 : .55;
+      const v = standing ? (back ? 52 : 63) / 171 : back ? .23 : strike ? .51 : tell ? .42 : .36;
+      // The resting shell seam and horn root ride the upper body's lean.
+      if (standing && bend && bend.from !== bend.to) {
+        const k = Math.max(0, Math.min(1, ((v - 1) * h - bend.from) / (bend.to - bend.from)));
+        x += k * bend.dx;
+        y += k * bend.dy;
+      }
       const a = back ? -.64 : .82;
       const span = back ? .21 : .135;
       part('diamond', u, v, span, .079, a, INK);
