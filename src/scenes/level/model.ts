@@ -6321,16 +6321,19 @@ export class SceneModel {
           it.hydraPursuit = lines;
         }
         // Keep the locked ray number even if a neighbouring glob has already hit.
-        if (it.look === 'enemy_la3_fen_hydra_spawn' && (act.card === 'M1' || act.card === 'M2') && act.state === 'strike' && archer) {
-          const volley = act.card === 'M2' ? 'burst' : 'fan';
+        if (it.look === 'enemy_la3_fen_hydra_spawn' && (act.card === 'M1' || act.card === 'M2' || act.card === 'M4') && act.state === 'strike' && archer) {
+          const volley = act.card === 'M2' ? 'burst' : act.card === 'M4' ? 'wall' : 'fan';
           const fan: NonNullable<DrawItem['hydraFan']>[number][] = [];
           for (const shot of archer.shots) {
             if (shot.attack !== volley || now < shot.liveAt || now >= shot.liveAt + 3) continue;
             const glob = state.hazards.find(h => h.id === shot.id && h.ownerId === e.id && isShot(h) && !seenSpent(h));
             const p = glob?.shape;
             if (p?.kind !== 'capsule' || glob?.flown === undefined) continue;
+            // Wall slots run toward the chosen gap side. Order them like
+            // the fan before mirroring the painted jaws for facing.
+            const ray = volley === 'wall' && archer.gap.side < 0 ? 9 - shot.nth : shot.nth;
             fan.push({
-              ray: shot.nth, x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
+              ray, x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
               flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0),
             });
           }
