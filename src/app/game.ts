@@ -1231,6 +1231,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let homePictures: Promise<void> | null | undefined;
   let firstUp: () => void = () => undefined;
   const firstStands = new Promise<void>((up) => { firstUp = up; });
+  // A fresh profile can ride straight from Title without ever changing menus.
+  // Retry only failed artwork, outside the readiness and ride waits.
+  const retryOnTitle = (): void => {
+    if (twoParts && firstLaid && core.screen().id === 'title') retryTitleArt(kit, core.layout().family);
+  };
   /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
   function takes(next: Composed, owed: () => void, come: () => void): boolean {
     const lacks = kit.lacks?.(asksOf(kit, next)) ?? [];
@@ -1267,6 +1272,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!firstLaid) {
       if (homePictures && (core.screen().id === 'title' || core.screen().id === MAIN_MENU)) return false;
       firstLaid = true;
+      retryOnTitle();
       // Warm the level behind Resume, not the first land of a new game.
       // A restored result already has its field and overlay.
       if (core.state() === null) {
@@ -5183,6 +5189,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('pointerleave', leavePreview);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('online', retryOnTitle);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
     // The pause runs under the frame's catch (`guarded`): where it throws in a ride the plate stands and nothing
@@ -5444,6 +5451,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('pointerleave', leavePreview);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('online', retryOnTitle);
       stopWatch?.();
       stopDoors?.();
       window.removeEventListener('resize', onResize);

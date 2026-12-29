@@ -76,8 +76,9 @@ const shapes = rules.shapes as unknown as Record<string, { pt: readonly [number,
 /** The kit's row of a family's painting, and of the rider's layer (pipeline/art/ui_kit.mjs `TITLE_ROW`, `TITLE_RIDER`). */
 export const paintingOf = (family: string): string => `art.title.${family}`;
 export const RIDER_ROW = 'art.title.rider';
+const letteringOf = (family: string): string => `art.title.lettering.${family}`;
 export function retryTitleArt(kit: Kit, family: string): void {
-  kit.retryMenu?.([paintingOf(family), RIDER_ROW]);
+  kit.retryMenu?.([paintingOf(family), RIDER_ROW, letteringOf(family)]);
 }
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window (the kit's `titlePaintingAt`; no size is typed here). */
 export const paintingAt = (family: string): string => {
@@ -212,7 +213,7 @@ export function prepareHomeRider(file: LayoutFile, kit: Pick<Kit, 'takePicture'>
 // panels have smaller boxes; the Ending uses the same name for entirely different words.
 function lettering(el: LayoutElement, family: string, has: (part: string) => boolean, kit: KitRegister): LayoutElement {
   if (el.name !== 'lettering word' || el.text_key !== 'menu.title.logo' || el.part !== undefined || !el.box) return el;
-  const part = `art.title.lettering.${family}`;
+  const part = letteringOf(family);
   const row: unknown = kit.parts[part];
   const place = isRecord(row) ? row.in_word_box : undefined;
   if (!has(part) || !Array.isArray(place) || place.length !== BOX.length || !place.every(Number.isFinite)) return el;
