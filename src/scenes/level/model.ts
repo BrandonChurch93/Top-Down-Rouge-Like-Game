@@ -4575,6 +4575,7 @@ export class SceneModel {
     it.hartHinge = undefined;
     it.wolfCount = undefined;
     it.huntHand = undefined;
+    it.huntReach = undefined;
     it.huntAim = undefined;
     it.sandPlunge = undefined;
     it.platformCrew = undefined;
@@ -6418,6 +6419,7 @@ export class SceneModel {
       }
       if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) {
         it.huntHand = huntHand(fight);
+        if (it.huntHand === 'interrupt') it.huntReach = e.hurtRadius;
         if (it.huntHand) {
           const wolf = ownerOf(state.enemies, orderedWolf(fight));
           if (wolf && wolf.hp > 0) it.huntAim = Math.atan2(lerp(wolf.prev.y, wolf.pos.y, a) - it.y,

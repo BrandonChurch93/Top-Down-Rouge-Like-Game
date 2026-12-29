@@ -34,9 +34,22 @@ export function orderedWolf(fight: NonNullable<State['boss']>): number {
 // Both tell cuts share the free glove at (195,310). Move its painted claws
 // as a unit and taper the pull to zero before the staff, muzzle and knees.
 const palm = 195/423, wrist = 310/510;
-export function commandGlove(angle: number, w: number, h: number, rot: number, bend?: PictureBend): PictureBend {
+export function commandGlove(angle: number | undefined, w: number, h: number, rot: number,
+  bend?: PictureBend, counterRadius?: number): PictureBend {
   const reach = h * .078;
-  const du = Math.cos(angle - rot) * reach / w, dv = Math.sin(angle - rot) * reach / h;
+  let du = angle === undefined ? 0 : Math.cos(angle - rot) * reach / w;
+  let dv = angle === undefined ? 0 : Math.sin(angle - rot) * reach / h;
+  // The stride is over. Bring the offered palm inside the Thane's hurt
+  // circle, even if the wolf died and there is no longer an aim to follow.
+  if (counterRadius !== undefined) {
+    const u = palm - .5 + du, v = wrist - 1 + dv;
+    const distance = Math.hypot(w * u, h * v);
+    const inset = Math.max(0, counterRadius - h * .04);
+    if (distance > inset) {
+      du += u * (inset / distance - 1);
+      dv += v * (inset / distance - 1);
+    }
+  }
   const points = [];
   for (const y of [0, 220, 293, 310, 329, 409, 510]) {
     for (const x of [0, 94, 174, 195, 218, 307, 423]) {

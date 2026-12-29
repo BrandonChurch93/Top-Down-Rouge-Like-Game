@@ -65,6 +65,8 @@ export interface BossCues {
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
   huntHand?: 'held' | 'interrupt' | undefined;
+  /** Weapon contact radius for the offered glove, not the movement radius. */
+  huntReach?: number | undefined;
   /** Bearing to the wolf currently taking the Thane's order, not the rider. */
   huntAim?: number | undefined;
   sandPlunge?: 'dig' | 'collapse' | 'breach' | undefined;
