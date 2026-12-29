@@ -1340,7 +1340,8 @@ export function createCore(options: CoreOptions): Core {
    * where Resume is offered by what the store holds.
    */
   let cutOff = false;
-  const rideHeld = (): boolean => sim !== null && ours && !playback && sim.state.run.end === null && (cutOff || readsOnly());
+  // A successful Load saved also retires the old ride before the next step removes its Pause.
+  const rideHeld = (): boolean => sim !== null && ours && !playback && sim.state.run.end === null && (returned || cutOff || readsOnly());
   /**
    * LEAVE ON THE PAUSE OF A PAGE THAT LOST THE CLAIM (the lead's ruling sb47 of Dec 11, 2026, 1:06 AM MT, the
    * keeper's row O2870; exact rules l.129, H6): "LEAVE is live and leaves AT ONCE to the read-only Main: no
@@ -1759,7 +1760,7 @@ export function createCore(options: CoreOptions): Core {
   // l.579). The save offers the ride as the store holds it (`Saves.run`), and whether this page may take it up
   // (`Saves.canResume`); the screens ask by three deeds and by Save and leave.
   /** Save and leave may be pressed: the ride on hand is the profile's and this page writes it (l.129, H6). */
-  const leaveSaves = (): boolean => saves !== null && ours && sim !== null && !readsOnly();
+  const leaveSaves = (): boolean => saves !== null && ours && sim !== null && !returned && !readsOnly();
   /**
    * WHAT THE FIRST DEFEAT'S GOLD CAN BUY (work/OWED.md O2964; game-plan/LEAD-RULINGS.md LR58; game-plan/
    * GAME-PLAN-exact-rules.md l.143, I2: "On a first defeat, highlight an actual upgrade rank or starter the
@@ -4545,7 +4546,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; handLessons = null; handWindow = {}; }
     },
-    press(body) { if (sim !== null && !halted && !loadingSaved) send(body); },
+    press(body) { if (sim !== null && !halted && !loadingSaved && !returned) send(body); },
     away,
     contextLost() {
       gone = true;

@@ -121,7 +121,18 @@ it('keeps the paused ride when Load saved loses access, then drops it only after
   expect(core.act(RETURN)).toBe('screen');
   await open.mock.results[1]!.value;
   expect(core.state()).toBe(ride);
+  // The new account is already live, but the old Pause is still on screen.
+  const loaded = structuredClone(b.saves.account());
+  const tick = ride.clock.tick;
+  for (const id of [RESUME, 'run.pause.restart', 'run.pause.restart_btn']) {
+    expect(live(core)).not.toContain(id);
+    expect(core.act(id)).toBe('none');
+  }
+  core.press({ type: 'resume' });
+  core.queueInputs([{ tick: ride.run.gateTick, type: 'prompt', prompt: 'restart', answer: 'confirm' }]);
   core.step();
+  expect(ride.clock.tick).toBe(tick);
+  expect(b.saves.account()).toEqual(loaded);
   expect(core.state()).toBeNull();
   expect(core.screen().id).toBe(MAIN);
   expect(b.saves.account().gold).toBe(MEANWHILE);
@@ -152,7 +163,7 @@ describe('the banner\'s changed state over a ride in memory (sb47; exact rules H
       const at = await changedOnPause(window);
       expect(live(at.core)).toContain(RETURN);
       expect(at.core.act(RETURN), 'the press is taken, and asks nothing first').toBe('screen');
-      await until(() => at.b.saves.status() === 'saved' && !at.core.shut(RESUME), 'the stored profile has loaded');
+      await until(() => at.b.saves.status() === 'saved' && !at.core.shut('run.pause.settings'), 'the stored profile has loaded');
       at.core.step();
       expect(at.core.screen().id).toBe(MAIN);
       expect(at.core.state(), 'no ride of memory stands under the menu').toBeNull();
