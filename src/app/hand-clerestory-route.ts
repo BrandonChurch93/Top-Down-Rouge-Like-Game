@@ -41,6 +41,12 @@ type Offer = { kind: 'wait' | 'reuse' } |
 const targets = (p: Composed) => JSON.stringify(p.controls.map(t => [t.id, t.enabled, t.unseen, t.hit, t.drawn]));
 const single = (s: Live) => s.lastDevice === 'pointer' && s.fingerLast && !s.mixed;
 
+// Either remaining stick can keep the landing map stable. Neither
+// contact can choose a card; only a fresh tap may own a press.
+export function ridingHand(steer: number | null, aim: number | null, allowRide: boolean, mixed: boolean) {
+  return { steer, aim, mixed: mixed && !(allowRide && (steer !== null || aim !== null)) };
+}
+
 export function clerestoryRoute(core: Core, read: () => Live) {
   let owner: object | null = null, layout: object | null = null;
   let previous: TransitPage | null = null, opening: Composed | null = null;
@@ -119,7 +125,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const target = hits.find(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
     const clear = () => !read().rest && live() && !s.taps.other(event.pointerId) && !s.taps.waits(event.pointerId);
     if (s.steer === event.pointerId || s.aim === event.pointerId) return null;
-    if (target && (hits.length !== 1 || (!event.isPrimary && s.steer == null) || event.pointerType !== 'touch'
+    const rider = s.steer ?? s.aim;
+    if (target && (hits.length !== 1 || (!event.isPrimary && rider == null) || event.pointerType !== 'touch'
         || (!target.enabled && !(replacement && target.id === reroll && largeDeal())) || !clear())) return null;
     let checked = false;
     return (hit: Hit | null): TabletLift | null | undefined => {
@@ -129,16 +136,16 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       if (!target) return now.page && fitted.has(now.page) && hit &&
         (hit.id.startsWith('card:') || hit.id.startsWith('run.card.tool_')) ? null : undefined;
       if (!hit || hit !== target || now.page !== initial || now.frame !== s.frame || !initial || !clear()) return null;
-      return permit(event.pointerId, hit, initial, s.steer);
+      return permit(event.pointerId, hit, initial, rider);
     };
   }
-  function permit(pointer: number, hit: Hit, page: Composed, steer: Live['steer']) {
+  function permit(pointer: number, hit: Hit, page: Composed, rider: Live['steer']) {
     const hand = owner, lay = layout, map = targets(page);
     const allow: TabletLift = (e, t) => {
       const now = read();
       const valid = grant?.allow === allow && !grant.retired && hand === owner && lay === layout && core.layout() === lay
-        && e.pointerId === pointer && e.pointerType === 'touch' && now.steer === steer
-        && (e.isPrimary || steer != null) && live()
+        && e.pointerId === pointer && e.pointerType === 'touch' && (now.steer ?? now.aim) === rider
+        && (e.isPrimary || rider != null) && live()
         && !!now.page && now.page.controls.includes(t) && targets(now.page) === map && t.id === hit.id;
       // Only an accepted lift on the submitted touch deal can start this detour.
       holdLift = valid && !now.rest && ((hit.id === hold && core.store.textSizePct() === 150 && referenceEarn(core))
