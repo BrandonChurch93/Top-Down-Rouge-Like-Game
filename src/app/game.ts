@@ -152,6 +152,7 @@ import { rideCaps } from './ride-caps';
 import { ridePictures, startPictures } from './ride-list';
 import { loadPlate, preparePlate } from '../world/rider/plates';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
+import { RIDE as TITLE_RIDE } from '../ui/binders/title';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
@@ -1385,6 +1386,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const asksLand = (level: string, control: string | null = null): void => {
     loadingThumbs.clear();
     const start = core.wantedStart();
+    // Resume can carry the original firstRun bit too; only Title Ride starts empty.
+    const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true;
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
@@ -1413,7 +1416,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const whole = early() ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
     if (whole !== null) cutShort = true;
     const beside = Promise.all([formed, pictured, whole, preparePlate(saves?.account().look.Armour)]);
-    const land = world.ask(level, beside);
+    const land = world.ask(level, beside, opening);
     const asked = Promise.all([land, beside]).then(async ([stands, [held]]) => {
       // A turn during the request can leave only the old family's files ready.
       // Keep the same land held while checking the new layout, before taking

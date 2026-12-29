@@ -101,7 +101,17 @@ export const lookFor: LookFor = (kind, look, form) => {
 
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
 /** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
-interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]> }
+interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening }
+// LA1.1's first appearances (elite slots and fights), not sheet numbers.
+// Never hold back an unknown group or wait until a timer to start fetching.
+const LATER_KEEP = [
+  'body-la1-ironclad-captain', 'body-la1-boar-raider-elite',
+  'body-la1-giant-boar-raider', 'body-la1-gargoyle-hound-elite', 'body-la1-siege-breaker-ogre',
+];
+interface Opening { renew: boolean; fresh: Set<Texture> }
+function openingGroups(level: string, groups: string[] | null): string[] | null {
+  return level === 'LA1.1' && groups ? groups.filter(g => !LATER_KEEP.includes(g)) : groups;
+}
 /** The painters named for a pack by code, whether the pack stands or not. */
 const waiting = new Map<string, Line[]>();
 /** The packs whose textures stand, and the lines each one put into the register. */
@@ -170,6 +180,8 @@ function arrive(here: Standing, group: string): void {
   for (const l of here.groups.get(group) ?? []) { owesNot(l); register(l.kind, l.look, l.form, l.painter); }
   // a staged group that stands newly: its sheets are owed to the card (`tend` gives them back)
   const st = stagingOf(here);
+  if (here.opening && LATER_KEEP.includes(group))
+    for (const sheet of here.loaded.of(group)) here.opening.fresh.add(sheet);
   if (st !== null && (st.plan.early.includes(group) || st.plan.late.includes(group)) && typeof here.loaded.of === 'function') for (const sheet of here.loaded.of(group)) st.fresh.add(sheet);
 }
 
@@ -185,12 +197,12 @@ function depart(pack: string, here: Standing, group: string): void {
 }
 
 /** Ask for a group that waits; where it does not come, the wait doubles. */
-function ask(o: Owed): void {
+function ask(o: Owed): Promise<void> | void {
   const here = standing.get(o.pack);
   if (!here || o.coming) return;
   o.coming = true;
   o.seen = 0;
-  here.loaded.add(o.group).then((stood) => {
+  return here.loaded.add(o.group).then((stood) => {
     o.coming = false;
     if (stood && standing.get(o.pack) === here) arrive(here, o.group);
   }, (e: unknown) => {
@@ -198,6 +210,28 @@ function ask(o: Owed): void {
     o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     fault(`${o.pack}/${o.group}: ${e instanceof Error ? e.message : String(e)}`);
   });
+}
+
+// A single background request at a time. A jump to an unqueued foe
+// still takes the normal immediate sight path, even if the Captain stalls.
+async function streamOpening(here: Standing, opening: Opening): Promise<void> {
+  const retry: Owed[] = [];
+  for (const group of LATER_KEEP) {
+    if (standing.get('la1') !== here || here.opening !== opening) return;
+    if (here.loaded.has(group)) continue;
+    const line = owedOf(here.groups.get(group)?.[0]);
+    if (!line) continue;
+    await ask(line);
+    if (line.wait > 0) retry.push(line);
+  }
+  // Retry a transient miss before first sight. If still offline, let
+  // sight retry immediately on appearance, then back off as usual.
+  for (const line of retry) {
+    if (standing.get('la1') !== here || here.opening !== opening) return;
+    if (here.loaded.has(line.group)) continue;
+    await ask(line);
+    line.seen = line.wait;
+  }
 }
 
 /**
@@ -496,7 +530,7 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * ride that has not begun: a staged level is loaded in its first stage. A state: in the stage that state
  * stands in. A level that is not staged is loaded the same whatever is handed.
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false): Promise<boolean> {
   const here = standing.get(pack);
   if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown, tally, ride);
   if (!canLoad()) return Promise.resolve(false);
@@ -508,8 +542,10 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     const planOf = (json: PackJson): Stages | null => (level === null || ride === undefined ? null : stagesOf(json, level, shown));
     const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
     let staged: Stages | null = null;
+    const fresh = opening && pack === 'la1' && level === 'LA1.1' && ride === null;
     const pick = level === null ? null : (json: PackJson): readonly string[] | null => {
       const all = groupsOf(json, level, shown);
+      if (fresh) return openingGroups(level, all);
       const plan = staged = planOf(json);
       if (all === null || plan === null) return all;
       const out = after(plan) ? plan.early : plan.late;
@@ -523,6 +559,10 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
+      if (fresh && now && typeof loaded.has === 'function') {
+        now.opening = { renew: true, fresh: new Set() };
+        void streamOpening(now, now.opening);
+      }
       if (staged !== null && level !== null && now) stage(pack, level, staged, now, after(staged));
       return true;
     }, (e: unknown) => { over(); if (coming.get(pack) === run) coming.delete(pack); throw e; });
@@ -546,7 +586,18 @@ function stage(pack: string, level: string, plan: Stages, here: Standing, after:
 /** Bring a pack that stands to a level's groups. True once the ones that could be loaded stand; a group that does not come is the stand-in (`sight`). */
 function bring(pack: string, here: Standing, level: string, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> {
   if (typeof here.loaded.has !== 'function') return Promise.resolve(true);
+  // Only the matching press → begin pair can skip the second wait.
+  // Restart, a later state and a different level join any in-flight loads.
+  if (here.opening?.renew && level === 'LA1.1' && ride?.clock.tick === 0 && ride.meta.start.firstRun) {
+    here.opening.renew = false;
+    return Promise.resolve(true);
+  }
   const all = groupsOf(here.loaded.json, level, shown) ?? [...here.groups.keys()];
+  if (here.opening) {
+    delete here.opening;
+    for (const group of LATER_KEEP)
+      if (!all.includes(group) && !here.loaded.has(group)) here.loaded.drop(group);
+  }
   // THE STAGES: the level's stage for this ride (`enter`'s words); a level entered with no ride, or not staged, is whole
   const plan = ride === undefined ? null : stagesOf(here.loaded.json, level, shown);
   const after = plan !== null && ride !== undefined && ride !== null && afterOf(plan, ride);
@@ -708,7 +759,7 @@ export interface WorldDoor {
    * already. THE DRIVEN DRIVE HANDS NOTHING: with no third thing every level is loaded whole, as before, and
    * a recording is the same byte for byte. For a level that is not staged the third thing changes nothing.
    */
-  enter(level: string, shown?: readonly Shown[], ride?: State | null): Promise<boolean>;
+  enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean): Promise<boolean>;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL; the contract of the call). Called by the one who holds the
    * renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card is
@@ -843,8 +894,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   paint('la3', 'prop', 'committed-landing', ANY, paintCommittedLanding);
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
-  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride, manifest).catch((e: unknown) => {
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>, opening = false): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride, manifest, opening).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
@@ -891,7 +942,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   return {
     get ready() { return first ?? shared(); },
     common: () => shared(),
-    enter: (level, shown, ride) => {
+    enter: (level, shown, ride, opening) => {
       const land = packOf(level);
       const parts: Part[] = [];
       asking = { level, parts };
@@ -903,7 +954,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const manifest = import.meta.env?.LOCAL_PLAY ? lists.get(dir) : undefined;
       lists.delete(dir);
       const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
-      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest)]).then(([, stood]) => stood);
+      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([, stood]) => stood);
     },
     leave: (level) => {
       const pack = packOf(level);
@@ -915,10 +966,17 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
     tend: (level, state, atRest) => {
       const pack = packOf(level);
+      const fresh = standing.get(pack)?.opening?.fresh;
+      if (fresh?.size) {
+        const sheet = fresh.values().next().value!;
+        fresh.delete(sheet);
+        return [sheet];
+      }
       const st = stagings.get(pack);
       return !st || st.level !== level || standing.get(pack) !== st.here ? NO_SHEETS : tendStage(pack, st, state, atRest === true);
     },
     carded: (sheet) => {
+      standing.get('la1')?.opening?.fresh.delete(sheet);
       // a sheet that is on the card is owed to it no more (a sending of every sheet that stands: the land's lay, a card that came back)
       for (const st of stagings.values()) st.fresh.delete(sheet);
       for (const here of standing.values()) if (typeof here.loaded.carded === 'function') here.loaded.carded(sheet);
@@ -938,7 +996,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const next = levelAfter(level);
       if (!here || next === null || typeof here.loaded.has !== 'function') return;
       const want = groupsOf(here.loaded.json, next);
-      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
+      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g) && !(here.opening && LATER_KEEP.includes(g))), base, fetched);
     },
     coming: (level) => {
       if (asking !== null && asking.level === level) {
@@ -978,11 +1036,11 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       };
       if (!here) {
         warmed = mine;
-        warmPack(pack, (json) => { const groups = groupsOf(json, level, shown ?? null); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists);
+        warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists);
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
-      const want = groupsOf(here.loaded.json, level, shown ?? null);
+      const want = openingGroups(level, groupsOf(here.loaded.json, level, shown ?? null));
       if (want === null) return;
       const lacking = want.filter((g) => !here.loaded.has(g));
       warmed = mine;
