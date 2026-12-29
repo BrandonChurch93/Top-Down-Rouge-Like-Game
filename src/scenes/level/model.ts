@@ -45,6 +45,7 @@ import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
+import { eliteNumber } from '../../sim/enemies/elites/reads';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
@@ -152,6 +153,8 @@ const RAM_TELL = 'Ram, Telegraphed Charger';
 const RAM_TICKS = ticksOf(enemyCardNumber(RAM_TELL, 'Tell', 'time_s'));
 const WISP_BOLT = 'Single Bolt, Skirmisher';
 const WISP_TICKS = ticksOf(behaviourAttackNumber(WISP_BOLT, 'tell_s'));
+const CAPTAIN_CLEAVE = 'Heavy Cleave, Ironclad Captain';
+const CLEAVE_TICKS = ticksOf(eliteNumber(CAPTAIN_CLEAVE, 'tell_s'));
 /**
  * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
  * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
@@ -6179,6 +6182,9 @@ export class SceneModel {
         const wispTell = e.form === 'regular' && it.look === 'enemy_la7_will_o_wisp' &&
           act.card === WISP_BOLT && act.state === 'tell';
         if (wispTell) it.stateSince = act.until - WISP_TICKS;
+        const cleaveTell = !this.veterans && e.form === 'namedElite' && e.body === 'enemy_la1_ironclad_captain' &&
+          act.card === CAPTAIN_CLEAVE && act.state === 'tell';
+        if (cleaveTell) it.stateSince = act.until - CLEAVE_TICKS;
         it.until = act.until;
         it.card = act.card;
         if (act.card === 'Judgement Halberd-Cross, Judicator of the Gate' &&
@@ -6258,7 +6264,7 @@ export class SceneModel {
           const hound = act.card === HOUND_PAIR && act.state === 'tell' && e.body === 'enemy_la1_gargoyle_hound';
           const start = hound ? act.until - HOUND_CUT_TICKS : ram ? act.until - RAM_TICKS : it.stateSince;
           it.wind = windShare(act.state, start, act.until,
-            (hound || ram || wispTell) && it.heldSince !== undefined ? now : now + a);
+            (hound || ram || wispTell || cleaveTell) && it.heldSince !== undefined ? now : now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
           if (it.wind !== 0) winders.push(it);
@@ -8359,6 +8365,13 @@ export class SceneModel {
         const step = hound.stunUntil > now ? 0 : alpha;
         it.t = clamp01((HOUND_CUT_TICKS - (h.liveAt - now) + step) / HOUND_CUT_TICKS);
       }
+    }
+    // The base Captain's cone follows the painted axe's remaining wind-up.
+    // Veterans can use the same heading for a shorter backhand.
+    if (!this.veterans && h.owner === 'enemies' && h.card === CAPTAIN_CLEAVE && h.phase === 'tell' &&
+        h.own['body'] === 'enemy_la1_ironclad_captain' && h.own['form'] === 'cone' && !printed?.preview) {
+      const step = this.moments.heldSinceOf(h.ownerId) === undefined ? alpha : 0;
+      it.t = clamp01((CLEAVE_TICKS - (h.liveAt - now) + step) / CLEAVE_TICKS);
     }
     if (printed?.kind === 'spark' && siegeLink(h)) {
       // liveAt is the *end* of this harmless mark, not the enemy hit.
