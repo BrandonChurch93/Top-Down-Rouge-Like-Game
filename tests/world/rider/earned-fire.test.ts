@@ -47,6 +47,22 @@ it('runs Scorched Earth from all four Sabre Cat paws to their own bends at full 
   }
 });
 
+it('keeps Fire III on the War Wolf’s four paws as the far forepaw folds under the near one', () => {
+  const wolf = 'ride-mount_war_wolf';
+  for (const [key, marks, soles] of [
+    ['gallop-5', [109,23,109,83,11,64,48,34], [[14,55],[88,80],[9,64],[109,82]]],
+    ['gallop-6', [113,23,75,67,29,63,45,34], [[56,57],[73,75],[27,63],[76,67]]],
+  ] as const) {
+    const { calls } = draw(wolf, key, 3, [...marks]);
+    const flames = calls.filter(([name]) => name === 'fx-trail/front');
+    expect(flames.map(([, x, y]) => [x, y])).toEqual(soles);
+    const [, x, y, , height, angle, , ay] = flames[1]!;
+    // Both dark forelegs run forward from the sole, not straight up.
+    expect(x + Math.sin(angle) * height * ay).toBeGreaterThan(x + 10);
+    expect(y - Math.cos(angle) * height * ay).toBeLessThan(y);
+  }
+});
+
 it('covers the two crossing Drake legs without filling the gap between them on gallop five', () => {
   const { calls } = draw('ride-mount_wingless_drake', 'gallop-5', 3, [121,18,124,76,10,83,50,42]);
   const fires = calls.filter(([name]) => name === 'fx-trail/front');
