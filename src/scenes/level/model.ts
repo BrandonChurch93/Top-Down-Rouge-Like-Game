@@ -5321,7 +5321,7 @@ export class SceneModel {
         }
       }
       if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId)
-        setLordMark(it, h, now + a, h.card === 'B3' ? this.hazardSeen.get(h.id) : undefined);
+        setLordMark(it, h, now + a, h.card === 'B3' || h.card === 'W3' ? this.hazardSeen.get(h.id) : undefined);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
