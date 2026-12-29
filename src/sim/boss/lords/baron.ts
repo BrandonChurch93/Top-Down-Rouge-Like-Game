@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin, tan } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { BoxShape, Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
-import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, spend } from './frame';
+import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, seenToItsEnd, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, laneBox, rad, toWall, wrap } from './geometry';
 import { keyed, named } from './numbers';
@@ -345,6 +345,9 @@ function tollReturns(code: string, heading: string): LordCard {
         // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the wake out and the crest back are the front
         // that hurts inside it, the drop between them a warning again (the strike below).
         const h = lay(c, this, whole(c, dir), strikeAt, of);
+        // An outward hit spends both beats. Keep the dry notch visible as
+        // an empty outline through the drop and return, not a fresh tell.
+        seenToItsEnd(h);
         h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
         if (answerable(c, this)) break;
       }
