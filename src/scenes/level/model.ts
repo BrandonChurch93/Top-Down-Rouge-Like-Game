@@ -6639,7 +6639,14 @@ export class SceneModel {
       if (forkStart < forkEnd && it.look === 'enemy_la4_sand_khan_of_the_jackals' && fight?.enemyId === e.id) {
         const paint = lookFor('enemy', it.look, it.form);
         const disc = paint && sunDisc(it, paint, now + a);
-        if (disc) for (let k = forkStart; k < forkEnd; k++) this.out[k]!.khanDisc = disc;
+        if (disc) for (let k = forkStart; k < forkEnd; k++) {
+          const ribbon = this.out[k]!;
+          // The standard dips on the step after the kill. Only a living
+          // tether follows it; loose shards fall from the first snap pose.
+          const fallen = ribbon.look === OUTRIDER_SNAP
+            ? this.moments.dead.find(d => d.id === ribbon.id) : undefined;
+          ribbon.khanDisc = fallen ? (fallen.ribbonDiscAtBreak ??= disc) : disc;
+        }
       }
       if (it.look === 'enemy_la4_gold_thief_on_a_sand_strider' && fight?.enemyId === e.id)
         it.sandPlunge = sandPlungeOf(state);
