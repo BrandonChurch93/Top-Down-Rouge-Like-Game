@@ -1,7 +1,7 @@
 import type { WorldPainter } from '../contracts/world';
 import type { State } from '../sim/contract/index';
-import type { MarksmanOwn } from '../sim/boss/marksman';
-import type { AcidOwn } from '../sim/boss/marksman-la3';
+import { MARKSMAN_KEY, marksmanOwn } from '../sim/boss/marksman';
+import { ACID_BACKWASH_KEY, acidOwn } from '../sim/boss/marksman-la3';
 import { NEUTRAL } from './marks/numbers';
 
 interface Cue {
@@ -11,10 +11,10 @@ interface Cue {
 export function listAcidBackwash(state: State, add: (id: number, x: number, y: number, size: number) => Cue): void {
   const fight = state.boss;
   if (state.meta.level.land !== 3 || fight?.stage !== 'fight') return;
-  const sign = fight.own['marksman.la3'] as AcidOwn | undefined;
-  const bag = fight.own['marksman'] as Pick<MarksmanOwn, 'phase' | 'attack' | 'neutral' | 'leap' | 'shots'> | undefined;
-  if (!sign || !bag || (bag.phase !== 'tell' && bag.phase !== 'strike')) return;
-  if (bag.attack === 'fan' && sign.reserved) {
+  if (!fight.own[ACID_BACKWASH_KEY] || !fight.own[MARKSMAN_KEY]) return;
+  const bag = marksmanOwn(fight);
+  if (bag.phase !== 'tell' && bag.phase !== 'strike') return;
+  if (bag.attack === 'fan' && acidOwn(fight).reserved) {
     // The reservation survives until flight expiry, but a hit spends the
     // first glob immediately. Its four neighbours cannot leave this pool.
     const glob = bag.shots.find(s => s.attack === 'fan' && s.nth === 0);
