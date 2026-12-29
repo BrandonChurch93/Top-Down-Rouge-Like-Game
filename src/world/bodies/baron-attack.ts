@@ -12,14 +12,18 @@ const lift = ticksOf(lordNumber(toll, 'outEnd_s'));
 const torque = ticksOf(lordNumber(toll, 'backAt_s'));
 const clamp = (t: number): number => Math.max(0, Math.min(1, t));
 
-function beat(it: WorldItem, sink: WorldSink, key: string) {
+function beat(it: WorldItem, sink: WorldSink, key: string, standing = false) {
   if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.open)) return;
   const fall = it.card === 'B1';
   const basin = it.card === 'B6' && it.basinArm === 'stem';
   if (!fall && !basin && it.card !== 'B5') return;
   const strike = it.state === 'strike';
   if (!strike && it.state !== 'tell') return;
-  if (key !== base + (fall ? '' : '_phase3') + (strike ? '_strike' : '_tell')) return;
+  if (standing) {
+    if (!fall || key !== base || 'field-la3/' + it.look !== base || (it.picture ?? 1) !== 1 ||
+        it.kind !== 'enemy' || (it.form !== 'boss' && it.form !== 'lord') ||
+        it.pale !== undefined || it.glamour || it.flags & FLAG.untargetable) return;
+  } else if (key !== base + (fall ? '' : '_phase3') + (strike ? '_strike' : '_tell')) return;
   if (it.stateSince === undefined || it.until === undefined || sink.now === undefined) return;
   const t = sink.now - it.stateSince, span = it.until - it.stateSince;
   if (t < 0 || t >= span) return;
@@ -31,9 +35,30 @@ function beat(it: WorldItem, sink: WorldSink, key: string) {
 export function baronBend(it: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (it.flags & FLAG.reduceMotion) return;
-  const b = beat(it, sink, key);
+  const b = beat(it, sink, key, key === base);
   if (!b || b.basin) return; // lordBendLA3 owns the B6 knee, bow and lift.
   const { fall, strike, t, span, p } = b;
+  if (key === base) {
+    if (!w || !h) return;
+    // Standing iron is behind the shoulder: the ordinary forward lean
+    // lifts it on impact. Work in the 320x223 painting around the boots.
+    const drive = strike ? clamp(t / stamp) ** 2 : 0;
+    const hoist = strike ? 1 - drive : clamp((p - .16) / .48);
+    const slam = drive * (1 - clamp((t - stamp) / Math.max(1, span - stamp)));
+    const reach = strike ? hoist : clamp(p / .16);
+    const c = Math.cos(rot), s = Math.sin(rot), scale = Math.abs(w) / 320;
+    const cols = [0, 40, 105, 210, 296, 320];
+    const points = [0, 49, 100, 172, 223].flatMap(row => cols.map(col => {
+      const iron = clamp((210 - col) / 105), hand = clamp((col - 210) / 86);
+      const upper = clamp((210 - row) / 110);
+      const dx = upper * (18 * hand * reach - 9 * hoist + (16 + 12 * iron) * slam);
+      const dy = upper * ((18 + 23 * iron) * slam - (5 + 29 * iron) * hoist);
+      const x = (col - 160 + dx) * w / 320, y = (row - 223 + dy) * scale;
+      const u = col / 320, v = row / 223;
+      return { u, v, du: (c*x + s*y)/w - (u - .5), dv: (c*y - s*x)/h - (v - 1) };
+    }));
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: cols.length, points } };
+  }
   const low = fall === strike;
   let dx: number, dy: number;
   if (fall) {
