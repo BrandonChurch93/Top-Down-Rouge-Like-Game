@@ -4,6 +4,19 @@ import { describe, expect, it } from 'vitest';
 import { layoutGroups, pack, playerLayout, unpack } from '../../pipeline/art/layout-packing.mjs';
 
 describe('independent lazy layout tables', () => {
+  it('combines the three required exit prompts but not other windows, scales or immediate screens', () => {
+    for (const id of ['leave_prompt', 'restart_confirm', 'end_run_confirm']) {
+      expect(playerLayout('/src/ui/layout-maps/map_' + id + '.ts')).toBeNull();
+      for (const tail of ['computer', 'ipad_t125']) {
+        expect(playerLayout('/src/ui/layouts/' + id + '/prompt_' + tail + '.json')).toBe('layouts-' + tail + '-ride-exits');
+      }
+    }
+    for (const id of ['pause', 'level_up']) {
+      expect(playerLayout('/src/ui/layout-maps/map_' + id + '.ts')).toBeNull();
+      expect(playerLayout('/src/ui/layouts/' + id + '/prompt_computer.json')).toBe('layouts-computer-' + id);
+    }
+  });
+
   it('keeps all ride bars in one smaller window without changing any pose or pulling in another screen', () => {
     const groups = [...layoutGroups(process.cwd())].filter(([name]) => /-(hud|boss_bar)$/.test(name));
     const windows = groups.map(([, paths]) => paths.map((path: string) => {

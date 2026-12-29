@@ -100,10 +100,14 @@ export function layoutGroups(root) {
   return groups;
 }
 
-// holdAllBars requests every family and scale before control. Share one
-// compression window only where the standalone player already shares a file.
+// forms.hold requests all three Pause exits together before the first step.
+// Keep maps independent: grouping them pulls the shared preload helper
+// into the exits and makes every other screen depend on that chunk.
 function playerGroup(group) {
-  return group && /-(?:hud|boss_bar)$/.test(group) ? 'layouts-ride-bars' : group;
+  if (!group) return group;
+  // holdAllBars requests every family and scale before control.
+  if (/-(?:hud|boss_bar)$/.test(group)) return 'layouts-ride-bars';
+  return group.replace(/-(?:leave_prompt|end_run_confirm|restart_confirm)$/, '-ride-exits');
 }
 
 export function playerLayout(id) {
@@ -153,7 +157,7 @@ export function layoutPacking() {
         groups.get(group).push(...paths);
       }
       for (const [name, paths] of groups) {
-        const startup = player && /-(?:ride-bars|level_up|pause)$/.test(name);
+        const startup = player && /-(?:ride-bars|ride-exits|level_up|pause)$/.test(name);
         const sources = modulesFor(paths, startup ? 64 : 1);
         paths.forEach((path, i) => modules.set(path, sources[i]));
       }
