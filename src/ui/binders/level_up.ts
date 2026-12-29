@@ -277,7 +277,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const out: Lower = { lines: made, rule: undefined, foot: null, mount: null, pictures: [], from, end: bodyEnd };
   const foot = p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
   const footBox = boxOf(foot);
-  if (partner === null || foot === undefined || footBox === undefined) return out;
+  if ((partner === null && mount === null) || foot === undefined || footBox === undefined) return out;
   const under = footsUnderBody(p);
   const rule = boxOf(p['footRule']);
   // The partner line takes the first foot's place where the sample's card held another line over it.
@@ -298,8 +298,14 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
     const lineTakes = need?.lines ?? linesIn(wide(mount, form.drawn(stageLine, lineSize)), areaW - horseshoe, stageLine.lines ?? 1);
     const stageH = Math.max(one * lineTakes, need?.height ?? 0);
     out.mount = { box: [areaX, at, areaW, stageH], lines: lineTakes, share, pattern: stageLine };
-    at += stageH + form.footGap * share;
+    at += stageH;
   }
+  // A banished relic removes only the recipe row, not the mount gain.
+  if (partner === null) {
+    if (under || at > bodyEnd) { out.end = at; if (!under) out.from = out.rule ?? top; }
+    return out;
+  }
+  if (out.mount) at += form.footGap * share;
   const own = p.pictures.filter((el) => el.name.startsWith(`${foot.name} `));
   const picture = boxOf(own[0] ?? p.pictures[0]);
   const count = picture === undefined ? 0 : Object.keys(partner.vars).length;
@@ -834,7 +840,7 @@ function bindCard(card: LayoutElement, c: HandCard, state: State, form: CardForm
     const partners = partnerItems(c.kind, c.item, state.build);
     if (pattern !== undefined) card.children.push(...lower.pictures.map((box, i) => { const made = { ...structuredClone(pattern), box, name: `${foot.name} picture ${i + 1}` }; if (partners[i] !== undefined) showItem(made, partners[i]); return made; }));
   }
-  if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
+  if (p['footRule']) { if (foot === undefined && !lower.mount) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
   const fallback = c.kind === 'heal' || c.kind === 'gold';
   // The card's own picture: its item's; a fallback's is its own single picture (src/ui/item-art.ts, `supplyOf`:
   // the composed files' names), so a place whose sample is an item never shows that item on a Heal or a Gold card.
