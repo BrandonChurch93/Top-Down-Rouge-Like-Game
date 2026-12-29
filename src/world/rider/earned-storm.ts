@@ -38,10 +38,22 @@ const fits: Record<string, Fit> = {
     mane: .65, tail: .92, stride: [-18,-9,0,-11], halt: [-16,-7,0,-9],
     rear1: [-24,9,1,-7], rear2: [-22,12,1,-4],
   },
-  'ride-mount_wingless_drake': {
-    mane: .75, tail: 1, stride: [-20,-9,-7,-11], halt: [-16,-6,-4,-9],
-    rear1: [-25,9,-9,-3], rear2: [-20,13,-10,1],
-  },
+};
+
+// MO14-2 has no mane. Follow the leading spine back to the saddle and
+// the bony tail out to its tip, rather than hanging locks under the cape.
+type Ridge = readonly [crestX: number, crestY: number, slope: number, tailX: number, tailY: number, sweep: number];
+const drakeRidge: Record<string, Ridge> = {
+  'gallop-1': [116,10,.65, 46,27,.28],
+  'gallop-2': [113,10,.65, 44,29,.17],
+  'gallop-3': [117,10,.65, 45,31,.10],
+  'gallop-4': [113,10,.65, 45,33,.08],
+  'gallop-5': [113,10,.65, 44,34,.04],
+  'gallop-6': [111,10,.65, 44,32,.09],
+  'halt-1': [100,10,.65, 39,42,.05],
+  'halt-2': [107,10,.65, 40,36,.04],
+  'rear-1': [78,6,-.32, 41,86,-.32],
+  'rear-2': [58,9,-.57, 40,101,-.48],
 };
 
 // The flowing locks lag the stride; use the pose key rather than a second clock.
@@ -57,12 +69,20 @@ const poses: Record<string, Pose> = {
 export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, key: string, rank: number,
   marks: readonly number[], stamp: Stamp): boolean {
   const fit = fits[part], pose = poses[key];
-  if (!fit || !pose || !Number.isInteger(rank) || rank < 1 || rank > 3) return false;
+  const ridge = part === 'ride-mount_wingless_drake' && drakeRidge[key];
+  if ((!fit && !ridge) || !pose || !Number.isInteger(rank) || rank < 1 || rank > 3) return false;
   const [stance, lock, crestAngle, tailAngle] = pose;
   const prefix = `mount-destrier/storm-${rank}-`;
   const crest = prefix + 'mane-' + lock, tail = prefix + 'tail-' + lock;
   const maneFrame = frames(crest), tailFrame = frames(tail);
   if (!maneFrame || !tailFrame) return false;
+
+  if (ridge) {
+    const [cx, cy, slope, tx, ty, sweep] = ridge;
+    stamp(tail, tx, ty, tailFrame.wL * 100, tailFrame.hL * 66, sweep, tailFrame.ax, tailFrame.ay);
+    stamp(crest, cx, cy, maneFrame.wL * 64, maneFrame.hL * 43, slope, maneFrame.ax, .5);
+    return true;
+  }
 
   const [nx, ny, tx, ty] = fit[stance];
   const [brow, top, , , , , hip, flank] = marks;
