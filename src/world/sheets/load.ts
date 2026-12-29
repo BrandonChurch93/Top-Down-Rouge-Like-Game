@@ -433,9 +433,15 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
    * loadTextures: a bitmap of the file's Blob, an ImageSource of it with `premultiply-alpha-on-upload`, a
    * Texture of that source), with this pack's own words (linear, the mipmaps asked for, the sheet's `repeat`).
    */
-  const decode = async (i: number, bytes = packed.get(i)!): Promise<Texture> => {
+  const decode = async (i: number, bytes: Blob, kept = false): Promise<Texture> => {
     const { ImageSource } = await import('pixi.js');
-    const picture = await createImageBitmap(bytes);
+    const pending = createImageBitmap(bytes);
+    // Kept bytes bypass sheetOf's deadline. A late bitmap belongs to
+    // this attempt alone: never unload the retry now occupying slot i.
+    const until = kept ? performance.now() + QUIET_MS : 0;
+    const picture = kept ? await bounded(pending, () => {
+      void pending.then(shut, () => {});
+    }, () => until) : await pending;
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
@@ -552,7 +558,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
-      if (fromBytes(i)) return decode(i);
+      if (fromBytes(i)) return decode(i, packed.get(i)!, true);
       const run = sheetOf(i);
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
