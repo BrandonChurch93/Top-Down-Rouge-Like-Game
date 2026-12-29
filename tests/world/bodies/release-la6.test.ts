@@ -1,4 +1,7 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { kitNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { skylordOwn } from '../../../src/sim/boss/skylord';
@@ -14,6 +17,9 @@ it('turns the Dread Ember Wyrm into the second Cinder Cross lane before the open
   const f = bossFixture({ level: 'LA6.8' });
   const e = enter(f, 0), fight = f.state.boss!, scene = new SceneModel();
   const role = skylordOwn(fight);
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
   // Step north during the returning Swoop so the two locked dives face opposite sides.
   until(f, () => fight.pose === 'strike' && e.act?.card === 'S1', 'outbound');
   until(f, () => fight.pose === 'perch', 'first perch');
@@ -21,7 +27,15 @@ it('turns the Dread Ember Wyrm into the second Cinder Cross lane before the open
   rideTo(f, { x: fight.ring!.x, y: fight.ring!.y - 2 });
   const body = () => {
     scene.tick(f.state, []);
-    return scene.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+    const row = scene.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+    if (fight.pose === 'strike') {
+      const feet: number[] = [];
+      fieldPainter(row.look)!(row, { now: f.state.clock.tick, add() {}, picture(key, _x, y) {
+        if (key.endsWith('ember_wyrm_strike')) feet.push(y);
+      } });
+      expect(feet).toEqual([row.y]);
+    }
+    return row;
   };
   until(f, () => role.dive === 1 && fight.pose === 'strike', 'first cross');
   const first = body().facing;
