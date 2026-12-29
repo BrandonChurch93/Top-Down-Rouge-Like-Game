@@ -7932,7 +7932,8 @@ export class SceneModel {
     }
     // A full call has no entry cue. Raw requests don't account for
     // rider clearance or the Acolytes' files.
-    if (fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall' || fight.card === 'Giant Boar Raider') return;
+    if (fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall' ||
+        fight.card === 'Giant Boar Raider' || fight.card === 'Giant Redcap Cutthroat') return;
     const marks = fight.own['marks'];
     if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
     const id = fight.own['hazard'];
