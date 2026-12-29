@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { settingNumber } from '../data/settings';
 import { SNAG_KEY } from '../sim/boss/bombardier-la8';
 import type { State } from '../sim/contract/index';
@@ -21,7 +22,7 @@ function coal(sink: WorldSink, x: number, y: number, r: number, angle: number, a
   }
 }
 
-function censer(sink: WorldSink, x: number, y: number, r: number, t: number, until?: number) {
+function plainBowl(sink: WorldSink, x: number, y: number, r: number) {
   sink.add('disc', x, y, r, r, 0, ink, 1);
   sink.add('disc', x, y, r*.91, r*.91, 0, bronze, 1);
   sink.add('disc', x, y, r*.81, r*.84, 0, 0x34231c, 1);
@@ -30,14 +31,30 @@ function censer(sink: WorldSink, x: number, y: number, r: number, t: number, unt
     sink.add('disc', x, y+side*r*.68, r*.72, r*.075, 0, brass, 1);
   }
   sink.add('annulus', x, y-r, r*.22, r*.24, 0, bronze, 1, .5);
+}
+
+// Bo4 leaves the second bowl standing free. The Dread tell has the same
+// bronze shell as the chained one, with the hanging links below row 69.
+const bowl = 'field-la8-dread/enemy_la8_smoke_chain_bearer_tell';
+const holes = [[-8, -3], [7, -8], [13, 5]] as const;
+function censer(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, t: number, until?: number) {
+  const scale = r / 25;
+  const cut = sink.part && frameInfo(bowl);
+  if (cut && sink.part) {
+    sink.part(bowl, x, y, cut.w*scale, cut.h*scale, 0, 0xffffff, 1, 164/cut.w, 40/cut.h, false,
+      x-30*scale, y-35*scale, x+30*scale, y+29*scale);
+  } else plainBowl(sink, x, y, r);
   // The first loop adds a hold before the fuses burn. Count back from
   // impact like the rim and the three sounds, not in thirds of that longer tell.
   const fuse = fuseCard();
   const left = fuse && until !== undefined && sink.now !== undefined
     ? (until - sink.now) / fuse.ticks : 3 * (1 - t);
   for (let i = 0; i < 3; i++) {
-    const cx = x+(i-1)*r*.5, cy = y+(i === 1 ? .18 : -.13)*r;
+    const [u, v] = holes[i]!;
+    const cx = x + (cut ? u*scale : (i-1)*r*.5), cy = y + (cut ? v*scale : (i === 1 ? .18 : -.13)*r);
     const lit = left <= 3 - i;
+    // Cover the painted coals before lighting each hole on its actual beat.
+    if (cut) sink.add('disc', cx, cy, .21*r, .21*r, 0, 0x34231c, 1);
     for (const rot of [0, Math.PI/4]) {
       sink.add('diamond', cx, cy, .57*r, .57*r, rot, ink, 1);
     }
