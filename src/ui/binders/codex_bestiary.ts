@@ -5,7 +5,7 @@ import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
-import { LANDS_KEPT } from './g2/account';
+import { LANDS_KEPT, rideOf } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters, settingNumber } from '../../data/index';
@@ -45,10 +45,21 @@ export function shownView(): BestiaryView {
  * the Bestiary's own order.
  */
 export function viewOf(account: Kept, was?: BestiaryView): BestiaryView {
-  const { bestiary: tallies = {}, escaped } = account.records;
+  const { bestiary, escaped } = account.records;
+  const tallies = { ...bestiary };
+  let kills = account.records.achievements.achievement_slayer_of_hosts ?? 0;
+  // Preview the checkpoint only until its receipt owns these kills. Never infer
+  // a discovery from a spawn, helper death or Runner escape.
+  const ride = rideOf(account)?.bestiary;
+  if (ride && !Object.hasOwn(account.receipts, ride.runId)) {
+    for (const [id, n] of Object.entries(ride.slain)) {
+      if (n > 0 && isBody(id)) tallies[id] = (tallies[id] ?? 0) + n;
+    }
+    kills += ride.kills;
+  }
   return {
-    kills: account.records.achievements.achievement_slayer_of_hosts ?? 0,
-    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined && (tallies[id] !== 0 || !isRunner(id))), slain: { ...tallies },
+    kills,
+    wallet: account.gold, met: bodyIds().filter((id) => tallies[id] !== undefined && (tallies[id] !== 0 || !isRunner(id))), slain: tallies,
     ...(escaped === undefined ? {} : { escaped }),
     ...(was?.opened === undefined ? {} : { opened: was.opened }), ...(was?.land === undefined ? {} : { land: was.land }),
   };

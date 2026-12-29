@@ -1966,6 +1966,7 @@ export function createCore(options: CoreOptions): Core {
       weapons: carried(state.build.weapons), relics: carried(state.build.relics), mount: state.meta.start.loadout.mount,
       starter: state.meta.start.loadout.starter,
       ...(read.tallies.evolved?.length ? { evolved: read.tallies.evolved } : {}),
+      bestiary: { runId: read.runId, slain: read.tallies.slain, kills: read.tallies.kills ?? 0 },
       ...(read.tallies.fused?.length ? { fused: read.tallies.fused } : {}),
       stages: Object.fromEntries(Object.entries(state.build.mutation).map(([line, rank]) => [line.toLowerCase(), rank])),
       kept: Math.floor(state.gold.collected * data.number('gold_kept_on_death')),

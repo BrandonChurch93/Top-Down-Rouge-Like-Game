@@ -12,6 +12,8 @@ export interface SavedRun {
   land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[]; kept: number; mount?: string;
   /** The original starter, even after a fusion replaces its slot. */
   starter?: string;
+  /** True rider kills on the saved ride, before settlement credits the account. */
+  bestiary?: { runId: string; slain: Readonly<Record<string, number>>; kills: number };
   /** Collected from chests before Save and Leave, not yet in a receipt. */
   evolved?: readonly string[];
   fused?: readonly string[];
