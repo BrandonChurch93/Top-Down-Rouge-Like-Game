@@ -5,6 +5,12 @@ import { stepHz } from '../sim/contract/ticks';
 import { RIDER_PASSING, firstHit, solidGap, type BossFight, type State } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
+// The same terrace marble as a fallen column when the props sheet is
+// restoring. Release, standing barrier and push must share one silhouette.
+export function drumArt(): string {
+  return frameInfo('props-la8/long') ? 'props-la8/long' : 'walls-la8/gate';
+}
+
 export type LooseDrum = {
   x: number; y: number; length: number; angle: number;
   rolling: { x: number; y: number } | null;
@@ -69,7 +75,7 @@ export function paintDrumRelease(fight: BossFight, sink: WorldSink, state: State
       typeof from !== 'number' || typeof until !== 'number' || now === undefined || now < from || now > until) return;
   const drum = looseDrumOwn(fight);
   if (!drum.armed) return;
-  const key = 'props-la8/long';
+  const key = drumArt();
   const frame = frameInfo(key);
   if (!frame) return;
   const width = settingNumber('titan.drum_long_L');
@@ -127,7 +133,7 @@ export function paintLooseDrum(cues: LooseDrum, sink: WorldSink): void {
     const width = settingNumber('titan.drum_long_L');
     const height = settingNumber('titan.drum_across_L');
     const turn = Math.PI / 2 - angle;
-    const key = 'props-la8/long';
+    const key = drumArt();
     const frame = frameInfo(key);
     sink.add('disc', x, y, width*.53, height*.58, turn, 0x151322, .58);
     if (frame) sink.picture(key, x, y, width, height, turn, 0xffffff, 1, frame.ax, .5);
