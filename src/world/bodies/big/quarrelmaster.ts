@@ -30,6 +30,8 @@ import { marksmanKit } from '../../../sim/boss/marksman';
 import type { MarksmanKit } from '../../../sim/boss/marksman';
 import { settingNumber } from '../../../data/index';
 import { crankGlint } from '../../effects/crank';
+import type { PictureSink } from '../../../scenes/level/table';
+import { FLAG } from '../../sheets/words';
 import { easeInOut, easeOut } from '../clip';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -137,7 +139,7 @@ interface Times {
  *
  * FALL BACK (l.61) HAS NO KEY OF ITS OWN YET: it plays on the entry's keys, which hold the same body shapes
  * (the crouch to spring and the landing: the entry's crouch; the leap with the cloak streaming: the entry's
- * vault; "stands": the entry's third), the bow held low. The bag flung at his feet is not painted.
+ * vault; "stands": the entry's third), the bow held low. The caltrop bag is laid over the boots below.
  */
 function layOf(l: Layers, times: Times): (pose: BigPose, at: BigMoment, aim: number, now: number) => Laid {
   const clips = times.clips;
@@ -321,7 +323,33 @@ export function quarrelmasterBody(part: PartName & LayeredPart = QUARRELMASTER_P
     lay: layOf(l, all), momentOf, ownPose: jamPose(clips, ticksOf(settingNumber('boss_flinch_s'))),
     // the glint of the spinning crank, the effects painter's (src/world/effects/crank.ts): laid on this body's own item by
     // layeredPainter right after its pictures, on the knuckle knuckleOf tells (the lead's ruling of Dec 7, 2026, 4:57 PM MT)
-    over: crankGlint,
+    over(frames, body) {
+      const glint = crankGlint(frames, body);
+      const fall = clips.attacks.find(a => a.prefix === FALLBACK)!;
+      return (item, sink) => {
+        glint(item, sink);
+        const { stateSince, until } = item, now = sink.now;
+        if (item.state !== 'tell' || !fall.names.includes(item.card ?? '') || item.deadAt !== undefined ||
+            now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+        const out = sink as typeof sink & Pick<PictureSink, 'part'>;
+        const key = 'props-la1/pouch', bag = frames(key);
+        if (!out.part || !bag || !frames(part + '/' + BRACE_FRAME)) return;
+        // M3: leave the sack between his boots through the crouch. The
+        // striped patch takes over at launch; nothing follows him back.
+        const t = item.flags & FLAG.reduceMotion ? 1 : intoKey(fall.tell, 0, now - stateSince);
+        const scale = item.size > 0 ? item.size / body.radiusL : 1;
+        const x = item.x + item.facing * scale * (.28 - .21 * easeOut(t));
+        const y = item.y - scale * (.57 * (1 - t*t) + .085);
+        const w = bag.wL * scale, h = bag.hL * scale;
+        // Use only the tied leather above the coins. Fold the plain lower
+        // cloth back underneath for a rounded hem, never a pickup signal.
+        const tilt = item.facing * (.55 * (1-t) - .12);
+        out.part(key, x, y, w, h, tilt, 0xcbb8a7, 1, .5, 34/56, false,
+          x-w/2, y-h*34/56, x+w/2, y);
+        out.part(key, x, y, w, -h*.5, tilt, 0x967e70, 1, .5, 34/56, false,
+          x-w/2, y, x+w/2, y+h*9/56);
+      };
+    },
     // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.55): "a short dark-red spray, the cloak fading last"
     spray: true,
   };
