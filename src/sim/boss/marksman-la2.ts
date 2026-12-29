@@ -38,7 +38,8 @@
 // raised. The frame's half is built: `Frame.wayOut` takes the solids a mark will raise, `raised`, role.ts.
 // The Marksman's role hands it none and has no seam by which a signature names them, as the Bombardier's
 // `raises` is): "a legal aiming and exit route fits at lock" (l.61) and "Keep the reachable gap away from
-// the stakes" (l.60) are not checked here; the stakes are raised so that a body they rise under passes
+// the stakes" (l.60): the ring check below rules out an unreachable far side, not other obstacles.
+// The stakes are raised so that a body they rise under passes
 // until it is clear (kit/addenda/008: no body is pinned), and they stand at the wall.
 // The fight's end and a Rise again (the roles' owner's door `ended`, marksman.ts; A7 of the same list): the
 // stakes are lowered and the tether is gone on that tick (`ended`).
@@ -146,7 +147,7 @@ export function thornStakes(): Signature<MarksmanSeams> {
        * PICK (the card names no case for a fan of fewer lines than the stakes' count, or for two end points
        * nearer than a stake is across): the plain fan.
        */
-      lines(state, ctx, fight, _body, attack, nth, lines) {
+      lines(state, ctx, fight, body, attack, nth, lines) {
         const own = thornOwn(fight);
         // A Burst that begins has cut nothing yet (one broken off after its cut leaves nothing earned).
         if (attack === 'burst' && nth === 0) own.earned = false;
@@ -173,7 +174,18 @@ export function thornStakes(): Signature<MarksmanSeams> {
           stakes.push({ x: line.x1 - (line.x1 - line.x0) * back, y: line.y1 - (line.y1 - line.y0) * back });
         }
         for (let k = 1; k < stakes.length; k++) {
-          if (hypot(stakes[k]!.x - stakes[k - 1]!.x, stakes[k]!.y - stakes[k - 1]!.y) < 2 * radius) return null;
+          const a = stakes[k - 1]!, b = stakes[k]!;
+          const span = hypot(b.x - a.x, b.y - a.y);
+          if (span < 2 * radius) return null;
+          // Project the ring onto the vine normal facing down the fan.
+          // A tangent leaves no room for the rider's centre on the far side.
+          const ring = fight.ring;
+          if (ring) {
+            const nx = b.y - a.y, ny = a.x - b.x;
+            const forward = Math.sign(nx * (state.rider.pos.x - body.pos.x) + ny * (state.rider.pos.y - body.pos.y));
+            const offset = forward * (nx * (a.x - ring.x) + ny * (a.y - ring.y));
+            if (offset >= span * (ring.r - ctx.data.number('rider_body_radius_L'))) return null;
+          }
         }
         own.offered = true;
         delete own.snap;
