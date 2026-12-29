@@ -80,7 +80,7 @@ import { RALLY_LOOK, RALLY_ROUND, isRallyOutline, rallyShapeOf } from './rally-o
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
+import { BARRIER_FALLING, SkylordBlocks, droppedBlock } from './skylord-blocks';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, fitSiegeLink, isDeadFuseLook, isDeadFusePop, siegeLink } from './dead-fuse';
 import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
@@ -4811,16 +4811,16 @@ export class SceneModel {
     // `until` and `t` beside it, as the falling block's item carries them, so that a painter needs no clock
     // of its own. To undo: these lines.
     const drop = droppedBlock(state);
-    // S2 Heavy is live at the start of the strike. Use the last third of
-    // the warning for release, then keep the clot or drum down until solid.
-    const load = this.landCode === 'LA3' || this.landCode === 'LA4' ? drop?.block : undefined;
-    const release = load ? load.from - (load.from - (drop?.hazard.tellAt ?? this.hazardSeen.get(load.id) ?? load.from)) / 3 : Infinity;
+    // Every S2 hits at liveAt. Descend over the last third of its tell,
+    // then stay grounded until the obstacle or cloud takes over at endAt.
+    const load = drop?.block;
+    const dropBegan = drop ? drop.hazard.tellAt ?? this.hazardSeen.get(drop.block.id) ?? now : now;
+    const release = load ? load.from - (load.from - dropBegan) / 3 : Infinity;
     const released = load && now + a >= release ? load : undefined;
     if (drop !== null && now + a < drop.block.lands) {
       const shadowPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
       const d = drop.block;
       if (shadowPainter !== null && shadowPainter !== lookFor('solid', BARRIER, '') && seen(d.x, d.y, Math.hypot(d.hx, d.hy) + d.r)) {
-        const began = drop.hazard.tellAt ?? this.hazardSeen.get(d.id) ?? now;
         const it = this.item('solid', d.id, d.x, d.y, d.r);
         it.look = BARRIER;
         it.form = BARRIER_FOOT_FORM;
@@ -4828,10 +4828,10 @@ export class SceneModel {
         it.x2 = d.hx;
         it.y2 = d.hy;
         it.state = BARRIER_FALLING;
-        it.stateSince = began;
-        it.until = load ? d.from : d.lands;
-        const span = it.until - began;
-        it.t = span > 0 ? clamp01((now + a - began) / span) : 0;
+        it.stateSince = dropBegan;
+        it.until = d.from;
+        const span = d.from - dropBegan;
+        it.t = span > 0 ? clamp01((now + a - dropBegan) / span) : 1;
       }
     }
 
@@ -6029,7 +6029,7 @@ export class SceneModel {
           it.censerOut = !!bowl;
           if (bowl) { it.x2 = bowl.x2; it.y2 = bowl.y2; }
         }
-        if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = seraphHeadOut(fight);
+        if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = !!released || seraphHeadOut(fight);
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
       }
@@ -6138,6 +6138,11 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      // The Gargoyle's empty claws are on its release key. Don't draw a
+      // second stone in the raised grip once the falling item takes over.
+      if (released && fight?.enemyId === e.id && it.look === 'enemy_la1_battlement_gargoyle' && it.state === 'tell') {
+        it.state = 'strike';
+      }
       if (it.look === 'enemy_la4_great_roc' && fight?.enemyId === e.id) {
         it.drumOut = !!released || it.state === 'flight';
       }
@@ -6670,8 +6675,8 @@ export class SceneModel {
 
     // The block of the Skylord's Block Drop while it falls (skylord-blocks.ts; the lead's ruling of Dec 5,
     // 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"): a
-    // solid of the look `barrier` where it will lie, as wide and as long as it will lie, with the word
-    // `falling`, the tick its fall began (`stateSince`), the tick it lands (`until`) and the share of the
+    // solid of the look `barrier` as wide and as long as it will lie, with the word
+    // `falling`, the tick its fall began (`stateSince`), the handoff tick (`until`) and the share of the
     // fall that is spent (`t`). For a painter alone, and for one of its own: the item's form is the word
     // too, and it is listed only where a painter answers for (solid, barrier, falling) that is not the
     // look's own (skylord-blocks.ts, BARRIER_FALLING: a painter of every form would draw it standing). The
@@ -6679,15 +6684,14 @@ export class SceneModel {
     // PICK (the ruling says "over the bodies" and names no place among what else lies over them): under
     // the knight's weapons' shapes and the scene's own marks, so that none hides where a weapon hits, and
     // so under the shots too, which lie over the shapes (below). To undo: move this block.
-    const falls = released ?? fallingBlock(state);
-    const fallPainter = falls === null ? null : lookFor('solid', BARRIER, BARRIER_FALLING);
-    if (falls !== null && fallPainter !== null && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
-      const from = released ? release : falls.from;
-      const until = released ? falls.from : falls.lands;
-      const t = until > from ? clamp01((now + a - from) / (until - from)) : 1;
+    const falls = released;
+    const fallPainter = falls && lookFor('solid', BARRIER, BARRIER_FALLING);
+    if (falls && fallPainter && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
+      const span = falls.from - release;
+      const t = span > 0 ? clamp01((now + a - release) / span) : 1;
       // Flight can leave the carrier short of the lock. Carry only the
       // load across that gap, never the shadow or the damage footprint.
-      const carrier = released && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
+      const carrier = t < 1 && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
       const x = carrier ? lerp(lerp(carrier.prev.x, carrier.pos.x, a), falls.x, t) : falls.x;
       const y = carrier ? lerp(lerp(carrier.prev.y, carrier.pos.y, a), falls.y, t) : falls.y;
       const it = this.item('solid', falls.id, x, y, falls.r);
@@ -6697,7 +6701,7 @@ export class SceneModel {
       it.x2 = falls.hx;
       it.y2 = falls.hy;
       it.state = BARRIER_FALLING;
-      it.stateSince = from;
+      it.stateSince = release;
       it.until = falls.lands;
       it.t = t;
     }

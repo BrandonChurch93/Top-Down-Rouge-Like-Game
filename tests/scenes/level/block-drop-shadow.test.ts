@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 describe('the Block Drop\'s shadow on the ground (the floors\' sheet 37)', () => {
-  it('ridden on real modules: from the first tick the drop\'s mark is in the state to the tick before the block lands, one solid of the look barrier, the foot\'s form and the state falling, under every body, with the tick the tell began; the falling block joins it at the strike and not before', () => {
+  it('ridden on real modules: from the first tick the drop\'s mark is in the state to the tick before the block lands, one solid of the look barrier, the foot\'s form and the state falling, under every body, with the tick the tell began; the block descends during the tell and meets its shadow at impact', () => {
     for (const form of FORMS) register('solid', BARRIER, form, () => {});
     named = true;
     const where = fightOf('Skylord', false);
@@ -102,17 +102,20 @@ describe('the Block Drop\'s shadow on the ground (the floors\' sheet 37)', () =>
         const s = sh[0]!;
         expect(s.id, what).toBe(hazard.id);
         expect(s.stateSince, `${what}: the tick the tell began`).toBe(began);
-        expect(s.until, `${what}: the tick the block lands`).toBe(hazard.endAt);
+        expect(s.until, `${what}: the tick the block hits`).toBe(hazard.liveAt);
         expect(s.brokenAt, what).toBeUndefined();
         expect(s.t, `${what}, alpha ${alpha}: the share spent never falls`).toBeGreaterThanOrEqual(tBefore < 0 ? 0 : tBefore);
-        expect(s.t, what).toBeLessThan(1);
+        if (striking) expect(s.t, what).toBe(1);
+        else expect(s.t, what).toBeLessThan(1);
         tBefore = s.t;
         // Under every body: before the knight and before every enemy the list holds.
         const at = list.indexOf(s);
         list.forEach((o, k) => { if (o.kind === 'rider' || o.kind === 'enemy') expect(k, `${what}: over the shadow, ${o.kind} ${o.id}`).toBeGreaterThan(at); });
-        // The falling block: at the strike and not before; where the shadow lies, and as wide and as long.
+        // Only the load travels; the locked shadow never follows its carrier.
         const bl = blocks(list);
-        expect(bl.length, `${what}, alpha ${alpha}: the block falls at the strike alone`).toBe(striking ? 1 : 0);
+        const released = state.clock.tick + alpha >= hazard.liveAt - (hazard.liveAt - began) / 3;
+        expect(bl.length, `${what}, alpha ${alpha}: drop from release through impact`).toBe(released ? 1 : 0);
+        if (hazard.shape.kind === 'circle') expect([s.x, s.y], what).toEqual([hazard.shape.x, hazard.shape.y]);
         if (striking) {
           const b = bl[0]!;
           expect([s.x, s.y, s.size, s.x2, s.y2], `${what}: the shadow lies where the block falls`).toEqual([b.x, b.y, b.size, b.x2, b.y2]);
