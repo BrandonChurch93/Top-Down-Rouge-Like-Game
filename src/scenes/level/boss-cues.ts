@@ -48,6 +48,16 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  if (it.look === 'enemy_la7_briar_boggart' && e.id === fight.enemyId && it.picture !== 2) {
+    // A blocked planting leaves the slab in hand. Only the real barrier
+    // owns it, not the Smash timer or the presence of a shelter strip.
+    const slab = state.field.barriers?.find(b => b.what === 'stone' && b.owner === 'boss' && b.ownerId === e.id);
+    if (slab) {
+      it.stonePlanted = true;
+      if (it.state === 'opening' || it.state === 'tantrum' || it.state === 'recovery')
+        it.facing = slab.shape.x < e.pos.x ? -1 : 1;
+    }
+  }
   if (it.look === 'enemy_la4_great_roc' && e.id === fight.enemyId && fight.own[BUCK_THE_DOWNDRAFT_KEY]) {
     const role = skylordOwn(fight), beat = role.inter, gust = downdraftOwn(fight);
     if (beat?.name === BUCK_THE_DOWNDRAFT && gust.shown && !gust.bucked &&

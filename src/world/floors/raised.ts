@@ -39,6 +39,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, lookFor, paint, register, unregister } from '../index';
 import { paintBramble } from '../hart-hinge';
+import { FLAG } from '../sheets/words';
 import { sinkholeEdge } from '../bellside';
 import { owlDrop } from '../owl-drop';
 import { dropLA3 } from './drop-la3';
@@ -355,6 +356,17 @@ const breakerSolid: WorldPainter = (item, sink) => {
   const alpha = item.state === RAISED.passing ? 0.35 : 1;
   shadowOf(sink, item.x, item.y, width, SOLID_SHADOW.wide, angle, alpha);
   sink.picture(key, item.x, item.y, width, height, angle, WHITE, alpha, frame.ax, drum ? 0.5 : frame.ay);
+  if (drum) return;
+  // Pick out the two incisions of the planted 108×161 pillar, not the
+  // ordinary Glade scenery. No light on the ground or across the lee.
+  const pulse = item.flags & FLAG.reduceMotion ? 0 : Math.cos(((sink.now ?? 0) - (item.since ?? 0)) * .095);
+  for (const [u, v, sign] of [[65, 60, 1], [58, 115, -1]] as const) {
+    const x = item.x + (u / 108 - frame.ax) * width;
+    const y = item.y + (v / 161 - frame.ay) * height;
+    const shine = (.68 + sign * .32 * pulse) * alpha;
+    sink.add('disc', x, y, width * .078, width * .024, -.38, 0xffefb3, shine);
+    sink.add('disc', x, y, width * .023, width * .065, -.38, WHITE, shine);
+  }
 };
 
 /** A raised solid where it stands among the bodies, and where it lies once it is gone. The foot's item is not its own. */

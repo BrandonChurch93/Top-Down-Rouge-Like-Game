@@ -823,16 +823,34 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     ? rocTalons(sink, key, x, y, w, h, rot, alpha) : undefined;
   // The slab stays planted during the earned tantrum.
   // Keep the open bend and foot anchor, but show the empty fists landing
-  // at both peaks of the hammer motion. The haul belongs to opening.
+  // at both peaks of the hammer motion.
   if (openBoss && item.look === 'enemy_la7_briar_boggart' && item.state === 'tantrum' &&
       key.endsWith('_open') && item.stateSince !== undefined && item.until !== undefined &&
       now >= item.stateSince && now < item.until) {
     const beat = 2 * (now - item.stateSince) / (item.until - item.stateSince);
     const fists = key.slice(0, -5) + (quiet || beat % 1 >= .4 ? '_strike' : '_tell');
     if (frameInfo(fists)) key = fists;
+  } else if (item.stonePlanted && !dread && !dead && !figure &&
+      (item.state === 'rest' || item.state === 'recovery' || item.state === 'opening')) {
+    // Both the idle club and the haul cut contain a second carved slab
+    // at the boss's feet. Keep the haul bend but reach with empty fists
+    // until the field actually releases the standing stone.
+    const hands = baseKey + '_strike';
+    if (frameInfo(hands)) key = hands;
   }
   const rising = active && item.state === 'entry' && item.look === 'enemy_la7_spore_duchess';
   if (rising) duchessHem(item, sink, false);
+  // B2 and B3 share the raised-fists cut. Only Smash carries the stone.
+  // Both fists (80,48 and 235,20 in 320×304) sit above the full bend
+  // threshold. Lay the spiral behind them until the floor takes over.
+  if (!dead && !figure && item.card === 'B2' && item.state === 'tell' &&
+      key === 'field-la7/enemy_la7_briar_boggart_tell' && frameInfo('props-la7/pillar')) {
+    const v = (24 / 304 - 1) * h;
+    const gx = x - v * Math.sin(rot) + (bend?.dx ?? 0);
+    const gy = y + v * Math.cos(rot) + (bend?.dy ?? 0);
+    sink.picture('props-la7/pillar', gx, gy, .42 * h, .8 * h,
+      rot + Math.sign(w) * (Math.PI / 2 - .18), tint, alpha, .5, .5);
+  }
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (rising) duchessHem(item, sink, true);
   if (active && item.look === 'enemy_la7_lantern_courtier') nockLure(item, sink, key, x, y, w, h, rot, alpha, bend);

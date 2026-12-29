@@ -4733,6 +4733,7 @@ export class SceneModel {
     it.censerOut = undefined;
     it.snagWindow = undefined;
     it.drumOut = undefined;
+    it.stonePlanted = undefined;
     it.rocGust = undefined;
     it.rocReach = undefined;
     it.seraphHeadOut = undefined;
