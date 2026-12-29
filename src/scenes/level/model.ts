@@ -2962,9 +2962,10 @@ export class SceneModel {
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
         const carried = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
-        // A sweep, trap or bolt can outlive its slot. Route the hit through
+        // A cast can outlive its slot. Route the hit through
         // the new owner, but let the cast's original form decide Big Hits.
         const owner = e.weapon === RAY_LOOK ? CATHEDRAL_LOOK
+          : e.weapon === FIREBALL_LOOK ? COMET_LOOK
           : e.weapon === BELL_LOOK || e.weapon === 'iron_snares' ? 'stormward_snares' : undefined;
         const parent = carried < 0 && !byEnemy && !tickOfStatus && owner
           ? state.shapes.find(s => s.weapon === e.weapon && s.phase === SHAPE_LIVE &&

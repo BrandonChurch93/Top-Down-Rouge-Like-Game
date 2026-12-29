@@ -1,13 +1,75 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { buildModules } from '../../../src/sim/index';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { factsOf } from '../../../src/sim/weapons/recipes';
 import { makeFixture, STEER_GRID } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { weaponLines } from '../../../src/world/effects/index';
 import { COMET_BALL } from '../../../src/world/effects/comet';
 import { FIREBALL_PART } from '../../../src/world/effects/open';
 import { data, level } from '../../sim/integration/bed';
+
+it('shows the whole airborne Hellfire hit after Comet Collect without a second flail contact', () => {
+  const flail = 'spiked_flail', fire = 'fireball', comet = 'comet_flail';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: flail } }, 1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies, chests } = ctx.modules;
+  for (const id of [flail, fire]) for (let i = Number(id === flail); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+  const facts = factsOf(fire)!;
+  cards.grant(state, ctx, facts.relic);
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+  const spawn = (x: number, y: number) => {
+    const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x, y }, hpMult: 1, hp: 500, slot: -1 });
+    foe.stunUntil = data.stepHz * 2;
+    foe.spawnTick = foe.onScreenTick = -100;
+    return foe.id;
+  };
+  const far = spawn(4, 0);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  for (let i = 0; i < ctx.ticks(data.number('w_fireball_windup_s')) + 3; i++) step();
+  const head = state.shapes.find(s => s.weapon === flail)!.shape;
+  if (head.kind !== 'circle') throw Error('No flail head');
+  const near = spawn(head.x, head.y);
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  expect(step().some(e => e.type === 'enemyHit' && e.weapon === flail && e.id === near)).toBe(true);
+  const shots = state.shapes.filter(s => s.weapon === fire && s.phase === 'tell').map(s => s.id);
+  expect(shots).toHaveLength(data.number('w_fireball_blasts_evolved'));
+  for (let n = 0; n < ctx.ticks(5); n++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: comet }]);
+    else {
+      const collected = step([{ type: 'prompt', prompt: 'chestCollect' }]);
+      expect(collected.some(e => e.type === 'enemyHit' && e.weapon === comet && e.id === near)).toBe(false);
+    }
+  }
+  expect(state.build.weapons.map(w => w.item)).toEqual([comet]);
+  state.build.derived.critChancePct = 0;
+  for (let i = 0; i < ctx.ticks(data.number('w_fireball_lob_s')); i++) {
+    const events = step();
+    expect(events.some(e => e.type === 'enemyHit' && e.weapon === comet && e.id === near)).toBe(false);
+    const hits = events.flatMap(e => e.type === 'enemyHit' && e.weapon === fire && e.id === far ? [e.amount] : []);
+    if (!hits.length) continue;
+    // The outer blasts can push a survivor out of another strike.
+    expect(hits.length).toBeLessThanOrEqual(shots.length);
+    expect(state.shapes.filter(s => s.weapon === fire && s.phase === 'live').map(s => s.id)).toEqual(shots);
+    const total = hits.reduce((sum, amount) => sum + Math.round(amount), 0);
+    expect(scene.list(state, 1).filter(i => i.kind === 'number').map(i => i.value)).toContain(total);
+    return;
+  }
+  throw Error('No Hellfire landing');
+});
 
 it('keeps the launched Fireball on its original line while steering through Comet fusion', () => {
   const { state, ctx, modules: { weapons, enemies, rider } } = makeFixture({ modules: buildModules() });
