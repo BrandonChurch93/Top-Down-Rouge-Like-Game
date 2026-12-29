@@ -17,7 +17,7 @@
 // goes on over the stored profile and its gold is banked into a wallet it was never ridden for.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -95,6 +95,39 @@ async function changedOnPause(window: string): Promise<At> {
   return { core, b, stored };
 }
 
+it('keeps the paused ride when Load saved loses access, then drops it only after a successful retry', async () => {
+  const { core, b, stored } = await changedOnPause('wide');
+  const ride = core.state()!;
+  let fail!: () => void;
+  const delayed = new Promise<Awaited<ReturnType<typeof b.saves.open>>>((resolve) => {
+    fail = () => resolve({ local: 'unreachable', status: 'cannotSave', run: { kind: 'none' } });
+  });
+  const open = vi.spyOn(b.saves, 'open').mockReturnValueOnce(delayed);
+  expect(core.act(RETURN)).toBe('screen');
+  for (const id of [RETURN, RESUME, 'run.pause.settings', 'run.pause.leave']) {
+    expect(core.shut(id)).toBe(true);
+    expect(core.act(id)).toBe('none');
+  }
+  expect(open).toHaveBeenCalledTimes(1);
+  core.step();
+  expect(core.state()).toBe(ride);
+  fail();
+  await delayed;
+  core.step();
+  expect(core.state()).toBe(ride);
+  expect(core.screen().id).toBe(PAUSE);
+  expect(b.saves.account().gold).toBe(MEMORY);
+  expect(live(core)).toEqual(expect.arrayContaining([...CHANGED_OFFERS, RESUME]));
+  expect(core.act(RETURN)).toBe('screen');
+  await open.mock.results[1]!.value;
+  expect(core.state()).toBe(ride);
+  core.step();
+  expect(core.state()).toBeNull();
+  expect(core.screen().id).toBe(MAIN);
+  expect(b.saves.account().gold).toBe(MEANWHILE);
+  expect(await stored()).toBe(MEANWHILE);
+}, TEST_MS);
+
 describe('the banner\'s changed state over a ride in memory (sb47; exact rules H7, l.131)', () => {
   for (const window of WINDOWS) {
     it(`${window}: until the return the ride is the page's as before: the Pause says the changed state with its two offers, RESUME is live and the ride rides on`, async () => {
@@ -115,14 +148,14 @@ describe('the banner\'s changed state over a ride in memory (sb47; exact rules H
       expect(await at.stored()).toBe(MEANWHILE);
     }, TEST_MS);
 
-    it(`${window}: Load saved pressed on the Pause: at the next step the page stands on Main with no ride, on the stored wallet, with nothing of the ride settled or kept`, async () => {
+    it(`${window}: Load saved pressed on the Pause: the first step after the read leaves for Main without settling or keeping the ride`, async () => {
       const at = await changedOnPause(window);
       expect(live(at.core)).toContain(RETURN);
       expect(at.core.act(RETURN), 'the press is taken, and asks nothing first').toBe('screen');
+      await until(() => at.b.saves.status() === 'saved' && !at.core.shut(RESUME), 'the stored profile has loaded');
       at.core.step();
       expect(at.core.screen().id).toBe(MAIN);
       expect(at.core.state(), 'no ride of memory stands under the menu').toBeNull();
-      await until(() => at.b.saves.status() === 'saved', 'the page stands on the stored profile and saves');
       expect(at.b.saves.account().gold, 'the stored wallet, with nothing of the ride in it').toBe(MEANWHILE);
       expect(at.b.saves.run().kind, 'no ride is kept of the one dropped').toBe('none');
       expect(await at.stored()).toBe(MEANWHILE);
