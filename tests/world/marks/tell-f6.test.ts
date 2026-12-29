@@ -1,6 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { at, enter, lordFixture, rideTo, toPhase } from '../../sim/boss/lords/helpers';
+import { toTell } from '../../sim/boss/lords/lord-suite';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
-import { widths } from '../../../src/world/marks/paint';
+import { cardOf, hazard, widths } from '../../../src/world/marks/paint';
 import type { Card } from '../../../src/world/marks/shapes';
 import { avalancheTell } from '../../../src/world/marks/tell-f6';
 import { item, recorder } from './raster';
@@ -21,6 +26,53 @@ function draw(card: Card, t: number, flags = 0) {
 }
 
 describe('F6 Avalanche Gate', () => {
+  it('rolls the packed snow with both sets of warning teeth without covering the gate or rider', () => {
+    const f = lordFixture({ land: 5 }), scene = new SceneModel();
+    enter(f);
+    toPhase(f, 2);
+    const ring = f.state.boss!.ring!;
+    toTell(f, 'F4', () => rideTo(f, ring));
+    toTell(f, 'F6', () => rideTo(f, at(ring, 0, 4.6)));
+    scene.tick(f.state, f.ctx.takeEvents());
+    const rows = scene.list(f.state, 0).filter(row => row.kind === 'hazard' && row.card === 'F6' &&
+      row.form === 'tell' && !row.line && !row.edges);
+    expect(rows).toHaveLength(2);
+    const pack = JSON.parse(readFileSync('public/assets/la5/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    try {
+      for (const row of rows) {
+        const card = cardOf(row);
+        if (card.kind !== 'wedge') throw Error('Expected an F6 bank');
+        const paint = (t: number, flags = 0, covered = false) => {
+          const { sink } = recorder(1/48, f.state.clock.tick);
+          const picture = vi.fn();
+          if (covered) sink.riderBox = () => ({ x0: card.x-7, y0: card.y-7, x1: card.x+7, y1: card.y+7 });
+          hazard({ ...row, flags, t }, { ...sink, picture });
+          return picture.mock.calls;
+        };
+        expect(paint(.5, 0, true)).toHaveLength(0);
+        expect(paint(.01, REDUCE_MOTION_BIT)).toEqual(paint(.02, REDUCE_MOTION_BIT));
+        for (const t of [0, .5, 1]) {
+          const snow = paint(t);
+          expect(snow.length).toBeGreaterThan(0);
+          const teeth = draw(card, t).heads.map(p => Math.hypot(p.x-card.x, p.y-card.y));
+          const middle = (Math.min(...teeth) + Math.max(...teeth)) / 2;
+          for (const [key, cx, cy, sx, sy, rot] of snow) {
+            expect(key).toBe('floor-la5/drift');
+            expect(Math.hypot(cx-card.x, cy-card.y)).toBeCloseTo(middle);
+            for (const u of [-sx/2, sx/2]) for (const v of [-sy/2, sy/2]) {
+              const dx = cx-card.x + u*Math.cos(rot) - v*Math.sin(rot);
+              const dy = cy-card.y + u*Math.sin(rot) + v*Math.cos(rot);
+              expect(Math.hypot(dx, dy)).toBeGreaterThan(card.hole);
+              expect(Math.hypot(dx, dy)).toBeLessThan(card.r);
+              expect(Math.acos(Math.cos(Math.atan2(dy, dx)-card.dir))).toBeLessThan(card.half);
+            }
+          }
+        }
+      }
+    } finally { drop(pack); }
+  });
+
   it.each([-18, 0, 18])('keeps both banks and their ink clear of the gate offset by %i degrees', offset => {
     for (const card of [bank(-60, offset - 18), bank(offset + 18, 60)]) {
       for (const t of [0, .5, 1]) {
