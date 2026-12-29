@@ -472,6 +472,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The rows the screen that stands lays by the word of its page, as one word (`world.holds`); worked out once a screen. */
   let pagedOn: string | null = null;
   let pagedWord = '';
+  const onLoadout = (id: string): boolean => id === 'loadout'
+    || (id === 'buy_confirm' && (core.view() as { over?: string } | undefined)?.over === 'loadout');
   const pagedNow = (): string => {
     const id = core.screen().id;
     if (id !== pagedOn) {
@@ -488,8 +490,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pagedWord = pageRows(kit.register, id).join('\n');
       // A starter purchase stays over Loadout. Keep its shorter menu hold
       // through confirmation, then restore the full kit when leaving.
-      if (import.meta.env.LOCAL_PLAY && (id === 'loadout'
-          || (id === 'buy_confirm' && (core.view() as { over?: string } | undefined)?.over === 'loadout'))) pagedWord += '\nloadout';
+      if (import.meta.env.LOCAL_PLAY && onLoadout(id)) pagedWord += '\nloadout';
     }
     return pagedWord;
   };
@@ -1218,10 +1219,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function kitHolds(next: Composed, key: string): boolean {
     if (!twoParts) return true;
     if (titleMenusDeferred) {
-      // The saved card and its panel take their own pictures below. Resume
-      // needs the same short load as a ride started directly from Title.
+      // Both roads to a ride take each screen's pictures below. Starting
+      // the whole menu kit at Main makes Ride Out join unrelated downloads.
       const id = core.screen().id;
-      if (id !== 'title' && !((id === MAIN_MENU || id === 'resume_panel') && saves?.canResume())) {
+      const campaign = id === 'world_map' || id === 'land_view' || onLoadout(id);
+      if (id !== 'title' && id !== MAIN_MENU && id !== 'resume_panel' && !campaign) {
         titleMenusDeferred = false;
         if (core.state() === null && !core.asking()) void kit.rest?.();
       }
