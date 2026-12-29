@@ -8,11 +8,11 @@ import { made, step } from '../sim/weapons/made_loop';
 it('drives head down on a shortened Glacial Ram charge, tosses at the ice and leaves the rider free', () => {
   const run = made('LA5.4', null);
   const { state, ctx } = run.sim;
-  const scene = new SceneModel();
+  let scene = new SceneModel();
   const { clips } = chargerGiantBody(GIANT_RAM_PART);
   state.due.bossWarning = 0;
   run.modules.boss.warning(state, ctx);
-  const advance = () => scene.tick(state, step(run));
+  const advance = (x = 0, y = 0) => scene.tick(state, step(run, [{ type: 'steer', x, y }]));
   for (let i = 0; i < ctx.ticks(16) && state.boss?.pose !== 'rest'; i++) advance();
   const fight = state.boss!;
   expect(fight.pose).toBe('rest');
@@ -31,13 +31,24 @@ it('drives head down on a shortened Glacial Ram charge, tosses at the ice and le
   const frames: string[] = [];
   let warning: { end: number; y: number; halfWidth: number } | undefined;
   for (let i = 0; i < ctx.ticks(5) && fight.pose !== 'recovery'; i++) {
-    advance();
+    // Sidestep the charge, then ride behind the horns before launch.
+    const elapsed = fight.pose === 'tell' ? state.clock.tick - ram.act!.since : -1;
+    if (elapsed >= 0 && elapsed < ctx.ticks(.32)) advance(0, STEER_GRID);
+    else if (elapsed >= 0 && elapsed < ctx.ticks(1)) advance(-sign * STEER_GRID);
+    else advance();
     if (fight.pose === 'tell' && !warning) {
       const lane = state.hazards.find(h => h.ownerId === ram.id && h.attack === 'Giant Ram' && h.phase === 'tell')?.mark?.shape;
       if (lane?.kind === 'box') warning = { end: lane.x + lane.hx, y: lane.y, halfWidth: lane.w };
     }
+    if (fight.pose === 'tell' && state.clock.tick === ram.act!.until - 1) {
+      expect((state.rider.pos.x - ram.pos.x) * sign).toBeLessThan(0);
+      scene = new SceneModel();
+      scene.tick(state, []);
+      expect(scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === ram.id)!.facing).toBe(sign);
+    }
     if (fight.pose !== 'strike') continue;
     const row = scene.list(state, .5).find(r => r.kind === 'enemy' && r.id === ram.id)!;
+    expect(row.facing).toBe(sign);
     const pose = bigPoseAt(clips, bigMomentOf(row, FLAG.open), state.clock.tick + .5);
     frames.push(pose.frame);
   }
