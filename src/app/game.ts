@@ -820,11 +820,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
-  // Pause or Resume by key borrows control from a thumb. Only a new drag during play
+  // Pause or Resume by key or pad borrows control from a thumb. Only a new drag during play
   // can return it; a held lean by itself never changes the device (held-touch-pause.test.ts).
   type ThumbReturn = { id: number; phase: 'pause' | 'resume' }
     | { id: number; phase: 'live'; at: { x: number; y: number } };
   let thumbReturn: ThumbReturn | null = null;
+  let resumeButton: number | null = null;
   /**
    * A finger's press turned the device to the pointer from the keys or a controller, and the mouse has not been
    * pressed since (row O4513): the mouse steers nothing then (`steerFromMouse`). Not `fingerLast`, which a move
@@ -3484,9 +3485,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // or the left stick past its dead zone (`active`), or the right stick past it. The flag is as last read:
     // between the head of this function and this line stands one way out, where no controller is found, and it
     // sets the flag false; so no true of a controller that went stands behind it.
+    const pausedThumb = thumbReturn?.phase === 'pause' && inPauseMenu() && keepsThumb(thumbReturn.id, true)
+      && read.intents.length === 1 ? thumbReturn.id : null;
     padUsed = read.active || read.aim.x !== 0 || read.aim.y !== 0;
+    const alone = (button: number) => !read.steer.x && !read.steer.y && !read.aim.x && !read.aim.y
+      && found.buttons[button]?.pressed && found.buttons.every((b, i) => i === button || !b.pressed);
+    if (resumeButton !== null && (!thumbReturn || !alone(resumeButton))) resumeButton = null;
     if (padUsed) {
-      thumbReturn = null;
+      if (resumeButton === null) thumbReturn = null;
       if (taken) taken.aimFrom = undefined;
     }
     // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
@@ -3526,7 +3532,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         }
         // Refused presentation never vetoes a native press or its lift.
         lifts.press(code, card.id, handKey());
-      } else intent(i);
+      } else if (intent(i) && pausedThumb !== null && core.resumeOwed()) {
+        // Only the sole button that actually closed Pause may yield to
+        // a fresh drag. A steering stick or another press cancels it.
+        const button = found.buttons.findIndex(b => b.pressed);
+        if (button >= 0 && alone(button)) {
+          resumeButton = button;
+          thumbReturn = { id: pausedThumb, phase: 'resume' };
+        }
+      }
       if (putAway()) break;
     }
     if (putAway()) { for (const place of read.lifted) lifts.drop(padSource(place)); return; }
@@ -3541,8 +3555,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   function keepsThumb(id: number, pausing = false): boolean {
     const run = core.state()?.run;
-    return (lastDevice === 'keys' || (pausing && lastDevice === 'pointer' && fingerLast))
-      && stick.pointer === id && !padUsed && !mouse.held
+    return (lastDevice === 'keys' || lastDevice === 'pad' || (pausing && lastDevice === 'pointer' && fingerLast))
+      && stick.pointer === id && (!padUsed || resumeButton !== null) && !mouse.held
       && !core.steerWaits() && !core.ui().controllerLost && !core.ui().selfPause
       && !core.halted() && run?.overlay === null && !run.frozen && run.end === null;
   }
@@ -3621,7 +3635,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!keepsThumb(id) || !liveHead() || galleryKeys.size > 1) { thumbReturn = null; return; }
     // A fresh key press cancels the return. While Resume itself is still down,
     // keep tracking the thumb without counting that motion toward a new drag.
-    if (galleryKeys.size) { held.at = { x, y }; return; }
+    if (galleryKeys.size || resumeButton !== null) { held.at = { x, y }; return; }
     const dx = x - held.at.x, dy = y - held.at.y;
     if ((dx === 0 && dy === 0) || stick.rests(dx, dy)) return;
     const lean = stick.steer();
