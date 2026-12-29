@@ -1,4 +1,22 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const troll = 'field-la3/enemy_la3_bile_belly_troll_strike';
+const veteran = 'field-la3-veteran/enemy_la3_bile_belly_troll_strike';
+
+// The same acid clinging to the Troll's trailing hip, before and after
+// the landing. Leave the crimson lips and the dark bead edge intact.
+function crust(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, side: number): boolean {
+  const key = frameInfo(troll) ? troll : veteran;
+  const art = sink.part && frameInfo(key);
+  if (!sink.part || !art || art.w !== 320 || art.h !== 280 || cutting(sink, x, y, r)) return false;
+  const half = .66*r;
+  sink.part(key, x, y, side*art.w*2*half/11, art.h*2*half/14, 0, 0xffffff, 1,
+    86.5/art.w, 187/art.h, false, x-half, y-half, x+half, y+half);
+  return true;
+}
 
 // Keep the same inset lips as the live pool. Only the crust swells:
 // the middle stays clear for the landing clock, not a live olive disk.
@@ -14,7 +32,7 @@ export function trollBileTell(sink: WorldSink, x: number, y: number, r: number, 
   for (const side of [-1, 1]) {
     const bx = x + side*.33*r, by = y - side*.17*r;
     sink.add('disc', bx, by, bead, bead, 0, 0x25250d, 1);
-    sink.add('disc', bx, by, .7*bead, .7*bead, 0, 0xb8ca1e, 1);
+    if (!crust(sink, bx, by, bead, side)) sink.add('disc', bx, by, .7*bead, .7*bead, 0, 0xb8ca1e, 1);
   }
 }
 
@@ -38,7 +56,9 @@ export function trollBile(sink: WorldSink, x: number, y: number, r: number, t: n
   // A heavy blister with a smaller one breaking against its shoulder.
   function blister(u: number, v: number, size: number): void {
     oval(u, v, size, size, 0x25250d);
-    oval(u, v, .77 * size, .77 * size, 0xb8ca1e);
+    if (!crust(sink, x + u*r, y + v*r, size*r, Math.sign(u))) {
+      oval(u, v, .77 * size, .77 * size, 0xb8ca1e);
+    }
     oval(u - .22 * size, v - .28 * size, .34 * size, .27 * size, 0xf8f4a1);
   }
   blister(-.13, -.17, .31);
