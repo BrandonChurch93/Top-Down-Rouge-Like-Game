@@ -206,7 +206,7 @@ describe('the steps that need no card', () => {
     }
   });
 
-  it('a hit shows the phase\'s two flinch keys where he rests or walks, and never in a tell, a strike or a recovery (the schedule is not restarted)', () => {
+  it('a hit shows the phase\'s two flinch keys at rest without replacing the tell', () => {
     const hitAt = 200, c = ticksOf(timesOf(section.cardHeading['V1']!).tellS);
     expect(keysOver({ state: 'rest', hitAt, picture: 2 }, hitAt, hitAt + 60)).toEqual(['p2-flinch-1', 'p2-flinch-2', 'p2-rest-1']);
     expect(keyAt({ state: 'tell', card: 'V1', stateSince: hitAt, until: hitAt + c, hitAt }, hitAt)).toBe('p1-v1-tell-1');
@@ -392,9 +392,15 @@ describe('A HIT INSIDE A FLINCH IN COURSE DOES NOT BEGIN IT ANEW (the lead\'s ru
     expect(keyOf({ id: 0, state: 'rest', phase: 2, open: false, hitAt: whole, flinchAt: whole }, whole)).toBe('p2-flinch-1');
   });
 
-  it('the same in his march', () => {
-    expect(keyOf({ id: 0, state: 'approach', speed: 1, phase: 2, open: false, hitAt: whole - 1, flinchAt: 0 }, whole - 1)).toBe(`p2-flinch-${n}`);
-    expect(keyOf({ id: 0, state: 'approach', speed: 1, phase: 2, open: false, hitAt: whole - 1, flinchAt: 0 }, whole).startsWith('p2-move-')).toBe(true);
+  it('rapid hits recoil the moving march without replacing either step or restarting the reaction', () => {
+    const walk = { id: 0, state: 'approach', speed: 1, phase: 2, open: false } as const;
+    const struck = (now: number) => lordPoseAt(body, keys, { ...under(2, now, true), ...walk }, now);
+    for (let tick = 0; tick < 2 * body.times.marchStep; tick++) {
+      expect(struck(tick).frame).toBe(keyOf(walk, tick));
+    }
+    expect(struck(0).squash).toBeLessThan(0);
+    expect(struck(whole - 1).squash).toBeGreaterThan(struck(0).squash);
+    expect(keyOf({ ...walk, speed: 0, hitAt: whole - 1, flinchAt: 0 }, whole - 1)).toBe(`p2-flinch-${n}`);
   });
 
   it('an item that says no `flinchAt` (a scene without the field) is read as before: the flinch from his last hit', () => {
