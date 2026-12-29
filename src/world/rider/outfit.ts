@@ -6,6 +6,7 @@ import { frame } from '../index';
 import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
+import { marshalCape } from './marshal-cape';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -25,7 +26,7 @@ const armour: Record<string, Finish> = {
   armour_old_legion: [0x91918b, 0xc6c5bb],
   armour_winged_helm: [0x829ab4, 0xd3e0ec],
   armour_crown_of_swords: [0x697587, 0xd3e0ec],
-  armour_crowned_marshal: [0x829ab4, 0xffd767],
+  armour_crowned_marshal: [0xcb903d, 0xffd767],
   armour_dragonslayer: [0x4c4351, 0xffefd3],
   armour_sunward_paladin: [0xd3e0ec, 0xedbc52],
   armour_gravewarden: [0x302e38, 0x726a68],
@@ -152,7 +153,8 @@ export class RiderOutfit {
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge) return original;
+    const marshal = name.startsWith('rider/cape-') && this.plate === armour.armour_crowned_marshal;
+    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !marshal) return original;
     const cached = this.copies.get(name);
     const dropped = !!drop?.image.naturalWidth && drop.image.complete;
     if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
@@ -176,6 +178,7 @@ export class RiderOutfit {
       else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
       ctx.putImageData(image, 0, 0);
     }
+    if (marshal) marshalCape(ctx, name);
     if (helmet) seatPlate(ctx, sourceKey, helmet);
     if (drop) dropStarter(ctx, name, drop);
     if (split) splitLance(ctx, sourceKey, shaft);

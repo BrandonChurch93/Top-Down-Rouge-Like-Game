@@ -124,6 +124,7 @@ export interface LayoutElement {
   /** On the mounted figure only, never the catalogue tiles. */
   starter?: string;
   hidePlume?: boolean;
+  marshalCape?: boolean;
   stages?: Readonly<Record<string, number>>;
   icon?: string;
   icon_h?: number;

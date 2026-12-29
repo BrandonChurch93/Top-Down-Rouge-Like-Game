@@ -135,6 +135,8 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const head = armour ?? body;
   if (mount === 'mount_gryphon' && armour === 'armour_gravewarden') preview.hidePlume = true;
   else delete preview.hidePlume;
+  if (mount === 'mount_ninth' && armour === 'armour_crowned_marshal') preview.marshalCape = true;
+  else delete preview.marshalCape;
   const portrait = named(elements, 'rider picture');
   if (portrait) {
     portrait.picture = 'art/cache/' + head + '-head.webp';

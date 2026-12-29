@@ -1,5 +1,6 @@
 import cuts from '../../stall-mutations.json';
 import { stallCloth } from './loadout-rider';
+import { marshalCape } from '../../../world/rider/marshal-cape';
 import { stallFire } from './stall-fire';
 import { stallStorm } from './stall-storm';
 import { stallBlight } from './stall-blight';
@@ -48,10 +49,10 @@ export function paintStages(ctx: CanvasRenderingContext2D, mount: string, ranks:
 
 export function mountCanvas(original: CanvasImageSource, width: number, height: number, mount: string,
   cloth?: string, ranks?: Stages, sheet?: CanvasImageSource, starter?: string, weapon?: CanvasImageSource,
-  hidePlume = false): HTMLCanvasElement | null {
+  hidePlume = false, marshal = false): HTMLCanvasElement | null {
   const base = cloth ? stallCloth(original, width, height, mount, cloth) : null;
   const drawWeapon = starter && weapon ? starterPaint.get(starter) : undefined;
-  if ((!ranks || !sheet) && !drawWeapon && !hidePlume) return base;
+  if ((!ranks || !sheet) && !drawWeapon && !hidePlume && !marshal) return base;
   // Allow sparks and the tips of the sword or wings to extend beyond the
   // original trim. The sprite grows by this same margin in layout pixels.
   const pad = 24;
@@ -62,6 +63,7 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   if (!ctx) return base;
   ctx.translate(pad, pad);
   ctx.drawImage(base ?? original, 0, 0);
+  if (marshal) marshalCape(ctx, mount);
   // The Gryphon painting includes the stock plume behind the lantern.
   // Follow the cape seam in the original cut, before the stand is turned.
   if (hidePlume && mount === 'mount_gryphon') {
