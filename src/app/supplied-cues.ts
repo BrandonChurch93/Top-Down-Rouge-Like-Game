@@ -41,13 +41,20 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
   return {
     tracks,
     addFiles(dropped: FileList, failed?: () => void) {
+      const counts = { accepted: 0, present: 0, duplicate: 0, unknown: 0 };
+      const seen = new Set<string>();
       for (const file of dropped) {
         const id = /^([a-z]\d{3})\.(?:mp3|wav|m4a|ogg|flac)$/i.exec(file.name)?.[1]?.toUpperCase();
-        if (!id || !Object.hasOwn(soundCues, id) || entries.has(id)) continue;
+        if (!id || !Object.hasOwn(soundCues, id)) { counts.unknown++; continue; }
+        if (seen.has(id)) { counts.duplicate++; continue; }
+        seen.add(id);
+        if (entries.has(id)) { counts.present++; continue; }
         entries.set(id, { file, failed });
+        counts.accepted++;
         if (isTrack(id)) tracks.add(id);
         if (decode && (!isLoop(id) || wanted.has(id))) void load(id);
       }
+      return counts;
     },
     start(context: ContextLike & { decodeAudioData?: Decode }) {
       if (decode || typeof context.decodeAudioData !== 'function') return;
