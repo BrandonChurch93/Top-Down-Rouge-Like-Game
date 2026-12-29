@@ -180,6 +180,7 @@ export class Focus {
   private tabTo: { shell: string; id: string } | null = null;
   private fresh = false;
   private stood = '';
+  private storeRetryShown = false;
   /**
    * What on() would answer now, and nothing stored: the control a Confirm would land on. For a reader that must
    * not move the focus (Game.focus(), the proof's reading): on() is called at a picture and at a press only.
@@ -197,6 +198,10 @@ export class Focus {
     // map, below, stands without them).
     const plaque = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
     if (plaque !== undefined) return plaque.id;
+    // Tabbing through stock to reach Retry selects other weapons. Offer it
+    // once on a refused purchase so the owned tile stays the return target.
+    if (screen.id === STORE_SCREENS[0] && !this.storeRetryShown && this.pressed?.id === PROMPT_BUY
+      && live.some(c => c.id === STORE_RETRY)) return STORE_RETRY;
     // AFTER CONTROLLER LOST CLEARS THE FOCUS RETURNS TO WHERE IT WAS (game-plan/LEAD-RULINGS.md l.493, LR370:
     // "What is under it keeps its choices, its focus and its layout ... Any fresh press on any device clears it
     // and is used up; focus returns to where it was (exact rules I5)"; game-plan/GAME-PLAN-settings.md l.324:
@@ -446,6 +451,7 @@ export class Focus {
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
     const was = this.id;
+    this.storeRetryShown = screen.id === STORE_SCREENS[0] && controls.some(c => c.enabled && c.id === STORE_RETRY);
     if (screen.id !== this.screen || (this.left !== null && id === this.left.id)) this.left = null;
     else if (PROMPT_OVER.includes(screen.id) && was !== null && id !== was && controls.some((c) => c.id === was)) this.left = { screen: screen.id, id: was };
     // The tile whose page took its grid's place (`tile`): the control in focus, pressed last on this screen,
@@ -772,6 +778,7 @@ export function listens(core: Core): boolean {
 const PAUSE = 'pause';
 /** The role of a tab in a composed file (src/ui/compose.ts, `Control.role`). */
 const TAB_ROLE = 'tab';
+const STORE_RETRY = 'menu.save.retry';
 /** The screens whose tabs open a stock of the Store's kind: the view names the tab open (`StoreView.tab`, `OutfitView.tab`). */
 const STOCK_SCREENS: readonly string[] = [...STORE_SCREENS, ...OUTFITTER_SCREENS];
 /** The screens whose detail is a page laid in the place of their grid, on the windows where it is (`Focus.peek`, `tile`): the Bestiary on the two phones (src/ui/binders/codex_bestiary.ts, `PAGED`). */
