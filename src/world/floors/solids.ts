@@ -246,7 +246,8 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     const left = leftOf(item);
     if (left <= 0) return;
     const { row, spin } = worn(item);
-    if (frameInfo(row.frame)) shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    if (frameInfo(row.frame) || (row.frame.startsWith('props-la7/') && item.clearedAt === undefined))
+      shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     else if (row.frame.startsWith('props-la3/')) return mireBlock(item, sink);
     else if (!row.frame.startsWith('props-la2/')) return;
     // The Keep tower and mound both end .57 L below centre, leaving
@@ -303,6 +304,18 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
       // Only the courtyard pillar has no foot pass below the marks.
       if (row.frame === 'props-la3/pillar') return mireBlock(item, sink);
       if (row.frame.startsWith('props-la8/') && item.clearedAt === undefined) return terraceStone(item, sink, rot);
+      // Glade props share one sheet. Borrow the arena mushrooms for round
+      // blockers and the woven panel for a log, never across a cleared path.
+      if (row.frame.startsWith('props-la7/') && item.clearedAt === undefined) {
+        const long = row.class === 'long';
+        const key = long ? 'walls-la7/gate' : 'arena-la7/rim_0';
+        if (!frameInfo(key)) return;
+        const depth = 2 * item.size;
+        const span = long ? 2 * Math.hypot(item.x2, item.y2) : 0;
+        sink.picture(key, item.x, item.y, span + depth, long ? depth : depth * 1.1,
+          rot, WHITE, 1, .5, long ? .5 : .68);
+        return;
+      }
       if (keepPillars) {
         for (const key of keepPillars) {
           const spare = frameInfo(key);
