@@ -839,6 +839,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     | { id: number; phase: 'live'; at: { x: number; y: number } };
   let thumbReturn: ThumbReturn | null = null;
   let resumeButton: number | null = null;
+  let padImport: { slot: number; button: number; preview: unknown } | null = null;
   /**
    * A finger's press turned the device to the pointer from the keys or a controller, and the mouse has not been
    * pressed since (row O4513): the mouse steers nothing then (`steerFromMouse`). Not `fingerLast`, which a move
@@ -3400,6 +3401,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (panel) {
       // The dialog owns this entire poll, including the frame it closes.
       // Held Confirm must not carry through to the canvas import preview.
+      padImport = null;
       pad.forget();
       if (panel === loadPrompt) loadPrompt.checkScreen(core.screen().id);
       panel.poll(readGamepads().find(p => p?.connected), core.bindings());
@@ -3408,6 +3410,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
+    // Only uninterrupted samples may carry a destructive press forward.
+    const pendingImport = padImport;
+    padImport = null;
     const pads = readGamepads();
     const first = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
     // THE CONTROLLER THAT WAS READ IS GONE AND ANOTHER STANDS IN ITS PLACE (row O4510; GAME-PLAN-settings.md
@@ -3541,11 +3546,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // too. It makes the controller no steering device: the device used last stands as it was.
     if (padUsed) padSteered = true;
     if (lastDevice === 'pad') steerBy(read.steer);
+    const ownsImport = () => !update && !document.hidden && document.hasFocus()
+      && lastDevice === 'pad' && focus.peek(core.screen(), controlsNow()) === IMPORT_BUTTON;
+    if (pendingImport && pendingImport.slot === slot && !read.intents.length
+        && pendingImport.preview === core.view() && ownsImport()) {
+      const button = pendingImport.button;
+      if (alone(button)) padImport = pendingImport;
+      else if (found.buttons[button]?.pressed === false && read.lifted.includes(button)
+          && !padUsed && core.pressed()) intent({ kind: 'confirm' });
+    }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
     if (!putAway() && read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
       // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
       // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
       const by = read.by[n] ?? null;
+      if (i.kind === 'confirm' && core.screen().id === 'import_save') {
+        refresh();
+        if (focus.peek(core.screen(), controlsNow()) === IMPORT_BUTTON) {
+          if (by !== null && alone(by) && ownsImport()) padImport = { slot, button: by, preview: core.view() };
+          continue;
+        }
+      }
       const landing = i.kind === 'confirm' && read.intents.length === 1 && galleryPad && porchOwner
         && by === fixedPlaces(core.bindings().prompts).confirm && !stale && !handBlocked(galleryPad)
         ? porchOwner : null;
@@ -5166,6 +5187,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (recoverTouches: boolean | 'retain' = false): void => {
+    padImport = null;
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;
     escapeTouch = null;

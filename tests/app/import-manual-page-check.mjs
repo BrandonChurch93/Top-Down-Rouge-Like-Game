@@ -1,4 +1,4 @@
-// node tests/app/import-manual-page-check.mjs [--cancel]
+// node tests/app/import-manual-page-check.mjs [--cancel|--pad]
 // A touch tap, a denied read and a missing API. Only synthetic data and a
 // temporary browser download; neither a real clipboard nor a real profile.
 import assert from 'node:assert/strict';
@@ -23,7 +23,8 @@ let browser;
 async function check() {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const cancel = process.argv.includes('--cancel');
+  const controller = process.argv.includes('--pad');
+  const cancel = controller || process.argv.includes('--cancel');
   const page = await browser.newPage(cancel ? {} : { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
   await page.goto(site.resolvedUrls.local[0] + `?mode=capture&window=${cancel ? 'wide' : 'phoneUpright'}&scene=game&save=page`);
   await page.evaluate(async () => {
@@ -95,6 +96,47 @@ async function check() {
       window.dispatchEvent(new Event('blur'));
       window.dispatchEvent(new Event('focus'));
     });
+    if (controller) {
+      await panel.getByRole('button', { name: 'CONTINUE' }).click();
+      await page.evaluate(() => game.draw());
+      const sample = button => page.evaluate(async button => {
+        navigator.getGamepads = () => button === 'gone' ? [] : [{
+          index: 0, id: 'Xbox', mapping: 'standard', connected: true, axes: [0, 0, 0, 0],
+          buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === button, value: Number(i === button) })),
+        }];
+        showcase.advance(60);
+        await game.draw();
+        return game.screen().id;
+      }, button);
+      const hold = async () => {
+        await sample(null);
+        if (!await page.evaluate(() => game.focus() === 'menu.save.import_btn')) {
+          await sample(15);
+          await sample(null);
+        }
+        assert.equal(await page.evaluate(() => game.focus()), 'menu.save.import_btn');
+        assert.equal(await sample(0), 'import_save');
+        assert.equal(await page.evaluate(() => game.core.view().facts?.gold), 77);
+      };
+      await hold();
+      await sample('gone');
+      await sample(0);
+      assert.equal(await sample(null), 'import_save');
+      // The same model can return to the same slot between two samples.
+      await hold();
+      await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('gamepaddisconnected'), {
+        gamepad: { index: 0, id: 'Xbox', connected: false },
+      })));
+      assert.equal(await sample(null), 'import_save');
+      await hold();
+      await blur();
+      assert.equal(await sample(null), 'import_save');
+      assert.ok(await page.evaluate(() => !game.core.view().facts));
+      await press('menu.common.continue');
+      await hold();
+      assert.equal(await sample(null), 'title');
+      return;
+    }
     const key = page.keyboard;
     const open = panel.getByRole('button', { name: 'OPEN FILE' });
     const chooser = page.waitForEvent('filechooser', { timeout: 5000 });
