@@ -1901,15 +1901,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     const state = core.state(), hand = state?.run.overlay, loan = state?.meta.start.loan;
-    // Keep the steering contact out of the hand. Only a different touch can
-    // make a landing; aim, keyboard and other concurrent commands still block.
-    const steer = hand?.kind === 'hand' && hand.handNo === 1 && loan
-      && (hand.cards.some(c => c.item === loan) || state?.build.banished.includes(loan))
+    // A riding thumb is not a menu command. Keep the first deal live
+    // through a held aim or its cancellation; only a new touch can pick.
+    const steer = hand?.kind === 'hand' && hand.handNo === 1
+      && (hand.op === 1 || (loan && (hand.cards.some(c => c.item === loan) || state?.build.banished.includes(loan))
+        && thumbs.aims() === null))
       && core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
-      && !otherCommand() && !ordinaryContact() && thumbs.aims() === null
+      && !otherCommand() && !ordinaryContact()
       ? stick.pointer : null;
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: rideContact?.tablet ? null : ridePicture(),
-      steer,
+      steer, aim: thumbs.aims(),
       keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
         blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
           || !margin.noOtherPointer() || ordinaryContact() },
