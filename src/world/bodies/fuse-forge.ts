@@ -17,13 +17,17 @@ export function fuseForge(item: WorldItem, sink: WorldSink, key: string,
       now === undefined || stateSince === undefined || until === undefined ||
       now >= until || now < stateSince + .75*(until - stateSince)) return;
   const scarab = look === 'enemy_la4_cinder_scarab', mine = look === 'enemy_la5_shatter_wisp';
-  if ((!scarab && !mine && look !== 'enemy_la6_magma_imp') || !key.endsWith('/' + look + '_tell')) return;
+  if (!scarab && !mine && look !== 'enemy_la6_magma_imp') return;
+  const standing = key === 'field-la' + look[8] + '/' + look;
+  if (!standing && !key.endsWith('/' + look + '_tell')) return;
   const strain = item.flags & FLAG.reduceMotion ? 1 : 1 - 4*(until - now)/(until - stateSince);
   const bend = eliteVolleyBend(item, sink, key, x, y, w, h, rot);
   const c = Math.cos(rot), s = Math.sin(rot), ink = 0x130f15;
   const sx = w / (scarab ? 192 : mine ? 162 : 178), sy = h / (scarab ? 174 : 192);
   function point(u: number, v: number) {
-    const a = u*sx - w/2, b = v*sy - h;
+    // The standing shell sits 14 pixels higher. Both iron bands retain
+    // their tell sockets; apply the bend at the actual painted row.
+    const a = u*sx - w/2, b = (v - (standing && scarab ? 14 : 0))*sy - h;
     const k = bend ? Math.max(0, Math.min(1, (b - bend.from)/(bend.to - bend.from))) : 0;
     return { x: x + a*c - b*s + k*(bend?.dx ?? 0), y: y + a*s + b*c + k*(bend?.dy ?? 0) };
   }
