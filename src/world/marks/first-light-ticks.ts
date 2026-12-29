@@ -17,7 +17,11 @@ export function firstLightTicks(it: WorldItem, card: Card, sink: WorldSink, n: P
   const pad = long + Math.max(.08, w.dark + w.pale - n.outsetL);
   const start = card.hole + pad;
   const travel = card.r - pad - start - (beat - 1) * step;
-  const span = card.half - Math.asin(pad / start);
+  // The first sweep's wash grows across both shared rays. Keep even the
+  // outermost hollow notch on unfilled marble, not inside that live wash.
+  // Use the starting radius so both rows keep their bearings at handover.
+  const sidePad = beat === 2 ? Math.max(pad, n.outsetL + long + w.dark) : pad;
+  const span = card.half - Math.asin(sidePad / start);
   if (!(travel > 0 && span > 0) || !Number.isFinite(card.x + card.y + card.dir + span + travel)) return;
   const t = it.t > 0 ? Math.min(1, it.t) : 0;
   const progress = (it.flags & REDUCE_MOTION_BIT) && t < 1 ? chevronStep(t) : t;
