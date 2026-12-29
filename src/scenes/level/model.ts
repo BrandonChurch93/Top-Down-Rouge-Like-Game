@@ -2848,7 +2848,8 @@ export class SceneModel {
         break;
       case 'pickupCollected':
         if (this.reduceMotion && state.run.phase === 'settling') break;
-        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false);
+        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false,
+          this.life.ring, e.kind === 'phial' ? 'phial' : '');
         break;
       case 'chestDropped':
         // The chest's ring alone lives longer: a burst's life and a ring's life, so that it stands a whole
@@ -3444,8 +3445,8 @@ export class SceneModel {
   }
 
   /** A ring of the scene's own. `life`: its ticks, the ring's one life where none is said (the chest's alone says one). */
-  private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean, life: number = this.life.ring): void {
-    this.add('ring', look, tick, life, x, y, 0, 0, size, 0, 0, follow);
+  private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean, life: number = this.life.ring, form = ''): void {
+    this.add('ring', look, tick, life, x, y, 0, 0, size, 0, 0, follow).form = form;
   }
 
   private add(
