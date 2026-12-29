@@ -12,6 +12,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 
 /** The part of assets-src/ and of the pack (part.json). */
 export const PART = 'fx-steel';
+const SPARK_1 = `${PART}/spark-1`, SPARK_2 = `${PART}/spark-2`, EMBERS = `${PART}/embers`;
 
 /** What the pack says of a frame (src/world/sheets/pack.ts, frameInfo). */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -240,7 +241,10 @@ function put(
   rot: number, alpha: number, glow: boolean, tall = 1,
 ): void {
   if (alpha <= 0 || scale <= 0) return;
-  const name = `${PART}/${piece}`;
+  // Reuse the common hit keys across the whole pack, not the frame
+  // records: the latter change when the sheet is dropped and held again.
+  const name = piece === 'spark-1' ? SPARK_1 : piece === 'spark-2' ? SPARK_2
+    : piece === 'embers' ? EMBERS : `${PART}/${piece}`;
   const f = book(name);
   if (!f) return;
   // `tall`: the share of its painted height a piece is laid at (1 where none is said: as painted)
@@ -306,12 +310,14 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     const { x, y } = sparkAt(item, unitL);
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
-    heart(sink, book, piece, x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright);
+    const fly = thrown(t);
+    heart(sink, book, piece, x, y, k * mix(LOOK.hitGrow, fly), false, rot, (1 - t * t) * bright);
     // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
+    const alpha = fadeAfter(t, LOOK.fadeFrom) * fly * bright;
+    if (alpha <= 0 || !kept(item.id, 7, set.dust)) return;
     const [ux, uy] = wayOf(item);
-    const far = unitL * LOOK.hitThrow * thrown(t);
-    if (!kept(item.id, 7, set.dust)) return;
-    debris(sink, book, 'embers', x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright);
+    const far = unitL * LOOK.hitThrow * fly;
+    debris(sink, book, 'embers', x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, fly), shareOf(item.id, 3) < 0.5, rot, alpha);
   };
 }
 
