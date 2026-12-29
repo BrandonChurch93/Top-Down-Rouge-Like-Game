@@ -7,7 +7,7 @@ const echo = 'Echo Dive, elite Flier';
 // The simulation rounds these independently. Counting back from until
 // also follows a ring delayed by a hold during descent.
 const descent = ticksOf(behaviourAttackNumber(echo, 'descent_s'));
-const landed = ticksOf(behaviourAttackNumber(echo, 'strike_s')) - descent;
+export const echoLandingTicks = ticksOf(behaviourAttackNumber(echo, 'strike_s')) - descent;
 
 // Pin the talons, bend up to the leading row. The mosquito drives its
 // needle forward; the broader moth and roc open vertically on impact.
@@ -44,7 +44,7 @@ export function echoDiveBend(item: WorldItem, sink: WorldSink, key: string,
     thrust = -.52 * bank + .8 * tip + .18 * fold;
     up = rise - .27 * tip - .35 * fold;
   } else if (item.state === 'strike') {
-    const left = item.until - sink.now;
+    const left = item.until - sink.now, landed = echoLandingTicks;
     if (left > landed) {
       // Harmless folded descent, even if the body cannot be targeted.
       const drop = ease(1 - (left - landed) / descent, 0, 1);

@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { echoLandingTicks } from './echo-dive';
 import { wingBeat } from './wing-clock';
 
 const card = 'Dive, Flier';
@@ -12,8 +13,12 @@ const tough = 'field-la7-tough/enemy_la7_gorget_moth';
 // A hit spends the disk before the marks painter sees it. The feet still
 // land, so let their strike clock carry the flat dust through touchdown.
 export function mothDust(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
-  if (item.card !== card || item.state !== 'strike' || elapsed < descent || elapsed >= duration) return;
-  const t = (elapsed - descent) / (duration - descent);
+  if (item.state !== 'strike' || elapsed < 0 || elapsed >= duration) return;
+  const echo = item.form === 'elite' && item.card === 'Echo Dive, elite Flier';
+  if (!echo && item.card !== card) return;
+  const touchdown = echo ? duration - echoLandingTicks : descent;
+  if (elapsed < touchdown) return;
+  const t = (elapsed - touchdown) / (duration - touchdown);
   const spread = item.flags & FLAG.reduceMotion ? .5 : t;
   for (const side of [-1, 1]) {
     sink.picture('fx-steel/dust-1', item.x + side * (.45 + .14 * spread), item.y,
