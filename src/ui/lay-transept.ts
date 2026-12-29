@@ -16,7 +16,7 @@ import { entranceTravel, handCards, handRestStrip, handWordsDrop } from './binde
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
-import { clerestoryLook, layPaint, laySidewaysPips, MUTATION_TAG } from './binders/level_up';
+import { clerestoryLook, FOUND, layPaint, laySidewaysPips, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
@@ -133,11 +133,11 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
     box: [x, y + (room - h) / 2, w, h], children };
 }
 
-function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number,
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, bodySize: number,
   keyed?: { cap?: E }): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
-    && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
+    && o.partners.length && same(o.badges, [o.loan ? FOUND : 'run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
   'outside new offer');
   const band = Math.max(...['card.frame.default', 'card.frame.gold'].map(part =>
     frameIn(COMMITTED, part, host.slice_pt)?.band ?? Infinity));
@@ -162,7 +162,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   for (const tag of tags) { tag.box![0] = left; left += tag.box![2] + p.tag_gap_pt; }
   const kindY = Math.max(rise, band) + step, wellY = kindY + p.kind_pt + step;
   // The picture well alone may give back height (lay-hand.inputs: well, foot).
-  const bodyH = half(f.line_lines * f.line_pt * p.line_height);
+  const bodyH = half(f.line_lines * bodySize * p.line_height);
   const under = step * 3 + f.name_pt + p.pip_pt + bodyH + band + plan.foot.clear_pt + clear;
   const well = keyed ? Math.min(f.icon_pt, Math.floor((h - wellY - under) * 2) / 2) : f.icon_pt;
   need(well >= plan.well.min_pt, 'keyed well');
@@ -176,8 +176,8 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   const partners = o.partners.map((item, i) =>
     picture(item, [ex + (ew - p.partner_pt) / 2, ey + i * (p.partner_pt + p.partner_gap_pt), p.partner_pt, p.partner_pt]));
   need(ex + ew <= cw - pad && foot(partners.at(-1)!) <= wellY + well, 'partner rail');
-  const body = text(fact(o.effect), 'ink_text', f.line_pt,
-    [pad, bodyY, inner, half(f.line_lines * f.line_pt * p.line_height)], f.line_lines, p.line_height);
+  const body = text(fact(o.effect), 'ink_text', bodySize,
+    [pad, bodyY, inner, bodyH], f.line_lines, p.line_height);
   need(foot(body) + band + plan.foot.clear_pt + clear <= h, 'insufficient descender room');
   const children: E[] = [
     text(key(o.kindKey), 'ink_tag', p.kind_pt, [pad, kindY, inner, p.kind_pt]),
@@ -201,7 +201,7 @@ function firstAt(c: CisternDraw['core']) {
   if (!sidewaysCarrier(c)
       || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
       || state.xp.handsShown !== hand.handNo || hand.level !== hand.handNo + 1 || state.xp.level !== hand.level
-      || !state.meta.start.firstRun || state.meta.start.modelWay || state.meta.capRow.name !== 'phone'
+      || state.meta.start.modelWay || state.meta.capRow.name !== 'phone'
       || c.review !== null || c.fixed() || c.store.textSizePct() !== 100) return false;
   const ui = c.ui(), live = ui.lesson && LiveLesson.geometry(ui.lesson, state, ui);
   return live?.layout === lay && live.window === win && live.textPct === 100 && ui.lesson?.device === 'touch'
@@ -311,7 +311,14 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   need(faces.length === settingNumber('hand_size') && hosts.length === faces.length
     && upper >= guard && height <= f.card_pt[1], 'card lane');
   const dx = cw + f.card_gap_pt, x = (W - faces.length * dx + f.card_gap_pt) / 2;
-  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height,
+  // Keep the names and pips aligned even if only one effect wraps.
+  let bodySize = f.line_pt;
+  while (bodySize > floors.text_pt && faces.some(o => {
+    const e = text(fact(o.effect), 'ink_text', bodySize,
+      [0, 0, cw - 2 * p.card_pad_pt, height], f.line_lines, p.line_height);
+    return (linesTold(e, file, saidBy(e))?.length ?? 1) > f.line_lines;
+  })) bodySize--;
+  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, bodySize,
     keyed && { cap: keyed.quick[i] }));
 
   // Preserve the circular count anchor. The XP plate extends past its
@@ -470,6 +477,31 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
 export function transept(original: LayoutFile, draw: CisternDraw) {
   try { return { laid: build(original, draw), reason: null }; }
   catch (e) { return { laid: original, reason: e instanceof Error ? e.message : 'unknown geometry' }; }
+}
+
+// Targeting is not a lesson submission. Keep the offered card boxes,
+// replace the instruction and retire every tool except the cancel action.
+export function targetTransept(rest: LayoutFile, mode: 'hold' | 'banish') {
+  const elements = structuredClone(rest.elements);
+  const line = platesOf(elements)[0]?.lines[0];
+  if (!line || line.text_key !== FIRST_CARD || elements.some(e => e.name === 'inspection')) return null;
+  line.text_key = 'run.card.pick_' + mode;
+  delete line.break;
+  try { rows(line, rest); } catch { return null; }
+  for (const e of elements.filter(e => e.kind === 'tool')) {
+    const [rim, icon] = e.children ?? [];
+    if (!rim || !icon?.icon) return null;
+    if (e.name === 'tool ' + mode) {
+      e.state = mode === 'hold' ? 'selected' : 'armed';
+      rim.part = 'button.round.lit';
+      icon.icon = 'icon.close';
+    } else {
+      e.off = true;
+      rim.part = 'button.round.iron';
+      if (!icon.icon.endsWith('.light')) icon.icon += '.light';
+    }
+  }
+  return { ...rest, elements };
 }
 
 type Readers = Pick<Extract<HandToolInput, { lastDevice: 'keys' }>, 'ownKeys' | 'capCode'>;
