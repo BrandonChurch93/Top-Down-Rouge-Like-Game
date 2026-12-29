@@ -1,4 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
@@ -119,6 +121,23 @@ export function queenAttack(it: WorldItem, sink: WorldSink, key: string,
   // threads. The axes belong to the rosette, NOT the body's act.dir.
   function sleeve(hand: Point, side: number, lift: number) {
     const fold: Point = [hand[0] + side * (9 + 36 * lift), hand[1] + 74 - 58 * lift];
+    // The tell's outer pleat ends in a free, silver-edged point. Seat its
+    // broad end inside the cuff and swing only the point with the bow.
+    const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+    const cut = queen + '_phase3_tell';
+    const art = out.part && frameInfo(cut);
+    if (out.part && art?.w === 206 && art.h === 320) {
+      const [ax, ay] = place([hand[0] - side * 7, hand[1] + 11]);
+      const [bx, by] = place(fold);
+      const sign = -side * Math.sign(w);
+      const scale = sign * Math.hypot(bx - ax, by - ay) / 56;
+      const turn = Math.atan2(by - ay, bx - ax) - (sign > 0 ? Math.PI : 0);
+      const edge = ax - 60 * scale;
+      out.part(cut, ax, ay, art.w * scale, art.h * unit, turn, 0xffffff, 1,
+        66 / art.w, 133 / art.h, false, Math.min(ax, edge), ay - 19 * unit,
+        Math.max(ax, edge), ay + 18 * unit);
+      return;
+    }
     const seam: Point = [hand[0] - side * 14, hand[1] + 33];
     stroke(seam, fold, 15, cloth);
     stroke(hand, fold, 3, silver);
