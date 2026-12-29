@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { settingNumber } from '../data/index';
 import type { ChainOwn } from '../sim/boss/bombardier-la4';
 import type { State } from '../sim/contract/index';
@@ -20,6 +21,59 @@ export function cinderHuskOf(state: State, id: number, alpha = 0): number | unde
 }
 
 const INK = 0x211312, COAL = 0x702713, FIRE = 0xff771c, HOT = 0xffdc79;
+
+const overturn = ticksOf(settingNumber('dungroller.overturn_open_s'));
+
+/** A husk can start a stand or extend an ordinary self-blast. The short
+ * self-blast alone and the end-of-loop opening both stay feet down. */
+export function overturnedRoller(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
+  key: string, x: number, y: number, w: number, h: number, tint: number, alpha: number): boolean {
+  if (it.look !== 'enemy_la4_cinder_dung_roller' || !key.endsWith('_open') || !sink.part ||
+      (it.state !== 'beat' && it.state !== 'blasted') || it.stateSince === undefined ||
+      it.until === undefined || it.until - it.stateSince < overturn) return false;
+
+  // Both 320 × 235 open cuts include the load. Split at the rear hip,
+  // keeping the Dread boulder's flames upright. Omit the painted heat
+  // wisps above the shell so they don't hang underneath the turned body.
+  const dread = key.startsWith('field-la4-dread/');
+  const hip = dread ? 148 : 106, rim = dread ? 107 : 78;
+  const left = x - w/2, seam = left + w*hip/320;
+  sink.part(key, x, y, w, h, 0, tint, alpha, .5, 1, false,
+    Math.min(left, seam), y-h, Math.max(left, seam), y);
+
+  const still = !!(it.flags & FLAG.reduceMotion) || it.heldSince !== undefined;
+  const now = sink.now ?? it.stateSince;
+  const age = Math.max(0, now - Math.max(it.stateSince, it.until - overturn));
+  const pop = still ? 0 : Math.max(0, 1 - age / ticksOf(.24));
+  const rise = still ? 0 : Math.max(0, 1 - (it.until-now) / ticksOf(.32));
+  const cycle = still ? 0 : age * 2*Math.PI / ticksOf(.46);
+  const rock = .32*pop + (.055 + .19*rise)*Math.sin(cycle) - .28*rise;
+  const turn = Math.sign(w)*rock, c = Math.cos(turn), s = Math.sin(turn);
+  const px = left + w*(hip+320)/640;
+  const py = y - h*(.06 + .2*Math.sin(Math.PI*pop) + .13*rise);
+  const right = x + w/2;
+  const height = h*(1 - .26*pop - .32*rise);
+  const kick = .055*Math.sin(2*cycle);
+  sink.part(key, px, py, w, -height, turn, tint, alpha, (hip+320)/640, rim/235, false,
+    Math.min(seam, right), py-height, Math.max(seam, right), py,
+    undefined, { from: -.27*height, to: -.63*height, dx: kick*w, dy: 0 });
+
+  // Exposed ventral plates bridge the rear hip and the chest. They rock
+  // with the shell, not with the kicking tips of the legs.
+  const size = dread ? .77 : 1;
+  for (let j = 0; j < 5; j++) {
+    const u = (j-3)*.072*w*size, v = -height*size*(.27 - .018*(j-2)**2);
+    const cx = px + c*u - s*v, cy = py + s*u + c*v;
+    const r = height*size*(.13 - .013*(j-2)**2);
+    const a = turn + Math.sign(w)*.11*(j-2);
+    const d = Math.abs(w)*size*.052;
+    sink.add('disc', cx, cy, d, r, a, INK, alpha);
+    sink.add('disc', cx, cy, d*.82, r*.88, a, COAL, alpha);
+    sink.add('disc', cx, cy, d*.57, r*.76, a, FIRE, alpha);
+    sink.add('disc', cx, cy, d*.27, r*.59, a, HOT, alpha);
+  }
+  return true;
+}
 
 /** True replaces a helper body. The pop is additive to the ordinary live Landing. */
 export function paintCinderHusk(it: WorldItem, sink: WorldSink): boolean {

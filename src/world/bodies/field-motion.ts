@@ -13,7 +13,7 @@ import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
 import { rocTalons } from './release-la4';
-import { paintCinderHusk } from '../cinder-husk';
+import { overturnedRoller, paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
 import { ettinHeads, ettinRushFace, paintEttinSide } from '../ettin-side';
@@ -683,7 +683,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
   if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
-  if ((item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
+  if ((openBoss && !dead && overturnedRoller(item, sink, key, x, y, w, h, tint, alpha)) ||
+      (item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
       (item.seraphHeadOut && paintEmptySeraph(item, sink, x, y, w, h, rot, tint, alpha, bend)) ||
       (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
       (item.card === 'D3' && paintPharaohSeam(item, sink, key, x, y, w, h, rot, tint, alpha))) {
