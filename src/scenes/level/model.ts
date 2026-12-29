@@ -954,9 +954,10 @@ export class SceneModel {
     slot: number; form: string; id: number; from: DrawItem['from']; returning: boolean;
   }[] = [];
   private impactCount = 0;
-  private listFusionImpacts(clock: number, a: number, rx: number, ry: number, shatters: boolean): void {
+  private listFusionImpacts(clock: number, a: number, rx: number, ry: number, belowWarnings: boolean): void {
     for (const s of this.fusionImpacts) {
-      if ((s.beat === MAELSTROM_SHATTER) !== shatters) continue;
+      const onVictim = s.beat === MAELSTROM_SHATTER || s.look === 'stormward_snares';
+      if (onVictim !== belowWarnings) continue;
       const age = clock - s.born;
       if (age < 0 || age >= s.life || !lookFor('shape', s.look, s.form)) continue;
       const it = this.item('shape', s.id, s.x, s.y, 0);
@@ -6558,7 +6559,7 @@ export class SceneModel {
     // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
     // line below the lines'.
     for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
-    // Shards break over the frozen victim, not over the warning line or the rider.
+    // Shards and Stormward links cross victims, not warning lines or the rider.
     this.listFusionImpacts(flashNow, a, rx, ry, true);
     // THE TELL OF A HARMLESS PATCH ITS OWN MAKER STANDS ON (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): here
     // and not among the marks, the same item it would have been there, in the marks' own order.
