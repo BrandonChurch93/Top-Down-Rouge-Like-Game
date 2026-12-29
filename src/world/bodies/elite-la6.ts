@@ -1,5 +1,9 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { views } from '../../data/index';
 import { FLAG } from '../sheets/words';
+
+const fan = 'Fan Shot, elite Skirmisher';
+const spreadRad = views.behaviourAttacks.cards[fan].numbers.raySpread_deg! * Math.PI / 180;
 
 // The strike cut drives both points forward for Rush. Only the standing
 // cut separates the arms and uncovers the chest for the two-sided finish.
@@ -11,18 +15,36 @@ export function spreadBlades(it: WorldItem): boolean {
 /** The two poses already carry both swords and all three orbs. Light the
  * working edges / focus the leading orb on those cuts, never on the floor. */
 export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
-  x: number, y: number, w: number, h: number, rot: number): void {
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.deadAt !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const cross = it.card === 'X-Cleave Finish, Dread Champion' && it.look === 'enemy_la6_dread_champion';
   const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
   const telling = it.state === 'tell' && key.endsWith('/' + it.look + '_tell');
+  const fork = telling && it.card === fan && it.look === 'enemy_la6_cinder_acolyte';
   const spread = spreadBlades(it) && key.endsWith('/' + it.look);
-  if (!lock && !spread && !(cross && telling)) return;
+  if (!lock && !spread && !fork && !(cross && telling)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const phase = (now - start) / (end - start);
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  if (fork) {
+    // W4 splits the palm ember, not the staff. Its row sits above the
+    // volley bend; mirror the socket but not the three locked bearings.
+    if (phase < .75) return;
+    const u = (140/175 - .5)*w, v = (47/192 - 1)*h;
+    const px = x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0);
+    const py = y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0);
+    const reach = h * (quiet ? .21 : .12 + .09*Math.min(1, (phase - .75)*6));
+    for (const side of [-1, 0, 1]) {
+      const a = it.angle + side*spreadRad;
+      const cx = px + .5*reach*Math.cos(a), cy = py + .5*reach*Math.sin(a);
+      sink.add('disc', cx, cy, .52*reach, .029*h, a, 0x140e13, 1);
+      sink.add('disc', cx, cy, .48*reach, .018*h, a, 0xcd2449, 1);
+      sink.add('disc', cx, cy, .44*reach, .009*h, a, 0xffedd5, 1);
+    }
+    return;
+  }
   // The Champion's crossed and open poses share a canvas.
   const sx = w / (cross ? 507 : 506), sy = h / (cross ? 314 : 396);
   const unit = Math.min(Math.abs(sx), sy);

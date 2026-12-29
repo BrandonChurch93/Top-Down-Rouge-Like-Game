@@ -92,7 +92,7 @@ const rangedAttacks: Readonly<Partial<Record<string, typeof rangedLA2>>> = {
   '2': rangedLA2, '3': rangedLA3, '4': rangedLA4, '5': rangedLA5,
   '6': rangedLA6, '7': rangedLA7, '8': rangedLA8,
 };
-const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA2>>> = {
+const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA6>>> = {
   '2': eliteLA2, '3': eliteLA3, '4': eliteLA4, '5': eliteLA5,
   '6': eliteLA6, '7': eliteLA7, '8': eliteLA8,
 };
@@ -792,7 +792,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (elite && alpha === 1) {
       if (item.spit && bend && !quiet && key.endsWith('/enemy_la3_venom_toad_strike'))
         toadRelease(sink, item.spit, x, y, w, h, rot, bend);
-      eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+      eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot, bend);
       if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
     }
     if (lord) lordAttacks[land]?.(item, sink, key, x, y, w, h, rot, bend);
