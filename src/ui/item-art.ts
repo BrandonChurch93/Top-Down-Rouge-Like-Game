@@ -157,8 +157,11 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     if (cut && outfitIds.has(cut[1]!)) return { address: 'assets/outfit/loadout/' + cut[0].slice(COMPOSED_AT.length), fit: FIT_WHOLE };
   }
   // The Bestiary binder keeps the real picture id even on locked tiles and veiled detail pages.
-  // Do not give the painter an address to request for either of those.
+  // Only a recorded escape earns a silhouette in the locked detail.
   const enemy = screen === 'codex_bestiary' && el.picture?.match(/^art\/cache\/(enemy_la[1-8]_[a-z0-9_]+)(\.phase[23])?\.webp$/);
+  if (enemy && el.name === 'escaped Runner silhouette' && el.darken) {
+    return { address: `assets/bestiary/${enemy[1]}.webp`, fit: FIT_WHOLE };
+  }
   if (enemy && (el.darken || el.name?.startsWith('unmet '))) return null;
   if (el.name === 'Victory player standard' && el.picture?.startsWith(COMPOSED_AT + 'banner_') && el.picture.endsWith(KIND)) {
     const id = el.picture.slice(COMPOSED_AT.length, -KIND.length);
