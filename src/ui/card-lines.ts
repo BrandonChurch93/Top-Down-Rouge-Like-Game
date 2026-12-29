@@ -49,10 +49,13 @@ export function relicTags(item: string, rank: number): Line[] {
 }
 
 /** The lines of the body of a card: what picking it gives at this rank. */
-export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number): Line[] {
+export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null, rank: number, land: number, goldMult = 1): Line[] {
   if (kind === 'heal') return [{ key: 'run.card.fallback_heal_text', vars: { pct: settingNumber('full_build_heal') * PCT } }];
-  // The gold of a full build is worth the land's factor (SCREENS-run.md l.1037; BALANCE.md l.412).
-  if (kind === 'gold') return [{ key: 'run.card.fallback_gold_text', vars: { amount: settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) } }];
+  // B3: the field credits both the land factor and Gold gain. Keep fractional gold, not binary float noise.
+  if (kind === 'gold') {
+    const amount = settingNumber('full_build_gold') * (1 + settingNumber('land_gold_step') * (land - 1)) * goldMult;
+    return [{ key: 'run.card.fallback_gold_text', vars: { amount: Number(amount.toPrecision(12)) } }];
+  }
   if (item === null) return [];
   if (kind === 'relic') {
     if (!isRelic(item)) return [];
