@@ -151,6 +151,10 @@ export function feedingReach(): Signature<SkylordSeams> {
         if (now.phase !== 'recovery' || own.settled) return null;
         own.settled = true;
         if (own.smelt) return null;
+        // Only the earned stand lands her. Let the beat lift her back
+        // into flight when the bonus ends, before she pursues the rider.
+        const beat = skylordOwn(fight).inter;
+        if (beat?.name === FEEDING_REACH) beat.ground = true;
         // "the earned opening of Feeding Reach only ...: start of the 2.0 s open hold" (cues.tsv, B141).
         sayMoment(ctx, body, 'B141');
         return { openS: ctx.data.number('queen.meal.open_s'), coins: 0, skip: 0, slowTo: null };
