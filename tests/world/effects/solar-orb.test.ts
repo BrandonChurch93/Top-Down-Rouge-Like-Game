@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { views, settingNumber } from '../../../src/data/index';
 import { isShot } from '../../../src/scenes/level/footprint';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { drawnAt, shotFacts } from '../../../src/world/effects/shots';
 import { solarOrb, solarPause } from '../../../src/world/effects/solar-orb';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { FLAG } from '../../../src/world/sheets/words';
 import { elites } from '../../../src/sim/enemies/elites/index';
 import { makeEliteBed, runOut, start } from '../../sim/enemies/elites/bed';
@@ -17,6 +20,45 @@ const flight = {
 };
 
 describe('Sunburst Split-Orb', () => {
+  it.each(['flight', 'pause', 'shard'])('fits the painted gem inside the original rim and behind locked rays: %s', phase => {
+    const shard = phase === 'shard', held = phase === 'pause';
+    const size = (shard ? sizes.splitShot_L! : sizes.shot_L!) / 2;
+    const shot = item('shot', { card, size, x: 4, y: 3, x2: 1, y2: 1, angle: .73,
+      form: held ? 'tell' : 'live', flags: FLAG.veteran, t: .9 });
+    const key = 'field-la4/enemy_la4_sun_priestess_tell';
+    const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+    const frame = pack.frames[key]!;
+    const sheet = { ...pack, frames: { [key]: frame } };
+    const { parts, sink } = recorder();
+    const cuts: number[] = [];
+    const out: typeof sink & Pick<PictureSink, 'part'> = { ...sink,
+      part(name, x, y, sx, sy, rot, _tint, alpha, ax, ay, _add, x0, y0, x1, y1) {
+        const rim = parts[0]!;
+        expect([name, x, y, alpha]).toEqual([key, rim.x, rim.y, 1]);
+        expect(rot).toBeCloseTo(rim.rot);
+        expect(Math.hypot(x1-x, y1-y)).toBeLessThan(size);
+        const u = (v: number) => Math.round(frame.w * (ax! + (v-x)/sx));
+        const v = (u: number) => Math.round(frame.h * (ay! + (u-y)/sy));
+        expect([u(x0), v(y0), u(x1), v(y1)]).toEqual(shard ? [220, 63, 236, 79] : [215, 59, 240, 83]);
+        cuts.push(parts.length);
+      },
+    };
+    solarOrb(shot, out, shotFacts(shot), flight);
+    expect(cuts).toEqual([]);
+    const plain = parts.splice(0);
+    hold(sheet);
+    try {
+      solarOrb(shot, sink, shotFacts(shot), flight);
+      expect(parts.splice(0)).toEqual(plain);
+      solarOrb(shot, out, shotFacts(shot), flight);
+      expect(cuts).toHaveLength(1);
+      // Only the two fallback core shapes leave; veteran axes still draw above the lens.
+      plain.splice(cuts[0]!, 2);
+      expect(parts).toEqual(plain);
+      if (held) expect(parts.slice(cuts[0]).filter(p => p.shape === 'box')).toHaveLength(4);
+    } finally { drop(sheet); }
+  });
+
   it('fades at the stop if the way out closed during flight', () => {
     const bed = makeEliteBed('Sun-Priestess', true, true);
     bed.rider(sizes.range_L!, 0);

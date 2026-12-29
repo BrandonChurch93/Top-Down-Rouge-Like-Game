@@ -1,11 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { views } from '../../data/index';
+import type { PictureSink } from '../../scenes/level/table';
 import type { Hazard } from '../../sim/contract/types';
 import { paintNumbers } from '../marks/numbers';
+import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import type { QuarrelFacts } from './shots';
 
 const CARD = 'Sunburst Split-Orb, Sun-Priestess';
+const lens = 'field-la4/enemy_la4_sun_priestess_tell';
 const sizes = views.eliteAttacks.cards[CARD].numbers;
 const radius = sizes.shot_L! / 2;
 const bronze = 0x995327, amber = 0xf5ae35, light = 0xffedaa, ink = 0x361e1c;
@@ -56,14 +59,27 @@ export function solarOrb(it: WorldItem, sink: WorldSink, facts: QuarrelFacts | n
   shell(r + bright, n.palette.bright);
   shell(r, ink);
   shell(r * 0.84, bronze);
+  // The gem floats just above the glove. Split off its inner facets
+  // inside the amber bevel, keeping the square parallel to the hit faces.
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const art = out.part && frameInfo(lens);
+  const gem = (): boolean => {
+    if (!out.part || !art || art.w !== 252 || art.h !== 320) return false;
+    const scale = shard ? 1.18 * r / 16 : 1.08 * r / 25;
+    const hw = (shard ? 8 : 12.5) * scale, hh = (shard ? 8 : 12) * scale;
+    out.part(lens, x, y, art.w * scale, art.h * scale, shard ? f.way + Math.PI / 4 : 0,
+      0xffffff, 1, (shard ? 228 : 227.5) / art.w, 71 / art.h, false, x - hw, y - hh, x + hw, y + hh);
+    return true;
+  };
   if (shard) {
     shell(r * 0.67, amber);
+    if (gem()) return true;
     sink.add('tri', x, y, 1.82 * r, 0.72 * r, f.way, light, 1);
     sink.add('tri', x - 0.45 * r * c, y - 0.45 * r * s, r, r, f.way + Math.PI, bronze, 1);
     return true;
   }
 
-  // Eight hammered teeth round an amber lens. While stopped the meridian
+  // Eight hammered teeth round the lens. While stopped the meridian
   // opens across each locked pair, then the facets point down those lanes.
   const axis = held ? f.way : f.way + Math.PI / 2;
   for (let i = 0; i < 8; i++) {
@@ -72,8 +88,10 @@ export function solarOrb(it: WorldItem, sink: WorldSink, facts: QuarrelFacts | n
       0.54 * r, 0.45 * r, a, i % 2 ? amber : light, 1);
   }
   shell(r * 0.57, ink);
-  shell(r * 0.46, n.palette.core);
-  sink.add('disc', x - 0.1 * r, y - 0.1 * r, r * 0.24, r * 0.24, 0, light, 1);
+  if (!gem()) {
+    shell(r * 0.46, n.palette.core);
+    sink.add('disc', x - 0.1 * r, y - 0.1 * r, r * 0.24, r * 0.24, 0, light, 1);
+  }
   const pairs = it.flags & FLAG.veteran ? 2 : 1;
   for (let i = 0; held && it.t >= 1 / 3 && i < pairs; i++) {
     const way = axis + i * Math.PI / 2;
