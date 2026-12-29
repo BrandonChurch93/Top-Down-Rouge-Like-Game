@@ -4170,6 +4170,7 @@ export class SceneModel {
       // What it is, where its maker said so (T49: Barrier.what; src/contracts/world.ts, WorldItem.what):
       // standing, its foot and, kept, sinking.
       it.what = (so as Barrier).what;
+      if (it.what === 'disk' && this.landCode === 'LA3' && this.fenceStands) it.paintCut = this.fenceCut;
       if (it.what === 'block') it.dropLand = this.landCode;
       if (it.what === 'ridge' && this.reduceMotion) it.flags |= FLAG.reduceMotion;
       if ((it.what === 'ridge' || it.what === 'cluster' || it.what === 'stone' || it.what === 'drum'
@@ -6980,6 +6981,7 @@ export class SceneModel {
     if (fight?.stage === 'fight' && lip && lookFor('burst', 'bellside', '')) {
       const it = this.item('burst', fight.enemyId, lip.x, lip.y, lip.r);
       it.look = 'bellside';
+      if (this.fenceStands) it.paintCut = this.fenceCut;
       it.angle = lip.lip;
       it.arc = lip.half;
       it.state = lip.state;
