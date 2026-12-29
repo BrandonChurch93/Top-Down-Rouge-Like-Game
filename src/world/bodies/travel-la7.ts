@@ -2,13 +2,52 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { stepHz } from './plan';
 
+export function hobGate(item: WorldItem): boolean {
+  return item.look === 'enemy_la7_hob_horse_thief' && item.state === 'gate';
+}
+
+export function hobEscape(item: WorldItem, sink: WorldSink, x: number, y: number, w: number, h: number,
+  rot: number, bend: PictureBend | undefined): void {
+  if (item.flags & FLAG.leaving) {
+    // The water breaks only once the horse is no longer catchable.
+    if (item.flags & FLAG.reduceMotion) return;
+    const t = item.t, r = item.size;
+    for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const reach = .3 + .36 * i;
+      const px = item.x + side * r * reach * (.5 + t);
+      const py = item.y - r * (1.6 - reach) * Math.sin(Math.PI * t);
+      const tilt = side * (.24 + reach * .54);
+      sink.add('disc', px, py, .14*r, .34*r, tilt, 0x173337, 1);
+      sink.add('disc', px, py, .09*r, .28*r, tilt, 0x549797, 1);
+      sink.add('disc', px + side*.21*r, py - .36*r, .065*r, .12*r, tilt, 0x95e5df, 1);
+    }
+    return;
+  }
+  if (sink.now === undefined || item.stateSince === undefined || sink.now - item.stateSince >= .45 * stepHz()) return;
+  // Rein hand on both 320 × 290 cuts. Only its socket mirrors; the
+  // extended finger points at the unbarred gate, not the last pin.
+  const u = w * 32/320, v = -h * 222/290;
+  const gx = x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0);
+  const gy = y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0);
+  const a = item.angle, dx = h*Math.cos(a), dy = h*Math.sin(a);
+  function stroke(at: number, length: number, width: number, tint: number) {
+    sink.add('box', gx + at*dx, gy + at*dy, length*h, width*h, a, tint, 1);
+  }
+  stroke(.085, .21, .061, 0x1b121a);
+  stroke(.21, .112, .032, 0x1b121a);
+  stroke(.087, .176, .04, 0xb8a49a);
+  stroke(.126, .033, .054, 0xd1993b);
+  stroke(.21, .097, .014, 0xffefd6);
+}
+
 export function travelBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const speed = item.speed ?? 0;
   if (item.kind !== 'enemy' || item.form !== 'boss' || item.card ||
       item.pose === 'out' || item.pose === 'under' ||
       item.deadAt !== undefined || item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
-      item.flags & (FLAG.stunned | FLAG.untargetable | FLAG.leaving | FLAG.open | FLAG.reduceMotion) ||
+      item.flags & (FLAG.stunned | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
+      (item.flags & FLAG.leaving && !hobGate(item)) ||
       sink.now === undefined || item.since === undefined) return;
   const dread = key === 'field-la7-dread/' + item.look;
   if (!dread && key !== 'field-la7/' + item.look) return;
@@ -27,7 +66,7 @@ export function travelBendLA7(item: WorldItem, sink: WorldSink, key: string,
     return { from: -.62 * h, to: -.97 * h,
       dx: u * Math.cos(rot) - v * Math.sin(rot), dy: u * Math.sin(rot) + v * Math.cos(rot) };
   }
-  if (speed <= 0 || item.state !== (item.look === 'enemy_la7_hob_horse_thief' ? 'run' : 'rest')) return;
+  if (speed <= 0 || (!hobGate(item) && item.state !== (item.look === 'enemy_la7_hob_horse_thief' ? 'run' : 'rest'))) return;
   // Follow the field's lift clock, including time lost to holds. One full
   // weight transfer across both feet takes two successive lifts.
   const beat = seconds * Math.PI * 2 * Math.min(4, 1.6 + speed * .34) + item.id * 2.4;

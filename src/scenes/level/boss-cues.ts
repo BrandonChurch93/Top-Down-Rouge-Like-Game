@@ -178,8 +178,9 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     else if (role.phase === 'tell' && role.attack === 'call')
       it.astrolabe = { phase: 'call', t: progress(now, role) };
   }
-  if (it.look === 'enemy_la8_treasury_chariot' && it.state === 'gate' && fight.own.runner) {
-    // The wheels may steer around a pillar. The driver points at the exit.
+  if ((it.look === 'enemy_la8_treasury_chariot' || it.look === 'enemy_la7_hob_horse_thief') &&
+      it.state === 'gate' && fight.own.runner) {
+    // The mount may steer around a pillar. The rider points at the exit.
     const { gate, from } = runnerOwn(fight);
     if (gate) {
       it.angle = Math.atan2(gate.y - it.y, gate.x - it.x);
