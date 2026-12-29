@@ -8,6 +8,16 @@ import { MAW_FRAME, SNARE_CUT, SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../
 import { recorder } from './run';
 import { partnerRelic } from '../../../src/sim/cards/pool';
 import { settingNumber } from '../../../src/data/index';
+import { MIRE_LOOK, POOL_FRAME } from '../../../src/world/effects/mire';
+
+const hub = settingNumber('w_snares_trigger_radius_L') * SNARES.shut;
+
+function checkLink(link: { x: number; y: number; sx: number; rot: number }, x: number, y: number, foot: { x: number; y: number }) {
+  const dx = Math.cos(link.rot) * link.sx / 2, dy = Math.sin(link.rot) * link.sx / 2;
+  expect(Math.hypot(link.x - dx - x, link.y - dy - y)).toBeCloseTo(hub);
+  expect(link.x + dx).toBeCloseTo(foot.x);
+  expect(link.y + dy).toBeCloseTo(foot.y);
+}
 
 it('links a late third-bite survivor to the planted Maw until release as the rider leaves', () => {
   const sim = createSim({ ...firstRideStart(), firstRun: false, poolUnlocks: [SNARE_LOOK] }, 1, 'computer', buildModules());
@@ -45,9 +55,9 @@ it('links a late third-bite survivor to the planted Maw until release as the rid
   const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
   const rec = recorder();
   weaponLines(k => frames[k]).find(l => l.look === SNARE_LOOK)!.painter(jaw()!, { ...rec.sink, now: state.clock.tick });
-  expect(rec.pictures.filter(p => p.frame === 'fx-flail/chain')).toMatchObject([
-    { x: (x + foe.pos.x) / 2, y: (y + foe.pos.y) / 2, sx: Math.hypot(foe.pos.x - x, foe.pos.y - y) },
-  ]);
+  const links = rec.pictures.filter(p => p.frame === 'fx-flail/chain');
+  expect(links).toHaveLength(1);
+  checkLink(links[0]!, x, y, foe.pos);
   for (let i = 0; i < ctx.ticks(2) && sharedStatus(foe).rootUntil; i++) step();
   expect(jaw()).toBeUndefined();
 });
@@ -93,6 +103,22 @@ it('keeps first-cast jaws and surviving catches visible across missing snare and
   expect(iron()?.state).toBe('held');
   const links = draw().pictures.filter(p => p.frame === chain);
   expect(links).toHaveLength(2);
+  checkLink(links[0]!, x, y, near.pos);
+  checkLink(links[1]!, x, y, far.pos);
+  // Both roots share a pool inside the warning. The jaw alone covers
+  // the hub, not a stack of two chain strips and their highlights.
+  const rec = recorder();
+  const sink = { ...rec.sink, now: state.clock.tick, markOver: () => true };
+  const lines = weaponLines(k => k === chain ? null : frames[k]);
+  lines.find(l => l.look === MIRE_LOOK)!.painter({ ...iron()!, look: MIRE_LOOK, state: 'live', size: 2 }, sink);
+  expect(rec.pictures[0]?.frame).toBe(POOL_FRAME);
+  const before = rec.parts.length;
+  lines.find(l => l.look === SNARE_LOOK)!.painter(iron()!, sink);
+  const strips = rec.parts.slice(before);
+  expect(strips.length).toBeGreaterThan(2);
+  for (const strip of strips) {
+    expect(Math.hypot(strip.x - x, strip.y - y) - strip.sx / 2).toBeGreaterThanOrEqual(hub - 1e-6);
+  }
   const held = draw(SNARE_FRAME).pictures;
   expect(held.slice(0, 2)).toEqual(links);
   expect(held.at(-1)).toMatchObject({ frame: MAW_FRAME, x, y });
@@ -106,7 +132,8 @@ it('keeps first-cast jaws and surviving catches visible across missing snare and
     expect.objectContaining({ shape: 'box', x, y, sx, sy, rot, alpha })));
   near.gone = true;
   step();
-  expect(fallback()).toMatchObject([{ x: (far.pos.x + x) / 2, y: (far.pos.y + y) / 2 }]);
+  expect(fallback()).toHaveLength(1);
+  checkLink(fallback()[0]!, x, y, far.pos);
   for (let i = 0; i < ctx.ticks(2) && sharedStatus(far).rootUntil; i++) step();
   expect(iron()).toBeUndefined();
 });
