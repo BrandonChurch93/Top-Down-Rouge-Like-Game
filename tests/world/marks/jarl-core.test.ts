@@ -6,6 +6,37 @@ import { cardOf, hazard } from '../../../src/world/marks/paint';
 import { recorder } from './raster';
 import { makeEliteBed, runOut, start } from '../../sim/enemies/elites/bed';
 
+it('double-notches the five veteran rays after the wave and frees the axe as they fly', () => {
+  const heading = 'Glacial Cleave, Frost Giant Jarl';
+  const bed = makeEliteBed('Frost Giant Jarl', false, true);
+  bed.rider(1.4, 0);
+  const scene = new SceneModel(), warned = new Set<number>(), cleared = new Set<number>();
+  const at = start(bed, heading);
+  const seen = runOut(bed, at, () => {
+    scene.tick(bed.state, []);
+    for (const row of scene.list(bed.state, 1)) {
+      if (row.kind !== 'hazard' || row.card !== heading || row.edges || row.line) continue;
+      const card = cardOf(row);
+      if (card.kind !== 'lane') continue;
+      const now = bed.state.clock.tick;
+      const { sink, parts } = recorder(.01, now);
+      hazard(row, sink);
+      const bites = parts.filter(p => p.shape === 'tri' && (p.colour === 0xe1f7ff || p.colour === 0x83bbd4));
+      if (row.form === 'tell') {
+        expect(bites).toHaveLength(2);
+        warned.add(row.id);
+      } else if (row.form === 'live') {
+        expect(bites).toHaveLength(0);
+        if (Math.hypot(card.x - eliteNumber(heading, 'ahead_L'), card.y) > 1) cleared.add(row.id);
+      }
+    }
+  });
+  const band = seen.laid.find(m => m.form === 'band')!;
+  expect(seen.laid.filter(m => m.form === 'shot').every(m => m.at >= band.endAt)).toBe(true);
+  expect(warned.size).toBe(5);
+  expect(cleared).toEqual(warned);
+});
+
 it('keeps only the ice fracture when the moving rider spends the veteran axe hit on contact', () => {
   const heading = 'Glacial Cleave, Frost Giant Jarl';
   const bed = makeEliteBed('Frost Giant Jarl', true, true);
