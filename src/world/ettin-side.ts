@@ -1,10 +1,12 @@
 import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
+import { toRingWall, type Ring } from '../sim/boss/role';
 import type { BossFight } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { FLAG } from './sheets/words';
 
 export interface EttinSide {
+  readonly arena?: Ring | undefined;
   readonly mid: number;
   readonly inside: boolean;
   readonly progress: number;
@@ -30,7 +32,9 @@ export function ettinSide(fight: BossFight): EttinSide | undefined {
   if (typeof mid !== 'number' || !Number.isFinite(mid) || typeof inside !== 'boolean' ||
       typeof held !== 'number' || !Number.isFinite(held) || typeof ready !== 'boolean') return;
   const ticks = ticksOf(settingNumber('ettin.blind_hold_s'));
-  return { mid, inside, progress: ready ? 1 : inside ? Math.max(0, held / ticks) : 0 };
+  const ring = fight.ring;
+  const arena = ring ? { x: ring.x, y: ring.y, r: ring.r - settingNumber('rider_body_radius_L') } : undefined;
+  return { mid, inside, arena, progress: ready ? 1 : inside ? Math.max(0, held / ticks) : 0 };
 }
 
 // Both forms share the 284 x 320 cuts. Pin the blind jaw and the helmet
@@ -80,22 +84,42 @@ export function paintEttinSide(item: WorldItem & { readonly ettinSide?: EttinSid
   const arc = settingNumber('ettin.blind_arc_deg') * Math.PI / 180;
   const start = side.mid - arc / 2;
   const ends = 3, rim = 12;
-  const filled = Math.floor(side.progress * (rim + 2 * ends));
+  const arena = side.arena;
+  const reach = (a: number) => arena ? Math.min(outer, toRingWall(arena, item, a)) : outer;
+  const dashes: [number, number, number, number][] = [];
+  // Where ice cuts the sector, follow the limit for the rider's centre
+  // instead. Count only reachable marks so the white fill never stalls.
+  function end(a: number, reverse: boolean): void {
+    const span = reach(a) - inner;
+    if (span < .12) return;
+    const count = Math.ceil(ends * span / (outer - inner));
+    const step = span / count;
+    for (let i = 0; i < count; i++)
+      dashes.push([a, inner + (reverse ? count - i - .5 : i + .5) * step, .61 * step, a]);
+  }
+  end(start, false);
+  const slice = arc / rim;
+  for (let i = 0; i < rim; i++) {
+    const a = start + (i + .5) * slice;
+    const r = reach(a);
+    if (r <= inner) continue;
+    if (!arena || r === outer) {
+      dashes.push([a, outer, .62 * slice * outer, a + Math.PI / 2]);
+    } else {
+      const normal = Math.atan2(item.y + r*Math.sin(a) - arena.y, item.x + r*Math.cos(a) - arena.x);
+      const length = slice * r / Math.cos(a - normal);
+      dashes.push([a, r, .62 * Math.min(length, slice * outer), normal + Math.PI / 2]);
+    }
+  }
+  end(start + arc, true);
+  const filled = Math.floor(side.progress * dashes.length);
   const width = Math.max(.066, (sink.pixelL ?? 0) * 1.5);
   let index = 0;
-  function dash(angle: number, radius: number, length: number, turn: number): void {
+  for (const [angle, radius, length, turn] of dashes) {
     const x = item.x + radius * Math.cos(angle);
     const y = item.y + radius * Math.sin(angle);
-    const colour = index++ < filled ? 0xf8ffff : side!.inside ? 0x83d5ff : 0x899fb5;
+    const colour = index++ < filled ? 0xf8ffff : side.inside ? 0x83d5ff : 0x899fb5;
     sink.add('box', x, y, length + width * .7, width * 1.85, turn, 0x111c2c, 1);
     sink.add('box', x, y, length, width, turn, colour, 1);
   }
-  const step = (outer - inner) / ends;
-  for (let i = 0; i < ends; i++) dash(start, inner + (i + .5) * step, .61 * step, start);
-  const slice = arc / rim;
-  for (let i = 0; i < rim; i++) {
-    const angle = start + (i + .5) * slice;
-    dash(angle, outer, .62 * slice * outer, angle + Math.PI / 2);
-  }
-  for (let i = 0; i < ends; i++) dash(start + arc, outer - (i + .5) * step, .61 * step, start + arc);
 }
