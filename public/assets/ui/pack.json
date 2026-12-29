@@ -819,14 +819,14 @@
     },
     {
       "file": "kit/floor.iron.webp",
-      "bytes": 1617060,
-      "sha256": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
+      "bytes": 497482,
+      "sha256": "14df29b1b9bce05b585d246c16a714617e9906b45a1d0f985e7cc417c473718d",
       "hold": "run"
     },
     {
       "file": "kit/floor.parchment.webp",
-      "bytes": 1745222,
-      "sha256": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f",
+      "bytes": 612782,
+      "sha256": "f52c745894e847b5677c2614fb4008205695fad528eb774bb7e071dbd1f48fca",
       "hold": "run"
     },
     {
