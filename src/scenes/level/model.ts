@@ -8839,31 +8839,12 @@ export class SceneModel {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
       const hex = h.card === 'Crossed Hex-Wands, Elder Briar Witch';
-      // W5's split leaves the planted Warden behind. As with the flying
-      // bolts, keep only the moving front and the remaining path.
-      // Clear the split point and each fan's common origin as the shots
-      // pass. The Hydra's reserved landing disk is separate from its ray.
-      const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
-      // Three-Neck Pursuit locks each head separately. Release the ground
-      // behind its glob without shortening the next head's tell.
-      const hydraGlob = (h.card === 'M2' ? this.shotBy.of(h.id) : fanOwner) === 'enemy_la3_fen_hydra_spawn';
-      // The Keep's rail stops each quarrel at a different distance. Clear
-      // the safe ground behind each bolt without moving its locked end.
-      const quarrel = fanOwner === 'enemy_la1_brigand_quarrelmaster';
-      const glacier = h.card === 'M4' && this.shotBy.of(h.id) === 'enemy_la5_frostbow_draugr';
-      // Slag Fan, each Cinder Bead and Furnace Fan leave no damaging
-      // trail. Keep the landing rings and the neutral heat band separate.
-      const slagBolt = (h.card === 'M1' ? fanOwner :
-        h.card === 'M2' || h.card === 'M4' ? this.shotBy.of(h.id) : undefined) === 'enemy_la6_ruin_arbalester';
-      // Reflected Pursuit has two independently travelling fronts. Neither
-      // the bow nor the mirror stays dangerous after its arrow passes.
-      const sunArrow = fanOwner === 'enemy_la4_jackal_sun_archer' ||
-        (h.card === 'M2' && this.shotBy.of(h.id) === 'enemy_la4_jackal_sun_archer');
+      // Straight Marksman shots print a boltLine and hurt only on this tick's
+      // swept segment. Bent paths use unmarked pieces; pools have their own marks.
+      const marksmanRay = h.owner === 'boss' && h.once && s.kind === 'capsule' &&
+        (h.card === 'M1' || h.card === 'M2' || h.card === 'M4');
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
-      // Bearing Shots and Bolt Wall leave no trail. Each wall ray clears
-      // its own wake even though all ten leave the sceptre together.
-      const arbiterRay = (h.card === 'M2' || h.card === 'M4') && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays';
       // The six feathers travel different distances. Release the ground
       // beside each wing as its own feather passes, not at volley expiry.
       const quill = h.owner === 'boss' && h.attack === BARE_WING_VOLLEY;
@@ -8874,8 +8855,7 @@ export class SceneModel {
       // and free the ground behind its swept disk, not the dead caster.
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (h.card === SHATTER_CARD ||
-           splinter || quill || arbiterRay || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           glacier || slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || hydraGlob)) {
+           splinter || quill || marksmanRay || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess')) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
