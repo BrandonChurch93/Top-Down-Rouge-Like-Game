@@ -26,6 +26,17 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     .manual-code button:disabled { opacity:.48; cursor:default }
     .manual-import textarea { height:5em; -webkit-text-security:disc }
     .manual-code :focus-visible { outline:2px solid #ffe3a3; outline-offset:3px }
+    .manual-code.short[open] { display:flex; flex-direction:column; width:min(44rem,94vw); padding:8px;
+      gap:8px; font-size:16px; line-height:1.2 }
+    .manual-code.short header { overflow:auto }
+    .manual-code.short p { margin:4px 0 0 }
+    .manual-code.short textarea { flex:none; height:50px; padding:5px }
+    .manual-code.short footer { flex:none; margin:0 }
+    @media (min-width:520px) {
+      .manual-code.low[open] { display:grid; grid-template-columns:minmax(0,1fr) auto; height:100% }
+      .manual-code.low header { grid-column:1/-1 }
+      .manual-import.low header { display:flex; align-items:baseline; gap:12px }
+    }
   `;
   const title = document.createElement('h2');
   title.textContent = words(exporting ? 'menu.save.export_code' : 'menu.save.import_title');
@@ -49,9 +60,11 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   close.textContent = words(exporting ? 'menu.common.close' : 'menu.common.cancel');
   // A phone keyboard can shrink and pan the visible area without changing
   // dvh. Keep the modal's auto margins centred in the part above it.
-  const viewport = exporting ? null : globalThis.visualViewport;
+  const viewport = globalThis.visualViewport;
   const fit = () => {
     if (!viewport) return;
+    panel.classList.toggle('short', viewport.height < 380);
+    panel.classList.toggle('low', viewport.height < 210 && !copied);
     panel.style.top = viewport.offsetTop + 'px';
     panel.style.bottom = `calc(100% - ${viewport.offsetTop + viewport.height}px)`;
     panel.style.maxHeight = viewport.height * .92 + 'px';
@@ -84,7 +97,10 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     };
   }
   const actions = document.createElement('footer');
-  panel.append(style, title, note);
+  // Only the instructions should need to scroll above a landscape keyboard.
+  const header = document.createElement('header');
+  header.append(title, note);
+  panel.append(style, header);
   if (!copied) {
     panel.append(field);
     actions.append(primary);
