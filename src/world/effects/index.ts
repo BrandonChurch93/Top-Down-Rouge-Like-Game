@@ -247,9 +247,9 @@ export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): Wor
 
 /** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
 export function shapeFacts(): ShapeFacts {
-  const lob = settingNumber('w_fireball_lob_s'), windup = settingNumber('w_fireball_windup_s');
-  return { fireballHitTicks: ticksOf(settingNumber('w_fireball_hit_s')), cometWindupTicks: ticksOf(windup),
-    fireballLobShare: lob + windup > 0 ? lob / (lob + windup) : 1, sunderLifeTicks: sunderLifeTicks(), curseLifeTicks: curseLifeTicks() };
+  return { fireballHitTicks: ticksOf(settingNumber('w_fireball_hit_s')),
+    fireballWindupTicks: ticksOf(settingNumber('w_fireball_windup_s')),
+    sunderLifeTicks: sunderLifeTicks(), curseLifeTicks: curseLifeTicks() };
 }
 /**
  * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:

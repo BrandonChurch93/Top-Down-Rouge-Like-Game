@@ -29,10 +29,8 @@ export const AFTER = {
 export interface ShapeFacts {
   /** The ticks a Fireball's blast hurts (`w_fireball_hit_s`): the blast's shape is listed from the cast, and its last tick less these is the tick the ball lands. */
   fireballHitTicks: number;
-  /** The share of the time from the cast to the landing in which the ball is in the air (`w_fireball_lob_s` over it and `w_fireball_windup_s`). */
-  fireballLobShare: number;
-  /** Comet uses a fixed wind-up even when Fletching shortens the flight. */
-  cometWindupTicks?: number;
+  /** Fireball, Hellfire and Comet release after the same windup. Fletching shortens only flight. */
+  fireballWindupTicks: number;
   /** The ticks the Sunder's burst is shown from the tick its circle was laid (index.ts, `sunderLifeTicks`: the time a thrust hurts). */
   sunderLifeTicks: number;
   /**
@@ -257,8 +255,8 @@ function arrowOf(painter: WorldPainter): WorldPainter {
 /**
  * The Fireball: the rules lay ONE circle at the landing place, r the blast's, from the cast to the blast's
  * last tick, phase `tell` while the ball is in the air and `live` while it hurts; no shape for the ball.
- * So: in the tell the ball is drawn on its way to the place, for the last `fireballLobShare` of the tell (the
- * windup before it shows no ball); live, and after, the blast, with the share of ITS life (the item's `t` is
+ * Draw the ball from release to landing, never during windup. Live, and after, draw
+ * the blast with the share of ITS life (the item's `t` is
  * the share of the whole, cast to end).
  * Where the ball comes from: the item of a circle names one place. PICK (asked of the lead for
  * kit/REQUESTS.md, Dec 3, 2026: `x2`, `y2` of a circle = the knight's shown place): where x2, y2 is another
@@ -273,11 +271,9 @@ function fireballOf(blast: WorldPainter, flight: WorldPainter, facts: ShapeFacts
     const landsAt = until + 1 - facts.fireballHitTicks;
     const now = sink.now ?? from;
     if (item.endAt === undefined && item.state === 'tell') {
-      const air = item.look === COMET_FLAIL && facts.cometWindupTicks !== undefined
-        ? landsAt - from - facts.cometWindupTicks : (landsAt - from) * facts.fireballLobShare;
-      const t = air > 0 ? (now - (landsAt - air)) / air : 1;
-      if (t < 0) return;
-      const s = clamp01(t);
+      const release = from + facts.fireballWindupTicks;
+      if (now < release) return;
+      const s = landsAt > release ? clamp01((now - release) / (landsAt - release)) : 1;
       if (item.x2 !== item.x || item.y2 !== item.y) {
         const x = item.x2 + (item.x - item.x2) * s, y = item.y2 + (item.y - item.y2) * s;
         flight({ ...item, x, y, x2: item.x2, y2: item.y2, t: s }, sink);
