@@ -15,6 +15,39 @@ import type { WorldSink } from '../../../src/contracts/world';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
 
+it('keeps the planted staff above the crowd through the toll and a last-tick echo interrupt', () => {
+  const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.10');
+  const { state, ctx } = bed;
+  rider.init(state, ctx);
+  const caller = bed.put('enemy_la8_chime_caller', 'namedElite', { x: 4, y: 0 });
+  for (let i = 0; i < 300 && !caller.act; i++) bed.step();
+  const staff = state.enemies.find(e => e.parent === caller.id)!;
+  const arc = state.hazards.find(h => h.ownerId === caller.id)!;
+  const front = bed.put('enemy_la8_marble_acolyte', 'regular', { x: staff.pos.x, y: staff.pos.y + .1 });
+  const scene = new SceneModel();
+  function check(phase: string) {
+    const rows = scene.list(state, 1).filter(o => o.kind === 'enemy');
+    const prop = rows.find(o => o.id === staff.id)!;
+    expect(prop.state).toBe(phase);
+    expect(staff.targetable).toBe(phase === 'tell');
+    for (const e of [caller, front]) {
+      const index = rows.findIndex(o => o.id === e.id);
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(rows.indexOf(prop)).toBeGreaterThan(index);
+    }
+  }
+  check('tell');
+  bed.step(arc.liveAt - state.clock.tick);
+  check('strike');
+  bed.step(arc.endAt - state.clock.tick);
+  const echo = state.hazards.find(h => h.ownerId === caller.id && h.phase === 'tell')!;
+  bed.step(echo.liveAt - state.clock.tick - 1);
+  check('tell');
+  enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.hp, weapon: state.meta.start.loadout.starter, crit: false });
+  expect(echo.phase).toBe('spent');
+  expect(scene.list(state, 1).some(o => o.kind === 'enemy' && o.id === staff.id)).toBe(false);
+});
+
 it('outlines the planted Highdawn staff, shows its hit and clears it before the pending chime', () => {
   const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
   const key = 'field-la8/chime_staff';
