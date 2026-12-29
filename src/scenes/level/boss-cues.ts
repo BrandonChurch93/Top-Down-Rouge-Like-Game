@@ -290,9 +290,11 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   if (it.card === 'S4' && fight.own.skylord) {
     const role = skylordOwn(fight);
-    if (it.look === 'enemy_la2_hollowmoon_owl') it.run = role.dive;
-    // The act keeps the first aim. Only the live lane turns the body, never the preview.
-    if (it.state === 'strike') {
+    const owl = it.look === 'enemy_la2_hollowmoon_owl';
+    if (owl) it.run = role.dive;
+    // The act keeps the first aim. Bank out on that bearing, then turn
+    // above the field before the talons descend. Never follow a preview.
+    if (it.state === 'strike' || (owl && it.state === 'tell' && progress(now + alpha, role) >= .5)) {
       const { x0, y0, x1, y1 } = role.lane;
       const dx = x1 - x0, dy = y1 - y0;
       it.angle = Math.atan2(dy, dx);
