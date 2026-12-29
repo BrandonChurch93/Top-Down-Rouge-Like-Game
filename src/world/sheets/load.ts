@@ -428,6 +428,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   /** The groups whose files are kept packed (`keep`), the bytes held by the sheet's place, and the keepings on their way. */
   const keepers = new Set<string>();
   const packed = new Map<number, Blob>();
+  // The base knight and seated weapon poses already passed through a
+  // compressed download. Keep it for offline restoration only on adoption.
+  const riderBytes = new WeakMap<Texture, Blob>();
   const keeping = new Map<string, Promise<boolean>>();
   /** The sheets this loader decoded from kept bytes: not the engine's loader's to let go. */
   const own = new Set<Texture>();
@@ -448,6 +451,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
+    if (pack === 'common' && json.sheets[i]!.group === undefined &&
+        (i === json.frames['rider/knight']?.sheet || i === json.frames['rider/knight-greatsword']?.sheet))
+      riderBytes.set(sheet, bytes);
     own.add(sheet);
     return sheet;
   };
@@ -587,6 +593,11 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       // on the source itself; `drop` and `release` below let the sheet go.
       sheet.source.autoGarbageCollect = false;
       slots[i] = sheet;
+      const bytes = riderBytes.get(sheet);
+      if (bytes) {
+        packed.set(i, bytes);
+        riderBytes.delete(sheet);
+      }
     });
     const mine = new Set(at);
     for (const [name, f] of Object.entries(json.frames)) {
