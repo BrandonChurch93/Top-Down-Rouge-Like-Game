@@ -770,7 +770,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const across = Math.abs(hy * Math.cos(item.angle) - hx * Math.sin(item.angle));
     const depth = along > across ? along : w;
     const width = along > across ? w : across;
-    sink.picture('fx-pulse/streak', x, y, 2 * depth, wideCut ? 2 * width : width, item.angle,
+    // Both box dimensions are half-extents, including the wolf's opening sweep.
+    sink.picture('fx-pulse/streak', x, y, 2 * depth, 2 * width, item.angle,
       item.look === 'enemy_la8_brazen_eye_wheel' ? 0xfff0cb : 0xffd89b, alpha * .85, .5, .5);
   }
   if (skidCut && !quiet && item.state === 'recover' && duration > 0 && elapsed >= 0 && phase < 1/3) {
