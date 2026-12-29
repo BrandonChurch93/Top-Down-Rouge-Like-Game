@@ -25,6 +25,7 @@ import { BILE, bileFade, lingeringBile } from './lingering-bile';
 import { trollBileTell } from './troll-bile';
 import { shatterShards } from './shatter-shards';
 import { hailTell } from './hail-tell';
+import { splinterNotches } from './elite-la5';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { hingeFront } from './strike-hinge';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
@@ -494,6 +495,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
       sink.add('diamond', x, y, 2.6 * card.r, 1.8 * card.r, turn, n.edge, 1);
       sink.add('diamond', x, y, 2 * card.r, 1.3 * card.r, turn, n.palette.bright, 1);
     }
+  }
+  if (!live && it?.form === 'tell' && it.card === 'Glacial Cleave, Frost Giant Jarl' && card.kind === 'lane') {
+    const { len, turn } = laneFrame(card);
+    splinterNotches(sink, card.x, card.y, turn, len, card.r, p);
   }
   if (!live && it?.form === 'tell' && it.card === 'Crystal Hail Fan, Blizzard Caller' && card.kind === 'lane') {
     const { len, turn, reach } = laneFrame(card);

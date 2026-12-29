@@ -2,6 +2,23 @@ import type { WorldSink } from '../../contracts/world';
 import { frameInfo } from '../sheets/pack';
 import { cutting } from './hole';
 
+// The Jarl's short follow-up has two frost bites per ray, unlike ordinary
+// Shatter Shards. Keep them off the shared root and inside the locked lane.
+export function splinterNotches(sink: WorldSink, x: number, y: number, turn: number,
+  length: number, radius: number, progress: number): void {
+  const r = Math.min(radius, length / 12);
+  if (!(r > 0)) return;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  for (let i = 0; i < 2; i++) {
+    const along = .72 * length + (i - .5) * 2.65 * r;
+    const px = x + along*c, py = y + along*s;
+    const lit = progress * 3 >= i + 1;
+    sink.add('tri', px, py, 2.4*r, 2*r, turn, 0x101928, 1);
+    sink.add('tri', px - .16*r*c, py - .16*r*s, 1.74*r, 1.46*r, turn, lit ? 0xe1f7ff : 0x83bbd4, 1);
+    sink.add('tri', px - .65*r*c, py - .65*r*s, 1.12*r, .94*r, turn, 0x101928, 1);
+  }
+}
+
 // Frost-Wake Drag tears loose a fan of ice, not Glacial Cleave's line marks.
 export function eliteLA5(sink: WorldSink, x: number, y: number, angle: number, radius: number, half: number, t: number): void {
   if (!(radius > 0 && half > 0) || !Number.isFinite(x + y + angle + radius + half + t)) return;
