@@ -1,6 +1,7 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { Enemy } from '../sim/contract/index';
 import { FLAG } from './sheets/words';
+import { frameInfo } from './sheets/pack';
 
 export const SAND_ERUPT = 'sand-erupt';
 
@@ -47,13 +48,22 @@ export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
   const c = Math.cos(it.angle), s = Math.sin(it.angle);
   const r = it.size, seam = it.t === 1;
   const [dark, mid, light] = soil[it.value] ?? soil[4]!;
+  const ripple = 'floor-la4/wind_0', grit = 'floor-la4/grit_2';
+  const sand = it.value === 4 && frameInfo(ripple) && frameInfo(grit);
   for (let i = seam ? 0 : 3; i >= 0; i--) {
     const scale = r * (1 - i * .19);
     const back = i * .54 * r, side = i % 2 ? .1 * r : 0;
     const x = it.x - c * back - s * side, y = it.y - s * back + c * side;
     const a = (seam ? .78 : .48) * scale, b = (seam ? .44 : .85) * scale;
     const tilt = it.angle + (i % 2 ? .35 : -.35);
-    if (it.value === 2) {
+    if (sand) {
+      // A broken crest across the wake, turning along the locked seam.
+      // Neither a wall nor a second outline around the Erupt warning.
+      const angle = seam ? it.angle : it.angle + Math.PI / 2;
+      const width = 2 * Math.max(a, b), depth = 2 * Math.min(a, b);
+      sink.picture(ripple, x, y, width, depth, angle, 0x69452e, .95, .5, .5);
+      sink.picture(grit, x, y, width, depth, angle + (i % 2) * Math.PI, 0xffffff, 1, .5, .5);
+    } else if (it.value === 2) {
       // Knotted roots lift the loam at alternate angles.
       sink.add('disc', x, y, a, b, tilt, dark, .9);
       sink.add('disc', x, y - .07 * scale, a * .76, b * .88, tilt, mid, 1);

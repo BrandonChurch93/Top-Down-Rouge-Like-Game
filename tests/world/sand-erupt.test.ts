@@ -7,10 +7,45 @@ import { num } from '../../src/sim/enemies/reads';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { ANY, register, unregister } from '../../src/world/index';
 import { installMarks } from '../../src/world/marks/index';
-import { SAND_ERUPT, sandBelow } from '../../src/world/sand-erupt';
+import { SAND_ERUPT, sandBelow, paintSandErupt } from '../../src/world/sand-erupt';
+import { burrow } from '../../src/world/burrow';
 import { makeBed } from '../sim/enemies/driver';
 import { TEST_WEAPON } from '../sim/boss/helpers';
-import { recorder } from './marks/raster';
+import { item, recorder } from './marks/raster';
+
+it('leaves a way into the painted dig and pulls the loose grit inward on collapse', () => {
+  const land = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const dig = item('warning', { look: 'burrow', x: 7, y: -3, size: 2 });
+  const fallback = recorder();
+  burrow(dig, fallback.sink);
+  expect(fallback.parts.length).toBeGreaterThan(0);
+  paintSandErupt({ ...dig, look: SAND_ERUPT, value: 4, t: 1 }, fallback.sink);
+  expect(fallback.parts.some(p => p.x === dig.x && p.y === dig.y)).toBe(true);
+  const draw = (t: number, flags = 0, collapse = false) => {
+    const { sink, parts } = recorder();
+    const positions: number[][] = [];
+    sink.picture = (key, x, y, w, h, angle, _tint, alpha) => {
+      expect(key).toMatch(/^floor-la4\/grit_[012]$/);
+      const d = Math.hypot(x - dig.x, y - dig.y);
+      const radius = Math.hypot(w, h) / 2;
+      expect(d).toBeGreaterThan(radius);
+      expect(d + radius).toBeLessThan(dig.size);
+      expect(alpha).toBeCloseTo(collapse ? 1 - t*t : 1);
+      positions.push([x, y, angle]);
+    };
+    burrow({ ...dig, t, flags, sandPlunge: collapse ? 'collapse' : undefined }, sink);
+    expect(positions.length).toBeGreaterThan(0);
+    expect(parts.every(p => p.shape === 'disc')).toBe(true);
+    return { positions, reach: Math.max(...parts.map(p => Math.hypot(p.x-dig.x, p.y-dig.y) + p.sx)) };
+  };
+  hold(land);
+  try {
+    expect(draw(0).reach).toBeCloseTo(dig.size);
+    expect(draw(0).positions).not.toEqual(draw(.5).positions);
+    expect(draw(0, 4096)).toEqual(draw(.5, 4096));
+    expect(draw(.8, 0, true).reach).toBeLessThan(draw(.2, 0, true).reach);
+  } finally { drop(land); }
+});
 
 it.each([
   [2, 'Root Creeper', 'regular', 'box'],
@@ -42,7 +77,11 @@ it.each([
       const rows = scene.list(state, .5);
       const { sink, parts } = recorder(1 / 64, state.clock.tick);
       const frames: string[] = [];
-      const output = { ...sink, picture: (key: string) => { frames.push(key); } };
+      let crest: number[] = [];
+      const output = { ...sink, picture(key: string, px: number, py: number) {
+        frames.push(key);
+        if (key === 'floor-la4/grit_2') crest = [px, py];
+      } };
       const phase = e.pose === 'under' ? 'travel' : !e.targetable ? 'seam' : e.act?.state ?? 'above';
       const changed = phases.at(-1) !== phase;
       if (changed) phases.push(phase);
@@ -60,9 +99,15 @@ it.each([
         if (form === 'regular') expect(rows.some(q => q.kind === 'health' && q.id === e.id)).toBe(false);
         expect(enemies.damage(state, bed.ctx, { enemyId: e.id, amount: 1, weapon: TEST_WEAPON, crit: false }).dealt).toBe(0);
         expect(layItem(p, output, undefined, false, state)).toBe(true);
-        expect(parts.some(a => a.shape === texture)).toBe(true);
-        expect(frames).toEqual([]);
-        expect(parts.some(a => a.x === p.x && a.y === p.y)).toBe(true);
+        if (land === 4) {
+          expect(crest).toEqual([p.x, p.y]);
+          expect(frames).toEqual(Array(phase === 'seam' ? 1 : 4).fill(['floor-la4/wind_0', 'floor-la4/grit_2']).flat());
+          expect(parts).toHaveLength(0);
+        } else {
+          expect(parts.some(a => a.shape === texture)).toBe(true);
+          expect(frames).toEqual([]);
+          expect(parts.some(a => a.x === p.x && a.y === p.y)).toBe(true);
+        }
       } else {
         const body = rows.find(q => q.kind === 'enemy' && q.id === e.id)!;
         layItem(body, output);

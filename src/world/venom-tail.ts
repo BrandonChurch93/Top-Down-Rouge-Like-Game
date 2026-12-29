@@ -1,14 +1,30 @@
 import type { WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
+import { frameInfo } from './sheets/pack';
 import { settingNumber } from '../data/settings';
 import { kitCardNumber } from '../data/kit-cards';
 import { sprayOwn, VENOM_SPRAY_KEY } from '../sim/boss/breaker-la4';
 import type { State } from '../sim/contract/index';
 
-type Ink = Pick<WorldSink, 'add'>;
+type Ink = Pick<WorldSink, 'add'> & Pick<PictureSink, 'part'>;
 const black = 0x19141a;
+const scorpion = 'field-la4/enemy_la4_giant_dune_scorpion';
 
 // EN24-3: bone hook buried at the lock, gold socket and swelling crimson sac.
 function pin(sink: Ink, x: number, y: number, fill: number): void {
+  const art = sink.part && frameInfo(scorpion);
+  if (sink.part && art && art.w === 320 && art.h === 243) {
+    // EN24-3's gold hook alone. Pivot at the point (175,70), so the
+    // socket above it swells without moving the origin of the eight rays.
+    const px = .007 + .0012 * fill;
+    sink.part(scorpion, x, y, art.w*px, art.h*px, .68, 0xffffff, 1,
+      175/art.w, 70/art.h, false, x - 51*px, y - 49*px, x + 5*px, y + 2*px);
+    const cy = y - 37*px, sac = .062 + .061 * fill;
+    sink.add('disc', x, cy, sac, .87*sac, 0, 0xb10932, 1);
+    sink.add('disc', x - .12*sac, cy - .12*sac, .76*sac, .61*sac, 0, 0xff2044, 1);
+    sink.add('disc', x - .36*sac, cy - .42*sac, .32*sac, .16*sac, -.5, 0xffdfb7, 1);
+    return;
+  }
   const r = .14 + .07 * fill;
   sink.add('tri', x, y - .13, .32, .22, Math.PI / 2, black, 1);
   sink.add('tri', x, y - .14, .25, .13, Math.PI / 2, 0xffdf9a, 1);
