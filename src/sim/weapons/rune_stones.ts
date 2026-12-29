@@ -176,7 +176,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     beat(f, 'bounce', last.pos);
     // Echo the last incoming leg in the hit art only. The return has no
     // guard origin or outgoing flight, and its damage is already resolved.
-    hit(f, last, s.back, { plain: true, gain: 1, from: null, arrowWay: atan2(s.dy, s.dx) });
+    hit(f, last, s.back, { plain: true, gain: 1, from: null, arrowWay: atan2(s.dy, s.dx), castForm: f.sourceForm });
     s.left -= 1;
     s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
     return s.left > 0;
@@ -236,7 +236,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
     // of the stone's path this tick, the place it came from, as the Longbow's arrow. To undo: this `from`.
     // Capture the incoming leg before the stone turns or disappears on this contact.
-    const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from, arrowWay: atan2(s.dy, s.dx) });
+    const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from, arrowWay: atan2(s.dy, s.dx), castForm: f.sourceForm });
     if (s.shock) addShock(f, e);
     // The hit after the last bounce ends the stone (l.718).
     if (s.bounces <= 0) return false;
