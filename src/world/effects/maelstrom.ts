@@ -93,34 +93,49 @@ export const ICE = {
   birth: { from: 0.4, whole: 1.4 },
 } as const;
 
+const gust = ICE.frames.map(n => `${HORN_PART}/${n}`);
+const crystals = ['body-ice/row', 'body-ice/cluster-3'];
+
+// Resolve the pair on each draw. A restored cast can cross the Horn's
+// retry, but never alternate missing and loaded halves around one ring.
+function frostFront(book: FrameBook) {
+  const a = book(gust[0]!), b = book(gust[1]!);
+  if (a && b) return { names: gust, a, b };
+  const row = book(crystals[0]!), cluster = book(crystals[1]!);
+  return row && cluster ? { names: crystals, a: row, b: cluster } : null;
+}
+
 /** The painter of the ice ring: a ring of the rules, its band from `size2` to `size` round the knight. */
 export function iceRing(book: FrameBook, settings: SettingsOf): WorldPainter {
-  const NAMES = ICE.frames.map((n) => `${HORN_PART}/${n}`);
   const LOWEST = Math.min(...ICE.heights);
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'ring') return;
     const outer = item.size, inner = item.size2 ?? 0, band = outer - inner;
     if (!(band > 0)) return;
-    const frames = NAMES.map((n) => book(n));
-    const f = frames[0];
-    if (!f || frames.some((x) => !x)) return;
+    const front = frostFront(book);
+    if (!front) return;
+    const { names, a: f } = front;
+    // The crystal cuts have solid feet and no feathered halo. Keep the
+    // clear centre open rather than pressing their bases into it.
+    const solid = names === crystals;
+    const top = solid ? 1 : ICE.bodyTop, base = solid ? 0 : ICE.bodyFoot;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     // the picture as laid for the band that hits: so high that the lowest chord's body reaches from the band's inner edge to its outer edge
-    const high = band / (ICE.bodyTop * LOWEST - ICE.bodyFoot);
+    const high = band / (top * LOWEST - base);
     const own = (f.wL / f.hL) * high;
     // the foot: the body's foot of the whole chord on the band's inner edge, and never behind the knight
-    const foot = Math.max(0, inner - ICE.bodyFoot * high);
+    const foot = Math.max(0, inner - base * high);
     // the lowest chord's body still reaches the outer edge where the foot was held at the knight
-    const least = (outer - foot) / ICE.bodyTop;
+    const least = (outer - foot) / top;
     const born = clamp01((outer / high - ICE.birth.from) / (ICE.birth.whole - ICE.birth.from));
-    const strength = born * left * bright;
+    const strength = born * left * bright * (solid ? .7 : 1);
     if (!(strength > 0)) return;
     const lightShare = flareShare(sink);
-    const whole = 1 / (1 - ICE.feather);
-    const reach = ICE.bodyTop * high;
+    const whole = solid ? 1 : 1 / (1 - ICE.feather);
+    const reach = top * high;
     // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the frost
     const over = ICE.over * (foot > 0 ? Math.min(1 + (ICE.closed * reach) / foot, 2) : 2) * whole;
     const shortest = own * ICE.squeeze.from;
@@ -136,8 +151,8 @@ export function iceRing(book: FrameBook, settings: SettingsOf): WorldPainter {
       for (let i = 0; i < n; i++) {
         const th = (i * TURN) / n;
         const x = item.x + Math.cos(th) * foot, y = item.y + Math.sin(th) * foot;
-        const name = NAMES[i % NAMES.length]!, fr = frames[i % NAMES.length]!;
-        const flip = Math.floor(i / NAMES.length) % 2 === 0 ? 1 : -1;
+        const name = names[i % 2]!, fr = i % 2 === 0 ? f : front.b;
+        const flip = Math.floor(i / 2) % 2 === 0 ? 1 : -1;
         const tall = Math.max(high * ICE.heights[i % ICE.heights.length]!, least);
         // the picture's length along the ring, its upper side (the shards) away from the knight
         sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, paintUnder(alpha * ICE.body, alpha * ICE.glow, lightShare), fr.ax, fr.ay, false);
@@ -185,14 +200,13 @@ const APART = 0.6180339887498949;
  * `iconL` is the status mark's size in L, by name from the data.
  */
 export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number, clipShare = 1): WorldPainter {
-  const a = `${HORN_PART}/${ICE.frames[0]}`, b = `${HORN_PART}/${ICE.frames[1]}`;
   // Every frozen foe uses the same ragged pattern. Only its rotation and
   // expansion change, so rotate these unit offsets once per burst.
   const shards = Array.from({ length: SHATTER.chords }, (_, i) => {
     const angle = (i * TURN) / SHATTER.chords;
     return {
       angle, dx: Math.cos(angle), dy: Math.sin(angle),
-      name: i % 2 === 0 ? a : b, flip: i % 4 < 2 ? 1 : -1,
+      flip: i % 4 < 2 ? 1 : -1,
       height: SHATTER.low + (1 - SHATTER.low) * ((i * APART) % 1),
     };
   });
@@ -203,8 +217,9 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number,
     if (!(t < 1)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
-    const f = book(a), second = book(b);
-    if (!f || !second) return;
+    const front = frostFront(book);
+    if (!front) return;
+    const { names, a: f, b: second } = front;
     const left = 1 - clamp01((t - SHATTER.fadeFrom) / (1 - SHATTER.fadeFrom));
     if (!(left > 0)) return;
     // flying apart: fast at first, slowing
@@ -220,7 +235,8 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number,
     const glow = glint * lightShare;
     const u = Math.cos(turn) * r, v = Math.sin(turn) * r;
     for (let i = 0; i < shards.length; i++) {
-      const { angle, dx, dy, name, flip, height } = shards[i]!;
+      const { angle, dx, dy, flip, height } = shards[i]!;
+      const name = names[i % 2]!;
       const x = item.x + (dx * u - dy * v), y = item.y + (dy * u + dx * v);
       const fr = i % 2 === 0 ? f : second;
       const tall = high * height, rotation = turn + angle + Math.PI / 2;
