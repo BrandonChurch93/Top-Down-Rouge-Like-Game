@@ -88,8 +88,11 @@ export function diveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   if (t < 0 || t >= span) return;
   const p = t / span;
   const side = Math.sign(w);
+  // The standing cut can outlast either action sheet. Keep the same
+  // flight clock across a late pose swap, without moving the shadow.
+  const standing = item.form === 'regular' && key.endsWith(cut);
   if (item.state === 'tell' || item.state === 'strike' && t < descent) {
-    if (!key.endsWith(cut + '_' + item.state)) return;
+    if (!standing && !key.endsWith(cut + '_' + item.state)) return;
     // W1 climb, W2 bank, W3 hold the angled proboscis; S1 drop faster
     // toward the end. A positive hinge gives even the bottom row lift.
     const tell = item.state === 'tell';
@@ -99,7 +102,7 @@ export function diveBendLA3(item: WorldItem, sink: WorldSink, key: string,
     return { from: h, to: -.54*h, dx: -w * bank * up * (.11 + .06*along),
       dy: -h * up * (.46 + .09*(1 - bank)) };
   }
-  if (item.state === 'strike' && key.endsWith(cut + '_strike')) {
+  if (item.state === 'strike' && (standing || key.endsWith(cut + '_strike'))) {
     const press = Math.sin(Math.PI * (t - descent) / Math.max(1, span - descent));
     return { from: -.13*h, to: -.74*h, dx: side*.095*h*press, dy: .135*h*press };
   }
