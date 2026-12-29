@@ -4,10 +4,35 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import { slagFusedGroove } from '../../../src/sim/boss/marksman-la6';
 import { unitOf } from '../../../src/sim/boss/role';
-import { bossBendLA6 } from '../../../src/world/bodies/boss-la6';
+import { bossBendLA6, slagFan } from '../../../src/world/bodies/boss-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { at, rideTo, roleFixture, until } from '../../sim/boss/role-helpers';
 import { item, recorder } from '../marks/raster';
+
+it('loads the Dread spreader along the ten accepted Furnace Fan rays, leaving the actual gap empty', () => {
+  const f = roleFixture(frame => marksman(frame, [slagFusedGroove()]), 'Marksman', true, 6);
+  const own = marksmanOwn(f.fight), ring = f.fight.ring!;
+  until(f, () => {
+    const p = f.body.pos;
+    rideTo(f, at(p, Math.atan2(ring.y - p.y, ring.x - p.x), f.data.number('marksman.keep_L')));
+    return own.attack === 'wall' && own.phase === 'tell';
+  }, 'Furnace Fan lock');
+  f.body.act = { state: 'tell', since: own.from, until: own.until, card: 'M4', dir: unitOf(own.aim) };
+  const scene = new SceneModel();
+  scene.tick(f.state, []);
+  const bow = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
+  const { sink, parts } = recorder(0, own.until - 1);
+  slagFan(bow, sink, 'field-la6-dread/' + bow.look + '_tell', 0, 0, bow.facing * 320, 268, 0);
+  const tips = parts.filter(p => p.shape === 'diamond' && p.colour === 0xffebae);
+  const bolts = f.state.hazards.filter(h => h.card === 'M4');
+  expect(bolts).toHaveLength(10);
+  expect(tips).toHaveLength(bolts.length);
+  for (const { shape } of bolts) {
+    if (shape.kind !== 'capsule') throw Error('Missing wall ray');
+    const a = Math.atan2(shape.y1 - shape.y0, shape.x1 - shape.x0);
+    expect(tips.some(p => Math.cos(p.rot - a) > .99999)).toBe(true);
+  }
+});
 
 it('fires Cinder Bead along its locked line even after the next tell crosses the bow', () => {
   const f = roleFixture(frame => marksman(frame, [slagFusedGroove()]), 'Marksman', false, 6);
