@@ -574,6 +574,16 @@ export function createSaves(options: SavesOptions): Saves {
     return { kept: would.kept, torn: would.torn.length > 0 };
   }
 
+  // A browser without tab coordination may still have a named profile from a
+  // previous session. Retry must check the same slot as Open, without taking it.
+  async function storedHolder(): Promise<string | null> {
+    const named = await door.read(KEY.claim);
+    if (tabs !== undefined) return named;
+    if (accountName(named) === KEY.account) return null;
+    const previous = await accountUnder(accountName(named));
+    return previous.kept !== null || previous.torn.length > 0 ? named : null;
+  }
+
   /**
    * The wait of a taking (addendum 021, rule 3): until this page's own store shows the count the holder
    * before said of its last write of the account, or that holder said it wrote none, or no page can still
@@ -1209,17 +1219,12 @@ export function createSaves(options: SavesOptions): Saves {
       if (deviceKept !== null) device = { ...device, ...deviceKept };
 
       // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
-      const named = await door.read(KEY.claim);
+      const holder = await storedHolder();
       if (tabs === undefined) {
-        // One writer on a store that names a holder (the PICK at the head of this file, OWED O1110): it goes
-        // on as that holder where the holder's own name holds an account, whole or torn. A token of a build
-        // older than the addenda names the plain name, and a holder whose name holds nothing left none.
-        const theirs = named === null || accountName(named) === KEY.account ? null : await accountUnder(accountName(named));
-        token = theirs !== null && (theirs.kept !== null || theirs.torn.length > 0) ? named : null;
+        token = holder;
         // A Delete then takes the names of the holders before that one with it, as the holder's own would (`sweep`).
         counted = countOf(token) ?? counted;
       }
-      const holder = tabs === undefined ? token : named;
       const found = await accountShown(holder);
       accountKept = found.kept;
       if (found.kept === null) {
@@ -1381,9 +1386,11 @@ export function createSaves(options: SavesOptions): Saves {
     tallies = undefined;
     lastRun = null;
     run = { kind: 'none' };
-    held = false;
+    // Replacing an in-memory profile is not consent to replace a profile
+    // we couldn't show. Only Retry can establish that the store is empty.
+    held = local === 'unreachable';
     unread = undefined;
-    if (local !== 'new') local = 'loaded';
+    if (!held && local !== 'new') local = 'loaded';
     accountDirty = true;
     runPending = null;
     runClearPending = true;
@@ -1712,15 +1719,15 @@ export function createSaves(options: SavesOptions): Saves {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
           // overwritten by what the page holds in memory (H7). Where another page holds the claim, this page
           // is the one beside it and reads only on that profile (`standAside`, H6); where none does, it stays
-          // a page that cannot save and says the stored profile changed (`standChanged`, sb47). Over a record
-          // that does not read whole the banner stays as it was and a launch is the return.
+          // a page that cannot save and offers a return to the stored profile. A damaged record also
+          // needs that choice so Open can offer recovery rather than an endless Retry.
           try {
-            const found = await accountShown(tabs === undefined ? null : await door.read(KEY.claim));
-            if (found.kept !== null) {
+            const found = await accountShown(await storedHolder());
+            if (found.kept !== null || found.torn) {
               if (tabs !== undefined && !(await tabs.claim.take())) await standAside('moved');
               else standChanged();
+              return not('moved');
             }
-            if (found.kept !== null || found.torn) return not('moved');
           } catch {
             return not('shut');
           }
