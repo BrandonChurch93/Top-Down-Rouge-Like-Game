@@ -32,6 +32,12 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
   if (action && forgeActs(loop, cannon)) {
     // The ordinary turn hold can point away from a newly locked ring.
     if (cannon && loop.attack === 'lob' && loop.phase === 'tell') it.facing = Math.cos(loop.aim) < 0 ? -1 : 1;
+    // Ingot Bowl starts at Hammer's feet. The shared aim is from Cannon, and
+    // tracking the rider after lock can flip Hammer away from his own lane.
+    if (!cannon && loop.attack === 'roll' && (loop.phase === 'tell' || loop.phase === 'strike')) {
+      it.angle = loop.roll.heading;
+      it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+    }
     it.state = loop.phase;
     it.card = loop.card;
     it.stateSince = loop.from;
