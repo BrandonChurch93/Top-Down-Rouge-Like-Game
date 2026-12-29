@@ -12,6 +12,7 @@
 // threw the whole arc to his other side and hit there unseen. The facings held are the slot's own word `faced`
 // (one angle a side cut, in the order of the cuts, emptied at each attack's start): it is part of the state,
 // so of its hash. Held by tests/sim/weapons/facing_step.test.ts.
+import { atan2 } from '../../core/math';
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json, JsonObject } from '../contract/index';
 import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
@@ -130,7 +131,10 @@ function tick(f: Fire): void {
       // For a guard: a cut made from the knight's place, direct, no pierce.
       // Collect can change the slot mid-cut. Keep Big Hits on the same
       // form as the painted arc until the next attack actually starts.
-      const result = hit(f, e, damage, { from: at, gain, castForm: f.sourceForm ?? f.slot.form });
+      // The guard still faces the knight. The edge of Oath's clockwise
+      // circle travels along the tangent, not out along the radius.
+      const sweep = isCircle ? { arrowWay: atan2(e.pos.x - at.x, at.y - e.pos.y) } : {};
+      const result = hit(f, e, damage, { from: at, gain, castForm: f.sourceForm ?? f.slot.form, ...sweep });
       addBleed(f, e, result.basis, bleed, num('w_greatsword_bleed_stacks_per_hit'));
     }
   }

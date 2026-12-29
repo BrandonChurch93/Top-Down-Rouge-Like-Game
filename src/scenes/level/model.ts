@@ -1222,6 +1222,7 @@ export class SceneModel {
   /** The events of the tick in hand (tick), for a case that must read another event of its tick. */
   private tickEvents: readonly SimEvent[] = [];
   private readonly impacts = new Map<number, Extract<SimEvent, { type: 'enemyHit' }>>();
+  private lordImpact: Extract<SimEvent, { type: 'enemyHit' }> | undefined;
   /** The items of the bodies with a health mark in the picture being listed (list, the health marks): by a body's id, his own item as his painter is handed it. */
   private readonly barBodies = new Map<number, DrawItem>();
   /** How far over its place the top of the health mark of each body is in the picture being listed, in L (list, the health marks and the rows of status marks): by a body's id. */
@@ -1631,6 +1632,7 @@ export class SceneModel {
 
   /** Forget everything of a run. */
   reset(): void {
+    this.lordImpact = undefined;
     this.rootLock = undefined;
     this.jawLock = undefined;
     this.cued.length = 0;
@@ -3083,6 +3085,12 @@ export class SceneModel {
       case 'fieldCleared':
         this.fieldClearedAt = e.tick;
         break;
+      case 'lordKilled': {
+        // Victory locks on the blow, but the lord's Steel spray waits
+        // for the ring to break after the death animation.
+        this.lordImpact = state.boss ? this.impacts.get(state.boss.enemyId) : undefined;
+        break;
+      }
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
         // A painter that answers for the body plays its death: the dead body is kept for it (bodies.ts). With
@@ -3134,8 +3142,10 @@ export class SceneModel {
         }
         // Keep the lethal strike's direction, even for an off-axis beam or a
         // bird diving from behind. No repeated search through a crowd's hits.
-        const impact = this.impacts.get(e.id);
-        fx.angle = impact?.tick === e.tick && impact.weapon === e.weapon && impact.arrowWay !== undefined
+        const delayed = this.lordImpact?.id === e.id ? this.lordImpact : undefined;
+        if (delayed) this.lordImpact = undefined;
+        const impact = delayed ?? this.impacts.get(e.id);
+        fx.angle = impact && (delayed || impact.tick === e.tick) && impact.weapon === e.weapon && impact.arrowWay !== undefined
           ? impact.arrowWay : blowAngle(state, e.pos.x, e.pos.y);
         // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
         // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
