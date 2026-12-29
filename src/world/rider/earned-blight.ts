@@ -18,8 +18,6 @@ const flanks: Record<string, Patch> = {
     [[9,10], [9,12], [9,12], [9,12], [8,12], [9,12], [9,12], [9,12], [8,12], [9,11]]],
   'ride-mount_ninth': [[16, 1.23], [16, 0.93],
     [[5,11], [5,12], [5,11], [5,9], [-10,6], [5,9], [5,9], [5,9], [3,11], [3,11]]],
-  'ride-mount_sabre_cat': [[20, 0.3], [19, 1.05],
-    [[13,3], [13,4], [9,3], [10,3], [10,3], [10,4], [9,3], [9,3], [7,6], [7,6]]],
   'ride-mount_war_bear': [[23, 0.38], [22, 1.32],
     [[7,6], [7,6], [6,4], [7,6], [6,4], [9,8], [7,6], [6,6], [10,7], [10,7]]],
   'ride-mount_war_wolf': [[17, 1.06], [17, 0.98],
@@ -27,6 +25,14 @@ const flanks: Record<string, Patch> = {
   'ride-mount_wingless_drake': [[19, 0.83], [17, 1.26],
     [[2,0], [-3,6], [-5,4], [-3,5], [-2,2], [0,2], [-1,3], [-2,6], [9,-9], [7,-2]]],
 };
+
+// MO9-3: from just behind the red saddle trim down the spotted thigh.
+// Across the thigh the outer island of MU7 lands on the stirrup instead.
+const catHide: readonly (readonly [number, number, number, number])[] = [
+  [58,23,49,44], [48,23,43,45], [40,22,37,44],
+  [37,22,36,43], [48,22,42,44], [60,23,53,44],
+  [43,29,37,51], [45,24,39,46], [48,82,43,102], [51,103,44,122],
+];
 
 // MO4-1: eye and exposed ruff on the cropped keys. Steel and the cape
 // can cover the entire thigh patch together as the wolf stretches out.
@@ -109,8 +115,25 @@ const gryphonPins: readonly (readonly [number, number, ScalePatch, ScalePatch])[
 
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
+  if (marks.length < 8 || !(rank === 1 || rank === 2 || rank === 3)) return false;
+  const rear = key.startsWith('rear-');
+  const start = rear ? 8 : key.startsWith('halt-') ? 6 : 0;
+  const pose = start + Number(key.slice(-1)) - 1;
+  if (part === 'ride-mount_sabre_cat') {
+    const strip = catHide[pose];
+    const skin = `mount-destrier/blight-${rank}-horse-halt-1`;
+    if (!strip || !frames(skin)) return false;
+    const [x, y, endX, endY] = strip;
+    const dx = endX - x, dy = endY - y;
+    const u = x + dx / 2, v = y + dy / 2;
+    const angle = Math.atan2(dy, dx) + Math.atan2(52, 80);
+    const scale = Math.hypot(dx, dy) / Math.hypot(80, 52);
+    stamp(skin, u, v, 108 * scale, 87 * scale, angle, .5, 44 / 87, 0x72ff72);
+    if (rank > 1) stamp(skin, u, v, 58 * scale, 47 * scale, angle + Math.PI, .5, 44 / 87);
+    return true;
+  }
   const patches = flanks[part];
-  if (!patches || marks.length < 8 || !(rank === 1 || rank === 2 || rank === 3)) return false;
+  if (!patches) return false;
   const name = `mount-destrier/blight-${rank}-horse-${key}`;
   const frame = frames(name);
   if (!frame) return false;
@@ -118,9 +141,6 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   // MU7 is one transparent cut with two islands of painted skin. Turn the
   // line between them along the thigh, not across the saddle. The rearing
   // cuts stand nearly upright already; never use the horse's ground anchor.
-  const rear = key.startsWith('rear-');
-  const start = rear ? 8 : key.startsWith('halt-') ? 6 : 0;
-  const pose = start + Number(key.slice(-1)) - 1;
   const offset = patches[2][pose];
   if (!offset) return false;
   if (part === 'ride-mount_war_wolf' && rank === 3) {
