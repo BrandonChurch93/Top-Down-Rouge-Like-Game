@@ -17,8 +17,7 @@
 // the first level ridden with no foe on the field to its first boss time, the rider's death, the Defeat.
 //  - with a purse that covers a thing the Defeat shows the line once, it names a thing the plan lets it name
 //    (a kind of upgrade or a starter gold buys), and that thing's BUY is live with the wallet as it stands;
-//  - whatever a Defeat shows, a line it shows names a thing whose BUY is live (so with the first defeat's own
-//    pay alone: none, or a thing that pay really covers);
+//  - the qualifying defeat's own pay covers the highlighted rank without selecting another row;
 //  - a death before the first boss time shows none; the save's second defeat shows none.
 // Which of several things the wallet covers is named is not held here (the lead's PICK of Dec 6: the first
 // the shop lists). No number of the game is typed: the boss time is the data's, the purse is the save's own
@@ -29,7 +28,9 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
-import { bossTimesS, nameInSentence } from '../../src/data/index';
+import { bossTimesS, nameInSentence, settingNumber } from '../../src/data/index';
+import { CONFIRM } from '../../src/ui/binders/buy_confirm';
+import { rankPrice, rowControl } from '../../src/ui/binders/upgrades';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { nameOf, words } from '../../src/ui/words';
@@ -136,11 +137,24 @@ describe('the first defeat\'s results point to what the gold can buy (LR58; exac
     });
   }
 
-  it('with the first defeat\'s own pay alone, a line the Defeat shows names a thing that pay covers', async () => {
-    const { core } = await firstDefeat(WINDOWS[0]!, false);
+  it('the first boss loss funds its suggested rank and opens directly on it, ready to buy and retry', async () => {
+    const { core, saves } = await firstDefeat(WINDOWS[0]!, false);
+    const wallet = saves.account().gold;
+    expect(wallet).toBe(settingNumber('first_defeat_least_gold'));
     const names = named(core);
-    expect(names.length).toBeLessThanOrEqual(1);
-    for (const name of names) buyIsLive(core, name);
+    expect(names).toHaveLength(1);
+    press(core, TO_UPGRADES);
+    const { selected } = core.view() as { selected: string };
+    expect(nameInSentence(words(rowControl(selected)))).toBe(names[0]);
+    press(core, BUY_RANK);
+    press(core, CONFIRM);
+    await settled(saves);
+    expect(saves.account().gold).toBe(wallet - rankPrice(selected, 1));
+    press(core, 'back');
+    press(core, RETRY);
+    press(core, RIDE_OUT);
+    expect(core.state()!.meta.start.permanentRanks[selected]).toBe(1);
+    expect(core.state()!.meta.start.defeatedBefore).toBe(true);
   });
 
   it('a death before the first boss time shows no line', async () => {
