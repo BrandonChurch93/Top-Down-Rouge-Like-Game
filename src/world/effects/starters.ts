@@ -270,7 +270,7 @@ export function arrowPose(item: WorldItem, f: NonNullable<ReturnType<FrameBook>>
     const lead = f.wL * k * .4 * f.ax;
     // A close hit can finish the lift before a full shaft clears the bow.
     // Keep its head at contact without extending the nock back through the mount.
-    if (item.look === 'longbow' && launch?.travel !== undefined && f.ax > 0) {
+    if ((item.look === 'longbow' || item.look === 'the_wild_hunt') && launch?.travel !== undefined && f.ax > 0) {
       width = Math.min(width, (launch.travel + lead * share) / f.ax);
     }
     let x = item.x + share * ((launch?.x ?? 0) + lead * Math.cos(rot));
