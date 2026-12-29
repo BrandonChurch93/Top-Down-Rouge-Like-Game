@@ -1088,12 +1088,18 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         const to = mapStep(controls, focus.on(screen, controls), intent.step);
         return to === undefined ? 'none' : core.act(to);
       }
-      // Ride Out is drawn below the starters but precedes them in the file. Keep Tab in list order.
+      // Enter each Loadout row on the equipped tile, not the last lock in file order. Tab keeps list order.
       if (screen.id === 'loadout' && !intent.tab && !intent.across) {
         const from = focus.on(screen, controls);
-        const starter = (core.view() as LoadoutView | undefined)?.starter;
-        const to = intent.step < 0 && from === RIDE_OUT && starter ? loadoutTile('starter', starter)
-          : intent.step > 0 && from?.startsWith('tile_starter_') ? RIDE_OUT : null;
+        const kit = core.view() as LoadoutView | undefined;
+        const up = intent.step < 0;
+        let to: string | null = null;
+        if (from?.startsWith('tile_starter_')) {
+          if (!up) to = RIDE_OUT;
+          else if (kit?.mount) to = loadoutTile('mount', kit.mount);
+        } else if (kit?.starter && (up ? from === RIDE_OUT : from?.startsWith('tile_mount_'))) {
+          to = loadoutTile('starter', kit.starter);
+        }
         if (to && has(to)) {
           focus.walk(controls, to);
           return 'screen';
