@@ -46,6 +46,17 @@ const reversalEdge: Readonly<Record<string, readonly [number, number, number, nu
   'p3-v5-tell-4': [13/110, 90/166, 14/110, 83/166, 23/110, 76/166],
 };
 
+export const VANE_PART = 'body-la1-castellan-vane';
+
+/** A missing attack may borrow a guard, never an unrelated attack or a fallen pose. */
+export function vaneGuard(frames: FrameBook, phase = 1): string | undefined {
+  for (const n of phase === 3 ? [3, 2, 1] : phase === 2 ? [2, 1, 3] : [1, 2, 3]) {
+    const key = `p${n}-guard-1`;
+    if (frames(`${VANE_PART}/${key}`)) return key;
+  }
+  return undefined;
+}
+
 /**
  * The lords that have painted keys: the id of the data (the item's look), the pack, the part, the land he is
  * the lord of. Each is named for the scene's form of a lord's body, `boss` (src/sim/boss/lords/frame.ts: the
@@ -55,7 +66,7 @@ export const LORDS: readonly { readonly id: string; readonly pack: string; reado
   // CASTELLAN VANE (game-plan/ENEMIES-lords.md l.48 to l.125; EN6). Packed once, as a group of land 1's pack
   // that LA1.10 alone names (the sheets' builder, T48). NOT THIS PAINTER'S: his pike wall (a solid of the
   // floors', assets-src/body-la1-castellan-vane-pikes/), his danger marks, the two Rammers he calls.
-  { id: 'enemy_la1_castellan_vane', pack: 'la1', part: 'body-la1-castellan-vane', land: 1 },
+  { id: 'enemy_la1_castellan_vane', pack: 'la1', part: VANE_PART, land: 1 },
 ];
 /** The form a lord's item carries. */
 export const LORD_FORM = 'boss';
@@ -276,7 +287,7 @@ export function lordPoseAt(body: LordBody, keys: KeysOf, at: LordMoment, now: nu
   // first key alone where `stateSince` is absent.
   const fromHit = (set: string, every: number, squash: number): LordPose => {
     const n = keys(set), since = at.stateSince ?? at.hitAt;
-    if (n <= 0) return guard;
+    if (n <= 0) return set === 'death' ? { frame: 'death-1', squash: 0, alpha: 0 } : guard;
     const k = since === undefined || every <= 0 ? 0 : Math.min(Math.max(Math.floor((now - since) / every), 0), n - 1);
     return { frame: `${set}-${k + 1}`, squash };
   };
@@ -339,28 +350,27 @@ const HALF = 1 / 2;
 /**
  * The painter of a lord: his contact shadow, the key of his moment, its outline frame over it, the flash of a
  * hit, as the painter of a regular lays them (regular.ts). It reads the item and the moment (`sink.now`) and
- * changes nothing; it keeps no memory but the count of each set's keys in its own book of frames.
+ * changes nothing. The number of visible keys can change while the same painter is in use.
  * He is drawn at his part's own size (the Lord's drawn length), whatever the item's radius.
  */
 export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
-  const counts = new Map<string, number>();
+  // The last two V5 wind-ups live on a separate sheet. Count only this
+  // pose's resident run so it can shrink on loss and grow again on retry.
   const keys: KeysOf = (set) => {
-    let n = counts.get(set);
-    if (n === undefined) {
-      n = 0;
-      while (frames(`${body.part}/${set}-${n + 1}`)) n++;
-      counts.set(set, n);
-    }
+    let n = 0;
+    while (frames(`${body.part}/${set}-${n + 1}`)) n++;
     return n;
   };
   return (item: WorldItem, sink: WorldSink): void => {
     const at = lordMomentOf(item), now = sink.now ?? 0;
     const pose = lordPoseAt(body, keys, at, now);
-    const name = `${body.part}/${pose.frame}`, f = frames(name);
-    if (!f) return;
     // a dead lord whose last key has faded out: nothing of him, no shadow, no box told
     if (pose.alpha !== undefined && pose.alpha <= 0) return;
+    const key = body.part === VANE_PART && pose.frame.endsWith('-guard-1') ? vaneGuard(frames, at.phase) : pose.frame;
+    if (!key) return;
+    const name = `${body.part}/${key}`, f = frames(name);
+    if (!f) return;
     // PICK (game-plan/ENEMIES-lords.md l.38 "the visible safe break", l.42 "A shield hatch and text cue signal
     // invulnerability in breaks"): a lord who is no target (his entrance, a break, his death) is drawn whole:
     // the keys of his gates and of his death are read there, and the HUD says the shield. A regular that is no
@@ -372,9 +382,9 @@ export function lordPainter(body: LordBody, frames: FrameBook): WorldPainter {
     // the height alone takes the breath, about the feet
     const w = f.wL * item.facing, h = f.hL * (1 + pose.squash);
     sink.picture(name, item.x, item.y, w, h, 0, WHITE, alpha, f.ax, f.ay);
-    const edgeName = `${body.part}/edge-${pose.frame}`, edge = frames(edgeName);
+    const edgeName = `${body.part}/edge-${key}`, edge = frames(edgeName);
     if (edge) sink.picture(edgeName, item.x, item.y, edge.wL * item.facing, edge.hL * (1 + pose.squash), 0, WHITE, alpha, edge.ax, edge.ay);
-    const hook = at.card === 'V5' && reversalEdge[pose.frame];
+    const hook = at.card === 'V5' && reversalEdge[key];
     if (hook) {
       const [u, v, midU, midV, endU, endV] = hook;
       const x = item.x + (midU - f.ax) * w, y = item.y + (midV - f.ay) * h;

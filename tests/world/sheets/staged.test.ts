@@ -880,6 +880,74 @@ async function turned(): Promise<{ door: WorldDoor; r: Ride }> {
   return { door, r };
 }
 
+describe('Keep bosses during partial graphics recovery', () => {
+  const vane = 'body-la1-castellan-vane';
+  const chief = 'body-la1-skull-banner-warchief';
+
+  // Evict only the sheets carrying the named frames. The mock engine, like
+  // the real one, keeps their textures alive across a failed re-download.
+  async function interrupted(...keys: string[]): Promise<WorldDoor> {
+    const door = await begun(WHOLE);
+    for (const name of keys) {
+      const file = BASE + PACK + '/' + json.sheets[json.frames[name]!.sheet]!.file;
+      const sheet = door.sheets(LEVEL).find(s => fileOf(s) === file)!;
+      const source = (sheet as unknown as Sheet).source;
+      source.resource = { of: file, close: () => {} };
+      source.update = vi.fn();
+      door.carded(sheet);
+    }
+    const online = globalThis.fetch;
+    vi.stubGlobal('fetch', async () => Response.error());
+    expect(await door.again()).toBe(false);
+    vi.stubGlobal('fetch', online);
+    for (const key of keys) expect(frameInfo(key)).toBeNull();
+    return door;
+  }
+
+  function pose(phase: number, state = '', card = '', deadAt?: number): string[] {
+    const item = Object.assign(blankItem(), LORD, { kind: 'enemy' as const, size: 1, picture: phase,
+      state, card, stateSince: 0, until: 100, deadAt });
+    const keys: string[] = [];
+    layItem(item, { now: 99, add: () => {}, picture: name => {
+      if (name.startsWith(vane + '/')) keys.push(name.slice(vane.length + 1));
+    } });
+    return keys;
+  }
+
+  it('retains the first two phases and the last visible V5 wind-up, then returns to the full tell', async () => {
+    const door = await interrupted(vane + '/p3-v5-tell-4');
+    expect(pose(1, 'tell', 'V1')).toEqual(['p1-v1-tell-4', 'edge-p1-v1-tell-4']);
+    expect(pose(2, 'tell', 'V3')).toEqual(['p2-v3-tell-4', 'edge-p2-v3-tell-4']);
+    expect(pose(3, 'tell', 'V5')).toEqual(['p3-v5-tell-2', 'edge-p3-v5-tell-2']);
+    expect(await door.again(() => {})).toBe(true);
+    expect(pose(3, 'tell', 'V5')).toEqual(['p3-v5-tell-4', 'edge-p3-v5-tell-4']);
+  });
+
+  it('uses an available guard for a missing phase without standing a dead Vane back up', async () => {
+    const door = await interrupted(vane + '/p1-guard-1');
+    expect(pose(1, 'entry')).toEqual(['p3-guard-1', 'edge-p3-guard-1']);
+    expect(pose(3, 'dying')).toEqual([]);
+    expect(pose(3, '', '', 99)).toEqual([]);
+    expect(await door.again(() => {})).toBe(true);
+    expect(pose(1, 'entry')).toEqual(['entry-1', 'edge-entry-1']);
+    expect(pose(3, '', '', 99)).toEqual(['death-6', 'edge-death-6']);
+  });
+
+  it('keeps the matching phase guard and Warchief body when only attack sheets are missing', async () => {
+    await interrupted(vane + '/p2-v3-strike-1', chief + '/roar-tell-3');
+    expect(pose(2, 'strike', 'V3')).toEqual(['p2-guard-1', 'edge-p2-guard-1']);
+    expect(pose(3, 'rest')).toEqual(['p2-guard-1', 'edge-p2-guard-1']);
+    expect(draw([lookOf(chief)])).toEqual([true]);
+  });
+
+  it('leaves the scene fallback available when no safe body remains', async () => {
+    const door = await interrupted(vane + '/p1-guard-1', vane + '/p3-guard-1', chief + '/rest-1');
+    expect(draw([LORD, lookOf(chief)])).toEqual([false, false]);
+    expect(await door.again(() => {})).toBe(true);
+    expect(draw([LORD, lookOf(chief)])).toEqual([true, true]);
+  });
+});
+
 describe('the stages of a level, read from the made data and the pack as it is committed', () => {
   it('stages LA1.10 alone: the two middle fights\' groups early, the lord\'s group late, the lord\'s hour and his warning by name', () => {
     expect(STAGED).toEqual([LEVEL]);

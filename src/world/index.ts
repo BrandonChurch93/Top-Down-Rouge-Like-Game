@@ -27,7 +27,8 @@ import { groupsOf, levelAfter, stagesOf } from './sheets/levels';
 import type { Shown, Stages } from './sheets/levels';
 import { ticksOf } from '../sim/contract/ticks';
 import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
-import { installBig } from './bodies/big/index';
+import { installBig, WARCHIEF_PART } from './bodies/big/index';
+import { VANE_PART, vaneGuard } from './bodies/lord';
 import { installBodies } from './bodies/index';
 import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
@@ -236,10 +237,12 @@ function restoreVisibility(here: Standing, slot: number, missing: ReadonlySet<nu
     if (visible && texture) textures.set(name, texture);
     else textures.delete(name);
   }
-  // A boss can span several sheets. Use the field cut or the scene's
-  // silhouette until all its poses are back. Don't start a second group load.
+  // A lost wind-up needn't hide a boss's other poses. Keep only painters
+  // that can use a safe resident key until the failed sheet comes back.
   if (!group) return;
-  const ready = !json.groups![group]!.sheets.some(i => missing.has(i));
+  const ready = !json.groups![group]!.sheets.some(i => missing.has(i))
+    || (group === VANE_PART && vaneGuard(frameInfo) !== undefined)
+    || (group === WARCHIEF_PART && frameInfo(`${group}/rest-1`) !== null);
   for (const l of here.groups.get(group) ?? []) {
     if (l.kind !== 'enemy') continue;
     if (ready) register(l.kind, l.look, l.form, l.painter);
