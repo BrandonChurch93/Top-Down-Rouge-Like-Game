@@ -693,6 +693,10 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  */
 export function shotFacts(item: WorldItem): QuarrelFacts | null {
   if (item.from !== undefined && item.flown !== undefined) {
+    // Sun-Fan S1: the horn bow's grip is 1 L above the feet and .30 L
+    // beyond the first swept centre. Settle onto each ray, not the rider.
+    if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1')
+      return { travelled: item.flown, way: item.angle, muzzle: { forward: .30, up: 1 } };
     // The reflected pair leaves a floor mark, not the raised bow.
     if (item.by === 'enemy_la5_frostbow_draugr' && item.look === 'capsule.Graze')
       return { travelled: item.flown, way: item.angle, muzzle: { forward: 0, up: 0 } };
