@@ -51,6 +51,11 @@ it('peaks both harmless Raise circles under the newborn Thralls among LA2.4 Thor
         expect(row.look).toBe('neutral');
         const rec = recorder();
         expect(layItem(row, rec.sink, undefined, false, state)).toBe(true);
+        const roots = rec.pictures.filter(p => p.frame.startsWith('arena-la2/rim_'));
+        expect(roots).toHaveLength(2);
+        for (const p of roots) {
+          expect(Math.hypot(p.x-row.x, p.y-row.y) + Math.hypot(p.sx,p.sy)/2).toBeLessThan(row.size);
+        }
         expect(new Set(rec.parts.map(p => p.colour))).toEqual(new Set([NEUTRAL.outer, NEUTRAL.inner]));
         const arc = rec.parts[0]!;
         return { centre: { x: row.x, y: row.y }, radius: Math.hypot(arc.x - row.x, arc.y - row.y), angle: arc.rot };

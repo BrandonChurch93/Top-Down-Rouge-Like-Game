@@ -1,4 +1,25 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+import { SPOT } from './numbers';
+
+// EN13-2: the two torn ends of a root meet under each coming Thrall.
+// The neutral rim still owns the full tell and its release peak.
+export function hexerRoots(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+  const radius = r * (1 - (1 - SPOT.close) * t);
+  // Pictures bypass shape cuts. Never put a root past a wall.
+  if (!frameInfo('arena-la2/rim_0') || cutting(sink, x, y, radius)) {
+    callLA2(sink, x, y, radius, t);
+    return;
+  }
+  const angle = t * SPOT.turn * 2 * Math.PI;
+  const d = (.38 - .18*t) * radius;
+  for (const side of [-1, 1]) {
+    const key = side < 0 ? 'arena-la2/rim_0' : 'arena-la2/rim_3';
+    sink.picture(key, x + side*d*Math.cos(angle), y + side*d*Math.sin(angle),
+      radius*.57, radius*.76, angle - side*Math.PI/2, 0xffe2b4, .85, .5, .5);
+  }
+}
 
 // Briar Ring Call: two dry roots stay planted at the outside while their
 // pale ends curl down into the spot. The caller owns the broken spawn rim.

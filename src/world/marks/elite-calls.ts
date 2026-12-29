@@ -1,6 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { callLA1 } from './call-la1';
-import { callLA2 } from './call-la2';
+import { callLA2, hexerRoots } from './call-la2';
 import { callLA3 } from './call-la3';
 import { callLA5 } from './call-la5';
 import { callLA6 } from './call-la6';
@@ -39,6 +39,7 @@ function gateSeal(sink: WorldSink, x: number, y: number, r: number, t: number): 
 /** Each spot is a separate accepted landing, not the caster's area of effect. */
 export function eliteCall(it: WorldItem, sink: WorldSink): void {
   if (it.form !== 'tell' || it.mark !== 'spot') return;
+  if (it.state === 'hexerRaise') return hexerRoots(sink, it.x, it.y, it.size, it.flags & REDUCE_MOTION_BIT ? .5 : it.t);
   if (it.state === 'gateRaise') gateSeal(sink, it.x, it.y, it.size, it.flags & REDUCE_MOTION_BIT ? 1 : it.t);
   else if (it.card) calls.get(it.card)?.(sink, it.x, it.y, it.size, it.flags & REDUCE_MOTION_BIT ? .5 : it.t);
 }

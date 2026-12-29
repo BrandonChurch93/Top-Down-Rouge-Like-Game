@@ -9031,8 +9031,12 @@ export class SceneModel {
       // neutral mark the marks' painter draws in toward its centre. To undo: this one line.
       spawn = printed !== null && printed.kind === SPAWN_MARK && h.owner === 'boss' && s.kind === 'circle';
       if (spawn) it.look = ENTRY_MARK_LOOK;
-      else if (printed?.kind === SPAWN_MARK && h.owner === 'enemies' && h.phase === 'tell' &&
-          ownerOf(enemies, h.ownerId)?.body === 'enemy_la8_gate_prelate') it.state = 'gateRaise';
+      else if (printed?.kind === SPAWN_MARK && h.owner === 'enemies' && h.phase === 'tell') {
+        const caster = ownerOf(enemies, h.ownerId);
+        if (caster?.body === 'enemy_la8_gate_prelate') it.state = 'gateRaise';
+        else if (caster?.body === 'enemy_la2_coven_hexer' && caster.form === 'regular' && h.attack === 'Raise')
+          it.state = 'hexerRaise';
+      }
       // The War Banner's outline (rally-outline.ts; kit/REQUESTS.md R129, the mapper's row O1315): the look
       // of its own and the shape word of the level's land, where a painter answers the look. Its place among
       // the marks is the hazard's (underMarks: under every other); every other field is as on any mark.
