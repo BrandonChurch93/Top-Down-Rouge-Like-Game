@@ -1,16 +1,36 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT, SHOCK_TICKS, SPENT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
+const crown = 'field-la5/enemy_la5_the_winter_sovereign_phase3_strike';
+
 // EN25: dark shoulders, a cold blue face and a narrow snow-lit facet.
-export function diamond(sink: WorldSink, x: number, y: number, angle: number, long: number, wide: number): void {
+export function diamond(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number,
+  long: number, wide: number, liveCrown = false): void {
   const u = Math.cos(angle), v = Math.sin(angle);
   const rider = sink.riderBox?.();
   if (rider) {
     const dx = Math.max(Math.abs(u) * long, Math.abs(v) * wide);
     const dy = Math.max(Math.abs(v) * long, Math.abs(u) * wide);
     if (x + dx >= rider.x0 && x - dx <= rider.x1 && y + dy >= rider.y0 && y - dy <= rider.y1) return;
+  }
+  // Only the central floating crystal, (181,23)..(201,82). Its diagonal
+  // fits the jewel circle and its short axis stays inside the rail inset.
+  const art = liveCrown && sink.part && !cutting(sink, x, y, long) && frameInfo(crown);
+  if (sink.part && art && art.w === 320 && art.h === 272) {
+    const px = Math.min(2*long/Math.hypot(20,59), 2*wide/20);
+    const hw = 10*px, hh = 29.5*px;
+    if (rider) {
+      const dx = Math.abs(u)*hh + Math.abs(v)*hw, dy = Math.abs(v)*hh + Math.abs(u)*hw;
+      if (x + dx >= rider.x0 && x - dx <= rider.x1 && y + dy >= rider.y0 && y - dy <= rider.y1) return;
+    }
+    sink.part(crown, x, y, art.w*px, art.h*px, angle + Math.PI/2, 0xffffff, 1,
+      191/art.w, 52.5/art.h, false, x-hw, y-hh, x+hw, y+hh);
+    return;
   }
   function facet(side: number, scale: number, shift: number, colour: number): void {
     const along = side * scale * long / 2, across = shift * wide;
@@ -44,7 +64,7 @@ export function rimeRails(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
     const a = card.dir + side * card.half;
     const u = Math.cos(a), v = Math.sin(a);
     diamond(sink, card.x + radius * u + side * inset * v, card.y + radius * v - side * inset * u,
-      a + Math.PI, length, wide);
+      a + Math.PI, length, wide, it.form === 'live' && it.card === 'F7');
   }
 }
 
@@ -65,6 +85,8 @@ export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pa
   // The rules hand over one live sector at a time. A circle enclosing
   // each jewel fits between both arcs and stops short of both wedge rays.
   if (it.card !== 'F7' || card.kind !== 'wedge' || !(card.hole > 0 && card.half > 0 && card.half < Math.PI)) return;
+  if (sink.now !== undefined && ((it.liveAt !== undefined && sink.now < it.liveAt) ||
+      (it.endAt !== undefined && sink.now >= it.endAt))) return;
   const radius = (card.r + card.hole) / 2;
   const inset = w.surround + Math.max(0, w.dark + w.pale - n.outsetL);
   const size = Math.min(.46, (card.r - card.hole) * .25);
@@ -93,11 +115,11 @@ export function diamondsStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pa
         const offset = side * length * (.22 + .35 * collapse);
         const shard = length * (.68 - .36 * collapse);
         diamond(sink, x - offset * Math.sin(angle), y + offset * Math.cos(angle),
-          angle + Math.PI + side * collapse, shard, shard * .38);
+          angle + Math.PI + side * collapse, shard, shard * .38, true);
       }
     } else {
       const height = length * (1 - .72 * collapse);
-      diamond(sink, x, y, angle + Math.PI, height, height * .53);
+      diamond(sink, x, y, angle + Math.PI, height, height * .53, true);
     }
   }
 }

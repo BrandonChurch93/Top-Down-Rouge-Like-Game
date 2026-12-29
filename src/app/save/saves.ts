@@ -217,6 +217,8 @@ export interface Saves {
   /** Test the store, load the settings and the account, and say whether a ride can be taken up. Before the first frame (exact-rules l.141, I1). */
   open(): Promise<Opened>;
   status(): SaveStatus;
+  /** Memory may still be ahead of a healthy store. This never starts a save. */
+  hasPendingWrites(): boolean;
   local(): LocalAccount;
   /** The account as it stands in memory. Read it; change it through changeAccount only. */
   account(): Readonly<Account>;
@@ -1435,6 +1437,8 @@ export function createSaves(options: SavesOptions): Saves {
   return {
     open: () => queued(() => load()),
     status: () => (returning ? 'cannotSave' : status),
+    hasPendingWrites: () => accountDirty || accountWrite !== null || runPending !== null ||
+      runClearPending || rideBusy || devicePending,
     local: () => local,
     account: () => account,
 

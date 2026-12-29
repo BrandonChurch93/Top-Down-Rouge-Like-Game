@@ -105,6 +105,32 @@ describe('O2973, the save\'s half: the ended ride is kept until the result is le
     expect(next.saves.result()!.state, 'the state handed is the caller\'s own').not.toBe(result!.state);
   });
 
+  it.each(['account', 'result'])('keeps reload waiting for the %s write even when status still says saved', async step => {
+    const store = lastingStore(), door = haltingDoor(store.door());
+    const saves = createSaves({ door, rules });
+    await saves.open();
+    const sim = newRide();
+    await saves.beginRun(sim.saved());
+    expect(saves.hasPendingWrites()).toBe(false);
+    const stalled = door.stallAt(key => key.startsWith(RIDE_KEY) === (step === 'result'));
+    const settled = saves.settle(ended(fall(sim)));
+    await within(stalled);
+    try {
+      expect(saves.status()).toBe('saved');
+      expect(saves.hasRun()).toBe(false);
+      expect(saves.result()).not.toBeNull();
+      expect(saves.hasPendingWrites()).toBe(true);
+    } finally {
+      door.go();
+    }
+    const { receipt } = await within(settled);
+    expect(saves.hasPendingWrites()).toBe(false);
+    const next = await again(store.door());
+    expect(next.saves.result()?.runId).toBe(receipt.run_id);
+    expect(next.saves.account().gold).toBe(receipt.gold);
+    expect(Object.keys(next.saves.account().receipts)).toEqual([receipt.run_id]);
+  });
+
   it('the ended record is written in the same commit pass as the receipt: the account first, then the one record, and no change more than a settlement of before made', async () => {
     const before = lastingStore(), now = lastingStore();
     const made = async (store: ReturnType<typeof lastingStore>, how: (state: State) => Settlement): Promise<string[]> => {

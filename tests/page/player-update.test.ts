@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { playerUpdate } from '../../tools/local-play/player-update.mjs';
+import { playerUpdate, updatePhase } from '../../tools/local-play/player-update.mjs';
 import { screenRequests } from '../../tools/local-play/screen-requests.mjs';
 
 function setup() {
@@ -18,10 +18,13 @@ function setup() {
       addEventListener(type: string, click: () => void) { Object.assign(this, { [type]: click }); },
     }),
   });
-  const idle = vi.fn(() => true);
+  const state = vi.fn((): { run: { end: { route: string } | null } } | null | undefined => null);
+  const saves = {
+    status: vi.fn(() => 'saved'), hasRun: vi.fn(() => false), hasPendingWrites: vi.fn(() => false),
+  };
   const unsaved = vi.fn((): string | null => null), give = vi.fn();
-  const check = playerUpdate('{"first":{"assets/game-old.js":33}}', idle, unsaved, give);
-  return { fetch, reload, nodes, idle, check, unsaved, give };
+  const check = playerUpdate('{"first":{"assets/game-old.js":33}}', () => updatePhase(state(), saves), unsaved, give);
+  return { fetch, reload, nodes, state, saves, check, unsaved, give };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -57,7 +60,7 @@ it('warns a cleared player at title and offers the latest campaign export before
 });
 
 it('never applies a discard decision to a different campaign or an active ride', async () => {
-  const { nodes, reload, check, idle, unsaved } = setup();
+  const { nodes, reload, check, state, unsaved } = setup();
   await check();
   const [message, button, , backup, discard] = nodes[0].children;
   unsaved.mockReturnValue('first');
@@ -68,20 +71,20 @@ it('never applies a discard decision to a different campaign or an active ride',
   expect(discard.hidden).toBe(true);
   expect(reload).not.toHaveBeenCalled();
   button.click!();
-  idle.mockReturnValue(false);
+  state.mockReturnValue({ run: { end: null } });
   discard.click!();
   expect(discard.hidden).toBe(true);
   expect(backup.hidden).toBe(false);
   expect(message.textContent).toContain('Finish your ride');
   expect(reload).not.toHaveBeenCalled();
-  idle.mockReturnValue(true);
+  state.mockReturnValue(null);
   unsaved.mockReturnValue(null);
   button.click!();
   expect(reload).toHaveBeenCalledOnce();
 });
 
 it('offers a same-page reload after an old Ride import fails, never automatically or over a live ride', async () => {
-  const { fetch, nodes, reload, idle, check } = setup();
+  const { fetch, nodes, reload, state, check } = setup();
   const fail = () => Promise.reject(new Error('old chunk missing'));
   const request = screenRequests(check)('./map_ride-old.js', fail);
   await expect(request(fail)).rejects.toThrow('old chunk missing');
@@ -92,13 +95,73 @@ it('offers a same-page reload after an old Ride import fails, never automaticall
   expect(reload).not.toHaveBeenCalled();
   const [message, button] = nodes[0].children;
   expect(button.textContent).toBe('Reload game');
-  idle.mockReturnValue(false);
+  state.mockReturnValue({ run: { end: null } });
   button.click!();
   expect(message.textContent).toContain('Save and Leave');
   expect(reload).not.toHaveBeenCalled();
-  idle.mockReturnValue(true);
+  state.mockReturnValue(null);
   button.click!();
   expect(reload).toHaveBeenCalledTimes(1);
+});
+
+it.each(['clear', 'death'])('offers a manual reload only after the %s result is saved', async route => {
+  const { nodes, reload, state, saves, check } = setup();
+  state.mockReturnValue({ run: { end: { route } } });
+  saves.hasRun.mockReturnValue(true);
+  await check();
+  const [message, button] = nodes[0].children;
+  button.click!();
+  saves.hasRun.mockReturnValue(false);
+  saves.hasPendingWrites.mockReturnValue(true);
+  button.click!();
+  expect(message.textContent).toContain('Saving');
+  expect(reload).not.toHaveBeenCalled();
+  saves.hasPendingWrites.mockReturnValue(false);
+  button.click!();
+  expect(message.textContent).toContain('ride has ended');
+  expect(message.textContent).not.toMatch(/Save and Leave|Resume/);
+  expect(reload).toHaveBeenCalledOnce();
+});
+
+it('guards startup, the pre-result fly-in and every exit other than Victory or Defeat', async () => {
+  const { nodes, reload, state, saves, check } = setup();
+  state.mockReturnValue(undefined);
+  await check();
+  const [, button] = nodes[0].children;
+  button.click!();
+  for (const route of [null, 'restart', 'leave', 'endRun']) {
+    state.mockReturnValue({ run: { end: route === null ? null : { route } } });
+    button.click!();
+  }
+  state.mockReturnValue(null);
+  saves.hasPendingWrites.mockReturnValue(true);
+  button.click!();
+  expect(reload).not.toHaveBeenCalled();
+  saves.hasPendingWrites.mockReturnValue(false);
+  saves.hasRun.mockReturnValue(true); // A saved ride on Title is not live.
+  button.click!();
+  expect(reload).toHaveBeenCalledOnce();
+});
+
+it('keeps export available on a refused result and binds consent to the same code and phase', async () => {
+  const { nodes, reload, state, saves, unsaved, give, check } = setup();
+  saves.status.mockReturnValue('cannotSave');
+  saves.hasPendingWrites.mockReturnValue(true);
+  state.mockReturnValue({ run: { end: { route: 'clear' } } });
+  unsaved.mockReturnValue('unbanked');
+  await check();
+  const [message, button, , backup, discard] = nodes[0].children;
+  expect(message.textContent).toContain('lose unsaved progress');
+  backup.click!();
+  expect(give).toHaveBeenCalledWith('unbanked');
+  button.click!();
+  expect(discard.hidden).toBe(false);
+  state.mockReturnValue(null);
+  discard.click!();
+  expect(reload).not.toHaveBeenCalled();
+  button.click!();
+  discard.click!();
+  expect(reload).toHaveBeenCalledOnce();
 });
 
 it('leaves normal retry alone when offline, unrecognised, or still on the same game', async () => {
