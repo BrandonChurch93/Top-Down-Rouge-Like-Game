@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { bootList, ridePictureBytes, scripts } from './pipeline/art/boot-list.mjs';
 import { layoutPacking } from './pipeline/art/layout-packing.mjs';
@@ -11,6 +11,22 @@ import { playerPlans } from './tools/local-play/player-plans.mjs';
 import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
+
+// Only inline the dedicated, tiny arrow sheet. A future combined atlas
+// should go through the ordinary loader, not inflate the game script.
+function openingArrow() {
+  const { sheets } = JSON.parse(readFileSync(at('public/assets/common/pack.json'), 'utf8')) as {
+    sheets: { group?: string; file: string }[];
+  };
+  const sheet = sheets.find(s => s.group === 'fx-longbow');
+  if (!sheet) return null;
+  // Offline ZIPs can stream images from Git outside a sparse checkout.
+  const file = at('public/assets/common/' + sheet.file);
+  if (!existsSync(file)) return null;
+  const bytes = readFileSync(file);
+  if (bytes.length > 4096) return null;
+  return { sha256: createHash('sha256').update(bytes).digest('hex'), data: bytes.toString('base64') };
+}
 
 // The config is validated when Vite starts (build, dev server and tests alike), and the page gets
 // only the part of it that it needs. A fault stops the start with every fault listed.
@@ -58,6 +74,7 @@ function showcaseConfig(): Plugin {
 export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
+  define: { __OPENING_ARROW__: JSON.stringify(openingArrow()) },
   plugins: [showcaseConfig(), bootList(), layoutPacking(), {
     // The local launcher already registers this check. Keep the full
     // registry in dev and tests; only ship tables the web graph reads.

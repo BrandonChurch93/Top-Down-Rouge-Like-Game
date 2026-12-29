@@ -497,13 +497,17 @@ function sight(kind: WorldKind, look: string, form: string): void {
   if (here && liveLine(here, o.group)) return;
   if (stagings.get(o.pack)?.keeping.has(o.group)) return;
   if (here?.opening?.tick === 0 && LATER_KEEP.includes(o.group)) return;
+  // A broken staged sheet can strand a short Keep fight on its compact
+  // poses for 1024 sightings. Retry once on sight while still in the early
+  // stage. A second failure doubles wait and restores normal backoff.
+  const st = here ? stagingOf(here) : null;
+  const repair = o.wait === ASK_AGAIN_AFTER && st && !st.last && st.leaving.has(o.group);
   o.seen += 1;
-  if (o.seen <= o.wait) return;
+  if (!repair && o.seen <= o.wait) return;
   if (o.wait === 0) late.push(`${o.pack}/${o.group}`);
   // NO PICTURE EVER MISSING (the lead's row (e) of Dec 7, 2026, 11:33 PM MT): a body of a staged group that
   // is asked for while its group is not there is asked for at once, and its sheets are sent as soon as they
   // stand, whatever the field does
-  const st = here ? stagingOf(here) : null;
   if (st !== null && (st.plan.early.includes(o.group) || st.plan.late.includes(o.group))) st.atOnce.add(o.group);
   ask(o);
 }

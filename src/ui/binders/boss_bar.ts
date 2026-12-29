@@ -63,6 +63,27 @@ function followFill(mark: LayoutElement | null, sample: number | undefined, now:
   const [x, y, width, height] = mark.box as [number, number, number, number];
   mark.box = [x, y, (width * now) / sample, height];
 }
+// The compositor reads a repeating gradient as its first solid colour.
+// Expand the Guarded plate's light stripes into hard stops on one sweep
+// across the held fill, leaving the red health visible between stripes.
+function guardedHatch(mark: LayoutElement | null): void {
+  if (!mark?.box || mark.hidden || !mark.fill) return;
+  const pattern = /^repeating-linear-gradient\(120deg, (rgba\([^)]+\)) 0 ([\d.]+)px, (rgba\([^)]+\)) \2px ([\d.]+)px\)$/.exec(mark.fill);
+  if (!pattern) return;
+  const [, light, stripe, clear, spacing] = pattern;
+  // Project the rectangle onto the 120-degree gradient axis.
+  const span = (Math.sqrt(3) * mark.box[2]! + mark.box[3]!) / 2;
+  const step = Number(spacing), width = Number(stripe);
+  if (!(span > 0 && step > width && width > 0)) return;
+  const at = (x: number) => ' ' + Math.min(100, 100 * x / span).toFixed(4) + '%';
+  const stops: string[] = [];
+  for (let x = 0; x < span; x += step) {
+    const end = at(x + width);
+    stops.push(light + at(x), light + end, clear + end, clear + at(x + step));
+  }
+  mark.fill = 'linear-gradient(120deg, ' + stops.join(', ') + ')';
+}
+
 /** The name over the bar and the clear's words (game-plan/GAME-PLAN-text.md l.199), by their keys. */
 const NAME_KEY = 'run.boss.bar_name';
 const CLEAR_KEY = 'run.boss.stage_clear';
@@ -142,7 +163,9 @@ export const bind: Binder = (elements, { state, ui, file }) => {
   // A lord's: the phase he is in of his phases (game-plan/SCREENS-run.md l.974, `run.boss.phase`), and in his
   // break the hatch over the fill he holds (l.989: "a steady hatch over the held health fill").
   setVars(elements, 'run.boss.phase', { phase: state.boss?.phase ?? 1, phases: phasesOf(state.boss, fight) });
-  followFill(startsWith(elements, 'Guarded hatch'), sample, health);
+  const hatch = startsWith(elements, 'Guarded hatch');
+  followFill(hatch, sample, health);
+  if (file.shape === 'upright_phone') guardedHatch(hatch);
   // A Runner's: what is left of its escape clock (l.975; BossFight.escapeLeft, the ticks left of
   // runner.escape_s), running or paused, and on the paused clock the hatch to the fill's end.
   // Before the Runner's role has said a clock (its entry) the clock stands whole (src/ui/flow.ts, standingBar, the PICK).
