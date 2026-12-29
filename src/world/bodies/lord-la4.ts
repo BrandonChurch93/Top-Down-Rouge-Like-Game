@@ -3,7 +3,7 @@ import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { lineNumber } from './plan';
-import { doorTurn } from './pharaoh-attack';
+import { doorTurn, sightIgnition } from './pharaoh-attack';
 
 const pharaoh = 'enemy_la4_pharaoh_of_dust';
 const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
@@ -31,13 +31,14 @@ export function lordBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const phase = item.picture ?? 1;
   const base = 'field-la4/' + pharaoh + (phase === 1 ? '' : '_phase' + phase);
   const tell = state === 'tell', recovery = state === 'recover' || state === 'recovery';
+  const uprightSight = card === 'D1' && phase === 1 && key === base && (tell || state === 'strike');
   const protectedPose = state === 'entry' || state === 'break';
   if (protectedPose) {
     if (!(item.flags & FLAG.untargetable) || card || key !== base || item.heldSince !== undefined ||
       (state === 'entry' ? phase !== 1 : phase !== 2 && phase !== 3)) return;
   } else {
     if (item.flags & FLAG.untargetable || (!tell && !recovery && state !== 'strike')) return;
-    if (recovery ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
+    if (!uprightSight && (recovery ? key !== base && key !== base + '_strike' : key !== base + '_' + state)) return;
   }
   const t = sink.now - stateSince, span = until - stateSince, p = t / span;
   const load = ease(p * 1.4), arc = Math.sin(Math.PI * p), settle = 1 - ease(p);
@@ -64,6 +65,13 @@ export function lordBendLA4(item: WorldItem, sink: WorldSink, key: string,
       x = .14 - .27 * rise + .17 * turn - .04 * rest;
       y = .095 - .16 * rise + .035 * turn + .03 * rest;
     }
+  } else if (uprightSight) {
+    // Lift both stones together, holding the mask still through the dark
+    // part of the strike. Recoil starts on the beam key, not the pose swap.
+    const fire = tell ? 0 : ease((t - sightIgnition) / (span - sightIgnition));
+    from = .24; to = .58;
+    x = 0;
+    y = -.1 * (tell ? load : 1 - fire) - .065 * Math.sin(Math.PI * fire);
   } else if (card === 'D2' && phase === 1) {
     x = tell ? -.09 * arc + .095 * ease((p - .63) * 3) : recovery ? -.07 * arc : .14 * settle;
     y = tell ? -.105 * load + .045 * p : recovery ? .08 * settle : -.055 * arc + .085 * p;

@@ -11,6 +11,7 @@ const LAST_DOOR = 'D7. Pillars of the Last Door, Pharaoh of Dust';
 const firstOff = ticksOf(lordNumber(LAST_DOOR, 'firstEnd_s'));
 const secondOn = ticksOf(lordNumber(LAST_DOOR, 'secondAt_s'));
 const SIGHT = 'D1. Twin Pillar Sight, Pharaoh of Dust';
+export const sightIgnition = ticksOf(enemyCardNumber(SIGHT, 'Keys', 'time_s'));
 const breathe = lineNumber('lord_open_key_2_pct') / 100;
 const guard = lineNumber('lord_open_guard_pct') / 100;
 const INK = 0x211619, BRASS = 0xc58842, SUN = 0xffe4a1, TILE = 0x237876;
@@ -125,8 +126,9 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   const crossed = it.card === 'D5';
   if ((!door && !crossed && it.card !== 'D1') || (!tell && it.state !== 'strike')) return;
   const phase = key.includes('_phase3') ? 2 : key.includes('_phase2') ? 1 : 0;
-  const standing = (door || crossed) && it.picture === 3 &&
-    (key === 'field-la4/' + it.look || key === 'field-la4/' + it.look + '_phase3');
+  const standing = it.card === 'D1'
+    ? (it.picture ?? 1) === 1 && key === 'field-la4/' + it.look
+    : it.picture === 3 && (key === 'field-la4/' + it.look || key === 'field-la4/' + it.look + '_phase3');
   if (!standing && ((door || crossed) !== (phase === 2) || !key.endsWith(tell ? '_tell' : '_strike'))) return;
   const elapsed = (sink.now ?? it.stateSince) - it.stateSince;
   const span = it.until - it.stateSince;
@@ -136,8 +138,7 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   let slide = ease((t - .1) / .65), axis = it.angle, lit = false, bands = 0;
   if (!tell && !crossed) {
     const first = door ? firstOff : 0;
-    const lock = door ? secondOn
-      : ticksOf(enemyCardNumber(SIGHT, 'Keys', 'time_s'));
+    const lock = door ? secondOn : sightIgnition;
     const second = elapsed >= lock;
     lit = second || (door && elapsed < first);
     if (door) {
@@ -167,7 +168,7 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
     }
     const dx = ((u + (tipX - u) * slide) / 285 - .5) * w;
     const dy = ((v + (tipY - v) * slide) / 320 - 1) * h;
-    const lift = (door || crossed) && bend && bend.from !== bend.to
+    const lift = (standing || door || crossed) && bend && bend.from !== bend.to
       ? Math.max(0, Math.min(1, (dy - bend.from) / (bend.to - bend.from))) : 0;
     const px = x + c * dx - s * dy + lift * (bend?.dx ?? 0);
     const py = y + s * dx + c * dy + lift * (bend?.dy ?? 0);
