@@ -1,6 +1,11 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { proseNumber } from '../../data/views';
+import { ticksOf } from '../../sim/contract/ticks';
+import { lineNumber } from '../bodies/plan';
 import { frameInfo, lay } from '../sheets/pack';
+import { FLAG } from '../sheets/words';
+
+const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
 
 // Missing stretches of each course leave a diagonal drift through the
 // middle. The flags have sand in their chipped joints, no standing faces.
@@ -24,6 +29,23 @@ export function pharaohCourt(item: WorldItem, sink: WorldSink, ring: NonNullable
   for (const [i, j, cut] of [[-.48, .24, 1], [.06, .02, 0], [.47, -.19, 2]] as const) {
     const u = x + i*r, v = y + j*r;
     if (visible(u, v, 3)) lay(sink, 'floor-la4/wind_' + cut, u, v, scale, false, -.38, 0xffffff, .8);
+  }
+
+  // Gate II: the turning caps catch the court's inlay on the third key.
+  // Short, unfilled gold cuts, never a preview of D5's rider-relative lock.
+  if (item.picture === 3 && item.state === 'break' && item.stateSince !== undefined && sink.now !== undefined) {
+    const age = sink.now - item.stateSince;
+    const light = item.flags & FLAG.reduceMotion ? 1 : Math.min(1, (age - gateKey) / gateKey);
+    if (age >= gateKey) for (let i = 0; i < 4; i++) {
+      const a = Math.PI * (.25 + i * .5), c = Math.cos(a), s = Math.sin(a);
+      const length = 2.6 * scale * light;
+      const u = x + c * length / 2, v = y + s * length / 2;
+      sink.add('box', u, v, length, .085, a, 0x744023, .74 * light);
+      sink.add('box', u, v, length, .038, a, 0xffedac, light);
+      const tx = x + c * length, ty = y + s * length;
+      sink.add('diamond', tx, ty, .34, .21, a, 0x744023, .85 * light);
+      sink.add('diamond', tx, ty, .25, .13, a, 0xffda88, light);
+    }
   }
 
   const key = 'props-la4/long';
