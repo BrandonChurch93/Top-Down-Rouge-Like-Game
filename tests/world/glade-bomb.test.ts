@@ -6,7 +6,9 @@ import { fieldPainter } from '../../src/world/bodies/field-motion';
 import { drop, hold } from '../../src/world/sheets/pack';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { trampleTheBuds } from '../../src/sim/boss/bombardier-la7';
-import { gladeBomb } from '../../src/world/glade-bomb';
+import { gladeBomb, lowerGreatCap } from '../../src/world/glade-bomb';
+import { recoilChart } from '../../src/scenes/level/recoil';
+import { FLAG } from '../../src/world/sheets/words';
 import { SPORE_BUD } from '../../src/world/spore-buds';
 import { roleFixture, until } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
@@ -76,6 +78,55 @@ it('keeps Duchess payloads on their lob, roll and set anchors without claiming t
     }
   }
 }, 15000);
+
+it('keeps the painted skirt cut on the rolling front, planted caps and bursting pieces', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const { state, kit } = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', true, 7);
+  const { sink } = recorder();
+  const art: { x: number; y: number; width: number; angle: number; radius: number }[] = [];
+  sink.picture = (key, x, y, w, h, angle, tint, _alpha, ax, ay, _add, _cut, bend) => {
+    if (tint !== 0xffffff) return;
+    expect(key).toBe('field-la7/enemy_la7_spore_duchess');
+    const mesh = recoilChart(bend!, w, h, angle, ax!, ay!);
+    expect(mesh.indices.length).toBeGreaterThan(0);
+    let radius = 0;
+    for (let i = 0; i < mesh.positions.length; i += 2) {
+      radius = Math.max(radius, Math.hypot(mesh.positions[i]!, mesh.positions[i+1]!));
+      expect(mesh.uvs[i+1]! * 320).toBeGreaterThan(170);
+      expect(mesh.uvs[i+1]! * 320).toBeLessThan(230);
+    }
+    art.push({ x, y, width: w, angle, radius });
+  };
+  const draw = (look: string, size: number, t: number) => {
+    art.length = 0;
+    gladeBomb(state, item('burst', { look, size, x: 3, y: 2, angle: 0, flown: size, t }), sink);
+    return art.slice();
+  };
+  const r = kit.roll.wideL / 2;
+  const roll = draw('keg_roll', r, .5)[0]!;
+  expect(roll.x + r).toBeCloseTo(3);
+  expect(roll.angle).toBeCloseTo(1);
+  expect(roll.radius).toBeCloseTo(r);
+  const cap = draw('keg_set', kit.ring.radiusL, 0)[0]!;
+  const swollen = draw('keg_set', kit.ring.radiusL, .9)[0]!;
+  expect(swollen.x).toBe(cap.x);
+  expect(swollen.radius).toBeGreaterThan(cap.radius);
+  const pair = draw('great_barrel', kit.barrel.radiusL, .5);
+  expect(pair).toHaveLength(2);
+  art.length = 0;
+  // Reduced motion places the carried crown directly at its final anchor.
+  lowerGreatCap(item('enemy', { stateSince: 0, until: 90, flags: FLAG.reduceMotion }), sink, 0, 3, 2, 1, 1);
+  expect(art[0]!.width).toBeCloseTo(pair[1]!.width);
+  expect(art[0]!.y).toBeCloseTo(pair[1]!.y);
+  for (const look of ['keg_blast', 'great_burst']) {
+    const pieces = draw(look, 1, .85);
+    expect(pieces.length).toBeGreaterThan(0);
+    for (const p of pieces) expect(Math.hypot(p.x-3, p.y-2) + p.radius).toBeLessThan(1);
+    expect(draw(look, 1, 1)).toHaveLength(0);
+  }
+});
 
 it('lights the three Great Cap fissures at the stronger Duchess’s actual fuse ticks', () => {
   const f = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', true, 7);

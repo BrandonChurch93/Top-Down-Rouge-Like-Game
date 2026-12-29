@@ -8,46 +8,54 @@ import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
-const ink = 0x100e12, iron = 0x463439, brass = 0xbf7841, slag = 0xb43613, orange = 0xff7920, core = 0xffedac;
+const ink = 0x100e12, orange = 0xff7920, core = 0xffedac;
+const wardens = 'field-la6/enemy_la6_twin_forge_wardens_';
 
-/** A caged shot with the round furnace mouth of the Cannon Warden. */
-function shell(sink: WorldSink, x: number, y: number, r: number, a: number) {
-  sink.add('disc', x, y, r, r, 0, ink, 1);
-  sink.add('disc', x, y, .89*r, .89*r, 0, iron, 1);
-  sink.add('disc', x, y, .75*r, .75*r, 0, brass, 1);
-  sink.add('disc', x, y, .63*r, .63*r, 0, ink, 1);
-  sink.add('disc', x, y, .53*r, .53*r, 0, orange, 1);
-  sink.add('disc', x, y, .36*r, .36*r, 0, core, 1);
-  for (const offset of [-.22*r, .22*r]) {
-    sink.add('box', x + offset*Math.cos(a), y + offset*Math.sin(a), .16*r, 1.2*r, a, ink, 1);
+// EN26, 320×247 packed cuts. Trace each row between its two painted
+// edges and map it onto the prop, excluding the bearer and hammer haft.
+function metal(rows: readonly [number, number, number, number, number][]) {
+  const points = [];
+  for (const [left, right, y, inset, depth] of rows) {
+    const v = y / 247;
+    points.push({ u: left/320, v, du: inset - left/320, dv: depth - v },
+      { u: right/320, v, du: 1 - inset - right/320, dv: depth - v });
   }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 2, points } };
 }
 
-/** A low split vent on each Bo3 spot, or a deep iron pot with three
- * successive fuses when the scene supplies the Dread-only Bo4 object. */
+// The Cannon Warden's brass-bound chest grate keeps its three hot slots.
+const grate = metal([
+  [161, 185, 108, .31, 0], [155, 193, 112, .12, .13],
+  [151, 193, 121, 0, .46], [150, 188, 130, .09, .79],
+  [157, 180, 135, .27, .96], [164, 174, 136, .41, 1],
+]);
+const billet = metal([
+  [242, 270, 133, .17, 0], [236, 286, 149, 0, .18],
+  [225, 277, 201, 0, .85], [239, 271, 213, .15, 1],
+]);
+
+function shell(sink: WorldSink, x: number, y: number, r: number, a: number) {
+  sink.picture(wardens + 'cannon', x, y, 2*r, 2*r, a, 0xffffff, 1, .5, .5, false, 0, grate);
+}
+
 function furnace(sink: WorldSink, x: number, y: number, r: number, t: number, lit?: number) {
-  const pot = lit !== undefined;
-  const lip = y - r*(pot ? 1.28 : .14);
   sink.add('disc', x, y, 1.14*r, .39*r, 0, ink, .66);
-  if (pot) {
-    sink.add('box', x, y - .65*r, 1.7*r, 1.37*r, 0, ink, 1);
-    sink.add('box', x, y - .69*r, 1.45*r, 1.15*r, 0, iron, 1);
-    sink.add('box', x, y - .27*r, 1.55*r, .12*r, 0, brass, 1);
-    for (let i = 0; i < 3; i++) {
-      const px = x + (i - 1)*.44*r;
-      sink.add('box', px, y - .62*r, .36*r, .55*r, 0, ink, 1);
-      if (i >= 3 - lit) sink.add('box', px, y - .62*r, .21*r, .39*r, 0, core, 1);
-    }
+  if (lit === undefined) {
+    // The split remains at the marked foot while its molten throat opens.
+    sink.picture('floor-la6/fissure', x, y, 2.16*r, .94*r, 0, 0xffffff, 1, .5, .6);
+    sink.picture(wardens + 'cannon', x, y - .14*r, 1.28*r, (.32 + .27*t)*r, 0,
+      0xffffff, 1, .5, .5, false, 0, grate);
+    return;
   }
-  sink.add('disc', x, lip, r, .48*r, 0, ink, 1);
-  sink.add('disc', x, lip, .91*r, .38*r, 0, pot ? brass : iron, 1);
-  sink.add('disc', x, lip, .76*r, .27*r, 0, slag, 1);
-  sink.add('disc', x, lip, .68*r, .19*r, 0, orange, 1);
-  sink.add('disc', x, lip, (.14 + .46*t)*r, .09*r, 0, core, 1);
-  if (!pot) {
-    for (const side of [-1, 1]) {
-      sink.add('diamond', x + side*.64*r, lip, .93*r, .38*r, side*.4, ink, 1);
-    }
+  // The Citadel's three-legged iron brazier, not a loot barrel. Fit the
+  // hot grate inside the bowl; keep the count visible across the apron.
+  sink.picture('props-la6/small', x, y, 2*r, 1.83*r, 0, 0xffffff, 1, .5, 1);
+  sink.picture(wardens + 'cannon', x, y - 1.28*r, 1.39*r, (.4 + .14*t)*r, 0,
+    0xffffff, 1, .5, .5, false, 0, grate);
+  for (let i = 0; i < 3; i++) {
+    const px = x + (i - 1)*.44*r;
+    sink.add('box', px, y - .62*r, .36*r, .55*r, 0, ink, 1);
+    if (i >= 3 - lit) sink.add('box', px, y - .62*r, .21*r, .39*r, 0, core, 1);
   }
 }
 
@@ -74,11 +82,8 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const cy = gy - 2*size*KEGS.rollLift;
     const a = angle + (still ? 0 : (it.flown ?? 0)/size);
     sink.add('disc', cx, gy, size, size*.4, 0, ink, .55);
-    sink.add('box', cx, cy, 1.6*size, 1.16*size, a, ink, 1);
-    sink.add('box', cx, cy, 1.43*size, .98*size, a, slag, 1);
-    sink.add('box', cx, cy, 1.25*size, .81*size, a, orange, 1);
-    sink.add('box', cx, cy, 1.09*size, .57*size, a, core, 1);
-    sink.add('box', cx - .47*size*Math.cos(a), cy - .47*size*Math.sin(a), .19*size, size, a, iron, 1);
+    sink.picture(wardens + 'hammer', cx, cy, 1.16*size, 1.6*size, a - Math.PI/2,
+      0xffffff, 1, .5, .5, false, 0, billet);
   } else if (look === 'keg_set') {
     furnace(sink, x, y, size*.28, t);
   } else if (look === 'great_barrel') {

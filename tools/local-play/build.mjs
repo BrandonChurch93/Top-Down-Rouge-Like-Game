@@ -10,7 +10,11 @@ import { build } from 'vite';
 import { layoutScript } from '../../pipeline/art/boot-list.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
-// Inline in the Mac page: a failed entry cannot import its own recovery UI.
+// Inline in the player page: a failed entry cannot import its own recovery UI.
+function usesLocalLauncher() {
+  return location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+}
+
 function showRetry() {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', showRetry, { once: true });
@@ -32,7 +36,9 @@ function showRetry() {
   const help = document.createElement('p');
   help.id = 'retry-help';
   help.style.cssText = 'max-width:30em;margin:0 auto 1.5em';
-  help.textContent = 'Keep the launcher’s Terminal window open and try again. If files are missing, extract the full ZIP again and run Play Dusk Knight.command. Use the same browser profile for your saves.';
+  help.textContent = usesLocalLauncher()
+    ? 'Keep the launcher’s Terminal window open and try again. If files are missing, extract the full ZIP again and run Play Dusk Knight.command. Use the same browser profile for your saves.'
+    : 'Check your connection, then choose Retry to reload the game.';
   const retry = retryButton(help);
   box.append(heading, help, retry);
   document.body.appendChild(box);
@@ -68,7 +74,9 @@ function watchPlayerBoot() {
   const help = document.createElement('p');
   help.id = 'slow-boot-help';
   help.setAttribute('role', 'status');
-  help.textContent = 'Still loading. Keep the launcher open and wait, or retry.';
+  help.textContent = usesLocalLauncher()
+    ? 'Still loading. Keep the launcher open and wait, or retry.'
+    : 'The game is still downloading. You can wait or choose Retry.';
   offer.append(help, retryButton(help));
   const progress = () => {
     clearTimeout(timer);
@@ -158,7 +166,7 @@ await build({
       handler(html) {
         const entry = '<script type="module"';
         if (html.split(entry).length !== 2) throw Error('Expected one player entry.');
-        return html.replace(entry, () => `<script>${retryButton}\n${showRetry}</script>\n    ${entry} onerror="showRetry()"`)
+        return html.replace(entry, () => `<script>${usesLocalLauncher}\n${retryButton}\n${showRetry}</script>\n    ${entry} onerror="showRetry()"`)
           .replace('</body>', () => `<script>(${watchPlayerBoot})();</script>\n  </body>`);
       },
     },

@@ -137,20 +137,28 @@ type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | '
 
 /** Bo4 stands at the locked ring centre after release. The scene's share
  * still runs from the original tell, not from when the barrel appeared. */
-function glacialKeg(s: WorldSink, x: number, y: number, r: number, t: number): void {
+function glacialKeg(s: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, t: number): void {
   const ice = iceBlock();
   s.add('disc', x, y, 1.08*r, .38*r, 0, 0x101112, .5);
-  s.add('box', x, y - .84*r, 1.72*r, 1.63*r, 0, ice.darkRgb, 1);
-  s.add('box', x, y - .84*r, 1.48*r, 1.49*r, 0, ice.rgb, 1);
-  for (const side of [-1, 1]) {
-    s.add('box', x + side*.55*r, y - .84*r, .12*r, 1.48*r, 0, iron, 1);
+  const barrel = 'props-la5/food_barrel';
+  const wood = frameInfo(barrel);
+  if (s.part && wood?.w === 109 && wood.h === 145 && frameInfo('body-ice/heap')) {
+    // Only the iron hoops and staves below row 65: never show the food
+    // pickup at a Heavy lock. Seat the ice behind the top hoop.
+    const k = 1.87*r/wood.w;
+    s.picture('body-ice/heap', x, y - 1.18*r, 1.75*r, .72*r, 0, 0xffffff, 1, .5, 1);
+    s.part(barrel, x, y, wood.w*k, wood.h*k, 0, 0x79d9ff, 1, .5, 1, false,
+      x-r, y-(wood.h-65)*k, x+r, y);
+  } else {
+    s.add('box', x, y - .84*r, 1.72*r, 1.63*r, 0, ice.darkRgb, 1);
+    s.add('box', x, y - .84*r, 1.48*r, 1.49*r, 0, ice.rgb, 1);
+    for (const band of [.26, 1.34]) {
+      s.add('box', x, y - band*r, 1.87*r, .28*r, 0, ice.darkRgb, 1);
+      s.add('box', x, y - band*r, 1.74*r, .14*r, 0, iron, 1);
+    }
+    s.add('disc', x, y - 1.62*r, .88*r, .28*r, 0, ice.darkRgb, 1);
+    s.add('disc', x, y - 1.62*r, .73*r, .17*r, 0, ice.rgb, 1);
   }
-  for (const band of [.26, 1.34]) {
-    s.add('box', x, y - band*r, 1.87*r, .28*r, 0, ice.darkRgb, 1);
-    s.add('box', x, y - band*r, 1.74*r, .14*r, 0, iron, 1);
-  }
-  s.add('disc', x, y - 1.62*r, .88*r, .28*r, 0, ice.darkRgb, 1);
-  s.add('disc', x, y - 1.62*r, .73*r, .17*r, 0, ice.rgb, 1);
   const burned = Math.min(2, Math.floor(t*3));
   for (let i = 0; i < 3; i++) {
     const px = x + (i-1)*.42*r;
@@ -176,14 +184,20 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       for (let i = 0; i < 16; i++) {
         const a = (i + it.id % 5 / 5)*turn/16;
         const px = x + Math.cos(a)*d, py = y + Math.sin(a)*d;
-        if (i % 4 === 0) sink.add('box', px, py, .09*size, .29*size, a, iron, 1-t);
+        const hoop = i % 4 === 0;
+        const key = hoop ? 'props-la5/food_barrel_break_1' : 'body-ice/chunk';
+        const frame = frameInfo(key);
+        const w = size*(hoop ? .29 : i % 2 ? .32 : .21);
+        if (frame) sink.picture(key, px, py, w, w*frame.h/frame.w, a + (hoop ? Math.PI/2 : 0),
+          hoop ? 0x79d9ff : 0xffffff, 1-t, .5, .5);
+        else if (hoop) sink.add('box', px, py, .09*size, .29*size, a, iron, 1-t);
         else shard(sink, px, py, a, size*(i % 2 ? .32 : .21), 1-t);
       }
     }
   } else if (it.look === 'keg_lob' && it.form !== 'shadow') {
     const from = muzzle(it.x2, it.y2, it.value || (x < it.x2 ? -1 : 1), true);
     const at = kegLobAt({ id: it.id, from, to: { x, y }, ringL: size, share: it.t });
-    sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot);
+    bowl(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot);
   } else if (it.look === 'keg_roll' && size > 0) {
     // The scene supplies the leading point and the half-width of the lane.
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
