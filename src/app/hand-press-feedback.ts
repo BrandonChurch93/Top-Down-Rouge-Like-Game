@@ -17,10 +17,28 @@ function liftGlyph(page: Composed, tool: 'hold' | 'banish' | 'reroll' | 'skip', 
   return { ...page, items };
 }
 
-// Only move the painted glyph. Controls, captions and cached deal geometry
+// The fitted tablet hand can give way to a higher stock row on Reroll.
+// Carry its rims, glyphs and labels together during the locked swap only.
+function rerollTray(page: Composed, from: Composed['controls'][number]['drawn'], phase: number): Composed {
+  const to = page.controls.find(c => c.id === 'run.card.tool_reroll')?.drawn;
+  if (!to || from.x !== to.x || from.width !== to.width || from.height !== to.height || from.y <= to.y) return page;
+  const by = (from.y - to.y) * (1 - phase * phase * (3 - 2 * phase));
+  const badges = page.items.filter(i => i.kind === 'rect' && i.piece?.part.startsWith('badge.count') && i.rect.y === to.y);
+  const items = page.items.map(item => {
+    const r = item.rect;
+    if (r.y < to.y || r.y + r.height > to.y + to.height) return item;
+    if (item.kind === 'text' ? !badges.some(b => r.x + r.width / 2 >= b.rect.x && r.x + r.width / 2 <= b.rect.x + b.rect.width)
+        : !/^(button\.round\.|icon\.tool\.|badge\.count)/.test(item.piece?.part ?? '')) return item;
+    return { ...item, rect: { ...r, y: r.y + by } };
+  });
+  return { ...page, items };
+}
+
+// Only move the paint. Controls, captions and cached deal geometry
 // stay put, even when the player cancels halfway through the lift.
 export function toolLift() {
   let owner: object | undefined, tick = 0;
+  let tray: { run: object; handNo: number; box: Composed['controls'][number]['drawn'] } | undefined;
   const progress = { hold: 0, banish: 0 };
   let previous: string | undefined;
   const liftTicks = 8;
@@ -35,7 +53,12 @@ export function toolLift() {
     if (moment?.name === 'swap' || moment?.name === 'choice') {
       if (!page || ui.controllerLost || core.options().reduceMotion || (moment.by !== 'reroll' && moment.by !== 'skip')) {
         owner = undefined;
+        tray = undefined;
         return page;
+      }
+      if (moment.by === 'reroll' && moment.parts.swap !== null && hand?.kind === 'hand'
+          && tray && tray.run === run && tray.handNo === hand.handNo) {
+        page = rerollTray(page, tray.box, moment.parts.swap);
       }
       // The gate clock can stand still during the swap or exit. Continue
       // the outgoing tools' return from the last rest frame on the show clock.
@@ -53,12 +76,17 @@ export function toolLift() {
       const t = press ? phase * 3 : (phase * 3 - 1) / 2;
       return liftGlyph(page, moment.by, (press ? -0.6 : 1) * Math.sin(Math.PI * t));
     }
+    tray = undefined;
     if (!page || !run || hand?.kind !== 'hand' || ui.handMoment?.name !== 'rest' || core.options().reduceMotion
         || ui.controllerLost || hand.banishAsk !== null || run.gateTick < hand.inputFrom) {
       owner = undefined;
       return page;
     }
     const mode = ui.handMode;
+    if (mode === 'pick' && core.layout().family === 'ipad' && ui.lesson?.device === 'touch') {
+      const box = page.controls.find(c => c.id === 'run.card.tool_reroll' && c.enabled)?.drawn;
+      if (box) tray = { run, handNo: hand.handNo, box };
+    }
     if (owner !== hand) {
       owner = hand;
       progress.hold = progress.banish = 0;
