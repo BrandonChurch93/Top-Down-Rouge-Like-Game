@@ -98,6 +98,8 @@ export interface BossCues {
   plantedStilts?: { x0: number; y0: number; x1: number; y1: number } | undefined;
   /** Ground contact of a glancing Ogre charge, distinct from the locked aim. */
   pillarImpact?: { x: number; y: number } | undefined;
+  /** Heading of a live Keep Stampede contact beyond the told strip. */
+  rushFront?: number | undefined;
   /** Fraction of the Ferryman's trench-earned opening, absent on self-blasts. */
   rackVent?: number | undefined;
   /** Column Crush shattered a cooled plate, not the ordinary open haul. */

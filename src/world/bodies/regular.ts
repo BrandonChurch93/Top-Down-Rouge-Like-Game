@@ -333,6 +333,17 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       const strength = look.shadowAlpha + (look.aloftShadowAlpha - look.shadowAlpha) * high;
       sink.picture(SHADOW_FRAME, gx, gy, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
     }
+    if (item.rushFront !== undefined && item.deadAt === undefined) {
+      const dash = frames('fx-rings/dash');
+      if (dash) {
+        // The cut's pivot is the original ring centre. Put the middle of
+        // its painted stroke on the contact radius, not the shadow's rim.
+        const h = item.size / (.5 - dash.ay);
+        for (let i = -2; i <= 2; i++)
+          sink.picture('fx-rings/dash', gx, gy, h * dash.wL / dash.hL, h,
+            item.rushFront - Math.PI / 2 + i * .63, 0xff633d, alpha, dash.ax, dash.ay);
+      }
+    }
     // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
     // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
     const iy = pose.lift === undefined ? gy : gy - pose.lift * body.drawnL * scale;
