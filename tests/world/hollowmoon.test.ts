@@ -9,6 +9,51 @@ import { bareWing } from '../../src/world/bare-wing';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { made, step } from '../sim/weapons/made_loop';
+import { resumeRide } from '../../src/sim/index';
+
+it('lands Foldwing on its last bearing as the live pass becomes an open perch after resume', () => {
+  const run = made('LA2.4', null);
+  const { state, ctx } = run.sim;
+  state.due.bossWarning = ctx.data.level('LA2.4').fights.findIndex(f => f.card.includes('Hollowmoon Owl'));
+  run.modules.boss.warning(state, ctx);
+  const packs = ['common', 'la2'].map(p => JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')) as PackJson);
+  try {
+    for (const pack of packs) hold(pack);
+    for (let i = 0; i < ctx.ticks(30); i++) {
+      step(run);
+      if (state.boss?.stage !== 'fight') continue;
+      const role = skylordOwn(state.boss);
+      if (role.phase !== 'strike' || role.attack !== 'swoop' || state.clock.tick !== role.until - 1) continue;
+      const sim = resumeRide(structuredClone(state), run.modules);
+      const model = new SceneModel();
+      expect(sim.state.boss?.stage).toBe('warning');
+      const resumed = { ...run, sim };
+      for (let j = 0; j < ctx.ticks(30); j++) {
+        model.tick(sim.state, step(resumed));
+        if (sim.state.boss?.stage !== 'fight') continue;
+        const next = skylordOwn(sim.state.boss);
+        if (next.phase === 'strike' && next.attack === 'swoop' && sim.state.clock.tick === next.until - 1) break;
+      }
+      const fight = sim.state.boss!;
+      const lane = skylordOwn(fight).lane;
+      for (const pose of ['strike', 'open']) {
+        const rows = model.list(sim.state, 1);
+        const body = rows.find(r => r.kind === 'enemy' && r.id === fight.enemyId)!;
+        expect(rows.some(r => r.kind === 'hazard' && r.card === 'S1' && r.liveBox)).toBe(pose === 'strike');
+        expect(fight.open).toBe(pose === 'open');
+        const rec = recorder();
+        layItem(body, { ...rec.sink, now: sim.state.clock.tick }, undefined, false, sim.state);
+        const cut = rec.pictures.find(p => p.frame.endsWith('hollowmoon_owl_' + pose));
+        expect(cut).toBeDefined();
+        expect(Math.sign(cut!.sx)).toBe(Math.sign(lane.x1-lane.x0));
+        expect(body.angle).toBeCloseTo(Math.atan2(lane.y1-lane.y0, lane.x1-lane.x0));
+        if (pose === 'strike') model.tick(sim.state, sim.step([]).events);
+      }
+      return;
+    }
+    expect.fail('No Foldwing landing');
+  } finally { for (const pack of packs) drop(pack); }
+});
 
 it('hands the last stripped-wing counter to a grounded stagger on the hit tick', () => {
   const run = made('LA2.4', null);
