@@ -1,11 +1,26 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const shield = 'body-la2-giant-barkskin-treant/shove-tell-1';
 
 // Giant Barkskin Treant, shove-strike-2. The slab squares to the blow;
 // the caller owns all travel. The shelf caps ride the leading edge.
-export function shoveLA2(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
+export function shoveLA2(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
   const turn = angle - .2 + .18 * Math.sin(t * Math.PI);
   const c = Math.cos(turn) * span, s = Math.sin(turn) * span;
   const ink = 0x110f0b;
+  // Before the club crosses the slab, the bark and its orange shelves
+  // stand clear at (91,46)..(157,153). The wall cutter only trims shapes.
+  const art = sink.part && !cutting(sink, x, y, span / 2) && frameInfo(shield);
+  if (sink.part && art && art.w === 157 && art.h === 182) {
+    const w = .43 * span, h = .76 * span;
+    sink.add('box', x, y, w + .035 * span, h + .035 * span, turn, ink, 1);
+    sink.part(shield, x, y, art.w * w / 66, art.h * h / 107, turn, 0xffffff, 1,
+      124 / art.w, 99.5 / art.h, false, x - w/2, y - h/2, x + w/2, y + h/2);
+    return;
+  }
   function bark(u: number, v: number, w: number, h: number, colour: number, tilt = 0): void {
     sink.add('box', x + u * c - v * s, y + u * s + v * c, span * w, span * h, turn + tilt, colour, 1);
   }
