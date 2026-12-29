@@ -144,14 +144,16 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
     if (item.flags & FLAG.reduceMotion) return regular ? standingHook(item, tell ? 1 : .5, w, h, rot) : undefined;
     if (giant || regular) return standingHook(item, t, w, h, rot);
   }
-  if (item.flags & FLAG.reduceMotion) return;
   if (key === 'field-la8/enemy_la8_brazen_eye_wheel' && now < item.until && w) {
     const giant = item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
       (tell || strike || item.state === 'crouch');
     const regular = wheel && item.form === 'regular' && item.look === 'enemy_la8_brazen_eye_wheel' &&
       (tell || strike);
+    // The unmarked Cut-in needs its bank and aimed pupil before the rush.
+    if (item.flags & FLAG.reduceMotion) return regular && tell ? standingRoll(item, .5, w, h, rot) : undefined;
     if (giant || regular) return standingRoll(item, t, w, h, rot);
   }
+  if (item.flags & FLAG.reduceMotion) return;
   if (!wheel && item.card !== 'Hook, Swarmer') return;
   if (!tell && !strike && item.state !== 'recover') return;
   const body = wheel ? '/enemy_la8_brazen_eye_wheel' : '/enemy_la8_marble_acolyte';
