@@ -5,6 +5,8 @@ import { bigPainter } from './big/painter';
 import { paintedAs } from './plan';
 
 const command = 'command-la1/' + BADGER_PART;
+const first = 'first-la1/' + BADGER_PART;
+let initial: WorldPainter | undefined;
 let resident: WorldPainter | undefined;
 let dedicated: WorldPainter | undefined;
 
@@ -28,15 +30,22 @@ export function keepBadgerFallback(look: string, form: string): WorldPainter | n
   if (frameInfo(BADGER_PART + '/move-1')) {
     return dedicated ??= paintedAs(form, bigPainter(badgerBody(), frameInfo));
   }
-  if (!frameInfo(command + '/move-1')) return null;
-  if (resident) return resident;
+  if (frameInfo(command + '/move-1')) return resident ??= compact(command);
+  if (frameInfo(first + '/move-1')) return initial ??= compact(first);
+  return null;
+}
+
+// The first sheet has just the raised keg and the moving body. Keep the
+// native lean through each release and use the selected cut's boot anchor.
+function compact(part: string): WorldPainter {
   const body = badgerBody();
-  resident = paintedAs(form, bigPainter({
-    ...body, part: command,
+  return paintedAs('boss', bigPainter({
+    ...body, part,
     poseAt(at, now) {
       const pose = body.poseAt!(at, now);
-      return { ...pose, frame: cut(pose.frame), plain: undefined, ease: undefined };
+      const key = cut(pose.frame);
+      const frame = part === first && !frameInfo(first + '/' + key) ? 'move-1' : key;
+      return { ...pose, frame, plain: undefined, ease: undefined };
     },
   }, frameInfo));
-  return resident;
 }
