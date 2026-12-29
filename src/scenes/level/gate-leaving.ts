@@ -130,9 +130,10 @@ export class GateLeavers {
       facing: dx < 0 ? -1 : dx > 0 ? 1 : p.facing,
       speed: p.speed > 0 ? p.speed : runLs,
       state: p.state, stateSince: p.stateSince, fresh: true,
-      // The Citadel gate occupies the band outside the collision line.
-      // Clear its outer face before the Hellhound finishes fading.
-      far: inside + p.radius + (p.body === 'enemy_la6_ashen_tithe_rider' ? arenaBandL() : 0),
+      // These mounted exits must clear the outer face of the gate,
+      // not fade inside the wall band reserved by runnerGateBlind.
+      far: inside + p.radius + (p.body === 'enemy_la6_ashen_tithe_rider' ||
+        p.body === 'enemy_la1_fox_plunder_rider' ? arenaBandL() : 0),
       gone: 0, goneBefore: 0,
     });
   }
