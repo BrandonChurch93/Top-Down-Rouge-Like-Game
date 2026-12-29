@@ -403,12 +403,17 @@ export function blockPieceOf(el: LayoutElement): BlockPiece | undefined {
 const blockTold = new WeakMap<LayoutFile, WeakMap<WindowLayout, HudRect[]>>();
 
 // The Seraph perches directly behind the desktop clock after its northbound swoop.
+// The Archon can kneel there through the second gate and the opening R8 tell.
 // Dock for the whole encounter, not just while its wings cross a plate. Keep the
 // carried layout intact: both the binder and the occlusion test read this version.
 const seraphBars = new WeakMap<LayoutFile, LayoutFile>();
+const archonBars = new WeakMap<LayoutFile, LayoutFile>();
 export function flightBar(file: LayoutFile, state: State): LayoutFile {
-  if (file.shape !== 'computer' || state.boss?.card !== 'Seraph of the Long Watch') return file;
-  const cached = seraphBars.get(file);
+  if (file.shape !== 'computer') return file;
+  const archon = state.boss?.card === 'The Dawn Archon';
+  if (!archon && state.boss?.card !== 'Seraph of the Long Watch') return file;
+  const bars = archon ? archonBars : seraphBars;
+  const cached = bars.get(file);
   if (cached) return cached;
   const elements = file.elements.map(el => {
     if (!el.box) return el;
@@ -416,6 +421,9 @@ export function flightBar(file: LayoutFile, state: State): LayoutFile {
     // Reference desktop units: left of the flight path, just past the vitals.
     if (/^clock\b/.test(el.name)) return { ...el, pin: 'top_left', box: [x - 304, y, w, h] };
     const piece = blockPieceOf(el);
+    // The lord's two notches, guarded hatch and phase labels travel as one
+    // with the full-size bar. Its name fits directly below the gold and kills.
+    if (archon) return piece === undefined ? el : { ...el, pin: 'top_right', box: [x + 600, y, w, h] };
     if (piece !== 'bossName' && piece !== 'bossBar') return el;
     // Centre the full-size name below the counters and Pause. Scale the frame,
     // its well and the Dread backing together about the top middle of the bar.
@@ -425,7 +433,7 @@ export function flightBar(file: LayoutFile, state: State): LayoutFile {
     return { ...el, pin: 'top_right', box, children };
   });
   const docked = { ...file, elements };
-  seraphBars.set(file, docked);
+  bars.set(file, docked);
   return docked;
 }
 
