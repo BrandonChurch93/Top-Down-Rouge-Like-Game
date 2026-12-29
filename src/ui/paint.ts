@@ -257,6 +257,7 @@ export interface Handed {
 
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
+const TITLE_ORNAMENTS = ['panel.crest', 'divider.arm'];
 const FIRST_MAP_GROUND = 'assets/pictures/land1.webp';
 
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
@@ -665,16 +666,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // field. Keep warming it, but only join it once we leave the launch path.
   const ironFloor = import.meta.env.LOCAL_PLAY && behind && pages && register.parts['floor.iron']
     ? addressOf(register.parts['floor.iron'].file) : undefined;
-  // The sprigs beside the Title seal carry no text or controls. Start them
-  // with the rest of Title, but let the player press Ride before they arrive.
-  const sprigs = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register.parts['panel.crest']
-    ? addressOf(register.parts['panel.crest'].file) : undefined;
+  // The seal's sprigs and the divider's arms carry no text or controls.
+  // Start them with Title, but let the player press Ride before they arrive.
+  const ornaments = new Set(import.meta.env.LOCAL_PLAY && behind && pageTold === 'title'
+    ? TITLE_ORNAMENTS.flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
   const openingPage = () => pageTold === 'title' || pageTold === 'teach_captions' || pageTold === 'hud';
   let rewardBody: string | undefined;
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address)
-    || ((address === ironFloor || address === sprigs) && openingPage())
+    || ((address === ironFloor || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
@@ -933,7 +934,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
-      if (optionalArt.has(address) || (address === sprigs && openingPage())) { void load(io, address); return; }
+      if (optionalArt.has(address) || (ornaments.has(address) && openingPage())) { void load(io, address); return; }
       const tile = optionalTile(address);
       if (tile && coming.has(address)) return;
       // Only a new request can be optional. Never demote a load the ride already needs.
@@ -958,7 +959,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !optionalArt.has(address)
-      && !(address === sprigs && openingPage() && coming.has(address))
+      && !(ornaments.has(address) && openingPage() && coming.has(address))
       && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
   };
@@ -2778,8 +2779,8 @@ export class ScreenPainter {
     const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
-    // A solid stand-in would draw two rectangles beside the wax seal.
-    if (import.meta.env.LOCAL_PLAY && texture === undefined && laid.part === 'panel.crest') return [];
+    // Keep the seal and divider star without black rectangles beside them.
+    if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
