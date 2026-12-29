@@ -8,7 +8,7 @@ const roots: Record<string, { mane: Root; tail: Root }> = {
   mount_aurochs:        { mane: [379, 154, 86, .08],  tail: [115, 196, 128, -.12] },
   mount_destrier:       { mane: [360, 140, 72, .06],  tail: [130, 187, 149, -.35] },
   mount_giant_boar:     { mane: [352, 165, 69, .12],  tail: [129, 211, 124, -.23] },
-  mount_gryphon:        { mane: [385, 151, 87, .04],  tail: [66, 222, 103, -.95] },
+  mount_gryphon:        { mane: [389, 149, 97, .22],  tail: [53, 220, 111, -1.17] },
   mount_ninth:          { mane: [378, 151, 67, -.35], tail: [152, 206, 66, -.13] },
   mount_sabre_cat:      { mane: [334, 173, 66, .05],  tail: [147, 189, 121, -.16] },
   mount_war_bear:       { mane: [376, 193, 90, .22],  tail: [106, 224, 83, -.18] },

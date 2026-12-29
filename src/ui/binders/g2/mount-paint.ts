@@ -7,7 +7,7 @@ import { stallBlight } from './stall-blight';
 import { stallFrost } from './stall-frost';
 import { stallSteel } from './stall-steel';
 import { stallHoly } from './stall-holy';
-import { stallGryphon } from './stall-gryphon';
+import { gryphonStorm, stallGryphon } from './stall-gryphon';
 import { eraseLance } from './erase-lance';
 import { starterSword } from './starter-sword';
 import { starterBow } from './starter-bow';
@@ -28,22 +28,37 @@ const stagesInOrder = [
 export function paintStages(ctx: CanvasRenderingContext2D, mount: string, ranks: Stages, sheet: CanvasImageSource): void {
   const gryphon = mount === 'mount_gryphon';
   if (gryphon) stallGryphon(ctx, ranks.holy ?? 0);
-  const stamp: Parameters<typeof stallHoly>[2] = (name, x, y, w, h, angle = 0, ax = .5, ay = .5) => {
+  type Stamp = Parameters<typeof stallHoly>[2];
+  const stampOn = (target: CanvasRenderingContext2D): Stamp => (name, x, y, w, h, angle = 0, ax = .5, ay = .5) => {
     if (gryphon && name.includes('wing')) return;
     const cut = cuts[name as keyof typeof cuts];
     if (!cut) return;
-    ctx.save();
-    if (name.endsWith('/far-wing')) ctx.globalCompositeOperation = 'destination-over';
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    if (w < 0) ctx.scale(-1, 1);
+    target.save();
+    if (name.endsWith('/far-wing')) target.globalCompositeOperation = 'destination-over';
+    target.translate(x, y);
+    target.rotate(angle);
+    if (w < 0) target.scale(-1, 1);
     const width = Math.abs(w);
-    ctx.drawImage(sheet, cut[0]!, cut[1]!, cut[2]!, cut[3]!, -ax * width, -ay * h, width, h);
-    ctx.restore();
+    target.drawImage(sheet, cut[0]!, cut[1]!, cut[2]!, cut[3]!, -ax * width, -ay * h, width, h);
+    target.restore();
   };
+  const stamp = stampOn(ctx);
   for (const [line, paint] of stagesInOrder) {
     const rank = ranks[line];
-    if (rank) paint(mount, rank, stamp);
+    if (!rank) continue;
+    if (gryphon && line === 'storm') {
+      const layer = document.createElement('canvas');
+      layer.width = ctx.canvas.width;
+      layer.height = ctx.canvas.height;
+      const target = layer.getContext('2d');
+      if (target) {
+        target.setTransform(ctx.getTransform());
+        paint(mount, rank, stampOn(target));
+        gryphonStorm(ctx, layer);
+        continue;
+      }
+    }
+    paint(mount, rank, stamp);
   }
 }
 
