@@ -314,6 +314,7 @@ export const KEEP_RUNS = 'keep-courtyard-runs';
 const perimeterStrip = /^run_(?:top|low|left|right)(?:_foot)?$/;
 const openFields = [
   { level: 'LA1.1', pack: 'la1', freshOnly: false, run: /^run_(?:top|low|left|right)_[0-3](?:_foot)?$/ },
+  { level: 'LA2.1', pack: 'la2', freshOnly: false, run: perimeterStrip },
   { level: 'LA4.1', pack: 'la4', freshOnly: false, run: perimeterStrip },
   { level: 'LA5.1', pack: 'la5', freshOnly: false, run: perimeterStrip },
   { level: 'LA6.1', pack: 'la6', freshOnly: false, run: perimeterStrip },

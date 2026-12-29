@@ -57,6 +57,10 @@ it('normal Blackwood entry paints the ground and both sides of each legal bounda
   const middle = (p: { x: number; y: number }) => Math.abs(p.x) < 6 && Math.abs(p.y) < 5;
   expect(moved.filter(middle)).toEqual(floor.filter(middle));
   expect(lookFor('ground', 'LA1', '')).toBeNull();
+  // The open field has no perimeter. Reuse the same pack for the courtyard
+  // before exercising all four wall faces and their foreground roots.
+  expect(frameInfo('walls-la2/run_left')).toBeNull();
+  expect(await door.enter('LA2.3'), door.faults().join('; ')).toBe(true);
   for (const [side, x, y, x2, y2] of [
     ['top', 0, -10, 14, 0], ['low', 0, 10, 14, 0],
     ['left', -13, 0, 0, 9], ['right', 13, 0, 0, 9],
@@ -80,7 +84,7 @@ it('normal Blackwood entry paints the ground and both sides of each legal bounda
     }
   }
   expect(draw('solid', 'gate', '', 0, -10, 1.75, 0).map(p => p.name)).toContain('walls-la2/gate');
-  door.leave('LA2.1');
+  door.leave('LA2.3');
   expect(lookFor('ground', 'LA2', '')).toBeNull();
   expect(lookFor('solid', 'wall', '')).toBeNull();
 });
