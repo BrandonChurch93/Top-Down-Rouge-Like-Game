@@ -4127,6 +4127,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
+    // An accepted Rise can still cover the empty ride zone until the next step.
+    if (e.pointerType === 'touch' && under?.id === 'run.revive.rise' && closingRise()
+        && stick.pointer === null && p.x < win.width / 2 && p.y >= stickZoneTop(win.height)) {
+      promptRider = e.pointerId;
+      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+      return;
+    }
     // The final flight still draws card hits over the aim zone. A fresh
     // second thumb can start there, but never across a queued hand swap.
     if (e.pointerType === 'touch' && under?.id.startsWith('card:') && p.x >= win.width / 2
