@@ -67,7 +67,7 @@ vi.mock('../../src/ui/paint', async () => {
   };
 });
 
-async function ride(together: boolean) {
+async function desktop() {
   const width = 1280, d = 1;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -112,6 +112,16 @@ async function ride(together: boolean) {
     (kind === 'down' ? canvas : win).dispatchEvent(e);
     expect(c.halted()).toBe(false);
   }
+  const close = () => {
+    game.destroy();
+    sink.shown = sink.held = null;
+    vi.unstubAllGlobals();
+  };
+  return { game, c, saves, win, width, d, frame, send, close };
+}
+
+async function ride(together: boolean) {
+  const { game, c, saves, win, width, d, frame, send, close } = await desktop();
   try {
     await saves.retry();
     game.seedNextRun(SEED);
@@ -216,11 +226,60 @@ async function ride(together: boolean) {
     expect(strike.angle).toBe(tell.angle);
     return { parked, first, second, input, x, dir, side, tell, strike };
   } finally {
-    game.destroy();
-    sink.shown = sink.held = null;
-    vi.unstubAllGlobals();
+    close();
   }
 }
+
+it('keyboard Restart aims the first Lance at the parked mouse without another move', async () => {
+  const { game, c, saves, win, width, frame, send, close } = await desktop();
+  try {
+    const { firstRideStart } = await import('../../src/sim/index');
+    const start = firstRideStart();
+    await saves.retry();
+    await game.draw();
+    frame();
+    game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
+    await game.draw();
+    for (let n = 0; n < handLimit() && c.state()!.clock.tick < 15; n++) frame();
+    send('move', 1, 578, 477, false); frame();
+    send('move', 1, 1010, 574, false); frame();
+    const prior = c.state()!;
+    expect(prior.rider.faceTold).toBe(1);
+    const key = (code: string) => {
+      for (const type of ['keydown', 'keyup']) win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }),
+        { code, repeat: false, shiftKey: false }));
+      frame();
+    };
+    key('Escape');
+    await game.draw(); frame();
+    const hit = game.controls().find(b => b.id === 'run.pause.restart')!;
+    for (const kind of ['down', 'up'] as const) send(kind, 1, hit.x + hit.width / 2, hit.y + hit.height / 2);
+    frame(); await game.draw(); frame();
+    expect(c.screen().id).toBe('restart_confirm');
+    const parked = { x: 230, y: 128 };
+    send('move', 1, parked.x, parked.y, false); frame();
+    key('ArrowRight');
+    expect(game.focus()).toBe('run.pause.restart_btn');
+    key('Enter');
+    await game.draw();
+    for (let n = 0; n < handLimit(); n++) {
+      frame();
+      const state = c.state();
+      if (!state || state === prior) continue;
+      expect(state.rider.steer).toEqual({ x: 0, y: 0 });
+      const lane = state.shapes.find(s => s.weapon === 'knight_lance' && s.phase === 'live')?.shape;
+      if (lane?.kind !== 'capsule') continue;
+      const { view, rider } = state;
+      const x = view.x + view.w * (parked.x / width - .5) - rider.pos.x;
+      const y = view.y + view.h * (parked.y / win.innerHeight - .5) - rider.pos.y;
+      expect(Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0)).toBeCloseTo(Math.atan2(y, x), 2);
+      return;
+    }
+    throw Error('No live Lance after Restart');
+  } finally {
+    close();
+  }
+});
 
 it('065: a parked awake mouse follows the moving rider and camera on step two, including the new Greatsword cut', async () => {
   const split = await ride(false);

@@ -902,6 +902,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // point in the window and its current projection, not the bearing at the time of exit.
   type MouseSample = { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> };
   let facePoint: MouseSample | null = null;
+  let keepRestartAim = false;
   function inMouseWindow({ clientX, clientY }: PointerEvent): boolean {
     // Client coordinates are CSS pixels, not backing pixels or the borrowed picture's bounds.
     return typeof window === 'undefined' || (clientX >= 0 && clientX < window.innerWidth
@@ -1205,6 +1206,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   core.onStep = (state, events) => {
+    // Core reports the old ride's last step immediately before opening its replacement.
+    keepRestartAim = state.run.end?.route === 'restart' && lastDevice === 'keys'
+      && core.store.setting(FACE_MODE) === MOUSE_FACE && !mouse.out && !mouse.held;
     retireAnswer();
     if (thumbReturn) watchThumbReturn(thumbReturn);
     tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
@@ -1294,10 +1298,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     retireTurn();
     thumbReturn = null;
     scene.reset(); calmTold = null; tellCalm();
-    // Each ride starts with a silent pointer (kit/addenda/065, rule 3). PICK (the rule says "In each ride"; a
-    // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
-    // voice where no ride is taken up alone.
-    voice.begin(); touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
+    // A keyboard Restart leaves an active mouse parked on the field. Recompute
+    // its bearing in the new view; never carry the old reach or a menu press.
+    voice.begin(keepRestartAim);
+    keepRestartAim = false;
+    touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
     afterCancel = undefined;
     // The side that stood and a telling that waits are the ride's own as well (rows O4502, O4495): none where
     // a ride begins or is taken up, so no side of the ride before is given to a teller straight over the knight.
