@@ -15,7 +15,7 @@ function ease(t: number) {
   return u * u * (3 - 2 * u);
 }
 
-// EN16-2, 192 × 127 strike cut. The rear blade lifts across the sash
+// EN16-2 and EN82-2 share the 192 × 127 grips. The rear blade lifts across the sash
 // while the leading tip sweeps down past the muzzle. Work in sheet space
 // so the two wrists change sides with the fighter, not with the camera.
 function scimitars(p: number): PictureBend['pins'] {
@@ -110,7 +110,7 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const push = drive * h;
   return {
     ...(jaws ? { pins: jaws } : {}),
-    ...(jackal && state === 'strike' && key === 'field-la4/enemy_la4_jackal_raider_strike'
+    ...(jackal && state === 'strike' && key === base + '_strike'
       ? { pins: scimitars(p) } : {}),
     dx: push * Math.cos(item.angle) - sag * h * Math.sin(rot),
     dy: push * Math.sin(item.angle) + sag * h * Math.cos(rot),
