@@ -16,7 +16,7 @@ import { sized } from './shapes';
 
 /** A pool: its place, the tick it opens (the bubbling over), its life in ticks, the tick of its next tick. */
 /** `born`, `n`: the tick it was laid, and its own number for the scene (frame.ts, nameOf). */
-interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number }
+interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number; fen: boolean }
 
 /**
  * The spots of one cast (w_mire_place_rule, l.948): the densest spot; then for each pool more the next
@@ -49,7 +49,7 @@ function tick(f: Fire): void {
         beat(f, 'end', pools[0]!, false);
         pools.shift();
       }
-      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f) });
+      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f), fen: f.evolved });
     }
   }
   const every = f.ctx.ticks(num('w_mire_tick_s'));
@@ -61,6 +61,12 @@ function tick(f: Fire): void {
   const kept: Pool[] = [];
   const ticked: Enemy[] = [];
   for (const p of pools) {
+    // Existing pools take Fen's art, reach and damage on evolution. Give them
+    // its lifetime once, without restarting their original age or pulse.
+    if (f.evolved && !p.fen) {
+      p.life = f.ctx.ticks(row(f, 'life_s') * f.d.durationMult);
+      p.fen = true;
+    }
     const age = f.now - p.openAt;
     if (age >= p.life) {
       ended.push(p);
