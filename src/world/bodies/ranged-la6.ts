@@ -57,7 +57,9 @@ export function rangedLA6(item: WorldItem, sink: WorldSink, key: string,
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const bolt = item.look === 'enemy_la6_cinder_acolyte' && item.card === 'Single Bolt, Skirmisher';
   const fuse = item.look === 'enemy_la6_magma_imp' && item.card === 'Lit Fuse, Sapper';
-  if ((!bolt && !fuse) || !key.endsWith('/' + item.look + '_tell')) return;
+  // EN20-5 keeps the boiler lip at (73,37) when the arms close over the belly.
+  const standingFuse = fuse && key === 'field-la6/' + item.look;
+  if (!standingFuse && ((!bolt && !fuse) || !key.endsWith('/' + item.look + '_tell'))) return;
   const from = item.stateSince, until = item.until, now = sink.now ?? from;
   if (from === undefined || until === undefined || now === undefined || now < from || now >= until) return;
   const t = (now - from)/(until - from);

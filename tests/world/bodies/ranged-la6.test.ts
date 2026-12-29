@@ -1,10 +1,55 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim';
+import { lookFor } from '../../../src/world';
+import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { rangedLA6 } from '../../../src/world/bodies/ranged-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it('keeps the standing Magma Imp boiler lit until the LA6.3 blast tick', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  const look = 'enemy_la6_magma_imp', key = 'field-la6/' + look;
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(), level: 'LA6.3', firstRun: false }, 1, 'computer', buildModules());
+  const { state, ctx } = sim, scene = new SceneModel();
+  const imp = ctx.modules.enemies.spawn(state, ctx, { body: look, form: 'regular',
+    pos: { x: 1, y: .2 }, hp: 200, hpMult: 1, slot: -1 });
+  let lit = 0;
+  for (let i = 0; i < ctx.ticks(3); i++) {
+    const { events } = sim.step([]);
+    scene.tick(state, events);
+    const ring = state.hazards.find(q => q.ownerId === imp.id && q.attack === 'Lit Fuse');
+    if (!ring) continue;
+    const { sink, parts } = recorder(.01, state.clock.tick);
+    let lip: { x: number; y: number } | undefined;
+    sink.picture = (id, x, y, w, h, rot, _rgb, alpha) => {
+      if (id !== key || !alpha) return;
+      const u = (73/178-.5)*w, v = (37/192-1)*h;
+      lip = { x: x + u*Math.cos(rot) - v*Math.sin(rot), y: y + u*Math.sin(rot) + v*Math.cos(rot) };
+    };
+    const row = scene.list(state, 1).find(q => q.kind === 'enemy' && q.id === imp.id);
+    if (row) lookFor(row.kind, row.look, row.form)!(row, sink);
+    const jet = parts.filter(p => p.colour === 0xffeb91);
+    if (ring.phase === 'live') {
+      expect(events.some(e => e.type === 'attackBeat' && e.id === imp.id && e.beat === 'strike')).toBe(true);
+      expect(lit).toBeGreaterThan(0);
+      expect(jet).toHaveLength(0);
+      return;
+    }
+    expect(lip).toBeDefined();
+    expect(jet).toHaveLength(1);
+    expect(jet[0]!.x).toBeCloseTo(lip!.x);
+    expect(jet[0]!.y).toBeCloseTo(lip!.y);
+    lit++;
+  }
+  throw Error('Missing Lit Fuse blast');
+});
 
 function tell(name: string, range: number) {
   const bed = makeBed();
