@@ -828,6 +828,11 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
       spark(item.x2, item.y2, 0);
       return;
     }
+    // A Bell death is one contact, not the mutation's radial scan or another bolt.
+    if (item.kind === 'burst') {
+      spark(item.x, item.y, 0);
+      return;
+    }
     if (item.cast) {
       item.cast.forEach((body, i) => spark(body.x, body.y, i));
       return;

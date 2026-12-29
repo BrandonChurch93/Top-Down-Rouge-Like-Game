@@ -231,8 +231,10 @@ export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): Wor
   const death = steelDeath(book, effects, paintedForL(), deathFacts());
   const rot = rotBurst(book, effects, boxOf, deathClipShare());
   const fire = hatchetBurst(book, effects, settingNumber(FIREBALL_PART_SETTING), deathClipShare());
+  const storm = stormSparks(book, effects);
   return (item, sink): void => {
     if (item.what === 'burning') fire(item, sink);
+    else if (item.what === 'thunder_bell') storm(item, sink);
     else death(item, sink);
     rot(item, sink);
   };
