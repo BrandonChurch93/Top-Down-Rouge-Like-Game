@@ -296,6 +296,22 @@ export const bind: Binder = (elements, ctx) => {
   const facts = factsOf(elements, ctx.ui);
   const due = lessonNow(state, facts);
   show(elements, due);
+  // The bridge ring pulls the lower rail into the bottom caption as it widens.
+  // Keep the lesson under the HUD until there is room to aim below the horse.
+  const rail = state.field.bounds;
+  if (ctx.file.shape === 'computer' && state.boss?.stage === 'warning' &&
+      rail?.x0 === null && rail.x1 === null && rail.y1 !== null &&
+      rail.y1 - state.rider.pos.y < settingNumber('facing_blade_near_L') + settingNumber('facing_blade_length_L')) {
+    const lesson = elements.find(el => el.part === PLATE && !el.hidden && el.pin === 'bottom');
+    if (lesson?.box) {
+      const bottom = Math.max(...elements.flatMap(el =>
+        !el.hidden && el.pin?.startsWith('top') && el.box ? [el.box[1] + el.box[3]] : []));
+      if (Number.isFinite(bottom)) {
+        lesson.pin = 'top';
+        lesson.box[1] = bottom + lesson.box[3] / 4;
+      }
+    }
+  }
   if (!due?.keys.includes(RIDE)) return;
   const device = rideDevice(facts);
   if (device === 'touch') showThumbs(elements, facts.activeAim === 'thumb', !!facts.secondThumb);
