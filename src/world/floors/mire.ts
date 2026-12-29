@@ -32,12 +32,12 @@ const basin: WorldPainter = (item, sink) => {
     const a = i * Math.PI / 2;
     const u = Math.cos(a), v = Math.sin(a);
     sink.add('box', x + u * 1.87, y + v * 1.87, 2.54, .44, a, 0x201f1a, .51 * drain);
+    // Lay the Mire wall flat on either bank, broken courses facing out.
+    // Keep the recessed bed between them visible under the last water.
     for (const side of [-1, 1]) {
-      for (let j = 0; j < 4; j++) {
-        const along = 1 + j * .61, across = side * .18;
-        sink.add('box', x + u * along - v * across, y + v * along + u * across,
-          .57, .11, a, (i + j) % 2 ? 0x928b74 : 0x787664, .57 * drain);
-      }
+      const across = side * .24;
+      sink.picture('props-la3/long', x + u * 1.87 - v * across, y + v * 1.87 + u * across,
+        2.68, .34, side < 0 ? a : a + Math.PI, 0xb7b69e, .85 * drain, .5, .5);
     }
     sink.picture(part + 'pool_' + i, x + u * 1.8, y + v * 1.8, 2.5, .27, a, 0xbad4cd, .65 * drain, .5, .5);
   }
@@ -49,6 +49,11 @@ const basin: WorldPainter = (item, sink) => {
     const px = x + gap * Math.cos(a), py = y + gap * Math.sin(a);
     sink.add('sector', px, py, .84, .84, a, i % 2 ? 0x716e5c : 0x84816d, .68, .37, gap);
     sink.add('sector', px, py, .75, .75, a, 0x37382e, .61, .37, .91);
+    if (split) {
+      const rim = .56 + gap;
+      sink.picture('props-la3/medium', x + rim * Math.cos(a), y + rim * Math.sin(a),
+        .68, .47, a + Math.PI / 2, 0xb7b69e, .87 * split, .5, .5);
+    }
   }
   sink.picture(part + 'pool_2', x, y, 7.4 - 6 * drain, 5.4 - 4.3 * drain, 0, 0xbdd6cf, .83, .5, .5);
 };
