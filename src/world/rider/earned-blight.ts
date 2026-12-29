@@ -75,6 +75,21 @@ const hartPins: readonly (readonly [number, number, ScalePatch, ScalePatch])[] =
   [45,26,[19,126,2.1],[61,74,-.2]],
 ];
 
+// MO12-3 eye, thigh below the folded wing, and near wrist above the
+// talons. The near wrist passes behind the far claw's Fire pin mid-stride.
+const gryphonPins: readonly (readonly [number, number, ScalePatch, ScalePatch])[] = [
+  [125,23,[47,46,2.3],[106,56,.42]],
+  [122,24,[41,49,2.3],[111,56,.17]],
+  [123,24,[37,51,2.65],[110,61,.25]],
+  [129,22,[41,48,2.92],[106,60,1.05]],
+  [114,20,[33,49,2.57],[81,62,2.15]],
+  [118,21,[42,48,2.36],[91,56,1.12]],
+  [111,15,[40,48,2.34],[89,62,1.44]],
+  [116,21,[41,49,2.32],[90,64,1.47]],
+  [85,10,[35,82,2.76],[91,55,.32]],
+  [63,12,[37,100,2.15],[81,53,-.27]],
+];
+
 export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, key: string,
   rank: number, marks: readonly number[], stamp: Stamp): boolean {
   const patches = flanks[part];
@@ -91,6 +106,23 @@ export function earnedBlight(_sink: WorldSink, frames: FrameBook, part: string, 
   const pose = start + Number(key.slice(-1)) - 1;
   const offset = patches[2][pose];
   if (!offset) return false;
+  if (part === 'ride-mount_gryphon' && rank === 3) {
+    const [x, y, thigh, wrist] = gryphonPins[pose]!;
+    stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
+    stamp('fx-rings/spark', x, y, 8, 7, 0, .5, .5, 0x63ff26);
+    const skin = 'mount-destrier/blight-3-horse-halt-1';
+    if (frames(skin)) {
+      // MU9-3 keeps both patches clear of the gold claws and saddle.
+      function veins([u, v, slope]: ScalePatch, span: number): void {
+        const angle = slope + Math.atan2(52, 80);
+        stamp(skin, u, v, span, span * 87 / 108, angle, .5, 44 / 87, 0xcaff56);
+        stamp(skin, u, v, span * .65, span * .65 * 87 / 108, angle + Math.PI - .65, .5, 44 / 87);
+      }
+      veins(thigh, 21);
+      veins(wrist, 18);
+      return true;
+    }
+  }
   if (part === 'ride-mount_ninth' && rank === 3) {
     const [x, y, thigh, leg] = hartPins[pose]!;
     stamp('fx-rings/spark', x, y, 10, 9, 0, .5, .5, 0x071a08);
