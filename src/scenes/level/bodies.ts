@@ -843,21 +843,29 @@ export class BodyMoments {
       const fieldAttack = fieldBody && e.act && e.act.state !== 'move' && e.act.card;
       m.didIn = fight && (fight.enemyId === e.id || fight.enemyIds?.includes(e.id)) ? saidState(e, fight)
         : fieldAttack ? e.act?.state : undefined;
+      const did = m.didIn !== undefined ? e.act : undefined;
+      m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
+      m.didSince = did ? did.since : undefined;
+      m.didUntil = did ? did.until : undefined;
+      m.didCard = did ? did.card : undefined;
       // Shared death must not start a tell or release on the idle twin.
       if (fight && fight.own['bombardier.la6'] && !m.open && m.didIn && fight.pose !== 'entry') {
         const loop = fight.own.bombardier as unknown as BombardierOwn;
         if (loop?.twin && (e.id === fight.enemyId || e.id === loop.twin.id) &&
             !forgeActs(loop, e.id === fight.enemyId)) m.didIn = 'rest';
+        // Ingot Bowl belongs to the fight clock, not Hammer's individual act.
+        if (loop?.twin?.id === e.id && loop.attack === 'roll' && loop.phase === 'strike') {
+          m.didSince = loop.from;
+          m.didUntil = loop.until;
+          m.didCard = loop.card;
+          m.aim = loop.roll.heading;
+        }
       }
       // Only the last live picture counts: a hold, attack or emergence must erase a previous stride.
       m.lastMoveSpeed = fieldBody && m.didIn === undefined && (!e.act || e.act.state === 'move') &&
         !m.frozen && e.stunUntil <= now && e.pose !== 'under' && e.pose !== 'out' &&
         !e.ai['summon'] && m.splitterAge === undefined && e.ai['small'] !== 1
         ? Math.hypot(e.vel.x, e.vel.y) : undefined;
-      const did = m.didIn !== undefined ? e.act : undefined;
-      m.didSince = did ? did.since : undefined;
-      m.didUntil = did ? did.until : undefined;
-      m.didCard = did ? did.card : undefined;
       // Where it is: a word that changed began on this tick (the ground's too).
       const pose = poseWord(e.pose);
       if (pose !== m.pose) {
@@ -879,7 +887,6 @@ export class BodyMoments {
         if (m.holder === e.id) m.holder = undefined;
       }
       m.card = e.act !== undefined ? e.act.card : '';
-      m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
       // The way it moves in this step, as its living item says it (model.ts: the same velocity), kept for its death.
       m.went = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold

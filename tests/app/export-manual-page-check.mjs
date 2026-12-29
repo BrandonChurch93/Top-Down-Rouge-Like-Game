@@ -122,6 +122,23 @@ try {
       });
   });
   assert.ok(await reachable(), 'manual code, instructions and actions fit above the keyboard');
+  // A failed file request should hand the complete code back to native Copy.
+  await field.evaluate(el => {
+    el.setSelectionRange(2, 5);
+    const create = URL.createObjectURL;
+    URL.createObjectURL = blob => {
+      if (!blob.type?.startsWith('text/plain')) return create.call(URL, blob);
+      URL.createObjectURL = create;
+      throw new DOMException('Denied', 'SecurityError');
+    };
+  });
+  await dialog.getByRole('button', { name: 'DOWNLOAD' }).tap();
+  assert.match(await dialog.locator('#manual-code-help').innerText(), /^Download unavailable\. Choose Copy/);
+  assert.equal(await status.innerText(), 'Full code selected');
+  await page.keyboard.press('ControlOrMeta+c');
+  assert.equal(await page.evaluate(() => window.complete), true);
+  assert.ok(await reachable(), 'blocked download leaves selection and Close accessible');
+  await page.evaluate(() => { window.complete = false; });
   await reselect(true);
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
@@ -144,7 +161,7 @@ try {
   await page.keyboard.press('ControlOrMeta+c');
   assert.equal(await page.evaluate(() => window.complete), true);
   await checkDownload();
-  await dialog.getByRole('button').last().click();
+  await dialog.getByRole('button', { name: 'CLOSE' }).tap();
   await page.locator('dialog.manual-export').waitFor({ state: 'detached', timeout: 3000 });
   assert.equal(await page.evaluate(() => document.activeElement.id), 'stage');
   assert.equal(await page.evaluate(() => game.screen().id), 'settings');
