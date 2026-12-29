@@ -705,6 +705,12 @@ export function shotFacts(item: WorldItem): QuarrelFacts | null {
       return { travelled: item.flown, way: item.angle, muzzle: {
         forward: .805161 * (76 / 192 + .045), up: .8346 * (118 / 186 + .018),
       } };
+    // Cinder Acolyte S1: the open palm at (165, 76) on the 175 × 192
+    // release cut, including boltBendLA6's first reach and lift.
+    if (item.by === 'enemy_la6_cinder_acolyte' && item.state === 'singleBolt')
+      return { travelled: item.flown, way: item.angle, muzzle: {
+        forward: .7109375 * (77.5 / 175 + .072), up: .8346 * (116 / 192 + .018),
+      } };
     // Sun-Fan S1: the horn bow's grip is 1 L above the feet and .30 L
     // beyond the first swept centre. Settle onto each ray, not the rider.
     if (item.by === 'enemy_la4_jackal_sun_archer' && item.card === 'M1')
