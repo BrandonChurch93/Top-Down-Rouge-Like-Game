@@ -6554,7 +6554,7 @@ export class SceneModel {
           if (slot === 0 || slot === 1 || slot === 2) it.orbIndex = slot;
         }
         if (e.form === 'regular' && act.state === 'strike' &&
-            (it.look === 'enemy_la2_dire_wolf' || it.look === 'enemy_la6_hellhound' ||
+            (it.look === 'enemy_la2_dire_wolf' || it.look === 'enemy_la3_marsh_leech' || it.look === 'enemy_la6_hellhound' ||
              it.look === 'enemy_la8_brazen_eye_wheel')) {
           // Regular Cut-ins have no lane mark. Trail only the ground already swept.
           const cut = state.hazards.find(h => h.owner === 'enemies' && h.ownerId === e.id &&
