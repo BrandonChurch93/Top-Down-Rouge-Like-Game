@@ -38,7 +38,9 @@ export function releaseBendLA7(item: WorldItem, sink: WorldSink, key: string,
     const lift = ease((p - .43) / .57);
     return bend(.16 - .54 * lift, .78, -.102 * lift, .12 * Math.sin(Math.PI * p) - .24 * lift);
   }
-  if ((!tell && !strike) || key !== base + (tell ? '_tell' : '_strike')) return;
+  // The primary Duchess also holds the cap above her glove while the phase sheet streams.
+  const primaryLob = item.card === 'Bo1' && key === base;
+  if ((!tell && !strike) || (!primaryLob && key !== base + (tell ? '_tell' : '_strike'))) return;
   switch (item.card) {
     case 'Bo1': {
       // A failed way-out check cancels the remaining caps while the first

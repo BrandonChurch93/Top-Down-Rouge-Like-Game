@@ -19,7 +19,7 @@ const PLUM = 0xc1aabd;
 const duchess = 'field-la7/enemy_la7_spore_duchess';
 // Trace only the ochre cap held above her glove. The tapered rows
 // exclude the fingers and stem and keep the bright folded gills.
-const bonnet: PictureBend = {
+export const duchessBonnet: PictureBend = {
   from: 0, to: 0, dx: 0, dy: 0,
   pins: { columns: 2, points: [
     [69, 251, 254, .03, .12], [71, 248, 257, .16, .46],
@@ -121,8 +121,8 @@ export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
   sink.add('disc', x, y + .04 * s, .39 * s, .44 * s, 0, 0xddc694, 1);
   const art = frameInfo(duchess);
   if (art?.w === 265 && art.h === 320) {
-    sink.picture(duchess, x, cap, 2*s, 1.56*s, 0, INK, 1, .5, .5, false, 0, bonnet);
-    sink.picture(duchess, x, cap, 1.8*s, 1.33*s, 0, 0xffffff, 1, .5, .5, false, 0, bonnet);
+    sink.picture(duchess, x, cap, 2*s, 1.56*s, 0, INK, 1, .5, .5, false, 0, duchessBonnet);
+    sink.picture(duchess, x, cap, 1.8*s, 1.33*s, 0, 0xffffff, 1, .5, .5, false, 0, duchessBonnet);
   } else {
     sink.add('disc', x, cap, s, .78 * s, 0, INK, 1);
     sink.add('disc', x, cap, .87 * s, .64 * s, 0, 0x965624, 1);

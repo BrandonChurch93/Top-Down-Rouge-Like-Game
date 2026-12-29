@@ -5,6 +5,7 @@ import { ticksOf, type State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
 import { frameInfo } from './sheets/pack';
 import { FLAG } from './sheets/words';
+import { duchessBonnet } from './spore-buds';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
 const ink = 0x1b101a, rust = 0x983f19, ochre = 0xe8942e, bone = 0xffe4af;
@@ -145,7 +146,8 @@ export function gladeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: t });
     const r = .25 * size * at.scale, a = still ? 0 : at.rot;
     const bonnet = 'field-la7/lob-cap';
-    if (!frameInfo(bonnet)) cap(sink, at.x, at.y, r, a);
+    const streamed = frameInfo(bonnet);
+    if (!streamed && !hasSkirt()) cap(sink, at.x, at.y, r, a);
     else {
       // The painted stem is occluded by her hand; expose it under the
       // released cap and rotate both about the same point on the arc.
@@ -153,7 +155,8 @@ export function gladeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       sink.add('disc', sx, sy, .31*r, .51*r, a, ink, 1);
       sink.add('disc', sx, sy, .19*r, .4*r, a, bone, 1);
       sink.add('disc', at.x, at.y, 1.04*r, .62*r, a-.2, ink, 1);
-      sink.picture(bonnet, at.x, at.y, 2*r, 1.29*r, a, 0xffffff, 1, .5, .56);
+      sink.picture(streamed ? bonnet : skirt, at.x, at.y, 2*r, 1.29*r, a, 0xffffff, 1, .5, .56,
+        false, 0, streamed ? undefined : duchessBonnet);
     }
   } else if (look === 'keg_roll') {
     const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
