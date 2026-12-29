@@ -30,7 +30,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
-import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -2968,7 +2968,8 @@ export class SceneModel {
         // the new owner, but let the cast's original form decide Big Hits.
         const owner = e.weapon === RAY_LOOK ? CATHEDRAL_LOOK
           : e.weapon === FIREBALL_LOOK ? COMET_LOOK
-          : e.weapon === BELL_LOOK || e.weapon === 'iron_snares' ? 'stormward_snares' : undefined;
+          : e.weapon === BELL_LOOK || e.weapon === 'iron_snares' ? 'stormward_snares'
+          : e.weapon === PYRE_LOOK || e.weapon === HORN_LOOK ? MAELSTROM_LOOK : undefined;
         const parent = carried < 0 && !byEnemy && !tickOfStatus && owner
           ? state.shapes.find(s => s.weapon === e.weapon && s.phase === SHAPE_LIVE &&
             state.build.weapons[s.slot]?.item === owner)
