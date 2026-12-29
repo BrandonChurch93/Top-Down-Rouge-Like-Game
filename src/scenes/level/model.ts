@@ -4580,6 +4580,7 @@ export class SceneModel {
     it.hexCrossL = undefined;
     it.starTurn = undefined;
     it.hungChain = undefined;
+    it.hungDisk = undefined;
     it.censerOut = undefined;
     it.snagWindow = undefined;
     it.drumOut = undefined;

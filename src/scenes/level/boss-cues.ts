@@ -191,6 +191,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     for (const h of state.hazards) {
       if (h.ownerId !== e.id || h.card !== 'A6' || h.phase === 'spent') continue;
       if (h.shape.kind === 'circle') {
+        it.hungDisk = h.shape;
         if (h.shape.x !== e.pos.x) it.facing = h.shape.x < e.pos.x ? -1 : 1;
         if (h.phase === 'live') it.hungChain = 'censer';
       } else if (h.phase === 'live' && h.shape.kind === 'sector') {

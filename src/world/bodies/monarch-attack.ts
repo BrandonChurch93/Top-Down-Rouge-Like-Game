@@ -12,6 +12,7 @@ const firstOff = ticksOf(lordNumber(draught, 'firstOff_s'));
 const secondOn = ticksOf(lordNumber(draught, 'secondOn_s'));
 const sparks = ticksOf(lordNumber('A1. Furnace Lance, The Ashen Monarch', 'sparks_s'));
 const iron = 0x140f10;
+const rebound = ticksOf(lordNumber('A6. Hung Chain, The Ashen Monarch', 'diskOff_s'));
 
 export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
@@ -19,7 +20,7 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   const tell = it.state === 'tell';
   if (!tell && it.state !== 'strike') return;
   const lance = it.card === 'A1';
-  const chain = it.card === 'A6' && !tell && it.hungChain;
+  const chain = it.card === 'A6' && (tell && it.hungDisk ? 'hang' : it.hungChain);
   const close = it.card === 'A3' && it.picture === 2;
   if (!lance && !chain && !close && it.card !== 'A7') return;
   const suffix = lance ? '_' : close || (chain && it.picture === 2) ? '_phase2_' : '_phase3_';
@@ -68,6 +69,31 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   }
 
   if (chain) {
+    const disk = it.hungDisk;
+    if (disk && chain !== 'lance') {
+      // Socket on the painted chain, in the signed 320 x 166 atlas cut.
+      const third = it.picture === 3;
+      const u = ((tell ? (third ? 228 : 218) : (third ? 246 : 222)) - 160)*w/320;
+      const v = ((tell ? (third ? 106 : 36) : (third ? 101 : 76)) - 166)*h/166;
+      const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+      const ax = x + c*u - s*v + k*(bend?.dx ?? 0), ay = y + s*u + c*v + k*(bend?.dy ?? 0);
+      // Meet the cage eye in strike-cinders, including its lift before cutoff.
+      const lift = tell ? .52 : it.flags & FLAG.reduceMotion ? 0 : .1*Math.max(0, (t/rebound-.7)/.3);
+      const dx = disk.x - ax, dy = disk.y - (.27 + lift)*.82*disk.r - ay;
+      const links = Math.ceil(Math.hypot(dx, dy)/.21);
+      const slack = tell && !quiet ? .32*(1-phase) : 0;
+      const rider = sink.riderBox?.();
+      for (let i = 1; i <= links; i++) {
+        const p = (i-.5)/links;
+        const px = ax + p*dx, py = ay + p*dy + 4*slack*p*(1-p);
+        if (rider && px+.15 >= rider.x0 && px-.15 <= rider.x1 && py+.15 >= rider.y0 && py-.15 <= rider.y1) continue;
+        const angle = Math.atan2(dy + 4*slack*(1-2*p), dx);
+        const width = i%2 ? .077 : .05;
+        sink.add('disc', px, py, .14, width, angle, iron, 1);
+        sink.add('disc', px, py, .094, width*.46, angle, 0xad8056, 1);
+      }
+    }
+    if (tell) return;
     // Phase III carries the blade flat across the hip, with the cage below its point.
     if (it.picture === 3) {
       if (chain === 'censer') seam(405, 179, 9, 6, 0, fire);
