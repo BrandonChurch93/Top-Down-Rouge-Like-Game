@@ -5,6 +5,7 @@ import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
 import { SUN_SHADE } from '../../world/floors/sun-mirror';
 import { runnerOwn } from '../../sim/boss/runner';
 import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
+import { thornOwn, THORN_STAKES_KEY } from '../../sim/boss/marksman-la2';
 import { facingDeadShare } from './bodies';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { holdStillKept } from '../../sim/boss/bombardier-la1';
@@ -286,7 +287,11 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);
   it.cutLoose = cutLooseOf(state, e.id, alpha);
   it.groove = fusedGrooveState(fight, e.id, now);
-  if (it.look === 'enemy_la2_briar_huntmistress') it.thornTie = thornTie(fight, now);
+  if (it.look === 'enemy_la2_briar_huntmistress' && fight.own[THORN_STAKES_KEY]) {
+    it.thornTie = thornTie(fight, now);
+    const vine = thornOwn(fight);
+    if (vine.earned && it.card === 'M2' && it.state === 'strike') it.thornSnap = vine.snap?.tick;
+  }
   if (it.look === 'enemy_la3_marsh_gas_ferryman' && fight.open && fight.own[FALSE_MOORINGS_KEY]) {
     const role = bombardierOwn(fight);
     // A vented pocket stays in the fight forever. Only the replacement
