@@ -1243,6 +1243,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.store.setting(FACE_MODE) === MOUSE_FACE && !mouse.out && !mouse.held;
     retireAnswer();
     if (thumbReturn) watchThumbReturn(thumbReturn);
+    collectRider = null;
     tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
   };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
@@ -3193,6 +3194,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.setRideDevice('touch');
   }
 
+  // Only a new riding contact after Collect can steer the summary's closing step.
+  let collectRider: number | null = null;
+  const closingChest = () => core.closeOwed() && ground() === 'hand' && !stopStands();
+
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
   function steerFromTouch(): void {
     // THE RIDE GOES ON after a screen stood over it (rows O1874, O1929; src/app/inputs/touch.ts `turns`, `anew`):
@@ -3202,6 +3207,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.anew(stickRest(core.window(), core.layout()));
     }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
+    if (stick.pointer === collectRider && closingChest() && !core.steerWaits()) {
+      const lean = stick.steer();
+      steerTo(lean.x, lean.y);
+      return;
+    }
     steerBy(stick.steer());
   }
 
@@ -4027,22 +4037,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
-    // Collect and Rise can resume combat and fire in the same step.
+    // Rise can resume combat and fire in the same step.
     // Accept a new aim anchor before that step, never the button contact
     // itself or a replacement for the riding thumb.
     if (e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
         stick.pointer !== null && thumbs.aims() === null && !stopStands() &&
-        ((core.closeOwed() && ground() === 'hand') || (core.riseOwed() && ground() === 'page'))) {
+        core.riseOwed() && ground() === 'page') {
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
-    // Both thumbs can land during the last flight, before the next reading
+    // Both thumbs can land after Collect or during the last flight, before the next reading
     // assigns the stick. Keep the original anchors: waiting would start the
     // stick at the end of the drag and lose the first steer.
-    if (e.pointerType === 'touch' && under === null && closingPick()) {
+    if (e.pointerType === 'touch' && under === null && (closingPick() || closingChest())) {
       const right = p.x >= win.width / 2;
       if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
                 : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
+        if (!right && closingChest()) collectRider = e.pointerId;
         thumbWire.landed(e.pointerId, p.x, p.y, win.height);
         return;
       }
@@ -4405,6 +4416,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     // The riding thumb's lift ends the stick and tells a rest, in the event, as it was (src/app/thumb-wire.ts `lifted`).
+    if (e.pointerId === collectRider) collectRider = null;
     thumbWire.lifted(e.pointerId);
     // A finger that waited for the ride and lifted waits no more (row O1929).
     stick.lifted(e.pointerId);
@@ -4424,6 +4436,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handInput.interrupt();
     margin.letGo();
     keys.clear();
+    collectRider = null;
     thumbWire.letGo();
     stick.lifted();
     drag = null;

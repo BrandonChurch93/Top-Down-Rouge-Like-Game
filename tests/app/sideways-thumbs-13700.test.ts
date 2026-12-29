@@ -176,6 +176,44 @@ it('aims the first revived Lance from a new drag after Rise, with the riding thu
   throw Error('No revived Lance strike');
 });
 
+it('takes both new drags on the first step out of the chest summary', async () => {
+  const { c, game, saves, frame, send, point } = await sideways(false);
+  const { firstRideStart } = await import('../../src/sim/index');
+  const start = firstRideStart();
+  await saves.retry();
+  await game.draw(); frame();
+  game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, c.capRow());
+  await game.draw();
+  const s = c.state()!, rider = s.rider;
+  for (let i = 0; i < handLimit() && s.clock.tick < 27; i++) frame();
+  s.field.chests.push({ id: 1, pos: { ...rider.pos }, source: 'boss', baseGold: 60, opened: false, touched: false });
+  frame();
+  for (let i = 0; i < 500 && !game.controls().some(t => t.id === 'run.chest.collect' && t.enabled); i++) frame();
+  const chest = s.run.overlay;
+  if (chest?.kind !== 'chest' || chest.stage !== 'summary') throw Error('Expected a chest summary');
+  for (let i = 0; i < 60 && s.run.gateTick <= chest.inputFrom; i++) frame();
+  const collect = point('run.chest.collect');
+  send('down', 12, collect); send('up', 12, collect);
+  expect(c.closeOwed()).toBe(true);
+  const before = s.clock.tick, x = rider.pos.x;
+  send('down', 10, [155, 340]); send('move', 10, [230, 340]);
+  send('down', 11, [770, 340]); send('move', 11, [685, 340]);
+  frame();
+  expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
+  expect.soft([Math.sign(rider.steer.x), rider.faceTold]).toEqual([1, -1]);
+  expect.soft(rider.pos.x).toBeGreaterThan(x);
+  for (let i = 0; i < 120; i++) {
+    const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+    if (lane?.kind === 'capsule') {
+      expect(rider.vel.x).toBeGreaterThan(0);
+      expect(lane.x1).toBeLessThan(lane.x0);
+      return;
+    }
+    frame();
+  }
+  throw Error('No new Lance strike after the summary');
+});
+
 it.each([
   { route: 'held', calm: false, held: true },
   { route: 'held calm', calm: true, held: true },
