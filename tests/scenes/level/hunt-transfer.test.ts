@@ -67,6 +67,66 @@ it.each(['the_wild_hunt', 'evolved_storm_eagles'])('paints one returning bird pe
   expect(returned).toBe(true);
 });
 
+it('counts both airborne evolved parents in Big Hits after Wild Hunt Collect', () => {
+  const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+    loadout: { ...start.loadout, starter: bow } }, 1, 'computer', buildModules());
+  const { state, ctx, data } = sim;
+  const { cards, weapons, enemies, chests } = ctx.modules;
+  for (const id of [bow, birds]) {
+    for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+    const facts = factsOf(id)!;
+    cards.grant(state, ctx, facts.relic);
+    weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx).find(r => r.into === facts.evolvedId)!);
+  }
+  const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 5, y: 1 }, hpMult: 1, hp: 500, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const flying = (weapon: string) => state.shapes.some(s => s.weapon === weapon && s.flight);
+  for (let n = 0; n < data.stepHz && !(flying(bow) && flying(birds)); n++) step();
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  const flights = state.shapes.filter(s => s.flight && s.form === 'evolved');
+  expect(new Set(flights.map(s => s.weapon))).toEqual(new Set([bow, birds]));
+  let collected: ReturnType<typeof step> = [];
+  for (let n = 0; n < ctx.ticks(5); n++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
+    else {
+      collected = step([{ type: 'prompt', prompt: 'chestCollect' }]);
+      break;
+    }
+  }
+  expect(state.build.weapons.map(w => w.item)).toEqual([hunt]);
+  state.build.derived.critChancePct = 0;
+  const hits = new Set<string>();
+  let total = 0;
+  for (let n = 0; n < data.stepHz && hits.size < 2; n++) {
+    // The volley lands on Collect itself, before the Eagle reaches the target.
+    const events = n === 0 ? collected : step();
+    for (const e of events) {
+      if (e.type !== 'enemyHit' || e.id !== foe.id || !e.weapon) continue;
+      expect(flights.some(f => f.weapon === e.weapon && state.shapes.some(s =>
+        s.id === f.id && s.slot === 0 && s.form === 'evolved' && s.phase === 'live'))).toBe(true);
+      hits.add(e.weapon);
+      total += Math.round(e.amount);
+    }
+    if (total) expect(scene.list(state, 1).filter(i => i.kind === 'number').map(i => i.value)).toEqual([total]);
+  }
+  expect(hits).toEqual(new Set([bow, birds]));
+});
+
 it('carries the Hunt through a marked elite and fires at the next pack', () => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
   const start = firstRideStart();

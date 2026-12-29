@@ -30,7 +30,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-card';
-import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -95,7 +95,7 @@ import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
-import { behaviourAttackNumber, kitCard } from '../../data/index';
+import { behaviourAttackNumber, fusions, kitCard } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST, stoppedJavelin } from '../../world/marks/shatter-shards';
 import { splashTicks, TOAD_STOP } from '../../world/effects/toad-stop';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
@@ -2970,7 +2970,8 @@ export class SceneModel {
           : e.weapon === FIREBALL_LOOK ? COMET_LOOK
           : e.weapon === LANCE_LOOK || e.weapon === 'iron_bulwark' ? CHARGE_LOOK
           : e.weapon === BELL_LOOK || e.weapon === 'iron_snares' ? 'stormward_snares'
-          : e.weapon === PYRE_LOOK || e.weapon === HORN_LOOK ? MAELSTROM_LOOK : undefined;
+          : e.weapon === PYRE_LOOK || e.weapon === HORN_LOOK ? MAELSTROM_LOOK
+          : carried < 0 && e.weapon && fusions[HUNT_LOOK]?.parents.includes(e.weapon) ? HUNT_LOOK : undefined;
         const parent = carried < 0 && !byEnemy && !tickOfStatus && owner
           ? state.shapes.find(s => s.weapon === e.weapon && s.phase === SHAPE_LIVE &&
             state.build.weapons[s.slot]?.item === owner)
