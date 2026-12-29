@@ -177,10 +177,8 @@ export function followOwn(fight: BossFight): FollowOwn {
  * before he chooses to enter": while she is still in the near arch a point behind her is no place he comes
  * out at): until she is out of the far arch the hoof-mark lies behind the far arch, where she will stand;
  * from then on behind her, wherever she is.
- * The hoof-mark is the place he would in truth come out at were he to ride in on this tick (`placeOf`, the
- * manager's reading): asked of the rider's door as the entry asks it, and of nothing else, so the two are
- * one place. Null where no place of his is found (and while they wilt): no hoof-mark is drawn where no
- * knight can come out. It writes nothing.
+ * While the mouth stands, show the hoof and lit flowers only if entry would clear the landing.
+ * Once accepted, keep showing the fixed destination even if a new warning appears. Writes nothing.
  */
 export function archesOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Arches | null {
   const own = followOwn(fight);
@@ -190,7 +188,8 @@ export function archesOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy):
   const n = numbersOf(ctx);
   const exit = own.arch === 'wilts' ? null
     : own.arch === 'passes' ? { x: own.tx, y: own.ty }
-      : placeOf(state, ctx, body, n, own, own.arch === 'stands' ? body.pos : far);
+      : own.arch === 'stands' ? clearExit(state, ctx, fight, body, own, n)
+        : placeOf(state, ctx, body, n, own, far);
   const what = own.arch === 'grows' && marksmanOwn(fight).phase === 'strike' ? 'travels' : own.arch;
   return { state: what, near, far, exit, until: own.until };
 }
@@ -304,6 +303,12 @@ function clear(state: State, ctx: Ctx, fight: BossFight, n: Numbers, at: Vec, bu
   return !marked(state, at, footprint(ctx)) && !crowded(state, ctx, at, but) && !unseenInTime(ctx, marksmanOwn(fight).strong, n);
 }
 
+/** The same candidate and footprint check for the standing arch's invitation and actual entry. */
+function clearExit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, own: FollowOwn, n: Numbers): Vec | null {
+  const to = placeOf(state, ctx, body, n, own, body.pos);
+  return to !== null && clear(state, ctx, fight, n, to, -1) ? to : null;
+}
+
 /** What the door is asked: where he comes out, when, until when he is safe, by whom, and the data's word of the move. */
 function askOf(state: State, ctx: Ctx, body: Enemy, n: Numbers, to: Vec): Carry {
   const at = state.clock.tick + Math.max(1, ctx.ticks(n.passS));
@@ -371,9 +376,9 @@ function forming(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Le
  * front of him ... and he simply rides on".
  */
 function enter(state: State, ctx: Ctx, fight: BossFight, body: Enemy, own: FollowOwn, n: Numbers): void {
-  const to = placeOf(state, ctx, body, n, own, body.pos);
+  const to = clearExit(state, ctx, fight, body, own, n);
   const door = ctx.modules.rider as unknown as Door;
-  if (to !== null && clear(state, ctx, fight, n, to, -1)) {
+  if (to !== null) {
     const ask = askOf(state, ctx, body, n, to);
     if (door.carry?.(state, ctx, ask) === true) {
       const bare = exitOf(own, body.pos);

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { kitCardNumber } from '../../src/data/index';
+import { addHazard } from '../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../src/sim/boss/marksman';
 import { archesOf, followHerThrough } from '../../src/sim/boss/marksman-la7';
 import { rider } from '../../src/sim/rider/index';
@@ -75,6 +76,23 @@ it('a blocked destination leaves no false landing print or lit invitation', () =
   const near = read()!;
   // No point on the far side will fit inside these walls.
   f.state.field.bounds = { x0: near.x-.75, x1: near.x+.75, y0: near.y-.75, y1: near.y+.75 };
+  expect(read()?.path).toEqual([]);
+  expect(paint()).toBe(0);
+  rideTo(f, { x: near.x, y: near.y });
+  tick(f);
+  expect(read()?.state).toBe('wilts');
+  expect(f.state.rider.carry).toBeUndefined();
+});
+
+it('extinguishes the invitation when a warning covers the landing before entry', () => {
+  const { f, read, paint } = standing(false);
+  const near = read()!, exit = near.path[0]!;
+  const thorn = f.state.hazards.find(h => h.phase === 'live' && h.effect === undefined)!;
+  expect(thorn).toBeDefined();
+  addHazard(f.state, {
+    ...thorn, phase: 'tell', liveAt: f.state.clock.tick + 2,
+    shape: { kind: 'circle', x: exit.x, y: exit.y, r: .25 },
+  });
   expect(read()?.path).toEqual([]);
   expect(paint()).toBe(0);
   rideTo(f, { x: near.x, y: near.y });
