@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { monarchAttack } from '../../../src/world/bodies/monarch-attack';
 import type { PictureSink } from '../../../src/scenes/level/table';
 import { cutSink, keepOf } from '../../../src/world/marks/hole';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
@@ -68,6 +69,18 @@ describe('Hung Chain', () => {
     const dropAt = first.liveAt!;
     const landed = paint({ ...first, t: 1 }).cages;
     expect(paint({ ...first, flags: first.flags | REDUCE_MOTION_BIT }).cages).toEqual(landed);
+    // On the last wind-up frame the chain must still reach the packed eye,
+    // not terminate above the cage at its earlier hanging height.
+    ticks(f, dropAt - f.state.clock.tick - 1);
+    scene.tick(f.state, []);
+    const late = scene.list(f.state, 0);
+    const actor = late.find(i => i.kind === 'enemy' && i.card === 'A6')!;
+    const target = late.find(i => i.kind === 'hazard' && i.card === 'A6' && i.strikeBeat === 1 && !i.line && !i.edges)!;
+    const cage = paint(target).cages[0]!;
+    const chain = recorder(.02, f.state.clock.tick);
+    monarchAttack(actor, chain.sink, 'field-la6/' + actor.look + '_phase2_tell', actor.x, actor.y, 3.2, 1.66, 0);
+    const link = chain.parts.filter(p => p.colour === 0x140f10).at(-1)!;
+    expect(Math.hypot(link.x - cage[0]!, link.y - cage[8]!)).toBeLessThan(link.sx + .05);
     ticks(f, dropAt - f.state.clock.tick);
     scene.tick(f.state, []);
     const disk = scene.list(f.state, 0).find(i => i.kind === 'hazard' && i.card === 'A6' &&

@@ -103,8 +103,10 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
       const v = ((tell ? (third ? 106 : 36) : (third ? 101 : 76)) - 166)*h/166;
       const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
       const ax = x + c*u - s*v + k*(bend?.dx ?? 0), ay = y + s*u + c*v + k*(bend?.dy ?? 0);
-      // Meet the cage eye in strike-cinders, including its lift before cutoff.
-      const lift = tell ? .52 : it.flags & FLAG.reduceMotion ? 0 : .1*Math.max(0, (t/rebound-.7)/.3);
+      // Follow tell-a6's descending cage, then strike-cinders' rebound.
+      // Reduced motion seats the cage on the disk for both passes.
+      const lift = it.flags & FLAG.reduceMotion ? 0
+        : tell ? .3*(1-phase) : .1*Math.max(0, (t/rebound-.7)/.3);
       const dx = disk.x - ax, dy = disk.y - (.27 + lift)*.82*disk.r - ay;
       const links = Math.ceil(Math.hypot(dx, dy)/.21);
       const slack = tell && !quiet ? .32*(1-phase) : 0;
