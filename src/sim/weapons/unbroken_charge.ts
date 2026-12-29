@@ -29,6 +29,10 @@ function rideClock(f: Fire, couchFrom: number): number {
 }
 
 type ParentCast = JsonObject & { form: 'base' | 'evolved' };
+interface ChargeWave extends JsonObject {
+  called: number; from: number; until: number; radius: number;
+  damage: number; gain: number; pushL: number; hitIds: number[];
+}
 
 function finishParents(f: Fire): void {
   const lance = f.own['pendingThrust'] as ParentCast | undefined;
@@ -134,34 +138,33 @@ function tick(f: Fire): void {
       // PICK (game-plan/SOUND.md l.346, "the lance lands and the shield answers"; src/sim/contract/events.ts,
       // WEAPON_BEATS): the beat `land`, once an attack, on the tick its first hit lands and the wave is called.
       beat(f, 'land', r.pos);
-      f.own['waveAt'] = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
-      f.own['waveIds'] = [];
+      // BALANCE-build l.30: the wave follows the rider, not subsequent
+      // upgrades. Its radius is already committed when the tell appears.
+      const from = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
+      f.own['wave'] = {
+        called: f.now, from, until: from + f.ctx.ticks(num('w_bulwark_hit_s')) - 1,
+        radius: radial(f, row(f, 'wave_radius_L')), damage: row(f, 'wave_damage'),
+        gain: f.d.damageMult, pushL: row(f, 'wave_push_L'), hitIds: [],
+      } satisfies ChargeWave;
     }
   }
-  const waveAt = ownNumber(f.own, 'waveAt', -1);
-  if (waveAt >= 0 && f.now < waveAt) {
-    // BUILD-37, 9 (a) (BALANCE-weapons.md l.1099, "From the Bulwark: the shockwave"; l.133, the wave's wind-up
-    // 0.10 s): the wind-up of this wave, from the tick it was called to the tick before it hits, as the
-    // Bulwark tells it (iron_bulwark.ts, its PICK at `tell@`): the whole circle the wave will reach, round the
-    // knight on this tick, a shape of its own beside the wave.
-    // Nothing more is kept in the slot for it: the tick of the call is the wave's tick less that wind-up.
-    const called = waveAt - f.ctx.ticks(num('w_bulwark_windup_s'));
-    show(f, `waveTell@${called}`, { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radial(f, row(f, 'wave_radius_L')) }, { from: called, until: waveAt - 1, phase: 'tell' });
+  const wave = f.own['wave'] as ChargeWave | undefined;
+  if (!wave) return;
+  const { called, from, until, radius, damage, gain, pushL, hitIds } = wave;
+  if (f.now > until) { delete f.own['wave']; return; }
+  const circle: AnyShape = { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radius };
+  if (f.now < from) {
+    show(f, `waveTell@${called}`, circle, { from: called, until: from - 1, phase: 'tell' });
+    return;
   }
-  if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
-    const radius = radial(f, row(f, 'wave_radius_L'));
-    const taken = ownList<number>(f.own, 'waveIds');
-    // For the scene (contract 3, W1): the wave's circle while it hits.
-    show(f, `wave@${waveAt}`, { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radius }, { from: waveAt, until: waveAt + f.ctx.ticks(num('w_bulwark_hit_s')) - 1 });
-    strikeProps(f, (b) => inCircle(b, r.pos.x, r.pos.y, radius));
-    for (const e of foes(f.state)) {
-      if (taken.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
-      taken.push(e.id);
-      // For a guard: the Bulwark's wave, a burst: an area hit from the knight's place.
-      hit(f, e, row(f, 'wave_damage'), { from: r.pos, area: true });
-      push(f, e, r.pos, row(f, 'wave_push_L'));
-    }
-    f.own['waveIds'] = taken as Json;
+  show(f, `wave@${from}`, circle, { from, until });
+  strikeProps(f, (b) => inCircle(b, r.pos.x, r.pos.y, radius));
+  for (const e of foes(f.state)) {
+    if (hitIds.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
+    hitIds.push(e.id);
+    // The burst pushes radially from the rider, independently of lance aim.
+    hit(f, e, damage, { from: r.pos, area: true, gain });
+    push(f, e, r.pos, pushL);
   }
 }
 
