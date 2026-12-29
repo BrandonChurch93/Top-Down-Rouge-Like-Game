@@ -55,6 +55,7 @@ import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { chimeReforming, chimeStaff, eliteLA8 } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
+import { hydraRelease } from './boss-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
 import { rimeDraw } from './bolt-la5';
@@ -703,6 +704,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
+    if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
+      hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);
     if (item.rackVent !== undefined && key.endsWith('_open'))
       paintRackVent(sink, item.rackVent, quiet, x, y, w, h, rot, bend);

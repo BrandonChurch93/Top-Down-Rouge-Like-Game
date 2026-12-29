@@ -4544,6 +4544,7 @@ export class SceneModel {
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
     it.spit = undefined;
+    it.hydraFan = undefined;
     it.lashReturn = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
@@ -6079,6 +6080,21 @@ export class SceneModel {
             it.spit = { x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
               flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0) };
           }
+        }
+        // Keep the locked ray number even if a neighbouring glob has already hit.
+        if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M1' && act.state === 'strike' && archer) {
+          const fan: NonNullable<DrawItem['hydraFan']>[number][] = [];
+          for (const shot of archer.shots) {
+            if (shot.attack !== 'fan' || now < shot.liveAt || now >= shot.liveAt + 3) continue;
+            const glob = state.hazards.find(h => h.id === shot.id && h.ownerId === e.id && isShot(h) && !seenSpent(h));
+            const p = glob?.shape;
+            if (p?.kind !== 'capsule' || glob?.flown === undefined) continue;
+            fan.push({
+              ray: shot.nth, x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
+              flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0),
+            });
+          }
+          if (fan.length) it.hydraFan = fan;
         }
         // Only a break clears the Bell-Arc id during recovery. A freeze
         // can stretch an intact recall past the usual shatter duration.
