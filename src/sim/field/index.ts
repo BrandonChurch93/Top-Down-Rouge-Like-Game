@@ -1111,18 +1111,28 @@ export const field: BuiltField = {
     const step = (age: number): number => pullSpeed(ctx, age) * stepSeconds();
 
     if (f.gems.length > 0) {
-      const flying = agesOf(own.flyGems, own.flyGemAge);
+      // A Horn can set the entire field flying together. When the IDs already
+      // line up, read ages directly; retain the ID lookup for mixed fields.
+      const aligned = own.flyGems.length === f.gems.length && f.gems.every((g, i) => g.id === own.flyGems[i]);
+      const flying = aligned ? null : agesOf(own.flyGems, own.flyGemAge);
       const stay: Gem[] = [];
       const fly: number[] = [];
       const ages: number[] = [];
-      for (const g of f.gems) {
-        const age = flying.get(g.id);
+      let lastAge: number | undefined, distance = 0;
+      for (let i = 0; i < f.gems.length; i++) {
+        const g = f.gems[i]!;
+        const age = flying ? flying.get(g.id) : own.flyGemAge?.[i] ?? 0;
         if (age === undefined && distSq(g.pos, at) > reachSq) {
           stay.push(g);
           continue;
         }
         const flown = age ?? 0;
-        if (flyToward(g.pos, at, step(flown), touch)) {
+        // The acceleration curve depends only on age within this tick.
+        if (flown !== lastAge) {
+          distance = step(flown);
+          lastAge = flown;
+        }
+        if (flyToward(g.pos, at, distance, touch)) {
           // XP is applied when collected; the cards multiply it (BALANCE-build.md l.43; exact-rules B1).
           ctx.modules.cards.gainXp(state, ctx, g.xp, 'gem');
           ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: at.x, y: at.y }, size: g.tier });
