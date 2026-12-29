@@ -100,7 +100,7 @@ import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
-import { behaviourAttackNumber, fusions, kitCard } from '../../data/index';
+import { behaviourAttackNumber, fusions, kitCard, kitNumber } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST, stoppedJavelin } from '../../world/marks/shatter-shards';
 import { splashTicks, TOAD_STOP } from '../../world/effects/toad-stop';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
@@ -4655,6 +4655,7 @@ export class SceneModel {
     // Only the ground pass carries the attack itself, never either rim pass.
     it.spillLand = it.swingLand = it.contactLand = it.crestLand = undefined;
     it.quakeStar = undefined;
+    it.glacierEdge = undefined;
     it.rushLand = it.pounceAngle = it.liveCapsule = undefined;
     if (!it.lordMark) it.liveBox = undefined;
     // The walls of a walled map that cut the line (lineCutOf): on this listing alone.
@@ -4860,6 +4861,7 @@ export class SceneModel {
     it.contactLand = undefined;
     it.crestLand = undefined;
     it.quakeStar = undefined;
+    it.glacierEdge = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.lastMoveSpeed = it.lastMoveHeldTicks = undefined;
@@ -5643,6 +5645,15 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(stampedeFootprint(h, state), now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
+      if (h.card === 'M4' && fight?.own['marksman.la5'] && h.ownerId === fight.enemyId) {
+        // nth stays fixed even if a bolt has already hit. The accepted
+        // gap can change sides or move one slot closer before lock.
+        const wall = marksmanOwn(fight);
+        const shot = wall.shots.find(s => s.id === h.id && s.attack === 'wall');
+        const beyond = kitNumber('M4', 'Tell', 'rider_slot') + wall.gap.over;
+        if (shot?.nth === beyond - 1) it.glacierEdge = wall.gap.side;
+        if (shot?.nth === beyond) it.glacierEdge = -wall.gap.side;
+      }
       // B3's delayed chunks outlast the stomp. Only accepted rings get ice.
       if (fight?.own['breaker.la5'] && h.ownerId === fight.enemyId && h.owner === 'boss' &&
           h.attack === 'Two-Head Quarrel' && h.shape.kind === 'circle') it.card = h.attack;
@@ -8686,6 +8697,7 @@ export class SceneModel {
       // The Keep's rail stops each quarrel at a different distance. Clear
       // the safe ground behind each bolt without moving its locked end.
       const quarrel = fanOwner === 'enemy_la1_brigand_quarrelmaster';
+      const glacier = h.card === 'M4' && this.shotBy.of(h.id) === 'enemy_la5_frostbow_draugr';
       // Slag Fan, each Cinder Bead and Furnace Fan leave no damaging
       // trail. Keep the landing rings and the neutral heat band separate.
       const slagBolt = (h.card === 'M1' ? fanOwner :
@@ -8709,7 +8721,7 @@ export class SceneModel {
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (h.card === SHATTER_CARD ||
            splinter || quill || bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
+           glacier || slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
