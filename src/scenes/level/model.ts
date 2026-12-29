@@ -5259,6 +5259,19 @@ export class SceneModel {
     // By the PICK (e) of kinds.ts at RING_DUST_CLOUD (no line orders the cloud with the splash, the Level Up ring and the two dusts; kinds.ts, (e)
     // there): after them, under the knight's weapons' shapes. To undo: move these lines.
     if (dustCloudPainted()) {
+      // Dust Ball breaks at impact, before the harmless hanging cloud exists.
+      // Keep its fragments underneath the entire Landing ring, even on a miss.
+      if (fight && this.landCode === 'LA7' && dustKept(fight) &&
+          lookFor('ring', 'dustBall', '') !== lookFor('ring', '', '')) {
+        for (const h of state.hazards) {
+          if (h.owner !== 'boss' || h.card !== 'S2' || h.phase !== 'live' || h.shape.kind !== 'circle' ||
+              now < h.liveAt || now >= h.endAt) continue;
+          const burst = this.item('ring', h.id, h.shape.x, h.shape.y, h.shape.r);
+          burst.look = 'dustBall';
+          burst.t = clamp01((now + a - h.liveAt) / (h.endAt - h.liveAt));
+          if (this.reduceMotion) burst.flags = FLAG.reduceMotion;
+        }
+      }
       if (fight) this.dustCloudsHang(fight, now, a);
       for (const fx of this.effects) if (isDustCloud(fx)) this.effect(fx, flashNow, a, rx, ry);
     }

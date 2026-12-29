@@ -54,7 +54,7 @@ import { GLAMOUR_POP, glamourPop } from '../bodies/glamour-copy';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
 import { stormwardJump } from './stormward';
-import { DUST_CLOUD_LOOK, dustCloud } from './cloud';
+import { DUST_CLOUD_LOOK, dustBall, dustCloud } from './cloud';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -657,6 +657,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // ('ring', 'dustCloud') by a line of its own); on a tree before his row no item carries the look and the line answers nothing. Its life in ticks is the
   // data's own (`deathshead.cloud_life_s`), read by name. The steel part's two kept dust pieces of the shared pack: no new frame, no take.
   paint(PACK, 'ring', DUST_CLOUD_LOOK, any, dustCloud(frameInfo, ticksOf(settingNumber('deathshead.cloud_life_s'))));
+  paint(PACK, 'ring', 'dustBall', any, dustBall(frameInfo));
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'

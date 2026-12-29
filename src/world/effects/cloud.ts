@@ -211,6 +211,22 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
   return out;
 }
 
+/** The broken ball, not another warning. Keep the grey pieces inside the live rim. */
+export function dustBall(book: FrameBook): WorldPainter {
+  return (item, sink) => {
+    const t = item.flags & REDUCE_MOTION ? .5 : thrown(item.t);
+    for (let i = 0; i < DUST_CLOUD_PUFFS.length; i++) {
+      const name = DUST_CLOUD_PUFFS[i]!, f = book(name);
+      if (!f) continue;
+      const a = i * GOLDEN;
+      const d = item.size * (.08 + t * (.26 + .06 * i));
+      const w = item.size * (.48 - .14 * t);
+      sink.picture(name, item.x + d * Math.cos(a), item.y + d * Math.sin(a),
+        w, w * f.hL / f.wL, 0, DUST_CLOUD.ownTint, .9 * (1 - item.t), f.ax, f.ay);
+    }
+  };
+}
+
 /** The painter of one dust cloud: the ring of the look `dustCloud`. `lifeTicks`: the cloud's life in ticks (the data's `deathshead.cloud_life_s`). */
 export function dustCloud(book: FrameBook, lifeTicks: number): WorldPainter {
   const D = DUST_CLOUD;
