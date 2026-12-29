@@ -7,7 +7,7 @@ import { skylordOwn } from '../../../src/sim/boss/skylord';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
-import { drop, hold } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { StandRider } from '../../sim/integration/bed';
 import { recorder } from '../marks/raster';
 
@@ -29,11 +29,16 @@ it.each(['LA5.4', 'LA5.8'] as const)('brings the Matriarch down over the committ
   for (let i = 0; i < 2600 && !locked(); i++) step();
   const lane = locked();
   if (!lane) throw Error('missing committed dive');
-  const packs = ['common', 'la5'].map(p => JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')));
+  const packs: PackJson[] = ['common', 'la5'].map(p => JSON.parse(readFileSync('public/assets/' + p + '/pack.json', 'utf8')));
   packs.forEach(p => hold(p));
   try {
     const look = 'enemy_la5_crag_wyvern_matriarch';
     const stem = (dread ? 'field-la5-dread/' : 'field-la5/') + look;
+    const land = packs[1]!;
+    const poses = (ready: boolean) => land.sheets.forEach((sheet, i) => {
+      if (sheet.file.startsWith('field-la5-')) showSheet(land, i, ready);
+    });
+    if (!dread) poses(false);
     const paint = fieldPainter(look)!;
     const draw = (quiet = false) => {
       scene.setReduceMotion(quiet);
@@ -50,6 +55,13 @@ it.each(['LA5.4', 'LA5.8'] as const)('brings the Matriarch down over the committ
     while (state.clock.tick < half) step();
     expect(draw().body).toBeUndefined();
     while (state.clock.tick < lane.liveAt - 10) step();
+    if (!dread) {
+      const launch = draw().body!;
+      expect(launch?.[0]).toBe(stem);
+      expect(launch[7]).toBeGreaterThan(0);
+      poses(true);
+      expect(draw().body!.slice(1)).toEqual(launch.slice(1));
+    }
     const height = (quiet = false) => {
       const { body, shadow, angle } = draw(quiet);
       expect(body?.[0]).toBe(stem + '_tell');
@@ -65,8 +77,15 @@ it.each(['LA5.4', 'LA5.8'] as const)('brings the Matriarch down over the committ
     expect(height()).toBeGreaterThan(0);
     expect(height(true)).toBeCloseTo(still);
     expect(lane.phase).toBe('tell');
+    if (!dread) poses(false);
     step();
     expect(lane.phase).toBe('live');
+    if (!dread) {
+      const skim = draw().body!;
+      expect(skim?.[0]).toBe(stem);
+      poses(true);
+      expect(draw().body!.slice(1, 3)).toEqual(skim.slice(1, 3));
+    }
     expect(draw().body?.[0]).toBe(stem + '_strike');
   } finally {
     packs.forEach(p => drop(p));
