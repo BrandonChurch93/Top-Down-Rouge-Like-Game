@@ -16,7 +16,6 @@ const soil: Readonly<Record<number, readonly [number, number, number]>> = {
   2: [0x392720, 0x95633d, 0xc7a46a],
   3: [0x283832, 0x706242, 0xb1bd8a],
   4: [0x69452e, 0xcf995d, 0xf0c988],
-  5: [0x345671, 0x9ec9dc, 0xe4f6fa],
 };
 
 // Digging is still interruptible. Travel ends before the target returns:
@@ -69,9 +68,10 @@ export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
       sink.add('disc', x, y - .07 * scale, a * .76, b * .88, tilt, mid, 1);
       sink.add('box', x, y - .12 * scale, a * .32, b * 1.44, tilt, light, .9);
     } else if (it.value === 5) {
-      sink.add('diamond', x, y, a * 2.6, b * 2, tilt, dark, .94);
-      sink.add('diamond', x, y - .05 * scale, a * 2.2, b * 1.68, tilt, mid, 1);
-      sink.add('diamond', x, y - .12 * scale, a * 1.65, b * 1.22, tilt, light, .96);
+      // Shards buckle across the moving trace, then settle along the locked fissure.
+      const angle = seam ? it.angle : tilt + Math.PI / 2;
+      sink.picture('body-ice/heap', x, y, 2 * Math.max(a, b), 2 * Math.min(a, b),
+        angle, 0xffffff, 1 - i * .14, .5, .5);
     } else {
       sink.add('disc', x, y, a, b, it.angle, dark, .85);
       sink.add('disc', x, y - .08 * scale, a * .89, b * .81, it.angle, mid, 1);
