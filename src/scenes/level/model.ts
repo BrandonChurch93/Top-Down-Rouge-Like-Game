@@ -5249,6 +5249,9 @@ export class SceneModel {
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
+      // B3's delayed chunks outlast the stomp. Only accepted rings get ice.
+      if (fight?.own['breaker.la5'] && h.ownerId === fight.enemyId && h.owner === 'boss' &&
+          h.attack === 'Two-Head Quarrel' && h.shape.kind === 'circle') it.card = h.attack;
       if (ringStands && fight?.own['breaker.la8'] && h.owner === 'boss' && h.ownerId === fight.enemyId &&
           h.card === 'B3' && h.phase === 'tell' && h.shape.kind === 'sector') {
         // Each diagonal sector owns the next compass gap. Its 40° opening

@@ -17,6 +17,7 @@ import { briarSnag } from './briar-snag';
 import { CINDER_FALL } from './cinder-card';
 import { cinderTell } from './cinder-burst';
 import { cinderAsh, cinderFall } from './cinder-fall';
+import { ettinChunk } from './ettin-chunk';
 import { comingRidge, packedRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
@@ -1690,6 +1691,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
       into.add('diamond', x, y, .19, .19, 0, 0xfff9d8, light);
     }
     if (!spent) cinderFall(it, into);
+    if (!spent && it.card === 'Two-Head Quarrel') ettinChunk(it, into);
     lingeringBile(it, into);
     shatterShards(it, into);
     paintRocRoll(it, into);
