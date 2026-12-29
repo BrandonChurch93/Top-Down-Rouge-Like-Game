@@ -1,8 +1,8 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
-import { settingNumber } from '../data/settings';
+import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../sim/boss/bombardier-la5';
-import { enemyById, type State } from '../sim/contract/index';
+import { enemyById, seenSpent, type State } from '../sim/contract/index';
 import { iceBlock } from './bodies/plan';
 import { kegLobAt, KEGS } from './effects/kegs';
 import { frameInfo } from './sheets/pack';
@@ -160,16 +160,29 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     sink.add('disc', x, y, r*1.3, r*.58, 0, 0x101112, .45);
     sphere(sink, x, y - r*.58, r, 0, true);
   } else if (it.look === 'keg_blast') {
-    // Short-lived splinters only. raised.ts owns any solid the sim allows.
-    const t = Math.min(1, Math.max(0, it.t));
+    // Bo1's shared burst outlives the next throw. Follow the shell's own
+    // hit instead, even when two lobs lock the same point. Once spent,
+    // only the solid cluster (if raised) should remain on the snow.
+    const lob = size === kitCardNumber('Bo1', 'Tell', 'radius_L');
+    let t = Math.min(1, Math.max(0, it.t));
+    if (lob) {
+      const hit = state.hazards.find(h => h.id === it.id && h.ownerId === fight.enemyId && h.card === 'Bo1');
+      if (!hit || hit.phase !== 'live' || seenSpent(hit)) return true;
+      const now = sink.now ?? state.clock.tick;
+      if (now < hit.liveAt || now >= hit.endAt) return true;
+      t = (now - hit.liveAt) / (hit.endAt - hit.liveAt);
+    }
     const chunk = frameInfo('body-ice/chunk');
     for (let i = 0; i < 9; i++) {
       const a = (i + it.id*.13)*turn/9;
       const d = size*(still ? .48 : .14 + .57*Math.sqrt(t));
       const cx = x + Math.cos(a)*d, cy = y + Math.sin(a)*d;
       const len = size*(i % 3 ? .22 : .34);
-      if (chunk && i % 3 === 0) sink.picture('body-ice/chunk', cx, cy, len, len*chunk.h/chunk.w, a, 0xffffff, 1-t, .5, .5);
-      else shard(sink, cx, cy, a, len, 1-t);
+      const ring = fight.ring;
+      if (lob && ring && Math.hypot(cx-ring.x, cy-ring.y) + len*.6 > ring.r) continue;
+      const alpha = lob ? 1 - .45*t : 1-t;
+      if (chunk && i % 3 === 0) sink.picture('body-ice/chunk', cx, cy, len, len*chunk.h/chunk.w, a, 0xffffff, alpha, .5, .5);
+      else shard(sink, cx, cy, a, len, alpha);
     }
   } else return false;
   return true;
