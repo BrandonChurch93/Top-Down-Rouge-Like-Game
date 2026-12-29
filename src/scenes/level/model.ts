@@ -2254,7 +2254,7 @@ export class SceneModel {
     }
     for (const [id, kept] of this.kegRolls) if (kept.tick !== now) this.kegRolls.delete(id);
     // The land rules' patches as they stand after this tick: one that ran out begins its fade (patch-fades.ts).
-    this.patchFades.see(state);
+    this.patchFades.see(state, events);
     this.acolyteBreak.tick(state, this.deathBurst);
     this.followBodies(state);
     this.stackNumbers(state, flashTick);
