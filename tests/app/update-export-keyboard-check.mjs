@@ -80,6 +80,26 @@ try {
   await press('Escape');
   await page.waitForFunction(t => window.game.core.state().clock.tick > t, paused);
   assert.equal(await page.evaluate(() => window.game.core.state().rider.steer.x), 0);
+
+  // Browsers can dispatch a trusted click without giving the button focus.
+  await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError')));
+  await backup.waitFor();
+  await backup.evaluate(button => {
+    button.addEventListener('mousedown', event => event.preventDefault(), { once: true });
+    button.addEventListener('focusin', () => { button.dataset.focused = 'yes'; });
+  });
+  await backup.click();
+  await page.locator('dialog[open] textarea').waitFor();
+  assert.equal(await backup.getAttribute('data-focused'), null);
+  assert.equal(await page.evaluate(() => window.game.core.screen().id), 'pause');
+  const copying = await tick();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await tick(), copying);
+  await press('Escape');
+  await page.getByRole('button', { name: 'Dismiss' }).click();
+  assert.equal(await tick(), copying);
+  await press('Escape');
+  await page.waitForFunction(t => window.game.core.state().clock.tick > t, copying);
 } finally {
   await browser?.close();
   await site.close();

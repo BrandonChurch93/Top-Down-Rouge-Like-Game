@@ -3974,12 +3974,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const updateButton = 'body > aside > [role="alert"] ~ button:not([hidden])';
-  const onUpdateFocus = caught((e: FocusEvent): void => {
-    if (!(e.target instanceof Element) || !e.target.matches(updateButton)) return;
+  const onUpdateControl = caught((e: Event): void => {
+    if (!(e.target instanceof Element) || !e.target.closest(updateButton)) return;
     const run = core.state()?.run;
     if (!run || run.pause || run.end || run.overlay) return;
-    // Moving to the update controls doesn't blur the window. Stop combat
-    // before the clipboard request and leave Resume to the player.
+    // A tap can activate a button without focusing it. Capture the click
+    // before Export reads the screen or asks for clipboard permission.
     letGo();
     core.act('pause');
   });
@@ -5302,7 +5302,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (dead) return;
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
-    document.addEventListener('focusin', onUpdateFocus);
+    document.addEventListener('focusin', onUpdateControl);
+    document.addEventListener('click', onUpdateControl, true);
     window.addEventListener('blur', onBlur);
     window.addEventListener('paste', onPaste);
     window.addEventListener('pointerdown', outside, true);
@@ -5565,7 +5566,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
-      document.removeEventListener('focusin', onUpdateFocus);
+      document.removeEventListener('focusin', onUpdateControl);
+      document.removeEventListener('click', onUpdateControl, true);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('paste', onPaste);
       window.removeEventListener('pointerdown', outside, true);
