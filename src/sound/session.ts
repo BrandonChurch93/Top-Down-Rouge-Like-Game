@@ -19,13 +19,13 @@ export type AppMove = MoveOf<TriggerName>;
 const NO_MOVES: Moves = { end: [], cut: [], fire: [], low: [] };
 
 export class SoundSession {
-  constructor(private readonly suppliedTracks?: ReadonlySet<string>) {}
+  constructor(protected readonly suppliedTracks?: ReadonlySet<string>) {}
 
   private memory: SoundMemory | null = null;
   private readonly tally: Record<string, number> = {};
   private readonly held = new Set<string>();
 
-  private take(moves: Moves): Moves {
+  protected take(moves: Moves): Moves {
     for (const cue of moves.end) this.held.delete(cue);
     for (const cue of moves.fire) {
       this.tally[cue] = (this.tally[cue] ?? 0) + 1;
@@ -34,15 +34,19 @@ export class SoundSession {
     return moves;
   }
 
+  protected fromSignals(signals: readonly Signal[]): Moves {
+    return this.take(movesOf(signals, this.suppliedTracks));
+  }
+
   /** A run begins: the loops of the menus end; the land's bed and music and the starter's loop are asked for. */
   runBegins(start: RunStart): Moves {
     this.memory = newMemory(start);
-    return this.take(movesOf(signalsOfStart(this.memory, start), this.suppliedTracks));
+    return this.fromSignals(signalsOfStart(this.memory, start));
   }
 
   /** One event of the rules. Before the first run there is none. */
   event(event: SimEvent): Moves {
-    return this.memory === null ? NO_MOVES : this.take(movesOf(signalsOf(event, this.memory), this.suppliedTracks));
+    return this.memory === null ? NO_MOVES : this.fromSignals(signalsOf(event, this.memory));
   }
 
   /** A move of the app the rules do not report: a press, a screen that stands. */
@@ -52,7 +56,7 @@ export class SoundSession {
 
   /** Any other signal the rules do not send (the scene's). */
   signal(signal: Signal): Moves {
-    return this.take(movesOf([signal], this.suppliedTracks));
+    return this.fromSignals([signal]);
   }
 
   /**
