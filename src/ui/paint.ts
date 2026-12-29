@@ -38,6 +38,7 @@ import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
 import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from './item-art';
+import { fetchPicture } from './fetch-picture';
 import { nameOf } from './words';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
@@ -322,20 +323,7 @@ const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
 export interface KitBytes { fetch(address: string, signal?: AbortSignal, progress?: () => void): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
 const BROWSER: KitBytes = {
-  fetch: async (address, signal, progress) => {
-    const got = await fetch(address, { signal });
-    if (!got.ok) throw new Error(`${got.status} ${address}`);
-    if (progress && got.body?.pipeThrough && typeof TransformStream === 'function') {
-      const body = got.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
-        transform(chunk, output) {
-          if (chunk.byteLength) progress();
-          output.enqueue(chunk);
-        },
-      }));
-      return new Response(body, { headers: got.headers }).blob();
-    }
-    return got.blob();
-  },
+  fetch: fetchPicture,
   // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
   picture: async (bytes) => new Texture({ source: new ImageSource({ resource: await createImageBitmap(bytes), alphaMode: 'premultiply-alpha-on-upload' }) }),
 };
