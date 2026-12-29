@@ -10,7 +10,7 @@ import { build } from 'vite';
 import { playerPlans } from './player-plans.mjs';
 import { playerFirstRun } from './player-first-run.mjs';
 import { playerRecords } from './player-records.mjs';
-import { layoutScript } from '../../pipeline/art/boot-list.mjs';
+import { playerLayout } from '../../pipeline/art/layout-packing.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
 // Inline in the player page: a failed entry cannot import its own recovery UI.
@@ -141,12 +141,6 @@ for (const row of assets.split('\0').filter(Boolean)) {
   } else copyFileSync(src, file);
 }
 process.env.VITE_REVIEW_COPY = '0';
-// holdAllBars always requests both sets for every window and text size
-// before the first step. Keep the other screens lazy by family and device.
-function playerLayout(id) {
-  const group = layoutScript(id);
-  return group && /-(?:hud|boss_bar)$/.test(group) ? 'layouts-ride-bars' : group;
-}
 await build({
   root,
   envDir: false,

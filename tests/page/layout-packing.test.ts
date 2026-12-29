@@ -1,7 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { pack, unpack } from '../../pipeline/art/layout-packing.mjs';
+import { layoutGroups, pack, playerLayout, unpack } from '../../pipeline/art/layout-packing.mjs';
 
 describe('independent lazy layout tables', () => {
+  it('keeps all ride bars in one smaller window without changing any pose or pulling in another screen', () => {
+    const groups = [...layoutGroups(process.cwd())].filter(([name]) => /-(hud|boss_bar)$/.test(name));
+    const windows = groups.map(([, paths]) => paths.map((path: string) => {
+      expect(playerLayout(path)).toBe('layouts-ride-bars');
+      return JSON.parse(readFileSync(path, 'utf8'));
+    }));
+    const poses = windows.flat();
+    const before = windows.map(rows => pack(rows).data).join('');
+    const { bytes, data } = pack(poses, 64);
+    expect(JSON.stringify(unpack(bytes, data))).toBe(JSON.stringify(poses));
+    expect(gzipSync(data).length).toBeLessThan(gzipSync(before).length);
+  });
+
   it('round-trips UTF-8, long runs, distant repeats and every literal boundary', () => {
     const distinct = Array.from({ length: 40000 }, (_, n) => String.fromCodePoint(0x10000 + n)).join('');
     for (const size of [0, 1, 3, 4, 127, 128, 129, 131, 132, 65535, 65536]) {
