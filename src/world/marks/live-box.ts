@@ -22,9 +22,9 @@ export function liveBoxFront(it: WorldItem, card: Card, sink: WorldSink, n: Pain
 
   sink.add('box', x, y, half * 2, halfWidth * 2, angle, n.palette.core, n.stripeStrength);
   // Keep the bright crest inside even on the first thin slice of a wave.
-  // The Keep Rammer's crest follows the iron brow, not the flank of
-  // the short launch box. Leave the swept footprint itself untouched.
-  const across = it.contactLand === 'LA1' && it.card === 'Ram, Telegraphed Charger' &&
+  // Follow the Keep Rammer's brow or the Dawn Lancer's point, not the
+  // flank of the short launch box. Leave the swept footprint untouched.
+  const across = (it.contactLand === 'LA1' || it.contactLand === 'LA8') && it.card === 'Ram, Telegraphed Charger' &&
     ramAcrossFirst(half, halfWidth);
   const depth = across ? halfWidth : half;
   const line = Math.min(w.pale, depth * 0.5);
