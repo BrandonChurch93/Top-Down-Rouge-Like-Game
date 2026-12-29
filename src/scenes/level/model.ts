@@ -6279,6 +6279,13 @@ export class SceneModel {
         sw.until = act.until;
         sw.card = act.card;
         sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
+        // The Wolf's haunch and hit flash can hide the entire contact arc.
+        // Defer just the existing crescent to the foreground weapon pass.
+        if (look === 'enemy_la3_bog_drowned' && act.card === 'Hook, Swarmer' &&
+            state.meta.start.loadout.mount === 'mount_war_wolf') {
+          this.out.pop();
+          winders.push(sw);
+        }
       }
     }
     // The sparks and the bursts no body lies over (ofBody), each with the solids up to its place.
@@ -6612,6 +6619,10 @@ export class SceneModel {
     // nobody, so the striking part alone is laid over him, and under his weapons' shapes and the shots
     // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
     for (const b of winders) {
+      if (b.kind === 'swing') {
+        this.out.push(b);
+        continue;
+      }
       if (lookFor('enemy', b.look, b.form)) {
         // No floor mark warns of a regular Hook. Keep the loaded blade
         // readable over the Hart, never the whole statue or its shadow.
