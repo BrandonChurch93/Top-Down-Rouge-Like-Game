@@ -2,6 +2,7 @@ import type { Hazard } from '../../sim/contract/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { enemyCardNumber, lordNumber } from '../../data/index';
 import { isWholeLine } from './footprint';
+import { edictClock } from './three-edicts';
 import type { DrawItem } from './kinds';
 
 const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
@@ -97,13 +98,9 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
       }
     }
   }
+  if (h.card === 'R5') edictClock(it, h, now);
   if (it.strikeBeat === undefined) {
     switch (h.card) {
-      case 'R5': {
-        const side = h.own['side'];
-        if (side === 0 || side === 1 || side === 2) it.strikeBeat = side + 1;
-        break;
-      }
       case 'F7':
         if (part === 'outer' || part === 'inner') it.strikeBeat = part === 'outer' ? 1 : 2;
         break;
