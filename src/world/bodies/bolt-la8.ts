@@ -4,6 +4,8 @@ import { settingNumber } from '../../data/settings';
 
 // The same finial on the ordinary and tough S1 cuts, from the top left.
 export const cantorSocket = { u: .84, v: .391 } as const;
+// The upright field cut carries the gold finial directly above the gloves.
+export const standingSocket = { u: 31.5/59, v: 73/192 } as const;
 const releaseReach = .06;
 
 /** Set the foot-anchored release pose, not the bolt's collision shadow.
@@ -34,7 +36,8 @@ export function boltBendLA8(item: WorldItem, sink: WorldSink, key: string,
       item.stateSince === undefined || item.until === undefined) return;
   const base = 'field-la8/enemy_la8_choir_cantor';
   const tough = 'field-la8-tough/enemy_la8_choir_cantor';
-  if (key !== base + '_strike' && key !== tough + '_strike' && (strike || (key !== base && key !== tough))) return;
+  const standing = key === base && item.form === 'regular';
+  if (!standing && key !== base + '_strike' && key !== tough + '_strike' && (strike || (key !== base && key !== tough))) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
   const t = (now - item.stateSince) / (item.until - item.stateSince);
@@ -55,5 +58,14 @@ export function boltBendLA8(item: WorldItem, sink: WorldSink, key: string,
   // Both 59×192 cuts place the strike finial .609h above the foot.
   // Keep the full socket and shoulders rigid above the planted robe.
   const c = Math.cos(rot), s = Math.sin(rot);
+  if (standing && strike) {
+    // The upright cut has no launch rotation. Seat the staff over the
+    // first airborne chime, then join the native shoulder pull at S2.
+    const u = (standingSocket.u - .5)*w, v = (standingSocket.v - 1)*h;
+    const release = 1 - ease(t / .5);
+    dx -= release * (u + settingNumber('shot_flight_height_L')*s + releaseReach*w);
+    dy -= release * (v + settingNumber('shot_flight_height_L')*c);
+    return { from: -.06*h, to: -.61*h, dx: dx*c - dy*s, dy: dx*s + dy*c };
+  }
   return { from: -.13 * h, to: -.52 * h, dx: dx * c - dy * s, dy: dx * s + dy * c };
 }
