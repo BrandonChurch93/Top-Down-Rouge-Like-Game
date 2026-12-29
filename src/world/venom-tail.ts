@@ -29,7 +29,16 @@ export function venomTail(state: State, hazardId: number, sink: Ink): void {
   if (!fight?.ring || fight.stage !== 'fight' || !fight.own[VENOM_SPRAY_KEY]) return;
   const spray = sprayOwn(fight);
   const tick = state.clock.tick;
-  if (!spray.pinned || tick < spray.from || tick >= spray.endAt
+  if (!spray.pinned) return;
+  // B2 hurts before the rays exist. Keep the same pin through the handoff,
+  // even when the wall clips the landing ring to a crescent.
+  if (!spray.lines.length) {
+    const hit = state.hazards.find(h => h.id === hazardId);
+    if (hit?.ownerId === fight.enemyId && hit.phase === 'live' && hit.shape.kind === 'circle'
+      && hit.shape.x === spray.x && hit.shape.y === spray.y) pin(sink, spray.x, spray.y, 0);
+    return;
+  }
+  if (tick < spray.from || tick >= spray.endAt
     || spray.lines[0] !== hazardId) return;
   const boss = state.enemies.find(e => e.id === fight.enemyId && !e.gone);
   if (!boss) return;
