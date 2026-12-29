@@ -1,10 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { REDUCE_MOTION_BIT, paintNumbers } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
 import { breathTell } from '../../../src/world/marks/tell-b3';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { at, enter, lordFixture, rideTo, untilStep } from '../../sim/boss/lords/helpers';
-import { recorder } from './raster';
+import { item, recorder } from './raster';
 
 it('B3 singles lead pairs, which keep orbiting after the shared tell clock caps', () => {
   const f = lordFixture({ land: 3 });
@@ -51,4 +55,42 @@ it('B3 singles lead pairs, which keep orbiting after the shared tell clock caps'
   const ring = rings[0]!;
   expect(breathTell({ ...ring, strikeBeat: undefined }, cardOf(ring), sink, n, w)).toBe(false);
   expect(parts).toHaveLength(0);
+});
+
+it('uses only the Baron’s crest bubble inside the unchanged near and far tell rims', () => {
+  const key = 'finale-la3/enemy_la3_the_drowned_baron_k6';
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const frame = pack.frames[key]!;
+  const loaded = { ...pack, frames: { [key]: frame } };
+  const n = paintNumbers(), w = widths(n, 1/96);
+  for (const beat of [1, 2] as const) {
+    const ring = item('hazard', { card: 'B3', look: 'circle.Hit', form: 'tell', lordMark: true, strikeBeat: beat, size: 1 });
+    const card = cardOf(ring);
+    function draw(t: number, flags = 0, clip = false, form = 'tell') {
+      const { sink, parts } = recorder();
+      const stamps: number[][] = [];
+      const out: PictureSink = { ...sink, part(name, x, y, sx, sy, _rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) {
+        expect(name).toBe(key);
+        expect([x0,x1].map(u => Math.round(frame.w*(ax!+(u-x)/sx)))).toEqual([212,228]);
+        expect([y0,y1].map(v => Math.round(frame.h*(ay!+(v-y)/sy)))).toEqual([159,174]);
+        const ink = parts.at(-1)!;
+        expect([x,y]).toEqual([ink.x,ink.y]);
+        expect(Math.hypot(x1-x,y1-y)).toBeCloseTo(ink.sx);
+        stamps.push([x,y]);
+      } };
+      breathTell({ ...ring, t, flags, form }, card, clip ? cutSink(out, lessOf([[1,0,0]]), .001) : out, n, w);
+      return { parts, stamps };
+    }
+    const bare = draw(.6);
+    expect(bare.stamps).toHaveLength(0);
+    hold(loaded);
+    try {
+      const painted = draw(.6);
+      expect(painted.stamps).toHaveLength(3*beat);
+      expect(painted.parts).toEqual(bare.parts.filter((_, i) => i%4 !== 3));
+      expect(draw(0, REDUCE_MOTION_BIT)).toEqual(draw(1, REDUCE_MOTION_BIT));
+      expect(draw(.6, 0, true).stamps.length).toBeLessThan(3*beat);
+      expect(draw(1, 0, false, 'live')).toEqual({ parts: [], stamps: [] });
+    } finally { drop(loaded); }
+  }
 });
