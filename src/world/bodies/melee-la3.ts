@@ -39,9 +39,29 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const c = Math.cos(rot), s = Math.sin(rot);
   // A steep lock plus a backwards flinch must not fold the jaw under the tail.
   const dy = h * (drop + reach * Math.sin(item.angle)) + v * (1 - c) - u * s;
-  return {
+  const bend = {
     from: -h * (hook ? 0.14 : 0.06), to: v,
     dx: h * reach * Math.cos(item.angle) + u * (1 - c) + v * s,
     dy: Math.min(0.22 * h, dy),
   };
+  if (!hook || item.form !== 'regular' || !key.endsWith(cut + '_strike') || !w || !h) return bend;
+
+  // EN14-1: the packed shaft climbs from the forward glove (116,66)
+  // across the face to the crook (168,36). Swing the iron, not the head.
+  const local = Math.atan2(Math.sin(item.angle - rot), Math.sign(w) * Math.cos(item.angle - rot));
+  const sweep = item.state === 'strike' ? (p - .5) * .54 : .27;
+  const turn = Math.atan2(30*h/190, 52*Math.abs(w)/192) + Math.max(-.52, Math.min(.52, local)) + sweep;
+  const cos = Math.cos(turn), sin = Math.sin(turn);
+  // Split along the upper edge of the pole, then through empty pixels
+  // beyond the hood. Keep the boots and shackle on the ordinary row bend.
+  const xs = [0, 116, 145, 151, 192];
+  const seam = [60, 60, 42, 0, 0];
+  const points = [0, seam, seam, 78, 103, 163.4, 190].flatMap((line, row) => xs.map((x, i) => {
+    const y = typeof line === 'number' ? line : line[i]!;
+    const u = x/192, v = y/190;
+    if (x <= 116 || row < 2 || row > 3) return { u, v, du: 0, dv: 0 };
+    const dx = (x-116)*Math.abs(w)/192, dy = (y-66)*h/190;
+    return { u, v, du: ((cos-1)*dx - sin*dy)/Math.abs(w), dv: (sin*dx + (cos-1)*dy)/h };
+  }));
+  return { ...bend, pins: { columns: xs.length, points } };
 }
