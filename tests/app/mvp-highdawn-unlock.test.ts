@@ -57,6 +57,19 @@ it('the Gloaming Queen awards her mount, opens Highdawn and lets the player ride
   expect(core.screen().id).toBe('victory');
   await saves.retry();
   expect(saves.account().pending).toMatchObject([{ mount: queen.mount, land: 'LA8', ending: false }]);
+  // Interrupt the reveal. Level Select should still lead to the level Main advertises.
+  const reopened = createSaves({ door: memoryDoor(new Map(store)) });
+  await reopened.open();
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: reopened });
+  for (const id of ['menu.title.main_menu', 'menu.main.view_victory', 'back', 'level_select']) {
+    expect(page.act(id), id).toBe('screen');
+  }
+  expect(page.view()).toMatchObject({ knight: 7, picked: 8, lifting: null });
+  page.act(ENTER);
+  page.act(START);
+  expect(page.view()).toMatchObject({ level: 'LA8.1' });
+  expect(reopened.account().pending).toEqual(saves.account().pending);
+
   press(CONTINUE);
   expect(core.screen().id).toBe('mount_won');
   press(REVEAL);

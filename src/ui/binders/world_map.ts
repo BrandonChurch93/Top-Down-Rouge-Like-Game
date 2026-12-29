@@ -492,8 +492,8 @@ export function viewOf(account: Kept, was?: MapView): MapView {
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
     ...roadRider(account),
   };
-  // Reload loses the fog lift's selection. Only the first lord clear awards a mount;
-  // restore its destination, not the one-time presentation or the knight's position.
+  // Backing out of the reveal or reloading loses the next land's selection.
+  // Restore the award's destination without consuming the reveal or moving the knight.
   const next = after(knight);
   if (was?.picked !== undefined || account.run != null || !next || !isOpen(view, next.number) || clearedIn(view, next.number)) return view;
   // beginRun stamps the pre-increment ride count into the id. Saved receipt keys
@@ -501,7 +501,7 @@ export function viewOf(account: Kept, was?: MapView): MapView {
   const prefix = `r${account.rides - 1}-s`;
   const id = Object.keys(account.receipts).find(key => key.startsWith(prefix));
   const land = landOf(knight);
-  if (id && land && !account.pending?.some(entry => entry.run_id === id)) {
+  if (id && land) {
     const receipt = account.receipts[id]!;
     if (receipt.mount_awarded_id && receipt.level === `${land.code}.${land.levels.at(-1)!.level}`) view.picked = next.number;
   }
