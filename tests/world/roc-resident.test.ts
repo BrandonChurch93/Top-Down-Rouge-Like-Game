@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import type { WorldSink } from '../../src/contracts/world';
+import { bendWeight } from '../../src/scenes/level/bend';
+import { SceneModel } from '../../src/scenes/level/model';
+import { bodyId } from '../../src/sim/enemies/index';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { drop, showSheet, type PackJson } from '../../src/world/sheets/pack';
+import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
+
+it('lifts the resident Roc Chick and grounds its claws on the live Dive tick', ({ onTestFinished }) => {
+  const bed = makeBed(undefined, VIEW_OF_ONE, 'LA4.4');
+  const { state, ctx } = bed, rider = state.rider.pos;
+  const look = bodyId(bed.data, 'LA4', 'Desert Roc-Chick');
+  const bird = bed.put(look, 'regular', { x: rider.x - 2.3, y: rider.y });
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8'));
+  const key = 'field-la4/' + look;
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  onTestFinished(() => { drop(pack); });
+  const paint = fieldPainter(look)!, scene = new SceneModel();
+  const claws = (tick: number) => {
+    bed.step(tick - state.clock.tick);
+    scene.tick(state, bed.events.splice(0));
+    const row = scene.list(state, 0).find(i => i.kind === 'enemy' && i.id === bird.id)!;
+    const calls: Parameters<WorldSink['picture']>[] = [];
+    paint(row, { now: tick, add() {}, picture: (...args) => calls.push(args) });
+    const body = calls.find(p => p[0] === key && p[7] > 0);
+    const bend = body?.[12];
+    expect(bend, row.state).toBeDefined();
+    return bend!.dy * bendWeight(bend!, 0);
+  };
+  for (let i = 0; !bird.act && i < ctx.ticks(8); i++) bed.step();
+  expect(bird.act?.state).toBe('tell');
+  const ring = state.hazards.find(h => h.ownerId === bird.id && h.mark?.kind === 'dive')!;
+  const up = claws(bird.act!.until - 1);
+  const descending = claws(ring.liveAt - 1);
+  expect(up).toBeLessThan(descending);
+  expect(descending).toBeLessThan(0);
+  expect(claws(ring.liveAt)).toBe(0);
+});

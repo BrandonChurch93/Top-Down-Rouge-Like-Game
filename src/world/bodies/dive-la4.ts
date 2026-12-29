@@ -67,15 +67,15 @@ export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   const time = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (time < 0 || time >= span) return;
   const p = time / span;
-  // Both 192 x 123 paintings put the wing joint near row 40 and talons at
-  // the foot. A hinge below the foot lifts even the talons above the shadow.
+  // The resident cut shares the action cuts' foot anchor. Keep the talons
+  // above the shadow until touchdown even while those sheets are in flight.
   let sweep: number, lift: number, hinge: number;
-  if (item.state === 'tell' && key === base + '_tell') {
+  if (item.state === 'tell' && (key === base || key === base + '_tell')) {
     const rise = smooth(p / .32), bank = smooth((p - .25) / .46);
     sweep = .07 * rise - .23 * bank;
     lift = -.36 * rise + .09 * bank;
     hinge = .82 * rise - .51 * bank;
-  } else if (item.state === 'strike' && key === base + '_strike') {
+  } else if (item.state === 'strike' && (key === base || key === base + '_strike')) {
     if (time < touch) {
       const down = time / touch;
       sweep = -.16 + .24 * smooth(down);
