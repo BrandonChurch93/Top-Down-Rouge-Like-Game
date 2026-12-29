@@ -855,6 +855,8 @@ export function createCore(options: CoreOptions): Core {
   let trail: Stop[] = [];
   /** The view of the screen showing, as its reducer left it (src/ui/road.ts); undefined where the road holds none yet. */
   let menuView: unknown = undefined;
+  // Consent belongs to the checkpoint shown when the prompt opened, even across a resize or takeover.
+  let abandonMark: number | undefined;
   /** Main's rests as told (`restOn`; src/app/lock-tip.ts): the rest last told and the door whose tip stands by a rest alone. */
   let tipRests: Rested = NO_REST;
   /**
@@ -1914,8 +1916,8 @@ export function createCore(options: CoreOptions): Core {
    * Abandon). Nothing of this page's ride on hand is touched. The gold the receipt added, or null where
    * nothing was settled: a page that reads only, no ride that reads, a state the rules did not end.
    */
-  function settleKept(): number | null {
-    if (saves === null || readsOnly() || !saves.canResume()) return null;
+  function settleKept(mark: number): number | null {
+    if (saves === null || readsOnly() || saves.runMark() !== mark || !saves.canResume()) return null;
     const read = saves.run();
     if (read.kind !== 'ready') return null;
     let ended: Sim;
@@ -1937,13 +1939,16 @@ export function createCore(options: CoreOptions): Core {
   function abandon(view: unknown): Taken {
     const asked = view as { road?: string; ride?: Ride } | null | undefined;
     if (saves === null || readsOnly() || !saves.canResume() || asked === null || asked === undefined) return 'none';
+    if (abandonMark === undefined) return 'none';
+    const mark = saves.runMark();
+    if (mark !== abandonMark) return back();
     if (asked.road === 'ride') {
       if (asked.ride === undefined) return 'none';
       const deed = rideDeed(asked.ride);
-      atPress(String(deed.level), () => { if (settleKept() !== null) ride(false, deed); }, () => startOf(false, deed));
+      atPress(String(deed.level), () => { if (settleKept(mark) !== null) ride(false, deed); }, () => startOf(false, deed));
       return 'screen';
     }
-    const amount = settleKept();
+    const amount = settleKept(mark);
     if (amount === null) return 'none';
     trail = [stop('title', titleMoment())];
     const road = roads.main_menu!;
@@ -2114,6 +2119,7 @@ export function createCore(options: CoreOptions): Core {
     const from: Stop = { at: { ...menu }, view: left };
     const opening = id === OPENS.stable ? given ?? firstStall : given;
     if (!stand(id, road, seen(id, road, opening), null)) return 'none';
+    if (id === 'abandon_confirm') abandonMark = saves?.runMark();
     if (id === OPENS.stable) firstStall = undefined;
     if (push) trail.push(from);
     return 'screen';
@@ -2256,7 +2262,13 @@ export function createCore(options: CoreOptions): Core {
     }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
-      void saves.takeOver().then(() => { profileRead(); unreadFound(); });
+      // The claim can arrive before the new profile finishes loading.
+      if (menu.id === 'abandon_confirm') abandonMark = undefined;
+      void saves.takeOver().then(() => {
+        profileRead();
+        if (menu.id === 'abandon_confirm' && saves.canResume() && saves.runMark() !== abandonMark) back();
+        unreadFound();
+      });
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {
