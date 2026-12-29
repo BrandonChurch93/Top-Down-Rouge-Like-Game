@@ -13,7 +13,7 @@ import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
 import { START as LAND_START, screens as LAND_SCREENS, press as landPress } from '../../ui/binders/land_view';
 import type { LandView } from '../../ui/binders/land_view';
-import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
+import { RIDE_OUT, screens as LOADOUT_SCREENS, tileControl as loadoutTile, type LoadoutView } from '../../ui/binders/loadout';
 import { EQUIP as LOOK_EQUIP, lookControl, looksOf, pickedOf as lookPickedOf, screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
@@ -1087,6 +1087,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       if (MAP_SCREENS.some((m) => m === screen.id)) {
         const to = mapStep(controls, focus.on(screen, controls), intent.step);
         return to === undefined ? 'none' : core.act(to);
+      }
+      // Ride Out is drawn below the starters but precedes them in the file. Keep Tab in list order.
+      if (screen.id === 'loadout' && !intent.tab && !intent.across) {
+        const from = focus.on(screen, controls);
+        const starter = (core.view() as LoadoutView | undefined)?.starter;
+        const to = intent.step < 0 && from === RIDE_OUT && starter ? loadoutTile('starter', starter)
+          : intent.step > 0 && from?.startsWith('tile_starter_') ? RIDE_OUT : null;
+        if (to && has(to)) {
+          focus.walk(controls, to);
+          return 'screen';
+        }
       }
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
