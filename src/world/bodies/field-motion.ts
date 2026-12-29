@@ -56,6 +56,7 @@ import { paintPharaohSeam } from './pharaoh-seam';
 import { queenAttack } from './queen-attack';
 import { sovereignAttack } from './sovereign-attack';
 import { wardenAttack } from './warden-attack';
+import { wardenGateCut } from './lord-la2';
 import { eliteLA2 } from './elite-la2';
 import { eliteLA3 } from './elite-la3';
 import { eliteLA4 } from './elite-la4';
@@ -277,8 +278,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Picture 2 on an ordinary boss means stronger, not a second phase.
   let anchor = frame;
   const phasedLord = lord && (item.picture === 2 || item.picture === 3);
+  const gateCut = phasedLord && item.state === 'break' ? wardenGateCut(item, now, baseKey) : undefined;
   if (phasedLord) {
-    const phaseKey = key + '_phase' + item.picture;
+    const phaseKey = gateCut ?? key + '_phase' + item.picture;
     const cut = frameInfo(phaseKey);
     if (cut && cut.w > 0 && cut.h > 0) {
       key = phaseKey;
@@ -287,7 +289,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   // A missing standing phase must never borrow phase one's action or footprint.
-  const canAct = !phasedLord || key !== baseKey;
+  const canAct = !phasedLord || key !== baseKey || gateCut === baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
   // These dives clear obstacles, but the painted body skims the moving
   // hit band. Flight height would put it over a rider who dodged above it.

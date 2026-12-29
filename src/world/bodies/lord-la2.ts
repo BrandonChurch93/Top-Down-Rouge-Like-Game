@@ -9,6 +9,20 @@ const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
 const marchStep = ticksOf(settingNumber('lord_march_step_L') /
   (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')));
 
+// The phase advances when the blow lands, but the coat changes on its
+// painted key. Never borrow the cancelled card's tell or strike.
+export function wardenGateCut(item: WorldItem, now: number, base: string): string | undefined {
+  if (item.look !== 'enemy_la2_the_horned_warden' || item.state !== 'break' || item.card ||
+      !(item.flags & FLAG.untargetable) || item.flags & FLAG.reduceMotion ||
+      item.deadAt !== undefined || item.stateSince === undefined || item.until === undefined ||
+      now < item.stateSince || now >= item.until) return;
+  const elapsed = now - item.stateSince;
+  // The roots take the heavy cloak on key two. At the next gate the axe
+  // catches that rooted coat before the bare shoulder shows on key three.
+  if (item.picture === 2 && elapsed < gateKey) return base;
+  if (item.picture === 3 && elapsed < 2*gateKey) return base + '_phase2';
+}
+
 function ease(t: number) {
   const u = Math.min(1, Math.max(0, t));
   return u*u*(3-2*u);
@@ -58,7 +72,8 @@ export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
       lean = -.065*rise - .035*howl;
       sinkBy = .15*rise - .064*howl + .018*Math.sin(2*Math.PI*t);
     } else {
-      if ((phase !== 2 && phase !== 3) || key !== base+'_phase'+phase) return;
+      if ((phase !== 2 && phase !== 3) ||
+          (key !== base+'_phase'+phase && key !== wardenGateCut(item, now, base))) return;
       const first = ease(elapsed/gateKey), second = ease((elapsed-gateKey)/gateKey);
       const settle = 1-ease((elapsed-2*gateKey)/Math.max(1, duration-2*gateKey));
       if (phase === 2) {
@@ -77,7 +92,7 @@ export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
     // the hinge, with the lower skull of III carried by the exposed shoulder.
     const dx = w*lean, dy = h*sinkBy;
     return {
-      from: -h*50/234, to: -h*(phase === 3 ? 103 : 140)/234,
+      from: -h*50/234, to: -h*(key.endsWith('_phase3') ? 103 : 140)/234,
       dx: Math.cos(rot)*dx - Math.sin(rot)*dy,
       dy: Math.sin(rot)*dx + Math.cos(rot)*dy,
     };
