@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import { echoLandingTicks } from './echo-dive';
 import { wingBeat } from './wing-clock';
 
@@ -68,6 +69,29 @@ export function diveBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if (t < 0 || t >= span) return;
   const base = key.startsWith(tough) ? tough : normal;
   const p = t / span, face = Math.sign(w);
+  if (key === normal && item.form === 'regular' && w && h &&
+      (item.state === 'tell' || item.state === 'strike' ||
+       (item.state === 'recover' && !frameInfo(normal + '_strike')))) {
+    // The standing hooks curl to (150,117) and (169,106), far ahead
+    // of the canvas centre. Bank about their midpoint, not the belly.
+    const tell = item.state === 'tell', recover = item.state === 'recover';
+    const load = tell ? ease(p*1.6) : recover ? 1-ease(p*1.7) : 1;
+    if (!load) return;
+    const drop = tell ? 0 : recover ? 1 : Math.min(1, t/descent)**2;
+    const lift = .45*(1-drop);
+    const wing = tell ? -.18*Math.sin(Math.PI*p) : recover ? 0 : .16*Math.sin(Math.PI*p);
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const cols = [0, 54, 110, 130, 150, 169, 192];
+    const points = [0, 44, 77, 95, 106, 117, 121].flatMap(row => cols.map(col => {
+      const u = col/192, v = row/121;
+      const claw = ease((col-130)/20)*ease((row-77)/29);
+      const sole = col === 150 ? 117 : 106;
+      const dx = (col-159.5)*w/192;
+      const dy = h*(v-1 - lift + drop*claw*(121-sole)/121 + wing*ease((130-col)/76));
+      return { u, v, du: load*((dx*c+dy*s)/w-(u-.5)), dv: load*((dy*c-dx*s)/h-(v-1)) };
+    }));
+    return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: cols.length, points } };
+  }
   // The long near wing runs back from the skull. Bank its eyespot around
   // the claws, then tuck the claws up into the hovering pose. Regular
   // enemies don't get the boss's air pose in the scene.
