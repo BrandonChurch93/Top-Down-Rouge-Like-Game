@@ -8,7 +8,7 @@ import { iceCluster } from '../../src/world/floors/raised';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from './marks/raster';
 
-it('rides out through overlapping Mortarman spikes before they close behind the rider', () => {
+it.each(['common', 'la5'])('rides out through overlapping Mortarman spikes before they close behind the rider (%s pack only)', packName => {
   const data = buildData();
   const level = 'LA5.3';
   const fights = data.level(level).fights;
@@ -28,21 +28,27 @@ it('rides out through overlapping Mortarman spikes before they close behind the 
   expect(spikes()).toHaveLength(3);
   const { x, y, r } = spikes()[0]!.shape;
   const edge = r + data.number('rider_body_radius_L');
-  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const pack = JSON.parse(readFileSync(`public/assets/${packName}/pack.json`, 'utf8')) as PackJson;
   hold(pack);
   try {
     function iceOpacity() {
-      const { sink } = recorder();
+      const { sink, parts } = recorder();
       let transmission = 1;
       sink.picture = (frame, cx, _cy, width, _h, _rot, _tint, alpha) => {
-        if (!frame.startsWith('body-ice/cluster-')) return;
+        if (packName === 'la5' ? frame !== 'props-la5/small' : !frame.startsWith('body-ice/cluster-')) return;
         expect(cx).toBeCloseTo(x);
-        expect(width).toBeCloseTo(2*r);
+        if (packName === 'common') expect(width).toBeCloseTo(2*r);
+        else expect(width).toBeLessThanOrEqual(2*r);
         transmission *= 1 - alpha;
       };
       const rows = scene.list(state, 1).filter(i => i.what === 'cluster' && i.form !== 'foot' && i.givePart !== 'over');
       expect(rows).toHaveLength(3);
       for (const row of rows) iceCluster(row, sink);
+      if (packName === 'la5') {
+        const rims = parts.filter(p => p.shape === 'annulus');
+        if (rows[0]!.state === 'passing') expect(rims).toHaveLength(0);
+        else expect(rims).toMatchObject(rows.map(() => ({ x, y, sx: r, sy: r, alpha: 1 })));
+      }
       return 1 - transmission;
     }
     expect(iceOpacity()).toBeCloseTo(.35);
