@@ -636,10 +636,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
-  // Both knight variants belong to the shared over/menus hold, even on
-  // Retry. Keep requesting the real pictures, but never serialize live
+  // The Defeat knights and Victory pennant share the over/menus hold,
+  // even on Retry or Next Level. Request them without serializing live
   // controls behind them. Driven captures still wait for the whole kit.
-  const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword']
+  const optionalResultArt = new Set(behind && pages ? ['art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []) : []);
   const textures = new Map<string, Texture>();
   // Only the opening ground has an embedded substitute. Keep it outside
@@ -890,7 +890,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !(address === groundAddress && preview && coming.has(address))
-      && !(pageTold === 'defeat' && optionalResultArt.has(address)));
+      && !((pageTold === 'defeat' || pageTold === 'victory') && optionalResultArt.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
     let asked = 0, come = 0;
