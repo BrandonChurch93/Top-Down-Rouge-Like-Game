@@ -3,7 +3,7 @@
 // stopping; evolved (Morning Star of Ruin) two balls opposite each other. A foe is hit once a pass
 // (weapon_rehit_gate_s). Every hit renews Rot; the evolved form's heavier Rot replaces the ordinary.
 // Attack speed shortens the circle; Area scales chain and ball.
-import { cos, sin } from '../../core/math';
+import { atan2, cos, sin } from '../../core/math';
 import { CLOCKWISE, stepSeconds } from '../contract/index';
 import type { JsonObject } from '../contract/index';
 import { addRot, beat, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, show, strikeProps, TURN, wrap } from './frame';
@@ -58,7 +58,10 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
       // For a guard: a direct hit from the ball's place, no pierce.
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying or turning body's place at the
       // hit"): of the ball's path this tick, the place it came from (the tick's start), as the arrow's. To undo: the `from` of this `hit`.
-      const result = hit(f, e, damage, { from: { x: x0, y: y0 } });
+      // The blow travels across the chain. Use this head's sweep for the
+      // impact, not a radial line from the saddle to the struck body.
+      const arrowWay = f.id === 'spiked_flail' ? atan2(y1 - y0, x1 - x0) : undefined;
+      const result = hit(f, e, damage, { from: { x: x0, y: y0 }, arrowWay });
       onHit(e, result.basis, x1, y1);
     }
   }
