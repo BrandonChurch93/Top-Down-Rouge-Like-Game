@@ -940,24 +940,31 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
       // Meeting a body isn't a kill. Count each roster ID once, regardless
       // of variants, lord phases or which land the player has filtered to.
       const roster = new Set(bodyIds());
-      const slain = [...roster].filter(id => view.slain[id] > 0).length;
+      const slain = [...roster].filter(id => (view.slain[id] ?? 0) > 0).length;
       const target = settingNumber('achievement_kill_total');
       const kills = count(Math.min(view.kills, target)) + '/' + count(target);
       const bodies = count(slain) + '/' + count(roster.size);
-      const [x, , width] = pane.box;
-      const [, y, , height] = tally.box;
+      const x = pane.box[X]!, width = pane.box[W]!;
+      const y = tally.box[Y]!, height = tally.box[H]!;
       const gap = Math.ceil(height / 6);
       const size = (s: string) => Math.ceil(wordWidth(tally, room, s) ?? width) + height;
-      const full = ['Slayer of Hosts ' + kills, 'Keeper of the Bestiary ' + bodies] as const;
-      const [left, right] = full.every(s => size(s) <= width) ? full : ['Slayer ' + kills, 'Keeper ' + bodies];
+      const met = view.met.length === slain ? '' : ' · ' + saidBy(tally);
+      const full = ['Slayer of Hosts ' + kills, 'Keeper of the Bestiary ' + bodies + met] as const;
+      const short = ['Slayer ' + kills, 'Keeper ' + bodies] as const;
+      const [left, right] = full.every(s => size(s) <= width) ? full : short;
+      const separate = met !== '' && right === short[1];
       const stacked = size(left) + size(right) + gap > width;
       const first = { ...tally, name: 'Slayer of Hosts' };
       const w = stacked ? width : Math.floor((width - gap - size(left) - size(right)) / 2) + size(left);
       first.box = [x, y, w, height];
       setText(first, left);
-      if (stacked) {
-        pane.box[Y] += height + gap;
-        pane.box[H] -= height + gap;
+      const rows = Number(stacked) + Number(separate);
+      if (rows) {
+        pane.box[Y] = pane.box[Y]! + rows * (height + gap);
+        pane.box[H] = pane.box[H]! - rows * (height + gap);
+      }
+      if (separate) {
+        elements.push({ ...tally, name: 'Bodies met', box: [x, y + rows * (height + gap), width, height] });
       }
       tally.box = stacked ? [x, y + height + gap, width, height] : [x + w + gap, y, width - w - gap, height];
       setText(tally, right);
