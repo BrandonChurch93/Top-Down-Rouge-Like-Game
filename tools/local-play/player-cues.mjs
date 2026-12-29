@@ -19,7 +19,7 @@ export function cueDrop(canvas, add) {
   let stopped = false;
   function failed() {
     if (stopped || !canvas.ownerDocument) return;
-    show('Could not play a cue · Drop a replacement to try again · This tab only');
+    show('Could not play a cue · Drop a working file with the same cue ID · This tab only');
   }
   function report({ accepted, present, duplicate, unknown }) {
     const parts = [];
@@ -27,7 +27,7 @@ export function cueDrop(canvas, add) {
     if (present) parts.push(present + ' already present');
     if (duplicate) parts.push(duplicate + (duplicate === 1 ? ' duplicate' : ' duplicates'));
     if (unknown) parts.push(unknown + ' unknown');
-    if (!accepted && !present) parts.push('Use a cue ID like S027');
+    if (!accepted && !present) parts.push('Use a cue ID like S027 with MP3, WAV, M4A, OGG or FLAC');
     parts.push('This tab only');
     show(parts.join(' · '));
   }
