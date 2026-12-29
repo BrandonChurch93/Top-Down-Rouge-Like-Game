@@ -778,7 +778,7 @@ export function stormCrest(rider: WorldItem, sink: WorldSink, frames: FrameBook)
 }
 
 /** Same hand for the ink above the mount and the thrust light beneath it. */
-export function lanceGrip(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>,
+export function lanceGrip(rider: WorldItem, sink: Pick<WorldSink, 'now' | 'sinceEnd' | 'flashing'>, frame: NonNullable<ReturnType<FrameBook>>,
   pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing)) {
   const join = RIG.states[pose.state];
   if (!join || pose.fall || rider.lanceAngle === undefined) return;

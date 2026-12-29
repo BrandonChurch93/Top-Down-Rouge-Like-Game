@@ -151,7 +151,7 @@ import { bombardierOwn } from '../../sim/boss/bombardier';
 import { CHAIN_BLAST, CHAIN_BLAST_KEY, chainOwn } from '../../sim/boss/bombardier-la4';
 import { FALSE_MOORINGS } from '../../sim/boss/bombardier-la3';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
-import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
+import { aimAt, hatchetGrip, lanceGrip, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
@@ -2687,6 +2687,7 @@ export class SceneModel {
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.
     let releaseGrip: ReturnType<typeof hatchetGrip>;
+    let fanGrip: ReturnType<typeof hatchetGrip> | null;
     for (const sh of state.shapes ?? NO_SHAPES) {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
@@ -2819,7 +2820,27 @@ export class SceneModel {
         this.riderMotion(pose, state);
         releaseGrip = hatchetGrip(pose, now);
       }
-      if (fan && bowStarter && sh.from === now && releaseGrip) it.hatchetGrip = releaseGrip;
+      if (fan && sh.from === now) {
+        // A live thrust owns the seated glove, even if the bow tracks a foe on the other side.
+        // Snapshot once before the next tick, independently of any arrows loosed this tick.
+        if (fanGrip === undefined) {
+          fanGrip = bowStarter && releaseGrip ? releaseGrip : null;
+          const thrust = state.shapes.find(s => (s.weapon === LANCE_LOOK || s.weapon === CHARGE_LOOK) &&
+            s.phase === SHAPE_LIVE && s.from <= now && now <= s.until && s.shape.kind === 'capsule');
+          if (thrust?.shape.kind === 'capsule') {
+            const pose = blankItem(), lane = thrust.shape;
+            pose.mountId = state.meta.start.loadout.mount;
+            pose.lanceAngle = Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0);
+            this.riderMotion(pose, state);
+            const key = frameInfo('rider/knight');
+            const grip = (key && lanceGrip(pose, { now }, key)) || hatchetGrip(pose, now);
+            // At zero interpolation the knight is at prev, but the capsule starts at pos.
+            const { prev, pos } = state.rider;
+            if (grip) fanGrip = { x: grip.x + prev.x - pos.x, y: grip.y + prev.y - pos.y };
+          }
+        }
+        if (fanGrip) it.hatchetGrip = fanGrip;
+      }
       if (arrow) {
         if (sh.from === now && !seen.bow) {
           const grip = releaseGrip;
