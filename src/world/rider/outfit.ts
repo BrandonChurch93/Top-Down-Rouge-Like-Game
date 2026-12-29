@@ -165,9 +165,9 @@ export class RiderOutfit {
     const mounted = mountedKnight(name);
     const accent = /^rider\/(?:edge|rim)-knight(?:$|-)/.test(name);
     const falling = name === 'rider/fall-1' || name === 'rider/fall-2';
-    const hoodEdge = this.helmet?.hood && name.startsWith('rider/edge-fall-');
+    const fallEdge = (this.helmet?.hood || this.helmet?.marshal) && name.startsWith('rider/edge-fall-');
     const frost = name.startsWith('rider/cape-') && this.plate === armour.armour_frostpeak_pass;
-    const helmet = (mounted || accent || falling || hoodEdge || frost) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
+    const helmet = (mounted || accent || falling || fallEdge || frost) && this.helmet?.image.complete && this.helmet.image.naturalWidth ? this.helmet : undefined;
     if (accent && !helmet && !split) return original;
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
@@ -175,7 +175,7 @@ export class RiderOutfit {
     const cape = name.startsWith('rider/cape-') && (
       this.plate === armour.armour_crowned_marshal ? marshalCape :
       this.plate === armour.armour_winged_helm ? wingedCape : undefined);
-    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !cape && !frost) return original;
+    if (!drop && !palette && !fabric && !feather && !split && !fallEdge && !cape && !frost) return original;
     const cached = this.copies.get(name);
     const dropped = !!drop?.image.naturalWidth && drop.image.complete;
     if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
