@@ -102,6 +102,35 @@ afterEach(async () => {
 
 const LAND_SHEETS = [`/d/${PACK}/land-0.webp`, `/d/${PACK}/land-1.webp`];
 
+it('a cancelled group still sharing a timed-out request releases only its original Pixi sheet', async () => {
+  page();
+  const pack = await loadPack(PACK, '/handoff/', false, () => []);
+  vi.useFakeTimers();
+  try {
+    shutGate();
+    const original = pack.add('body').catch(error => error);
+    pack.drop('body');
+    await vi.advanceTimersByTimeAsync(1000);
+    const cancelled = pack.add('body');
+    pack.drop('body');
+    // Only the older wait expires. Pixi still has the original URL in flight.
+    await vi.advanceTimersToNextTimerAsync();
+    expect(await original).toBeInstanceOf(Error);
+    gate = Promise.resolve();
+    expect(await pack.add('body')).toBe(true);
+    const replacement = pack.of('body')[0]!;
+    open();
+    expect(await cancelled).toBe(false);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(replacement.source.destroyed).toBe(false);
+    expect(unloaded).toEqual([`/handoff/${PACK}/land-1.webp`]);
+  } finally {
+    open();
+    pack.release();
+    vi.useRealTimers();
+  }
+});
+
 describe('the loader: two loads of one pack hold the engine\'s sheets together', () => {
   it('lets go of nothing the other holds: the first released, the second\'s sheets stand; the second released, each is unloaded once', async () => {
     page();

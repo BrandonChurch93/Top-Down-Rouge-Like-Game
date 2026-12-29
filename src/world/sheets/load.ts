@@ -398,7 +398,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
-  const sources = urls.slice();
+  // A dropped flight may return after the same slot has retried at a
+  // different URL. Release the Pixi entry that supplied this texture.
+  const sources = new WeakMap<Texture, string>();
   const alias = (src: string): string => mipmaps ? `${src}#mipmaps` : src;
   /** The sheets by their place in the pack; null where a sheet does not stand. */
   const slots: (Texture | null)[] = json.sheets.map(() => null);
@@ -417,9 +419,10 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     // a sheet decoded from kept bytes is no one's but this loader's: it is destroyed with its source, and its bitmap closed
     if (sheet !== null && own.has(sheet)) { own.delete(sheet); sheet.destroy(true); shut(picture); return; }
     // another load holds the same sheet of the engine's loader (`holders`): it stays, picture and all
-    if (!letSheet(sources[i]!)) return;
+    const src = sheet && sources.get(sheet);
+    if (!src || !letSheet(src)) return;
     const over = (): void => shut(picture);
-    void Promise.resolve(Assets.unload(alias(sources[i]!))).then(over, over);
+    void Promise.resolve(Assets.unload(alias(src))).then(over, over);
   };
   let released = false;
   /** The groups whose files are kept packed (`keep`), the bytes held by the sheet's place, and the keepings on their way. */
@@ -533,7 +536,6 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         });
       });
     }
-    sources[i] = src;
     const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
     let interrupted = false;
     const run = bounded(pending, () => {
@@ -541,7 +543,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     });
     // held from the asking; a sheet that does not come is held by this load no more (`holders`)
     holdSheet(src);
-    void run.then(undefined, () => {
+    void run.then(sheet => { sources.set(sheet, src); }, () => {
       // A same-size local repair within one second can retain the bad
       // sheet's validator. Retry a failed decode at a fresh URL too.
       if ((interrupted || import.meta.env?.LOCAL_PLAY) && (retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
