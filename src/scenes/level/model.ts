@@ -2761,7 +2761,17 @@ export class SceneModel {
         // burstShown for the burst), never here at the death. A painter registered after the death (a pack
         // that came in later) gives the picture one registered before it gives. So the dead body and the
         // burst are both kept at every death, and the list lays what the painters of the picture call for.
-        this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
+        const fallen = this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
+        // A lethal blow can remove the Judicator before the scene sees his
+        // first strike pose. Only a released Cross, never a cancelled tell.
+        if (fallen?.didCard === 'Judgement Halberd-Cross, Judicator of the Gate' &&
+            fallen.diedIn === 'tell' && fallen.didUntil === e.tick &&
+            this.tickEvents.some(b => b.type === 'attackBeat' && b.id === e.id && b.tick === e.tick &&
+              b.attack === 'Judgement Halberd-Cross' && b.beat === 'strike')) {
+          fallen.diedIn = 'strike';
+          fallen.didSince = e.tick;
+          fallen.didUntil = undefined;
+        }
         // The burst's item names the body that died, as the body's own item does: its id of the data in
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
