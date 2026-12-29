@@ -185,7 +185,27 @@ function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number
 }
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
-  if (item.pose === 'out' || item.pose === 'under') return;
+  if (item.pose === 'under') return;
+  if (item.pose === 'out') {
+    // Only the shadow travels to the Wyrm's launch rim. Follow the simulated
+    // ground point, including a shortened lane or a cancelled second dive.
+    if (item.look !== 'enemy_la6_ember_wyrm' || item.form !== 'boss' ||
+        (item.card !== 'S1' && item.card !== 'S4') || item.state !== 'tell' ||
+        item.deadAt !== undefined || item.flags & FLAG.leaving) return;
+    const shadow = frameInfo(SHADOW_FRAME);
+    if (!shadow) return;
+    const { edge, rows } = style ??= styles();
+    const { stateSince, until } = item;
+    const t = stateSince !== undefined && until !== undefined && until > stateSince &&
+      sink.now !== undefined && !(item.flags & FLAG.reduceMotion)
+      ? Math.max(0, Math.min(1, 2 * (sink.now - stateSince) / (until - stateSince))) : 1;
+    const row = rows.find(v => v.r >= item.size) ?? rows[rows.length - 1]!;
+    const full = Math.min(row.h * item.size / row.r, item.size * 2.45);
+    const share = (full + (rows[0]!.h - full) * t) / edge.shadowWL;
+    sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
+      0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
+    return;
+  }
   if (item.form === 'part' && item.look === 'enemy_la8_chime_caller') return chimeStaff(item, sink, frameInfo);
   if (paintCinderHusk(item, sink)) return;
   const forge = forgeStand(key, item);
