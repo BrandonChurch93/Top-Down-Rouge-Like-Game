@@ -17,6 +17,7 @@ import { LINE_HEIGHT, growOwnWords, needOf, saidBy, wordWidth } from '../own-wor
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { fightName } from './boss_warning';
+import { roadRider } from './world_map';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { LANDS_KEPT, clearsOf, levelName, openLevel, rideOf } from './g2/account';
@@ -752,9 +753,7 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
     ? saved.starter : first && locks[first]?.starter ? first : undefined;
   const made: LandView = {
     gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!),
-    ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
-    ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
-    ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),
+    ...roadRider(account),
     ...(saved?.land === land && saved.mount ? { savedMount: { level: saved.level, mount: saved.mount, ...(starter ? { starter } : {}) } } : {}),
     ...(revealed.length > 0 ? { revealed: [...revealed] } : {}),
     ...(Object.keys(longest).length > 0 ? { longest } : {}),

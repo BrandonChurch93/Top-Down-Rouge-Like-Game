@@ -14,6 +14,7 @@ import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { mountedFigure } from './g2/portraits';
+import { firstRide } from './g2/ride';
 import { dressPreview } from './g2/loadout-rider';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
@@ -22,6 +23,16 @@ import { pointed } from './g2/pointed';
 import { mapBannered } from './g2/map-banner';
 
 export const screens = ['world_map'] as const;
+
+// Outfitter can save a look before a mount or starter has ever been chosen.
+// Use Loadout's defaults then, but keep the original artwork on untouched saves.
+export function roadRider(account: Kept): Pick<MapView, 'mount' | 'starter' | 'cloth' | 'look'> {
+  const { look, loadout } = account;
+  const cloth = look['Horse Cloth'];
+  if (!loadout && !cloth && !look.Armour && !look.Dyes) return {};
+  const { mount, starter } = loadout ?? firstRide();
+  return { mount, starter, ...(cloth ? { cloth } : {}), ...(look.Armour || look.Dyes ? { look } : {}) };
+}
 
 /** What the World Map shows of an account. A land is named by its number (1 is the first). */
 export interface MapView {
@@ -393,9 +404,7 @@ export function viewOf(account: Kept, was?: MapView): MapView {
   const knight = lastLand(account) ?? was?.knight ?? fresh.knight;
   const view: MapView = {
     gold: account.gold, cleared: clearedOf(account), knight, picked: was?.picked ?? knight, lifting: was?.lifting ?? null,
-    ...(account.loadout?.mount ? { mount: account.loadout.mount, starter: account.loadout.starter } : {}),
-    ...(account.look['Horse Cloth'] ? { cloth: account.look['Horse Cloth'] } : {}),
-    ...(account.look.Armour || account.look.Dyes ? { look: account.look } : {}),
+    ...roadRider(account),
   };
   // Reload loses the fog lift's selection. Only the first lord clear awards a mount;
   // restore its destination, not the one-time presentation or the knight's position.
