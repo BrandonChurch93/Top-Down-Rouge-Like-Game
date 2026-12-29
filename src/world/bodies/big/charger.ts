@@ -135,7 +135,7 @@ function brokenSpine(clips: BigClips): NonNullable<BigBody['behind']> {
     const still = (item.flags & FLAG.reduceMotion) !== 0;
     const fly = still ? .55 : t;
     const fade = Math.min(1, 6*t, 1.6*(1-t));
-    const amount = effects(sink).dust;
+    const amount = effects(sink).dust ?? 1;
     const dust = frames('fx-steel/dust-2');
     if (dust) for (const side of [-1, 1]) {
       const w = scale * (1 + .8*fly);
