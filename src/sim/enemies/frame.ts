@@ -58,6 +58,9 @@ export interface Laid {
   to: Tick;
 }
 
+/** A released missile can outlive its shooter. It cannot pass on a live body's place. */
+export type FollowSource = Enemy | Pick<Enemy, 'id' | 'pos' | 'radius'>;
+
 export interface Host {
   /**
    * The arrival grace is over, the body is on screen and no boss or lord holds it back from a new tell. The
@@ -134,14 +137,14 @@ export interface Host {
    * rider how the asking went.
    * Optional in the type alone, as `place` is: a hand of a bed with none lays its effect itself.
    */
-  follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null;
+  follow?(e: FollowSource, init: Omit<Hazard, 'id'>): Hazard | null;
   /**
    * A follow-up of several hazards that are ONE instance of their rule (l.523: "A cast with multiple rays or
    * a file with several bodies counts as one instance"; Shatter Shards' three rays, l.572): as `follow`, with one place
    * of the land, held by the first of them, and the way out asked once with all of them on the ground. The
    * hazards as laid, in the order given; null, and none laid, when the place or the way out says no.
    */
-  cast?(e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
+  cast?(e: FollowSource, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
   /**
    * The rest of the site of a rule's effect that a hand laid itself (through `follow` or `cast`), asked by
    * the hand once the effect is on the ground (ENEMIES-behaviours.md l.523: "use `LandRule.SiteRest` 1.50 s

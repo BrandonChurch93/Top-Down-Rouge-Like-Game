@@ -13,7 +13,7 @@ import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec 
 import { proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { rosterBody } from '../bodies';
-import type { Host } from '../frame';
+import type { FollowSource, Host } from '../frame';
 import { shapeTouches } from '../hand';
 import { NEUTRAL_CLASS } from '../reads';
 
@@ -241,7 +241,7 @@ export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: str
  * while the body that laid it is frozen, as a shot already loosed flies on. To undo: hold the hazards whose
  * `own.rule` is set in the module's standStill (tests/sim/enemies/control-grid.test.ts, `land`).
  */
-export function layRule(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
+export function layRule(state: State, ctx: Ctx, host: Host, e: FollowSource, cap: SettingName, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
   const first = inits[0];
   if (!first) return null;
   const rule = first.attack;
@@ -260,6 +260,6 @@ export function layRule(state: State, ctx: Ctx, host: Host, e: Enemy, cap: Setti
 }
 
 /** Lay a rule's effect of one hazard (layRule). */
-export function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, init: Omit<Hazard, 'id'>): Hazard | null {
+export function layEffect(state: State, ctx: Ctx, host: Host, e: FollowSource, cap: SettingName, init: Omit<Hazard, 'id'>): Hazard | null {
   return layRule(state, ctx, host, e, cap, [init])?.[0] ?? null;
 }

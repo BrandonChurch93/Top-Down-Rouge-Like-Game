@@ -8,6 +8,52 @@ import { boltBendLA2 } from '../../../src/world/bodies/bolt-la2';
 import { FLAG } from '../../../src/world/sheets/words';
 import { made, put, standOutStart, step } from '../../sim/weapons/made_loop';
 import { recorder } from '../marks/raster';
+import { shotPainter, THORN } from '../../../src/world/effects/shots';
+import { recorder as recordScene } from '../../scenes/level/run';
+
+it('keeps a visible thorn flying past a mounted rider when the Archer dies in a crowd', () => {
+  const run = made('LA2.2', null);
+  standOutStart(run);
+  const { state: s, ctx } = run.sim, scene = new SceneModel();
+  const { x, y } = s.rider.pos;
+  const e = put(run, 'enemy_la2_thorn_archer', { x: x + 3.4, y: y + .85 });
+  for (const side of [-1, 1]) for (const dx of [3, 4, 5])
+    put(run, 'enemy_la2_dire_wolf', { x: x + dx, y: y + side * 2 });
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = shotPainter(key => pack.frames[key]);
+  const ride = () => scene.tick(s, step(run, [{ type: 'steer', x: STEER_GRID, y: 0 }]));
+  for (let i = 0; i < 180 && !e.act; i++) scene.tick(s, step(run));
+  expect(e.act?.state).toBe('tell');
+  while (e.act?.state === 'tell') ride();
+  const bolt = s.hazards.find(h => h.ownerId === e.id && h.own['hand'] === 'skirmisher.shot')!;
+  expect(scene.list(s, 1).some(q => q.kind === 'shot' && q.id === bolt.id)).toBe(true);
+  ride();
+  expect(Math.hypot(e.pos.x - s.rider.pos.x, e.pos.y - s.rider.pos.y)).toBeLessThan(1.5);
+  expect(e.act?.state).toBe('strike');
+  run.modules.enemies.kill(s, ctx, e.id, null);
+  scene.tick(s, ctx.takeEvents());
+  let painted = 0;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    ride();
+    const rows = scene.list(s, 1);
+    expect(rows.some(q => q.kind === 'enemy' && q.id === e.id && q.deadAt === undefined)).toBe(false);
+    const shot = rows.find(q => q.kind === 'shot' && q.id === bolt.id);
+    if (bolt.shape.kind !== 'capsule') throw Error('Expected moving thorn');
+    if (bolt.phase === 'spent') {
+      expect(shot).toBeUndefined();
+      expect(painted).toBeGreaterThan(0);
+      expect(s.hazards.find(h => h.ownerId === e.id && h.attack === 'Briar Snags' && h.effect === 'slow'))
+        .toMatchObject({ raw: 0, phase: 'tell', shape: { x: bolt.shape.x1, y: bolt.shape.y1 } });
+      return;
+    }
+    expect(shot).toMatchObject({ by: e.body, x: bolt.shape.x1, y: bolt.shape.y1 });
+    const rec = recordScene();
+    paint(shot!, { ...rec.sink, now: s.clock.tick });
+    expect(rec.pictures.some(p => p.frame === THORN && p.alpha > 0)).toBe(true);
+    painted++;
+  }
+  throw Error('Thorn outlived its flight');
+});
 
 it('shows only the locked diagonal thorn as the rider crosses its line in Blackwood', () => {
   const run = made('LA2.2', null);
