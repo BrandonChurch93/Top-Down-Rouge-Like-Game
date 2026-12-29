@@ -532,6 +532,8 @@ export function createSaves(options: SavesOptions): Saves {
         if (beforeRead !== confirmation) throw superseded;
         await owns(atOnce, true);
         if (holder !== token || (atOnce && (refuses() || movedAway))) throw new ClaimLost();
+        // The claim-token read can itself finish after a confirmed import.
+        if (beforeRead !== confirmation) throw superseded;
         await door.write(key, text);
       } }, name);
     }
@@ -1493,6 +1495,12 @@ export function createSaves(options: SavesOptions): Saves {
     );
   }
 
+  function bankConfirmation(): void {
+    confirmation++;
+    supersedeCheck?.();
+    void commitAccount(true);
+  }
+
   function changeAccount(change: (draft: Account) => void): Promise<Saved> {
     if (refuses()) return Promise.resolve({ saved: false });
     const draft = copy(account);
@@ -1511,11 +1519,7 @@ export function createSaves(options: SavesOptions): Saves {
     accountDirty = true;
     // A tab can close before the next lock reply. Bank the choice and any
     // wallet change together under the same holder guard as a receipt.
-    if (confirmed && status === 'saved' && !held) {
-      confirmation++;
-      supersedeCheck?.();
-      void commitAccount(true);
-    }
+    if (confirmed && status === 'saved' && !held) bankConfirmation();
     return queued(commitAll);
   }
 
@@ -1746,7 +1750,7 @@ export function createSaves(options: SavesOptions): Saves {
       replaceProfile(read.account);
       // Title can be the last frame before a tab freezes. Commit the imported
       // account and its null active_run together before waiting for a lock reply.
-      if (status === 'saved') void commitAccount(true);
+      if (status === 'saved') bankConfirmation();
       return queued(async () => ({ ...(await commitAll()), ok: true }));
     },
 

@@ -53,7 +53,7 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
 
   return {
     tracks,
-    addFiles(dropped: FileList, failed?: () => void) {
+    addFiles(dropped: Iterable<Pick<File, 'name' | 'arrayBuffer'>>, failed?: () => void) {
       const counts = { accepted: 0, present: 0, duplicate: 0, unknown: 0 };
       const seen = new Set<string>();
       for (const file of dropped) {
