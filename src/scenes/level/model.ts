@@ -2159,6 +2159,15 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
     this.tickEvents = events;
+    // On rider contact the glob is spent after poolsFollow runs. Only the
+    // next world step can distinguish a new warning from a rejected deposit.
+    const contact = this.boltHit;
+    if (worldNew && contact?.at === now - 1 && contact.shot.attack === 'Acid Glob and Puddle' &&
+        contact.shot.shape.kind === 'capsule' && !state.boss && contact.shot.own['rises'] === state.stats.rises &&
+        !state.hazards.some(h => h.ownerId === contact.shot.ownerId && h.attack === contact.shot.attack &&
+          h.mark?.kind === 'patch')) {
+      this.add('ring', TOAD_STOP, flashTick, splashTicks, contact.x, contact.y, 0, 0, contact.shot.shape.r, 0, 0, false);
+    }
     for (const e of events) this.onEvent(state, e);
     if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
