@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { cardTicks } from './plan';
+import { hellhoundPounce } from './hellhound-pounce';
 
 const hook = cardTicks('Hook, Swarmer');
 const cut = cardTicks('Cut-in, Pack Flanker');
@@ -60,6 +61,8 @@ function giantHook(state: string, t: number, angle: number, w: number, h: number
 
 export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look === 'enemy_la6_giant_hellhound' && key === 'field-la6/enemy_la6_hellhound')
+    return hellhoundPounce(item, sink.now, w, h, rot);
   const dog = item.look === 'enemy_la6_hellhound';
   const giant = item.form === 'giant' && item.look === 'enemy_la6_giant_ash_thrall' &&
     item.card === 'Giant Hook, inherited giant Swarmer move' && key.endsWith('/enemy_la6_ash_thrall');
