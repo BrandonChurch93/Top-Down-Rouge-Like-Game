@@ -3790,6 +3790,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const keyboardResume = inPauseMenu() && ((e.code === 'Escape' && i.kind === 'back')
         || (i.kind === 'confirm' && focus.peek(core.screen(), controlsNow()) === 'run.pause.resume'));
       const accepted = intent(i);
+      // Keyboard Collect has no lift. Keep the last field aim until the
+      // cursor leaves its menu position; a held drag belongs to the menu.
+      if (accepted && i.kind === 'confirm' && closingChest() && facePoint && !mouse.out && !fingerLast
+          && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        const overlay = core.state()?.run.overlay;
+        if (overlay?.kind === 'chest') {
+          aimBeforeLoss = chestAim;
+          if (mouse.held) dismissPointer = mousePointer ?? null;
+          else resumeMouse = { chest: overlay, lift: facePoint.client };
+        }
+      }
       if (accepted && keyboardResume && facePoint && !mouse.held && !mouse.out && !fingerLast
           && core.store.setting(FACE_MODE) === MOUSE_FACE) {
         const run = core.state()?.run;

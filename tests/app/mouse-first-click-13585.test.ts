@@ -73,8 +73,9 @@ it('takes fresh aim after Enter on Resume with A held and ignores a parked hover
 it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
+it('takes the first free mouse move after keyboard Collect without a click', () => ride('claim'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'collect') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'collect' | 'claim') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -122,7 +123,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect') {
+    if (bare === 'collect' || bare === 'claim') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
@@ -141,7 +142,8 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
       const x = cx(button), y = cy(button);
       pointer('move', x, y); frame();
       const before = s.clock.tick;
-      pointer('down', x, y); pointer('up', x, y);
+      if (bare === 'claim') { key('Enter'); key('Enter', 'keyup'); }
+      else { pointer('down', x, y); pointer('up', x, y); }
       expect(c.closeOwed()).toBe(true);
       pointer('move', 1169, 340); frame();
       expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
