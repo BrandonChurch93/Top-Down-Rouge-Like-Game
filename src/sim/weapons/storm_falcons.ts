@@ -105,15 +105,26 @@ function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
 
 // The rising bird and its target both give a tell circle. Match the dive
 // even when Collect changed the flock during the attack.
-export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
+function shownDive(state: State, sh: WeaponShape): Dive | undefined {
   const slot = state.build.weapons[sh.slot];
-  if (!slot || sh.phase !== 'tell') return;
+  if (!slot) return;
   const flock = slot.item === 'storm_falcons' ? slot.own
     : slot.item === 'the_wild_hunt' ? slot.own[sh.weapon === 'storm_falcons' ? 'pendingFalcons' : 'flock'] as JsonObject
     : undefined;
   const ids = state.build.own['shapeIds'] as JsonObject | undefined;
   const dives = flock?.['dives'] as Dive[] | undefined;
-  const d = dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
+  return dives?.find(d => d.born === sh.from && ids?.[`${sh.weapon}|dive${d.falcon}@${d.born}`] === sh.id);
+}
+
+/** On a turn the perch moves before the first flight step, not as part of it. */
+export function falconRelease(state: State, sh: WeaponShape): Vec | undefined {
+  const d = shownDive(state, sh);
+  if (d && d.flyAt === state.clock.tick) return { x: d.rx, y: d.ry };
+}
+
+export function huntRise(state: State, sh: WeaponShape): { flyAt: Tick; target: Vec } | undefined {
+  if (sh.phase !== 'tell') return;
+  const d = shownDive(state, sh);
   if (!d) return;
   const foe = state.enemies.find(e => e.id === d.target);
   return { flyAt: d.flyAt, target: standing(foe) ? foe.pos : { x: d.tx, y: d.ty } };

@@ -13,7 +13,7 @@ import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
-import { huntRise } from '../../sim/weapons/storm_falcons';
+import { falconRelease, huntRise } from '../../sim/weapons/storm_falcons';
 import { factsOf } from '../../sim/weapons/recipes';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import { sharedStatus } from '../../sim/contract/index';
@@ -2642,8 +2642,10 @@ export class SceneModel {
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
-      const px = it.x;
-      const py = it.y;
+      const release = follows && it.state === SHAPE_TELL && sh.flight && seen.perch
+        ? falconRelease(state, sh) : undefined;
+      const px = release?.x ?? it.x;
+      const py = release?.y ?? it.y;
       const previousArc = it.arc;
       const heading = it.angle;
       shapeInto(it, sh);
