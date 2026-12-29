@@ -116,11 +116,17 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
     const lancer = body.id === 'enemy_la8_giant_dawn_lancer';
-    if ((lancer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
+    const iron = body.id === 'enemy_la6_giant_iron_juggernaut';
+    if ((iron || lancer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
         (at.state === 'slam' || at.state === 'recovery')) {
       // endRingOf stops the front, not the feet, on the landing mark.
-      // Trace the buried spear or horn on the slam and first two release cuts.
-      const contact = pose.frame === 'breaker-strike-2' ? (lancer ? 101 / 137 : 127 / 164)
+      // Trace the midpoint between the Juggernaut's gauntlets in each
+      // trimmed cut, just as the other chargers pin their spear or horn.
+      const contact = iron ? (
+        pose.frame === 'breaker-strike-2' ? 155 / 214
+        : pose.frame === 'breaker-recovery-1' ? 108 / 186
+        : pose.frame === 'breaker-recovery-2' ? 99 / 180 : 0
+      ) : pose.frame === 'breaker-strike-2' ? (lancer ? 101 / 137 : 127 / 164)
         : pose.frame === 'breaker-recovery-1' ? (lancer ? 71 / 81 : 124 / 174)
         : pose.frame === 'breaker-recovery-2' ? (lancer ? 94 / 104 : 146 / 189) : 0;
       if (contact) {
