@@ -51,8 +51,18 @@ const boarFeet: Record<string, readonly [number, number, number, number, number?
   'gallop-6': [9, 82, 110, 79],
 };
 
-// The War Wolf shows a third lit paw in the Stable. Its far hind leg
-// swings independently of the near one in the six trimmed gallop cuts.
+// MO4-1: the dark forepaw folds behind the white one on the gathered
+// stride, then reaches the ground ahead of it in the next cut.
+const wolfLegs: Record<string, readonly Leg[]> = {
+  'gallop-1': [[69,68,53,59], [89,61,114,53], [60,75,44,63], [76,62,104,60]],
+  'gallop-2': [[63,82,52,62], [96,52,112,48], [37,79,43,58], [125,63,118,49]],
+  'gallop-3': [[31,71,45,59], [136,60,116,49], [9,75,28,59], [142,71,124,54]],
+  'gallop-4': [[14,59,34,48], [130,78,119,61], [9,72,32,55], [140,74,131,58]],
+  'gallop-5': [[14,55,32,51], [88,80,101,64], [9,64,32,59], [109,82,111,65]],
+  'gallop-6': [[56,57,48,47], [73,75,92,68], [27,63,43,51], [76,67,103,62]],
+};
+
+// The lower ranks keep a single ember on the far hind paw.
 const wolfFarHind: Record<string, readonly [number, number]> = {
   'gallop-1': [69, 68], 'gallop-2': [63, 82], 'gallop-3': [31, 71],
   'gallop-4': [14, 59], 'gallop-5': [22, 55], 'gallop-6': [56, 56],
@@ -93,6 +103,7 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const length = rank === 1 ? 16 : rank === 2 ? 23 : 30;
   const rake = running ? .62 : 1.21;
   const legs = rank === 3 && (part === 'ride-mount_sabre_cat' ? catLegs[key]
+    : part === 'ride-mount_war_wolf' ? wolfLegs[key]
     : part === 'ride-mount_wingless_drake' && drakeLegs[key]);
   if (legs && flare) {
     legs.forEach(([x, y, kneeX, kneeY], i) => {
