@@ -9,7 +9,7 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, markFamilyOf, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, markFamilyOf, seenSpent, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, NeutralMarkKind, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
@@ -600,6 +600,9 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
+    // A first-tick Heavy consumes the group before painting. Keep just the
+    // buried axe's disk visible for its impact beat, not the spent wave.
+    ...(card.heading === 'Glacial Cleave, Frost Giant Jarl' && m.form === 'disk' ? { seen: 'hurting' as const } : {}),
     own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject, body: e.body },
     // CONTRACT 3, H6: the tick its tell began.
     tellAt: tick,
@@ -728,7 +731,7 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
   bag.hz = [];
   for (const rec of kept) {
     const h = hazardOf(state, rec.id)!;
-    if (rec.g > 0 && bag.landed.includes(`${rec.cast}:${rec.g}`)) {
+    if (rec.g > 0 && bag.landed.includes(`${rec.cast}:${rec.g}`) && !seenSpent(h)) {
       h.phase = 'spent';
       continue;
     }
