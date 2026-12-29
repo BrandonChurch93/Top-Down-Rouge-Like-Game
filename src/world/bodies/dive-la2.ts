@@ -29,6 +29,24 @@ function ease(t: number) {
   return k*k*(3-2*k);
 }
 
+// The strike cut already shows spread primaries and extended talons. Fold
+// the wide near wing and short far wing towards the harness for S1. Keep
+// the feet clear until S2, even on the last harmless frame of the descent.
+function diveFold(airborne: boolean, phase: number): NonNullable<PictureBend['pins']> {
+  const tuck = airborne ? .75 + .25 * ease(phase * 2) : .45 * ease(phase * 2 - 1);
+  const spread = airborne ? -.014 : .03 * (1 - ease(phase * 2 - 1));
+  const points = [];
+  for (const v of [0, .24, .46, .6, .78, 1]) {
+    for (const u of [0, .25, .5, .58, .65, .73, .83, 1]) {
+      const wing = v <= .6 ? Math.max(0, .58 - u) * .32 - Math.max(0, u - .83) * .3 : 0;
+      const foot = v === 1 && u > .5 && u < .83;
+      points.push({ u, v, du: wing * tuck + (foot ? Math.sign(u - .65) * spread : 0),
+        dv: foot && airborne ? -.085 : 0 });
+    }
+  }
+  return { columns: 8, points };
+}
+
 /** Bend the barred primaries of the actual cut. Both tiers have the same
  * 192 x 141 layout: the harness is 40% up, the talons are at the anchor. */
 export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
@@ -86,12 +104,15 @@ export function diveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   }
   if (state === 'strike') {
     const down = ticksOf(behaviourAttackNumber(card, 'descent_s'));
+    const fold = !elite && !quiet && key.endsWith('/enemy_la2_night_owlkin_strike');
     if (age < down) {
       const left = 1 - age/down;
-      return { from: h*.62, to: -h*.84, dx: quiet ? 0 : -h*.19*aim*left, dy: -h*(quiet ? .2 : .34)*left };
+      return { from: h*.62, to: -h*.84, dx: quiet ? 0 : -h*.19*aim*left, dy: -h*(quiet ? .2 : .34)*left,
+        ...(fold ? { pins: diveFold(true, age/down) } : {}) };
     }
     const sweep = quiet ? .5 : (age-down) / Math.max(1, until-stateSince-down);
-    return { from: -h*.4, to: -h*.76, dx: h*face*(.05 + .12*sweep), dy: h*(.18 - .09*sweep) };
+    return { from: -h*.4, to: -h*.76, dx: h*face*(.05 + .12*sweep), dy: h*(.18 - .09*sweep),
+      ...(fold ? { pins: diveFold(false, sweep) } : {}) };
   }
   if (state === 'recover' && !quiet) {
     // Root may skip directly here. Never infer a touchdown from recovery.
