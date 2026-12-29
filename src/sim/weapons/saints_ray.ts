@@ -25,12 +25,19 @@ interface Sweep extends JsonObject {
 }
 
 /** True when a body's hurt circle touches the beam: a strip from the root along an angle, `length` long and `half` to each side. */
-export function inBeam(e: Body, root: Vec, angle: number, length: number, half: number): boolean {
+export function inBeam(e: Body, root: Vec, angle: number, length: number, half: number, mode: 'flash' | 'sweep' = 'flash'): boolean {
   const dx = e.pos.x - root.x;
   const dy = e.pos.y - root.y;
   const along = dx * cos(angle) + dy * sin(angle);
   const across = Math.abs(dy * cos(angle) - dx * sin(angle));
-  return along >= -e.hurtRadius && along <= length + e.hurtRadius && across <= half + e.hurtRadius;
+  const r = e.hurtRadius;
+  if (along < -r || along > length + r || across > half + r) return false;
+  // Cathedral's flash uses the projected bounds. A moving Ray must not spend its
+  // one hit per pass on the empty square beyond a corner of either painted strip.
+  if (mode === 'flash' || across <= half || (along >= 0 && along <= length)) return true;
+  const endGap = along < 0 ? -along : along - length;
+  const sideGap = across - half;
+  return endGap * endGap + sideGap * sideGap <= r * r;
 }
 
 function tick(f: Fire): void {
@@ -107,7 +114,9 @@ function advance(f: Fire, sweeps: Sweep[], source: Fire): void {
       const turn = (b * TURN) / beams;
       // For the scene (contract 3, W1): the beam where it stands at the end of this tick's turn.
       show(f, `beam${b}@${s.from}`, shapeBox(at.x, at.y, at.x + cos(after + turn) * length, at.y + sin(after + turn) * length, half), { from: s.from, until: s.from + s.ticks - 1 });
-      const reaches = (body: Body) => inSector(body, at.x, at.y, length, lo + turn, hi + turn) || inBeam(body, at, before + turn, length, half) || inBeam(body, at, after + turn, length, half);
+      const reaches = (body: Body) => inSector(body, at.x, at.y, length, lo + turn, hi + turn)
+        || inBeam(body, at, before + turn, length, half, 'sweep')
+        || inBeam(body, at, after + turn, length, half, 'sweep');
       strikeProps(f, reaches);
       const taken = s.taken[b]!;
       // Stable id order.
