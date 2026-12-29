@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 const ink = 0x150f0e;
 type Hand = WorldSink & Pick<PictureSink, 'part'>;
@@ -69,8 +69,9 @@ export function goreLA2(sink: Hand, x: number, y: number, angle: number, depth: 
       const u = depth / 2 - lead * .32 * width - dy, v = side * .365 * width;
       const px = x + Math.cos(angle) * u - Math.sin(angle) * v;
       const py = y + Math.sin(angle) * u + Math.cos(angle) * v;
-      if (!cutting(sink, px, py, Math.hypot(dx, dy))) {
-        sink.part(hart, px, py, side * art.w * scale, art.h * scale, angle + Math.PI / 2, 0xffffff, 1,
+      const turn = angle + Math.PI / 2;
+      if (!cuttingCrop(sink, px, py, dx, dy, turn)) {
+        sink.part(hart, px, py, side * art.w * scale, art.h * scale, turn, 0xffffff, 1,
           293 / art.w, 38 / art.h, false, px - dx, py - dy, px + dx, py + dy);
         continue;
       }

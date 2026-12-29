@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { PictureSink } from '../../../src/scenes/level/table';
-import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { cutSink, keepOf, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, outline, recorder } from './raster';
@@ -51,6 +51,20 @@ it.each(['R3', 'S1', 'S4'] as const)('keeps Blackwood %s crops at native aspect 
     rush(attack, cutSink(draw, lessOf([[0, 1, -.72]]), .001));
     expect(sides.splice(0)).toHaveLength(1);
     expect(parts.length).toBeGreaterThan(1);
+    if (card === 'R3') {
+      // The rolled fork reaches .9524 across this oblique lane. The
+      // ring clips the broad-phase square, not either painted tine.
+      const tilted = { ...attack, liveBox: { ...liveBox, hx: .321*c, hy: .321*s } };
+      parts.length = 0;
+      rush(tilted, cutSink(draw, keepOf([[-s, c, .97]]), .001));
+      expect(sides.splice(0).sort()).toEqual([-1, 1]);
+      expect(parts).toHaveLength(2);
+      // Move the obstacle into just the outer tip, keeping its mate.
+      parts.length = 0;
+      rush(tilted, cutSink(draw, lessOf([[s, -c, -.94]]), .001));
+      expect(sides.splice(0)).toEqual([-1]);
+      expect(parts.length).toBeGreaterThan(1);
+    }
   } finally { drop(cut); }
   parts.length = 0;
   rush(attack, draw);
