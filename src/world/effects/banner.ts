@@ -273,6 +273,8 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
       }
       return;
     }
+    const rune = it.card === 'enemy_la5_runecarver';
+    const colour = rune ? 0x75e3ff : BONE;
     const each = TURN / look.arcs;
     const span = each * look.arcOf;
     const rOut = r + l.wide / 2, rIn = r - l.wide / 2;
@@ -281,7 +283,17 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
     // an end's graphite, as an angle at the line's middle
     const cap = l.dark / r;
     for (let i = 0; i < look.arcs; i++) {
-      const a0 = TURN * look.first + each * i + (each - span) / 2;
+      const a0 = (rune ? 0 : TURN * look.first) + each * i + (each - span) / 2;
+      // Inlay the two side gaps. Leave the other gaps open and never
+      // paint through a damaging lane that crosses the ally's feet.
+      if (rune && (i === 0 || i === look.arcs / 2)) {
+        const x = it.x + (i === 0 ? -r : r);
+        const half = Math.min(l.wide * .72, r * (each - span) * .4);
+        if (!marked(sink, x, it.y, half)) {
+          sink.add('diamond', x, it.y, 2 * half, 2 * half, 0, NEUTRAL.outer, a);
+          sink.add('diamond', x, it.y, half, half, 0, colour, a);
+        }
+      }
       const runs = shownOf(n,
         (u0, u1) => { const b = arcBox(it.x, it.y, rIn, rOut, a0 + part * u0, a0 + part * u1); return boxed(sink, b[0], b[1], b[2], b[3]); },
         (u) => { const c = Math.cos(a0 + part * u), s = Math.sin(a0 + part * u); return placed(sink, it.x + c * r, it.y + s * r) || placed(sink, it.x + c * rIn, it.y + s * rIn) || placed(sink, it.x + c * rOut, it.y + s * rOut); },
@@ -294,7 +306,7 @@ export function rallyAura(look: AuraLook = AURA): WorldPainter {
         sink.add('sector', it.x, it.y, rOut, rOut, mid, NEUTRAL.outer, a, half, (rOut - l.dark) / rOut);
         sink.add('sector', it.x, it.y, rIn + l.dark, rIn + l.dark, mid, NEUTRAL.outer, a, half, rIn / (rIn + l.dark));
         for (const s of [-1, 1]) sink.add('sector', it.x, it.y, rOut - l.dark, rOut - l.dark, mid + s * (half - cap / 2), NEUTRAL.outer, a, cap / 2, (rIn + l.dark) / (rOut - l.dark));
-        sink.add('sector', it.x, it.y, rOut - l.dark, rOut - l.dark, mid, BONE, a, half - cap, (rIn + l.dark) / (rOut - l.dark));
+        sink.add('sector', it.x, it.y, rOut - l.dark, rOut - l.dark, mid, colour, a, half - cap, (rIn + l.dark) / (rOut - l.dark));
       }
       const a1 = a0 + span;
       // two lifted ends that face each other across a gap leave a third of it bare (LR290 (2): no closed outline)

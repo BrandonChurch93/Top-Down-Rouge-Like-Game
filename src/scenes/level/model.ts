@@ -5689,6 +5689,25 @@ export class SceneModel {
     // PICK (the ruling names no order with a line's splash, the one other thing listed here): over the
     // splash, a ring about the knight over a stain of a death. To undo: move this one line above the splash's.
     for (const fx of this.effects) if (isRingUnderMarks(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // Frostpeak's broken rune follows the linked ally, not the old cast
+    // radius. Like the wind-up, it belongs below every damaging mark.
+    if (this.landCode === 'LA5' && lookFor('warning', RALLY_LOOK, 'live')) {
+      for (const ally of state.enemies) {
+        if (ally.gone || ally.rallyUntil === undefined || ally.rallyUntil <= now) continue;
+        const by = ally.ai['rallyBy'];
+        const bearer = typeof by === 'number' ? enemyById(state, by) : undefined;
+        if (!bearer || bearer.gone || bearer.body !== 'enemy_la5_runecarver') continue;
+        const x = lerp(ally.prev.x, ally.pos.x, a), y = lerp(ally.prev.y, ally.pos.y, a);
+        const radius = ally.radius + .16;
+        if (!seen(x, y, radius)) continue;
+        const rune = this.item('warning', ally.id, x, y, radius);
+        rune.look = RALLY_LOOK;
+        rune.form = 'live';
+        rune.shape = RALLY_ROUND;
+        rune.card = bearer.body;
+        rune.until = ally.rallyUntil;
+      }
+    }
     // The Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST; the lead's rulings of Dec 7, 2026, 5:57 and 6:47
     // AM MT: "under the marks and under the bodies"): here, where the step fell, over the floor and before
     // the first mark's fill. PICK (d) there: over the Level Up ring, under the knight's weapons' shapes.
