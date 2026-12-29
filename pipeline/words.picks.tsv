@@ -33,7 +33,9 @@ menu.save.import_clipboard	Code from clipboard. Continue to preview it, or open 
 menu.save.import_entry	Paste a save code or open a .txt backup. Continue to preview it.	File and paste options	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_file	OPEN FILE	Choose a campaign backup from this device	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_file_error	Can’t read this backup. Choose a Dusk Knight .txt file or paste a code.	Unreadable or invalid backup	PICK: keep local campaign recovery distinct from continuing a ride.
+menu.save.import_gesture	Click or tap Open File, or press Enter to choose a backup. You can also paste a code.	Browser requires a direct gesture to choose a file	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_reading	Reading backup…	Reading a local backup	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.save.import_ready	Backup ready. Continue to preview it. Your save hasn’t changed.	A valid file is ready for preview	PICK: keep local campaign recovery distinct from continuing a ride.
+menu.save.load_confirm	Discard & load saved	Destructive choice in the Load saved confirmation	PICK: label the loss of temporary progress before loading the local profile.
 menu.save.load_warning	Loading the saved profile discards temporary progress and any unfinished temporary ride. Cancel to export campaign progress first.	Confirm replacing temporary progress with local progress	PICK: keep local campaign recovery distinct from continuing a ride.
 menu.settings.save_backup	Export code: copy or download campaign progress only. No unfinished rides. Browser save unchanged. Import replaces it.	Campaign backup options when storage is blocked	PICK: keep local campaign recovery distinct from continuing a ride.
