@@ -18,6 +18,7 @@ import { THREAD } from './shape_hits';
 
 /** One curse: a cast and its jumps, or a Pestilence burst and its jumps; one strike of LR78 with its own list. */
 interface Thread extends JsonObject {
+  form: Slot['form'];
   damage: number; gain: number; rotS: number;
   /** The bodies it has struck, and the amount its hit sent to the body it struck last. */
   taken: number[]; amount: number;
@@ -33,7 +34,7 @@ interface Thread extends JsonObject {
 
 // BALANCE-build.md:30. Each burst is a new curse; targeting and crit rolls stay live per strike.
 function launch(f: Fire) {
-  return { damage: row(f, 'damage'), gain: f.d.damageMult, rotS: row(f, 'rot_s') };
+  return { form: f.sourceForm ?? f.slot.form, damage: row(f, 'damage'), gain: f.d.damageMult, rotS: row(f, 'rot_s') };
 }
 
 /** A cursed body: struck by this weapon, until its Rot time runs out. */
@@ -50,6 +51,8 @@ const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gon
 /** Collect keeps living Curse victims inside their original Rot window.
  * Blight Veins and Mire are not Curse hits. Don't replay earlier boss steps. */
 export function carryCurses(state: State, slot: Slot): void {
+  // A checkpoint from before threads recorded their form can reach Collect before another fire step.
+  for (const t of ownList<Thread>(slot.own, 'threads')) t.form ??= 'base';
   const marks: Mark[] = [];
   for (const e of state.enemies) {
     if (!standing(e)) continue;
@@ -86,7 +89,7 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[], arrowWay?: number):
   const before = bossSteps(e);
   // For a guard: a curse, a direct hit with no place on the ground, on its first strike and on its jumps: it
   // passes (the lead's pick of Dec 2, 2026, 10:47 PM MT).
-  const result = hit(f, e, t.damage, { gain: t.gain, local: t.share, from: null, arrowWay });
+  const result = hit(f, e, t.damage, { gain: t.gain, local: t.share, from: null, arrowWay, castForm: t.form });
   t.amount = result.amount;
   addRot(f, e, t.rotS);
   if (!rowHas(f, 'pestilence_share')) return;
@@ -113,7 +116,7 @@ function advance(f: Fire, t: Thread, marks: Mark[], n: number): void {
     // The beat `jump` (game-plan/SOUND.md l.329, "with no other foe in reach the jumps return to the same body").
     beat(f, 'jump', last.pos);
     thread(f, n, last.pos, last.id, last);
-    send(f, last, t.back);
+    send(f, last, t.back, t.form);
     t.left -= 1;
     t.nextAt = f.now + gap;
     return;
@@ -220,15 +223,18 @@ function tick(f: Fire): void {
     });
   }
   threads.forEach((t, n) => {
+    // Collect carries the first victim's Rot, not an upgrade to a chain already in flight.
+    t.form ??= f.slot.form;
+    const cast = t.form === f.slot.form ? f : { ...f, sourceForm: t.form, evolved: t.form === 'evolved' };
     // Older checkpoints have only the remaining jump count and damage share.
-    if (t.damage === undefined) Object.assign(t, launch(f));
+    if (t.damage === undefined) Object.assign(t, launch(cast));
     // A moving target can die between jumps. Its departure record expires
     // before the gap is over, so keep the final origin for aim and paint.
     if (t.last >= 0 && t.back < 0) {
       const left = f.state.departed.find(d => d.enemyId === t.last);
       if (left) { t.x = left.pos.x; t.y = left.pos.y; }
     }
-    if (t.left > 0 && f.now >= t.nextAt) advance(f, t, marks, n);
+    if (t.left > 0 && f.now >= t.nextAt) advance(cast, t, marks, n);
   });
   f.own['threads'] = threads.filter((t) => t.left > 0) as Json;
   f.own['marks'] = marks as Json;
