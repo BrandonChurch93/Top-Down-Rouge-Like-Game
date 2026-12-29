@@ -36,12 +36,11 @@ export class MagnetPull {
   }
 
   draw(state: State, still: boolean, x: number, y: number, stamp: Stamp) {
-    // The Baron and Archon pay ring XP directly at finish, not through field.gems.
+    // Lords pay ring XP directly at finish, not through field.gems.
     // Rebuild its visible sweep from the saved clear clock, even after a take-up.
     const fight = state.boss;
-    const land = state.meta.level.land;
-    const rim = state.run.phase === 'settling' && (land === 3 || land === 8) &&
-      fight?.stage === 'dead' && fight.last && state.stats.lordKilled ? fight.ring : null;
+    const rim = state.run.phase === 'settling' && fight?.stage === 'dead' && fight.last &&
+      state.stats.lordKilled?.card === fight.card ? fight.ring : null;
     // F4: everything is already paid, even beyond the camera. Show one
     // stationary emblem per collected kind rather than a field of moving loot.
     if (still) {
