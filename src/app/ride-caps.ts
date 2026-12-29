@@ -1,4 +1,5 @@
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { controlId } from '../ui/compose';
 import type { Bindings } from '../ui/binders/remap_keys';
 import { START, sealControl } from '../ui/binders/land_view';
 import { RIDE_OUT } from '../ui/binders/loadout';
@@ -63,6 +64,16 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
   }
   const primary = land ? START : RIDE_OUT;
   const starts = focus === primary || (land && level !== undefined && focus === sealControl(level));
+  if (!land && enter && focus?.startsWith('tile_starter_')) {
+    const mark = (el: LayoutElement): LayoutElement => {
+      if (el.hidden || el.off) return el;
+      if (el.role === 'row' && controlId(el, 0) === focus) {
+        return { ...el, children: [...(el.children ?? []), face(enter, 5, 5)] };
+      }
+      return el.children ? { ...el, children: el.children.map(mark) } : el;
+    };
+    file = { ...file, elements: file.elements.map(mark) };
+  }
   const elements = file.elements.map((el): LayoutElement => {
     if (el.name === 'key legend' && el.children) {
       return { ...el, children: el.children.map(c => {
