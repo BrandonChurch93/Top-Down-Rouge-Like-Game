@@ -62,6 +62,8 @@ export interface BossCues {
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
   thornTie?: { x: number; y: number } | undefined;
+  /** Painted sun-disc on Outrider ribbons and shards; x2/y2 remain the standard's foot. */
+  khanDisc?: { x: number; y: number } | undefined;
   arbiterAngles?: number | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
   firstLightSpent?: true | undefined;

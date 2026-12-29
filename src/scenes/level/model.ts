@@ -115,7 +115,7 @@ import { TELL_OVER_ITS_MAKER, isTellUnderItsMaker } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
-import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
+import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare, sunDisc } from './outrider';
 import { pausedAt } from '../../sim/contract/sent';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import { SEAM_LOOK, SeamRoots } from './seam-roots';
@@ -4421,6 +4421,7 @@ export class SceneModel {
     it.cutLoose = undefined;
     it.groove = undefined;
     it.thornTie = undefined;
+    it.khanDisc = undefined;
     it.forgeRim = undefined;
     it.arbiterAngles = undefined;
     it.firstLightSpent = undefined;
@@ -5028,7 +5029,9 @@ export class SceneModel {
     // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
     // place is named among the floor's own things): right over the fight's neutral grounds, so the sand's
     // trail lies under the ribbon and every mark over it. To undo: move this one line.
+    const forkStart = this.out.length;
     if (fight) this.outriders(state, fight, now, a, seen);
+    const forkEnd = this.out.length;
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -6053,6 +6056,11 @@ export class SceneModel {
         }
       }
       if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) it.huntHand = huntHand(fight);
+      if (forkStart < forkEnd && it.look === 'enemy_la4_sand_khan_of_the_jackals' && fight?.enemyId === e.id) {
+        const paint = lookFor('enemy', it.look, it.form);
+        const disc = paint && sunDisc(it, paint, now + a);
+        if (disc) for (let k = forkStart; k < forkEnd; k++) this.out[k]!.khanDisc = disc;
+      }
       if (it.look === 'enemy_la4_gold_thief_on_a_sand_strider' && fight?.enemyId === e.id)
         it.sandPlunge = sandPlungeOf(state);
       // The Archon keeps his cast clock after a hit. Count the future

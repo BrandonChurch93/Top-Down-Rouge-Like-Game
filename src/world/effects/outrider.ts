@@ -120,16 +120,17 @@ export function outriderFacts(): OutriderFacts {
 
 /** What the scene hands of either item (src/contracts/world.ts, WorldItem). */
 interface OutriderItem {
+  readonly khanDisc?: Point | undefined;
   readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
   readonly size: number; readonly t: number; readonly flags?: number;
   readonly state?: string | undefined;
 }
 interface Point { readonly x: number; readonly y: number }
 
-/** Where the ribbon ties: on the pennant's staff top over the Outrider, and as high over the standard's foot (PICK O1, O2). */
-export function outriderTies(item: Pick<OutriderItem, 'x' | 'y' | 'x2' | 'y2' | 'size' | 'state'>): { pennant: Point; standard: Point } {
+/** Use the actual disc when the Khan's cut is present, otherwise the foot-based tie. */
+export function outriderTies(item: Pick<OutriderItem, 'x' | 'y' | 'x2' | 'y2' | 'size' | 'state' | 'khanDisc'>): { pennant: Point; standard: Point } {
   const lift = item.size * OUTRIDER.staffTop;
-  const standard = { x: item.x2, y: item.y2 - lift };
+  const standard = item.khanDisc ?? { x: item.x2, y: item.y2 - lift };
   // The ribbon stays slack even after the surviving Jackal starts chasing again.
   // Tip its staff away from the Khan only while the broken flank holds its feet.
   if (item.state === 'paused') {
