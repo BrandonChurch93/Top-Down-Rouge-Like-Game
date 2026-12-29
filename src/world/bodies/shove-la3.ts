@@ -39,14 +39,17 @@ export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const elapsed = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (elapsed < 0 || elapsed >= span) return;
   if (giant) return logChop(item, elapsed/span, w, h, rot);
+  // EN14-3's standing planks share the middle binding and planted heels
+  // with the action cuts. The regular Shove has no separate ground mark.
+  const standing = item.form === 'regular' && key.endsWith(troll);
   const beat = 3 * elapsed / span;
   let reach: number, drop: number;
-  if (item.state === 'tell' && key.endsWith(troll + '_tell')) {
+  if (item.state === 'tell' && (standing || key.endsWith(troll + '_tell'))) {
     // Settle behind the plank, rock back, then hold the lock for the last third.
     const rock = Math.max(0, Math.min(1, beat - 1));
     reach = -0.14 * rock;
     drop = 0.06 * Math.min(1, beat) - 0.04 * rock;
-  } else if (item.state === 'strike' && key.endsWith(troll + '_strike')) {
+  } else if (item.state === 'strike' && (standing || key.endsWith(troll + '_strike'))) {
     reach = 0.07 + 0.09 * Math.min(2, beat);
     drop = 0.035 * Math.max(0, beat - 2);
   } else if (item.state === 'recover' && (key.endsWith(troll + '_strike') || key.endsWith(troll))) {
