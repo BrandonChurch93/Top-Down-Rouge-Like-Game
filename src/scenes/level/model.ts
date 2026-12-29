@@ -40,7 +40,9 @@ import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
-import { glamourCopies } from '../../world/bodies/glamour-copy';
+import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
+import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
+import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
@@ -1268,6 +1270,8 @@ export class SceneModel {
   private readonly shotFlights = new ShotFlights();
   private readonly shardLife = ticksOf(enemyCardNumber(SHATTER_CARD, 'Recovery', 'time_s'));
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly threadLife = ticksOf(glamourMeasures().dissolve);
+  private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
   /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
   private readonly shotBy = new ShotBy();
   private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
@@ -1564,6 +1568,7 @@ export class SceneModel {
     this.fightNow = null;
     this.shotFlights.reset();
     this.shardStops.length = 0;
+    this.threadPops.length = 0;
     this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
@@ -2097,6 +2102,7 @@ export class SceneModel {
     }
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
+    while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
     for (const h of state.hazards) {
       // LA5: the last live sweep ends at the actual wall-clipped stop. A
       // cancelled tell or a land-rule rest placeholder never lands a shard.
@@ -2588,6 +2594,14 @@ export class SceneModel {
         this.gateLeavers.startBoss(state.clock.tick, e.pos, this.goingBy.speedLs);
         break;
       case 'attackBeat': {
+        // A popped outline has no damaging hazard. Keep only its last ground point.
+        if (e.attack === GLAMOUR_RULE && e.beat === BEAT_STRIKE) {
+          const carrier = enemyById(state, e.id);
+          if (carrier?.form === 'regular') this.threadPops.push({
+            id: this.nextEffectId++, at: e.tick, x: e.pos.x, y: e.pos.y, r: carrier.radius,
+          });
+          break;
+        }
         // The burst of the Great Barrel and the blast of a keg (kegs.ts; the lead's row of Dec 5, 2026,
         // 4:11 PM MT): at the strike of its ring, as the rules say it, with the ring's id, middle and radius.
         // A keg the barrel sets off says its own strike on the barrel's tick and is laid here as every keg is.
@@ -4884,6 +4898,16 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    for (const pop of this.threadPops) {
+      if (!seen(pop.x, pop.y, 2 * pop.r) || !lookFor('ring', GLAMOUR_POP, '')) continue;
+      // The threadlets stay below the warnings and out of their printed footprints.
+      if (state.hazards.some(h => h.phase !== 'spent' && h.effect === undefined &&
+          shapeTouchesRider(h.mark?.shape ?? h.shape, pop, pop, 2 * pop.r))) continue;
+      const threads = this.item('ring', pop.id, pop.x, pop.y, pop.r);
+      threads.look = GLAMOUR_POP;
+      threads.t = clamp01((now - pop.at + a) / this.threadLife);
+      if (this.reduceMotion) threads.flags = FLAG.reduceMotion;
+    }
     for (const stop of this.shardStops) {
       if (now < stop.at || !seen(stop.x, stop.y, 2 * stop.r)) continue;
       const dust = this.item('ring', stop.id, stop.x, stop.y, stop.r);

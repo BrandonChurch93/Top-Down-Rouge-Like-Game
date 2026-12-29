@@ -50,6 +50,7 @@ import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
 import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK, outriderRibbon, outriderSnap } from './outrider';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { SHARD_DUST, shardDust } from '../marks/shatter-shards';
+import { GLAMOUR_POP, glamourPop } from '../bodies/glamour-copy';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
 import { stormwardJump } from './stormward';
@@ -675,6 +676,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // (assets-src/fx-hoof/part.json): where a pack holds no frame of it the painter lays nothing.
   paint(PACK, 'ring', HOOF_DUST_LOOK, any, hoofDust(frameInfo));
   paint(PACK, 'ring', SHARD_DUST, any, shardDust);
+  paint(PACK, 'ring', GLAMOUR_POP, any, glamourPop);
   // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
   // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the
