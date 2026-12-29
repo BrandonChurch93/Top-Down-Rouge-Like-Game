@@ -37,7 +37,7 @@ import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint } from './binders/g2/mount-paint';
-import { itemAddress } from './item-art';
+import { ITEMS_AT, itemAddress } from './item-art';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
@@ -107,8 +107,8 @@ export interface Kit {
    * A picture that is no part of the register (an item's own file, src/ui/item-art.ts) is wanted by a screen:
    * it is loaded once, and `texture` gives it and the count moves when it has come. A file that failed is named
    * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
-   * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
-   * is. Absent on a kit that loads nothing of its own.
+   * times a second). A visible ride item retries through `shows`; other failures wait for the next
+   * holding turn. Absent on a kit that loads nothing of its own.
    * A picture asked for is kept until a ride is told with its list or a ride is left (`hold`,
    * `RIDE_LEFT_FREES_SINGLES`): over a ride it stays, and in the menus what their screens asked for. One asked
    * for in a ride that is not of the ride's list is loaded all the same (the screen is not left bare; the
@@ -857,7 +857,31 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     picture.source.autoGarbageCollect = false;
     return true;
   };
-  const shows = (told: readonly string[]): void => { if (atHand) toCome = [...told]; };
+  const retryItemAt = new Map<string, number>();
+  const shows = (told: readonly string[]): void => {
+    if (atHand) toCome = [...told];
+    // A chest can become a held slot without another hold. Retry from
+    // the visible list, never the whole offer pool or every HUD frame.
+    if (!io || at !== RIDE || !faults.length) return;
+    const now = performance.now();
+    for (const address of told) {
+      if (!address.startsWith(ITEMS_AT) || !wanted.has(address) || !faults.includes(address) ||
+          coming.has(address) || now < (retryItemAt.get(address) ?? 0)) continue;
+      retrying.add(address);
+      const retry = load(io, address).then(() => {
+        retrying.delete(address);
+        const picture = textures.get(address);
+        if (!picture) { retryItemAt.set(address, performance.now() + 2000); return; }
+        retryItemAt.delete(address);
+        if (at !== RIDE || atHand || !listed?.has(address) || onCard.has(picture)) return;
+        onCard.set(picture, picture.source.autoGarbageCollect);
+        picture.source.autoGarbageCollect = false;
+        try { toCard?.(picture); } catch { /* resent on restoration */ }
+      });
+      wanted.set(address, retry);
+      break;
+    }
+  };
   const beat = (laid: Iterable<string>): void => {
     if (!atHand) return;
     const list = listed;
@@ -1019,7 +1043,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
-  // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
+  // The pictures asked for (`Kit.ask`), including any active item retry.
   const wanted = new Map<string, Promise<void>>();
   let menuPictures: readonly string[] = [];
   const menuPicture = (address: string | null, gear: readonly string[]): void => {

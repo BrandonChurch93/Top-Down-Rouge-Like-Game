@@ -4,7 +4,8 @@
 // shows"). The items are the data's own, read by name; none is typed here. The limit of every test is the least
 // of a test that reads a carried file (tests/ui/fit/limit-files.ts).
 import './fit/limit-files';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { readRegister } from '../../src/ui/kit-register';
 import { fusions, relics, weapons } from '../../src/data/index';
 import type { ChestOverlay, HandCard, HandOverlay, Slot, State } from '../../src/sim/contract/index';
 import { changeOf } from '../../src/ui/binders/evolve_fuse_choice';
@@ -30,6 +31,47 @@ describe('the single pictures a ride\'s interface shows or is about to show (com
     expect(PAIRED).toBeDefined();
     expect(PAIRING).toBeDefined();
     expect(Object.keys(fusions).length).toBeGreaterThan(0);
+  });
+
+  it('recovers Comet Flail during reveal and keeps its picture through summary and the HUD', async () => {
+    if (typeof navigator === 'undefined') vi.stubGlobal('navigator', { userAgent: '' });
+    try {
+      const { kitOf } = await import('../../src/ui/paint');
+      const { Texture, TextureSource } = await import('pixi.js');
+      const id = 'comet_flail';
+      const file = itemAddress(id);
+      const art = new Texture({ source: new TextureSource({ width: 8, height: 8 }) });
+      let online = false, attempts = 0;
+      const kit = kitOf(readRegister({ version: 1, fonts: {}, parts: {} }).register, {
+        load: async () => { attempts++; if (!online) throw new Error('offline'); return art; },
+        unload: async () => {},
+      });
+      await kit.hold!('run', [file]);
+      const before = kit.stamp();
+      const reveal = comingPictures(state({ ...chest([null], [id]), stage: 'reveal' }));
+      const clock = vi.spyOn(performance, 'now').mockReturnValue(100);
+      kit.shows!(reveal);
+      await kit.asked!();
+      const offline = attempts;
+      kit.shows!(reveal);
+      expect(attempts).toBe(offline);
+      online = true;
+      clock.mockReturnValue(5100);
+      kit.shows!(reveal);
+      await kit.asked!();
+      expect(kit.texture(file)).toBe(art);
+      expect(kit.stamp()).toBeGreaterThan(before);
+      expect(kit.faults()).not.toContain(file);
+      const summary = chest([id]);
+      summary.places[0]!.kind = 'fuse';
+      for (const view of [state(summary), state(null, { weapons: [slot(id, 'fusion')] })]) {
+        const pictures = comingPictures(view);
+        expect(pictures).toContain(file);
+        kit.shows!(pictures);
+        expect(kit.texture(file)).toBe(art);
+      }
+      expect(attempts).toBe(offline + 1);
+    } finally { vi.restoreAllMocks(); vi.unstubAllGlobals(); }
   });
 
   it('no hand and no chest open, nothing held: none', () => {
