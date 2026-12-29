@@ -13,6 +13,7 @@ import { paintBurrowWake } from '../burrow-wake';
 import { paintSandErupt, SAND_ERUPT } from '../sand-erupt';
 import { COURTIER_ARCHES_LOOK, courtierArches } from '../courtier-arches';
 import { PIN_SHADOW_LOOK, pinShadow } from '../pin-shadow';
+import { SUN_SHADE, sunShade } from '../floors/sun-mirror';
 import { rocDowndraft } from '../roc-downdraft';
 import { FACING, FACING_KIND, facing } from './facing';
 import { fieldPictures, health, number } from './field';
@@ -100,6 +101,7 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // every warning does not count). It is no danger: where it throws nothing stands in its place.
   ['warning', FORK_TRAIL.look, guarded('warning', forkTrail, false)],
   ['warning', PIN_SHADOW_LOOK, guarded('warning', pinShadow, false)],
+  ['warning', SUN_SHADE, guarded('warning', sunShade, false)],
   ['warning', COURTIER_ARCHES_LOOK, guarded('warning', courtierArches, false)],
   ['warning', 'burrow', guarded('warning', burrow, false)],
   ['warning', 'burrowWake', guarded('warning', paintBurrowWake, false)],

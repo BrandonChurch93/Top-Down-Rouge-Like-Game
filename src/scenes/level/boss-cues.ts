@@ -1,6 +1,8 @@
 import type { BossFight, Enemy, State } from '../../sim/contract/index';
 import { enemyById } from '../../sim/contract/index';
-import { kitCardNumber } from '../../data/index';
+import { kitCardNumber, settingNumber } from '../../data/index';
+import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
+import { SUN_SHADE } from '../../world/floors/sun-mirror';
 import { runnerOwn } from '../../sim/boss/runner';
 import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
@@ -64,7 +66,10 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
-  const trackLock = it.look === 'enemy_la8_arbiter_of_rays' || it.look === 'enemy_la6_ruin_arbalester';
+  // On equal release ticks keep the first leg: the Archer aims at the
+  // mirror, not along the outgoing reflection or at the moving rider.
+  const trackLock = it.look === 'enemy_la8_arbiter_of_rays' || it.look === 'enemy_la6_ruin_arbalester' ||
+    it.look === 'enemy_la4_jackal_sun_archer';
   if ((it.look === 'enemy_la2_briar_huntmistress' || trackLock) && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {
     // The act aims at the newest lock. At release the bow must recoil along
@@ -158,6 +163,18 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
     Object.assign(add('ring', fight.fight, floor.x, floor.y, floor.size), floor, { flags });
   }
   const sign = pinShadowOf(state, fight) ?? courtierArchesOf(state, fight);
+  if (fight.own[SUN_MIRROR_FLANK_KEY]) {
+    const sight = mirrorOwn(fight).sight;
+    const archer = sight && enemyById(state, fight.enemyId);
+    if (sight && archer && !archer.gone && lookFor('warning', SUN_SHADE, '')) {
+      // Earlier arrows can still be firing. Shade follows the gold face
+      // that staggers() tests, never the current recoil or sprite mirror.
+      const { x, y } = archer.pos;
+      const it = add('warning', sight.hazard, x, y, settingNumber('sunarcher.flank_range_L'));
+      it.look = SUN_SHADE;
+      it.angle = Math.atan2(y - sight.fy, x - sight.fx);
+    }
+  }
   if (sign && lookFor('warning', sign.look, '')) {
     Object.assign(add('warning', 0, sign.x, sign.y, sign.size), sign, { flags });
   }
