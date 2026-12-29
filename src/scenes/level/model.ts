@@ -7263,9 +7263,11 @@ export class SceneModel {
       // An evolved pair turns one handle.
       r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
     }
-    // A real lance lane keeps the grip. Between thrusts a picked sword
-    // borrows it for the current sector, never a retained flash.
-    if (r.lanceAngle === undefined) {
+    // A live thrust keeps its grip. A cut can overlap a bow draw, but the
+    // brief loose must show the same glove we captured for the arrow.
+    const loose = this.bowRelease && now - this.bowRelease.tick <= 2
+      ? mountedBowShot(state, a, this.bowRelease) : undefined;
+    if (r.lanceAngle === undefined && loose?.pull !== 0) {
       for (const sh of state.shapes ?? NO_SHAPES) {
         if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
         const seen = this.shapesSeen.get(sh.id);
@@ -7294,7 +7296,7 @@ export class SceneModel {
       }
     }
     if (r.lanceAngle === undefined && r.swordSweep === undefined) {
-      r.bowShot = mountedBowShot(state, a, this.bowRelease);
+      r.bowShot = loose ?? mountedBowShot(state, a, this.bowRelease);
       if (!r.bowShot && r.flailOrbit === undefined && r.starterId === LANCE_LOOK) {
         r.lanceAngle = aimAngle(state);
       }
