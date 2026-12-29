@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { flatRoots } from '../../../src/world/marks/flat-roots';
 import { enter, hazards, lordFixture, rideRound, tick, toGate, untilStep } from '../../sim/boss/lords/helpers';
@@ -32,6 +34,21 @@ it.each([false, true])('W3 leaves harmless roots at the lock only after contact 
   for (const p of parts) {
     expect(p.shape).toBe('diamond');
     expect(Math.hypot(p.x-x, p.y-y)+Math.max(p.sx,p.sy)/2).toBeLessThan(r);
+  }
+  if (!gate) {
+    const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    try {
+      const pictures: string[] = [];
+      flatRoots(flat, { ...sink, add() { throw Error('Expected painted roots'); },
+        picture(frame, px, py, w, h) {
+          pictures.push(frame);
+          expect(Math.hypot(px-x, py-y) + Math.hypot(w,h)/2).toBeLessThan(r);
+        },
+      });
+      expect(pictures.filter(k => k === 'props-la2/long')).toHaveLength(9);
+      expect(pictures.filter(k => k.startsWith('floor-la2/leaf_'))).toHaveLength(3);
+    } finally { drop(pack); }
   }
   if (gate) toGate(f);
   else untilStep(f, 'recovery', 'W3');
