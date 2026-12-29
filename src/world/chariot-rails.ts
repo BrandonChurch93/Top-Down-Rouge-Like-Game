@@ -4,10 +4,13 @@ import { footingOf } from '../sim/boss/role';
 import { runnerOwn } from '../sim/boss/runner';
 import { laid, RAILS_KEY, type Leg, type RailsOwn } from '../sim/boss/runner-la8';
 import type { State } from '../sim/contract/index';
+import { frameInfo } from './sheets/pack';
 
 export const CHARIOT_RAILS = 'chariot_rails';
 const quarter = Math.PI / 2;
 const glintLength = .64;
+const inlay = 'floor-la8/arc';
+const stud = 'floor-la8/star';
 const tracks = ['outer', 'inner', 'spoke'] as const;
 const bearing = (at: number) => (at - 1) * quarter;
 
@@ -62,6 +65,7 @@ export function chariotRails(state: State) {
 export function paintChariotRails(it: WorldItem, sink: WorldSink): void {
   const { x, y, size: outer, size2: inner, value } = it;
   const ink = 0x1a1516;
+  const arc = frameInfo(inlay), star = frameInfo(stud);
   for (let at = 0; at < 4; at++) {
     const a = bearing(at), c = Math.cos(a), s = Math.sin(a);
     const spoke = value & bit({ rail: 'spoke', at, way: 1 });
@@ -74,7 +78,15 @@ export function paintChariotRails(it: WorldItem, sink: WorldSink): void {
     for (const rail of ['outer', 'inner'] as const) {
       const radius = rail === 'outer' ? outer : inner;
       const forward = value & bit({ rail, at, way: 1 });
-      if (forward) for (const [w, colour] of [[0.075, ink], [0.046, 0xb47832], [0.0175, 0xffdc83]] as const) {
+      if (!forward) continue;
+      for (const [w, colour] of [[0.075, ink], [0.046, 0xb47832], [0.0175, 0xffdc83]] as const) {
+        if (w === .0175 && arc && arc.w === 352 && arc.h === 352) {
+          // Unlike the overlapping floor ornaments, use the exact corner
+          // pivot so the gold cannot extend into a missing quarter.
+          const side = radius * arc.w / 348.5;
+          sink.picture(inlay, x, y, side, side, a, 0xffffff, 1, 0, 0);
+          continue;
+        }
         const r = radius + w;
         sink.add('sector', x, y, r, r, a + quarter/2, colour, 1, quarter/2, (radius-w)/r);
       }
@@ -90,7 +102,8 @@ export function paintChariotRails(it: WorldItem, sink: WorldSink): void {
       const px = x + radius*Math.cos(a), py = y + radius*Math.sin(a);
       sink.add('disc', px, py, 0.19, 0.19, 0, ink, 1);
       sink.add('disc', px, py, 0.145, 0.145, 0, 0xc18a40, 1);
-      sink.add('diamond', px, py, 0.28, 0.2, a, 0xffe6a2, 1);
+      if (star) sink.picture(stud, px, py, .25, .24, a, 0xffffff, 1, .5, .5);
+      else sink.add('diamond', px, py, 0.28, 0.2, a, 0xffe6a2, 1);
     }
   }
   if (it.t === 1) {

@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { isShot } from '../../../src/scenes/level/footprint';
 import { ShotBy } from '../../../src/scenes/level/shot-by';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { runnerOwn, type RunnerKit } from '../../../src/sim/boss/runner';
-import { bossFlight, bossLane, bossPiece } from '../../../src/world/effects/boss-flight';
+import { bossFlight, bossLane, bossPiece, flightBody, flightShape } from '../../../src/world/effects/boss-flight';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { CHIME, CINDER, FIGURES, JAVELIN, drawnAt, shotFacts } from '../../../src/world/effects/shots';
 import { LEG_KNIFE } from '../../../src/world/effects/strays';
 import { at, rideTo, roleFixture, until, type RoleFixture } from '../../sim/boss/role-helpers';
@@ -15,6 +18,50 @@ const flight = {
   drawnAt, layShadow() {}, layTail() {}, heldBack: () => 0,
   lineWidths: () => ({ bright: 0.02, dark: 0.03 }),
 };
+
+it.each([
+  ['quill', 'la2', 'field-la2/enemy_la2_hollowmoon_owl'],
+  ['pin', 'la7', 'field-la7/enemy_la7_hob_horse_thief_open'],
+] as const)('fits the painted %s inside the ink and keeps both danger outlines off the neutral leg', (kind, land, key) => {
+  const atlas = JSON.parse(readFileSync('public/assets/' + land + '/pack.json', 'utf8')) as PackJson;
+  const art = { ...atlas, frames: { [key]: atlas.frames[key]! } };
+  const shape = flightShape(kind, .125);
+  const edge = { dark: .03, bright: .02, rim: 0x122334, light: 0xffeabb };
+  const way = 2.4;
+  function paint(live: boolean) {
+    const { sink, parts } = recorder();
+    const windows: number[][] = [];
+    const part: PictureSink['part'] = (frame, x, y, sx, sy, rot, _tint, _alpha, ax, ay, _add, x0, y0, x1, y1) => {
+      expect(frame).toBe(key);
+      expect(rot).toBe(way);
+      const along = x*Math.cos(way) + y*Math.sin(way);
+      expect(y*Math.cos(way) - x*Math.sin(way)).toBeCloseTo(0);
+      const a = Math.abs(along) + (x1-x0)/2, b = (y1-y0)/2;
+      expect(a).toBeLessThan(shape.half);
+      expect(b).toBeLessThan(shape.w);
+      if (kind === 'quill') expect(Math.hypot(a/shape.half, b/shape.w)).toBeLessThan(1);
+      if (!windows.length) expect(sx).toBeLessThan(0);
+      else expect(along).toBeCloseTo(shape.w-shape.half);
+      windows.push([x, y, sx, sy, ax!, ay!, x0, y0, x1, y1]);
+    };
+    flightBody(Object.assign(sink, { part }), shape, 0, 0, way, live ? edge : undefined);
+    return { parts, windows };
+  }
+  const fallback = paint(true);
+  expect(fallback.windows).toHaveLength(0);
+  hold(art);
+  try {
+    const live = paint(true), neutral = paint(false);
+    expect(live.windows).toHaveLength(kind === 'quill' ? 1 : 2);
+    expect(neutral.windows).toEqual(live.windows);
+    expect(live.parts).toEqual(fallback.parts.slice(0, live.parts.length));
+    expect(live.parts.length).toBeLessThan(fallback.parts.length);
+    for (const colour of [edge.rim, edge.light]) {
+      expect(live.parts.some(p => p.colour === colour)).toBe(true);
+      expect(neutral.parts.some(p => p.colour === colour)).toBe(false);
+    }
+  } finally { drop(art); }
+});
 
 function checkShot(shot: ReturnType<typeof item>, expected: string | null) {
   const { sink, parts } = recorder();

@@ -1,9 +1,11 @@
-import type { WorldPainter } from '../contracts/world';
+import type { WorldPainter, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import { settingNumber } from '../data/settings';
 import type { State } from '../sim/contract/index';
 import type { WarlordOwn } from '../sim/boss/warlord';
 import type { ClapperOwn } from '../sim/boss/warlord-la3';
 import { NEUTRAL, REDUCE_MOTION_BIT } from './marks/numbers';
+import { frameInfo } from './sheets/pack';
 
 interface Bell {
   look: string; form: string; facing: 1 | -1; flags: number;
@@ -64,8 +66,10 @@ export function listBankBells(state: State, add: (id: number, x: number, y: numb
 }
 
 const ink = 0x151311, wet = 0x484438, bronze = 0x916740, brass = 0xc09961;
+const plank = 'floor-la3/boards_0';
+const bell = 'field-la3/enemy_la3_drowned_colossus_strike';
 
-export const paintBankBell: WorldPainter = (it, sink) => {
+export const paintBankBell: WorldPainter = (it, sink: WorldSink & Pick<PictureSink, 'part'>) => {
   const { x, y, size, form } = it;
   const chosen = form === 'toll' || form === 'transfer';
   const pale = form === 'open';
@@ -96,16 +100,24 @@ export const paintBankBell: WorldPainter = (it, sink) => {
 
   // Splayed timber trestle. The approach circle and hanging striker share
   // the rules' target centre, not the centre of the bell's metal shell.
-  function beam(u: number, v: number, length: number, width: number, angle: number, colour: number) {
+  const wood = sink.part && frameInfo(plank);
+  function beam(u: number, v: number, length: number, width: number, angle: number, colour: number, timber = false) {
     sink.add('box', x+u*size, y+v*size, (length+.11)*size, (width+.11)*size, angle, ink, 1);
+    if (timber && sink.part && wood && wood.w === 224 && wood.h === 123) {
+      // One nailed board between the original black edges, not the bridge.
+      const px = x+u*size, py = y+v*size, hw = width*size/2, hh = length*size/2;
+      sink.part(plank, px, py, wood.w*hw/12, wood.h*hh/52, angle-Math.PI/2,
+        0xffffff, 1, 113/wood.w, 58/wood.h, false, px-hw, py-hh, px+hw, py+hh);
+      return;
+    }
     sink.add('box', x+u*size, y+v*size, length*size, width*size, angle, colour, 1);
   }
   sink.add('disc', x, y+.32*size, 1.13*size, .19*size, 0, ink, .44);
   for (const side of [-1, 1]) {
-    beam(.81*side, -.56, 1.76, .17, Math.PI/2 - side*.14, wet);
+    beam(.81*side, -.56, 1.76, .17, Math.PI/2 - side*.14, wet, true);
     beam(.92*side, .29, .38, .14, 0, bronze);
   }
-  beam(0, -1.42, 1.93, .18, 0, bronze);
+  beam(0, -1.42, 1.93, .18, 0, bronze, true);
   const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
   const angle = chosen ? -it.facing * (form === 'toll' && !still ? .28 + .34*Math.sin(Math.PI*it.t) : .38) : 0;
   const dx = -Math.sin(angle), dy = Math.cos(angle);
@@ -116,6 +128,20 @@ export const paintBankBell: WorldPainter = (it, sink) => {
   const glint = twist && !still && it.t < .08;
   beam(u(.76)+twist/2, v(.76), 1.24, .08, angle+Math.PI/2-twist, ink);
   const cx = x + size*(u(1.37) + twist), cy = y+size*v(1.37);
+  const art = sink.part && frameInfo(bell);
+  if (sink.part && art && art.w === 281 && art.h === 320) {
+    // Straighten the slant of the painted rim about its own clapper.
+    // Keep the hit at the target centre until the blow kicks it aside.
+    const scale = size/64;
+    sink.part(bell, cx, cy, art.w*scale, art.h*scale, angle+.39-twist,
+      chosen ? 0xffffff : 0xffd79d, 1, 218/art.w, 267/art.h, false,
+      cx-36*scale, cy-65*scale, cx+36*scale, cy+19*scale);
+    if (pale || glint) {
+      sink.add('disc', cx, cy, .235*size, .235*size, 0, ink, 1);
+      sink.add('disc', cx, cy, .166*size, .166*size, 0, NEUTRAL.inner, 1);
+    }
+    return;
+  }
   sink.add('disc', cx, cy, .235*size, .235*size, 0, ink, 1);
   sink.add('disc', cx, cy, .166*size, .166*size, 0, pale || glint ? NEUTRAL.inner : metal, 1);
   for (const [radius, colour] of [[.45, ink], [.38, metal]] as const) {
