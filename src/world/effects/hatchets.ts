@@ -212,7 +212,11 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     }
     /** Ease the fan from its committed release to its original lane. */
     const drawnAt = (a: number): { x: number; y: number; on: number } => {
-      const on = eased(HATCHETS.easeL > 0 ? (a * step) / HATCHETS.easeL : 1);
+      const release = eased(HATCHETS.easeL > 0 ? (a * step) / HATCHETS.easeL : 1);
+      // A close piercing hit joins the flight lane at normal flying height.
+      // Keep it there on subsequent steps instead of lifting back to the hand.
+      const on = item.what === 'pierced' ? 1 : item.what === 'pierce'
+        ? Math.max(release, eased(a - (tick - (item.stateSince ?? tick)))) : release;
       // The last step can be shorter than the preceding ones. Trace old
       // sparks back from its start rather than through the stopping crest.
       const back = step * (age - a) - (step - long) * Math.min(share, age - a);
