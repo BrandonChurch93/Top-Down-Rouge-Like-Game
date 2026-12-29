@@ -42,7 +42,7 @@ export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number |
   // Local pivots follow the mirrored cut. Lane drive already has a world bearing.
   function pivot(side: number, down: number, from: number, to: number, drive = 0): PictureBend {
     const u = w * side, v = h * down, push = Math.abs(w) * drive;
-    const bearing = card === 'S4' ? item.moveAngle ?? item.angle : item.angle;
+    const bearing = item.angle;
     return { dx: c*u - s*v + push*Math.cos(bearing), dy: s*u + c*v + push*Math.sin(bearing),
       from: -h * from, to: -h * to };
   }
@@ -92,12 +92,8 @@ export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number |
       // brakes into the perch or bank without bending the shadow.
       if (tell) return;
       const brake = ease((p - .73)/.27);
-      // Cross retains the first aim on both passes. With no velocity,
-      // flare the painted wing locally rather than borrow the wrong lane.
-      const drive = .092 - .145*brake;
-      return card === 'S4' && item.moveAngle === undefined
-        ? pivot(drive, .091 - .177*brake, .22, .65)
-        : pivot(0, .091 - .177*brake, .22, .65, drive);
+      // The scene supplies the committed lane even on the stationary launch tick.
+      return pivot(0, .091 - .177*brake, .22, .65, .092 - .145*brake);
     }
     case 'S2': return tell ? pivot(.02*load, -.102*load + .14*ease((p - .77)/.23), .19, .64)
       : pivot(-.03*snap, -.115*(1 - ease(p)), .42, .79);

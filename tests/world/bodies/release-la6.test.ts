@@ -1,11 +1,40 @@
 import { expect, it } from 'vitest';
 import { kitNumber } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import { crossfire } from '../../../src/sim/boss/bombardier-la6';
 import { releaseBendLA6 } from '../../../src/world/bodies/release-la6';
 import { FLAG } from '../../../src/world/sheets/words';
+import { bossFixture, enter, rideTo, until } from '../../sim/boss/helpers';
 import { roleFixture, tick, untilPhase } from '../../sim/boss/role-helpers';
 import { item, recorder } from '../marks/raster';
+
+it('turns the Dread Ember Wyrm into the second Cinder Cross lane before the open perch', () => {
+  const f = bossFixture({ level: 'LA6.8' });
+  const e = enter(f, 0), fight = f.state.boss!, scene = new SceneModel();
+  const role = skylordOwn(fight);
+  // Step north during the returning Swoop so the two locked dives face opposite sides.
+  until(f, () => fight.pose === 'strike' && e.act?.card === 'S1', 'outbound');
+  until(f, () => fight.pose === 'perch', 'first perch');
+  until(f, () => fight.pose === 'strike' && e.act?.card === 'S1', 'return');
+  rideTo(f, { x: fight.ring!.x, y: fight.ring!.y - 2 });
+  const body = () => {
+    scene.tick(f.state, []);
+    return scene.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+  };
+  until(f, () => role.dive === 1 && fight.pose === 'strike', 'first cross');
+  const first = body().facing;
+  until(f, () => role.dive === 2 && fight.pose === 'strike', 'banked cross');
+  const { x0, x1, y0, y1 } = role.lane;
+  const second = body();
+  expect(Math.sign(x1 - x0)).toBe(-first);
+  expect(second.facing).toBe(Math.sign(x1 - x0));
+  expect(second.angle).toBeCloseTo(Math.atan2(y1 - y0, x1 - x0));
+  until(f, () => fight.pose === 'perch', 'landing');
+  expect(body().flags & FLAG.open).toBeTruthy();
+  expect(e.targetable).toBe(true);
+});
 
 it('kicks the Cannon on each accepted Lob, not on its ring bursts or a withheld shell', () => {
   const f = roleFixture(frame => bombardier(frame, [crossfire()]), 'Bombardier', false, 6);
