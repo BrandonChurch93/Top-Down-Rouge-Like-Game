@@ -182,14 +182,13 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
         const high = g.tickLongL;
         const half = g.arrowWideL / 2;
         graphite.push(() => sink.add('tri', cx, cy, high, half * 2, out + Math.PI, NEUTRAL.outer, 1));
-        // The same head drawn in by the dark edge at right angles to each of its three sides: the share of
-        // it about the middle of the circle that touches them (paint.ts, cueFang).
-        const k = 1 - (dark * (half + Math.hypot(half, high))) / (half * high);
-        if (k > 0) {
-          const base = off + high / 2 - dark;
-          const at = base - (k * high) / 2;
-          pale.push(() => sink.add('tri', mx + nx * at, my + ny * at, k * high, k * half * 2, out + Math.PI, NEUTRAL.inner, 1));
-        }
+        // At phone scale the minimum line width can swallow the arrowhead.
+        // Keep two fifths of its height pale, inset equally from all three sides.
+        const inradius = half * high / (half + Math.hypot(half, high));
+        const inset = Math.min(dark, .6 * inradius);
+        const k = 1 - inset / inradius;
+        const at = off + high / 2 - inset - (k * high) / 2;
+        pale.push(() => sink.add('tri', mx + nx * at, my + ny * at, k * high, k * half * 2, out + Math.PI, NEUTRAL.inner, 1));
         continue;
       }
       if (allLit || side === it.value) box(cx, cy, g.tickLongL, wide, out);
