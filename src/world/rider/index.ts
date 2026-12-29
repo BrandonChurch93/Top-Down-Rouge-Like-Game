@@ -1670,6 +1670,19 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (body > 0) sink.picture('rider/knight-gauntlet', grip.x, grip.y, key.wL * w, key.hL,
         lean * side, WHITE, body, ax, ay);
     }
+    if (item.hornBlast && !pose.fall) {
+      // Vent at (64,42) on the 126-high carry. Follow the seated helm
+      // through recoil, but aim the bell along the gust, not the sword.
+      const { angle, winter } = item.hornBlast;
+      const u = .20 * upper, v = -.29, share = flinchShare(v);
+      const x = xAt(seat) + u * cos - v * sin * hand + (bend?.dx ?? 0) * share;
+      const y = yAt(seat) + u * sin * hand + v * cos + (bend?.dy ?? 0) * share;
+      const face = Math.cos(angle) < 0 ? -1 : 1;
+      const rot = angle - (face < 0 ? Math.PI : 0) + face * (winter ? .70 : .79);
+      sink.picture(winter ? 'rider/evolved_horn_of_the_long_winter' : 'rider/frost_horn',
+        x, y, face * (winter ? .52 : .42 * 368 / 432), winter ? .52 : .42,
+        rot, WHITE, 1, winter ? .09 : .025, winter ? .64 : .75);
+    }
     rising(false);
   };
 }

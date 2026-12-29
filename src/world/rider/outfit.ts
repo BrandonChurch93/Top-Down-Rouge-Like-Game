@@ -134,7 +134,8 @@ export class RiderOutfit {
     this.fabric = fabric;
   }
 
-  warmItem(id: 'thunder_bell' | 'evolved_doom_bell' | 'iron_bulwark' | 'evolved_aegis_of_the_last_keep'): void {
+  warmItem(id: 'thunder_bell' | 'evolved_doom_bell' | 'iron_bulwark' | 'evolved_aegis_of_the_last_keep'
+    | 'frost_horn' | 'evolved_horn_of_the_long_winter'): void {
     const name = 'rider/' + id;
     if (this.items.has(name) || typeof Image === 'undefined') return;
     const image = new Image();
