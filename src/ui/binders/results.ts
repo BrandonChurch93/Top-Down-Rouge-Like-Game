@@ -1682,7 +1682,7 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     const shown = shownItem(slot ?? { item });
     const line = mountLineOf(item);
     for (const k of kids(row)) {
-      if (/^damage name /.test(k.name)) setText(k, line === undefined ? nameOf(item) : words(MOUNT_ROW, { element: words(`card.element.${line}`) }));
+      if (/^damage name /.test(k.name)) setText(k, line === undefined ? nameOf(shown) : words(MOUNT_ROW, { element: words(`card.element.${line}`) }));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: rateText(damage, heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, totalText(damage));
       // PICK (K5, the lead's ruling of Dec 5, 2026, 5:35 AM MT: "On a results row with no picture of its own
