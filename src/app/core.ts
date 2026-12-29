@@ -107,6 +107,7 @@ import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
 import { SEEN_NEW, stockOf, tileControl, type StoreView } from '../ui/binders/store';
+import { mountControl, type StableView } from '../ui/binders/stable';
 import type { Control } from '../ui/compose';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
@@ -393,7 +394,7 @@ export interface Core {
   turn(deg: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
-  storeShown(controls: readonly Control[]): void;
+  tilesShown(controls: readonly Control[]): void;
   /**
    * THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178:
    * "the row `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"): the file the pack
@@ -4651,13 +4652,15 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
-    storeShown(controls) {
-      if (menu.id !== 'store' || fixed !== null || !menuView || readsOnly()) return;
-      const view = menuView as StoreView;
-      if (!view.fresh.length) return;
-      const shown = stockOf(view).filter(({ id }) => view.fresh.includes(id) && controls.some(c =>
-        c.id === tileControl(id) && c.enabled && !c.unseen && !c.stop && c.reach === undefined && !c.across
-      )).map(item => item.id);
+    tilesShown(controls) {
+      if ((menu.id !== 'store' && menu.id !== OPENS.stable) || fixed !== null || !menuView || readsOnly()) return;
+      const view = menuView as StoreView | StableView;
+      if (!view.fresh?.length) return;
+      const tile = menu.id === OPENS.stable ? mountControl : tileControl;
+      const stock = menu.id === 'store' ? stockOf(view as StoreView) : undefined;
+      const shown = view.fresh.filter(id => (!stock || stock.some(item => item.id === id)) && controls.some(c =>
+        c.id === tile(id) && c.enabled && !c.unseen && !c.stop && c.reach === undefined && !c.across
+      ));
       if (!shown.length) return;
       // LR511 (17)(ae): leave the tags on this tab, but not on a later visit.
       markSeen(shown);

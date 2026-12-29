@@ -2804,14 +2804,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
-    if (beneath.id === 'store' && !driven && rendered && !physical && !stale && submittedFrame && submittedFrame === composed
+    if ((beneath.id === 'store' || beneath.id === 'stable') && !driven && rendered && !physical && !stale && submittedFrame && submittedFrame === composed
       && laidAs === screenKey() && !formsOwed && !beneathUndrawn && !fade && !core.halted() && !core.ui().controllerLost
       && !core.refused() && !core.formRefused() && !core.banner() && root.visible && painter.root.visible
       && !target.context.lost() && !target.gl.isContextLost() && document.visibilityState === 'visible'
       && canvas.isConnected && !canvas.hidden && canvas.clientWidth && canvas.clientHeight
       && (canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
         : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0)) {
-      core.storeShown(submittedFrame.controls);
+      core.tilesShown(submittedFrame.controls);
     }
     // A lookup can lay the result between frames. Start its clock only
     // after submitting that result, not its inert predecessor or a plate.
