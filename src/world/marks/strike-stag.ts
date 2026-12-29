@@ -1,14 +1,20 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
 import { sweepPart } from './sweep';
 
 const HORN = 0xcfa978, BRONZE = 0xa16a3c, BEVEL = 0xe3c68d;
+const strike = 'field-la2/enemy_la2_the_horned_warden_strike';
 
-export function stagStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function stagStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent') return;
   const inset = Math.max(0, w.dark + w.pale - n.outsetL);
+  const art = sink.part && frameInfo(strike);
+  const painted = art && art.w === 320 && art.h === 234;
   if (it.card === 'W1' && card.kind === 'lane' && card.square) {
     // laneCard already follows the moving head. A rim-shortened tine
     // can occupy its entire lane, in which case there is no liveBox.
@@ -20,6 +26,19 @@ export function stagStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
     const x = (card.x + card.x2) / 2, y = (card.y + card.y2) / 2;
     const c = Math.cos(turn), s = Math.sin(turn);
     const tip = card.r < .45;
+    if (sink.part && painted && !cutting(sink, x, y, Math.hypot(run, room))) {
+      // Mirror just the outer fork across the broad front, not the skull.
+      // Once split, each narrow head carries one upright tine instead.
+      const length = 1.8 * run, width = (tip ? 1.42 : .91) * room;
+      for (const side of tip ? [0] : [-1, 1]) {
+        const px = x - s*side*.47*room, py = y + c*side*.47*room;
+        const sx = tip ? width / 19 : -side * width / 57;
+        sink.part(strike, px, py, art.w*sx, art.h*length/(tip ? 43 : 49), turn + Math.PI/2,
+          0xffffff, 1, (tip ? 182.5 : 144.5)/art.w, (tip ? 41.5 : 42.5)/art.h, false,
+          px - width/2, py - length/2, px + width/2, py + length/2);
+      }
+      return;
+    }
     // The broad crown branches out. Once it lifts, each narrow box
     // carries a single point; nothing spans the gap between them.
     for (const dark of [true, false]) {
@@ -47,6 +66,19 @@ export function stagStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   if (!(depth > 0)) return;
   const span = Math.min(.42, 2 * part.arc);
   const start = part.angle + part.arc - span;
+  if (sink.part && painted) {
+    // Only the bronze toe, never the haft. The inner corners limit its
+    // angle; the outer corners limit its radius at full sweep.
+    const mid = start + span/2, near = outer - .74*depth, far = outer - .09*depth;
+    const across = Math.min(near * Math.tan(.46*span), Math.sqrt(outer*outer - far*far), .48*depth);
+    const px = card.x + Math.cos(mid)*(near+far)/2, py = card.y + Math.sin(mid)*(near+far)/2;
+    const along = (far-near)/2;
+    if (!cutting(sink, px, py, Math.hypot(along, across))) {
+      sink.part(strike, px, py, art.w*along/15, art.h*2*across/43, mid + Math.PI,
+        0xffffff, 1, 298/art.w, 83.5/art.h, false, px-along, py-across, px+along, py+across);
+      return;
+    }
+  }
   function blade(from: number, to: number, inner: number, rim: number, colour: number): void {
     const r = outer - rim * depth;
     sink.add('sector', card.x, card.y, r, r, start + (from + to) * span / 2,
