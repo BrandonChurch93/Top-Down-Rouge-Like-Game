@@ -1,21 +1,19 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight, Enemy } from '../sim/contract/index';
 import type { SquareOwn } from '../sim/boss/warlord-la8';
-import type { WarlordOwn } from '../sim/boss/warlord';
+import { stepHz } from '../sim/contract/ticks';
 import { settingNumber } from '../data/settings';
 
 export const HOST_SQUARE = 'host_square';
 
-/** The earned stand, not the last guard dying or an ordinary opening. */
+/** Split the jambs with the guards' release, not the later loose rings. */
 export function hostBreak(fight: BossFight, now: number) {
   const square = fight.own['warlord.la8'] as unknown as SquareOwn | undefined;
-  const role = fight.own['warlord'] as unknown as WarlordOwn | undefined;
-  if (fight.stage !== 'fight' || !square?.place || square.formed || square.broke < 0 ||
-      role?.loop !== square.broke || role.inter?.part !== 'stand' || now >= role.until) return null;
-  const t = (now - role.from) / Math.max(1, role.until - role.from);
-  if (t < 0 || t >= .25) return null;
+  if (fight.stage !== 'fight' || !square?.place || square.formed || square.brokeAt === undefined) return null;
+  const t = (now - square.brokeAt) / (.5 * stepHz());
+  if (t < 0 || t >= 1) return null;
   return { look: HOST_SQUARE, ...square.place, size: settingNumber('hierarch.square_L') / 2,
-    value: square.open, state: 'hostBreak', t: t * 4 };
+    value: square.open, state: 'hostBreak', t };
 }
 
 /** Snapshot only the floor geometry. The standard can be well away from the Hierarch. */
