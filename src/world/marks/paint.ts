@@ -1582,6 +1582,7 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   const age = sink.now - liveAt - chainDelay(it);
   // The Toll keeps one locked footprint through the harmless drop. Its
   // returning crest becomes dangerous again without a new hazard id.
+  if (it.lordMark && it.card === TOLL_SIGNS.card && spentAsked(it)) return false;
   if (it.lordMark && it.card === TOLL_SIGNS.card && age >= tollReturnAt)
     return age - tollReturnAt <= ACCENT_TICKS;
   return age >= 0 && age <= ACCENT_TICKS;
