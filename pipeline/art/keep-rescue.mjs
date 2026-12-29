@@ -5,15 +5,38 @@ import { createHash } from 'node:crypto';
 import { blank, clearHidden, place, resize, together } from './lib/image.mjs';
 import { encodeWebp } from './lib/webp.mjs';
 
-const poses = {
+const rescue = {
   'gargoyle-hound': ['move-1', 'windup-3', 'strike-1', 'death-3'],
   'ironclad-captain': ['idle-1', 'cleave-tell-4', 'cleave-strike-1', 'rally-tell-4', 'rally-strike-1', 'death-4'],
   'siege-breaker-ogre': ['rest-1', 'charge-tell-4', 'charge-strike-1', 'smash-tell-3', 'smash-strike-1', 'death-3'],
 };
-const group = 'keep-rescue', part = 'rescue-la1', scale = .68;
+const command = {
+  'brigand-quarrelmaster': ['brace-1', 'hood-1', 'bow-1', 'bow-3', 'bowdown-1', 'rest-1', 'open-1', 'death-3'],
+  'fox-plunder-rider': ['move-1', 'gore-tell-3', 'gore-strike-1', 'open-1', 'death-4',
+    'rider-ride-1', 'rider-knife-tell-3', 'rider-knife-strike-1', 'rider-caltrop-tell-3', 'rider-caltrop-strike-1'],
+  'powder-badger': ['move-1', 'lob-tell-3', 'lob-strike-1', 'roll-tell-3', 'roll-strike-1',
+    'ring-tell-3', 'barrel-tell-1', 'barrel-run-1', 'death-3'],
+  'battlement-gargoyle': ['move-1', 'move-3', 'swoop-tell-2', 'swoop-strike-1', 'call-tell-3',
+    'call-strike-1', 'drop-tell-1', 'drop-strike-1', 'death-4', 'block'],
+  'houndmaster': ['idle-1', 'lash-tell-4', 'lash-strike-2', 'kennel-tell-4', 'kennel-strike-2', 'death-3'],
+  'skull-banner-warchief': ['rest-1', 'move-2', 'call-tell-3', 'call-strike-1', 'roar-strike-1',
+    'reave-tell-3', 'reave-strike-1', 'open-1', 'death-3'],
+};
 
-// Pillow is the lossless WebP packer's own decoder. The Ogre alone carries
-// its ink separately; align both crops on their painted foot before shrinking.
+// A detached layer (hood, mounted rider) can extend below its ink. Preserve
+// both world rectangles around their shared pivot, even outside the crop.
+function union(body, edge) {
+  const left = Math.max(body.ax * body.wL, edge.ax * edge.wL);
+  const top = Math.max(body.ay * body.hL, edge.ay * edge.hL);
+  const wL = left + Math.max((1 - body.ax) * body.wL, (1 - edge.ax) * edge.wL);
+  const hL = top + Math.max((1 - body.ay) * body.hL, (1 - edge.ay) * edge.hL);
+  const w = Math.ceil(wL * body.w / body.wL), h = Math.ceil(hL * body.h / body.hL);
+  const offset = f => [Math.round((left - f.ax * f.wL) * w / wL), Math.round((top - f.ay * f.hL) * h / hL)];
+  return [{ ...body, w, h, wL, hL, ax: left / wL, ay: top / hL }, [w, h, offset(edge), offset(body)]];
+}
+
+// Pillow is the lossless WebP packer's own decoder. Retain the first
+// rescue atlas's original Ogre alignment to avoid changing its bytes.
 const extract = `
 import io, json, sys
 from PIL import Image
@@ -21,9 +44,15 @@ sheet = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGBA")
 def crop(f):
     x, y = f["x"], f["y"]
     return sheet.crop((x, y, x + f["w"], y + f["h"]))
-for body, edge in json.loads(sys.argv[1]):
+for body, edge, layout in json.loads(sys.argv[1]):
     im = crop(body)
-    if edge:
+    if layout:
+        w, h, ink, paint = layout
+        base = Image.new("RGBA", (w, h))
+        base.paste(crop(edge), tuple(ink))
+        base.alpha_composite(im, tuple(paint))
+        im = base
+    elif edge:
         base = crop(edge)
         offset = tuple(round(edge["a"+a]*edge[d] - body["a"+a]*body[d]) for a,d in [("x","w"),("y","h")])
         base.alpha_composite(im, offset)
@@ -32,29 +61,43 @@ for body, edge in json.loads(sys.argv[1]):
 `;
 
 export function appendKeepRescue(json, bytesOf) {
+  return append(json, bytesOf, rescue, 'keep-rescue', 'rescue-la1', .68);
+}
+
+export function appendKeepCommand(json, bytesOf) {
+  return append(json, bytesOf, command, 'keep-command', 'command-la1', .49);
+}
+
+function append(json, bytesOf, poses, group, part, scale) {
   if (json.pack !== 'la1' || json.format !== 'webp' || json.groups?.[group]) return;
   const cuts = new Map();
   for (const [family, keys] of Object.entries(poses)) {
     const prefix = 'body-la1-' + family;
     if (!json.parts[prefix]) return; // partial fixture builds
-    const rows = keys.map(key => {
+    const sheets = new Map();
+    for (const key of keys) {
       const body = json.frames[prefix + '/' + key];
       const edge = json.parts[prefix].edge === 'baked' ? null : json.frames[prefix + '/edge-' + key];
       if (!body || edge === undefined) throw Error('Missing Keep rescue cut: ' + prefix + '/' + key);
-      return [body, edge];
-    });
-    const sheet = rows[0][0].sheet;
-    if (rows.flat().some(f => f && f.sheet !== sheet)) throw Error('Split Keep rescue source: ' + prefix);
-    const raw = spawnSync('python3', ['-c', extract, JSON.stringify(rows)], { input: bytesOf(json.sheets[sheet].file) });
-    if (raw.status !== 0) throw Error(String(raw.stderr));
-    let offset = 0;
-    for (const [i, [body, edge]] of rows.entries()) {
-      const frame = edge ?? body;
-      const { w: width, h: height } = frame;
-      const data = raw.stdout.subarray(offset, offset + width * height * 4);
-      offset += data.length;
-      const img = clearHidden(resize({ width, height, data }, Math.round(width * scale), Math.round(height * scale)));
-      cuts.set(part + '/' + prefix + '/' + keys[i], { img, frame });
+      if (edge && edge.sheet !== body.sheet) throw Error('Separate ink sheet: ' + prefix + '/' + key);
+      const [frame, layout] = edge && poses === command ? union(body, edge) : [edge ?? body, null];
+      if (!sheets.has(body.sheet)) sheets.set(body.sheet, []);
+      sheets.get(body.sheet).push({ key, frame, layers: [body, edge, layout] });
+    }
+    for (const [sheet, rows] of sheets) {
+      const raw = spawnSync('python3', ['-c', extract, JSON.stringify(rows.map(r => r.layers))],
+        { input: bytesOf(json.sheets[sheet].file), maxBuffer: 16 << 20 });
+      if (raw.status !== 0) throw Error(String(raw.stderr));
+      let offset = 0;
+      for (const { key, frame } of rows) {
+        const { w: width, h: height } = frame;
+        const data = raw.stdout.subarray(offset, offset + width * height * 4);
+        offset += data.length;
+        // The tiny hood hides a joint on the moving crank; keep its native edge.
+        const ratio = key === 'hood-1' ? 1 : scale;
+        const img = clearHidden(resize({ width, height, data }, Math.round(width * ratio), Math.round(height * ratio)));
+        cuts.set(part + '/' + prefix + '/' + key, { img, frame });
+      }
     }
   }
   const tiles = [...cuts].map(([key, { img }]) => ({ key, kind: part, set: key, w: img.width, h: img.height }));
@@ -68,7 +111,7 @@ export function appendKeepRescue(json, bytesOf) {
     json.frames[key] = { ...frame, sheet, x, y, w: img.width, h: img.height };
   }
   const bytes = encodeWebp(pic);
-  if (bytes.length >= 180000) throw Error('Keep rescue atlas exceeds 180 KB');
+  if (poses === rescue && bytes.length >= 180000) throw Error('Keep rescue atlas exceeds 180 KB');
   const memoryBytes = width * height * 4;
   json.sheets.push({ file, width, height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), group });
   json.parts[part] = { sizeL: 1.85, pxPerL: json.pxPerL * scale, edge: 'baked' };

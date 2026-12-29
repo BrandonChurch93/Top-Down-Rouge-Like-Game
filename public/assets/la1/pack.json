@@ -322,6 +322,14 @@
    "bytes": 167442,
    "sha256": "80cf27e76c89e0947fc111841ebf2cfdb246474b779c9ec842105ab03bf75add",
    "group": "keep-rescue"
+  },
+  {
+   "file": "la1-40.webp",
+   "width": 544,
+   "height": 568,
+   "bytes": 484426,
+   "sha256": "ebf70745e7e391460df4245070a28b51cb39f737670f821ff22ab1b15a34f9c5",
+   "group": "keep-command"
   }
  ],
  "parts": {
@@ -634,6 +642,11 @@
   "rescue-la1": {
    "sizeL": 1.85,
    "pxPerL": 67.00342328,
+   "edge": "baked"
+  },
+  "command-la1": {
+   "sizeL": 1.85,
+   "pxPerL": 48.28187854,
    "edge": "baked"
   }
  },
@@ -37856,6 +37869,824 @@
    "from": [
     "assets-src/body-la1-gargoyle-hound/original/t17_windup.png"
    ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/call-tell-3": {
+   "sheet": 40,
+   "x": 1,
+   "y": 1,
+   "w": 71,
+   "h": 133,
+   "wL": 1.463379,
+   "hL": 2.756934,
+   "ax": 0.538272,
+   "ay": 0.997379,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_calltell.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/call-tell-3": {
+   "sheet": 40,
+   "x": 74,
+   "y": 1,
+   "w": 84,
+   "h": 105,
+   "wL": 1.729984,
+   "hL": 2.180775,
+   "ax": 0.502538,
+   "ay": 0.9959730000000001,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t10_call.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/roar-strike-1": {
+   "sheet": 40,
+   "x": 160,
+   "y": 1,
+   "w": 89,
+   "h": 108,
+   "wL": 1.846387,
+   "hL": 2.233008,
+   "ax": 0.567515,
+   "ay": 0.995146,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_roartell.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/swoop-tell-2": {
+   "sheet": 40,
+   "x": 251,
+   "y": 1,
+   "w": 89,
+   "h": 97,
+   "wL": 1.838291,
+   "hL": 1.993434,
+   "ax": 0.582803,
+   "ay": 1.051395,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/move-1": {
+   "sheet": 40,
+   "x": 342,
+   "y": 1,
+   "w": 91,
+   "h": 92,
+   "wL": 1.873418,
+   "hL": 1.90269,
+   "ax": 0.510938,
+   "ay": 0.995385,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/drop-strike-1": {
+   "sheet": 40,
+   "x": 435,
+   "y": 1,
+   "w": 85,
+   "h": 97,
+   "wL": 1.753402,
+   "hL": 2.00807,
+   "ax": 0.510851,
+   "ay": 1.008746,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/call-strike-1": {
+   "sheet": 40,
+   "x": 251,
+   "y": 100,
+   "w": 92,
+   "h": 88,
+   "wL": 1.896973,
+   "hL": 1.821094,
+   "ax": 0.48381,
+   "ay": 0.994048,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_calltell.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/lob-tell-3": {
+   "sheet": 40,
+   "x": 345,
+   "y": 95,
+   "w": 69,
+   "h": 100,
+   "wL": 1.4272459999999998,
+   "hL": 2.070410688855,
+   "ax": 0.4582280000000001,
+   "ay": 0.9965095384727769,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_lobtell.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/barrel-tell-1": {
+   "sheet": 40,
+   "x": 416,
+   "y": 100,
+   "w": 67,
+   "h": 101,
+   "wL": 1.373047,
+   "hL": 2.0920890214859997,
+   "ax": 0.513158,
+   "ay": 0.996546025808755,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t2_barrela.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/reave-strike-1": {
+   "sheet": 40,
+   "x": 74,
+   "y": 111,
+   "w": 104,
+   "h": 75,
+   "wL": 2.139063,
+   "hL": 1.564551,
+   "ax": 0.456081,
+   "ay": 0.997691,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_reavetell.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/open-1": {
+   "sheet": 40,
+   "x": 1,
+   "y": 188,
+   "w": 82,
+   "h": 84,
+   "wL": 1.6902109999999997,
+   "hL": 1.736372,
+   "ax": 0.4810920000000001,
+   "ay": 0.9959100000000001,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_breath.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/gore-strike-1": {
+   "sheet": 40,
+   "x": 85,
+   "y": 188,
+   "w": 93,
+   "h": 71,
+   "wL": 1.910365,
+   "hL": 1.452303,
+   "ax": 0.479554,
+   "ay": 1.012225,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_gore.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/death-4": {
+   "sheet": 40,
+   "x": 485,
+   "y": 100,
+   "w": 57,
+   "h": 21,
+   "wL": 1.167959,
+   "hL": 0.427373,
+   "ax": 0.506266,
+   "ay": 0.979452,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t8_death.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/open-1": {
+   "sheet": 40,
+   "x": 180,
+   "y": 190,
+   "w": 76,
+   "h": 85,
+   "wL": 1.568164,
+   "hL": 1.759668,
+   "ax": 0.488479,
+   "ay": 0.995893,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png"
+   ],
+   "dangerExclude": [
+    [
+     41,
+     94,
+     54,
+     103
+    ],
+    [
+     54,
+     99,
+     61,
+     106
+    ]
+   ]
+  },
+  "command-la1/body-la1-powder-badger/lob-strike-1": {
+   "sheet": 40,
+   "x": 258,
+   "y": 190,
+   "w": 75,
+   "h": 86,
+   "wL": 1.5428701193249998,
+   "hL": 1.770508,
+   "ax": 0.3793908100191148,
+   "ay": 0.995918,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_lobtell.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/bow-3": {
+   "sheet": 40,
+   "x": 1,
+   "y": 136,
+   "w": 71,
+   "h": 40,
+   "wL": 1.470605,
+   "hL": 0.831055,
+   "ax": 0.19852599999999998,
+   "ay": 0.28913,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
+   ],
+   "dangerExclude": [
+    [
+     95,
+     14,
+     100,
+     18
+    ],
+    [
+     100,
+     24,
+     104,
+     28
+    ],
+    [
+     103,
+     33,
+     108,
+     37
+    ],
+    [
+     105,
+     42,
+     109,
+     46
+    ]
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/drop-tell-1": {
+   "sheet": 40,
+   "x": 335,
+   "y": 197,
+   "w": 76,
+   "h": 87,
+   "wL": 1.571915,
+   "hL": 1.7973100000000002,
+   "ax": 0.527002,
+   "ay": 1.130293,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/death-3": {
+   "sheet": 40,
+   "x": 180,
+   "y": 111,
+   "w": 66,
+   "h": 70,
+   "wL": 1.362207,
+   "hL": 1.438086,
+   "ax": 0.503979,
+   "ay": 0.992462,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_death.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/move-3": {
+   "sheet": 40,
+   "x": 413,
+   "y": 203,
+   "w": 90,
+   "h": 70,
+   "wL": 1.867563,
+   "hL": 1.437263,
+   "ax": 0.525078,
+   "ay": 0.9959269999999999,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/gore-tell-3": {
+   "sheet": 40,
+   "x": 85,
+   "y": 261,
+   "w": 84,
+   "h": 76,
+   "wL": 1.72572,
+   "hL": 1.565931,
+   "ax": 0.475309,
+   "ay": 0.995465,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_gore.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/brace-1": {
+   "sheet": 40,
+   "x": 1,
+   "y": 274,
+   "w": 69,
+   "h": 90,
+   "wL": 1.430859,
+   "hL": 1.864453,
+   "ax": 0.522727,
+   "ay": 0.996124,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png"
+   ],
+   "dangerExclude": [
+    [
+     49,
+     81,
+     69,
+     95
+    ]
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/rest-1": {
+   "sheet": 40,
+   "x": 413,
+   "y": 275,
+   "w": 65,
+   "h": 93,
+   "wL": 1.336914,
+   "hL": 1.918652,
+   "ax": 0.548649,
+   "ay": 0.99435,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_rest.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/barrel-run-1": {
+   "sheet": 40,
+   "x": 171,
+   "y": 277,
+   "w": 82,
+   "h": 74,
+   "wL": 1.7018548980559998,
+   "hL": 1.517578,
+   "ax": 0.3694267642771224,
+   "ay": 0.995238,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_barrelrun.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/move-1": {
+   "sheet": 40,
+   "x": 255,
+   "y": 278,
+   "w": 67,
+   "h": 90,
+   "wL": 1.38750048171,
+   "hL": 1.85,
+   "ax": 0.4192708544382246,
+   "ay": 0.996094,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_move.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/call-strike-1": {
+   "sheet": 40,
+   "x": 324,
+   "y": 286,
+   "w": 78,
+   "h": 77,
+   "wL": 1.609968,
+   "hL": 1.592405,
+   "ax": 0.472727,
+   "ay": 0.994485,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t10_call.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/rest-1": {
+   "sheet": 40,
+   "x": 480,
+   "y": 275,
+   "w": 62,
+   "h": 91,
+   "wL": 1.271875,
+   "hL": 1.868066,
+   "ax": 0.539773,
+   "ay": 0.996132,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_rest.png"
+   ],
+   "dangerExclude": [
+    [
+     42,
+     83,
+     64,
+     96
+    ]
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/move-2": {
+   "sheet": 40,
+   "x": 72,
+   "y": 339,
+   "w": 60,
+   "h": 88,
+   "wL": 1.250195,
+   "hL": 1.810254,
+   "ax": 0.45953800000000006,
+   "ay": 0.996008,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_move.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/swoop-strike-1": {
+   "sheet": 40,
+   "x": 134,
+   "y": 353,
+   "w": 107,
+   "h": 48,
+   "wL": 2.212975,
+   "hL": 0.9893989999999999,
+   "ax": 0.616402,
+   "ay": 1.591716,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/rider-knife-tell-3": {
+   "sheet": 40,
+   "x": 324,
+   "y": 365,
+   "w": 56,
+   "h": 80,
+   "wL": 1.146929,
+   "hL": 1.651151343934,
+   "ax": 0.631579,
+   "ay": 1.3419360343460847,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_threeknives.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/open-1": {
+   "sheet": 40,
+   "x": 1,
+   "y": 366,
+   "w": 61,
+   "h": 87,
+   "wL": 1.246582,
+   "hL": 1.788574,
+   "ax": 0.518841,
+   "ay": 0.993939,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_rest.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/lash-strike-2": {
+   "sheet": 40,
+   "x": 382,
+   "y": 370,
+   "w": 86,
+   "h": 58,
+   "wL": 1.778463,
+   "hL": 1.200378,
+   "ax": 0.32696,
+   "ay": 0.994334,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_lashstrike.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/death-4": {
+   "sheet": 40,
+   "x": 134,
+   "y": 403,
+   "w": 91,
+   "h": 54,
+   "wL": 1.881958,
+   "hL": 1.118522,
+   "ax": 0.545283,
+   "ay": 0.9968250000000001,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_fall.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/reave-tell-3": {
+   "sheet": 40,
+   "x": 243,
+   "y": 370,
+   "w": 78,
+   "h": 70,
+   "wL": 1.611523,
+   "hL": 1.445313,
+   "ax": 0.504484,
+   "ay": 0.995,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_reavetell.png"
+   ]
+  },
+  "command-la1/body-la1-skull-banner-warchief/death-3": {
+   "sheet": 40,
+   "x": 382,
+   "y": 430,
+   "w": 94,
+   "h": 42,
+   "wL": 1.936719,
+   "hL": 0.863574,
+   "ax": 0.5,
+   "ay": 0.9916319999999998,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_death.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/idle-1": {
+   "sheet": 40,
+   "x": 480,
+   "y": 368,
+   "w": 61,
+   "h": 64,
+   "wL": 1.2445839999999997,
+   "hL": 1.329597,
+   "ax": 0.48907100000000003,
+   "ay": 0.994885,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_idle.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/move-1": {
+   "sheet": 40,
+   "x": 227,
+   "y": 442,
+   "w": 85,
+   "h": 54,
+   "wL": 1.7505760000000001,
+   "hL": 1.1149704402899998,
+   "ax": 0.4989859999999999,
+   "ay": 1.09235699168331,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/lash-tell-4": {
+   "sheet": 40,
+   "x": 64,
+   "y": 429,
+   "w": 68,
+   "h": 75,
+   "wL": 1.407809,
+   "hL": 1.564232,
+   "ax": 0.39130399999999993,
+   "ay": 0.995652,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t1_lashtell.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/ring-tell-3": {
+   "sheet": 40,
+   "x": 485,
+   "y": 123,
+   "w": 58,
+   "h": 77,
+   "wL": 1.210449,
+   "hL": 1.600684,
+   "ax": 0.474627,
+   "ay": 0.9932279999999999,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_ring.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/death-3": {
+   "sheet": 40,
+   "x": 1,
+   "y": 455,
+   "w": 60,
+   "h": 45,
+   "wL": 1.241184,
+   "hL": 0.914736,
+   "ax": 0.383562,
+   "ay": 0.959108,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t1_death.png"
+   ]
+  },
+  "command-la1/body-la1-battlement-gargoyle/block": {
+   "sheet": 40,
+   "x": 505,
+   "y": 202,
+   "w": 32,
+   "h": 31,
+   "wL": 0.655696,
+   "hL": 0.64106,
+   "ax": 0.517857,
+   "ay": 0.981735,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t4_block.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/kennel-strike-2": {
+   "sheet": 40,
+   "x": 478,
+   "y": 434,
+   "w": 57,
+   "h": 56,
+   "wL": 1.173174,
+   "hL": 1.162972,
+   "ax": 0.44058,
+   "ay": 0.9941519999999999,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t4_kennelstrike.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/hood-1": {
+   "sheet": 40,
+   "x": 505,
+   "y": 235,
+   "w": 38,
+   "h": 38,
+   "wL": 0.379394750165,
+   "hL": 0.37939564448599983,
+   "ax": 0.380952118017297,
+   "ay": 4.89522720228944,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_body.png"
+   ]
+  },
+  "command-la1/body-la1-houndmaster/kennel-tell-4": {
+   "sheet": 40,
+   "x": 314,
+   "y": 447,
+   "w": 65,
+   "h": 63,
+   "wL": 1.329597,
+   "hL": 1.292191,
+   "ax": 0.404092,
+   "ay": 0.994737,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_kenneltell.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/death-3": {
+   "sheet": 40,
+   "x": 134,
+   "y": 459,
+   "w": 91,
+   "h": 36,
+   "wL": 1.8789060000000002,
+   "hL": 0.744336,
+   "ax": 0.49230799999999997,
+   "ay": 0.985437,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_death.png"
+   ],
+   "dangerExclude": [
+    [
+     77,
+     20,
+     91,
+     35
+    ]
+   ]
+  },
+  "command-la1/body-la1-powder-badger/roll-strike-1": {
+   "sheet": 40,
+   "x": 381,
+   "y": 474,
+   "w": 83,
+   "h": 73,
+   "wL": 1.716309,
+   "hL": 1.510352,
+   "ax": 0.357895,
+   "ay": 0.995215,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t2_roll.png"
+   ]
+  },
+  "command-la1/body-la1-powder-badger/roll-tell-3": {
+   "sheet": 40,
+   "x": 466,
+   "y": 492,
+   "w": 65,
+   "h": 75,
+   "wL": 1.333301,
+   "hL": 1.550098,
+   "ax": 0.373984,
+   "ay": 0.9976690000000001,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t2_roll.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/rider-caltrop-strike-1": {
+   "sheet": 40,
+   "x": 1,
+   "y": 502,
+   "w": 54,
+   "h": 64,
+   "wL": 1.1114208754890003,
+   "hL": 1.3138179571220001,
+   "ax": 0.6837060861599056,
+   "ay": 1.4189198296038297,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/rider-caltrop-tell-3": {
+   "sheet": 40,
+   "x": 134,
+   "y": 497,
+   "w": 52,
+   "h": 64,
+   "wL": 1.075912,
+   "hL": 1.3173695409569999,
+   "ax": 0.726073,
+   "ay": 1.4312669010574495,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_sack.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/rider-ride-1": {
+   "sheet": 40,
+   "x": 188,
+   "y": 498,
+   "w": 56,
+   "h": 64,
+   "wL": 1.154031,
+   "hL": 1.3209208079099999,
+   "ax": 0.646154,
+   "ay": 1.4166670380874946,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_ride.png"
+   ]
+  },
+  "command-la1/body-la1-fox-plunder-rider/rider-knife-strike-1": {
+   "sheet": 40,
+   "x": 246,
+   "y": 498,
+   "w": 54,
+   "h": 62,
+   "wL": 1.107869,
+   "hL": 1.288962961313,
+   "ax": 0.657051,
+   "ay": 1.4517912716706756,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_knife.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/bowdown-1": {
+   "sheet": 40,
+   "x": 57,
+   "y": 506,
+   "w": 68,
+   "h": 56,
+   "wL": 1.3911129999999998,
+   "hL": 1.159863,
+   "ax": 0.32675300000000007,
+   "ay": 0.101246,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t2_aim_down.png"
+   ]
+  },
+  "command-la1/body-la1-brigand-quarrelmaster/bow-1": {
+   "sheet": 40,
+   "x": 302,
+   "y": 512,
+   "w": 75,
+   "h": 36,
+   "wL": 1.553711,
+   "hL": 0.744336,
+   "ax": 0.24139500000000003,
+   "ay": 0.322816,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_arms.png"
+   ],
+   "dangerExclude": [
+    [
+     103,
+     14,
+     108,
+     18
+    ],
+    [
+     108,
+     24,
+     112,
+     28
+    ],
+    [
+     111,
+     33,
+     116,
+     37
+    ],
+    [
+     112,
+     42,
+     117,
+     46
+    ]
+   ]
   }
  },
  "looks": [
@@ -43306,7 +44137,16 @@
     39
    ],
    "memoryBytes": 435456
+  },
+  "keep-command": {
+   "parts": [
+    "command-la1"
+   ],
+   "sheets": [
+    40
+   ],
+   "memoryBytes": 1235968
   }
  },
- "memoryBytes": 201502544
+ "memoryBytes": 202738512
 }
