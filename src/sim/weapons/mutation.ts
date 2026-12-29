@@ -15,7 +15,7 @@ import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, flash, wayForward, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
-  noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
+  noteSmite, nums, ownList, ownNumber, push, pushed, pushEnd, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions } from './frame';
 import { ARC, GLORY, JUMP, PUFF, PUSHED, SPREAD } from './shape_hits';
@@ -568,7 +568,16 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // PICK (BLD l.142; the contract's clipCentre names no point for a box): a wing is cut from the
         // knight's place, where its box begins (the shape below). To undo: drop `open`.
         // Outward is straight away from his way: the push comes from the body's own foot on the line of his way.
-        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x - across.x * side * out(e), y: e.pos.y - across.y * side * out(e) }, pushOf(m, e, pushL!));
+        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) {
+          const from = { x: e.pos.x - across.x * side * out(e), y: e.pos.y - across.y * side * out(e) };
+          const prior = pushed(f, e);
+          if (!push(f, e, from, pushOf(m, e, pushL!)) || pushed(f, e) === prior) continue;
+          // Only the selected bodies move. Keep each wake on its own clipped flank path.
+          const end = pushEnd(f, e);
+          if (end && (end.x !== e.pos.x || end.y !== e.pos.y)) {
+            flash(f, `wingPush@${m.now}:${e.id}`, { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: end.x, y1: end.y, r: e.radius });
+          }
+        }
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
         flash(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x + across.x * side * long, r.pos.y + across.y * side * long, (width! * m.pw.G) / 2));
       }

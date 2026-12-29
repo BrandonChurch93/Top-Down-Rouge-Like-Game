@@ -1031,6 +1031,17 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
   const featherName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys}`;
   const plumeName = facts.wingArcDeg === undefined ? null : `${GREATSWORD_PART}/cut-${facts.wingArcDeg}-${SWING.keys - 1}`;
   return (item, sink): void => {
+    // A shove, not a damaging smite: point a short wing streak along the body's displacement.
+    if (item.shape === 'capsule') {
+      const t = flashT(item, sink, facts);
+      if (item.state !== 'live' || !(t >= 0 && t < 1)) return;
+      const name = `${PULSE_PART}/streak`, frame = book(name);
+      const dx = item.x2 - item.x, dy = item.y2 - item.y;
+      const alpha = (1 - t) * clamp01(settings(sink).brightness);
+      if (frame && alpha > 0) sink.picture(name, item.x, item.y, Math.hypot(dx, dy), item.size,
+        Math.atan2(dy, dx) + Math.PI, WINGS.tint, alpha, 1, frame.ay, false);
+      return;
+    }
     // Radiant Glory is a direct smite. The circle is the chosen body's
     // hurt radius at impact; x2/y2 belong to the rider, not the target.
     if (item.shape === 'circle') {
@@ -1138,7 +1149,7 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
 /** The Holy line's shape: the spread wing (`light`) on a box that tells his way, and the look as it was built (`built`: the two crescents) on every other. */
 export function wingsAs(light: WorldPainter | null, built: WorldPainter): WorldPainter {
   return (item, sink): void => {
-    if (light && (item.shape === 'circle' || wingWords(item))) light(item, sink);
+    if (light && (item.shape === 'circle' || item.shape === 'capsule' || wingWords(item))) light(item, sink);
     else built(item, sink);
   };
 }
