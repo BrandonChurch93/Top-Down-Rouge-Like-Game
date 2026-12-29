@@ -4,6 +4,31 @@ import { each } from '../../../src/ui/bind';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import layout from '../../../src/ui/layouts/codex_armoury/later_reveal_computer.json';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
+import phone from '../../../src/ui/layouts/codex_armoury/sections_scrolled_upright_phone.json';
+
+it('shows the Comet Flail parents evolved on the fusion ride, not on unrelated rides', () => {
+  const account = emptyKept();
+  const evolved = ['spiked_flail', 'fireball'];
+  const recipe = (parents: string[]) => {
+    account.receipts = {
+      first: { level: 'LA1.1', evidence: { evolved, fused: [], rises: 0 } },
+      next: { level: 'LA1.2', evidence: { evolved: parents, fused: ['comet_flail'], rises: 0 } },
+    };
+    const view = { ...viewOf(account), chosen: 'comet_flail' };
+    const elements = structuredClone(phone.elements) as LayoutElement[];
+    show(elements, view);
+    const find = (name: string) => [...each(elements)].find(el => el.name === name)!;
+    return { view, find, names: find('fuse comet_flail line 2').vars };
+  };
+  expect(recipe([]).names).toMatchObject({ weapon_a: 'Spiked Flail', weapon_b: 'Fireball' });
+  const { view, find, names } = recipe(evolved);
+  expect(names).toMatchObject({ weapon_a: 'Morning Star of Ruin', weapon_b: 'Hellfire Barrage' });
+  for (const [i, chosen] of ['evolved_morning_star_of_ruin', 'evolved_hellfire_barrage'].entries()) {
+    const tile = find(`tile fuse comet_flail link ${i + 1}`);
+    expect([...each([tile])].some(el => el.picture?.endsWith('/' + chosen + '.webp'))).toBe(true);
+    expect(press(view, tile.control!)).toMatchObject({ view: { chosen } });
+  }
+});
 
 it('opens the collected form and fusion from saved chest evidence, not from buying the base', () => {
   const account = emptyKept();
