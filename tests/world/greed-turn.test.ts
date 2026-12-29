@@ -38,10 +38,28 @@ it('counts only this trail, then yields to the real opening despite leftover gol
   expect(greedTurn(f.state)).toEqual([]);
 });
 
-it('keeps the last eligible tick and drops the tally even if all coins remain', () => {
+it.each([
+  ['freshness', 0, true],
+  ['freshness', 1, false],
+  ['escape', 0, true],
+  ['escape', 1, false],
+] as const)('matches the next Greed Turn check at %s cutoff +%i', (boundary, late, eligible) => {
   const f = spill();
-  ticks(f, f.ctx.ticks(f.data.number('tithe_rider.greed_window_s')));
-  expect(greedTurn(f.state)[0].left).toBeLessThan(.02);
+  const role = runnerOwn(f.fight);
+  const span = f.ctx.ticks(f.data.number('tithe_rider.greed_window_s'));
+  if (boundary === 'escape') {
+    role.lived = f.ctx.ticks(f.data.number('runner.escape_s')) - 3;
+    ticks(f, 1 + late);
+    expect(f.fight.escapeLeft).toBe(2 - late);
+  } else {
+    ticks(f, span - 1 + late);
+  }
+  expect(greedTurn(f.state).map(c => c.left)).toEqual(eligible ? [1 / span] : []);
+  // Field collection follows the boss step. The role sees the three
+  // missing ids on the next tick, with the fourth still collectible.
+  f.state.field.coins.splice(0, 3);
   tick(f);
+  expect(role.shied).toBe(eligible);
+  expect(f.state.field.coins.some(c => c.id === 4)).toBe(true);
   expect(greedTurn(f.state)).toEqual([]);
 });
