@@ -2919,19 +2919,16 @@ export function createCore(options: CoreOptions): Core {
       if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { showSkip(); return 'input'; }
       return 'none';
     }
-    // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
-    // The Rise taken is kept by its own body, where none taken waits already, so the page can ask whether it is
-    // the first to go with the next step (row O4505, `Core.riseOwed`). Each press is sent as it was.
+    // Only the first answer can close this prompt. Keep the input order for
+    // replay and remember a leading Rise for the next frame's aim.
     if (overlay.kind === 'revive') {
       const body = reviveInput(control);
       if (body === null) return 'none';
-      if (control === 'run.revive.rise' && (riseTaken === null || !held.includes(riseTaken))) {
-        riseTaken = body;
-        const taken = send(body);
-        checkpointAccepted(state);
-        return taken;
-      }
-      return send(body);
+      if (held.some(i => i.type === 'prompt' && i.prompt === 'revive')) return send(body);
+      if (control === 'run.revive.rise') riseTaken = body;
+      const taken = send(body);
+      checkpointAccepted(state);
+      return taken;
     }
     if (overlay.kind === 'hand') {
       // THE APP'S GATE (kit/addenda/037, rule 10): no press of a hand is taken before its moment is at rest.
@@ -4162,7 +4159,7 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  // A Treasure decision or Rise Again can be the last task before a tab disappears. Run the
+  // A Treasure or Fallen decision can be the last task before a tab disappears. Run the
   // queued inputs on a copy, stopping before combat, without advancing live tallies.
   function checkpointAccepted(state: State): void {
     const overlay = state.run.overlay;
@@ -4173,8 +4170,11 @@ export function createCore(options: CoreOptions): Core {
     if (copy.run.overlay) copy.run.overlay.inputFrom = overlay.inputFrom;
     const report = checkpoint.step([...held, { type: BACKGROUND }]);
     if (overlay.kind === 'revive') {
-      // Fall also emits reviveChoice. Only an actual paid rise may replace the prompt.
-      if (report.events.some(e => e.type === 'revived' && e.source === 'revive')) {
+      // Fall earns its receipt now, not on the next animation frame. The
+      // live step will play the fall but settle() cannot pay a second time.
+      if (checkpoint.state.run.end?.route === 'death') {
+        settle(checkpoint.state);
+      } else if (report.events.some(e => e.type === 'revived' && e.source === 'revive')) {
         void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? 'reviveChoice');
       }
       return;

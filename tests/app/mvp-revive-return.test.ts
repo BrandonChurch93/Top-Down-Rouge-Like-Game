@@ -7,7 +7,7 @@ import { START } from '../../src/ui/binders/land_view';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { LEVEL_SELECT, RESUME_CARD, UPGRADES } from '../../src/ui/binders/main_menu';
 import { RESUME } from '../../src/ui/binders/resume_panel';
-import { RISE } from '../../src/ui/binders/revive_prompt';
+import { FALL, RISE } from '../../src/ui/binders/revive_prompt';
 import { MAIN_MENU } from '../../src/ui/binders/title';
 import { BUY, rowControl, singlePrice } from '../../src/ui/binders/upgrades';
 import { ENTER } from '../../src/ui/binders/world_map';
@@ -53,6 +53,7 @@ it.each(['live', 'blur', 'hide', 'before-step'] as const)('keeps the Revive purc
   expect(presentHand(core).controls.some(c => c.id === RISE && c.enabled)).toBe(true);
   expect(core.act(RISE)).toBe('input');
   if (exit === 'before-step') {
+    core.act(FALL); // A second contact must not supersede the Rise already accepted.
     expect(core.riseOwed()).toBe(true);
     expect(state.stats.rises).toBe(0);
     expect(state.rider.reviveLeft).toBe(charges);

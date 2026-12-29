@@ -8,7 +8,9 @@ import { ACTION } from '../../src/ui/binders/abandon_confirm';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
 import { ABANDON } from '../../src/ui/binders/resume_panel';
-import { quietField, SEED, windowOf } from './helpers';
+import { FALL, RISE } from '../../src/ui/binders/revive_prompt';
+import { handLimit, presentHand, quietField, SEED, windowOf } from './helpers';
+import { reviveSingle } from './save/review-codes';
 import { browser, turn, until } from './save/web';
 
 // A coin on the first tick. The normal field and pause controls decide the payout.
@@ -20,6 +22,58 @@ function withGold(): Modules {
     m.field.collect(state, ctx);
   } } };
 }
+
+it.each(['before-step', 'hide', 'live', 'rapid taps'])('Fall banks one death payout even on an immediate exit (%s)', async exit => {
+  const web = browser(), tab = web.tab(), store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
+  const before = saves.account().gold;
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: withGold, resultLeftOpen: true });
+  expect(core.act('menu.title.ride')).toBe('screen');
+  core.step();
+  const s = core.state()!;
+  s.rider.hp = 0;
+  for (let i = 0; i < handLimit(); ++i) {
+    const prompt = s.run.overlay;
+    if (prompt?.kind === 'revive' && s.run.gateTick >= prompt.inputFrom) break;
+    core.step();
+  }
+  await saves.retry(); // Start with the unanswered prompt on disk.
+  const run = saves.run();
+  if (run.kind !== 'ready') throw Error('Missing ride before Fall');
+  expect(run.state.run.overlay?.kind).toBe('revive');
+  expect(presentHand(core).controls.some(c => c.id === FALL && c.enabled)).toBe(true);
+  const kept = Math.floor(s.gold.collected * core.data.number('gold_kept_on_death'));
+  expect(kept).toBeGreaterThan(0);
+  const gold = kept + Math.floor(core.data.number('defeat_floor'));
+  expect(core.act(FALL)).toBe('input');
+  if (exit === 'rapid taps') {
+    core.act(FALL);
+    core.act(RISE);
+    expect(core.riseOwed()).toBe(false);
+  }
+  if (exit === 'hide') {
+    const away = core.away();
+    if (away) void saves.leave(away.state, away.why);
+  } else if (exit === 'before-step') expect(s.run.end).toBeNull();
+  else core.step();
+  if (exit !== 'before-step') expect(s.run.end).toMatchObject({ route: 'death', bankedGold: gold });
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  expect(fresh.account().gold).toBe(before + gold);
+  expect(Object.values(fresh.account().receipts)).toMatchObject([{ run_id: run.runId, route: 'death', gold }]);
+  expect(fresh.canResume()).toBe(false);
+  expect(fresh.run().kind).toBe('none');
+  expect(fresh.result()).toMatchObject({ runId: run.runId, state: {
+    run: { end: { route: 'death', bankedGold: gold }, overlay: null }, stats: { rises: 0 },
+  } });
+});
 
 it.each(['End Run', 'Restart', 'Abandon', 'Abandon and ride'])(
   '%s: closing at confirmation banks once and never reopens the retired ride', async (choice) => {
