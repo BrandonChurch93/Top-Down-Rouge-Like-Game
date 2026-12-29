@@ -926,8 +926,10 @@ export class BodyMoments {
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
       const act = e.act;
-      // Keep the Lancer's skid and planted lance on the impact side even if the rider doubles back.
-      if (act && e.body === 'enemy_la8_giant_dawn_lancer' && (act.state === 'recover' || m.open)) {
+      // Keep planted weapons on the impact side. G4's rear bonus still uses the locked aim
+      // when the rider gets behind the Treant, not the rider's new side of the slab.
+      const planted = e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant';
+      if (act && planted && (act.state === 'recover' || m.open)) {
         const side = aimSide(act, this.deadShare);
         if (side !== 0) m.facing = side;
         continue;
