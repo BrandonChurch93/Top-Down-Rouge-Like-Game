@@ -7,7 +7,7 @@ const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 
 // The Scarab-Guard keeps its parent attack name on the ridge. Only
 // the bracket is terrain, not the charge lane or fissure itself.
-function ridge(it: WorldItem): boolean {
+export function ridge(it: WorldItem): boolean {
   return it.card === RIDGES || (it.mark === 'bracket' &&
     (it.card === 'Obsidian Lance-Charge, Obsidian Scarab-Guard' ||
      it.card === 'Horn-Toss Fissure, Obsidian Scarab-Guard'));
