@@ -107,6 +107,28 @@ function tollHook(p: number): PictureBend {
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
 
+// Lantern Procession: the Dread tell carries all three cages on a low
+// shaft. Lift from the glove, let the outside pair swing, then point
+// down the march before the strike cut takes over.
+function processionHook(p: number): PictureBend['pins'] {
+  const rise = Math.min(1, Math.max(0, (p - .18) / .34));
+  const point = Math.min(1, Math.max(0, (p - .66) / .22));
+  const lift = .19 * Math.sin(rise * Math.PI / 2) * Math.cos(point * Math.PI / 2);
+  const swing = .043 * Math.sin(2 * Math.PI * rise) + .032 * Math.sin(Math.PI * point);
+  const points = [];
+  for (const v of [0, .23, .43, .55, .66, .82, 1]) {
+    for (const u of [0, .18, .43, .57, .68, .81, 1]) {
+      // Keep the raised fist, helm and front boot still. The cage
+      // centres in the 281 x 320 cut are (202,194), (246,155), (226,244).
+      const shaft = Math.max(0, Math.min(1, (u - .18) / .54));
+      const lower = v <= .23 ? 0 : v <= .66 ? 1 : u >= .68 ? 1 : 0;
+      const outer = u >= .81 ? (v < .55 ? 1 : v > .66 ? -1 : 0) : 0;
+      points.push({ u, v, du: lower * outer * swing, dv: -lower * shaft * lift });
+    }
+  }
+  return { columns: 7, points };
+}
+
 // M2 crosses the cut change: the second and third heads can still be
 // sighting while the first spits. Keep each pull on its own locked line.
 function pursuitHeads(lines: NonNullable<WorldItem['hydraPursuit']>, now: number,
@@ -201,6 +223,11 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
       case 'W1': reach = -0.04; drop = -0.09; break;
       case 'W2': reach = 0.08; drop = -0.11; break;
       case 'W3': reach = -0.17; drop = 0.08; break;
+      case 'W4':
+        pins = processionHook(p);
+        reach = .13;
+        drop = .06;
+        break;
       default: reach = 0.13; drop = 0.06;
     }
     reach *= load;
