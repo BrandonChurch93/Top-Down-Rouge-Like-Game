@@ -3,7 +3,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { asWorldItem, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lane } from '../../../src/sim/boss/lords/geometry';
-import { paintNumbers } from '../../../src/world/marks/numbers';
+import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
 import { borealStrike } from '../../../src/world/marks/strike-boreal';
 import { enter, hazards, lordFixture, own, tick, untilStep } from '../../sim/boss/lords/helpers';
@@ -42,6 +42,21 @@ it('previews the full sweep, resets to the start and aims the split staff head d
       expect(stripe.y).toBeCloseTo(fan.y + Math.sin(stripe.rot) * fan.rOuter / 2);
       const offset = Math.atan2(Math.sin(stripe.rot - fan.dir), Math.cos(stripe.rot - fan.dir));
       expect(offset).toBeCloseTo((2 * row.t - 1) * fan.halfAngle);
+      // The teeth ride the advancing (clockwise) half of the preview,
+      // including when Reduce Motion holds the stripe at a fixed step.
+      for (const reduced of [false, true]) {
+        const rec = recorder(.018, f.state.clock.tick + .5);
+        if (reduced) hazard({ ...row, flags: row.flags | REDUCE_MOTION_BIT }, rec.sink);
+        const angle = fan.dir + (2 * (reduced ? chevronStep(row.t) : row.t) - 1) * fan.halfAngle;
+        const ice = (reduced ? rec.parts : parts).filter(p => p.shape === 'tri' && p.colour === 0x317baa);
+        expect(ice.length).toBeGreaterThan(1);
+        for (const p of ice) {
+          const cross = (p.y - fan.y) * Math.cos(angle) - (p.x - fan.x) * Math.sin(angle);
+          expect(Math.abs(Math.cos(p.rot - angle))).toBeCloseTo(1);
+          expect(cross).toBeGreaterThan(0);
+          expect(cross + p.sy / 2).toBeLessThan(wide / 2);
+        }
+      }
       preview.push(offset);
     } else {
       const b = h.shape;

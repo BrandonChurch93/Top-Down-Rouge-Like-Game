@@ -16,6 +16,7 @@ import { jawTell } from './tell-d4';
 import { horizonsTell } from './tell-d5';
 import { glassesTell } from './tell-d6';
 import { pillarsTell } from './tell-d7';
+import { borealTell } from './strike-boreal';
 import { needlesTell } from './tell-f2';
 import { lowDiamondsTell } from './tell-f4';
 import { faultsTell } from './tell-f5';
@@ -59,6 +60,7 @@ const tells = new Map<string, typeof oakTell>([
   ['D5', horizonsTell],
   ['D6', glassesTell],
   ['D7', pillarsTell],
+  ['F1', borealTell],
   ['F2', needlesTell],
   ['F4', lowDiamondsTell],
   ['F5', faultsTell],

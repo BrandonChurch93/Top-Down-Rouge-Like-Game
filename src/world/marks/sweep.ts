@@ -508,6 +508,12 @@ function capsule(beam: { fx: number; fy: number; long: number }, line: number, w
   return { kind: 'lane', x: beam.fx + ux * r, y: beam.fy + uy * r, x2: beam.fx + ux * (beam.long - r), y2: beam.fy + uy * (beam.long - r), r };
 }
 
+/** Shared by the stripe and the ice on its advancing edge. */
+export function beamBearing(card: Extract<Card, { kind: 'wedge' }>, p: number, ask: SweepAsk): number {
+  const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
+  return card.dir - ask.turn * card.half + ask.turn * 2 * card.half * share;
+}
+
 /**
  * The stripe of a beam's tell at the share `p` (the head of this file): its dark surround, then the stripe.
  * Says whether it laid it: false of a fan that can hold no such beam, which then wears its crescent.
@@ -515,9 +521,7 @@ function capsule(beam: { fx: number; fy: number; long: number }, line: number, w
 export function beamFront(card: Extract<Card, { kind: 'wedge' }>, p: number, dark: Lay, pale: Lay, w: Lines, ask: SweepAsk, wide: number): boolean {
   const beam = beamIn(card, wide);
   if (beam === null) return false;
-  const share = ask.stepped ? chevronStep(p) : p > 0 ? (p < 1 ? p : 1) : 0;
-  const line = card.dir - ask.turn * card.half + ask.turn * 2 * card.half * share;
-  const stripe = capsule(beam, line, wide);
+  const stripe = capsule(beam, beamBearing(card, p, ask), wide);
   fill(dark, stripe, w.surround);
   fill(pale, stripe, 0);
   return true;
