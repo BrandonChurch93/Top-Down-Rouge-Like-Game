@@ -12,6 +12,7 @@ const queen = 'enemy_la7_the_gloaming_queen';
 export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | null): PictureSink | undefined {
   if (it.pale === undefined || it.look !== queen || !sink.part || state?.boss?.stage !== 'fight') return;
   const card = state.boss.own['card'];
+  const finalMirror = card === 'G2' && state.boss.own['phase'] === 3;
   const strength = it.pale;
   if (card === 'G7') {
     // At a lateral step the nearer double's chest sits on the real heel.
@@ -73,7 +74,8 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
       if (!(it.flags & FLAG.reduceMotion)) bow = 1;
     } else if (it.flags & FLAG.reduceMotion) offer = card === 'G5' ? 1 : 0;
     else {
-      if (step === 'strike') bow = ease(card === 'G2' ? 3 * t - 1.5 : 2 * t);
+      // Phase III waits for the last third of the ribbon before bowing.
+      if (step === 'strike') bow = ease(card === 'G2' ? 3 * t - (finalMirror ? 2 : 1.5) : 2 * t);
       if (step === 'recovery') bow = 1 - ease(t);
       if (card === 'G5') offer = step === 'tell' ? ease(5 * t - 1) : step === 'strike' ? 1 - bow : 0;
     }
@@ -94,7 +96,8 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
     y += (0.56 - ay) * h * flatten;
     h *= 1 - flatten;
     alpha *= 1 - fold;
-    x += w * .12 * bow;
+    // Reverse only the late lean, not the standing copy or the real aim.
+    x += w * (finalMirror ? -.12 : .12) * bow;
     // On the approved standing cut the wand sits left of the ribs and
     // the mirror beyond the right sleeve. Mirror the crop with the art.
     const a = x + (.425 - ax) * w, b = x + (.845 - ax) * w;

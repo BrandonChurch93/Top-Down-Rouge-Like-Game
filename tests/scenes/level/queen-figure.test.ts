@@ -9,6 +9,37 @@ import { hold } from '../../../src/world/sheets/pack';
 import { at, enter, hazards, hit, lordFixture, rideTo, ticks, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { enemies } from '../../../src/sim/enemies/index';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
+import { FLAG } from '../../../src/world/sheets/words';
+
+it('delays the final Mirror Court bow and leans both doubles opposite their first-phase bow', () => {
+  hold(JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')));
+  const f = lordFixture({ land: 7 }), scene = new SceneModel();
+  const queen = enter(f);
+  for (const phase of [1, 3]) {
+    if (phase === 3) toPhase(f, 3);
+    toTell(f, 'G2', () => inRange(f));
+    untilStep(f, 'strike', 'G2');
+    const { since, until } = queen.act!;
+    scene.tick(f.state, []);
+    const copies = scene.list(f.state, 1).filter(o => o.pale !== undefined && o.look === queen.body);
+    expect(copies).toHaveLength(2);
+    for (const row of copies) {
+      const lean = (now: number, flags = 0) => {
+        const shifts: number[] = [];
+        const sink: PictureSink = { now, add() {}, picture() {},
+          part(_key, x, _y, w) { shifts.push((x - row.x) / w); } };
+        layItem({ ...row, flags }, sink, undefined, false, f.state);
+        expect(shifts).toHaveLength(3);
+        return shifts[0]!;
+      };
+      const middle = lean(since + .6 * (until - since));
+      if (phase === 1) expect(middle).toBeGreaterThan(0);
+      else expect(middle).toBeCloseTo(0);
+      expect(lean(until - .01)).toBeCloseTo(phase === 1 ? .12 : -.12);
+      expect(lean(until - .01, FLAG.reduceMotion)).toBeCloseTo(0);
+    }
+  }
+});
 
 it('keeps the two Mirror Court reflections after a true hit, then folds them away in recovery', () => {
   for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
