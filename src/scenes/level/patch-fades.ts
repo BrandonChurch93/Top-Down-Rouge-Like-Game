@@ -47,7 +47,11 @@ const bilePatch = (h: Hazard): boolean => h.mark?.kind === 'patch' && h.shape.ki
  * every hazard that is no such patch.
  */
 export function fadeTicksOf(h: Hazard): number {
-  const card = h.card;
+  // The Alpha's final stop keeps its lunge card, but its slow is the
+  // land's Briar Snag. Only the neutral patch inherits the root release.
+  const card = h.card === 'Triple Briar Lunge, Alpha Dire Wolf' &&
+    h.own['rule'] === 'Briar Snags' && h.effect === 'slow' && h.mark?.kind === 'patch'
+    ? 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter' : h.card;
   if (card === 'Crossed Hex-Wands, Elder Briar Witch' && h.phase === 'live' &&
       h.mark?.kind === 'patch.cross' && h.shape.kind === 'circle' && isPlainNeutral(h))
     return ticksOf(eliteAttackNumber(card, 'glyphFade_s'));
