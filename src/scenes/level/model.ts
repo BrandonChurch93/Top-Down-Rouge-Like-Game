@@ -10039,6 +10039,7 @@ interface SeenShape {
   crestArc?: boolean;
   perch?: string;
   fireballLaunch?: { x: number; y: number };
+  clusteredFire?: boolean;
   cometLaunch?: { id: number; tick: number; x: number; y: number };
   bow?: { x: number; y: number; x0: number; y0: number; span: number; coverAt?: number };
   glaiveBearing?: number;
