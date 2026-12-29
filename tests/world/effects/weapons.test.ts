@@ -6,12 +6,11 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { lookFor, register, unregister } from '../../../src/world/index';
-import { curseLifeTicks, installEffects, mutationLines, shapeFacts, WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import { curseLifeTicks, installEffects, mutationLines, shapeFacts, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, DIM_IN_MARK, TELL, lightLeft, listed, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -39,7 +38,7 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961), the Storm Falcons, the Saint\'s Ray, the Iron Snares, the Comet Flail, the Cathedral of Dawn and The Wild Hunt (his order of Dec 9, 2026, 3:57 AM MT)', () => {
+  it('names each weapon and fusion in the armoury exactly once', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
@@ -280,7 +279,7 @@ describe('R88: the looks that are held down inside a danger mark say so on their
       else expect('dimInMark' in painter, key).toBe(false);
     }
     // a line: its painter for every form, and one more for each form it names a painter of its own for
-    const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
+    const handed = [...weaponLines(none), ...mutationLines(none)];
     expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, Object.keys(weapons).length));
   });
   it('resolves each evolved cast by its own armoury line without redirecting base casts', () => {
@@ -301,32 +300,18 @@ describe('R88: the looks that are held down inside a danger mark say so on their
       unregister('shape', family, '*');
     }
   });
-  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
-    const got0 = named();
-    // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
-    // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
-    // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
-    // the Iron Snares have left it, base and the Maw of the Pit together (my pick by the lead's Rule 24; the two parts in the shared pack since f7e6cb2c; tests/world/effects/snares.test.ts)
-    // the Stormward Snares joined it and have left it: the word `bolt` of the rules and the scene's ground row stand on main since round B2 (817cc4b7; tests/world/effects/stormward.test.ts)
-    // the Plague Mire has left it, base and the Drowned Fen together (my pick by the lead's Rule 24; the part's two frames in the shared pack since f7e6cb2c; tests/world/effects/mire.test.ts)
-    // the Comet Flail has left it (my pick by the lead's Rule 24; its ten frames in the shared pack since f7e6cb2c; tests/world/effects/comet.test.ts)
-    // the Cathedral of Dawn has left it (my pick by the lead's Rule 24; its one frame in the shared pack since f7e6cb2c; tests/world/effects/cathedral.test.ts)
-    // the Frostfire Maelstrom joined it and has left it: the words `ice` and `fire` of the rules and its ice's two frames in the shared pack stand on main 57b00891 (tests/world/effects/maelstrom.test.ts)
-    expect([...WAITS_ON_A_LOOK]).toEqual([]);
-    expect(got0.has('shape|frostfire_maelstrom')).toBe(true);
-    expect(got0.has('shape|stormward_snares')).toBe(true);
-    expect(got0.has('shape|cathedral_of_dawn')).toBe(true);
-    expect(got0.has('shape|comet_flail')).toBe(true);
-    expect(got0.has('shape|pyre_nova')).toBe(true);
-    expect(got0.has('shape|plague_mire')).toBe(true);
-    expect(got0.has('shape|iron_snares')).toBe(true);
-    expect(got0.has('shape|saints_ray')).toBe(true);
-    expect(got0.has('shape|storm_falcons')).toBe(true);
-    expect(got0.has('shape|storm_falcons|evolved')).toBe(true);
-    const got = got0;
-    for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
-    expect(got.has('shape|rune_stones')).toBe(true);
-    for (const look of WAITS_ON_A_LOOK) expect(weaponLines(none).filter((l) => l.look === look).length, look).toBe(1);
+  it('registers every weapon, fusion, mutation and form override for combat', () => {
+    const got = named();
+    const mutations = ['steel', 'fire', 'storm', 'frost', 'holy', 'blight'].map(line => 'mutation_' + line);
+    for (const look of [...Object.keys(weapons), ...Object.keys(fusions), ...mutations]) {
+      expect(got.get(`shape|${look}`), look).toBeTypeOf('function');
+    }
+    for (const { look, forms } of [...weaponLines(none), ...mutationLines(none)]) {
+      for (const form of Object.keys(forms ?? {})) {
+        expect(got.get(`shape|${look}|${form}`), `${look} ${form}`).toBeTypeOf('function');
+      }
+    }
+    expect(got.get('shape|storm_falcons|evolved')).not.toBe(got.get('shape|storm_falcons'));
   });
   it('`listed` says the word and changes nothing the painter lays; nothing of this folder dims a picture by the word (the scene\'s sink does, to the pixel: the lead, Dec 4, 2026, 4:46 AM MT)', () => {
     const laid: unknown[][] = [];

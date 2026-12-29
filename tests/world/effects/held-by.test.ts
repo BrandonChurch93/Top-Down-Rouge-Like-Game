@@ -8,7 +8,7 @@
 // THE DANGER IS A NAME TOO FEW: a part's group not held when a line asks its frame is a picture missing in the
 // game. A name too many costs memory alone. So where the form the scene will say is not known, the id is named.
 // HOW IT IS HELD:
-//  1. THE DRIVE: every line `installEffects` names, and the two weapons held out of the register, is handed a
+//  1. THE DRIVE: every line `installEffects` names is handed a
 //     frame book that writes down who asked, and is painted on seeded items of every shape, phase, form and word of
 //     weapons.ts. No line asks a frame of a part it is not named for; every id named for a part asks it. THREE
 //     BOOKS, because a painter falls back to another part's frame where its own is not held: one that answers
@@ -26,13 +26,12 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import weaponsOfTheData from '../../../src/data/weapons.json';
 import heldBy from '../../../src/world/effects/held-by.json';
-import { WAITS_ON_A_LOOK, installEffects, mutationLines, weaponLines } from '../../../src/world/effects/index';
+import { installEffects } from '../../../src/world/effects/index';
 import { KEG_FLASH } from '../../../src/world/effects/kegs';
 import * as mutationWords from '../../../src/world/effects/mutations';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import * as weaponWords from '../../../src/world/effects/weapons';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -89,12 +88,6 @@ function drive(held: Set<string> | null, only?: (who: string) => boolean): Map<s
   const book: FrameBook = (name) => { note(name); return held && !held.has(name) ? null : { wL: 1, hL: 1, ax: 0.5, ay: 0.5 }; };
   const lines: { name: string; kind: string; look: string; form: string; painter: WorldPainter }[] = [];
   installEffects({ paint: (_pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter) => { lines.push({ name: `${kind} ${look} ${form}`, kind, look, form, painter }); }, frameInfo: book, ANY: '*' });
-  // the weapons held out of the register until their looks are shown: they are named for their parts all the same
-  for (const l of [...weaponLines(book), ...mutationLines(book)]) {
-    if (!WAITS_ON_A_LOOK.includes(l.look)) continue;
-    lines.push({ name: `shape ${l.look} *`, kind: 'shape', look: l.look, form: '*', painter: l.painter });
-    for (const [form, painter] of Object.entries(l.forms ?? {})) lines.push({ name: `shape ${l.look} ${form}`, kind: 'shape', look: l.look, form, painter });
-  }
   // every word weapons.ts tells a shape by: its exported lower-case words (the tell, the held form, the bolt, the mark, the ice, the fire, the shatter, and each that comes)
   const words = (Object.values(weaponWords) as unknown[]).filter((v): v is string => typeof v === 'string' && /^[a-z]+$/.test(v));
   // and every word mutations.ts tells a burst or a shape by (the six lines' ids: a death's burst says its line as its state)

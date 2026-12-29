@@ -3,17 +3,11 @@
 // Bell: a bolt and Shock. Each snap calls a bolt on the snared spot, which then jumps to the nearest foes twice";
 // game-plan/GAME-PLAN-catalogue.md l.200, which names no picture; game-plan/SOUND.md l.347, W073: "Each snare
 // that snaps calls one bolt on the snared spot").
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing test
-// first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (held down
-// inside a danger mark: "and all six fusions"; the ground's cap), l.1212 (never the danger colour).
+// BALANCE-weapons.md l.1208–1212: dim the fusion in marks and cap ground opacity.
 // What the rules lay by the ONE look `stormward_snares` (src/sim/weapons/stormward_snares.ts), every shape a
 // circle: `snare<n>`, the Iron Snares' own (a tell until it arms, armed after, live once sprung), and `bolt<n>`,
 // live on the snared spot for the Bell's ticks. A SPRUNG SNARE AND A BOLT ARE BOTH LIVE CIRCLES: they are told
-// apart by the contract's word on a shape for which of a weapon's shapes it is (the lead's fx23 of Dec 9, 2026,
-// 2:33 PM MT: "A word on a weapons shape for which of its shapes it is, absent on every other shape, read by no
-// rule, carried by the scene to the item as it is"; the item's `what`), which the weapons builder says as `bolt`
-// on the bolt's circle and on no snare (his mail of 3:20 PM MT), "by no guess from a size or a place".
-// A WORKING LOOK under the guard of the lead's fx20 (Dec 9, 2026, 1:51 PM MT), never a finished one.
+// apart by `what`: a bolt says `bolt`, a snare has no word.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,13 +16,12 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { GROUND_LOOKS_WHERE_NO_WORD, isGroundShape } from '../../../src/scenes/level/kinds';
-import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { MAW_PART, SNARE_LOOK, SNARE_PART } from '../../../src/world/effects/snares';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK, STORMWARD_BOLT, STORMWARD_SNARES } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -123,13 +116,6 @@ describe('The Stormward Snares in the weapons\' register', () => {
   });
 });
 
-// THE STORMWARD SNARES HAVE LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT, (1);
-// his FX41 of Dec 10, 12:05 AM MT: "your pick among your open rows"; the keeper's row O2557). They waited on two
-// things, and both stand on main since the landing of round B2 (817cc4b7, merged under this tree): the rules'
-// word `bolt` on the bolt's circle (src/sim/weapons/stormward_snares.ts; the scene hands it on the item as it is)
-// and the scene's row that lays a snare with no word on the ground (src/scenes/level/kinds.ts,
-// GROUND_LOOKS_WHERE_NO_WORD; a sprung one over the bodies, SNARES_SPRUNG_OVER_THE_BODIES). A WORKING LOOK under
-// the guard of the lead's fx20, never a finished one.
 describe('the Stormward Snares in the game\'s register', () => {
   const PACKED = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> };
   const packed: FrameBook = (name) => { const f = PACKED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
@@ -139,8 +125,7 @@ describe('the Stormward Snares in the game\'s register', () => {
     return got;
   };
 
-  it('HAVE LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held them and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays in every state of a snare and of a bolt what this file\'s clauses measure', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(STORMWARD_SNARES);
+  it('registers the common snare and bolt painter for every form', () => {
     const got = handedBy();
     const handed = got.get(`shape|${STORMWARD_SNARES}|*`);
     expect(handed).toBeDefined();
@@ -156,7 +141,7 @@ describe('the Stormward Snares in the game\'s register', () => {
     }
   });
 
-  it('THE TWO THINGS IT WAITED ON STAND ON THIS TREE: the rules write the word this painter reads on the bolt\'s circle, and the scene lays a waiting snare of the look that says no word on the ground, a sprung one and a bolt over the bodies', () => {
+  it('uses the bolt tag to separate ground snares from sprung traps and lightning', () => {
     const rules = readFileSync(join(ROOT, 'src/sim/weapons/stormward_snares.ts'), 'utf8');
     expect(rules).toContain(`what: '${STORMWARD_BOLT}'`);
     expect(GROUND_LOOKS_WHERE_NO_WORD).toContain(STORMWARD_SNARES);

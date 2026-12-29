@@ -3,10 +3,7 @@
 // each other, each turning a full circle."; l.139, its timing; game-plan/GAME-PLAN-catalogue.md l.27: "A thin
 // gold-white beam that sweeps outward.", picture WE5-2; l.193, the Eye of Dawn; game-plan/SOUND.md l.324 to
 // l.327, W050 to W053: "A narrow beam of light kindling", "the beam goes out").
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing
-// test first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (held
-// down inside a danger mark and near a drawn missile; l.1208 names "Saint's Ray" whole), l.1212 (never the
-// danger colour); "Each new look goes on the list of looks that wait on my look and rides in no round before it".
+// BALANCE-weapons.md l.1208–1212: dim the beam inside a danger mark and near a drawn missile.
 // What the painter lays for the rules' boxes of the look `saints_ray` (src/sim/weapons/saints_ray.ts):
 // `beam<b>@<from>` (a box from the knight along the beam, relaid every tick where the beam stands at the end
 // of that tick's turn) and `tell<b>@<from>` (the beam where it will appear, in the phase `tell`: not drawn).
@@ -18,13 +15,12 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { firstHit, solidCircle, solidsOf } from '../../../src/sim/contract/index';
 import { checkRows, ridden, run, still, weaponFixture } from '../../sim/weapons/helper';
-import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
+import { installEffects, weaponLines } from '../../../src/world/effects/index';
 import { RAY, RAY_COLOURS, RAY_LOOK } from '../../../src/world/effects/ray';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -101,13 +97,8 @@ describe('the Saint\'s Ray in the weapons\' register', () => {
     expect(line().painter.dimInMark).toBe(true);
     expect(line().forms).toBeUndefined();
   });
-  // THE LEAD'S RULE 24 of Dec 9, 2026, 1:08 PM MT: "(1) YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan:
-  // looks inside your files ... do not wait for my word and do not mail me a step or a look." "(4) ... A question
-  // of yours still open with me that lies inside your piece: your own pick stands, build on it." MY PICK (the
-  // report's entry of Dec 9, 2026, 1:41 PM MT, (3)): the Saint's Ray leaves the list, base and evolved together,
-  // with the two cures below. This test measures the beam without its packed glint (see ray-cast).
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together (one painter for every form): the game\'s register is handed the look\'s painter, and it lays what this file\'s clauses measure', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(RAY_LOOK);
+  // Measure the beam without its packed glint (see ray-cast).
+  it('registers the sweeping beam in both forms', () => {
     const got = new Map<string, WorldPainter>();
     installEffects({ paint: (_pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, painter); }, frameInfo: none, ANY: '*' });
     const every = got.get(`shape|${RAY_LOOK}|*`);

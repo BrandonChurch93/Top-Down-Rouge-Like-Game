@@ -4,13 +4,10 @@
 // a second), else on the nearest"; game-plan/GAME-PLAN-catalogue.md l.202, which names no picture;
 // game-plan/SOUND.md l.350, W076: "two arrows hissing away on a curve, and a faint crackle of sparks riding with
 // them").
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing test
-// first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (held down
-// inside a danger mark: "and all six fusions"), l.1212 (never the danger colour).
+// All fusions dim inside danger marks (BALANCE-weapons.md l.1208–1212).
 // What the painter lays for the rules' shapes of the look `the_wild_hunt` (src/sim/weapons/the_wild_hunt.ts):
 // the flock's circles, the Falcons' own (`dive<k>@<born>`, `tell<k>@<born>`; no lightning, its `bolt` is 0), and
 // `arrow<n>`, a capsule from where the arrow was to where it is on this tick, `flight`.
-// A WORKING LOOK under the guard of the lead's fx20 (Dec 9, 2026, 1:51 PM MT), never a finished one.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -20,7 +17,7 @@ import { fusions, settingNumber } from '../../../src/data/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import { FALCON_CUT, FALCON_FRAME, FALCON_LOOK, FALCON_PART_SETTING, FALCON_RIM, FALCON_STRIKE } from '../../../src/world/effects/falcons';
 import { HUNT, HUNT_ARROW, HUNT_LOOK, HUNT_SPARK } from '../../../src/world/effects/hunt';
-import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { ARROW_PART_SETTING } from '../../../src/world/effects/starters';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -30,7 +27,6 @@ import { dangerPalette } from '../../../src/world/marks/numbers';
 import { solidCircle } from '../../../src/sim/contract/index';
 import { fusionRow, run, still, weaponFixture } from '../../sim/weapons/helper';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -157,8 +153,7 @@ describe('The Wild Hunt in the weapons\' register', () => {
     expect(lineOf(HUNT_LOOK).forms).toBeUndefined();
   });
 
-  it('IS IN THE GAME\'S REGISTER, not on the list of looks that wait (every picture of it stands in the common pack already): the register is handed the look\'s one painter for every form, for the common pack, and it lays what this file\'s clauses measure', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(HUNT_LOOK);
+  it('registers the common flock and arrows for every form', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const every = got.get(`shape|${HUNT_LOOK}|*`);

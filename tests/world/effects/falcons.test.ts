@@ -2,10 +2,7 @@
 // the target, strikes for 0.08 s, then returns"; game-plan/GAME-PLAN-catalogue.md l.28: "Spectral storm birds
 // diving on prey.", picture WE5-1; l.191, the Storm Eagles; game-plan/SOUND.md l.316 to l.320, W042 to W046: "a
 // falcon dives", "the strike", "lands with a lightning bolt ... round the target").
-// THE LEAD'S ORDER of Dec 9, 2026, 3:57 AM MT: "the look BUILT as your line on your own head ..., a failing
-// test first for each rule the look must hold"; the rules he names: BALANCE-weapons.md l.1208 to l.1211 (held
-// down inside a danger mark and near a drawn missile), l.1212 (never the danger colour); "Each new look goes on
-// the list of looks that wait on my look and rides in no round before it".
+// BALANCE-weapons.md l.1208–1212: dim the evolved strike in danger marks and near missiles.
 // What the painter lays for the rules' circles of the look `storm_falcons` (src/sim/weapons/storm_falcons.ts,
 // `flock`): `dive<k>@<born>` (a tell while the bird rises, a shot in flight, then its strike at the foe),
 // `tell<k>@<born>` (the tell at the foe) and, evolved, `bolt<k>@<born>` (the lightning's circle of one tick).
@@ -23,7 +20,7 @@ import falconPart from '../../../assets-src/fx-falcon/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
-import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
+import { installEffects, weaponLines } from '../../../src/world/effects/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import {
   EAGLE_BOLT, EAGLE_BOLT_PART, EAGLE_BOLT_SETTING, EAGLE_CUT, EAGLE_FRAME, EAGLE_PART, EAGLE_RIM, EAGLE_STRIKE, FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME,
@@ -37,7 +34,6 @@ import { dangerPalette } from '../../../src/world/marks/numbers';
 import { solidCircle } from '../../../src/sim/contract/index';
 import { checkRows, rowSetting, run, still, weaponFixture } from '../../sim/weapons/helper';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -148,13 +144,7 @@ describe('the Storm Falcons in the weapons\' register', () => {
     }
   });
 
-  // THE LEAD'S RULING of Dec 9, 2026, 9:05 AM MT, row O2275: "storm_falcons leaves the list base and evolved
-  // TOGETHER, in ONE sha of yours over the packers C, with the test that holds it, and never before the pictures
-  // of the evolved bird stand in the common pack." The packer's head is his D of 12:24 PM MT
-  // (179327d9a7dac1ce9a6aa2e32ebc666600573517), merged under this one. His word on the look is given on the sheet
-  // of the game's own stills that comes with this sha, and not before.
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT, base and evolved together: the game\'s register is handed the look\'s painter for every form and the evolved form\'s own, both for the common pack', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(FALCON_LOOK);
+  it('registers both the common falcon and the evolved eagle painter', () => {
     const got = new Map<string, { pack: string; painter: WorldPainter }>();
     installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
     const every = got.get(`shape|${FALCON_LOOK}|*`), held = got.get(`shape|${FALCON_LOOK}|${FALCON_HELD_FORM}`);

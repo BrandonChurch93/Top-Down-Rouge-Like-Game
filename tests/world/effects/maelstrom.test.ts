@@ -3,7 +3,7 @@
 // Horn: Freeze outright. Each cooldown sends an ice ring, then a fire ring 0.6 s later, both growing to 2.9 L in
 // 0.6 s"; l.1208: "all six fusions" are held down inside a danger mark; game-plan/SOUND.md l.348, W074: "A ring
 // of freezing air leaving the rider on all sides: a hollow cold whoosh ... a wave of fine ice crackling as it
-// spreads"; the lead's order of Dec 9, 2026, 3:57 AM MT: the look built red first, one sha a weapon).
+// spreads").
 // What the painters lay for the rules' rings: the FIRE ring is the Pyre's own ring, part for part; the ICE ring
 // is the far part of the Frost Horn's kept picture laid out straight and cut in two (assets-src/fx-horn,
 // cut_front.py), in chords round the knight with the shards pointing the way the ring travels, the frost's body
@@ -17,7 +17,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
-import { PACK, WAITS_ON_A_LOOK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
+import { PACK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
 import { ICE, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_LOOK, MAELSTROM_SHATTER, iceRing } from '../../../src/world/effects/maelstrom';
 import { TRAIL_PART } from '../../../src/world/effects/mutations';
 import { FIREBALL_PART, FIREBALL_PART_SETTING, HORN_PART } from '../../../src/world/effects/open';
@@ -27,7 +27,6 @@ import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
 import { FLARE } from '../../../src/world/effects/flare';
 import { expectPaintStays } from './flare-pairs';
 
-// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
@@ -381,12 +380,6 @@ describe('the ice ring', () => {
   });
 });
 
-// THE FROSTFIRE MAELSTROM HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT, (1);
-// his fx55 of Dec 10, 6:46 AM MT: "NEXT stands by your own order"). It waited on two things, and both stand on
-// main 57b00891, merged under this tree: the rules' words `ice` and `fire` on its two rings
-// (src/sim/weapons/frostfire_maelstrom.ts; the scene hands the word on the item as it is) and the ice ring's two
-// frames in the common pack (public/assets/common/pack.json: `fx-horn/front-a`, `front-b`). A WORKING LOOK under
-// the guard of the lead's fx20, never a finished one.
 describe('the Frostfire Maelstrom in the game\'s register', () => {
   const PACKED = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> };
   const packed: FrameBook = (name) => { const f = PACKED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
@@ -407,8 +400,7 @@ describe('the Frostfire Maelstrom in the game\'s register', () => {
   for (const t of [0, 0.5]) EVERY.push([`the shatter at ${t} of its life`, item({ shape: 'circle', state: MAELSTROM_SHATTER, size: 0, size2: 0, t, id: -1024 }), 500]);
   const isFire = (f: string): boolean => f.startsWith(`${TRAIL_PART}/`) || f.startsWith(`${FIREBALL_PART}/`);
 
-  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held it and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays for each ring and for the shatter what the look\'s own line lays', () => {
-    expect(WAITS_ON_A_LOOK).not.toContain(MAELSTROM_LOOK);
+  it('registers the common ice and fire ring painter for every form', () => {
     const got = handedBy();
     const handed = got.get(`shape|${MAELSTROM_LOOK}|*`);
     expect(handed).toBeDefined();
@@ -424,7 +416,7 @@ describe('the Frostfire Maelstrom in the game\'s register', () => {
     }
   });
 
-  it('THE TWO THINGS IT WAITED ON STAND ON THIS TREE: the rules write the two words this painter reads on the two rings, and the two halves of the ice stand in the common pack', () => {
+  it('distinguishes ice from fire and has both packed ice halves', () => {
     const rules = readFileSync(join(ROOT, 'src/sim/weapons/frostfire_maelstrom.ts'), 'utf8');
     expect(rules).toContain(`what: r.fire ? '${MAELSTROM_FIRE}' : '${MAELSTROM_ICE}'`);
     for (const half of HALVES) expect(PACKED.frames[half], half).toBeDefined();

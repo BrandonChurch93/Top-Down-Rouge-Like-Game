@@ -1,7 +1,4 @@
-// Every stand-in of a level's scene, each with a stable id, what it stands for and what ends it
-// (kit/05-ARCHITECTURE.md, Placeholders). `standIns()` of the scene gives this list; the `standins` view
-// lays the flag colour over every one; STAND-INS.md beside this file holds the same list for the lead to
-// carry into parts/PARTS.json (tests/scenes/level/standins.test.ts holds the two equal).
+// Stable fallback IDs used by the scene and the stand-in inspector.
 import type { SceneStandIn } from '../../contracts/level-scene';
 import { LAND_STAND_INS } from './lands';
 
@@ -48,37 +45,7 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
  */
 export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_EVERY_LEVEL, ...LAND_STAND_INS])();
 
-/**
- * The stand-ins that are FALLBACKS, by id, a line an id for a reader of this file (the register's state
- * `fallback`, pipeline/parts.mjs, STATES; the lead's row of Dec 6, 2026, 1:04 AM MT): a painter of src/world/
- * lays every case such a line can be laid for wherever its pack stands, so no player sees the line but
- * where that pack did not load, or on a page with no pack. Its words say FALLBACK_WORD in what ends it.
- * A line is named here only where a test holds it (tests/scenes/level/fallbacks.test.ts: with the painter
- * named as its pack names it, the stand-in lays no part and the id has left the scene's live list,
- * table.ts, standInIdsLeft). The scene's live list was true already; this is the word for a reader of the
- * file, who names no painter.
- * THE LOOK SAMPLE (the lead's sc44 of Dec 9, 2026, 1:51 PM MT: "if it is painted already and the register
- * lags, strike it from its stand-in list with the proof"; the effects' painter's ask of 1:56 PM; the lead's
- * sc45 of 2:08 PM: "for the effects painters four as your FALLBACKS means them"; his sc46 of 2:26 PM: "nine
- * rows", level.number and level.rider with them, by the look sample's keeper's measure of the page): the nine
- * lines after the ground's. The effects' painters of src/world/effects, the rider's of src/world/rider and
- * the field's digits of src/world/marks lay six of them in every level wherever the shared pack stands; the
- * marks' painters lay three with no pack at all (FALLBACKS_NO_PACK, below). The same test holds them.
- * "The word says who lays the part, not that its look is finished."
- * THE SHOTS (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of src/world/effects/index.ts
- * names a painter for every shot of every look; the keeper's lend of the register's row, 3:10 PM): level.shot
- * with them, held by the same test.
- * THE WEAPONS' TRACE (the keeper's row O2752, Dec 10, 2026; tests/scenes/level/weapon-trace-fallback.test.ts):
- * level.weapon.trace with them, held by the same test: the effects' painters name a painter for every weapon's
- * shape and for the trace (src/world/effects/index.ts, installEffects; WAITS_ON_A_LOOK is empty).
- * THE HEALTH MARK (the keeper's row O534, Dec 11, 2026; tests/scenes/level/health-fallback.test.ts):
- * level.enemy.health with them, held by the same test: the field's painter is named for the kind `health` in
- * every look and form wherever the shared pack stands (src/world/marks/index.ts, installField). PICK: a
- * fallback kept, not a stand-in left, as level.ground is by the lead's ruling of Dec 6, 2026
- * (pipeline/parts.mjs, THE FALLBACKS): the scene's bar is drawn only where no pack is held, a test or a bare
- * page. The marks' painter was asked on Dec 11, 2026, 4:34 PM MT. To undo: the id off this list and the word
- * off its line, and the register's key back by its own command.
- */
+/** The regular painters replace these draw paths. The paths remain usable without a pack. */
 export const FALLBACKS: readonly string[] = [
   'level.ground',
   'level.rider',

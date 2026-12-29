@@ -253,91 +253,6 @@ export function shapeFacts(): ShapeFacts {
     sunderLifeTicks: sunderLifeTicks(), curseLifeTicks: curseLifeTicks() };
 }
 /**
- * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:
- * look = the weapon's id of the data, in every form.
- */
-/**
- * THE LOOKS THAT WAIT ON THE LEAD'S LOOK: built and tested (their lines stand in `weaponLines`, their tests run
- * on them, the dev page draws them for a sheet), and NOT handed to the game's register, by the lead's words of
- * Dec 6, 2026: 2:27 AM MT, the Pyre Nova, "No hand-in before a look of mine at the sheets"; 3:29 AM MT, "A thing
- * I said waits on a look of mine does not ride before that look". A name leaves this list when the lead has
- * looked; until then the game draws that look as it did before the painter was written.
- * AND THE STORM FALCONS, since Dec 9, 2026 (the lead, 3:57 AM MT, of the looks of the weapons that had no line:
- * "Each new look goes on the list of looks that wait on my look and rides in no round before it").
- * AND THE SAINT'S RAY, by the same order, since the same day (ray.ts).
- * AND THE IRON SNARES, by the same order, since the same day (snares.ts).
- * AND THE PLAGUE MIRE, since the same day (mire.ts; the lead, 9:11 AM MT: "plague_mire goes on the list of looks
- * that wait, so the game draws as today").
- * AND THE COMET FLAIL, by the order of 3:57 AM, since the same day (comet.ts).
- * AND THE CATHEDRAL OF DAWN, by the same order, since the same day (cathedral.ts).
- * THE STORM FALCONS HAVE LEFT IT, base and evolved together (the lead's ruling of Dec 9, 2026, 9:05 AM MT, row
- * O2275: "storm_falcons leaves the list base and evolved TOGETHER, in ONE sha of yours over the packers C, with
- * the test that holds it, and never before the pictures of the evolved bird stand in the common pack"): over
- * the packer's head 179327d9a7dac1ce9a6aa2e32ebc666600573517, whose common pack holds the Eagles' five frames
- * (tests/world/effects/falcons.test.ts holds both). His word on the look is given on the sheet of that sha.
- * THE SAINT'S RAY HAS LEFT IT, base and evolved together, by the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT ("(1)
- * YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of
- * yours still open with me that lies inside your piece: your own pick stands, build on it"): MY PICK, written in
- * work/reports/effects_painter.md. The common glint now rides the beam (tests/world/effects/ray-cast.test.ts).
- * THE PYRE NOVA HAS LEFT IT, base and evolved together, as built (the lead's fx20 of Dec 9, 2026, 1:51 PM MT:
- * "THE PYRE NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a
- * sheet from the pack, after the Ray)"). Its two pictures, the one-sided flame and the Fireball's embers, stand
- * in the common pack (tests/world/effects/pyre.test.ts holds both). A working look, as every look of this list
- * that has left it: none is called finished before Brandon has approved the look sample (the same mail's guard).
- * THE WILD HUNT NEVER STOOD ON IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): every
- * picture it lays stood in the common pack before its painter was named (the falcon and its edge, the Thunder
- * Bell's crackle, the Longbow's arrow; tests/world/effects/hunt.test.ts holds it). A working look as the others.
- * THE IRON SNARES HAVE LEFT IT, base and the Maw of the Pit together (RULE 24 (1) and (4), MY PICK, written in
- * work/reports/effects_painter.md; my record of Dec 9, 1:41 PM (5): "Each look leaves the list in one sha with its
- * test and a sheet from the pack, as the Falcons did"): its two pictures, the trap and the Maw's jaws, stand in
- * the shared pack since the sheets builder's f7e6cb2c (tests/world/effects/snares.test.ts holds both), and the
- * scene lists its circles on the ground (src/scenes/level/kinds.ts, GROUND_SHAPE_LOOKS). The iron stays at the
- * plan's cap (game-plan/BALANCE-weapons.md l.1211 names the snares). A working look, as the others.
- * THE PLAGUE MIRE HAS LEFT IT, base and the Drowned Fen together (RULE 24 (1) and (4), MY PICK, written in
- * work/reports/effects_painter.md, as the Iron Snares left): its two pictures, the pool and the Fen's surface,
- * stand in the shared pack since the sheets builder's f7e6cb2c, and the scene lists its circles among the ground
- * looks, in the one capped layer (tests/world/effects/mire.test.ts holds both). The pool stays at the plan's cap
- * (game-plan/BALANCE-weapons.md l.1211 names the Plague Mire's pools). A working look, as the others.
- * THE COMET FLAIL HAS LEFT IT (RULE 24 (1) and (4), MY PICK, written in work/reports/effects_painter.md, as the
- * Plague Mire left): its ten pictures (the ball, its wreath and the tail's eight pieces) stand in the shared pack
- * since the sheets builder's f7e6cb2c, with the Flail's chain and the Fireball's own that it lays
- * (tests/world/effects/comet.test.ts holds both). The comet is no ground look (game-plan/BALANCE-weapons.md
- * l.1211 does not name it); inside a danger mark it is held down by the painter's word (l.1208). A working look,
- * as the others.
- * THE CATHEDRAL OF DAWN HAS LEFT IT (RULE 24 (1) and (4), MY PICK, written in work/reports/effects_painter.md, as
- * the Comet Flail left): its one picture, the smoke, stands in the shared pack since the sheets builder's
- * f7e6cb2c, and its beams are code alone (tests/world/effects/cathedral.test.ts holds both). The scene lists the
- * smoke's circle on the ground, in the one capped layer, and the beams' boxes over the bodies. The smoke stays at
- * the plan's cap (game-plan/BALANCE-weapons.md l.1211). A working look, as the others.
- * THE STORMWARD SNARES HAVE JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
- * bolt is told from a sprung snare by the rules' word `bolt` alone (WeaponShape.what, the contract builder's
- * 25420c13), which no shape says before the weapons builder's sha, and its snares lie on the ground by the
- * scene's row to come: until both stand, a bolt would be drawn as a sprung snare. The trap's frame stands in
- * the shared pack since the sheets builder's f7e6cb2c. It leaves in one sha with its test and a sheet
- * (tests/world/effects/stormward.test.ts holds the wait).
- * THE FROSTFIRE MAELSTROM HAS JOINED IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): its
- * two rings are one kind of shape on the same steps and are told apart by the rules' words `ice` and `fire`
- * alone (WeaponShape.what), which no shape says before the weapons builder's sha is main: until then its painter
- * would lay nothing and the scene's stand-in would be gone with it. And the ice ring's two frames
- * (`fx-horn/front-a`, `front-b`) stand in no pack before the sheets builder's next packing. It leaves in one
- * sha with its test and a sheet of the game's own rings (tests/world/effects/maelstrom.test.ts holds the wait).
- * THE STORMWARD SNARES HAVE LEFT IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md; the
- * keeper's row O2557): both things it waited on stand on main since the landing of round B2 (817cc4b7, merged
- * under this tree): the rules write `bolt` on the bolt's circle (src/sim/weapons/stormward_snares.ts) and the
- * scene hands the word on the item and lays a snare that says none on the ground while it waits, over the
- * bodies once sprung (src/scenes/level/kinds.ts, GROUND_LOOKS_WHERE_NO_WORD, SNARES_SPRUNG_OVER_THE_BODIES).
- * Every picture it lays, the trap's and the Thunder Bell's, stands in the common pack
- * (tests/world/effects/stormward.test.ts holds the three). The Maelstrom's words `ice` and `fire` stand on main
- * with it; its ice ring's two frames do not, so it stays. A working look, as the others.
- * THE FROSTFIRE MAELSTROM HAS LEFT IT (RULE 24 (1), MY PICK, written in work/reports/effects_painter.md): both
- * things it waited on stand on main 57b00891, merged under this tree: the rules write `ice` and `fire` on its
- * two rings (src/sim/weapons/frostfire_maelstrom.ts) and the ice ring's two frames stand in the common pack
- * (public/assets/common/pack.json, `fx-horn/front-a` and `front-b`; tests/world/effects/maelstrom.test.ts holds
- * both). The scene lists the shatter's item where a painter answers the look, which is from this line on. The
- * list is empty; it stays for the next look that must wait. A working look, as the others.
- */
-export const WAITS_ON_A_LOOK: readonly string[] = [];
-/**
  * The radius the Plague Mire's part is cut for, in L (assets-src/fx-mire/part.json, `size.setting` by
  * `size.times`, written by its cut from the same three rows; held to this by tests/world/effects/mire.test.ts):
  * the largest pool the rules can lay, the Fen's radius and its growth by the cap of Area.
@@ -365,6 +280,7 @@ export function cathedralPartRadiusL(): number {
 export function cathedralTurnTicks(): number {
   return ticksOf(settingNumber(CATHEDRAL_TICK_SETTING)) * CATHEDRAL.ticksATurn;
 }
+/** One shape painter per weapon or fusion ID, with overrides for individual forms. */
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
@@ -638,11 +554,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // 1:52 PM MT. The look is the scene's from SCENE 29 rev 8 on; on a tree before it no spark carries it and
   // the line answers nothing.
   paint(PACK, 'spark', SMITE, any, smiteSpark(frameInfo, effects, paintedForL()));
-  // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
-  // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
-  // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
-  const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
-  for (const l of lines) {
+  for (const l of [...weaponLines(frameInfo), ...mutationLines(frameInfo)]) {
     paint(PACK, 'shape', l.look, any, l.painter);
     // a form with a painter of its own (ShapeLine.forms): the register finds it before the look's
     for (const [form, painter] of Object.entries(l.forms ?? {})) paint(PACK, 'shape', l.look, form, painter);
