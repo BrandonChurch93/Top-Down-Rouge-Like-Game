@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldItem } from '../../../src/contracts/world';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { contact } from '../../../src/world/marks/contact';
 import { eliteContact } from '../../../src/world/marks/elite';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
@@ -51,6 +52,42 @@ function inside(parts: Part[], card: Card) {
   const points = parts.flatMap(rim);
   expect(Math.max(...points.map(p => outside(card, p.x, p.y)))).toBeLessThan(1e-7);
 }
+
+it('snaps only the two Briar Thrall claw crops inside Giant Hook and trims the fallback at cover', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const key = 'body-la2-giant-briar-thrall/hook-strike-2';
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const attack = item('hazard', { form: 'live', contactLand: 'LA2', card: hook, liveAt: 30, endAt: 36 });
+  const fan = { ...cone, r: 1.9 };
+  const { sink, parts } = recorder(.01, 30);
+  const hands: number[] = [];
+  sink.picture = () => { throw Error('whole body on the contact'); };
+  const draw: PictureSink = { ...sink, part(name, x, y, sx, sy, rot, tint, alpha, ax, ay, _add, x0, y0, x1, y1) {
+    expect(name).toBe(key);
+    hands.push(Math.sign(sy));
+    const { w, h } = pack.frames[key]!;
+    expect([x0, x1].map(u => Math.round(w * (ax! + (u-x)/sx)))).toEqual([104, 153]);
+    expect([y0, y1].map(v => Math.round(h * (ay! + (v-y)/sy))).sort((a,b) => a-b)).toEqual([81, 130]);
+    sink.add('box', x, y, x1-x0, y1-y0, rot, tint, alpha);
+  } };
+  hold(cut);
+  try {
+    for (let now = 30; now < 36; now++) {
+      hands.length = parts.length = 0;
+      contact(attack, fan, { ...draw, now });
+      expect(hands).toEqual([1, -1]);
+      inside(parts, fan);
+    }
+    hands.length = parts.length = 0;
+    contact(attack, fan, { ...draw, now: 36 });
+    expect(parts).toHaveLength(0);
+    const wall = -1.32;
+    contact(attack, fan, cutSink({ ...draw, now: 33 }, lessOf([[1, 0, wall]]), .001));
+    expect(hands).toHaveLength(0);
+    inside(parts, fan);
+    expect(Math.min(...parts.flatMap(rim).map(p => p.x))).toBeGreaterThanOrEqual(wall - 1e-7);
+  } finally { drop(cut); }
+});
 
 it('swings the chained Dread Toadback chest only on a live, unobstructed R4', () => {
   const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
