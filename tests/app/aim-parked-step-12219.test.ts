@@ -230,6 +230,34 @@ async function ride(together: boolean) {
   }
 }
 
+it('aims the next Lance at a field release that carries the last mouse position without a move', async () => {
+  const { game, c, saves, frame, send, close } = await desktop();
+  try {
+    const { firstRideStart } = await import('../../src/sim/index');
+    const start = firstRideStart();
+    await saves.retry();
+    await game.draw(); frame();
+    game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
+    await game.draw();
+    const s = c.state()!;
+    for (let n = 0; n < handLimit() && s.clock.tick < 15; n++) frame();
+    send('move', 1, 750, 520, false); frame();
+    send('down', 1, 810, 520); frame();
+    expect(s.rider.faceToldDir?.x).toBeGreaterThan(0);
+    send('up', 1, 450, 520);
+    const from = s.clock.tick;
+    for (let n = 0; n < 25; n++) {
+      frame(4);
+      const lane = s.shapes.find(q => q.weapon === 'knight_lance' && q.phase === 'live' && q.from > from)?.shape;
+      if (lane?.kind !== 'capsule') continue;
+      expect(lane.x1).toBeLessThan(lane.x0);
+      expect(lane.y1).toBeGreaterThan(lane.y0);
+      return;
+    }
+    throw Error('No next live Lance');
+  } finally { close(); }
+});
+
 it('keeps riding and accepts a fresh aim drag between boss Collect and its closing tick', async () => {
   const { game, c, saves, frame, send, close } = await desktop();
   try {
