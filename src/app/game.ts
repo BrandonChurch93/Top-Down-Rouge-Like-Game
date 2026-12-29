@@ -4123,9 +4123,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.act('pause');
   });
   const onKeyDown = caught((e: KeyboardEvent): void => {
-    // A player-update alert lives outside the canvas. Let native Tab / Shift+Tab
-    // reach its buttons before the game's menu can consume the first press.
-    if (e.key === 'Tab' && document.querySelector(updateButton)) return;
+    // Keep native Tab and button activation. Before Tab reaches the notice,
+    // a confirm must not select the canvas menu item underneath it.
+    const confirmKey = e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space';
+    if ((e.key === 'Tab' || confirmKey) && document.querySelector(updateButton)
+        && (e.key === 'Tab' || ground() !== 'ride')) return;
     rideContact = null;
     preview = null;
     // The sole ride key already held at the mouse press can repeat

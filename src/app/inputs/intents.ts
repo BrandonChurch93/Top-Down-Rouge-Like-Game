@@ -1062,7 +1062,7 @@ function tileIn(core: Core, screen: ScreenNow, id: string): { of: string; picked
 
 // Include the screens that can re-open a paid prompt while the window is away.
 const ACCOUNT_CHOICES = new Set<string>([
-  ...DELETE_SCREENS, ...IMPORT_SCREENS, ...BUY_SCREENS, ...REFUND_SCREENS,
+  ...DELETE_SCREENS, ...IMPORT_SCREENS, ...BUY_SCREENS, ...REFUND_SCREENS, ...ABANDON_SCREENS,
   ...STORE_SCREENS, ...UPGRADES_SCREENS, ...LOADOUT_SCREENS,
 ]);
 
@@ -1071,7 +1071,9 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
   const screen = core.screen();
   // Visible, unfocused windows still poll controllers. Do not re-arm a save
   // choice after the page backed out of it on blur.
-  if ((ACCOUNT_CHOICES.has(screen.id) || screen.id === PAUSE || OPENS_ON_CANCEL.includes(screen.id))
+  // Canceling Abandon exposes either Loadout or the Resume panel underneath.
+  const resumeConfirm = screen.id === RESUME_SCREENS[0] && (intent.kind === 'confirm' || intent.confirms);
+  if ((resumeConfirm || ACCOUNT_CHOICES.has(screen.id) || screen.id === PAUSE || OPENS_ON_CANCEL.includes(screen.id))
       && typeof document !== 'undefined' && (document.hidden || !document.hasFocus())) return 'none';
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
   /** Previous tab and Next tab: the tap on a tab, and the focus told of the tab that opened (the row O3165). */

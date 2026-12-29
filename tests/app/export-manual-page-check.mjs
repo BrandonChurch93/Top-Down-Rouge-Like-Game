@@ -59,13 +59,15 @@ try {
       page.waitForEvent('download', { timeout: 5000 }),
       dialog.getByRole('button', { name: 'DOWNLOAD' }).tap(),
     ]);
-    assert.equal(download.suggestedFilename(), 'Dusk-Knight-campaign.txt');
+    const filename = download.suggestedFilename();
+    assert.match(filename, /^Dusk-Knight-campaign-\d{4}-\d{2}-\d{2}-\d{6}\.txt$/);
     assert.equal(await download.failure(), null);
     // Return a boolean instead of a code, even when the assertion fails.
     assert.equal(await page.evaluate(text => !!text && text === window.attempted,
       readFileSync(await download.path(), 'utf8')), true, 'download must match the attempted copy');
     await download.delete();
-    assert.match(await dialog.locator('#manual-code-help').innerText(), /Download requested.*campaign\.txt/);
+    const help = await dialog.locator('#manual-code-help').innerText();
+    assert.ok(help.includes('Download requested') && help.includes(filename));
     assert.equal(await page.evaluate(() => game.state().clock.tick), before);
   };
   const checkScope = async () => {

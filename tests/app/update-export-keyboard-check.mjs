@@ -11,7 +11,7 @@ const site = await createServer({
   plugins: [{
     name: 'stale-title-export',
     transform(code, id) {
-      if (id.endsWith('/tools/local-play/player.mjs')) return code.replace('await game.ready;', 'await game.ready; window.game = game;');
+      if (id.endsWith('/tools/local-play/player.mjs')) return code.replace('await game.ready;', 'await game.ready; window.game = game; window.hasRun = () => saves.hasRun();');
     },
     transformIndexHtml: { order: 'pre', handler(html) {
       return html.replace('/src/app/main.ts', '/tools/local-play/player.mjs')
@@ -107,6 +107,32 @@ try {
   assert.equal(await tick(), copying);
   await press('Escape');
   await page.waitForFunction(t => window.game.core.state().clock.tick > t, copying);
+
+  // The notice can arrive while the canvas still owns a destructive selection.
+  for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn']) {
+    await page.waitForFunction(id => window.game.controls().some(c => c.id === id && c.enabled), id);
+    await page.evaluate(id => window.game.pressControl(id), id);
+  }
+  await page.waitForFunction(() => window.game.screen().id === 'end_run_confirm' && window.game.controls().length > 0);
+  const endSelected = () => page.evaluate(() => window.game.screen().id === 'end_run_confirm'
+    && window.game.focus() === 'run.pause.leave_end_btn' && window.hasRun());
+  for (let n = 0; n < 5 && !await endSelected(); n++) await press('ArrowDown');
+  assert.ok(await endSelected());
+  await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError')));
+  await backup.waitFor();
+  assert.ok(await page.evaluate(() => document.activeElement === document.body));
+  for (const key of ['Enter', 'Space']) {
+    await press(key);
+    assert.ok(await endSelected(), key);
+    assert.ok(await backup.isVisible());
+  }
+  await press('Tab', 'Tab');
+  assert.ok(await page.getByRole('button', { name: 'Dismiss' }).evaluate(b => b === document.activeElement));
+  await press('Space');
+  assert.equal(await backup.isVisible(), false);
+  assert.ok(await endSelected());
+  await press('ArrowUp');
+  assert.notEqual(await page.evaluate(() => window.game.focus()), 'run.pause.leave_end_btn');
 } finally {
   await browser?.close();
   await site.close();

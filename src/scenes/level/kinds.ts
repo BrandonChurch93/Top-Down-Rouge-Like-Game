@@ -409,6 +409,8 @@ export interface DrawItem extends BossCues {
   windX: number;
   windY: number;
   windPart: boolean;
+  /** Strength of a rear contact's upper-body pass, never its feet or shadow. */
+  rearReveal?: number | undefined;
   /**
    * kind hazard, a round mark, a ring or a sector whose hazard carries the walls' clip (src/sim/contract/types.ts,
    * Hazard.clip; the lead's mail of Dec 3, 2026, 5:31 PM MT: "The scene cuts the mark's picture at the same

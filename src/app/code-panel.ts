@@ -149,8 +149,8 @@ export function codePanel(action: Action, dismissed: () => void) {
     fileAction.textContent = words('menu.save.export_download');
     fileAction.onclick = () => {
       if (closed) return;
-      message.textContent = words(downloadCampaign(action.copy, panel)
-        ? 'menu.save.export_requested' : 'menu.save.export_unavailable');
+      const filename = downloadCampaign(action.copy, panel);
+      message.textContent = filename ? words('menu.save.export_requested', { filename }) : words('menu.save.export_unavailable');
       note.scrollTop = 0;
     };
   }
