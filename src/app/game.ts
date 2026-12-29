@@ -28,6 +28,7 @@ import { recipeDetail } from '../ui/binders/evolve_fuse_choice';
 import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
+import type { ResumeView } from '../ui/binders/resume_panel';
 import { viewOf as loadoutView, type LoadoutView } from '../ui/binders/loadout';
 import type { StableView } from '../ui/binders/stable';
 import { BODY, PORTRAIT } from '../ui/binders/g2/portraits';
@@ -509,6 +510,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const portrait = id === 'leave_prompt' && state ? landCode(state.meta.level.land) : saved?.land;
       const gear = saved ? [...saved.weapons, ...saved.relics].map(slot => itemAddress(slot.id)) : [];
       kit.menuPicture?.(portrait ? resumeSheet(portrait) : null, gear);
+      if (id === 'resume_panel') retryResumeWeapons();
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
       // A starter purchase stays over Loadout. Keep its shorter menu hold
@@ -1276,6 +1278,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     lastPreview = key;
     kit.retryMenu?.([BODY + mount, PORTRAIT + mount]);
   }
+  function retryResumeWeapons(): void {
+    const run = (core.view() as ResumeView | undefined)?.run;
+    // Main may have failed the same pictures. Retry the displayed slots,
+    // not an original starter that has since evolved or fused.
+    if (run && typeof run !== 'string') void kit.retryEnding?.(run.weapons.map(slot => itemAddress(slot.id)));
+  }
   const onOnline = (): void => {
     retryOnTitle();
     retryMountPreview(true);
@@ -1283,6 +1291,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Rejoin only outstanding frames, without replaying the chest.
     if (chestStarted && core.state()) kit.openingChest?.('live');
     const { id, moment } = core.screen();
+    if (id === 'resume_panel') retryResumeWeapons();
     if (id === 'mount_won' || id === 'campaign_ending' || (id === 'credits' && moment === 'first_viewing')) {
       // Mount Won can still be waiting for its ground, with Victory underneath.
       if (composed && laidAs === screenKey()) void kit.retryEnding?.(asksOf(kit, composed));
