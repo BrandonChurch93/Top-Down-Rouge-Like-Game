@@ -6530,6 +6530,15 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (it.look === 'enemy_la6_ember_wyrm' && fight?.enemyId === e.id && fight.open) {
+        const role = skylordOwn(fight);
+        // A weapon can vent the slab after the flight act was stamped this tick.
+        if (role.phase === 'beat' && role.inter?.part === 'stand') {
+          it.state = 'slabStagger';
+          it.stateSince = role.inter.began;
+          it.until = role.until;
+        }
+      }
       // The Gargoyle's empty claws are on its release key. Don't draw a
       // second stone in the raised grip once the falling item takes over.
       if (released && fight?.enemyId === e.id && it.look === 'enemy_la1_battlement_gargoyle' && it.state === 'tell') {
