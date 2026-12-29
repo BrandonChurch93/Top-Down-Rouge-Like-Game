@@ -2825,6 +2825,13 @@ export class SceneModel {
             s => ids[`rune_stones|stone${s.n}`] === sh.id);
         }
       }
+      // Keep the visible chain on one side through a turn. Change hands
+      // behind the saddle at glove height, where the two chain lines overlap.
+      if (sh.weapon === FLAIL_LOOK && sh.form === 'base' && sh.shape.kind === 'circle' &&
+          state.meta.start.loadout.starter === FLAIL_LOOK) {
+        if ((!follows && !again) || sh.shape.y < state.rider.pos.y - .85 || !seen.flailHand)
+          seen.flailHand = state.rider.facing;
+      }
       if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule') {
         // Only the first arc leaves the mane. A jump may start at a foe right under it.
         const ids = state.build.own['shapeIds'];
@@ -5175,6 +5182,7 @@ export class SceneModel {
     it.mirrorLaunch = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
+    it.flailFacing = undefined;
     it.flailNear = undefined;
     it.hatchetGrip = undefined;
     it.rearReveal = undefined;
@@ -7576,6 +7584,7 @@ export class SceneModel {
       }
       // An evolved pair turns one handle.
       r.flailOrbit ??= Math.atan2(it.y - it.y2, it.x - it.x2);
+      if (it.look === FLAIL_LOOK && it.form === 'base') r.flailFacing = this.shapesSeen.get(it.id)?.flailHand;
     }
     // A live thrust keeps its grip. A cut can overlap a bow draw, but the
     // brief loose must show the same glove we captured for the arrow.
@@ -10170,6 +10179,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  flailHand?: 1 | -1;
   breathReleased?: boolean;
   thread?: WeaponShape['thread'];
   crestArc?: boolean;
