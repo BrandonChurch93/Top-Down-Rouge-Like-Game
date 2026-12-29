@@ -26,7 +26,7 @@ import { ANY } from './sheets/words';
 import { groupsOf, levelAfter, stagesOf } from './sheets/levels';
 import type { Shown, Stages } from './sheets/levels';
 import { ticksOf } from '../sim/contract/ticks';
-import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
+import { ASSETS, EARNED_MOUNTS, FIELD_ANIMATIONS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import {
   installBig, BADGER_PART, CAPTAIN_PART, FOX_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART,
   HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART,
@@ -692,6 +692,11 @@ function stand(pack: string, loaded: LoadedPack): void {
   // first-step Hound queue. Only arrive() makes its frames drawable.
   if (pack === 'la1' && here.groups.has(KEEP_RESCUE) && !has(KEEP_RESCUE))
     queueLive(here, KEEP_RESCUE, true);
+  // The primary field already holds each enemy's painting and look.
+  // These extra poses have no roster lines; request them once per land.
+  if (/^la[2-8]$/.test(pack)) for (const group of FIELD_ANIMATIONS) {
+    if (here.groups.has(group) && !has(group)) queueLive(here, group, true);
+  }
 }
 
 /**
@@ -835,7 +840,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   here.wanted = want;
   const command = want.some(g => COMMAND_BODIES.has(g));
   for (const group of here.groups.keys()) {
-    if (group === KEEP_RESCUE || (group === KEEP_COMMAND && command)) continue;
+    if (group === KEEP_RESCUE || (group === KEEP_COMMAND && command) || FIELD_ANIMATIONS.includes(group)) continue;
     // A body entering a staged fight now belongs to that stage. Join an
     // in-flight load below instead of retaining a second retry clock.
     if (plan) {

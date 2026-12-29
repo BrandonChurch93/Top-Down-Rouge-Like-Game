@@ -320,6 +320,35 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 
 export const EARNED_MOUNTS = 'ride-mounts';
 export const KEEP_RUNS = 'keep-courtyard-runs';
+export const FIELD_ANIMATIONS: readonly string[] = ['field-phases', 'field-strides', 'field-strikes', 'field-boss-open'];
+
+// Only split complete animation sheets. The field part itself (including
+// its portraits and look bindings) stays resident even while a cut loads.
+function fieldAnimations(source: PackJson): PackJson {
+  if (!/^la[2-8]$/.test(source.pack)) return source;
+  const field = 'field-' + source.pack;
+  const grouped = new Set(Object.values(source.groups ?? {}).flatMap(g => g.sheets));
+  const groups = { ...source.groups };
+  const frames = Object.entries(source.frames);
+  const sheets = source.sheets.map((sheet, slot) => {
+    if (sheet.group !== undefined || grouped.has(slot)) return sheet;
+    const group = FIELD_ANIMATIONS.find(name => sheet.file === field + name.slice('field'.length) + '.webp');
+    if (!group || groups[group]) return sheet;
+    let found = false;
+    for (const [key, frame] of frames) {
+      if (frame.sheet !== slot) continue;
+      // Both crops live on the tell they were cut from.
+      if (key === 'field-la3/queen_peat' || key === 'field-la7/lob-cap') continue;
+      if (!key.startsWith(field + '/enemy_' + source.pack + '_') ||
+          !/_(phase[23]|tell|stride|fall|strike|open)$/.test(key)) return sheet;
+      found = true;
+    }
+    if (!found) return sheet;
+    groups[group] = { parts: [], sheets: [slot], memoryBytes: sheet.width * sheet.height * 4 };
+    return { ...sheet, group };
+  });
+  return { ...source, groups, sheets };
+}
 
 // Perimeter art is independent of the fresh Keep enemy staging.
 const perimeterStrip = /^run_(?:top|low|left|right)(?:_foot)?$/;
@@ -379,13 +408,7 @@ function starterPack(source: PackJson): PackJson {
     groups: { ...source.groups, [EARNED_MOUNTS]: { parts: [...parts], sheets: [index], memoryBytes: sheet.width * sheet.height * 4 } } };
 }
 
-/** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
-async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
-  const dir = `${base}${pack}/`;
-  const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
-    if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
-    return answer.json().then(expandFrames).catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
-  });
+function fieldView(source: PackJson): PackJson {
   // The Courtier's open arch uses the flowering braid between the two
   // gateposts, never the closed gate. Share its sheet and release cycle.
   const gate = source.frames['walls-la7/gate'];
@@ -402,7 +425,18 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         wL: glove.wL * 28 / glove.w, hL: glove.hL * 18 / glove.h },
     } : {}),
   } } : source;
-  const json = !starter ? withCuts : source.pack === 'common' ? starterPack(source) : openingKeep(withCuts);
+  return fieldAnimations(withCuts);
+}
+
+/** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
+  const dir = `${base}${pack}/`;
+  const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
+    if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
+    return answer.json().then(expandFrames).catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
+  });
+  const field = fieldView(source);
+  const json = !starter ? field : source.pack === 'common' ? starterPack(source) : openingKeep(field);
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
@@ -936,7 +970,8 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     const most = deviceSide();
     if (most !== null && overSide(json, most)) return;
     // Keep the original manifest as the compressed-byte handoff key.
-    const view = firstKeep ? openingKeep(json) : json;
+    const field = fieldView(json);
+    const view = firstKeep ? openingKeep(field) : field;
     const groups = pick(view);
     const direct = passBytes && typeof createImageBitmap === 'function' && typeof TransformStream === 'function';
     const handoff: Handoff | undefined = direct ? handoffs.get(json) ?? new Map() : undefined;
