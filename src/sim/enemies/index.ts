@@ -758,13 +758,48 @@ function spendHazards(state: State, id: number): void {
   for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === id && h.phase !== 'spent' && h.own['stays'] !== true) h.phase = 'spent';
 }
 
+// A single area strike can retire most of the field. Index dependents lazily
+// in spawn order instead of walking the whole field three times per death.
+// Cleanup replaces the list; births append. Unlinks and removals can only
+// shrink the candidates (checked live below); a new rally invalidates them.
+interface Dependents {
+  tick: number;
+  scanned: number;
+  links: Map<number, Enemy[]>;
+  parts: Map<number, Enemy[]>;
+}
+const byField = new WeakMap<Enemy[], Dependents>();
+function remember(map: Map<number, Enemy[]>, id: number, e: Enemy): void {
+  const group = map.get(id);
+  if (group) group.push(e);
+  else map.set(id, [e]);
+}
+function dependents(state: State): Dependents {
+  const list = state.enemies, tick = state.clock.tick;
+  let index = byField.get(list);
+  if (!index || index.tick !== tick) {
+    index = { tick, scanned: 0, links: new Map(), parts: new Map() };
+    byField.set(list, index);
+  }
+  while (index.scanned < list.length) {
+    const e = list[index.scanned++]!;
+    if (e.owner !== 'enemies') continue;
+    const by = aiOf(e).rallyBy;
+    if (by >= 0) remember(index.links, by, e);
+    if (isPart(e) && e.parent !== undefined) remember(index.parts, e.parent, e);
+  }
+  return index;
+}
+
 /**
  * Snap the links of a rally by the body that laid them (ENEMIES-elites.md l.44: the Captain dies or enters
  * Heavy Cleave Recovery; ENEMIES-behaviours.md l.416: a Banner dies): every link, or with `targets` the
  * links to those bodies alone (a body that leaves a zone).
  */
 function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
-  for (const e of targets ?? state.enemies) {
+  const linked = targets ?? dependents(state).links.get(by);
+  if (!linked) return;
+  for (const e of linked) {
     const ai = aiOf(e);
     if (e.owner === 'enemies' && ai.rallyBy === by) {
       ai.rallyUntil = 0;
@@ -793,7 +828,7 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
 function dies(state: State, ctx: Ctx, e: Enemy, weapon: DataId | null): void {
   const tick = state.clock.tick;
   const linked = (o: Enemy): boolean => o.owner === 'enemies' && !o.gone && o.id !== e.id && aiOf(o).rallyBy === e.id && tick < aiOf(o).rallyUntil;
-  if (state.enemies.some(linked)) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
+  if (dependents(state).links.get(e.id)?.some(linked)) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
   handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
 }
 
@@ -2087,6 +2122,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       return share;
     },
     link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean, pushCap?: number): void {
+      byField.delete(state.enemies);
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
@@ -2590,7 +2626,8 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   // Contract 3A3: a part never outlives the body that holds it (ENEMIES-elites.md l.540, "Killing Chime
   // Caller ... also dissolves the planted staff harmlessly"): it leaves with no kill and no reward.
   if (!isPart(e)) {
-    for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && isPart(o) && o.parent === e.id) enemies.remove(state, ctx, o.id, 'silent');
+    const parts = dependents(state).parts.get(e.id);
+    if (parts) for (const o of parts) if (!o.gone) enemies.remove(state, ctx, o.id, 'silent');
   }
 }
 
