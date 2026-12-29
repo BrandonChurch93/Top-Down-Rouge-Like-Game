@@ -43,8 +43,9 @@ export function frostThroat(it: WorldItem, sink: WorldSink, key: string, x: numb
   sink.add('disc', ...at(u + 1, v - 1), radius * .56, radius * .76, angle, 0xc1f4ff, .83);
   sink.add('diamond', ...at(u + 2, v - 2), radius, radius * 1.22, angle, 0xf2ffff, .94);
 
-  // Three parted bronze scales along the exposed back between the wing roots.
-  // No rear ground mark: only the forward cone is a hazard.
+  // The sac shows the attack; the parted scales show when a mounted blow
+  // can cut it. No rear ground mark: only the forward cone is a hazard.
+  if (!it.breathFlank) return;
   for (let i = -1; i <= 1; i++) {
     const p = at((release ? 169 : 154) + i * 12, (release ? 103 : 89) - i * 4);
     const a = rot + Math.sign(w) * (.4 + i * .14);
