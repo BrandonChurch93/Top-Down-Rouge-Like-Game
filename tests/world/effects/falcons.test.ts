@@ -23,12 +23,12 @@ import falconPart from '../../../assets-src/fx-falcon/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
+import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import {
   EAGLE_BOLT, EAGLE_BOLT_PART, EAGLE_BOLT_SETTING, EAGLE_CUT, EAGLE_FRAME, EAGLE_PART, EAGLE_RIM, EAGLE_STRIKE, FALCONS, FALCON_BOLT, FALCON_CUT, FALCON_FRAME,
   FALCON_HELD_FORM, FALCON_LOOK, FALCON_PART, FALCON_PART_SETTING, FALCON_RIM, FALCON_STRIKE,
 } from '../../../src/world/effects/falcons';
-import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { planShadow } from '../../../src/world/effects/stones';
 import { DIM_IN_MARK, THE_WILD_HUNT } from '../../../src/world/effects/weapons';
@@ -228,13 +228,7 @@ describe('the Storm Falcons in the weapons\' register', () => {
     expect(lay(base({ state: 'tell', until: BORN + 30 }), BORN + 30).order).toEqual([]);
   });
 
-  // ROW O2951 (the lead's wb127 of Dec 13, 2026, 2:25 AM MT, 3: "no stand-in ring round the knight rides into main ahead of his bird. Either the two
-  // heads ride in one round, or the armed shape of this weapon stays undrawn until his picture is in; the owner of the file that draws says which").
-  // The weapons builder's shape as he says it (his mails of Dec 13, 2026, 2:26 and 2:31 AM MT): for each falcon not in a dive a circle of the strike's
-  // radius at its perch, in the phase `armed`, `from` the tick it joined or came back, `until` the tick it is said on, the word `perch <n> of <count>`;
-  // the Wild Hunt lays the same. Until the circling bird is painted that circle lays NOTHING: before this test it was drawn as the STRIKE (and on the
-  // tick its `until` is its `from`, as the Eagles' lightning), at the perch, on every tick of the wait.
-  it('A BIRD THAT WAITS LAYS NOTHING YET: the circle in the phase `armed` is neither a strike nor the lightning, with its word and without, base and evolved, on its first tick, through its wait and after the rules let it go; the Wild Hunt\'s the same', () => {
+  it('draws one waiting bird and its rim per live perch, never a strike or lightning', () => {
     const ORBIT = settingNumber('w_falcons_orbit_L');
     const waits = (over: Partial<WorldItem> = {}): WorldItem => base({ state: 'armed', what: 'perch 0 of 2', x: KNIGHT.x + ORBIT, y: KNIGHT.y, stateSince: BORN, until: BORN + 30, ...over });
     const held = line().forms![FALCON_HELD_FORM]!;
@@ -242,9 +236,15 @@ describe('the Storm Falcons in the weapons\' register', () => {
     if (!hunt) throw new Error('no line for the Wild Hunt');
     for (const form of ['base', 'evolved'] as const) for (const what of ['perch 0 of 2', undefined]) for (const now of [BORN, BORN + 12, BORN + 30]) {
       const it = waits({ form, what, until: now });
-      expect(lay(it, now).order).toEqual([]);
+      const expected = !what ? [] : form === 'evolved' ? [EAGLE_RIM, EAGLE_FRAME] : [FALCON_RIM, FALCON_FRAME];
+      const waiting = lay(it, now);
+      expect(waiting.order).toEqual(expected);
+      if (what) {
+        expect(waiting.pics[1]!.x).toBeCloseTo(it.x);
+        expect(waiting.pics[1]!.y).toBeCloseTo(it.y - HEIGHT * FALCONS.low);
+      }
       const b = sink(now); held(it, b.sink);
-      expect(b.laid.order).toEqual([]);
+      expect(b.laid.order).toEqual(expected);
       const h = sink(now); hunt.painter({ ...it, look: THE_WILD_HUNT }, h.sink);
       expect(h.laid.order).toEqual([]);
     }
