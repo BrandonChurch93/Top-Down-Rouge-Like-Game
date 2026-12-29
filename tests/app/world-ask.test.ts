@@ -39,6 +39,35 @@ function fake(listed: boolean, loads: readonly boolean[]) {
 }
 
 describe('R119: the land asked for at the press', () => {
+  it('a cancelled earned-mount entry cannot hold or replace the next entry for the same save', async () => {
+    const start = firstRideStart();
+    start.level = 'LA2.1';
+    start.loadout.mount = 'mount_giant_boar';
+    let finish!: (stood: boolean) => void;
+    const stalled = new Promise<boolean>(resolve => { finish = resolve; });
+    const calls: string[] = [];
+    const world = new WorldBoot(() => ({
+      ready: Promise.resolve(true),
+      enter(level) {
+        calls.push('enter ' + level);
+        return calls.length === 1 ? stalled : Promise.resolve(true);
+      },
+      cancelPending(level) { calls.push('cancel ' + level); },
+      leave(level) { calls.push('leave ' + level); },
+      faults: () => [],
+    }));
+    world.card(() => {}, true);
+    const resume = () => world.ask(start.level, undefined, false, start);
+    const abandoned = resume();
+    world.cancelPending(start.level);
+    const recovered = resume();
+    expect(calls).toEqual(['enter LA2.1', 'cancel LA2.1', 'enter LA2.1']);
+    expect(await recovered).toBe(true);
+    finish(false);
+    expect(await abandoned).toBe(false);
+    expect(world.report()).toMatchObject({ level: start.level, entering: false, painted: true });
+  });
+
   it('a pack that stands at the first asking: asked once, and the level\'s own begin after it loads nothing again', async () => {
     const door = fake(true, [true]);
     const world = new WorldBoot(door.install);
