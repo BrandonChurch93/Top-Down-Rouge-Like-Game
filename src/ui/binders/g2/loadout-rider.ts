@@ -157,9 +157,10 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   if (!body || !seat || !size || !preview.box || index < 0) return;
   const head = armour ?? body;
   const marshal = armour === 'armour_crowned_marshal';
-  const hood = armour === 'armour_gravewarden';
+  // CO9-2's low sallet, like the Gravewarden hood, has no trailing plume.
+  const plumeless = armour === 'armour_gravewarden' || armour === 'armour_winged_lancer';
   const earned = mount !== 'mount_destrier' && !stage;
-  if (earned && (marshal || hood)) preview.hidePlume = true;
+  if (earned && (marshal || plumeless)) preview.hidePlume = true;
   else delete preview.hidePlume;
   if (earned && marshal) preview.marshalCape = true;
   else delete preview.marshalCape;
