@@ -4,7 +4,8 @@
 // No generated forms, extra loads, replacement receipt or new hit handlers.
 import type { State } from '../sim/contract/index';
 import type { RunUiFacts } from './run-moments';
-import { declineSecond, measuredUnitOpening, secondOffer, secondOpeningRoom, secondRoom } from './second-window';
+import { declineSecond, heldChoice, measuredUnitOpening, rememberSecond, secondOffer, secondOpeningRoom, secondRoom } from './second-window';
+import { arcadePickCue } from './binders/g2/hand-flight';
 import { settingNumber } from '../data/index';
 import { views } from '../data/views';
 import styles from '../data/ui/styles.json';
@@ -16,10 +17,10 @@ import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-han
 import { captureHandFaces } from './binders/g2/hand-face';
 import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
 import type { boundHandFrame } from './bound';
-import { layPaint, laySidewaysPips, MUTATION_TAG } from './binders/level_up';
+import { layPaint, laySidewaysPips, MUTATION_TAG, projectHandFrame } from './binders/level_up';
 import { CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
-import { HAND_STANDARD } from './flow';
+import { HAND_STANDARD, runScreen } from './flow';
 import { HAND_DEPTHS } from './hand-moment';
 import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
@@ -126,8 +127,10 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
 
 function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, inspecting: boolean): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
-  need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
-    && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
+  const mutation = o.mount ? [MUTATION_TAG] : [];
+  const tagsDue = o.card.held ? [...mutation, 'run.card.badge_held'] : ['run.card.badge_new', ...mutation];
+  need(id && o.card.isNew && o.card.rank === 1 && !o.told.ready && o.partner
+    && o.partners.length && same(o.badges, tagsDue),
   'outside new offer');
   const band = Math.max(...['card.frame.default', 'card.frame.gold'].map(part =>
     frameIn(COMMITTED, part, host.slice_pt)?.band ?? Infinity));
@@ -261,15 +264,17 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
   const told = toolTold(state, hand), amount = Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share')));
   const tools = order.map((id, i): E => {
     const name = 'tool ' + id, skip = id === 'skip';
-    need(told[id] === 'ready' && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
+    const spent = told[id] === 'used';
+    need((spent || told[id] === 'ready') && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
     const mark = text(skip ? { ...key('run.card.tool_skip_xp'), vars: { xp: amount }, part: 'badge.count.wide' }
       : { name: name + ' count', text: String(state.charges[id]), part: 'badge.count' },
     skip ? 'number_gold' : 'number', t.figure_pt, [skip ? r - xpWidth / 2 : offset, 0, skip ? xpWidth : badge, badge]);
     rows(mark, file);
-    return { name, kind: 'tool', role: 'secondary', box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
+    return { name, kind: 'tool', role: 'secondary', ...(spent ? { state: 'dimmed' } : {}),
+      box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
       countTop, d, riseOfCount + d], children: [
-      { name: name + ' rim', part: 'button.round.' + (skip ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
-      { name: name + ' icon', icon: 'icon.tool.' + id + (skip ? '.light' : ''), icon_h: side,
+      { name: name + ' rim', part: 'button.round.' + (skip || spent ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
+      { name: name + ' icon', icon: 'icon.tool.' + id + (skip || spent ? '.light' : ''), icon_h: side,
         box: [r - side / 2, badge + clear, side, side] },
       mark,
     ] };
@@ -361,7 +366,8 @@ export function openingTransept(source: LayoutFile, ordinary: LayoutFile, state:
     return ordinary;
   try {
     const room = secondOpeningRoom(ui, state, source);
-    if (!room || source === ordinary || sibling(HAND_STANDARD.moment) !== source) return ordinary;
+    const moment = runScreen(state, ui).moment;
+    if (!room || !moment || source === ordinary || sibling(moment) !== source) return ordinary;
     const posed = settle(source, ordinary, state, ui, room, flashing, project);
     if (room.pxPerUnit === 1) measuredUnitOpening(ui);
     return posed;
@@ -372,11 +378,33 @@ export function openingTransept(source: LayoutFile, ordinary: LayoutFile, state:
 
 export function secondTransept(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts,
     sibling: (moment: string) => LayoutFile | null, view: unknown, flashing?: string): LayoutFile {
+  const m = ui.handMoment;
+  if (m?.name === 'choice' && m.chosen != null && flashing !== undefined && view === undefined) {
+    const held = heldChoice(ui, state, source);
+    if (!held) return ordinary;
+    const hud = loadedLayout('hud', 'hud_wave', family, 100);
+    const roots = held.rest.elements.filter(e => e.part !== 'plate.lesson');
+    const gear = roots.filter(e => /^(weapon|relic) slot /.test(e.name));
+    const row = handCards(roots)[m.chosen], item = m.before?.[m.chosen]?.item;
+    const art = row?.children?.filter(e => e.picture && itemOf(e.picture) === item);
+    const cue = hud && row && arcadePickCue(m, state, held.layout, gear, { ...row, children: art }, hud);
+    if (!cue) return ordinary;
+    const elements = projectHandFrame(roots, m, { steady: flashing !== views.hitFlashMostPerS.order[0], separateFlight: true });
+    return { ...ordinary, elements: [...elements.map(e => {
+      if (e.role === 'row' || e.kind === 'tool') return { ...e, role: 'read' };
+      if (e.dim === 'play') return { ...e, light: m.parts.field };
+      if (e.name === 'head plate' || e.name === 'head pill') return { ...e, opacity: m.stage.words?.light ?? 0 };
+      return e;
+    }), ...cue] };
+  }
   const room = secondRoom(ui, state, source, view, flashing);
   if (!room) return ordinary;
   try {
-    need(source !== ordinary && sibling(HAND_STANDARD.moment) === source, 'foreign source');
-    return settle(source, ordinary, state, ui, room);
+    const moment = runScreen(state, ui).moment;
+    need(moment && source !== ordinary && sibling(moment) === source, 'foreign source');
+    const rest = settle(source, ordinary, state, ui, room);
+    rememberSecond(ui, rest);
+    return rest;
   } catch {
     // Never change lanes on a later press once this visit stood ordinary.
     declineSecond(ui);
