@@ -94,8 +94,36 @@ function giantHook(item: WorldItem, now: number, w: number, h: number, rot: numb
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 4, points } };
 }
 
+// EN18-2 standing cut: keep the hind pads planted and move the ruff,
+// muzzle and leading paw together. The body already travels with the sim.
+function stalkerSpring(item: WorldItem, now: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { stateSince, until } = item;
+  if (item.card !== 'Giant Cut-in, inherited giant Pack Flanker move' ||
+      (item.state !== 'tell' && item.state !== 'strike') || item.deadAt !== undefined || item.pale !== undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      stateSince === undefined || until === undefined ||
+      now < stateSince || now >= until) return;
+  const t = (now - stateSince) / (until - stateSince);
+  const tell = item.state === 'tell';
+  const reach = tell ? -.13*ease(1.5*t) : .17 - .12*ease(3*t - 2);
+  const low = tell ? .09*ease(3*t) : .08*ease(3*t - 2);
+  const c = Math.cos(rot), s = Math.sin(rot), height = Math.abs(w)*95/192;
+  const xs = [0, 66, 115, 150, 184, 192];
+  const points = [0, 55, 95].flatMap(y => xs.map(x => {
+    const u = x/192, v = y/95, front = ease((x - 66)/84);
+    // Undo the whole-body pitch so an uphill launch doesn't tip the nose down.
+    const dx = (u - .5)*w + height*front*reach*Math.cos(item.angle);
+    const dy = height*(v - 1 + front*(reach*Math.sin(item.angle) + low));
+    return { u, v, du: (c*dx + s*dy)/w - (u - .5), dv: (c*dy - s*dx)/h - (v - 1) };
+  }));
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: xs.length, points } };
+}
+
 export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look === 'enemy_la5_giant_snow_stalker' && item.form === 'giant' &&
+      key === 'field-la5/enemy_la5_snow_stalker' && sink.now !== undefined && w && h)
+    return stalkerSpring(item, sink.now, w, h, rot);
   if (item.look === 'enemy_la5_giant_frost_draugr' && item.form === 'giant' &&
       key === 'field-la5/enemy_la5_frost_draugr' && sink.now !== undefined && w && h)
     return giantHook(item, sink.now, w, h, rot);
