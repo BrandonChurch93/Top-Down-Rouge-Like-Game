@@ -91,7 +91,12 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
       if (y < (height-126)/2 + (x < 48 ? 50 : 45)) finish = edging;
     }
     if (gold) shade(data, i, !mounted && edging ? edging[1] : finish[1], (r + g) / 2);
-    else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) shade(data, i, finish[0], g);
+    else if (Math.max(r, g, b) - Math.min(r, g, b) < 42 && g > 28) {
+      // CO13-5 reflects charcoal, not white steel. Compress only the
+      // highlight above the material midtone; the amber seams stay bright.
+      const ember = finish === dyes.dye_obsidian_ember;
+      shade(data, i, finish[0], ember && g > 165 ? 165 + (g - 165) / 5 : g);
+    }
   }
 }
 
