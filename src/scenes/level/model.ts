@@ -5854,7 +5854,9 @@ export class SceneModel {
     // ground danger mark under them reads"): over the danger marks, as that line has them, and under the
     // gems, the gold, the pickups and the chests, which nothing of the knight's should veil. To undo: move
     // this one call.
+    const groundStart = this.used;
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.ground);
+    const groundEnd = this.used;
 
     // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
@@ -7180,6 +7182,15 @@ export class SceneModel {
     // of a take over them, so that a take's small glint is not lost under a wave as wide as the pulse.
     // To undo: the two lines change places.
     const underKnight = this.used;
+    // Blightborn's smoke stays on the floor. Carry only its threads over
+    // intervening bodies, using the same interpolated recipients and clock.
+    for (let i = groundStart; i < groundEnd; i++) {
+      const puff = this.pool[i]!;
+      if (puff.look !== 'mutation_blight' || !puff.cast?.length) continue;
+      Object.assign(this.item('shape', puff.id, puff.x, puff.y, puff.size), puff,
+        { state: 'rotLinks', noCap: true });
+      puff.cast = undefined;
+    }
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.underKnight);
     const endOfWeapons = this.used;
     // The fallback of the lead's fx57 (b) (kinds.ts, SPARKS_LIE.underKnight; nothing of the game sets it): the
