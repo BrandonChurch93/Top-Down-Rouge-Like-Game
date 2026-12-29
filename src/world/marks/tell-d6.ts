@@ -1,7 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, diskShare, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
+
+const fitting = 'field-la4/enemy_la4_pharaoh_of_dust_strike';
 
 /** The Two Sand Glasses: near (including a solo lock) fills from the centre.
  * The second glass fills from the rim, with a fixed inward notch at noon. */
@@ -36,6 +41,19 @@ export function glassesTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     const cy = y - outer + depth * 0.75;
     sink.add('tri', x, cy, depth, depth, Math.PI / 2, n.edge, 1);
     sink.add('tri', x, cy - depth * 0.06, depth * 0.56, depth * 0.56, Math.PI / 2, n.palette.bright, 1);
+    // Seat the far glass's mirrored bronze collar across the broad end
+    // of the notch, leaving the inward point and the ring clock exposed.
+    const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+    const art = out.part && frameInfo(fitting);
+    if (out.part && art?.w === 285 && art.h === 320) {
+      const mid = cy - depth * .34, hw = depth * .29, hh = depth * .10;
+      const rider = sink.riderBox?.();
+      if ((!rider || x + hw < rider.x0 || x - hw > rider.x1 || mid + hh < rider.y0 || mid - hh > rider.y1) &&
+          !cutting(sink, x, mid, Math.hypot(hw, hh))) {
+        out.part(fitting, x, mid, -2*hw*art.w/47, 2*hh*art.h/26, 0, 0xffffff, 1,
+          66.5/art.w, 118/art.h, false, x-hw, mid-hh, x+hw, mid+hh);
+      }
+    }
   }
   return true;
 }
