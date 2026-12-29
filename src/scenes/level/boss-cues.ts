@@ -11,6 +11,7 @@ import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
 import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
+import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/boss/skylord-la2';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
 import { lookFor } from '../../world/index';
 import { listAcidBackwash } from '../../world/acid-backwash';
@@ -125,6 +126,22 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
         it.facing = Math.cos(h.shape.dir) < 0 ? -1 : 1;
         it.hungChain = 'lance';
       }
+    }
+  }
+  if (it.look === 'enemy_la2_hollowmoon_owl' && fight.enemyId === e.id && fight.own[BARE_WING_VOLLEY_KEY]) {
+    const role = skylordOwn(fight), beat = role.inter;
+    // The second perch is vulnerable even while the six quills are winding up.
+    // Follow their locked fan, not the rider crossing the Owl's facing line.
+    if (role.phase === 'beat' && beat?.name === BARE_WING_VOLLEY &&
+        (beat.part === 'tell' || beat.part === 'strike' || beat.part === 'recovery')) {
+      it.card = BARE_WING_VOLLEY;
+      it.state = beat.part;
+      it.stateSince = role.from;
+      it.until = role.until;
+      const owl = volleyOwn(fight);
+      it.angle = owl.face;
+      it.arc = beat.part === 'recovery' ? -owl.stripped * Math.PI / 2 : 0;
+      it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
     }
   }
   if (it.card === 'S4' && fight.own.skylord) {

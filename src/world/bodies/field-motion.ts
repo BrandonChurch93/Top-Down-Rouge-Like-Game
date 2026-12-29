@@ -264,7 +264,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const dread = !forge && item.form === 'boss' && item.picture === 2 && !lord;
   // A Breaker's wallStun and a Runner's shied can both be real openings.
   // The fight's flag, not the pose name or the recovery timer, decides.
-  const openBoss = boss && !lord && !figure && (!dead || item.state === undefined) && !air &&
+  // Perch vulnerability must not hide the Owl's folded tell or wing snap.
+  const volley = item.look === 'enemy_la2_hollowmoon_owl' && item.card === 'Bare-Wing Volley' &&
+    (item.state === 'tell' || item.state === 'strike');
+  const openBoss = !volley && boss && !lord && !figure && (!dead || item.state === undefined) && !air &&
     (item.flags & FLAG.open) !== 0 && !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
     item.state !== 'dying' && item.state !== 'break';
   const openLord = lord && !figure && !dead && (item.flags & FLAG.open) !== 0 &&
