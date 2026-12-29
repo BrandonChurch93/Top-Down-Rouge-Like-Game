@@ -1,19 +1,61 @@
 import { expect, it } from 'vitest';
 import { createSaves, exportCode, keysOf, newAccount, readSaveRules, slot, webDoor, type WebStore } from '../../../src/app/save/index';
+import { newRide } from './kit';
 
 function browser(readable = false) {
   const kept = new Map<string, string>();
-  const web: WebStore = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => { kept.set(k, v); }, removeItem: k => { kept.delete(k); } };
+  let fail: string | undefined;
+  const web: WebStore = {
+    getItem(k) {
+      if (k === fail) throw new Error('Lost storage access');
+      return kept.get(k) ?? null;
+    },
+    setItem: (k, v) => { kept.set(k, v); },
+    removeItem: k => { kept.delete(k); },
+  };
   let blocked = true;
   const deny = () => { throw new Error('Storage is read-only'); };
   const readOnly: WebStore = { getItem: web.getItem, setItem: deny, removeItem: deny };
   const door = webDoor(() => !blocked ? web : readable ? readOnly : null, 'test.');
-  return { kept, store: webDoor(web, 'test.'), saves: createSaves({ door }), allow: () => { blocked = false; } };
+  return {
+    kept, store: webDoor(web, 'test.'), saves: createSaves({ door }),
+    failRead: (key: string) => { fail = 'test.' + key; },
+    allow: () => { blocked = false; fail = undefined; },
+  };
 }
 
 const rules = readSaveRules();
 const wallet = (gold: number) => ({ ...newAccount(rules), gold });
 const imported = exportCode(wallet(77), rules);
+
+it.each(['device', keysOf('run')[1]!])('keeps a temporary ride if Load saved fails reading %s', async key => {
+  const { kept, store, saves, allow, failRead } = browser(true);
+  await saves.open();
+  await saves.confirmImport(imported);
+  expect((await saves.beginRun(newRide().saved())).saved).toBe(false);
+  const temporary = saves.exportCode();
+  await slot(store, 'account').write(JSON.stringify({ account: wallet(123), active_run: null }), null);
+  const untouched = new Map(kept);
+  allow();
+  expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+
+  failRead(key);
+  expect(await saves.open()).toMatchObject({ local: 'unreachable', status: 'cannotSave' });
+  expect(saves.changed()).toBe(true);
+  expect(saves.exportCode()).toBe(temporary);
+  expect(saves.hasRun()).toBe(true);
+  expect(saves.hasPendingWrites()).toBe(true);
+  expect(await saves.retry()).toEqual({ saved: false, why: 'moved' });
+  expect(kept).toEqual(untouched);
+
+  allow();
+  expect(await saves.open()).toMatchObject({ local: 'loaded', status: 'saved' });
+  expect(saves.changed()).toBe(false);
+  expect(saves.account().gold).toBe(123);
+  expect(saves.hasRun()).toBe(false);
+  expect(saves.hasPendingWrites()).toBe(false);
+  expect(kept).toEqual(untouched);
+});
 
 it.each(['new', 'damaged', 'named', 'same count', 'before next autosave'])(
   'keeps both wallets when readable storage changes while writes are blocked: %s',

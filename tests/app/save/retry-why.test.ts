@@ -293,6 +293,61 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     expect((await saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
   });
 
+  it('Load saved releases its claim on a late read failure without writing the paused ride on hide', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const waiting = barrier();
+    const read = door.read;
+    let interrupt = false;
+    let readingProfile = false;
+    door.read = async key => {
+      if (interrupt && key === 'device') readingProfile = true;
+      if (interrupt && readingProfile && key.startsWith('run.')) {
+        await waiting.wait();
+        throw new Error('The last record is unavailable');
+      }
+      return read(key);
+    };
+    const page = await openPage(door, web.tab());
+    await page.saves.changeAccount(draft => { draft.gold = 11; });
+    await page.begin();
+    const temporary = page.saves.exportCode();
+    const other = await openPage(store.door(), web.tab());
+    await other.saves.changeAccount(draft => { draft.gold = 22; });
+    const saved = await other.saves.beginRun(newRide(54).saved());
+    expect(saved.saved).toBe(true);
+    other.tab.end();
+    door.failWrites = false;
+    expect(await page.saves.retry()).toEqual({ saved: false, why: 'moved' });
+
+    interrupt = true;
+    const opening = page.saves.open();
+    await waiting.untilEntered(opening);
+    const holder = web.holder();
+    const during = page.saves.exportCode();
+    const atClaim = whole(store.kept);
+    const hide = page.saves.leave(page.sim!.saved(), 'background');
+    await turn();
+    waiting.release();
+    expect(await opening).toMatchObject({ local: 'unreachable', status: 'cannotSave' });
+    expect(await hide).toEqual({ saved: false });
+    expect(holder).not.toBeNull();
+    expect(during).toBe(temporary);
+    expect(web.holder()).toBeNull();
+    expect(whole(store.kept)).toEqual(atClaim);
+    expect(page.saves.changed()).toBe(true);
+    expect(page.saves.exportCode()).toBe(temporary);
+    expect(page.saves.hasRun()).toBe(true);
+    expect(page.events).toEqual([]);
+
+    interrupt = false;
+    expect(await page.saves.open()).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready', runId: saved.runId } });
+    expect(page.saves.account().gold).toBe(22);
+    expect(page.saves.changed()).toBe(false);
+  });
+
   it('moved: another page had the profile while this one was blocked, changed the wallet and is gone', async () => {
     const store = lastingStore();
     const web = browser();
