@@ -323,8 +323,12 @@ export const iceCluster: WorldPainter = (item, sink) => {
   // layer to the same transparency as a single passable cluster.
   const alpha = item.state !== RAISED.passing ? 1 : 1 - .65 ** (1 / (item.passingClusters ?? 1));
   const base = 'props-la5/small';
-  if (frameInfo(base)) sink.picture(base, item.x, item.y, width, width * 0.55, 0, WHITE, alpha, 0.5, 0.5);
-  sink.picture(ice, item.x, item.y + width * 0.16, width, width * frame.h / frame.w, 0,
+  // Tall tips used to cover the rideable gap above a fresh cluster.
+  // Seat the rock at the near edge and keep the tips inside the far edge.
+  const foot = item.y + item.size;
+  const height = Math.min(width * frame.h / frame.w, width * 0.9);
+  if (frameInfo(base)) sink.picture(base, item.x, foot, width, width * 0.55, 0, WHITE, alpha, 0.5, 1);
+  sink.picture(ice, item.x, foot - width * 0.1, width, height, 0,
     item.value === 1 ? 0x45ffff : WHITE, alpha, 0.5, 1);
 };
 
