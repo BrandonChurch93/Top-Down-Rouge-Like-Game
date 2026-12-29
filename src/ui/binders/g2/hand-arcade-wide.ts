@@ -76,7 +76,7 @@ function measure(file: LayoutFile, e: El) {
 // two wings the item and its partner/effect; the unbroken second rail has
 // room for the earned advance. Never shorten the type or edit a face.
 function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
-  from: number, to: number, split?: Box) {
+  from: number, to: number, split?: Box, focused?: number) {
   const { size, scales, line_height } = model;
   const font = { size, scales, line_height, style: 'small' };
   const line = (l: Line): El => ({ ...font, name: l.key, text_key: l.key, vars: { ...l.vars } });
@@ -127,6 +127,7 @@ function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
     return at({ ...ground, role: 'read', name, children: [edge, ...words] }, x, from, span, tall);
   }
   return faces.map((face, i) => {
+    if (focused !== undefined && i !== focused) return [];
     const { item } = face.card;
     need(item && rows[i].name === 'card ' + item);
     const name = { ...font, name: 'reading ' + item, name_id: item };
@@ -459,7 +460,7 @@ export function arcadeDeparture(file: LayoutFile, source: LayoutFile, state: Sta
 // hand. Each face earns its own caption fit; the rack is independent.
 export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
   const hand = state.run.overlay, frame = ui.handMoment;
-  if (!ui.lesson || hand?.kind !== 'hand' || !state.stats.cards || hand.banishAsk !== null || ui.handOpen != null
+  if (!ui.lesson || hand?.kind !== 'hand' || hand.handNo <= 1 || hand.banishAsk !== null || ui.handOpen != null
       || source.screen_id !== HAND_STANDARD.id || state.run.pause || state.run.frozen || state.run.end
       || (frame && frame.name !== 'entrance' && frame.name !== 'rest')) return null;
   const room = LiveLesson.geometry(ui.lesson, state, ui);
@@ -502,7 +503,25 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
         elements.splice(elements.indexOf(panel), 1, ...gear);
     }
   }
-  return elements.some((e, i) => e !== file.elements[i]) ? { ...file, elements } : null;
+  const focus = ui.handFocus;
+  if (frame?.name === 'rest' && focus && 'card' in focus && !ui.handDetail && ui.handMode === 'pick'
+      && !elements.some(e => e.name === 'detail strip') && !platesOf(elements).length) {
+    // The stock computer form has no detail host. Measure the actual free
+    // rail, independently of the opening lessons and the other cards' text.
+    try {
+      const rows = handCards(elements).map(box);
+      need(rows[focus.card]);
+      const body = one((box(handCards(source.elements)[0]).children ?? []).filter(e => e.name.endsWith(' stat 1')));
+      const from = Math.max(...rows.map(foot)) + ring;
+      const to = Math.min(...elements.filter(e => lit(e) && e.kind === 'tool').map(e => box(e).box[1])) - gap;
+      need(to <= height && from >= 0);
+      const strip = readings(file, state, rows, body, from, to, undefined, focus.card)[focus.card];
+      if (strip && !elements.slice(dim + 1).some(e => lit(e) && underLesson([e], strip, e))) elements.push(...strip);
+    } catch (error) {
+      if (error !== miss) throw error;
+    }
+  }
+  return elements.length !== file.elements.length || elements.some((e, i) => e !== file.elements[i]) ? { ...file, elements } : null;
 }
 
 // A compact first deal can show the name on the card but lose the effect
