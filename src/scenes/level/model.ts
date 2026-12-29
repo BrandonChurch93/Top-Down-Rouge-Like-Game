@@ -4962,6 +4962,7 @@ export class SceneModel {
     it.thornTie = undefined;
     it.thornSnap = undefined;
     it.plantedStilts = undefined;
+    it.pillarImpact = undefined;
     it.rackVent = undefined;
     it.armourBreak = undefined;
     it.khanDisc = undefined;
@@ -6917,6 +6918,15 @@ export class SceneModel {
           const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
           it.angle = Math.atan2(y1 - y0, x1 - x0);
           if (x1 !== x0) it.facing = x1 < x0 ? -1 : 1;
+        }
+      }
+      // A pillar can catch the Ogre's shoulder while the lane centre misses it.
+      if (it.look === 'enemy_la1_siege_breaker_ogre' && it.state === 'wallStun' && fight?.enemyId === e.id) {
+        const { x, y } = e.pos;
+        const pillar = solidsOf(state).find(p => p.class === 'pillar' && solidGap(p.shape, x, y, e.radius) <= 1e-7);
+        if (pillar) {
+          const n = solidNormal(pillar.shape, x, y);
+          it.pillarImpact = { x: x - n.x * e.radius, y: y - n.y * e.radius };
         }
       }
       // The boots move with B016, not two steps after the opening starts.

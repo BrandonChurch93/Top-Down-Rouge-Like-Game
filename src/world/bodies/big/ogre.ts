@@ -96,7 +96,8 @@ function wallImpact(frames: FrameBook, stun: Clip): Behind {
     if (age < 0 || age >= stun.ticks) return;
     const burst = age / (stun.starts[2]! / 2);
     if (burst < 1) {
-      const x = item.x + item.size * Math.cos(item.angle), y = item.y + item.size * Math.sin(item.angle);
+      const x = item.pillarImpact?.x ?? item.x + item.size * Math.cos(item.angle);
+      const y = item.pillarImpact?.y ?? item.y + item.size * Math.sin(item.angle);
       const t = calm ? .35 : burst;
       for (let i = 0; i < 6; i++) {
         const key = 'fx-keg/splinter-' + (i + 1), chip = frames(key);
