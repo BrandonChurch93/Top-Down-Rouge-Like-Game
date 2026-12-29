@@ -5,6 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust as diveDust } from './dive-la7';
+import { rocChickLanding } from './dive-la4';
 import { lancerDust } from './ram-field';
 import { drakeLanding } from './dive-la6';
 import { wyvernDrop } from './dive-la5';
@@ -802,6 +803,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     lancerDust(item, sink, phase);
   if (active && item.form === 'regular' && item.look === 'enemy_la6_ash_drake')
     drakeLanding(item, sink, elapsed, duration);
+  if (item.look === 'enemy_la4_desert_roc_chick' && targetable && (regular || recruit))
+    rocChickLanding(item, sink, elapsed, duration);
   // A hit can spend the landing disk before paint. Both fliers share the
   // Dive clock, so the flat flash follows touchdown, not the ring's lifetime.
   if ((item.look === 'enemy_la7_gorget_moth' || item.look === 'enemy_la8_winged_sentinel') &&
