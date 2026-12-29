@@ -109,9 +109,11 @@ const LATER_FX = new Set([
   'fx-mire', 'fx-eagle', 'fx-eaglebolt', 'fx-falcon', 'fx-glaive',
   'fx-hatchet', 'fx-maw', 'fx-snare', 'fx-stone',
 ]);
-// LA1.1's first appearances (elite slots and fights), not sheet numbers.
+// LA1.1 starts with Boar Raiders alone. Stream the Pack Flanker for
+// the 1:00 lesson before the first 1:30 elite, then the later fights.
 // Never hold back an unknown group or wait until a timer to start fetching.
 const LATER_KEEP = [
+  'body-la1-gargoyle-hound',
   'body-la1-ironclad-captain', 'body-la1-boar-raider-elite',
   'body-la1-giant-boar-raider', 'body-la1-gargoyle-hound-elite', 'body-la1-siege-breaker-ogre',
 ];
