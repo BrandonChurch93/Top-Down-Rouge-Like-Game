@@ -370,7 +370,7 @@ export const bind: Binder = mapBannered(pointed(headed(walleted(laid))));
 export const ENTER = 'menu.map.enter';
 
 /**
- * The view of an account. The knight stands on the land last ridden where a run is settled, else where it
+ * The view of an account. The knight stands on the land last ridden even before settlement, else where it
  * stood, else on the land of the first ride; the land picked and the fog lifting are the screen's own and
  * are kept from the view before (the app names the land whose fog lifts when it opens the map after a lord's fall).
  */
