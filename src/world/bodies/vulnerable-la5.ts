@@ -7,6 +7,42 @@ function ease(t: number): number {
   return p*p*(3 - 2*p);
 }
 
+// Both tiers use the same lowered 294 x 320 bow. The ordinary reload
+// keeps its string; only the rebound stand pulls two loose ends together.
+export function mendFrostbow(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  const { stateSince: start, until: end } = item, now = sink.now;
+  if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
+  const t = (now-start)/(end-start);
+  const quiet = item.flags & FLAG.reduceMotion;
+  const pull = quiet ? 0 : ease((t-.48)/.52);
+  const snap = quiet ? 0 : 1-ease(t/.21);
+  const ink = 0x101925, ice = 0x9be8ff;
+  function point(col: number, row: number) {
+    const u = (col/294-.5)*w, v = (row/320-1)*h;
+    const k = bend && bend.from !== bend.to ? Math.min(1, Math.max(0, (v-bend.from)/(bend.to-bend.from))) : 0;
+    return { x: x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0),
+      y: y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0) };
+  }
+  function cord(a: ReturnType<typeof point>, b: ReturnType<typeof point>, width: number, colour: number) {
+    const dx = b.x-a.x, dy = b.y-a.y;
+    sink.add('box', (a.x+b.x)/2, (a.y+b.y)/2, Math.hypot(dx,dy), width*h, Math.atan2(dy,dx), colour, alpha);
+  }
+  const hand = point(155,192);
+  for (const side of [-1, 1]) {
+    const horn = side < 0 ? point(57,195) : point(269,189);
+    const kink = point(155+side*65, 192-side*2-(1-pull)*(25+snap*16));
+    const end = point(155+side*(1-pull)*(40+snap*16), 192-(1-pull)*(15+snap*17));
+    cord(horn,hand,.019,ink);
+    for (const [width, colour] of [[.036,ink],[.017,ice]] as const) {
+      cord(horn,kink,width,colour);
+      cord(kink,end,width,colour);
+    }
+    sink.add('diamond', end.x, end.y, .087*h, .066*h, rot, ink, alpha);
+    sink.add('diamond', end.x, end.y, .058*h, .038*h, rot, 0xeaffff, alpha);
+  }
+}
+
 export function vulnerableLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, stateSince: start, until: end } = item, now = sink.now;
