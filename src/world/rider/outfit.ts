@@ -1,6 +1,6 @@
 import { CanvasSource, ImageSource, Texture } from 'pixi.js';
 import { textureImage } from '../../core/texture-image';
-import { outfitSource } from './outfit-source';
+import { mountedSource, outfitSource } from './outfit-source';
 import { splitLance } from './lance-cut';
 import { dropStarter, loadDrop } from './fall-weapon';
 import { frame } from '../index';
@@ -113,6 +113,7 @@ function finishMetal(image: ImageData, palette: Finish, mounted: boolean, edging
 // lighting pass. Neither the atlas nor the stored simulation is modified.
 export class RiderOutfit {
   private readonly items = new Map<string, { image: HTMLImageElement; texture?: Texture }>();
+  private readonly restored = new WeakMap<HTMLCanvasElement, Texture>();
   private starter: string | undefined;
   private drop: ReturnType<typeof loadDrop>;
   private helmet: ReturnType<typeof loadPlate>;
@@ -144,6 +145,15 @@ export class RiderOutfit {
   }
 
   frame(name: string, original: Texture | null): Texture | null {
+    // The regular texture wins again on the first healthy draw.
+    const saved = !original && mountedSource(name);
+    if (saved) {
+      const cached = this.restored.get(saved.canvas);
+      if (cached) return cached;
+      const texture = new Texture({ source: new CanvasSource({ resource: saved.canvas }), label: name });
+      this.restored.set(saved.canvas, texture);
+      return texture;
+    }
     const item = this.items.get(name);
     if (item) {
       if (!item.image.complete || !item.image.naturalWidth) return null;
