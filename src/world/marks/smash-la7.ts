@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 // B2 plants the actual double-spiral pillar on the first live tick.
 // Seat its foot in split peat; only the sod moves, never the standing prop.
@@ -24,9 +26,19 @@ export function smashLA7(sink: WorldSink, x: number, y: number, r: number, t: nu
       const cy = y + (down + .025 * side) * r;
       const turn = side * (high ? -.68 + 1.9 * p : .36 - 1.4 * p);
       const size = (high ? .086 : .068) * r;
+      // Lift the glade's own turf, not a second copy of the planted stone.
+      // The soft edges of the grass sit over the dark, torn underside.
+      const turf = high ? 'floor-la7/clover' : 'floor-la7/sprig';
+      const mx = cx + .44 * size * Math.sin(turn), my = cy - .44 * size * Math.cos(turn);
+      const width = (high ? 2.25 : 1.88) * size, height = (high ? 1.3 : 1.59) * size;
+      if (frameInfo(turf) && !cutting(sink, mx, my, Math.hypot(width, height) / 2)) {
+        sink.add('tri', cx, cy, 1.32 * size, 1.72 * size, turn + Math.PI / 2, 0x261b17, fade);
+        sink.add('disc', cx, cy, .89 * size, .52 * size, turn, 0x543923, fade);
+        sink.picture(turf, mx, my, side * width, height, turn, 0xffffff, fade, .5, .5);
+        continue;
+      }
       sink.add('box', cx, cy, 1.8 * size, 1.1 * size, turn, 0x493322, fade);
-      sink.add('disc', cx + .44 * size * Math.sin(turn), cy - .44 * size * Math.cos(turn),
-        size, .38 * size, turn, high ? 0x9ba44e : 0x647d42, fade);
+      sink.add('disc', mx, my, size, .38 * size, turn, high ? 0x9ba44e : 0x647d42, fade);
     }
   }
 }
