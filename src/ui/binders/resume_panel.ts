@@ -2,8 +2,8 @@
 // its ranks, on the panel and on the Resume card of the menu behind it. No run is on hand on this screen
 // (state is null): the binder takes a plain view; `bind` shows the view the road hands it, and the view of the
 // lists' fixture where the road hands none. See src/ui/bind.ts for a binder's shape.
-import { levels } from '../../data/index';
-import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
+import { levels, weapons } from '../../data/index';
+import { NO_VALUE, SLOT_FINAL_PART, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { layOwnPointedRules } from '../own-rules';
@@ -127,7 +127,11 @@ function fill(tile: LayoutElement, kind: Kind, n: number, item: Carried): void {
     else if (k.name.startsWith(wasHead)) k.name = `${head}${k.name.slice(wasHead.length)}`;
     if (k.picture !== undefined) k.picture = pictureOf(k.picture, item.id);
   }
-  setPips(kids(tile).filter((k) => / rank pip /.test(k.name)), item.rank);
+  // Saved weapon IDs are already the shown IDs. Only base weapons have ranks.
+  if (kind === 'weapons' && !Object.hasOwn(weapons, item.id)) {
+    tile.part = SLOT_FINAL_PART;
+    tile.children = kids(tile).filter(k => !/ rank pip /.test(k.name));
+  } else setPips(kids(tile).filter((k) => / rank pip /.test(k.name)), item.rank);
 }
 
 /**
@@ -139,7 +143,8 @@ function fill(tile: LayoutElement, kind: Kind, n: number, item: Carried): void {
 export function showCells(elements: LayoutElement[], run: SavedRun): void {
   const rows = { weapons: cellsOf(elements, 'weapons'), relics: cellsOf(elements, 'relics') };
   const all = KINDS.flatMap((kind) => [...rows[kind]].map(([n, cell]) => ({ kind, n, cell })));
-  const sampleTile = all.find((c) => c.cell.tile !== null)?.cell.tile ?? null;
+  // Keep a ranked template even when the first weapon becomes a final form.
+  const sampleTile = structuredClone(all.find((c) => c.cell.tile !== null)?.cell.tile ?? null);
   const sampleSlot = all.find((c) => c.cell.slot !== null)?.cell.slot ?? null;
   const sampleName = all.find((c) => c.cell.name !== null)?.cell.name ?? null;
   const other = (kind: Kind): Kind => KINDS.find((k) => k !== kind)!;
