@@ -717,7 +717,7 @@ export class SceneModel {
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /** The rings of the kegs and of the Great Barrel as the state held them after the last tick (kegs.ts): id to look of its burst, middle and radius. */
-  private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number }>();
+  private readonly kegRings = new Map<number, { look: NonNullable<ReturnType<typeof burstOf>>; x: number; y: number; r: number; fromX: number; fromY: number; pawSide?: number }>();
   /** The Great Barrels that stand on their spots in the picture being listed (kegs.ts), by their feet. */
   private readonly barrels: Hazard[] = [];
   /** The solids the ring wall of this picture says (wall-solids.ts), and the ones made so far: used again from picture to picture. */
@@ -2121,6 +2121,7 @@ export class SceneModel {
         } else this.cinders.delete(owner);
       }
     }
+    let badgerThrow: { id: number; owner: Enemy } | undefined;
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
@@ -2170,6 +2171,7 @@ export class SceneModel {
       else {
         // Where the body that laid it stands on the tick it is first seen: a lobbed keg flies from there (kegs.ts).
         const owner = enemyById(state, h.ownerId);
+        if (owner?.body === 'enemy_la1_powder_badger' && isLobRing(h)) badgerThrow = { id: h.id, owner };
         this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r, fromX: owner ? owner.pos.x : h.shape.x, fromY: owner ? owner.pos.y : h.shape.y });
       }
     }
@@ -2272,6 +2274,9 @@ export class SceneModel {
     this.boltPaths.tick(state);
     this.sideAt = now;
     this.sideRiderX = state.rider.pos.x;
+    // The release can turn him this tick. Keep that painted side even
+    // when the next throw faces elsewhere before this one lands.
+    if (badgerThrow) this.kegRings.get(badgerThrow.id)!.pawSide = this.sideOf(badgerThrow.owner);
     // The bodies that left through a gate (gate-leaving.ts): after the tick's events and the bodies' moments.
     this.gateLeavers.tick(state, this.sideOf);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
@@ -3988,6 +3993,7 @@ export class SceneModel {
       it.form = form;
       it.x2 = kept ? kept.fromX : h.shape.x;
       it.y2 = kept ? kept.fromY : h.shape.y;
+      it.value = kept?.pawSide ?? 0;
       it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
       it.stateSince = began;
       it.until = h.liveAt;
