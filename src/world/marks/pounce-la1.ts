@@ -1,10 +1,24 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
-// EN3-4: the foreclaws reach furthest in flight. The two swept stone
-// vanes fold back over the knuckle as the hound drops into its crouch.
-export function pounceLA1(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
+const strike = 'body-la1-giant-gargoyle-hound/pounce-strike-1';
+
+// EN3-4: the stone foreclaws reach furthest in flight.
+export function pounceLA1(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
   const reach = 4 * t * (1 - t);
   const scale = span * (.82 + .18 * reach);
+  const art = sink.part && frameInfo(strike);
+  if (sink.part && art && art.w === 190 && art.h === 106 && !cutting(sink, x, y, span / 2)) {
+    // (144,86)..(172,106) clears the broken chain. Turn the paw from
+    // down-right onto the lane; the 28x20 diagonal stays inside the tip.
+    const px = scale / 36;
+    sink.part(strike, x, y, art.w * px, art.h * px, angle - .73, 0xffffff, 1,
+      158 / art.w, 96 / art.h, false, x - 14 * px, y - 10 * px, x + 14 * px, y + 10 * px);
+    return;
+  }
+
   const dx = Math.cos(angle) * scale, dy = Math.sin(angle) * scale;
   const ink = 0x100e0c;
   function tip(u: number, v: number, length: number, width: number, tilt: number, colour: number): void {
