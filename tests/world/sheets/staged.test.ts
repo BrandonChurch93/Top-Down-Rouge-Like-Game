@@ -175,6 +175,12 @@ describe('Highdawn live sheet recovery', () => {
   const regular = createSim({ ...start, level: field }, 5, 'computer', buildModules()).state;
   const step = (door: WorldDoor, tick: number, ride = state) =>
     door.tend!(ride.meta.start.level, { ...ride, clock: { ...ride.clock, tick } }).map(fileOf);
+  // WorldBoot sends the ready sheets before the first step. Leave pending
+  // downloads untouched so only the recovered group is due to tend().
+  const sendReady = async (door: WorldDoor, level: string) => {
+    await settle();
+    for (const sheet of door.sheets(level)) door.carded(sheet);
+  };
   const paint = () => {
     const keys: string[] = [];
     const archon = Object.assign(blankItem(), {
@@ -200,6 +206,7 @@ describe('Highdawn live sheet recovery', () => {
     };
     expect(await door.enter(giantLevel, undefined, null)).toBe(true);
     expect(await door.enter(giantLevel, undefined, ride)).toBe(true);
+    await sendReady(door, giantLevel);
     expect(attempts).toBe(1);
     step(door, 1, ride);
     await settle();
@@ -260,17 +267,21 @@ describe('Highdawn live sheet recovery', () => {
       const begun = door.enter(giantLevel, undefined, ride);
       expect(attempts).toBe(1);
       expect(await begun).toBe(true);
+      await sendReady(door, giantLevel);
       step(door, 1, ride);
       await settle();
       expect(attempts).toBe(2);
       expect(!!frame(entry)).toBe(phase === 'upload');
       expect(await door.enter(field, undefined, regular)).toBe(true);
+      expect(frameInfo(entry)).toBeNull();
+      await sendReady(door, field);
       release();
       await settle();
       expect(step(door, ticksOf(10), regular)).toEqual([]);
       expect(frameInfo(entry)).toBeNull();
       expect(attempts).toBe(2);
       expect(await door.enter(giantLevel, undefined, ride)).toBe(true);
+      await settle();
       expect(frame(entry)).not.toBeNull();
       expect(attempts).toBe(3);
     } finally { release(); }
@@ -285,6 +296,7 @@ describe('Highdawn live sheet recovery', () => {
     };
     expect(await door.enter(level, undefined, null)).toBe(true);
     expect(await door.enter(level, undefined, state)).toBe(true);
+    await sendReady(door, level);
     expect(frameInfo(open)).toBeNull();
     expect(paint()).toContain(base);
     step(door, 1);
@@ -319,10 +331,12 @@ describe('Highdawn live sheet recovery', () => {
       expect(attempts).toBe(0);
       expect(await door.enter(level, undefined, null)).toBe(true);
       expect(await door.enter(level, undefined, state)).toBe(true);
+      await sendReady(door, level);
       expect(attempts).toBe(1);
       step(door, 1);
       expect(attempts).toBe(2);
       expect(await door.enter(field, undefined, regular)).toBe(true);
+      await sendReady(door, field);
       release();
       await settle();
       const uploads = door.tend!(field, { ...regular, clock: { ...regular.clock, tick: ticksOf(10) } });
@@ -331,6 +345,7 @@ describe('Highdawn live sheet recovery', () => {
       expect(frameInfo(open)).toBeNull();
       expect(attempts).toBe(2);
       expect(await door.enter(level, undefined, state)).toBe(true);
+      await settle();
       expect(paint()).toContain(open);
       expect(attempts).toBe(3);
     } finally { release(); }
