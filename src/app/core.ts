@@ -776,6 +776,7 @@ const PAUSED = 'pause';
  */
 const KEPT_RIDE = { resume: 'resume', abandon: 'abandon', discard: 'discard_run' } as const;
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
+const LEAVE_CANCEL_AFTER_MS = 5_000;
 /**
  * Pause's controls that take a ride on or begin one anew: Resume, Restart and Restart's confirm. On a page that
  * reads only they are drawn dead and take no press (`rideHeld`).
@@ -892,11 +893,12 @@ export function createCore(options: CoreOptions): Core {
   /**
    * SAVE AND LEAVE ON ITS WAY (OWED O1360; exact-rules l.103, G6: "If that write fails, stay frozen on the
    * Leave screen"): the write the press asked of the save, and the save's answer once it has come (null
-   * until then). While it stands the ride takes no press and the rules no step; the step that finds the
+   * until then). While it stands only Cancel after a stall is allowed; the step that finds the
    * answer leaves for Main where the store took the checkpoint, and lets the Leave screen take presses again
    * where it did not.
    */
-  let parting: { saved: boolean | null } | null = null;
+  type Departure = { saved: boolean | null; cancelAt: number };
+  let parting: Departure | null = null;
   /** The ride on hand was taken up from the save (Resume): it holds no record of the inputs before, and gives no replay file. */
   let takenUp = false;
   /** The ride the save offers as the screens tell it, with the save's mark it was read at (`toldRun`). */
@@ -1823,7 +1825,7 @@ export function createCore(options: CoreOptions): Core {
    */
   function saveAndLeave(): Taken {
     if (saves === null || sim === null || !leaveSaves()) return 'none';
-    const asked: { saved: boolean | null } = { saved: null };
+    const asked: Departure = { saved: null, cancelAt: performance.now() + LEAVE_CANCEL_AFTER_MS };
     parting = asked;
     void saves.checkpoint(sim.saved(), PAUSED).then((answer) => { asked.saved = answer.saved; }, () => { asked.saved = false; });
     return 'screen';
@@ -2847,8 +2849,14 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function actInRun(control: string, state: State): Taken {
-    // Save and leave is on its way to the store: the Leave screen stands frozen and takes no press (l.103, G6).
-    if (parting !== null) return 'none';
+    // A controller interruption consumes its own dismissal before the Leave prompt.
+    if (parting !== null && !ui.controllerLost) {
+      if (parting.saved !== null || performance.now() < parting.cancelAt) return 'none';
+      if (control !== 'run.pause.leave_cancel' || state.run.pause?.stage !== 'leave') return 'none';
+      // Cancel only the departure. The checkpoint keeps its place in the save queue;
+      // its eventual answer belongs to the detached request, never a later attempt.
+      parting = null;
+    }
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
