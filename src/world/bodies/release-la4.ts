@@ -7,6 +7,17 @@ const roller = 'enemy_la4_cinder_dung_roller';
 const thief = 'enemy_la4_gold_thief_on_a_sand_strider';
 const roc = 'enemy_la4_great_roc';
 
+// The Dread strike has the stone baked in behind the hind leg. Trace
+// that leg in the 320 × 235 cut while the live lane owns the stone.
+export const emptyRoller: PictureBend['pins'] = {
+  columns: 2,
+  points: ([[180, 0], [180, 90], [163, 107], [120, 141], [103, 168],
+    [99, 185], [115, 186], [115, 235]] as const).flatMap(([x, y]) => [
+    { u: x / 320, v: y / 235, du: 0, dv: 0 },
+    { u: 1, v: y / 235, du: 0, dv: 0 },
+  ]),
+};
+
 // Both 320 × 209 cuts carry a drum in the bottom rows. Finish the two
 // open bronze feet at the cut, behind the feathered legs. In the strike
 // the legs reach farther forward and the cap sits a little higher.
