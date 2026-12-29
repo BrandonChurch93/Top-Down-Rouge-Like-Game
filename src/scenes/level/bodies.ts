@@ -941,7 +941,9 @@ export class BodyMoments {
       const act = e.act;
       // Keep planted weapons on the impact side. G4's rear bonus still uses the locked aim
       // when the rider gets behind the Treant, not the rider's new side of the slab.
-      const planted = e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant';
+      // Threading a rear wedge extends B2, but never moves the pinned tip or its spray.
+      const planted = e.body === 'enemy_la8_giant_dawn_lancer' || e.body === 'enemy_la2_giant_barkskin_treant' ||
+        (e.body === 'enemy_la4_giant_dune_scorpion' && act?.card === 'B2');
       if (act && planted && (act.state === 'recover' || m.open)) {
         const side = aimSide(act, this.deadShare);
         if (side !== 0) m.facing = side;
