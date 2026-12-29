@@ -24,7 +24,7 @@ import { frostBreathStage } from '../../world/frost-throat';
 import { fusedGrooveState } from '../../world/fused-groove';
 import { thornTie } from '../../world/thorn-string';
 import { hartHinge } from '../../world/hart-hinge';
-import { hostSquare } from '../../world/host-square';
+import { HOST_SQUARE, hostBreak, hostSquare } from '../../world/host-square';
 import { pinShadowOf } from '../../world/pin-shadow';
 import { platformPose } from '../../world/platform-crew';
 import { SPORE_BUD, sporeBuds } from '../../world/spore-buds';
@@ -153,9 +153,22 @@ function progress(tick: number, role: { from: number; until: number }): number {
 export function bossFloorCues(state: State, fight: BossFight, reduceMotion: boolean, seen: Seen, add: FloorItem): void {
   const now = state.clock.tick;
   const flags = reduceMotion ? FLAG.reduceMotion : 0;
-  const floor = hostSquare(fight, now, state.enemies) ?? chariotRails(state);
+  const square = hostSquare(fight, now, state.enemies);
+  const floor = square ?? chariotRails(state);
   if (floor && lookFor('ring', floor.look, '')) {
     Object.assign(add('ring', fight.fight, floor.x, floor.y, floor.size), floor, { flags });
+  }
+  if (square) {
+    for (const e of state.enemies) {
+      if (!e.post || e.gone || !e.contact || (e.pos.x === e.post.x && e.pos.y === e.post.y)) continue;
+      const it = add('ring', e.id, e.pos.x, e.pos.y, e.radius);
+      it.look = HOST_SQUARE;
+      it.state = 'hostContact';
+    }
+  } else if (fight.own['warlord.la8']) {
+    const split = hostBreak(fight, now);
+    if (split) Object.assign(add('ring', fight.fight, split.x, split.y, split.size), split,
+      { flags, t: reduceMotion ? .5 : split.t });
   }
   const sign = pinShadowOf(state, fight) ?? courtierArchesOf(state, fight);
   if (sign && lookFor('warning', sign.look, '')) {

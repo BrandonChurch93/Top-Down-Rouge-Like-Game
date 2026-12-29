@@ -1,8 +1,22 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight, Enemy } from '../sim/contract/index';
 import type { SquareOwn } from '../sim/boss/warlord-la8';
+import type { WarlordOwn } from '../sim/boss/warlord';
+import { settingNumber } from '../data/settings';
 
 export const HOST_SQUARE = 'host_square';
+
+/** The earned stand, not the last guard dying or an ordinary opening. */
+export function hostBreak(fight: BossFight, now: number) {
+  const square = fight.own['warlord.la8'] as unknown as SquareOwn | undefined;
+  const role = fight.own['warlord'] as unknown as WarlordOwn | undefined;
+  if (fight.stage !== 'fight' || !square?.place || square.formed || square.broke < 0 ||
+      role?.loop !== square.broke || role.inter?.part !== 'stand' || now >= role.until) return null;
+  const t = (now - role.from) / Math.max(1, role.until - role.from);
+  if (t < 0 || t >= .25) return null;
+  return { look: HOST_SQUARE, ...square.place, size: settingNumber('hierarch.square_L') / 2,
+    value: square.open, state: 'hostBreak', t: t * 4 };
+}
 
 /** Snapshot only the floor geometry. The standard can be well away from the Hierarch. */
 export function hostSquare(fight: BossFight | null, now: number, enemies: readonly Enemy[] = []) {
@@ -21,7 +35,7 @@ export function hostSquare(fight: BossFight | null, now: number, enemies: readon
     ? Math.max(0, Math.min(1, (now - align.from) / (align.until - align.from))) : 0;
   let hostPosts = 0;
   for (const p of square.posts) {
-    if (p.guard < 0 || !enemies.some(e => e.id === p.guard && !e.gone && e.pos.x === p.x && e.pos.y === p.y)) continue;
+    if (p.guard < 0 || !enemies.some(e => e.id === p.guard && !e.gone && e.contact && e.pos.x === p.x && e.pos.y === p.y)) continue;
     const side = p.out.y < 0 ? 0 : p.out.x > 0 ? 1 : p.out.y > 0 ? 2 : 3;
     const along = (p.y - y)*p.out.x - (p.x - x)*p.out.y;
     hostPosts |= 1 << (2*side + Number(along > 0));
@@ -33,6 +47,16 @@ export function hostSquare(fight: BossFight | null, now: number, enemies: readon
 export function paintHostSquare(it: WorldItem, sink: WorldSink): void {
   const ink = 0x100e12, bronze = 0xc08136, gold = 0xffda83, enamel = 0x253045;
   const h = it.size;
+  if (it.state === 'hostContact') {
+    // Broken bronze edging at the live body's radius, not its future socket.
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2;
+      const x = it.x + (h - .035) * Math.cos(a), y = it.y + (h - .035) * Math.sin(a);
+      sink.add('box', x, y, .084, h, a, ink, 1);
+      sink.add('box', x, y, .042, .8*h, a, gold, 1);
+    }
+    return;
+  }
   for (let side = 0; side < 4; side++) {
     const angle = side * Math.PI / 2;
     const c = Math.cos(angle), s = Math.sin(angle);
@@ -42,12 +66,28 @@ export function paintHostSquare(it: WorldItem, sink: WorldSink): void {
       width: number, height: number, colour: number, turn = 0): void {
       sink.add(shape, x + u*c - v*s, y + u*s + v*c, width, height, angle + turn, colour, 1);
     }
+    if (it.state === 'hostBreak') {
+      if (side !== it.value) continue;
+      // Split the two jambs outwards. Never leave a rail after the guards release.
+      const d = .14 + .36 * it.t;
+      for (const k of [-1, 1]) {
+        const u = k * (h + d);
+        lay('box', u, .12, .14, .43, ink, k * .6);
+        lay('box', u, .12, .07, .38, gold, k * .6);
+        lay('diamond', u + k*d, -.22, .26, .21, ink);
+        lay('diamond', u + k*d, -.22, .17, .13, gold);
+      }
+      continue;
+    }
     if (side === it.value) {
       for (const u of [-h, h]) {
         lay('box', u, -0.13, 0.15, 0.38, ink);
         lay('box', u, -0.13, 0.075, 0.32, bronze);
         lay('diamond', u, -0.31, 0.42, 0.33, ink);
         lay('diamond', u, -0.31, 0.26, 0.21, gold);
+        const lip = u * .72;
+        lay('tri', lip, -.23, .34, .38, ink, Math.PI/2);
+        lay('tri', lip, -.23, .21, .23, gold, Math.PI/2);
       }
       continue;
     }
