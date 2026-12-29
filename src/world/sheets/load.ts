@@ -103,8 +103,7 @@ function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => numb
   });
 }
 
-function download<T>(url: string, read: (response: Response) => Promise<T>, progress?: (n: number) => void): Promise<T> {
-  const controller = new AbortController();
+function download<T>(url: string, read: (response: Response) => Promise<T>, progress?: (n: number) => void, controller = new AbortController()): Promise<T> {
   let until = performance.now() + QUIET_MS;
   const options: RequestInit = { signal: controller.signal };
   if (import.meta.env?.LOCAL_PLAY && url.endsWith('/pack.json') && !onLoopback()) options.priority = 'high';
@@ -450,6 +449,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // compressed download. Keep it for offline restoration only on adoption.
   const riderBytes = new WeakMap<Texture, Blob>();
   const keeping = new Map<string, Promise<boolean>>();
+  let cancelMountKeep: (() => void) | undefined;
   /** The sheets this loader decoded from kept bytes: not the engine's loader's to let go. */
   const own = new Set<Texture>();
   /**
@@ -659,10 +659,13 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     if (count) { count.asked += 1; if (count.bytes) { if (size === null) count.bytes.blind += 1; else count.bytes.asked += size; } }
     const over = (): void => { if (count) { count.come += 1; if (count.bytes && size !== null) count.bytes.come += size; } };
     const { src, retry } = sheetAttempt(urls[i]!);
+    const mount = pack === 'common' && json.sheets[i]!.group === EARNED_MOUNTS && !here.has(EARNED_MOUNTS);
+    const controller = mount ? new AbortController() : undefined;
+    if (controller) cancelMountKeep = () => { retry(); controller.abort(); };
     const run = download(src, async (answer) => {
       if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
       return { bytes: await answer.blob(), retry };
-    });
+    }, undefined, controller);
     void run.then(over, over);
     return run;
   };
@@ -677,9 +680,16 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         // forgotten, or the pack released, while they came: these bytes are no one's
         if (keeping.get(group) !== mine) return false;
         keeping.delete(group);
+        if (group === EARNED_MOUNTS) cancelMountKeep = undefined;
         at.forEach((i, k) => packed.set(i, got[k]!));
         return true;
-      }, (e: unknown) => { if (keeping.get(group) === mine) keeping.delete(group); throw e; });
+      }, (e: unknown) => {
+        // A retired press must not run common-entry failure cleanup on its successor.
+        if (keeping.get(group) !== mine && group === EARNED_MOUNTS) return false;
+        if (keeping.get(group) === mine) keeping.delete(group);
+        if (group === EARNED_MOUNTS) cancelMountKeep = undefined;
+        throw e;
+      });
       keeping.set(group, run = mine);
     }
     return run;
@@ -743,6 +753,11 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     forget(group) {
       keepers.delete(group);
       keeping.delete(group);
+      if (group === EARNED_MOUNTS && cancelMountKeep) {
+        const cancel = cancelMountKeep;
+        cancelMountKeep = undefined;
+        cancel();
+      }
       for (const i of placesOf(group)) packed.delete(i);
     },
     of: (group) => placesOf(group).flatMap((i) => (slots[i] ? [slots[i]] : [])),
