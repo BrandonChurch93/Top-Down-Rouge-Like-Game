@@ -879,6 +879,20 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (item.snagRoot && openBoss && key.endsWith('_open'))
     snagLink(item.snagRoot, sink, x, y, w, h, rot);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
+  // EN17-2: the khopesh holds back while the sand tail spins up. Keep
+  // the curls on the painted hem; regular Shell Snap has no floor mark.
+  if (regular && !quiet && item.look === 'enemy_la4_sand_wraith' && item.card === 'Shell Snap, Splitter' &&
+      item.state === 'tell' && duration > 0 && elapsed >= 0 && elapsed < duration) {
+    const turn = Math.PI * 2 * phase * (1 + phase);
+    for (let i = 0; i < 2; i++) {
+      const a = turn + i * Math.PI;
+      const u = w * (.08 + (.22 - .08 * i) * Math.cos(a));
+      const v = h * (-.23 + .11 * i + .045 * Math.sin(a));
+      gustLA4(sink, x + u * Math.cos(rot) - v * Math.sin(rot), y + u * Math.sin(rot) + v * Math.cos(rot),
+        rot + Math.atan2(.24 * Math.cos(a), -Math.sign(w) * Math.sin(a)),
+        h * (.35 - .1 * i), alpha * (.62 + .38 * phase), item.id + i);
+    }
+  }
   if (rising) duchessHem(item, sink, true);
   if (active && item.look === 'enemy_la7_lantern_courtier') nockLure(item, sink, key, x, y, w, h, rot, alpha, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot, bend);
