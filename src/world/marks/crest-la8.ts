@@ -1,4 +1,8 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const shards = 'arena-la8/rim_10';
 
 /** A split piece of Highdawn paving lifted by the live band. Local u points
  * outward; the caller owns travel, placement and the compass gaps. */
@@ -6,6 +10,15 @@ export function crestLA8(sink: WorldSink, x: number, y: number, angle: number, s
   if (!(span > 0)) return;
   const c = Math.cos(angle) * span, s = Math.sin(angle) * span;
   const lift = 4 * t * (1 - t);
+  const art = frameInfo(shards);
+  if (art && art.w === 40 && art.h === 22 && !cutting(sink, x, y, span / 2)) {
+    // The split gold rim points up in the sheet. Keep the entire frame,
+    // including its outward lift, inside the caller's half-span disc.
+    const rise = .064 * (lift - .5);
+    sink.picture(shards, x + c * rise, y + s * rise, span * .8, span * .44,
+      angle + Math.PI / 2, 0xffffff, 1, .5, .5);
+    return;
+  }
   const stone = (u: number, v: number, w: number, h: number, turn: number, colour: number): void =>
     sink.add('box', x + c*u - s*v, y + s*u + c*v, span*w, span*h, angle + turn, colour, 1);
   const high = .03 + .064 * lift, low = -.066 - .03 * lift;
