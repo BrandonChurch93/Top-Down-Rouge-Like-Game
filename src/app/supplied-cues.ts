@@ -13,7 +13,8 @@ export type SuppliedCues = Readonly<Partial<Record<SoundCueId, {
 type Decode = (bytes: ArrayBuffer) => Promise<unknown>;
 
 export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
-  const entries = new Map(Object.entries(files).filter(([id]) => Object.hasOwn(soundCues, id)));
+  type Entry = NonNullable<SuppliedCues[SoundCueId]> & { failed?: () => void };
+  const entries = new Map<string, Entry>(Object.entries(files).filter(([id]) => Object.hasOwn(soundCues, id)));
   const tracks = new Set([...entries.keys()].filter(isTrack));
   const wanted = new Set<string>();
   const reading = new Set<string>();
@@ -31,6 +32,7 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
       // A replacement can be dropped, and the next lord can use its fallback.
       entries.delete(id);
       tracks.delete(id);
+      entry.failed?.();
     } finally {
       reading.delete(id);
     }
@@ -38,11 +40,11 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
 
   return {
     tracks,
-    addFiles(dropped: FileList) {
+    addFiles(dropped: FileList, failed?: () => void) {
       for (const file of dropped) {
         const id = /^([a-z]\d{3})\.(?:mp3|wav|m4a|ogg|flac)$/i.exec(file.name)?.[1]?.toUpperCase();
         if (!id || !Object.hasOwn(soundCues, id) || entries.has(id)) continue;
-        entries.set(id, { file });
+        entries.set(id, { file, failed });
         if (isTrack(id)) tracks.add(id);
         if (decode && (!isLoop(id) || wanted.has(id))) void load(id);
       }

@@ -106,8 +106,10 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
     const { itemAddress, shownItem } = await import('../../src/ui/item-art');
     const base = itemAddress('greatsword'), partner = itemAddress('relic_whetstone');
     const upgrade = itemAddress(shownItem({ item: 'greatsword', form: 'evolved' }));
-    const list = [base, partner, upgrade];
-    const log: string[] = [], io = ioOf(log, [upgrade]), kit = chestKit(io);
+    const lance = itemAddress('knight_lance');
+    const lanceUpgrade = itemAddress(shownItem({ item: 'knight_lance', form: 'evolved' }));
+    const list = [base, partner, upgrade, lance, lanceUpgrade];
+    const log: string[] = [], io = ioOf(log, [upgrade, lanceUpgrade]), kit = chestKit(io);
     kit.openingChest!('defer');
     kit.deferEvolutions!(list);
     for (const address of list) kit.ask!(address);
@@ -116,15 +118,22 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
     await kit.hold!(RUN, list);
     const meter = kit.tally!(undefined, list);
     expect(meter.come).toBe(meter.asked);
-    for (const key of [base, partner, file(level)]) expect(kit.texture(key)).toBeDefined();
+    for (const key of [base, partner, lance, file(level)]) expect(kit.texture(key)).toBeDefined();
     expect(log).not.toContain('load ' + upgrade);
-    kit.openingChest!('live');
+    kit.openingChest!('live', [base]);
     expect(log).toContain('load ' + upgrade);
+    expect(log).not.toContain('load ' + lanceUpgrade);
+    expect(log).toContain('load ' + file(open));
+    kit.openingChest!('live', [base, lance]);
+    expect(log).toContain('load ' + lanceUpgrade);
+    expect(kit.texture(lanceUpgrade)).toBe(kit.texture(lance));
     expect(kit.texture(upgrade)).toBe(kit.texture(base));
     io.go();
     await new Promise(resolve => setTimeout(resolve, 0));
     expect(kit.texture(upgrade)).toBeDefined();
     expect(kit.texture(upgrade)).not.toBe(kit.texture(base));
+    expect(kit.texture(lanceUpgrade)).toBeDefined();
+    expect(kit.texture(lanceUpgrade)).not.toBe(kit.texture(lance));
     expect(log.filter(line => line === 'load ' + upgrade)).toHaveLength(1);
   });
 

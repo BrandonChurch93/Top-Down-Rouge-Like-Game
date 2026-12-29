@@ -77,7 +77,7 @@ export interface Kit {
   retryMenu?(parts: readonly string[]): void;
   /** Rejoin the visible ending's failed pictures, including the single land painting. */
   retryEnding?(addresses: readonly string[]): Promise<void>;
-  openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore'): void;
+  openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore', equipped?: readonly string[]): void;
   deferEvolutions?(pictures: readonly string[]): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
@@ -661,10 +661,20 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Unlike optionalArt, a prompt that actually names it still joins it in take().
   const faceButton = behind && pages && register.parts['cap.round']
     ? addressOf(register.parts['cap.round'].file) : undefined;
+  // The iron floor belongs to later menus and Defeat, never Title or the
+  // field. Keep warming it, but only join it once we leave the launch path.
+  const ironFloor = import.meta.env.LOCAL_PLAY && behind && pages && register.parts['floor.iron']
+    ? addressOf(register.parts['floor.iron'].file) : undefined;
+  // The sprigs beside the Title seal carry no text or controls. Start them
+  // with the rest of Title, but let the player press Ride before they arrive.
+  const sprigs = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register.parts['panel.crest']
+    ? addressOf(register.parts['panel.crest'].file) : undefined;
+  const openingPage = () => pageTold === 'title' || pageTold === 'teach_captions' || pageTold === 'hud';
   let rewardBody: string | undefined;
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address)
+    || ((address === ironFloor || address === sprigs) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
@@ -923,7 +933,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
-      if (optionalArt.has(address)) { void load(io, address); return; }
+      if (optionalArt.has(address) || (address === sprigs && openingPage())) { void load(io, address); return; }
       const tile = optionalTile(address);
       if (tile && coming.has(address)) return;
       // Only a new request can be optional. Never demote a load the ride already needs.
@@ -948,6 +958,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !optionalArt.has(address)
+      && !(address === sprigs && openingPage() && coming.has(address))
       && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
   };
@@ -1297,7 +1308,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (upgrade !== base && list.has(upgrade) && !textures.has(upgrade)) deferred.set(upgrade, base);
     }
   };
-  const openingChest: NonNullable<Kit['openingChest']> = phase => {
+  const openingChest: NonNullable<Kit['openingChest']> = (phase, equipped) => {
     if (!behind || !io || !closed) return;
     if (phase === 'defer') {
       // Back may have finished these pictures on Title. Never cover a
@@ -1319,7 +1330,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       deferred.clear();
     } else {
       if (phase === 'restore') sendAll();
-      for (const address of deferred.keys()) void load(io, address, true);
+      for (const [address, base] of deferred) {
+        // Only an equipped weapon can evolve. Chest frames and ribbons
+        // still warm together, and texture() can promote any early reveal.
+        if (equipped && address.startsWith(ITEMS_AT) && !equipped.includes(base)) continue;
+        void load(io, address, true);
+      }
     }
   };
   const texture = (address: string): Texture | undefined => {
@@ -2762,6 +2778,8 @@ export class ScreenPainter {
     const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
+    // A solid stand-in would draw two rectangles beside the wax seal.
+    if (import.meta.env.LOCAL_PLAY && texture === undefined && laid.part === 'panel.crest') return [];
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];

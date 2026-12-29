@@ -102,6 +102,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, pasteHeard, pasteKeys } from './code-hand';
 import { exportCodeHand } from './export-code';
+import { loadSavedPrompt } from './load-saved-prompt';
 import { importCodeHand } from './import-code';
 import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
@@ -425,7 +426,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); }, soundDoor.localCues?.tracks);
   const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const shownLandRules = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
+  const loadPrompt = loadSavedPrompt();
   const core = createCore({
+    confirmLoadSaved: loadPrompt.ask,
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
     forms: (family, textPct, now) => { if (now) void forms.hold(family, textPct, true); return forms.state(family, textPct); },
@@ -497,11 +500,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     && core.screen().moment?.startsWith('first_ride') === true && saves?.account().rides === 0 && !saves.hasRun();
   if (rewardsPending) kit.openingChest?.('defer');
   let chestStarted = false;
+  let openingGear = false;
   let endingReconnect: string | null = null;
   function startChestFrames(): void {
     rewardsPending = false;
     chestStarted = true;
-    kit.openingChest?.('live');
+    kit.openingChest?.('live', openingGear ? core.state()?.build.weapons.map(slot => itemAddress(slot.item)) : undefined);
   }
   // After game JS and save selection, overlap stage setup with the font and
   // known Title layers. The composed screen joins these same kit requests.
@@ -1426,7 +1430,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
-    if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
+    // A fresh field needs only the closed chest and the lesson ribbon.
+    // Warm the reveal after the first deal, or earlier if a chest source
+    // arrives first. Resume may already be standing on a dropped chest.
+    if (openingGear) {
+      if (events.some(e => e.type === 'handPicked' || e.type === 'chestCollected' ||
+          (rewardsPending && (e.type === 'handSkipped' || e.type === 'eliteArrived' ||
+            e.type === 'bossWarning' || e.type === 'chestDropped')))) startChestFrames();
+    } else if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
     // A prompt answer is queued. Only Cancel uncovers the original deal;
     // Confirm refills the slot and advances op. Restore before the first paint.
     if (banishReturn) {
@@ -1507,7 +1518,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // onRun hands the full list to the kit before the first field frame.
     const launchPictures = import.meta.env.LOCAL_PLAY && !driven && opening
       ? [itemAddress(start.loadout.starter)] : list;
-    if (opening && rewardsPending) {
+    openingGear = opening && rewardsPending;
+    if (openingGear) {
       // Back can resume the kit's menu queue and clear the opening fallbacks.
       // A second Title Ride still needs only the closed chest and tall strip.
       kit.openingChest?.('defer');
@@ -1659,6 +1671,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let formsOwed = false;
   let warmedFamily: Family | undefined, warmedPct: number | undefined;
+  let victoryDeferred = false;
   // Restart can begin in a family whose files are still coming. If the player
   // turns back to a ready family, the frozen relay itself needs the clock to
   // count its rest. Keep the original debt until the layout actually changes:
@@ -1701,11 +1714,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Wait for a submitted playable field. A saved result or immediate
     // Pause → Settings goes straight through the normal source/sibling
     // holds in layScreen, without needing a live frame to start the load.
-    if (!driven && (warmedFamily !== lay.family || warmedPct !== ridePct) &&
+    // Defeat and Pause can be immediate. Victory can wait until the first
+    // pick, skip or chest threat on a fresh ride, never on a resumed field.
+    const deferVictory = openingGear && rewardsPending;
+    if (!driven && (warmedFamily !== lay.family || warmedPct !== ridePct || victoryDeferred !== deferVictory) &&
         !formsOwed && !stale && drawnFor?.lay === lay && !world.entering() && liveHead()) {
       warmedFamily = lay.family;
       warmedPct = textPct();
-      forms.warmStopped(warmedFamily, warmedPct);
+      victoryDeferred = deferVictory;
+      forms.warmStopped(warmedFamily, warmedPct, deferVictory);
     }
     // The ride keeps the family it had in a window of another (the core's, where the other's layouts did not
     // come): they are asked for by their clock, and when they are held the window is given to the core again,
@@ -3363,6 +3380,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
+    if (loadPrompt.active()) {
+      pad.forget();
+      loadPrompt.checkScreen(core.screen().id);
+      loadPrompt.poll(readGamepads().find(p => p?.connected), core.bindings());
+      return;
+    }
     const panel = exportHand.active() ? exportHand : importHand.active() ? importHand : null;
     if (panel) {
       // Only a fresh Back inside the native dialog may cancel it. Never pass
@@ -3881,7 +3904,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lesson = core.ui().lesson;
     if (lesson) {
       const stick = stickOn && padAim !== null && (padAim.x !== 0 || padAim.y !== 0);
-      lesson.activeAim = thumbs.aims() !== null ? 'thumb' : thumbs.rides() !== null ? null
+      lesson.activeAim = thumbs.aims() !== null ? 'thumb' : thumbs.rides() !== null ? 'rideThumb'
         : stick ? 'stick' : byPointer ? 'mouse' : null;
     }
     riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));
@@ -5693,6 +5716,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       dead = true;
       stopCueDrop?.();
       exportHand.destroy();
+      loadPrompt.cancel();
       importHand.destroy();
       unwatch?.();
       unwatch = null;

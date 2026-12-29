@@ -55,6 +55,7 @@ import { freshRunUi } from '../../src/ui/flow';
 import { PLAIN_MOMENT, SCOPE_MOMENT } from '../../src/ui/save-status-row';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
+import { lineMeasure, widths } from '../../src/ui/own-words';
 import { carried } from '../ui/binders/g2-kit';
 import type { Carried } from '../ui/binders/g2-kit';
 import { READS_FILES_MS } from '../ui/fit/patience';
@@ -112,6 +113,47 @@ function said(core: Core): string[] {
   return composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
 }
 const among = (texts: readonly string[], asked: readonly string[]): string[] => asked.filter((word) => texts.includes(word));
+
+it('explains the campaign backup beside a usable Export on a storage-blocked upright phone', async () => {
+  await widths();
+  const core = await page('cannotSave', 'phoneUpright');
+  const text = said(core).join(' ');
+  expect(text).toMatch(/copy or download campaign progress/i);
+  expect(text).toContain('No unfinished rides.');
+  expect(text).toContain('Browser save unchanged. Import replaces it.');
+  const { items, controls } = composed(core);
+  const hint = items.find(i => i.kind === 'text' && i.text.includes('No unfinished rides.'));
+  const button = controls.find(c => c.enabled && c.id === EXPORT);
+  if (!button || hint?.kind !== 'text') throw Error('Missing campaign backup or Export');
+  expect(hint.rect.y + hint.rect.height).toBeLessThanOrEqual(button.drawn.y);
+  expect(controls.some(c => c.enabled && c.id === 'menu.save.retry')).toBe(true);
+}, TEST_MS);
+
+it('keeps Export reachable at 150% on a storage-blocked small landscape phone', async () => {
+  await widths();
+  const core = await page('cannotSave', 'phoneSideways');
+  core.setWindow({ name: null, width: 1136, height: 640, deviceScale: 2, touch: true,
+    insets: { top: 0, right: 0, bottom: 0, left: 0 } });
+  core.store.setSetting('text_size_pct', 150);
+  expect(core.store.textSizePct()).toBe(150);
+  expect(core.layout().family).toBe('sideways_phone');
+  said(core);
+  const { items, controls } = composed(core);
+  const hint = items.find(i => i.kind === 'text' && i.text.includes('No unfinished rides.'));
+  const button = controls.find(c => c.enabled && c.id === EXPORT);
+  if (!button || hint?.kind !== 'text') throw Error('Missing campaign backup or Export');
+  const first = hint.text.split('.')[0]! + '.';
+  expect(first).toMatch(/Export code: copy or download campaign progress only/);
+  expect(lineMeasure('small_bold')!(first, hint.sizePx)).toBeLessThanOrEqual(hint.rect.width);
+  expect(hint.clip?.height ?? hint.rect.height).toBeGreaterThanOrEqual(hint.rect.height / hint.lines);
+  expect(hint.rect.y + hint.rect.height).toBeLessThanOrEqual(button.drawn.y);
+  const quick = controls.find(c => c.enabled && !c.unseen && c.id === 'menu.save.export_btn');
+  const retry = controls.find(c => c.enabled && !c.unseen && c.id === 'menu.save.retry');
+  if (!quick || !retry) throw Error('Missing visible banner actions');
+  expect(retry.hit.x + retry.hit.width).toBeLessThanOrEqual(quick.hit.x);
+  const at = button.list ? { [button.list]: button.reach ?? 0 } : {};
+  expect(composed(core, at).controls.find(c => c.id === EXPORT)).toMatchObject({ enabled: true, unseen: false });
+}, TEST_MS);
 
 describe("the Settings' Save status says how the save stands (O2771; GAME-PLAN-settings.md l.67; exact rules H6, H7)", () => {
   for (const window of WINDOWS) {

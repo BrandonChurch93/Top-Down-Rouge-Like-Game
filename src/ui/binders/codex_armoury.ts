@@ -32,6 +32,7 @@ export const screens = ['codex_armoury'] as const;
 export interface ArmouryView {
   wallet: number; revealed: readonly string[]; made: readonly string[]; bought: readonly string[];
   chosen?: string; section?: Section;
+  fusionForms?: Readonly<Record<string, readonly string[]>>;
   deeds?: Readonly<Record<string, number>>;
 }
 
@@ -53,13 +54,20 @@ export function shownView(): ArmouryView {
  */
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   const made = new Set<string>();
+  const fusionForms: Record<string, string[]> = {};
   const collect = ({ evolved = [], fused = [] }: { evolved?: readonly string[]; fused?: readonly string[] }): void => {
     for (const base of evolved) {
       if (!Object.hasOwn(weapons, base)) continue;
       const form = evolvedOf(base);
       if (form) made.add(form);
     }
-    for (const fusion of fused) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
+    for (const fusion of fused) {
+      if (!Object.hasOwn(fusions, fusion)) continue;
+      made.add(fusion);
+      // Keep a single witnessed pair. Two separate rides cannot prove a double evolution.
+      const forms = fusions[fusion]!.parents.filter(base => evolved.includes(base) && evolvedOf(base));
+      if (forms.length > (fusionForms[fusion]?.length ?? 0)) fusionForms[fusion] = forms;
+    }
   };
   // Save and Leave parks the grant on the ride until settlement writes its receipt.
   const ride = rideOf(account);
@@ -68,6 +76,7 @@ export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   return {
     wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [...made], bought: [...account.unlocks.weapons],
     deeds: { ...account.records.achievements },
+    fusionForms,
     ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
   };
 }
@@ -476,7 +485,8 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
     const fuse = /^fuse (\w+) line (\d)$/.exec(el.name);
     if (fuse !== null) {
       const [fusion, line] = [fuse[1]!, fuse[2]!];
-      const [a, b] = fusions[fusion]?.parents ?? [];
+      const [a, b] = fusions[fusion]!.parents.map(base =>
+        view.fusionForms?.[fusion]?.includes(base) ? evolvedOf(base) : base);
       const made = view.made.includes(fusion);
       if (el.vars !== undefined && a !== undefined && b !== undefined) el.vars = { ...el.vars, weapon_a: nameOf(a), weapon_b: nameOf(b) };
       if (el.name_id !== undefined) el.name_id = fusion;
@@ -501,6 +511,13 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
       const dark = linkDark(view, kind, id, at);
       const sample = dark ? worn.dark : worn.lit;
       if (dark !== isDark(el) && sample !== null) wear(el, el.name.slice(TILE.length), sample);
+      if (kind === 'fuse' && at !== FORM && !dark) {
+        const base = fusions[id]!.parents[at - 1]!;
+        if (view.fusionForms?.[id]?.includes(base)) {
+          art(kids(el).find(k => k.picture !== undefined), evolvedOf(base));
+          el.control = controlOf(el.name) + '_evolved';
+        }
+      }
     }
   }
   for (const el of closed) closeRoom(elements, el);
@@ -671,6 +688,8 @@ const LINKS = [0, 1, 2] as const;
  */
 export function linkOf(control: string): string | null {
   if (!/^tile_(evolve|fuse)_/.test(control)) return null;
+  const form = /^tile_fuse_(\w+)_link_([12])_evolved$/.exec(control);
+  if (form) return evolvedOf(fusions[form[1]!]?.parents[Number(form[2]) - 1] ?? '') || null;
   const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
   for (const recipe of recipes) for (const at of LINKS) if (controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`) === control) return linksOf(recipe)[at];
   return null;

@@ -9,7 +9,7 @@ import { expandFrames } from './frame-tuples.mjs';
 import type { PackJson } from './pack';
 import packsJson from './packs.json';
 
-declare const __OPENING_ARROW__: { sha256: string; data: string } | null;
+declare const __OPENING_SHOTS__: readonly { frame: string; sha256: string; data: string }[];
 
 /**
  * A count of the files asked of the net and of those that have answered (come, or failed): whole numbers
@@ -518,14 +518,15 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // different load has already repaired the same file since then.
   type KeptFile = { bytes: Blob; retry?: () => void };
   const packed = new Map<number, KeptFile>();
-  // A first-hand Longbow can loose before the deferred sheet arrives.
-  // Carry the tiny approved arrow with the loader; decode only when asked.
+  // A first-hand projectile can fire before its deferred sheet arrives.
+  // Carry the tiny approved cuts with the loader; decode only when asked.
   // A repacked sheet must use its own file, never these old coordinates.
   if (starter && pack === 'common' && typeof createImageBitmap === 'function' &&
-      typeof __OPENING_ARROW__ !== 'undefined' && __OPENING_ARROW__) {
-    const i = json.frames['fx-longbow/arrow']?.sheet;
-    if (i !== undefined && json.sheets[i]?.sha256 === __OPENING_ARROW__.sha256) {
-      const bytes = Uint8Array.from(atob(__OPENING_ARROW__.data), c => c.charCodeAt(0));
+      typeof __OPENING_SHOTS__ !== 'undefined') {
+    for (const shot of __OPENING_SHOTS__) {
+      const i = json.frames[shot.frame]?.sheet;
+      if (i === undefined || json.sheets[i]?.sha256 !== shot.sha256) continue;
+      const bytes = Uint8Array.from(atob(shot.data), c => c.charCodeAt(0));
       packed.set(i, { bytes: new Blob([bytes], { type: 'image/webp' }) });
     }
   }

@@ -139,6 +139,8 @@ import type { Modules } from '../sim/contract/index';
 
 export interface CoreOptions {
   window: WindowSpec;
+  /** The interactive page asks before replacing the in-memory profile. */
+  confirmLoadSaved?: (screen: string) => Promise<boolean>;
   /** The seed of the first run started from a screen (config/showcase.json's seed, given by the page). */
   seed: number;
   buildCommit?: string;
@@ -2324,13 +2326,24 @@ export function createCore(options: CoreOptions): Core {
       // Keep the temporary ride frozen until the store actually answers (H7).
       if (!changedNow() || loadingSaved || returned) return false;
       loadingSaved = true;
-      void saves.open().then(({ local }) => {
-        loadingSaved = false;
-        if (local === 'unreachable') return;
+      const load = async () => {
+        const screen = core.screen().id;
+        try {
+          if (options.confirmLoadSaved && !await options.confirmLoadSaved(screen)) return;
+          if (halted || !changedNow() || core.screen().id !== screen) return;
+          const { local } = await saves.open();
+          if (local === 'unreachable') return;
+        } catch {
+          // An unavailable prompt or failed read must leave the temporary ride intact.
+          return;
+        } finally {
+          loadingSaved = false;
+        }
         returned = sim !== null;
         profileRead();
         unreadFound();
-      }, () => { loadingSaved = false; });
+      };
+      void load();
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {

@@ -26,7 +26,7 @@ export function exportCodeHand(core: Pick<Core, 'screen' | 'exported' | 'tipLeav
       // the clipboard write here without exposing the code or claiming a save.
       if (!copied || core.banner() === 'storage') {
         core.tipLeaves();
-        dismiss = codePanel(copied ? { copied: true } : { copy: code }, () => { dismiss = undefined; });
+        dismiss = codePanel({ copy: code, copied }, () => { dismiss = undefined; });
       }
       return true;
     },

@@ -1,14 +1,18 @@
 import { words } from '../ui/words';
+import { BACKUP_LIMIT, campaignText, downloadCampaign } from './campaign-file';
 
-type Action = { copy: string } | { copied: true } | { preview: (value: string) => void };
+type Action = { copy: string; copied: boolean } | { initial: string; preview: (value: string) => void };
 
 // Canvas controls cannot host the operating system's Copy and Paste commands.
 export function codePanel(action: Action, dismissed: () => void): () => void {
   const exporting = !('preview' in action);
-  const copied = 'copied' in action;
+  const copied = exporting && action.copied;
+  let closed = false;
+  let revision = 0;
   const previous = document.activeElement;
   const panel = document.createElement('dialog');
   panel.className = 'manual-code ' + (exporting ? 'manual-export' : 'manual-import');
+  panel.onpaste = event => event.stopPropagation();
   const style = document.createElement('style');
   style.textContent = `
     .manual-code { box-sizing:border-box; width:min(35rem,94vw); max-width:94vw; max-height:92dvh;
@@ -25,14 +29,15 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
       transform:rotate(45deg); border:1px solid #efb353; margin:0 8px 2px 2px }
     .manual-code [role=status][data-full=true]::before { background:#efb353 }
     .manual-code p { margin:0; overflow:auto; overscroll-behavior:contain }
-    .manual-code p span { display:block; margin-top:8px; color:#dccbb0; font-size:16px }
+    .manual-code p .scope { display:block; margin-top:8px; color:#dccbb0; font-size:16px }
     .manual-code textarea { display:block; box-sizing:border-box; width:100%; min-width:0; height:clamp(4em,18dvh,10em);
       padding:10px; border:1px solid #947742; border-radius:3px; background:#0b0908; color:inherit; resize:none;
       font:16px/1.35 monospace; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text }
     .manual-code textarea::selection { background:#79501b; color:#fff5da }
-    .manual-code footer { display:flex; gap:10px }
-    .manual-code button { flex:auto; min-height:46px; padding:6px 12px; border:1px solid #c79b59;
+    .manual-code footer { display:flex; flex:none; gap:clamp(5px,1.6vw,10px) }
+    .manual-code button { flex:auto; min-width:0; min-height:46px; padding:6px clamp(4px,1.5vw,12px); border:1px solid #c79b59;
       border-radius:5px; background:#30261f; color:inherit; font:700 1em Vollkorn,serif; cursor:pointer;
+      font-size:clamp(13px,4vw,1em);
       box-shadow:0 2px #080503,inset 0 0 0 2px #1b130f; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
     .manual-code button:first-child { color:#21170d; background:linear-gradient(#ffda82,#e79a26);
       border-color:#ffdb84; box-shadow:0 2px #080503,inset 0 0 0 2px #955217 }
@@ -49,7 +54,7 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
       .manual-code.low[open] { display:grid; grid-template-columns:minmax(0,1fr) auto;
         grid-template-rows:auto minmax(0,1fr) auto; gap:4px 10px; padding:6px }
       .manual-code.low header,.manual-code.low p { grid-column:1/-1 }
-      .manual-code.low button { padding:4px 9px; min-height:42px }
+      .manual-code.low button { padding:4px 6px; min-height:42px; font-size:14px }
       .manual-code.low textarea { height:42px }
     }
   `;
@@ -58,15 +63,19 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   panel.setAttribute('aria-label', title.textContent);
   const note = document.createElement('p');
   note.id = 'manual-code-help';
-  // On copy success only Close receives focus; there is no field to announce the result and scope.
+  const message = document.createElement('span');
+  message.setAttribute('aria-live', 'polite');
+  note.append(message);
+  // On copy success there is no field to announce the result and scope.
   if (copied) panel.setAttribute('aria-describedby', note.id);
   // The modal covers Settings, including the warning about an unfinished ride.
   if (exporting) {
-    note.textContent = words(copied ? 'menu.save.export_done' : 'menu.save.export_manual');
+    message.textContent = words(copied ? 'menu.save.export_done' : 'menu.save.export_manual');
     const scope = document.createElement('span');
+    scope.className = 'scope';
     scope.textContent = words('menu.save.export_scope');
     note.append(scope);
-  } else note.textContent = words('menu.save.import_paste');
+  } else message.textContent = words(action.initial ? 'menu.save.import_clipboard' : 'menu.save.import_entry');
   const field = document.createElement('textarea');
   field.readOnly = exporting;
   field.autocapitalize = 'off';
@@ -76,6 +85,7 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   field.setAttribute('aria-label', title.textContent);
   field.setAttribute('aria-describedby', note.id);
   const primary = document.createElement('button');
+  const fileAction = document.createElement('button');
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
   const close = document.createElement('button');
@@ -92,6 +102,9 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     panel.style.maxHeight = viewport.height * .92 + 'px';
   };
   const dismiss = () => {
+    if (closed) return;
+    closed = true;
+    revision++;
     viewport?.removeEventListener('resize', fit);
     viewport?.removeEventListener('scroll', fit);
     field.value = '';
@@ -117,7 +130,16 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
     field.setSelectionRange(0, field.value.length);
     selection();
   };
-  if ('copy' in action) {
+  if (exporting) {
+    fileAction.textContent = words('menu.save.export_download');
+    fileAction.onclick = () => {
+      if (closed) return;
+      message.textContent = words(downloadCampaign(action.copy, panel)
+        ? 'menu.save.export_requested' : 'menu.save.export_unavailable');
+      note.scrollTop = 0;
+    };
+  }
+  if (exporting && !copied) {
     field.value = action.copy;
     primary.textContent = words('menu.save.export_select');
     for (const event of ['select', 'focus', 'blur', 'keyup', 'pointerup', 'selectionchange'])
@@ -130,31 +152,69 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
           selectAll();
       });
     };
-  } else if ('preview' in action) {
+  } else if (!exporting) {
     // Keep a native paste in the field until Continue. The page listener
     // must not also fill the canvas box when the player chooses Cancel.
-    field.onpaste = event => event.stopPropagation();
+    field.value = action.initial;
     primary.textContent = words('menu.common.continue');
-    primary.disabled = true;
-    field.oninput = () => { primary.disabled = !field.value.trim(); };
+    primary.disabled = !action.initial;
+    field.oninput = () => {
+      revision++;
+      message.textContent = words('menu.save.import_entry');
+      primary.disabled = !field.value.trim();
+    };
     primary.onclick = () => {
       const value = field.value.trim();
-      if (!value) return;
+      if (!value || closed || primary.disabled) return;
       dismiss();
       action.preview(value);
+    };
+    const picker = document.createElement('input');
+    picker.type = 'file';
+    picker.accept = '.txt,text/plain';
+    picker.hidden = true;
+    panel.append(picker);
+    fileAction.textContent = words('menu.save.import_file');
+    fileAction.onclick = () => {
+      if (!closed) picker.click();
+    };
+    picker.onchange = async () => {
+      const file = picker.files?.[0];
+      if (!file || closed) return;
+      picker.value = ''; // Allow the same file to be selected again.
+      const ticket = ++revision;
+      // Never let a failed file silently fall back to a clipboard suggestion.
+      field.value = '';
+      primary.disabled = true;
+      message.textContent = words('menu.save.import_reading');
+      note.scrollTop = 0;
+      let code = '';
+      if (file.size > 0 && file.size <= BACKUP_LIMIT) {
+        try {
+          const raw = await file.text();
+          if (ticket !== revision) return;
+          code = campaignText(raw);
+        }
+        catch { /* A moved or unreadable file leaves the player in the dialog. */ }
+      }
+      if (ticket !== revision) return; // Cancel, typing or a newer selection won.
+      field.value = code;
+      primary.disabled = !code;
+      message.textContent = words(code ? 'menu.save.import_ready' : 'menu.save.import_file_error');
+      if (code) primary.focus({ preventScroll: true });
     };
   }
   const actions = document.createElement('footer');
   // Only the instructions should need to scroll above a landscape keyboard.
   const header = document.createElement('header');
   header.append(title);
-  if ('copy' in action) header.append(status);
+  if (exporting && !copied) header.append(status);
   panel.append(style, header, note);
   if (!copied) {
     panel.append(field);
     actions.append(primary);
   }
-  actions.append(close);
+  actions.append(fileAction, close);
   panel.append(actions);
   // Let native text selection, shortcuts and Escape work without also
   // moving the menu behind the panel. Native close restores prior focus.
@@ -167,6 +227,9 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   panel.showModal();
   if (copied) close.focus();
   else if (exporting) selectAll();
-  else field.focus();
+  else {
+    field.focus();
+    if (field.value) field.select();
+  }
   return dismiss;
 }

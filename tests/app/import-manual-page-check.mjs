@@ -1,6 +1,6 @@
 // node tests/app/import-manual-page-check.mjs
-// A touch tap, a denied read and a missing API. The synthetic code never
-// leaves the browser; neither the system clipboard nor a real profile is used.
+// A touch tap, a denied read and a missing API. Only synthetic data and a
+// temporary browser download; neither a real clipboard nor a real profile.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -38,6 +38,7 @@ try {
     const fixture = createSaves({ door: memoryDoor() });
     await fixture.open();
     await fixture.changeAccount(a => { a.gold = 77; a.rides = 1; });
+    window.backupFixture = () => game.core.onExport(fixture.exportCode());
     window.insertFixture = () => {
       const data = new DataTransfer();
       data.setData('text/plain', fixture.exportCode());
@@ -58,7 +59,7 @@ try {
     await game.draw();
   }, id);
   const panel = page.getByRole('dialog');
-  const tapBox = async () => {
+  const tapBox = async (paste = true) => {
     const [x, y] = await page.evaluate(async () => {
       await game.draw();
       const box = game.controls().find(c => c.id === 'paste_box');
@@ -68,6 +69,7 @@ try {
     });
     await page.touchscreen.tap(x, y);
     await panel.waitFor({ timeout: 4000 });
+    if (!paste) return;
     await panel.locator('textarea').tap();
     await page.evaluate(() => window.keyboard(300));
     await page.evaluate(() => window.insertFixture());
@@ -75,15 +77,24 @@ try {
       const r = control.getBoundingClientRect();
       return r.top >= visualViewport.offsetTop && r.bottom <= visualViewport.offsetTop + visualViewport.height
         && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === control;
-    })), true, 'paste, Continue and Cancel must all be reachable above the keyboard');
+    })), true, 'paste, Continue, Open File and Cancel must be reachable above the keyboard');
   };
   await press('settings');
   await press('menu.settings.group_save');
+  await page.evaluate(() => window.backupFixture());
+  const [download] = await Promise.all([
+    page.waitForEvent('download', { timeout: 5000 }),
+    panel.getByRole('button', { name: 'DOWNLOAD' }).tap(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'Dusk-Knight-campaign.txt');
+  const backup = readFileSync(await download.path());
+  await download.delete();
+  await panel.getByRole('button', { name: 'CLOSE' }).tap();
   await press('menu.settings.import');
   await tapBox();
   assert.equal(await panel.locator('textarea').evaluate(el => getComputedStyle(el).webkitTextSecurity), 'disc');
   // On a small landscape phone the keyboard can leave only a sliver of
-  // the layout viewport. The field and both actions must still fit.
+  // the layout viewport. The field and all three actions must still fit.
   await page.setViewportSize({ width: 480, height: 320 });
   await page.evaluate(() => {
     Object.defineProperty(visualViewport, 'offsetTop', { configurable: true, value: 38 });
@@ -105,9 +116,29 @@ try {
   await page.evaluate(() => window.keyboard());
   assert.equal(await page.evaluate(() => game.core.view().pasted === '' && !game.core.view().facts), true);
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
+  const openFile = async buffer => {
+    const [picker] = await Promise.all([
+      page.waitForEvent('filechooser', { timeout: 4000 }),
+      panel.getByRole('button', { name: 'OPEN FILE' }).tap(),
+    ]);
+    await picker.setFiles({ name: download.suggestedFilename(), mimeType: 'text/plain', buffer });
+  };
   for (const action of ['menu.common.cancel', 'menu.save.import_btn']) {
-    await tapBox();
-    await panel.getByRole('button').first().tap({ timeout: 3000 });
+    const fromFile = action === 'menu.save.import_btn';
+    await tapBox(!fromFile);
+    const proceed = panel.getByRole('button', { name: 'CONTINUE' });
+    if (fromFile) {
+      await openFile(Buffer.from('Not a campaign'));
+      await panel.getByText(/Can’t read this backup/).waitFor({ timeout: 3000 });
+      assert.equal(await proceed.isDisabled(), true);
+      await openFile(backup);
+      await panel.getByText(/Backup ready/).waitFor({ timeout: 3000 });
+      assert.equal(await proceed.isEnabled(), true);
+      assert.equal(await panel.locator('textarea').evaluate(el =>
+        !!el.value && getComputedStyle(el).webkitTextSecurity === 'disc'), true);
+      assert.equal(await page.evaluate(() => !game.core.view().pasted && !game.core.view().facts), true);
+    }
+    await proceed.tap({ timeout: 3000 });
     await page.evaluate(() => window.keyboard());
     assert.equal(await page.evaluate(() => game.core.view().facts?.gold), 77);
     assert.equal(await page.locator('textarea').count(), 0);

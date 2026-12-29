@@ -1,47 +1,8 @@
 // node tests/app/import-paste-page-check.mjs [--window=<name>]
-// ON THE BUILT PAGE THE BOX OF IMPORT SAVE TAKES A CODE: BY THE BROWSER'S OWN PASTE, AND BY A PRESS OF THE BOX
-// (the lead's row of Dec 10, 2026, 7:00 PM MT, on floor reader 7's finding: "Settings, Import save code takes no
-// code: the box opens, nothing can enter, CONTINUE never lights").
-//
-// MEASURED BY ITS WRITER, Dec 10, 2026 (the built page, a browser without a head drawing by software, the two
-// windows below): on the commit before the cure (the hands as stand-ins, no listener) 9 FAIL of 24 lines, each
-// "the box holds the clipboard's words", "CONTINUE takes a press" or "the preview stands" of a KEYS or a PRESS
-// round; on the cure 24 PASS of 24.
-//
-// THE PLAN: game-plan/GAME-PLAN-settings.md l.69, Import save code: "Opens paste box, validates ... then shows
-// Import preview ... before Confirm or Cancel (Exact Rules H8)". game-plan/SCREENS-menus.md l.547: "a paste
-// box"; "`CONTINUE`, dimmed while the box is empty".
-//
-// WHY A CHECK OF THE PAGE: the core's door (`Core.paste`) and the page's hands (src/app/code-hand.ts) are held
-// under Node (tests/app/import-save-takes-a-code.test.ts, tests/app/import-paste-hand.test.ts) with a made
-// clipboard. That the page HEARS the browser's paste, leaves Ctrl+V to the browser, and asks the browser's own
-// clipboard at a press of the box is src/app/game.ts's, and no test under Node holds it.
-//
-// THE ROAD: the built page driven by its doors (mode=capture, a save of the page), in the window as its device
-// opens it (tests/app/true-window.mjs). The Settings are opened from the Title and their Save group shown, by
-// the doors. `Export save code` is pressed by the door: the page itself lays its code on the clipboard (the
-// browser is told to allow it). `Import save code` is pressed by the door. Then, each in a page of its own:
-//   KEYS    the browser's own paste chord, and nothing else;
-//   PRESS   the mouse on the middle of the box (the computer), a finger on it (the phone), and nothing else;
-//   REFUSED the same press in a browser that was NOT told to allow the reading.
-//
-// THE PROOF HOLDS WHEN:
-//   1. before: Import Save stands, the box empty, CONTINUE takes no press;
-//   2. KEYS and PRESS: after it the box holds the clipboard's words (without what stood about them), CONTINUE
-//      takes a press, and after CONTINUE (by the door) the preview stands;
-//   3. REFUSED: after the press the box is empty still, CONTINUE takes no press, Import Save stands;
-//   4. the page threw nothing.
-// NOT HELD: typed letters (not built: a fork the app's builder carries to the lead); the controller; Safari and
-// Firefox (their own askings of a reading); a player who has laid V on a key of the page.
-//
-// WHAT THE RIDE SHOWED OF THIS BROWSER (MEASURED by the rounds above passing): without a head it sends a paste
-// to a page whose focus is on no box of words, and a page opened this way holds the focus the clipboard asks.
-// NOT KNOWN: whether a browser not told to allow the reading refuses it at once or leaves it unanswered; either
-// way the box must stand as it was, and that alone is asked. The REFUSED round passes on the commit before the
-// cure too (nothing asks the clipboard there): it guards the cure, it is no red of its own.
-// NOT MEASURED BY THIS FILE: that a phone's browser gives the clipboard to a finger's lift (src/app/code-hand.ts
-// `asksAtLift`): this browser reads the clipboard wherever it was told to allow it.
-// No number of the game is typed: the boxes are read from the page's doors.
+// Use a fresh profile. Pasting directly fills the canvas; a click/tap instead
+// offers a masked clipboard suggestion alongside Open File. When read access
+// is refused, the same dialog must open with Continue disabled. No import is
+// confirmed here, and neither save codes nor clipboard text leave the page.
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { trueWindow } from './true-window.mjs';
 
@@ -93,9 +54,9 @@ try {
           g.core.act(id); await wait(); await g.draw();
         }
         g.core.act(exp); await wait(); await g.draw();
-        const code = canRead ? await navigator.clipboard.readText().catch(() => '') : null;
+        window.expectedCode = canRead ? (await navigator.clipboard.readText().catch(() => '')).trim() : '';
         g.core.act(imp); await wait(); await g.draw();
-        return { code };
+        return window.expectedCode.length > 0;
       }, { settle: SETTLE_MS, gear: GEAR, tab: TAB, exp: EXPORT, imp: IMPORT, canRead: round !== 'refused' });
       const read = () => page.evaluate(async ({ settle, box, go }) => {
         const g = window.game;
@@ -104,7 +65,8 @@ try {
         const c = document.querySelector('canvas'); const r = c.getBoundingClientRect();
         const view = g.core.view() ?? {};
         return {
-          id: g.screen().id, moment: g.screen().moment, pasted: view.pasted ?? null, preview: (view.facts ?? null) !== null,
+          id: g.screen().id, moment: g.screen().moment, empty: view.pasted === '', matches: !!window.expectedCode && view.pasted === window.expectedCode,
+          preview: (view.facts ?? null) !== null,
           box: g.controls().find((k) => k.id === box) ?? null, go: g.controls().find((k) => k.id === go) ?? null,
           canvas: { x: r.x, y: r.y, width: r.width, height: r.height, dotsWide: c.width, dotsHigh: c.height },
         };
@@ -116,28 +78,43 @@ try {
       });
 
       const before = await read();
-      const empty = (at) => at.id === SCREEN && at.pasted === '' && at.go !== null && at.go.enabled === false;
+      const empty = (at) => at.id === SCREEN && at.empty && !at.preview && at.go?.enabled === false;
       say(empty(before) && before.box !== null && before.box.enabled === true, `${name}, ${round}: Import Save stands (${before.id}/${before.moment}), the box empty, CONTINUE dim`);
-      if (round !== 'refused') say(typeof opened.code === 'string' && opened.code.trim().length > 0, `${name}, ${round}: the page's Export laid a code on the clipboard (${opened.code === null ? 'not read' : `${opened.code.length} letters`})`);
+      if (round !== 'refused') say(opened, `${name}, ${round}: Export put a code on the clipboard`);
       if (!empty(before) || before.box === null) { await context.close(); continue; }
 
+      const panel = page.getByRole('dialog');
+      const next = panel.getByRole('button', { name: 'CONTINUE' });
       if (round === 'keys') await page.keyboard.press(CHORD);
       else {
         const at = middle(before.box, before.canvas);
         if (how === 'finger') await page.touchscreen.tap(at.x, at.y); else await page.mouse.click(at.x, at.y);
+        await panel.waitFor({ timeout: 4000 });
       }
       const after = await read();
-      if (round === 'refused') {
-        say(empty(after), `${name}, refused: after the press the box stands as it was (${after.id}/${after.moment}, ${after.pasted === '' ? 'empty' : 'NOT empty'}, CONTINUE ${after.go?.enabled ? 'LIT' : 'dim'})`);
-      } else {
-        const code = (opened.code ?? '').trim();
-        say(after.id === SCREEN && code.length > 0 && after.pasted === code, `${name}, ${round}: the box holds the clipboard's words (${after.pasted === null ? 'no view' : `${after.pasted.length} letters of ${code.length}`})`);
-        say(after.go !== null && after.go.enabled === true, `${name}, ${round}: CONTINUE takes a press`);
+      if (round === 'keys') {
+        say(after.id === SCREEN && after.matches && !(await panel.count()), `${name}, keys: direct paste fills only the canvas box`);
+        say(after.go?.enabled === true, `${name}, keys: canvas CONTINUE enabled`);
         await page.evaluate((go) => { window.game.core.act(go); }, CONTINUE);
-        const shown = await read();
-        say(shown.id === SCREEN && shown.preview, `${name}, ${round}: after CONTINUE the preview stands (${shown.id}/${shown.moment})`);
+      } else {
+        say(empty(after), `${name}, ${round}: the canvas remains empty before CONTINUE`);
+        const field = panel.locator('textarea');
+        if (round === 'refused') {
+          say(await field.evaluate(el => !el.value) && await next.isDisabled(), `${name}, refused: empty field and disabled CONTINUE`);
+          await panel.getByRole('button', { name: 'CANCEL' }).click();
+        } else {
+          say(await field.evaluate(el => !!el.value && el.value === window.expectedCode &&
+            getComputedStyle(el).webkitTextSecurity === 'disc'), `${name}, press: masked clipboard suggestion`);
+          say(await next.isEnabled() && await panel.getByRole('button', { name: 'OPEN FILE' }).isVisible(),
+            `${name}, press: CONTINUE and OPEN FILE both available`);
+          if (how === 'finger') await next.tap({ timeout: 3000 }); else await next.click({ timeout: 3000 });
+        }
       }
-      say(thrown.length === 0, `${name}, ${round}: the page threw nothing${thrown.length ? `: ${thrown.slice(0, HALF).join(' | ')}` : ''}`);
+      if (round !== 'refused') {
+        const shown = await read();
+        say(shown.id === SCREEN && shown.preview && shown.matches, `${name}, ${round}: CONTINUE previews the exported profile`);
+      }
+      say(thrown.length === 0, `${name}, ${round}: ${thrown.length} page errors`);
       await context.close();
     }
   }
