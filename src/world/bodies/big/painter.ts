@@ -105,12 +105,28 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const roll = wheel && (at.state === 'tell' || at.state === 'strike' || at.state === 'crouch' || at.state === 'recovery');
     const side = roll && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
-    const item = side === given.facing ? given : { ...given, facing: side };
+    let item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
     const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+    if (body.id === 'enemy_la5_giant_glacial_ram' && at.card === 'G3' &&
+        (at.state === 'slam' || at.state === 'recovery')) {
+      // endRingOf stops the front, not the feet, on the landing mark.
+      // Trace the horn contact on the slam and first two release cuts.
+      const horn = pose.frame === 'breaker-strike-2' ? 127 / 164
+        : pose.frame === 'breaker-recovery-1' ? 124 / 174
+        : pose.frame === 'breaker-recovery-2' ? 146 / 189 : 0;
+      if (horn) {
+        const from = at.stateSince ?? now, until = at.until ?? now;
+        const held = at.state === 'slam' ? 1 : Math.max(0, Math.min(1, (until - now) / Math.max(1, until - from)));
+        const front = settingNumber('enemy_giant_hurt_radius_L');
+        const ahead = (horn - f.ax) * f.wL * scale * side;
+        item = { ...item, x: item.x + held * (front * Math.cos(item.angle) - ahead),
+          y: item.y + held * front * Math.sin(item.angle) };
+      }
+    }
     const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
     const alpha = pose.alpha * gone;
     const shadow = frames(SHADOW_FRAME);

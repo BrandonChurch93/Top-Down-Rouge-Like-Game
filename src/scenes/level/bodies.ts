@@ -902,6 +902,17 @@ export class BodyMoments {
       // scene's tick. `heldAt` is the tick last counted; the scene ticked again over a state whose tick has
       // not moved counts nothing, so the bound of the mark above holds however often it is ticked.
       if (e.stunUntil > now && e.onScreenTick >= 0 && now > e.onScreenTick && now > m.heldAt) { m.heldTicks += 1; m.heldAt = now; }
+      // Wall Breaker's horns stay planted even if the rider crosses behind
+      // the Ram. The opening clears the card but keeps the same locked aim.
+      // Read it before first sight too, for a ride resumed at the impact.
+      if (e.body === 'enemy_la5_giant_glacial_ram' && e.act && (e.act.card === 'G3' || m.open)
+          && (!m.frozen || !m.facing)) {
+        const side = aimSide(e.act, this.deadShare);
+        if (side || m.facing) {
+          if (side && side !== m.facing) { m.facing = side; m.turnedAt = now; }
+          continue;
+        }
+      }
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
