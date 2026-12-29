@@ -87,11 +87,11 @@ export function briarSnag(it: WorldItem, sink: WorldSink, fade = -1): void {
   if (age < 0 || age >= 12) return;
   const t = (it.flags & REDUCE_MOTION_BIT) !== 0 ? 0.5 : age / 12;
   // A mounted rider over the lock hides the upper fork behind the horse.
-  // Flick down through the near rim gap, beside the live hook. The Alpha
+  // Flick below the health bar through the near rim gap. The Alpha
   // leaves its snag at its own feet and keeps the original upper flick.
   const near = it.card === SNAGS;
   const x = it.x + r * (near ? .06 - .12 * t : .13 + .26 * t);
-  const y = it.y + r * (near ? .4 + .29 * t + .07 * Math.sin(Math.PI * t)
+  const y = it.y + r * (near ? .85 + .06 * Math.sin(Math.PI * t)
     : -(.32 + .15 * t + .1 * Math.sin(Math.PI * t)));
   const turn = near ? 1.35 + 1.3 * t : -1.35 + 1.3 * t;
   const scale = r * Math.min(1, 3 * (1 - t));
