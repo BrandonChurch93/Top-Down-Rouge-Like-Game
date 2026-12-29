@@ -469,11 +469,12 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     sink.add('disc', card.x2, card.y2, .12, .12, 0, n.edge, 1);
     sink.add('disc', card.x2, card.y2, .075, .075, 0, n.palette.bright, 1);
   }
-  // Each locked Twin Avalanche lane carries the same pair as the Ogre's B1.
+  // The sled cut faces sideways even on a vertical run. Use its locked
+  // lane for the FX6-2 pair over the sweep, as on Twin Avalanche.
   // Keep them off waiting cross lanes and the live hit.
   if (!live && card.kind === 'lane' && it?.rushLand &&
       (it.card === 'S1' || ((it.rushLand === 'LA4' || it.rushLand === 'LA7') && it.card === 'S4') ||
-       (it.rushLand === 'LA1' && it.card === 'B1') || (it.rushLand === 'LA5' && it.card === 'B4'))) {
+       (it.rushLand === 'LA1' && it.card === 'B1') || (it.rushLand === 'LA5' && (it.card === 'B4' || it.card === 'R3')))) {
     laneChevrons(card, p, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w,
       { train: false, filled: CHEVRON.filled, stepped: (it.flags & REDUCE_MOTION_BIT) !== 0 },
       layer(sink, n.palette.bright, CHEVRON.fillOf));
