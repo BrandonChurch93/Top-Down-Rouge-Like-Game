@@ -14,8 +14,10 @@ export function splitLate(look: string, sink: WorldSink, x: number, y: number, h
   const glint = tough ? 0xfff5d9 : 0xffda82;
   const solid = Math.max(0, Math.min(1, (fade - .28) * 2.5));
   for (const side of [-1, 1]) {
-    const spread = .083 + .096 * part - .058 * fold;
-    const u = side * spread, v = .023 * side + .018;
+    // The gem and coin stack sit above the dead courtier's feet. Break
+    // the glass to either side of that stack, inside the two birth marks.
+    const spread = mirror ? .24 + .21 * part - .09 * fold : .083 + .096 * part - .058 * fold;
+    const u = side * spread, v = .023 * side + (mirror ? -.29 * fade : .018);
     const tilt = side * (.19 + .53 * part - .58 * fold) * fade;
     const lift = fade * (.95 - .4 * fold);
     function piece(shape: 'tri' | 'box' | 'half' | 'diamond', dx: number, dy: number,
@@ -32,11 +34,11 @@ export function splitLate(look: string, sink: WorldSink, x: number, y: number, h
       const point = side < 0 ? Math.PI : 0;
       piece('tri', .057, .012, .246, .116 * lift, point - tilt * .4, ink);
       piece('tri', .047, .012, .191, .076 * lift, point - tilt * .4, tough ? 0xd9d6ce : 0x514264);
-      piece('half', -.071, -.029, .148, .103 * lift, point + tilt, ink);
-      piece('half', -.06, -.029, .12, .086 * lift, point + tilt, metal);
-      piece('tri', .003, -.009, .137, .154 * lift, point + tilt, ink);
-      piece('tri', 0, -.009, .103, .116 * lift, point + tilt, tough ? 0x898699 : 0xafc7d9);
-      piece('tri', -.012, -.019, .079, .045 * lift, point + tilt, 0xf2f4ff);
+      piece('half', -.071, -.029, .255, .183 * lift, point + tilt, ink);
+      piece('half', -.06, -.029, .218, .15 * lift, point + tilt, metal);
+      piece('tri', .003, -.009, .226, .255 * lift, point + tilt, ink);
+      piece('tri', 0, -.009, .184, .207 * lift, point + tilt, tough ? 0x898699 : 0xafc7d9);
+      piece('tri', -.012, -.019, .132, .072 * lift, point + tilt, 0xf2f4ff);
     } else {
       // Slate slabs shear along an angled repair. The frame breaks at its
       // corners, leaving only two short rails with studded ends.
