@@ -172,6 +172,7 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   // fissure clears instead of holding a second rise over safe boards.
   if (item.card === 'Erupt, Burrower' &&
       (item.look === 'enemy_la2_root_creeper' || item.look === 'enemy_la3_mud_lurker')) return false;
+  if (item.card === 'Double Break, elite Burrower' && item.look === 'enemy_la2_root_creeper') return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
   // These are sustained attacks. Lower the blades at the Champion's pivot
