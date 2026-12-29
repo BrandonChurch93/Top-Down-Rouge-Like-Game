@@ -1,5 +1,5 @@
 // node tests/app/title-preview-check.mjs
-// One disposable portrait profile. Only the full-size painting is withheld.
+// One disposable portrait profile. Withhold the full-size painting and lettering.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
@@ -23,8 +23,10 @@ try {
   browser = await chromium.launch({ executablePath: findBrowser().path });
   const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 852 } });
   const ground = 'assets/ui/kit/art.title.upright_phone.webp';
+  const lettering = 'assets/ui/kit/art.title.lettering.upright_phone.webp';
   const held = [];
-  await page.route(/\/art\.title\.upright_phone\.webp/, route => held.push(route));
+  await page.route(/\/art\.title\.(?:lettering\.)?upright_phone\.webp/, route => held.push(route));
+  const release = () => Promise.all(held.splice(0).map(route => route.continue()));
   const button = async id => {
     await page.waitForFunction(id => window.game?.controls().some(c => c.id === id && c.enabled), id);
     return page.evaluate(id => {
@@ -40,22 +42,23 @@ try {
     await page.waitForFunction(() => window.kit && !document.getElementById('boot'));
     const point = await button(id);
     if (process.env.TITLE_PROOF) await page.screenshot({ path: `${process.env.TITLE_PROOF}/${id}.jpg` });
-    assert.equal(held.length, 1, 'one outstanding request, no timeout or duplicate');
+    assert.equal(held.length, 2, 'one request per layer, no timeout or duplicate');
     assert.deepEqual(await page.evaluate(address => {
       const t = kit.texture(address);
-      return [t?.width, t?.height, !!kit.texture('assets/ui/kit/art.title.lettering.upright_phone.webp'),
+      return [t?.width, t?.height, kit.texture('assets/ui/kit/art.title.lettering.upright_phone.webp')?.width,
         game.laid(), !document.getElementById('boot')];
-    }, ground), [133, 288, true, id.endsWith('ride') ? 'title/first_ride' : 'title/returning_main', true]);
+    }, ground), [133, 288, 384, id.endsWith('ride') ? 'title/first_ride' : 'title/returning_main', true]);
     return point;
   };
 
   await page.touchscreen.tap(...await open('menu.title.ride'));
   await page.waitForFunction(() => game.core.state()?.clock.tick > 0);
-  assert.equal(held.length, 1, 'starting the ride must not wait for the painting');
-  await held.shift().continue();
+  assert.equal(held.length, 2, 'starting the ride must not wait for the painting or lettering');
+  await release();
   await page.goto('about:blank');
   const resume = await open('menu.title.resume');
-  await held.shift().continue();
+  await release();
+  await page.waitForFunction(address => kit.texture(address)?.width === 992, lettering);
   await page.waitForFunction(address => kit.texture(address)?.height === 2048, ground);
   assert.deepEqual(await button('menu.title.resume'), resume, 'the full painting must not move the control');
   await page.touchscreen.tap(...resume);

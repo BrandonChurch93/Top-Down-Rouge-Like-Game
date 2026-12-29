@@ -661,13 +661,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
   const textures = new Map<string, Texture>();
-  // Only the opening ground has an embedded substitute. Keep it outside
+  // Only the opening ground and wordmark have embedded previews. Keep them outside
   // textures so normal loading, retries and the full-size cache stay intact.
   const opening = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register === COMMITTED
     && typeof createImageBitmap === 'function' ? family() : null;
   const ground = opening && register.parts[`art.title.${opening}`];
   const groundAddress = ground && addressOf(ground.file);
-  let preview: Texture | undefined;
+  const lettering = opening && register.parts[`art.title.lettering.${opening}`];
+  const letteringAddress = lettering && addressOf(lettering.file);
+  const previews = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
   const waits: Promise<void>[] = [];
@@ -721,7 +723,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         return;
       }
       // A preview may already have let the player leave the menu.
-      if (address === groundAddress && preview && ((at !== null && at !== MENUS) || family() !== opening)) {
+      if (previews.has(address) && ((at !== null && at !== MENUS) || family() !== opening)) {
         void from.unload(address).catch(() => undefined);
         return;
       }
@@ -742,11 +744,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
     // Keep the real promise for request sharing, retries and the late repaint.
     let shown = comes;
-    if (opening && address === groundAddress && pageTold === 'title' && !retrying.has(address)) {
+    if (opening && (address === groundAddress || address === letteringAddress) && pageTold === 'title' && !retrying.has(address)) {
       // Join the same first usable picture from take(), short() and hold().
-      // A failed decode never counts as a painted ground.
-      const small = preview ? Promise.resolve() : Promise.resolve().then(() => BROWSER.picture(titlePreview(opening)))
-        .then(picture => { preview = picture; stamp += 1; }, () => comes);
+      // A failed decode never counts as a painted layer.
+      const layer = address === letteringAddress ? 'lettering' : opening;
+      const small = previews.has(address) ? Promise.resolve() : Promise.resolve().then(() => BROWSER.picture(titlePreview(layer)))
+        .then(picture => { previews.set(address, picture); stamp += 1; }, () => comes);
       shown = Promise.race([small, comes.then(() => textures.has(address) ? undefined : small)]);
     }
     coming.set(address, shown);
@@ -926,7 +929,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !optionalArt.has(address)
-      && !(address === groundAddress && preview && coming.has(address))
+      && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
   };
   const tally: NonNullable<Kit['tally']> = (weight, singles) => {
@@ -1288,7 +1291,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const texture = (address: string): Texture | undefined => {
     const fallback = deferred.get(address);
-    if (!io || !fallback) return textures.get(address) ?? (address === groundAddress ? preview : undefined);
+    if (!io || !fallback) return textures.get(address) ?? previews.get(address);
     // Promote on the first painting, even before the first live step.
     // Never hold input for a slow or missing frame. A successful load
     // changes the stamp, replacing the fallback on the next draw.
