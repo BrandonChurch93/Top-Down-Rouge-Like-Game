@@ -5,7 +5,8 @@ import type { Texture } from 'pixi.js';
 const paint = new WeakMap<Texture, HTMLCanvasElement>();
 
 export function keepOutfitSource(name: string, frame: Texture): void {
-  if (!name.startsWith('rider/cape-') && !/^(?:rider\/(?:edge-|rim-)?(?:knight(?:$|-)|fall-)|mount-destrier\/horse-|ride-mount_)/.test(name)) return;
+  const storm = /^mount-destrier\/storm-[123]-(?:mane|tail)-2$/.test(name);
+  if (!storm && !name.startsWith('rider/cape-') && !/^(?:rider\/(?:edge-|rim-)?(?:knight(?:$|-)|fall-)|mount-destrier\/horse-|ride-mount_)/.test(name)) return;
   const { x, y, width, height } = frame.frame;
   const canvas = document.createElement('canvas');
   canvas.width = width;

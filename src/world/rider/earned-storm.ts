@@ -1,5 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
+import { GRYPHON } from './gryphon-light';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number, angle: number,
   ax: number, ay: number, tint?: number, alpha?: number) => void;
@@ -16,10 +17,6 @@ const fits: Record<string, Fit> = {
   'ride-mount_giant_boar': {
     mane: .69, tail: .64, stride: [-19,-12,1,-12], halt: [-24,-8,1,-11],
     rear1: [-28,3,1,-3], rear2: [-27,8,1,0],
-  },
-  'ride-mount_gryphon': {
-    mane: .66, tail: .73, stride: [-19,-8,-10,-3], halt: [-20,-4,-12,-3],
-    rear1: [-26,11,-15,3], rear2: [-22,14,-14,9],
   },
   // Below the antler beams, on the back edge of the white neck.
   'ride-mount_ninth': {
@@ -69,6 +66,12 @@ const poses: Record<string, Pose> = {
 export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, key: string, rank: number,
   marks: readonly number[], stamp: Stamp): boolean {
   const fit = fits[part], pose = poses[key];
+  if (part === GRYPHON && pose && Number.isInteger(rank) && rank >= 1 && rank <= 3) {
+    const body = frames(part + '/' + key);
+    if (!body) return false;
+    stamp(`gryphon-storm/${rank}/${key}`, 0, 0, body.wL * 98.534446, body.hL * 98.534446, 0, 0, 0);
+    return true;
+  }
   const ridge = part === 'ride-mount_wingless_drake' && drakeRidge[key];
   if ((!fit && !ridge) || !pose || !Number.isInteger(rank) || rank < 1 || rank > 3) return false;
   const [stance, lock, crestAngle, tailAngle] = pose;
@@ -87,10 +90,8 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
   const [nx, ny, tx, ty] = fit[stance];
   const [brow, top, , , , , hip, flank] = marks;
   const neckScale = 98.534446 * fit.mane, dockScale = 98.534446 * fit.tail;
-  // The Gryphon's tuft hangs below its folded wing even at full gallop.
-  const drop = part === 'ride-mount_gryphon' && stance === 'stride' ? .65 : 0;
   stamp(tail, hip + tx, flank + ty, tailFrame.wL * dockScale, tailFrame.hL * dockScale,
-    tailAngle - drop, tailFrame.ax, tailFrame.ay);
+    tailAngle, tailFrame.ax, tailFrame.ay);
   // MO2-2 has a short, steep neck. Run the streaks down from behind the
   // horns instead of streaming back under the knight's gauntlet.
   const neck = part === 'ride-mount_aurochs' && (stance === 'stride' || stance === 'halt')

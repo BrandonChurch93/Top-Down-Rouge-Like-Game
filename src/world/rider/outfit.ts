@@ -4,6 +4,7 @@ import { splitLance } from './lance-cut';
 import { dropStarter, loadDrop } from './fall-weapon';
 import { frame } from '../index';
 import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
+import { stormFeathers } from './gryphon-storm';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
@@ -153,7 +154,8 @@ export class RiderOutfit {
     const split = shaft || name.endsWith('knight-grip');
     const sourceKey = split ? name.replace(/(?:lance-shaft|knight-grip)$/, 'knight') : name;
     if (split) original = frame(sourceKey);
-    const feather = name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined;
+    const storm = name.startsWith('gryphon-storm/') ? name.split('/') : undefined;
+    const feather = storm?.[2] ?? (name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined);
     if (feather) original = frame(GRYPHON + '/' + feather);
     const drop = this.drop && /^rider\/(?:edge-|rim-)?fall-[12]$/.test(name) ? this.drop : undefined;
     if (!original || (!drop && !split && !feather && !this.plate && !this.dye && !this.fabric)) return original;
@@ -190,7 +192,12 @@ export class RiderOutfit {
     }
     if (!accent && (feather || fabric || palette)) {
       const image = ctx.getImageData(0, 0, width, height);
-      if (feather) lightFeathers(image, feather);
+      if (storm && feather) {
+        const prefix = 'mount-destrier/storm-' + storm[1] + '-';
+        const mane = frame(prefix + 'mane-2'), tail = frame(prefix + 'tail-2');
+        if (!mane || !tail) return null;
+        stormFeathers(ctx, image, feather, outfitSource(mane), outfitSource(tail));
+      } else if (feather) lightFeathers(image, feather);
       else if (fabric) embroider(image, name, fabric);
       else if (palette) {
         finishMetal(image, palette, mounted, this.dye && this.plate);
