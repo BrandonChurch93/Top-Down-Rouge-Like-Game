@@ -70,7 +70,7 @@ import { STARTERS } from '../ui/binders/loadout';
 import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
-import { GAMEPAD_PROMPTS, PAD, boundButton, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
+import { GAMEPAD_PROMPTS, PAD, boundButton, fixedPlaces, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys, QUICKS, ROW } from './inputs/keyboard';
 import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
 import { SECOND_THUMB } from './inputs/touch';
@@ -4620,7 +4620,18 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
-    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
+    view() {
+      if (fixed !== null || (sim !== null && !aside)) return undefined;
+      if (menu.id === SETTINGS) return settingsView();
+      if (menu.id === RECOVERY && answered !== null) return { ...noticeShown(), answer: answered };
+      // Resolve at display time, not when the map opens: a device switch need not change the selected land.
+      if (menu.id === 'world_map' && deviceTold === 'controller' && attached.controller && menuView && typeof menuView === 'object') {
+        const family = capsFamily();
+        const { confirm, back } = fixedPlaces(family);
+        return { ...menuView, mapCaps: { enter: padCap(confirm, family), back: padCap(back, family) } };
+      }
+      return menuView;
+    },
     packsFile,
     packsReady: () => { rowTend(); return rowComes; },
     state: () => (sim === null ? null : sim.state),

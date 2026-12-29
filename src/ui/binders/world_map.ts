@@ -24,6 +24,7 @@ export const screens = ['world_map'] as const;
 
 /** What the World Map shows of an account. A land is named by its number (1 is the first). */
 export interface MapView {
+  mapCaps?: { enter: string | null; back: string | null };
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
   gold: number | null;
   /** The levels cleared in a land, by the land's number; a land not named has none. */
@@ -356,6 +357,12 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
   setText(named(elements, 'wallet'), view.gold === null ? NO_VALUE : count(view.gold));
   showFog(elements, view);
   showLands(elements, view, shape);
+  // The locked tip has only Back. Never add an Enter hint to a land the rider cannot enter.
+  const legend = view.mapCaps && named(elements, 'key legend');
+  if (legend && view.mapCaps) {
+    if (view.mapCaps.enter) setText(named(kids(legend), 'cap Enter'), view.mapCaps.enter);
+    if (view.mapCaps.back) setText(named(kids(legend), 'cap Esc'), view.mapCaps.back);
+  }
 }
 
 const laid: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
