@@ -3289,7 +3289,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.setRideDevice('touch');
   }
 
-  // Only a new riding contact after Collect can steer the summary's closing step.
+  // A stick held through Collect or newly landed after it can steer the closing step.
   let collectRider: number | null = null;
   let carriedPickRider: number | null = null;
   let carriedPromptAim: number | null = null;
@@ -4140,8 +4140,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       // Keep a held aim, but let the next fresh aim landing replace it.
       if (usedHit === 'input' && e.pointerType === 'touch' &&
-          (hit.id === 'run.chest.collect' || hit.id === 'run.revive.rise'))
+          (hit.id === 'run.chest.collect' || hit.id === 'run.revive.rise')) {
         carriedPromptAim = thumbs.aims();
+        if (hit.id === 'run.chest.collect') collectRider = stick.pointer;
+      }
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
       if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse
