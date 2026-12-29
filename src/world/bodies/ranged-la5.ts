@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { FLAG } from '../sheets/words';
 
 const ink = 0x0b0b15;
@@ -6,7 +7,7 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
 /** EN18-4 and EN18-5. The two tiers have the same grip, crystal and
  * mine socket in the atlas. w carries the mirror about the boot anchor. */
-export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+export function rangedLA5(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, key: string, x: number, y: number,
   w: number, h: number, rot: number): void {
   if ((item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
       item.deadAt !== undefined || item.pale !== undefined ||
@@ -62,7 +63,17 @@ export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: numb
   const progress = quiet ? Math.floor(t*3)/2 : t;
   const ice = tough ? 0xfff9e8 : 0x89ecff;
   const cx = 94, cy = 95;
-  for (let i = 0; i < 5; i++) {
+  if (sink.part) {
+    // EN18-5: turn the iron cage itself. Trim the corners off its spinning
+    // disk so the fixed outer crystals never orbit the fuse with it.
+    const dx = cx*sx - w/2, dy = cy*sy - h;
+    const px = x + c*dx - s*dy, py = y + s*dx + c*dy;
+    for (let i = -3; i <= 3; i++) {
+      const half = Math.sqrt(35*35 - (i*10)**2)*Math.abs(sx);
+      sink.part(key, px, py, w, h, rot + face*spin, 0xffffff, 1, cx/162, cy/192, false,
+        px-half, py+(i*10-5)*sy, px+half, py+(i*10+5)*sy);
+    }
+  } else for (let i = 0; i < 5; i++) {
     const a = spin + i*2*Math.PI/5;
     const u = cx + 34*Math.cos(a), v = cy + 30*Math.sin(a);
     part('box', u, v, 12, 20, a, ink);
