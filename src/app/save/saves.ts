@@ -926,7 +926,9 @@ export function createSaves(options: SavesOptions): Saves {
     if (status === 'elsewhere') return;
     // The count of this page's last write of the account, for the page that took the claim (addendum 021, rule 3).
     sayWrote();
-    if (status === 'cannotSave' || retrying) keepTemporary();
+    // A purchase queued behind a claim check can still be marked saved.
+    // Capture it before rereading; onlyBeyondStore drops an identical copy.
+    if (accountDirty || status === 'cannotSave' || retrying) keepTemporary();
     status = 'elsewhere';
     token = null;
     tabs?.claim.release();

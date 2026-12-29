@@ -469,7 +469,7 @@ function chosenOf(shares: HandShares, frame: HandFrame | null | undefined): numb
 }
 
 /** What a flight is drawn by: the picture that flies, where it leaves, where it lands, and what the lit ring stands about. */
-interface Way { picture: LayoutElement; from: number[]; to: number[]; about: number[] }
+interface Way { picture: LayoutElement; from: number[]; to: number[]; about: number[]; alignBy?: number }
 
 /** PICK F1: the way of the chosen card's picture; null where the card, its picture or its landing is not laid. */
 function wayOf(elements: readonly LayoutElement[], shares: HandShares, frame: HandFrame | null | undefined): Way | null {
@@ -502,14 +502,27 @@ function wayOf(elements: readonly LayoutElement[], shares: HandShares, frame: Ha
     ?? slots.find((el) => kidsOf(el).length === NONE && rule !== undefined && (el.box![X]! < rule) === left);
   const about = slot === undefined ? null : placeOf(elements, slot);
   if (slot === undefined || about === null) return null;
-  return { picture, from, to: placeOf(elements, kidsOf(slot).find((kid) => kid.picture !== undefined) ?? slot) ?? about, about };
+  const to = placeOf(elements, kidsOf(slot).find((kid) => kid.picture !== undefined) ?? slot) ?? about;
+  // A low, left-hand card can fly through an equipped weapon on its way
+  // to the next empty slot. Line up before entering that row, not through it.
+  if (left && !kidsOf(slot).length && from[Y]! > about[Y]! + about[HEIGHT]! && from[X]! < about[X]!) {
+    const entry = WHOLE - about[HEIGHT]! / (from[Y]! - about[Y]!);
+    const edge = from[X]! + (about[X]! - from[X]!) * entry;
+    const previous = slots[slots.indexOf(slot) - WHOLE];
+    if (previous?.box && previous.box[Y] === slot.box![Y] && kidsOf(previous).some(k => k.picture)
+        && edge < about[X]! + previous.box[X]! + previous.box[WIDTH]! - slot.box![X]!) {
+      return { picture, from, to, about, alignBy: entry };
+    }
+  }
+  return { picture, from, to, about };
 }
 
 /** PICK F2, F3: the picture in flight, one element more over the hand: from its place on the card to its landing, soft at both ends. */
 function flown(way: Way, share: number): LayoutElement {
   const gone = soft(share);
   const { children: _none, ...picture } = way.picture;
-  return { ...picture, name: `${way.picture.name} in flight`, box: way.from.map((at, i) => at + (way.to[i]! - at) * gone) };
+  const aligned = way.alignBy === undefined ? gone : soft(Math.min(WHOLE, gone / way.alignBy));
+  return { ...picture, name: `${way.picture.name} in flight`, box: way.from.map((at, i) => at + (way.to[i]! - at) * (i === Y ? gone : aligned)) };
 }
 
 /** PICK F4: the lit slot: the kit's gold ring about it. */
