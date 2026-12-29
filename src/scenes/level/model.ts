@@ -5516,7 +5516,12 @@ export class SceneModel {
           }
         } else if (fight.role === 'giant') {
           const front = lungeFront(fight, h);
-          if (front?.kind === 'box') it.liveBox = front;
+          if (front?.kind === 'box') {
+            it.liveBox = front;
+            if (this.landCode === 'LA3' && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) {
+              it.rushLand = this.landCode;
+            }
+          }
           else if (front) {
             it.liveCapsule = front;
             const bite = lungeContact(fight, h);

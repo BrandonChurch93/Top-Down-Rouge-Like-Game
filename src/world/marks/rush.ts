@@ -45,6 +45,11 @@ const artists: Record<string, RushArt | undefined> = {
 
 /** The art rides inside the actual hit. The long forecast, repeated rims,
  * and a second lane waiting for the first pass carry none of it. */
+export function shortLeech(it: WorldItem): boolean {
+  return it.rushLand === 'LA3' && (it.card === 'G2' || it.card === 'Giant Cut-in, inherited giant Pack Flanker move') &&
+    it.liveBox !== undefined;
+}
+
 export function rush(it: WorldItem, sink: WorldSink): void {
   const { rushLand, liveAt, endAt, liveBox, liveCapsule, pounceAngle } = it;
   const now = sink.now;
@@ -60,6 +65,12 @@ export function rush(it: WorldItem, sink: WorldSink): void {
     return;
   }
   if (!liveBox) return;
+  if (shortLeech(it)) {
+    const { x, y, hx, hy, w } = liveBox;
+    const span = 2 * Math.min(w, Math.hypot(hx, hy));
+    art.pounce(sink, x, y, Math.atan2(hy, hx), span, t);
+    return;
+  }
   const paint = it.card === 'B1' || it.card === 'B4' ? art.drive : it.card === 'R3' ? art.gore :
     it.card === 'S1' || it.card === 'S4' ? art.swoop : undefined;
   if (!paint) return;
