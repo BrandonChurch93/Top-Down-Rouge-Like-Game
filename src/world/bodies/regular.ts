@@ -15,6 +15,7 @@ import { FLASH, flashFrom } from './flash';
 import { glassForBody, glassStands, holdEndAt, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, HIT_LOOK, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, stepHz, veteranRing } from './plan';
 import { sightOver } from './sight';
+import { houndBite } from './hound-bite';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 /**
@@ -387,6 +388,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (!p) return;
       const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
       if (from === null && add) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, true);
+      else if (from === null && cut && item.picture !== 2 && pose.clip === 'strike' && !frozen && name === key)
+        sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, false, undefined,
+          houndBite(pose.key, keyShareOf(body.clips, item.card, pose)));
       else if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
       else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
