@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { cardOf, hazard } from '../../../src/world/marks/paint';
-import { at, enter, lordFixture, rideTo, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { cardOf, hazard, strikesNow } from '../../../src/world/marks/paint';
+import { at, enter, lordFixture, rideTo, ticks, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { recorder } from './raster';
 
 function locked(land: number, phase: number, card: string) {
@@ -19,7 +19,7 @@ function locked(land: number, phase: number, card: string) {
     hazard(row, sink);
     return parts;
   };
-  return { f, rows, paint };
+  return { f, rows, paint, model };
 }
 
 it.each([
@@ -68,9 +68,35 @@ it('puts the root knot on the Crown in the Oak disk only', () => {
 });
 
 it('carries the actual landing and delayed sweep of Hung Chain to the painter in order', () => {
-  const { rows, paint } = locked(6, 2, 'A6');
+  const { f, rows, paint, model } = locked(6, 2, 'A6');
   expect(rows.map(r => [cardOf(r).kind, r.strikeBeat])).toEqual([['round', 1], ['wedge', 2]]);
   for (const row of rows) expect(paint(row)).not.toEqual(paint({ ...row, strikeBeat: undefined }));
+
+  const drop = rows[0]!.liveAt!;
+  function beat(offset: number) {
+    ticks(f, drop + offset - f.state.clock.tick);
+    model.tick(f.state, []);
+    const marks = model.list(f.state, .5).filter(i => i.kind === 'hazard' && i.card === 'A6' && !i.edges && !i.line);
+    const fan = marks.find(i => i.strikeBeat === 2)!;
+    return {
+      live: marks.filter(i => i.form === 'live').map(i => i.strikeBeat),
+      wash: paint(fan).find(p => p.shape === 'sector' && p.p1 === 0 && p.sx === 3.1)!.alpha,
+      accent: strikesNow(fan, recorder(.02, f.state.clock.tick + .5).sink),
+    };
+  }
+  const landing = beat(0);
+  expect(landing.live).toEqual([1]);
+  const rebound = beat(24);
+  expect(rebound.live).toEqual([]);
+  expect(rebound.wash).toBeGreaterThan(landing.wash);
+  const before = beat(50);
+  expect(before.live).toEqual([]);
+  expect(before.wash).toBeGreaterThan(rebound.wash);
+  const lance = beat(51);
+  expect(lance.live).toEqual([2]);
+  expect(lance.wash).toBeGreaterThan(before.wash);
+  expect(lance.accent).toBe(true);
+  expect(beat(52).accent).toBe(false);
 });
 
 it('keeps both eight-piece wakes and the two inward sides of the ice elbow distinct', () => {
