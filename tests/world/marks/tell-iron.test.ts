@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { holedSink } from '../../../src/world/marks/hole';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import type { Card } from '../../../src/world/marks/shapes';
@@ -19,6 +22,43 @@ function draw(card: Card, t: number, flags = 0, form = 'tell', spent = false) {
 }
 
 describe('Ashen Monarch censer tells', () => {
+  it('fits the strike grille inside the moving weight without covering the rim, rider or wall', () => {
+    const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+    function paint(card: Card, t: number, flags = 0, block = '') {
+      const { sink, parts } = recorder();
+      const part = vi.fn();
+      const centre = draw(card,t,flags).parts.find(p => p.shape === 'disc')!;
+      const { x, y } = centre;
+      const out = { ...sink, part, riderBox: () => block === 'rider' ? { x0:x-.1, x1:x+.1, y0:y-.1, y1:y+.1 } : null };
+      const target = block === 'wall' ? holedSink(out, { x, y, ux:1, uy:0, half:.03, wide:.03 }, .001) : out;
+      ironTell(item('hazard', { lordMark:true, form:'tell', t, flags, card:card.kind === 'lane' ? 'A4' : 'A2' }),
+        card, target, n, w);
+      return { parts, cuts:part.mock.calls, centre };
+    }
+    const cards = [fan, rake, { ...rake, y2:1, reach:.28 }];
+    const flat = cards.map(c => paint(c,.5));
+    expect(flat.every(f => !f.cuts.length)).toBe(true);
+    hold(pack);
+    try {
+      for (const [i,card] of cards.entries()) {
+        for (const t of [0,.5,1]) {
+          const { parts,cuts,centre } = paint(card,t);
+          expect(parts).toEqual(draw(card,t).parts);
+          expect(cuts).toHaveLength(1);
+          const [key,x,y,width,height,angle,,,ax,ay,,l,top,r,b] = cuts[0]!;
+          expect(key).toBe('field-la6/enemy_la6_the_ashen_monarch_phase3_open');
+          expect([x,y,angle]).toEqual([centre.x,centre.y,centre.rot]);
+          expect(width/320).toBeCloseTo(height/166,8);
+          expect([ax*320,ay*166]).toEqual([262,139]);
+          expect(Math.hypot(r-l,b-top)/2).toBeLessThan(card.kind === 'lane' ? centre.sy : parts.at(-1)!.sx);
+        }
+        expect(paint(card,.7,REDUCE_MOTION_BIT).cuts).toEqual(paint(card,.5).cuts);
+        expect(paint(card,.5,0,'rider')).toEqual(flat[i]);
+        expect(paint(card,.5,0,'wall').cuts).toHaveLength(0);
+      }
+    } finally { drop(pack); }
+  });
+
   it('swings a weighted curved fill through the locked fan in increasing-angle order', () => {
     let previous = -Infinity;
     for (const t of [0, .5, 1]) {

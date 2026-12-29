@@ -1,5 +1,8 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 import { headSurround } from './dive';
+import { cutting } from './hole';
 import { chevronStep, DIVE, REDUCE_MOTION_BIT, SPENT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card, Lay } from './shapes';
@@ -8,7 +11,7 @@ import type { Card, Lay } from './shapes';
 // no other landing can be inferred from the centre one.
 const spokes = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
 
-export function needlesTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function needlesTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (it.form !== 'tell' || it.seen === SPENT.word || card.kind !== 'round' || card.hole !== 0) return false;
   const { headLongL: length, headAcrossL: width } = DIVE;
   const border = w.surround;
@@ -32,9 +35,20 @@ export function needlesTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
       card.x + shadow < rider.x0 || card.x - shadow > rider.x1 ||
       card.y + shadow < rider.y0 || card.y - shadow > rider.y1)) {
     sink.add('disc', card.x, card.y, .64 * shadow, .24 * shadow, 0, n.edge, .65);
-    sink.add('diamond', card.x, card.y, .73 * shadow, 1.84 * shadow, 0, n.edge, 1);
-    sink.add('diamond', card.x, card.y, .54 * shadow, 1.53 * shadow, 0, 0x78b6d7, 1);
-    sink.add('diamond', card.x - .06 * shadow, card.y, .21 * shadow, 1.14 * shadow, 0, 0xd2e8f0, 1);
+    const key = 'field-la5/enemy_la5_the_winter_sovereign_phase3_strike';
+    const ice = sink.part && frameInfo(key);
+    if (sink.part && ice && ice.w === 320 && ice.h === 272 && !cutting(sink, card.x, card.y, shadow)) {
+      // Same crystal as the live F2 shaft. Keep its lower point (188,82)
+      // on the landing axis as the sight closes, within the old silhouette.
+      const sx = .54*.36*shadow/10, sy = 1.53*shadow/59;
+      const x = card.x + 3*sx, y = card.y;
+      sink.part(key, x, y, ice.w*sx, ice.h*sy, 0, 0xffffff, 1,
+        191/ice.w, 52.5/ice.h, false, x-10*sx, y-29.5*sy, x+10*sx, y+29.5*sy);
+    } else {
+      sink.add('diamond', card.x, card.y, .73 * shadow, 1.84 * shadow, 0, n.edge, 1);
+      sink.add('diamond', card.x, card.y, .54 * shadow, 1.53 * shadow, 0, 0x78b6d7, 1);
+      sink.add('diamond', card.x - .06 * shadow, card.y, .21 * shadow, 1.14 * shadow, 0, 0xd2e8f0, 1);
+    }
   }
   const ring = (half: number, colour: number) => {
     const r = radius + half;

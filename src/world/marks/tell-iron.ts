@@ -1,8 +1,26 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/index';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { laneFrame, type Card } from './shapes';
+
+const cage = 'field-la6/enemy_la6_the_ashen_monarch_phase3_open';
+
+// Same grille as monarchSwing, without the live links. The crop's farthest
+// corner is under 32 source pixels from its centre, even on a turned rake.
+function censer(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, turn: number): void {
+  if (!sink.part || !(r > 0)) return;
+  const art = frameInfo(cage);
+  if (art?.w !== 320 || art.h !== 166 || cutting(sink, x, y, r)) return;
+  const rider = sink.riderBox?.();
+  if (rider && x+r >= rider.x0 && x-r <= rider.x1 && y+r >= rider.y0 && y-r <= rider.y1) return;
+  const u = r / 32;
+  sink.part(cage, x, y, art.w*u, art.h*u, turn, 0xffffff, 1, 262/320, 139/166, false,
+    x-20*u, y-24*u, x+20*u, y+24*u);
+}
 
 /** The two censer tells replace only the generic front, between wash and rim. */
 export function ironTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
@@ -33,6 +51,7 @@ export function ironTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNum
     const rim = weight - w.surround;
     sink.add('disc', bx, by, rim, rim, 0, n.palette.bright, 1);
     sink.add('disc', bx, by, rim - w.pale, rim - w.pale, 0, n.palette.core, 1);
+    censer(sink, bx, by, rim - w.pale, 0);
     return true;
   }
 
@@ -56,5 +75,6 @@ export function ironTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNum
   // The tip glints on the leading half, leaving a dark heel; no damaging trail.
   const tip = radius - w.surround;
   sink.add('tri', cx + ux * tip * .18, cy + uy * tip * .18, tip * 1.5, tip, turn, n.palette.bright, 1);
+  censer(sink, cx, cy, tip * .8, turn);
   return true;
 }
