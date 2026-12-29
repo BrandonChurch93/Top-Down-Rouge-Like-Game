@@ -9,7 +9,7 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
-import { flailHand, lanceGrip } from '../rider/index';
+import { flailHand, lanceGrip, riderPlan } from '../rider/index';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -189,6 +189,9 @@ export const FLAIL = {
 export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(ballRadiusL > 0)) return;
+    // The last live orbit freezes at death. Keep it through the hit flash,
+    // then let the fall cut carry the dropped starter instead of a second ball.
+    if (item.flailRider?.state === 'down' && (sink.sinceEnd === undefined || sink.sinceEnd >= riderPlan().flashTicks)) return;
     const ball = book(`${FLAIL_PART}/ball`), chain = book(`${FLAIL_PART}/chain`);
     if (!ball || !chain) return;
     const { brightness } = settings(sink);
