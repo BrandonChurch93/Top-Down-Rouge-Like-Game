@@ -8151,7 +8151,7 @@ export class SceneModel {
         const iron = this.item('shape', id, from.x, from.y, from.size);
         iron.look = from.look; iron.form = from.form; iron.shape = from.shape;
         iron.state = 'held'; iron.value = from.value; iron.bounds = state.field.bounds;
-        if (from.look === 'iron_snares' && from.form === 'base') {
+        if (from.look === 'iron_snares') {
           // A second trap can take over just one of several roots.
           iron.snareCatches = seen.caught.flatMap(({ id, until }) => {
             const body = enemyById(state, id);
