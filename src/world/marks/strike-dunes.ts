@@ -1,5 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
 import { laneChevrons } from './chevrons';
+import { cutting } from './hole';
 import { CHEVRON, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card, Lay } from './shapes';
@@ -19,12 +21,19 @@ export function dunesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
 
   // A shaded roll with a broken sunlit lip. The ellipse bounds also
   // contain the two arcs; omit the entire roll where the knight stands.
-  function roll(x: number, y: number, a: number, b: number, turn: number, curl: number): void {
+  function roll(x: number, y: number, a: number, b: number, turn: number, curl: number, grit = false): void {
     const r = Math.max(a, b);
     if (rider && x + r >= rider.x0 && x - r <= rider.x1 && y + r >= rider.y0 && y - r <= rider.y1) return;
     sink.add('disc', x, y, a, b, turn, INK, 1);
     sink.add('disc', x, y, a * .83, b * .83, turn, SHADE, 1);
-    sink.add('sector', x, y, a * .83, b * .83, turn, SAND, 1, 1.9, .35);
+    // Run the painted ridges across the wind. Even the four corners
+    // stay inside the ink ellipse (.64² + .74² < 1) on a thin slice.
+    const key = grit ? 'floor-la4/grit_2' : 'floor-la4/wind_1';
+    if (frameInfo(key) && !cutting(sink, x, y, r)) {
+      sink.picture(key, x, y, 1.48*b, 1.28*a, turn + Math.PI/2, 0xffffff, 1, .5, .5);
+    } else {
+      sink.add('sector', x, y, a * .83, b * .83, turn, SAND, 1, 1.9, .35);
+    }
     sink.add('sector', x, y, a * .77, b * .77, turn, SUN, 1, curl, .72);
   }
 
@@ -77,7 +86,7 @@ export function dunesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
       const x = card.x + room * dx, y = card.y + room * dy;
       if (Math.hypot(dx, dy) + size < 1) roll(x, y, room * size, room * size * .82, -1.57 + side * .55, .78);
       const grit = dx + side * (.21 + .09 * rise);
-      if (Math.hypot(grit, dy) + .045 < 1) roll(card.x + room * grit, y, .045 * room, .033 * room, -1.1, .9);
+      if (Math.hypot(grit, dy) + .045 < 1) roll(card.x + room * grit, y, .045 * room, .033 * room, -1.1, .9, true);
     }
   }
 }
