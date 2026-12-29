@@ -86,12 +86,27 @@ function watchPlayerBoot() {
     ? 'Still loading. Keep the launcher open and wait, or retry.'
     : 'The game is still downloading. You can wait or choose Retry.';
   offer.append(help, retryButton(help));
+  // Update checks and other file completions can keep resetting the quiet
+  // timer even though Title cannot open. Keep Retry until the screen stands.
+  let waitingForTitle = false;
+  const titleWait = () => {
+    if (!boot.isConnected) return;
+    waitingForTitle = true;
+    clearTimeout(timer);
+    help.textContent = usesLocalLauncher()
+      ? 'Waiting for the title screen. Keep the launcher open and wait, or retry.'
+      : 'Waiting for the title screen. Check your connection and wait, or retry.';
+    if (!offer.isConnected) document.body.append(offer);
+  };
+  window.addEventListener('dusk-title-wait', titleWait, { once: true });
   const progress = () => {
     clearTimeout(timer);
     clearTimeout(quiet);
     track.classList.remove('boot-quiet');
+    if (waitingForTitle && boot.isConnected) return;
     offer.remove();
     if (!boot.isConnected) {
+      window.removeEventListener('dusk-title-wait', titleWait);
       window.removeEventListener('error', failed);
       observer.disconnect();
       return;
