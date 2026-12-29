@@ -1,7 +1,8 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
+import { laneChevrons } from './chevrons';
+import { CHEVRON, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
-import type { Card } from './shapes';
+import type { Card, Lay } from './shapes';
 
 // Pharaoh of Dust: the ink and stepped sand shades of finale_la4.
 const INK = 0x130f17, SHADE = 0x8f5129, SAND = 0xe4a552, SUN = 0xffda91;
@@ -33,6 +34,20 @@ export function dunesStrike(it: WorldItem, card: Card, sink: WorldSink, n: Paint
     const half = Math.hypot(hx, hy);
     if (!(half > 0 && width > margin)) return;
     const ux = hx / half, uy = hy / half;
+    // The crest may still be off screen. Keep the tell's arrows facing
+    // downwind, pinned to the stop line, and retire whole arrows as it passes.
+    if (card.square && card.reach !== undefined) {
+      const start = half + n.outsetL;
+      const stop = (card.x2 - x) * ux + (card.y2 - y) * uy + card.reach;
+      if (stop > start) {
+        const ink = (colour: number, alpha: number): Lay =>
+          (shape, cx, cy, sx, sy, rot, p0, p1) => sink.add(shape, cx, cy, sx, sy, rot, colour, alpha, p0, p1);
+        laneChevrons({ ...card, x: x + ux * start, y: y + uy * start,
+          x2: x + ux * stop, y2: y + uy * stop, reach: 0, way: Math.atan2(hy, hx) },
+          1, ink(n.edge, .8), ink(SUN, .85), w.dark + w.pale + Number.EPSILON, w,
+          { train: true, filled: CHEVRON.filled, groups: 'threes' }, ink(SAND, CHEVRON.fillOf));
+      }
+    }
     // liveBoxFront leaves its pale line at the leading edge. The bank
     // grows out of the first sliver and flattens against the stop line.
     const line = Math.min(w.pale, half / 2);
