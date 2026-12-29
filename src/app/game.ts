@@ -4118,21 +4118,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const win = core.window();
-    // Collect already owns its press. The wide button can still cover
-    // the movement zone when the next finger lands before the closing step.
-    if (e.pointerType === 'touch' && under?.id === 'run.chest.collect' && closingChest()
-        && p.x < win.width / 2 && p.y >= stickZoneTop(win.height) && stick.pointer === null) {
-      promptRider = e.pointerId;
-      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
-      return;
-    }
+    // Collect and Rise can still cover both stick zones between the
+    // accepted press and the first live step. Don't fire the command twice.
     if (e.pointerType === 'touch' && ((under?.id === 'run.chest.collect' && closingChest())
-        || (under?.id === 'run.revive.rise' && closingRise()))
-        && p.x >= win.width / 2 && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
-      if (carriedPromptAim !== null && thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
-      carriedPromptAim = null;
-      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
-      return;
+        || (under?.id === 'run.revive.rise' && closingRise()))) {
+      if (p.x < win.width / 2 && p.y >= stickZoneTop(win.height) && stick.pointer === null) {
+        promptRider = e.pointerId;
+        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        return;
+      }
+      if (p.x >= win.width / 2 && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
+        if (carriedPromptAim !== null && thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
+        carriedPromptAim = null;
+        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        return;
+      }
     }
     // The last pick is committed, but the outgoing cards still cover both
     // stick zones. Keep the first drag in either order, never on a hand swap.

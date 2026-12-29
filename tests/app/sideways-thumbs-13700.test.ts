@@ -91,8 +91,8 @@ const nNew = () => page().items.filter(i => i.kind === 'text' && i.alpha * i.col
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-5;
 const match = (a: Rect, b: Rect) => box(a).every((v, j) => close(v, box(b)[j]));
 
-async function sideways(held: boolean, profile = new Map<string, string>()) {
-  const width = 852, height = 393;
+async function sideways(held: boolean, profile = new Map<string, string>(), upright = false) {
+  const width = upright ? 393 : 852, height = upright ? 852 : 393;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
   const win = Object.assign(new EventTarget(), { innerWidth: width, innerHeight: height, devicePixelRatio: 1,
@@ -453,8 +453,9 @@ it.each(['across', 'inside'])('takes a fresh upward aim %s the closing Rise butt
   throw Error('No revived Lance strike');
 });
 
-it('aims the first revived Lance from a new drag after Rise, with the riding thumb still down', async () => {
-  const { c, game, saves, frame, send, point } = await sideways(true);
+it.each(['held', 'fresh on Rise'])('aims the first revived Lance with steering %s', async steering => {
+  const fresh = steering === 'fresh on Rise';
+  const { c, game, saves, frame, send, point } = await sideways(true, undefined, fresh);
   const { firstRideStart } = await import('../../src/sim/index');
   const start = firstRideStart();
   await saves.retry();
@@ -464,10 +465,12 @@ it('aims the first revived Lance from a new drag after Rise, with the riding thu
   await game.draw();
   const s = c.state()!;
   for (let i = 0; i < handLimit() && s.clock.tick < 15; i++) frame();
-  send('down', 10, [180, 312]);
-  send('move', 10, [260, 312]);
-  for (let i = 0; i < 12; i++) frame();
-  expect(s.rider.vel.x).toBeGreaterThan(0);
+  if (steering === 'held') {
+    send('down', 10, [180, 312]);
+    send('move', 10, [260, 312]);
+    for (let i = 0; i < 12; i++) frame();
+    expect(s.rider.vel.x).toBeGreaterThan(0);
+  }
   s.rider.hp = 0;
   for (let i = 0; i < handLimit() && !s.run.overlay; i++) frame();
   const prompt = s.run.overlay;
@@ -478,10 +481,17 @@ it('aims the first revived Lance from a new drag after Rise, with the riding thu
   send('up', 11, rise);
   expect(c.riseOwed()).toBe(true);
   const before = s.clock.tick;
-  send('down', 12, [784, 300]);
-  send('move', 12, [675, 300]);
+  const x = s.rider.pos.x;
+  if (fresh) {
+    send('down', 10, [rise[0] - 60, rise[1]]);
+    send('move', 10, [rise[0] - 45, rise[1]]);
+  }
+  send('down', 12, fresh ? [360, 605] : [784, 300]);
+  if (fresh) send('move', 10, rise);
+  send('move', 12, fresh ? [251, 605] : [675, 300]);
   frame();
   expect(s.stats.rises).toBe(1);
+  expect(s.rider.pos.x).toBeGreaterThan(x);
   expect(s.rider.faceTold).toBe(-1);
   for (let i = 0; i < 120; i++) {
     const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
