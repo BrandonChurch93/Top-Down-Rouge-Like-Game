@@ -22,7 +22,7 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SPARKS_LIE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
-import { setLordMark } from './lord-mark';
+import { jawCut, setLordMark } from './lord-mark';
 import { chargeContact } from './charge-contact';
 import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
@@ -634,6 +634,7 @@ export function numbersCut(state: State): boolean {
 
 export class SceneModel {
   private rootLock: ReturnType<typeof flatRootLock>;
+  private jawLock?: { id: number; owner: number; x: number; y: number; r: number; liveAt: number } | undefined;
   /**
    * The most the field's zoom moves in one tick (kinds.ts, fieldDriftPerTick; kit/addenda/031, rule 8): a change
    * of the rules' zoom no larger than this is a drift and no cut. 0: no such rule, and the cut's detector is
@@ -1566,6 +1567,7 @@ export class SceneModel {
   /** Forget everything of a run. */
   reset(): void {
     this.rootLock = undefined;
+    this.jawLock = undefined;
     this.cued.length = 0;
     this.chestsHeld.length = 0;
     this.letHiddenGo();
@@ -2129,6 +2131,8 @@ export class SceneModel {
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
+    if (this.jawLock && (state.boss?.stage !== 'fight' || state.boss.enemyId !== this.jawLock.owner ||
+        enemyById(state, this.jawLock.owner)?.act?.card !== 'D4')) this.jawLock = undefined;
     // A landed Fairy-ring pulse is spent before list(). Keep its locked
     // disk on S1 only, never a cancelled tell or either neutral birth spot.
     if (worldNew) for (const [id, h] of this.fairySnaps) {
@@ -2198,6 +2202,11 @@ export class SceneModel {
       }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
+      if (h.card === 'D4' && h.phase !== 'spent' && h.shape.kind === 'circle' &&
+          state.boss?.role === LORD_ROLE && h.ownerId === state.boss.enemyId) {
+        const { x, y, r } = h.shape;
+        this.jawLock = { id: h.id, owner: h.ownerId, x, y, r, liveAt: h.liveAt };
+      }
       const look = burstOf(h);
       if (look === null) continue;
       const kept = this.kegRings.get(h.id);
@@ -5128,6 +5137,20 @@ export class SceneModel {
     for (const seed of hartSeeds(fight, now)) {
       if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
     }
+    // The last frames of the bite are harmless. Keep the lock, not a
+    // spent danger disk or a new mouth following the rider.
+    const jaw = this.jawLock;
+    if (jaw && fight?.stage === 'fight' && now >= jaw.liveAt + jawCut && seen(jaw.x, jaw.y, jaw.r)) {
+      const lord = enemyById(state, jaw.owner), act = lord?.act;
+      if (lord && !lord.gone && lord.hp > 0 && act?.card === 'D4' && act.state === 'strike' &&
+          act.since === jaw.liveAt && now < act.until) {
+        const grit = this.item('burst', jaw.id, jaw.x, jaw.y, jaw.r);
+        grit.look = 'pharaoh.jawGrit';
+        grit.t = clamp01((now + a - act.since - jawCut) / (act.until - act.since - jawCut));
+        grit.paintCut = this.fenceStands ? this.fenceCut : undefined;
+        if (this.reduceMotion) grit.flags |= FLAG.reduceMotion;
+      }
+    }
     // Spent W3 is no longer a hazard. Only the same living strike can
     // leave the flattened roots, below all warnings and moving bodies.
     const roots = this.rootLock;
@@ -5320,8 +5343,14 @@ export class SceneModel {
           }
         }
       }
-      if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId)
+      if (fight?.role === LORD_ROLE && h.owner === 'boss' && h.ownerId === fight.enemyId) {
         setLordMark(it, h, now + a, h.card === 'B3' ? this.hazardSeen.get(h.id) : undefined);
+        if (h.card === 'D4' && h.phase === 'tell') {
+          const act = enemyById(state, h.ownerId)?.act;
+          if (act?.card === 'D4' && act.state === 'tell' && act.until > act.since)
+            it.t = clamp01((now + a - act.since) / (act.until - act.since));
+        }
+      }
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
       for (const k of fades) if (k.h === h) it.keptUntil = k.until;
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);

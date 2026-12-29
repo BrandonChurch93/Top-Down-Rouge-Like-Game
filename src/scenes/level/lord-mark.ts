@@ -16,6 +16,7 @@ const horizonsAt = ticksOf(enemyCardNumber(horizons, 'Keys', 'time_s'));
 const doorAt = ticksOf(lordNumber(door, 'secondAt_s'));
 const horizonsEnd = ticksOf(lordNumber(horizons, 'firstEnd_s'));
 const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
+export const jawCut = ticksOf(lordNumber('D4. Sarcophagus Mouth, Pharaoh of Dust', 'cut_s'));
 const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
 const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
@@ -58,6 +59,10 @@ function breathClock(it: DrawItem, h: Hazard, now?: number, from = h.tellAt): vo
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
 function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
+  if (h.card === 'D4') {
+    it.endAt = h.liveAt + jawCut;
+    return;
+  }
   if (h.card === 'D6' && h.own['part'] === 'far') {
     // Both disks share the cast clock. Only the notched disk waits for the second drop.
     it.liveAt = h.liveAt + glassDelay;

@@ -7,6 +7,23 @@ import type { Card } from './shapes';
 // LA4 weathered stone, EN24 bronze fittings and the Pharaoh's blue-green inlay.
 const stone = 0xb58253, bronze = 0x825535, sand = 0xe2bf83, glass = 0x477e77;
 
+// The same six teeth collapse into loose sand. No outline, upright
+// points or damage colour once the short edge is free to ride over.
+export function jawGrit(it: WorldItem, sink: WorldSink): void {
+  const ring = it.paintCut?.ring;
+  const fall = it.flags & REDUCE_MOTION_BIT ? 1 : 1 - (1 - it.t) ** 2;
+  const r = it.size;
+  for (const side of [-1, 1]) for (const col of [-.4, 0, .4]) {
+    for (const chip of [-1, 0, 1]) {
+      const x = it.x + r * (col + chip * (.072 + .07 * fall));
+      const y = it.y + r * (side * (.19 + .12 * fall) + .09 * fall + .04 * chip);
+      if (ring && Math.hypot(x - ring.x, y - ring.y) + .08 * r > ring.r) continue;
+      sink.add('diamond', x, y, r * (chip ? .092 : .15), .048 * r, chip * .24,
+        chip ? sand : stone, .9 * (1 - it.t * it.t));
+    }
+  }
+}
+
 export function cryptStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent' ||
       it.edges || it.line || card.kind !== 'round' || card.hole !== 0) return;
