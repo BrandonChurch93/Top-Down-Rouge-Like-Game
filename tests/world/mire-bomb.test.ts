@@ -1,9 +1,42 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import { fuseCard } from '../../src/world/marks/numbers';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { falseMoorings } from '../../src/sim/boss/bombardier-la3';
 import { mireBomb } from '../../src/world/mire-bomb';
 import { roleFixture } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('keeps the painted load on the landing and roll, dimming only spent rack shelves', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8'));
+  const sign = falseMoorings();
+  const { state } = roleFixture(frame => bombardier(frame, [sign]), 'Bombardier', true, sign.land);
+  const fuse = fuseCard()!;
+  const draw = (look: string, flown = 0, spent = 0) => {
+    const { sink } = recorder(0, spent*fuse.ticks);
+    const pictures: { frame: string; x: number; y: number; rot: number; tint: number }[] = [];
+    sink.picture = (frame, x, y, _w, _h, rot, tint) => { pictures.push({ frame, x, y, rot, tint }); };
+    mireBomb(state, item('burst', { look, x: 2, y: 1, angle: 0, size: 1, flown, t: 1, until: fuse.count*fuse.ticks }), sink);
+    return pictures;
+  };
+  hold(pack, []);
+  try {
+    expect(draw('keg_lob')).toMatchObject([{ frame: 'field-la3/ferry_jar', x: 2, y: 1 }]);
+    expect(draw('keg_set')).toMatchObject([{ frame: 'field-la3/ferry_jar', x: 2 }]);
+    const skin = draw('keg_roll')[0]!;
+    expect(skin).toMatchObject({ frame: 'field-la3/ferry_skin', x: 1 });
+    expect(draw('keg_roll', Math.PI/2)[0]!.rot - skin.rot).toBeCloseTo(Math.PI/2);
+    hold(pack, ['field-dread']);
+    for (const spent of [0, 1, 2]) {
+      const rack = draw('great_barrel', 0, spent);
+      expect(rack).toHaveLength(3);
+      expect(rack.map(p => p.tint === 0xffffff)).toEqual([spent === 0, spent < 2, true]);
+    }
+  } finally {
+    drop(pack);
+  }
+});
 
 it.each([false, true])('keeps the Ferryman’s jar arc, rolling skin and planted lamps on their own marks (Dread: %s)', strong => {
   const sign = falseMoorings();

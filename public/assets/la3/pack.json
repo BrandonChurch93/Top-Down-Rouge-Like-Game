@@ -4100,6 +4100,79 @@
     "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
    ]
   },
+  "field-la3/ferry_jar": {
+   "sheet": 14,
+   "x": 62,
+   "y": 331,
+   "w": 30,
+   "h": 28,
+   "wL": 0.304462,
+   "hL": 0.284165,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
+   ]
+  },
+  "field-la3/ferry_skin": {
+   "sheet": 14,
+   "x": 39,
+   "y": 484,
+   "w": 20,
+   "h": 22,
+   "wL": 0.202975,
+   "hL": 0.223272,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
+   ]
+  },
+  "field-la3-dread/ferry_shelf_top": {
+   "sheet": 22,
+   "x": 903,
+   "y": 350,
+   "w": 60,
+   "h": 39,
+   "wL": 0.608924,
+   "hL": 0.395801,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "pipeline/art/dread_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
+   ]
+  },
+  "field-la3-dread/ferry_shelf_mid": {
+   "sheet": 22,
+   "x": 896,
+   "y": 386,
+   "w": 61,
+   "h": 40,
+   "wL": 0.619073,
+   "hL": 0.405949,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "pipeline/art/dread_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
+   ]
+  },
+  "field-la3-dread/ferry_shelf_low": {
+   "sheet": 22,
+   "x": 890,
+   "y": 422,
+   "w": 61,
+   "h": 40,
+   "wL": 0.619073,
+   "hL": 0.405949,
+   "ax": 0.5,
+   "ay": 0.5,
+   "from": [
+    "pipeline/art/dread_la3.py",
+    "assets-src/field-la3/chiefs/enemy_la3_marsh_gas_ferryman.png"
+   ]
+  },
   "field-la3/enemy_la3_marsh_leech": {
    "sheet": 14,
    "x": 795,
