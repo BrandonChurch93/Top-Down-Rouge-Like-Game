@@ -21,7 +21,8 @@ function ease(t: number) {
 export function slagFan(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const tell = item.state === 'tell';
-  if (item.look !== bow || item.card !== 'M1' || (!tell && item.state !== 'strike' && item.state !== 'recovery') ||
+  const wall = item.card === 'M4';
+  if (item.look !== bow || (!wall && item.card !== 'M1') || (!tell && item.state !== 'strike' && item.state !== 'recovery') ||
       !key.endsWith('/' + bow + (tell ? '_tell' : '_strike')) || item.deadAt !== undefined ||
       item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const { stateSince, until } = item, now = sink.now;
@@ -42,13 +43,19 @@ export function slagFan(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', mx, my, 30*unit, 4*unit, rail, 0x836254, 1);
   if (!tell) return;
   const heat = item.flags & FLAG.reduceMotion ? 1 : ease(1.5*(now - stateSince)/(until - stateSince));
-  for (let i = 0; i < fanCount; i++) {
-    const a = item.angle + (i/(fanCount - 1) - .5)*fanArc;
+  // Furnace Fan can switch sides or widen its two-slot opening at lock.
+  // Fan the longer Dread rail only along the accepted world-space rays.
+  const rays = wall ? item.horizonBarrage : undefined;
+  if (wall && !rays) return;
+  const tip = wall ? 122 : 97;
+  for (let i = 0; i < (rays?.length ?? fanCount); i++) {
+    const a = rays ? rays[i]! : item.angle + (i/(fanCount - 1) - .5)*fanArc;
     const dx = unit*Math.cos(a), dy = unit*Math.sin(a);
-    sink.add('disc', px + 51*dx, py + 51*dy, 52*unit, 6*unit, a, 0x231719, 1);
-    sink.add('diamond', px + 97*dx, py + 97*dy, 53*unit, 22*unit, a, 0x231719, 1);
-    sink.add('diamond', px + 97*dx, py + 97*dy, 44*unit, 16*unit, a, 0xf36721, 1);
-    sink.add('diamond', px + 97*dx, py + 97*dy, (14 + 18*heat)*unit, 10*unit, a, 0xffebae, 1);
+    const shaft = wall ? 62 : 51;
+    sink.add('disc', px + shaft*dx, py + shaft*dy, (shaft+1)*unit, 6*unit, a, 0x231719, 1);
+    sink.add('diamond', px + tip*dx, py + tip*dy, 53*unit, 22*unit, a, 0x231719, 1);
+    sink.add('diamond', px + tip*dx, py + tip*dy, 44*unit, 16*unit, a, 0xf36721, 1);
+    sink.add('diamond', px + tip*dx, py + tip*dy, (14 + 18*heat)*unit, 10*unit, a, 0xffebae, 1);
   }
 }
 

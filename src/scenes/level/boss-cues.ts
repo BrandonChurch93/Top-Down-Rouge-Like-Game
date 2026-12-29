@@ -262,8 +262,8 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   it.arbiterAngles = arbiterAngles(fight, now);
   if (it.card === 'M4') it.arbiterWall = arbiterWall(fight, now);
-  if (it.card === 'M4' && it.look === 'enemy_la4_jackal_sun_archer' && fight.own.marksman &&
-      it.state === 'tell') {
+  if (it.card === 'M4' && fight.own.marksman && it.state === 'tell' &&
+      (it.look === 'enemy_la4_jackal_sun_archer' || it.look === 'enemy_la6_ruin_arbalester')) {
     const wall = marksmanOwn(fight);
     // The way-out check can switch sides or widen the gap. Keep the bow
     // with the accepted lock even when the horse crosses during the draw.
