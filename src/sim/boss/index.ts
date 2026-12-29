@@ -3612,7 +3612,7 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const giant = enemyById(state, fight.enemyId);
   // At release only the actual wall entries remain. A rider arriving at
   // the last instant may have moved a head off the preceding tell.
-  if (giant?.body === 'enemy_la8_giant_marble_acolyte' && fight.entryMarks) {
+  if ((fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall') && fight.entryMarks) {
     fight.entryMarks.marks = born.map(e => ({ x: e.pos.x, y: e.pos.y }));
   }
   if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
@@ -5076,8 +5076,8 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  */
 function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void {
   const told = fight.entryMarks;
-  const preview = fight.card === 'Giant Marble Acolyte' && own.phase === 'tell' && own.attack === 'warcry'
-    ? ctx.modules.enemies.acolyteMarks : undefined;
+  const ranks = fight.card === 'Giant Marble Acolyte' ? ctx.modules.enemies.acolyteMarks : undefined;
+  const preview = (ranks || fight.card === 'Giant Ash Thrall') && own.phase === 'tell' && own.attack === 'warcry';
   if (!told && !preview) return;
   let call: Hazard | undefined;
   if (own.attack === 'warcry') for (const h of state.hazards) if (h.owner === 'boss' && h.id === own.hazard && h.phase !== 'spent') call = h;
@@ -5086,8 +5086,8 @@ function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void
     return;
   }
   if (preview) {
-    // Radial marks are spawn requests. Only file heads enter on the wall.
-    // Recheck clearance and the cap until release, preserving the locked requests.
+    // Radial marks are spawn requests. Recheck clearance and the cap until
+    // release. Thralls enter singly; only the Acolytes form files.
     const entries: Vec[] = [];
     const room = callRoom(state, kitFor(state, ctx));
     for (const mark of own.marks) {
@@ -5097,7 +5097,7 @@ function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void
     }
     if (!entries.length) delete fight.entryMarks;
     else fight.entryMarks = {
-      marks: preview(state, ctx, entries, calledRadius(state, ctx, fight)),
+      marks: ranks ? ranks(state, ctx, entries, calledRadius(state, ctx, fight)) : entries,
       from: told?.from ?? own.since, liveAt: call.liveAt, endAt: call.endAt,
     };
   } else if (told) {

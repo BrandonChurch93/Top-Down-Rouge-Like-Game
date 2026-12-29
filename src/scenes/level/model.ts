@@ -7477,9 +7477,9 @@ export class SceneModel {
       this.entryMarks(fight, marks, ROLE_CALL.phase, span > 0 ? clamp01((now + alpha - from) / span) : 1, until, until);
       return;
     }
-    // A full Acolyte cap has no entry cue. Its raw radial spawn
-    // requests are never a fallback for the two marching files.
-    if (fight.card === 'Giant Marble Acolyte') return;
+    // A full call has no entry cue. Raw requests don't account for
+    // rider clearance or the Acolytes' files.
+    if (fight.card === 'Giant Marble Acolyte' || fight.card === 'Giant Ash Thrall') return;
     const marks = fight.own['marks'];
     if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
     const id = fight.own['hazard'];
