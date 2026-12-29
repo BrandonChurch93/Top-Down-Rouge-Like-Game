@@ -24,7 +24,7 @@
 // listed no more from that tick, with no fade: it did not run out, it was dropped. To undo: `ranOut` below.
 // The Witch's harmless glyph fade is timed by the elite card, not the land's snag.
 import { markFamilyOf, ticksOf } from '../../sim/contract/index';
-import type { Hazard, State } from '../../sim/contract/index';
+import type { Hazard, SimEvent, State } from '../../sim/contract/index';
 import { eliteAttackNumber, enemyCardNumber, landRuleAttack, views } from '../../data/index';
 import type { LandRuleAttackCard } from '../../data/index';
 import { isGround, printedOf } from './footprint';
@@ -76,9 +76,7 @@ export interface PatchFade {
 /** The scene's own copy of a hazard: nothing of the state is held, so a state that moves on moves nothing here. */
 function copyOf(h: Hazard): Hazard {
   const kept: Hazard = { ...h, shape: { ...h.shape }, own: {} };
-  // The scene lists this copy only after expiry. Route it below live marks
-  // as a harmless warning, never as a lingering damage rim or edge.
-  if (bilePatch(h)) { kept.card = bile; kept.raw = 0; kept.effect = 'none'; }
+  if (bilePatch(h)) kept.card = bile;
   if (h.mark !== undefined) kept.mark = { ...h.mark, shape: { ...h.mark.shape } };
   return kept;
 }
@@ -101,12 +99,13 @@ export class PatchFades {
   }
 
   /** After a tick of the rules: the patches the rules list are copied; one that ran out begins its fade; one whose fade is over, or that was dropped, is forgotten. */
-  see(state: State): void {
+  see(state: State, events: readonly SimEvent[] = []): void {
     const tick = state.clock.tick;
     this.tick = tick;
     for (const h of state.hazards) {
       if (h.phase === 'spent' || !isGround(h, tick)) continue;
-      const fade = fadeTicksOf(h);
+      // A one-hit pool can disappear on its very first live tick.
+      const fade = h.phase === 'tell' && h.liveAt === tick + 1 && bilePatch(h) ? drain : fadeTicksOf(h);
       if (fade <= 0) continue;
       this.kept.set(h.id, { h: copyOf(h), until: h.endAt + fade, seenAt: tick, fading: false });
     }
@@ -114,10 +113,27 @@ export class PatchFades {
     now.length = 0;
     for (const [id, k] of this.kept) {
       if (k.seenAt === tick) continue;
+      const h = k.h;
+      if (!k.fading && h.card === bile && h.shape.kind === 'circle' && tick >= h.liveAt && tick < h.endAt) {
+        const { x, y } = h.shape;
+        // A clear or interrupted tell is not a splash. The hit names the
+        // deposit centre, not the rider or the Toad's earlier projectile.
+        if (events.some(e => e.type === 'riderHit' && e.class === 'Graze' && e.from === h.ownerId &&
+            e.attack === h.attack && e.pos?.x === x && e.pos.y === y)) {
+          h.phase = 'live';
+          h.endAt = tick + 1;
+          k.until = h.endAt + drain;
+          k.fading = true;
+          now.push(k);
+          continue;
+        }
+      }
       // It ran out where the rules let it go on its own last tick or after it (the PICK above).
       const ranOut = tick >= k.h.endAt;
       if (!ranOut || tick >= k.until || tick < k.seenAt) this.kept.delete(id);
       else {
+        // Drain below danger marks; never retain a damaging rim after contact.
+        if (h.card === bile) { h.raw = 0; h.effect = 'none'; }
         k.fading = true;
         now.push(k);
       }
