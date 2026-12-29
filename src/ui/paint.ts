@@ -156,7 +156,8 @@ export interface Kit {
    * on their way, `rest` is `ready`, and `whole` is true once it has settled.
    * All absent on a kit that loads nothing of its own (a test's).
    */
-  take?(addresses: readonly string[], phase?: 'before-layout'): Promise<void>;
+  /** A refit paints a rotated wait screen, never a prerequisite for entering the field. */
+  take?(addresses: readonly string[], phase?: 'before-layout' | 'refit'): Promise<void>;
   warmRide?(): void;
   rest?(): Promise<void>;
   whole?(): boolean;
@@ -652,6 +653,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
+  const refitting = new Set<string>();
   // Only the two reveal frames may arrive late. The closed painting is
   // always held for the HUD and doubles as the offline reveal fallback.
   const deferred = new Set<string>();
@@ -729,7 +731,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // The gang has gone through the list: what was taken ahead and is still on its way is waited for as well.
     if (going === 0 && reached >= queue.length) {
       const come = roundCome;
-      void Promise.all([...coming].filter(([address]) => !retrying.has(address)).map(([, wait]) => wait)).then(come);
+      void Promise.all([...coming].filter(([address]) => !retrying.has(address) && !(cut && refitting.has(address))).map(([, wait]) => wait)).then(come);
     }
   };
   /** The list of the first telling: the rows of a ride first, then every other of the window. */
@@ -799,13 +801,25 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (!textures.has(address) && !faults.includes(address)) void load(io, address);
     }
   };
-  const take = (addresses: readonly string[], phase?: 'before-layout'): Promise<void> => {
+  const take: NonNullable<Kit['take']> = (addresses, phase) => {
     if (io === null) return Promise.resolve();
     const open = landed();
-    // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
-    const taken = Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
+    const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
+    const taken = Promise.all([faceComes, ...missing.map(address => {
+      // Only a new request can be optional. Never demote a load the ride already needs.
+      if (phase !== 'refit' || coming.has(address)) return load(io, address);
+      refitting.add(address);
+      return load(io, address).then(() => {
+        refitting.delete(address);
+        // The field may have opened, or the phone turned back, in the meantime.
+        if (textures.has(address) && !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)) {
+          textures.delete(address);
+          void io.unload(address).catch(() => undefined);
+        }
+      });
+    })]).then(() => undefined);
     // Remote play starts this after the selected land and common lists.
-    if (import.meta.env.LOCAL_PLAY && phase !== 'before-layout' && onLoopback()) warmRide();
+    if (import.meta.env.LOCAL_PLAY && phase === undefined && onLoopback()) warmRide();
     return taken;
   };
   const lacks = (addresses: readonly string[]): string[] => {
@@ -937,7 +951,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const here = land();
       // THE PAGE IS READ HERE, in this telling's own turn (`ScreenTeller`): what the page before left held goes below, before any of this page's is fetched.
       if (pages !== null) pageTold = pages();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || (coming.has(address) && !refitting.has(address))));
       // Next Level and Retry must not join unfinished Stable or Codex
       // downloads from the ride's byte prefetch. See pagedNow in game.ts.
       if (import.meta.env.LOCAL_PLAY && word === MENUS && pageTold === 'loadout' && mine !== null) {
@@ -991,7 +1005,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address) && !retrying.has(address)).map((address) => load(io, address)));
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
-      if (stays) await letGo();
+      // The boot hold can finish after a turn during Ride/Resume. Keep the
+      // fitted menu painting until the actual ride or the return to menus.
+      if (stays && !shortened) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
       for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
       onCard.clear();

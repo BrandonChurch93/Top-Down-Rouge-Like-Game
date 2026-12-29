@@ -1200,6 +1200,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let taken: {
     mark: PressTaken; on: LayoutFile; family: Family; level: string;
     meter: ReturnType<typeof rideMeter>;
+    failedFit?: { shape: string; address: string };
     /** As for pickOrigin, null means a first-ever move. Discarded with this launch. */
     aimFrom?: MouseSample['client'] | null | undefined;
   } | null = null;
@@ -1259,12 +1260,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (chestStarted && core.state()) kit.openingChest?.('live');
   };
   /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
-  function takes(next: Composed, owed: () => void, come: () => void): boolean {
-    const lacks = kit.lacks?.(asksOf(kit, next)) ?? [];
+  function takes(next: Composed, owed: () => void, come: () => void, refit?: readonly string[]): boolean {
+    const lacks = kit.lacks?.(refit ?? asksOf(kit, next)) ?? [];
     // The face of the words is waited for with them (`Kit.faced`): no first frame in the stand-in face.
     if ((lacks.length === 0 && (kit.faced?.() ?? true)) || kit.take === undefined) return true;
     owed();
-    const coming = kit.take(kinOf(kit.register, lacks)).catch(() => undefined).then(come);
+    const coming = kit.take(kinOf(kit.register, lacks), refit ? 'refit' : undefined).catch(() => undefined).then(come);
     pending.add(coming);
     void coming.finally(() => pending.delete(coming));
     return false;
@@ -1730,10 +1731,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   // The mark and its Back target belong to the launch, not the orientation.
   // Fit the old form to the new window until its replacement is available.
-  function layTaken(): void {
+  function layTaken(replacement?: LayoutFile): void {
     if (taken === null) return;
-    const fitting = taken.on.shape !== core.layout().family;
-    const lay = fitting ? layoutWindowAs(core.window(), taken.on.shape) : core.layout();
+    const on = replacement ?? taken.on;
+    const fitting = on.shape !== core.layout().family;
+    const lay = fitting ? layoutWindowAs(core.window(), on.shape) : core.layout();
     // While the asking is still owed (`landOwed`, row O3078) nothing of the wait has been asked for yet: the bar
     // stands where it stood, at none, and is counted from the asking on (it never goes backward: a share
     // counted over the files of the screen before would hold it there).
@@ -1742,19 +1744,26 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     ));
     const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
     if (key === composedKey) return;
-    const view = takenView(taken.on, taken.mark.control, share);
+    const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
+    if (!fitting && markOwed === shape) return;
+    if (replacement && taken.failedFit?.shape === shape && kit.faults().includes(taken.failedFit.address)) return;
+    const view = takenView(on, taken.mark.control, share);
     if (view === null) return;
     // THE KIT IN TWO PARTS (`kitHolds`): the mark is laid when the kit holds its pictures (the control's held-down
     // state, the bar); until then the screen pressed stays as it stood. Asked once a shape of the mark.
-    const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
-    if (!fitting && early() && markOwed === shape) return;
     const next = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
-    if (!fitting && early() && !markStands.has(shape)) {
-      if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; })) return;
+    // A shortened kit can be whole without the new window's painting.
+    // Do not replace the fitted controls with a view missing its artwork.
+    if (replacement || (!fitting && early() && !markStands.has(shape))) {
+      const refit = replacement ? asksOf(kit, next) : undefined;
+      const failed = refit?.find(address => kit.faults().includes(address));
+      if (failed) { taken.failedFit = { shape, address: failed }; return; }
+      if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; }, refit)) return;
       markStands.add(shape);
     }
     composedKey = key;
     composed = next;
+    taken.on = on;
   }
 
   function ownsGalleryPad(owner: GalleryPad) {
@@ -1907,7 +1916,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
     else plateForm();
     const time = timeOf(kit.register, riding !== null, core.screen().id);
-    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family, pagedNow()) : world.holds(kit, time, undefined, core.layout().family, pagedNow());
+    // During a launch the wait owns its pictures. A full menu hold on
+    // rotation would evict its old view and block the ride behind menu art.
+    const coming = time === 'menus' && taken ? null : time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family, pagedNow()) : world.holds(kit, time, undefined, core.layout().family, pagedNow());
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
     // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
     // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
@@ -1917,7 +1928,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     const refitWait = taken !== null && taken.on.shape !== core.layout().family;
     if (refitWait) { stale = true; layTaken(); }
-    if (world.holding() && !(early() && time === 'menus')) { stale = true; return; }
+    if (!taken && world.holding() && !(early() && time === 'menus')) { stale = true; return; }
     // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
     if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
     // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
@@ -2101,10 +2112,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // Bind the same saved ride or loadout, but never enable the underlying
       // menu or issue another launch while the original request is pending.
       stale = true;
-      if (takenView(laid, taken.mark.control, taken.mark.share())) {
-        taken.on = laid;
-        layTaken();
-      }
+      layTaken(laid);
       return;
     }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the

@@ -83,6 +83,38 @@ describe('the kit in two parts', () => {
   const behind = (io: KitIo): TwoParts => paint.kitOf(MADE_UP, io, paint.CARD_FREED_AT_RIDE, null, true) as TwoParts;
   const settled = (promise: Promise<unknown>): (() => boolean) => { let done = false; void promise.then(() => { done = true; }, () => { done = true; }); return () => done; };
 
+  it('keeps the fitted Title while a turn is loading, without gating the field on new menu artwork', async () => {
+    const net = gate();
+    const { register, faults } = readRegister({ version: 1, fonts: {}, parts: {
+      old: row('old', { hold: MENUS, window: 'upright_phone' }),
+      wide: row('wide', { hold: MENUS, window: 'sideways_phone' }),
+      hud: row('hud', { hold: RUN }),
+    } });
+    expect(faults).toEqual([]);
+    let family: 'upright_phone' | 'sideways_phone' = 'upright_phone';
+    const kit = paint.kitOf(register, net.io, false, () => family, true);
+    const boot = settled(kit.hold!(MENUS));
+    void kit.take!([at('old')]);
+    await net.let(at('old'));
+    const ready = settled(kit.short!());
+    family = 'sideways_phone';
+    const refit = settled(kit.take!([at('wide')], 'refit'));
+    await net.let(at('hud'));
+    expect(ready()).toBe(true);
+    expect(boot()).toBe(true);
+    expect(refit()).toBe(false);
+    expect(kit.texture(at('old'))).toBeDefined();
+    expect(net.waiting()).toEqual([at('wide')]);
+    const riding = settled(kit.hold!(RUN, []));
+    await net.turn();
+    expect(riding()).toBe(true);
+    expect(kit.texture(at('old'))).toBeUndefined();
+    await net.let(at('wide'));
+    expect(refit()).toBe(true);
+    expect(kit.texture(at('wide'))).toBeUndefined();
+    expect(kit.texture(at('hud'))).toBeDefined();
+  });
+
   it('the made-up register reads without a fault, and holds more of each time than one gang of the rest', () => {
     expect(FAULTS).toEqual([]);
     expect(MANY).toBeGreaterThan(paint.REST_AT_ONCE);
