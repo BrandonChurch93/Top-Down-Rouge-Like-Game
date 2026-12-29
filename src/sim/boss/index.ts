@@ -25,6 +25,8 @@ import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 import { OUTRIDER_FORK_KEY, showForkEntries } from './warlord-la4';
+import { BETWEEN_THE_STILTS_KEY } from './warlord-la7';
+import { showHeraldEntries } from './warlord';
 import { runnerGateBlind, runnerGatePoints, runnerGates, runnerLeaves } from './runner';
 
 /** The attacks of the two loops, by a code name. */
@@ -4412,8 +4414,10 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     }
     own.phase = 'role';
     role.move(state, ctx, fight, boss);
-    if (fight.entryMarks && fight.own[OUTRIDER_FORK_KEY]) {
-      showForkEntries(state, ctx, fight, (kind, mark) => {
+    const entries = fight.own[BETWEEN_THE_STILTS_KEY] ? showHeraldEntries :
+      fight.entryMarks && fight.own[OUTRIDER_FORK_KEY] ? showForkEntries : null;
+    if (entries) {
+      entries(state, ctx, fight, (kind, mark) => {
         const entry = helperEntry(state, ctx, fight, kind, mark);
         return entry && entry.borne(entry.pos);
       });

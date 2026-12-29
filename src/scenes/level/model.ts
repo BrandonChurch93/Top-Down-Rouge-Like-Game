@@ -7489,6 +7489,8 @@ export class SceneModel {
       for (let k = 0; k < told.marks.length; k++) this.entryMark(fight, k, told.marks[k]!.x, told.marks[k]!.y, tell ? ENTRY_TELL : ENTRY_LIVE, t, told.liveAt, told.endAt).entryForm = form;
       return;
     }
+    // The Herald's projected call can be empty even with four raw locks.
+    if (fight.own[BETWEEN_THE_STILTS_KEY]) return;
     for (const key of ROLE_CALL_KEYS) {
       const bag = fight.own[key];
       if (bag === undefined || bag === null || typeof bag !== 'object' || Array.isArray(bag)) continue;
