@@ -41,9 +41,11 @@ export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
       return loweredPlate(item, now, (now-item.stateSince)/(item.until-item.stateSince));
   }
   const braced = item.form === 'elite' && item.card === 'Braced Shove, elite Heavy Shieldbearer';
+  const standing = item.form === 'regular' && item.look === 'enemy_la8_marble_praetor' &&
+    key === 'field-la8/enemy_la8_marble_praetor';
   if (braced && (item.glamour || item.flags & FLAG.untargetable)) return;
   if ((!braced && item.card !== 'Shield Shove, Heavy Shieldbearer') || (!tell && item.state !== 'strike') ||
-      !key.endsWith('/enemy_la8_marble_praetor' + (tell ? '_tell' : '_strike')) ||
+      (!standing && !key.endsWith('/enemy_la8_marble_praetor' + (tell ? '_tell' : '_strike'))) ||
       item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
       (!braced && item.flags & FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined) return;
@@ -62,15 +64,18 @@ export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
 
   // Subtract the generic lean at the star's row. The locked angle is in
   // world space, so a left-facing cut must not flip the attack a second time.
-  const row = braced ? (tell ? .44 : .51) : (tell ? .43 : .49);
-  const star = (tell ? .06 : braced ? .31 : .33)*w;
+  // The standing star stays at (109,112) on the 141×192 cut. Move it
+  // from its resting place; it has no painted extension to redirect.
+  const row = standing ? 80/192 : braced ? (tell ? .44 : .51) : (tell ? .43 : .49);
+  const star = (standing ? 38.5/141 : tell ? .06 : braced ? .31 : .33)*w;
   // The strike cut already extends the shield sideways. Project that
   // reach too, or a vertical shove punches across the locked cone.
   // Spread the correction down to the planted sole on steep approaches.
   const forward = Math.cos(item.angle);
+  const target = standing ? star + h*reach*forward : (h*reach + Math.abs(star))*forward;
   return {
     from: -.19*h*Math.abs(forward), to: -row*h,
-    dx: (h*reach + Math.abs(star))*forward - row*h*Math.sin(rot) - star*Math.cos(rot),
+    dx: target - row*h*Math.sin(rot) - star*Math.cos(rot),
     dy: h*(sinkIn + reach*Math.sin(item.angle)) - star*Math.sin(rot) - row*h*(1-Math.cos(rot)),
   };
 }
