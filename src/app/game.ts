@@ -4118,9 +4118,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const win = core.window();
-    // Collect already owns its press. A second landing on the departing
-    // button belongs to the aim stick, not another chest command.
-    if (e.pointerType === 'touch' && under?.id === 'run.chest.collect' && closingChest()
+    // Collect or Rise already owns its press. A second landing on the
+    // departing button belongs to the aim stick, not another command.
+    if (e.pointerType === 'touch' && ((under?.id === 'run.chest.collect' && closingChest())
+        || (under?.id === 'run.revive.rise' && closingRise()))
         && p.x >= win.width / 2 && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
       if (carriedPromptAim !== null && thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
       carriedPromptAim = null;

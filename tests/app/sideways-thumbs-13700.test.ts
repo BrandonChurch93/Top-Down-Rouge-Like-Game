@@ -404,7 +404,7 @@ it('dodges and aims on the first step after touch Resume from a hidden fight', a
   expect([rider.steer.x, rider.faceTold]).toEqual([0, undefined]);
 });
 
-it('takes a fresh upward aim across the closing Rise button after a lethal hit', async () => {
+it.each(['across', 'inside'])('takes a fresh upward aim %s the closing Rise button after a lethal hit', async where => {
   const { c, game, saves, frame, send, point } = await sideways(true);
   const { firstRideStart } = await import('../../src/sim/index');
   const start = firstRideStart();
@@ -431,9 +431,13 @@ it('takes a fresh upward aim across the closing Rise button after a lethal hit',
   send('down', 11, rise); send('up', 11, rise);
   expect(c.riseOwed()).toBe(true);
   const before = s.clock.tick;
-  send('down', 12, [rise[0], rise[1] + 65]);
-  send('move', 12, rise);
+  expect(s.rider.reviveLeft).toBe(1);
+  const y = rise[1] + (where === 'inside' ? 0 : 65);
+  send('down', 12, [rise[0], y]);
+  send('move', 12, [rise[0], y - 65]);
   frame();
+  expect(s.rider.reviveLeft).toBe(0);
+  expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
   expect(s.stats.rises).toBe(1);
   expect(s.rider.faceToldDir).toEqual({ x: 0, y: -1 });
   for (let i = 0; i < 120; i++) {
