@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
@@ -7,8 +10,9 @@ import type { Card } from './shapes';
 // amber beams and bone tips. Leave the palette's live crest ahead of them.
 const HORN = 0xcb853e;
 const BONE = 0xffdfa1;
+const crown = 'field-la2/enemy_la2_the_horned_warden_phase3';
 
-export function oakStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+export function oakStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'W6' || it.form !== 'live' || it.seen === 'spent') return;
   const inset = Math.max(0, w.dark + w.pale - n.outsetL);
   const box = it.liveBox;
@@ -27,6 +31,7 @@ export function oakStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
   const span = across - inset;
   const edge = Math.min(w.surround, room * .09);
   const stroke = Math.min(room * .18, Math.max(w.pale, room * .13));
+  const art = sink.part && frameInfo(crown);
 
   // Join all dark strokes before laying the narrower cuts. In local space
   // the outermost tip ends at .78; even its padded corners stay inside.
@@ -35,9 +40,20 @@ export function oakStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
     function cut(a: number, b: number, c: number, d: number, tip = false): void {
       const u = (a + c) * depth / 2, v = (b + d) * span / 2;
       const du = (c - a) * depth, dv = (d - b) * span;
-      sink.add('box', x + u * cos - v * sin, y + u * sin + v * cos,
-        Math.hypot(du, dv) + 2 * pad, stroke * (tip ? .64 : 1) + 2 * pad,
-        angle + Math.atan2(dv, du), dark ? n.edge : tip ? BONE : HORN, 1);
+      const px = x + u * cos - v * sin, py = y + u * sin + v * cos;
+      const length = Math.hypot(du, dv) + 2 * pad, width = stroke * (tip ? .64 : 1) + 2 * pad;
+      const rot = angle + Math.atan2(dv, du);
+      // Use the grain of the upright beam and its single outer tine,
+      // never a second fork. The original stroke is the crop boundary.
+      if (!dark && sink.part && art && art.w === 320 && art.h === 234 &&
+          !cutting(sink, px, py, Math.hypot(length, width) / 2)) {
+        const sx = width / (tip ? 13 : 9), sy = length / (tip ? 25 : 27);
+        sink.part(crown, px, py, art.w * sx, art.h * sy, rot + Math.PI / 2, 0xffffff, 1,
+          (tip ? 270.5 : 210.5) / art.w, (tip ? 90.5 : 87.5) / art.h, false,
+          px - width / 2, py - length / 2, px + width / 2, py + length / 2);
+        return;
+      }
+      sink.add('box', px, py, length, width, rot, dark ? n.edge : tip ? BONE : HORN, 1);
     }
     if (knot) {
       // Three torn roots around a buried, dark-centred eye.
