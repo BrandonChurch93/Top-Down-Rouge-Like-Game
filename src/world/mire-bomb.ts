@@ -130,6 +130,32 @@ export function mireBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       break;
     }
     case 'keg_set': {
+      // Quayside Lamps: burn clockwise inside the landing rim. At the
+      // fence, fit the full countdown to the arc the rider can reach.
+      const t = Math.max(0, Math.min(1, it.t));
+      const burnt = still ? Math.floor(t * 4) / 4 : t;
+      const track = size * .79;
+      const ring = fight.ring;
+      const distance = ring ? Math.hypot(ring.x - x, ring.y - y) : 0;
+      let middle = Math.PI / 2, halfArc = Math.PI;
+      if (ring && distance > 0 && distance + track > ring.r - size*.1) {
+        const limit = ring.r - size*.1;
+        middle = Math.atan2(ring.y - y, ring.x - x);
+        halfArc = Math.acos(Math.min(1, (distance*distance + track*track - limit*limit) / (2*distance*track)));
+      }
+      const sweep = halfArc * (1 - burnt);
+      const start = middle + halfArc - 2*sweep;
+      if (sweep > 0) {
+        for (const ink of [true, false]) {
+          const half = size * (ink ? .042 : .019);
+          const outer = track + half;
+          sink.add('sector', x, y, outer, outer, start + sweep, ink ? edge : brass, 1,
+            sweep, (track - half) / outer);
+        }
+        const u = x + track * Math.cos(start), v = y + track * Math.sin(start);
+        sink.add('disc', u, v, size*.094, size*.094, 0, edge, 1);
+        sink.add('disc', u, v, size*.069, size*.069, 0, glint, 1);
+      }
       const r = size*.23;
       sink.add('disc', x, y, r*1.24, r*.46, 0, edge, .46);
       jar(sink, x, y - .86*r, r, 0, 0);
