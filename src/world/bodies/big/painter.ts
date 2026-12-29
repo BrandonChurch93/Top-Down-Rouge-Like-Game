@@ -222,6 +222,25 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
     }
     if (item.card === 'G4') paintTreantSeam(item, sink);
+    if (body.id === 'enemy_la4_giant_sandstone_golem' && pose.frame === 'slam-tell-3' &&
+        !(item.flags & (FLAG.reduceMotion | FLAG.stunned))) {
+      // Monolith Drop: rose sand spills from the three iron strap ends
+      // on the raised 169 x 245 shield cut. Follow its lean, then fall
+      // vertically, leaving the teal eyes and the wave's safe gap clear.
+      for (let i = 0; i < 6; i++) {
+        const band = i % 3;
+        const u = ((band === 0 ? 70 : band === 1 ? 102 : 159) / 169 - f.ax) * f.wL * scale * side;
+        const v = ((band === 0 ? 42 : 48) / 245 - f.ay) * f.hL * scale * tall;
+        const t = ((now - (at.stateSince ?? now)) / 14 + i / 6) % 1;
+        const drift = (band === 0 ? -1 : 1) * (i < 3 ? .09 : .035);
+        const gx = x + u * Math.cos(rot) - v * Math.sin(rot) + side * scale * t * drift;
+        const gy = y + u * Math.sin(rot) + v * Math.cos(rot) + scale * .81 * t * t;
+        const grain = scale * (.055 - .022 * t);
+        const fade = own * (1 - t * t);
+        sink.add('diamond', gx, gy, grain * 1.5, grain * 2.3, 0, 0x49251f, fade);
+        sink.add('diamond', gx, gy, grain, grain * 1.65, 0, i < 3 ? 0xf4ae7b : 0xffd5ac, fade);
+      }
+    }
     if (wheel) wheelEye(item, sink, pose.frame, f, scale, tall, rot, own, at.open);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
     // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
