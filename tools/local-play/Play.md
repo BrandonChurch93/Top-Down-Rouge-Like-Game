@@ -10,6 +10,12 @@ Use the same browser and profile each time. Saves live in that browser, not in t
 
 When finished, return to Terminal and press Control-C. To play again, double-click the launcher.
 
+## Optional local sound
+
+In the Mac launcher’s game tab, drag named audio files onto the game, then click or press a game control. For example, use `S027.mp3` for Title and menus, `S001.mp3` for the first land, or `S018.mp3` for boss fights.
+
+If a file fails to decode, drop a working copy with the same cue name onto the game. No reload is needed. Working files stay in this tab only until you reload. Nothing is uploaded, and the game stays silent without files.
+
 ## If the game won’t open
 
 - If Terminal can’t load Game/index.html or a script in Game/assets, extract the entire ZIP into a new folder. Don’t merge it with an older copy. Run Play Dusk Knight.command next to the newly extracted Game folder.

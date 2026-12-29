@@ -157,8 +157,10 @@ export function layoutPacking() {
         groups.get(group).push(...paths);
       }
       for (const [name, paths] of groups) {
-        const startup = player && /-(?:ride-bars|ride-exits|level_up|pause)$/.test(name);
-        const sources = modulesFor(paths, startup ? 64 : 1);
+        // Settings includes Save and its notices. Match their repeated rows
+        // across poses at build time without splitting the screen's request.
+        const deepSearch = player && /-(?:ride-bars|ride-exits|level_up|pause|settings)$/.test(name);
+        const sources = modulesFor(paths, deepSearch ? 64 : 1);
         paths.forEach((path, i) => modules.set(path, sources[i]));
       }
     },

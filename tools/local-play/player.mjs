@@ -2,12 +2,32 @@
 import config from 'virtual:showcase-config';
 import { bootPage, watchBoot } from '../../src/app/boot-mark';
 import { screenRequests } from './screen-requests.mjs';
+import { cueDrop } from './player-cues.mjs';
 import { playerUpdate, updatePhase } from './player-update.mjs';
 
 let game, saves;
+// Best effort only: embedded browsers can suppress the native dialog. The
+// in-game storage warning, export and update confirmation stay independent.
+function protectProgress(event) {
+  if (saves.temporaryExport() === null) {
+    if (saves.status() !== 'cannotSave') return;
+    if (!saves.hasRun() && !saves.hasPendingWrites()) return;
+  }
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function discardAndReload() {
+  // The update menu already confirmed this exact campaign. Re-arm if
+  // navigation is refused and the page remains open.
+  window.removeEventListener('beforeunload', protectProgress);
+  try { window.location.reload(); }
+  finally { setTimeout(() => window.addEventListener('beforeunload', protectProgress), 0); }
+}
+
 const checkUpdate = playerUpdate(document.getElementById('boot')?.dataset.list, () => updatePhase(game?.core.state(), saves),
   () => saves?.temporaryExport() ?? (saves?.status() === 'cannotSave' ? saves.exportCode() : null),
-  code => game.core.onExport?.(code));
+  code => game.core.onExport?.(code), discardAndReload);
 window.__duskScreen = screenRequests(checkUpdate);
 const boot = watchBoot(bootPage());
 document.documentElement.dataset.mode = 'live';
@@ -20,8 +40,9 @@ async function play() {
   const tabs = pageTabs(config.slug);
   saves = createSaves({ door: webDoor(pageStore, config.slug + '.'), ...(tabs ? { tabs } : {}) });
   await saves.open();
+  window.addEventListener('beforeunload', protectProgress);
   game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves,
-    { rideScreens: window.__duskScreen.ride });
+    { rideScreens: window.__duskScreen.ride, cueDrop });
   await game.ready;
   window.addEventListener('focus', checkUpdate);
   window.addEventListener('vite:preloadError', checkUpdate);

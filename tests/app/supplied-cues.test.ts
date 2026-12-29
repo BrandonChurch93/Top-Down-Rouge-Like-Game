@@ -1,5 +1,8 @@
 import { expect, it, vi } from 'vitest';
-import { createSoundDoor } from '../../src/app/sound-door';
+import { createSoundDoor, HeardSession } from '../../src/app/sound-door';
+import { createCore } from '../../src/app/core';
+import { SEED, windowOf } from './helpers';
+import { cueDrop } from '../../tools/local-play/player-cues.mjs';
 import type { SuppliedCues } from '../../src/app/supplied-cues';
 import type { SourceLike } from '../../src/sound/engine';
 
@@ -76,4 +79,77 @@ it('keeps the default door silent without any supplied files', () => {
   hear(['S027', 'U001']);
   expect(decodeAudioData).not.toHaveBeenCalled();
   expect(voices).toHaveLength(0);
+});
+
+it('takes a local Title drop after the real screen request, without reading other files or fetching', async () => {
+  const { door, voices, decodeAudioData } = setup({});
+  const sounds = new HeardSession(door.hear, door.localCues!.tracks);
+  const core = createCore({ window: windowOf('wide'), seed: SEED, sounds });
+  core.step();
+  expect(sounds.loops()).toContain('S027');
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const local = new File([], 'S027.mp3');
+  const ignored = new File([], 'S999.mp3');
+  const read = vi.spyOn(local, 'arrayBuffer');
+  const unused = vi.spyOn(ignored, 'arrayBuffer');
+  const transfer = { types: ['Files'], files: [local, ignored] };
+  const send = (type: string) => canvas.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { dataTransfer: transfer }));
+  const network = vi.fn();
+  vi.stubGlobal('fetch', network);
+  try {
+    expect(send('dragover')).toBe(false);
+    expect(send('drop')).toBe(false);
+    expect(read).not.toHaveBeenCalled();
+    door.tap();
+    await vi.waitFor(() => expect(voices).toHaveLength(1));
+    expect(door.engine!.has('S027')).toBe(true);
+    expect(read).toHaveBeenCalledOnce();
+    expect(decodeAudioData).toHaveBeenCalledOnce();
+    expect(unused).not.toHaveBeenCalled();
+    expect(network).not.toHaveBeenCalled();
+  } finally {
+    stop();
+    vi.unstubAllGlobals();
+  }
+  expect(send('drop')).toBe(true);
+});
+
+it('retries an undecodable Title drop on the same screen without a second tap', async () => {
+  const { door, hear, voices, decodeAudioData } = setup({});
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const drop = () => canvas.dispatchEvent(Object.assign(new Event('drop', { cancelable: true }), {
+    dataTransfer: { types: ['Files'], files: [new File([], 'S027.mp3')] },
+  }));
+  try {
+    hear(['S027']);
+    decodeAudioData.mockRejectedValueOnce(new Error('undecodable'));
+    expect(drop()).toBe(false);
+    door.tap();
+    await vi.waitFor(() => expect(door.localCues!.tracks.has('S027')).toBe(false));
+    expect(voices).toHaveLength(0);
+    expect(drop()).toBe(false);
+    await vi.waitFor(() => expect(voices).toHaveLength(1));
+    expect(decodeAudioData).toHaveBeenCalledTimes(2);
+    expect(door.engine!.has('S027')).toBe(true);
+  } finally {
+    stop();
+  }
+});
+
+it('routes a dropped Archon track only in the session that received it', () => {
+  const { door } = setup({});
+  const sounds = new HeardSession(door.hear, door.localCues!.tracks);
+  const canvas = new EventTarget();
+  const stop = cueDrop(canvas, door.localCues!.addFiles);
+  canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files: [new File([], 's021.mp3')] },
+  }));
+  stop();
+  const ring = { trigger: 'ringLocked.lord', key: 'The Dawn Archon' } as const;
+  const cues = sounds.signal(ring).fire;
+  expect(cues).toContain('S021');
+  expect(cues).not.toContain('S020');
+  expect(new HeardSession(() => {}).signal(ring).fire).toContain('S020');
 });

@@ -2,6 +2,7 @@ import { soundCues, type SoundCueId } from '../data/sound';
 import type { Moves } from '../sound/count';
 import type { ContextLike, LoopPoints, SoundEngine } from '../sound/engine';
 import { isLoop } from '../sound/loops';
+import { isTrack } from '../sound/tracks';
 
 /** Explicit local File/Blob inputs only, keyed by the plan (e.g. S027 for Title). */
 export type SuppliedCues = Readonly<Partial<Record<SoundCueId, {
@@ -13,6 +14,7 @@ type Decode = (bytes: ArrayBuffer) => Promise<unknown>;
 
 export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
   const entries = new Map(Object.entries(files).filter(([id]) => Object.hasOwn(soundCues, id)));
+  const tracks = new Set([...entries.keys()].filter(isTrack));
   const wanted = new Set<string>();
   const reading = new Set<string>();
   let decode: Decode | undefined;
@@ -26,13 +28,25 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
       // A slow read must not bring back the music of a screen we already left.
       if (!isLoop(id) || wanted.has(id)) engine.hold(id, buffer, entry.points);
     } catch {
-      // An unavailable or undecodable local file leaves only this cue silent.
+      // A replacement can be dropped, and the next lord can use its fallback.
+      entries.delete(id);
+      tracks.delete(id);
     } finally {
       reading.delete(id);
     }
   }
 
   return {
+    tracks,
+    addFiles(dropped: FileList) {
+      for (const file of dropped) {
+        const id = /^([a-z]\d{3})\.(?:mp3|wav|m4a|ogg|flac)$/i.exec(file.name)?.[1]?.toUpperCase();
+        if (!id || !Object.hasOwn(soundCues, id) || entries.has(id)) continue;
+        entries.set(id, { file });
+        if (isTrack(id)) tracks.add(id);
+        if (decode && (!isLoop(id) || wanted.has(id))) void load(id);
+      }
+    },
     start(context: ContextLike & { decodeAudioData?: Decode }) {
       if (decode || typeof context.decodeAudioData !== 'function') return;
       decode = context.decodeAudioData.bind(context);
@@ -44,9 +58,10 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
         if (wanted.delete(id) && engine.has(id)) engine.holdTakes(id, []);
       }
       for (const id of fire) {
-        if (!entries.has(id) || !isLoop(id) || wanted.has(id)) continue;
+        // A screen may already be asking for its loop when the file arrives.
+        if (!isLoop(id) || wanted.has(id)) continue;
         wanted.add(id);
-        if (decode) void load(id);
+        if (decode && entries.has(id)) void load(id);
       }
     },
   };
