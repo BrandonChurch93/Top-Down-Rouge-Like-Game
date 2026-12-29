@@ -26,6 +26,7 @@ it('rides the painted door and releases the posted guards before the next attack
   register('ring', HOST_SQUARE, '', paintHostSquare);
   try {
     let posted = false, brokeInTell = false, struck = false, openTicks = 0;
+    let sawHaste = false;
     for (let i = 0; i < ticksOf(45) && !state.run.end; i++) {
       const inputs = rider.inputs(state);
       const fight = state.boss;
@@ -42,6 +43,20 @@ it('rides the painted door and releases the posted guards before the next attack
           expect(shields.length).toBe(posts.length);
           for (const guard of posts) expect(shields.some(p => Math.hypot(p.x - guard.pos.x, p.y - guard.pos.y) < 1e-6)).toBe(true);
           if (posts.length) posted = true;
+          // Rally reaches the posted guards separately. Match the pale rim to
+          // the guard's actual cut, not the socket or the Hierarch.
+          if (role.attack === 'roar' && role.phase === 'strike') for (const guard of posts) {
+            const body = rows.find(r => r.kind === 'enemy' && r.id === guard.id)!;
+            const hasted = role.hasted.some(g => g.id === guard.id && g.until > state.clock.tick);
+            const rims = new Set<string>();
+            const pictures = new Set<string>();
+            fieldPainter(body.look)!(body, { ...sink, now: state.clock.tick,
+              picture(key) { pictures.add(key); },
+              shapeOf(key, _x, _y, _w, _h, _rot, tint) { if (tint === 0xffefb2) rims.add(key); },
+            });
+            expect([...rims].some(key => key.includes(body.look) && pictures.has(key))).toBe(hasted);
+            sawHaste ||= hasted;
+          }
           // Wait for the first occupied post, skirt the closed rails and turn in
           // through the painted door. Use the floor's coordinates, not the role's.
           const a = floor.value*Math.PI/2, dx = Math.sin(a), dy = -Math.cos(a);
@@ -75,6 +90,7 @@ it('rides the painted door and releases the posted guards before the next attack
             openTicks++;
           }
           if (openTicks && role.phase === 'tell') {
+            expect(sawHaste).toBe(true);
             expect(brokeInTell && struck).toBe(true);
             expect(openTicks).toBe(ticksOf(data.number('hierarch.broken_open_s')));
             expect(fight.open).toBe(false);
