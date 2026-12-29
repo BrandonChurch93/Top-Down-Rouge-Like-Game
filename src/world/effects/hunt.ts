@@ -24,7 +24,7 @@ import { paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
 import { FALCON_CUT, FALCON_STRIKE } from './falcons';
 import { flareShare, paintUnder } from './flare';
-import { arrowFlight, LONGBOW_PART } from './starters';
+import { arrowPose, LONGBOW_PART } from './starters';
 import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -77,7 +77,6 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
  * behind an arrow on its curve the trace's faint far end swings with the shaft (named in the look's faults).
  */
 export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: number): WorldPainter {
-  const shaftPicture = arrowFlight(book, arrowRadiusL);
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
     const f = book(HUNT_ARROW);
@@ -86,7 +85,8 @@ export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: n
     const k = r / arrowRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const step = Math.hypot(dx, dy);
-    const way = step > 0 ? Math.atan2(dy, dx) : item.angle;
+    const pose = arrowPose(item, f, arrowRadiusL);
+    const way = pose.rot;
     const cos = Math.cos(way), sin = Math.sin(way);
     const bright = clamp01(settings(sink).brightness);
     // THE TRACE: no longer than the steps the arrow has flown since it was loosed (an age not told: one step)
@@ -94,27 +94,27 @@ export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: n
     const long = Math.min(HUNT.traceR * r, ticks * step);
     const alpha = HUNT.traceAlpha * bright;
     if (long > 0 && alpha > 0) {
-      const mx = item.x - (cos * long) / 2, my = item.y - (sin * long) / 2;
+      const mx = pose.x - (cos * long) / 2, my = pose.y - (sin * long) / 2;
       sink.add('fade', mx, my, long, HUNT.haloWide * r, way + Math.PI, FALCON_CUT.violet, alpha * HUNT.haloAlpha);
       sink.add('fade', mx, my, long, HUNT.traceWide * r, way + Math.PI, FALCON_CUT.violet, alpha);
       sink.add('fade', mx, my, long, HUNT.traceWide * r * HUNT.traceCore, way + Math.PI, FALCON_CUT.pale, alpha);
     }
     // THE ARROW, as the Longbow's (starters.ts, arrowFlight)
-    // Keep the Hunt's storm on the capsule, but use the bow's wall-aware steel point.
-    shaftPicture(item, sink);
+    sink.picture(HUNT_ARROW, pose.x, pose.y, pose.width, f.hL * k, way, WHITE, 1, pose.ax, f.ay, false);
     // THE CRACKLE: on the shaft behind the steel head (HUNT.sparkFrom) and no farther back than the tail of the
     // arrow's own picture, one in each share of that stretch; where and which way up is the shape's own and the beat's (a hash, not a clock)
     const c = book(HUNT_SPARK);
     if (!c || !(c.wL > 0) || !(bright > 0)) return;
     const s = Math.min(1, (HUNT.sparkWide * r) / c.wL);
-    const shaft = f.wL * k * f.ax;
+    const shaft = pose.width * f.ax;
+    const head = pose.width * (pose.ax - f.ax);
     const id = Number(item.id) || 0;
     const beat = Math.floor((sink.now ?? item.until ?? 0) / HUNT.sparkTicks);
     const share = flareShare(sink);
     for (let i = 0; i < HUNT.sparks; i++) {
       const salt = beat * HUNT.sparks * 2 + i * 2;
       const back = (HUNT.sparkFrom + (1 - HUNT.sparkFrom) * ((i + shareOf(id, salt)) / HUNT.sparks)) * shaft;
-      const x = item.x - cos * back, y = item.y - sin * back;
+      const x = pose.x - cos * (back + head), y = pose.y - sin * (back + head);
       const rot = shareOf(id, salt + 1) * TURN;
       sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, paintUnder(HUNT.sparkBody * bright, HUNT.sparkGlow * bright, share), c.ax, c.ay, false);
       if (share > 0) sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkGlow * bright * share, c.ax, c.ay, true);

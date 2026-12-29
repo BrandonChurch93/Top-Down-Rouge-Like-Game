@@ -6280,23 +6280,33 @@ export class SceneModel {
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
     for (let i = overStart; i < this.used; i++) {
       const shot = this.pool[i]!;
-      if (shot.look === 'longbow' && shot.shape === 'capsule' && shot.endAt === undefined && r.starterId === 'longbow') {
+      if ((shot.look === 'longbow' || shot.look === 'the_wild_hunt') && shot.shape === 'capsule' && shot.endAt === undefined && r.starterId === 'longbow') {
         // Use the same seated glove as the secondary throw. Capture it once:
         // the shaft must not follow the mount when the rider turns away.
         const seen = this.shapesSeen.get(shot.id);
         if (!seen) continue;
         if (!seen.bow && shot.stateSince === now) {
           const grip = hatchetGrip(r, now);
-          const target = nearest(aimable(state), state.rider.pos, num('aim_reach_nearest_L'));
-          if (grip && target) {
-            const d = Math.hypot(target.pos.x - state.rider.pos.x, target.pos.y - state.rider.pos.y);
-            const span = Math.min(2.4, d - target.hurtRadius - shot.size);
-            if (span > 1.5) seen.bow = { ...grip, span, x0: state.rider.pos.x, y0: state.rider.pos.y };
+          if (grip) {
+            const { x: x0, y: y0 } = state.rider.pos;
+            const step = Math.hypot(seen.dx, seen.dy);
+            const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
+            // Only bodies on this shaft's lane shorten its lift. Even a
+            // point-blank arrow can go from glove to impact in one step.
+            let span = 2.4;
+            for (const foe of aimable(state)) {
+              const dx = foe.pos.x - x0, dy = foe.pos.y - y0;
+              const along = dx * ux + dy * uy, across = dx * uy - dy * ux;
+              const radius = foe.hurtRadius + shot.size;
+              if (along < -radius || Math.abs(across) > radius) continue;
+              span = Math.min(span, along - Math.sqrt(radius * radius - across * across));
+            }
+            seen.bow = { ...grip, span: Math.max(step, span), x0, y0 };
           }
         }
         if (seen.bow) {
           const { x, y, x0, y0, span } = seen.bow;
-          const share = 1 - Math.hypot(shot.x2 - x0, shot.y2 - y0) / span;
+          const share = span > 0 ? 1 - Math.hypot(shot.x2 - x0, shot.y2 - y0) / span : 0;
           if (share > 0) shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share }
             : { x, y, share };
@@ -8121,14 +8131,20 @@ function isLineFlash(it: DrawItem): boolean {
 const VOLLEY_LOOK = 'cinder_hatchets';
 
 export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot'] {
-  const own = state.build.weapons.find(w => w.item === 'longbow')?.own;
+  const slot = state.build.weapons.find(w => w.item === 'longbow' || w.item === 'the_wild_hunt');
+  const own = slot?.own;
   const start = own?.['startAt'], next = own?.['nextAt'];
   if (!own || typeof start !== 'number' || start < 0 || typeof next !== 'number') return;
   const now = state.clock.tick;
   if (own['loosed'] === false) {
     // The target isn't locked until release. Use the weapon's own ordering while tracking.
     const at = state.rider.pos;
-    const target = nearest(aimable(state), at, num('aim_reach_nearest_L'));
+    const foes = aimable(state);
+    const marks = own['marks'];
+    const marked = slot?.item === 'the_wild_hunt' && Array.isArray(marks)
+      ? nearest(foes.filter(e => marks.some(m => Array.isArray(m) && m[0] === e.id)), at, num('aim_reach_strongest_L'))
+      : undefined;
+    const target = marked ?? nearest(foes, at, num('aim_reach_nearest_L'));
     if (!target) return;
     const scale = animScale((next - start) * stepSeconds(), num('w_longbow_anim_s'));
     const span = Math.max(1, ticksOf(num('w_longbow_windup_s') * scale));
@@ -8136,7 +8152,7 @@ export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot']
     return { angle: dx || dy ? Math.atan2(dy, dx) : aimAngle(state), pull: clamp01((now + alpha - start) / span) };
   }
   // A cancelled draw has no flight. Older volleys cannot release a later draw.
-  const arrow = state.shapes?.find(sh => sh.weapon === 'longbow' && sh.flight && sh.from >= start);
+  const arrow = state.shapes?.find(sh => sh.weapon === slot?.item && isArrowStep(sh) && sh.from >= start);
   if (arrow?.shape.kind !== 'capsule' || now - arrow.from > 2) return;
   const { x0, y0, x1, y1 } = arrow.shape;
   return { angle: Math.atan2(y1 - y0, x1 - x0), pull: 0 };
