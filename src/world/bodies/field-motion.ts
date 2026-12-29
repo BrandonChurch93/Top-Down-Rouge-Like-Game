@@ -60,7 +60,7 @@ import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, turnHalberd } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3, toadRelease } from './ranged-la3';
-import { hydraRelease } from './boss-la3';
+import { hydraRelease, watchFlare } from './boss-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
 import { rimeDraw } from './bolt-la5';
@@ -435,7 +435,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // A single-tick release can pass between draws, or go straight from tell to recovery.
     const release = releasing(item, item.state, item.stateSince, now) || plantedCross(item, item.state);
     if ((strike || release) && !spreadBlades(item) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
-      const strikeKey = key + '_strike';
+      const strikeKey = key + (release && item.card === 'W1' && item.look === 'enemy_la3_drowned_bell_captain'
+        ? '_tell' : '_strike');
       const cut = frameInfo(strikeKey);
       if (cut && cut.w > 0 && cut.h > 0) {
         key = strikeKey;
@@ -766,6 +767,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (rising) duchessHem(item, sink, true);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot, bend);
   if (!dead && !figure) {
+    if (item.card === 'W1' && item.stateSince !== undefined && key.endsWith('/enemy_la3_drowned_bell_captain_tell') &&
+        releasing(item, item.state, item.stateSince, now))
+      watchFlare(sink, now - item.stateSince, x, y, w, h, rot, bend);
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
       hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);
