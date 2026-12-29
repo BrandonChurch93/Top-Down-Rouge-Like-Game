@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 const ink = 0x141117;
 type FeetSink = WorldSink & Pick<PictureSink, 'part'>;
@@ -31,10 +31,18 @@ function feet(sink: FeetSink, x: number, y: number, angle: number, depth: number
       const radius = Math.min((moth ? .29 : .26) * d, .127 * width);
       const along = reach - .04 * d;
       const px = x + c * along - s * side * offset, py = y + s * along + c * side * offset;
-      if (!cutting(sink, px, py, radius)) {
-        const scale = radius / (moth ? 29 : 26);
-        const ax = moth ? 222 : 267.5, ay = moth ? 197 : 263;
-        const turn = angle + side * (moth ? .28 : .74);
+      const scale = radius / (moth ? 29 : 26);
+      const ax = moth ? 222 : 267.5, ay = moth ? 197 : 263;
+      const turn = angle + side * (moth ? .28 : .74);
+      // At the rim the empty corner beside the hooked tip can meet the
+      // wall. Keep the whole hook if all three mirrored strips clear it.
+      const clipped = moth ? claw.some(([left, top, right, bottom]) => {
+        const u = ((left + right) / 2 - ax) * scale;
+        const v = -side * ((top + bottom) / 2 - ay) * scale;
+        return cuttingCrop(sink, px + u*Math.cos(turn) - v*Math.sin(turn), py + u*Math.sin(turn) + v*Math.cos(turn),
+          (right - left) * scale / 2, (bottom - top) * scale / 2, turn);
+      }) : cutting(sink, px, py, radius);
+      if (!clipped) {
         for (const [left, top, right, bottom] of moth ? claw : hoof) {
           sink.part(key, px, py, art.w * scale, -side * art.h * scale, turn, 0xffffff, 1,
             ax / art.w, ay / art.h, false, px + (left - ax) * scale, py - side * ((side < 0 ? top : bottom) - ay) * scale,
