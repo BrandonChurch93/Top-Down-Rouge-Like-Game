@@ -13,13 +13,18 @@ const transferTicks = ticksOf(settingNumber('bellcaptain.clapper.window_s'));
 // The five forward jaws on the 510 x 329 strike cut, top to bottom.
 // The rear high head stays dry. Rays run in reverse order facing left.
 const lips = [[446, 66], [490, 139], [332, 198], [474, 212], [470, 273]] as const;
+// Pursuit fires in neck order, not screen order. Follow the same pinned
+// patches as pursuitHeads even when the strike picture is mirrored.
+const pursuitLips = [[296, 60], lips[0], lips[4]] as const;
 export function hydraRelease(globs: NonNullable<WorldItem['hydraFan']>, sink: WorldSink,
-  x: number, y: number, w: number, h: number, rot: number, ax: number, ay: number, bend?: PictureBend): void {
+  x: number, y: number, w: number, h: number, rot: number, ax: number, ay: number, bend?: PictureBend, burst = false): void {
   const c = Math.cos(rot), s = Math.sin(rot);
   for (const glob of globs) {
-    const lip = lips[w < 0 ? lips.length - 1 - glob.ray : glob.ray];
+    const lip = burst ? pursuitLips[glob.ray] : lips[w < 0 ? lips.length - 1 - glob.ray : glob.ray];
     if (!lip) continue;
-    const u = w * (lip[0] / 510 - ax), v = h * (lip[1] / 329 - ay);
+    const pin = burst ? bend?.pins?.points.find(p => p.v === (glob.ray === 2 ? .8 : .17) &&
+      (glob.ray === 0 ? p.u > 0 && p.u < .64 : p.u >= .79)) : undefined;
+    const u = w * (lip[0] / 510 - ax + (pin?.du ?? 0)), v = h * (lip[1] / 329 - ay + (pin?.dv ?? 0));
     const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
     const px = x + c*u - s*v + k*(bend?.dx ?? 0), py = y + s*u + c*v + k*(bend?.dy ?? 0);
     // A thinning strand, not another missile. The lifted glob and its ground shadow stay on the marked line.

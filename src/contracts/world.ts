@@ -1166,7 +1166,7 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly mirrorLaunch?: boolean | undefined;
   /** Venom Toad: its live glob's interpolated ground point during release (centre ray for the elite). */
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
-  /** Five-Throat Fan: only the globs still leaving the jaws, indexed by locked ray. */
+  /** Globs still leaving the jaws, indexed by locked fan ray or pursuit neck. */
   readonly hydraFan?: readonly { ray: number; x: number; y: number; flown: number }[] | undefined;
   /** M2: only locked lines, retaining the firing neck when earlier shots go away. */
   readonly hydraPursuit?: readonly { neck: number; angle: number; tellAt: number; liveAt: number }[] | undefined;

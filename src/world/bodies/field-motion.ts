@@ -787,7 +787,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
         releasing(item, item.state, item.stateSince, now))
       watchFlare(sink, now - item.stateSince, x, y, w, h, rot, bend);
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))
-      hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend);
+      hydraRelease(item.hydraFan, sink, x, y, w, h, rot, anchor.ax, anchor.ay, bend, item.card === 'M2');
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);
     if (item.armourBreak && key.endsWith('_open')) crackedShoulder(item, sink, x, y, w, h, rot, bend);
     if (item.rackVent !== undefined && key.endsWith('_open'))
