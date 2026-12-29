@@ -857,6 +857,7 @@ export function createCore(options: CoreOptions): Core {
   let menuView: unknown = undefined;
   // Consent belongs to the checkpoint shown when the prompt opened, even across a resize or takeover.
   let abandonMark: number | undefined;
+  let takingOver = false;
   /** Main's rests as told (`restOn`; src/app/lock-tip.ts): the rest last told and the door whose tip stands by a rest alone. */
   let tipRests: Rested = NO_REST;
   /**
@@ -2264,11 +2265,19 @@ export function createCore(options: CoreOptions): Core {
       // The profile is read again when the claim is this page's: its settings are then the store's.
       // The claim can arrive before the new profile finishes loading.
       if (menu.id === 'abandon_confirm') abandonMark = undefined;
+      if (takingOver) return true;
+      takingOver = true;
+      // The preview authorized replacing the previous destination only. Keep the
+      // pasted code in memory, but require Continue again on the acquired save.
+      if (menu.id === CODE_SCREEN && menuView) {
+        const preview = menuView as ImportView;
+        if (preview.facts !== null) stand(CODE_SCREEN, roads[CODE_SCREEN]!, { ...preview, facts: null }, null);
+      }
       void saves.takeOver().then(() => {
         profileRead();
         if (menu.id === 'abandon_confirm' && saves.canResume() && saves.runMark() !== abandonMark) back();
         unreadFound();
-      });
+      }).finally(() => { takingOver = false; });
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {
@@ -2378,7 +2387,7 @@ export function createCore(options: CoreOptions): Core {
       // IMPORT, on the preview (exact-rules l.133, H8: "Confirm replaces atomically, returns to Title and
       // preserves no unfinished local ride"): the save replaces the profile by the code the preview was read of; the
       // account is the code's at once. A page with no save and a page that reads only import nothing (l.129, H6).
-      if (saves === null || readsOnly()) return false;
+      if (saves === null || readsOnly() || takingOver) return false;
       void saves.confirmImport(String(deed.code));
       // The account's settings are the code's; the device's stay. The lessons this page showed out were the
       // old profile's, and the Title is the new profile's by its own rides.
@@ -2495,7 +2504,7 @@ export function createCore(options: CoreOptions): Core {
         // entry view with its line under the box and changes nothing; a good one opens the preview"): the save
         // reads the code, and nothing is changed. Where there is no save, or the page reads only, none is read.
         if (step.deed.type === CODE_DEED.preview) {
-          if (saves === null || readsOnly()) return 'none';
+          if (saves === null || readsOnly() || takingOver) return 'none';
           if (!stand(id, road, codeRead(step.view as ImportView, saves.previewCode(String(step.deed.code))), menu.moment)) return 'none';
           heard.deed(step.deed);
           return 'screen';
@@ -3216,7 +3225,7 @@ export function createCore(options: CoreOptions): Core {
       return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
     }
     // A page with no save reads no code and imports none; a page that reads only neither (l.129, H6).
-    if (saves !== null && !readsOnly()) return false;
+    if (saves !== null && !readsOnly() && !(menu.id === CODE_SCREEN && takingOver)) return false;
     const road = roads[menu.id];
     if (road === undefined) return false;
     // The asking goes to the screen's own reducer (src/app/roads.ts), on the view the page shows: the review
