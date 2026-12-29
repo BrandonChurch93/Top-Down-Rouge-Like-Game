@@ -97,7 +97,11 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
     // the existing spawn arcs, including their normal cuts at walls.
     warning({ ...it, mark: 'spot' }, sink);
     if (isLateBirth(h)) lateBrood(sink, it.x, it.y, it.size, it.t, 1, !!(it.flags & FLAG.reduceMotion));
-    else if (it.t >= 2 / 3 && h.own['body'] === 'enemy_la3_leech_broodmother' && sink.shapeOf) {
+    else if (it.t >= 2 / 3 && h.own['body'] === 'enemy_la6_ember_husk' && sink.shapeOf) {
+      const tier = h.own['tough'] ? 'field-la6-tough/' : 'field-la6/';
+      sink.shapeOf(tier + 'enemy_la6_ash_thrall', it.x, it.y, 1.14*it.size, .83*it.size,
+        0, 0x1e130d, .86, .5, .5);
+    } else if (it.t >= 2 / 3 && h.own['body'] === 'enemy_la3_leech_broodmother' && sink.shapeOf) {
       const tier = h.own['tough'] ? 'field-la3-tough/' : 'field-la3/';
       sink.shapeOf(tier + 'enemy_la3_marsh_leech', it.x, it.y, 1.34*it.size, .74*it.size,
         0, 0x1e130d, .86, .5, .5);
@@ -146,6 +150,13 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
   // Reuse both tiers and the real stride, hit and freeze keys where a
   // child has its own field cut. Shrink about the foot, not the centre.
   if (child.startsWith('enemy_')) {
+    // The Thrall walks for .30 s after it stands but cannot graze yet.
+    // Carry the neutral spawn arcs on its feet, not the abandoned circle.
+    if (child === 'enemy_la6_ash_thrall' && it.deadAt === undefined && it.clearedAt === undefined &&
+        age <= childGrace && enemyById(state, it.id)?.contact === false) {
+      warning({ ...it, kind: 'warning', look: 'neutral', form: 'tell', shape: 'circle',
+        mark: 'spot', t: quiet ? 1 : 1 - age / childGrace }, sink);
+    }
     const paint = fieldPainter(child);
     if (paint) paint({ ...it, look: child, size: it.size * rise }, sink);
     return true;
