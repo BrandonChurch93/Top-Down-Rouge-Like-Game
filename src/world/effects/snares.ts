@@ -143,13 +143,21 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     if (item.shape !== 'circle' || !(item.size > 0)) return;
     const most = clamp01(facts.most);
     const maw = item.form === MAW_FORM;
-    // WHICH IRON: the Maw's own jaws where the pack holds them, the trap where it does not; no frame, nothing.
-    const jaws = maw ? book(MAW_FRAME) : null;
-    const frame = jaws ?? book(SNARE_FRAME);
+    // Borrow the other cut only for its silhouette. Timing and pull still
+    // belong to the cast, even when one of the sheets is unavailable.
+    let name = maw ? MAW_FRAME : SNARE_FRAME;
+    let frame = book(name);
+    if (!frame) {
+      name = maw ? SNARE_FRAME : MAW_FRAME;
+      frame = book(name);
+    }
+    if (!frame) {
+      name = 'fx-flail/chain';
+      frame = book(name);
+    }
     if (!frame) return;
-    const name = jaws ? MAW_FRAME : SNARE_FRAME;
     const ironR = Math.min(item.size, facts.trapRadiusL);
-    const scale = ironR / (jaws ? facts.mawRadiusL : facts.trapRadiusL);
+    const scale = ironR / (name === MAW_FRAME ? facts.mawRadiusL : facts.trapRadiusL);
     const left = ringLeft(item, sink);
     if (!(left > 0) || !(most > 0)) return;
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
@@ -157,7 +165,20 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     // one trap lies the other way round than its neighbour (the picture mirrored about its own middle)
     const side = (Number(item.id) || 0) % 2 === 0 ? 1 : -1;
     const iron = (y: number, high: number, alpha: number): void => {
-      if (alpha > 0) sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
+      if (!(alpha > 0)) return;
+      if (name !== 'fx-flail/chain') {
+        sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
+        return;
+      }
+      // Two painted iron rails with inward teeth when neither jaw cut stands.
+      const rise = ironR * high;
+      for (const jaw of [-1, 1]) {
+        sink.picture(name, item.x, y + jaw * .52 * rise, 1.4 * ironR, .34 * rise, 0, WHITE, alpha, frame.ax, frame.ay, false);
+        for (let tooth = -1; tooth <= 1; tooth++) {
+          sink.add('tri', item.x + tooth * .45 * ironR, y + jaw * .31 * rise,
+            .42 * rise, .34 * ironR, -jaw * Math.PI / 2, SNARE_CUT.pale, alpha);
+        }
+      }
     };
 
     if (item.state === 'tell') {
