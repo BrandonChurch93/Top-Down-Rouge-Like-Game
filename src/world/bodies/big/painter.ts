@@ -122,7 +122,10 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // The Fox points at the open gate before the gallop. Only this
     // baked key follows the exit rather than the boar's path round a pillar.
     const points = body.id === 'enemy_la1_fox_plunder_rider' && at.state === 'gate' && asked.frame === 'escape-1';
-    const side = (roll || slab || points) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
+    const leech = body.id === 'enemy_la3_giant_marsh_leech';
+    const landing = leech && asked.frame === 'pounce-recovery-1' && at.deadAt === undefined &&
+      !(given.flags & FLAG.reduceMotion);
+    const side = (roll || slab || points || landing) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
     let item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
@@ -199,7 +202,6 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // The first two Cut-in keys dip and coil. From the open lip onward,
     // centre the tooth ring on the locked act direction, not the feet.
     // Mouth heights measured from the top of each cropped LA3 key.
-    const leech = body.id === 'enemy_la3_giant_marsh_leech';
     // LA2 G2: the crouch warns the next committed lane. Measure the
     // nose in each cropped key; the reaching paws can lead it in travel.
     const muzzle = body.id === 'enemy_la2_giant_dire_wolf' ? wolfMuzzle[pose.frame] : undefined;
@@ -209,19 +211,20 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       : pose.frame === 'cutin-strike-1' ? 25 / 101
       : pose.frame === 'cutin-strike-2' ? 28 / 60
       : pose.frame === 'cutin-strike-3' ? 84 / 101
-      // G2 turns on landing. The crouch already faces the next lane;
-      // recovery and opening go back to the planted feet anchor.
+      // G2 turns on landing. The crouch already faces the next lane.
       : pose.frame === 'pounce-tell-4' ? 19 / 98
       : pose.frame === 'pounce-crouch-1' ? 31 / 71
       : pose.frame === 'pounce-strike-1' ? 23 / 96
       : pose.frame === 'pounce-strike-2' ? 27 / 91
       : pose.frame === 'pounce-strike-3' ? 80 / 96
+      : landing ? 55 / 73
       : pose.frame === 'pounce-travel-1' ? 24 / 69 : undefined;
     // Keep the giant's striped flank as deep as strike 2 (91 rows)
     // through travel and its first coast key (69 rows). Stretch across
     // the lane only; the tooth ring stays pinned to the same front radius.
     const depth = leech && pose.frame === 'pounce-travel-1' ? 91 / 69 : 1;
-    const tall = (1 + pose.squash) * depth, rot = jaw !== undefined
+    const tall = (1 + pose.squash) * depth;
+    let rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
     if (lancer && pose.clip === 'ram-strike' && Math.abs(Math.sin(item.angle)) < 1e-6) {
@@ -239,8 +242,12 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       const nose = muzzle?.[0] ?? 1;
       const along = (body.radiusL - (nose - f.ax) * f.wL) * scale * item.facing;
       const across = (f.ay - jaw) * f.hL * scale * tall;
-      x += along * Math.cos(rot) - across * Math.sin(rot);
-      y += along * Math.sin(rot) + across * Math.cos(rot);
+      // Let the flattened lip land at the tooth ring before settling
+      // onto the feet. Take the short turn even on an up-left lunge.
+      const hold = landing ? Math.max(0, 1 - pose.t / 12) ** 2 : 1;
+      x += hold * (along * Math.cos(rot) - across * Math.sin(rot));
+      y += hold * (along * Math.sin(rot) + across * Math.cos(rot));
+      if (landing) rot = hold * Math.atan2(Math.sin(rot), Math.cos(rot)) + (1 - hold) * pose.tilt * side;
     }
     sink.picture(`${body.part}/${pose.frame}`, x, y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
