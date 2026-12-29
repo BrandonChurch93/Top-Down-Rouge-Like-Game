@@ -814,10 +814,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     drakeLanding(item, sink, elapsed, duration);
   if (item.look === 'enemy_la4_desert_roc_chick' && targetable && (regular || recruit))
     rocChickLanding(item, sink, elapsed, duration);
-  // A hit can spend the landing disk before paint. Both fliers share the
-  // Dive clock, so the flat flash follows touchdown, not the ring's lifetime.
-  if ((item.look === 'enemy_la7_gorget_moth' || item.look === 'enemy_la8_winged_sentinel') &&
-      (regular || (item.form === 'helper' && reinforcement)))
+  // A hit can spend the landing disk before paint. Follow the body clock
+  // through each landing, including the Glade moth's two Echo Dive strikes.
+  if ((item.look === 'enemy_la7_gorget_moth' && active && item.form === 'elite') ||
+      ((item.look === 'enemy_la7_gorget_moth' || item.look === 'enemy_la8_winged_sentinel') &&
+      (regular || (item.form === 'helper' && reinforcement))))
     diveDust(item, sink, elapsed, duration);
   if (item.look === 'enemy_la8_treasury_chariot' && item.state === 'gate' && !dead && !figure &&
       item.moveAngle !== undefined && item.speed && !quiet && frameInfo('fx-pulse/streak')) {
