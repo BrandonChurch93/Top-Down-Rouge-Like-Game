@@ -21,7 +21,7 @@ import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
 import { latticeSwing, snagLink, unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
-import { rocTalons } from './release-la4';
+import { emptyRoller, rocTalons } from './release-la4';
 import { overturnedRoller, paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
@@ -841,6 +841,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const hit = fieldHit(item, key, w, h, rot, hitAge / duration, lord);
       if (hit) bend = struckPose(bend, hit, rot);
     }
+  }
+  if (!figure && !dead && item.card === 'Bo2' && item.state === 'strike' &&
+      key === 'field-la4-dread/enemy_la4_cinder_dung_roller_strike') {
+    bend = { ...(bend ?? { dx: 0, dy: 0, from: 0, to: 0 }), pins: emptyRoller };
   }
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (turning) bend = turnHalberd(item, w, phase, quiet);
