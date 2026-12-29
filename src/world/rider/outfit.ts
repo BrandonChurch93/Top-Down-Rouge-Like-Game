@@ -7,6 +7,7 @@ import { FEATHERS, GRYPHON, lightFeathers } from './gryphon-light';
 import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
+import { prism } from './prism';
 import { swordSheaths } from './sword-sheaths';
 import { wingedCape } from './winged-cape';
 import { frostCape } from './frost-cape';
@@ -188,7 +189,10 @@ export class RiderOutfit {
       const image = ctx.getImageData(0, 0, width, height);
       if (feather) lightFeathers(image, feather);
       else if (fabric) embroider(image, name, fabric);
-      else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
+      else if (palette) {
+        finishMetal(image, palette, mounted, this.dye && this.plate);
+        if (mounted && palette === dyes.dye_many_coloured) prism(image);
+      }
       ctx.putImageData(image, 0, 0);
     }
     if (cape) cape(ctx, name);
