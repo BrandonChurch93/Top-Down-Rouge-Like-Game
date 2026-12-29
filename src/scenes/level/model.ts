@@ -6277,6 +6277,10 @@ export class SceneModel {
           it.x2 = holder.pos.x;
           it.y2 = holder.pos.y;
           it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+          // The safe approach takes the mount directly over the fracture
+          // bar. Give the painter the clearance to the crest, not a new aim.
+          if (pulse.state === 'tell' && Math.abs(rx - x) < .92 && ry > y - 1.2 && ry < y + .92)
+            it.size2 = y - ry + 1.88;
         }
       }
       if (act) {
