@@ -43,14 +43,16 @@ it.each([
   const paint = (item: DrawItem) => {
     const rec = recorder();
     if (land === 2) rec.sink.part = rec.sink.picture;
-    expect(layItem(item, rec.sink, undefined, false, state)).toBe(true);
+    const sink = land === 8 ? { ...rec.sink, now: state.clock.tick } : rec.sink;
+    expect(layItem(item, sink, undefined, false, state)).toBe(true);
     return rec;
   };
   bed.step();
   const parent = list().find(o => o.kind === 'enemy' && o.id === pod.id)!;
+  if (land === 8) expect(paint(parent).pictures.some(p => p.frame.startsWith('field-la8/enemy_la8_shattered_idol'))).toBe(true);
   expect(broodBirth(parent, recorder().sink, state)).toBe(false);
   enemies.kill(state, ctx, pod.id, null);
-  if (land === 2) model.tick(state, ctx.takeEvents());
+  if (land === 2 || land === 8) model.tick(state, ctx.takeEvents());
   bed.step();
   const tells = state.hazards.filter(h => h.own['hand'] === 'splitter.birth');
   expect(tells).toHaveLength(count);
@@ -64,7 +66,15 @@ it.each([
   }
   const extent = (mark: DrawItem) => Math.max(...paint(mark).parts.map(p => Math.hypot(p.x - mark.x, p.y - mark.y)));
   const outer = warnings.map(extent);
-  bed.step(tells[0]!.liveAt - state.clock.tick - 1);
+  if (land === 8) {
+    let fell = false;
+    while (state.clock.tick < tells[0]!.liveAt - 1) {
+      bed.step();
+      const shell = list().find(o => o.splitSource?.id === pod.id)!;
+      fell ||= paint(shell).pictures.some(p => p.frame === 'field-la8/enemy_la8_shattered_idol_fall' && p.alpha > 0);
+    }
+    expect(fell).toBe(true);
+  } else bed.step(tells[0]!.liveAt - state.clock.tick - 1);
   const last = list().filter(o => o.kind === 'warning' && tells.some(h => h.id === o.id));
   if (land === 2) {
     const shell = list().find(o => o.splitSource?.id === pod.id)!;
@@ -114,9 +124,24 @@ it.each([
   expect(standing).toHaveLength(count);
   standing.forEach((o, i) => expect(height(o)).toBeGreaterThan(low[i]!));
   bed.step(grace - rise - 1, harmless);
+  const glints = (o: DrawItem) => paint(o).parts.filter(p => p.colour === 0xfff5d7 && p.alpha > 0);
+  if (land === 8) for (const o of seeds()) expect(glints(o)).toHaveLength(0);
   if (land === 2) seeds().forEach(height);
   bed.step();
   expect(children.every(e => e.contact && e.contactClass === 'Graze')).toBe(true);
   if (land === 2) for (const o of seeds())
     expect(paint(o).parts.filter(p => p.colour === 0xffcf69)).toHaveLength(2);
+  if (land === 8) {
+    const live = seeds();
+    expect(live).toHaveLength(2);
+    for (const o of live) expect(glints(o)).toHaveLength(2);
+    for (const child of children) enemies.kill(state, ctx, child.id, null);
+    model.tick(state, ctx.takeEvents());
+    bed.step();
+    const falling = seeds();
+    expect(falling).toHaveLength(2);
+    for (const o of falling) expect(glints(o)).toHaveLength(0);
+    bed.step(ticksOf(1));
+    expect(seeds()).toHaveLength(0);
+  }
 });
