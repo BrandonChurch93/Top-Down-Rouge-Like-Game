@@ -131,6 +131,7 @@ import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { bombardierOwn } from '../../sim/boss/bombardier';
+import { FALSE_MOORINGS } from '../../sim/boss/bombardier-la3';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -7969,6 +7970,9 @@ export class SceneModel {
       }
     }
     if (printed) it.mark = printed.kind;
+    if (h.owner === 'boss' && h.attack === FALSE_MOORINGS && h.phase === 'tell' && s.kind === 'circle') {
+      it.mark = 'mooring';
+    }
     // The flock owns a damaging band, so its tell arrives as a hazard rather
     // than a director warning. Show the crossing train, not a boss's fill.
     if (h.phase === 'tell' && h.owner === 'enemies' && h.attack === 'Crow Sweep' && printed?.kind === 'stampede') {

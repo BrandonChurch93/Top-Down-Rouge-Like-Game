@@ -407,6 +407,14 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
+  else if (!live && it?.mark === 'mooring' && card.kind === 'round' && !card.hole) {
+    // Each gas pocket closes from the fixed rim on its own warning clock.
+    const progress = p < 1 && it.flags & REDUCE_MOTION_BIT ? chevronStep(p) : p;
+    const outer = card.r + under;
+    const inner = Math.max(w.pale + w.surround, outer * (1 - diskShare(progress)));
+    sink.add('annulus', card.x, card.y, outer, outer, 0, n.palette.core, n.coreStrength, inner / outer);
+    diskHead(card, inner + w.pale / 2, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w);
+  }
   else if (live && it?.card === 'Resonant Chime-Staff, Chime Caller' && card.kind === 'wedge' && card.half < HALF) {
     // The veteran echo hits the entire former entrance at once. Its twin
     // crests travel over live floor; neither leaves a safe wake behind it.
