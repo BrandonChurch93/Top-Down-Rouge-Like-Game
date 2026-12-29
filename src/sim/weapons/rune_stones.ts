@@ -13,7 +13,7 @@ import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addShock, animScale, beat, beatWay, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
-  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotMeets, show, strikeProps,
+  num, nums, ownList, ownNumber, periodS, row, rowFlag, shotMeets, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -174,7 +174,9 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // a return tells NO way: the stone is in no flight and goes nowhere after it. To undo: say `beatWay` here
     // with the way the stone last flew by (s.dx, s.dy).
     beat(f, 'bounce', last.pos);
-    send(f, last, s.back);
+    // Echo the last incoming leg in the hit art only. The return has no
+    // guard origin or outgoing flight, and its damage is already resolved.
+    hit(f, last, s.back, { plain: true, gain: 1, from: null, arrowWay: atan2(s.dy, s.dx) });
     s.left -= 1;
     s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
     return s.left > 0;
