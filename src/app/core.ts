@@ -586,6 +586,8 @@ export interface Core {
   standInCards(): boolean;
   /** Called after every step with the state and the step's events: the scene ticks with it. */
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
+  /** After clearing stale input, sample only new contacts made since the Resume press. */
+  onResumeTouch: (() => void) | null;
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
   /**
@@ -3430,7 +3432,12 @@ export function createCore(options: CoreOptions): Core {
     // it was asked (RESUME, the Pause's word, Back: each sends the one input), what was steered and faced
     // before it is laid at rest, and goes to the rules BEFORE the resume, so the world's first step after the
     // Pause moves by nothing told before it. What a device holds then, it tells anew at the next picture.
-    else if (state.run.pause !== null && !rideHeld() && held.some((body) => body.type === 'resume')) { steering = { x: 0, y: 0 }; facing = undefined; }
+    else if (state.run.pause !== null && !rideHeld() && held.some((body) => body.type === 'resume')) {
+      steering = { x: 0, y: 0 };
+      facing = undefined;
+      if (held.length === 1 && state.run.pause.stage === 'menu' && !state.run.overlay &&
+          !state.run.frozen && !ui.controllerLost && !restOwed) core.onResumeTouch?.();
+    }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
@@ -4272,6 +4279,7 @@ export function createCore(options: CoreOptions): Core {
     data,
     store,
     onStep: null,
+    onResumeTouch: null,
     onRun: null,
     onLandAsk: null,
     asking: () => landAsked,
