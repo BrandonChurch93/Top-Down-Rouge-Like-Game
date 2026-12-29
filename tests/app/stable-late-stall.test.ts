@@ -8,7 +8,9 @@ import { EQUIP, mountControl } from '../../src/ui/binders/stable';
 import { addressOf, COMMITTED } from '../../src/ui/kit-register';
 import { composed, quietField, SEED, windowOf } from './helpers';
 
-it('equips a new Giant Boar and rides while the Stable backdrop is still pending', async ({ onTestFinished }) => {
+it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plinth are still pending', async ({ onTestFinished }) => {
+  vi.stubEnv('LOCAL_PLAY', 'true');
+  onTestFinished(() => { vi.unstubAllEnvs(); });
   if (typeof navigator === 'undefined') {
     vi.stubGlobal('navigator', { userAgent: '' });
     onTestFinished(() => { vi.unstubAllGlobals(); });
@@ -26,13 +28,14 @@ it('equips a new Giant Boar and rides while the Stable backdrop is still pending
   });
   const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField });
   const stall = addressOf(COMMITTED.parts['art.stall.' + core.layout().family]!.file);
+  const plinth = addressOf(COMMITTED.parts['plinth']!.file);
   const body = addressOf(COMMITTED.parts[BODY + mount]!.file);
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
-  let requested = false;
+  const requested = new Set<string>();
   const kit = kitOf(COMMITTED, {
     async load(address) {
-      if (address === stall) { requested = true; await pending; }
+      if (address === stall || address === plinth) { requested.add(address); await pending; }
       return Texture.EMPTY;
     },
     async unload() {},
@@ -43,14 +46,19 @@ it('equips a new Giant Boar and rides while the Stable backdrop is still pending
   };
   try {
     core.act('menu.title.main_menu');
+    const rest = kit.rest!();
     core.act('menu.main.stable');
     expect(core.screen().id).toBe('stable');
-    expect(kit.lacks!([stall, body])).toEqual([body]);
-    await free(kit.rest!());
+    expect(kit.lacks!([stall, plinth, body])).toEqual([body]);
     await free(kit.hold!('menus'));
-    expect(requested).toBe(true);
+    expect(requested).toEqual(new Set([stall, plinth]));
     for (const id of [mountControl(mount), EQUIP, 'back', 'level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) {
       if (id === EQUIP) expect(kit.texture(body)).toBeDefined();
+      if (id === RIDE_OUT) {
+        expect(core.view()).toMatchObject({ mount });
+        await free(kit.short!());
+        await free(rest);
+      }
       expect(composed(core).controls.some(c => c.id === id && c.enabled), id).toBe(true);
       expect(core.act(id), id).not.toBe('none');
     }
@@ -59,5 +67,6 @@ it('equips a new Giant Boar and rides while the Stable backdrop is still pending
     release();
     await new Promise(resolve => setTimeout(resolve, 0));
     expect(kit.texture(stall)).toBeUndefined();
+    expect(kit.texture(plinth)).toBeUndefined();
   } finally { release(); }
 });
