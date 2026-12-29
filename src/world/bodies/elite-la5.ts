@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { eliteTrimNumber, eliteTrimOfCard } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 
 const CLEAVE = 'Glacial Cleave, Frost Giant Jarl';
 const DRAG = 'Frost-Wake Drag, Frost Giant Jarl';
@@ -23,16 +24,35 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
   const jarl = it.card === CLEAVE || it.card === DRAG;
   if (!jarl && it.card !== FAN && it.card !== DRIFT) return;
   const tell = it.state === 'tell';
-  if ((!tell && it.state !== 'strike') || it.deadAt !== undefined || it.pale !== undefined ||
+  if (it.deadAt !== undefined || it.pale !== undefined ||
       it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const base = jarl ? '/enemy_la5_frost_giant_jarl' : '/enemy_la5_blizzard_caller';
-  if (!key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
   const since = it.stateSince, until = it.until, now = sink.now;
   if (since === undefined || until === undefined || now === undefined || now < since || now >= until) return;
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const t = quiet ? 0.75 : (now - since) / (until - since);
   const veteran = it.form === 'veteran' || (it.flags & FLAG.veteran) !== 0;
   const c = Math.cos(rot), s = Math.sin(rot), sign = Math.sign(w);
+  // The veteran's short pivot is also called recover, but still holds the
+  // strike cut. Only exhale on the settled hood, never between volleys.
+  if (!jarl && it.state === 'recover' && key.endsWith(base)) {
+    const phase = (now - since) / (until - since);
+    if (phase < 1/3) return;
+    const puff = 'fx-steel/puff-2', frame = frameInfo(puff);
+    if (!frame) return;
+    const p = quiet ? .42 : (phase * 3 - 1) / 2;
+    const alpha = quiet ? .86 : Math.min(1, 6*p, 2*(1-p));
+    // Mouth at (141,104) on both 268 x 320 standing cuts.
+    for (const d of [.13, 0]) {
+      const u = w * (7/268 + .075 + d + .26*p);
+      const v = h * (-216/320 - .08*p - d*.24);
+      const size = h * (.14 + d + .15*p);
+      sink.picture(puff, x + c*u - s*v, y + s*u + c*v, size, size*frame.h/frame.w,
+        rot - sign*.23, d ? ice : snow, alpha, .5, .5, true);
+    }
+    return;
+  }
+  if ((!tell && it.state !== 'strike') || !key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
   const width = jarl ? 430 : 350, height = jarl ? 460 : 418;
   const unit = h / height;
 
