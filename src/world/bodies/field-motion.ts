@@ -755,8 +755,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   const skidCut = regular && item.card === 'Cut-in, Pack Flanker' &&
     (item.look === 'enemy_la8_brazen_eye_wheel' || item.look === 'enemy_la6_hellhound');
-  const leechCut = regular && item.look === 'enemy_la3_marsh_leech' && item.card === 'Cut-in, Pack Flanker';
-  if (active && item.liveBox && (item.look === 'enemy_la2_dire_wolf' || skidCut || leechCut) && frameInfo('fx-pulse/streak')) {
+  const wideCut = skidCut || (regular && item.card === 'Cut-in, Pack Flanker' &&
+    (item.look === 'enemy_la3_marsh_leech' || item.look === 'enemy_la4_jackal_raider'));
+  if (active && item.liveBox && (item.look === 'enemy_la2_dire_wolf' || wideCut) && frameInfo('fx-pulse/streak')) {
     // cardBox can put the long axis across the lane during takeoff.
     // Keep the pointed end at the swept rear, even on a vertical cut.
     const { x, y, hx, hy, w } = item.liveBox;
@@ -764,7 +765,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const across = Math.abs(hy * Math.cos(item.angle) - hx * Math.sin(item.angle));
     const depth = along > across ? along : w;
     const width = along > across ? w : across;
-    sink.picture('fx-pulse/streak', x, y, 2 * depth, skidCut || leechCut ? 2 * width : width, item.angle,
+    sink.picture('fx-pulse/streak', x, y, 2 * depth, wideCut ? 2 * width : width, item.angle,
       item.look === 'enemy_la8_brazen_eye_wheel' ? 0xfff0cb : 0xffd89b, alpha * .85, .5, .5);
   }
   if (skidCut && !quiet && item.state === 'recover' && duration > 0 && elapsed >= 0 && phase < 1/3) {
