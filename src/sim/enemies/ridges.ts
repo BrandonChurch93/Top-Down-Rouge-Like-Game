@@ -275,11 +275,11 @@ const isRidge = (h: Hazard): boolean => h.own['hand'] === RIDGE && h.own['rest']
  * The crest of a spent ridge is lowered, once: before the ridge's own end only, for at that end the field
  * takes the barrier off itself (l.565) and nothing is left to lower.
  */
-function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
-  const solid = h.own['solid'];
+function lowerCrest(state: State, ctx: Ctx, h: Hazard, key: 'solid' | 'crest' = 'solid'): void {
+  const solid = h.own[key];
   if (typeof solid !== 'number') return;
   if (state.clock.tick < h.endAt) ctx.modules.field.lower?.(state, ctx, solid);
-  delete h.own['solid'];
+  delete h.own[key];
 }
 
 /**
@@ -418,5 +418,8 @@ export const ridges: LandRule = {
    */
   spent(state: State, ctx: Ctx, _host: Host, h: Hazard): void {
     if (isRidge(h)) lowerCrest(state, ctx, h);
+    // Store resume spends attacks without running the Scarab-Guard's next
+    // packRidges tick. Its barrier id lives under crest, not solid.
+    else if (h.own['elite'] === true && h.own['form'] === 'ridge') lowerCrest(state, ctx, h, 'crest');
   },
 };
