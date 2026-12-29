@@ -10,10 +10,12 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { LORD_ROLE } from '../../../src/scenes/level/kinds';
+import { asWorldItem, LORD_ROLE } from '../../../src/scenes/level/kinds';
+import { giantBody } from '../../../src/world/bodies/big/giant';
+import { bigMomentOf, bigPoseAt } from '../../../src/world/bodies/big/big';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { ANY, register, unregister } from '../../../src/world/index';
+import { ANY, FLAG, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 import { boss } from '../../../src/sim/boss/index';
 import { bossFixture, enter, hit, tick, until, TEST_WEAPON } from '../../sim/boss/helpers';
@@ -138,6 +140,36 @@ describe('the step of the hit that began the flinch in course, on the item of a 
         expect([inside.it.hitAt, flinchAtOf(inside.it)], `${who} ${JSON.stringify(over)}`).toEqual([first.at, first.at]);
       }
     }
+  }, TEST_MS);
+
+  it('lets the Keep Giant Boar finish a flinch under rapid hits without replacing moving or attack keys', () => {
+    const f = bossFixture({ level: 'LA1.1' }), boar = enter(f, 0);
+    const struck = new SceneModel(), control = new SceneModel(), clips = giantBody().clips;
+    const walk = new Set<string>(), flinches = new Set<string>();
+    const pose = (scene: SceneModel) => {
+      const row = scene.list(f.state, 0).find(it => it.kind === 'enemy' && it.id === boar.id && !it.windPart)!;
+      const at = bigMomentOf(asWorldItem(row), FLAG.open, FLAG.stunned);
+      return { at, frame: bigPoseAt(clips, at, f.state.clock.tick).frame };
+    };
+    // Follow the approach through the stop between attacks on the same fight clock.
+    for (let i = 0; i < 620 && boar.hp > 2; i++) {
+      const { x, y } = boar.pos;
+      tick(f);
+      hit(f, 1);
+      const events = f.ctx.takeEvents();
+      struck.tick(f.state, events);
+      control.tick(f.state, events.filter(e => e.type !== 'enemyHit'));
+      const { at, frame } = pose(struck);
+      const moving = boar.pos.x !== x || boar.pos.y !== y;
+      if (moving || at.state !== 'rest') {
+        expect(frame).toBe(pose(control).frame);
+        if (moving && at.state === 'approach') walk.add(frame);
+      } else if (!at.held && at.hitAt === f.state.clock.tick) {
+        flinches.add(frame);
+      }
+    }
+    expect(walk.size).toBeGreaterThan(1);
+    expect(flinches).toEqual(new Set(clips.flinch.starts.map((_, i) => `flinch-${i + 1}`)));
   }, TEST_MS);
 
   it('holds the Giant Dire Wolf’s flinch through consecutive hits until the next full window', () => {
