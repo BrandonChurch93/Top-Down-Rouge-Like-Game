@@ -5,6 +5,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/settings';
 import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { SHADOW_FRAME } from '../../../src/world/floors/things';
 
 // Enter successive shipped packs: finding a painter is not sufficient if it
@@ -38,6 +39,41 @@ function openPacks() {
   holdSide(2048);
   return install('/assets/');
 }
+
+it('keeps the Blackwood block readable through frame loss, sheet loss and recovery', async () => {
+  const door = openPacks();
+  const pack: PackJson = JSON.parse(readFileSync(join(import.meta.dirname, '../../../public/assets/la2/pack.json'), 'utf8'));
+  const stone = 'props-la2/small';
+  try {
+    expect(await door.enter('LA2.1')).toBe(true);
+    const size = settingNumber('prop_small_radius_L');
+    const item = { kind: 'solid', look: 'small', form: '', id: 1, x: -9, y: -2, size } as WorldItem;
+    const body = lookFor('solid', 'small', '')!, foot = lookFor('solid', 'small', 'foot')!;
+    const picture = vi.fn<WorldSink['picture']>(), add = vi.fn<WorldSink['add']>();
+    const sink: WorldSink = { now: 100, picture, add };
+    drop({ ...pack, frames: { [stone]: pack.frames[stone]! } });
+    body(item, sink);
+    expect(picture.mock.calls.map(c => c.slice(0, 4))).toEqual([['props-la2/medium', item.x, item.y, 2*size]]);
+    const sheet = pack.frames[stone]!.sheet;
+    drop({ ...pack, frames: Object.fromEntries(Object.entries(pack.frames).filter(([, f]) => f.sheet === sheet)) });
+    picture.mockClear();
+    foot({ ...item, form: 'foot' }, sink);
+    body(item, sink);
+    expect(picture).not.toHaveBeenCalled();
+    expect(add.mock.calls.some(([shape,x,y,w,h,,,a]) => shape === 'disc' && x === item.x && y === item.y && w === size && h === size && a === 1)).toBe(true);
+    add.mockClear();
+    foot({ ...item, form: 'foot', clearedAt: 99, t: .1 }, sink);
+    expect(add).not.toHaveBeenCalled();
+    hold(pack);
+    body(item, sink);
+    expect(picture.mock.calls.map(c => c[0])).toEqual([stone]);
+  } finally {
+    door.leave('LA2.1');
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
 
 it('beds the Blackwood small block to the near collision edge only while standing', async () => {
   const door = openPacks();

@@ -210,15 +210,15 @@ function wastesRuinFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x + .12*r, y + .69*r, .83*r, .34*r, -.19, 0xffe4bd, 1, .5, .5);
 }
 
-/** The contact shadow and grounded roots, only where the pack holds the stone. */
+/** Keep Blackwood's collision silhouette under danger marks even if the props sheet drops. */
 function footOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
   return (item: WorldItem, sink: WorldSink): void => {
     const left = leftOf(item);
     if (left <= 0) return;
     const { row, spin } = worn(item);
-    if (!frameInfo(row.frame)) return;
-    shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    if (frameInfo(row.frame)) shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    else if (!row.frame.startsWith('props-la2/')) return;
     // The Keep tower and mound both end .57 L below centre, leaving
     // more than a rider radius of apparently open deck at the rail.
     if (row.class === 'medium' && row.frame.startsWith('floor-la1/') && item.clearedAt === undefined) {
@@ -243,7 +243,17 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     if (left <= 0) return;
     const { row, mirror, rot } = worn(item);
     const f = frameInfo(row.frame);
-    if (!f) return;
+    if (!f) {
+      if (!row.frame.startsWith('props-la2/') || row.class === 'long' || item.clearedAt !== undefined) return;
+      // Only the round stones share a footprint. The pillar has no separate foot pass.
+      const key = row.class === 'small' ? 'props-la2/medium' : 'props-la2/small';
+      const stone = frameInfo(key);
+      if (stone) {
+        const width = 2 * item.size;
+        sink.picture(key, item.x, item.y, width, width * stone.hL / stone.wL, 0, WHITE, 1, stone.ax, stone.ay);
+      } else if (row.class === PILLAR_CLASS) wealdStoneFoot(item, sink);
+      return;
+    }
     // No shadow in the stone's own call: a pillar's is the ground's to lay (pillarShadows), every other solid's its foot's (footOf).
     // The size in L and the anchor are the pack's; a cleared solid is drawn lower by the share that is left.
     sink.picture(row.frame, item.x, item.y, mirror ? -f.wL : f.wL, f.hL * left, rot, WHITE, left, f.ax, f.ay);
