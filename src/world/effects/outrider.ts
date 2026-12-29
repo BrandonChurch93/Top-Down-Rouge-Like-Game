@@ -188,7 +188,8 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
       // Under Reduce Motion the settle is a still change: it sags until it is taut.
       const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
       const depth = ribbonDepth(long, item.t, still);
-      const n = piecesOf(long, facts);
+      const broken = item.state === 'paused' || item.state === 'brokenFlank';
+      const n = Math.max(broken ? 4 : 1, piecesOf(long, facts));
       /** The ribbon at a share of its way from the standard: the straight line, hung down the screen as a cloth hangs. */
       const at = (i: number): Point => {
         if (i <= 0) return S;
@@ -197,7 +198,10 @@ export function outriderRibbon(facts: OutriderFacts = outriderFacts()): (item: O
         return { x: S.x + dx * u, y: S.y + dy * u + sagAt(depth, u) };
       };
       const pieces: { x: number; y: number; len: number; rot: number }[] = [];
+      // The Jackal moves again before protection returns. Leave the two
+      // loose ends visible until the Khan's Broken-Flank stand ends.
       for (let i = 0; i < n; i++) {
+        if (broken && Math.abs((i + .5) / n - .5) < .24) continue;
         const a = at(i), b = at(i + 1);
         pieces.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, len: Math.hypot(b.x - a.x, b.y - a.y), rot: Math.atan2(b.y - a.y, b.x - a.x) });
       }

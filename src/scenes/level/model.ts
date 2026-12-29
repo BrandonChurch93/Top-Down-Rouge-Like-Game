@@ -130,6 +130,7 @@ import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
 import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare, sunDisc } from './outrider';
 import { pausedAt } from '../../sim/contract/sent';
+import { warlordOwn } from '../../sim/boss/warlord';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
@@ -4409,6 +4410,7 @@ export class SceneModel {
       const it = this.item(OUTRIDER_KIND, id, x, y, size);
       it.ribbonTautAtBreak = ribbonTautAtBreak;
       if (e && !e.gone && pausedAt(e, now)) it.state = 'paused';
+      else if (e && !e.gone && warlordOwn(fight).noGlow.includes(id)) it.state = 'brokenFlank';
       it.look = look;
       it.x2 = fx;
       it.y2 = fy;
