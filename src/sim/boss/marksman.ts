@@ -135,8 +135,8 @@ export interface MarksmanSeams extends BeatSeams {
    * stands open for the seconds, and what follows the attack follows the stand.
    */
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number } | null;
-  /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
-  recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack): { openS: number } | null;
+  /** Replace recovery with an open stand, or keep a counter available before the loop's Reload. */
+  recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack): { openS: number } | { beforeReloadTicks: number } | null;
   /**
    * Told of a Rise again ('rose': the role has spent its marks and begun its rest) and of the fight's end
    * ('died'), each once and apart: what a signature raised or keeps waiting for the whole fight is its own
@@ -1019,9 +1019,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const own = marksmanOwn(fight);
     own.neutral = [];
     if (own.told !== undefined) own.told = [];
-    const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
-    if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
+    const counter = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack);
+    if (counter && 'openS' in counter) return bt.stand(state, ctx, fight, body, counter.openS, null, attack, true);
     phase(state, ctx, own, 'recovery', seconds);
+    // The final volley has no rest to carry the crank's remaining turns.
+    if (counter && own.step + 1 === orderOf(own).length)
+      own.until = Math.max(own.until, own.from + counter.beforeReloadTicks);
     // "Open for this recovery" (card M4, l.351).
     if (open) setOpen(state, ctx, fight, true, own.until);
   }

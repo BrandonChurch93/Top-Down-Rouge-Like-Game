@@ -64,8 +64,8 @@ export function crankWindOwn(fight: BossFight): CrankWindOwn {
  * PICK (l.65 "after every Fan Volley the crank handle spins ... for `quarrel.crank_wind_s`" names no end
  * but the time; l.68 "a jam never happens during Tracking Burst"; l.59 the recovery's third pose is "bow
  * lowered with the crank spinning (signature window)"; l.53 in the Reload it is "cranking hard", the crank
- * in its hand): the spin is the recovery's and the rest's. Whatever begins before the time is out (an
- * attack's tell, the Reload) ends it.
+ * in its hand): the spin is the recovery's and the rest's. The final fan holds its lowered bow until
+ * the spin ends, before the kneeling Reload takes over.
  */
 function mayWind(fight: BossFight): boolean {
   const bag = marksmanOwn(fight);
@@ -139,8 +139,9 @@ export function crankWind(): Signature<MarksmanSeams> {
       recovers(state, ctx, fight, body, attack) {
         if (attack !== 'fan') return null;
         if (within(state, ctx, body)) return jam(state, ctx, fight, body);
-        crankWindOwn(fight).left = ctx.ticks(ctx.data.number('quarrel.crank_wind_s'));
-        return null;
+        const left = ctx.ticks(ctx.data.number('quarrel.crank_wind_s'));
+        crankWindOwn(fight).left = left;
+        return { beforeReloadTicks: left };
       },
 
       /**
