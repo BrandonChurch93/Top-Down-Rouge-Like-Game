@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
 /** Highdawn W2: one wisp of powdered marble. The front owns its travel and fade. */
 export function gustLA8(sink: WorldSink, x: number, y: number, angle: number, span: number, alpha: number, seed: number): void {
@@ -8,6 +10,15 @@ export function gustLA8(sink: WorldSink, x: number, y: number, angle: number, sp
   const side = bits < 0 ? -1 : 1;
   const shift = ((bits >>> 16) & 255) / 255;
   const a = Math.min(1, alpha);
+  // Both pale stone puffs taper toward the banner after mirroring the
+  // third frame. Even the corners fit the narrowest (.30 span) wisp.
+  const fork = (bits & 2) !== 0;
+  const dust = fork ? 'fx-steel/puff-3' : 'fx-steel/puff-2';
+  if (frameInfo(dust) && !cutting(sink, x, y, span / 2)) {
+    sink.picture(dust, x, y, (fork ? -.92 : .92) * span, side * span * (.24 + .05 * shift),
+      angle, 0xe9f2ff, .86 * a, .5, .5);
+    return;
+  }
   // Disc sizes are radii. A blue-grey tail under the chalky head keeps the
   // pale stone legible on marble without an outline or a point of light.
   sink.add('disc', x, y, span * 0.5, span * 0.068, angle, 0x9aabbe, a * 0.56);
