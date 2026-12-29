@@ -158,9 +158,10 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const head = armour ?? body;
   const marshal = armour === 'armour_crowned_marshal';
   const hood = armour === 'armour_gravewarden';
-  if ((mount === 'mount_gryphon' && (hood || marshal)) || (mount === 'mount_war_wolf' && hood)) preview.hidePlume = true;
+  const crowned = marshal && (mount === 'mount_gryphon' || mount === 'mount_war_bear');
+  if (crowned || (hood && (mount === 'mount_gryphon' || mount === 'mount_war_wolf'))) preview.hidePlume = true;
   else delete preview.hidePlume;
-  if ((mount === 'mount_ninth' || mount === 'mount_gryphon') && marshal) preview.marshalCape = true;
+  if (crowned || (mount === 'mount_ninth' && marshal)) preview.marshalCape = true;
   else delete preview.marshalCape;
   const portrait = named(elements, 'rider picture');
   if (portrait) {
