@@ -77,7 +77,10 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   // On equal release ticks keep the first leg: the Archer aims at the
   // mirror, not along the outgoing reflection or at the moving rider.
-  const trackLock = it.look === 'enemy_la8_arbiter_of_rays' || it.look === 'enemy_la6_ruin_arbalester' ||
+  // A close exit from Reload substitutes Tracking Burst for the Keep fan.
+  // A crossing can put the second lock on the other side before bolt one fires.
+  const trackLock = it.look === 'enemy_la1_brigand_quarrelmaster' ||
+    it.look === 'enemy_la8_arbiter_of_rays' || it.look === 'enemy_la6_ruin_arbalester' ||
     it.look === 'enemy_la4_jackal_sun_archer';
   if ((it.look === 'enemy_la2_briar_huntmistress' || trackLock) && it.card === 'M2' && fight.own.marksman &&
       (it.state === 'tell' || it.state === 'strike')) {

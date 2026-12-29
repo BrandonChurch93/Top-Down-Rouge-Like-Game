@@ -118,8 +118,8 @@ interface Times {
  * then it is held. THE STRIKE: the bow jumps up by the kick; a Tracking Burst kicks once a bolt. THE RECOVERY:
  * the kick eases back; a half step (the second rest key); the bow lowered to rest, the crank spinning through
  * a Fan Volley's recovery.
- * PICK (l.60: "the bow turns between lines on its pivot"): the bow stands at the newest line's aim from the
- * tick the rules lock it; no turn between two aims is drawn, the painter knowing no aim but the item's.
+ * On Tracking Burst the scene supplies the firing line for each kick and
+ * the newest locked warning between shots (boss-cues.ts).
  * THE CRANK WIND'S SPIN (l.65: "after every Fan Volley the crank handle spins by itself with a fast ratchet
  * clatter ... for `quarrel.crank_wind_s`"; l.50: "At rest the bow is held low across the body and
  * the crank ticks slowly"; l.59: "bow lowered with the crank spinning (signature window)") lasts longer than the Fan Volley's recovery and runs on into the rest.
