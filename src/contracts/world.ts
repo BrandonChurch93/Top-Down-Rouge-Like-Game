@@ -79,6 +79,8 @@ export interface BossCues {
   wiltOwed?: boolean | undefined;
   /** Two bits per compass side, clockwise from north, for guards actually on post. */
   hostPosts?: number | undefined;
+  /** Hierarch's staff: swing or call progress; loose only during the earned stand. */
+  astrolabe?: { phase: 'call' | 'align' | 'loose'; t: number } | undefined;
 }
 
 /**
