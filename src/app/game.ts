@@ -908,7 +908,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let facePoint: MouseSample | null = null;
   let chestAim: MouseSample | null = null;
   let pauseAim: MouseSample | null | undefined;
-  let resumeMouse: { pause?: object; rise?: object; lift?: MouseSample['client'] } | null = null;
+  let resumeMouse: { pause?: object; rise?: object; chest?: object; lift?: MouseSample['client'] } | null = null;
   // Undefined until a free move after the pick; null if that move was the first mouse report.
   let pickOrigin: MouseSample['client'] | null | undefined;
   function closingPick(): boolean {
@@ -3445,12 +3445,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // scales each side by its own). Count travel in client pixels so a refit alone
     // cannot wake the mouse or erase a real move. Aim in logical pixels as before.
     if (touchLanded || padUsed) resumeMouse = null;
-    // Rise consumes the prompt and fires on the same step. Count only free
+    // Rise and Collect can fire on the closing step. Count only free
     // travel since the lift, not the approach to the button or a drag on it.
-    const rising = fresh && resumeMouse?.rise === state.run.overlay && core.riseOwed()
-      && !stopStands() ? freeMouseLift() : undefined;
-    if (rising) voice.liveAt(rising);
-    const live = resuming || !!rising || ground() === 'ride';
+    const lift = fresh && ((resumeMouse?.rise === state.run.overlay && core.riseOwed() && !stopStands())
+      || (resumeMouse?.chest === state.run.overlay && closingChest())) ? freeMouseLift() : undefined;
+    if (lift) voice.liveAt(lift);
+    const live = resuming || !!lift || ground() === 'ride';
     const deadL = mouseRamp(core.data).deadzoneL;
     // I5, addendum 065. Escape consumes the key, not the free mouse. Use its new point on
     // the first telling back, but count no travel under the warning, even between two readings.
@@ -4132,8 +4132,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         carriedPromptAim = thumbs.aims();
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
-      if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse && chestAim
+      if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse
           && core.store.setting(FACE_MODE) === MOUSE_FACE) {
+        const overlay = core.state()?.run.overlay;
+        if (e.isPrimary && overlay?.kind === 'chest' && core.closeOwed()) resumeMouse = { chest: overlay };
         aimBeforeLoss = chestAim;
         dismissPointer = e.pointerId;
         uncountedAt = mouseClient ?? undefined;
