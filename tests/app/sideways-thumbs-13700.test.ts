@@ -282,7 +282,7 @@ it('rides and aims from the first field after loading a live checkpoint via Main
   expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
 });
 
-it('replaces held thumbs after Save and Leave in the same session', async () => {
+async function pausedWithBothThumbs() {
   const { c, game, saves, send, frame, point } = await sideways(false);
   async function tap(id: string) {
     for (let i = 0; i < 180; i++) {
@@ -302,6 +302,26 @@ it('replaces held thumbs after Save and Leave in the same session', async () => 
   const old = c.state()!;
   expect([Math.sign(old.rider.steer.x), old.rider.faceTold]).toEqual([-1, 1]);
   await tap('pause');
+  return { c, game, send, frame, old, tap };
+}
+
+it('takes fresh steer and aim on the first step after Pause → Restart', async () => {
+  const { c, game, send, frame, old, tap } = await pausedWithBothThumbs();
+  await tap('run.pause.restart');
+  await tap('run.pause.restart_btn');
+  frame();
+  const s = c.state()!;
+  expect(s).not.toBe(old);
+  expect(s.clock.tick).toBe(0);
+  send('down', 10, [130, 335]); send('move', 10, [214, 335]);
+  send('down', 11, [810, 240]); send('move', 11, [730, 240]);
+  for (let i = 0; i < 30 && !s.clock.tick; i++) { await game.draw(); frame(); }
+  expect(s.clock.tick).toBe(1);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+});
+
+it('replaces held thumbs after Save and Leave in the same session', async () => {
+  const { c, game, send, frame, old, tap } = await pausedWithBothThumbs();
   await tap('run.pause.leave');
   await tap('run.pause.leave_save_btn');
   await tap('resume_card');
