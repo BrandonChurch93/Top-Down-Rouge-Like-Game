@@ -10,7 +10,7 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { itemAddress } from '../../src/ui/item-art';
 import { type Composed } from '../../src/ui/compose';
 import type { Rect } from '../../src/ui/window-rule';
-import { handLimit } from './helpers';
+import { handLimit, SEED } from './helpers';
 // Only render publishes a page; show alone is not a presentation.
 const sink = vi.hoisted(() => ({ renders: 0, shown: null as Composed | null, rendered: null as Composed | null }));
 vi.mock('../../src/core/renderer', () => ({
@@ -89,12 +89,7 @@ const nNew = () => page().items.filter(i => i.kind === 'text' && i.alpha * i.col
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-5;
 const match = (a: Rect, b: Rect) => box(a).every((v, j) => close(v, box(b)[j]));
 
-it.each([
-  { route: 'held', calm: false, held: true },
-  { route: 'held calm', calm: true, held: true },
-  { route: 'released', calm: false, held: false },
-  { route: 'mixed', calm: false, held: true },
-])('earned sideways Lance: $route', async ({ route, calm, held }) => {
+async function sideways(held: boolean) {
   const width = 852, height = 393;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -136,6 +131,58 @@ it.each([
     if (!hit) throw new Error('No submitted target: ' + id);
     return [Math.round(hit.x + hit.width / 2), Math.round(hit.y + hit.height / 2)];
   }
+  return { c, game, saves, frame, send, point, win, now: () => time };
+}
+
+it('aims the first revived Lance from a new drag after Rise, with the riding thumb still down', async () => {
+  const { c, game, saves, frame, send, point } = await sideways(true);
+  const { firstRideStart } = await import('../../src/sim/index');
+  const start = firstRideStart();
+  await saves.retry();
+  await game.draw(); frame();
+  game.startRun({ ...start, firstRun: false, purchases: { ...start.purchases, revive: true },
+    loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, c.capRow());
+  await game.draw();
+  const s = c.state()!;
+  for (let i = 0; i < handLimit() && s.clock.tick < 15; i++) frame();
+  send('down', 10, [180, 312]);
+  send('move', 10, [260, 312]);
+  for (let i = 0; i < 12; i++) frame();
+  expect(s.rider.vel.x).toBeGreaterThan(0);
+  s.rider.hp = 0;
+  for (let i = 0; i < handLimit() && !s.run.overlay; i++) frame();
+  const prompt = s.run.overlay;
+  if (prompt?.kind !== 'revive') throw Error('Expected Rise Again');
+  for (let i = 0; i < handLimit() && s.run.gateTick <= prompt.inputFrom; i++) frame();
+  const rise = point('run.revive.rise');
+  send('down', 11, rise);
+  send('up', 11, rise);
+  expect(c.riseOwed()).toBe(true);
+  const before = s.clock.tick;
+  send('down', 12, [784, 300]);
+  send('move', 12, [675, 300]);
+  frame();
+  expect(s.stats.rises).toBe(1);
+  expect(s.rider.faceTold).toBe(-1);
+  for (let i = 0; i < 120; i++) {
+    const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+    if (lane?.kind === 'capsule') {
+      expect(s.rider.vel.x).toBeGreaterThan(0);
+      expect(lane.x1).toBeLessThan(lane.x0);
+      return;
+    }
+    frame();
+  }
+  throw Error('No revived Lance strike');
+});
+
+it.each([
+  { route: 'held', calm: false, held: true },
+  { route: 'held calm', calm: true, held: true },
+  { route: 'released', calm: false, held: false },
+  { route: 'mixed', calm: false, held: true },
+])('earned sideways Lance: $route', async ({ route, calm, held }) => {
+  const { c, game, saves, frame, send, point, win, now } = await sideways(held);
   if (calm) c.setReduceMotion('on');
   game.setTextSize(125);
   await saves.retry();
@@ -220,7 +267,7 @@ it.each([
     const move = Object.assign(new Event('pointermove', { cancelable: true }), {
       clientX: 830, clientY: 200, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: -1, buttons: 0,
     });
-    Object.defineProperty(move, 'timeStamp', { value: time + 0.5 });
+    Object.defineProperty(move, 'timeStamp', { value: now() + 0.5 });
     win.dispatchEvent(move);
   }
   send('down', 12, target);

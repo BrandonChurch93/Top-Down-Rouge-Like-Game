@@ -4007,12 +4007,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
-    // Collect can close the chest and fire a weapon in the same step.
-    // Give sideTellingOn the new aim anchor before that step, not the
-    // Collect contact itself or a replacement for the riding thumb.
+    // Collect and Rise can resume combat and fire in the same step.
+    // Accept a new aim anchor before that step, never the button contact
+    // itself or a replacement for the riding thumb.
     if (e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
-        stick.pointer !== null && thumbs.aims() === null && core.closeOwed() &&
-        ground() === 'hand' && !stopStands()) {
+        stick.pointer !== null && thumbs.aims() === null && !stopStands() &&
+        ((core.closeOwed() && ground() === 'hand') || (core.riseOwed() && ground() === 'page'))) {
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
