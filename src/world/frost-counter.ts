@@ -79,7 +79,27 @@ function sphere(s: WorldSink, x: number, y: number, r: number, a: number, mine: 
   s.add('disc', x - r*.31, y - r*.47, r*.26, r*.12, -.56, ice.lightRgb, 1);
 }
 
-type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+// The bore sits forward of the feet, low when planted and raised on recoil.
+function muzzle(x: number, y: number, side: number, raised: boolean) {
+  const r = settingNumber('enemy_boss_body_radius_L');
+  return { x: x + side*r*(raised ? .64 : 1.04), y, up: r*(raised ? 1.58 : 1.37) };
+}
+
+/** Only Frost Shell Lob has a cardless wind-up. Never light the barrel
+ * again on the later strike: that is a landing, not a launch. */
+export function frostPressure(it: WorldItem, sink: WorldSink): void {
+  if (it.look !== 'enemy_la5_icebound_mortarman' || it.state !== 'windup' || it.card ||
+      it.deadAt !== undefined || it.stateSince === undefined || it.until === undefined || sink.now === undefined) return;
+  const p = (sink.now - it.stateSince) / (it.until - it.stateSince);
+  if (!(p > 0 && p < 1)) return;
+  const bore = muzzle(it.x, it.y, it.facing, false);
+  const rise = Math.min(1, p*1.6);
+  const y = bore.y - bore.up, r = it.size * (.08 + .14*rise);
+  sink.add('disc', bore.x, y, r, .64*r, it.facing*.45, iceBlock().rgb, rise);
+  sink.add('disc', bore.x, y, .74*r, .43*r, it.facing*.45, frost, rise);
+}
+
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'value'> & { readonly kind: string };
 
 /** Bo4 stands at the locked ring centre after release. The scene's share
  * still runs from the original tell, not from when the barrel appeared. */
@@ -127,8 +147,8 @@ export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       }
     }
   } else if (it.look === 'keg_lob' && it.form !== 'shadow') {
-    const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
-    const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
+    const from = muzzle(it.x2, it.y2, it.value || (x < it.x2 ? -1 : 1), true);
+    const at = kegLobAt({ id: it.id, from, to: { x, y }, ringL: size, share: it.t });
     sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot, false);
   } else if (it.look === 'keg_roll' && size > 0) {
     // The scene supplies the leading point and the half-width of the lane.
