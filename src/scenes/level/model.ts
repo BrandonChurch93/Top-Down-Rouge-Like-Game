@@ -5556,7 +5556,13 @@ export class SceneModel {
         }
       }
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
-      for (const k of fades) if (k.h === h) it.keptUntil = k.until;
+      for (const k of fades) if (k.h === h) {
+        it.keptUntil = k.until;
+        if (k.breach !== undefined) {
+          it.state = 'bileBreak';
+          it.angle = k.breach;
+        }
+      }
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
       if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
     }
