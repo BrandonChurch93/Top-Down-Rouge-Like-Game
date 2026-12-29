@@ -4205,7 +4205,7 @@ export class SceneModel {
    *  - its columns (give-way.ts, columnsOf: one for a round solid, many along a long one) and at each the
    *    top of its foot (footTop). What follows is asked of each column's part OVER THE FOOT alone;
    *  - (a) "NO PART OF A DANGER MARK IS HIDDEN BY A PROP": a danger mark of this tick (an item of the kind
-   *    `hazard`; a `warning` is no danger mark, in-mark.ts) that reaches under that part as painted;
+   *    `hazard`) that reaches under that part as painted. A Briar Snag gets the same cover treatment;
    *  - (b) "A LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", by its letter (ruling (3)): a living body that
    *    is laid under the solid (higher up than its anchor, neither winding up nor aloft: such a body is laid
    *    over every solid) of whose picture no part shows beside the solid's, or no more than a sliver
@@ -4245,7 +4245,16 @@ export class SceneModel {
     this.out = marks;
     this.clipsFor(state, now);
     this.fenceOf(state);
-    for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) this.hazard(h, now, STANDS_AT, false, state.enemies);
+    for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) {
+      const it = this.hazard(h, now, STANDS_AT, false, state.enemies);
+      // A Briar Snag slows on its painted disk. Use the circle (including
+      // its wall cut) only in this cover probe; the real cue stays neutral.
+      if (it.kind === 'warning' && it.look === 'neutral' && h.effect === 'slow' &&
+          h.own['rule'] === 'Briar Snags' && h.shape.kind === 'circle' && it.mark === 'patch') {
+        it.kind = 'hazard';
+        it.look = hazardLook('circle', h.class);
+      }
+    }
     // The hoof track still burns behind tall scenery after the rider has
     // turned away. Use only live capsules, never the fading paint.
     for (const sh of state.shapes ?? NO_SHAPES) {
