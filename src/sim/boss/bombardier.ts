@@ -194,6 +194,8 @@ export interface BombardierSeams extends BeatSeams {
    * the roll is the Hammer Warden's). A second body's front edge is the signature's to add.
    */
   from?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): Vec | null;
+  /** A chained bowl rolls on the ground; its return can only cover the clear outward path. */
+  groundedRoll?: boolean;
   /**
    * Asked on every tick the Bombardier is moved, a held tick too, after its clocks: the boss's second body
    * (LA6-ashen-citadel.md l.79 to l.85, Crossfire: two wardens, "their shared health bar"). With the first
@@ -1098,11 +1100,15 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const rider = state.rider.pos;
     const facing = angleTo(body.pos, rider, own.aim);
     // The lane's start: the front edge of its body (l.153), or the place the signature answers (from).
-    const given = seamsFor(state)?.from?.(state, ctx, fight, body, 'roll') ?? null;
+    const seams = seamsFor(state);
+    const given = seams?.from?.(state, ctx, fight, body, 'roll') ?? null;
     const aim = given ? angleTo(given, rider, facing) : facing;
     const u = unitOf(aim);
     const from = given ? { x: given.x, y: given.y } : { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
-    const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
+    const limit = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
+    // Clip before locking so the burst, roll clock, links and snag test share one endpoint.
+    const length = seams?.groundedRoll ? toSolid(footingOf(state), from, u.x, u.y, 0, c.wideL / 2, limit) : limit;
+    if (seams?.groundedRoll && length <= 0) return plainInstead(state, ctx, fight);
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     // The lane as it is told and checked: the card's rectangle (role.ts, laneTold), past neither end of the card.
     const mark: BoxShape = laneTold(lane, c.wideL);

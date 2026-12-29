@@ -339,6 +339,7 @@ export function snagTheChain(): Signature<BombardierSeams> {
     name: NAME,
     key: SNAG_KEY,
     seams: {
+      groundedRoll: true,
       begin(_state, _ctx, fight) {
         laySignOwn<SnagOwn & Record<string, Json>>(fight, SNAG_KEY, { haul: null, owed: false, hauls: 0, snags: 0, snagged: -1, files: [] });
       },
