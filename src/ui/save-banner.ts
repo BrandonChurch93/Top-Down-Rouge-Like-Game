@@ -162,9 +162,9 @@ function underHeader(laid: LayoutFile, banner: LayoutElement, gap: number): Stoo
   return { how: 'under', file: { ...laid, elements: [...elements, { ...banner, box }] } };
 }
 
-// Loadout's preview and Found weapons dock cannot scroll. While saving is blocked,
+// Loadout's preview and the fixed forge rows cannot scroll. While saving is blocked,
 // borrow the title space instead, keeping Back, the balance and both offers intact.
-function loadoutWarning(laid: LayoutFile, banner: LayoutElement, gap: number): Stood | null {
+function titleWarning(laid: LayoutFile, banner: LayoutElement, gap: number): Stood | null {
   const back = laid.elements.find(el => el.name === 'Back')?.box;
   const wallet = laid.elements.find(el => el.name === 'wallet')?.box;
   if (!back || !wallet || !banner.children) return null;
@@ -172,8 +172,12 @@ function loadoutWarning(laid: LayoutFile, banner: LayoutElement, gap: number): S
   const x = back[0] + back[2] + gap;
   const box: Box = [x, y, wallet[0] - gap - x, height];
   const trim = width - box[2];
-  const elements = laid.elements.filter(el => el.name !== 'screen title' && !el.name.startsWith('title rule '));
-  if (pieces(elements.filter(el => !el.bleed)).some(p => meets(p.box, box))) return null;
+  // The forge frame can sit behind the warning; keep its title and check all remaining children.
+  const elements = laid.screen_id === 'upgrades'
+    ? laid.elements.map(el => el.name === 'forge panel' && el.children
+      ? { ...el, children: el.children.filter(c => c.name !== 'forge panel head crest') } : el)
+    : laid.elements.filter(el => el.name !== 'screen title' && !el.name.startsWith('title rule '));
+  if (pieces(elements.filter(el => !el.bleed)).some(p => p.el.name !== 'forge panel' && meets(p.box, box))) return null;
   for (const child of banner.children) {
     const b = boxOf(child);
     if (!b) return null;
@@ -200,8 +204,8 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   if (held === null) return { how: 'none', file: laid, why: 'the form holds no banner' };
   if (laid.elements.some(isDim)) return overPrompt(laid, held.banner);
   const stood = underHeader(laid, held.banner, held.gap);
-  if (stood.how === 'none' && laid.screen_id === 'loadout' && trouble === 'storage') {
-    return loadoutWarning(laid, held.banner, held.gap) ?? stood;
+  if (stood.how === 'none' && (laid.screen_id === 'loadout' || laid.screen_id === 'upgrades') && trouble === 'storage') {
+    return titleWarning(laid, held.banner, held.gap) ?? stood;
   }
   return stood;
 }
