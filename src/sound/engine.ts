@@ -113,6 +113,7 @@ export interface ContextLike {
   readonly currentTime?: number;
   readonly destination: unknown;
   resume(): Promise<void>;
+  close?(): Promise<void>;
   createGain(): GainLike;
   createBufferSource(): SourceLike;
   /** A filter (an AudioContext has it). The engine asks for one only where the budget dulls the music on the Pause. */
@@ -281,34 +282,48 @@ export class SoundEngine {
    */
   tap(): void {
     if (!this.buses) {
-      const context = this.makeContext();
-      const master = context.createGain();
-      const sfx = context.createGain();
-      const music = context.createGain();
-      sfx.connect(master);
-      const dull = this.filter(context);
-      if (dull) {
-        music.connect(dull.filter);
-        dull.filter.connect(master);
-      } else music.connect(master);
-      const limiter = this.limiter(context);
-      if (limiter) {
-        master.connect(limiter);
-        limiter.connect(context.destination);
-      } else master.connect(context.destination);
-      this.buses = { context, master, sfx, music, ...(dull ? { dull } : {}) };
-      this.set();
-      this.dull();
+      let context: ContextLike | undefined;
+      try {
+        context = this.makeContext();
+        this.buses = this.connect(context);
+        this.set();
+        this.dull();
+      } catch {
+        // Audio is optional. Don't lose the press or keep a half-wired mixer for the next one.
+        this.buses = null;
+        this.dulled = false;
+        try { void context?.close?.().catch(() => undefined); } catch { /* Already unavailable. */ }
+        return;
+      }
       // A loop asked for before the tap gets its voice now.
       this.fill();
     }
     this.wake();
   }
 
-  private wake(): void {
+  private connect(context: ContextLike): Buses {
+    const master = context.createGain();
+    const sfx = context.createGain();
+    const music = context.createGain();
+    sfx.connect(master);
+    const dull = this.filter(context);
+    if (dull) {
+      music.connect(dull.filter);
+      dull.filter.connect(master);
+    } else music.connect(master);
+    const limiter = this.limiter(context);
+    if (limiter) {
+      master.connect(limiter);
+      limiter.connect(context.destination);
+    } else master.connect(context.destination);
+    return { context, master, sfx, music, ...(dull ? { dull } : {}) };
+  }
+
+  private async wake(): Promise<void> {
     const context = this.buses?.context;
-    // The browser may refuse (no touch yet): the next tap asks again.
-    if (context && context.state !== RUNNING) context.resume().catch(() => undefined);
+    try {
+      if (context && context.state !== RUNNING) await context.resume();
+    } catch { /* A refused wake can retry on the same mixer at the next press. */ }
   }
 
   /**

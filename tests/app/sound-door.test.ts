@@ -125,6 +125,79 @@ describe('the door of the sound engine', () => {
     expect(door.engine!.started).toBe(true);
   });
 
+  it('keeps input working after refusal and retries only on a press with the latest volumes', () => {
+    const kept = store();
+    const context = new FakeContext();
+    let blocked = true;
+    const makeContext = vi.fn(() => {
+      if (blocked) throw new DOMException('audio blocked', 'NotAllowedError');
+      return context;
+    });
+    const door = createSoundDoor({ makeContext, setting: kept.setting });
+    door.ahead();
+    door.ahead();
+    expect(makeContext).toHaveBeenCalledTimes(1);
+    door.tap();
+    door.ahead();
+    door.tap();
+    door.ahead();
+    expect(makeContext).toHaveBeenCalledTimes(3);
+    expect(door.engine!.started).toBe(false);
+    door.hidden(true);
+    kept.values[LEVEL_SETTINGS.sfxPct] = 25;
+    blocked = false;
+    door.tap();
+    expect(door.engine!.level).toBe(0);
+    door.hidden(false);
+    expect(context.gains.map(({ gain }) => gain.value)).toEqual(
+      Object.values(LEVEL_SETTINGS).map((name) => Number(kept.setting(name)) / PERCENT),
+    );
+    expect(context.resumes).toBe(1);
+    expect(makeContext).toHaveBeenCalledTimes(4);
+  });
+
+  it('closes an unusable prewarmed context and discards a partially initialized mixer', () => {
+    const failed = Object.assign(new FakeContext(), { close: vi.fn().mockResolvedValue(undefined) });
+    vi.spyOn(failed, 'createGain').mockImplementationOnce(() => { throw new Error('gain unavailable'); });
+    const partial = Object.assign(new FakeContext(), { close: vi.fn().mockRejectedValue(new Error('closed')) });
+    const gain = partial.createGain();
+    Object.defineProperty(gain.gain, 'value', { set() { throw new Error('gain write failed'); } });
+    vi.spyOn(partial, 'createGain').mockReturnValueOnce(gain);
+    const good = new FakeContext();
+    const makeContext = vi.fn(() => good).mockReturnValueOnce(failed).mockReturnValueOnce(partial);
+    const door = createSoundDoor({ makeContext, setting: store().setting });
+    door.ahead();
+    door.tap();
+    expect(failed.close).toHaveBeenCalledOnce();
+    expect(door.engine!.started).toBe(false);
+    door.ahead();
+    door.tap();
+    expect(partial.close).toHaveBeenCalledOnce();
+    expect(door.engine!.started).toBe(false);
+    door.settingsMoved();
+    door.hidden(true);
+    door.hidden(false);
+    door.tap();
+    expect(door.engine!.started).toBe(true);
+    expect(good.resumes).toBe(1);
+    expect(makeContext).toHaveBeenCalledTimes(3);
+  });
+
+  it('handles a synchronous resume refusal on first tap and on return without losing the mixer', () => {
+    const { context, door } = make();
+    door.ahead();
+    const resume = vi.spyOn(context[0]!, 'resume')
+      .mockImplementationOnce(() => { throw new Error('tap refused'); })
+      .mockImplementationOnce(() => { throw new Error('wake refused'); });
+    door.tap();
+    door.hidden(true);
+    door.hidden(false);
+    door.tap();
+    expect(context).toHaveLength(1);
+    expect(context[0]!.state).toBe('running');
+    expect(resume).toHaveBeenCalledTimes(3);
+  });
+
   it('after the first press nothing is made ahead: the context that sounds is the one', { timeout: READS_FILES_MS }, () => {
     const { context, door } = make();
     door.tap();

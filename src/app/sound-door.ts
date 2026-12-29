@@ -97,6 +97,8 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
   // stands on the plan's own volumes (src/sound/engine.ts, planLevels) until the first press reads the store's.
   /** The context made ahead of the first press (`ahead`), until the engine takes it at that press; null where none was made. */
   let made: ContextLike | null = null;
+  // The frame loop calls ahead repeatedly. After one attempt, retry only on user input.
+  let canPrewarm = true;
   const make = options.makeContext;
   const engine = make === null ? null : new SoundEngine(() => { const context = made ?? make(); made = null; return context; });
   let away = false;
@@ -118,11 +120,13 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
     engine,
     tap() {
       if (engine === null) return;
+      canPrewarm = false;
       if (!engine.started) engine.setLevels(levels());
       engine.tap();
     },
     ahead() {
-      if (make === null || engine === null || engine.started || made !== null) return;
+      if (!canPrewarm || make === null || engine === null || engine.started) return;
+      canPrewarm = false;
       try { made = make(); } catch { made = null; }
     },
     hidden(is) { away = is; lay(); },
