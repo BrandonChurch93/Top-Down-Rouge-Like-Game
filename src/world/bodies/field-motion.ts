@@ -307,7 +307,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     rocDive ||
     (item.look === 'enemy_la5_crag_wyvern_matriarch' && (item.card === 'S1' || item.card === 'S4')) ||
     (item.look === 'enemy_la2_hollowmoon_owl' && (item.card === 'S1' || item.card === 'S4')) ||
-    (item.look === 'enemy_la6_ember_wyrm' && item.card === 'S1')
+    (item.look === 'enemy_la6_ember_wyrm' && (item.card === 'S1' || item.card === 'S4'))
   );
   const air = !skim && (item.pose === 'air' || item.state === 'aloft');
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
