@@ -23,18 +23,30 @@ function shard(s: WorldSink, x: number, y: number, a: number, len: number, alpha
 export function frostCounter(state: State, sink: WorldSink): void {
   const fight = state.boss;
   if (fight?.stage !== 'fight' || !fight.own[ICE_SPIKE_BOX_IN_KEY]) return;
-  const tick = boxInOwn(fight).glint;
+  const box = boxInOwn(fight);
+  const tick = box.glint;
   if (tick < 0) return;
-  const age = ((sink.now ?? state.clock.tick) - tick) / settingNumber('sim_step_hz');
-  // A single short flourish, not a countdown or an assertion that he is open.
-  if (age < 0 || age >= .5) return;
+  const now = sink.now ?? state.clock.tick;
+  const hz = settingNumber('sim_step_hz');
+  const age = (now - tick) / hz;
+  // The third shell can land during a self-blast stun. Glint once then,
+  // but only spend the lock shards during the actual Box-In stand.
+  const role = bombardierOwn(fight);
+  const stand = role.inter;
+  const remaining = fight.open && box.gave === role.loop && role.phase === 'beat'
+    && stand?.part === 'stand' && stand.next !== 'blasted' && now >= stand.began
+    ? (role.until - now) / (stand.openS * hz) : 0;
+  if (age < 0 || (age >= .5 && !(remaining > 0))) return;
   const body = enemyById(state, fight.enemyId);
   if (!body) return;
   const still = state.options?.reduceMotion;
   const rise = still ? 1 : Math.min(1, .5 + age*6);
-  const alpha = Math.min(1, (.5 - age)*4);
+  const alpha = remaining > 0 ? 1 : Math.min(1, (.5 - age)*4);
   const r = body.radius * 1.26;
   for (let i = 0; i < 12; i++) {
+    // Spend opposite pairs, finishing at the toes; the rear arc can
+    // be completely hidden behind the mortar.
+    if (remaining > 0 && (i + 3) % 6 >= remaining * 6) continue;
     const a = (i + .25)*turn/12;
     const x = body.pos.x + Math.cos(a)*r, y = body.pos.y + Math.sin(a)*r*.78;
     const length = r * (i % 3 === 0 ? .59 : .36) * rise;
