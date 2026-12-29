@@ -72,6 +72,8 @@ export interface Kit {
   faults(): readonly string[];
   /** Retry failed menu parts without putting the screen or the next ride on hold. */
   retryMenu?(parts: readonly string[]): void;
+  /** Rejoin the visible ending's failed pictures, including the single land painting. */
+  retryEnding?(addresses: readonly string[]): Promise<void>;
   openingChest?(phase: 'defer' | 'cancel' | 'live' | 'restore'): void;
   /**
    * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
@@ -1090,6 +1092,22 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   // The pictures asked for (`Kit.ask`), including any active item retry.
   const wanted = new Map<string, Promise<void>>();
+  const retryEnding = async (addresses: readonly string[]): Promise<void> => {
+    if (!io) return;
+    // Online can arrive before the interrupted request reports its failure.
+    // load checks page ownership again on delivery, including a departed land.
+    await Promise.all(addresses.map(async address => {
+      if (retrying.has(address)) return;
+      const pending = coming.get(address);
+      if (pending) await pending;
+      if (!faults.includes(address) || coming.has(address) || retrying.has(address)) return;
+      if (own.has(address) ? !landed().has(address) : !wanted.has(address)) return;
+      retrying.add(address);
+      await load(io, address);
+      retrying.delete(address);
+      if (textures.has(address)) for (const redraw of [...watchers]) redraw();
+    }));
+  };
   let menuPictures: readonly string[] = [];
   const menuPicture = (address: string | null, gear: readonly string[]): void => {
     menuPictures = address ? [address, ...gear] : gear;
@@ -1172,7 +1190,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     return textures.get(fallback);
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
