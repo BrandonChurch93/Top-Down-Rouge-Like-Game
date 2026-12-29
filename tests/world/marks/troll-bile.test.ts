@@ -1,10 +1,51 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim';
 import { bodyId } from '../../../src/sim/enemies';
 import { stubModules } from '../../../src/sim/contract';
 import { hazard, warning } from '../../../src/world/marks/paint';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
+import { trollBile, trollBileTell } from '../../../src/world/marks/troll-bile';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder } from './raster';
+
+it('keeps painted Troll acid inside the two swelling beads without filling the clock or covering the double rim', () => {
+  const key = 'field-la3/enemy_la3_bile_belly_troll_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const art = { ...pack, frames: { [key]: pack.frames[key]! } };
+  function draw(t: number, live = false, wall = false) {
+    const { sink, parts } = recorder();
+    const beads: number[] = [];
+    const part: PictureSink['part'] = (frame, x, y, sx, _sy, _rot, _tint, _alpha, _ax, _ay, add, x0, y0, x1, y1) => {
+      expect(frame).toBe(key);
+      expect(add).toBe(false);
+      expect(Math.sign(sx)).toBe(Math.sign(x));
+      const radius = Math.hypot(x1-x0, y1-y0)/2;
+      expect(Math.hypot(x, y) + radius).toBeLessThan(.55);
+      if (!live) expect(Math.hypot(x, y) - radius).toBeGreaterThan(.2);
+      beads.push(radius);
+    };
+    const into = Object.assign(sink, { part });
+    (live ? trollBile : trollBileTell)(wall ? cutSink(into, lessOf([[1, 0, .33]]), .001) : into, 0, 0, 1, t);
+    return { parts, beads };
+  }
+  const tell = draw(.5), live = draw(.5, true), cut = draw(.5, false, true);
+  expect(tell.parts.filter(p => p.colour === 0xb8ca1e)).toHaveLength(2);
+  hold(art);
+  try {
+    for (const [active, fallback] of [[false, tell], [true, live]] as const) {
+      const result = draw(.5, active);
+      expect(result.beads).toHaveLength(2);
+      expect(result.parts).toEqual(fallback.parts.filter(p => p.colour !== 0xb8ca1e));
+    }
+    expect(draw(0).beads[0]).toBeLessThan(draw(.5).beads[0]!);
+    expect(draw(.5).beads[0]).toBeLessThan(draw(1).beads[0]!);
+    expect(draw(.5, false, true)).toEqual(cut);
+    expect(draw(1, true).beads).toHaveLength(0);
+  } finally { drop(art); }
+});
 
 it('both Bridge trail pools show their double acid rim from lock, not just after the first Graze', () => {
   const data = buildData();
