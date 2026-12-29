@@ -115,6 +115,10 @@ const reuse = images && process.argv[4] === '--reuse-images';
 const assets = git('ls-tree', reuse ? '-rz' : '-rlz', 'HEAD', '--', 'public/assets', 'public/manifest.webmanifest');
 mkdirSync(dest, { mode: 0o700 });
 const site = join(dest, 'Game');
+// Only the world loader's manifests. Sheet sizes and digests describe the
+// images, not the whitespace in the JSON delivered alongside them.
+const worldPacks = new Set(JSON.parse(readFileSync(join(root, 'src/world/sheets/packs.json'), 'utf8'))
+  .packs.map(pack => `assets/${pack}/pack.json`));
 for (const row of assets.split('\0').filter(Boolean)) {
   const [info, asset] = row.split('\t');
   const [mode, type, oid, bytes] = info.split(/\s+/);
@@ -130,7 +134,9 @@ for (const row of assets.split('\0').filter(Boolean)) {
   if (realpathSync(src) !== src) throw Error('Unexpected public link: ' + asset);
   const file = join(site, name);
   mkdirSync(dirname(file), { recursive: true });
-  copyFileSync(src, file);
+  if (worldPacks.has(name)) {
+    writeFileSync(file, JSON.stringify(JSON.parse(readFileSync(src, 'utf8'))));
+  } else copyFileSync(src, file);
 }
 process.env.VITE_REVIEW_COPY = '0';
 // holdAllBars always requests both sets for every window and text size
