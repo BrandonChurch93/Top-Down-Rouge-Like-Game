@@ -6883,6 +6883,7 @@ export class SceneModel {
         if (source === 'enemy_la8_chime_caller') st.card = 'Harmonic Cadence, Chime Caller';
         if (source === 'enemy_la3_coven_mire_witch') st.card = 'Drowned Toll, Coven Mire-Witch';
         if (source === 'enemy_la4_sun_priestess') st.card = 'Solar Standard, Sun-Priestess';
+        if (source === 'enemy_la6_banner_of_ruin') st.card = 'Rally, War Banner';
       }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.
