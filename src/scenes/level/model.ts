@@ -7840,7 +7840,11 @@ export class SceneModel {
           const { x, y, x0, y0, span, coverAt } = seen.bow;
           const travel = Math.hypot(shot.x2 - x0, shot.y2 - y0);
           const lift = span > 0 ? Math.max(0, 1 - travel / span) : 0;
-          const share = coverAt === undefined ? lift : Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L));
+          // Let the shaft leave along the string's aim before lowering it
+          // onto the ground lane. Close hits and cover need the full descent.
+          const clear = shot.look === 'longbow' && shot.form === 'base' && span === BOW_LIFT_L;
+          const share = coverAt !== undefined ? Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L))
+            : clear ? lift + lift * lift * (1 - lift) : lift;
           shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share, travel }
             : { x, y, share, travel };
