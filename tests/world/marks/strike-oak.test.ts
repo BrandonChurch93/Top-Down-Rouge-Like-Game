@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { asWorldItem, blankItem } from '../../../src/scenes/level/kinds';
 import { head } from '../../../src/sim/boss/lords/geometry';
@@ -11,6 +15,40 @@ const n = paintNumbers(), w = widths(n, .018);
 const live: WorldItem = { ...asWorldItem(blankItem()), kind: 'hazard', form: 'live', lordMark: true, card: 'W6' };
 const root = { kind: 'round', x: 2, y: -3, r: .65, hole: 0 } as const;
 const lane = { kind: 'lane', x: 2, y: -3, x2: 6.8, y2: -3, r: .4, square: true } as const;
+
+it('fits Warden antler paint exactly to each W6 stroke, without duplicating horns or moving the knot', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const key = 'field-la2/enemy_la2_the_horned_warden_phase3';
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const strokes: number[][] = [];
+  const marks: Parameters<WorldSink['add']>[] = [];
+  const sink: PictureSink = {
+    add: (...args) => marks.push(args),
+    picture() { throw Error('whole Warden at the strike'); },
+    part(name, x, y, _sx, _sy, rot, _tint, _alpha, _ax, _ay, _add, x0, y0, x1, y1) {
+      expect(name).toBe(key);
+      strokes.push([x, y, y1 - y0, x1 - x0, rot - Math.PI / 2]);
+    },
+  };
+  hold(cut);
+  try {
+    for (const angle of [0, -Math.PI / 8, Math.PI / 8]) {
+      const state = angle ? { ...live, liveBox: head(root, angle, 4.8, .8, .7, 4.8) } : live;
+      const card = angle ? lane : root;
+      const original = draw(state, card);
+      const inside = original.filter(p => p[0] === 'box' && p[6] !== n.edge);
+      marks.length = strokes.length = 0;
+      oakStrike(state, card, sink, n, w);
+      expect(strokes).toHaveLength(angle ? 7 : 6);
+      expect(marks).toEqual(original.filter(p => p[0] !== 'box' || p[6] === n.edge));
+      inside.forEach((p, i) => strokes[i]!.forEach((value, j) => expect(value).toBeCloseTo(p[j+1] as number, 8)));
+    }
+    marks.length = strokes.length = 0;
+    oakStrike(live, root, cutSink(sink, lessOf([[1, 0, root.x]]), .001), n, w);
+    expect(strokes.every(([x]) => x! > root.x)).toBe(true);
+    expect(marks.length).toBeGreaterThan(0);
+  } finally { drop(cut); }
+});
 
 function draw(item: WorldItem, card: Card) {
   const pieces: Parameters<WorldSink['add']>[] = [];
