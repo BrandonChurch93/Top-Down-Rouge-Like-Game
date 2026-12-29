@@ -52,8 +52,11 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
     }
     return;
   }
-  if ((!tell && it.state !== 'strike') || !key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
-  const width = jarl ? 430 : 350, height = jarl ? 460 : 418;
+  const standing = key.endsWith(base);
+  if (!tell && it.state !== 'strike') return;
+  if (standing ? !jarl && (!tell || it.card !== FAN) : !key.endsWith(base + (tell ? '_tell' : '_strike'))) return;
+  const width = standing ? (jarl ? 299 : 268) : (jarl ? 430 : 350);
+  const height = standing ? 320 : (jarl ? 460 : 418);
   const unit = h / height;
 
   // Paint in source pixels, then apply exactly the cut's lean, stretch and mirror.
@@ -67,20 +70,24 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
   if (jarl) {
     // Glacial Cleave: both edges catch light at the high lock. No prediction
     // of the separately gated splinters. Drag sheds ice only off the low blade.
-    const u = tell ? 310 : 311, v = tell ? 140 : 297;
+    // Both standing axes stay high. Follow the lower edge rather than
+    // dropping the Drag chips to the absent strike's ground contact.
+    const u = standing ? 248 : tell ? 310 : 311, v = standing ? 120 : tell ? 140 : 297;
+    const scale = standing ? 320 / 460 : 1;
     if (it.card === CLEAVE) {
-      const size = tell ? 34 + 28 * t : 60 - 30 * t;
-      for (const [bx, by] of [[tell ? 258 : 335, tell ? 22 : 170], [u, v]] as const) {
-        facet(bx, by, 0.24, size, 25, ice);
-        facet(bx, by, 1.81, size * 0.8, 19, snow);
+      const size = (tell ? 34 + 28 * t : 60 - 30 * t) * scale;
+      const upper = standing ? [259, 24] as const : [tell ? 258 : 335, tell ? 22 : 170] as const;
+      for (const [bx, by] of [upper, [u, v]] as const) {
+        facet(bx, by, 0.24, size, 25 * scale, ice);
+        facet(bx, by, 1.81, size * 0.8, 19 * scale, snow);
       }
     } else {
-      const reach = tell ? 9 + 6 * t : 12 + 29 * t;
+      const reach = (tell ? 9 + 6 * t : 12 + 29 * t) * scale;
       for (let i = -1; i <= 1; i++) {
         const a = it.angle + i * 0.54;
         const shove = tell ? 0 : reach;
-        facet(u + i * 26 + sign * Math.cos(a - rot) * shove,
-          v + reach + Math.sin(a - rot) * shove, i * 0.38, i ? 33 : 46, 23, i ? ice : snow);
+        facet(u + i * 26 * scale + sign * Math.cos(a - rot) * shove,
+          v + reach + Math.sin(a - rot) * shove, i * 0.38, (i ? 33 : 46) * scale, 23 * scale, i ? ice : snow);
       }
     }
     return;
@@ -91,14 +98,20 @@ export function eliteLA5(it: WorldItem, sink: WorldSink, key: string, x: number,
     const split = veteran && it.card === FAN;
     const second = split && until - since === (secondTell ??=
       ticksOf(eliteTrimNumber(eliteTrimOfCard(FAN)!.name, 'trimWave2Tell_s')));
-    needles.forEach(([u, v, a], i) => {
+    needles.forEach(([nx, ny, a], i) => {
+      // The standing hand is at (217,108), not the tell's (196,78).
+      // No baked needles here: light only this wave's occupied sockets.
+      if (standing && split && i % 2 !== Number(second)) return;
+      const u = standing ? nx * 268 / 350 + 21 : nx;
+      const v = standing ? ny * 320 / 418 + 30 : ny;
+      if (standing) facet(u, v, a, 35, 24, 0xcd2449);
       if (it.card === DRIFT || (split && i % 2 !== Number(second))) {
         facet(u, v, a, 52, 37, it.card === DRIFT ? 0xa9c6db : 0x394662);
       } else {
         // Keep the approved red outline and brighten just its core.
         sink.add('diamond', x + c * w * (u / width - 0.5) - s * h * (v / height - 1),
           y + s * w * (u / width - 0.5) + c * h * (v / height - 1),
-          13 * unit, (15 + t * 10) * unit, rot + sign * a, 0xffedf0, 1);
+          13 * unit, (15 + t * 10) * unit * (standing ? 320 / 418 : 1), rot + sign * a, 0xffedf0, 1);
       }
     });
   }
