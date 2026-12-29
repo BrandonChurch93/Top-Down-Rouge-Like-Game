@@ -3361,10 +3361,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
     const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas, thumb: thumbs.aim(), facing: state.rider.facing };
-    // Aiming alone doesn't own steering. Let a landing thumb take the lesson even before it drags.
-    const lesson = core.ui().lesson;
-    if (lesson) lesson.aimingStick = stickOn && padAim !== null && (padAim.x !== 0 || padAim.y !== 0)
-      && thumbs.rides() === null && thumbs.aims() === null;
     const way = faceBearing(facts);
     const side = faceTold(facts);
     // UNDER A STOP OVER THE CHOICE NOTHING FRESH IS TOLD (the lead's cm1066): a side that stands as it was told
@@ -3382,6 +3378,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // go as none. The reach goes with it only where the pointer was the teller of this side (with the pointer
     // away no side is told: no aim thumb and no right stick spoke): a thumb or a stick writes no pointer's reach.
     const byPointer = reach !== null && side !== undefined && faceTold({ ...facts, pointer: null }) === undefined;
+    // The ride plate follows active aim, not a parked cursor. A landing thumb
+    // needs the drag cue before it has a bearing. Neither takes over steering.
+    const lesson = core.ui().lesson;
+    if (lesson) {
+      const stick = stickOn && padAim !== null && (padAim.x !== 0 || padAim.y !== 0);
+      lesson.activeAim = thumbs.aims() !== null ? 'thumb' : thumbs.rides() !== null ? null
+        : stick ? 'stick' : byPointer ? 'mouse' : null;
+    }
     riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));
     // An awake pointer with no prior bearing can leave the dead zone by the knight's motion
     // alone. A silent one still gives no reach (PointerVoice.stands). Never retell another device.
