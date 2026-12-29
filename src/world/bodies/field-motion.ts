@@ -210,7 +210,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const rocDive = item.look === 'enemy_la4_great_roc' && item.form === 'boss' &&
     (item.card === 'S1' || item.card === 'S4');
   if (item.pose === 'out') {
-    // Only the shadow travels to the launch rim. Follow the simulated
+    // The shadow travels to the launch rim. Follow the simulated
     // ground point, including a shortened lane or a cancelled second dive.
     if ((item.look !== 'enemy_la6_ember_wyrm' && item.look !== 'enemy_la2_hollowmoon_owl' &&
         item.look !== 'enemy_la4_great_roc' && item.look !== 'enemy_la5_crag_wyvern_matriarch') ||
@@ -225,10 +225,29 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       sink.now !== undefined && !(item.flags & FLAG.reduceMotion)
       ? Math.max(0, Math.min(1, 2 * (sink.now - stateSince) / (until - stateSince))) : 1;
     const row = rows.find(v => v.r >= item.size) ?? rows[rows.length - 1]!;
-    const full = Math.min(row.h * item.size / row.r, item.size * 2.45);
+    const bodyLength = row.h * item.size / row.r;
+    const full = Math.min(bodyLength, item.size * 2.45);
     const share = (full + (rows[0]!.h - full) * t) / edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
+    // Foldwing clears the field between the high V and the talons-first
+    // descent. Leave the shadow alone at altitude, not for the whole tell.
+    if (item.look === 'enemy_la2_hollowmoon_owl' && item.card === 'S1' &&
+        stateSince !== undefined && until !== undefined && until > stateSince && sink.now !== undefined) {
+      const phase = clamp((sink.now - stateSince) / (until - stateSince));
+      const rising = phase < .5;
+      const altitude = rising ? phase * 2 : (1 - phase) * 4;
+      if (altitude >= 1) return;
+      const base = item.picture === 2 ? key.replace('/', '-dread/') : key;
+      const pose = base + (rising ? '_tell' : '_strike');
+      const cut = frameInfo(pose);
+      if (!cut) return;
+      const scale = bodyLength / Math.max(cut.h, cut.w / 1.3);
+      const climb = item.flags & FLAG.reduceMotion ? 0 : altitude * 1.3;
+      const y = item.y - bodyLength * (climb + (rising ? .42 : 0));
+      sink.picture(pose, item.x, y, item.facing * cut.w * scale, cut.h * scale,
+        0, 0xffffff, clamp((1 - altitude) * 2), frame.ax, frame.ay);
+    }
     // Only the bronze feet break the silhouette in the last dive key.
     // Keep them on the travelling shadow until the strike cut takes over.
     if (rocDive && stateSince !== undefined && until !== undefined && until > stateSince &&
