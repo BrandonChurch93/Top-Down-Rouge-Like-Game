@@ -251,6 +251,8 @@ interface StoodNumber { fx: Effect; x0: number; y0: number; x1: number; y1: numb
 
 /** How near two boxes of the stack may come and not meet, in L (a rounding of the sums, no number of the game). */
 const STACK_EPS = 1e-9;
+const HOUND_PAIR = 'Crossing Pair, elite Pack Flanker';
+const HOUND_CUT_TICKS = ticksOf(enemyCardNumber(HOUND_PAIR, 'Tell', 'time_s'));
 
 /** The centre of the picture, in L. */
 export interface Camera {
@@ -6242,8 +6244,10 @@ export class SceneModel {
         // The wind-up a stand-in shows by code (kinds.ts, windShare): a regular's and an elite's own act.
         if (WIND_UP_FORMS.includes(e.form)) {
           const ram = act.card === RAM_TELL && act.state === 'tell';
-          it.wind = windShare(act.state, ram ? act.until - RAM_TICKS : act.since, act.until,
-            ram && it.heldSince !== undefined ? now : now + a);
+          const hound = act.card === HOUND_PAIR && act.state === 'tell' && e.body === 'enemy_la1_gargoyle_hound';
+          const start = hound ? act.until - HOUND_CUT_TICKS : ram ? act.until - RAM_TICKS : act.since;
+          it.wind = windShare(act.state, start, act.until,
+            (hound || ram) && it.heldSince !== undefined ? now : now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
           if (it.wind !== 0) winders.push(it);
@@ -8334,6 +8338,16 @@ export class SceneModel {
       // Count down from release like the Ram's painted wind-up, even after thaw.
       const step = this.moments.heldSinceOf(h.ownerId) === undefined ? alpha : 0;
       it.t = clamp01((RAM_TICKS - (h.liveAt - now) + step) / RAM_TICKS);
+    }
+    if (h.owner === 'enemies' && h.card === HOUND_PAIR && h.phase === 'tell' &&
+        printed?.kind === 'chevrons' && !printed.preview) {
+      // Each cut locks separately. Only its release moves during Freeze,
+      // so tellAt would count the hold as part of the chevrons' travel.
+      const hound = enemies.find(e => e.id === h.ownerId);
+      if (hound?.body === 'enemy_la1_gargoyle_hound') {
+        const step = hound.stunUntil > now ? 0 : alpha;
+        it.t = clamp01((HOUND_CUT_TICKS - (h.liveAt - now) + step) / HOUND_CUT_TICKS);
+      }
     }
     if (printed?.kind === 'spark' && siegeLink(h)) {
       // liveAt is the *end* of this harmless mark, not the enemy hit.

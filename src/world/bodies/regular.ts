@@ -279,7 +279,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the next fraction of the shoulder drop on every frame in the ice.
     const now = sink.now ?? 0;
     const heldRam = frozen && item.card === 'Ram, Telegraphed Charger' && item.state === 'tell';
-    const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item), heldRam ? Math.floor(now) : now);
+    const heldHound = frozen && item.look === 'enemy_la1_gargoyle_hound' &&
+      item.card === 'Crossing Pair, elite Pack Flanker' && item.state === 'tell';
+    const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item),
+      heldRam || heldHound ? Math.floor(now) : now);
     // A DEAD BODY WHOSE OWN DEATH IS SPENT LAYS NOTHING (src/contracts/world.ts, WorldItem.deadAt: "A painter draws
     // nothing of it once its own death is spent"; the lead's word of Dec 7, 2026, 9:35 PM MT). The scene lists every
     // dead regular for the longest death of the plan's table (src/scenes/level/bodies.ts, deadBodyListedTicks); a
