@@ -14,7 +14,7 @@
 // `flock`); the arrow's range, radius, wind-up and attack end are the Longbow's (w_longbow_range_L,
 // w_longbow_arrow_radius_L, w_longbow_windup_s, w_longbow_anim_s). To undo: the names of the settings read in `tick` and handed to `flock`.
 import { atan2, cos, sin } from '../../core/math';
-import { stepSeconds } from '../contract/index';
+import { enemyById, stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addChill, aimable, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCapsule, nameOf, nearestFirst,
@@ -28,6 +28,12 @@ import { finishLongbow } from './longbow';
 
 /** A marked foe: its id, and the tick the mark ends. */
 type Mark = [number, Tick];
+
+// Recheck after dives and arrows: a marked body can fall during this tick.
+function liveTarget(f: Fire, id: number): Enemy | undefined {
+  const e = enemyById(f.state, id);
+  return e && !e.gone && e.targetable ? e : undefined;
+}
 
 interface Arrow extends JsonObject {
   x: number; y: number;
@@ -56,8 +62,9 @@ interface Arrow extends JsonObject {
  */
 function aims(f: Fire, marks: Mark[]): Enemy[] {
   const at = f.state.rider.pos;
-  const marked = nearestFirst(aimable(f.state).filter((e) => marks.some((m) => m[0] === e.id)), at, num('aim_reach_strongest_L'));
-  return marked.length > 0 ? marked : nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L'));
+  const candidates = aimable(f.state);
+  const marked = nearestFirst(candidates.filter((e) => marks.some((m) => m[0] === e.id)), at, num('aim_reach_strongest_L'));
+  return marked.length > 0 ? marked : nearestFirst(candidates, at, num('aim_reach_nearest_L'));
 }
 
 /** Loose the arrows of one volley. False when there was nothing to loose them at, and none left. */
@@ -92,8 +99,8 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
   // nearest", says nothing of the end of the homing): an arrow homes on the foe it was loosed at, marked or
   // nearest, while that foe stands and the arrow has not hit it; a mark that ends in the flight does not free
   // it; after that it flies straight on. To undo: what this `if` asks of the foe.
-  const t = f.state.enemies.find((e) => e.id === a.target);
-  if (t !== undefined && !t.gone && t.targetable && !a.taken.includes(t.id) && dist(t.pos, a) > 0) {
+  const t = liveTarget(f, a.target);
+  if (t !== undefined && !a.taken.includes(t.id) && dist(t.pos, a) > 0) {
     const off = wrap(atan2(t.pos.y - a.y, t.pos.x - a.x) - a.heading);
     a.heading += Math.max(-a.turn, Math.min(a.turn, off));
   }
@@ -151,7 +158,7 @@ function tick(f: Fire): void {
   finishLongbow(f);
   const incoming = finishFalcons(f);
   // The marks that still stand: a mark ends at its time, or with its foe.
-  const marks = ownList<Mark>(f.own, 'marks').filter((m) => m[1] > f.now && foes(f.state).some((e) => e.id === m[0]));
+  const marks = ownList<Mark>(f.own, 'marks').filter((m) => m[1] > f.now && liveTarget(f, m[0]) !== undefined);
   // The falcons, on timers of their own (the flock's clock is not the volley's).
   const held = f.own['flock'];
   const timers: JsonObject = typeof held === 'object' && held !== null && !Array.isArray(held) ? held : {};
@@ -181,7 +188,7 @@ function tick(f: Fire): void {
   // l.1775, W044 "a falcon dives", l.350 and l.1807, W076 "two arrows leave"): a dive's is the flock's `fire`,
   // on the tick the falcon begins its dive; the arrows' is `volley`, on the tick they leave (below). The
   // volley's clock names no beat of its own.
-  if (cycle(f, cooldown, aims(f, marks).length > 0, null)) f.own['loosed'] = false;
+  if (cycle(f, cooldown, () => aims(f, marks).length > 0, null)) f.own['loosed'] = false;
   const arrows = ownList<Arrow>(f.own, 'arrows');
   const startAt = ownNumber(f.own, 'startAt', -1);
   const scale = animScale(periodS(f, cooldown), num('w_longbow_anim_s'));
@@ -214,7 +221,7 @@ function tick(f: Fire): void {
   // contract: a shape keeps its id and its start for its whole life; tests/sim/weapons/contract3.test.ts).
   const stands = f.ctx.ticks(row(f, 'mark_s'));
   for (const m of marks) {
-    const e = foes(f.state).find((b) => b.id === m[0]);
+    const e = liveTarget(f, m[0]);
     if (e !== undefined) show(f, `${MARK}${m[0]}_${m[1]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
   }
 }
