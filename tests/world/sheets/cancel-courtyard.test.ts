@@ -14,7 +14,8 @@ vi.mock('pixi.js', () => ({
 
 it('backs out of a stalled courtyard wall on the standing Keep and retries without joining the old Pixi URL', async () => {
   const keep: PackJson = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8'));
-  const common = { pack: SHARED, sheets: [], frames: {}, parts: {}, looks: [] };
+  const common = { packer: keep.packer, pack: SHARED, frames: {}, parts: {}, looks: [], memoryBytes: 256,
+    sheets: [{ file: 'common.webp', width: 8, height: 8, bytes: 1, sha256: '' }] };
   const base = '/courtyard/';
   const key = 'walls-la1/run_left_0';
   const wall = base + 'la1/' + keep.sheets[keep.frames[key]!.sheet]!.file;
