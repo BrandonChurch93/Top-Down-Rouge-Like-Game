@@ -5177,6 +5177,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
+    it.graftReturn = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
     it.spit = undefined;
@@ -8817,6 +8818,7 @@ export class SceneModel {
     it.value = g.side ?? 0;
     if (g.kind === SEAM_LOOK) {
       it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, a < 1, now);
+      it.graftReturn = this.seamRoots.returnOf(g);
       const boss = enemyById(state, fight.enemyId);
       if (boss) {
         it.from = { x: lerp(boss.prev.x, boss.pos.x, a), y: lerp(boss.prev.y, boss.pos.y, a) };

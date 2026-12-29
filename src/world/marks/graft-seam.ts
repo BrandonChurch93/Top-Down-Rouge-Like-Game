@@ -140,18 +140,25 @@ export function graftSeam(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'pa
   if (it.state === g.returned && roots.length === 2) {
     const track = roots[0]!;
     const distance = (p: Place) => (uy * (x - p.x) + ux * (p.y - y)) * it.value;
-    for (let i = track.length - 1; i > 0; i--) {
+    let crossing = it.graftReturn;
+    for (let i = track.length - 1; !crossing && i > 0; i--) {
       const a = track[i - 1]!, b = track[i]!;
       const before = distance(a), after = distance(b);
-      if (before >= 0 || after < 0) continue;
+      // Riding along the seam is not a crossing. Match the rules' first
+      // step off the line onto the return side, not the first touch.
+      if (before > 0 || after <= 0) continue;
       const t = -before / (after - before);
       const cx = a.x + t * (b.x - a.x), cy = a.y + t * (b.y - a.y);
+      const along = (cx - x) * ux + (cy - y) * uy;
+      if (along >= 0 && along <= len) crossing = { x: cx, y: cy };
+    }
+    if (crossing) {
+      const { x: cx, y: cy } = crossing;
       const bend = (along: number, side: number) => ({
         x: cx + g.tickLongL * (ux * along - uy * side * it.value),
         y: cy + g.tickLongL * (uy * along + ux * side * it.value),
       });
       roots[1]!.unshift(bend(-.55, -1), bend(-1, -.63), bend(0, 0), bend(1, .63), bend(.65, 1));
-      break;
     }
   }
   const shoots = handShoots(it, sink.now, off + g.tickLongL / 2 + wide);

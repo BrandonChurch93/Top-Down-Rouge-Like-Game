@@ -156,21 +156,25 @@ const readers = new WeakMap<object, ReturnType<typeof armMerlon> | null>();
 // Presentation only: account flags alone cannot prove this ride showed both.
 const openingPair = new WeakSet<object>();
 
-// Keep the submitted first deal's seats while its Banish question is
-// reversible. Only carry the faces and boxes, never the tool states.
-const banishSeats = new WeakMap<LayoutFile, { deal: object; source: LayoutFile }>();
-export function seatedBanish(core: Parameters<typeof tablet>[1]['core'], prior: LayoutFile, current: LayoutFile) {
+// Keep the submitted first deal's seats through reversible tools. A
+// redraw changes the deal, but a reserved item stays in its own seat.
+const toolSeats = new WeakMap<LayoutFile, { hand: object; source: LayoutFile }>();
+export function seatedTools(core: Parameters<typeof tablet>[1]['core'], prior: LayoutFile, current: LayoutFile) {
   const ui = core.ui(), hand = core.state()?.run.overlay;
-  if (hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 || hand.cards.some(c => c.held || !c.item)
-      || ui.lesson?.device !== 'touch' || ui.handMoment?.name !== 'rest' || ui.handDetail || ui.handFocus
+  const mode = ui.handMode, moment = ui.handMoment;
+  if (hand?.kind !== 'hand' || hand.handNo !== 1 || !moment || hand.cards.some(c => !c.item)
+      || ui.lesson?.device !== 'touch' || ui.handDetail || ui.handFocus
       || current.text_scale !== 1 || prior.text_scale !== 1 || prior.shape !== 'ipad'
       || core.window().deviceScale !== 1 || core.layout().scale !== 1 || ui.controllerLost) return current;
   const ref = referenceSize('ipad'), win = core.window();
   if (win.width !== ref.width || win.height !== ref.height || !win.touch) return current;
-  const saved = banishSeats.get(prior);
+  const saved = toolSeats.get(prior);
+  const redraw = hand.op === 2 && mode === 'pick' && hand.cards.some(c => c.held)
+    && (moment.name === 'rest' || moment.name === 'settle' || (moment.name === 'swap' && moment.by === 'reroll'));
+  if (!redraw && (hand.op !== 1 || moment.name !== 'rest')) return current;
   if (saved) {
-    if (saved.deal !== hand.cards || (ui.handMode !== 'banish' && ui.handMode !== 'pick')) return current;
-  } else if (ui.handMode !== 'banish' || prior.screen_id !== HAND_STANDARD.id
+    if (saved.hand !== hand) return current;
+  } else if ((mode !== 'banish' && mode !== 'hold') || prior.screen_id !== HAND_STANDARD.id
       || !prior.elements.some(e => e.name === 'head pill') || platesOf(prior.elements).length !== 2) return current;
   const source = saved?.source ?? prior;
   const seats = handCards(source.elements), rows = handCards(current.elements);
@@ -178,10 +182,20 @@ export function seatedBanish(core: Parameters<typeof tablet>[1]['core'], prior: 
   const changes = new Map<LayoutElement, LayoutElement>();
   for (const [i, row] of rows.entries()) {
     const seat = seats[i]!;
-    if (seat.name !== row.name || row.name !== 'card ' + hand.cards[i]?.item || !seat.children || !seat.box) return current;
+    const card = hand.cards[i];
+    // Incoming alternatives own their new faces and the swap's opacity.
+    if (redraw && !card?.held && row.name !== seat.name) continue;
+    if (!card || seat.name !== row.name || (!redraw && row.name !== 'card ' + card.item) || !seat.children || !seat.box) return current;
     const children = [...seat.children];
-    if (ui.handMode === 'banish') {
-      const mark = row.children?.find(e => e.name === 'banish mark');
+    if (card.held) {
+      const index = children.findIndex(e => e.text_key === 'run.card.badge_new');
+      const badge = row.children?.find(e => e.text_key === 'run.card.badge_held');
+      const box = children[index]?.box;
+      if (!badge?.box || !box) return current;
+      children[index] = { ...badge, box: [box[0]! + (box[2]! - badge.box[2]!) / 2, box[1]!, badge.box[2]!, box[3]!] };
+    }
+    if (mode === 'banish' || mode === 'hold') {
+      const mark = row.children?.find(e => e.name === mode + ' mark');
       const well = children.find(e => e.part === 'well.art')?.box;
       if (!mark?.box || !well) return current;
       const w = mark.box[2]!, h = mark.box[3]!;
@@ -195,7 +209,7 @@ export function seatedBanish(core: Parameters<typeof tablet>[1]['core'], prior: 
     changes.set(tool, { ...tool, box });
   }
   const result = { ...current, elements: current.elements.map(e => changes.get(e) ?? e) };
-  banishSeats.set(result, { deal: hand.cards, source });
+  toolSeats.set(result, { hand, source });
   return result;
 }
 
