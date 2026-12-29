@@ -53,6 +53,7 @@ export interface BossCues {
   forgeRim?: 'tell' | 'blast' | 'both' | undefined;
   /** Phase II Hung Chain: neither weapon is active during the heel turn. */
   hungChain?: 'censer' | 'lance' | undefined;
+  hungDisk?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
   censerOut?: boolean | undefined;
   /** Progress through the stationary, crossable refill only. */
   snagWindow?: number | undefined;
