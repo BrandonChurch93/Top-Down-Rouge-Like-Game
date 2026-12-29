@@ -7885,8 +7885,17 @@ export class SceneModel {
       const seen = this.shapesSeen.get(shot.id);
       // No attachment to a moving rider after release. Keep one offset for the
       // whole flight, including sparks emitted during the initial ease.
-      const grip = seen?.item.hatchetGrip ?? hatchetGrip(r, shot.stateSince ?? now);
-      if (seen) seen.item.hatchetGrip = grip;
+      let grip = seen?.item.hatchetGrip;
+      if (!grip) {
+        grip = hatchetGrip(r, shot.stateSince ?? now);
+        // The capsule begins at the end of the rider step. The painted
+        // glove releases at its start, before the saddle moves across it.
+        if (grip && shot.stateSince === now) {
+          grip.x += rider.prev.x - rider.pos.x;
+          grip.y += rider.prev.y - rider.pos.y;
+        }
+        if (seen) seen.item.hatchetGrip = grip;
+      }
       shot.hatchetGrip = grip;
     }
     const glaive = state.build.weapons.find(w => w.item === 'rime_glaive');
