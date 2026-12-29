@@ -404,11 +404,13 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       let interrupted = false;
       const run = bounded(pending, () => {
         interrupted = true;
-        if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
       });
       // held from the asking; a sheet that does not come is held by this load no more (`holders`)
       holdSheet(src);
       void run.then(undefined, () => {
+        // A same-size local repair within one second can retain the bad
+        // sheet's validator. Retry a failed decode at a fresh URL too.
+        if ((interrupted || import.meta.env?.LOCAL_PLAY) && (retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
         if (!letSheet(src) || !interrupted) return;
         void pending.then((sheet) => {
           const picture = sheet.source.resource;
