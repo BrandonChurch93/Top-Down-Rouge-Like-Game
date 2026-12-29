@@ -278,7 +278,13 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
   for (const el of elements) {
     const ring = el.name.match(/^selected ring \(seal (\d+)\)$/);
     if (ring) { const from = was(Number(ring[1])); const to = seals.get(selected); if (from && to) { moveBy(el, from, to); el.name = `selected ring (seal ${selected})`; } }
-    if (el.name.startsWith('knight ')) { const to = seals.get(frontier); if (to) moveBy(el, was(now[0])!, to); }
+    if (el.name.startsWith('knight ')) {
+      const to = seals.get(frontier);
+      if (to) moveBy(el, was(now[0])!, to);
+      // Once every seal is won, only the replay ring has a destination.
+      // Don't leave the rider or its base over the layout's sample level.
+      else el.hidden = true;
+    }
   }
   // THE RING PASSES UNDER ITS SEAL AND THE SEAL'S FIND BADGE (O2074, the lead's ruling of Dec 8, 2026, 1:04 PM
   // MT: "the find badge is drawn over the ring of the picked seal, in every window, at every text size, on
