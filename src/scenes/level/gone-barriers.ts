@@ -80,6 +80,7 @@ export interface GoneBarrier {
   what: BarrierWhat | undefined;
   /** V3 may be partway through its rise or sink when a phase gate cuts it short. */
   pikeUntil?: number;
+  pikeOpening?: Passed;
   /**
    * The barrier as a solid of the field, as it last stood: what the scene stands among the bodies for a row
    * that sinks (model.ts, list). Its `until` is the tick it went: it blocks nothing and stands in no list
@@ -235,6 +236,9 @@ export class GoneBarriers {
           const start = this.raised.get(id);
           const rise = start === undefined ? BARRIER_SINK_TICKS : Math.min(BARRIER_SINK_TICKS, now - start);
           gone.pikeUntil = Math.min(was.until, now + rise);
+          // Never grow a missing clump through the horse as Phase III clears the row.
+          const opening = this.passed.get(id);
+          if (opening && opening.leftAt === undefined) gone.pikeOpening = opening;
         }
         this.gone.push(gone);
       }

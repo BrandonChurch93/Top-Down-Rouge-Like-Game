@@ -4469,6 +4469,7 @@ export class SceneModel {
         it.brokenAt = gone.at;
         it.state = gone.state;
         if (gone.pikeUntil !== undefined) it.until = gone.pikeUntil;
+        if (gone.pikeOpening) it.hole = riderHole(gone.pikeOpening.x, gone.pikeOpening.y, this.riderR);
         it.t = clamp01((this.listNow - gone.at) / BARRIER_SINK_TICKS);
         return it;
       }
