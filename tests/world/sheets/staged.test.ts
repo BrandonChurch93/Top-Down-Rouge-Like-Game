@@ -703,6 +703,7 @@ describe('fresh Keep opening', () => {
       await vi.advanceTimersByTimeAsync(30_000);
       expect(boot.returning()).toBe(false);
       expect(await restored).toBe(true);
+      expect(stalled).toHaveBeenCalledOnce();
       expect(stalled.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
       expect(source.update).not.toHaveBeenCalled();
     } finally {

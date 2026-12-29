@@ -1297,6 +1297,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? pageItemAddresses(page) : asksOf(kit, page));
   }
   const onOnline = (): void => {
+    void world.retryMissingSheets();
     retryOnTitle();
     retryMountPreview(true);
     // Both the live warmup and first reveal can happen while offline.
@@ -3508,6 +3509,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return true;
   }
   core.onResumeTouch = () => {
+    // A server can recover without the browser ever going offline.
+    void world.retryMissingSheets();
     const state = core.state();
     // Only a new hold begun after Resume survives the old-input clear.
     if (resumeMouse?.drag !== undefined && resumeMouse.drag === mousePointer && resumeMouse.pause === state?.run.pause

@@ -926,7 +926,7 @@ export interface WorldDoor {
    * sheets (`sheets(level)`) and tells `carded` anew. Until it answers a told sheet is drawn empty, and no
    * fault is thrown. Never rejects.
    */
-  again(): Promise<boolean>;
+  again(retryMissing?: (sheet: Texture) => void): Promise<boolean>;
   /** The packs of a level that are on the door's list and do not stand, the shared pack's first: empty where all its pictures stand. */
   missing(level: string): readonly string[];
   /**
@@ -1166,7 +1166,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       for (const st of stagings.values()) st.fresh.delete(sheet);
       for (const here of standing.values()) if (typeof here.loaded.carded === 'function') here.loaded.carded(sheet);
     },
-    again: () => Promise.allSettled([...standing.values()].map((here) => (typeof here.loaded.again === 'function' ? here.loaded.again() : Promise.resolve()))).then((got) => {
+    again: (retryMissing) => Promise.allSettled([...standing.values()].map((here) =>
+      typeof here.loaded.again === 'function' ? here.loaded.again(retryMissing) : Promise.resolve()
+    )).then((got) => {
       for (const g of got) {
         if (g.status !== 'rejected') continue;
         const line = g.reason instanceof Error ? g.reason.message : String(g.reason);

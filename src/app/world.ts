@@ -18,6 +18,7 @@ import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
 import { pinnedRect } from '../ui/window-rule';
 import type { Family, Pin, WindowLayout } from '../ui/window-rule';
 import * as world from '../world/index';
+import { QUIET_MS } from '../world/sheets/load';
 import { onLoopback } from '../loopback';
 import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
@@ -91,7 +92,7 @@ export interface WorldDoor {
    * again from its file; the answer comes when each holds its picture again (false where a file did not come).
    * Never rejects. Absent on a door that keeps every picture: nothing is waited for then.
    */
-  again?(): Promise<boolean>;
+  again?(retryMissing?: (sheet: Texture) => void): Promise<boolean>;
   /**
    * The level that follows the one BEING PLAYED is fetched ahead (the sheets builder's word of Dec 5, 2026,
    * 3:57 AM MT: "the door itself names what follows it (the same land's next level; nothing after a land's
@@ -399,6 +400,7 @@ export class WorldBoot {
   private returns = 0;
   /** The card is back and the door's `again` has not answered (`returning`). */
   private awaited = false;
+  private needsRepair = false;
 
   /**
    * The door is told to ask for the shared pack (`WorldDoor.common`): by the page, at boot where it is driven
@@ -481,7 +483,10 @@ export class WorldBoot {
    * THE CARD WAS LOST (the page's renderer says so): a return that was being answered is no more the newest,
    * so its answer sends nothing to a card that is gone again.
    */
-  lost(): void { this.returns += 1; }
+  lost(): void {
+    this.returns += 1;
+    this.needsRepair = false;
+  }
   /**
    * THE CARD IS BACK (the lead's order of Dec 7, 2026, 2:29 AM MT: "at the return of the card it calls
    * again(), waits for it before the world is drawn for a player, sends the sheets and tells carded anew;
@@ -492,21 +497,23 @@ export class WorldBoot {
    * Answers true where this return is still the newest when the door has answered (no loss and no return
    * since); false else: the newer one answers for itself. On a door without the word nothing is waited for and
    * nothing is sent anew (the library lays its pictures again, as before). Never rejects.
-   * A first request can fail while the tab is waking. Retry before sending:
-   * only missing sheets are still closed then. After one retry, release
-   * Resume even if the network remains unavailable.
+   * Retry a fast failure while the tab is waking, but never start a second
+   * blocking request after a full silent timeout. Later repairs run live.
    */
   back(): Promise<boolean> {
     this.returns += 1;
     const mine = this.returns;
+    this.needsRepair = false;
     const again = this.door.again;
     if (again === undefined) { this.awaited = false; return Promise.resolve(true); }
     this.awaited = true;
+    const until = performance.now() + QUIET_MS;
     const restore = () => Promise.resolve().then(() => this.door.again?.()).catch(() => false);
     return restore()
-      .then(ready => !ready && mine === this.returns ? restore() : ready)
-      .then(() => {
+      .then(ready => !ready && mine === this.returns && performance.now() < until ? restore() : ready)
+      .then(ready => {
         if (mine !== this.returns) return false;
+        this.needsRepair = !ready;
         if (this.laid && this.level !== null) this.send(this.level);
         this.awaited = false;
         return true;
@@ -514,6 +521,18 @@ export class WorldBoot {
   }
   /** The card is back and the door has not answered yet (`back`): the world is not drawn for a player. */
   returning(): boolean { return this.awaited; }
+
+  /** Online and Resume can arrive together. Neither waits for another download. */
+  async retryMissingSheets(): Promise<void> {
+    if (!this.needsRepair || !this.door.again) return;
+    const mine = this.returns;
+    this.needsRepair = false;
+    const ready = await this.door.again(sheet => {
+      if (mine !== this.returns || !this.laid || this.level === null) return;
+      if (this.door.sheets?.(this.level).includes(sheet)) this.sendEach([sheet]);
+    }).catch(() => false);
+    if (mine === this.returns) this.needsRepair = !ready;
+  }
 
   /**
    * THE LEVEL AFTER THE ONE PLAYED IS FETCHED AHEAD (the lead's order of Dec 5, 2026, 3:51 AM MT, for the
