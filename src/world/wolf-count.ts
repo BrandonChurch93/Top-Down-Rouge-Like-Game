@@ -6,6 +6,16 @@ import { BROKEN_HUNT_COUNT, BROKEN_HUNT_COUNT_KEY, huntOwn } from '../sim/boss/w
 
 type Count = 1 | 2;
 
+// W1 plants the newly called wolves at the rim through recovery. Older
+// survivors must not replay their entry when the next pack is called.
+export function thaneEntry(fight: NonNullable<State['boss']>, wolf: Enemy, now: number): number | undefined {
+  if (fight.stage !== 'fight' || !fight.own[BROKEN_HUNT_COUNT_KEY]) return;
+  const call = warlordOwn(fight);
+  if (call.attack !== 'call' || call.phase !== 'recovery' || call.from !== wolf.spawnTick ||
+      now >= call.until || !huntOwn(fight).faced.some(g => g.id === wolf.id)) return;
+  return (now - call.from) / (call.until - call.from);
+}
+
 // The empty lane between wolves is not enough: only the first recovery
 // accepts a counter, and the hit blanks the count before the pose changes.
 export function huntHand(fight: NonNullable<State['boss']>): WorldItem['huntHand'] {
