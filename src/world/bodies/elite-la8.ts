@@ -37,6 +37,24 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
     }
   }
   sink.picture(key, x, y, cut.wL, h, 0, 0xffffff, 1, cut.ax, cut.ay);
+  if (sounding && (it.flags & FLAG.veteran)) {
+    // The second bell warns of the echo. Hang it over open air, away
+    // from the thread, without moving the shaft or its fracture bar.
+    const side = it.x2 < x ? 1 : -1;
+    const bx = x + side*.27*h, by = y - .86*h;
+    const ink = 0x180f0c, brass = 0xd58c32, bone = 0xffe3a2;
+    for (const [width, tint] of [[.052, ink], [.021, bone]] as const) {
+      sink.add('box', (x+bx)/2, by-.092*h, .27*h, width*h, -.25*side, tint, 1);
+      sink.add('box', bx, by-.104*h, .078*h, width*h, Math.PI/2, tint, 1);
+    }
+    sink.add('disc', bx, by+.087*h, .044*h, .044*h, 0, ink, 1);
+    sink.add('disc', bx, by+.087*h, .026*h, .026*h, 0, brass, 1);
+    sink.add('disc', bx, by, .096*h, .11*h, 0, ink, 1);
+    sink.add('disc', bx, by, .077*h, .092*h, 0, brass, 1);
+    sink.add('diamond', bx, by, .124*h, .056*h, Math.PI/2, bone, 1);
+    sink.add('box', bx, by+.064*h, .26*h, .061*h, 0, ink, 1);
+    sink.add('box', bx, by+.064*h, .23*h, .025*h, 0, bone, 1);
+  }
   if (sounding && !live && sink.shapeOf && (it.flags & (FLAG.flash | FLAG.hitTint))) {
     const hit = hitLookOf(sink.flashing, it.form);
     const tint = staffTint ??= reducedHitTint();
@@ -80,6 +98,13 @@ export function chimeShatter(it: WorldItem, sink: WorldSink): void {
 export function chimeReforming(it: WorldItem): boolean {
   return it.look === 'enemy_la8_chime_caller' && it.card === staff && it.state === 'recover' &&
     it.chimeBroken === true && it.deadAt === undefined && !(it.flags & FLAG.leaving);
+}
+
+/** The veteran cuts carry the bell in hand for Cadence. Only the plain
+ * tell/strike cuts have an empty palm for a detached or shattered staff. */
+export function chimeReleased(it: WorldItem): boolean {
+  return it.look === 'enemy_la8_chime_caller' && it.card === staff &&
+    (it.state === 'tell' || it.state === 'strike' || chimeReforming(it));
 }
 
 /** Bronze catches on the active part of the signed, foot-anchored LA8 cut.
