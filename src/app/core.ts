@@ -127,7 +127,7 @@ import type { MainView } from '../ui/binders/main_menu';
 import { NO_REST, held as tipHeld, restKey, restPress, tipViews } from './lock-tip';
 import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
-import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
+import { CANCEL as DELETE_CANCEL, deleteMoment, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
 import type { SavedRun } from '../ui/binders/fixtures/account';
 import { rideDeed } from '../ui/binders/g2/ride';
 import type { Ride } from '../ui/binders/g2/ride';
@@ -2310,10 +2310,7 @@ export function createCore(options: CoreOptions): Core {
       takingOver = true;
       // The preview authorized replacing the previous destination only. Keep the
       // pasted code in memory, but require Continue again on the acquired save.
-      if (menu.id === CODE_SCREEN && menuView) {
-        const preview = menuView as ImportView;
-        if (preview.facts !== null) stand(CODE_SCREEN, roads[CODE_SCREEN]!, { ...preview, facts: null }, null);
-      }
+      clearImportPreview();
       void saves.takeOver().then(() => {
         profileRead();
         if (menu.id === 'abandon_confirm' && saves.canResume() && saves.runMark() !== abandonMark) back();
@@ -4251,9 +4248,23 @@ export function createCore(options: CoreOptions): Core {
     void saves.leave(checkpoint.saved(), why, { slain, escaped, kills, ...forms });
   }
 
+  function clearImportPreview(): void {
+    if (menu.id !== CODE_SCREEN || !menuView) return;
+    const preview = menuView as ImportView;
+    if (preview.facts !== null) stand(CODE_SCREEN, roads[CODE_SCREEN]!, { ...preview, facts: null }, null);
+  }
+
+  // The controller may not be sampled at all while away. Its first sample back
+  // must not be able to erase a campaign, even if Confirm is already held.
+  function disarmSaveChoice(): void {
+    if (menu.id === DELETE_SCREENS[0] && menu.moment === deleteMoment('second')) actInMenu(DELETE_CANCEL);
+    else clearImportPreview();
+  }
+
   function away(): { state: State; why: string } | null {
     // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
     if (halted || loadingSaved || returned) return null;
+    disarmSaveChoice();
     // During Ride, Retry or Resume the old screen still stands. The new
     // ride must pause even if the page comes back before the land does.
     if (landAsked && wanted !== null) { wanted.interrupted = BACKGROUND; return null; }
@@ -4632,7 +4643,10 @@ export function createCore(options: CoreOptions): Core {
       return true;
     },
     holding: () => waits,
-    focusLost,
+    focusLost() {
+      if (!halted && !loadingSaved && !returned) disarmSaveChoice();
+      focusLost();
+    },
     steer(x, y) {
       // After Controller lost is put away: nothing but a rest is taken, and the rest ends the wait (row O3221).
       if (restOwed) { if (x !== 0 || y !== 0) return; restOwed = false; }
