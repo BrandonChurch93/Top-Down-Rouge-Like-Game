@@ -67,12 +67,15 @@ export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: Cr
   // Stand to cast. At watch height both shafts merge into the pennants;
   // keep the waist on the rail and leave only heads up on a missed beat.
   const casting = aiming || pose === 'strike';
-  const size = Math.abs(w) * (duck ? .208 : casting ? .32 : .245);
-  const crop = duck ? .36 : watch ? .43 : casting ? .65 : .53;
+  const size = Math.abs(w) * (duck ? .208 : casting ? .37 : .245);
   const lean = exposed ? .62 : pose === 'strike' ? .32 : 0;
   for (let i = 0; i < 2; i++) {
-    const u = open ? 109 + 44*i : 86 + 43*i;
-    const v = open ? 66 + 2*i : strike ? 68 + 4*i : 65 - 14*i;
+    // On crossing lines the forward thrower's shoulder hid the rear
+    // spearhead. Stand on opposite ends of the stepped rail and show
+    // more of the higher thrower above it until both shafts leave.
+    const crop = duck ? .36 : watch ? .43 : casting ? .62 + .14*i : .53;
+    const u = casting ? 75 + 68*i : open ? 109 + 44*i : 86 + 43*i;
+    const v = casting ? 65 - 25*i : open ? 66 + 2*i : strike ? 68 + 4*i : 65 - 14*i;
     const dx = (u / 320 - .5) * w, dy = (v / 247 - 1) * h;
     // The lower seat is on the +90° rail facing right, the -90° rail
     // facing left. The two throws can straddle vertical even with a fixed Bull.
