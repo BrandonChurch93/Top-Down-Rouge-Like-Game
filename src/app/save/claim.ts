@@ -76,7 +76,7 @@ export interface WriterClaim {
    * it. Nothing of it is read from the store, and no number is drawn (tests/no-clock.test.ts). Rejects when
    * the browser does not say.
    * PICK (rule 3: "How it is made unique is the Builder's"): where the browser's locks answer no question
-   * at all (`query` not there; no browser that has the locks lacks it), the name is empty: the token is then
+   * at all (`query` not there), the name is empty: the token is then
    * the count of holders alone, as unique as that count is, and `holds` is no guard there either.
    */
   self(): Promise<string>;
@@ -304,7 +304,8 @@ export function pageTabs(name: string): { claim: WriterClaim; line: TabLine; tim
     const locks = navigator.locks;
     const web: WebLocks = {
       request: (lockName, options, callback) => locks.request(lockName, options, callback),
-      query: () => locks.query(),
+      // Keep webClaim's token guard when query is absent. A rejected query must still fail.
+      ...(typeof locks.query === 'function' ? { query: () => locks.query() } : {}),
     };
     const channel = new BroadcastChannel(name);
     const claim = webClaim(web, name);
