@@ -6,6 +6,7 @@
 // spine runs, turned by what is left. It reads the item and the moment and changes nothing; it keeps nothing
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { settingNumber } from '../../data/settings';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
@@ -270,6 +271,24 @@ function keepPlinth(sink: WorldSink, x: number, y: number, r: number): void {
   sink.add('disc', x, y, .94*r, .94*r, 0, 0x806441, 1);
 }
 
+// The terrace gate lives on the walls sheet, separate from every prop.
+// Never span two obstacles: each gate ends at its own capsule tips.
+function terraceStone(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, rot: number): void {
+  const { x, y, x2, y2, size: r } = item;
+  const gate = 'walls-la8/gate';
+  const art = frameInfo(gate);
+  if (item.look === 'long') {
+    if (art) sink.picture(gate, x, y, 2 * (Math.hypot(x2, y2) + r), 2 * r, rot, WHITE, 1, .5, .5);
+    return;
+  }
+  sink.add('disc', x, y, r, r, 0, 0x281f29, 1);
+  sink.add('disc', x, y, .93*r, .93*r, 0, 0xb68a45, 1);
+  if (!art || !sink.part) return;
+  // Only the left marble pier (first 80 px), not the rail beside it.
+  sink.part(gate, x, y, 2*r * art.w/80, 2*r, 0, WHITE, 1, 40/art.w, .5, false,
+    x - r, y - r, x + r, y + r);
+}
+
 function painterOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
   // Courtyard pillars and the broken field pillar share the Small collision circle.
@@ -283,6 +302,7 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     if (!f) {
       // Only the courtyard pillar has no foot pass below the marks.
       if (row.frame === 'props-la3/pillar') return mireBlock(item, sink);
+      if (row.frame.startsWith('props-la8/') && item.clearedAt === undefined) return terraceStone(item, sink, rot);
       if (keepPillars) {
         for (const key of keepPillars) {
           const spare = frameInfo(key);
