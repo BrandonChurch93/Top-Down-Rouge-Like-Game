@@ -4,6 +4,8 @@
 // l.210), the Giant Iron Juggernaut of land 6 (game-plan/boss-cards/LA6-ashen-citadel.md l.197 to l.209) and the
 // Giant Dawn Lancer of land 8 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.236 to l.249). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
+import { settingNumber } from '../../../data/index';
+import type { Kit } from '../../../sim/boss/kit';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips } from './big';
@@ -128,14 +130,44 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     motion: codeMotionOfBig(),
   };
   const body = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
-  if (part === GIANT_RAM_PART) return { ...body, behind: brokenSpine(clips) };
+  if (part === GIANT_RAM_PART) return { ...body, behind: glacialSnow(clips, g) };
   return { ...body, spray: part === GIANT_RAMMER_PART ? true : undefined };
 }
 
-// LA5 death key 3: the spine breaks above the fallen flank, not at the
-// previous charge's end ring. No live rim or persistent frost patch.
-function brokenSpine(clips: BigClips): NonNullable<BigBody['behind']> {
+function glacialSnow(clips: BigClips, giant: Kit['giant']): NonNullable<BigBody['behind']> {
+  const front = settingNumber('enemy_giant_hurt_radius_L');
+  const pad = settingNumber('mark_paint_outset_L');
   return frames => (item, sink, pose, scale) => {
+    // The moving front starts ahead of the feet. Scuff only the snow
+    // behind its swept rear, never the waiting ring or the slam itself.
+    if (item.state === 'strike' && (pose.clip === 'ram-strike' || pose.clip === 'breaker-strike')) {
+      const lane = pose.clip === 'ram-strike' ? giant.ram : giant.wallbreaker;
+      const age = (sink.now ?? 0) - (item.stateSince ?? sink.now ?? 0);
+      const travel = lane.longL * (age - 1) / Math.max(1, ticksOf(lane.strikeS ?? 0));
+      const clear = Math.min(.84, travel - lane.deepL - pad);
+      if (!(clear > .12)) return;
+      const angle = item.moveAngle ?? item.angle, c = Math.cos(angle), s = Math.sin(angle);
+      const dust = effects(sink).dust ?? 1;
+      for (const side of [-1, 1]) {
+        const back = lane.deepL - front + pad + clear * (side > 0 ? .55 : .72);
+        const x = item.x - c*back - s*side*.38, y = item.y - s*back + c*side*.38;
+        const tilt = angle - side*.19;
+        sink.add('tri', x, y, clear*.78, .16, tilt, 0x395679, .82*dust);
+        sink.add('tri', x - s*side*.07, y + c*side*.07, clear*.73, .1, tilt, 0xd9eef5, .94*dust);
+        const t = item.flags & FLAG.reduceMotion ? .5 : (age / 7 + side*.25) % 1;
+        sink.picture('fx-steel/dust-2', x - s*side*t*.24, y + c*side*t*.24,
+          clear*.74, .36, angle, 0xd9eef5, (1-t)*dust, .5, .5);
+        for (let i = 0; i < 3; i++) {
+          const drift = side * (.05 + .16*t + .09*i);
+          const trail = clear * (.18 + .34*t - .14*i);
+          const chip = Math.min(clear*.24, .115 - .023*i);
+          sink.add('diamond', x - c*trail - s*drift, y - s*trail + c*drift,
+            chip*1.6, chip, tilt, 0xe4f6ff, (1 - t*t)*dust);
+        }
+      }
+      return;
+    }
+    // Death key 3: the spine breaks above the fallen flank.
     if (pose.clip !== 'death') return;
     const t = deathSprayShare(clips, pose.t);
     if (t === undefined || t >= 1) return;
