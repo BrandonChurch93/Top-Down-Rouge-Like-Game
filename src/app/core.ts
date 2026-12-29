@@ -1546,6 +1546,9 @@ export function createCore(options: CoreOptions): Core {
    */
   function sync(): void {
     viewSettled();
+    // A second tab can take ownership without a focus change. The old
+    // preview no longer describes a destination this tab can replace.
+    if (menu.id === CODE_SCREEN && readsOnly()) clearImportPreview();
     // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
     // paused run gives way to the form composed for how the save stands now. A form with the "copied" tip stays
     // while it is the one composed for the way the save stands, and gives way with its tip when that way changes.

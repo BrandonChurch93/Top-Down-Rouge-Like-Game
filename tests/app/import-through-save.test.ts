@@ -381,9 +381,14 @@ describe('OWED O355, H8 l.133: IMPORT replaces the profile, CANCEL changes nothi
     await taker.open();
     await taker.takeOver();
     expect(saves.status()).toBe('elsewhere');
-    expect(core.shut(IMPORT), 'IMPORT is drawn dead').toBe(true);
+    const stored = new Map(map);
+    expect(core.screen().moment).toBe(importMoment({ pasted: code, refusal: null, facts: null }));
+    expect(view(core)).toEqual({ pasted: code, refusal: null, facts: null });
+    expect(core.shut(CONTINUE), 'a new preview needs ownership').toBe(true);
+    expect(core.shut(CANCEL)).toBe(false);
     expect(core.act(IMPORT)).toBe('none');
     expect(core.screen().id).toBe(SCREEN);
+    expect(map).toEqual(stored);
     expect(saves.account().gold).not.toBe(GOLD);
     expect(taker.account().gold).not.toBe(GOLD);
   });
