@@ -3,12 +3,61 @@ import { expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim } from '../../../src/sim/index';
-import { sharedStatus, ticksOf, type Enemy } from '../../../src/sim/contract/index';
+import { sharedStatus, STEER_GRID, ticksOf, type Enemy } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { weaponLines } from '../../../src/world/effects/index';
 import { BELL_PART } from '../../../src/world/effects/open';
 import { SNARE_FRAME, SNARE_LOOK, SNARES } from '../../../src/world/effects/snares';
 import { BED_SEEDS, data, level, start } from '../../sim/integration/bed';
+
+it('keeps planted iron through fusion but ends the first lethal Stormward burst with its snap', () => {
+  const fused = 'stormward_snares';
+  const sim = createSim(start, BED_SEEDS[0], 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  state.build.weapons = ['thunder_bell', SNARE_LOOK].map(item => ({
+    item, rank: settingNumber('rank_cap'), form: 'base', since: 0, own: {},
+  }));
+  modules.weapons.rebuild(state, ctx);
+  const model = new SceneModel();
+  const step = () => {
+    const { events } = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+    model.tick(state, events);
+    return events;
+  };
+  const armed = (weapon: string) => state.shapes.find(s => s.weapon === weapon && s.phase === 'armed');
+  for (let i = 0; i < ticksOf(1) && !armed(SNARE_LOOK); i++) step();
+  const old = armed(SNARE_LOOK)!;
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === fused)!);
+  for (let i = 0; i < ticksOf(1) && !armed(fused); i++) step();
+  expect(armed(SNARE_LOOK)).toMatchObject({ id: old.id, shape: old.shape });
+  const trap = armed(fused)!;
+  if (trap.shape.kind !== 'circle') throw Error('No Stormward jaw');
+  const { x, y } = trap.shape;
+  const foe = modules.enemies.spawn(state, ctx, {
+    body: taughtBodies(data, level)[0]!.id, form: 'regular', pos: { x, y }, hpMult: 1, hp: 20, slot: -1,
+  });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const frames = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
+  const paint = weaponLines(name => frames[name]).find(l => l.look === fused)!.painter;
+  const burst = () => {
+    const radii: number[] = [];
+    for (const jaw of model.list(state, 1)) {
+      if (jaw.kind !== 'shape' || jaw.id !== trap.id || jaw.look !== fused) continue;
+      paint(jaw, { now: state.clock.tick, picture() {}, add(kind, _x, _y, radius) {
+        if (kind === 'sector') radii.push(radius);
+      } });
+    }
+    return radii;
+  };
+  expect(step().filter(e => e.type === 'enemyHit' && e.weapon === fused && e.id === foe.id)).toHaveLength(2);
+  expect(foe.hp).toBeLessThanOrEqual(0);
+  for (let i = 0; i < ticksOf(settingNumber('w_snares_hit_s')); i++) {
+    expect(burst()).toContain(settingNumber('f_stormward_snap_radius_L'));
+    step();
+  }
+  expect(state.shapes.some(s => s.id === trap.id)).toBe(false);
+  expect(burst()).toEqual([]);
+});
 
 it('hands a live catch to Stormward with one closed jaw and the Bell pulse on the hit', () => {
   const fused = 'stormward_snares';
