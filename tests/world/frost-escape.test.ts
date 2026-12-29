@@ -8,7 +8,7 @@ import { iceCluster } from '../../src/world/floors/raised';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from './marks/raster';
 
-it.each(['common', 'la5'])('rides out through overlapping Mortarman spikes before they close behind the rider (%s pack only)', packName => {
+it.each(['common', 'la5', 'both'])('rides out through overlapping Mortarman spikes before they close behind the rider (%s)', packName => {
   const data = buildData();
   const level = 'LA5.3';
   const fights = data.level(level).fights;
@@ -24,18 +24,24 @@ it.each(['common', 'la5'])('rides out through overlapping Mortarman spikes befor
     const events = sim.step(state.run.overlay ? hands.inputs(state) : [{ type: 'steer', x: x*STEER_GRID, y: 0 }]).events;
     scene.tick(state, events);
   }
-  for (let i = 0; i < 1200 && spikes().length < 3; i++) tick();
+  for (let i = 0; i < 1200 && !spikes().length; i++) tick();
+  const first = spikes()[0]!.shape;
+  const incoming = scene.list(state, 1).find(row => row.kind === 'hazard' && row.card === 'Bo1' && row.form === 'tell');
+  expect(incoming).toMatchObject({ x: first.x, y: first.y, size: 1.4 });
+  for (let i = 0; i < 120 && spikes().length < 3; i++) tick();
   expect(spikes()).toHaveLength(3);
   const { x, y, r } = spikes()[0]!.shape;
   const edge = r + data.number('rider_body_radius_L');
-  const pack = JSON.parse(readFileSync(`public/assets/${packName}/pack.json`, 'utf8')) as PackJson;
-  hold(pack);
+  const packs = (packName === 'both' ? ['common', 'la5'] : [packName]).map(name =>
+    JSON.parse(readFileSync(`public/assets/${name}/pack.json`, 'utf8')) as PackJson);
+  for (const pack of packs) hold(pack);
   try {
     function iceOpacity() {
       const { sink, parts } = recorder();
       let transmission = 1;
       sink.picture = (frame, cx, _cy, width, _h, _rot, _tint, alpha) => {
-        if (packName === 'la5' ? frame !== 'props-la5/small' : !frame.startsWith('body-ice/cluster-')) return;
+        // Both the rock and the spikes cover the centre of the lower half.
+        if (frame !== 'props-la5/small' && !frame.startsWith('body-ice/cluster-')) return;
         expect(cx).toBeCloseTo(x);
         if (packName === 'common') expect(width).toBeCloseTo(2*r);
         else expect(width).toBeLessThanOrEqual(2*r);
@@ -59,6 +65,6 @@ it.each(['common', 'la5'])('rides out through overlapping Mortarman spikes befor
     expect(state.rider.pos.y).toBeCloseTo(y);
     expect(state.rider.pos.x - x).toBeCloseTo(edge);
   } finally {
-    drop(pack);
+    for (const pack of packs) drop(pack);
   }
 });
