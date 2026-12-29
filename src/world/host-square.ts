@@ -3,8 +3,11 @@ import type { BossFight, Enemy } from '../sim/contract/index';
 import type { SquareOwn } from '../sim/boss/warlord-la8';
 import { stepHz } from '../sim/contract/ticks';
 import { settingNumber } from '../data/settings';
+import { cutting } from './marks/hole';
+import { frameInfo } from './sheets/pack';
 
 export const HOST_SQUARE = 'host_square';
+const pillar = 'props-la8/pillar';
 
 /** Split the jambs with the guards' release, not the later loose rings. */
 export function hostBreak(fight: BossFight, now: number) {
@@ -64,14 +67,27 @@ export function paintHostSquare(it: WorldItem, sink: WorldSink): void {
       width: number, height: number, colour: number, turn = 0): void {
       sink.add(shape, x + u*c - v*s, y + u*s + v*c, width, height, angle + turn, colour, 1);
     }
+    // A single marble post at each corner, capital facing out. Keep its
+    // full footprint clear of the breach, including as the post tips away.
+    function jamb(u: number, v: number, height: number, turn = 0): boolean {
+      const art = frameInfo(pillar);
+      if (!art) return false;
+      const width = height * art.w / art.h;
+      const cx = x + u*c - v*s, cy = y + u*s + v*c;
+      if (cutting(sink, cx, cy, Math.hypot(width, height) / 2)) return false;
+      sink.picture(pillar, cx, cy, width, height, angle + turn, 0xffffff, 1, .5, .5);
+      return true;
+    }
     if (it.state === 'hostBreak') {
       if (side !== it.value) continue;
       // Split the two jambs outwards. Never leave a rail after the guards release.
       const d = .14 + .36 * it.t;
       for (const k of [-1, 1]) {
         const u = k * (h + d);
-        lay('box', u, .12, .14, .43, ink, k * .6);
-        lay('box', u, .12, .07, .38, gold, k * .6);
+        if (!jamb(u, .12, .43, k * .6)) {
+          lay('box', u, .12, .14, .43, ink, k * .6);
+          lay('box', u, .12, .07, .38, gold, k * .6);
+        }
         lay('diamond', u + k*d, -.22, .26, .21, ink);
         lay('diamond', u + k*d, -.22, .17, .13, gold);
       }
@@ -79,10 +95,12 @@ export function paintHostSquare(it: WorldItem, sink: WorldSink): void {
     }
     if (side === it.value) {
       for (const u of [-h, h]) {
-        lay('box', u, -0.13, 0.15, 0.38, ink);
-        lay('box', u, -0.13, 0.075, 0.32, bronze);
-        lay('diamond', u, -0.31, 0.42, 0.33, ink);
-        lay('diamond', u, -0.31, 0.26, 0.21, gold);
+        if (!jamb(u, -.2, .52)) {
+          lay('box', u, -0.13, 0.15, 0.38, ink);
+          lay('box', u, -0.13, 0.075, 0.32, bronze);
+          lay('diamond', u, -0.31, 0.42, 0.33, ink);
+          lay('diamond', u, -0.31, 0.26, 0.21, gold);
+        }
         const lip = u * .72;
         lay('tri', lip, -.23, .34, .38, ink, Math.PI/2);
         lay('tri', lip, -.23, .21, .23, gold, Math.PI/2);
