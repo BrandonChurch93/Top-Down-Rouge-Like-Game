@@ -39,6 +39,14 @@ it('marks the inside point without duplicating the Hit disk, then shows only the
   const sign = landingOwn(f.fight);
   expect(cues()).toMatchObject([{ x: sign.x, y: sign.y, size: f.data.number('smuggler.hop.catch_range_L') }]);
   expect(drawsRing(cues()[0]!)).toBe(false);
+  const cue = cues()[0]!;
+  const { sink, parts } = recorder();
+  paintCommittedLanding(cue, sink);
+  const disk = f.data.number('smuggler.hop.radius_L') + f.data.number('mark_paint_outset_L');
+  for (const p of parts) {
+    expect(Math.hypot(p.x - bag.lane.x1, p.y - bag.lane.y1) - p.sx / 2).toBeGreaterThan(disk);
+    expect(Math.hypot(p.x - sign.x, p.y - sign.y) + Math.hypot(p.sx, p.sy) / 2).toBeLessThan(cue.size);
+  }
   rideTo(f, at(sign, 0, 3));
   until(f, () => bag.phase === 'opening', 'touchdown');
   const end = bag.landing!.endAt;
