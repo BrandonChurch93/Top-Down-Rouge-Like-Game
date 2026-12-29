@@ -496,7 +496,7 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * ride that has not begun: a staged level is loaded in its first stage. A state: in the stage that state
  * stands in. A level that is not staged is loaded the same whatever is handed.
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>): Promise<boolean> {
   const here = standing.get(pack);
   if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown, tally, ride);
   if (!canLoad()) return Promise.resolve(false);
@@ -517,7 +517,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     };
     // every staged group's files are kept packed for the level's stay: the turn and the way back ask the net for nothing
     const keep = (json: PackJson): readonly string[] | null => { const plan = planOf(json); return plan === null ? null : [...plan.early, ...plan.late]; };
-    run = loadPack(pack, base, mipmaps, pick, count, keep).then((loaded) => {
+    run = loadPack(pack, base, mipmaps, pick, count, keep, manifest).then((loaded) => {
       over();
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
@@ -843,8 +843,8 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   paint('la3', 'prop', 'committed-landing', ANY, paintCommittedLanding);
   const failed: string[] = [];
   fault = (line) => { if (!failed.includes(line)) failed.push(line); };
-  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride).catch((e: unknown) => {
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null, manifest?: Promise<PackJson | null>): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride, manifest).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
@@ -897,10 +897,13 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       asking = { level, parts };
       // the enter's own count says the bytes from here on
       warmed = null;
-      // the land's own load asks for its list now: the warming's is let go
-      lists.delete(`${base}${land}/`);
+      // The local copy already asked for this manifest at Title. Consume
+      // it once, so a failed entry's next attempt still gets a fresh list.
+      const dir = `${base}${land}/`;
+      const manifest = import.meta.env?.LOCAL_PLAY ? lists.get(dir) : undefined;
+      lists.delete(dir);
       const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
-      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride)]).then(([, stood]) => stood);
+      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest)]).then(([, stood]) => stood);
     },
     leave: (level) => {
       const pack = packOf(level);
