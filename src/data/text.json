@@ -2881,6 +2881,7 @@
     "run.chest.not_now_gold": "Take gold instead. The change stays ready for a later chest.",
     "run.chest.not_now_helper": "Take ranks instead. The change stays ready for a later chest.",
     "run.chest.overflow": "No rank to give. Paid in gold: +{amount}",
+    "run.chest.gold_only": "No ranks left. +{amount} gold included.",
     "run.chest.rank_change": "Rank {from} to {to}",
     "run.chest.redraw": "Redraw ({n})",
     "run.chest.redraw_dim_none": "Nothing to redraw in this chest",
