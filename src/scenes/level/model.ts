@@ -10,7 +10,7 @@
 import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, solidNormal, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
 import { falconRelease, huntRise } from '../../sim/weapons/storm_falcons';
@@ -2927,6 +2927,10 @@ export class SceneModel {
       if (!closest) continue;
       if (e.beat === 'catch') closest.item.state = 'catch';
       else {
+        // The last stretch ends at the barrier without a live shape. Use
+        // its approach, not the bearing back to the moving saddle.
+        this.ridgeImpact(state, now, { kind: 'capsule', x0: closest.item.x, y0: closest.item.y,
+          x1: e.pos.x, y1: e.pos.y, r: closest.item.size }, 'rim');
         closest.item.state = 'blocked';
         closest.item.x = e.pos.x;
         closest.item.y = e.pos.y;
@@ -2986,12 +2990,13 @@ export class SceneModel {
     if (trauma > this.kickTarget) this.kickTarget = trauma;
   }
 
-  private ridgeImpact(state: State, now: number, shot: Extract<Shape, { kind: 'capsule' }>): void {
+  private ridgeImpact(state: State, now: number, shot: Extract<Shape, { kind: 'capsule' }>, point: 'rim' | 'tip' = 'tip'): void {
     const { x0, y0, x1, y1, r } = shot;
     const crest = state.field.barriers?.find(b => b.what === 'ridge' && solidGap(b.shape, x1, y1, r) <= 1e-7);
     if (!crest) return;
+    const normal = point === 'rim' ? solidNormal(crest.shape, x1, y1) : null;
     const dust = this.add('ring', RING_SHUFFLE_DUST, now + this.stoodBefore, this.dustLife,
-      x1, y1, 0, 0, crest.shape.r, 0, 0, false);
+      x1 - (normal?.x ?? 0) * r, y1 - (normal?.y ?? 0) * r, 0, 0, crest.shape.r, 0, 0, false);
     dust.since = now;
     dust.angle = atan2(x1 - x0, y0 - y1);
     dust.way = 1;
