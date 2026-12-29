@@ -516,6 +516,20 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     sink.add('disc', x, y, rim, rim, 0, n.edge, 1);
     sink.add('disc', x, y, bead, bead, 0, n.palette.bright, 1);
   }
+  // Ice facets sit inside the two danger rims, never in the opening.
+  // Count back from the fixed wall so each facet disappears in place
+  // as its arrow passes, even when the two lanes differ in length.
+  if (it?.glacierEdge && card.kind === 'lane') {
+    const { len, turn } = laneFrame(card);
+    const dx = Math.cos(turn), dy = Math.sin(turn);
+    const inset = card.r + n.outsetL - w.dark - w.pale - .13;
+    const side = it.glacierEdge * inset;
+    for (let d = .62; inset > 0 && d < len - .35; d += 1.05) {
+      const x = card.x2 - dx*d - dy*side, y = card.y2 - dy*d + dx*side;
+      sink.add('diamond', x, y, .48, .23, turn, 0x101f36, 1);
+      sink.add('diamond', x, y, .35, .13, turn, 0x93e6ff, 1);
+    }
+  }
   // Ten-Glob Wall: count the launch beat where the lanes have separated,
   // inside each track so the two empty slots stay clear through both spits.
   if (!live && it?.card === 'M4' && it.form === 'tell' && it.mark === 'boltLine' &&
