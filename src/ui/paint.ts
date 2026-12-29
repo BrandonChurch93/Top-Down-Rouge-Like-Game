@@ -2554,6 +2554,35 @@ export class ScreenPainter {
    */
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
+    // Mount Won: never float the equipped rider over a head portrait.
+    // asksOf uses a read-only kit without ask. Keep the optional portrait
+    // out of that request list, including when reconnecting.
+    if (art.wonMount && this.kit.ask) {
+      const body = this.kit.register.parts['picture.' + art.wonMount];
+      if (body && art.address !== addressOf(body.file)) {
+        if (!this.kit.texture(addressOf(body.file))) return null;
+      } else if (!texture) {
+        const row = this.kit.register.parts['portrait.' + art.wonMount];
+        const address = row && addressOf(row.file);
+        const portrait = address && this.kit.texture(address);
+        if (address && portrait) {
+          const { x, y, width, height } = item.rect;
+          const side = Math.min(width, height) * .76;
+          const face = new Sprite(portrait);
+          face.setSize(side, side);
+          face.label = address;
+          const frame = new Container();
+          frame.position.set(x + (width - side) / 2, y + (height - side) / 2);
+          const rim = side * .024;
+          frame.addChild(new Graphics().roundRect(-rim, -rim, side + 2 * rim, side + 2 * rim, rim)
+            .fill(0x24180f).stroke({ color: 0x100905, width: rim }), face);
+          frame.addChild(new Graphics().rect(0, 0, side, side)
+            .stroke({ color: 0xf4c86d, width: rim / 2 }));
+          frame.alpha = item.alpha;
+          return frame;
+        }
+      }
+    }
     if (texture === undefined) {
       if (!this.quiet) this.kit.ask?.(art.address);
       // An opened land must not look like black fog while its terrain streams.
