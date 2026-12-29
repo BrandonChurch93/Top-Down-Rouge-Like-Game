@@ -4,6 +4,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const GOLEM = 'enemy_la4_sandstone_golem';
+const GIANT_SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
 const CARD = 'Shield Shove, Heavy Shieldbearer';
 const tell = ticksOf(enemyCardNumber(CARD, 'Tell', 'time_s'));
 const strike = ticksOf(enemyCardNumber(CARD, 'Strike', 'time_s'));
@@ -16,10 +17,31 @@ function ease(t: number) {
 
 export function shoveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== GOLEM || (item.form !== 'regular' && item.form !== 'helper') || item.card !== CARD ||
-    item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned | FLAG.open) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned | FLAG.open) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;
+  if (item.form === 'giant' && item.look === 'enemy_la4_giant_sandstone_golem' &&
+      item.card === GIANT_SHOVE && key === 'field-la4/' + GOLEM) {
+    // The giant's first warning can run longer. Brace for the whole
+    // committed cone, not the regular's shorter clip.
+    const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+    let reach: number;
+    if (item.state === 'tell') reach = -.085 * ease(t * 1.6);
+    else if (item.state === 'strike') reach = .19 - .045 * ease(t);
+    else if (item.state === 'recovery') reach = .145 * (1 - ease(t));
+    else return;
+    // Undo the sideways whole-body lean at the middle iron hoop of the
+    // 192×175 standing cut. Only the locked cone aims the shield; the
+    // lower edge of the bend leaves the heels on their original pixels.
+    const u = (148 / 192 - .5) * w, v = (87 / 175 - 1) * h;
+    const c = Math.cos(rot), s = Math.sin(rot), push = Math.abs(w) * reach;
+    return {
+      from: -.12 * h, to: -.5 * h,
+      dx: push * Math.cos(item.angle) + u * (1 - c) + v * s,
+      dy: push * Math.sin(item.angle) - 88 / 192 * Math.abs(w) - u * s - v * c,
+    };
+  }
+  if (item.look !== GOLEM || (item.form !== 'regular' && item.form !== 'helper') || item.card !== CARD) return;
   const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + GOLEM : 'field-la4/' + GOLEM;
   // Freeze pushes the end tick forward without restarting the wind-up.
   const left = item.until - sink.now;
