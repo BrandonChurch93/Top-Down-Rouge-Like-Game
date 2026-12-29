@@ -1,11 +1,49 @@
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { layItem } from '../../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
+import pack from '../../../public/assets/la2/pack.json';
 import { wardenAttack } from '../../../src/world/bodies/warden-attack';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordFixture, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordFixture, tick, ticks, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('stops a live rush at the gate but keeps the cloak until the roots catch it', ({ onTestFinished }) => {
+  const land = pack as unknown as PackJson;
+  hold(land);
+  onTestFinished(() => drop(land));
+  const f = lordFixture({ land: 2 });
+  const lord = enter(f), model = new SceneModel();
+  const key = f.ctx.ticks(f.data.number('lord_gate_key_every_s'));
+  const base = 'field-la2/enemy_la2_the_horned_warden';
+  function painted() {
+    model.tick(f.state, []);
+    const row = model.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === lord.id)!;
+    const { sink } = recorder(0, f.state.clock.tick);
+    const cuts: string[] = [];
+    sink.picture = name => { if (name.startsWith(base)) cuts.push(name); };
+    layItem(row, sink);
+    return cuts;
+  }
+  untilStep(f, 'strike', 'W1');
+  tick(f);
+  expect(hazards(f).some(h => h.phase === 'live')).toBe(true);
+  expect(painted()).toContain(base + '_strike');
+  toGate(f);
+  expect(hazards(f)).toHaveLength(0);
+  expect(painted()).toEqual([base]);
+  ticks(f, key);
+  expect(painted()).toEqual([base + '_phase2']);
+  untilStep(f, 'tell', 'W4');
+  expect(painted()).toContain(base + '_phase2_tell');
+  toGate(f);
+  ticks(f, key);
+  expect(painted()).toEqual([base + '_phase2']);
+  ticks(f, key);
+  expect(painted()).toEqual([base + '_phase3']);
+});
 
 it('seats the rack at the bent brow without rotating or mirroring the world offset again', () => {
   const look = 'enemy_la2_the_horned_warden';
