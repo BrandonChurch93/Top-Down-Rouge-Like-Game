@@ -65,6 +65,17 @@ const spokenWith = (back: string, file: LayoutFile): string[] => [HEAD, ...notic
 const spokenIn = (file: LayoutFile): string[] => spokenWith(words(BACK_KEY), file);
 
 describe('R119: the view of a land that did not load', () => {
+  it('distinguishes a missing Loadout menu from a land launch out of Loadout', () => {
+    const form = FILES[0]!.file;
+    const menu = plateView(form, 'loadout', 'loadout');
+    expect(everyElement(menu).map(({ el }) => said(el)).filter(Boolean)).toEqual([
+      words('menu.screen.refused_head'), words('menu.screen.refused_notice'), words(AGAIN_KEY), words(BACK_KEY),
+    ]);
+    expect(menu.elements.filter(el => el.control).map(el => el.control)).toEqual([TRY_AGAIN, BACK]);
+    expect(everyElement(plateView(form, 'loadout', null)).map(({ el }) => said(el)).filter(Boolean))
+      .toEqual(spokenWith(words(LEAD_KEYS.loadout), form));
+  });
+
   it('distinguishes a missing result from a new land request made on the same screen', () => {
     const form = FILES[0]!.file;
     for (const result of ['victory', 'defeat']) {

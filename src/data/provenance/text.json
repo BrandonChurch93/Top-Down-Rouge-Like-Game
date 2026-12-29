@@ -7502,6 +7502,28 @@
     ],
     "status": "PROPOSAL of Project Planner, Nov 30, 2026 (read with LR409)"
   },
+  "menu.screen.refused_head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Unavailable menu heading",
+    "line": 27,
+    "pick": "PICK: distinguish a missing screen from a failed land launch.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.screen.refused_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Unavailable menu notice",
+    "line": 28,
+    "pick": "PICK: describe an unavailable menu without naming the previous screen.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.settings.audio_master_pct.label": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

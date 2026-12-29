@@ -2609,6 +2609,8 @@
     "menu.save.retry": "Retry save",
     "menu.save.take_over": "Take over",
     "menu.save.unreadable": "This save is damaged and cannot be read. Export the code to keep what is left, or play without saving.",
+    "menu.screen.refused_head": "PLEASE RETRY",
+    "menu.screen.refused_notice": "This screen could not be loaded.",
     "menu.settings.audio_master_pct.label": "Master volume",
     "menu.settings.audio_music_pct.label": "Music volume",
     "menu.settings.audio_mute_background.label": "Mute in background",

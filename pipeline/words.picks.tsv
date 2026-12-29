@@ -24,3 +24,5 @@ run.result.purse	Purse: {amount} gold	Current wallet below the Victory award	PIC
 menu.save.export_scope	This code keeps campaign progress, but not an unfinished ride. To restore, open the gear on the title screen → Save → Import Save Code. Importing replaces the save on this device. Keep the code private.	Scope and privacy of the campaign code	PICK: explain what Export keeps and Import replaces (H8).
 run.result.refused_head	RIDE ENDED	Missing results heading	PICK: distinguish an ended ride from a failed start.
 run.result.refused_notice	The results could not be loaded.	Missing results notice	PICK: describe the missing screen without promising a save.
+menu.screen.refused_head	PLEASE RETRY	Unavailable menu heading	PICK: distinguish a missing screen from a failed land launch.
+menu.screen.refused_notice	This screen could not be loaded.	Unavailable menu notice	PICK: describe an unavailable menu without naming the previous screen.

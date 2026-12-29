@@ -173,6 +173,12 @@ export function plateElements(form: LayoutFile, from?: string, failedForm?: stri
   // result layout retries the presentation of an already finished ride.
   const result = failedForm === 'victory' || failedForm === 'defeat';
   const choice = failedForm === 'evolve_fuse_choice';
+  // A missing menu is not the destination of Back. Only a land launch
+  // returns to the named screen that requested it.
+  const copy = choice ? { head: 'run.chest.title', notice: 'run.pause.stalled', back: 'menu.remap.pause' }
+    : result ? { head: 'run.result.refused_head', notice: 'run.result.refused_notice', back: 'run.result.main_menu' }
+    : failedForm != null ? { head: 'menu.screen.refused_head', notice: 'menu.screen.refused_notice', back: PLATE_WORDS.back }
+    : { ...PLATE_WORDS, back: (from === undefined ? undefined : BACK_LEADS[from]) ?? PLATE_WORDS.back };
   const all = structuredClone(form.elements);
   const floor = all[0];
   const panel = all.find((el) => el.children !== undefined && el.children.some(worded));
@@ -181,13 +187,13 @@ export function plateElements(form: LayoutFile, from?: string, failedForm?: stri
   const [again, back, ...rest] = buttons;
   if (floor === undefined || floor.bleed !== true || panel === undefined || notice === undefined || again === undefined || back === undefined || panel.box === undefined) throw new Error(`The form "${PLATE_FORM.id}/${PLATE_FORM.moment}" is not a floor and a panel with a head, a notice and two buttons.`);
   const head = panel.children!.find(worded)!;
-  keyed(head, choice ? 'run.chest.title' : result ? 'run.result.refused_head' : PLATE_WORDS.head);
+  keyed(head, copy.head);
   headOnOneLine(head, panel, form);
   // What the form lays in its panel after the head, of pieces of its own: the rule.
   ruleUnderHead(panel.children!.slice(panel.children!.indexOf(head) + 1).find((el) => el.children !== undefined), head, form);
   keyed(again, PLATE_WORDS.again);
   again.control = TRY_AGAIN;
-  keyed(back, choice ? 'menu.remap.pause' : result ? 'run.result.main_menu' : (from === undefined ? undefined : BACK_LEADS[from]) ?? PLATE_WORDS.back);
+  keyed(back, copy.back);
   back.control = BACK;
   // The rows of the buttons not laid: the panel is shorter by them,
   const last = rest.at(-1);
@@ -196,8 +202,7 @@ export function plateElements(form: LayoutFile, from?: string, failedForm?: stri
   // and stays about its own middle, on the half unit the composed boxes stand on.
   const down = Math.round(freed) / HALF;
   for (const el of [panel, notice, again, back]) moved(el, down);
-  const message = choice ? 'run.pause.stalled' : result ? 'run.result.refused_notice' : PLATE_WORDS.notice;
-  return [floor, panel, ...noticeRows(notice, form, message), again, back];
+  return [floor, panel, ...noticeRows(notice, form, copy.notice), again, back];
 }
 
 /** The view, a screen of its own: the form's file with the view's elements and none of another screen. */

@@ -449,6 +449,8 @@ export type TextKey =
   | "menu.save.retry"
   | "menu.save.take_over"
   | "menu.save.unreadable"
+  | "menu.screen.refused_head"
+  | "menu.screen.refused_notice"
   | "menu.settings.audio_master_pct.label"
   | "menu.settings.audio_music_pct.label"
   | "menu.settings.audio_mute_background.label"
