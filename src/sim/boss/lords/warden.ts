@@ -224,6 +224,11 @@ function toFlanks(c: CardCtx): void {
   const near = dist(first.pos, places[0]!) <= dist(first.pos, places[1]!) ? 0 : 1;
   wolves.forEach((w, i) => {
     paceHelper(c, w, places[i % 2 === 0 ? near : 1 - near]!);
+    // The paused chase reports zero velocity. Give the regular wolf's
+    // facing and gait the actual step, including a stop at the flank.
+    w.vel.x = (w.pos.x - w.prev.x) * c.ctx.data.stepHz;
+    w.vel.y = (w.pos.y - w.prev.y) * c.ctx.data.stepHz;
+    if (w.vel.x || w.vel.y) delete w.facing;
   });
 }
 
