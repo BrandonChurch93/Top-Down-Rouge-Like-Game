@@ -1797,6 +1797,25 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       if (state && landBomb[state.meta.level.land]?.(state, it, asWorldSink(s))) return true;
     }
     if (state && broodBirth(asWorldItem(it), asWorldSink(s), state)) return true;
+    if (it.windPart && it.look === 'enemy_la8_shattered_idol') {
+      if (!s.part) return true;
+      // Bronze frame and gauntlets on the two 86×192 cuts. Clip in
+      // local rows so the locked Shell Snap bend moves both passes alike.
+      const grip: PictureSink = Object.create(s);
+      grip.add = () => {};
+      grip.shapeOf = undefined;
+      grip.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, add, cut, bend) => {
+        const strike = key.endsWith('/enemy_la8_shattered_idol_strike');
+        if (!strike && !key.endsWith('/enemy_la8_shattered_idol_tell')) return;
+        const a = x + w * ((strike ? 27 : 20) / 86 - .5);
+        const b = x + w * ((strike ? 82 : 85) / 86 - .5);
+        s.part?.(key, x, y, w, h, rot, tint, alpha, ax, ay, !!add,
+          Math.min(a, b), y - h * (1 - (strike ? 71 : 55) / 192),
+          Math.max(a, b), y - h * (1 - (strike ? 139 : 117) / 192), cut, bend);
+      };
+      painter(asWorldItem(it), asWorldSink(grip));
+      return true;
+    }
     if (it.windPart && it.look === 'enemy_la8_marble_acolyte') {
       if (!s.part) return true;
       // The notched sword and guard occupy the same rows in both 88×192
