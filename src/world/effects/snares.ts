@@ -172,11 +172,16 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     const iron = (y: number, high: number, alpha: number): void => {
       if (!(alpha > 0)) return;
       if (name === SNARE_FRAME || name === MAW_FRAME) {
-        sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, frame.ay, false);
+        // The Maw bites down toward its planted lower jaw. Keep the bottom
+        // edge at the same world Y through all three bites and the hold.
+        const ay = maw && high < 1 ? 1 - (1 - frame.ay) / high : frame.ay;
+        sink.picture(name, item.x, y, frame.wL * side * scale, frame.hL * high * scale, 0, WHITE, alpha, frame.ax, ay, false);
         return;
       }
       // Two painted iron rails with inward teeth when neither jaw cut stands.
       const rise = ironR * high;
+      // Match the lower edge of the resident rail (.52 offset + half its height).
+      if (maw) y += (.52 + .34 / 2) * (ironR - rise);
       for (const jaw of [-1, 1]) {
         const dir = name === 'fx-knife/knife' ? jaw : 1;
         sink.picture(name, item.x, y + jaw * .52 * rise, dir * 1.4 * ironR, .34 * rise, 0, WHITE, alpha, frame.ax, frame.ay, false);
