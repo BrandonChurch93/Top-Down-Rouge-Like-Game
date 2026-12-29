@@ -2335,7 +2335,9 @@ export class ScreenPainter {
     // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
     const cloth = art.wears?.startsWith('horse_cloth_') ? art.wears : undefined;
     const mount = (cloth || art.starter || art.stages || art.marshalCape) && art.address.match(/(?:^|\/)(?:picture\.)?((?:mount|mutation)_[a-z0-9_]+)\.webp$/)?.[1];
-    const painting = mount ? this.dressedMount(texture, mount, cloth, art.stages, art.starter, false, art.marshalCape) : texture;
+    const hartRider = cloth && art.fit === 'contain' && art.address.startsWith('assets/outfit/loadout/');
+    const painting = hartRider ? this.dressedMount(texture, 'hart-rider', cloth)
+      : mount ? this.dressedMount(texture, mount, cloth, art.stages, art.starter, false, art.marshalCape) : texture;
     const fitted = mount || (art.fit === 'contain' && art.address.startsWith('assets/outfit/loadout/'));
     const drawn = artSprite(painting, item.rect, art.fit === 'cover', art.anchor, fitted ? texture : undefined);
     drawn.label = art.address;

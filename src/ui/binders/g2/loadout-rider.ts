@@ -48,15 +48,32 @@ export const stageSeats: Record<string, [number, number, number]> = {
 // saddle below the glove, leaving the plume, cape and lance in their own ink.
 export function stallCloth(source: CanvasImageSource, width: number, height: number, mount: string, cloth: string): HTMLCanvasElement | null {
   const seat = seats[mount] ?? stageSeats[mount];
-  const weave = fitting(stageSeats[mount] ? 'mount_destrier' : mount, cloth)?.weave;
-  if (!seat || !weave || cloth === 'horse_cloth_crimson_sunbursts' || typeof document === 'undefined') return null;
+  const rider = mount === 'hart-rider';
+  const weave = fitting(rider ? 'mount_ninth' : stageSeats[mount] ? 'mount_destrier' : mount, cloth)?.weave;
+  if ((!seat && !rider) || !weave || cloth === 'horse_cloth_crimson_sunbursts' || typeof document === 'undefined') return null;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   ctx.drawImage(source, 0, 0);
-  const [x, y, leg] = seat;
+  // The rider overlay retains a sliver of the original saddlecloth behind
+  // the boot. Match that fabric on both facings without touching the cape.
+  if (rider) {
+    const patch = ctx.getImageData(0, 292, width, 50);
+    const pixels = patch.data;
+    const ground = parseInt(weave[0].slice(1), 16);
+    for (let i = 0; i < pixels.length; i += 4) {
+      const r = pixels[i]!, g = pixels[i + 1]!, b = pixels[i + 2]!;
+      if (r < 44 || r <= 2.1 * g || r <= 1.55 * b || b <= .63 * g) continue;
+      for (let channel = 0; channel < 3; channel++) {
+        pixels[i + channel] = ((ground >> ((2 - channel) * 8)) & 255) * r / 155;
+      }
+    }
+    ctx.putImageData(patch, 0, 292);
+    return canvas;
+  }
+  const [x, y, leg] = seat!;
   // Register the visible panels to the glove, in hundredths of a stirrup drop.
   // Centre of stock sun, width of embroidery, rise per unit across the hem,
   // radius of the old gold. The Gryphon exposes only its breast cloth.
@@ -83,6 +100,9 @@ export function stallCloth(source: CanvasImageSource, width: number, height: num
   for (let n = 0; n < sourceRed.length; n++) {
     const dx = n % image.width + left - x, dy = Math.floor(n / image.width);
     const drop = (top + dy - y) / leg;
+    // On the Hart the crimson cloak hangs almost to the croup. Follow the
+    // rising saddle seam rather than treating its trailing tip as fabric.
+    if (mount === 'mount_ninth' && top + dy < Math.max(157, 231 - .26 * (dx + x))) continue;
     // The cloak trails diagonally behind the rider; the breast strap
     // descends toward the front hem. Exclude the coat beyond both ends.
     if (dx < -1.01 * leg || dx > 0.66 * leg || dy < Math.max(-dx * 0.30 - leg * 0.17, dx * 0.8)) continue;
@@ -160,8 +180,10 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const mirror = preview.flip === 'h';
   const px = mirror ? mw - gx - 90 * ratio : gx - 150 * ratio;
   const cuts = dye && armour ? [body, armour + '-helm'] : [body];
+  const cloth = preview.wears ?? look['Horse Cloth'];
   elements.splice(index + 1, 0, ...cuts.map(id => ({
     name: 'worn rider ' + id,
+    ...(mount === 'mount_ninth' && id === body && cloth && cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: cloth } : {}),
     picture: 'art/cache/' + id + (mirror ? '-left' : '') + '.webp',
     fit: 'contain',
     box: [left + px * scale, top + (gy - 210 * ratio) * scale, 240 * ratio * scale, 380 * ratio * scale],
