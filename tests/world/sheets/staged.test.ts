@@ -436,6 +436,49 @@ describe('fresh Keep opening', () => {
     expect(source.resource.of).toBe(file);
   });
 
+  it('releases Resume after a silent context restore and retries the same GPU sheet on return', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    const sent: string[] = [];
+    const file = filesOf([captain])[0]!;
+    boot.card(sheet => {
+      if (fileOf(sheet) === file) sent.push((sheet as unknown as Sheet).source.resource!.of);
+    }, true);
+    expect(await boot.ask(level)).toBe(true);
+    const sheet = door.sheets(level).find(s => fileOf(s) === file)!;
+    const source = (sheet as unknown as Sheet).source;
+    const close = vi.fn();
+    source.resource = { of: file, close };
+    source.update = vi.fn();
+    await boot.begin(level);
+    expect(close).toHaveBeenCalledOnce();
+    const online = globalThis.fetch;
+    const stalled = vi.fn((_url: string, _options?: RequestInit) => new Promise<Response>(() => {}));
+    vi.stubGlobal('fetch', stalled);
+    vi.useFakeTimers();
+    try {
+      boot.lost();
+      const restored = boot.back();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(stalled.mock.calls[0]?.[0]).toBe(file);
+      expect(boot.returning()).toBe(true);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(boot.returning()).toBe(false);
+      expect(await restored).toBe(true);
+      expect(stalled.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+      expect(source.update).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      vi.stubGlobal('fetch', online);
+    }
+    boot.lost();
+    expect(await boot.back()).toBe(true);
+    expect(source.update).toHaveBeenCalledOnce();
+    expect(sent.at(-1)).toBe(file);
+    expect(door.sheets(level)).toContain(sheet);
+  });
+
   it('does not shorten a normal resume press or a repeated ride', async () => {
     const { door, requests, release } = await heldCaptain();
     let answered = false;
