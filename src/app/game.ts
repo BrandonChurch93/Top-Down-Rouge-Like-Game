@@ -486,9 +486,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       kit.menuPicture?.(portrait ? resumeSheet(portrait) : null, gear);
       pagedOn = id;
       pagedWord = pageRows(kit.register, id).join('\n');
-      // Local Loadout omits the Stable backdrop. Re-evaluate the menu kit
-      // on Back even when both screens have the same registered page rows.
-      if (import.meta.env.LOCAL_PLAY && id === 'loadout') pagedWord += '\nloadout';
+      // A starter purchase stays over Loadout. Keep its shorter menu hold
+      // through confirmation, then restore the full kit when leaving.
+      if (import.meta.env.LOCAL_PLAY && (id === 'loadout'
+          || (id === 'buy_confirm' && (core.view() as { over?: string } | undefined)?.over === 'loadout'))) pagedWord += '\nloadout';
     }
     return pagedWord;
   };
