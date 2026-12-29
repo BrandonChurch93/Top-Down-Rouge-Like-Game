@@ -1728,7 +1728,9 @@ export function createCore(options: CoreOptions): Core {
       loadout: { starter: String(asked.starter), mount: String(asked.mount) },
     };
     const bought = boughtOf(account());
-    return { level, loadout, firstRun: first, ...bought, loan: loanAt(level, bought.poolUnlocks) };
+    const start: RidePlan = { level, loadout, firstRun: false, ...bought, loan: loanAt(level, bought.poolUnlocks) };
+    start.firstRun = first;
+    return start;
   }
 
   /** Measure the current window at launch, including a turn made since the press. */
