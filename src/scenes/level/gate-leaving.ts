@@ -45,6 +45,7 @@
 // that the scene did not see at the tick before (a state it was not ticked with) is not shown.
 import { stepSeconds } from '../../sim/contract/index';
 import type { Bounds, Enemy, State } from '../../sim/contract/index';
+import { arenaBandL } from './kinds';
 
 /** A body near a bound, as it stood at a tick. */
 interface Place {
@@ -129,7 +130,10 @@ export class GateLeavers {
       facing: dx < 0 ? -1 : dx > 0 ? 1 : p.facing,
       speed: p.speed > 0 ? p.speed : runLs,
       state: p.state, stateSince: p.stateSince, fresh: true,
-      far: inside + p.radius, gone: 0, goneBefore: 0,
+      // The Citadel gate occupies the band outside the collision line.
+      // Clear its outer face before the Hellhound finishes fading.
+      far: inside + p.radius + (p.body === 'enemy_la6_ashen_tithe_rider' ? arenaBandL() : 0),
+      gone: 0, goneBefore: 0,
     });
   }
 

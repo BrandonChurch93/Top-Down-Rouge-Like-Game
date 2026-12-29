@@ -12,13 +12,18 @@ const hz = settingNumber('sim_step_hz');
 const walk = regularMovePoseRatePerS('Walk'), run = regularMovePoseRatePerS('Run');
 const slow = regularMovePoseRatePerS('Slow');
 
+export function titheExit(item: WorldItem): boolean {
+  return item.look === rider && item.state === 'gate' && (item.flags & FLAG.leaving) !== 0;
+}
+
 export function travelBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { look, state, form } = item;
   const hammer = look === forge && form === 'part';
   if (item.kind !== 'enemy' || (!hammer && form !== 'boss') || item.card ||
       item.deadAt !== undefined || item.pale !== undefined || item.glamour || sink.now === undefined ||
-      item.flags & (FLAG.stunned | FLAG.reduceMotion | FLAG.down | FLAG.leaving | FLAG.untargetable | FLAG.open)) return;
+      item.flags & (FLAG.stunned | FLAG.reduceMotion | FLAG.down | FLAG.untargetable | FLAG.open)) return;
+  if (item.flags & FLAG.leaving && !titheExit(item)) return;
   const suffix = look === forge ? (hammer ? '_hammer' : '_cannon') : '';
   if (key !== (item.picture === 2 ? 'field-la6-dread/' : 'field-la6/') + look + suffix) return;
 
@@ -46,7 +51,7 @@ export function travelBendLA6(item: WorldItem, sink: WorldSink, key: string,
   }
   if (item.pose || !((item.speed ?? 0) > 0)) return;
   // Spilled is a moving rest. The hound and loaded saddle also keep
-  // bounding after the gate opens, until the actual escape beat.
+  // bounding after the gate opens, through the threshold fade.
   const riding = look === rider && (state === 'run' || state === 'spilled' || state === 'gate');
   if (state !== 'rest' && !(look === stone && state === 'approach') &&
       !riding && !(look === marshal && state === 'back')) return;
