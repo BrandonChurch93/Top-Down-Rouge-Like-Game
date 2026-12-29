@@ -1,6 +1,7 @@
 // I1: the returning Title keeps Main beside a usable ride's primary Resume.
 import rules from '../../data/ui/rules.json';
-import type { Binder } from '../bind';
+import { byKey, type Binder } from '../bind';
+import { words } from '../words';
 import type { Step } from '../road';
 import type { Kept } from './g2/account';
 import { hasRun } from './g2/account';
@@ -15,6 +16,7 @@ export const screens = ['title'] as const;
 /** What the Title reads of the account. */
 export interface TitleView {
   menuCaps?: MenuCaps;
+  recovery?: 'retry' | 'load';
   /** A fresh profile: no ride was ever begun. It is offered RIDE; a returning one MAIN MENU (I1). */
   fresh: boolean;
   /** Whether a ride is saved. */
@@ -54,6 +56,11 @@ const canResume = (view: TitleView) => !view.fresh && view.run && view.trouble !
 
 export const bind: Binder = pointed((elements, ctx) => {
   const view = ctx.view as TitleView | undefined;
+  if (view?.recovery) {
+    // Keep the warning key so the changed-save banner can still swap its buttons.
+    const hint = words(view.recovery === 'load' ? 'menu.save.export_before_load' : 'menu.save.export_then_retry');
+    for (const line of byKey(elements, 'menu.save.cannot_save')) line.text = hint;
+  }
   if (view?.menuCaps) menuLegend(elements, view.menuCaps, ctx.file.text_scale, true);
   if (!view || !canResume(view)) return;
   const main = elements.find(el => el.text_key === MAIN_MENU);

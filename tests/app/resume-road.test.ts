@@ -336,6 +336,48 @@ describe('OWED O1360, G6 l.103, l.112, J23 l.229: Save and leave', () => {
     expect(at.core.screen().id).toBe('main_menu');
   });
 
+  it('lets Cancel leave a stalled checkpoint behind without a late success navigating away from Pause', async () => {
+    const at = await page();
+    const state = await paused(at);
+    const write = at.door.write;
+    let release!: () => void;
+    const blocked = new Promise<void>(resolve => { release = resolve; });
+    let started!: () => void;
+    const writing = new Promise<void>(resolve => { started = resolve; });
+    at.door.write = async (key, value) => {
+      started();
+      await blocked;
+      await write(key, value);
+    };
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(100);
+    try {
+      at.core.act(LEAVE);
+      at.core.step();
+      expect(at.core.act(SAVE_AND_LEAVE)).toBe('screen');
+      await writing;
+      expect(at.core.act(LEAVE_CANCEL)).toBe('none');
+      clock.mockReturnValue(5_101);
+      at.core.setControllerLost(true);
+      expect(at.core.act('back')).toBe('screen');
+      expect(at.core.screen().id).toBe('leave_prompt');
+      expect(at.core.act(END)).toBe('none');
+      expect(at.core.act(SAVE_AND_LEAVE)).toBe('none');
+      expect(at.core.act(LEAVE_CANCEL)).toBe('input');
+      at.core.step();
+      expect(at.core.screen().id).toBe('pause');
+    } finally {
+      clock.mockRestore();
+      release();
+    }
+    await settled(at.saves);
+    at.core.step();
+    expect(at.core.screen().id).toBe('pause');
+    expect(at.core.state()!.clock.tick).toBe(state.clock.tick);
+    expect(at.saves.account().receipts).toEqual({});
+    await saveAndLeave(at);
+    expect(at.core.screen().id).toBe('main_menu');
+  });
+
   it('a ride that is not the profile\'s (a page with no save) shows Save and leave dim and takes no press on it, as before', () => {
     const core = createCore({ window: windowOf('wide'), seed: SEED, modules: withGold });
     core.act(RIDE);

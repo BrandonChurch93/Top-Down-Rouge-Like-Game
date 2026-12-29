@@ -22,6 +22,22 @@ import { bigTimes, bossChargePoseRate, codeMotionOfBig, kitOfLand, landOf, partK
  */
 const FILE_MS = 60_000;
 const body = ogreBody();
+it('keeps the wall stun visible over the reeling helm between impact and the bowed pose', () => {
+  const stun = body.clips.own!.wallStun!.clip;
+  const paint = bigPainter(body, () => ({ wL: 1, hL: 1, ax: .5, ay: 1 }));
+  const wings = (now: number, flags = 0) => {
+    const xs: number[] = [];
+    paint({ id: 1, state: 'wallStun', until: stun.ticks, x: 0, y: 0, size: body.radiusL, facing: 1, flags } as WorldItem,
+      { now, picture: (key: string, x: number) => { if (key === 'fx-steel/dust-1') xs.push(x); } } as WorldSink);
+    return xs;
+  };
+  const reel = Math.floor(stun.starts[2]! * .75);
+  expect(wings(reel)).toHaveLength(6);
+  expect(Math.max(...wings(reel))).toBeLessThan(0);
+  expect(wings(reel + 1)).not.toEqual(wings(reel));
+  expect(wings(reel, FLAG.reduceMotion)).toEqual(wings(reel + 1, FLAG.reduceMotion));
+  expect(wings(stun.ticks - 1)).toEqual([]);
+});
 const clips = body.clips;
 const times = clips.times;
 const motion = codeMotionOfBig();
