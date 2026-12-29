@@ -13,7 +13,7 @@
 // (one angle a side cut, in the order of the cuts, emptied at each attack's start): it is part of the state,
 // so of its hash. Held by tests/sim/weapons/facing_step.test.ts.
 import { proseNumber } from '../../data/index';
-import type { AnyShape, Json } from '../contract/index';
+import type { AnyShape, Json, JsonObject } from '../contract/index';
 import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
@@ -36,25 +36,44 @@ const CUTS = [
   ['w_greatsword_cut3_hit_from_s', 'w_greatsword_cut3_hit_to_s'],
 ] as const;
 
+interface Swing extends JsonObject {
+  circle: boolean;
+  scale: number;
+  radius: number;
+  arc: number;
+  damage: number;
+  gain: number;
+  bleed: number;
+}
+
+// Collect can retime the next attack, but cannot add Oath's third cut to
+// a pair already under way. Each side still aims on its own wind-up.
+function swingAtLaunch(f: Fire, cooldown: number): Swing {
+  const circle = rowFlag(f, 'circle_cut');
+  const endS = circle ? proseNumber('w_greatsword_cut3_end_s') : num('w_greatsword_anim_s');
+  return {
+    circle, scale: animScale(periodS(f, cooldown), endS),
+    radius: radial(f, row(f, 'radius_L')), arc: row(f, 'arc_deg') * DEG,
+    damage: row(f, 'damage'), gain: f.d.damageMult, bleed: row(f, 'bleed_s'),
+  };
+}
+
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   const sideCuts = num('w_greatsword_cuts');
-  const circle = rowFlag(f, 'circle_cut');
   if (cycle(f, cooldown)) {
+    f.own['swing'] = swingAtLaunch(f, cooldown);
     f.own['side'] = [];
     f.own['circle'] = [];
     f.own['faced'] = [];
   }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
-  // The attack's end: the authored end for the side cuts; the circle's own end when it follows (l.124).
-  const endS = circle ? proseNumber('w_greatsword_cut3_end_s') : num('w_greatsword_anim_s');
-  const scale = animScale(periodS(f, cooldown), endS);
+  const { circle, scale, radius, arc, damage, gain, bleed } =
+    (f.own['swing'] as Swing | undefined) ?? swingAtLaunch(f, cooldown);
+  if (!circle && f.evolved) f = { ...f, sourceForm: 'base' };
   const at = f.state.rider.pos;
-  const radius = radial(f, row(f, 'radius_L'));
-  const arc = row(f, 'arc_deg') * DEG;
   const over = (num('w_greatsword_overlap_deg') * DEG) / 2;
-  const damage = row(f, 'damage');
   const side = ownList<number>(f.own, 'side');
   const round = ownList<number>(f.own, 'circle');
   const faced = ownList<number>(f.own, 'faced');
@@ -109,8 +128,8 @@ function tick(f: Fire): void {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
       taken.push(e.id);
       // For a guard: a cut made from the knight's place, direct, no pierce.
-      const result = hit(f, e, damage, { from: at });
-      addBleed(f, e, result.basis, row(f, 'bleed_s'), num('w_greatsword_bleed_stacks_per_hit'));
+      const result = hit(f, e, damage, { from: at, gain });
+      addBleed(f, e, result.basis, bleed, num('w_greatsword_bleed_stacks_per_hit'));
     }
   }
   f.own['side'] = side as Json;
