@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import type { RunnerOwn } from '../sim/boss/runner';
 import type { CutLooseOwn } from '../sim/boss/runner-la5';
 import type { State } from '../sim/contract/index';
@@ -24,15 +25,17 @@ export function cutLooseOf(state: State, id: number, alpha = 0): CutLoosePose | 
   }
 }
 
-// The two wolves are baked into every field cut. After the slash keep the
-// painted raider above the harness line, then seat him on short iron runners.
+// Both wolves are baked into every field cut. Keep the painted cargo
+// behind the traces; a sink without clipping gets the simple runners.
 export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePose | undefined },
   sink: WorldSink, key: string, w: number, h: number, tint: number, alpha: number): boolean {
   const pose = item.cutLoose;
   if (!pose || item.deadAt !== undefined || item.state === 'dying') return false;
   const { x, y } = item;
   const still = (item.flags & FLAG.reduceMotion) !== 0;
-  const base = key.replace(/_(tell|strike)$/, '');
+  // The field selector already chose the open pose for the stall. The
+  // unhitched raider is cut from its sibling strike, never "_open_strike".
+  const base = key.replace(/_(tell|strike|open)$/, '');
   const face = Math.sign(w);
   const ink = 0x211e24, oak = 0x80523a, steel = 0x8c999e, ice = 0xe1f6fa;
   function bar(u: number, v: number, width: number, height: number, rot: number, rgb: number) {
@@ -59,6 +62,28 @@ export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePo
   const skid = stall && !still ? Math.max(0, 1 - pose.t * 5) : 0;
   const strike = stall || item.state === 'strike';
   const frame = strike ? '_strike' : item.state === 'tell' ? '_tell' : '';
+  const clip = sink as WorldSink & Pick<PictureSink, 'part'>;
+  if (clip.part) {
+    // Source pixels on the 320 x 212 rig. Step around the first wolf's
+    // shoulders below the reins, keeping the iron runner under the chest.
+    const ax = .29, ay = .76;
+    const angle = face * skid * .13;
+    for (const [top, bottom, end] of [[0, 96, 197], [96, 114, 173], [114, 133, 142], [133, 165, 120]] as const) {
+      const rear = x - ax * w, front = x + (end / 320 - ax) * w;
+      clip.part(base + frame, x, y, w, h, angle, tint, alpha, ax, ay, false,
+        Math.min(rear, front), y + (top / 212 - ay) * h,
+        Math.max(rear, front), y + (bottom / 212 - ay) * h);
+    }
+    if (stall) for (const side of [-1, 1]) bar(.3, -.32 + side * .07, .16, .028, side * .64, 0xeab780);
+    if (!frame) {
+      // Plant the pole from the glove on the standing cut (88, 52).
+      const a = 1.57 + .38 * stroke;
+      const dx = .55 * Math.cos(a) * h / Math.abs(w), dy = .55 * Math.sin(a);
+      bar(-.015 + dx / 2, -.515 + dy / 2, .57, .048, a, ink);
+      bar(-.015 + dx / 2, -.515 + dy / 2, .55, .023, a, 0xd79e65);
+    }
+    return true;
+  }
   sink.picture(base + frame, x, y + h * .12, w, h, face * skid * .13, tint, alpha, .43, 1, false, .62);
   for (const v of [-.15, -.065]) {
     bar(0, v, 1.04, .065, 0, ink);

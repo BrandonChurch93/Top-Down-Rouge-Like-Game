@@ -1,12 +1,20 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { drop, hold, type PackJson, frameInfo } from '../../src/world/sheets/pack';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
 import { SceneModel } from '../../src/scenes/level/model';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { cutLoose } from '../../src/sim/boss/runner-la5';
-import { cutLooseOf, paintCutLoose } from '../../src/world/cut-loose';
+import { cutLooseOf } from '../../src/world/cut-loose';
 import { roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { recorder } from './marks/raster';
 
 it('keeps the team through the last release tick, then cuts it out for the stall and walk', () => {
+  for (const name of ['common', 'la5']) {
+    const pack: PackJson = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8'));
+    hold(pack);
+    onTestFinished(() => drop(pack));
+  }
   const f = roleFixture(frame => runner(frame, [cutLoose()]), 'Runner', false, 5);
   f.answer = () => true;
   const model = new SceneModel();
@@ -20,7 +28,15 @@ it('keeps the team through the last release tick, then cuts it out for the stall
       frame = name;
       crop = foot ?? 0;
     };
-    expect(paintCutLoose({ ...row, cutLoose: pose() }, sink, 'field-la5/' + row.look, 2.4, 1.6, 0xffffff, 1)).toBe(true);
+    fieldPainter(row.look)!(row, sink);
+    expect(frameInfo(frame), frame).toBeTruthy();
+    if (crop) {
+      const strips: string[] = [];
+      const clipped = { ...sink, picture() {}, part(name: string) { strips.push(name); } };
+      fieldPainter(row.look)!(row, clipped);
+      expect(strips.length).toBeGreaterThan(0);
+      expect(strips.every(name => name === frame)).toBe(true);
+    }
     return { frame, crop, ring: parts.some(p => p.shape === 'sector') };
   }
   until(f, () => runnerOwn(f.fight).phase !== 'start', 'chase');
