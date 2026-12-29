@@ -5,7 +5,7 @@ import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/number
 import { cardOf, widths } from '../../../src/world/marks/paint';
 import { laneFrame } from '../../../src/world/marks/shapes';
 import { rootsTell } from '../../../src/world/marks/tell-roots';
-import { enter, lordFixture, rideRound, toPhase } from '../../sim/boss/lords/helpers';
+import { enter, lordFixture, rideRound, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { outline, recorder } from './raster';
 
@@ -30,6 +30,33 @@ function tell(code: 'W3' | 'W5') {
   expect(draw(.8, REDUCE_MOTION_BIT)).toEqual(draw(.5));
   return { card, draw, mark };
 }
+
+it('W3 spokes keep closing at the lock until the roots actually breach', () => {
+  const f = lordFixture({ land: 2 });
+  enter(f);
+  toTell(f, 'W3', () => rideRound(f, 4, 0));
+  const model = new SceneModel();
+  function read() {
+    model.tick(f.state, []);
+    return model.list(f.state, 0).find(i => i.kind === 'hazard' && i.card === 'W3' && !i.edges && !i.line)!;
+  }
+  const { x, y, size } = read();
+  rideRound(f, 4, Math.PI);
+  untilStep(f, 'strike', 'W3');
+  let mark = read();
+  expect(mark.form).toBe('tell');
+  while (mark.form === 'tell') {
+    expect(mark).toMatchObject({ x, y, size });
+    expect(mark.t).toBeLessThan(1);
+    const progress = mark.t;
+    tick(f);
+    mark = read();
+    if (mark.form === 'tell') expect(mark.t).toBeGreaterThan(progress);
+  }
+  expect(mark).toMatchObject({ x, y, size, form: 'live', liveAt: f.state.clock.tick, endAt: f.state.clock.tick + 1 });
+  tick(f);
+  expect(read()).toBeUndefined();
+});
 
 it('W3 roots spiral inward from fixed anchors inside the landing ring', () => {
   const { card, draw } = tell('W3');

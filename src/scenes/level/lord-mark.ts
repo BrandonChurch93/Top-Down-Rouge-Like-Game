@@ -5,6 +5,7 @@ import { isWholeLine } from './footprint';
 import { edictClock } from './three-edicts';
 import type { DrawItem } from './kinds';
 
+const rootBreach = ticksOf(enemyCardNumber('W3. Root Snare, The Horned Warden', 'Keys', 'time_s'));
 const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
 const glasses = 'D6. The Two Sand Glasses, Pharaoh of Dust';
@@ -87,6 +88,16 @@ function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
 /** Read the same locked parts used by each strike. Never change the saved fight. */
 export function setLordMark(it: DrawItem, h: Hazard, now?: number, firstSeen?: number): void {
   it.lordMark = true;
+  // The wrist starts turning before the roots break the soil. Close the
+  // spiral on the single damaging tick, not at the start of the twist.
+  if (h.card === 'W3' && h.attack === 'Root Snare' && h.shape.kind === 'circle') {
+    it.liveAt = h.liveAt + rootBreach;
+    it.endAt = it.liveAt + 1;
+    const from = h.tellAt ?? firstSeen;
+    if (h.phase === 'tell' && now !== undefined && from !== undefined && from < it.liveAt) {
+      it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+    }
+  }
   if (h.card === 'B3' && h.shape.kind === 'circle') breathClock(it, h, now, h.tellAt ?? firstSeen);
   // Wrist drop and staff tap start the motions, not the damage. Finish
   // the spokes and glass seams at contact. Keep F5's extended endAt
