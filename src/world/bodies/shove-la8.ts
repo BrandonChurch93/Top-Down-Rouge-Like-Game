@@ -4,6 +4,25 @@ import { gaitOf } from './pace-clock';
 
 const ease = (t: number) => t*t*(3-2*t);
 
+// Static substitute for the absent tell. Draw the star plate across
+// the ribs, keeping the halberd and both greaves on their original pixels.
+function loadedPlate(w: number, h: number, rot: number): PictureBend {
+  const c = Math.cos(rot), s = Math.sin(rot), unit = Math.abs(w)/141;
+  const points = [];
+  for (const y of [0, 43, 74, 112, 151, 168, 180, 192]) {
+    const rim = y < 112 ? 79 : y === 112 ? 86 : 96;
+    for (const x of [0, 46, rim, 109, 141]) {
+      const plate = x >= rim && y >= 74 && y <= 168;
+      const px = (x-70.5 - (plate ? 21 : 0))*w/141;
+      const py = (y-192 - (plate ? 12 : 0))*unit;
+      // Undo even the reduced generic lean and squash throughout the hold.
+      points.push({ u: x/141, v: y/192,
+        du: (px*c + py*s)/w - (x-70.5)/141, dv: (py*c - px*s)/h - (y-192)/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 5, points } };
+}
+
 // The standing cut guards the ribs. Let the star plate hang outside the
 // front boot until R3; a counter jars the shoulder without raising guard.
 function loweredPlate(item: WorldItem, now: number, t: number): PictureBend {
@@ -47,10 +66,14 @@ export function shoveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   if ((!braced && item.card !== 'Shield Shove, Heavy Shieldbearer') || (!tell && item.state !== 'strike') ||
       (!standing && !key.endsWith('/enemy_la8_marble_praetor' + (tell ? '_tell' : '_strike'))) ||
       item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
-      (!braced && item.flags & FLAG.reduceMotion) ||
       item.stateSince === undefined || item.until === undefined) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
+  if (!braced && item.flags & FLAG.reduceMotion) {
+    if (standing && tell && !item.glamour && !(item.flags & FLAG.untargetable) && w && h)
+      return loadedPlate(w, h, rot);
+    return;
+  }
   const t = item.flags & FLAG.reduceMotion ? .8 : (now-item.stateSince)/(item.until-item.stateSince);
 
   // Lower the top edge, load the back heel, then hold across the chest.
