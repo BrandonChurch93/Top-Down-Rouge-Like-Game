@@ -28,7 +28,7 @@ export interface Kept {
   ranks: Readonly<Account['ranks']>;
   purchases: Readonly<Account['purchases']>;
   /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */
-  receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id' | 'evidence'>>>>;
+  receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id' | 'evidence' | 'route'>>>>;
   /** How many rides the profile has begun. */
   rides: Account['rides'];
   /** Last ride begun, including a replay parked before it earned a receipt. */
