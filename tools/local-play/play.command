@@ -61,7 +61,10 @@ unless ($server) {
     my $running = running_copy();
     die "Cannot open $host. Leave unrelated programs alone. Try again when the address is free.\n"
         unless defined $running;
-    die "Another copy of Dusk Knight is running. In the old game, pause and choose Leave, then Save and Leave.\n"
+    die "Another copy of Dusk Knight is running. Return to the old tab.\n"
+      . "If saving works, pause any ride and choose Leave, then Save and Leave.\n"
+      . "If saving is blocked, finish the ride if possible. Choose Export code and keep the .txt file or full code before closing.\n"
+      . "Backups do not include unfinished rides.\n"
       . "Close its tab and press Control-C in its launcher Terminal. Then open this launcher again in the same browser profile.\n"
         unless $running eq $copy;
     print "Dusk Knight is already running. Keep the original Terminal window open.\n";
@@ -126,7 +129,9 @@ sub response {
         # An old tab can ask for many layouts from the previous build at once.
         if (!$update_notice && $path =~ m{\A/assets/map_[\w-]+\.js\z}) {
             $update_notice = 1;
-            print "Updated Dusk Knight with an old tab open? Save and Leave any active ride first.\n"
+            print "Updated Dusk Knight with an old tab open? If saving works, Save and Leave any active ride first.\n"
+                . "If saving is blocked, return to the old tab and choose Export progress on the update notice or Export code on the save warning.\n"
+                . "Check that you have the .txt file or full code before reloading. Backups do not include unfinished rides.\n"
                 . "Close duplicate game tabs, then reload the old tab (Command-R) and choose Resume for a saved ride.\n";
         }
         return;

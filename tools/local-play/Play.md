@@ -46,6 +46,7 @@ Short, one-time cues also use Music volume: `S019` boss beaten, `S022` lord beat
 ## If the game won’t open
 
 - If Terminal can’t load Game/index.html or a script in Game/assets, extract the entire ZIP into a new folder. Don’t merge it with an older copy. Run Play Dusk Knight.command next to the newly extracted Game folder.
-- If another copy is running, pause any active ride in the old tab and choose Leave, then Save and Leave. Close that tab, press Control-C in the old launcher’s Terminal window, then double-click the new launcher.
-- If you already switched launchers with the old tab open, Try Again may still ask for the old files. Save and Leave any active ride before reloading. Close any duplicate game tab, keep the new launcher running, then press Command-R in the old tab and choose Resume for a saved ride. Don’t clear browser data.
+- If saving is blocked during an update, keep the old tab open. Choose Cancel if asked to discard progress, then Dismiss to return to the game. Finish your ride if possible. Choose Export progress on the update notice or Export code on the save warning. Verify you have the .txt file or full code before closing or reloading. Neither keeps an unfinished ride.
+- If another copy is running, return to the old tab. If saving works, pause any active ride and choose Leave, then Save and Leave. Once your progress is safe, close that tab, press Control-C in the old launcher’s Terminal window, then double-click the new launcher.
+- If you already switched launchers, Try Again may still ask for the old files. Once you’ve saved or backed up, close any duplicate game tab, keep the new launcher running, then press Command-R in the old tab. Choose Resume for a saved ride or restore your campaign backup as described above. Don’t clear browser data.
 - If the address is busy, leave unrelated programs alone. Wait for the address to become available rather than changing the port, which would hide your saves.

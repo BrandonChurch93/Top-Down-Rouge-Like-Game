@@ -53,11 +53,16 @@ it('follows revealed Pyre Nova through Hourglass and back without offering an un
   }
   follow('tile_pyre_nova');
   const shown = () => composed(core).items.flatMap(i => i.kind === 'text' ? [i.text] : []);
+  const origin = words('menu.codex.found_where', { land: 'Borderland Keep', level: '5' });
+  expect(shown()).toContain(origin);
+  expect(composed(core, { detail: composed(core).scrolls.find(s => s.name === 'detail')!.over }).items)
+    .toContainEqual(expect.objectContaining({ text: words('menu.codex.found_where', { land: 'Borderland Keep', level: '8' }) }));
   expect(shown()).toContain(words('menu.codex.found_on_sale'));
   expect(composed(core).controls.some(c => c.id === 'tile_fuse_frostfire_maelstrom_link_3' && c.enabled)).toBe(false);
   follow('tile_evolve_pyre_nova_link_2');
   expect(core.view()).toMatchObject({ chosen: 'relic_hourglass' });
   expect(shown()).toContain('Pick this relic when offered at Level Up.');
+  expect(shown()).not.toContain(origin);
   expect(shown()).not.toContain(words('menu.codex.found_on_sale'));
   const detail = composed(core).scrolls.find(s => s.name === 'detail')!;
   const text = composed(core, { detail: detail.over }).items.flatMap(i => i.kind === 'text' ? [i.text] : []);
@@ -67,7 +72,8 @@ it('follows revealed Pyre Nova through Hourglass and back without offering an un
     expect(text[text.indexOf(recipe) + 1]).toBe(words('menu.codex.rank_note'));
   }
   follow('tile_evolve_pyre_nova_link_1');
-  expect(core.view()).toMatchObject({ chosen: 'pyre_nova', bought: [] });
+  expect(core.view()).toMatchObject({ chosen: 'pyre_nova', section: 'weapon', bought: [] });
+  expect(shown()).toContain(origin);
   expect(shown()).toContain(words('menu.codex.found_on_sale'));
 });
 
