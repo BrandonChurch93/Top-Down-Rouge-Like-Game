@@ -636,6 +636,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
+  // Forge scenery shares the over/menu hold, including Defeat and Retry.
+  // Keep the actual controls mandatory and driven captures complete.
+  const forgeArt = new Set(behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => key.startsWith('art.forge.'))
+    .map(([, part]) => addressOf(part.file)) : []);
   // The Defeat knights and Victory pennant share the over/menus hold,
   // even on Retry or Next Level. Request them without serializing live
   // controls behind them. Driven captures still wait for the whole kit.
@@ -695,6 +700,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (going !== undefined) return going;
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
+      if (forgeArt.has(address) && (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address))) {
+        void from.unload(address).catch(() => undefined);
+        return;
+      }
       // A preview may already have let the player leave the menu.
       if (address === groundAddress && preview && ((at !== null && at !== MENUS) || family() !== opening)) {
         void from.unload(address).catch(() => undefined);
@@ -714,7 +723,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { toCard?.(texture); } catch { /* resent on restoration */ }
       }
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
-    let shown = comes;
+    // The request still owns its slot until completion and stamps the
+    // picture normally. Neither the shared hold nor short() needs to join it.
+    let shown = forgeArt.has(address) ? Promise.resolve() : comes;
     if (opening && address === groundAddress && pageTold === 'title' && !retrying.has(address)) {
       // Join the same first usable picture from take(), short() and hold().
       // A failed decode never counts as a painted ground.
@@ -889,6 +900,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     if (io === null) return [];
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
+      && !forgeArt.has(address)
       && !(address === groundAddress && preview && coming.has(address))
       && !((pageTold === 'defeat' || pageTold === 'victory') && optionalResultArt.has(address)));
   };
