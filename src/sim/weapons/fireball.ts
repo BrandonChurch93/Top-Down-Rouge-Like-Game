@@ -74,9 +74,13 @@ export function finishFireball(f: Fire): void {
   if (!pending.blasts.length) delete f.own['pendingFireball'];
 }
 
-function finishBlasts(f: Fire, blasts: Sent[]): Sent[] {
+function finishBlasts(current: Fire, blasts: Sent[]): Sent[] {
   let landed = false;
   for (const b of blasts) {
+    // Collect can change the slot mid-lob. Keep both the flying shape and its landing on the cast's form.
+    const form = b['castForm'];
+    const f: Fire = (form === 'base' || form === 'evolved') && form !== (current.sourceForm ?? current.slot.form)
+      ? { ...current, sourceForm: form } : current;
     // For the scene (contract 3, W1): the blast's circle, a tell while the ball is in the air, live while it hits.
     show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
     if (f.now < b.from) continue;
@@ -100,7 +104,7 @@ function finishBlasts(f: Fire, blasts: Sent[]): Sent[] {
       if (b.burn) addBurn(f, e, result.basis);
     }
   }
-  return blasts.filter((b) => f.now + 1 < b.to);
+  return blasts.filter((b) => current.now + 1 < b.to);
 }
 
 /**
@@ -182,6 +186,9 @@ type Sent = Blast & { radius: number; damage: number; gain: number; push: number
  * The chance of a critical hit is read on the tick of the hit, as before (PICK L4 of longbow.ts).
  */
 function sent(f: Fire, b: Blast, radius: number, damage: number, pushL: number, burn: boolean): Sent {
-  if (b['gain'] === undefined) Object.assign(b, { radius, damage, gain: f.d.damageMult, push: pushL, burn });
+  if (b['gain'] === undefined) {
+    Object.assign(b, { radius, damage, gain: f.d.damageMult, push: pushL, burn });
+    if (f.id === 'fireball') b['castForm'] = f.slot.form;
+  }
   return b as Sent;
 }
