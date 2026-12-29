@@ -5,11 +5,58 @@ import { layItem } from '../../../src/scenes/level/table';
 import { enemies } from '../../../src/sim/enemies/index';
 import { rider } from '../../../src/sim/rider/index';
 import { bodyLines } from '../../../src/world/bodies/index';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { register, unregister } from '../../../src/world/index';
 import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
 import type { WorldSink } from '../../../src/contracts/world';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+it('draws the broken Caller clutching its chest, dimming its tilted halo, then knitting the staff', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.10');
+    const { state, ctx } = bed;
+    rider.init(state, ctx);
+    const look = 'enemy_la8_chime_caller';
+    const caller = bed.put(look, 'namedElite', { x: 4, y: 0 });
+    for (let i = 0; i < 300 && !caller.act; i++) bed.step();
+    const staff = state.enemies.find(e => e.parent === caller.id)!;
+    const arc = state.hazards.find(h => h.ownerId === caller.id)!;
+    bed.step(arc.liveAt - state.clock.tick - 1);
+    enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.hp,
+      weapon: state.meta.start.loadout.starter, crit: false });
+    const model = new SceneModel(), paint = fieldPainter(look)!;
+    const span = caller.act!.until - state.clock.tick;
+    function draw() {
+      model.tick(state, ctx.takeEvents());
+      const items = model.list(state, 1);
+      expect(items.some(o => o.kind === 'hazard' && o.id === arc.id)).toBe(false);
+      const body = items.find(o => o.kind === 'enemy' && o.id === caller.id)!;
+      const { sink } = recorder(.01, state.clock.tick);
+      const layers: string[] = [];
+      const pictures: Parameters<WorldSink['picture']>[] = [];
+      sink.picture = (...p) => { pictures.push(p); };
+      paint(body, Object.assign(sink, { part(key: string) { layers.push(key); } }));
+      const key = 'field-la8/'+look+'_strike';
+      return { pins: pictures.find(p => p[0] === key)?.[12]?.pins?.points,
+        dim: layers.includes(key), knit: layers.includes('field-la8/chime_staff') };
+    }
+    draw();
+    bed.step(Math.floor(span/6));
+    const recoil = draw();
+    expect(recoil.pins?.some(p => p.v > .45 && p.du > .03 && p.dv < -.03)).toBe(true);
+    expect(recoil.knit).toBe(false);
+    bed.step(Math.floor(span/3));
+    const silent = draw();
+    expect(silent.pins?.some(p => p.v < .3 && p.dv > .02)).toBe(true);
+    expect(silent.dim).toBe(true);
+    expect(silent.knit).toBe(false);
+    bed.step(Math.floor(span/3));
+    expect(draw().knit).toBe(true);
+  } finally { drop(pack); }
+});
 
 it('keeps the veteran bell on the only breakable staff through the echo and out of the broken hand', () => {
   const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;

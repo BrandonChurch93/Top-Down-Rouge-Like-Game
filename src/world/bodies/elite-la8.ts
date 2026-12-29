@@ -170,6 +170,26 @@ export function chimeReforming(it: WorldItem): boolean {
     it.chimeBroken === true && it.deadAt === undefined && !(it.flags & FLAG.leaving);
 }
 
+// On the empty 320×309 cut the right glove is below the breastplate
+// and the halo pivots behind the helm. Return the glove to its socket
+// before the replacement staff starts growing there in the last third.
+export function brokenChimePose(t: number, quiet: boolean, bend?: PictureBend): PictureBend {
+  const hand = quiet ? 0 : Math.min(1, t*8, Math.max(0, 4-6*t));
+  const tilt = quiet ? .28 : .34*Math.max(0, Math.min(1, 6*t-1, 3-3*t));
+  const c = Math.cos(tilt)-1, s = Math.sin(tilt);
+  const points = [];
+  for (const y of [0, 49, 86, 121, 163, 202, 309]) {
+    for (const x of [0, 94, 127, 143, 163, 199, 232, 320]) {
+      const halo = y >= 49 && y <= 86 && x >= 127 && x <= 199;
+      const glove = y === 163 && (x === 127 || x === 143);
+      const dx = halo ? c*(x-163)-s*(y-86) : glove ? 13*hand : 0;
+      const dy = halo ? s*(x-163)+c*(y-86) : glove ? -17*hand : 0;
+      points.push({ u:x/320, v:y/309, du:dx/320, dv:dy/309 });
+    }
+  }
+  return { ...(bend ?? { from:0, to:0, dx:0, dy:0 }), pins: { columns:8, points } };
+}
+
 /** The veteran cuts carry the bell in hand for Cadence. Only the plain
  * tell/strike cuts have an empty palm for a detached or shattered staff. */
 export function chimeReleased(it: WorldItem): boolean {
@@ -187,6 +207,13 @@ function heldStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
   const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0);
   const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0);
   const height = .89*h, width = height*58/300;
+  if (it.chimeBroken && sink.part && it.stateSince !== undefined && it.until !== undefined) {
+    const age = ((sink.now ?? it.stateSince)-it.stateSince)/Math.max(1, it.until-it.stateSince);
+    const dim = it.flags & FLAG.reduceMotion ? 1 : Math.max(0, Math.min(1, 6*age-1, 3-3*age));
+    // Reuse the bent crown itself, stopping above the visor and wings.
+    if (dim > 0) sink.part('field-la8/enemy_la8_chime_caller_strike', x, y, w, h, rot,
+      0x725438, .78*dim, .5, 1, false, x-35*w/320, y-h*263/309, x+40*w/320, y-h*220/309, undefined, bend);
+  }
   if (it.chimeRecall) {
     // Six ticks of empty-hand strike carry before the staff-bearing idle.
     // The shaft is only paint now: no pulse, thread or breakable target.
