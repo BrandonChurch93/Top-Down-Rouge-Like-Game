@@ -67,6 +67,68 @@ try {
   await hold(0);
   assert.equal(await page.evaluate(() => game.screen().id), 'title');
   assert.equal(await page.evaluate(() => saves.account().gold), 0);
+
+  // The second profile buys a weapon, then imports its pre-purchase campaign.
+  await page.evaluate(async () => {
+    await saves.changeAccount(wallet => { wallet.rides = 1; wallet.gold = 500; });
+    await saves.retry();
+  });
+  await page.reload();
+  await page.waitForFunction(() => window.game && !document.getElementById('boot'));
+  await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+  const price = await page.evaluate(async () => {
+    window.original = saves.exportCode();
+    const { itemOf } = await import('/src/ui/binders/store.ts');
+    return itemOf('knight_lance').price;
+  });
+  const switchAway = async () => {
+    const tab = await context.newPage();
+    await tab.bringToFront();
+    assert.equal(await page.evaluate(() => document.hasFocus()), false);
+    await hold(0);
+    await hold(-1);
+    await hold(0);
+    await page.bringToFront();
+    await hold(-1);
+    await tab.close();
+  };
+  const armBuy = async () => {
+    await press('menu.store.buy');
+    await page.waitForFunction(() => game.controls().some(c => c.id === 'menu.store.buy.confirm' && c.enabled));
+    if (await page.evaluate(() => game.focus() !== 'menu.store.buy.confirm')) await hold(15);
+    await hold(-1);
+    assert.equal(await page.evaluate(() => game.focus()), 'menu.store.buy.confirm');
+  };
+  for (const id of ['menu.title.main_menu', 'menu.main.store', 'menu.store.item.knight_lance']) await press(id);
+  await armBuy();
+  await switchAway();
+  assert.equal(await page.evaluate(() => saves.account().gold), 500);
+  assert.equal(await page.evaluate(() => game.screen().id), 'store');
+  await armBuy();
+  await page.evaluate(() => {
+    const child = document.createElement('button');
+    document.body.append(child);
+    child.focus();
+    child.remove();
+  });
+  assert.equal(await page.evaluate(() => game.focus()), 'menu.store.buy.confirm');
+  await hold(0);
+  await hold(-1);
+  assert.equal(await page.evaluate(() => saves.account().gold), 500 - price);
+  await page.keyboard.press('Escape');
+  for (const id of ['settings', 'menu.settings.group_save', 'menu.settings.import']) await press(id);
+  assert.equal(await page.evaluate(() => game.core.paste(window.original)), true);
+  await press('menu.common.continue');
+  await page.waitForFunction(() => game.screen().moment === 'preview_valid');
+  await switchAway();
+  assert.equal(await page.evaluate(() => saves.account().gold), 500 - price);
+  assert.equal(await page.evaluate(() => {
+    const view = game.core.view();
+    return view.pasted === window.original && view.facts === null;
+  }), true);
+  await press('menu.common.continue');
+  await press('menu.save.import_btn');
+  assert.equal(await page.evaluate(() => saves.account().gold), 500);
 } finally {
   await browser?.close();
   await site.close();
