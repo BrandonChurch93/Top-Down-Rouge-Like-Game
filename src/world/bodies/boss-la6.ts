@@ -4,6 +4,20 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const behemoth = 'enemy_la6_basalt_behemoth';
+
+/** Magma Rush: the rear heel digs in on the third key. Keep the sparks
+ * on the braced cut, not on the lane that will burn after the run. */
+export function rushHeel(sink: WorldSink, x: number, y: number, w: number, h: number,
+  rot: number, phase: number, still: boolean): void {
+  if (phase < .5 || phase >= 1) return;
+  const t = still ? 1 : ease((phase - .5) * 4);
+  const u = -.36*w, v = -.035*h;
+  const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+  const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+  const size = h*(.25 + .24*t);
+  sink.picture('fx-steel/spark-1', px, py, size, size*.65, rot,
+    0xffb448, t, .5, .55, true);
+}
 const bow = 'enemy_la6_ruin_arbalester';
 const fanCount = kitNumber('M1', 'Tell', 'count');
 const fanArc = settingNumber('marksman.fan.angle_deg') * Math.PI / 180;
