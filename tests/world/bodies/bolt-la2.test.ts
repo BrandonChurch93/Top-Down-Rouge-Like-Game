@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import type { PictureBend } from '../../../src/contracts/world';
 import { expect, it } from 'vitest';
 import { STEER_GRID } from '../../../src/sim';
 import { layItem } from '../../../src/scenes/level/table';
@@ -88,6 +89,42 @@ it('shows only the locked diagonal thorn as the rider crosses its line in Blackw
     const shot = scene.list(s, 0).find(i => i.kind === 'shot' && i.by === e.body)!;
     expect(shot.from).toEqual(origin);
     expect(shot.angle).toBeCloseTo(angle);
+  } finally { drop(pack); }
+});
+
+it('draws the resident bow and sheds its painted tip on the first flying thorn', () => {
+  const run = made('LA2.2', null);
+  standOutStart(run);
+  const s = run.sim.state, scene = new SceneModel();
+  const e = put(run, 'enemy_la2_thorn_archer', { x: s.rider.pos.x + 3.4, y: s.rider.pos.y });
+  const key = 'field-la2/' + e.body;
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const paint = (expected = key) => {
+    const row = scene.list(s, 1).find(i => i.kind === 'enemy' && i.id === e.id)!;
+    const { sink } = recorder(0, s.clock.tick);
+    const poses: PictureBend[] = [];
+    sink.picture = (k, ...args) => { if (k === expected && args[11]) poses.push(args[11]); };
+    layItem(row, sink);
+    expect(poses).toHaveLength(1);
+    return poses[0]!;
+  };
+  const at = (pose: PictureBend, x: number) => pose.pins!.points.find(p => p.u === x/177 && p.v === 59/192)!;
+  hold({ ...pack, frames: { [key]: pack.frames[key]! } });
+  try {
+    for (let i = 0; i < 180 && !e.act; i++) scene.tick(s, step(run));
+    expect(e.act?.state).toBe('tell');
+    const start = paint();
+    while (s.clock.tick < e.act!.until - 1) scene.tick(s, step(run));
+    const drawn = paint();
+    expect(at(drawn, 81).du).toBeLessThan(at(start, 81).du);
+    expect(at(drawn, 151).du).toBeGreaterThan(at(start, 151).du);
+    scene.tick(s, step(run));
+    expect(scene.list(s, 1).some(i => i.kind === 'shot' && i.by === e.body)).toBe(true);
+    const loose = paint();
+    expect(at(loose, 81).du).toBeGreaterThan(at(drawn, 81).du);
+    expect(1 + at(loose, 177).du).toBeCloseTo(151/177 + at(loose, 151).du);
+    hold(pack);
+    expect(paint(key + '_strike').pins).toBeUndefined();
   } finally { drop(pack); }
 });
 
