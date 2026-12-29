@@ -16,7 +16,19 @@ import { sized } from './shapes';
 
 /** A pool: its place, the tick it opens (the bubbling over), its life in ticks, the tick of its next tick. */
 /** `born`, `n`: the tick it was laid, and its own number for the scene (frame.ts, nameOf). */
-interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number; fen: boolean }
+interface Pool extends JsonObject {
+  x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number; fen: boolean;
+  radius: number; spread: number; damage: number; gain: number;
+}
+
+// BALANCE-build.md:30. Only placement and the one-time Fen conversion
+// take the current row. Crit rolls and effects on the foe stay per hit.
+function placement(f: Fire, radius: number) {
+  return {
+    radius, spread: rowHas(f, 'spread_L') ? sized(f, row(f, 'spread_L')) : 0,
+    damage: row(f, 'damage'), gain: f.d.damageMult,
+  };
+}
 
 /**
  * The spots of one cast (w_mire_place_rule, l.948): the densest spot; then for each pool more the next
@@ -42,6 +54,7 @@ function tick(f: Fire): void {
     // the cast cooldown only" (l.968): the bubbling is not scaled. "Duration lengthens life" (l.968).
     const openAt = f.now + f.ctx.ticks(num('w_mire_windup_s'));
     const life = f.ctx.ticks(row(f, 'life_s') * f.d.durationMult);
+    const values = placement(f, radius);
     for (const s of spots(f, first, radius)) {
       // "the oldest pool closes when a new one would pass this" (l.949).
       if (pools.length >= num('w_mire_max_pools')) {
@@ -49,12 +62,10 @@ function tick(f: Fire): void {
         beat(f, 'end', pools[0]!, false);
         pools.shift();
       }
-      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f), fen: f.evolved });
+      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f), fen: f.evolved, ...values });
     }
   }
   const every = f.ctx.ticks(num('w_mire_tick_s'));
-  const damage = row(f, 'damage');
-  const spread = rowHas(f, 'spread_L') ? sized(f, row(f, 'spread_L')) : 0;
   const rotS = num('status_rot_s');
   /** The pools whose life ran out on this tick: each sends the beat `end` once the tick's count is known. */
   const ended: Pool[] = [];
@@ -66,6 +77,10 @@ function tick(f: Fire): void {
     if (f.evolved && !p.fen) {
       p.life = f.ctx.ticks(row(f, 'life_s') * f.d.durationMult);
       p.fen = true;
+      Object.assign(p, placement(f, radius));
+    } else if (p.radius === undefined) {
+      // Older saves lack placement stats. Adopt them once without retiming.
+      Object.assign(p, placement(f, radius));
     }
     const age = f.now - p.openAt;
     if (age >= p.life) {
@@ -74,21 +89,20 @@ function tick(f: Fire): void {
     }
     kept.push(p);
     // For the scene (contract 3, W1): the pool, a tell while it bubbles, live while it ticks; it grows with its age.
-    show(f, `pool${p.n}`, { kind: 'circle', x: p.x, y: p.y, r: radius + (spread * Math.max(age, 0)) / p.life }, {
+    const reach = p.radius + (p.spread * Math.max(age, 0)) / p.life;
+    show(f, `pool${p.n}`, { kind: 'circle', x: p.x, y: p.y, r: reach }, {
       from: p.born, until: p.openAt + p.life - 1, phase: age < 0 ? 'tell' : 'live',
     });
     if (f.now < p.nextAt) continue;
     // PICK (BALANCE-weapons.md l.141, "then ticks every 0.50 s for its life", names no first tick): the
     // first tick falls as the pool opens, each later one a tick time after the one before, while it lives. To undo: the first `nextAt` of a pool, where it is pushed.
     p.nextAt = f.now + every;
-    // "radius 1.40 L growing 0.4 L over a 4.0 s life" (l.966): evenly with the pool's age.
-    const reach = radius + (spread * age) / p.life;
     const at: Vec = { x: p.x, y: p.y };
     strikeProps(f, (b) => inCircle(b, at.x, at.y, reach));
     // "each pool ticks every foe inside" (l.947); "a foe inside k pools takes k ticks" (l.948).
     for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, reach)).sort(byNearThenOld(at))) {
       // For a guard: a field (l.939), an area hit from the pool's place.
-      hit(f, e, damage, { from: at, area: true });
+      hit(f, e, p.damage, { gain: p.gain, from: at, area: true });
       if (!ticked.includes(e)) ticked.push(e);
     }
   }
