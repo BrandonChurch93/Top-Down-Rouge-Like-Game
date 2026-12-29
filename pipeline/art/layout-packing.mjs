@@ -157,9 +157,9 @@ export function layoutPacking() {
         groups.get(group).push(...paths);
       }
       for (const [name, paths] of groups) {
-        // Settings includes Save and its notices. Match their repeated rows
-        // across poses at build time without splitting the screen's request.
-        const deepSearch = player && /-(?:ride-bars|ride-exits|level_up|pause|settings)$/.test(name);
+        // Match repeated rows across poses on the route to a land and in
+        // Settings/Save without splitting or preloading any screen.
+        const deepSearch = player && /-(?:ride-bars|ride-exits|level_up|pause|settings|main_menu|world_map|land_view)$/.test(name);
         const sources = modulesFor(paths, deepSearch ? 64 : 1);
         paths.forEach((path, i) => modules.set(path, sources[i]));
       }

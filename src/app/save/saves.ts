@@ -967,6 +967,16 @@ export function createSaves(options: SavesOptions): Saves {
         accountKept = now.kept;
       } else {
         first = now.kept === null;
+        // Until our first account sticks, a client without Web Locks can
+        // still save under the plain name. Don't let move() retire its wallet
+        // when Retry or an ordinary checkpoint gets write access back.
+        if (first && tabs !== undefined && status === 'cannotSave' && local === 'new') {
+          const plain = await accountUnder(KEY.account);
+          if (plain.kept !== null || plain.torn.length > 0) {
+            standChanged();
+            return false;
+          }
+        }
         accountKept = await mine.write(body, now.kept === null ? null : accountKept);
         wrote = true;
       }

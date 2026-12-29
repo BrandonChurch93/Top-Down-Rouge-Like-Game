@@ -8,7 +8,7 @@ import { partnerRelic } from '../../../src/sim/cards/pool';
 import { chestTold } from '../../../src/sim/chests/told';
 import { buildModules, createSim, firstRideStart, type DataId, type InputBody, type Recipe } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
-import { changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
+import { bind as bindChoice, changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
 import { CONTINUE, KEY_RECIPE, MOMENTS, SKIP, atRest, bind, fusionOf, momentOf, onward, press, revealOf, screens, weaponsAfter } from '../../../src/ui/binders/fusion';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
@@ -39,6 +39,34 @@ const strips = (elements: LayoutElement[]): { part: string; art: string | null; 
     .map((slot) => ({ part: slot.part!, name: slot.name, art: (slot.children ?? []).find((k) => k.picture !== undefined)?.picture?.split('/').pop()!.split('.')[0] ?? null }));
 
 describe('the binder of a fusion\'s reveal', () => {
+  it('names and pictures Pyre of Kings when Frostfire consumes the evolved weapon', () => {
+    const sim = createSim({ ...firstRideStart(), firstRun: false, poolUnlocks: ['pyre_nova'] }, 1, 'phone', buildModules());
+    const { state, ctx, modules, data } = sim;
+    for (const id of ['pyre_nova', 'frost_horn']) {
+      for (let i = 0; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, id);
+    }
+    modules.cards.grant(state, ctx, partnerRelic('pyre_nova'));
+    const evolved = 'evolved_pyre_of_kings';
+    modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.into === evolved)!);
+    modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+    sim.step();
+    const accept = (input: InputBody) => {
+      while (state.run.overlay && state.run.gateTick < state.run.overlay.inputFrom) sim.step();
+      sim.step([input]);
+    };
+    if (chestOf(state)?.stage === 'reveal') accept({ type: 'skip' });
+    const choice = 'evolve_fuse_choice';
+    const page = boundBy(bindChoice, choice, fileOf(choice, 'choice_one_fusion', 'upright_phone', ''), state);
+    expect(sayings(page)).toContain(words('run.chest.choice_uses_fuse', {
+      weapon_a: nameOf(evolved), weapon_b: nameOf('frost_horn'),
+    }));
+    accept({ type: 'prompt', prompt: 'chestChoice', choice: 'frostfire_maelstrom' });
+    const reveal = boundBy(bind, SCREEN, fileOf(SCREEN, 'fusion_m1', 'upright_phone', ''), state);
+    const parts = reveal.filter(el => el.name.startsWith('part '));
+    expect(pictures(parts)).toEqual([evolved, 'frost_horn']);
+    expect(sayings(parts)).toEqual([nameOf(evolved), nameOf('frost_horn')]);
+  });
+
   it('previews the same final slots as combat, then fills Comet’s freed sixth slot from the next hand', () => {
     const start = firstRideStart(), flail = 'spiked_flail', comet = 'comet_flail', bell = 'thunder_bell';
     const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: flail } }, 1, 'computer', buildModules());
