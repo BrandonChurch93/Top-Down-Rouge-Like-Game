@@ -1136,6 +1136,8 @@ export interface WorldItem extends Readonly<BossCues> {
    */
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
+  /** M2's outgoing half starts at the sun mirror's gold face, not the bow. */
+  readonly mirrorLaunch?: boolean | undefined;
   /** Venom Toad: its live glob's interpolated ground point during release (centre ray for the elite). */
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
   /** Five-Throat Fan: only the globs still leaving the jaws, indexed by locked ray. */
