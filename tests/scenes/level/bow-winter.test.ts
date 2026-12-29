@@ -4,6 +4,61 @@ import { buildModules, createSim, firstRideStart } from '../../../src/sim/index'
 import { partnerRelic } from '../../../src/sim/cards/pool';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { data, level } from '../../sim/integration/bed';
+import { solidCircle } from '../../../src/sim/contract/index';
+import { weaponLines } from '../../../src/world/effects/index';
+import pack from '../../../public/assets/common/pack.json';
+
+it('Winter arrows finish against close cover instead of carrying the glove offset through it', () => {
+  const bow = 'longbow', start = firstRideStart();
+  const sim = createSim({ ...start, level: 'LA1.5', firstRun: false, loadout: { ...start.loadout, starter: bow } },
+    1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies, field } = ctx.modules;
+  for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, bow);
+  cards.grant(state, ctx, partnerRelic(bow));
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  const { x, y } = state.rider.pos;
+  const foe = enemies.spawn(state, ctx, { body: taughtBodies(data, level)[0]!.id, form: 'regular',
+    hpMult: 1, hp: 500, slot: -1, pos: { x, y: y - 4 } });
+  const face = y - 1.25;
+  field.raise!(state, ctx, { shape: solidCircle(x, face - .5, .5), until: ctx.ticks(2), owner: 'enemies', stopsShots: true });
+  const scene = new SceneModel();
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  let aimed = false, flight = false, stopped = 0;
+  for (let i = 0; i < ctx.ticks(.6); i++) {
+    const { events } = sim.step([]);
+    scene.tick(state, events);
+    expect(events.some(e => e.type === 'enemyHit' && e.id === foe.id)).toBe(false);
+    const items = scene.list(state, 1);
+    const draw = items.find(o => o.kind === 'rider' && o.bowShot)?.bowShot;
+    if (draw && draw.pull > 0) {
+      expect(draw.angle).toBeCloseTo(-Math.PI / 2);
+      aimed = true;
+    }
+    const arrows = items.filter(o => o.look === bow && o.shape === 'capsule' && o.endAt === undefined);
+    if (!arrows.length) {
+      if (flight) break;
+      continue;
+    }
+    flight = true;
+    expect(arrows).toHaveLength(3);
+    for (const arrow of arrows) {
+      expect(arrow.form).toBe('evolved');
+      paint(arrow, { now: state.clock.tick, add() { throw Error('stand-in'); },
+        picture(key, px, py, w, _h, angle, _tint, _alpha, ax = .5) {
+          expect(key).toBe('fx-longbow/arrow');
+          const tip = py + Math.sin(angle) * w * (1 - ax);
+          if (Math.abs(arrow.y2 - arrow.size - face) < 1e-6) {
+            expect(px).toBeCloseTo(x);
+            expect(py).toBeCloseTo(arrow.y2);
+            stopped++;
+          }
+          expect(tip).toBeGreaterThanOrEqual(face - 1e-6);
+        } });
+    }
+  }
+  expect({ aimed, stopped }).toEqual({ aimed: true, stopped: 3 });
+});
 
 it('keeps each Winter arrow’s impact direction and freeze on its target while the rider crosses the shot', () => {
   const bow = 'longbow', start = firstRideStart(), modules = buildModules();
