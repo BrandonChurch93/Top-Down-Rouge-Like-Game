@@ -70,9 +70,9 @@ describe('rider.reviveSafetyUntil and auraEnded (Contract 3, R5, R10; SOUND.md R
 
   it('a rise writes the tick revive_safety_s later; auraEnded is sent once, on the first tick at it, and the time is 0 again', () => {
     const f = risen();
-    expect(f.state.rider.reviveSafetyUntil).toBe(f.state.clock.tick + REVIVE);
+    expect(f.state.rider.reviveSafetyUntil).toBe(f.state.clock.tick + 1 + REVIVE);
     expect(f.state.rider.reviveSafetyUntil).toBe(f.state.rider.safetyUntil);
-    tick(f, REVIVE - 1);
+    tick(f, REVIVE);
     expect(told(f, 'auraEnded')).toEqual([]);
     expect(f.state.rider.reviveSafetyUntil).not.toBe(0);
     tick(f);
@@ -85,7 +85,7 @@ describe('rider.reviveSafetyUntil and auraEnded (Contract 3, R5, R10; SOUND.md R
   it('rewardsClosed on the rise\'s own tick writes it as it writes safetyUntil; a later reward within the aura does not move it', () => {
     const f = risen();
     rider.rewardsClosed(f.state, f.ctx);
-    const until = f.state.clock.tick + REVIVE;
+    const until = f.state.clock.tick + 1 + REVIVE;
     expect(f.state.rider.reviveSafetyUntil).toBe(until);
     expect(f.state.rider.safetyUntil).toBe(until);
     tick(f);

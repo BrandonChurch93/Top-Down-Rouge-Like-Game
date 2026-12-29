@@ -651,8 +651,8 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
     it('(13) riser: G2, "harmless to the rider during revive_safety_s ... Resume safety ... only with live simulation": on no world tick sooner than revive_safety_s after the tick of the rise does a hit land or his health fall, and the aura\'s end is told once, on the tick the safety ends', () => {
       const r = rideOf('riser', seed);
       const { after } = r.rises[NONE]!;
-      // The world's clock stood under the prompt: the safety is counted from the tick he fell on, in world ticks.
-      const until = after.tick + SAFE;
+      // The first protected world tick follows the frozen prompt tick.
+      const until = after.tick + ONCE + SAFE;
       expect(after.safetyUntil).toBeGreaterThanOrEqual(until);
       expect(after.reviveSafetyUntil).toBe(until);
       const lived = afterRise(r).filter((s) => s.worldTick);
@@ -768,7 +768,7 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
     for (const { name, r } of turnerRides()) {
       const rise = r.rises[NONE];
       if (rise === undefined) continue; // Clause (16)'s fault.
-      const until = rise.after.tick + SAFE;
+      const until = rise.after.tick + ONCE + SAFE;
       if (rise.after.reviveSafetyUntil !== until || rise.after.safetyUntil < until) faults.push(`${name}: the safety ends at ${rise.after.reviveSafetyUntil} (${rise.after.safetyUntil}), not ${until}`);
       const lived = afterRise(r).filter((s) => s.worldTick);
       if (!(lived[lived.length - ONCE]!.tick > until)) faults.push(`${name}: the ride after the rise is shorter than the safety`);
@@ -885,7 +885,7 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
       if (rise === undefined || rise.after.fight === null) continue; // Clause (19)'s fault.
       const { after } = rise;
       const boss = rise.after.fight;
-      const until = after.tick + SAFE;
+      const until = after.tick + ONCE + SAFE;
       if (after.reviveSafetyUntil !== until || after.safetyUntil < until) faults.push(`${name}: the safety ends at ${after.reviveSafetyUntil} (${after.safetyUntil}), not ${until}`);
       const lived = afterRise(r).filter((s) => s.worldTick);
       for (const s of lived) {
