@@ -8,14 +8,54 @@ const ease = (t: number): number => {
   return p * p * (3 - 2 * p);
 };
 
+function giantSlab(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const slam = item.card === 'G4';
+  if (!slam && item.card !== 'Giant Shield Shove, inherited giant Heavy Shieldbearer move') return;
+  let reach: number, lift: number;
+  if (item.state === 'tell') {
+    const load = ease(p * 1.55);
+    reach = (slam ? .04 : -.09) * load;
+    lift = (slam ? .27 : -.05) * load;
+  } else if (item.state === 'strike') {
+    // Both hits start on the first live tick. G4 plants immediately;
+    // do not send the slab out with the travelling ring.
+    reach = slam ? .16 : .15 + .05 * Math.sin(Math.PI * p);
+    lift = slam ? -.025 : 0;
+  } else if (item.state === 'recovery') {
+    const rise = ease((p - .55) / .45);
+    reach = slam ? .16 - .08 * rise : .15 * (1 - ease(p));
+    lift = slam ? -.025 * (1 - rise) : -.035 * Math.sin(Math.PI * p);
+  } else return;
+
+  // Remove the generic field lean at the lower spiral (125,94) of
+  // the 192 × 175 painting. The front stays locked, even at a vertical
+  // aim where the rider can cross behind during the rear-only opening.
+  const u = (125/192 - .5) * w, v = (94/175 - 1) * h;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const dx = u * (1-c) + v*s + h * reach * Math.cos(item.angle);
+  const dy = v * (1-c) - u*s + h * (reach * Math.sin(item.angle) - lift);
+  const points = [];
+  for (const py of [0, 24, 65, 94, 110, 145, 175]) {
+    for (const px of [0, 44, 76, 104, 125, 141, 192]) {
+      const slab = ease((px - 44)/60);
+      const weight = slab * (1 - ease((py - 110)/35));
+      points.push({ u: px/192, v: py/175,
+        du: weight * (dx*c + dy*s)/w, dv: weight * (dy*c - dx*s)/h });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 export function shoveBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
-  if (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
-      item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);
   if (!(p >= 0 && p < 1) || item.until <= item.stateSince) return;
+  if (item.form === 'giant' && item.look === 'enemy_la7_giant_blackthorn_knight' && key === knight && w && h)
+    return giantSlab(item, p, w, h, rot);
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
+  if (item.card !== 'Shield Shove, Heavy Shieldbearer') return;
   const base = key.startsWith(chalk) ? chalk : knight;
   let reach: number, drop: number, lowerRim = 0, tilt = 0, lag = 0;
   if (item.state === 'tell' && key === base + '_tell') {
