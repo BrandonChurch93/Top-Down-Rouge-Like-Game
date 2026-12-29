@@ -169,6 +169,22 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     }
     if (item.state === 'armed') {
       iron(item.y, 1, most * left);
+      // Cinder Fall washes the dark iron into the paving. Pick out the two
+      // toothed edges, not a second danger ring, under the same ground cap.
+      if (item.look === 'stormward_snares' && item.endAt === undefined &&
+          sink.markOver?.(item.x - ironR, item.y - ironR, item.x + ironR, item.y + ironR)) {
+        const strength = most * clamp01(settings(sink).brightness);
+        const rake = -side * .43, c = Math.cos(rake), s = Math.sin(rake);
+        for (const jaw of [-1, 1]) {
+          const rim = jaw * .65 * ironR;
+          sink.add('box', item.x - rim * s, item.y + rim * c, 1.04 * ironR, .09 * ironR, rake, 0x8cdaff, strength);
+          for (let tooth = -1; tooth <= 1; tooth++) {
+            const u = tooth * .4 * ironR, v = jaw * (.6 - .12 * tooth * tooth) * ironR;
+            sink.add('tri', item.x + u * c - v * s, item.y + u * s + v * c, .42 * ironR, .32 * ironR,
+              rake - jaw * Math.PI / 2, 0xb9efff, strength);
+          }
+        }
+      }
       return;
     }
     if (item.state === 'held') {

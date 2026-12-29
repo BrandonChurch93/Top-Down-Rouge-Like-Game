@@ -71,10 +71,11 @@ interface Unpacked { close(): void }
  * A sheet decoded from kept bytes is one loader's own and is not counted.
  */
 const holders = new Map<string, number>();
-// A lost connection can leave the response body pending even after reconnect. Allow for
-// slow first rides; fail promptly on an offline event, with a backstop if none arrives.
-const DOWNLOAD_MS = 120_000;
-function bounded<T>(request: Promise<T>, stop: () => void): Promise<T> {
+// Pixi's shared loads expose no progress. Keep their generous backstop;
+// for our own fetches count only silence, not time spent receiving bytes.
+const UNMETERED_MS = 120_000;
+const QUIET_MS = 30_000;
+function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const clear = (): void => {
       clearTimeout(timer);
@@ -85,7 +86,12 @@ function bounded<T>(request: Promise<T>, stop: () => void): Promise<T> {
       reject(new Error('Asset download interrupted.'));
       stop();
     };
-    const timer = setTimeout(lost, DOWNLOAD_MS);
+    const check = (): void => {
+      const left = deadline ? deadline() - performance.now() : 0;
+      if (left > 0) timer = setTimeout(check, Math.ceil(left));
+      else lost();
+    };
+    let timer = setTimeout(check, deadline ? QUIET_MS : UNMETERED_MS);
     globalThis.addEventListener?.('offline', lost);
     void request.then((value) => { clear(); resolve(value); }, (error) => { clear(); reject(error); });
   });
@@ -93,7 +99,22 @@ function bounded<T>(request: Promise<T>, stop: () => void): Promise<T> {
 
 function download<T>(url: string, read: (response: Response) => Promise<T>): Promise<T> {
   const controller = new AbortController();
-  return bounded(fetch(url, { signal: controller.signal }).then(read), () => controller.abort());
+  let until = performance.now() + QUIET_MS;
+  const request = fetch(url, { signal: controller.signal }).then(answer => {
+    if (!answer.ok || !answer.body?.pipeThrough || typeof TransformStream === 'undefined') {
+      until = performance.now() + UNMETERED_MS;
+      return read(answer);
+    }
+    until = performance.now() + QUIET_MS;
+    const body = answer.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, out) {
+        if (chunk.byteLength) until = performance.now() + QUIET_MS;
+        out.enqueue(chunk);
+      },
+    }));
+    return read(new Response(body, { headers: answer.headers, status: answer.status }));
+  });
+  return bounded(request, () => controller.abort(), () => until);
 }
 
 // Pixi owns the fetch and shares its promise by URL. A timed-out attempt needs a
