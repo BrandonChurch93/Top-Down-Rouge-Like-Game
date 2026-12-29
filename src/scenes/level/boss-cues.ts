@@ -152,7 +152,7 @@ function progress(tick: number, role: { from: number; until: number }): number {
 export function bossFloorCues(state: State, fight: BossFight, reduceMotion: boolean, seen: Seen, add: FloorItem): void {
   const now = state.clock.tick;
   const flags = reduceMotion ? FLAG.reduceMotion : 0;
-  const floor = hostSquare(fight, now) ?? chariotRails(state);
+  const floor = hostSquare(fight, now, state.enemies) ?? chariotRails(state);
   if (floor && lookFor('ring', floor.look, '')) {
     Object.assign(add('ring', fight.fight, floor.x, floor.y, floor.size), floor, { flags });
   }

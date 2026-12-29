@@ -64,6 +64,8 @@ export interface BossCues {
   /** Antler Rush has lifted its central hit; only the fork tips are live. */
   antlerFork?: true | undefined;
   backdraftBloom?: BloomCue | undefined;
+  /** Two bits per compass side, clockwise from north, for guards actually on post. */
+  hostPosts?: number | undefined;
 }
 
 /**
