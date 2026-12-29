@@ -54,6 +54,27 @@ export function titanImpact(item: WorldItem, sink: WorldSink): void {
 const arbiter = 'enemy_la8_arbiter_of_rays';
 const hierarch = 'enemy_la8_hierarch_of_the_host';
 
+/** The square can fall during Reave. Keep the last tell on the mace,
+ * independent of the rings, until the locked cone fires. */
+export function hostMace(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (item.look !== hierarch || item.state !== 'tell' || !key.endsWith('_tell') ||
+      item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
+      sink.now >= item.until || item.until <= item.stateSince) return;
+  const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+  if (t < .66) return;
+  // Both cuts put the gilt flanges at (30,125), above the fully bent grip.
+  const u = w * (30/184 - .5), v = h * (125/320 - 1);
+  const cx = x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0);
+  const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0);
+  const still = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const size = h * (still ? .13 : .21*ease((t-.66)/.14));
+  for (const a of [rot, rot + Math.PI/2]) {
+    sink.add('diamond', cx, cy, size, size*.29, a, 0x64340e, 1);
+    sink.add('diamond', cx, cy, size*.9, size*.17, a, still ? 0xffda86 : 0xfff7cd, 1);
+  }
+}
+
 /** Trace the three moving bands around the painted sun, inside the Dread
  * mounting ring. The kneeling cut lowers the spindle, not just the robe. */
 export function hostRings(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
