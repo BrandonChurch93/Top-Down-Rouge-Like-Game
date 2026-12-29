@@ -272,7 +272,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     // The shadow travels to the launch rim. Follow the simulated
     // ground point, including a shortened lane or a cancelled second dive.
     if ((item.look !== 'enemy_la6_ember_wyrm' && item.look !== 'enemy_la2_hollowmoon_owl' &&
-        item.look !== 'enemy_la3_bloodfen_mosquito_queen' &&
+        item.look !== 'enemy_la3_bloodfen_mosquito_queen' && item.look !== 'enemy_la7_deaths_head_moth' &&
         item.look !== 'enemy_la4_great_roc' && item.look !== 'enemy_la5_crag_wyvern_matriarch') ||
         item.form !== 'boss' ||
         (item.card !== 'S1' && item.card !== 'S4') || item.state !== 'tell' ||
