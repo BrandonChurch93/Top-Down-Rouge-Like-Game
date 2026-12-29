@@ -5,18 +5,28 @@ import { RIDE_OUT } from '../ui/binders/loadout';
 import { fixedPlaces, ownButtons, padCap } from './inputs/gamepad';
 import { TURN_WAYS } from './inputs/keyboard';
 
-/** The computer's two stops before a ride. Use the same fixed faces and remappable turns as PadReader. */
-export function rideCaps(file: LayoutFile, keys: Bindings, focus: string | null, level?: number): LayoutFile {
-  const land = file.screen_id === 'land_view';
+/** The computer's ride and results controls. Use the same fixed faces and remappable turns as PadReader. */
+export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus: string | null, level?: number): LayoutFile {
+  const land = screen === 'land_view';
   const family = keys.prompts;
   const { confirm, back } = fixedPlaces(family);
   const enter = padCap(confirm, family), leave = padCap(back, family);
+  const result = screen === 'victory' || screen === 'defeat';
+  // The Results rivets and action lettering stay the same size at every text scale.
+  const side = result ? 36 : 36 * file.text_scale;
+  const face = (text: string, x: number, y: number): LayoutElement => ({
+    name: 'cap ' + text, box: [x, y, side, side], part: 'key.square', style: 'small_bold', text, size: 26, scales: !result,
+  });
+  if (result) {
+    // Follow the actual action, not the gold plate: Continue reuses Next Level's plate after a Lord.
+    const button = file.elements.find(el => el.text_key === focus && !el.hidden
+      && (el.role === 'primary' || el.role === 'secondary'));
+    if (!button?.box || !enter) return file;
+    const cap = face(enter, button.box[0]! + 15 - side / 2, button.box[1]! + 15 - side / 2);
+    return { ...file, elements: [...file.elements, { ...cap, opacity: button.opacity }] };
+  }
   const primary = land ? START : RIDE_OUT;
   const starts = focus === primary || (land && level !== undefined && focus === sealControl(level));
-  const side = 36 * file.text_scale;
-  const face = (text: string, x: number, y: number): LayoutElement => ({
-    name: 'cap ' + text, box: [x, y, side, side], part: 'key.square', style: 'small_bold', text, size: 26, scales: true,
-  });
   const elements = file.elements.map((el): LayoutElement => {
     if (el.name === 'key legend' && leave && el.children) {
       return { ...el, children: el.children.map(c => c.name === 'cap Esc' ? { ...c, text: leave } : c) };
