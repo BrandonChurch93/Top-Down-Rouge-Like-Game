@@ -13,17 +13,21 @@ export function rangedLA4(item: WorldItem, sink: WorldSink, key: string, x: numb
   w: number, h: number, rot: number): void {
   if (item.state !== 'tell' || (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
     item.deadAt !== undefined ||
-    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) || !key.endsWith('_tell') ||
+    item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
     item.stateSince === undefined || item.until === undefined) return;
   const bow = item.look === 'enemy_la4_sun_cult_archer' && item.card === 'Single Bolt, Skirmisher';
   if (!bow && !(item.look === 'enemy_la4_cinder_scarab' && item.card === 'Lit Fuse, Sapper')) return;
+  const standing = !bow && key === 'field-la4/enemy_la4_cinder_scarab';
+  if (!standing && !key.endsWith('_tell')) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
   const t = item.flags & FLAG.reduceMotion ? 1 : (now - item.stateSince) / (item.until - item.stateSince);
   const c = Math.cos(rot), s = Math.sin(rot), dx = w / 192, dy = h / (bow ? 186 : 174);
   const scale = Math.abs(dx);
+  // Before the legs tuck, the same fork sits at (81,85) instead of (81,99).
+  const origin = bow ? 186 : standing ? 174 + 14 : 174;
   const line = (u: number, v: number, a: number, b: number, thick: number, rgb: number) => {
-    const mx = ((u + a) / 2 - 96) * dx, my = ((v + b) / 2 - (bow ? 186 : 174)) * dy;
+    const mx = ((u + a) / 2 - 96) * dx, my = ((v + b) / 2 - origin) * dy;
     const vx = (a - u) * dx, vy = (b - v) * dy;
     sink.add('box', x + c * mx - s * my, y + s * mx + c * my,
       Math.hypot(vx, vy) + scale, thick * scale, rot + Math.atan2(vy, vx), rgb, 1);
