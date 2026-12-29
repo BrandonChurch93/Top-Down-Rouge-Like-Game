@@ -11,6 +11,42 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
 
+it.each([false, true])('orbits the painted Swamp Hag lantern independently of its crook before Rally (chalk: %s)', chalk => {
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const bed = makeBed(0, VIEW_OF_ONE, 'LA3.6'), scene = new SceneModel();
+  const { x, y } = bed.state.rider.pos;
+  const hag = bed.ctx.modules.enemies.spawn(bed.state, bed.ctx, { body: 'enemy_la3_swamp_hag',
+    form: 'regular', tougher: chalk, pos: { x: x + 3, y }, hp: null, hpMult: 1, slot: -1 });
+  const troll = bed.put('enemy_la3_mire_troll', 'regular', { x: x + 3, y: y + 1 });
+  const key = (chalk ? 'field-la3-tough/' : 'field-la3/') + hag.body + '_tell';
+  const swings: number[] = [];
+  for (let i = 0; i < bed.ctx.ticks(4); i++) {
+    bed.step();
+    scene.tick(bed.state, []);
+    if (hag.act?.state === 'strike') break;
+    if (hag.act?.state !== 'tell') continue;
+    expect(troll.rallyUntil).toBeUndefined();
+    const q = scene.list(bed.state, 1).find(r => r.kind === 'enemy' && r.id === hag.id)!;
+    const { sink } = recorder(0, bed.state.clock.tick);
+    sink.picture = (frame, _x, _y, _w, _h, _r, _t, _a, _ax, _ay, _add, _cut, bend) => {
+      if (frame !== key) return;
+      const points = bend!.pins!.points;
+      const row = points.filter(p => p.v > .3 && p.v < .4);
+      const cage = row.at(-1)!, shaft = row.at(-3)!;
+      expect(row.at(-2)!.u + row.at(-2)!.du).toBeGreaterThan(shaft.u + shaft.du);
+      expect(points.filter(p => p.v === 1).every(p => !p.du && !p.dv)).toBe(true);
+      swings.push(cage.du - shaft.du);
+      if (swings.length > 1 && Math.abs(cage.du) < .004) expect(cage.dv).toBeLessThan(shaft.dv);
+    };
+    fieldPainter(q.look)!(q, sink);
+  }
+  expect(Math.max(...swings)).toBeGreaterThan(.02);
+  expect(Math.min(...swings)).toBeLessThan(-.02);
+  expect(troll.rallyUntil).toBeGreaterThan(bed.state.clock.tick);
+});
+
 it('lowers the Gloom Piper’s pipes across the release cut without renewing the Knight’s Rally', () => {
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
   hold(pack);
