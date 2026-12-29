@@ -650,6 +650,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const sidePaintings = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge_card.'))
     .map(([, part]) => addressOf(part.file)) : []);
+  // The map can borrow a resident Resume thumbnail while its own terrain
+  // streams. Neither that fallback nor cards for other lands gate navigation.
+  const landCards = new Set(import.meta.env.LOCAL_PLAY && behind && pages ? Object.entries(register.parts)
+    .filter(([key]) => /^picture\.LA\d+$/.test(key))
+    .map(([, part]) => addressOf(part.file)) : []);
   // The key label and the result controls are separate from these paintings.
   // Live play can paint them late. Driven captures still need the full kit.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
@@ -681,6 +686,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || (landCards.has(address) && (pageTold === 'world_map' || pageTold === 'land_view' || pageTold === 'loadout'))
     || (spareLooks.has(address) && pages?.() === 'loadout')
     || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
@@ -749,7 +755,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
       const lateReward = rewardBody === address && at === RIDE;
-      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address)) &&
+      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address) || landCards.has(address)) &&
           (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)))) {
         void from.unload(address).catch(() => undefined);
         return;
