@@ -42,6 +42,7 @@ it.each([
   };
   const paint = (item: DrawItem) => {
     const rec = recorder();
+    if (land === 2) rec.sink.part = rec.sink.picture;
     expect(layItem(item, rec.sink, undefined, false, state)).toBe(true);
     return rec;
   };
@@ -49,6 +50,7 @@ it.each([
   const parent = list().find(o => o.kind === 'enemy' && o.id === pod.id)!;
   expect(broodBirth(parent, recorder().sink, state)).toBe(false);
   enemies.kill(state, ctx, pod.id, null);
+  if (land === 2) model.tick(state, ctx.takeEvents());
   bed.step();
   const tells = state.hazards.filter(h => h.own['hand'] === 'splitter.birth');
   expect(tells).toHaveLength(count);
@@ -64,6 +66,12 @@ it.each([
   const outer = warnings.map(extent);
   bed.step(tells[0]!.liveAt - state.clock.tick - 1);
   const last = list().filter(o => o.kind === 'warning' && tells.some(h => h.id === o.id));
+  if (land === 2) {
+    const shell = list().find(o => o.splitSource?.id === pod.id)!;
+    const halves = paint(shell).pictures.filter(p => p.frame === 'field-la2/enemy_la2_bramble_pod_strike');
+    expect(halves).toHaveLength(2);
+    expect(halves[0]!.x).toBeLessThan(halves[1]!.x);
+  }
   expect(last).toHaveLength(count);
   last.forEach((o, i) => expect(extent(o)).toBeLessThan(outer[i]!));
   bed.step();
@@ -74,6 +82,12 @@ it.each([
   expect(born.map(o => ({ x: o.x, y: o.y }))).toEqual(expect.arrayContaining(points));
   const height = (o: DrawItem) => {
     const { pictures, parts } = paint(o);
+    if (land === 2) {
+      const cuts = pictures.filter(p => p.frame === 'field-la2/enemy_la2_bramble_pod_fall');
+      expect(cuts).toHaveLength(3);
+      expect(parts.some(p => p.colour === 0xffcf69)).toBe(false);
+      return cuts[0]!.sy;
+    }
     if (art) {
       const cuts = pictures.filter(p => p.frame.startsWith('field-'));
       expect(cuts.map(p => p.frame.replace(/_stride$/, ''))).toEqual(['field-la' + land + '/' + art]);
@@ -94,11 +108,15 @@ it.each([
   harmless();
   const rise = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
   const grace = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'childGrace_s'));
+  if (land === 2) expect(grace).toBe(ticksOf(.5));
   bed.step(rise, harmless);
   const standing = seeds();
   expect(standing).toHaveLength(count);
   standing.forEach((o, i) => expect(height(o)).toBeGreaterThan(low[i]!));
   bed.step(grace - rise - 1, harmless);
+  if (land === 2) seeds().forEach(height);
   bed.step();
   expect(children.every(e => e.contact && e.contactClass === 'Graze')).toBe(true);
+  if (land === 2) for (const o of seeds())
+    expect(paint(o).parts.filter(p => p.colour === 0xffcf69)).toHaveLength(2);
 });

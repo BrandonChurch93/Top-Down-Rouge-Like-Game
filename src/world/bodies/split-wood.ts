@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
 
 const pod = 'enemy_la2_bramble_pod';
 const brood = 'enemy_la3_leech_broodmother';
@@ -6,7 +8,7 @@ const ink = 0x100e0c;
 
 /** Remains at the parent's feet. The actual children and their destinations
  * belong to the spawn, not to these pieces of the fallen body. */
-export function splitWood(look: string, sink: WorldSink, x: number, y: number, h: number,
+export function splitWood(look: string, sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, h: number,
   t: number, fade: number, tough: boolean): void {
   if ((look !== pod && look !== brood) || !(h > 0 && fade > 0)) return;
   const open = 1 - (1-t)**3, lift = 4*t*(1-t);
@@ -30,6 +32,24 @@ export function splitWood(look: string, sink: WorldSink, x: number, y: number, h
     return;
   }
 
+  const frame = (tough ? 'field-la2-tough/' : 'field-la2/') + pod + '_strike';
+  const cut = sink.part && frameInfo(frame);
+  if (cut && sink.part && cut.w === 185 && cut.h === 192) {
+    // Keep W1 intact. Mirror the thorned cheek across the seam without
+    // duplicating the legs or the seeds at the three real birth points.
+    if (t <= 1/3) return;
+    const part = Math.min(1, 3*t - 1);
+    const spread = part - .46*Math.max(0, 3*t - 2);
+    const scale = h / 151;
+    for (const side of [-1, 1]) {
+      const u = x + side*h*(.13 + .29*spread);
+      const v = ground - h*(.14 + .19*lift);
+      sink.part(frame, u, v, -side*cut.w*scale, cut.h*scale, side*(.19 + 1.08*spread),
+        0xffffff, part*fade, 60/cut.w, 78/cut.h, false,
+        u-25*scale, v-40*scale, u+25*scale, v+40*scale);
+    }
+    return;
+  }
   const edge = tough ? 0xffebaa : 0xff9d32;
   for (const side of [-1, 1]) {
     const px = x + side*h*(.013 + .264*open);

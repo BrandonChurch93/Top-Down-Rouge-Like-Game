@@ -13,6 +13,7 @@ import { splitLate } from './bodies/split-late';
 import { lateBrood } from './late-brood';
 import { warning } from './marks/paint';
 import { frameInfo } from './sheets/pack';
+import { usesToughField } from './sheets/levels';
 import { FLAG } from './sheets/words';
 import { isLateBirth, splitRiseTicks as riseTicks, splitFadeTicks } from './split-source';
 
@@ -26,7 +27,7 @@ const offspring = new Map([
   ['enemy_la8_shattered_idol', 'idol'],
 ]);
 const fallTicks = ticksOf(regularClipTable().deathS);
-const shardGrace = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'childGrace_s'));
+const childGrace = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'childGrace_s'));
 const residue = (age: number) => 1 - Math.min(1, Math.max(0, (age - riseTicks) / splitFadeTicks));
 
 // S4 opens from behind the shoulders, leaving the face and planted feet
@@ -88,7 +89,7 @@ function unfurl(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, chil
 /** The pod and its Briarlings share a catalogue id and a regular form.
  * Identify them by the birth record, not size: a tougher child's radius
  * also fits an intact pod. No guessed births where the cap refused one. */
-export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolean {
+export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, state: State): boolean {
   if (it.kind === 'warning' && it.look === 'neutral' && it.form === 'tell' && it.shape === 'circle') {
     const h = state.hazards.find(mark => mark.id === it.id);
     if (h?.own['hand'] !== 'splitter.birth' || it.edges || it.line) return false;
@@ -217,7 +218,7 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
     facet(-0.07, -0.15, 0.48, h - 0.81, 0.13, core);
     // The mirror shards walk before they can graze. Keep their lids
     // shut until the freeze-adjusted contact clock catches up.
-    const shut = child === 'mirror' && age < shardGrace;
+    const shut = child === 'mirror' && age < childGrace;
     for (const s of [-1, 1]) {
       oval(0.08 + s * 0.24, -0.19, 0.23, shut ? 0.055 : 0.14, -s * 0.28, dark);
       if (!shut) oval(0.1 + s * 0.24, -0.19, 0.11, 0.06, -s * 0.28, glint);
@@ -234,6 +235,23 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
     oval(side * 0.69 + stride * 0.14, foot - 0.05, 0.32, 0.11, -side * 0.65, shell);
   }
   oval(0, 0, 1.03, 1.03, 0, ink);
+  // The left seed in the fallen husk has a complete face. Trim its
+  // corners in bands so the neighbouring kernels never travel with it.
+  const frame = (usesToughField(it) ? 'field-la2-tough/' : 'field-la2/') + it.look + '_fall';
+  const cut = sink.part && frameInfo(frame);
+  const safe = age < childGrace;
+  if (cut && sink.part && cut.w === 185 && cut.h === 192) {
+    const unit = r / 12, dy = reach * unit;
+    const tint = iced ? 0x9cdfff : hit ? 0xffdcab : 0xffffff;
+    for (const [top, bottom, width] of [[-11,-7,7], [-7,7,10], [7,11,7]] as const)
+      sink.part(frame, it.x, y, face*cut.w*unit, cut.h*dy, .12*step, tint, alpha,
+        87/cut.w, 116/cut.h, false, it.x-width*unit, y+top*dy, it.x+width*unit, y+bottom*dy);
+    for (const side of [-1, 1]) {
+      oval(side*.34, .03, .19, safe ? .055 : .18, side*.28, ink);
+      if (!safe) oval(side*.34, .03, .1, .12, side*.28, 0xffcf69);
+    }
+    return true;
+  }
   oval(0, -0.04, 0.93, 0.89, 0, bark);
   oval(-0.06, -0.15, 0.84, 0.76, 0, shell);
   oval(-0.2, -0.58, 0.49, 0.19, -0.26, ridge);
@@ -242,8 +260,8 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
   for (const side of [-1, 1]) {
     oval(0.13 + side * 0.43, 0.26, 0.27, 0.48, side * 0.48, bark);
     oval(0.13 + side * 0.44, 0.19, 0.22, 0.39, side * 0.48, ridge);
-    oval(0.13 + side * 0.35, 0.04, 0.17, 0.26, side * 0.65, ink);
-    oval(0.16 + side * 0.35, 0.04, 0.08, 0.11, side * 0.65, 0xffcf69);
+    oval(0.13 + side * 0.35, 0.04, 0.17, safe ? .055 : 0.26, side * 0.65, ink);
+    if (!safe) oval(0.16 + side * 0.35, 0.04, 0.08, 0.11, side * 0.65, 0xffcf69);
   }
   oval(0.13, 0.41, 0.22, 0.14, 0, ridge);
   return true;
