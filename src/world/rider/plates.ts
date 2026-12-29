@@ -142,6 +142,17 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Pl
     ctx.lineTo(90, -8);
     ctx.lineTo(103, -22);
     ctx.lineTo(0, -22);
+  } else if (plate.fit === fittings.armour_winged_lancer) {
+    // CO9-2: the silver pinions extend past the normal shoulder cut.
+    // Follow their stepped tips without pinning the red cape to the arm.
+    ctx.lineTo(240, 0);
+    ctx.lineTo(111, 0);
+    ctx.lineTo(94, -9);
+    ctx.lineTo(81, -8);
+    ctx.lineTo(71, -13);
+    ctx.lineTo(60, -19);
+    ctx.lineTo(60, -29);
+    ctx.lineTo(0, -29);
   } else {
     ctx.lineTo(240, 0);
     // Stop at the pauldron: the live rider already has a moving cape.
