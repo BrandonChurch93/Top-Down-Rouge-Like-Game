@@ -2,12 +2,12 @@ import { expect, it, vi } from 'vitest';
 import { cueDrop } from '../../tools/local-play/player-cues.mjs';
 import { createSoundDoor } from '../../src/app/sound-door';
 
-it('replaces recognition with private retry guidance when requested music fails to decode', async () => {
-  const decodeAudioData = vi.fn(async () => { throw new Error('private decoder detail'); });
+function player() {
+  const decodeAudioData = vi.fn(async () => ({}));
   const context = {
     decodeAudioData, state: 'running', destination: {}, resume: async () => {},
     createGain: () => ({ gain: { value: 0 }, connect() {} }),
-    createBufferSource(): never { throw new Error('unexpected playback'); },
+    createBufferSource: () => ({ buffer: null, loop: false, connect() {}, start() {}, stop() {} }),
   };
   const door = createSoundDoor({ suppliedCues: {}, setting: () => 100, makeContext: () => context });
   let visible = '';
@@ -16,19 +16,47 @@ it('replaces recognition with private retry guidance when requested music fails 
     body: { append(node: { textContent: string }) { visible = node.textContent; } },
   } });
   const stop = cueDrop(canvas, door.localCues!.addFiles);
+  const drop = (...files: File[]) => canvas.dispatchEvent(Object.assign(new Event('drop'), {
+    dataTransfer: { types: ['Files'], files },
+  }));
+  return { door, decodeAudioData, stop, drop, notice: () => visible };
+}
+
+it('keeps loaded music and counts only the first occurrence of each known ID per drop', async () => {
+  const { door, decodeAudioData, stop, drop, notice } = player();
   try {
-    const file = new File([], 'S027.mp3');
-    canvas.dispatchEvent(Object.assign(new Event('drop'), { dataTransfer: { types: ['Files'], files: [file] } }));
-    await vi.dynamicImportSettled();
-    expect(visible).toContain('1 cue name recognized');
+    door.hear({ fire: ['S027'], end: [], cut: [], low: [] });
+    door.tap();
+    drop(new File([], 'S027.mp3'));
+    await vi.waitFor(() => expect(door.engine!.has('S027')).toBe(true));
+    const skipped = ['S027.mp3', 's027.wav', 'S001.flac', 'private.mp3'].map(name => new File([], name));
+    const reads = skipped.map(file => vi.spyOn(file, 'arrayBuffer'));
+    drop(skipped[0]!);
+    expect(notice()).toBe('1 already present · This tab only');
+    drop(new File([], 'S001.ogg'), ...skipped);
+    expect(notice()).toBe('1 accepted · 1 already present · 2 duplicates · 1 unknown · This tab only');
+    expect(door.localCues!.tracks.has('S001')).toBe(true);
+    for (const read of reads) expect(read).not.toHaveBeenCalled();
+    expect(decodeAudioData).toHaveBeenCalledOnce();
+  } finally {
+    stop();
+  }
+});
+
+it('replaces acceptance with private retry guidance when requested music fails to decode', async () => {
+  const { door, decodeAudioData, stop, drop, notice } = player();
+  decodeAudioData.mockRejectedValueOnce(new Error('private decoder detail'));
+  try {
+    drop(new File([], 'S027.mp3'));
+    expect(notice()).toContain('1 accepted');
     expect(decodeAudioData).not.toHaveBeenCalled();
     door.hear({ fire: ['S027'], end: [], cut: [], low: [] });
     door.tap();
     await vi.waitFor(() => expect(door.localCues!.tracks.has('S027')).toBe(false));
     expect(decodeAudioData).toHaveBeenCalledOnce();
     expect(door.engine!.has('S027')).toBe(false);
-    expect(visible).toMatch(/could not play.*drop.*again.*this tab only/i);
-    expect(visible).not.toMatch(/recognized|S027|private/i);
+    expect(notice()).toMatch(/could not play.*drop.*again.*this tab only/i);
+    expect(notice()).not.toMatch(/accepted|S027|private/i);
   } finally {
     stop();
   }
@@ -53,18 +81,16 @@ it('reports only distinct planned cue names, ignores catalog gaps and removes th
   try {
     expect(append).not.toHaveBeenCalled();
     expect(drop('s027.MP3', 'S027.wav', 'S001.ogg', 'B491.mp3', 'S003.txt', 'private-name.mp3')).toBe(false);
-    await vi.dynamicImportSettled();
     expect([...door.localCues!.tracks]).toEqual(['S027', 'S001']);
     const first = append.mock.calls[0]![0];
-    expect(first.textContent).toMatch(/2 cue names recognized.*1 repeated.*3 unrecognized.*This tab only/);
+    expect(first.textContent).toMatch(/2 accepted.*1 duplicate.*3 unknown.*This tab only/);
     expect(first.textContent).not.toMatch(/private-name|B491|S003|S001|S027/);
     expect(first.style.cssText).toContain('pointer-events:none');
     vi.advanceTimersByTime(2500);
     drop('private-name.mp3');
-    await vi.dynamicImportSettled();
     expect(first.remove).toHaveBeenCalledOnce();
     const second = append.mock.calls[1]![0];
-    expect(second.textContent).toMatch(/^1 unrecognized.*Use a cue ID like S027.*This tab only/);
+    expect(second.textContent).toMatch(/^1 unknown.*Use a cue ID like S027.*This tab only/);
     vi.advanceTimersByTime(1500);
     expect(second.remove).not.toHaveBeenCalled();
     vi.advanceTimersByTime(3000);
