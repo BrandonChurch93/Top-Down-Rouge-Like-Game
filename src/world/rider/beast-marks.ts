@@ -87,8 +87,7 @@ function marksFor(part: string, key: string) {
   return keys[part]?.[markIndex(key)];
 }
 
-export function hartCrestOffset(key: string, frame: Frame) {
-  const part = 'ride-mount_ninth';
+export function beastCrestOffset(part: string, key: string, frame: Frame) {
   const marks = marksFor(part, key);
   const neck = marks && stormNeck(part, key, marks);
   if (!neck) return null;

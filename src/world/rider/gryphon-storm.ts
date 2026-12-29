@@ -14,6 +14,11 @@ const pins: Record<string, Pins> = {
   'rear-2': [60, 9, -.78, 19, 84, 13, 119],
 };
 
+export function gryphonCrest(key: string) {
+  const pin = pins[key];
+  return pin ? { x: pin[0], y: pin[1] } : null;
+}
+
 // Bake once per pose and rank, before the rider's normal mirror and turn.
 export function stormFeathers(ctx: CanvasRenderingContext2D, body: ImageData, key: string,
   mane?: HTMLCanvasElement, tail?: HTMLCanvasElement): void {
