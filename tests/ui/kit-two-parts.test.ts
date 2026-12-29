@@ -83,6 +83,33 @@ describe('the kit in two parts', () => {
   const behind = (io: KitIo): TwoParts => paint.kitOf(MADE_UP, io, paint.CARD_FREED_AT_RIDE, null, true) as TwoParts;
   const settled = (promise: Promise<unknown>): (() => boolean) => { let done = false; void promise.then(() => { done = true; }, () => { done = true; }); return () => done; };
 
+  it('starts live Ride before the Winter Crown cue, then repaints it without shortening driven waits', async () => {
+    const cue = 'assets/mutations/mutation_frost_winter_crown_cue.webp';
+    const { register } = readRegister({ version: 1, fonts: {}, parts: { hud: row('hud', { hold: RUN }) } });
+    for (const live of [true, false]) {
+      const net = gate();
+      const kit = paint.kitOf(register, net.io, false, null, live, false, null, () => 'title');
+      const ready = live ? kit.short!() : kit.ready;
+      await net.let(at('hud'));
+      await ready;
+      const field = settled(kit.hold!(RUN, [cue]));
+      await net.turn();
+      const launch = settled(kit.asked!('launch'));
+      const all = settled(kit.asked!());
+      await net.turn();
+      expect(net.waiting()).toEqual([cue]);
+      expect(field()).toBe(live);
+      expect(launch()).toBe(live);
+      expect(all()).toBe(false);
+      const before = kit.stamp();
+      await net.let(cue);
+      expect(field() && launch() && all()).toBe(true);
+      expect(kit.stamp()).toBeGreaterThan(before);
+      expect(kit.texture(cue)).toBeDefined();
+      expect(net.asked.filter(address => address === cue)).toHaveLength(1);
+    }
+  });
+
   it.each([
     ['defeat', 'art.defeat.knight.sword'],
     ['defeat', 'art.defeat.knight'],

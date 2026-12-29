@@ -38,7 +38,7 @@ import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint, waitingStarter } from './binders/g2/mount-paint';
-import { ITEM_IDS, ITEMS_AT, itemAddress, shownItem } from './item-art';
+import { ITEM_IDS, ITEMS_AT, MUTATION_IDS, cueAddress, itemAddress, shownItem } from './item-art';
 import { fetchPicture } from './fetch-picture';
 import { titlePreview } from './title-preview';
 import { nameOf } from './words';
@@ -653,7 +653,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Live play can paint them late. Driven captures still need the full kit.
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
-  const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
+  // The ride list preloads every possible mutation offer, not just earned
+  // stages. Only the card cues are tiles; keep the stall paintings separate.
+  const optionalTiles = new Set(behind && pages
+    ? [...ITEM_IDS].map(itemAddress).concat([...MUTATION_IDS].map(cueAddress)) : []);
   // Prewarm the controller face button without holding a keyboard launch.
   // Unlike optionalArt, a prompt that actually names it still joins it in take().
   const faceButton = behind && pages && register.parts['cap.round']
