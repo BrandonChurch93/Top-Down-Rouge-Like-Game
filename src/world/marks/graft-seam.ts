@@ -131,11 +131,29 @@ export function graftSeam(it: WorldItem, sink: WorldSink): void {
     graphite.push(() => sink.add('box', cx, cy, long, broad, rot, NEUTRAL.outer, 1));
     if (long - dark * 2 > 0 && broad - dark * 2 > 0) pale.push(() => sink.add('box', cx, cy, long - dark * 2, broad - dark * 2, rot, NEUTRAL.inner, 1));
   };
-  // The roots. The word is read ahead of a main: ONE cast, this line (own-words.test.ts, AHEAD).
-  const roots: unknown = (it as { roots?: unknown }).roots;
+  const roots = Array.isArray(it.roots) ? it.roots.map(placesOf) : [];
+  // The horse can reverse in a straight line. The two recorded paths then
+  // just meet end to end, exactly like a missed return. Wind the new shoot
+  // across the actual seam crossing, clear of the returning saddle.
+  if (it.state === g.returned && roots.length === 2) {
+    const track = roots[0]!;
+    const distance = (p: Place) => (uy * (x - p.x) + ux * (p.y - y)) * it.value;
+    for (let i = track.length - 1; i > 0; i--) {
+      const a = track[i - 1]!, b = track[i]!;
+      const before = distance(a), after = distance(b);
+      if (before >= 0 || after < 0) continue;
+      const t = -before / (after - before);
+      const cx = a.x + t * (b.x - a.x), cy = a.y + t * (b.y - a.y);
+      const bend = (along: number, side: number) => ({
+        x: cx + g.tickLongL * (ux * along - uy * side * it.value),
+        y: cy + g.tickLongL * (uy * along + ux * side * it.value),
+      });
+      roots[1]!.unshift(bend(-.55, -1), bend(-1, -.63), bend(0, 0), bend(1, .63), bend(.65, 1));
+      break;
+    }
+  }
   const shoots = handShoots(it, sink.now, off + g.tickLongL / 2 + wide);
-  for (const list of [...shoots, ...(Array.isArray(roots) ? roots : [])]) {
-    const at = placesOf(list);
+  for (const at of [...shoots.map(placesOf), ...roots]) {
     const longs: number[] = [];
     for (let i = 1; i < at.length; i++) longs.push(Math.hypot(at[i]!.x - at[i - 1]!.x, at[i]!.y - at[i - 1]!.y));
     const whole = longs.reduce((sum, l) => sum + l, 0);
