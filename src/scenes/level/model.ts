@@ -2871,6 +2871,13 @@ export class SceneModel {
             seen.bow = { ...grip, span: Math.max(step, span), x0, y0, coverAt };
           }
         }
+        // A moving target can meet a turning Hunt shaft before the contact
+        // predicted at release. Settle that shaft on its actual hit step.
+        if (sh.weapon === HUNT_LOOK && seen.bow && sh.from !== now && events.some(e =>
+          e.type === 'enemyHit' && e.weapon === HUNT_LOOK && e.arrowWay !== undefined &&
+          Math.cos(e.arrowWay - it.angle) > 1 - 1e-10)) {
+          seen.bow.span = Math.min(seen.bow.span, Math.hypot(it.x2 - seen.bow.x0, it.y2 - seen.bow.y0));
+        }
         // A ridge can rise after release. Finish the glove lift at the actual
         // stop of this shaft, not the lane that was clear when it left.
         if (sh.what === 'cover' && seen.bow) {
