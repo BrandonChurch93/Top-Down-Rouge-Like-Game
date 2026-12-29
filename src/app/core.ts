@@ -66,7 +66,7 @@ import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED, INTO } from '../ui/binders/g2/deeds';
 import type { BuyView } from '../ui/binders/buy_confirm';
-import { STARTERS } from '../ui/binders/loadout';
+import { RIDE_OUT, STARTERS } from '../ui/binders/loadout';
 import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
@@ -3279,6 +3279,9 @@ export function createCore(options: CoreOptions): Core {
     const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
+    // A takeover can bring in a checkpoint after Loadout opened. Ask the live
+    // profile whether Ride Out needs the abandon prompt, not the old view.
+    if (menu.id === 'loadout' && control === RIDE_OUT && saves?.canResume()) menuView = seen(menu.id, road, menuView);
     const view = menuView ?? seen(menu.id, road, undefined);
     // A press on the locked door of Main whose tip stands by a rest alone keeps the tip (src/app/lock-tip.ts, the
     // first PICK): the press is taken, the tip stands as one a press opened, and Main's reducer is not asked.
