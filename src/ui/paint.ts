@@ -2179,7 +2179,19 @@ export class ScreenPainter {
   private movable = new Set<string>();
   private holders: Moved[] = [];
 
+  // LA1 has no separate thumbnail. Retry its shared painting only on
+  // the map, without taking away the controls or waiting for it.
+  private readonly retryMapGround = (): void => {
+    const page = this.shown?.[0];
+    const ground = 'assets/pictures/land1.webp';
+    if (page?.controls.some(c => c.id === 'menu.map.land.LA1') && this.kit.faults().includes(ground) &&
+        page.items.some(item => item.kind === 'rect' && item.art?.address === ground)) {
+      void this.kit.retryEnding?.([ground]);
+    }
+  };
+
   constructor(private readonly kit: Kit = committedKit()) {
+    if (kit.retryEnding) globalThis.addEventListener?.('online', this.retryMapGround);
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
     this.turn = kit.turn?.() ?? 0;
     PAINTERS.add(this);
@@ -3454,6 +3466,7 @@ export class ScreenPainter {
   }
 
   destroy(): void {
+    if (this.kit.retryEnding) globalThis.removeEventListener?.('online', this.retryMapGround);
     this.unwatch?.();
     PAINTERS.delete(this);
     this.shown = null;
