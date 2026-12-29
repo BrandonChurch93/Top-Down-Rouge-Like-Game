@@ -29,8 +29,12 @@ export function marbleTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   const corner = front - outer / 2;
   box(0, 0, 2 * front, 2 * front, n.palette.core, n.coreStrength);
   for (const u of [-corner, corner]) for (const v of [-corner, corner]) {
-    box(u, v, outer, outer, n.edge);
+    // A rider waiting on the second slab can hide both central bars. Echo
+    // the count inward from each corner, never into the neighbouring lane.
+    const inset = beat === 2 ? Math.sign(u) * (stud + ink) : 0;
+    box(u - inset / 2, v, outer + Math.abs(inset), outer, n.edge);
     box(u, v, stud, stud, n.palette.bright);
+    if (beat === 2) box(u - inset, v, stud, stud, n.palette.bright);
   }
 
   // Keep the second pair's dark slots open while the first rises.
