@@ -246,11 +246,14 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
   const plate = canUsePlate && active.length === 1 && picked?.id === 'mount_destrier' ? namedStage(view, active[0]!.line) : undefined;
   const shownArt = plate ?? picked?.id;
   if (art?.picture && shownArt) {
-    // A stage sheet has substantial transparent margins. Use the matching
-    // plain stall's box for a tight cut, not the oversized sheet's crop.
-    if (!plate && art.picture.includes('/mutation_')) {
-      const plain = sibling(clothsOf(view).length > 1 ? STEPPER : 'stall_save_a');
-      const box = plain && find(plain.elements, el => el.name.startsWith(ART))?.box;
+    // Inspecting the Destrier before EQUIP uses the earned mount layout.
+    // Match the box to the painting's padding in both directions.
+    if (Boolean(plate) !== art.picture.includes('/mutation_')) {
+      const stepper = clothsOf(view).length > 1;
+      const frame = plate
+        ? sibling(stepper ? `mutation_preview${BUILT}` : 'mutation_preview')
+        : sibling(stepper ? STEPPER : 'stall_save_a');
+      const box = frame && find(frame.elements, el => el.name.startsWith(ART))?.box;
       if (box) art.box = [...box];
     }
     art.picture = stem(art.picture, shownArt);
