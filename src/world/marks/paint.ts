@@ -409,7 +409,12 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     edgeLines(card, sink, n, w, accent, null);
     return;
   }
-  fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
+  // Avalanche Gate moves inward. Keep both locked outlines and warn
+  // ahead of the snow, but release the ground behind each bank.
+  const back = live && it?.lordMark && it.card === 'F6' ? it.part?.outer : undefined;
+  const washCard = card.kind === 'wedge' && back !== undefined && back > card.hole && back < card.r
+    ? { ...card, r: back } : card;
+  fill(washLayer(sink, n.palette.fill, strength), washCard, under, cutBands(sink, washCard, under, n.palette.fill, strength, true));
   if (!live && it?.card === 'Fairy-ring Raise, LA7 Ring-Weaver') fairyRaise(it, card, sink);
   if (!live && it?.card === 'Fairy Ring Snare, Armillary Countess' && card.kind === 'round' && card.hole > 0)
     rimWarning(sink, card.x, card.y, card.hole, card.r, p);
