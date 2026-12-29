@@ -54,7 +54,7 @@ export function marshVent(state: Pick<State, 'boss' | 'options' | 'clock'>, id: 
 
 /** False Moorings (LA3): draw on the arena floor, before hazards and bodies.
  * The random turn and which lids still work belong to the fight, not the view. */
-export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock'>, sink: Ground): void {
+export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock' | 'hazards'>, sink: Ground): void {
   const fight = state.boss;
   if (fight?.stage !== 'fight' || !fight.ring || !fight.own[FALSE_MOORINGS_KEY]) return;
   const { pockets, link } = mooringsOwn(fight);
@@ -63,6 +63,12 @@ export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock'>, s
   const width = Math.min(0.15, Math.max(0.09, (sink.pointL ?? 0) * 4));
   for (const p of pockets) {
     if (p.state === 'fresh') bubbles(sink, p, still ? 0 : now / hz, width);
+    // A hit spends the one-shot ring immediately. Finish only its harmless
+    // gas curl here; a still-live ring paints its own vent above the fill.
+    if (p.state === 'vented' && p.id >= 0 && now >= p.liveAt && now < p.endAt &&
+        !state.hazards.some(h => h.id === p.id && h.phase === 'live' && !h.seen)) {
+      marshVent(state, p.id, sink);
+    }
   }
   const a = pockets[link[0]!];
   const b = pockets[link[1]!];
