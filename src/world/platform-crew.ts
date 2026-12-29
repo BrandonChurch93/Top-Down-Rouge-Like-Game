@@ -64,9 +64,12 @@ export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: Cr
   const strike = key.endsWith('_strike');
   const side = Math.sign(w);
   const cos = Math.cos(rot), sin = Math.sin(rot);
-  const size = Math.abs(w) * (duck ? .208 : .245);
-  const crop = duck ? .36 : watch ? .43 : .53;
-  const lean = exposed ? .62 : aiming ? .22 : pose === 'strike' ? .32 : 0;
+  // Stand to cast. At watch height both shafts merge into the pennants;
+  // keep the waist on the rail and leave only heads up on a missed beat.
+  const casting = aiming || pose === 'strike';
+  const size = Math.abs(w) * (duck ? .208 : casting ? .32 : .245);
+  const crop = duck ? .36 : watch ? .43 : casting ? .65 : .53;
+  const lean = exposed ? .62 : pose === 'strike' ? .32 : 0;
   for (let i = 0; i < 2; i++) {
     const u = open ? 109 + 44*i : 86 + 43*i;
     const v = open ? 66 + 2*i : strike ? 68 + 4*i : 65 - 14*i;
@@ -75,9 +78,14 @@ export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: Cr
     // facing left. The two throws can straddle vertical even with a fixed Bull.
     const bearing = item.platformLines?.[side > 0 ? 1 - i : i];
     const facing = bearing === undefined ? side : Math.cos(bearing) < 0 ? -1 : 1;
-    // Pitch the shoulders toward the lane without turning the seated body upside down.
-    const pitch = bearing === undefined ? 0 : .48 * Math.sin(bearing);
+    // The tell shaft is horizontal in the cut. Cancel the Bull's roll so
+    // shallow crossing lines don't both point downhill. Limit steep throws
+    // before the shoulder pivot would tip the crew out of the seat.
+    const pitch = bearing === undefined ? 0 : Math.sin(bearing);
+    const turn = aiming && bearing !== undefined
+      ? Math.max(-.54, Math.min(.54, facing * Math.asin(pitch)))
+      : rot + facing * (lean + .48 * pitch);
     sink.picture(frame, x + dx*cos - dy*sin, y + dx*sin + dy*cos,
-      facing * size, size, rot + facing * (lean + pitch), 0xffffff, alpha, .53, crop, false, 1 - crop);
+      facing * size, size, turn, 0xffffff, alpha, .53, crop, false, 1 - crop);
   }
 }
