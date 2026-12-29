@@ -1427,8 +1427,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
-    if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
-    else if (openingGear && chestStarted && events.some(e => e.type === 'handPicked' || e.type === 'chestCollected')) startChestFrames();
+    // A fresh field needs only the closed chest and the lesson ribbon.
+    // Warm the reveal after the first deal, or earlier if a chest source
+    // arrives first. Resume may already be standing on a dropped chest.
+    if (openingGear) {
+      if (events.some(e => e.type === 'handPicked' || e.type === 'chestCollected' ||
+          (rewardsPending && (e.type === 'handSkipped' || e.type === 'eliteArrived' ||
+            e.type === 'bossWarning' || e.type === 'chestDropped')))) startChestFrames();
+    } else if (rewardsPending && state.clock.tick > 0 && liveHead()) startChestFrames();
     // A prompt answer is queued. Only Cancel uncovers the original deal;
     // Confirm refills the slot and advances op. Restore before the first paint.
     if (banishReturn) {
