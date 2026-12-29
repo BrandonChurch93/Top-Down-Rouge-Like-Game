@@ -8,11 +8,12 @@ import { LIVE_SCREENS } from '../../src/ui/flow';
 import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
 import { handLimit } from './helpers';
 
-const sink = vi.hoisted(() => ({ shown: null as Composed | null, rendered: null as Composed | null }));
+const sink = vi.hoisted(() => ({ shown: null as Composed | null, rendered: null as Composed | null,
+  change: (_event: 'lost' | 'restored') => {} }));
 vi.mock('../../src/core/renderer', () => ({
   createStage: async () => ({
     renderer: { resize() {}, render() { sink.rendered = sink.shown; }, destroy() {} },
-    context: { lost: () => false, losses: () => 0, onChange() {} },
+    context: { lost: () => false, losses: () => 0, onChange(change: typeof sink.change) { sink.change = change; } },
     gl: { isContextLost: () => false },
   }),
   finish() {},
@@ -142,9 +143,51 @@ async function ride() {
   move(lean);
   expect(current().x).toBeGreaterThan(0);
   expect(log().at(-1)).toEqual(current());
-  return { game, c, live, frame, key, press, tap, move, lift, log, current, zero, lean, dead,
+  return { game, c, live, frame, key, press, tap, finger, move, lift, log, current, zero, lean, dead,
     pad: (x: number | null) => { axis = x; frame(); } };
 }
+
+it('fresh movement of both held thumbs works after graphics recovery without re-touching', async () => {
+  const { game, c, frame, tap, finger, current, zero, lean } = await ride();
+  try {
+    finger(3, 'pointerdown', 1450, 800);
+    finger(3, 'pointermove', 1450, 800 - lean);
+    frame();
+    expect(c.state()!.rider.faceToldDir?.y).toBeLessThan(0);
+    sink.change('lost');
+    frame();
+    expect(game.screen().id).toBe('pause');
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    await tap('run.pause.resume');
+    await game.draw();
+    frame(); frame();
+    expect(c.holding()).toBe(false);
+    expect(game.screen().id).toBe('hud');
+    expect(current()).toEqual(zero);
+    expect(c.state()!.rider.faceTold).toBeUndefined();
+    finger(1, 'pointermove', 480 - lean, 918);
+    finger(3, 'pointermove', 1450 + lean, 800 - lean);
+    frame();
+    expect({ steer: current().x < 0, aim: c.state()!.rider.faceToldDir?.x }).toEqual({ steer: true, aim: 1 });
+    sink.change('lost');
+    frame();
+    finger(1, 'pointercancel', 480 - lean, 918);
+    finger(3, 'lostpointercapture', 1450 + lean, 800 - lean);
+    sink.change('restored');
+    await game.draw();
+    frame(); frame();
+    await tap('run.pause.resume');
+    await game.draw();
+    frame(); frame();
+    expect(game.screen().id).toBe('hud');
+    for (const id of [1, 2, 3]) finger(id, 'pointermove', 600, 800);
+    frame();
+    expect(current()).toEqual(zero);
+    expect(c.state()!.rider.faceTold).toBeUndefined();
+  } finally { game.destroy(); }
+});
 
 for (const [pause, resume] of [
   ['Escape', 'Escape'], ['touch', 'touch'], ['touch', 'Escape'], ['Escape', 'touch'],

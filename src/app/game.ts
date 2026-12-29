@@ -4149,6 +4149,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.target !== canvas) { rideContact = null; retireFlight(); breakPen(); margin.down(e, null); }
   });
   const onPointerDown = caught((e: PointerEvent): void => {
+    thumbWire.forgetContact(e.pointerId);
     if (taken) taken.aimFrom = undefined;
     rideContact = null;
     if (e.pointerType === 'mouse' && nativeDeal?.current() && core.ui().handMoment?.name === 'rest'
@@ -4644,6 +4645,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // even in a margin. The head that gathers face precedes the core's thaw:
   // applying the old inverse even once can latch a false direction (064 §5).
   function moveThumb(e: PointerEvent, p: { x: number; y: number }, r: DOMRect): void {
+    if (e.pointerType === 'touch' && e.buttons === 1 && thumbWire.interruptedContact(e.pointerId) &&
+        thumbWire.recover(e.pointerId, p, !turning && !physical && !core.steerWaits() && (liveHead() || core.resumeOwed()))) {
+      lastDevice = 'pointer';
+      fingerLed = fingerLast = true;
+      core.setRideDevice('touch');
+    }
     // Dragging a stick onto Collect or Rise is not a field direction. Spend
     // just that contact; a thumb still on its stick keeps its anchor.
     if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId)) {
@@ -4781,6 +4788,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    thumbWire.forgetContact(e.pointerId);
     loadingThumbs.delete(e.pointerId);
     // Capture can end before up/cancel. Ignore the usual trailing loss and non-game contacts.
     if (e.type === 'lostpointercapture' && (e.pointerType !== 'touch'
@@ -4971,7 +4979,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stick.lifted(e.pointerId);
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
-  const letGo = (): void => {
+  const letGo = (graphicsLoss = false): void => {
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;
     escapeTouch = null;
@@ -4991,7 +4999,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     promptRider = null;
     carriedPickRider = null;
     carriedPromptAim = null;
-    thumbWire.letGo();
+    thumbWire.letGo(graphicsLoss);
     stick.lifted();
     drag = null;
     slide = null;
@@ -5268,7 +5276,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
-        letGo();
+        letGo(liveHead());
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);
       });

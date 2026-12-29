@@ -381,6 +381,17 @@ export class Thumbs {
   /** The touch that rides, the touch that aims; null where none does. */
   rides(): number | null { return this.stick.pointer; }
   aims(): number | null { return this.aimer === null ? null : this.aimer.id; }
+  /** A surviving contact can have crossed the midpoint. Keep its role, never its old lean or bearing. */
+  regrip(id: number, aim: boolean, at: Place, restAt: Place): boolean {
+    if (aim) {
+      if (this.aimer || String(this.read(SECOND_THUMB)) !== flagWords()[0]) return false;
+      this.aimer = { id, anchor: at, at, dir: null };
+    } else {
+      if (this.stick.pointer !== null) return false;
+      this.stick.begin(id, at.x, at.y, restAt);
+    }
+    return true;
+  }
   /** The riding thumb's steer: the stick's. */
   steer(): { x: number; y: number } { return this.stick.steer(); }
   /** A held thumb may keep its last bearing at rest, but that isn't a new turn after Resume. */
