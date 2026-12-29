@@ -29,6 +29,13 @@ const secondInhale = ticksOf(lordNumber(draught, 'secondOn_s'));
 const bellows = 'A3. Bellows Close, The Ashen Monarch';
 const outerOff = ticksOf(lordNumber(bellows, 'outerOff_s'));
 const innerOn = ticksOf(lordNumber(bellows, 'innerOn_s'));
+const marble = 'R4. Marble Sentence, The Dawn Archon';
+const slabDrop = ticksOf(lordNumber(marble, 'firstOff_s'));
+const slabRise = ticksOf(lordNumber(marble, 'secondOn_s'));
+const divide = 'R2. Divide the Terrace, The Dawn Archon';
+const crossOn = ticksOf(lordNumber(divide, 'on_s'));
+const crossTell = ticksOf(enemyCardNumber(divide, 'Tell', 'time_s'));
+const slabTell = ticksOf(enemyCardNumber(marble, 'Tell', 'time_s'));
 
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
@@ -120,6 +127,17 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   }
   const box = h.shape;
   if (box.kind !== 'box') return;
+  // Both slab pairs and the four fixed rays lock at tell start. The saved
+  // liveAt is the body strike, not necessarily the floor's damaging beat.
+  if (h.card === 'R2' || h.card === 'R4') {
+    const delay = h.card === 'R2' ? crossOn : h.strikeBeat === 2 ? slabRise : 0;
+    it.liveAt = h.liveAt + delay;
+    if (h.card === 'R4' && h.strikeBeat === 1) it.endAt = h.liveAt + slabDrop;
+    if (h.phase === 'tell' && now !== undefined) {
+      const from = h.tellAt ?? h.mark?.from ?? h.liveAt - (h.card === 'R2' ? crossTell : slabTell);
+      it.t = Math.max(0, Math.min(1, (now - from) / (it.liveAt - from)));
+    }
+  }
   if (h.phase === 'live' && it.seen !== 'spent' && h.mark?.shape.kind === 'box' && !isWholeLine(h)) {
     const { x, y, hx, hy, w } = box;
     it.liveBox = { x, y, hx, hy, w };
