@@ -12,7 +12,7 @@ function pressure(item: WorldItem, sink: WorldSink, key: string) {
   const release = toad && item.state === 'strike';
   if (!release && item.state !== 'tell') return;
   const body = toad ? 'venom_toad' : 'bloat_corpse';
-  const standing = toad && item.form === 'regular' && key === 'field-la3/enemy_la3_venom_toad';
+  const standing = item.form === 'regular' && key === 'field-la3/enemy_la3_' + body;
   if (!standing && !key.endsWith('/enemy_la3_' + body + (release ? '_strike' : '_tell'))) return;
   if (item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   if (sink.now < item.stateSince || sink.now >= item.until) return;
@@ -31,7 +31,7 @@ export function rangedBend(item: WorldItem, sink: WorldSink, key: string,
   if (!p) return;
   // The standing jaw has no cut change on launch. Thrust it forward
   // from the loaded throat, then let it fall back as the sac empties.
-  const dx = w * (p.standing ? (p.release ? .12 : -.055) * p.swell
+  const dx = w * (p.toad && p.standing ? (p.release ? .12 : -.055) * p.swell
     : (p.toad ? .065 : .105) * (p.swell - .35));
   const dy = h * (p.toad ? .17 : .12) * (.5 - p.swell);
   const c = Math.cos(rot), s = Math.sin(rot);
@@ -44,8 +44,10 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   if (!p) return;
   const bend = rangedBend(item, sink, key, x, y, w, h, rot);
   const c = Math.cos(rot), s = Math.sin(rot);
-  const u = w * (p.standing ? 45/192 : p.toad ? p.release ? .285 : .206 : .20);
-  const v = h * (p.standing ? -91/163 : p.toad ? p.release ? -.56 : -.54 : -.545);
+  // Standing cuts: the Toad's sac and the bare belly above the rope
+  // at (129,81) on the Corpse's 182 × 192 painting.
+  const u = w * (p.standing ? (p.toad ? 45/192 : 38/182) : p.toad ? p.release ? .285 : .206 : .20);
+  const v = h * (p.standing ? (p.toad ? -91/163 : -111/192) : p.toad ? p.release ? -.56 : -.54 : -.545);
   const k = bend ? (v - bend.from) / (bend.to - bend.from) : 0;
   const cx = x + u*c - v*s + k*(bend?.dx ?? 0);
   const cy = y + u*s + v*c + k*(bend?.dy ?? 0);
