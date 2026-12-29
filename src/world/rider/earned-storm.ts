@@ -10,7 +10,7 @@ type Roots = readonly [neckX: number, neckY: number, dockX: number, dockY: numbe
 type Fit = { mane: number; tail: number; stride: Roots; halt: Roots; rear1: Roots; rear2: Roots };
 const fits: Record<string, Fit> = {
   'ride-mount_aurochs': {
-    mane: .72, tail: .77, stride: [-27,-5,-5,-7], halt: [-23,-4,-9,-8],
+    mane: .61, tail: .77, stride: [-13,-6,-5,-7], halt: [-12,-6,-9,-8],
     rear1: [-29,9,-5,0], rear2: [-26,13,-5,1],
   },
   'ride-mount_giant_boar': {
@@ -71,7 +71,11 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
   const drop = part === 'ride-mount_gryphon' && stance === 'stride' ? .65 : 0;
   stamp(tail, hip + tx, flank + ty, tailFrame.wL * dockScale, tailFrame.hL * dockScale,
     tailAngle - drop, tailFrame.ax, tailFrame.ay);
+  // MO2-2 has a short, steep neck. Run the streaks down from behind the
+  // horns instead of streaming back under the knight's gauntlet.
+  const neck = part === 'ride-mount_aurochs' && (stance === 'stride' || stance === 'halt')
+    ? crestAngle - .76 : crestAngle;
   stamp(crest, brow + nx, top + ny, maneFrame.wL * neckScale, maneFrame.hL * neckScale,
-    crestAngle, maneFrame.ax, maneFrame.ay);
+    neck, maneFrame.ax, maneFrame.ay);
   return true;
 }
