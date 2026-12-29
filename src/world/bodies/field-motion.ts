@@ -54,7 +54,7 @@ import { eliteLA6 } from './elite-la6';
 import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
 import { chimeReforming, chimeStaff, eliteLA8 } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
-import { rangedLA3 } from './ranged-la3';
+import { rangedLA3, toadRelease } from './ranged-la3';
 import { hydraRelease } from './boss-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
@@ -728,6 +728,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const load = free ? bend : undefined;
     if (regular) cargo[item.look]?.(item, sink, key, x + (load?.dx ?? 0), y + (load?.dy ?? 0), w, h, rot);
     if (elite && alpha === 1) {
+      if (item.spit && bend && !quiet && key.endsWith('/enemy_la3_venom_toad_strike'))
+        toadRelease(sink, item.spit, x, y, w, h, rot, bend);
       eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
       if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
     }

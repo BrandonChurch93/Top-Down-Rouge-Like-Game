@@ -50,13 +50,7 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx, cy, r, r*(p.release ? .5 : .72), rot, 0xfff7cd, .29);
   if (p.toad) {
     sink.add('disc', cx - w*.045, cy - h*.053, r*.43, r*.18, rot - Math.sign(w)*.48, 0xffffee, .83);
-    if (p.release && item.spit && bend) {
-      // Open lip on both 192 x 163 strike cuts. Join it to the actual
-      // lifted shot, not a second missile ahead of its collision shadow.
-      const u = w * (173 - 96) / 192, v = h * (32 - 163) / 163;
-      const weight = (v - bend.from) / (bend.to - bend.from);
-      spitJet(sink, item.spit, x + u*c - v*s + weight*bend.dx, y + u*s + v*c + weight*bend.dy, h);
-    }
+    if (p.release && item.spit && bend) toadRelease(sink, item.spit, x, y, w, h, rot, bend);
     return;
   }
   // The fuse burns down to the centre of the rope-bound belly. No new
@@ -71,9 +65,17 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx + dx, cy + dy, .029*h, .029*h, 0, 0xfff4ae, 1);
 }
 
-function spitJet(sink: WorldSink, spit: NonNullable<WorldItem['spit']>, x: number, y: number, h: number): void {
+// The same lip on both 192 x 163 strike cuts. The elite has a different
+// recoil hinge, so follow the bend used to draw that particular body.
+export function toadRelease(sink: WorldSink, spit: NonNullable<WorldItem['spit']>, x: number, y: number,
+  w: number, h: number, rot: number, bend: PictureBend): void {
   const left = 1 - spit.flown / settingNumber('shot_settle_L');
   if (!(left > 0)) return;
+  const u = w * (173 - 96) / 192, v = h * (32 - 163) / 163;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const weight = bend.to === bend.from ? 0 : Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from)));
+  x += u*c - v*s + weight*bend.dx;
+  y += u*s + v*c + weight*bend.dy;
   const dx = spit.x - x, dy = spit.y - settingNumber('shot_flight_height_L') - y;
   // A short arcing strand thins as the packed glob pulls free.
   const width = .085 * h * Math.sqrt(left);

@@ -6079,9 +6079,10 @@ export class SceneModel {
             h.card === act.card && h.phase === 'live' && !seenSpent(h));
           if (cut?.shape.kind === 'box') it.liveBox = cut.shape;
         }
-        if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
-          // Follow the released capsule, never the rider or a predicted endpoint.
-          const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h));
+        if ((e.form === 'regular' || e.form === 'elite') && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
+          // The centre glob owns the fan's group id. Never move the jet onto a side ray after it stops.
+          const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h) &&
+            (e.form === 'regular' || h.id === h.own['group']));
           const p = glob?.shape;
           if (p?.kind === 'capsule' && glob?.flown !== undefined) {
             it.spit = { x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
