@@ -101,7 +101,7 @@ export const lookFor: LookFor = (kind, look, form) => {
 
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
 /** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
-interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening; laterFx?: string[] }
+interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening }
 // Only effects exclusive to found weapons (and their fusions) outside
 // the fresh LA1.1 pool. Don't infer this from a missing starter alone:
 // e.g. Frost Horn can be the first card, Cathedral smoke paints Keep kegs.
@@ -574,12 +574,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
     let staged: Stages | null = null;
     const fresh = opening && pack === 'la1' && level === 'LA1.1' && ride === null;
-    const laterFx: string[] = [];
-    const starterPick = (json: PackJson) => {
-      const groups = Object.keys(json.groups ?? {});
-      for (const group of groups) if (LATER_FX.has(group)) laterFx.push(group);
-      return groups.filter(group => !LATER_FX.has(group));
-    };
+    const starterPick = (json: PackJson) => Object.keys(json.groups ?? {}).filter(group => !LATER_FX.has(group));
     const pick = level === null ? (opening && pack === SHARED ? starterPick : null) : (json: PackJson): readonly string[] | null => {
       const all = groupsOf(json, level, shown);
       if (fresh) return openingGroups(level, all);
@@ -596,7 +591,6 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
-      if (now && laterFx.length) now.laterFx = laterFx;
       if (fresh && now && typeof loaded.has === 'function') {
         now.opening = { renew: true, fresh: new Set(), tick: 0, retries: new Map() };
       }
@@ -982,7 +976,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   const pendingCommon = (): string[] => {
     const here = standing.get(SHARED);
     if (!here) return [];
-    return [EARNED_MOUNTS, ...(here.laterFx ?? [])].filter(group => here.groups.has(group) && !here.loaded.has(group));
+    // A failed full preload and an intentionally deferred sheet leave
+    // the same hole. FX have no body look rows to retry them on sight.
+    return [EARNED_MOUNTS, ...LATER_FX].filter(group => here.groups.has(group) && !here.loaded.has(group));
   };
   const completeCommon = async (parts: Part[]): Promise<boolean> => {
     const here = standing.get(SHARED);

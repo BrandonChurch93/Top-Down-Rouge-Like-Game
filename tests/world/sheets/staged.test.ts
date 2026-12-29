@@ -184,6 +184,28 @@ describe('fresh Keep opening', () => {
     expect(door.missing?.(level)).toEqual([]);
   });
 
+  it('retries a failed full-preload snare after cancelling Title and paints the armed trap', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-snare')!.file;
+    beforeSheet = async src => { if (src.startsWith(file)) throw new Error('offline'); };
+    await door.common!();
+    // The short launch is abandoned before begin; the replacement ride
+    // can have Iron Snares in its pool despite using the same land.
+    expect(await boot.ask(level, undefined, true)).toBe(true);
+    expect(frameInfo('fx-snare/open')).toBeNull();
+    expect(await boot.ask(level)).toBe(false);
+    beforeSheet = undefined;
+    expect(await boot.ask(level)).toBe(true);
+    const drawn: string[] = [];
+    const trap = Object.assign(blankItem(), { kind: 'shape' as const, look: 'iron_snares', shape: 'circle', state: 'armed', size: 1 });
+    layItem(trap, { add: () => {}, picture: key => { drawn.push(key); } });
+    expect(drawn).toContain('fx-snare/open');
+  });
+
   it('requires earned mounts on an import during Title preload and refuses on repeated failure', async () => {
     page(commonPack());
     const door = install(BASE, [SHARED, PACK]);
