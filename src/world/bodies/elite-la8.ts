@@ -217,7 +217,7 @@ function heldStaff(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>,
 
 /** Bronze catches on the active part of the signed, foot-anchored LA8 cut.
  * Veteran follow-ups keep the heading but start a fresh act clock. */
-export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
+export function eliteLA8(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, key: string,
   x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   if ((chimeReforming(it) || it.chimeRecall) && it.deadAt === undefined &&
       !(it.flags & FLAG.leaving) && key.endsWith('/enemy_la8_chime_caller_strike'))
@@ -230,6 +230,24 @@ export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined ||
     it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  if (it.card === 'Crossing Pair, elite Pack Flanker' && it.look === 'enemy_la8_brazen_eye_wheel') {
+    const blade = 'field-la8/enemy_la8_brazen_eye_wheel_strike';
+    if (!sink.part || !frameInfo(blade) || sink.now === undefined || it.stateSince === undefined ||
+        it.until === undefined || sink.now < it.stateSince || sink.now >= it.until ||
+        (!strike && it.until-sink.now > (it.until-it.stateSince)/4)) return;
+    // W4 locks the high bronze tooth over the bladed rim. Follow the
+    // bent hub, but never mirror the world bearing of the second cut.
+    const u = ((strike ? 84 : 82)/153-.5)*w, v = ((strike ? 98 : 103)/192-1)*h;
+    const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+    const reach = h*(strike ? .29 : .22);
+    const px = x + u*Math.cos(rot)-v*Math.sin(rot)+k*(bend?.dx ?? 0)+reach*Math.cos(it.angle);
+    const py = y + u*Math.sin(rot)+v*Math.cos(rot)+k*(bend?.dy ?? 0)+reach*Math.sin(it.angle);
+    // The 153×192 strike has its point at (54,18) and socket at (76,35).
+    const scale = h/150;
+    sink.part(blade, px, py, 153*scale, 192*scale, it.angle-Math.atan2(-17,-22),
+      0xffffff, 1, 76/153, 35/192, false, px-25*scale, py-21*scale, px+9*scale, py+2*scale);
+    return;
+  }
   if (!strike && it.card === 'Braced Shove, elite Heavy Shieldbearer') {
     if (sink.now === undefined || it.stateSince === undefined || it.until === undefined ||
         it.until - sink.now > (it.until - it.stateSince)/4) return;
