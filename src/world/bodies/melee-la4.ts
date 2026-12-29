@@ -95,15 +95,18 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
     item.card === 'Giant Hook, inherited giant Swarmer move';
   if ((regularHook || giantHook) && key === 'field-la4/enemy_la4_sand_skitterer') {
     const { state, stateSince, until } = item, now = sink.now;
+    const quiet = (item.flags & FLAG.reduceMotion) !== 0;
+    if (quiet && !(regularHook && state === 'tell')) return;
     if (item.deadAt !== undefined || item.pale !== undefined ||
-      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.open) ||
       (state !== 'tell' && state !== 'strike' && state !== 'recovery') ||
       now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
     const t = regularHook && state !== 'recovery'
       ? 1 - (until - now) / hook[state] : (now - stateSince) / (until - stateSince);
     // The standing cut tilts down on contact, even for a northbound Hook.
     // Drive the head along the locked cone while the feet stay planted.
-    const wind = ease(t * 1.6), release = 1 - ease(t * 3);
+    // The regular Hook has no ground mark. Hold its loaded jaws without a wind-up.
+    const wind = quiet ? 1 : ease(t * 1.6), release = 1 - ease(t * 3);
     const reach = Math.abs(_w) * (state === 'tell' ? -.065 * wind :
       state === 'strike' ? .105 + .035 * Math.sin(Math.PI * t) : .105 * release);
     // Separate the two ivory tips (141,75 and 152,66) around the dark cleft.
