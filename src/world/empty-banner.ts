@@ -7,7 +7,7 @@ import { settingNumber } from '../data/settings';
 import { FLAG } from './sheets/words';
 
 export type EmptyBanner =
-  | { aura: BannerAuraOwn['aura']; progress: number; smoke: boolean }
+  | { aura: BannerAuraOwn['aura']; progress: number; smoke: boolean; ring?: BossFight['ring'] }
   | { guarded: boolean; haste: boolean };
 
 export function emptyBanner(fight: BossFight | null, body: Enemy, now: number): EmptyBanner | undefined {
@@ -27,7 +27,7 @@ export function emptyBanner(fight: BossFight | null, body: Enemy, now: number): 
   if (link.aura === 'off' && !smoke) return undefined;
   const progress = spent || link.aura !== 'ash' ? 0
     : Math.min(1, link.empty / ticksOf(settingNumber('marshal.isolate_s')));
-  return { aura: link.aura, progress, smoke };
+  return { aura: link.aura, progress, smoke, ring: fight.ring };
 }
 
 export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: EmptyBanner | undefined },
@@ -51,12 +51,24 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
   if (mark.aura !== 'off') {
     const r = settingNumber('marshal.aura_radius_L'), ash = mark.aura === 'ash';
     const colour = ash ? 0xbab8b5 : 0xffb64a;
-    // The ash brightens segment by segment. Never fill the gaps or floor.
-    const step = Math.PI / 8;
-    for (let i = 0; i < 16; i++) {
-      const lit = i < mark.progress * 16;
+    // At the gate most of the circle lies beyond the spikes. Run the
+    // whole isolation count along the arc the guards can actually cross.
+    let start = -Math.PI / 2, span = 2 * Math.PI;
+    const wall = mark.ring;
+    if (wall?.locked) {
+      const dx = wall.x - item.x, dy = wall.y - item.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d + r > wall.r) {
+        const half = Math.acos(Math.max(-1, Math.min(1, (d*d + r*r - wall.r*wall.r) / (2*d*r))));
+        start = Math.atan2(dy, dx) - half;
+        span = 2 * half;
+      }
+    }
+    const count = Math.round(span / (Math.PI / 8));
+    const step = span / Math.max(1, count);
+    for (let i = 0; i < count; i++) {
+      const lit = i < mark.progress * count;
       const alpha = ash && !quiet ? .78 + .12 * Math.sin(now * .32 + i * 2.4) : .9;
-      sink.add('sector', item.x, item.y, r, r, (i + .5) * step - Math.PI / 2,
+      sink.add('sector', item.x, item.y, r, r, start + (i + .5) * step,
         lit ? 0xeceae7 : colour, alpha, step * .34, lit ? .968 : .982);
     }
     // FX9-5: keep the ally pennant with the bearer. At the gate the
