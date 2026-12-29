@@ -8,6 +8,34 @@ const RIME = 'F7. Crown of Rime, The Winter Sovereign';
 const ink = 0x0a1021, steel = 0x344a68, silver = 0x95bddc;
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
 
+/** The six 320 × 272 finale cuts share a foot line. Move the painted
+ * pieces, not the lord's footprint or any of the cancelled floor strikes. */
+export function sovereignFall(key: string, age: number): PictureBend {
+  const beat = Number(key.slice(-1));
+  const t = clamp(age - (beat - 1));
+  const settle = t * t * (3 - 2 * t);
+  const xs = [0, .2, .38, .58, .72, .84, 1];
+  const points = [0, .24, .42, .64, .82, 1].flatMap(v => xs.map(u => {
+    let du = 0, dv = 0;
+    if (beat === 1 && u >= .84) {
+      // The loose staff turns upright and drives its heel into the snow.
+      du = (.18 * v - .047) * t;
+      dv = .085 * t * t;
+    } else if (beat === 2 && u <= .2 && v <= .64) {
+      // The two free diamonds rise to a stop; the pinned staff stays put.
+      dv = -.105 * settle;
+    } else if (beat >= 3 && beat <= 5 && u >= .38 && u <= .72 && v < .82) {
+      // The crown bows, dims and sinks with the mantle into the powder.
+      dv = (beat === 3 ? .045 : beat === 4 ? .11 : .23) * t * t * (1 - v / .82);
+    } else if (beat === 6 && u >= .38 && u <= .58 && v < .82) {
+      // The last suspended crystal rings once and settles before cleanup.
+      dv = -.084 * Math.sin(Math.PI * t);
+    }
+    return { u, v, du, dv };
+  }));
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: xs.length, points } };
+}
+
 /** EN25 canvas: 509 x 432 with a shared boot anchor. Only the trailing
  * gauntlet and loose ice move here. The live sweep owns its staff tip. */
 export function sovereignAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,

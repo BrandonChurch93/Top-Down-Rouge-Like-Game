@@ -54,7 +54,7 @@ import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
 import { paintPharaohSeam } from './pharaoh-seam';
 import { queenAttack } from './queen-attack';
-import { sovereignAttack } from './sovereign-attack';
+import { sovereignAttack, sovereignFall } from './sovereign-attack';
 import { wardenAttack } from './warden-attack';
 import { wardenGateCut } from './lord-la2';
 import { eliteLA2 } from './elite-la2';
@@ -390,7 +390,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const cut = lord ? finaleCut(baseKey, dead ? 6 : 1 + Math.min(5, Math.floor(Math.max(0, elapsed) / s.finaleStep))) : undefined;
     const down = !cut && fall >= landing ? frameInfo(baseKey + '_fall') : undefined;
     if (cut) {
-      // The keys carry the entire action. No added shake, hit or squash,
+      // The keys carry the action. No added shake, hit or squash,
       // including under Reduce Motion. The dead item may no longer say phase 3.
       finale = true;
       key = cut.key;
@@ -790,6 +790,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (counting && key.endsWith('_tell')) bend = commandGlove(item.huntAim, w, h, rot, bend, item.huntReach);
   if (item.plantedStilts && !figure && !dead)
     bend = plantHerald(item.plantedStilts, key, x, y, w, h, rot, bend);
+  if (finale && !dead && !quiet && item.look === 'enemy_la5_the_winter_sovereign')
+    bend = sovereignFall(key, elapsed / s.finaleStep);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
