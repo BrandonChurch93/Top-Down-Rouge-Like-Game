@@ -8,7 +8,7 @@ const titan = 'enemy_la8_gold_seam_titan';
 
 /** Both running cuts share the glove and lid sockets on the 320 x 248
  * sheet. Follow the driver's lean and the recoil, not the axle. */
-export function gateChariot(item: WorldItem, sink: WorldSink, x: number, y: number,
+export function chariotCues(item: WorldItem, sink: WorldSink, x: number, y: number,
   w: number, h: number, rot: number, bend: PictureBend | undefined, flinch: number): void {
   if (item.look !== 'enemy_la8_treasury_chariot' || item.flags & FLAG.leaving) return;
   function socket(u: number, v: number) {
@@ -28,7 +28,8 @@ export function gateChariot(item: WorldItem, sink: WorldSink, x: number, y: numb
         h*.085, h*.068, i*.6 + t, 0xffffff, Math.min(1, (1-t)*3), .5, .5);
     }
   }
-  if (item.stateSince === undefined || sink.now === undefined) return;
+  // The lid reacts on the rails too. Only the glove announces an open gate.
+  if (item.state !== 'gate' || item.stateSince === undefined || sink.now === undefined) return;
   const age = sink.now - item.stateSince;
   if (age < 0 || age >= ticksOf(.45)) return;
   const { px, py } = socket(w*17/320, -h*196/248);

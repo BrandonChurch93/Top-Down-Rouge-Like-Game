@@ -7,6 +7,34 @@ import { STEER_GRID } from '../../../src/sim/contract';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { hold } from '../../../src/world/sheets/pack';
 import { made, step } from '../../sim/weapons/made_loop';
+import { item } from '../marks/raster';
+import { settingNumber } from '../../../src/data/settings';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+
+it('spits gold above the lid on a rail hit without pointing to a closed gate', () => {
+  for (const pack of ['common', 'la8']) hold(JSON.parse(readFileSync('public/assets/'+pack+'/pack.json','utf8')));
+  const cart = item('enemy', { form: 'boss', look: 'enemy_la8_treasury_chariot', size: .8,
+    state: 'run', stateSince: 10, flinchAt: 10 });
+  const count = (progress: number) => {
+    let coins = 0;
+    fieldPainter(cart.look)!(cart, {
+      now: 10 + progress * ticksOf(settingNumber('boss_flinch_s')),
+      add(shape, _x, _y, _w, _h, _angle, colour) {
+        if (shape === 'box') expect(colour).not.toBe(0xffdf88);
+      },
+      picture(key, x, y) {
+        if (key !== 'field-loot/coin') return;
+        expect(x).toBeLessThan(cart.x);
+        expect(y).toBeLessThan(cart.y);
+        coins++;
+      },
+    });
+    return coins;
+  };
+  expect(count(0)).toBe(0);
+  expect(count(.75)).toBe(3);
+  expect(count(1)).toBe(0);
+});
 
 it('rides the Treasury Chariot through its open gate and releases the arena for the gem payout', () => {
   for (const pack of ['common', 'la8']) hold(JSON.parse(readFileSync('public/assets/'+pack+'/pack.json','utf8')));
