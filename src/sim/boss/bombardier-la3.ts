@@ -46,6 +46,7 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { TAU, cos, hypot, sin } from '../../core/math';
+import { solidGap, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, Hazard, Json, State, Tick } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
@@ -149,13 +150,31 @@ export function falseMoorings(): Signature<MooringsSeams> {
        * `ferryman.pocket_count` (the card's "120 degrees apart" of its three), "the set turned at random
        * each fight": one number of the boss's own stream (`boss.loop`) is the turn.
        */
-      begin(_state, ctx, fight) {
+      begin(state, ctx, fight) {
         const count = ctx.data.number('ferryman.pocket_count');
         const away = ctx.data.number('ferryman.pocket_ring_L');
         const ring = fight.ring;
         const pockets: Pocket[] = [];
         if (ring) {
-          const turn = ctx.stream('boss.loop').next() * TAU;
+          const drawn = ctx.stream('boss.loop').next() * TAU;
+          // A moving warning can lock over a standing wall. Keep the drawn
+          // turn if every lid admits a clear rider disk. Otherwise rotate
+          // the whole triangle, nearest turns first, without rerolling.
+          const solids = solidsOf(state);
+          const room = ctx.data.number('way_out_clear_L') / 2;
+          const steps = Math.ceil(TAU * away / (count * room));
+          let turn = drawn, best = -Infinity;
+          for (let i = 0; i < steps && best < room; i++) {
+            const offset = i % 2 ? (i + 1) / 2 : -i / 2;
+            const candidate = drawn + offset * TAU / (steps * count);
+            let gap = Infinity;
+            for (let k = 0; k < count; k++) {
+              const a = candidate + (k * TAU) / count;
+              const x = ring.x + cos(a) * away, y = ring.y + sin(a) * away;
+              for (const s of solids) gap = Math.min(gap, solidGap(s.shape, x, y));
+            }
+            if (gap > best) { best = gap; turn = candidate; }
+          }
           for (let k = 0; k < count; k++) {
             const a = turn + (k * TAU) / count;
             pockets.push({ x: ring.x + cos(a) * away, y: ring.y + sin(a) * away, state: 'fresh', by: '', id: -1, liveAt: 0, endAt: 0 });

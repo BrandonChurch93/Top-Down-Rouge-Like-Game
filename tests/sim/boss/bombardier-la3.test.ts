@@ -13,7 +13,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
-import { addHazard } from '../../../src/sim/contract/index';
+import { addHazard, solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
 import type { AnyShape, Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
@@ -135,6 +136,30 @@ describe('False Moorings: the signature of the Marsh-Gas Ferryman (LA3-blighted-
 });
 
 describe('Sees (l.85): the pockets stand inside the ring from entry; a blast that touches one begins its warning', () => {
+  it('keeps the pocket centres rideable when the moving warning locks beside a Mire wall', () => {
+    const sim = createSim({ ...firstRideStart(), level: 'LA3.1', firstRun: false }, 20261204, 'computer', buildModules());
+    const { state, ctx } = sim;
+    const fights = ctx.data.level('LA3.1').fights;
+    state.fightsDone = fights.slice(0, -1).map((_, i) => i);
+    state.due.bossWarning = fights.length - 1;
+    for (let i = 0; i < 400 && !state.boss?.ring?.locked; i++) {
+      const a = Math.atan2(1.58 - state.rider.pos.y, 6.61 - state.rider.pos.x);
+      sim.step([{ type: 'steer', x: Math.round(STEER_GRID * Math.cos(a)), y: Math.round(STEER_GRID * Math.sin(a)) }]);
+    }
+    const ring = state.boss!.ring!;
+    const { pockets } = mooringsOwn(state.boss!);
+    const away = ctx.data.number('ferryman.pocket_ring_L');
+    const room = ctx.data.number('way_out_clear_L') / 2;
+    const solids = solidsOf(state);
+    const raw = new Stream(state.meta.seed, 'boss.loop').next() * TAU + LONE * TAU / pockets.length;
+    expect(solids.some(s => solidGap(s.shape, ring.x + away * Math.cos(raw), ring.y + away * Math.sin(raw)) < 0)).toBe(true);
+    for (const p of pockets) {
+      expect(far(p, ring)).toBeCloseTo(away);
+      expect(solids.every(s => solidGap(s.shape, p.x, p.y, room) >= 0)).toBe(true);
+    }
+    expect(ctx.stream('boss.loop').draws).toBe(1);
+  });
+
   it('ferryman.pocket_count pockets, each ferryman.pocket_ring_L from the ring\'s centre, a whole turn shared evenly among them, each whole inside the ring, all inert', () => {
     const m = ferryman();
     const f = m.f;
