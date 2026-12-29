@@ -59,6 +59,8 @@ export const MAW_FRAME = `${MAW_PART}/open`;
  * dark floor, the dark on a pale paving.
  */
 export const SNARE_CUT = { pale: 0xd5cfc8, dark: 0x3d3734 } as const;
+// Height of fx-flail/chain in the common pack, even before its sheet arrives.
+const LINK_HEIGHT = 0.140654;
 /** The ember in the Maw's jaws, MEASURED by its cut (assets-src/fx-maw/pieces/index.json): the icon's own paint, laid by no code; an amber and no red. */
 export const MAW_CUT = { ember: 0xfbab17 } as const;
 
@@ -191,13 +193,24 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
       // The burst can catch feet beyond the jaws. Join each surviving
       // catch to the iron, not to the rider or the old burst perimeter.
       const wire = item.snareCatches && book('fx-flail/chain');
-      if (wire) for (const foot of item.snareCatches!) {
+      for (const foot of item.snareCatches ?? []) {
         const dx = foot.x - item.x, dy = foot.y - item.y;
         const length = Math.hypot(dx, dy);
         if (length <= ironR * SNARES.shut) continue;
         const angle = Math.atan2(dy, dx);
         const x = item.x + dx / 2, y = item.y + dy / 2;
-        sink.picture('fx-flail/chain', x, y, length, wire.hL, angle, WHITE, most, wire.ax, wire.ay, false);
+        if (wire) {
+          sink.picture('fx-flail/chain', x, y, length, wire.hL, angle, WHITE, most, wire.ax, wire.ay, false);
+          continue;
+        }
+        // Keep the links inside the same strip as the optional painted chain.
+        sink.add('box', x, y, length, LINK_HEIGHT, angle, SNARE_CUT.dark, most);
+        const links = Math.max(1, Math.round(length / LINK_HEIGHT));
+        for (let i = 0; i < links; i++) {
+          const t = (i + .5) / links;
+          sink.add('box', item.x + dx * t, item.y + dy * t, length / links * .35,
+            LINK_HEIGHT * (i % 2 ? .45 : .85), angle, SNARE_CUT.pale, most);
+        }
       }
       iron(item.y, SNARES.shut, most);
       return;
