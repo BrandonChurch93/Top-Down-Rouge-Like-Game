@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import pack from '../../../public/assets/common/pack.json';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { power } from '../../../src/sim/weapons/mutation';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { cards } from '../../../src/sim/cards/index';
 import { rider } from '../../../src/sim/rider/index';
@@ -10,6 +11,54 @@ import { recorder } from '../../scenes/level/run';
 import { rideStraight, still, weaponFixture } from '../../sim/weapons/helper';
 import { watch } from '../../sim/weapons/wall_bed';
 import { item } from '../marks/raster';
+
+it('paints the hot end of the first Blazing Hooves segment without renewing Ember Hooves', () => {
+  const fx = weaponFixture('fireball', 2, 'base', { start: { level: 'LA4.3' }, modules: { rider, cards } });
+  const { state, ctx } = fx;
+  weapons.rebuild(state, ctx);
+  const scene = new SceneModel();
+  const fire = 'mutation_fire';
+  const stamps = () => state.shapes.filter(s => s.weapon === fire);
+  rider.steer(state, ctx, { type: 'steer', x: 1, y: 0, tick: state.clock.tick });
+  function advance<T>(beforeFire?: () => T) {
+    state.clock.tick++;
+    rider.move(state, ctx);
+    const result = beforeFire?.();
+    weapons.fire(state, ctx);
+    scene.tick(state, ctx.takeEvents());
+    return result;
+  }
+  const [stamp, tick] = settingNumbers('mutation_fire_trail_cadence');
+  advance();
+  const spent = stamps()[0]!;
+  while (state.clock.tick < spent.until + ctx.ticks(tick!)) advance();
+  expect(stamps().some(s => s.id === spent.id)).toBe(false);
+  const old = stamps().at(-1)!;
+  cards.grant(state, ctx, 'fireball');
+  const radius = settingNumbers('mutation_fire_blazing_hooves')[0]! * power(state).G / 2;
+  const probes = advance(() => [0.6, 1.1].map(share => {
+    const hoof = state.rider.rearHoof!;
+    const foe = still(fx, hoof.x - state.rider.pos.x + share * radius, hoof.y - state.rider.pos.y);
+    foe.body = 'enemy_la5_glacial_ram';
+    return foe;
+  }))!;
+  const fresh = stamps().at(-1)!;
+  expect(fresh.from).toBe(old.from + ctx.ticks(stamp!));
+  expect(stamps()).toContainEqual(old);
+  expect(fx.hits.filter(h => h.weapon === fire).map(h => h.enemyId)).toEqual([probes[0]!.id]);
+  const paint = mutationLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === fire)!.painter;
+  const rec = recorder();
+  for (const q of scene.list(state, 1)) if (q.look === fire) paint(q, rec.sink);
+  // The mount travels right; alternate trail cuts are mirrored.
+  const edge = Math.max(...rec.pictures.filter(p => !p.add && p.alpha > 0)
+    .map(p => p.x + p.sx * ((p.sx > 0 ? 1 : 0) - p.ax!)));
+  expect(edge).toBeGreaterThan(probes[0]!.pos.x);
+  expect(edge).toBeLessThan(probes[1]!.pos.x);
+  expect(scene.list(state, 1).some(q => q.look === fire && q.id === spent.id)).toBe(false);
+  while (state.clock.tick <= old.until) advance();
+  expect(stamps().some(s => s.id === old.id)).toBe(false);
+  expect(stamps()).toContainEqual(fresh);
+});
 
 it('keeps the age and endpoints of burning hoofprints through a turn into Scorched Earth', () => {
   const fx = weaponFixture('fireball', 2, 'base', { start: { level: 'LA4.3' }, modules: { rider, cards } });
