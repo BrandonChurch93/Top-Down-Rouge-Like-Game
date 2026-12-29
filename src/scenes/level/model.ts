@@ -35,7 +35,7 @@ import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
-import { huntHand, orderedWolf } from '../../world/wolf-count';
+import { huntHand, orderedWolf, thaneEntry } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf, sandPlungeOf } from '../../world/burrow-wake';
@@ -6065,6 +6065,8 @@ export class SceneModel {
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
+      if (e.form === 'helper' && fight && it.look === 'enemy_la2_dire_wolf' && !this.reduceMotion)
+        it.huntEntry = thaneEntry(fight, e, now + a);
       if (e.form === 'helper' && fight?.own['kind'] === 'lord') {
         const call = fight.own;
         const until = call['until'];
