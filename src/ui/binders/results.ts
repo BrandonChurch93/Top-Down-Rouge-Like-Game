@@ -1651,8 +1651,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   }
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
-  // Upgrades can spend the award while this Victory remains open, even across a reload.
-  const purse = (ui as RunUiFacts).victoryPurse;
+  // Upgrades can spend the award while the result remains open, even across a reload.
+  const purse = (ui as RunUiFacts).resultPurse;
   if (purse !== undefined) for (const note of byKey(elements, 'run.result.banked')) {
     note.text_key = 'run.result.purse';
     note.vars = { amount: count(purse) };

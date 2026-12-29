@@ -17,8 +17,8 @@ export type BayButtons = Record<string, { text: string; part: string } | null>;
  * from the state: each is named for what the contract or the save owes.
  */
 export interface RunFacts {
-  /** Spendable balance on a settled Victory, independent of the ride's recorded award. */
-  victoryPurse?: number;
+  /** Spendable balance on Victory or Defeat, independent of the ride's recorded award. */
+  resultPurse?: number;
   /**
    * The world tick at which the rider first met this land's rule on this run: the tick of the contract's event
    * `landRuleMet { land }` (CONTRACT 3, src/sim/contract/events.ts, G1: "a land's rule first acted on this run,
