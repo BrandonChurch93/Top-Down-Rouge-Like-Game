@@ -1,4 +1,8 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const thorn = 'arena-la2/rim_4';
 
 // Reliquary Hart R1: a dry burr from the moss on the antlers. Only the
 // barbs uncurl as it lands; the split shell stays fixed on the inlay.
@@ -10,7 +14,18 @@ const ink = 0x261c18;
 
 export function spillLA2(sink: WorldSink, x: number, y: number, r: number, t: number, still: boolean): void {
   const open = still ? 1 : Math.min(1, Math.max(0, t * 6));
-  for (const [angle, reach] of barbs) {
+  // Bury the mossy ends under the shell. Even the outer corners of
+  // the forks stay inside the old .57r tips, clear of the outer stripe.
+  // Cast cuts only clip shapes, never pictures.
+  if (frameInfo(thorn) && !cutting(sink, x, y, .57 * r)) {
+    const reach = .41 + .11 * open;
+    for (const angle of [-2.07, -.56, 1.65]) {
+      const a = angle + .18 * (1 - open);
+      const d = (reach - .275) * r;
+      sink.picture(thorn, x + d * Math.cos(a), y + d * Math.sin(a),
+        .43 * r, .55 * r, a + Math.PI / 2, 0xffffff, 1, .5, .5);
+    }
+  } else for (const [angle, reach] of barbs) {
     const a = angle + .18 * (1 - open);
     const c = Math.cos(a) * r, s = Math.sin(a) * r;
     const length = reach - .14 - .11 * (1 - open);
