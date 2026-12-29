@@ -4583,6 +4583,7 @@ export class SceneModel {
     it.muzzle = undefined;
     it.spit = undefined;
     it.hydraFan = undefined;
+    it.hydraPursuit = undefined;
     it.lashReturn = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
@@ -6158,6 +6159,18 @@ export class SceneModel {
             it.spit = { x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
               flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0) };
           }
+        }
+        if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M2' && archer &&
+            (act.state === 'tell' || act.state === 'strike')) {
+          const lines: NonNullable<DrawItem['hydraPursuit']>[number][] = [];
+          for (const shot of archer.shots) {
+            if (shot.attack !== 'burst') continue;
+            const mark = state.hazards.find(h => h.id === shot.id && h.ownerId === e.id);
+            if (mark?.tellAt === undefined) continue;
+            lines.push({ neck: shot.nth, angle: Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0),
+              tellAt: mark.tellAt, liveAt: shot.liveAt });
+          }
+          it.hydraPursuit = lines;
         }
         // Keep the locked ray number even if a neighbouring glob has already hit.
         if (it.look === 'enemy_la3_fen_hydra_spawn' && act.card === 'M1' && act.state === 'strike' && archer) {

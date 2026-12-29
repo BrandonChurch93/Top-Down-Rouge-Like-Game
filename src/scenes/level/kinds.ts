@@ -586,6 +586,7 @@ export interface DrawItem extends BossCues {
   mirrorLaunch?: boolean | undefined;
   spit?: WorldItem['spit'];
   hydraFan?: WorldItem['hydraFan'];
+  hydraPursuit?: WorldItem['hydraPursuit'];
   lashReturn?: WorldItem['lashReturn'];
   /**
    * kind shot (src/contracts/world.ts, WorldItem.by; the lead's ct86 of Dec 10, 2026, 10:04 PM MT): whose
