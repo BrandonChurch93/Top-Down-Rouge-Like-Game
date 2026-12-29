@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { effects } from '../effects/said';
 
 // Height above planted feet: start of flex, leading row, travel in frame heights.
 // Leave the scorpion's tail above the moving pincers and the lance shaft rigid.
@@ -13,6 +14,37 @@ const lead: Record<string, [number, number, number]> = {
 function ramp(t: number, from: number, to: number): number {
   const p = Math.max(0, Math.min(1, (t - from) / (to - from)));
   return p * p * (3 - 2 * p);
+}
+
+// The 192×127 standing cut still has its point level. Raise the bronze
+// shaft about the grip after the skid, then settle before the walk turns.
+function uncouch(t: number): PictureBend['pins'] {
+  const lift = .39 * (ramp(t, .16, .54) - ramp(t, .74, 1));
+  if (!lift) return;
+  const points = [];
+  for (const y of [0, 34, 56, 94, 127]) {
+    for (const x of [0, 51, 88, 115, 143, 192]) {
+      const a = y >= 94 || (y === 0 && x >= 51 && x <= 115) ? 0 : lift;
+      const arm = x - 88;
+      points.push({ u: x/192, v: y/127, du: arm*(Math.cos(a)-1)/192, dv: -arm*Math.sin(a)/127 });
+    }
+  }
+  return { columns: 6, points };
+}
+
+// Kick behind the launch, then split sideways from the actual stopped
+// feet. Neither puff predicts the endpoint or trails the live hit.
+export function lancerDust(item: WorldItem, sink: WorldSink, phase: number): void {
+  const skid = item.state === 'recover';
+  if (item.card !== 'Ram, Telegraphed Charger' || (!skid && item.state !== 'strike') || phase >= 1/3) return;
+  const t = 3*phase, c = Math.cos(item.angle), s = Math.sin(item.angle);
+  const back = skid ? .08 : .19 + .56*t;
+  const spread = skid ? .14 + .38*t : .13 + .10*t;
+  const alpha = (effects(sink).dust ?? 1) * .86 * (1 - t*t);
+  for (const side of [-1, 1]) {
+    sink.picture('fx-steel/dust-1', item.x - c*back - s*side*spread, item.y - s*back + c*side*spread,
+      side*(.46 + .23*t), .24 - .08*t, item.angle + side*(skid ? .48 : .12), 0xe3d4bc, alpha, .5, .5);
+  }
 }
 
 /** Ram and Turnback Ram: only the simulation translates the feet. Every
@@ -56,7 +88,12 @@ export function ramBend(item: WorldItem, sink: WorldSink, key: string,
 
   // The picture is already mirrored and leaning. Correct only the leading
   // row's sideways lean; vertical lanes must not hook towards sprite facing.
-  return { from: -feet * h, to: -head * h,
+  const bend: PictureBend = { from: -feet * h, to: -head * h,
     dx: h * (reach * (ux * along + turn) - Math.sin(rot) * head),
     dy: h * (reach * uy * along + down) };
+  if (item.form === 'regular' && item.state === 'recover' && key.endsWith('/enemy_la8_dawn_lancer')) {
+    const pins = uncouch(t);
+    if (pins) return { ...bend, pins };
+  }
+  return bend;
 }
