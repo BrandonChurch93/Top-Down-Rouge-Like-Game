@@ -25,6 +25,7 @@
 // it joins, and the fire runs on round a turn with neither a doubled band nor bare ground (`bandOf`).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { gryphonSweepRoot } from '../rider/gryphon-light';
+import { holyStage, MOUNT, poseAt, WING, wingState } from '../rider/index';
 import { flareShare, paintUnder } from './flare';
 import { PART as GREATSWORD_PART, SWING } from './greatsword';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
@@ -1051,7 +1052,17 @@ export function wingLight(book: FrameBook, settings: SettingsOf, facts: Mutation
     // MU9 lights the Gryphon's folded feathers, not the horse's spread wing.
     const px = item.x - hx, py = item.y - hy;
     let rootX: number, rootY: number;
-    if (item.mountId === 'mount_gryphon') {
+    const rider = item.sweepRider;
+    if (rider && rider.sweepAt !== undefined && holyStage(rider) === 2) {
+      // MU6 opens on the current gait key. Follow its painted centre through a
+      // turn, but leave both tips on the actual flank contacts of the strike.
+      const now = sink.now ?? rider.sweepAt;
+      const pose = poseAt(rider, now, undefined, undefined, sink.sinceEnd, sink.flashing);
+      const wing = book(`${MOUNT}/${WING}-${wingState(now - rider.sweepAt)}-horse-${pose.state}`);
+      if (!wing) return;
+      rootX = rider.x + pose.width * (0.5 - wing.ax) * wing.wL;
+      rootY = rider.y + (0.5 - wing.ay) * wing.hL;
+    } else if (item.mountId === 'mount_gryphon') {
       rootX = px + said.facing * gryphonSweepRoot.x;
       rootY = py + gryphonSweepRoot.y;
     } else {

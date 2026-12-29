@@ -411,6 +411,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly sweepAt?: number | undefined;
   readonly sweepFacing?: 1 | -1 | undefined;
   readonly sweepAngle?: number | undefined;
+  /** Painted mount on this picture; the box still fixes the sweep's outer contact. */
+  readonly sweepRider?: WorldItem | undefined;
   readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
