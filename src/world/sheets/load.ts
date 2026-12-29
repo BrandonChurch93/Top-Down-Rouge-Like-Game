@@ -726,7 +726,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         if (on) return on;
         const sheet = slots[i]!;
         // a sheet whose file is kept comes again from its bytes: the net is asked for nothing
-        const file: Promise<Blob> = packed.has(i) ? Promise.resolve(packed.get(i)!) : fetch(urls[i]!).then((answer) => {
+        const file: Promise<Blob> = packed.has(i) ? Promise.resolve(packed.get(i)!) : download(urls[i]!, (answer) => {
           if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not load again (${answer.status}).`);
           return answer.blob();
         });
