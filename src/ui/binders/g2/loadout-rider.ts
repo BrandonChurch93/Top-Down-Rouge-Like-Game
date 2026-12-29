@@ -103,6 +103,9 @@ export function stallCloth(source: CanvasImageSource, width: number, height: num
     // On the Hart the crimson cloak hangs almost to the croup. Follow the
     // rising saddle seam rather than treating its trailing tip as fabric.
     if (mount === 'mount_ninth' && top + dy < Math.max(157, 231 - .26 * (dx + x))) continue;
+    // MO5-3: the trailing cape tip sits directly above the Bear's square
+    // blanket. Keep the ivory rump and the sloping cloak seam outside it.
+    if (mount === 'mount_war_bear' && (dx + x < 120 || top + dy < Math.max(177, 249 - .42 * (dx + x)))) continue;
     // The cloak trails diagonally behind the rider; the breast strap
     // descends toward the front hem. Exclude the coat beyond both ends.
     if (dx < -1.01 * leg || dx > 0.66 * leg || dy < Math.max(-dx * 0.30 - leg * 0.17, dx * 0.8)) continue;
@@ -181,9 +184,10 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const px = mirror ? mw - gx - 90 * ratio : gx - 150 * ratio;
   const cuts = dye && armour ? [body, armour + '-helm'] : [body];
   const cloth = preview.wears ?? look['Horse Cloth'];
+  const saddlePatch = mount === 'mount_ninth' || mount === 'mount_war_bear';
   elements.splice(index + 1, 0, ...cuts.map(id => ({
     name: 'worn rider ' + id,
-    ...(mount === 'mount_ninth' && id === body && cloth && cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: cloth } : {}),
+    ...(saddlePatch && id === body && cloth && cloth !== 'horse_cloth_crimson_sunbursts' ? { wears: cloth } : {}),
     picture: 'art/cache/' + id + (mirror ? '-left' : '') + '.webp',
     fit: 'contain',
     box: [left + px * scale, top + (gy - 210 * ratio) * scale, 240 * ratio * scale, 380 * ratio * scale],
