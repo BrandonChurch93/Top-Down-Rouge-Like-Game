@@ -7,7 +7,7 @@ import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { diveBendLA8 } from '../../../src/world/bodies/dive-la8';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
-import { hold } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
@@ -32,7 +32,7 @@ it('beats the regular Sentinel’s wings during its actual orbit and hands off t
       diveBendLA8(o, recorder(0, time).sink, key, o.x, o.y, width, 1, 0);
     if (body.card) {
       expect(body).toMatchObject({ card: 'Dive, Flier', state: 'tell' });
-      expect(draw()).toBeUndefined();
+      expect(draw(body, base+'_stride')).toBeUndefined();
       expect(draw(body, base+'_tell')).toBeDefined();
       break;
     }
@@ -142,6 +142,39 @@ it('banks above the fixed spear, descends to the real live tick and plants the p
   expect(e.pose).not.toBe('air');
   expect(bendWeight(draw()!, 0)).toBe(0);
   expect(draw()!.dy).toBeGreaterThan(0);
+});
+
+it('descends on the standing Sentinel before the first live disk when both action sheets are missing', ({ onTestFinished }) => {
+  const { bed, e, ring } = sentinel();
+  const key = 'field-la8/' + e.body;
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8'));
+  drop(pack);
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const scene = new SceneModel();
+  const paint = fieldPainter(e.body)!;
+  const start = e.act!.until;
+  const height = (tick: number) => {
+    bed.step(tick-bed.state.clock.tick, () => scene.tick(bed.state, []));
+    const row = scene.list(bed.state, 1).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    const feet: number[] = [];
+    paint(row, { now: tick, add() {}, picture(frame, x, y, _w, _h, _rot, _rgb, _alpha, _ax, _ay, _add, _clip, bend) {
+      if (frame !== key) return;
+      expect(x).toBeCloseTo(e.pos.x);
+      feet.push(e.pos.y - y - (bend ? bend.dy*bendWeight(bend, 0) : 0));
+      if (tick < start) expect(bend?.dy).toBeLessThan(0);
+      if (tick === ring.liveAt) expect(bend?.dy).toBeGreaterThan(0);
+    } });
+    expect(feet).toHaveLength(1);
+    return feet[0]!;
+  };
+  expect(height(start-1)).toBeGreaterThan(0);
+  const lift = height(start);
+  const last = height(ring.liveAt-1);
+  expect(last).toBeGreaterThan(0);
+  expect(last).toBeLessThan(lift*.3);
+  expect(height(ring.liveAt)).toBeCloseTo(0);
+  expect(ring.phase).toBe('live');
 });
 
 it('flashes marble dust only during the Sentinel’s touchdown window', () => {
