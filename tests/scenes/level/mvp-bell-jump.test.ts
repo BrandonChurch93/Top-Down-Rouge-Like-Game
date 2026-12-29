@@ -8,6 +8,81 @@ import { buildModules } from '../../../src/sim/index';
 import { register, unregister } from '../../../src/world/index';
 import { weaponLines } from '../../../src/world/effects/index';
 import { data, level } from '../../sim/integration/bed';
+import { made, put } from '../../sim/weapons/made_loop';
+import { factsOf } from '../../../src/sim/weapons/recipes';
+
+function collectDuringPeal(evolved: boolean) {
+  const bell = 'thunder_bell', rank = settingNumber('rank_cap');
+  const run = made('LA1.5', { id: bell, rank, form: evolved ? 'evolved' : 'base' });
+  const { state, ctx } = run.sim;
+  const facts = factsOf(bell)!;
+  if (evolved) state.build.weapons.push({ item: 'iron_snares', rank, form: 'base', since: 0, own: {} });
+  else run.modules.cards.grant(state, ctx, facts.relic);
+  run.modules.weapons.rebuild(state, ctx);
+  const choice = evolved ? 'stormward_snares' : facts.evolvedId;
+  const target = put(run, 'enemy_la1_boar_raider', { x: 4, y: 0 }, 100);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof run.sim.step>[0] = []) => {
+    const { events } = run.sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const bolt = () => state.shapes.find(s => s.weapon === bell && s.phase === 'live');
+  for (let i = 0; i < ctx.ticks(1) && !bolt(); i++) step();
+  const old = bolt()!;
+  run.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  expect(state.build.weapons[0]?.form).toBe(evolved ? 'fusion' : 'evolved');
+  return { run, scene, target, step, old, bolt };
+}
+
+it('keeps a live base peal separate from the first Doom Bell after Collect', () => {
+  const { run, scene, step, old, bolt } = collectDuringPeal(false);
+  if (old.shape.kind !== 'circle') throw Error('No Bell strike');
+  const late = put(run, 'enemy_la1_boar_raider', { x: old.shape.x, y: old.shape.y + .25 }, 100);
+  const events = step();
+  expect(bolt()).toMatchObject({ id: old.id, form: 'base', until: old.until });
+  expect(scene.list(run.sim.state, 1)).toContainEqual(expect.objectContaining({
+    kind: 'shape', id: old.id, look: old.weapon, form: 'base',
+  }));
+  const hits = events.filter(e => e.type === 'enemyHit' && e.id === late.id && e.weapon === old.weapon);
+  expect(hits.length).toBeGreaterThan(0);
+  for (const hit of hits) expect(hit).toMatchObject({ castForm: 'base' });
+  for (let i = 0; i < run.sim.ctx.ticks(2); i++) {
+    const next = step();
+    if (bolt()?.form !== 'evolved') continue;
+    expect(bolt()!.id).not.toBe(old.id);
+    expect(next.some(e => e.type === 'enemyHit' && e.weapon === old.weapon && !e.castForm)).toBe(true);
+    return;
+  }
+  throw Error('No fresh Doom Bell');
+});
+
+it.each([true, false])('keeps Doom Bell credit through Stormward Collect (return: %s)', returning => {
+  const { run, old, target, step } = collectDuringPeal(true);
+  const to = returning ? target : put(run, 'enemy_la1_boar_raider', { x: target.pos.x, y: 1.6 }, 100);
+  for (let i = 0; i < run.sim.ctx.ticks(.3); i++) {
+    const events = step();
+    const jump = events.find(e => e.type === 'weaponFired' && e.weapon === old.weapon && e.beat === 'jump');
+    if (jump?.type !== 'weaponFired') continue;
+    expect(jump.form).toBe('evolved');
+    expect(!!jump.returning).toBe(returning);
+    const hits = events.filter(e => e.type === 'enemyHit' && e.weapon === old.weapon && e.id === to.id);
+    expect(hits).toHaveLength(settingNumber('w_bell_count_evolved'));
+    for (const hit of hits) expect(hit).toMatchObject({ castForm: 'evolved' });
+    return;
+  }
+  throw Error('No carried jump');
+});
 
 it('lands Doom Bell vertically, then sparks along the arc from the moving first victim', () => {
   const { state, ctx, modules: { weapons, enemies } } = makeFixture({ modules: buildModules() });
