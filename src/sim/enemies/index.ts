@@ -7,7 +7,7 @@
 // Shieldbearer's: bodies.ts, OWN_ROLES). Every other body's cards are a hand's (./hands.ts, on the frame
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
-import { atan2, cos, hypot, powInt, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
@@ -32,7 +32,7 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDi
 import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
-import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
+import { GRID_SPAN, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
 import type { Post, Round } from './post';
@@ -132,9 +132,6 @@ const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
 
 /** The setting that holds each class's damage in land 1, level 1. */
 const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
-
-/** The span of the separation grid's key: a count of cells no field reaches, no number of the game. */
-const GRID_SPAN = powInt(2, 20);
 
 function dist(a: Vec, b: Vec): number {
   return hypot(a.x - b.x, a.y - b.y);
@@ -2362,19 +2359,20 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
+function separate(state: State, ctx: Ctx, crowd: Pack, hands: readonly (Hand | undefined)[], tick: number): void {
   // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
   // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
   // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
   // pushing them, so it comes to the point it travels to at its Run (l.462) and moves nothing it is not
   // seen to touch. To undo: this filter.
-  const bodies = all.filter((e) => {
-    if (handOf(e) !== burrower || !underground(e)) return true;
+  const bodies = crowd.bodies.filter((e, i) => {
+    if (e.gone) return false;
+    if (hands[i] !== burrower || !underground(e)) return true;
     // The crowd holds no body it does not meet.
     aiOf(e).wait = 0;
     return false;
   });
-  const factor = ctx.data.number('enemy_sep_factor');
+  const factor = crowd.factor;
   const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   let cell = 0;
   for (const e of bodies) cell = Math.max(cell, e.radius * 2 * factor);
@@ -2386,7 +2384,7 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   const rs = bodies.map((e) => e.radius);
   // Heavy weight pushes light weight, never the other way around (ENEMIES-behaviours.md l.26; the weights are
   // the pack's, pack.ts): of a pair the lighter body takes the whole parting, the heavier none.
-  const light = oneWeight(ctx);
+  const light = crowd.light;
   const ws = rs.map((r) => weightOf(light, r));
   // RULED (the lead, Dec 10, 2026, 1:16 PM MT, under BALANCE-build.md l.94, LR80, "When a regular or an elite
   // freezes, its body and all its clocks stop"): the separation "moves no frozen body, the neighbour takes
@@ -2398,8 +2396,9 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // a stun is not moved by the crowd either. To undo: read the weapons' word of a Freeze here in place of
   // `stunUntil`.
   const stood = bodies.map((e) => tick < e.stunUntil);
-  const cxs = xs.map((x) => Math.floor(x / cell));
-  const cys = ys.map((y) => Math.floor(y / cell));
+  // packMoved keeps each cell in body order. Reuse it unless a body left
+  // the crowd, changed the widest pair, or was moved by a later body's turn.
+  let reuse = n === crowd.bodies.length && cell === crowd.cell;
   // O2886 (the failing test: tests/sim/enemies/crowd-ends.test.ts, the weapons helper's): a body whose place
   // is no finite number has no cell, and the walk below over the cells beside an infinite one never ends,
   // since an infinite number plus one is itself.
@@ -2408,17 +2407,13 @@ function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // it is made and no run goes on beside a body with no place. To undo: leave the body out of `bodies`
   // above in place of the throw.
   for (let i = 0; i < n; i++) {
-    if (Number.isFinite(cxs[i]!) && Number.isFinite(cys[i]!)) continue;
+    const cx = Math.floor(xs[i]! / cell), cy = Math.floor(ys[i]! / cell);
+    if (cx !== crowd.cx[i] || cy !== crowd.cy[i]) reuse = false;
+    if (Number.isFinite(cx) && Number.isFinite(cy)) continue;
     const e = bodies[i]!;
     throw new Error(`enemies.separate: body ${e.id} (${e.body}) stands at no finite place (${xs[i]!}, ${ys[i]!}); the crowd has no cell for it`);
   }
-  const grid = new Map<number, number[]>();
-  for (let i = 0; i < n; i++) {
-    const key = cxs[i]! * GRID_SPAN + cys[i]!;
-    const list = grid.get(key);
-    if (list) list.push(i);
-    else grid.set(key, [i]);
-  }
+  const { grid, cx: cxs, cy: cys } = reuse ? crowd : openPack(ctx, bodies);
   const px = new Array<number>(n).fill(0);
   const py = new Array<number>(n).fill(0);
   for (let i = 0; i < n; i++) {
@@ -2758,16 +2753,18 @@ export const enemies: EnemiesModule = {
       pack = null;
       holdStrikes(state, tick, strikes);
       const mine = all.filter((e) => !e.gone);
-      separate(state, ctx, mine, tick);
+      separate(state, ctx, crowd, hands, tick);
       holdGap(state, ctx, mine, tick);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.
-      for (const e of mine) {
+      for (let i = 0; i < all.length; i++) {
+        const e = all[i]!;
+        if (e.gone) continue;
         const def = bodyDef(ctx.data, e.body, e.form);
         const solids = solidsFor(state, ctx, e, def);
         if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
-        const hand = handOf(e);
+        const hand = hands[i];
         const ai = aiOf(e);
         if (ai.fx > 0) ai.face = 1;
         else if (ai.fx < 0) ai.face = -1;
