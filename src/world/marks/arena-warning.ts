@@ -15,9 +15,10 @@ export function glacierWarning(it: WorldItem, sink: WorldSink): void {
   // The wall can wait indefinitely even with the rider's pivot inside.
   // Fade only partway: the sign clears when the two radii actually meet.
   const alpha = Math.max(.72, Math.min(1, room / (stroke * 5)));
-  // The two doorway cues can extend inward onto open snow when the gap
-  // is subpixel. Pin them to the moving wall, not a false future radius.
-  const doorwayRoom = Math.max(room, stroke);
+  // When only the mount's flank is out, the strip can be thinner than
+  // the wall art. Let just the two guiding brackets point onto open
+  // snow. Keep a full stroke and enough depth to read the inward bend.
+  const doorwayRoom = Math.max(room, 6.5 * stroke);
   const spanFor = (depth: number) => Math.min(r * Math.sin(step / 3),
     Math.max(depth * .36, Math.min(1.5 * stroke, Math.sqrt(.065 * r * depth))));
   const clearance = 2.5 * spanFor(doorwayRoom) / r;

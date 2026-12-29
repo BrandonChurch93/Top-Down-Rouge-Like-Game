@@ -50,20 +50,29 @@ it('keeps inward arms legible through a late F3 wait until the entire rider clea
   // The pivot has crossed but the body has not. No stroke bars its
   // bearing; the paired brackets must clear the mounted sprite.
   expect(waiting.some(p => inPart(p, ring.x + rim + rider / 20, ring.y))).toBe(false);
+  const guides = arms.filter(p => p.x > ring.x + rim * .9 &&
+    Math.abs(p.y - ring.y) > 1.5 && Math.abs(p.y - ring.y) < 2.3);
   for (const side of [-1, 1]) {
-    expect(arms.some(p => p.x > ring.x + rim * .9 &&
-      side * (p.y - ring.y) > 1.5 && side * (p.y - ring.y) < 2.3)).toBe(true);
+    const pair = guides.filter(p => p.colour === NEUTRAL.inner && side * (p.y - ring.y) > 0);
+    expect(pair).toHaveLength(2);
+    for (const arm of pair) {
+      // A long line can still lie flat against the ice. Measure how far
+      // each bright arm actually points in from the local tangent.
+      const radial = Math.atan2(arm.y - ring.y, arm.x - ring.x);
+      expect(Math.abs(Math.cos(arm.rot - radial)) * arm.sx).toBeGreaterThan(10 * point);
+      expect(arm.sy).toBeGreaterThan(3 * point);
+    }
   }
   expect(arms.length).toBeGreaterThan(0);
   for (const arm of arms) {
     expect(arm.alpha).toBeGreaterThanOrEqual(.6);
     expect(arm.sx).toBeGreaterThan(8*point);
-    // Even the outer corners of the ink must stay in the passable strip.
+    // Only the two guides can extend onto open snow, never past the wall.
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
       const c = Math.cos(arm.rot), s = Math.sin(arm.rot);
       const d = Math.hypot(arm.x-ring.x + (a*c*arm.sx-b*s*arm.sy)/2,
         arm.y-ring.y + (a*s*arm.sx+b*c*arm.sy)/2);
-      expect(d).toBeGreaterThanOrEqual(rim);
+      if (!guides.includes(arm)) expect(d).toBeGreaterThanOrEqual(rim);
       expect(d).toBeLessThanOrEqual(ring.r);
     }
   }
