@@ -17,6 +17,7 @@ import type { ChestShowShares } from '../chest-show-look';
 import type { RunUi } from '../flow';
 import { standInPart } from '../compose';
 import { composedPicture, ITEM_IDS, itemOf as pictureItem, showItem, supplyOf } from '../item-art';
+import { chestFile as summaryFile, pctOf } from '../chest-extras';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
 import { heldLayout, layoutPath } from '../layouts';
@@ -1740,7 +1741,11 @@ const chestFile = (path: string): LayoutFile | null => chestFiles[`.${path}`] ??
  */
 export function firstChestCollectLaid(state: State, ui: RunUi, screen: { id: string; moment: string | null }, family: Family, textPct: number): boolean | null {
   if (firstChestCollectLesson(state, ui) === null || screen.moment === null || !(screens as readonly string[]).includes(screen.id)) return null;
-  const file = chestFile(layoutPath(screen.id, screen.moment, family, textPct));
+  const raw = chestFile(layoutPath(screen.id, screen.moment, family, textPct));
+  if (raw === null) return null;
+  // Match the player's footer and overflow note before testing room for the plate. The one-reward
+  // file carries Redraw even when the player sees Collect alone.
+  const file = summaryFile(raw, state, (moment, scale) => chestFile(layoutPath(screen.id, moment, family, pctOf(scale))));
   if (file === null) return null;
   const elements = structuredClone(file.elements);
   bind(elements, { screen: screen.id, state, ui, file, sibling: (moment) => chestFile(layoutPath(screen.id, moment, family, textPct)) });
