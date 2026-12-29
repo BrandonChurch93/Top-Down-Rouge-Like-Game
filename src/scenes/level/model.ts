@@ -760,7 +760,7 @@ export class SceneModel {
   private readonly shapesSeen = new Map<number, SeenShape>();
   private bowRelease?: { tick: number; angle: number } | undefined;
   /** Centre line touched by a reflected stone on this tick, including a bounce on release. */
-  private readonly stoneRails = new Map<number, number>();
+  private readonly stoneRails = new Map<number, { x: number; y: number }>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
   /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
   private readonly stoneSpent = stoneSpentTicks();
@@ -2955,7 +2955,7 @@ export class SceneModel {
         if (e.weapon === RUNE_STONES_LOOK && e.beat === RUNE_STONES_BOUNCE) {
           const rail = stoneRailContact(state, e);
           if (rail && (rail.born === e.tick || this.shapesSeen.get(rail.id)?.tick === e.tick - 1)) {
-            this.stoneRails.set(rail.id, rail.y);
+            this.stoneRails.set(rail.id, rail);
           }
           const at = rail ?? e.pos;
           const fx = this.add('ring', RING_STONE_BOUNCE, e.tick + this.stoodBefore, this.life.spark, at.x, at.y, 0, 0, this.loose, 0, 0, false);
@@ -6937,14 +6937,6 @@ export class SceneModel {
           it.y -= seen.dy * back;
           it.x2 -= seen.dx * back;
           it.y2 -= seen.dy * back;
-          // Unfold the reflected endpoint across the rail, interpolate, then fold it
-          // back. A straight chord between the two interior points misses the wall.
-          const rail = sh.weapon === RUNE_STONES_LOOK ? this.stoneRails.get(sh.id) : undefined;
-          if (rail !== undefined && sh.shape.kind === 'circle') {
-            const end = sh.shape.y;
-            const unfolded = lerp(end - seen.dy, 2 * rail - end, a);
-            it.y = rail + Math.sign(end - rail) * Math.abs(unfolded - rail);
-          }
         }
         it.facing = seen.sense;
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
@@ -6955,6 +6947,24 @@ export class SceneModel {
         if (sh.flight === true && it.shape === 'circle' && (seen.dx !== 0 || seen.dy !== 0)) {
           it.angle = Math.atan2(seen.dy, seen.dx);
           it.size2 = Math.hypot(seen.dx, seen.dy);
+        }
+        // A chord skips the contact and can even stand still on a centred bounce.
+        const rail = sh.weapon === RUNE_STONES_LOOK ? this.stoneRails.get(sh.id) : undefined;
+        if (rail && sh.shape.kind === 'circle') {
+          const x = sh.shape.x - seen.dx, y = sh.shape.y - seen.dy;
+          const incoming = Math.hypot(rail.x - x, rail.y - y);
+          const outgoing = Math.hypot(sh.shape.x - rail.x, sh.shape.y - rail.y);
+          it.size2 = incoming + outgoing;
+          const distance = a * it.size2;
+          if (distance < incoming) {
+            it.x = lerp(x, rail.x, distance / incoming);
+            it.y = lerp(y, rail.y, distance / incoming);
+            it.angle = Math.atan2(rail.y - y, rail.x - x);
+          } else if (outgoing > 0) {
+            it.x = lerp(rail.x, sh.shape.x, (distance - incoming) / outgoing);
+            it.y = lerp(rail.y, sh.shape.y, (distance - incoming) / outgoing);
+            it.angle = Math.atan2(sh.shape.y - rail.y, sh.shape.x - rail.x);
+          }
         }
         const tip = seen.glaiveTurn;
         if (tip?.tick === now && sh.shape.kind === 'circle') {
@@ -8587,20 +8597,25 @@ const NEWBORN_WAY_SLACK_L = 1e-6;
 
 // The bounce beat names the end of the step, not the point where the rim
 // touched the parapet. Only undo the distance actually flown after that turn.
-// A foe hit, a return or a box turn away from the wall keeps its own marker.
+// The camera edge can overtake the rider's box as a ring locks or breaks.
+// A foe hit or a return keeps its own marker.
 function stoneRailContact(state: State, e: Extract<SimEvent, { type: 'weaponFired' }>) {
   const bounds = state.field.bounds;
-  if (!bounds || e.way === undefined) return;
-  const dy = Math.sin(e.way);
-  const wall = dy > 0 ? bounds.y0 : bounds.y1;
-  if (wall === null || dy === 0) return;
+  if (e.way === undefined) return;
+  const dx = Math.cos(e.way), dy = Math.sin(e.way);
   for (const sh of state.shapes ?? NO_SHAPES) {
     if (sh.weapon !== e.weapon || sh.slot !== e.slot || !sh.flight || !sh.sinceTurn) continue;
     const p = sh.shape;
     if (p.kind !== 'circle' || p.x !== e.pos.x || p.y !== e.pos.y) continue;
-    const y = wall + Math.sign(dy) * p.r;
-    if (Math.abs(p.y - dy * sh.sinceTurn - y) <= NEWBORN_WAY_SLACK_L) {
-      return { id: sh.id, born: sh.from, x: p.x - Math.cos(e.way) * sh.sinceTurn, y };
+    const x = p.x - dx * sh.sinceTurn, y = p.y - dy * sh.sinceTurn;
+    const v = state.view, at = state.rider.pos, half = num('w_runestones_box_L') / 2;
+    const edgeX = dx > 0 ? Math.max(at.x - half, v.x - v.w / 2, (bounds?.x0 ?? -Infinity) + p.r)
+      : Math.min(at.x + half, v.x + v.w / 2, (bounds?.x1 ?? Infinity) - p.r);
+    const edgeY = dy > 0 ? Math.max(at.y - half, v.y - v.h / 2, (bounds?.y0 ?? -Infinity) + p.r)
+      : Math.min(at.y + half, v.y + v.h / 2, (bounds?.y1 ?? Infinity) - p.r);
+    if ((Math.abs(dx) > NEWBORN_WAY_SLACK_L && Math.abs(x - edgeX) <= NEWBORN_WAY_SLACK_L) ||
+        (Math.abs(dy) > NEWBORN_WAY_SLACK_L && Math.abs(y - edgeY) <= NEWBORN_WAY_SLACK_L)) {
+      return { id: sh.id, born: sh.from, x, y };
     }
   }
 }
