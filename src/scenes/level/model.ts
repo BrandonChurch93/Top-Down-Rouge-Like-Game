@@ -31,6 +31,7 @@ import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPR
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
+import { huntHand } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf } from '../../world/burrow-wake';
@@ -4283,6 +4284,7 @@ export class SceneModel {
     it.huntEntry = undefined;
     it.hartHinge = undefined;
     it.wolfCount = undefined;
+    it.huntHand = undefined;
     it.platformCrew = undefined;
     it.ettinSide = undefined;
     it.emptyBanner = undefined;
@@ -5824,6 +5826,7 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) it.huntHand = huntHand(fight);
       // The Archon keeps his cast clock after a hit. Count the future
       // pair too: during a normal handover neither pair is live.
       if (it.look === 'enemy_la8_the_dawn_archon' && it.card === 'R6' && it.state === 'strike' &&

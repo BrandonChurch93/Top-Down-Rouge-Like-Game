@@ -1,9 +1,47 @@
 import { expect, it } from 'vitest';
 import { warlord, warlordOwn } from '../../src/sim/boss/warlord';
 import { BROKEN_HUNT_COUNT, brokenHuntCount } from '../../src/sim/boss/warlord-la2';
-import { paintWolfCount, wolfCount } from '../../src/world/wolf-count';
-import { roleFixture, standing, until } from '../sim/boss/role-helpers';
+import { huntHand, paintWolfCount, wolfCount } from '../../src/world/wolf-count';
+import { roleFixture, standing, tick, until } from '../sim/boss/role-helpers';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import pack from '../../public/assets/la2/pack.json';
 import { item, recorder } from './marks/raster';
+
+it('holds the Thane’s glove through the lunge, lights it only for the counter and drops it on a hit', () => {
+  const f = roleFixture(frame => warlord(frame, [brokenHuntCount()]), 'Warlord', false, 2);
+  f.answer = () => true;
+  const scene = new SceneModel();
+  const lane = () => standing(f).find(h => h.attack === BROKEN_HUNT_COUNT);
+  const draw = () => {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(it => it.kind === 'enemy' && it.id === f.body.id)!;
+    const { sink, parts } = recorder(.02, f.state.clock.tick);
+    let key = '';
+    sink.picture = k => { if (k.includes('wolfmother')) key = k; };
+    layItem(body, sink);
+    return [key, parts.filter(p => p.colour === 0xfff1ce).length];
+  };
+  const land = pack as unknown as PackJson;
+  hold(land);
+  try {
+    until(f, () => warlordOwn(f.fight).loop === 1 && lane()?.phase === 'live', 'first lunge');
+    const base = 'field-la2/enemy_la2_wolfmother_thane';
+    expect(draw()).toEqual([base + '_tell', 0]);
+    until(f, () => !lane(), 'safe recovery');
+    expect(draw()).toEqual([base + '_tell', 4]);
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 1);
+    tick(f);
+    expect(draw()).toEqual([base + '_open', 0]);
+    until(f, () => {
+      expect(lane()).toBeUndefined();
+      return !f.fight.open;
+    }, 'interrupted opening ends');
+  } finally {
+    drop(land);
+  }
+});
 
 it('marks the two actual Cut-in owners in sequence, with no count during the recovery gap', () => {
   const f = roleFixture(frame => warlord(frame, [brokenHuntCount()]), 'Warlord', false, 2);
@@ -22,9 +60,11 @@ it('marks the two actual Cut-in owners in sequence, with no count during the rec
   until(f, () => !lane(), 'first recovery');
   expect(shown()).toEqual([]);
   until(f, () => !!lane(), 'second wolf');
+  expect(huntHand(f.fight)).toBe('held');
   expect(lane()!.ownerId).not.toBe(first);
   expect(shown()).toEqual([[lane()!.ownerId, 2]]);
   until(f, () => !lane(), 'second recovery');
+  expect(huntHand(f.fight)).toBe('held');
   expect(shown()).toEqual([]);
 });
 
