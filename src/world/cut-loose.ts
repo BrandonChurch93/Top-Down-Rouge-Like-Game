@@ -33,8 +33,8 @@ export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePo
   if (!pose || item.deadAt !== undefined || item.state === 'dying') return false;
   const { x, y } = item;
   const still = (item.flags & FLAG.reduceMotion) !== 0;
-  // The field selector already chose the open pose for the stall. The
-  // unhitched raider is cut from its sibling strike, never "_open_strike".
+  // Keep the field selector's hunched raider for both the trace stall
+  // and later open skids. Neither is an axe strike or a poling stride.
   const base = key.replace(/_(tell|strike|open)$/, '');
   const face = Math.sign(w);
   const ink = 0x211e24, oak = 0x80523a, steel = 0x8c999e, ice = 0xe1f6fa;
@@ -60,15 +60,20 @@ export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePo
   const stall = pose.phase === 'stall';
   const stroke = still || stall ? 0 : Math.sin(pose.t * .12);
   const skid = stall && !still ? Math.max(0, 1 - pose.t * 5) : 0;
-  const strike = stall || item.state === 'strike';
-  const frame = strike ? '_strike' : item.state === 'tell' ? '_tell' : '';
+  const open = key.endsWith('_open');
+  const frame = open ? '_open' : item.state === 'strike' ? '_strike' : item.state === 'tell' ? '_tell' : '';
   const clip = sink as WorldSink & Pick<PictureSink, 'part'>;
   if (clip.part) {
     // Source pixels on the 320 x 212 rig. Step around the first wolf's
     // shoulders below the reins, keeping the iron runner under the chest.
     const ax = .29, ay = .76;
     const angle = face * skid * .13;
-    for (const [top, bottom, end] of [[0, 96, 197], [96, 114, 173], [114, 133, 142], [133, 165, 120]] as const) {
+    // The open cut drops the glove to the rail and buries the left
+    // runner in a snow wedge below the usual bottom of the cargo.
+    const bands = open
+      ? [[0, 96, 184], [96, 114, 177], [114, 133, 166], [133, 149, 143], [149, 178, 116]] as const
+      : [[0, 96, 197], [96, 114, 173], [114, 133, 142], [133, 165, 120]] as const;
+    for (const [top, bottom, end] of bands) {
       const rear = x - ax * w, front = x + (end / 320 - ax) * w;
       clip.part(base + frame, x, y, w, h, angle, tint, alpha, ax, ay, false,
         Math.min(rear, front), y + (top / 212 - ay) * h,
@@ -101,7 +106,7 @@ export function paintCutLoose(item: WorldItem & { readonly cutLoose?: CutLoosePo
   bar(0, -.51, 1.04, .036, 0, steel);
   // Continue the strike cut's pick into the parted traces. On the walk,
   // pivot its haft around the glove instead, planting the tip in the snow.
-  if (stall || !frame) {
+  if (!open && (stall || !frame)) {
     const a = stall ? .77 : 1.37 + .38 * stroke;
     const u = stall ? .11 : -.15, v = stall ? -.62 : -.64;
     const dx = .65 * Math.cos(a) * h / Math.abs(w), dy = .65 * Math.sin(a);
