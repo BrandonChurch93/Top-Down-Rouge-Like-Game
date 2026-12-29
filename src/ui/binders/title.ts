@@ -8,11 +8,13 @@ import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
 import { firstRide, rideStep, RIDE_SCREEN } from './g2/ride';
 import type { Banner } from './g2/trouble';
+import { menuLegend, type MenuCaps } from './g2/menu-caps';
 
 export const screens = ['title'] as const;
 
 /** What the Title reads of the account. */
 export interface TitleView {
+  menuCaps?: MenuCaps;
   /** A fresh profile: no ride was ever begun. It is offered RIDE; a returning one MAIN MENU (I1). */
   fresh: boolean;
   /** Whether a ride is saved. */
@@ -52,6 +54,7 @@ const canResume = (view: TitleView) => !view.fresh && view.run && view.trouble !
 
 export const bind: Binder = pointed((elements, ctx) => {
   const view = ctx.view as TitleView | undefined;
+  if (view?.menuCaps) menuLegend(elements, view.menuCaps, ctx.file.text_scale, true);
   if (!view || !canResume(view)) return;
   const main = elements.find(el => el.text_key === MAIN_MENU);
   if (!main?.box) return;
