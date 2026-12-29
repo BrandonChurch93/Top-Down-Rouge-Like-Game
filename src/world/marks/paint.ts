@@ -437,7 +437,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // B1 carries two travelling chevrons over the Ogre's swept fill.
   // Keep them off waiting cross lanes and the live hit.
   if (!live && card.kind === 'lane' && it?.rushLand &&
-      (it.card === 'S1' || (it.rushLand === 'LA4' && it.card === 'S4') ||
+      (it.card === 'S1' || ((it.rushLand === 'LA4' || it.rushLand === 'LA7') && it.card === 'S4') ||
        (it.rushLand === 'LA1' && it.card === 'B1'))) {
     laneChevrons(card, p, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w,
       { train: false, filled: CHEVRON.filled, stepped: (it.flags & REDUCE_MOTION_BIT) !== 0 },
