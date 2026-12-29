@@ -3,6 +3,7 @@
 // data. See src/ui/bind.ts for a binder's shape.
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { RunStart } from '../../sim/contract/index';
+import { factsOf } from '../../sim/weapons/recipes';
 import { catalogue, levels, unlockOf } from '../../data/index';
 import { NO_VALUE, count, each, find, kids, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -242,6 +243,11 @@ function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'mount' | 
   mountedFigure(preview, view.mount, turnOf(view));
   turnPlinth(preview, turnOf(view));
   preview.starter = view.starter;
+  // The starter already carries its first mutation at Ride Out. Preview
+  // that line only, never the Stable's last trial or the mount's identity.
+  const line = factsOf(view.starter)?.element.toLowerCase();
+  if (line) preview.stages = { [line]: 1 };
+  else delete preview.stages;
   const cloth = view.look?.['Horse Cloth'];
   if (cloth && cloth !== 'horse_cloth_crimson_sunbursts') preview.wears = cloth;
   else delete preview.wears;
