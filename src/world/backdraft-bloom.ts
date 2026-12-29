@@ -40,10 +40,14 @@ export function bloomCue(fight: BossFight, h: Hazard): BloomCue | undefined {
   if (fight.stage !== 'fight' || !fight.own['bombardier.la2'] || h.owner !== 'boss' ||
       h.ownerId !== fight.enemyId || h.phase === 'spent' || h.shape.kind !== 'circle') return;
   if (h.attack === 'Backdraft Bloom') return h.phase === 'live' ? 'cloud' : undefined;
+  if (bloomLob(fight, h.id)) return 'rim';
+}
+
+export function bloomLob(fight: BossFight, id: number) {
   const own = fight.own['bombardier'] as unknown as BombardierOwn;
   if (!own?.neutral.length) return;
-  const b = own.blasts.find(b => b.id === h.id && b.attack === 'lob' && b.nth === own.lob.thrown - 1);
-  if (b && own.neutral.some(m => m.kind === 'circle' && m.x === b.x && m.y === b.y && m.r === b.r)) return 'rim';
+  const b = own.blasts.find(b => b.id === id && b.attack === 'lob' && b.nth === own.lob.thrown - 1);
+  if (b && own.neutral.some(m => m.kind === 'circle' && m.x === b.x && m.y === b.y && m.r === b.r)) return b;
 }
 
 /** Stay inside the normal damage outline. No new wash, blast or recovery marker. */
