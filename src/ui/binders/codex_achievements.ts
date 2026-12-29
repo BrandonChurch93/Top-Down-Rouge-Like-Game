@@ -151,6 +151,25 @@ const FRAME = 'chosen task';
 const PRIZE = 'chosen prize ';
 const LOCKED = 'chosen prize locked';
 const BADGE = 'chosen done';
+// The CO13 enamel colours from the Store, in the composed chip beside the painted knight.
+const swatches: Record<string, readonly string[]> = {
+  dye_obsidian_ember: ['#39343b', '#ff901d', '#1c191e'],
+  dye_galaxy: ['#24225e', '#29d9d6', '#141437'],
+  dye_many_coloured: ['#e13a48', '#ffd23d', '#12b680', '#244ad1'],
+};
+
+function swatch(id: string, box: number[]): LayoutElement {
+  const colours = swatches[id]!;
+  const edge = box[2]! / 12;
+  const width = (box[2]! - 2 * edge) / colours.length;
+  return {
+    name: `swatch ${id}`, box, fill: '#17141e', stroke: '#edbc52', stroke_w: 1,
+    children: colours.map((fill, i) => ({
+      name: `${id} band ${i}`, fill,
+      box: [edge + i * width, edge, width, box[3]! - 2 * edge],
+    })),
+  };
+}
 /** The moments of the lists whose panel is composed done, and locked. */
 const LOOKS = { done: 'one_done', locked: 'list_save_a' } as const;
 /** Another moment's elements of the same family and Text size (BindContext.sibling); null while it has not come. */
@@ -195,6 +214,11 @@ function showChosen(elements: LayoutElement[], view: AchievementsView, rows: Tas
     const [old, reward] = [prize.name.slice(PRIZE.length), rewardOf(now.id)];
     prize.name = `${PRIZE}${reward}`;
     if (prize.picture !== undefined) prize.picture = prize.picture.replace(old, reward);
+    if (prize.box && swatches[reward]) {
+      const [x, y, w, h] = prize.box;
+      const side = h! / 3;
+      panel.children = [...kids(panel), swatch(reward, [x! + w! - side, y!, side, side])];
+    }
   }
   const name = named([panel], 'chosen name');
   if (name !== null) name.name_id = now.id;
@@ -231,6 +255,11 @@ export function show(elements: LayoutElement[], view: AchievementsView, other?: 
     const done = granted ? target : view.done[r.id];
     // With a lookup whose sibling has not come yet a row with no sample keeps its composed look until the screen is laid again.
     if ((granted ? kept.done : kept.plain) !== null || other === undefined) wear(r, granted, kept);
+    const dye = rewardOf(r.id);
+    if (swatches[dye]) {
+      const chip = named([r.row], `PLACEHOLDER ART OWED: swatch ${dye}`);
+      if (chip?.box) Object.assign(chip, swatch(dye, chip.box));
+    }
     const counted = part(r, 'count');
     if (counted !== null) counted.vars = { ...counted.vars, done: done === undefined ? NO_VALUE : count(done), count: count(target) };
     const fill = part(r, 'bar fill');
