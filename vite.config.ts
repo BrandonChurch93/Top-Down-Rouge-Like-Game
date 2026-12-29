@@ -19,7 +19,11 @@ function openingShots() {
     sheets: { group?: string; file: string }[];
   };
   const shots = [];
-  for (const [frame, limit] of [['fx-longbow/arrow', 4096], ['fx-hatchet/flight', 5120]] as const) {
+  for (const [frame, limit] of [
+    ['fx-longbow/arrow', 4096],
+    ['fx-hatchet/flight', 5120],
+    ['fx-glaive/flight', 6144],
+  ] as const) {
     const sheet = sheets.find(s => s.group === frame.split('/')[0]);
     if (!sheet) continue;
     // Offline ZIPs can stream images from Git outside a sparse checkout.

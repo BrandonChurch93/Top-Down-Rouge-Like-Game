@@ -518,7 +518,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // different load has already repaired the same file since then.
   type KeptFile = { bytes: Blob; retry?: () => void };
   const packed = new Map<number, KeptFile>();
-  // A first-hand bow or hatchet can fire before its deferred sheet arrives.
+  // A first-hand projectile can fire before its deferred sheet arrives.
   // Carry the tiny approved cuts with the loader; decode only when asked.
   // A repacked sheet must use its own file, never these old coordinates.
   if (starter && pack === 'common' && typeof createImageBitmap === 'function' &&
