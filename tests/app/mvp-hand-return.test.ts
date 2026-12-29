@@ -45,11 +45,12 @@ it('keeps the paid Reroll and its new cards when focus loss pauses the same step
   expect(run.state.run.pause).toEqual(state.run.pause);
 });
 
-it.each(['complete', 'blur', 'hide'] as const)('keeps the first Level Up pick across close and Resume (%s)', async (exit) => {
+it.each(['complete', 'blur', 'hide', 'mid-choice'] as const)('keeps the first Level Up pick across close and Resume (%s)', async (exit) => {
   const { web, tab, store, saves, options, core, state, hand } = await firstHand();
   const row = presentHand(core).controls.find(c => c.id === 'card:0' && c.enabled && !c.unseen)!;
   const item = hand.cards[0]!.item;
   expect(item).not.toBeNull();
+  const rank = 1 + ([...state.build.weapons, ...state.build.relics].find(slot => slot.item === item)?.rank ?? 0);
   expect(core.handRest(row)).toBe(true);
   expect(core.handLift()).toBe('tap');
   expect(core.act(row.id)).toBe('input');
@@ -62,13 +63,15 @@ it.each(['complete', 'blur', 'hide'] as const)('keeps the first Level Up pick ac
     if (exit === 'blur') {
       core.focusLost();
       core.step();
-    } else {
+    } else if (exit === 'hide') {
       const away = core.away()!;
       void saves.leave(away.state, away.why);
     }
   }
-  expect(state.stats.cards).toBe(1);
-  expect(state.run.overlay).toBeNull();
+  if (exit !== 'mid-choice') {
+    expect(state.stats.cards).toBe(1);
+    expect(state.run.overlay).toBeNull();
+  }
   tab.freeze();
   await turn();
   const disk = new Map(store);
@@ -84,9 +87,8 @@ it.each(['complete', 'blur', 'hide'] as const)('keeps the first Level Up pick ac
   const back = page.state()!;
   expect(back.run.overlay?.kind).not.toBe('hand');
   expect(back.stats.cards).toBe(1);
-  const picked = [...state.build.weapons, ...state.build.relics].find(slot => slot.item === item)!;
   expect([...back.build.weapons, ...back.build.relics].filter(slot => slot.item === item))
-    .toMatchObject([{ item, rank: picked.rank }]);
+    .toMatchObject([{ item, rank }]);
   expect(back.charges).toEqual(state.charges);
   const tick = back.clock.tick;
   if (back.run.pause) page.act('run.pause.resume');

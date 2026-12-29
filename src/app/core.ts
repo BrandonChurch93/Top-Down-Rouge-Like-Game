@@ -3664,6 +3664,17 @@ export function createCore(options: CoreOptions): Core {
   function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
     if (!moments) return bodies;
     const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData(state).moment);
+    // A tab can disappear without pagehide while the live rules wait for the
+    // card to land. Save the accepted pick once, as if backgrounded now.
+    if (handPlayer.part !== 'choice' && answer.player.part === 'choice' && answer.player.cause?.by === 'pick'
+        && !playback && ours && saves !== null && !readsOnly() && state.run.overlay?.kind === 'hand') {
+      const copy = structuredClone(state);
+      const checkpoint = resumeSim(copy, modules(), { data });
+      // This is the current step, not a new Resume with a fresh input delay.
+      if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
+      const report = checkpoint.step([...answer.player.kept, { type: BACKGROUND }]);
+      if (report.checkpoints.some(c => c.why === 'afterPick')) void saves.leave(checkpoint.saved(), 'afterPick');
+    }
     handPlayer = answer.player;
     if (!answer.hold) return answer.send;
     handShows(state);
