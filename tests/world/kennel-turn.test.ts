@@ -5,6 +5,7 @@ import { layItem } from '../../src/scenes/level/table';
 import { buildModules, createSim, firstRideStart, STEER_GRID } from '../../src/sim/index';
 import { frameInfo, register, unregister } from '../../src/world/index';
 import { installBodies } from '../../src/world/bodies';
+import { regularBody, regularPainter } from '../../src/world/bodies/regular';
 import { drop, hold } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { StandRider } from '../sim/integration/bed';
@@ -59,4 +60,33 @@ it('lands Kennel Call under a Greatsword swing and keeps the surviving pack visi
     }
   }
   expect(struck && survived).toBe(true);
+});
+
+it('runs Kennel Call hounds on their first stride without skipping a stationary landing', () => {
+  const { frames } = JSON.parse(readFileSync('public/assets/la1/pack.json', 'utf8'));
+  const hound = 'enemy_la1_gargoyle_hound', level = 'LA1.2';
+  const paint = regularPainter(regularBody(hound, 'body-la1-gargoyle-hound'), k => frames[k]);
+  const sim = createSim({ ...firstRideStart(), level, firstRun: false, keptAlive: true }, 20261202, 'computer', buildModules());
+  const { state, ctx } = sim, rider = new StandRider(), scene = new SceneModel();
+  state.clock.tick = state.clock.wave = ctx.ticks(ctx.data.level(level).eliteTimesS[0]! - 10) - 1;
+  const poses = new Set<string>();
+  for (let i = 0; i < ctx.ticks(25) && poses.size < 2; i++) {
+    const { events } = sim.step(rider.inputs(state)), now = state.clock.tick;
+    scene.tick(state, events);
+    const pack = state.enemies.filter(e => e.body === hound && e.ai['summon'] && now === e.spawnTick + 1);
+    if (!pack.length) continue;
+    const rows = scene.list(state, 1);
+    for (const dog of pack) {
+      const row = rows.find(r => r.id === dog.id && r.kind === 'enemy')!;
+      const { sink, pictures } = recorder();
+      paint(row, { ...sink, now });
+      // A birth hit deliberately keeps the landing key under the recoil.
+      const pose = row.hitAt === undefined && (row.speed ?? 0) > 0 ? 'move' : 'arrival';
+      const pic = pictures.find(p => p.frame.startsWith('body-la1-gargoyle-hound/'));
+      expect(pic?.alpha).toBeGreaterThan(0);
+      expect(pic?.frame).toContain('/' + pose + '-');
+      if (row.hitAt === undefined) poses.add(pose);
+    }
+  }
+  expect(poses.size).toBe(2);
 });
