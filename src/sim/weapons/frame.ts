@@ -322,6 +322,8 @@ export function beatWay(f: Fire, name: WeaponBeat, pos: Vec, dx: number, dy: num
 export interface Shown {
   /** A target marker lasts only while its body still stands at the end of this step. */
   attachedTo?: Enemy;
+  /** A one-tick flash that still needs the end-of-step target check. */
+  show?: true;
   /** The tick it began and the last tick it is live. */
   from: Tick;
   until: Tick;
@@ -358,6 +360,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
   const out: Omit<WeaponShape, 'id'> = {
     slot: slotIndex(f), weapon: f.id, form: formOf(f), from: at.from, until: at.until, phase: at.phase ?? 'live', shape,
   };
+  if (at.show) out.show = true;
   if (at.flight) out.flight = true;
   if (at.snared) out.snared = at.snared;
   if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;

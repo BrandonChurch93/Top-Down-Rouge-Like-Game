@@ -575,7 +575,9 @@ function holy(m: M, stage: number, own: JsonObject): void {
           // Only the selected bodies move. Keep each wake on its own clipped flank path.
           const end = pushEnd(f, e);
           if (end && (end.x !== e.pos.x || end.y !== e.pos.y)) {
-            flash(f, `wingPush@${m.now}:${e.id}`, { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: end.x, y1: end.y, r: e.radius });
+            // Glory can kill the target before it takes the first step of this push.
+            show(f, `wingPush@${m.now}:${e.id}`, { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: end.x, y1: end.y, r: e.radius },
+              { from: m.now, until: m.now, show: true, attachedTo: e });
           }
         }
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
