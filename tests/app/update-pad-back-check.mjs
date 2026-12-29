@@ -34,7 +34,7 @@ try {
       ? Promise.resolve(new Response('{"first":{"assets/game-new.js":1}}')) : fetch(url, options);
     window.button = -1;
     Object.defineProperty(navigator, 'getGamepads', { value: () => [{
-      connected: true, id: 'Xbox Wireless Controller', mapping: 'standard', index: 0, axes: [0, 0, 0, 0],
+      connected: !window.disconnected, id: 'Xbox Wireless Controller', mapping: 'standard', index: 0, axes: [0, 0, 0, 0],
       buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === window.button, value: Number(i === window.button) })),
     }] });
   });
@@ -61,9 +61,20 @@ try {
   await hold(-1);
   await hold(1);
   assert.equal(await notice.isVisible(), false, 'fresh Back dismisses the notice');
+  assert.equal(await page.evaluate(() => game.screen().id), 'pause');
+  assert.equal(await page.evaluate(() => game.core.state().clock.tick), tick);
+  await hold(-1);
+  await hold(1); // Only a separate Back resumes the ride.
   await hold(-1);
   await page.waitForFunction(t => game.core.state()?.clock.tick > t, tick);
   assert.equal(await page.evaluate(() => saves.hasRun()), true);
+
+  await update();
+  await hold(-1);
+  await hold(1);
+  assert.equal(await notice.isVisible(), false);
+  assert.equal(await page.evaluate(() => !!game.core.state().run.pause), false);
+  await hold(-1);
 
   // Back belongs to the export dialog first, then to the confirmation.
   await update();
@@ -84,7 +95,23 @@ try {
   await hold(-1);
   await hold(1);
   assert.equal(await notice.isVisible(), false);
+  assert.equal(await page.evaluate(() => game.screen().id), 'pause');
   assert.equal(await page.evaluate(() => saves.hasRun() && saves.status() === 'cannotSave'), true);
+
+  await hold(-1);
+  await update();
+  await page.evaluate(() => { window.dispatchEvent(new Event('blur')); window.button = 1; });
+  await hold(1);
+  assert.equal(await notice.isVisible(), true, 'focus loss disarms Back');
+  await hold(-1);
+  await page.evaluate(() => { window.disconnected = true; });
+  await hold(1);
+  await page.evaluate(() => { window.disconnected = false; });
+  await hold(1);
+  assert.equal(await notice.isVisible(), true, 'reconnecting with Back held does not dismiss');
+  await hold(-1);
+  await hold(1);
+  assert.equal(await notice.isVisible(), false);
 } finally {
   await browser?.close();
   await site.close();
