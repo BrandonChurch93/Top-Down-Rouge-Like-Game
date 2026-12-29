@@ -102,6 +102,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, pasteHeard, pasteKeys } from './code-hand';
 import { exportCodeHand } from './export-code';
+import { loadSavedPrompt } from './load-saved-prompt';
 import { importCodeHand } from './import-code';
 import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
@@ -425,7 +426,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); }, soundDoor.localCues?.tracks);
   const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const shownLandRules = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
+  const loadPrompt = loadSavedPrompt();
   const core = createCore({
+    confirmLoadSaved: loadPrompt.ask,
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
     forms: (family, textPct, now) => { if (now) void forms.hold(family, textPct, true); return forms.state(family, textPct); },
@@ -3363,6 +3366,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
+    if (loadPrompt.active()) {
+      pad.forget();
+      loadPrompt.checkScreen(core.screen().id);
+      loadPrompt.poll(readGamepads().find(p => p?.connected), core.bindings());
+      return;
+    }
     const panel = exportHand.active() ? exportHand : importHand.active() ? importHand : null;
     if (panel) {
       // Only a fresh Back inside the native dialog may cancel it. Never pass
@@ -5693,6 +5702,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       dead = true;
       stopCueDrop?.();
       exportHand.destroy();
+      loadPrompt.cancel();
       importHand.destroy();
       unwatch?.();
       unwatch = null;

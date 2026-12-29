@@ -64,7 +64,7 @@ interface At { core: Core; b: Page; door: ReturnType<typeof faultyDoor>; stored(
  * meanwhile, changed the wallet and is gone; the storage answers again, and Retry save was pressed on the Pause
  * and answered: the banner stands there in its changed state.
  */
-async function changedOnPause(window: string): Promise<At> {
+async function changedOnPause(window: string, confirmLoadSaved?: () => Promise<boolean>): Promise<At> {
   const store = lastingStore();
   const web = browser();
   const first = await openPage(store.door(), web.tab());
@@ -75,7 +75,8 @@ async function changedOnPause(window: string): Promise<At> {
   const b = await openPage(door, web.tab());
   expect(b.saves.status()).toBe('cannotSave');
   expect((await b.saves.changeAccount((draft) => { draft.gold = MEMORY; })).saved).toBe(false);
-  const core = createCore({ window: windowOf(window), seed: SEED, saves: b.saves, modules: quietField });
+  const core = createCore({ window: windowOf(window), seed: SEED, saves: b.saves, modules: quietField,
+    ...(confirmLoadSaved && { confirmLoadSaved }) });
   const c = await openPage(store.door(), web.tab());
   expect((await c.saves.changeAccount((draft) => { draft.gold = MEANWHILE; })).saved).toBe(true);
   c.tab.end();
@@ -94,6 +95,31 @@ async function changedOnPause(window: string): Promise<At> {
   const stored = async (): Promise<number> => { const page = await openPage(store.door(), web.tab()); const gold = page.saves.account().gold; page.tab.end(); return gold; };
   return { core, b, door, stored };
 }
+
+it('guards temporary progress until a separate Load saved confirmation on phone Pause', async () => {
+  let answer!: (yes: boolean) => void;
+  const { core, b, door } = await changedOnPause('phoneUpright', () => new Promise(resolve => { answer = resolve; }));
+  const ride = core.state();
+  const read = door.read;
+  let reads = 0;
+  door.read = key => { reads++; return read(key); };
+  expect(core.act(RETURN)).toBe('screen');
+  expect(core.act(RETURN)).toBe('none');
+  answer(false);
+  await until(() => !core.shut(RESUME), 'Cancel released Pause');
+  core.step();
+  expect(reads).toBe(0);
+  expect(core.state()).toBe(ride);
+  expect(b.saves.account().gold).toBe(MEMORY);
+  expect(live(core)).toEqual(expect.arrayContaining([...CHANGED_OFFERS, RESUME]));
+  expect(core.act(RETURN)).toBe('screen');
+  answer(true);
+  await until(() => b.saves.status() === 'saved' && !core.shut('run.pause.settings'), 'confirmed load');
+  core.step();
+  expect(core.screen().id).toBe(MAIN);
+  expect(core.state()).toBeNull();
+  expect(b.saves.account().gold).toBe(MEANWHILE);
+}, TEST_MS);
 
 it('keeps the paused ride when Load saved loses access, then drops it only after a successful retry', async () => {
   const { core, b, door, stored } = await changedOnPause('wide');
@@ -183,7 +209,7 @@ describe('the banner\'s changed state over a ride in memory (sb47; exact rules H
     it(`${window}: Load saved pressed on the Pause: the first step after the read leaves for Main without settling or keeping the ride`, async () => {
       const at = await changedOnPause(window);
       expect(live(at.core)).toContain(RETURN);
-      expect(at.core.act(RETURN), 'the press is taken, and asks nothing first').toBe('screen');
+      expect(at.core.act(RETURN), 'the press is taken').toBe('screen');
       await until(() => at.b.saves.status() === 'saved' && !at.core.shut('run.pause.settings'), 'the stored profile has loaded');
       at.core.step();
       expect(at.core.screen().id).toBe(MAIN);
