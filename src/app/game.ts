@@ -509,7 +509,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   // After game JS and save selection, overlap stage setup with the font and
   // known Title layers. The composed screen joins these same kit requests.
-  if (import.meta.env.LOCAL_PLAY && twoParts && !onLoopback() && core.screen().id === 'title') {
+  if (import.meta.env.LOCAL_PLAY && twoParts && core.screen().id === 'title') {
     startTitleArt(kit, core.layout().family, core.screen().moment?.startsWith('first_ride') === true);
   }
   /** The rows the screen that stands lays by the word of its page, as one word (`world.holds`); worked out once a screen. */
