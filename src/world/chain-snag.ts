@@ -1,4 +1,5 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
+import { bendWeight } from '../scenes/level/bend';
 import { kitCardNumber } from '../data/index';
 import type { PictureSink } from '../scenes/level/table';
 import type { BossFight, State } from '../sim/contract';
@@ -82,15 +83,53 @@ function tell(dread: boolean): string {
 
 type CutSink = WorldSink & Pick<PictureSink, 'part'>;
 
+// Both the thrown and carried bowls leave the same bare fist on the tell cut.
+function bareFist(sink: CutSink, key: string, x: number, y: number, w: number, h: number,
+  rot: number, tint: number, alpha: number, bend?: PictureBend) {
+  const split = x + w * (132 / 198 - 0.5);
+  const top = y + h * (96 / 320 - 1);
+  const left = x - w / 2, right = x + w / 2;
+  sink.part!(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
+    Math.min(left, split), y - h, Math.max(left, split), y, undefined, bend);
+  sink.part!(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
+    Math.min(split, right), top, Math.max(split, right), y, undefined, bend);
+  const u = w * (157 / 198 - .5), v = h * (106 / 320 - 1);
+  const k = bend ? bendWeight(bend, v) : 0;
+  return { x: x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0),
+    y: y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0) };
+}
+
+/** Lattice swings on the four fuse ticks of jarsOfTell, not the rider bearing.
+ * The ground coals already occupy all four rings; the swing is not a fifth mark. */
+export function latticeSwing(it: WorldItem, sink: CutSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, tint: number, alpha: number, bend?: PictureBend): boolean {
+  if (it.look !== BEARER || it.card !== 'Bo3' || it.state !== 'tell' || !key.endsWith('_tell') ||
+      !sink.part || it.flags & FLAG.reduceMotion || sink.now === undefined ||
+      it.stateSince === undefined || it.until === undefined || sink.now < it.stateSince || sink.now >= it.until) return false;
+  const span = it.until - it.stateSince, age = sink.now - it.stateSince;
+  const beat = Math.ceil(4*(Math.floor(age)+1)/span)-1;
+  const from = Math.floor(beat*span/4), to = Math.floor((beat+1)*span/4);
+  const t = (age-from)/(to-from);
+  const p = Math.max(0, (t-.24)/.76);
+  const swing = p*p*(3-2*p);
+  const angle = (beat-1 + swing)*Math.PI/2;
+  // Wind back in above the hand as the hood bows. Only the grip mirrors.
+  const grip = bareFist(sink, key, x, y, w, h, rot, tint, alpha, bend);
+  const length = h*(.33 - (beat === 3 ? .13*swing : 0));
+  const cx = grip.x + length*Math.cos(angle), cy = grip.y + length*Math.sin(angle);
+  links({ x: cx, y: cy, x2: grip.x, y2: grip.y }, sink);
+  const scale = h/320;
+  sink.part(key, cx, cy, 198*scale, h, angle+Math.PI/2, tint, alpha,
+    165/198, 40/320, false, cx-33*scale, cy-34*scale, cx+33*scale, cy+31*scale);
+  return true;
+}
+
 // Use the same signed field transform for both halves; the robe and feet
 // stay on their normal anchors. The opening has its own grounded censer.
 export function unburdened(item: WorldItem, sink: CutSink, x: number, y: number,
   w: number, h: number, rot: number, tint: number, alpha: number): boolean {
   if (item.look !== BEARER || item.deadAt !== undefined || !('censerOut' in item && item.censerOut) || !sink.part) return false;
   const key = tell(item.picture === 2);
-  const split = x + w * (132 / 198 - 0.5);
-  const top = y + h * (96 / 320 - 1);
-  const left = x - w / 2, right = x + w / 2;
   // Brace only while crossing can cancel the haul. Bend both pieces above
   // the planted hem; the wrist and the top of the chain move together.
   const refill = item.snagWindow;
@@ -98,16 +137,10 @@ export function unburdened(item: WorldItem, sink: CutSink, x: number, y: number,
     1 - .72 * Math.max(0, 1 - 2 * refill) ** 2;
   const bend = pull ? { from: -.12*h, to: -.6*h, dx: -.16*w*pull, dy: -.025*h*pull } : undefined;
   // The chain runs into the fist at row 96; remove the loose length too.
-  sink.part(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
-    Math.min(left, split), y - h, Math.max(left, split), y, undefined, bend);
-  sink.part(key, x, y, w, h, rot, tint, alpha, 0.5, 1, false,
-    Math.min(split, right), top, Math.max(split, right), y, undefined, bend);
+  const grip = bareFist(sink, key, x, y, w, h, rot, tint, alpha, bend);
   // The fist can move during rest. Lift only the end above the locked
   // floor run; bronze catches distinguish it from the dark snag line.
   if (Number.isFinite(item.x2) && Number.isFinite(item.y2)) {
-    const u = w * (157 / 198 - .5), v = h * (106 / 320 - 1);
-    const grip = { x: x + u*Math.cos(rot) - v*Math.sin(rot) + (bend?.dx ?? 0),
-      y: y + u*Math.sin(rot) + v*Math.cos(rot) + (bend?.dy ?? 0) };
     links({ ...grip, x2: item.x2, y2: item.y2 }, sink);
     if (bend) {
       // Wind the same blackened links across the gold cuff, behind the fist.
