@@ -105,7 +105,7 @@ async function desktop() {
   // to the window just as they do outside the canvas with a held contact.
   function send(kind: 'down' | 'move' | 'up', id: number, x: number, y: number, held = true) {
     const e = Object.assign(new Event('pointer' + kind, { cancelable: true }), {
-      pointerId: id, pointerType: id === 1 ? 'mouse' : 'touch', isPrimary: id !== 3,
+      pointerId: id, pointerType: id === 1 ? 'mouse' : 'touch', isPrimary: id !== 3 && id !== 4,
       clientX: x, clientY: y, button: kind === 'move' ? -1 : 0, buttons: kind === 'up' || !held ? 0 : 1,
     });
     Object.defineProperty(e, 'timeStamp', { value: time + 0.5 });
@@ -229,6 +229,49 @@ async function ride(together: boolean) {
     close();
   }
 }
+
+it('keeps riding and accepts a fresh aim drag between boss Collect and its closing tick', async () => {
+  const { game, c, saves, frame, send, close } = await desktop();
+  try {
+    const { firstRideStart } = await import('../../src/sim/index');
+    const start = firstRideStart();
+    await saves.retry();
+    await game.draw(); frame();
+    game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
+    await game.draw();
+    const s = c.state()!;
+    for (let n = 0; n < handLimit() && s.clock.tick < 15; n++) frame();
+    send('down', 2, 160, 570);
+    send('move', 2, 320, 570);
+    for (let n = 0; n < 12; n++) frame();
+    expect(s.rider.vel.x).toBeGreaterThan(0);
+    s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'boss', baseGold: 60, opened: false, touched: false });
+    frame();
+    const collect = () => game.controls().find(b => b.id === 'run.chest.collect' && b.enabled);
+    for (let i = 0; i < 500 && !collect(); i++) frame();
+    for (let i = 0; i < 60 && s.run.overlay?.kind === 'chest' && s.run.gateTick <= s.run.overlay.inputFrom; i++) frame();
+    const hit = collect()!;
+    const x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
+    send('down', 3, x, y); send('up', 3, x, y);
+    expect(c.closeOwed()).toBe(true);
+    const before = s.clock.tick, startX = s.rider.pos.x;
+    send('down', 4, 1140, 520);
+    send('move', 4, 960, 520);
+    frame();
+    expect(s.run.overlay).toBeNull();
+    for (let n = 0; n < 120; n++) {
+      const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+      if (lane?.kind === 'capsule') {
+        expect(s.rider.pos.x).toBeGreaterThan(startX);
+        expect(s.rider.vel.x).toBeGreaterThan(0);
+        expect(lane.x1).toBeLessThan(lane.x0);
+        return;
+      }
+      frame();
+    }
+    throw Error('No fresh Lance strike after Collect');
+  } finally { close(); }
+});
 
 it('mouse Collect keeps the live Lance aim until the first free point', async () => {
   const { game, c, saves, frame, send, close } = await desktop();
