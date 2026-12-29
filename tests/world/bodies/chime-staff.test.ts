@@ -15,6 +15,49 @@ import type { WorldSink } from '../../../src/contracts/world';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
 
+it('breaks the lifted bells above the rider on the last warning tick beside the terrace wall', () => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8'));
+  const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.10');
+  const { state, ctx } = bed;
+  rider.init(state, ctx);
+  state.field.bounds = { x0: null, y0: -2.3, x1: null, y1: null };
+  const caller = bed.put('enemy_la8_chime_caller', 'namedElite', { x: 4, y: 0 });
+  for (let i = 0; i < 300 && !caller.act; i++) bed.step();
+  const staff = state.enemies.find(e => e.parent === caller.id)!;
+  const arc = state.hazards.find(h => h.ownerId === caller.id)!;
+  if (arc.shape.kind !== 'sector') throw Error('Expected Bell-Arc');
+  expect(arc.shape.y - arc.shape.rOuter).toBeLessThan(-2.3);
+  bed.step(arc.liveAt - state.clock.tick - 1);
+  state.rider.prev = state.rider.pos = { ...staff.pos };
+  const model = new SceneModel();
+  hold(pack);
+  register('burst', 'chime.shatter', '', chimeShatter);
+  try {
+    const tell = recorder(.01, state.clock.tick);
+    const prop = model.list(state, 1).find(i => i.kind === 'enemy' && i.id === staff.id)!;
+    const anchors: number[][] = [];
+    layItem(prop, { ...tell.sink, picture(key, x, y) {
+      if (key === 'field-la8/chime_staff') anchors.push([x, y]);
+    } });
+    expect(anchors).toEqual([[arc.shape.x, arc.shape.y]]);
+    const bells = tell.parts.filter(p => p.shape === 'annulus' && p.colour === 0xffdf90);
+    expect(bells).toHaveLength(2);
+    enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.hp, weapon: state.meta.start.loadout.starter, crit: false });
+    model.tick(state, ctx.takeEvents());
+    const rows = model.list(state, 0);
+    expect(arc.phase).toBe('spent');
+    expect(rows.some(i => i.kind === 'hazard' && i.id === arc.id)).toBe(false);
+    const burst = recorder();
+    layItem(rows.find(i => i.look === 'chime.shatter')!, burst.sink);
+    for (const bell of bells) {
+      expect(burst.parts.some(p => p.colour === 0xffdf90 && Math.hypot(p.x-bell.x, p.y-bell.y) < bell.sx)).toBe(true);
+    }
+  } finally {
+    unregister('burst', 'chime.shatter', '');
+    drop(pack);
+  }
+});
+
 it('keeps the planted staff above the crowd through the toll and a last-tick echo interrupt', () => {
   const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.10');
   const { state, ctx } = bed;
