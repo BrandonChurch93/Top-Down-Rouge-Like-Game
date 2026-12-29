@@ -15,6 +15,7 @@ import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsO
 import type { ForgeView } from './upgrades';
 import type { Deed, Step } from '../road';
 import type { Kept } from './g2/account';
+import { hasRun } from './g2/account';
 import { DEED, INTO } from './g2/deeds';
 import { cleared } from './g2/prompt-clear';
 import { headed, priced } from './g2/row-ink';
@@ -36,7 +37,7 @@ export type BuyView =
    */
   | { over: 'loadout'; gold: number | null; mount: string; starter: string; thing: string; loadout?: LoadoutView }
   /** Over the forge: the thing is the forge's picked row, a kind's next rank or a single purchase. */
-  | { over: 'upgrades'; forge: ForgeView };
+  | { over: 'upgrades'; forge: ForgeView; savedRun?: boolean };
 
 const UP = 'menu.upgrades.';
 const PRICE = 'menu.store.price';
@@ -137,6 +138,10 @@ export function showPrompt(over: LayoutElement[], view: BuyView): void {
     if (el.picture !== undefined && id !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.[a-z0-9]+$)/, id);
     if (el.text_key === FOUND_NOTE) hide(el, !isFound(id));
     if (el.text_key === `${UP}single_note`) hide(el, !single);
+    // Resume keeps the starting ranks and charges, even after a new purchase.
+    if (el.text_key === `${UP}buy_refundable` && view.over === 'upgrades' && view.savedRun) {
+      setText(el, 'New runs only. Refund anytime in Upgrades.');
+    }
     if (el.text_key !== undefined && el.text_key.startsWith(UP) && el.text_key.endsWith('_desc') && id !== undefined) say(el, `${UP}${id}_desc`, varsOf(`${UP}${id}_desc`));
   }
   // A rank's worth now and after the purchase, by the kind's own words.
@@ -225,7 +230,7 @@ export const bind: Binder = pointed(cleared(priced(headed(walleted(laid)))));
  */
 export function viewOf(account: Kept, was?: BuyView): BuyView {
   if (was === undefined || was.over === 'store') return { over: 'store', store: storeOf(account, was?.store) };
-  if (was.over === 'upgrades') return { over: 'upgrades', forge: forgeOf(account, was.forge) };
+  if (was.over === 'upgrades') return { over: 'upgrades', forge: forgeOf(account, was.forge), savedRun: hasRun(account) ?? was.savedRun ?? false };
   // The Loadout under the prompt is made again of the account, as the Store and the forge are.
   if (was.loadout === undefined) return { ...was, gold: account.gold };
   const loadout = loadoutOf(account, was.loadout);
