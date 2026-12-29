@@ -1828,7 +1828,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       painter(asWorldItem(it), asWorldSink(grip));
       return true;
     }
-    if (it.windPart && (it.look === 'enemy_la8_marble_acolyte' || it.look === 'enemy_la1_boar_raider')) {
+    if (it.windPart && (it.look === 'enemy_la8_marble_acolyte' || it.look === 'enemy_la1_boar_raider' ||
+        it.look === 'enemy_la3_bog_drowned')) {
       if (!s.part) return true;
       // The notched sword and guard occupy the same rows in both 88×192
       // cuts. Clip before bending so they stay on the real loaded hands.
@@ -1847,6 +1848,16 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
             s.part?.(key, x, y, w, h, rot, tint, strength * (1 - i / 4), ax, ay, !!add,
               edge, top + h * (i ? .41 + .07 * i : 0), end, top + h * (.48 + .07 * i), cut, bend);
           }
+          return;
+        }
+        // EN14-1: only the iron beyond the glove, never the face or coat.
+        if (key.endsWith('/enemy_la3_bog_drowned_tell') || key.endsWith('/enemy_la3_bog_drowned')) {
+          const left = x - w * (ax ?? .5), top = y - h * (ay ?? 1);
+          const loaded = key.endsWith('_tell');
+          const start = left + w * (loaded ? 98 : 114) / 192;
+          s.part?.(key, x, y, w, h, rot, tint, alpha, ax, ay, !!add,
+            Math.min(start, left + w), top + h * (loaded ? 51 : 67) / 190,
+            Math.max(start, left + w), top + h * 106 / 190, cut, bend);
           return;
         }
         // The Raider raises the cleaver on W2 and draws it back on W3.
