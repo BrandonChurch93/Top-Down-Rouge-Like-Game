@@ -9,7 +9,7 @@ import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
-import { ITEMS, kindOf, stateOf as stockState } from './store';
+import { ITEMS, kindOf, SEEN_NEW, stateOf as stockState } from './store';
 import { STEPPER_ENDS } from '../compose';
 import type { Step } from '../road';
 import { clearedOf } from './g2/account';
@@ -30,6 +30,9 @@ export const screens = ['stable'] as const;
 
 /** What the Stable shows of the account. */
 export interface StableView {
+  fresh?: readonly string[];
+  /** Acknowledged mounts retain their badge until the player leaves the Stable. */
+  tagged?: readonly string[];
   menuCaps?: MenuCaps;
   look?: Kept['look'];
   starter?: string;
@@ -211,12 +214,30 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
     const part = isOn ? well.picked : locked ? well.locked : well.open;
     if (tile.part !== undefined && part !== undefined) tile.part = part;
     tile.control = mountControl(mount.id);
+    if (!locked && tile.box && (view.fresh?.includes(mount.id) || view.tagged?.includes(mount.id))) {
+      const width = tile.box[2]!, size = width >= 110 ? 18 : 12;
+      const height = size + 2;
+      const picture = tile.children.find(child => child.picture);
+      if (picture?.box) {
+        const [x, y, w, h] = picture.box;
+        picture.box = [x!, height, w!, h! + y! - height];
+      }
+      tile.children.push({ name: `${shown} NEW`, box: [width - size * 4, 0, size * 4, height],
+        part: 'tag.new', text_key: 'menu.main.new', style: 'ink_tag', size, scales: false });
+    }
   }
   // The tick lies on the mount ridden, as the file lays it on its own.
   const nowTicked = tiles.find((t) => idOn(t) === ridden?.id);
   if (tick?.box !== undefined && wasTicked?.box !== undefined && nowTicked?.box !== undefined) {
     const [x, y, ...rest] = tick.box;
     tick.box = [x! + nowTicked.box[0]! - wasTicked.box[0]!, y! + nowTicked.box[1]! - wasTicked.box[1]!, ...rest];
+    if (kids(nowTicked).some(k => k.part === 'tag.new')) tick.box[1] = nowTicked.box[1]! + nowTicked.box[3]! - tick.box[3]!;
+    // The layout paints the tick after the Destrier. Later wells would cover it.
+    const row = find(elements, el => el.children?.includes(tick) === true)?.children;
+    if (row && row.indexOf(tick) < row.indexOf(nowTicked)) {
+      row.splice(row.indexOf(tick), 1);
+      row.splice(row.indexOf(nowTicked) + 1, 0, tick);
+    }
   }
 
   // The lines: each row's stage previewed in pips, the row of a line previewed picked, and the stage's name.
@@ -342,6 +363,8 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     gold: account.gold,
     cleared: clearedOf(account),
     owned: [...account.unlocks.mounts],
+    fresh: MOUNTS.filter(m => account.fresh?.includes(m.id)).map(m => m.id),
+    ...(was?.tagged ? { tagged: was.tagged } : {}),
     mount: account.loadout?.mount ?? null,
     ...(account.loadout?.starter ? { starter: account.loadout.starter } : {}),
     picked: was?.picked ?? null,
@@ -381,6 +404,10 @@ export function press(view: StableView, control: string): Step<StableView> | nul
     return { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look }, then: 'stay' };
   }
   const mount = MOUNTS.find((m) => mountControl(m.id) === control);
+  if (mount && view.fresh?.includes(mount.id) && isWon(view, mount)) {
+    const tagged = [...(view.tagged ?? []), mount.id];
+    return { kind: 'deed', view: { ...view, picked: mount.id, tagged }, deed: { type: SEEN_NEW, thing: mount.id }, then: 'stay' };
+  }
   if (mount !== undefined) return { kind: 'stay', view: { ...view, picked: mount.id } };
   const line = Object.keys(LINES).find((l) => lineControl(l) === control);
   if (line === undefined) return null;
