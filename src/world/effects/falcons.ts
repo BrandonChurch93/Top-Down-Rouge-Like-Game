@@ -310,8 +310,12 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     const sx = item.x, sy = item.y - height * FALCONS.strikeLow;
     const crackle = book(w.crackle);
     if (crackle && crackle.wL > 0) {
-      const c = ((2 * r * FALCONS.burst) / crackle.wL) * (FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent);
-      twice(sink, w.crackle, crackle, sx, sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
+      // The Hunt's mark follows the prey, but the full strike stays on the
+      // ground where the dive landed. Only the bird lifts away from it.
+      const hunt = item.look === 'the_wild_hunt';
+      const scale = hunt ? 1 : FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent;
+      const c = ((2 * r * FALCONS.burst) / crackle.wL) * scale;
+      twice(sink, w.crackle, crackle, sx, hunt ? item.y : sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
     }
     const way = home > 0 ? Math.atan2(dy, dx) : item.falconApproach ?? Math.atan2(-dy, -dx);
     const lift = height * (FALCONS.low - FALCONS.strikeLow);

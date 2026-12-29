@@ -197,18 +197,31 @@ describe('The Wild Hunt in the weapons\' register', () => {
 });
 
 describe('the Hunt\'s falcons (BALANCE-weapons.md l.1121: "Keeps from the Falcons: three falcons diving at the strongest")', () => {
-  it('ARE THE FALCONS\' OWN: a dive in flight, its strike and the bird let go are laid, part for part, as the look of the Storm Falcons lays its base form: the falcon, never the Eagles\' bird, and no lightning', () => {
+  it('keeps the base bird aloft but plants the Hunt crackle on the full damage circle at contact', () => {
     const endAt = STRIKE_FROM + HIT - 1;
     const cases: [string, WorldItem, number][] = [
       ...WAYS.map((way): [string, WorldItem, number] => [`flight ${way}`, flight(9, way), BORN + 27]),
       ['the first tick of flight', flight(1, -2.4), BORN + 19],
-      ['strike', strike(), STRIKE_FROM + 1],
+      ['strike', strike(), STRIKE_FROM],
       ['let go', strike({ endAt, keptUntil: endAt + 6 }), endAt + 2],
     ];
     for (const [what, it, now] of cases) {
       const hunt = lay(it, now);
       expect(hunt.order.length, what).toBeGreaterThan(0);
-      expect(hunt, what).toEqual(lay({ ...it, look: FALCON_LOOK, form: 'base' }, now, {}, packed, FALCON_LOOK));
+      const parent = lay({ ...it, look: FALCON_LOOK, form: 'base' }, now, {}, packed, FALCON_LOOK);
+      if (it.size2 === 0) {
+        const flashes = hunt.pics.filter(p => p.frame === FALCON_STRIKE);
+        expect(flashes.length).toBeGreaterThan(0);
+        for (const flash of flashes) {
+          expect([flash.x, flash.y]).toEqual([it.x, it.y]);
+          expect(flash.sx).toBeCloseTo(2 * it.size);
+          expect(flash.sy / flash.sx).toBeCloseTo(packed(FALCON_STRIKE)!.hL / packed(FALCON_STRIKE)!.wL);
+        }
+      }
+      const bird = (l: Laid) => l.pics.filter(p => p.frame !== FALCON_STRIKE);
+      expect(bird(hunt), what).toEqual(bird(parent));
+      expect(hunt.order).toEqual(parent.order);
+      expect(hunt.parts).toEqual(parent.parts);
       expect(hunt.pics.filter((p) => p.frame === FALCON_FRAME).length, what).toBe(1);
       expect(hunt.pics.some((p) => p.frame.startsWith('fx-eagle/dive') || p.frame.startsWith('fx-eaglebolt/')), what).toBe(false);
     }
