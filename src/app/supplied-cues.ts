@@ -13,7 +13,7 @@ export type SuppliedCues = Readonly<Partial<Record<SoundCueId, {
 type Decode = (bytes: ArrayBuffer) => Promise<unknown>;
 
 export class LocalTracks extends Set<string> {
-  pending: { id: string; fallback: string; activate(): void } | undefined;
+  pending: { id: string; fallback: string; switchTo(track: string): void } | undefined;
 }
 
 export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
@@ -32,16 +32,19 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
     try {
       const buffer = await decode(await entry.file.arrayBuffer());
       const pending = tracks.pending;
-      if (pending?.id === id && wanted.has(pending.fallback)) {
+      if (pending?.id === id) {
         tracks.pending = undefined;
-        pending.activate();
+        if (wanted.has(pending.fallback)) pending.switchTo(id);
       }
       // A slow read must not bring back the music of a screen we already left.
       if (!isLoop(id) || wanted.has(id)) engine.hold(id, buffer, entry.points);
     } catch {
-      // A replacement can be dropped, and the next lord can use its fallback.
+      // Keep the current ring eligible for a same-name retry. A late failed
+      // replacement must not restart a fallback that is already running.
       entries.delete(id);
       tracks.delete(id);
+      const pending = tracks.pending;
+      if (pending?.id === id && wanted.has(id)) pending.switchTo(pending.fallback);
       entry.failed?.();
     } finally {
       reading.delete(id);
