@@ -6391,7 +6391,7 @@ export class SceneModel {
       // Burrowers stay vulnerable until the underground wake. The
       // simulation also owns the shifted deadline after a hold or Double Break.
       if (e.targetable && !e.gone && ((e.form === 'regular' &&
-          (e.body === 'enemy_la4_dune_wyrmling' || e.body === 'enemy_la5_ice_burrower')) ||
+          (e.body === 'enemy_la2_root_creeper' || e.body === 'enemy_la4_dune_wyrmling' || e.body === 'enemy_la5_ice_burrower')) ||
           (!e.act && e.body === 'enemy_la3_mud_lurker')))
         it.digProgress = digProgress(e, now + (now < e.stunUntil ? 0 : a));
       if (e.form === 'event' || e.form === 'helper') it.fieldRecruit = this.moments.fieldRecruitOf(e.id);
