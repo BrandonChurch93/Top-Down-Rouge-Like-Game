@@ -63,6 +63,31 @@ function mandibles(raised: boolean, close: number): PictureBend['pins'] {
 
 export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, _w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.form === 'giant' && item.look === 'enemy_la4_giant_jackal_raider' &&
+    item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la4/enemy_la4_jackal_raider') {
+    const { state, stateSince, until } = item, now = sink.now;
+    if (item.deadAt !== undefined || item.pale !== undefined || !_w || !h ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.open) ||
+      (state !== 'tell' && state !== 'strike' && state !== 'recovery') ||
+      now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+    const t = (now - stateSince) / (until - stateSince);
+    // Follow the locked lane in world space, even when the body leans
+    // back out of a steep dive. The signed width accounts for mirroring.
+    const thrust = Math.abs(_w) * (state === 'tell' ? -.045 * ease(t * 1.5) :
+      state === 'strike' ? .11 + .04 * Math.sin(Math.PI * t) : .11 * (1 - ease(3 * t)));
+    const du = thrust * Math.cos(item.angle - rot) / _w;
+    const dv = thrust * Math.sin(item.angle - rot) / h;
+    const points = [];
+    // Base cut only: the grip is below the muzzle; the foremost toe
+    // ends before the gold edge curves out to (190,104).
+    for (const y of [0, 53, 72, 91, 105, 127]) {
+      for (const x of [0, 126, 150, 166, 178, 192]) {
+        const weight = ease((x - 126) / 52) * ease((y - 53) / 38);
+        points.push({ u: x / 192, v: y / 127, du: weight * du, dv: weight * dv });
+      }
+    }
+    return { from: 0, to: -h, dx: 0, dy: 0, pins: { columns: 6, points } };
+  }
   if (item.form === 'giant' && item.look === 'enemy_la4_giant_sand_skitterer' &&
     item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la4/enemy_la4_sand_skitterer') {
     const { state, stateSince, until } = item, now = sink.now;
