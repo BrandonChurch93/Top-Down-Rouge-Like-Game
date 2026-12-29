@@ -207,6 +207,8 @@ function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'under') return;
+  const rocDive = item.look === 'enemy_la4_great_roc' && item.form === 'boss' &&
+    (item.card === 'S1' || item.card === 'S4');
   if (item.pose === 'out') {
     // Only the shadow travels to the launch rim. Follow the simulated
     // ground point, including a shortened lane or a cancelled second dive.
@@ -227,6 +229,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const share = (full + (rows[0]!.h - full) * t) / edge.shadowWL;
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, edge.shadowRgb, edge.aloftShadowAlpha, shadow.ax, shadow.ay);
+    // Only the bronze feet break the silhouette in the last dive key.
+    // Keep them on the travelling shadow until the strike cut takes over.
+    if (rocDive && stateSince !== undefined && until !== undefined && until > stateSince &&
+        sink.now !== undefined && sink.now >= until - (until - stateSince) / 4 && sink.now < until) {
+      const scale = full / Math.max(frame.h, frame.w / 1.3);
+      rocTalons(sink, key + '_strike', item.x, item.y, item.facing * frame.w * scale, frame.h * scale, 0, 1);
+    }
     return;
   }
   if (item.form === 'part' && item.look === 'enemy_la8_chime_caller') return chimeStaff(item, sink, frameInfo);
@@ -262,6 +271,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // These dives clear obstacles, but the painted body skims the moving
   // hit band. Flight height would put it over a rider who dodged above it.
   const skim = !dead && item.form === 'boss' && item.state === 'strike' && (
+    rocDive ||
     (item.look === 'enemy_la2_hollowmoon_owl' && (item.card === 'S1' || item.card === 'S4')) ||
     (item.look === 'enemy_la6_ember_wyrm' && item.card === 'S1')
   );
@@ -772,7 +782,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       alpha *= 1 - share;
     }
   }
-  const cut = item.drumOut && !dead && !figure ? rocTalons(sink, key, x, y, w, h, rot, alpha) : undefined;
+  const cut = (item.drumOut || (rocDive && skim)) && !dead && !figure
+    ? rocTalons(sink, key, x, y, w, h, rot, alpha) : undefined;
   // The slab stays planted during the earned tantrum.
   // Keep the open bend and foot anchor, but show the empty fists landing
   // at both peaks of the hammer motion. The haul belongs to opening.
