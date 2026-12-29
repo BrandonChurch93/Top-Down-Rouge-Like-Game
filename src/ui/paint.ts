@@ -654,10 +654,14 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const optionalArt = new Set(behind && pages ? ['key.square', 'art.defeat.knight', 'art.defeat.knight.sword', 'pennant.victory']
     .flatMap(name => register.parts[name] ? [addressOf(register.parts[name]!.file)] : []).concat([...scenery]) : []);
   const optionalTiles = new Set(behind && pages ? [...ITEM_IDS].map(itemAddress) : []);
+  // Prewarm the controller face button without holding a keyboard launch.
+  // Unlike optionalArt, a prompt that actually names it still joins it in take().
+  const faceButton = behind && pages && register.parts['cap.round']
+    ? addressOf(register.parts['cap.round'].file) : undefined;
   let rewardBody: string | undefined;
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
-  const background = (address: string): boolean => optionalArt.has(address) || optionalTiles.has(address)
+  const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address)
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
