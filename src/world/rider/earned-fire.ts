@@ -7,6 +7,13 @@ type Stamp = (name: string, u: number, v: number, width: number, height: number,
 const plume = 'fx-trail/soft-ab';
 const crown = 'fx-trail/front';
 
+// The War Wolf shows a third lit paw in the Stable. Its far hind leg
+// swings independently of the near one in the six trimmed gallop cuts.
+const wolfFarHind: Record<string, readonly [number, number]> = {
+  'gallop-1': [69, 68], 'gallop-2': [63, 82], 'gallop-3': [31, 71],
+  'gallop-4': [14, 59], 'gallop-5': [22, 55], 'gallop-6': [56, 56],
+};
+
 /** MU5-4 to MU5-6. The destrier's four-hoof overlay would float between these
  * feet. Pin the hot seam of the tapered trail cut to each painted sole instead. */
 export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, key: string,
@@ -35,6 +42,9 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
     stamp(crown, u, v - 1, span + 2, rank === 2 ? 12 : 17, back ? -.47 : -.28, flare.ax, flare.ay);
     if (rank === 3) stamp(plume, u + 3, v - 3, width * .8, span * .72, angle + .55, .77, seam);
   }
+  // Keep the far ember behind the near flames when the legs cross.
+  const far = part === 'ride-mount_war_wolf' && wolfFarHind[key];
+  if (far) stamp(plume, far[0], far[1] - 1, length * .7, span * .75, rake, .73, seam);
   foot(heel, pad, true);
   foot(paw, toes, false);
   return true;
