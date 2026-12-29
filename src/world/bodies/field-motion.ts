@@ -14,7 +14,7 @@ import { owlLanding } from './dive-la2';
 import { mosquitoLanding } from './dive-la3';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
-import { mendFrostbow } from './vulnerable-la5';
+import { mendFrostbow, mortarSoot } from './vulnerable-la5';
 import { duchessHem, lowerGreatCap } from '../glade-bomb';
 import { nockLure } from './boss-la7';
 import { fallenSilk, plantHerald } from '../herald-stilts';
@@ -1055,6 +1055,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink, a
     if (item.look === 'enemy_la7_hollow_herald' && openBoss) fallenSilk(item, sink);
     if (item.look === 'enemy_la5_frostbow_draugr' && item.state === 'beat' && openBoss && key.endsWith('_open'))
       mendFrostbow(item, sink, x, y, w, h, rot, alpha, bend);
+    if (item.look === 'enemy_la5_icebound_mortarman' && openBoss && key.endsWith('_open') &&
+        (item.state === 'blasted' || item.state === 'beat'))
+      mortarSoot(item, sink, x, y, w, h, rot, alpha, bend);
     if (item.look === 'enemy_la8_smoke_chain_bearer' && openBoss && key.endsWith('_open'))
       snagFace(item, sink, x, y, w, h, rot, alpha, bend);
     if (active && item.look === 'enemy_la7_spore_duchess') duchessSpores(item, sink, key, x, y, h, rot, bend);
