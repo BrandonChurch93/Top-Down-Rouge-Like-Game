@@ -17,8 +17,9 @@ export function eruptBend(item: WorldItem, sink: WorldSink, key: string,
   const tell = item.state === 'tell';
   if (!tell && item.state !== 'strike') return;
   const suffix = tell ? '_tell' : '_strike';
-  if (!key.endsWith(suffix)) return;
-  const rows = brows.get(key.slice(key.lastIndexOf('/') + 1, -suffix.length));
+  const ice = !double && item.form === 'regular' && key === 'field-la5/enemy_la5_ice_burrower';
+  if (!ice && !key.endsWith(suffix)) return;
+  const rows = brows.get(key.slice(key.lastIndexOf('/') + 1, ice ? undefined : -suffix.length));
   if (!rows || item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const span = item.until - item.stateSince;
   const elapsed = sink.now - item.stateSince;
@@ -26,11 +27,17 @@ export function eruptBend(item: WorldItem, sink: WorldSink, key: string,
   const start = tell ? Math.floor(span / (double ? 4 : 3)) : 0;
   if (elapsed < start || elapsed >= span) return;
   const t = (elapsed - start) / (span - start);
-  const height = h * rows[tell ? 0 : 1]!;
+  // On the upright 185×192 ice cut, pivot the brow at the eye (132,42).
+  // The default strike lean otherwise sweeps its fangs outside the fissure.
+  const height = h * (ice ? 1-42/192 : rows[tell ? 0 : 1]!);
+  const eye = ice ? _w * (132/185-.5) : 0;
+  const across = eye*(1-Math.cos(rot)) - height*Math.sin(rot);
+  const up = -eye*Math.sin(rot) - height*(1-Math.cos(rot));
   const scale = h * (item.flags & FLAG.reduceMotion ? .35 : 1);
   if (tell) {
     const rise = (1 - t) ** 2;
-    return { from: 0, to: -height, dx: 0, dy: scale * (.28 * rise + (double ? .025 : .06)) };
+    return { from: 0, to: -height, dx: ice ? across : 0,
+      dy: scale * (.28 * rise + (double ? .025 : .06)) + (ice ? up : 0) };
   }
 
   // Cancel the generic forward lean at the brow for the vertical breakout.
@@ -42,8 +49,8 @@ export function eruptBend(item: WorldItem, sink: WorldSink, key: string,
   const straighten = Math.min(1, (1 - t) * 2);
   return {
     from: 0, to: -height,
-    dx: scale * .13 * drive * Math.cos(item.angle) - height * Math.sin(rot) * straighten,
+    dx: scale * .13 * drive * Math.cos(item.angle) + across * straighten,
     dy: scale * (.13 * drive * Math.sin(item.angle) - .16 * lift + .075 * sag)
-      - height * (1 - Math.cos(rot)) * straighten,
+      + up * straighten,
   };
 }
