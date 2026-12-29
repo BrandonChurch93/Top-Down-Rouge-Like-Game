@@ -6689,6 +6689,14 @@ export class SceneModel {
       }
       if (it.look === 'enemy_la4_great_roc' && fight?.enemyId === e.id) {
         it.drumOut = !!released || it.state === 'flight';
+        // Sun-Cross banks onto a new lane without changing the first aim.
+        // Keep the talons on the actual pass through the cardless touchdown.
+        if (it.state === 'perch' || ((it.card === 'S1' || it.card === 'S4') &&
+            (it.state === 'tell' || it.state === 'strike'))) {
+          const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
+          it.angle = Math.atan2(y1 - y0, x1 - x0);
+          if (x1 !== x0) it.facing = x1 < x0 ? -1 : 1;
+        }
       }
       // The boots move with B016, not two steps after the opening starts.
       if (it.look === 'enemy_la1_siege_breaker_ogre' && fight?.enemyId === e.id && !fight.open &&

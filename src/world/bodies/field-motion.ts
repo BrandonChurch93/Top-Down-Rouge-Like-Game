@@ -700,6 +700,18 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // The scene's pale wash is their only silhouette, not a grounded body.
   if (item.ettinSide) paintEttinSide(item, sink);
   const shadow = figure || floatingCape ? null : frameInfo(SHADOW_FRAME);
+  // The talons skid only when the last pass ends. Throw sand back
+  // along the spent lane, not into the rider's clear path ahead.
+  if (openBoss && active && !quiet && item.look === 'enemy_la4_great_roc' &&
+      item.state === 'perch' && duration > 0 && elapsed >= 0 && phase < .2) {
+    const t = phase * 5;
+    for (const side of [-1, 1]) {
+      const a = item.angle + Math.PI + side * .58;
+      const d = item.size * (.34 + .93 * t);
+      gustLA4(sink, item.x + d * Math.cos(a), item.y + d * Math.sin(a),
+        a, item.size * (1 + t), 1 - t * t, item.id + side);
+    }
+  }
   // Follow the locked lane even when the sprite faces across it. The
   // recovery starts at the actual stop, including a shortened rush.
   if (regular && !quiet && item.look === 'enemy_la4_dune_scorpion' &&
