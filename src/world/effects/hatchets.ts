@@ -153,6 +153,18 @@ export function layShotShadow(sink: WorldSink, x: number, y: number, r: number, 
   }
 }
 
+// Until the flight sheet returns, fit common's wrapped grip and the broad
+// steel before its point to the 370 × 324 flight cut, including the heel.
+const IRON = 'fx-knife/knife';
+const ironCut = {
+  from: 0, to: 0, dx: 0, dy: 0,
+  pins: { columns: 5, points: [
+    [0, 0, 0, 275], [.36, 0, 201, 85], [.44, 0, 246, 0], [.58, 0, 308, 30], [.72, 0, 365, 66],
+    [0, .5, 18, 296], [.36, .5, 220, 108], [.44, .5, 257, 90], [.58, .5, 300, 140], [.72, .5, 330, 198],
+    [0, 1, 39, 317], [.36, 1, 225, 140], [.44, 1, 240, 150], [.58, 1, 247, 213], [.72, 1, 224, 269],
+  ].map(([u, v, x, y]) => ({ u, v, du: x / 370 - u, dv: y / 324 - v })) },
+};
+
 /**
  * The painter of one hatchet. `partRadiusL`: the radius the part is cut for (HATCHET_PART_SETTING).
  * `ticksASecond`: the rules' ticks in a second. `stepL`: the L a hatchet flies in a tick by the data
@@ -164,7 +176,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'capsule' || !(item.size > 0) || !(partRadiusL > 0) || !(ticksASecond > 0)) return;
     const f = book(HATCHET_FRAME);
-    if (!f) return;
+    if (!f && !book(IRON)) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
     const r = item.size;
@@ -243,7 +255,11 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
       const [hx, hy] = heelAt(rot);
       sink.picture(HATCHET_TONGUE, at.x + hx, at.y + hy, ball.wL * ts, ball.hL * ts, way, WHITE, left, ball.ax, ball.ay, false);
     }
-    sink.picture(HATCHET_FRAME, at.x, at.y, f.wL * k, f.hL * k * flying, rot, WHITE, left, f.ax, f.ay, false);
+    if (f) sink.picture(HATCHET_FRAME, at.x, at.y, f.wL * k, f.hL * k * flying, rot, WHITE, left, f.ax, f.ay, false);
+    else {
+      const px = r / 214.39;
+      sink.picture(IRON, at.x, at.y, 370 * px, 324 * px * flying, rot, 0xffcc96, left, 181 / 370, 187 / 324, false, 0, ironCut);
+    }
   };
 }
 
