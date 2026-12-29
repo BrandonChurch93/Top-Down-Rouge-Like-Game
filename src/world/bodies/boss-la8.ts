@@ -6,6 +6,31 @@ import { FLAG } from '../sheets/words';
 const shotGap = ticksOf(settingNumber('marksman.burst.gap_s'));
 const titan = 'enemy_la8_gold_seam_titan';
 
+/** First escape key, before the sprint. Both cuts share the same forward
+ * glove at (177,52) on the 320 x 248 sheet. Follow its lean, not the axle. */
+export function pointChariot(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, bend?: PictureBend): void {
+  if (item.look !== 'enemy_la8_treasury_chariot' || item.flags & FLAG.leaving ||
+      item.stateSince === undefined || sink.now === undefined) return;
+  const age = sink.now - item.stateSince;
+  if (age < 0 || age >= ticksOf(.45)) return;
+  const u = w * 17/320, v = -h * 196/248;
+  const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+  const px = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
+  const py = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
+  const a = item.angle, c = Math.cos(a), s = Math.sin(a);
+  function plate(at: number, length: number, width: number, colour: number) {
+    sink.add('box', px + h*at*c, py + h*at*s, h*length, h*width, a, colour, 1);
+  }
+  // Blackened bronze cuff, curled knuckles and one extended gilt finger.
+  plate(.055, .14, .066, 0x140f10);
+  plate(.15, .105, .034, 0x140f10);
+  plate(.045, .101, .046, 0x85522b);
+  plate(.027, .018, .056, 0xffd26b);
+  plate(.101, .04, .048, 0xd18a37);
+  plate(.147, .093, .015, 0xffdf88);
+}
+
 /** The charge is spent. Kick gold chips back from the capital, not the
  * smaller collision body, without extending the crimson contact band. */
 export function titanImpact(item: WorldItem, sink: WorldSink): void {
