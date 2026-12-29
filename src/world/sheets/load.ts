@@ -320,7 +320,7 @@ const openFields = [
   { level: 'LA6.1', pack: 'la6', freshOnly: false, run: perimeterStrip },
   { level: 'LA7.1', pack: 'la7', freshOnly: false, run: perimeterStrip },
   { level: 'LA8.1', pack: 'la8', freshOnly: false, run: perimeterStrip },
-  { level: 'LA3.1', pack: 'la3', freshOnly: false, run: perimeterStrip },
+  { level: 'LA3.1', pack: 'la3', freshOnly: false, run: perimeterStrip, bridgeDeck: 'floor-la3/deck' },
 ];
 export function omitWallRuns(level: string | null, fresh = true): boolean {
   return openFields.some(field => field.level === level && (fresh || !field.freshOnly));
@@ -336,7 +336,7 @@ export function openingKeep(source: PackJson): PackJson {
   const required = new Set<number>();
   for (const [name, frame] of Object.entries(source.frames)) {
     const run = name.startsWith(prefix) && field.run.test(name.slice(prefix.length));
-    (run ? candidates : required).add(frame.sheet);
+    (run || name === field.bridgeDeck ? candidates : required).add(frame.sheet);
   }
   for (const group of Object.values(source.groups)) for (const i of group.sheets) required.add(i);
   const indices = new Set<number>();
