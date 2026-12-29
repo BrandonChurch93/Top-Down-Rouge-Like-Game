@@ -1,10 +1,10 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
-import { stepHz, ticksOf } from '../../sim/contract/ticks';
-import { bossTimesS, dataTableIds, levels, lordGateShare, nameInSentence, views } from '../../data/index';
+import { stepHz } from '../../sim/contract/ticks';
+import { dataTableIds, lordGateShare, nameInSentence, views } from '../../data/index';
 import rules from '../../data/ui/rules.json';
 import styles from '../../data/ui/styles.json';
-import { receiptOf } from '../../sim/field/index';
+import { firstDefeatWindow, receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, share } from '../bind';
 import type { Binder } from '../bind';
 import { FADE_OF } from '../compose';
@@ -1259,16 +1259,12 @@ const HINT_BLANK = 'upgrade';
  * The name stands inside a sentence, in mixed case (game-plan/GAME-PLAN-text.md l.79; the lead's word of 1:02 PM
  * MT): a kind's by the data's `nameInSentence`, a starter's shown name as it stands.
  */
+export function firstBuyId(state: State, fact?: FirstBuy | null): string | undefined {
+  return state.run.end?.route === 'death' && fact?.firstDefeat && firstDefeatWindow(state) ? fact.covers[0] : undefined;
+}
+
 export function firstBuyName(state: State, ui: RunUi): string | null {
-  const end = state.run.end;
-  const fact = (ui as RunUi & { firstBuy?: FirstBuy }).firstBuy;
-  if (end === null || end.route === 'clear' || fact === undefined || !fact.firstDefeat) return null;
-  const land = levels[0];
-  const { level } = state.meta.level;
-  if (land === undefined || state.meta.level.land !== land.number || level !== land.levels[0]?.level) return null;
-  const bossAt = bossTimesS(level)[0];
-  if (bossAt === undefined || state.clock.wave < ticksOf(bossAt)) return null;
-  const id = fact.covers[0];
+  const id = firstBuyId(state, (ui as RunUi & { firstBuy?: FirstBuy }).firstBuy);
   if (id === undefined) return null;
   if (hasKey(KIND_NAME + id)) return nameInSentence(words(KIND_NAME + id));
   return ITEM_IDS.has(id) ? nameOf(id) : null;

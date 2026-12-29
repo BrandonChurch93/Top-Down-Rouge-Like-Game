@@ -5,10 +5,10 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
-import { NO_TICK, PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
+import { NO_TICK, PICKUP_KINDS, enemyById, stepSeconds, takeId, ticksOf } from '../contract/index';
 import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
-import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
+import { bossTimesS, levels, proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { barriersStepTold, lowerBarrierTold, raiseBarrier } from './barriers';
 import { bossChestWaitTicks } from './chest-wait';
@@ -816,6 +816,15 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
 // ---------------------------------------------------------------------------------------------------
 // The end of a run
 
+/** LR58: the same level and wave threshold govern the minimum payout and the first-buy hint. */
+export function firstDefeatWindow(state: State): boolean {
+  const land = levels[0];
+  const { level } = state.meta.level;
+  if (!land || state.meta.level.land !== land.number || level !== land.levels[0]?.level) return false;
+  const at = bossTimesS(level)[0];
+  return at !== undefined && state.clock.wave >= ticksOf(at);
+}
+
 /**
  * The settlement (exact-rules G3 and its table, l.107 to l.115): the exact adjusted amounts are summed and
  * whole gold is taken once for each line, a part share rounded down, as the model's `settle` does
@@ -846,6 +855,10 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
       // Death or Fall: the earned quarters and defeat_floor on top, each apart.
       quarterGold = Math.floor(gold.quarters * ctx.data.number('quarter_bonus') * factor);
       defeatFloor = Math.floor(ctx.data.number('defeat_floor') * factor);
+      if (state.meta.start.defeatedBefore === false && firstDefeatWindow(state)) {
+        // Only fill the gap in base pay. The kept share and quarter lines stay intact.
+        defeatFloor = Math.max(defeatFloor, ctx.data.number('first_defeat_least_gold') - kept - quarterGold);
+      }
     }
     // End the run and Restart: the death share only. PICK (exact-rules G6 and the table l.107 to l.115: the
     // route `leave` of the contract is not a row of its own; Save and leave banks nothing and ends nothing,

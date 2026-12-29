@@ -95,7 +95,7 @@ import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackNotice, PackPages, PackWhere } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
-import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
+import { CONTINUE as LORD_CONTINUE, NEXT, firstBuyId, goldLines } from '../ui/binders/results';
 import type { FirstBuy } from '../ui/binders/results';
 import { FOUND_TAB, ITEMS as STORE_ITEMS, stateOf as stockState, viewOf as storeOf } from '../ui/binders/store';
 import type { Lock, TileState } from '../ui/binders/store';
@@ -1704,7 +1704,10 @@ export function createCore(options: CoreOptions): Core {
     // started in that copy carries it: a first start, a retry and the next level alike"); with no door, nothing.
     review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
-    if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
+    if (saves !== null) {
+      start.clearedBefore = clearedBefore(String(start.level));
+      start.defeatedBefore = Object.values(saves.account().receipts).some(receipt => receipt.route === DEATH);
+    }
     return start;
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
@@ -2772,7 +2775,10 @@ export function createCore(options: CoreOptions): Core {
         if (road === undefined) return 'none';
         const from = { menu, menuView, trail };
         trail = [];
-        if (!stand('upgrades', road, seen('upgrades', road, undefined), null)) { ({ menu, menuView, trail } = from); return 'none'; }
+        const hint = firstBuyId(state, firstBuy());
+        const rank = hint && UPGRADE_KINDS.find(kind => kind.id === KIND_ID + hint);
+        const selected = rank ? { selected: rank.id } : undefined;
+        if (!stand('upgrades', road, seen('upgrades', road, selected), null)) { ({ menu, menuView, trail } = from); return 'none'; }
         aside = true;
         sounds.app('panelOpens');
         return 'screen';
