@@ -9,6 +9,59 @@ import { HATCHETS } from '../../../src/world/effects/hatchets';
 import pack from '../../../public/assets/common/pack.json';
 import type { InputBody } from '../../../src/sim/index';
 
+it('starts the last hit at the prior pierce, not the glove, on Wildfire Collect', () => {
+  const id = 'cinder_hatchets', facts = factsOf(id)!;
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [id],
+    loadout: { ...start.loadout, mount: 'mount_war_wolf', starter: 'longbow' } }, 1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  for (let i = 0; i < settingNumber('rank_cap'); i++) modules.cards.grant(state, ctx, id);
+  modules.cards.grant(state, ctx, facts.relic);
+  const scene = new SceneModel();
+  const step = (inputs: InputBody[] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events.filter(e => e.type === 'enemyHit' && e.weapon === id && e.arrowWay === 0);
+  };
+  const straight = () => state.shapes.find(s => s.weapon === id && s.flight && s.shape.kind === 'capsule'
+    && s.shape.y1 === s.shape.y0 && s.shape.x1 > s.shape.x0);
+  for (let i = 0; i < ctx.ticks(1) && !straight(); i++) step();
+  const blade = straight()!;
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === id)!.painter;
+  const point = (alpha: number) => {
+    const row = scene.list(state, alpha).find(q => q.kind === 'shape' && q.look === id && q.id === blade.id)!;
+    expect(row.form).toBe('base');
+    const axes: number[][] = [];
+    paint(row, { now: state.clock.tick + alpha, add() {}, picture(key, x, y) {
+      if (key === 'fx-hatchet/flight') axes.push([x, y]);
+    } });
+    expect(axes).toHaveLength(1);
+    return axes[0]!;
+  };
+  const spawn = (x: number, y: number) => modules.enemies.spawn(state, ctx, {
+    body: 'enemy_la1_boar_raider', form: 'regular', pos: { x, y }, hp: 500, hpMult: 1, slot: -1,
+  });
+  const first = spawn(.74, -.26), last = spawn(.96, .26);
+  modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  expect(step()).toMatchObject([{ id: first.id }]);
+  const pierced = point(1);
+  for (let i = 0; i < ctx.ticks(4); i++) {
+    const o = state.run.overlay;
+    if (o?.kind !== 'chest') throw Error('Expected Wildfire chest');
+    if (state.run.gateTick < o.inputFrom) step();
+    else if (o.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (o.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]);
+    else break;
+  }
+  expect(step([{ type: 'prompt', prompt: 'chestCollect' }, { type: 'steer', x: -1000, y: 0 }]))
+    .toMatchObject([{ id: last.id, castForm: 'base' }]);
+  expect(state.build.weapons.find(w => w.item === id)?.form).toBe('evolved');
+  expect(point(0)).toEqual(pierced);
+  const end = straight()!.shape;
+  if (end.kind !== 'capsule') throw Error('Missing final flight');
+  expect(point(1)).toEqual([end.x1, end.y1]);
+});
+
 it('keeps the Wildfire release at the drawing Longbow glove even if the launch frame is skipped', () => {
   const start = firstRideStart(), look = 'cinder_hatchets', facts = factsOf(look)!;
   const sim = createSim({ ...start, firstRun: false, poolUnlocks: [look],
