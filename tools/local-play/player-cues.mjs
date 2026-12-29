@@ -39,6 +39,23 @@ export function cueDrop(canvas, add) {
     const counts = add(files, failed);
     if (files.length && canvas.ownerDocument) report(counts);
   }
+  // The Mac launcher lists only opted-in music. Register lazy inputs before
+  // the first screen; the sound door still owns gesture and cue timing.
+  const doc = canvas.ownerDocument;
+  if (doc?.location?.host === '127.0.0.1:41739') {
+    const list = doc.querySelector('meta[name="dusk-music"]')?.content;
+    if (list) add(list.split(' ').map(name => ({
+      name,
+      async arrayBuffer() {
+        const response = await fetch('/music/' + name.slice(0, 4), {
+          mode: 'same-origin', redirect: 'error', cache: 'no-store', credentials: 'omit',
+          headers: { 'X-Dusk-Music': '1' },
+        });
+        if (!response.ok) throw new Error('Music unavailable');
+        return response.arrayBuffer();
+      },
+    })), failed);
+  }
   canvas.addEventListener('dragover', accept);
   canvas.addEventListener('drop', accept);
   return () => {

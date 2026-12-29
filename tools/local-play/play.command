@@ -78,6 +78,22 @@ system('/usr/bin/open', "http://$host/") if $^O eq 'darwin';
 exit 0 unless $server;
 
 my $update_notice = 0;
+# The player opts in by creating this folder. Never walk Game or a user's
+# music library. Only the documented music IDs (not S009–S017 effects).
+my $music = "$FindBin::Bin/Dusk Music";
+my %tracks;
+if (!-l $music && -d $music && opendir(my $dir, $music)) {
+    while (defined(my $name = readdir $dir)) {
+        next unless $name =~ /\A(S0(?:0[1-8]|1[89]|2[0-9]|3[0-3]))\.(mp3|wav|m4a|ogg|flac)\z/iaa;
+        my ($id, $format) = (uc $1, lc $2);
+        my $file = "$music/$name";
+        next if -l $music || -l $file || !-f $file || !-r $file;
+        next if $tracks{$id} && $tracks{$id}{file} lt $file;
+        $tracks{$id} = { file => $file, format => $format };
+    }
+    closedir $dir;
+}
+
 sub response {
     my ($request) = @_;
     return unless $request =~ m{\AGET (/[^\s?]*)(\?retry=[1-9][0-9]*)? HTTP/1\.[01]\r\n};
@@ -86,6 +102,18 @@ sub response {
     return if defined $retry && $path !~ m{\A/assets/(?:.*\.(?:webp|png)|ui/fonts/[\w-]+\.ttf|(?:map_|layouts-|face-table-)[\w-]+\.js)\z};
     return unless $request =~ /\r\nHost: *\Q$host\E\r\n/i;
     $path = '/index.html' if $path eq '/';
+    if ($path =~ m{\A/music/(S[0-9]{3})\z}) {
+        my $track = $tracks{$1} or return;
+        return unless $request =~ /\r\nX-Dusk-Music: *1\r\n/i;
+        return if -l $music || !-f $track->{file} || -l $track->{file};
+        my @before = lstat $track->{file} or return;
+        open my $in, '<:raw', $track->{file} or return;
+        my @opened = stat $in or return;
+        return if -l $music || !-f $in || $before[0] != $opened[0] || $before[1] != $opened[1];
+        my $size = $opened[7];
+        return { pending => "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: $size\r\n"
+            . "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n", file => $in };
+    }
     return unless $path =~ m{\A/(?:index\.html|manifest\.webmanifest|assets/(?:[\w~-][\w.~-]*/)*[\w~-][\w.~-]*)\z};
     my ($ext) = $path =~ /\.(\w+)\z/;
     return unless $ext && $mime{$ext};
@@ -106,6 +134,13 @@ sub response {
     open my $in, '<:raw', $file or return;
     my @info = stat $in or return;
     my $size = $info[7];
+    my $page;
+    if ($path eq '/index.html' && %tracks) {
+        $page = do { local $/; <$in> };
+        my $list = join ' ', map { $_ . '.' . $tracks{$_}{format} } sort keys %tracks;
+        $page =~ s{<head>}{<head><meta name="dusk-music" content="$list">};
+        $size = length $page;
+    }
     my $validator = '';
     if ($path =~ m{\A/assets/la[1-8]/}) {
         # Same open file, identity, length, modification and change times.
@@ -115,8 +150,10 @@ sub response {
             return { pending => "HTTP/1.1 304 Not Modified\r\n$validator" . "Cache-Control: no-cache\r\nConnection: close\r\n\r\n" };
         }
     }
+    my $cache = defined $page ? 'no-store' : 'no-cache';
     my $head = "HTTP/1.1 200 OK\r\nX-Dusk-Knight-Copy: $copy\r\nContent-Type: $mime{$ext}\r\nContent-Length: $size\r\n$validator"
-        . "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
+        . "Cross-Origin-Resource-Policy: same-origin\r\nCache-Control: $cache\r\nConnection: close\r\n\r\n";
+    return { pending => $head . $page } if defined $page;
     return { pending => $head, file => $in };
 }
 
