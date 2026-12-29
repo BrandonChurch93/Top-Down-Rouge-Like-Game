@@ -23,6 +23,7 @@ type Live = {
   key: string; mixed: boolean; fingerLast: boolean; lastDevice: string;
   ride?: object | null;
   steer?: number | null;
+  aim?: number | null;
   // The live loop knows about other hardware and interruptions beyond the touch gate.
   keyboard?: { surface: object | null; losses: number; blocked(): boolean; retire(): void };
   rest: (CisternPress['rest'] & { allow?: TabletLift }) | null; taps: CisternPress['taps'];
@@ -117,7 +118,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       && point.x < t.hit.x + t.hit.width && point.y < t.hit.y + t.hit.height) ?? [];
     const target = hits.find(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
     const clear = () => !read().rest && live() && !s.taps.other(event.pointerId) && !s.taps.waits(event.pointerId);
-    if (s.steer === event.pointerId) return null;
+    if (s.steer === event.pointerId || s.aim === event.pointerId) return null;
     if (target && (hits.length !== 1 || (!event.isPrimary && s.steer == null) || event.pointerType !== 'touch'
         || (!target.enabled && !(replacement && target.id === reroll && largeDeal())) || !clear())) return null;
     let checked = false;
