@@ -719,7 +719,7 @@ export class SceneModel {
   private riderHitAt = -1;
   private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
-  private readonly wispFlights = new Map<number, Hazard>();
+  private readonly singleBoltFlights = new Map<number, Hazard>();
   private readonly toadFlights = new Map<number, Hazard>();
   private boltHit?: { shot: Hazard; at: number; x: number; y: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
@@ -1703,7 +1703,7 @@ export class SceneModel {
     this.riderHitAt = -1;
     this.lashHit = undefined;
     this.beadHit = undefined;
-    this.wispFlights.clear();
+    this.singleBoltFlights.clear();
     this.toadFlights.clear();
     this.boltHit = undefined;
     this.riderHitAngle = 0;
@@ -2294,14 +2294,15 @@ export class SceneModel {
       }
     }
     // Single Bolt has only one flight per shooter. Keep its original mouth
-    // until riderHit has read it, even when the Wisp has moved on.
-    if (worldNew) this.wispFlights.clear();
+    // until riderHit has read it, even when the shooter has moved on.
+    if (worldNew) this.singleBoltFlights.clear();
     if (worldNew) this.toadFlights.clear();
     for (const h of state.hazards) {
       if (h.phase === 'live' && h.own['by'] === 'enemy_la3_venom_toad' && h.own['rays'] === 1)
         this.toadFlights.set(h.ownerId, h);
-      if (h.phase === 'live' && h.attack === 'Single Bolt' && h.own['by'] === 'enemy_la7_will_o_wisp')
-        this.wispFlights.set(h.ownerId, h);
+      if (h.phase === 'live' && h.attack === 'Single Bolt' &&
+          (h.own['by'] === 'enemy_la7_will_o_wisp' || h.own['by'] === 'enemy_la8_choir_cantor'))
+        this.singleBoltFlights.set(h.ownerId, h);
       if (worldNew && h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
           h.own['stopped'] === true && h.shape.kind === 'capsule') {
         this.ridgeImpact(state, now, h.shape);
@@ -3326,7 +3327,7 @@ export class SceneModel {
       case 'riderHit': {
         if (e.pos && (e.attack === 'Single Bolt' || e.attack === 'Acid Glob and Puddle')) {
           // Match the missile, not a later Graze from its separate pool.
-          const shot = (e.attack === 'Single Bolt' ? this.wispFlights : this.toadFlights).get(e.from);
+          const shot = (e.attack === 'Single Bolt' ? this.singleBoltFlights : this.toadFlights).get(e.from);
           if (shot && (e.attack === 'Single Bolt' || (shot.attack === e.attack && e.class === 'Hit')))
             this.boltHit = { shot, at: e.tick, x: e.pos.x, y: e.pos.y };
         }
@@ -9260,7 +9261,7 @@ export class SceneModel {
         !hazardPresent(hazards, impact.shot.id)) {
       const { x, y, shot } = impact;
       const bolt = this.item('shot', shot.id, x, y, impact.shot.shape.r);
-      bolt.by = shot.attack === 'Acid Glob and Puddle' ? 'enemy_la3_venom_toad' : 'enemy_la7_will_o_wisp';
+      bolt.by = String(shot.own['by']);
       bolt.look = hazardLook('capsule', shot.class);
       bolt.form = 'live';
       bolt.x2 = x;
