@@ -2305,6 +2305,10 @@ export class SceneModel {
         const javelin = Math.atan2(y1 - (h.mouth?.y ?? y0), x1 - (h.mouth?.x ?? x0));
         this.shardStops.push({ id: this.nextEffectId++, at: now + 1, x: x1, y: y1, r, javelin });
       }
+      // A mounted hit can hide the Lurker and consume its entire fissure.
+      // Keep the clipped strip for the confirmed breakout tick only.
+      if (this.landCode === 'LA3' && h.card === 'Erupt, Burrower' && h.phase === 'tell' &&
+          h.liveAt === now + 1 && h.mark?.kind === 'fissure') this.impactSnaps.set(h.id, { ...h });
       if (h.shape.kind !== 'circle') continue;
       if (worldNew && h.attack === GLAMOUR_RULE && h.phase === 'tell') {
         const point = this.wispOutlines.get(h.ownerId);
