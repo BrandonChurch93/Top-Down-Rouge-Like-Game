@@ -677,15 +677,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let mutations: HTMLImageElement | undefined;
   if (register === COMMITTED && typeof Image !== 'undefined' && io !== null) {
     const sheet = textureImage(new URL('./co7-borders.png', import.meta.url).href);
-    waits.push(boundedKit(() => sheet.decode()).then(() => {
+    // The player's first short() joins ready. Neither decoration is needed
+    // for control; driven captures still wait for both completed pictures.
+    const borderReady = boundedKit(() => sheet.decode()).then(() => {
       borders = new Texture({ source: new ImageSource({ resource: sheet }) });
       stamp += 1;
-    }, () => { /* Keep the standard border if optional art is unavailable. */ }));
+    }, () => { /* Keep the standard border if optional art is unavailable. */ });
     const marks = textureImage(new URL('./stall-mutations.webp', import.meta.url).href);
-    waits.push(boundedKit(() => marks.decode()).then(() => {
+    const marksReady = boundedKit(() => marks.decode()).then(() => {
       mutations = marks;
       stamp += 1;
-    }, () => { /* The mount and its equipment can still be shown. */ }));
+    }, () => { /* The mount and its equipment can still be shown. */ });
+    if (!behind) waits.push(borderReady, marksReady);
   }
   const faults: string[] = [];
   const watchers = new Set<() => void>();
