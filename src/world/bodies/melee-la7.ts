@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
 import { settingNumber } from '../../data/settings';
 
 const ease = (v: number): number => {
@@ -37,17 +38,18 @@ function standingHook(item: WorldItem, p: number, x: number, y: number, w: numbe
 }
 
 // The standing hound's teeth are high above its front paw. Pivot the
-// bound about the nose (187,55), not the foot: the live capsule grows
-// behind the giant's front and never extends past it.
-function giantBite(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend | undefined {
+// bound about the nose (187,55), not the foot. The regular's swept box
+// ends at its centre; the giant's capsule reaches one radius farther.
+function standingBite(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend | undefined {
   const tell = item.state === 'tell', strike = item.state === 'strike';
-  if ((!tell && !strike && item.state !== 'recovery') || !w || !h) return;
+  if ((!tell && !strike && item.state !== 'recovery' && item.state !== 'recover') || !w || !h) return;
   const load = tell ? ease(p/.76) : strike ? 1 : 1-ease(p/.72);
   const spring = strike ? Math.sin(Math.PI*p) : 0;
   const face = Math.sign(w), aim = item.angle-rot;
   const turn = load*Math.atan2(face*Math.sin(aim), face*Math.cos(aim));
   const c = Math.cos(turn), s = Math.sin(turn);
-  const reach = settingNumber('enemy_giant_hurt_radius_L') - (tell ? .13*h : 0);
+  const front = item.form === 'giant' ? settingNumber('enemy_giant_hurt_radius_L') : 0;
+  const reach = front - (tell ? .13*h : 0);
   const noseX = (1-load)*91*w/192 + load*reach*Math.cos(aim);
   const noseY = (1-load)*-95*h/150 + load*reach*Math.sin(aim);
   const points = [];
@@ -83,7 +85,10 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   if (p < 0 || p >= 1) return;
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_gloam_hound' &&
       item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la7/enemy_la7_gloam_hound')
-    return giantBite(item, p, w, h, rot);
+    return standingBite(item, p, w, h, rot);
+  if (dog && item.form === 'regular' && key === 'field-la7/enemy_la7_gloam_hound' &&
+      (item.state !== 'recover' || !frameInfo(key + '_strike')))
+    return standingBite(item, p, w, h, rot);
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_redcap_cutthroat' &&
       item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la7/enemy_la7_redcap_cutthroat')
     return standingHook(item, p, x, y, w, h, rot);
