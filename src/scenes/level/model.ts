@@ -8164,8 +8164,9 @@ export class SceneModel {
       const flight = this.shotFlights.of(h.id);
       // Whose missile it is (shot-by.ts; src/contracts/world.ts, WorldItem.by): absent where there is none to say.
       it.by = this.shotBy.of(h.id);
-      // The elite's fan shares the Brigand's body id but not his stock.
-      if (it.by === 'enemy_la1_brigand_crossbowman' && h.attack === 'Single Bolt')
+      // Elite fans share the regular archers' body ids but not their release poses.
+      if (h.attack === 'Single Bolt' &&
+          (it.by === 'enemy_la1_brigand_crossbowman' || it.by === 'enemy_la4_sun_cult_archer'))
         it.state = 'singleBolt';
       // The two M2 halves share the bow leg's id as their hit group.
       if (h.card === 'M2' && it.by === 'enemy_la4_jackal_sun_archer' &&
