@@ -75,7 +75,7 @@ import { clerestoryRoute, ridingHand } from './hand-clerestory-route';
 import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
-import { filigree } from './hand-filigree';
+import { filigree, seatedBanish } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD, PAD_AXES, PAD_SOURCES, PadReader, fixedPlaces, padSource, promptsFamily } from './inputs/gamepad';
@@ -2513,6 +2513,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (fittedPlan) laid = fittedPlan.laid;
     else if (passive) laid = passive;
     else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
+    if (!fittedPlan && !driven && !plated && !fades && !troubled && laidNow && lay.family === 'ipad'
+        && (screen.id === HAND_SCREEN || screen.id === 'banish_confirm'))
+      laid = seatedBanish(core, laidNow.laid, laid);
     let key: string, next: Composed, receipt: HandFrame | null;
     if (portrait?.kind === 'install') {
       ({ laid, key, next, receipt } = portrait);
