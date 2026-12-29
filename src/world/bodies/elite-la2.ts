@@ -1,5 +1,5 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
-import { eliteAttackNumber } from '../../data/views';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { behaviourAttackNumber, eliteAttackNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
@@ -7,12 +7,14 @@ const LUNGE = 'Triple Briar Lunge, Alpha Dire Wolf';
 const HOWL = 'Pack Snarl, Alpha Dire Wolf';
 const HEX = 'Crossed Hex-Wands, Elder Briar Witch';
 const CALL = 'Briar Ring Call, Elder Briar Witch';
+const FAN = 'Fan Shot, elite Skirmisher';
+const spread = behaviourAttackNumber(FAN, 'raySpread_deg') * Math.PI / 180;
 const ink = 0x21151d, bone = 0xffedbe, bark = 0x765032, leaf = 0xc1cf65;
 
 export function eliteLA2(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
-  w: number, h: number, rot: number): void {
+  w: number, h: number, rot: number, bend?: PictureBend): void {
   const { card, state, stateSince, until } = it;
-  if (card !== LUNGE && card !== HOWL && card !== HEX && card !== CALL) return;
+  if (card !== LUNGE && card !== HOWL && card !== HEX && card !== CALL && card !== FAN) return;
   if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) || !w || !h) return;
   if (stateSince === undefined || until === undefined || until <= stateSince) return;
   const now = sink.now ?? stateSince;
@@ -24,6 +26,24 @@ export function eliteLA2(it: WorldItem, sink: WorldSink, key: string, x: number,
   const veteran = key.startsWith('field-la2-veteran/') || (it.flags & FLAG.veteran) !== 0;
   const iron = veteran ? 0xeab65e : 0xb6a598;
   const c = Math.cos(rot), s = Math.sin(rot);
+  if (card === FAN) {
+    if (!tell || it.form !== 'elite' || it.look !== 'enemy_la2_thorn_archer' ||
+        it.flags & FLAG.untargetable || now - stateSince < .75*(until - stateSince)) return;
+    // W4: fork at the painted arrowhead, not the floor mark. The standing
+    // bow carries it higher than the drawn pose on the same 177x192 canvas.
+    const drawn = key.endsWith('_tell');
+    const u = ((drawn ? 153 : 164)/177 - .5)*w, v = ((drawn ? 77 : 66)/192 - 1)*h;
+    const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+    const px = x + c*u - s*v + k*(bend?.dx ?? 0), py = y + s*u + c*v + k*(bend?.dy ?? 0);
+    const reach = h*(quiet ? .24 : .14 + .10*(t-.75)*4);
+    for (const side of [-1, 0, 1]) {
+      const a = it.angle + side*spread;
+      const cx = px + .5*reach*Math.cos(a), cy = py + .5*reach*Math.sin(a);
+      sink.add('disc', cx, cy, .54*reach, .024*h, a, ink, 1);
+      sink.add('disc', cx, cy, .5*reach, .012*h, a, bone, 1);
+    }
+    return;
+  }
   // Local feet anchor, signed width. The locked bearing is in world space.
   const pitch = Math.sin(it.angle - rot);
   function stroke(u: number, v: number, a: number, b: number, wide: number, rgb: number) {
