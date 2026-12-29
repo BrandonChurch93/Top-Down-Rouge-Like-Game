@@ -162,6 +162,29 @@ function underHeader(laid: LayoutFile, banner: LayoutElement, gap: number): Stoo
   return { how: 'under', file: { ...laid, elements: [...elements, { ...banner, box }] } };
 }
 
+// Loadout's preview and Found weapons dock cannot scroll. While saving is blocked,
+// borrow the title space instead, keeping Back, the balance and both offers intact.
+function loadoutWarning(laid: LayoutFile, banner: LayoutElement, gap: number): Stood | null {
+  const back = laid.elements.find(el => el.name === 'Back')?.box;
+  const wallet = laid.elements.find(el => el.name === 'wallet')?.box;
+  if (!back || !wallet || !banner.children) return null;
+  const [, y, width, height] = boxOf(banner)!;
+  const x = back[0] + back[2] + gap;
+  const box: Box = [x, y, wallet[0] - gap - x, height];
+  const trim = width - box[2];
+  const elements = laid.elements.filter(el => el.name !== 'screen title' && !el.name.startsWith('title rule '));
+  if (pieces(elements.filter(el => !el.bleed)).some(p => meets(p.box, box))) return null;
+  for (const child of banner.children) {
+    const b = boxOf(child);
+    if (!b) return null;
+    if (child.text_key === SAYS.storage) {
+      if (b[2] - trim < b[2] / 2) return null;
+      b[2] -= trim;
+    } else b[0] -= trim;
+  }
+  return { how: 'under', file: { ...laid, elements: [...elements, { ...banner, box }] } };
+}
+
 /** The notices' own moment of a file's screen under a trouble (PICK E), or null where they compose none of it. */
 export function ownMoment(laid: LayoutFile, trouble: Banner): string | null {
   for (const ground of GROUNDS) if (ground === laid.screen_id) return noticeMoment(trouble, ground);
@@ -175,7 +198,12 @@ export function standBanner(laid: LayoutFile, trouble: Banner, form: LayoutFile)
   if (own !== null) return { how: 'none', file: laid, why: `the notices compose this screen under its banner themselves (their moment ${own}): its binder lays it` };
   const held = bannerIn(form);
   if (held === null) return { how: 'none', file: laid, why: 'the form holds no banner' };
-  return laid.elements.some(isDim) ? overPrompt(laid, held.banner) : underHeader(laid, held.banner, held.gap);
+  if (laid.elements.some(isDim)) return overPrompt(laid, held.banner);
+  const stood = underHeader(laid, held.banner, held.gap);
+  if (stood.how === 'none' && laid.screen_id === 'loadout' && trouble === 'storage') {
+    return loadoutWarning(laid, held.banner, held.gap) ?? stood;
+  }
+  return stood;
 }
 
 /** The trouble whose banner has the changed state: the one that says the storage's line (the notices' `SAYS`). */
