@@ -3,14 +3,16 @@ import { FLAG } from '../sheets/words';
 
 // EN14-1 standing cut: pivot the iron beyond the front glove (110,88).
 // The crook at (174,74) sits much lower than on the separate strike cut.
-function giantHook(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend {
+function standingHook(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend {
   const load = Math.min(1, p*1.5), settle = (1-p)**2;
   const local = Math.atan2(Math.sin(item.angle-rot), Math.sign(w)*Math.cos(item.angle-rot));
-  const aim = Math.max(-1.12, Math.min(1.12, local));
+  const regular = item.form === 'regular';
+  const aim = regular ? local : Math.max(-1.12, Math.min(1.12, local));
+  const halfSwing = regular ? .24 : .4;
   const rest = Math.atan2(14*h/190, 64*Math.abs(w)/192);
   const tell = item.state === 'tell', strike = item.state === 'strike';
   const turn = tell ? (rest + aim - .48)*load
-    : strike ? rest + aim + .8*(p-.5) : (rest + aim + .4)*settle;
+    : strike ? rest + aim + halfSwing*(2*p-1) : (rest + aim + halfSwing)*settle;
   const c = Math.cos(turn), s = Math.sin(turn);
   // Split above the shaft in clear air. The crown, shackle and planted
   // greaves stay off its hinge while both hands follow the shoulder pull.
@@ -36,10 +38,13 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const span = item.until - item.stateSince, t = sink.now - item.stateSince;
   if (t < 0 || t >= span) return;
-  if (item.form === 'giant' && item.look === 'enemy_la3_giant_bog_drowned' &&
-      item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la3/enemy_la3_bog_drowned' &&
-      (item.state === 'tell' || item.state === 'strike' || item.state === 'recovery') && w && h > 0)
-    return giantHook(item, t/span, w, h, rot);
+  const regularHook = hook && item.form === 'regular' && item.look === 'enemy_la3_bog_drowned' &&
+    item.pale === undefined && !(item.flags & FLAG.untargetable);
+  const giantHook = item.form === 'giant' && item.look === 'enemy_la3_giant_bog_drowned' &&
+    item.card === 'Giant Hook, inherited giant Swarmer move';
+  if ((regularHook || giantHook) && key === 'field-la3/enemy_la3_bog_drowned' && w && h > 0 &&
+      (item.state === 'tell' || item.state === 'strike' || item.state === (regularHook ? 'recover' : 'recovery')))
+    return standingHook(item, t/span, w, h, rot);
   const giantBite = item.form === 'giant' && item.look === 'enemy_la3_giant_marsh_leech' &&
     item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la3/enemy_la3_marsh_leech';
   const smallAttack = (item.form === 'regular' || reinforcement) && (hook || item.card === 'Cut-in, Pack Flanker');
