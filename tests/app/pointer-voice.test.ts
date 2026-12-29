@@ -33,6 +33,7 @@ interface Place { x: number; y: number }
 interface VoiceStep { live: boolean; at: Place | null; out: boolean; touched: boolean; padUsed: boolean; deadPx: number }
 interface Voice {
   begin(): void;
+  firstMove(): void;
   step(f: VoiceStep): Place | null;
   aim(pointer: Place, mount: Place, deadL: number): Place | null;
 }
@@ -108,12 +109,22 @@ describe('065 rule 3: silent at the start, it tells once it has moved further th
     expect(v.step(live(beyond(HERE)))).toStrictEqual(beyond(HERE));
     expect(v.step(live(HERE))).toStrictEqual(HERE);
   });
-  it('P2: before a mouse has spoken nothing is told, and the first place heard is where it lay', async () => {
+  it('a sampled position alone is not a live move', async () => {
     const v = await voice();
     expect(v.step(live(null))).toBeNull();
     expect(v.step(live(FAR))).toBeNull();
     expect(v.step(live(across(FAR, DEAD_PX)))).toBeNull();
     expect(v.step(live(beyond(FAR)))).toStrictEqual(beyond(FAR));
+  });
+  it('the first free move aims immediately unless touch or controller is using this step', async () => {
+    for (const input of [{}, { touched: true }, { padUsed: true }]) {
+      const v = await voice();
+      expect(v.step(live(null))).toBeNull();
+      v.firstMove();
+      const target = Object.keys(input).length ? null : FAR;
+      expect(v.step(live(FAR, input))).toStrictEqual(target);
+      expect(v.step(live(FAR))).toStrictEqual(target);
+    }
   });
   it('P3: a move under a screen does not count; the live stretch that comes again begins where it lies then', async () => {
     const v = await voice();

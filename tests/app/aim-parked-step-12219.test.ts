@@ -275,6 +275,59 @@ it('mouse Collect keeps the live Lance aim until the first free point', async ()
   } finally { close(); }
 });
 
+it.each(['field', 'title'] as const)('one mouse move on the %s before riding left with A', async where => {
+  const { game, c, saves, win, frame, send, close } = await desktop();
+  try {
+    await saves.retry();
+    game.seedNextRun(SEED);
+    await game.draw();
+    frame();
+    const point = () => send('move', 1, 1040, 140, false);
+    if (where === 'title') point();
+    for (const type of ['keydown', 'keyup']) win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }),
+      { code: 'Enter', repeat: false, shiftKey: false }));
+    for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 6; n++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+    }
+    const state = c.state()!;
+    expect(state.clock.tick).toBe(6);
+    const start = state.rider.pos.x;
+    if (where === 'field') point();
+    win.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }),
+      { code: 'KeyA', repeat: false, shiftKey: false }));
+    let tell: number | undefined;
+    for (let n = 0; n < handLimit(); n++) {
+      const { view, rider } = state;
+      const toward = where === 'title' ? Math.PI : Math.atan2(
+        view.y + view.h * (140 / win.innerHeight - .5) - rider.pos.y,
+        view.x + view.w * (1040 / win.innerWidth - .5) - rider.pos.x);
+      frame();
+      const cut = state.shapes.find(s => s.weapon === 'greatsword' && s.shape.kind === 'sector');
+      if (cut?.shape.kind !== 'sector') continue;
+      if (cut.phase === 'tell' && cut.from === state.clock.tick) {
+        expect(rider.steer.x).toBeLessThan(0);
+        expect(rider.pos.x).toBeLessThan(start);
+        if (where === 'field') {
+          expect(rider.faceTold).toBe(1);
+          expect(rider.faceToldDir!.y).toBeLessThan(0);
+        } else expect(rider.faceTold).toBeUndefined();
+        tell = cut.shape.dir;
+        // Each side cut crosses the aimed line. Test the sector, not just the rider sprite.
+        expect(Math.cos(tell - toward)).toBeGreaterThan(Math.cos(cut.shape.halfAngle));
+        expect(Math.cos(tell - toward - Math.PI)).toBeLessThan(Math.cos(cut.shape.halfAngle));
+      }
+      if (cut.phase === 'live' && tell !== undefined) {
+        expect(cut.shape.dir).toBe(tell);
+        return;
+      }
+    }
+    throw Error('No new Greatsword tell and strike after the first point');
+  } finally {
+    close();
+  }
+});
+
 it('keyboard Restart aims the first Lance at the parked mouse without another move', async () => {
   const { game, c, saves, win, width, frame, send, close } = await desktop();
   try {

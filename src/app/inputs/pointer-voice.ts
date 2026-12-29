@@ -68,6 +68,12 @@ export class PointerVoice {
     if (!this.awake) this.from = at;
   }
 
+  /** Only an unclaimed move on the live field, never a sampled or restored position.
+   * A touch or pad read on this same step still takes precedence in step(). */
+  firstMove(): void {
+    if (this.from === null) this.awake = true;
+  }
+
   /** The first live picture can precede the first live input step. Count from whichever comes first. */
   liveAt(at: VoiceStep['at']): void {
     if (!this.awake && (this.resumed || this.from === null)) this.from = at;
@@ -78,8 +84,7 @@ export class PointerVoice {
    * The place in the window that tells at this step; null while it is silent or the field is not live.
    * PICK (rule 3, "has moved further across the window"; cm298, "counted from the place where the pointer
    * lay"): the straight distance from that place, not the length of the path. To undo: sum the moves.
-   * PICK (rule 3 names no place where no mouse has spoken yet): the first place heard in a live stretch is the
-   * place where it lay. To undo: wake at the first place heard.
+   * A first sampled place is just an origin unless the page also saw a free live move.
    * PICK (rule 3, "A move of the pointer under a screen does not count"): for a pointer that has not told, the
    * live stretch that comes again begins at the place it lies then; the same for one silenced by rule 4 (floor
    * reader 5, Dec 17). To undo: keep the old place.

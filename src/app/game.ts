@@ -922,9 +922,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   let uncountedAt: NonNullable<typeof mouse.at> | undefined;
   let roamedUnderLoss = false;
+  function freeFaceMove(at: NonNullable<typeof mouse.at>, e: PointerEvent): boolean {
+    return e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
+      && at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height
+      && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead();
+  }
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
     const { clientX, clientY } = e;
     if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
+    const first = mouseClient === null;
     const client = { x: clientX, y: clientY };
     mouseClient = client;
     mousePointer = e.isPrimary ? e.pointerId : undefined;
@@ -944,9 +950,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (e.type !== 'pointerdown' && !drag && moved) roamedUnderLoss = true;
       uncountedAt = client;
     } else if (afterCancel !== undefined) {
-      const free = e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
-        && at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height
-        && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead();
+      const free = freeFaceMove(at, e);
       if (!free || afterCancel !== e.pointerId) {
         // Spend the jump even if a reading already ran outside. Start the live
         // stretch here even if the next move beats the first reading.
@@ -960,6 +964,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // even an echo must leave that origin alone: small moves can still add up.
       if (previous) uncountedAt = previous;
       if (moved) aimBeforeLoss = undefined;
+    } else if (first && !previous && e.isPrimary && freeFaceMove(at, e)
+        && !touchLanded && !padUsed && thumbs.rides() === null && thumbs.aims() === null) {
+      // Enter can start a ride before the browser has ever reported a mouse position.
+      // The first real move can have zero movementX/Y. It is not a parked menu cursor.
+      voice.firstMove();
     }
     facePoint = { client, at };
   }
