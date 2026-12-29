@@ -5496,6 +5496,7 @@ export class SceneModel {
         const it = this.item('warning', FACING_MARK_ID, rx, ry, this.riderR);
         it.look = FACING_MARK_LOOK;
         it.angle = aimAngle(state);
+        if (state.field.bounds?.x0 === null && state.field.bounds.x1 === null) it.bounds = state.field.bounds;
         this.facingMarkAngle = it.angle;
         it.flags = 0;
       }

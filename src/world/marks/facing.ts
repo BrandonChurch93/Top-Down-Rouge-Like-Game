@@ -176,11 +176,30 @@ export function paintBlade(sink: WorldSink, x: number, y: number, way: number, n
 }
 
 /**
- * The painter of the scene's item: the blade at the item's place along its `angle`. Nothing else is read
- * but `line`: an item listed a second time as a pale line over the bodies (addendum 029) lays nothing, so
+ * The painter of the scene's item: the blade at the item's place along its `angle`.
+ * An item listed a second time as a pale line over the bodies (addendum 029) lays nothing, so
  * the blade lies under every body whatever lists it.
  */
 export function facing(it: WorldItem, sink: WorldSink): void {
   if (it.line || it.edges) return;
-  paintBlade(sink, it.x, it.y, it.angle);
+  let { x, y } = it;
+  if (it.bounds) {
+    // At a bridge rail the usual foot can be outside the playable ground.
+    // Slide along the rail past the saddle instead of rotating or clipping the point.
+    const n = bladeNumbers(), c = Math.cos(it.angle), s = Math.sin(it.angle);
+    const wall = s > 0 ? it.bounds.y1 : it.bounds.y0;
+    if (wall !== null && s !== 0) {
+      const near = bladeFoot(it.angle, n);
+      const wide = (n.wideL + n.hairL * FACING.hairWide) / 2;
+      const far = near + n.longL + n.hairL * FACING.hairLong / 2;
+      const room = Math.abs(wall - y) - n.gapL;
+      const over = Math.abs(s) * far - room;
+      if (over > 0) {
+        y -= Math.sign(s) * over;
+        const side = Math.max(0, n.halfWideL + wide + n.gapL - Math.abs(c) * near);
+        x += (c < 0 ? -1 : 1) * side * Math.min(1, over / n.longL);
+      }
+    }
+  }
+  paintBlade(sink, x, y, it.angle);
 }
