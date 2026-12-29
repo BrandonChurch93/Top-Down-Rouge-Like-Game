@@ -391,7 +391,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
   const doors = createDoorways();
   // The door to the layouts (src/app/forms.ts, O1392): what is asked for is waited for where a drawing waits (`pending`).
-  const forms = formsOf({ asked: (coming) => { pending.add(coming); void coming.finally(() => pending.delete(coming)); } });
+  const forms = formsOf({ asked: (coming) => { pending.add(coming); void coming.finally(() => pending.delete(coming)); } }, !driven);
   // THE SOUND'S ENGINE IS THE PAGE'S TO MAKE (work/OWED.md O73; src/app/sound-door.ts): made over the page's audio
   // context where the browser has one, started by the first press and by nothing before it (game-plan/SOUND.md
   // l.216). The door reads no setting until that press, so it may stand before the core whose store it reads.
@@ -1394,7 +1394,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // own asking is still owed.
     const mine = ++landAsk;
     const ask = (): void => {
-    // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
+    // With the land, the active ride's layouts and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
     // With them every layout of the top bars (`barsStand`): on a page by the clock they come behind the first screen.
@@ -1513,6 +1513,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * layouts had come.
    */
   let formsOwed = false;
+  let warmedFamily: Family | undefined, warmedPct: number | undefined;
   // Restart can begin in a family whose files are still coming. If the player
   // turns back to a ready family, the frozen relay itself needs the clock to
   // count its rest. Keep the original debt until the layout actually changes:
@@ -1551,6 +1552,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (formsOwed) {
       if (forms.state(lay.family, textPct()) === 'held') formsOwed = false;
       else void forms.hold(lay.family, textPct());
+    }
+    // Wait for a submitted playable field. A saved result or immediate
+    // Pause → Settings goes straight through the normal source/sibling
+    // holds in layScreen, without needing a live frame to start the load.
+    if (!driven && (warmedFamily !== lay.family || warmedPct !== ridePct) &&
+        !formsOwed && !stale && drawnFor?.lay === lay && !world.entering() && liveHead()) {
+      warmedFamily = lay.family;
+      warmedPct = textPct();
+      forms.warmStopped(warmedFamily, warmedPct);
     }
     // The ride keeps the family it had in a window of another (the core's, where the other's layouts did not
     // come): they are asked for by their clock, and when they are held the window is given to the core again,
