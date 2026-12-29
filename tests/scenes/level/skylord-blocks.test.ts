@@ -46,7 +46,7 @@ afterEach(() => {
 });
 
 describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: hazard, blocks, gone)', () => {
-  it('ridden on real modules: the block of a Block Drop is listed as a solid of the look barrier, state and form falling, where a painter of that form answers and nowhere else, over every body, from the strike\'s first tick to the tick before it lands, where and as wide as the block then lies; a block that lies and one that went carry the bag\'s lanedAt, and one that went the bag\'s end', () => {
+  it('ridden on real modules: the block of a Block Drop is listed as a solid of the look barrier, state and form falling, where a painter of that form answers and nowhere else, over every body, from the final third of the tell through the strike, where and as wide as the block then lies; a block that lies and one that went carry the bag\'s lanedAt, and one that went the bag\'s end', () => {
     register('solid', BARRIER, ANY, () => {});
     painted = true;
     register('solid', BARRIER, BARRIER_FALLING, () => {});
@@ -69,11 +69,13 @@ describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: ha
     /** The number in the fight of the block each barrier is, by the barrier's id: the test's own reading of `solid`. */
     const numberOf = new Map<number, number>();
     let fought = false;
+    const firstSeen = new Map<number, number>();
     while (state.run.end === null && steps < cap) {
       state.rider.hp = state.rider.maxHp;
       const events = sim.step(rider.inputs(state)).events;
       steps += 1;
       model.tick(state, events);
+      for (const h of state.hazards) if (!firstSeen.has(h.id)) firstSeen.set(h.id, state.clock.tick);
       const bag = bagOf(state.boss);
       if (bag === null) {
         if (fought) break;
@@ -84,7 +86,7 @@ describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: ha
       last = state.clock.tick;
       const what = `${where.level} Skylord, tick ${state.clock.tick}`;
       for (const b of bag.blocks) if (b.solid !== undefined) numberOf.set(b.solid, b.id);
-      const hazard = bag.attack === BLOCK_DROP.attack && bag.phase === BLOCK_DROP.phase ? state.hazards.find((h) => h.id === bag.hazard && h.phase !== 'spent') : undefined;
+      const hazard = bag.attack === BLOCK_DROP.attack ? state.hazards.find((h) => h.id === bag.hazard && h.phase !== 'spent') : undefined;
       // The block that fell lies now: where the falling item said, and as wide.
       if (fell !== null && hazard === undefined) {
         const lies: Block | undefined = bag.blocks[bag.blocks.length - 1];
@@ -96,14 +98,15 @@ describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: ha
         }
         fell = null;
       }
-      let before = -1;
+      const release = hazard ? hazard.liveAt - (hazard.liveAt - (hazard.tellAt ?? firstSeen.get(hazard.id)!)) / 3 : Infinity;
       for (const alpha of ALPHAS) {
         const list = copy(model.list(state, alpha));
         const falls = falling(list);
-        if (hazard !== undefined) {
+        const time = state.clock.tick + alpha;
+        if (hazard && time >= release && time < hazard.endAt) {
           expect(falls.length, `${what}, alpha ${alpha}: one falling block`).toBe(1);
           const f = falls[0]!;
-          expect(f.stateSince, what).toBe(hazard.liveAt);
+          expect(f.stateSince, what).toBe(release);
           expect(f.until, what).toBe(hazard.endAt);
           expect(f.brokenAt, what).toBeUndefined();
           expect(f.form, what).toBe(BARRIER_FALLING);
@@ -113,9 +116,8 @@ describe('the Skylord\'s block, read from its bag by name (fight.own.skylord: ha
             expect(falling(copy(model.list(state, alpha))).length, `${what}: no painter of the form, no falling block`).toBe(0);
             register('solid', BARRIER, BARRIER_FALLING, () => {});
           }
-          expect(f.t, what).toBeGreaterThanOrEqual(before < 0 ? 0 : before);
-          expect(f.t, what).toBeLessThan(1);
-          before = f.t;
+          if (time < hazard.liveAt) expect(f.t, what).toBeCloseTo((time - release) / (hazard.liveAt - release));
+          else expect(f.t, `${what}: down throughout Heavy`).toBe(1);
           // Over every body: after the knight and after every enemy the list holds.
           const at = list.indexOf(f);
           list.forEach((o, k) => { if (o.kind === 'rider' || o.kind === 'enemy') expect(k, `${what}: under the falling block, ${o.kind} ${o.id}`).toBeLessThan(at); });
