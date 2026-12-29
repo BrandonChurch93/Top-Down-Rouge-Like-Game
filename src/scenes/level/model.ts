@@ -2655,10 +2655,12 @@ export class SceneModel {
     // A screen of the app's own, which the state does not carry, is told by its door (setFieldHalted).
     const cut = numbersCut(state) || this.haltedByApp;
     // A killing hit can follow Bo4's strike beat on this same step. Once
-    // the ring falls the Magma Boulder must not turn into a generic blast.
-    const magmaExit = state.meta.level.land === 4 && events.some(e => e.type === 'ringFell' || e.type === 'bossKilled');
+    // the ring falls neither Magma Boulder nor Molten Crucible has a live
+    // boss painter; don't leave a generic blast over the reward.
+    const barrelExit = (state.meta.level.land === 4 || state.meta.level.land === 6) &&
+      events.some(e => e.type === 'ringFell' || e.type === 'bossKilled');
     for (const fx of this.effects) {
-      if (magmaExit && fx.kind === KEG_KIND && fx.look === GREAT_BURST) continue;
+      if (barrelExit && fx.kind === KEG_KIND && fx.look === GREAT_BURST) continue;
       if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
     }
     this.effects.length = kept;
