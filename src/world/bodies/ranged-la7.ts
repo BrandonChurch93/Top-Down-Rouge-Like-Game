@@ -4,6 +4,9 @@ import { wispSocket } from './bolt-la7';
 import { codeMotionOfRegular } from './plan';
 
 const ink = 0x110e1c;
+// Standing field cut: gills at (34,74), (63,43), (77,91) on 109 × 192,
+// expressed in the same socket units as the two streamed cuts.
+const standingBells = [[50, 108, 26, -.29], [92, 63, 30, -.08], [112, 133, 21, -.03]] as const;
 // The cap skirts on the upright and broken-root cuts, in 159 x 280 units.
 const bells = [
   [[43, 120, 28, -.18], [90, 89, 33, -.04], [124, 140, 23, -.05]],
@@ -23,7 +26,8 @@ export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
   if (!wisp && item.card !== 'Lit Fuse, Sapper') return;
   const tough = key.startsWith('field-la7-tough/');
   const body = wisp ? 'will_o_wisp' : 'cap_blight_toadstool';
-  if (key !== (tough ? 'field-la7-tough/' : 'field-la7/') + 'enemy_la7_' + body + (release ? '_strike' : '_tell')) return;
+  const standing = !wisp && !release && item.form === 'regular' && key === 'field-la7/enemy_la7_cap_blight_toadstool';
+  if (!standing && key !== (tough ? 'field-la7-tough/' : 'field-la7/') + 'enemy_la7_' + body + (release ? '_strike' : '_tell')) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
@@ -62,7 +66,7 @@ export function rangedLA7(item: WorldItem, sink: WorldSink, key: string,
   // centre of each bell until the landing ring closes.
   const held = codeMotionOfRegular().tellLastKeyShare;
   const fuse = release || quiet ? 1 : Math.min(1, (1 - t) / (1 - held));
-  for (const [u, v, wide, tilt] of bells[release ? 1 : 0]) {
+  for (const [u, v, wide, tilt] of standing ? standingBells : bells[release ? 1 : 0]) {
     const at = socket(u, v);
     const angle = rot + Math.sign(w)*tilt;
     const r = wide * unit * (.55 + .45*focus);
