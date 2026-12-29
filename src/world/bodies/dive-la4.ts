@@ -6,6 +6,19 @@ import { wingBeat } from './wing-clock';
 
 const ROC = 'enemy_la4_desert_roc_chick';
 const DIVE = 'Dive, Flier';
+const touch = ticksOf(behaviourAttackNumber(DIVE, 'descent_s'));
+
+// A direct hit spends the ring before paint. Keep the two ends of the
+// sand flash clear of the horse even on a dead-centre landing.
+export function rocChickLanding(item: WorldItem, sink: WorldSink, elapsed: number, duration: number): void {
+  if (item.card !== DIVE || item.state !== 'strike' || elapsed < touch || elapsed >= duration) return;
+  const t = (elapsed - touch) / (duration - touch);
+  const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+  for (const side of [-1, 1]) {
+    sink.picture('fx-steel/dust-1', item.x + side * (.79 + .16 * spread), item.y,
+      side * .86, .32 - .12 * spread, -.09 * side, 0xffdc98, 1 - t * t, .5, .5);
+  }
+}
 
 // Near wing falls on _stride while the far tip rises behind the neck.
 // Reach, drive, bottom flex, sweep back, lift, high pause.
@@ -63,7 +76,6 @@ export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
     lift = -.36 * rise + .09 * bank;
     hinge = .82 * rise - .51 * bank;
   } else if (item.state === 'strike' && key === base + '_strike') {
-    const touch = ticksOf(behaviourAttackNumber(DIVE, 'descent_s'));
     if (time < touch) {
       const down = time / touch;
       sweep = -.16 + .24 * smooth(down);
