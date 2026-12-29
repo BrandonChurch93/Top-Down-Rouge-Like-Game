@@ -671,7 +671,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
   const textures = new Map<string, Texture>();
-  // Only the opening ground and wordmark have embedded previews. Keep them outside
+  // The opening ground, rider and wordmark have embedded previews. Keep them outside
   // textures so normal loading, retries and the full-size cache stay intact.
   const opening = import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && register === COMMITTED
     && typeof createImageBitmap === 'function' ? family() : null;
@@ -679,6 +679,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const groundAddress = ground && addressOf(ground.file);
   const lettering = opening && register.parts[`art.title.lettering.${opening}`];
   const letteringAddress = lettering && addressOf(lettering.file);
+  const rider = opening && register.parts['art.title.rider'];
+  const riderAddress = rider && addressOf(rider.file);
   const previews = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -758,10 +760,11 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
     // Keep the real promise for request sharing, retries and the late repaint.
     let shown = comes;
-    if (opening && (address === groundAddress || address === letteringAddress) && pageTold === 'title' && !retrying.has(address)) {
+    if (opening && (address === groundAddress || address === letteringAddress || address === riderAddress) &&
+        pageTold === 'title' && !retrying.has(address)) {
       // Join the same first usable picture from take(), short() and hold().
       // A failed decode never counts as a painted layer.
-      const layer = address === letteringAddress ? 'lettering' : opening;
+      const layer = address === letteringAddress ? 'lettering' : address === riderAddress ? 'rider' : opening;
       const small = previews.has(address) ? Promise.resolve() : Promise.resolve().then(() => BROWSER.picture(titlePreview(layer)))
         .then(picture => { previews.set(address, picture); stamp += 1; }, () => comes);
       shown = Promise.race([small, comes.then(() => textures.has(address) ? undefined : small)]);
