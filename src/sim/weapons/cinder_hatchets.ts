@@ -154,7 +154,9 @@ function tick(f: Fire): void {
     }
     // The first contact clears this blade from the glove even when it
     // pierces. The other members of the fan keep their own release.
-    const what = h.hits === 0 ? 'impact' : alreadyHit ? 'pierced' : h.taken.length ? 'pierce' : undefined;
+    // A blade spending both hits together still starts that step at its release height.
+    const what = h.hits === 0 ? (alreadyHit ? 'impact' : 'directImpact')
+      : alreadyHit ? 'pierced' : h.taken.length ? 'pierce' : undefined;
     show(flight, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: h.radius },
       { from: h.born, until: f.now, flight: true, what });
     if (h.hits > 0 && h.left > 0) live.push(h);

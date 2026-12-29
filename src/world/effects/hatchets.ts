@@ -215,7 +215,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
       const release = eased(HATCHETS.easeL > 0 ? (a * step) / HATCHETS.easeL : 1);
       // A close piercing hit joins the flight lane at normal flying height.
       // Keep it there on subsequent steps instead of lifting back to the hand.
-      const on = item.what === 'pierced' ? 1 : item.what === 'pierce'
+      const on = item.what === 'pierced' || item.what === 'impact' ? 1 : item.what === 'pierce'
         ? Math.max(release, eased(a - (tick - (item.stateSince ?? tick)))) : release;
       // The last step can be shorter than the preceding ones. Trace old
       // sparks back from its start rather than through the stopping crest.
@@ -236,7 +236,8 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     };
     // Even a barrier inside the saddle ease ends the throw at the real
     // contact. Settle over a clipped step, never past the capsule tip.
-    const landing = gone ? 1 : item.what === 'impact' || long < stepL - 1e-6 ? eased(share) : 0;
+    const impact = item.what === 'impact' || item.what === 'directImpact';
+    const landing = gone ? 1 : impact || long < stepL - 1e-6 ? eased(share) : 0;
     const at = drawnAt(age);
     at.x += (gx - at.x) * landing;
     at.y += (gy - at.y) * landing;
