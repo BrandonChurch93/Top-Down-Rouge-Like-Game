@@ -14,7 +14,8 @@ const rind: Record<string, readonly [number, number, number, number]> = {
  * its feet along the locked strip, not along the travelling underground wake. */
 export function doubleBreak(it: WorldItem, card: Card, sink: WorldSink): void {
   const { liveAt, endAt, contactLand } = it, now = sink.now;
-  if (it.card !== 'Erupt, Burrower' || it.kind !== 'hazard' || it.form !== 'live' ||
+  const creeper = contactLand === 'LA2' && it.card === 'Double Break, elite Burrower';
+  if ((!creeper && it.card !== 'Erupt, Burrower') || it.kind !== 'hazard' || it.form !== 'live' ||
       it.mark !== 'fissure' || it.seen || it.line || it.edges || it.lordMark ||
       card.kind !== 'lane' || !card.square || !contactLand ||
       liveAt === undefined || endAt === undefined || now === undefined || !(now >= liveAt && now < endAt)) return;

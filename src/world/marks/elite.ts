@@ -73,6 +73,7 @@ export function eliteContact(it: WorldItem, card: Card, sink: WorldSink): void {
     case 'Braced Shove, elite Heavy Shieldbearer': return bracedShove(it, card, sink);
     case 'Ram, Telegraphed Charger': return ram(it, card, sink);
     case 'Dive, Flier': return dive(it, card, sink);
+    case 'Double Break, elite Burrower':
     case 'Erupt, Burrower': return erupt(it, card, sink);
   }
   const t = it.flags & REDUCE_MOTION_BIT ? .5 : (now - liveAt) / (endAt - liveAt);
