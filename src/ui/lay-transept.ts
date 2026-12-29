@@ -196,10 +196,16 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   return { name: 'card ' + id, role: 'row', part: host.part, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
 }
 
+export function foundRefill(c: CisternDraw['core']) {
+  const state = c.state(), hand = state?.run.overlay, loan = state?.meta.start.loan;
+  return !!state && !!loan && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 2
+    && state.build.banished.includes(loan) && c.store.textSizePct() === 100;
+}
+
 function firstAt(c: CisternDraw['core']) {
   const lay = c.layout(), win = c.window(), state = c.state(), hand = state?.run.overlay;
   if (!sidewaysCarrier(c)
-      || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
+      || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || (hand.op !== 1 && !foundRefill(c))
       || state.xp.handsShown !== hand.handNo || hand.level !== hand.handNo + 1 || state.xp.level !== hand.level
       || state.meta.start.modelWay || state.meta.capRow.name !== 'phone'
       || c.review !== null || c.fixed() || c.store.textSizePct() !== 100) return false;
@@ -230,7 +236,8 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const opening = !keyed && m?.name === 'entrance' && (unit || nativeFirst(c));
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && hand.handNo === 1
-    && hand.op === 1 && (opening ? state.run.gateTick <= hand.inputFrom : state.run.gateTick >= hand.inputFrom)
+    && (hand.op === 1 || (foundRefill(c) && !keyed && m?.name === 'rest'))
+    && (opening ? state.run.gateTick <= hand.inputFrom : state.run.gateTick >= hand.inputFrom)
     && !hand.banishAsk && !state.run.pause
     && !state.run.frozen && !state.run.end && !state.xp.handQueue.length
     && !c.fixed() && !c.holding() && !c.halted() && !c.asking() && !c.refused() && !c.formRefused()
@@ -330,15 +337,17 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const told = toolTold(state, hand), amount = Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share')));
   const tools = order.map((id, i): E => {
     const name = 'tool ' + id, skip = id === 'skip';
-    need(told[id] === 'ready' && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
+    const spent = id === 'banish' && told[id] === 'used' && foundRefill(c);
+    need((spent || told[id] === 'ready') && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
     const mark = text(skip ? { ...key('run.card.tool_skip_xp'), vars: { xp: amount }, part: 'badge.count.wide' }
       : { name: name + ' count', text: String(state.charges[id]), part: 'badge.count' },
     skip ? 'number_gold' : 'number', t.figure_pt, [skip ? r - xpWidth / 2 : offset, 0, skip ? xpWidth : badge, badge]);
     rows(mark, file);
-    return { name, kind: 'tool', role: 'secondary', box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
+    return { name, kind: 'tool', role: 'secondary', ...(spent ? { state: 'dimmed' } : {}),
+      box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
       countTop, d, riseOfCount + d], children: [
-      { name: name + ' rim', part: 'button.round.' + (skip ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
-      { name: name + ' icon', icon: 'icon.tool.' + id + (skip ? '.light' : ''), icon_h: side,
+      { name: name + ' rim', part: 'button.round.' + (skip || spent ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
+      { name: name + ' icon', icon: 'icon.tool.' + id + (skip || spent ? '.light' : ''), icon_h: side,
         box: [r - side / 2, badge + clear, side, side] },
       mark,
     ] };

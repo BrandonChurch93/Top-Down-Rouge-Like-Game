@@ -9,7 +9,7 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
-import { captureTranseptKeys, fittedTransept, nativeFirst, targetTransept, transept, transeptWindow } from '../ui/lay-transept';
+import { captureTranseptKeys, fittedTransept, foundRefill, nativeFirst, targetTransept, transept, transeptWindow } from '../ui/lay-transept';
 import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
@@ -22,6 +22,7 @@ type Live = {
   page: Composed | null; frame: HandFrame | null; stale: boolean; onHand: boolean;
   key: string; mixed: boolean; fingerLast: boolean; lastDevice: string;
   ride?: object | null;
+  steer?: number | null;
   // The live loop knows about other hardware and interruptions beyond the touch gate.
   keyboard?: { surface: object | null; losses: number; blocked(): boolean; retire(): void };
   rest: (CisternPress['rest'] & { allow?: TabletLift }) | null; taps: CisternPress['taps'];
@@ -53,7 +54,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   let toolBase: LayoutFile | null = null;
   function transeptDeal() {
     const h = core.state()?.run.overlay;
-    if (h?.kind !== 'hand' || h.op !== 1 || !transeptWindow(core)) return false;
+    if (h?.kind !== 'hand' || (h.op !== 1 && !foundRefill(core)) || !transeptWindow(core)) return false;
     // The 100% second deal already has its own bound carrier.
     return h.handNo === 1 || (h.handNo === 2 && core.store.textSizePct() !== 100);
   }
@@ -116,7 +117,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       && point.x < t.hit.x + t.hit.width && point.y < t.hit.y + t.hit.height) ?? [];
     const target = hits.find(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
     const clear = () => !read().rest && live() && !s.taps.other(event.pointerId) && !s.taps.waits(event.pointerId);
-    if (target && (hits.length !== 1 || !event.isPrimary || event.pointerType !== 'touch'
+    if (s.steer === event.pointerId) return null;
+    if (target && (hits.length !== 1 || (!event.isPrimary && s.steer == null) || event.pointerType !== 'touch'
         || (!target.enabled && !(replacement && target.id === reroll && largeDeal())) || !clear())) return null;
     let checked = false;
     return (hit: Hit | null): TabletLift | null | undefined => {
@@ -126,15 +128,16 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       if (!target) return now.page && fitted.has(now.page) && hit &&
         (hit.id.startsWith('card:') || hit.id.startsWith('run.card.tool_')) ? null : undefined;
       if (!hit || hit !== target || now.page !== initial || now.frame !== s.frame || !initial || !clear()) return null;
-      return permit(event.pointerId, hit, initial);
+      return permit(event.pointerId, hit, initial, s.steer);
     };
   }
-  function permit(pointer: number, hit: Hit, page: Composed) {
+  function permit(pointer: number, hit: Hit, page: Composed, steer: Live['steer']) {
     const hand = owner, lay = layout, map = targets(page);
     const allow: TabletLift = (e, t) => {
       const now = read();
       const valid = grant?.allow === allow && !grant.retired && hand === owner && lay === layout && core.layout() === lay
-        && e.pointerId === pointer && e.pointerType === 'touch' && e.isPrimary && live()
+        && e.pointerId === pointer && e.pointerType === 'touch' && now.steer === steer
+        && (e.isPrimary || steer != null) && live()
         && !!now.page && now.page.controls.includes(t) && targets(now.page) === map && t.id === hit.id;
       // Only an accepted lift on the submitted touch deal can start this detour.
       holdLift = valid && !now.rest && ((hit.id === hold && core.store.textSizePct() === 150 && referenceEarn(core))
@@ -189,7 +192,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function plan(r: Request): Offer | null {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
     const source = r.room.file;
-    if (hand?.kind !== 'hand' || (hand.op !== 1 && !(r.state === core.state() && largeDeal()))) { interruptKeys(); return null; }
+    const refill = r.state === core.state() && foundRefill(core);
+    if (hand?.kind !== 'hand' || (hand.op !== 1 && !refill && !(r.state === core.state() && largeDeal()))) { interruptKeys(); return null; }
     const first = hand.handNo === 1, pct = core.store.textSizePct();
     const landscape = r.state === core.state() && transeptDeal();
     const large = r.state === core.state() && largeDeal();
@@ -202,6 +206,21 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       paintedOpening = null;
       holdLift = null; holdStep = null; toolBase = null;
     }
+    if (refill && landscape && r.ready && single(s) && r.facts.handMoment?.name === 'rest'
+        && hand.banishAsk === null && r.state && r.state.run.gateTick >= hand.inputFrom) {
+      // The redraw is a new hand map. Never transfer the old grant or
+      // lesson receipt. handPointer requires a fresh paint before a tap.
+      const file = transept(r.original, { core, state: r.state, room: r.room, facts: r.facts,
+        view: r.view, flashing: r.flashing, contact: null }).laid;
+      const laid = file !== r.original && r.dress(file);
+      if (!laid) return null;
+      const key = r.keyOf(laid);
+      if (s.onHand && !s.stale && s.key === key) return { kind: 'reuse' };
+      const next = r.composePage(laid);
+      if (!r.kitHolds(next, key)) return { kind: 'wait' };
+      return { kind: 'install', key, laid, next, receipt: null };
+    }
+    if (refill) return null;
     const redraw = hand.op === 2;
     if (redraw) {
       const m = r.facts.handMoment;
