@@ -1,5 +1,13 @@
 import type { WorldSink } from '../../contracts/world';
 
+export function splitInlay(sink: WorldSink, x: number, y: number, r: number): void {
+  for (const side of [-1, 1]) {
+    const cx = x + side * .19 * r, cy = y + .05 * r;
+    sink.add('diamond', cx, cy, .69 * r, .13 * r, side * .24, 0x000000, 1);
+    sink.add('diamond', cx, cy, .5 * r, .048 * r, side * .24, 0xd5a249, 1);
+  }
+}
+
 /** Giant Dawn Lancer G3. Only the buried bronze point and split inlay;
  * the impact pose carries the upright haft and the rider-facing silhouette. */
 export function breachLA8(sink: WorldSink, x: number, y: number, r: number, t: number): void {
@@ -8,11 +16,7 @@ export function breachLA8(sink: WorldSink, x: number, y: number, r: number, t: n
   const out = t * (2 - t);
   const down = Math.PI / 2;
   // Jagged break under the point. Keep the gilt seam in two short pieces.
-  for (const side of [-1, 1]) {
-    const cx = x + side * .19 * r, cy = y + .05 * r;
-    sink.add('diamond', cx, cy, .69 * r, .13 * r, side * .24, ink, fade);
-    sink.add('diamond', cx, cy, .5 * r, .048 * r, side * .24, 0xd5a249, fade);
-  }
+  splitInlay(sink, x, y, r);
   const collar = y - r * (.36 - .064 * out);
   const h = y + .056 * r - collar;
   sink.add('tri', x, collar + h / 2, h, .245 * r, down, ink, fade);

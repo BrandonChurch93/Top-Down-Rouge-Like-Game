@@ -34,6 +34,7 @@ import { CINDER_FALL } from '../../world/marks/cinder-card';
 import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, HORN_LOOK, HUNT_LOOK, LANCE_LOOK, PYRE_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
+import { lockLance } from '../../world/bodies/big/axis-lancer';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
@@ -6802,6 +6803,7 @@ export class SceneModel {
           if (this.reduceMotion) arch.flags |= FLAG.reduceMotion;
         }
       }
+      if (it.look === 'enemy_la8_giant_dawn_lancer' && fight?.enemyId === e.id) lockLance(it, fight);
       if (fight?.enemyId === e.id && fight.own.attack === 'pounce' && typeof fight.own.aim === 'number' &&
           ((it.look === 'enemy_la3_giant_marsh_leech' && fight.pose === 'strike') ||
            (it.look === 'enemy_la2_giant_dire_wolf' &&

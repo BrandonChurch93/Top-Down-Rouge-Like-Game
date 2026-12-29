@@ -32,6 +32,7 @@
 //    body and are not in the box.
 import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { bendBounds } from './bend';
+import { lockLance } from '../../world/bodies/big/axis-lancer';
 import { gateClosed } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
 import { SHADOW_FRAME } from '../../world/bodies/regular';
@@ -155,6 +156,7 @@ function bodyItem(state: State, e: Enemy): DrawItem {
     if (act.dir.x !== 0 || act.dir.y !== 0) it.angle = Math.atan2(act.dir.y, act.dir.x);
   }
   if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
+  if (it.look === 'enemy_la8_giant_dawn_lancer' && fight?.enemyId === e.id) lockLance(it, fight);
   return it;
 }
 
