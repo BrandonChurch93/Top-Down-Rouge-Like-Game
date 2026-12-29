@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { beastMarks } from '../../src/world/rider/beast-marks';
 import { earnedBlight } from '../../src/world/rider/earned-blight';
 import type { FrameBook } from '../../src/world/rider/index';
 
@@ -61,19 +62,39 @@ it('carries Blightborn below the White Hart’s blanket at full extension', () =
   ]);
 });
 
-it('keeps the Boar cheek and thigh distinct from the Drake’s three scale beds at Blightborn', () => {
+it('keeps the Boar cheek, foreleg and thigh distinct from the Drake’s three scale beds at Blightborn', () => {
   const skin = 'mount-destrier/blight-3-horse-halt-1';
   const eye = 'fx-rings/spark';
   const leg = 'mount-destrier/blight-3-horse-gallop-1';
   const boarCuts = paint(boar, 'gallop-1', 3, gallop);
   expect(boarCuts.map(([name, x, y]) => [name, x, y])).toEqual([
-    [skin, 97, 25], [eye, 102, 24], [eye, 102, 24], [leg, 29, 51], [leg, 29, 51],
+    [skin, 97, 25], [skin, 83, 59], [skin, 83, 59],
+    [eye, 102, 24], [eye, 102, 24], [leg, 29, 51], [leg, 29, 51],
   ]);
   const drakeCuts = paint('ride-mount_wingless_drake', 'gallop-1', 3, [122, 19, 123, 73, 47, 73, 55, 36]);
   expect(drakeCuts.map(([name, x, y]) => [name, x, y])).toEqual([
     [skin, 102, 21], [skin, 102, 21], [skin, 92, 47], [skin, 92, 47],
     [skin, 52, 39], [skin, 52, 39], [eye, 125, 20], [eye, 125, 20],
   ]);
+});
+
+it('draws the Sabre Cat’s Blightborn shoulder and eye through a stride, a halt and a rear', () => {
+  const part = 'ride-mount_sabre_cat';
+  const frames: FrameBook = name => pack.frames[name] ?? null;
+  for (const [key, eyeX, eyeY, shoulderX, shoulderY, angle] of [
+    ['gallop-4', 115, 21, 85, 40, 2.04],
+    ['halt-1', 112, 16, 88, 46, 2.04],
+    ['rear-2', 74, 12, 82, 58, .28],
+  ] as const) {
+    const frame = frames(part + '/' + key)!;
+    const draws: [string, number, number, number][] = [];
+    const record = (name: string, x: number, y: number, _w: number, _h: number, rotation: number) =>
+      draws.push([name, Math.round(x * 98.534446), Math.round(y * 98.534446), rotation]);
+    beastMarks({ add: record, picture: record }, part, key, 'blight3', frame,
+      frame.ax * frame.wL, frame.ay * frame.hL, 1, 0, frames);
+    expect(draws).toContainEqual(['mount-destrier/blight-3-horse-halt-1', shoulderX, shoulderY, angle]);
+    expect(draws).toContainEqual(['disc', eyeX, eyeY, .28]);
+  }
 });
 
 it('leaves the entire fallback to the caller when the pose is not loaded', () => {

@@ -78,9 +78,13 @@ const catBlight: readonly (readonly [number, number, number, number])[] = [
 const ink = 0x100d18;
 type Frame = { wL: number; hL: number; ax: number; ay: number };
 
-function marksFor(part: string, key: string) {
+function markIndex(key: string) {
   const start = key.startsWith('gallop-') ? 0 : key.startsWith('halt-') ? 6 : 8;
-  return keys[part]?.[start + Number(key.slice(-1)) - 1];
+  return start + Number(key.slice(-1)) - 1;
+}
+
+function marksFor(part: string, key: string) {
+  return keys[part]?.[markIndex(key)];
 }
 
 export function hartCrestOffset(key: string, frame: Frame) {
@@ -118,12 +122,12 @@ export function beastMarks(sink: WorldSink, part: string, key: string, look: str
     if (!(rank >= 1 && rank <= 3)) continue;
     const line = word.slice(0, -1);
     if (line === 'blight' && rank === 3 && part === 'ride-mount_sabre_cat') {
-      const [eyeX, eyeY, shoulderX, shoulderY] = catBlight[start + Number(key.slice(-1)) - 1]!;
+      const [eyeX, eyeY, shoulderX, shoulderY] = catBlight[markIndex(key)]!;
       // As on the Stable's Blightborn cut, carry MU7's second patch
       // forward where the cape can't cover the change on the haunch.
       const skin = 'mount-destrier/blight-3-horse-halt-1';
       if (frames(skin)) picture(skin, shoulderX, shoulderY, 21, 17,
-        start === 8 ? .28 : 2.04, .5, 44 / 87);
+        key.startsWith('rear-') ? .28 : 2.04, .5, 44 / 87);
       stamp('disc', eyeX, eyeY, 3.4, 2.5, .28, ink);
       stamp('disc', eyeX, eyeY, 2.5, 1.6, .28, 0x8ed921);
     }
