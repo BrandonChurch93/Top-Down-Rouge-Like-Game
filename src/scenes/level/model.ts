@@ -91,7 +91,8 @@ import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, fit
 import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
-import { hasBar } from './standard-bar';
+import { hasBar, isStandingStandard } from './standard-bar';
+import { standardSkullUnderL } from '../../world/bodies/big/standard';
 import { BEAT_STRIKE, GREAT_BURST, HAUL_BOSS, KEG_BLAST, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
@@ -6386,7 +6387,7 @@ export class SceneModel {
       it.heldTicks = stood > 0 ? stood : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
       if (showsBossFlinch(it)) it.flinchAt = this.moments.flinchAtOf(e.id);
-      if (FORMS_WITH_HEALTH.includes(e.form)) {
+      if (hasBar(e)) {
         it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
         this.barBodies.set(e.id, it);
       }
@@ -6871,11 +6872,19 @@ export class SceneModel {
       // frozen body's lift the same"): barRise, below.
       const rest = healthLift(look, e.form, e.radius);
       let lift = rest;
-      if (own && painter && !this.barHeldDev) {
+      let barX = x;
+      if (own && isStandingStandard(e)) {
+        // The pole stands on the planted side of its target circle, often
+        // sharing a centre with the Warchief. Keep the bar below the jaw
+        // of the actual ripple cut, not across the skull or over his head.
+        barX += own.facing * e.radius;
+        lift = standardSkullUnderL(e.radius, own.picture === FURTHER_PICTURE)
+          - paintedMarkHalf(look, e.form, e.radius) - paintedHealthBarRim(e.radius);
+      } else if (own && painter && !this.barHeldDev) {
         const edge = rest - healthLow(look, e.form, e.radius) - paintedHealthBarRim(e.radius);
         lift += this.barRise(painter, own, e, now, now + a, pixelL, rest, edge);
       }
-      const it = this.item('health', e.id, x, y - lift, e.radius);
+      const it = this.item('health', e.id, barX, y - lift, e.radius);
       if (!beforeCut) this.barListed(e.id, it.x, it.y, it.size);
       it.look = look;
       it.form = e.form;
