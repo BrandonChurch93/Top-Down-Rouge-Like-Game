@@ -50,6 +50,7 @@ import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
 import { eliteContact } from './elite';
+import { jarlCore } from './jarl-core';
 import { orbitTell } from './chain-orbit';
 import { eliteCall } from './elite-calls';
 import { rankRaise as fairyRaise } from './rank-raise';
@@ -1595,6 +1596,11 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     // The hit removed the danger. Keep only its low splash under the other
     // marks, through the same terrain cuts, without a live rim or fill.
+    if (spent && it.card === 'Glacial Cleave, Frost Giant Jarl' && it.form === 'live' &&
+        card.kind === 'round' && !card.hole) {
+      jarlCore(into, card.x, card.y, card.r, spentOf(it, sink));
+      return;
+    }
     if (spent && it.card === CINDER_FALL && it.form === 'live') {
       cinderFall({ ...it, seen: undefined }, into);
       return;
