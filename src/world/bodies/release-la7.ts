@@ -2,6 +2,7 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { kitCardDurationS, kitNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { mothSwoop } from './moth-swoop-la7';
 
 const gap = kitNumber('Bo1', 'Tell', 'gap_s');
 const throws = Array.from({ length: kitNumber('Bo1', 'Tell', 'count') }, (_, i) => ticksOf(i * gap));
@@ -13,6 +14,8 @@ const ease = (v: number): number => {
 
 export function releaseBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (key === 'field-la7/enemy_la7_deaths_head_moth' && (item.card === 'S1' || item.state === 'perch'))
+    return mothSwoop(item, sink, w, h, rot);
   if (item.form !== 'boss' || item.deadAt !== undefined || item.pale !== undefined ||
       item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
       item.pose === 'out' || item.pose === 'under' || item.stateSince === undefined ||
