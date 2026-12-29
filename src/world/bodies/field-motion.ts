@@ -757,7 +757,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // Last Court: only the real caster plants a shadow. Set it before
     // the doubles bow, and keep it planted through the gap between fans.
     const court = item.card === 'G8' && item.look === 'enemy_la7_the_gloaming_queen';
-    const plant = court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
+    const footfall = item.card === 'G7' && item.look === 'enemy_la7_the_gloaming_queen';
+    const plant = footfall ? 1 : court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
       : court && item.state === 'strike' ? 1 : 0;
     let share = Math.min(length, item.size * 2.45) / s.edge.shadowWL * (1 + .45 * plant);
     if (finale && item.look === 'enemy_la7_the_gloaming_queen') {
