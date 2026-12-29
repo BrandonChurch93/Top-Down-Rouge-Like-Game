@@ -1,10 +1,13 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
 /** A7's sector is centred on the taper's virtual apex, not the arena centre. */
-export function draughtTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function draughtTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   const count = it.strikeBeat;
   if (card.kind !== 'wedge' || (count !== 1 && count !== 2)) return false;
   const { x, y, dir, half, hole, r } = card;
@@ -32,6 +35,28 @@ export function draughtTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
   const front = start + (stop - start) * run;
   sink.add('sector', x, y, mouth, mouth, dir, n.palette.core, n.coreStrength, span, front / mouth);
 
+  // Seat the live flue's caged ember beneath each fixed notch. Reserve
+  // the space between gates and the full sweep of the advancing stripe.
+  const pitch = (notch + gap) / (row - radius);
+  const coal = 'field-la6/enemy_la6_the_ashen_monarch_phase3_strike';
+  const art = sink.part && !it.hole && !it.cut?.length && frameInfo(coal);
+  if (sink.part && art && art.w === 320 && art.h === 166) {
+    const rider = sink.riderBox?.();
+    const depth = radius + .8 * gap;
+    const width = Math.min(depth, (row-depth) * Math.sin(notch / (2*(row-radius))));
+    const pad = Math.hypot(width, depth);
+    if (width > 0 && Math.hypot(row+depth, width) <= mouth) {
+      for (let i = 0; i < count; i++) {
+        const a = dir + (i - (count - 1) / 2) * pitch;
+        const cx = x + row*Math.cos(a), cy = y + row*Math.sin(a);
+        if (rider && cx+pad >= rider.x0 && cx-pad <= rider.x1 && cy+pad >= rider.y0 && cy-pad <= rider.y1) continue;
+        if (cutting(sink, cx, cy, pad)) continue;
+        sink.part(coal, cx, cy, art.w*width/13, art.h*depth/13, a + Math.PI/2, 0xffffff, .9,
+          256/art.w, 117/art.h, false, cx-width, cy-depth, cx+width, cy+depth);
+      }
+    }
+  }
+
   // The pale arcs are shorter at both ends so their dark caps stay visible.
   for (const dark of [true, false]) {
     const colour = dark ? n.edge : n.palette.bright;
@@ -43,7 +68,6 @@ export function draughtTell(it: WorldItem, card: Card, sink: WorldSink, n: Paint
         sweep - cap / (at - radius), (at - width) / outer);
     };
     arc(front, dir, span);
-    const pitch = (notch + gap) / (row - radius);
     for (let i = 0; i < count; i++) {
       arc(row, dir + (i - (count - 1) / 2) * pitch, notch / (2 * (row - radius)));
     }
