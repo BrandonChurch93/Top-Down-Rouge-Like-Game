@@ -105,6 +105,8 @@ export interface EnemyHit {
   enemyId: number;
   /** Impact spark bearing in radians for projectiles and snare snaps. */
   arrowWay?: number;
+  /** Launch form if the weapon changed before contact. */
+  castForm?: WeaponShape['form'];
   /** The damage after the build's stat order; the enemies and the boss apply what is theirs (an open boss). */
   amount: number;
   /**

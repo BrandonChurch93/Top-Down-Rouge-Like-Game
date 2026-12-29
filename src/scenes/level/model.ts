@@ -3018,7 +3018,7 @@ export class SceneModel {
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         if (!byEnemy && !tickOfStatus) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, parent?.form ?? state.build.weapons[slot]?.form ?? null, e.crit, e.smite === true);
+        const big = this.bigHit(state, e.id, e.castForm ?? parent?.form ?? state.build.weapons[slot]?.form ?? null, e.crit, e.smite === true);
         if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
