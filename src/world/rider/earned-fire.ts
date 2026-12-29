@@ -1,3 +1,4 @@
+import { hartHocks } from './hart-fire';
 import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
 import { aurochsLegs } from './aurochs-fire';
@@ -103,7 +104,9 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const span = broad ? 15 : 12;
   const length = rank === 1 ? 16 : rank === 2 ? 23 : 30;
   const rake = running ? .62 : 1.21;
-  const legs = rank === 3 && (part === 'ride-mount_sabre_cat' ? catLegs[key]
+  const hart = part === 'ride-mount_ninth';
+  const legs = rank === 3 && (hart ? hartHocks[key]
+    : part === 'ride-mount_sabre_cat' ? catLegs[key]
     : part === 'ride-mount_war_wolf' ? wolfLegs[key]
     : part === 'ride-mount_aurochs' ? aurochsLegs[key]
     : part === 'ride-mount_wingless_drake' && drakeLegs[key]);
@@ -111,7 +114,8 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
     legs.forEach(([x, y, kneeX, kneeY], i) => {
       const dx = kneeX - x, dy = kneeY - y;
       const reach = Math.hypot(dx, dy);
-      const width = i < legs.length - 2 ? 10 : 14;
+      const far = i < legs.length - 2;
+      const width = hart ? (far ? 7 : 9) : (far ? 10 : 14);
       // MU5-6: bright lip at the toes, tapered end running up the leg.
       stamp(plume, x, y, reach * 1.2, width, Math.atan2(-dy, -dx), .78, seam);
       stamp(crown, x, y, width, reach / flare.ay, Math.atan2(dx, -dy), flare.ax, flare.ay);
