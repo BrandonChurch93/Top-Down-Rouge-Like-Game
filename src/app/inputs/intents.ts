@@ -1117,6 +1117,19 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
           return core.act(way.to);
         }
       }
+      // The last mount sits beside empty space, not the first starter in file order.
+      if (screen.id === 'loadout' && !intent.tab && intent.across) {
+        const from = focus.on(screen, controls);
+        if (from?.startsWith('tile_mount_')) {
+          const mounts = new Set(controls.filter(c => c.id.startsWith('tile_mount_')).map(c => c.id));
+          const way = gridStep(controls, from, intent.step, true, mounts);
+          if (way) {
+            if (!way.to) return 'none';
+            focus.walk(controls, way.to);
+            return 'screen';
+          }
+        }
+      }
       // Enter each Loadout row on the equipped tile, not the last lock in file order. Tab keeps list order.
       if (screen.id === 'loadout' && !intent.tab && !intent.across) {
         const from = focus.on(screen, controls);
