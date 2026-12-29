@@ -2561,6 +2561,18 @@ export class SceneModel {
           (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
+        // Morning Star adds a head mid-pass. Mirror the continuing head's
+        // previous position so both chains extend together as the rider moves.
+        if (sh.weapon === FLAIL_LOOK && sh.form === 'evolved') {
+          const twin = state.shapes.find(s => s.weapon === FLAIL_LOOK && s.slot === sh.slot && s.id !== sh.id);
+          const old = twin && this.shapesSeen.get(twin.id);
+          if (old && (old.tick === now - 1 || old.tick === now)) {
+            const x = old.item.x - (old.tick === now ? old.dx : 0);
+            const y = old.item.y - (old.tick === now ? old.dy : 0);
+            seen.dx = it.x + x - 2 * state.rider.prev.x;
+            seen.dy = it.y + y - 2 * state.rider.prev.y;
+          }
+        }
         if (sh.weapon === 'rime_glaive') seen.glaiveBearing = Math.atan2(it.y - state.rider.pos.y, it.x - state.rider.pos.x);
       }
       seen.tick = now;
