@@ -58,6 +58,7 @@ function tick(f: Fire): void {
   // PICK (game-plan/SOUND.md l.277, l.279, "A couched thrust fires"; src/sim/contract/events.ts, WEAPON_BEATS):
   // an attack that starts couched sends the beat `couchedThrust` in place of `fire`, never both.
   if (cycle(f, cooldown, true, null)) {
+    delete f.own['baseThrust'];
     const couched = ready;
     beat(f, couched ? 'couchedThrust' : 'fire', r.pos);
     f.own['couched'] = couched;
@@ -69,7 +70,9 @@ function tick(f: Fire): void {
       f.own['couchHeading'] = couch.heading;
     }
   }
-  finishThrust(f, cooldown);
+  if (f.own['baseThrust']) {
+    if (!finishThrust({ ...f, sourceForm: 'base', evolved: false })) delete f.own['baseThrust'];
+  } else finishThrust(f, cooldown);
 }
 
 /** Advance only the committed thrust, never the couch clock or a fresh cast. */
