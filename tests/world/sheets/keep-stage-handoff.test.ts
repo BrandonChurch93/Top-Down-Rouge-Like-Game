@@ -144,5 +144,8 @@ it('resumes at Vane without waiting for the defeated Ogre, retaining the standar
   state.fightsDone = [];
   expect(await door.enter(level, undefined, state)).toBe(true);
   expect(frame(vane)).toBeNull();
+  expect(draw('enemy_la1_skull_banner_warchief', 'part', 'stand')).toContain('first-la1/' + standard);
+  await vi.dynamicImportSettled();
+  expect(frame(standard)).not.toBeNull();
   expect(draw('enemy_la1_skull_banner_warchief', 'part', 'stand').some(k => k.startsWith('body-la1-warchief-standard/stand-'))).toBe(true);
 });

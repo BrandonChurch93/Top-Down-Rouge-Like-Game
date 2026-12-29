@@ -29,7 +29,7 @@ import { ticksOf } from '../sim/contract/ticks';
 import { ASSETS, EARNED_MOUNTS, FIELD_ANIMATIONS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, omitWallRuns, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import {
   installBig, BADGER_PART, CAPTAIN_PART, FOX_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART,
-  HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART,
+  HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, STANDARD_PART, WARCHIEF_PART,
 } from './bodies/big/index';
 import { VANE_PART, vaneGuard } from './bodies/lord';
 import { installBodies, keepEliteFallback } from './bodies/index';
@@ -43,6 +43,7 @@ import { keepHoundFallback } from './bodies/keep-hound';
 import { keepHoundmasterFallback } from './bodies/keep-houndmaster';
 import { keepOgreFallback } from './bodies/keep-ogre';
 import { keepQuarrelmasterFallback } from './bodies/keep-quarrelmaster';
+import { keepStandardFallback } from './bodies/keep-standard';
 import { keepWarchiefFallback } from './bodies/keep-warchief';
 import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
@@ -115,6 +116,7 @@ export const lookFor: LookFor = (kind, look, form) => {
   // either prevent sight() from requesting the enemy's dedicated sheets.
   if (found === null && kind === 'enemy') {
     if (look.startsWith('enemy_la1_')) {
+      if (form === 'part') return keepStandardFallback(look, form);
       if (form === 'namedElite') return keepCaptainFallback(look, form) ?? keepHoundmasterFallback(look, form);
       if (form === 'boss') return keepOgreFallback(look, form) ?? keepQuarrelmasterFallback(look, form)
         ?? keepFoxFallback(look, form) ?? keepBadgerFallback(look, form)
@@ -173,7 +175,7 @@ const COMMAND_BODIES = new Set<string>([
   HOUNDMASTER_PART, QUARRELMASTER_PART, FOX_PART, BADGER_PART, battlement.part, WARCHIEF_PART,
 ]);
 // These bodies can fight on a compact sheet or their regular's animation.
-// The destructible standard is a separate target and remains required.
+// The destructible standard is a separate target from the carried banner.
 const BACKED_KEEP = new Set([
   ...COMMAND_BODIES, CAPTAIN_PART, OGRE_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART,
   'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite',
@@ -196,12 +198,23 @@ const FIELD_POSES = new Set(['field-tough', 'field-veteran', 'field-dread', 'lor
 function retryOnField(here: Standing, group: string): boolean {
   return FIELD_POSES.has(group) || here.groups.get(group)?.some(l => l.kind === 'enemy' && l.form === 'giant') === true;
 }
-function liveKeep(level: string, group: string): boolean {
-  // Vane's level keeps its own two-stage load and release order.
-  return level === 'LA1.1' ? LATER_KEEP.includes(group) : /^LA1\.[2-9]$/.test(level) && BACKED_KEEP.has(group);
+function firstCuts(json: PackJson, group: string, keys: readonly string[]): boolean {
+  return keys.every(key => {
+    const frame = json.frames[`first-la1/${group}/${key}`];
+    const sheet = frame && json.sheets[frame.sheet];
+    return !!sheet && sheet.group === undefined;
+  });
 }
-function openingGroups(level: string, groups: string[] | null): string[] | null {
-  return groups?.filter(g => !liveKeep(level, g)) ?? null;
+function hasStandard(json: PackJson): boolean {
+  return firstCuts(json, STANDARD_PART, ['stand-1', 'dreadstand-1', 'lie-1', 'dreadlie-1']);
+}
+function liveKeep(json: PackJson, level: string, group: string): boolean {
+  // Vane's level keeps its own two-stage load and release order.
+  return level === 'LA1.1' ? LATER_KEEP.includes(group) : /^LA1\.[2-9]$/.test(level) &&
+    (BACKED_KEEP.has(group) || (group === STANDARD_PART && hasStandard(json)));
+}
+function openingGroups(json: PackJson, level: string, groups: string[] | null): string[] | null {
+  return groups?.filter(g => !liveKeep(json, level, g)) ?? null;
 }
 function streamKeep(here: Standing, level: string, groups: readonly string[], fresh = false): void {
   if (here.loaded.json.pack !== 'la1' || typeof here.loaded.has !== 'function') return;
@@ -210,7 +223,7 @@ function streamKeep(here: Standing, level: string, groups: readonly string[], fr
   };
   if (groups.some(g => COMMAND_BODIES.has(g))) request(KEEP_COMMAND);
   // Only the new-save lesson waits until the first step, then streams in order.
-  if (!fresh) for (const group of groups) if (liveKeep(level, group)) request(group);
+  if (!fresh) for (const group of groups) if (liveKeep(here.loaded.json, level, group)) request(group);
 }
 /** The painters named for a pack by code, whether the pack stands or not. */
 const waiting = new Map<string, Line[]>();
@@ -553,6 +566,7 @@ function fetchGroup(pack: string, here: Standing, group: string): void {
 function backgroundEarly(json: PackJson, plan: Stages, after: boolean, group: string): boolean {
   if (json.pack !== 'la1' || !plan.early.includes(group)) return false;
   if (after) return true;
+  if (group === STANDARD_PART) return hasStandard(json);
   if (group === WARCHIEF_PART)
     return !!json.groups?.[KEEP_COMMAND] && !!json.frames['command-la1/' + group + '/rest-1'];
   return group === OGRE_PART && !!json.frames['first-la1/' + group + '/rest-1'];
@@ -794,7 +808,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       const all = groupsOf(json, level, shown);
       selected = all;
       const plan = staged = planOf(json);
-      if (all === null || plan === null) return openingGroups(level, all);
+      if (all === null || plan === null) return openingGroups(json, level, all);
       const out = after(plan) ? plan.early : plan.late;
       selected = all.filter((g) => !out.includes(g));
       return selected.filter(g => !backgroundEarly(json, plan, after(plan), g));
@@ -1400,7 +1414,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       const here = standing.get(pack);
       const next = levelAfter(level);
       if (!here || next === null || typeof here.loaded.has !== 'function') return;
-      const want = openingGroups(next, groupsOf(here.loaded.json, next));
+      const want = openingGroups(here.loaded.json, next, groupsOf(here.loaded.json, next));
       if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g) && !(here.opening && LATER_KEEP.includes(g))), base, fetched);
     },
     coming: (level) => {
@@ -1449,12 +1463,12 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
         const opening = omitWallRuns(level);
         const controller = preloads.get(folder) ?? new AbortController();
         preloads.set(folder, controller);
-        warmPack(pack, (json) => { const groups = openingGroups(level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
+        warmPack(pack, (json) => { const groups = openingGroups(json, level, groupsOf(json, level, shown ?? null)); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists,
           !!import.meta.env?.LOCAL_PLAY && opening, opening, controller.signal);
         return;
       }
       if (typeof here.loaded.has !== 'function') return;
-      const want = openingGroups(level, groupsOf(here.loaded.json, level, shown ?? null));
+      const want = openingGroups(here.loaded.json, level, groupsOf(here.loaded.json, level, shown ?? null));
       if (want === null) return;
       const lacking = want.filter((g) => !here.loaded.has(g));
       warmed = mine;
