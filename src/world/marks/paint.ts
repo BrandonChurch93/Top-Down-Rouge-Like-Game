@@ -182,12 +182,13 @@ function laneCard(it: WorldItem): Card {
   // A lord's printed bolt rectangle ends at its vertices. Ordinary bolt
   // capsules have no half-length and keep their rounded caps.
   const lordBox = it.lordMark && it.mark === 'boltLine' && it.size2 > 0;
-  const square = lordBox || hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
+  const lastGate = it.card === 'V4' && it.mark === 'lane' && it.size2 > 0;
+  const square = lordBox || lastGate || hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
-  // R7 seals behind its moving stone. Keep the locked stop in every
-  // paint pass, but release the crossing behind the actual rear edge.
-  if (hingeLine(it) && it.form === 'live' && it.liveBox && !it.seen) {
+  // Vane's body trails the damaging head. Like R7's moving stone, keep
+  // the locked stop but release the crossing at the box's rear edge.
+  if ((lastGate || hingeLine(it)) && it.form === 'live' && it.liveBox && !it.seen) {
     const { x, y, hx, hy } = it.liveBox;
     const way = Math.atan2(hy, hx);
     const tip = Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2);
