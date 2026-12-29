@@ -44,6 +44,7 @@ import { BOX_CONTROL, CANCEL, CONTINUE, IMPORT, TITLE, importMoment, screens, ty
 import type { ImportView } from '../../src/ui/binders/import_save';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { composed, SEED, windowOf } from './helpers';
+import { shutDoor } from './stand-ins';
 
 /** The limit of a test of this file: it reads carried files and presses a few controls. */
 const TEST_MS = READS_FILES_MS;
@@ -98,6 +99,24 @@ function hand(core: Core, words: string): void {
 }
 
 describe('Import Save takes a code (GAME-PLAN-settings.md l.69; SCREENS-menus.md l.547)', () => {
+  it('warns at confirmation that blocked storage makes the replacement temporary and keeps no ride', async () => {
+    const { code, rich } = await richCode();
+    const saves = createSaves({ door: shutDoor(new Map()).door });
+    await saves.open();
+    const core = createCore({ window: windowOf('phoneUpright'), seed: SEED, saves });
+    core.act(GEAR);
+    core.act('menu.settings.group_save');
+    core.act(IMPORT_ROW);
+    core.paste(code);
+    core.act(CONTINUE);
+    const preview = composed(core);
+    expect(preview.controls.some(c => c.id === IMPORT && c.enabled)).toBe(true);
+    const warning = preview.items.find(item => item.kind === 'text' && /temporary/i.test(item.text));
+    expect(warning).toMatchObject({ text: expect.stringMatching(/replaces this profile.*no unfinished ride is kept/is) });
+    expect(view(core).facts?.gold).toBe(rich);
+    expect(saves.account().gold).not.toBe(rich);
+  }, TEST_MS);
+
   it('opens with an empty box and CONTINUE dim, and the save reads the code it wrote', async () => {
     const { code, rich } = await richCode();
     const { saves, core } = await atImport();
