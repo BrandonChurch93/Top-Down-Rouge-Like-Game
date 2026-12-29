@@ -5,7 +5,7 @@
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import { atan2 } from '../../core/math';
 import { proseNumber } from '../../data/index';
-import type { AnyShape, Json, JsonObject } from '../contract/index';
+import type { AnyShape, Json, JsonObject, Vec } from '../contract/index';
 import { ticksOf } from '../contract/index';
 import {
   animScale, beat, byNearThenOld, cycle, dist, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
@@ -196,11 +196,11 @@ export function chargeShieldReady(own: JsonObject, now: number): boolean {
   return ride >= 0 && now - ride >= ticksOf(num('f_unbroken_couch_s')) && now >= ownNumber(own, 'blockAt', now);
 }
 
-function block(f: Fire): boolean {
+function block(f: Fire, from?: Vec): boolean {
   if (!chargeShieldReady(f.own, f.now)) return false;
   f.own['blockAt'] = f.now + f.ctx.ticks(row(f, 'block_every_s'));
   // The beat `block` (game-plan/SOUND.md l.346, "While couched, the shield also blocks one enemy hit").
-  beat(f, 'block', f.state.rider.pos);
+  beat(f, 'block', f.state.rider.pos, undefined, from);
   return true;
 }
 

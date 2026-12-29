@@ -942,7 +942,7 @@ export class SceneModel {
    * The Unbroken Charge's block (kinds.ts, CHARGE_BLOCK): the tick of the rules' last beat `block` of the
    * fusion, by the marks' own count (stoodBefore), or -1; the rules' own tick of it, its slot and the slot's form.
    */
-  private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
+  private chargeBlock = { born: -1, tick: -1, slot: 0, form: '', angle: 0 };
   /**
    * Impacts without a hit shape: shatters, lightning jumps/returns and blocked hits share a bounded
    * list. Keep the tick by the marks' own count (stoodBefore), the rules' own tick of it, its place, its
@@ -3113,6 +3113,9 @@ export class SceneModel {
         if (e.weapon === WING_LOOK) { this.wing.fired = e.tick; break; }
         if (e.weapon !== CHARGE_LOOK || e.beat !== CHARGE_BLOCK) break;
         const b = this.chargeBlock;
+        // Lock the flash to the incoming hit, even if he turns during its fade.
+        b.angle = e.from && (e.from.x !== e.pos.x || e.from.y !== e.pos.y)
+          ? Math.atan2(e.from.y - e.pos.y, e.from.x - e.pos.x) : aimAngle(state);
         b.born = e.tick + this.stoodBefore;
         b.tick = e.tick;
         b.slot = e.slot;
@@ -7542,8 +7545,7 @@ export class SceneModel {
       it.shape = CHARGE_SHIELD_SHAPE;
       it.state = blocking ? CHARGE_BLOCK : CHARGE_ARMED;
       it.stateSince = blocking ? block.tick : now;
-      // The way his forward weapons go, of any angle (aim.ts): the Charge's lanes lie on it, and so its block.
-      it.angle = aimAngle(state);
+      it.angle = blocking ? block.angle : aimAngle(state);
       it.facing = 1;
       it.t = blocking ? clamp01((blockAge + a) / this.life.spark) : 0;
     }
