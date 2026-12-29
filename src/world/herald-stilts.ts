@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { WARLORD_KEY, warlordOwn } from '../sim/boss/warlord';
 import { BETWEEN_THE_STILTS_KEY, stiltsOwn } from '../sim/boss/warlord-la7';
 import type { BossFight } from '../sim/contract/index';
@@ -20,6 +20,36 @@ export function heraldStilts(fight: BossFight | null | undefined) {
 
 const INK = 0x201925;
 const BONE = 0xeadbbc;
+
+// Both 147 × 320 paintings (including Dread) have fixed feet. Keep
+// the tabard and horn bend, but steer each shin to its own planted tip.
+export function plantHerald(feet: NonNullable<WorldItem['plantedStilts']>, key: string,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): PictureBend {
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const local = (px: number, py: number) => ({
+    u: .5 + ((px - x) * c + (py - y) * s) / w,
+    v: 1 + ((py - y) * c - (px - x) * s) / h,
+  });
+  const a = local(feet.x0, feet.y0), b = local(feet.x1, feet.y1);
+  const [left, right] = a.u < b.u ? [a, b] : [b, a];
+  const standing = key.endsWith('_herald');
+  const l = (standing ? 36 : 4) / 147, r = (standing ? 91 : 122) / 147;
+  const lv = (standing ? 318 : 317) / 320, rv = (standing ? 293 : 318) / 320;
+  const pose = bend ?? { dx: 0, dy: 0, from: 0, to: 0 };
+  const points = [];
+  // The centre seam runs through transparent space between the legs.
+  const hinges = [1 + pose.to / h, 1 + pose.from / h].filter(v => v > 0 && v < .77).sort((a, b) => a - b);
+  for (const v of [0, ...hinges, .77, lv, 1]) {
+    for (const u of [0, l, .35, .53, r, 1]) {
+      const first = u <= .35;
+      const foot = first ? left : right, tip = first ? lv : rv;
+      const row = v === lv ? tip : v;
+      const weight = Math.max(0, Math.min(1, (row - .77) / (tip - .77)));
+      points.push({ u, v: row, du: weight * (foot.u - (first ? l : r)), dv: weight * (foot.v - tip) });
+    }
+  }
+  return { ...pose, pins: { columns: 6, points } };
+}
 
 export function paintHeraldStilts(it: WorldItem, sink: WorldSink): void {
   if (it.kind !== 'prop' || it.look !== HERALD_STILTS) return;

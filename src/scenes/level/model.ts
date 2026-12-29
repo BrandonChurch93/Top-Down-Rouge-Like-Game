@@ -4506,6 +4506,7 @@ export class SceneModel {
     it.cutLoose = undefined;
     it.groove = undefined;
     it.thornTie = undefined;
+    it.plantedStilts = undefined;
     it.rackVent = undefined;
     it.armourBreak = undefined;
     it.khanDisc = undefined;
@@ -6211,6 +6212,7 @@ export class SceneModel {
       if (fight?.enemyId === e.id && fight.own[BETWEEN_THE_STILTS_KEY]) {
         const legs = heraldStilts(fight);
         if (legs) {
+          it.plantedStilts = legs;
           const { x0, y0, x1, y1 } = legs;
           const arch = this.item('prop', -1, x0, y0, Math.hypot(x1 - x0, y1 - y0));
           arch.look = HERALD_STILTS;
