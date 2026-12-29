@@ -159,6 +159,17 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
+// The diagonal ice slab ends just .38 L below its pivot. Bank the
+// remaining solid snow with the pass's own rubble, under the marks.
+function frostpeakFoot({ x, y, size: r }: WorldItem, sink: WorldSink): void {
+  const stone = 'props-la5/small';
+  if (!frameInfo(stone)) return;
+  shadowOf(sink, x, y + .52*r, 1.58*r, 1);
+  sink.picture(stone, x - .4*r, y + .41*r, -1.03*r, .59*r, .36, 0xc9daed, 1, .5, .5);
+  sink.picture(stone, x + .33*r, y + .39*r, 1.18*r, .72*r, -.35, 0xe0ecff, 1, .5, .5);
+  sink.picture(stone, x - .06*r, y + .65*r, 1.12*r, .68*r, .08, WHITE, 1, .5, .5);
+}
+
 /** The contact shadow and grounded roots, only where the pack holds the stone. */
 function footOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
@@ -170,6 +181,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
     if (row.frame === 'props-la2/medium' && item.clearedAt === undefined) wealdStoneFoot(item, sink);
+    if (row.frame === 'props-la5/medium' && item.clearedAt === undefined) frostpeakFoot(item, sink);
   };
 }
 
