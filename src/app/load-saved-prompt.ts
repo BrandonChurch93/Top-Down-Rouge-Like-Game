@@ -6,6 +6,7 @@ import { PadReader } from './inputs/gamepad';
 export function loadSavedPrompt() {
   let dismiss: (() => void) | undefined;
   let origin: string | undefined;
+  let device: Pick<Gamepad, 'index' | 'id'> | undefined;
   let poll: ((pad: Gamepad | null | undefined, bindings: Bindings) => void) | undefined;
 
   function ask(screen: string): Promise<boolean> {
@@ -42,7 +43,7 @@ export function loadSavedPrompt() {
       actions.append(cancel, load);
       dialog.append(style, note, actions);
       function finish(confirmed: boolean) {
-        origin = dismiss = poll = undefined;
+        device = origin = dismiss = poll = undefined;
         dialog.close();
         dialog.remove();
         resolve(confirmed);
@@ -59,11 +60,13 @@ export function loadSavedPrompt() {
         else if (e.repeat) e.preventDefault();
       };
       const reader = new PadReader();
-      let device: string | undefined;
       poll = (pad, bindings) => {
-        const id = pad ? pad.index + ':' + pad.id : undefined;
-        if (id !== device) reader.forget();
-        device = id;
+        if (device?.index !== pad?.index || device?.id !== pad?.id) {
+          // Only a loss or replacement should move an existing keyboard selection.
+          if (device) cancel.focus();
+          reader.forget();
+          device = pad ? { index: pad.index, id: pad.id } : undefined;
+        }
         if (!pad) return;
         const { intents } = reader.read(pad, false, false, bindings);
         const move = intents.find(i => i.kind === 'focus');
@@ -77,6 +80,8 @@ export function loadSavedPrompt() {
     });
   }
   return { ask, active: () => !!dismiss, cancel: () => dismiss?.(),
+    // A matching arrival also breaks continuity, even with no empty poll between pads.
+    disconnect: (pad: Gamepad) => { if (device?.index === pad.index) poll?.(undefined, {}); },
     checkScreen: (screen: string) => { if (screen !== origin) dismiss?.(); },
     poll: (pad: Gamepad | null | undefined, bindings: Bindings) => poll?.(pad, bindings) };
 }
