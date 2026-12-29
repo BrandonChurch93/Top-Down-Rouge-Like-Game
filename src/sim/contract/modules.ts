@@ -103,7 +103,7 @@ export type HitKind = 'direct' | 'area' | 'status';
 /** A hit of a weapon on an enemy. */
 export interface EnemyHit {
   enemyId: number;
-  /** Flight bearing in radians for Winter and Wild Hunt impact sparks. */
+  /** Impact spark bearing in radians for projectiles and snare snaps. */
   arrowWay?: number;
   /** The damage after the build's stat order; the enemies and the boss apply what is theirs (an open boss). */
   amount: number;

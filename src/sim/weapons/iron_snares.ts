@@ -6,7 +6,7 @@
 // Area scales the snap radius and the Maw's ring and jaws; Duration lengthens the armed life; attack speed
 // shortens the cooldown; Projectile count, Projectile speed and pierce do nothing; a crit rolls for each
 // foe of each snap or bite. Snares stay on the ground.
-import { cos, sin } from '../../core/math';
+import { atan2, cos, sin } from '../../core/math';
 import type { Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addBleed, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, nameOf, num,
@@ -129,7 +129,10 @@ function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
   for (const e of foes(f.state).filter((b) => !s.hit.includes(b.id) && inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     s.hit.push(e.id);
     // For a guard: a burst (l.605), an area hit from the snare's place.
-    const result = hit(f, e, damage, { from: at, area: true });
+    // Throw the hit sparks out from the sprung iron, not from the departing rider.
+    const arrowWay = f.id === 'iron_snares' && (e.pos.x !== at.x || e.pos.y !== at.y)
+      ? atan2(e.pos.y - at.y, e.pos.x - at.x) : undefined;
+    const result = hit(f, e, damage, { from: at, area: true, arrowWay });
     // "a boss springs a snare like any foe and takes full damage; root becomes a short slow" (l.626): the frame's root.
     root(f, e, row(f, 'root_s'));
     if (bleedS > 0) addBleed(f, e, result.basis, bleedS, num('w_snares_bleed_stacks_per_hit'));
