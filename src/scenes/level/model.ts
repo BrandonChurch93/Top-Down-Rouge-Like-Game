@@ -2503,6 +2503,7 @@ export class SceneModel {
 
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.
+    let releaseGrip: ReturnType<typeof hatchetGrip>;
     for (const sh of state.shapes ?? NO_SHAPES) {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
@@ -2583,6 +2584,35 @@ export class SceneModel {
         // A barrier can remove that arrow before the release pose has settled.
         if (sh.weapon === 'longbow' && sh.form === 'evolved' && sh.from === now && this.bowRelease?.tick !== now) {
           this.bowRelease = { tick: now, angle: it.angle };
+        }
+        // The first displayed frame may be several steps into the volley.
+        // Take the release pose and the original clear lane before either moves.
+        if (sh.from === now && !seen.bow && state.meta.start.loadout.starter === 'longbow') {
+          if (!releaseGrip) {
+            const pose = blankItem();
+            pose.starterId = 'longbow';
+            pose.mountId = state.meta.start.loadout.mount;
+            pose.bowShot = mountedBowShot(state, 0, this.bowRelease);
+            this.riderMotion(pose, state);
+            releaseGrip = hatchetGrip(pose, now);
+          }
+          const grip = releaseGrip;
+          if (grip) {
+            const { x: x0, y: y0 } = state.rider.pos;
+            const step = Math.hypot(seen.dx, seen.dy);
+            const ux = Math.cos(it.angle), uy = Math.sin(it.angle);
+            // Only bodies on this shaft's lane shorten its lift. Even a
+            // point-blank arrow can go from glove to impact in one step.
+            let span = 2.4;
+            for (const foe of aimable(state)) {
+              const dx = foe.pos.x - x0, dy = foe.pos.y - y0;
+              const along = dx * ux + dy * uy, across = dx * uy - dy * ux;
+              const radius = foe.hurtRadius + it.size;
+              if (along < -radius || Math.abs(across) > radius) continue;
+              span = Math.min(span, along - Math.sqrt(radius * radius - across * across));
+            }
+            seen.bow = { ...grip, span: Math.max(step, span), x0, y0 };
+          }
         }
       } else if (follows) {
         seen.dx = it.x - px;
@@ -6419,15 +6449,8 @@ export class SceneModel {
     }
     // The mount's mutation, a word a line (kit/REQUESTS.md R120; mount-look.ts).
     r.look = this.mountLook.of(state.build.mutation);
-    r.facing = rider.facing;
+    this.riderMotion(r, state);
     r.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
-    // His moments (R9): how fast the rules move him, his last hit and the way it threw him, his last turn.
-    r.speed = Math.hypot(rider.vel.x, rider.vel.y);
-    if (this.riderHitAt >= 0) {
-      r.hitAt = this.riderHitAt;
-      r.angle = this.riderHitAngle;
-      r.endAt = this.riderHitSafeUntil;
-    }
     // His last wing sweep (kinds.ts, DrawItem.sweepAt; the lead's row of Dec 7, 2026, 5:29 AM MT, (2)): its
     // tick, earlier by what the world has stood since, as its light's ticks are (shapes).
     if (this.wing.tick >= 0) r.sweepAt = this.wing.tick - this.wingOff(this.stoodBefore + this.stoodFor(state));
@@ -6452,19 +6475,6 @@ export class SceneModel {
       r.state = word;
       if (this.riderRoseAt >= 0) r.stateSince = this.riderRoseAt;
       r.until = rider.reviveSafetyUntil;
-    }
-    // The player's option, said to his painter (R63): while Reduce Motion is on, in every picture, so that
-    // the hurt's outline holds one strength and the jolt is the setting's own; the scene draws neither.
-    if (this.reduceMotion) r.flags |= FLAG.reduceMotion;
-    // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
-    // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
-    if (this.riderTurnedAt >= 0 && !this.reduceMotion) {
-      r.since = this.riderTurnedAt;
-      // The turn before it (R22): a painter takes a turn begun inside an unfinished flip up where that
-      // flip stood. `since - sinceBefore` is how long the facing before this one had lasted.
-      if (this.riderTurnedBefore >= 0) r.sinceBefore = this.riderTurnedBefore;
-      // And where a whole flip to this facing would have begun, whatever turns came before (turnFrom).
-      r.turnFrom = this.riderTurnFrom;
     }
     // Where a whole swing of his wings to his gait would have begun (gaitFrom): the scene's own count less
     // all the world has stood, so it is the world's tick of it, earlier by what the world stood since. Under
@@ -6627,25 +6637,6 @@ export class SceneModel {
         // the shaft must not follow the mount when the rider turns away.
         const seen = this.shapesSeen.get(shot.id);
         if (!seen) continue;
-        if (!seen.bow && shot.stateSince === now) {
-          const grip = hatchetGrip(r, now);
-          if (grip) {
-            const { x: x0, y: y0 } = state.rider.pos;
-            const step = Math.hypot(seen.dx, seen.dy);
-            const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
-            // Only bodies on this shaft's lane shorten its lift. Even a
-            // point-blank arrow can go from glove to impact in one step.
-            let span = 2.4;
-            for (const foe of aimable(state)) {
-              const dx = foe.pos.x - x0, dy = foe.pos.y - y0;
-              const along = dx * ux + dy * uy, across = dx * uy - dy * ux;
-              const radius = foe.hurtRadius + shot.size;
-              if (along < -radius || Math.abs(across) > radius) continue;
-              span = Math.min(span, along - Math.sqrt(radius * radius - across * across));
-            }
-            seen.bow = { ...grip, span: Math.max(step, span), x0, y0 };
-          }
-        }
         if (seen.bow) {
           const { x, y, x0, y0, span } = seen.bow;
           const share = span > 0 ? 1 - Math.hypot(shot.x2 - x0, shot.y2 - y0) / span : 0;
@@ -6961,6 +6952,31 @@ export class SceneModel {
     this.thinUnder(cam);
 
     return this.out;
+  }
+
+  private riderMotion(r: DrawItem, state: State): void {
+    const rider = state.rider;
+    r.facing = rider.facing;
+    // His moments (R9): how fast the rules move him, his last hit and the way it threw him, his last turn.
+    r.speed = Math.hypot(rider.vel.x, rider.vel.y);
+    if (this.riderHitAt >= 0) {
+      r.hitAt = this.riderHitAt;
+      r.angle = this.riderHitAngle;
+      r.endAt = this.riderHitSafeUntil;
+    }
+    // The player's option, said to his painter (R63): while Reduce Motion is on, in every picture, so that
+    // the hurt's outline holds one strength and the jolt is the setting's own; the scene draws neither.
+    if (this.reduceMotion) r.flags |= FLAG.reduceMotion;
+    // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
+    // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
+    if (this.riderTurnedAt >= 0 && !this.reduceMotion) {
+      r.since = this.riderTurnedAt;
+      // The turn before it (R22): a painter takes a turn begun inside an unfinished flip up where that
+      // flip stood. `since - sinceBefore` is how long the facing before this one had lasted.
+      if (this.riderTurnedBefore >= 0) r.sinceBefore = this.riderTurnedBefore;
+      // And where a whole flip to this facing would have begun, whatever turns came before (turnFrom).
+      r.turnFrom = this.riderTurnFrom;
+    }
   }
 
   /**
