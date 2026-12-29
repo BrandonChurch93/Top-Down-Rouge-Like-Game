@@ -59,6 +59,37 @@ function giantHook(state: string, t: number, angle: number, w: number, h: number
     from: -20*h/164, to: -55*h/164, pins: { columns: 6, points } };
 }
 
+// Standing EN20-1: x, spine and cutting edge. Close the shirt behind
+// the blade, then lay the same steel over it, turning about the fist.
+const cleaver = [
+  [0, 94, 94], [49, 94, 94], [60, 89, 99], [84, 87, 103],
+  [112, 83, 102], [134, 77, 101], [162, 72, 99], [181, 63, 110], [192, 62, 110],
+] as const;
+
+const cleaverMesh = Array.from({ length: 9 }, (_, row) =>
+  cleaver.map(([x, top, bottom]) => {
+    const y = [0, 38, top, bottom, 144, 164, top, 94, bottom][row]!;
+    const seam = row === 2 || row === 3;
+    return { u: x/192, v: y/164, blade: row >= 6, close: seam ? ((top + bottom)/2 - y)/164 : 0 };
+  })).flat();
+
+function regularHook(state: string, t: number, angle: number, w: number, h: number, rot: number): PictureBend {
+  const load = ease(t * 1.6), settle = 1 - load;
+  const aim = Math.atan2(Math.sin(angle - rot), Math.sign(w) * Math.cos(angle - rot));
+  const turn = state === 'tell' ? .42 * load : state === 'strike'
+    ? aim + .31 - .62 * ease(t) : (aim - .31) * settle;
+  const drive = state === 'tell' ? -.105 * load : state === 'strike'
+    ? .054 + .083 * Math.sin(Math.PI*t) : .054 * settle;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const points = cleaverMesh.map(({ u, v, blade, close }) => {
+    if (!blade) return { u, v, du: 0, dv: close };
+    const dx = (u-49/192)*Math.abs(w), dy = (v-94/164)*h;
+    return { u, v, du: ((c-1)*dx - s*dy)/Math.abs(w), dv: (s*dx + (c-1)*dy)/h };
+  });
+  return { dx: Math.abs(w)*drive*Math.cos(angle), dy: Math.abs(w)*drive*Math.sin(angle),
+    from: -20*h/164, to: -54*h/164, pins: { columns: cleaver.length, points } };
+}
+
 export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look === 'enemy_la6_giant_hellhound' && key === 'field-la6/enemy_la6_hellhound')
@@ -78,6 +109,9 @@ export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return giantHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
   }
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
+  if (item.form === 'regular' && key === 'field-la6/enemy_la6_ash_thrall' && !dog &&
+      item.pale === undefined && w && h)
+    return regularHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
   // A stopped rush enters recovery immediately. The field may retain the
   // strike cut for its release, but that must never restart the jaw snap.
   const base = '/' + item.look;
