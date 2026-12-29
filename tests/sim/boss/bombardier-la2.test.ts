@@ -387,10 +387,10 @@ describe('Can do (l.88): the rolling ball into a live cloud earns the opening in
     const reached = until(f, () => cloud.phase === 'spent', 'the cloud taken up');
     expect(reached).toBeGreaterThan(0);
     expect(bloomOwn(f.fight).earned).toBe(true);
-    // The front of the ball on that tick is at the cloud's near rim, by its own half width at most.
+    // The painted front just reached the near rim; the previous tick was clear.
     const front = roll.length * Math.min(1, (f.state.clock.tick - roll.liveAt + 1) / (roll.endAt - roll.liveAt));
-    expect(front).toBeGreaterThanOrEqual(along - r - f.kit.roll.wideL / 2);
-    expect(front - roll.length / (roll.endAt - roll.liveAt)).toBeLessThan(along - r - f.kit.roll.wideL / 2 + NEAR);
+    expect(front).toBeGreaterThanOrEqual(along - r - NEAR);
+    expect(front - roll.length / (roll.endAt - roll.liveAt)).toBeLessThan(along - r + NEAR);
     expect(f.state.clock.tick).toBeLessThan(roll.endAt);
   });
 

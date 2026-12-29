@@ -32,12 +32,13 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
-import type { BossFight, Enemy, Hazard, Json, State, Vec } from '../contract/index';
+import type { BossFight, Enemy, Hazard, Json, State } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { BombardierSeams } from './bombardier';
-import { laySignOwn, signOwn, spend } from './role';
+import { laySignOwn, leadingBand, signOwn, spend } from './role';
+import { inShape } from './lords/geometry';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -65,15 +66,6 @@ export function bloomOwn(fight: BossFight): BloomOwn {
 export function bloomClouds(state: State, body: Enemy): Hazard[] {
   const tick = state.clock.tick;
   return state.hazards.filter((h) => h.owner === 'boss' && h.ownerId === body.id && h.attack === BACKDRAFT_BLOOM && h.phase !== 'spent' && tick < h.endAt);
-}
-
-/** How far a place lies from a stretch between two places. */
-function fromStretch(p: Vec, a: Vec, b: Vec): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const long = dx * dx + dy * dy;
-  const t = long > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / long)) : 0;
-  return hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t));
 }
 
 /** Backdraft Bloom, for the Bombardier's role: `bombardier(frame, [backdraftBloom()])`. */
@@ -170,13 +162,11 @@ export function backdraftBloom(): Signature<BombardierSeams> {
         if (roll.id < 0 || tick < roll.liveAt || tick >= roll.endAt || roll.length <= 0) return;
         const kit = bombardierKit(ctx.data, LAND).roll;
         const front = roll.length * Math.min(1, (tick - roll.liveAt + 1) / Math.max(1, roll.endAt - roll.liveAt));
-        const back = Math.max(0, front - Math.min(kit.leadingL, roll.length));
-        const ux = (roll.x1 - roll.x0) / roll.length;
-        const uy = (roll.y1 - roll.y0) / roll.length;
-        const lead = { x: roll.x0 + ux * front, y: roll.y0 + uy * front };
-        const rear = { x: roll.x0 + ux * back, y: roll.y0 + uy * back };
+        // This runs before clocks updates the hazard. Use its same wall-clipped
+        // band for this tick, without an extra round cap ahead of the puffball.
+        const band = leadingBand(roll, kit.wideL, Math.min(kit.leadingL, roll.length), front);
         for (const cloud of clouds) {
-          if (cloud.shape.kind !== 'circle' || fromStretch(cloud.shape, rear, lead) > cloud.shape.r + kit.wideL / 2) continue;
+          if (cloud.shape.kind !== 'circle' || !inShape(band, cloud.shape, cloud.shape.r)) continue;
           spend(state, cloud.id);
           bloomOwn(fight).earned = true;
         }
