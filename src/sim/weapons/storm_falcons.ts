@@ -9,7 +9,7 @@
 // pierce do nothing; a crit rolls for each foe of each dive.
 import { cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
-import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
+import type { Enemy, Json, JsonObject, Slot, Tick, Vec } from '../contract/index';
 import {
   addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, flash, foes, hit, inCircle, isBig, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, TURN,
@@ -32,6 +32,7 @@ interface Dive extends JsonObject {
   /** The foes this dive has hit. */
   taken: number[];
   /** Taken when the dive starts (BALANCE-build.md l.30, "hit, speed and shape values snapshot at launch"). */
+  form: Slot['form'];
   damage: number; gain: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added the falcon, and its round. */
   share: number; extra: boolean; round: number;
@@ -189,10 +190,17 @@ export function finishFalcons(f: Fire): Dive[] {
   return kept;
 }
 
-function resolveDives(f: Fire, dives: Dive[], quiver: [number, number][], struck?: Flock['struck']): Dive[] {
-  const kept = dives.filter((d) => advance(f, d, quiver, struck));
+// Collect may change the flock while a Falcon is still aloft. Its landing
+// and picture must agree with the hit it took at launch, not promise a bolt.
+function launched(f: Fire, d: Dive): Fire {
+  return d.form && d.form !== (f.sourceForm ?? f.slot.form) ? { ...f, sourceForm: d.form } : f;
+}
+
+function resolveDives(flock: Fire, dives: Dive[], quiver: [number, number][], struck?: Flock['struck']): Dive[] {
+  const kept = dives.filter((d) => advance(launched(flock, d), d, quiver, struck));
   // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
   for (const d of kept) {
+    const f = launched(flock, d);
     // WHAT A TURN IS FOR A DIVE (the lead's working pick of Dec 7, 2026, 9:40 AM MT, his pick for the glaive
     // of 8:42 AM MT read on the dive; BALANCE-weapons.md l.137, "flies to the target", names no trace): a dive
     // has NO turn. It flies toward its foe's place of each tick, and the bends of its way toward a foe that
@@ -278,7 +286,7 @@ export function flock(f: Fire, spec: Flock, incoming: readonly Dive[] = []): voi
     // Quiver added calls no lightning, as a bolt Quiver adds to the Doom Bell does not chain. To undo: the `!extra` of `bolts`.
     const bolts = spec.bolt > 0 && !extra;
     dives.push({
-      falcon: k, count, x: f.state.rider.pos.x, y: f.state.rider.pos.y, target: target.id, tx: target.pos.x, ty: target.pos.y,
+      form: f.slot.form, falcon: k, count, x: f.state.rider.pos.x, y: f.state.rider.pos.y, target: target.id, tx: target.pos.x, ty: target.pos.y,
       flyAt: f.now + f.ctx.ticks(num('w_falcons_windup_s') * scale), live: f.ctx.ticks(num('w_falcons_hit_s') * scale),
       until: -1, fromX: 0, fromY: 0, taken: [],
       damage: spec.damage, gain: f.d.damageMult, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
