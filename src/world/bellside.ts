@@ -1,6 +1,8 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { BossFight } from '../sim/contract/index';
 import type { SinkholeOwn } from '../sim/boss/breaker-la3';
+import type { PictureSink } from '../scenes/level/table';
+import { frameInfo } from './sheets/pack';
 
 type Lip = Pick<SinkholeOwn, 'x' | 'y' | 'r' | 'lip' | 'half'> & { state: 'preview' | 'ready' | 'caught' };
 
@@ -37,9 +39,31 @@ export function sinkholeEdge(item: WorldItem, sink: WorldSink, alpha: number): v
   rim(wall.x, wall.y, wall.r, a + Math.PI, inside(wall.r, d, r));
 }
 
-export function paintBellside(item: WorldItem, sink: WorldSink): void {
+type BankSink = WorldSink & Pick<PictureSink, 'part'>;
+
+// Seat the Colossus's bronze mouth on the solid side. The open arc and
+// rider approach stay clear, even when the tips close over the catch.
+function bankBell(item: WorldItem, sink: BankSink): void {
+  const key = 'field-la3/enemy_la3_drowned_colossus_strike';
+  const art = sink.part && frameInfo(key);
+  if (!sink.part || !art || art.w !== 281 || art.h !== 320) return;
+  const scale = .56 / 70, hw = 35 * scale, hh = 23 * scale;
+  const pad = Math.hypot(hw, hh), d = item.size - hh - .06;
+  if (d * Math.sin(item.arc) < pad || Math.hypot(d + hh, hw) >= item.size) return;
+  const x = item.x + d * Math.cos(item.angle), y = item.y + d * Math.sin(item.angle);
+  const wall = item.paintCut?.ring;
+  if (wall && Math.hypot(x - wall.x, y - wall.y) + pad > wall.r) return;
+  for (const box of [sink.riderBox?.(), sink.laidBox?.(item.id)]) {
+    if (box && x + pad >= box.x0 && x - pad <= box.x1 && y + pad >= box.y0 && y - pad <= box.y1) return;
+  }
+  sink.part(key, x, y, art.w * scale, art.h * scale, item.angle - Math.PI / 2,
+    0xffffff, 1, 218 / art.w, 263 / art.h, false, x - hw, y - hh, x + hw, y + hh);
+}
+
+export function paintBellside(item: WorldItem, sink: BankSink): void {
   const { x, y, size: r, angle: mid, arc: half, state } = item;
   const ink = 0x1a292a;
+  if (state === 'ready' || state === 'caught') bankBell(item, sink);
   // Keep the Heavy mark and solid footprint untouched. The preview dashes
   // run only around the remainder, leaving the chosen lip uninterrupted.
   if (state === 'preview') {

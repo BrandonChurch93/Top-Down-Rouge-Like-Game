@@ -1,4 +1,5 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
+import { frameInfo } from './sheets/pack';
 import { budsOf, trampleOwn, TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import type { BossFight } from '../sim/contract/index';
 import { FLAG } from './sheets/words';
@@ -15,6 +16,21 @@ export function sporeBuds(fight: BossFight | null | undefined, tick: number): ty
 
 const INK = 0x221921;
 const PLUM = 0xc1aabd;
+const duchess = 'field-la7/enemy_la7_spore_duchess';
+// Trace only the ochre cap held above her glove. The tapered rows
+// exclude the fingers and stem and keep the bright folded gills.
+const bonnet: PictureBend = {
+  from: 0, to: 0, dx: 0, dy: 0,
+  pins: { columns: 2, points: [
+    [69, 251, 254, .03, .12], [71, 248, 257, .16, .46],
+    [74, 245, 260, .38, .79], [76, 244, 261, .57, 1],
+    [78, 243, 260, .74, .94], [79, 244, 257, .87, .72],
+    [80, 245, 251, .98, .35],
+  ].flatMap(([row, left, right, height, width]) => [left, right].map((column, i) => {
+    const u = column! / 265, v = row! / 320;
+    return { u, v, du: .5 + (i - .5) * width! - u, dv: height! - v };
+  })) },
+};
 export type BudPuff = {
   owner: number; at: number; x: number; y: number; r: number;
   state: 'crushed' | 'withered' | 'bloom';
@@ -103,10 +119,16 @@ export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
   sink.add('disc', x, y + .2 * s, 1.1 * s, .47 * s, 0, INK, .62);
   sink.add('disc', x, y + .04 * s, .54 * s, .59 * s, 0, INK, 1);
   sink.add('disc', x, y + .04 * s, .39 * s, .44 * s, 0, 0xddc694, 1);
-  sink.add('disc', x, cap, s, .78 * s, 0, INK, 1);
-  sink.add('disc', x, cap, .87 * s, .64 * s, 0, 0x965624, 1);
-  sink.add('disc', x, cap - .13 * s, .81 * s, .51 * s, 0, 0xdea340, 1);
-  sink.add('disc', x - .32 * s, cap - .3 * s, .23 * s, .13 * s, -.4, 0xffe2a0, 1);
+  const art = frameInfo(duchess);
+  if (art?.w === 265 && art.h === 320) {
+    sink.picture(duchess, x, cap, 2*s, 1.56*s, 0, INK, 1, .5, .5, false, 0, bonnet);
+    sink.picture(duchess, x, cap, 1.8*s, 1.33*s, 0, 0xffffff, 1, .5, .5, false, 0, bonnet);
+  } else {
+    sink.add('disc', x, cap, s, .78 * s, 0, INK, 1);
+    sink.add('disc', x, cap, .87 * s, .64 * s, 0, 0x965624, 1);
+    sink.add('disc', x, cap - .13 * s, .81 * s, .51 * s, 0, 0xdea340, 1);
+    sink.add('disc', x - .32 * s, cap - .3 * s, .23 * s, .13 * s, -.4, 0xffe2a0, 1);
+  }
   // The ochre crown splits just before the toadstool emerges.
   if (stage === 2) {
     sink.add('tri', x + .11 * s, cap - .36 * s, .78 * s, .36 * s, 1.78, INK, 1);
