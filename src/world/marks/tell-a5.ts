@@ -9,6 +9,20 @@ const litany = 'A5. Ember Litany, The Ashen Monarch';
 const wind = ticksOf(enemyCardNumber(litany, 'Tell', 'time_s'));
 const delay = ticksOf(lordNumber(litany, 'secondOn_s'));
 
+/** One fixed dotted rim from the second pair's lock through its surviving fire. */
+export function litanyRim(sink: WorldSink, x: number, y: number, room: number, n: PaintNumbers, w: Widths): void {
+  const dot = TOLL_SIGNS.dotL/2, outer = dot + w.surround;
+  if (!(room > 4*outer)) return;
+  const radius = room - outer;
+  const count = Math.floor(Math.PI*2*radius / Math.max(TOLL_SIGNS.stepL, 3*outer));
+  for (let i = 0; i < count; i++) {
+    const a = Math.PI*2*i/count;
+    const px = x + radius*Math.cos(a), py = y + radius*Math.sin(a);
+    sink.add('disc', px, py, outer, outer, 0, n.edge, 1);
+    sink.add('disc', px, py, dot, dot, 0, n.palette.bright, 1);
+  }
+}
+
 /** FX6-7 on the locked disks. The scene's t stops at the first fall, but
  * the second pair must still close through the harmless interval. Keep
  * liveAt unchanged: the landing sprays also read that shared clock. */
@@ -31,17 +45,7 @@ export function litanyTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   rim(front, front - w.pale, n.palette.bright);
 
   // The first legal second-beat disk is chosen by the rules, not by screen side.
-  const dot = TOLL_SIGNS.dotL/2, outer = dot + w.surround;
-  if (beat === 2 && it.lingeringSector && room > 4*outer) {
-    const radius = room - outer;
-    const count = Math.floor(Math.PI*2*radius / Math.max(TOLL_SIGNS.stepL, 3*outer));
-    for (let i = 0; i < count; i++) {
-      const a = Math.PI*2*i/count;
-      const px = x + radius*Math.cos(a), py = y + radius*Math.sin(a);
-      sink.add('disc', px, py, outer, outer, 0, n.edge, 1);
-      sink.add('disc', px, py, dot, dot, 0, n.palette.bright, 1);
-    }
-  }
+  if (beat === 2 && it.lingeringSector) litanyRim(sink, x, y, room, n, w);
   // One or two falling strokes remain countable even when the rings overlap.
   const width = Math.max(w.pale, room*.105), height = room*.4;
   for (let i = 0; i < beat; i++) {
