@@ -5904,12 +5904,10 @@ export class SceneModel {
 
     // The mouth sits inside the striped thorn patch. Keep the silver
     // flowers above its fill, below bodies, flying bolts and danger rims.
-    if (fight?.stage === 'fight') {
-      const arches = courtierArchesOf(state, fight);
-      if (arches && lookFor('warning', arches.look, '')) {
-        const it = this.item('warning', 0, arches.x, arches.y, arches.size);
-        Object.assign(it, arches);
-      }
+    const arches = fight?.stage === 'fight' ? courtierArchesOf(state, fight) : null;
+    if (arches && lookFor('warning', arches.look, '')) {
+      const it = this.item('warning', 0, arches.x, arches.y, arches.size);
+      Object.assign(it, arches);
     }
 
     // THE SHADOW OF EACH KEG IN THE AIR (kegs.ts, KEG_SHADOW_FORM; the lead's ruling of Dec 7, 2026, 4:20 PM
@@ -7120,6 +7118,14 @@ export class SceneModel {
     while (ofLaid < ofBody.length) layOf(ofBody[ofLaid++]!);
     // The solids lower down than every body.
     layUpTo(true, 0);
+
+    // A landing behind the Courtier can be under her bow or gown. Lift
+    // only the print above her, still below danger lines and the rider.
+    if (arches?.path.length && lookFor('warning', arches.look, 'hoof')) {
+      const print = this.item('warning', 0, arches.x, arches.y, arches.size);
+      Object.assign(print, arches);
+      print.form = 'hoof';
+    }
 
     // THE LINE of each danger mark (kit/REQUESTS.md R123; kit/addenda/029-the-pale-line-of-a-danger-mark.md,
     // rule 5: "The line lies above every body and above a body's status marks and ice. It lies under every
