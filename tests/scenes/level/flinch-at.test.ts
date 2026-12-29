@@ -172,9 +172,13 @@ describe('the step of the hit that began the flinch in course, on the item of a 
     expect(flinches).toEqual(new Set(clips.flinch.starts.map((_, i) => `flinch-${i + 1}`)));
   }, TEST_MS);
 
-  it('holds the Giant Dire Wolf’s flinch through consecutive hits until the next full window', () => {
-    const f = bossFixture({ level: 'LA2.1' });
-    const giant = enter(f, 0), scene = new SceneModel();
+  it.each([
+    { level: 'LA1.2', fight: 0, name: 'Giant Gargoyle Hound' },
+    { level: 'LA1.4', fight: 1, name: 'Giant Battering Rammer' },
+    { level: 'LA2.1', fight: 0, name: 'Giant Dire Wolf' },
+  ] as const)('holds the $name’s flinch through consecutive hits until the next full window', ({ level, fight }) => {
+    const f = bossFixture({ level });
+    const giant = enter(f, fight), scene = new SceneModel();
     const first = f.state.clock.tick;
     for (let i = 0; i <= FLINCH; i++) {
       if (i) tick(f);
