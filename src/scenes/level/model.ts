@@ -137,7 +137,7 @@ import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './ro
 import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
-import { lookFor } from '../../world/index';
+import { frameInfo, lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
@@ -481,9 +481,9 @@ function inFrame(g: GiveWay, x0: number, y0: number, x1: number, y1: number): Bo
  * PICK (those rows give a drawn length a class and no width of a picture): as wide as it is high, about the
  * feet. To undo: the half width here.
  */
-function bodyBox(g: GiveWay, x: number, y: number, r: number): Box {
+function bodyBox(g: GiveWay, x: number, y: number, r: number, height?: number): Box {
   const high = drawnHeightL(r);
-  return inFrame(g, x - high / 2, y - high, x + high / 2, y);
+  return inFrame(g, x - high / 2, y - (height ?? high), x + high / 2, y);
 }
 
 /** Whether the picture of a body of the radius `r` whose feet stand at (x, y) reaches into the box of a standing solid's picture. */
@@ -510,8 +510,8 @@ function bodyReaches(g: GiveWay, x: number, y: number, r: number): boolean {
  * its ground shape raised by its picture's height (GiveWay.high), so a solid may still give way to a body of
  * which a strip shows past the solid's own outline, at a round shoulder.
  */
-function bodyHidden(g: GiveWay, x: number, y: number, r: number, sliver: number): boolean {
-  const b = bodyBox(g, x, y, r);
+function bodyHidden(g: GiveWay, x: number, y: number, r: number, sliver: number, height?: number): boolean {
+  const b = bodyBox(g, x, y, r, height);
   const shows = shownShare(g, b.x0, b.y0, b.x1, b.y1);
   return shows < 1 && shows <= sliver;
 }
@@ -4339,7 +4339,12 @@ export class SceneModel {
         if (!wholeInCrowd) for (const e of state.enemies) {
           if (e.gone || over(e, now) !== 0) continue;
           const y = e.pos.y;
-          if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius, this.bodySliverShare)) continue;
+          if (y >= anchor) continue;
+          // The running hound is long and low. Counting the empty space
+          // above its tallest stride as visible can hide it behind masonry.
+          const stride = e.body === 'enemy_la1_gargoyle_hound' && e.form === 'regular'
+            ? frameInfo('body-la1-gargoyle-hound/move-3') : null;
+          if (!bodyHidden(g, e.pos.x, y, e.radius, this.bodySliverShare, stride?.hL)) continue;
           columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
           for (let c = across.from; c <= across.to; c++) if (standsOver(g, c)) wantLoss[c] = loss;
         }
