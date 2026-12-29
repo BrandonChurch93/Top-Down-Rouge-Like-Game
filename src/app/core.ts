@@ -3053,7 +3053,13 @@ export function createCore(options: CoreOptions): Core {
         checkpointAccepted(state);
         return taken;
       }
-      if (control === 'run.chest.redraw' && redrawDim(state, overlay) === null) { const redraw: InputBody = { type: 'prompt', prompt: 'chestRedraw' }; rewardTaken = redraw; return send(redraw); }
+      if (control === 'run.chest.redraw' && redrawDim(state, overlay) === null) {
+        const redraw: InputBody = { type: 'prompt', prompt: 'chestRedraw' };
+        rewardTaken = redraw;
+        const taken = send(redraw);
+        checkpointAccepted(state);
+        return taken;
+      }
       return 'none';
     }
     return 'none';
@@ -4144,7 +4150,7 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  // Collect or Rise Again can be the last task before a tab disappears. Run the
+  // Redraw, Collect or Rise Again can be the last task before a tab disappears. Run the
   // queued inputs on a copy, stopping before combat, without advancing live tallies.
   function checkpointAccepted(state: State): void {
     const overlay = state.run.overlay;
@@ -4159,6 +4165,10 @@ export function createCore(options: CoreOptions): Core {
       if (report.events.some(e => e.type === 'revived' && e.source === 'revive')) {
         void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? 'reviveChoice');
       }
+      return;
+    }
+    if (report.events.some(e => e.type === 'chestRedrawn' && e.id === overlay.chestId)) {
+      void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? 'afterTool');
       return;
     }
     if (!report.checkpoints.some(c => c.why === 'afterCollect')) return;
