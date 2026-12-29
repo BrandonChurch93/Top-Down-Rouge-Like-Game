@@ -32,6 +32,7 @@ interface Plate {
   fit: readonly [number, number];
   hood: boolean;
   marshal: boolean;
+  paladin: boolean;
   ready: Promise<void> | null;
 }
 
@@ -46,7 +47,7 @@ export function loadPlate(id?: string): Plate | undefined {
   if (!Object.hasOwn(fittings, id)) return;
   const image = textureImage('assets/outfit/loadout/' + id + '-helm.webp');
   const plate: Plate = { image, fit: fittings[id]!, hood: id === 'armour_gravewarden',
-    marshal: id === 'armour_crowned_marshal', ready: null };
+    marshal: id === 'armour_crowned_marshal', paladin: id === 'armour_sunward_paladin', ready: null };
   plates.set(id, plate);
   if (!image.complete) {
     plate.ready = new Promise<void>(resolve => {
@@ -76,9 +77,9 @@ export function preparePlate(id?: string): Promise<void> | null {
 export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Plate): void {
   const [visor, top] = plate.fit;
   ctx.save();
-  // The Gravewarden's lantern and Marshal's double crest replace the plume. The grounded plume
+  // These crests replace the plume. The grounded plume
   // touches the cape, so follow their seam instead of clearing a box.
-  if ((plate.hood || plate.marshal) && name.includes('fall-')) {
+  if ((plate.hood || plate.marshal || plate.paladin) && name.includes('fall-')) {
     const grounded = name.endsWith('-2');
     const edge = name.startsWith('rider/edge-');
     if (edge) ctx.translate(1, 1);
@@ -96,6 +97,29 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Pl
     ctx.restore();
     if (edge) return;
     ctx.save();
+    if (plate.paladin) {
+      // CO10-2: the whole seven-ray fan sits above the gorget. Tilt
+      // the grounded visor inward so the high rays stay inside the cut.
+      ctx.translate(grounded ? 42 : 52, grounded ? 17 : 78);
+      ctx.rotate(grounded ? -.76 : -.63);
+      const scale = grounded ? .31 : .38;
+      ctx.scale(scale, scale);
+      ctx.translate(-visor, -144);
+      ctx.beginPath();
+      ctx.moveTo(91, top);
+      ctx.lineTo(197, top);
+      ctx.lineTo(197, 148);
+      ctx.lineTo(163, 148);
+      ctx.lineTo(166, 171);
+      ctx.lineTo(137, 167);
+      ctx.lineTo(129, 149);
+      ctx.lineTo(91, 149);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(plate.image, 0, 0);
+      ctx.restore();
+      return;
+    }
     ctx.translate(grounded ? 45 : 53, grounded ? 11 : 80);
     if (plate.marshal) {
       // CO2-3: keep the coronet above the visor and lay the feathers
