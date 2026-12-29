@@ -73,7 +73,8 @@ function watchPlayerBoot() {
     if (boot.isConnected && entry && event.filename === entry) showRetry();
   };
   window.addEventListener('error', failed);
-  let timer;
+  const track = fill.parentElement;
+  let timer, quiet;
   const offer = document.createElement('aside');
   offer.style.cssText = 'position:fixed;inset:62% 0 0;overflow:auto;text-align:center;color:#f4ecd8;font:18px/1.5 Georgia,serif';
   const help = document.createElement('p');
@@ -85,12 +86,17 @@ function watchPlayerBoot() {
   offer.append(help, retryButton(help));
   const progress = () => {
     clearTimeout(timer);
+    clearTimeout(quiet);
+    track.classList.remove('boot-quiet');
     offer.remove();
     if (!boot.isConnected) {
       window.removeEventListener('error', failed);
       observer.disconnect();
       return;
     }
+    // File completions drive the fill. During a quiet transfer move only
+    // a highlight behind it, never the measured width or the retry clock.
+    if (!usesLocalLauncher()) quiet = setTimeout(() => track.classList.add('boot-quiet'), 600);
     timer = setTimeout(() => document.body.append(offer), 30_000);
   };
   const observer = new MutationObserver(changes => {
@@ -199,6 +205,18 @@ await build({
         const entry = '<script type="module"';
         if (html.split(entry).length !== 2) throw Error('Expected one player entry.');
         return html.replace(entry, () => `<script>${usesLocalLauncher}\n${retryButton}\n${showRetry}</script>\n    ${entry} onerror="showRetry()"`)
+          .replace('</head>', `<style>
+            @media (prefers-reduced-motion: no-preference) {
+              #boot .boot-quiet, #boot .boot-quiet i { position: relative; }
+              #boot .boot-quiet::before {
+                content: ""; position: absolute; border-radius: inherit; opacity: .65;
+                inset: calc(var(--h) * var(--k) * var(--wy) / var(--high)) calc(var(--h) * var(--k) * var(--wx) / var(--high));
+                background: linear-gradient(90deg, transparent 42%, var(--fill) 50%, transparent 58%) 80% 0 / 240% 100% no-repeat;
+                animation: boot-glint 1.8s ease-in-out infinite alternate;
+              }
+              @keyframes boot-glint { to { background-position: 20% 0; } }
+            }
+          </style></head>`)
           .replace('</body>', () => `<script>(${watchPlayerBoot})();</script>\n  </body>`);
       },
     },
