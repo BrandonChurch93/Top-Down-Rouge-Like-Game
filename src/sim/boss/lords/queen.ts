@@ -19,7 +19,7 @@ import { wholeOf } from '../../contract/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { byName, wordByName } from './by-name';
 import { callCard, classOf, nameOf } from './cards';
-import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, huntTicks, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
+import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, heldMarks, hold, holdInRing, huntTicks, laid, lay, layLane, seenToItsEnd, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
@@ -587,6 +587,9 @@ function lastCourt(code: string, heading: string): LordCard {
           }
           if (t < on) continue;
           const lead = refuge + ((reach - refuge) * (t - on + 1)) / (off - on);
+          // Keep the launched fan's spent outline through contact. Leave the
+          // waiting fan cancellable if the first hit spends the whole cast.
+          if (h.phase === 'tell') seenToItsEnd(h);
           h.phase = 'live';
           h.shape = court(c, h.own['axis'] as number, Math.max(refuge, lead - depth), lead);
         }
