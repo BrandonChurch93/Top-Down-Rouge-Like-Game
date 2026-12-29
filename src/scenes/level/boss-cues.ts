@@ -134,7 +134,14 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     if (stand?.part === 'stand' && stand.instead && stand.next === 'roll') it.backdraftBloom = 'seam';
   }
   if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
-  if (it.look === 'enemy_la5_mammoth_bull') it.platformCrew = platformPose(fight);
+  if (it.look === 'enemy_la5_mammoth_bull') {
+    it.platformCrew = platformPose(fight);
+    // The crew locks with the Bull. Turning the picture after the rider
+    // swaps the tusks and the exposed rump without turning either bolt.
+    if (it.state === 'beat' && it.platformCrew && it.platformCrew !== 'watch' &&
+        (it.platformCrew !== 'silent' || fight.open))
+      it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
+  }
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);
   it.cutLoose = cutLooseOf(state, e.id, alpha);
   it.groove = fusedGrooveState(fight, e.id, now);
