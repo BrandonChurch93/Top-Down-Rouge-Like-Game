@@ -4,6 +4,13 @@ import type { Card } from './shapes';
 
 const ram = 'Ram, Telegraphed Charger';
 
+// cardBox stores the longer axis first. While the rear is clipped to
+// the launch point that axis is across the lane, rotated clockwise.
+export function ramAcrossFirst(half: number, w: number): boolean {
+  const across = behaviourAttackNumber(ram, 'laneWidth_L') / 2;
+  return Math.abs(half - across) < Math.abs(w - across);
+}
+
 /** The regular Charger's leading shoulder, not a second lane or a return tell. */
 export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   const { liveBox, liveAt, endAt } = it;
@@ -16,11 +23,8 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   const { x, y, hx, hy, w } = liveBox;
   const half = Math.hypot(hx, hy);
   if (!(half > 0 && w > 0) || !Number.isFinite(x + y + half + w)) return;
-  // cardBox stores the longer axis first. While the rear is clipped to
-  // the launch point that axis is across the lane, rotated clockwise.
   // The card width identifies the axis only; both extents come from the hit.
-  const across = behaviourAttackNumber(ram, 'laneWidth_L') / 2;
-  const short = Math.abs(half - across) < Math.abs(w - across);
+  const short = ramAcrossFirst(half, w);
   const angle = Math.atan2(hy, hx) - (short ? Math.PI / 2 : 0);
   const depth = short ? w : half, width = short ? half : w;
   const c = Math.cos(angle), s = Math.sin(angle);
