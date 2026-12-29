@@ -7,6 +7,7 @@ import { plainWall } from './solids';
 
 const recovery = ticksOf(enemyCardNumber('Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger', 'Recovery', 'time_s'));
 const sand = 'floor-la4/wind_0', grit = 'floor-la4/grit_0';
+const sandstone = 'props-la4/long';
 
 export const sandRidge: WorldPainter = (item, sink) => {
   const { x, y, x2, y2, size: r, since, until, brokenAt } = item;
@@ -46,8 +47,17 @@ export const sandRidge: WorldPainter = (item, sink) => {
     sink.picture(sand, u + Math.sin(angle)*lip, v - Math.cos(angle)*lip,
       1.72*r, 1.28*r, angle, 0xffda98, 1, .5, .5);
   }
+  // Wind and grit also lie on open ground. Expose PR4's fluted stone
+  // only between the two cap centres while the sand is packed solid.
+  // Keep the lit face up when the carrier approached from the other side.
+  const core = frameInfo(sandstone);
+  if (core) {
+    const depth = Math.min(1.6*r, 2*half * core.hL / core.wL);
+    sink.picture(sandstone, x, y, 2*half, depth, x2 < 0 ? angle + Math.PI : angle,
+      0xe7bb88, 1, .5, .5);
+  }
   sink.picture(sand, x + Math.sin(angle)*lip, y - Math.cos(angle)*lip,
-    width - .24*r, 1.42*r, angle, 0xffda98, 1, .5, .5);
+    width - .24*r, 1.42*r, angle, 0xffda98, core ? .42 : 1, .5, .5);
   if (!frameInfo(grit)) return;
   const age = now !== undefined && since !== undefined ? now - since : 0;
   for (const side of [-1, 1]) {
