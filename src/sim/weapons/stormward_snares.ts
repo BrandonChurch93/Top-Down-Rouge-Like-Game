@@ -18,13 +18,15 @@ import type { Snare } from './iron_snares';
 import { sized } from './shapes';
 
 /** One bolt: one strike of LR78, with its own list of bodies hit. */
-interface Bolt extends JsonObject {
+type Bolt = JsonObject & {
   /** Where it struck. */
   x: number; y: number;
   /** The tick its strike circle ends, and the bodies it has struck. */
   until: Tick; taken: number[];
   /** The foe that sprang the snare; the body it hit last (-1: none yet) and the amount it dealt that body. */
   target: number; last: number; amount: number;
+  /** Last jump contact, separate from the fixed strike circle. Absent before the first jump. */
+  relay?: { x: number; y: number };
   /** The jumps it has left, and the tick of its next jump or return (-1: its chain is over). */
   jumps: number; nextAt: Tick;
   /** The returns it has left to draw, and the amount of each (LR78). */
@@ -33,7 +35,7 @@ interface Bolt extends JsonObject {
   damage: number; radius: number; gain: number;
   /** The tick it was called, and its own number for the scene (frame.ts, nameOf). */
   born: Tick; n: number;
-}
+};
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
 
@@ -104,12 +106,13 @@ function chain(f: Fire, b: Bolt): void {
     b.nextAt = -1;
     return;
   }
-  // Measured from the body last hit (l.101); where that body is gone, or none was struck, from where the bolt struck.
-  const from: Vec = body ? { x: body.pos.x, y: body.pos.y } : { x: b.x, y: b.y };
+  // LR78: follow a survivor, but don't rewind a lethal jump to the original trap.
+  const from: Vec = body ? { x: body.pos.x, y: body.pos.y } : b.relay ?? { x: b.x, y: b.y };
   const next = nearest(foes(f.state), from, row(f, 'jump_range_L'), b.taken);
   if (next) {
     // The beat `jump` (game-plan/SOUND.md l.311, "Stormward Snares: each bolt jumps twice").
     beatJump(f, from, next.pos);
+    if (b.jumps > 1) b.relay = { x: next.pos.x, y: next.pos.y };
     b.taken.push(next.id);
     // For a guard the jump is a direct hit from the place it leaves, as the Doom Bell's jump (thunder_bell.ts).
     const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), gain: b.gain, from });

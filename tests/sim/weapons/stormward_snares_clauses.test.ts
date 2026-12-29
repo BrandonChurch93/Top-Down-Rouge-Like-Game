@@ -172,6 +172,19 @@ describe('Stormward Snares: where the chain leaves from, and where it ends (LR78
     ]);
   });
 
+  it('continues from a lethal first jump to a foe beyond the original bolt’s reach', () => {
+    const fx = storm();
+    const x = behind(fx, 0);
+    still(fx, x, 0);
+    const relay = still(fx, x, step);
+    relay.hp = jump;
+    const end = still(fx, x, step * TWICE);
+    const beats = jumpBeats(fx, armAt(fx) + jumps * jumpGap(fx) + 1);
+    expect(relay.gone).toBe(true);
+    expect(of(fx, end).map(h => [h.amount, h.from])).toEqual([[jump, relay.pos]]);
+    expect(beats.at(-1)).toMatchObject({ from: relay.pos, pos: end.pos });
+  });
+
   it('when the body last hit is gone, the jump is measured from where the bolt struck, not from the knight', () => {
     const fx = storm();
     const on = still(fx, behind(fx, 0), 0);
