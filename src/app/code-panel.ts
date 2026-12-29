@@ -43,6 +43,8 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   panel.setAttribute('aria-label', title.textContent);
   const note = document.createElement('p');
   note.id = 'manual-code-help';
+  // On copy success only Close receives focus; there is no field to announce the result and scope.
+  if (copied) panel.setAttribute('aria-describedby', note.id);
   // The modal covers Settings, including the warning about an unfinished ride.
   note.textContent = exporting
     ? [words(copied ? 'menu.save.export_done' : 'menu.save.export_manual'), words('menu.save.export_scope')].join(' ')
