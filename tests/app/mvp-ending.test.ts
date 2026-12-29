@@ -19,7 +19,7 @@ import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP } from '../../src/ui/binders/credits';
 import { settledOf } from '../../src/ui/binders/g2/settled';
-import { VIEW_VICTORY } from '../../src/ui/binders/main_menu';
+import { LEVEL_SELECT, VIEW_VICTORY } from '../../src/ui/binders/main_menu';
 import { OUTFITTER, RIDE_OUT, tileControl } from '../../src/ui/binders/loadout';
 import { EQUIP } from '../../src/ui/binders/outfitter';
 import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
@@ -450,6 +450,48 @@ it('LA8.10: the last lord grants the mount, shows the painted finale and saves c
   expect(account.clears[last.code]).toContain(level);
   expect(account.unlocks.mounts).toContain(lord.mount);
   expect(Object.values(account.receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
+}, RIDES_LOOP_MS);
+
+it('LA8.10: closing between the Credits acknowledgement and result removal never restores the paid finale', async () => {
+  const web = browser(), first = web.tab();
+  const { store, saves, lord } = await lordWin(first.tabs, LANDS.at(-1)!, finalFight, undefined,
+    { resultLeftOpen: true, keptAlive: false });
+  first.freeze();
+  await turn();
+  const disk = new Map(store), door = memoryDoor(disk);
+  first.end();
+  const second = web.tab();
+  const resumed = createSaves({ door, tabs: second.tabs });
+  await resumed.open();
+  const options = { window: windowOf('wide'), seed: SEED, resultLeftOpen: true };
+  const page = createCore({ ...options, saves: resumed });
+  expect(page.screen().id).toBe('victory');
+  for (const control of [CONTINUE, REVEAL, END]) expect(page.act(control)).toBe('screen');
+  expect(page.screen().id).toBe('credits');
+  await turn();
+  // Let the account write land, but stop the browser before it removes the ride.
+  const remove = door.remove;
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  door.remove = async key => { await blocked; await remove(key); };
+  expect(page.act(TO_MAP)).toBe('screen');
+  second.freeze();
+  await turn();
+  const cut = new Map(disk);
+  second.end();
+  release();
+  const fresh = createSaves({ door: memoryDoor(cut), tabs: web.tab().tabs });
+  await fresh.open();
+  expect(fresh.account().pending).toEqual([]);
+  expect(fresh.account().receipts).toEqual(saves.account().receipts);
+  expect(fresh.account().gold).toBe(saves.account().gold);
+  const next = createCore({ ...options, saves: fresh });
+  expect(next.screen().id).toBe('title');
+  for (const control of [MAIN_MENU, LEVEL_SELECT, 'menu.map.enter', 'menu.land.start',
+    tileControl('mount', lord.mount!), RIDE_OUT]) expect(next.act(control), control).not.toBe('none');
+  next.step();
+  expect(next.state()!.meta.start.loadout.mount).toBe(lord.mount);
+  expect(next.state()!.clock.tick).toBeGreaterThan(0);
 }, RIDES_LOOP_MS);
 
 it('LA8.10: closing on the ending keeps one Gryphon payout and a finishable, one-time continuation', async () => {

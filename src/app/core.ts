@@ -112,7 +112,7 @@ import type { Control } from '../ui/compose';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
-import { CLEAR, settlementOf } from './settle';
+import { CLEAR, endingOwed, settlementOf } from './settle';
 import { noticeMoment, press as pressNotice, screens as NOTICE_SCREENS, shownView as noticeShown } from '../ui/binders/save_notices';
 import type { Trouble } from '../ui/binders/save_notices';
 import { bannerBeside, bannerOf, carried, GROUND_OF, laid, NO_GROUND, NOTICE_DEED, RECOVERY_ANSWER, RECOVERY_DEED, RECOVERY_GROUND, SETTINGS_GROUND, unreadOf } from './trouble';
@@ -1912,6 +1912,13 @@ export function createCore(options: CoreOptions): Core {
     if (options.resultLeftOpen !== true) { void saves.leaveResult(); return; }
     let ended: Sim;
     try { ended = resumeSim(kept.state, modules(), { data }); } catch { return; }
+    // Credits can retire the first clear in the account just before a close
+    // interrupts removal of its result. Replays never owed that ending.
+    const end = ended.state.run.end;
+    if (end && endingOwed(ended.state, end) && !owedOf(kept.runId)?.ending) {
+      void saves.leaveResult();
+      return;
+    }
     const { start, capRow } = ended.state.meta;
     sim = ended;
     takenUp = true;
