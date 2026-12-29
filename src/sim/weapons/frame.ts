@@ -320,6 +320,8 @@ export function beatWay(f: Fire, name: WeaponBeat, pos: Vec, dx: number, dy: num
 
 /** What a weapon says of one of its shapes on a tick it stands. */
 export interface Shown {
+  /** A target marker lasts only while its body still stands at the end of this step. */
+  attachedTo?: Enemy;
   /** The tick it began and the last tick it is live. */
   from: Tick;
   until: Tick;
@@ -344,7 +346,7 @@ export interface Shown {
 }
 
 /** The shapes said in this call of fire, in the order they were said: the weapons in slot order, then the lines. */
-let said: { key: string; shape: Omit<WeaponShape, 'id'> }[] = [];
+let said: { key: string; shape: Omit<WeaponShape, 'id'>; attachedTo?: Enemy | undefined }[] = [];
 
 /**
  * One shape of a weapon as it stands on this tick (state.shapes). A weapon says each of its shapes on every
@@ -360,7 +362,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
   if (at.snared) out.snared = at.snared;
   if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;
   if (at.what !== undefined) out.what = at.what;
-  said.push({ key: `${f.id}|${name}`, shape: out });
+  said.push({ key: `${f.id}|${name}`, shape: out, attachedTo: at.attachedTo });
 }
 
 /**
@@ -408,6 +410,7 @@ export function writeShapes(state: State): void {
   let next = typeof own['shapeNext'] === 'number' ? own['shapeNext'] : 0;
   const shapes: WeaponShape[] = [];
   for (const one of said) {
+    if (one.attachedTo && (one.attachedTo.gone || !one.attachedTo.targetable)) continue;
     // Said twice on a tick under one name: the first stands.
     if (now[one.key] !== undefined) continue;
     const id = before[one.key] ?? (next += 1);
