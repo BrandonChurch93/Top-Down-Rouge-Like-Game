@@ -101,7 +101,7 @@ function finishBlasts(current: Fire, blasts: Sent[]): Sent[] {
       // Each Hellfire child has its own centre. Record the radial before
       // push; a direct centre hit has no radial, just as it has no push.
       const dx = e.pos.x - b.x, dy = e.pos.y - b.y;
-      const arrowWay = f.id === 'fireball' && (dx || dy) ? atan2(dy, dx) : undefined;
+      const arrowWay = (f.id === 'fireball' || f.id === 'comet_flail') && (dx || dy) ? atan2(dy, dx) : undefined;
       const result = hit(f, e, b.damage, { local: b.share, gain: b.gain, from: b, area: true, arrowWay });
       push(f, e, b, b.push);
       if (b.burn) addBurn(f, e, result.basis);
