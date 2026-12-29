@@ -794,6 +794,7 @@ export const SPARKS = {
  * Older scans without a cast retain their radius cue.
  */
 export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter {
+  const riderFrames = (name: string) => book(name) ?? null;
   return (item: WorldItem, sink: WorldSink): void => {
     const arc = item.shape === 'capsule';
     if (!arc && !(item.size > 0)) return;
@@ -818,7 +819,7 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
     };
     if (arc) {
       const bolt = book(`${BELL_PART}/bolt`);
-      const crest = item.stormRider && stormCrest(item.stormRider, sink, book);
+      const crest = item.stormRider && stormCrest(item.stormRider, sink, riderFrames);
       const { x, y } = crest ?? item;
       const dx = item.x2 - x, dy = item.y2 - y;
       const length = Math.hypot(dx, dy);
