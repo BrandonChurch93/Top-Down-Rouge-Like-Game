@@ -428,15 +428,15 @@
       "hold": "menus"
     },
     {
-      "file": "kit/banner.danger.png",
-      "bytes": 160504,
-      "sha256": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
-      "hold": "run"
-    },
-    {
       "file": "kit/banner.danger.tall.webp",
       "bytes": 150308,
       "sha256": "2ec7876231ce0126b84677042d51036d756cd1d803d720a5256327c44e816bf3",
+      "hold": "run"
+    },
+    {
+      "file": "kit/banner.danger.webp",
+      "bytes": 117628,
+      "sha256": "926d8db10ce38894be8a1202fd6e69ca30abb801b91ac5df86f3db774410629b",
       "hold": "run"
     },
     {
@@ -470,9 +470,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.boss.dread.png",
-      "bytes": 86315,
-      "sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+      "file": "kit/bar.boss.dread.webp",
+      "bytes": 53560,
+      "sha256": "f03f0311de3956e7a948963691f1d518af86c6e09bee118d14c4447fa29a6f5a",
       "hold": "run"
     },
     {
@@ -488,15 +488,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.boss.track.png",
-      "bytes": 130476,
-      "sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
-      "hold": "run"
-    },
-    {
       "file": "kit/bar.boss.track.rim.png",
       "bytes": 71173,
       "sha256": "81d74a61b4d8ed925d10aa2427bdbdd2e2ab4b8ffc723297b647dff36b1b6222",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.boss.track.webp",
+      "bytes": 94604,
+      "sha256": "a26e07376d443ae2c2d61160d4083d1bdaa7a0b3c0f248c6e9fd67ce198c5dc9",
       "hold": "run"
     },
     {
@@ -512,15 +512,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.escape.track.png",
-      "bytes": 140275,
-      "sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
-      "hold": "run"
-    },
-    {
       "file": "kit/bar.escape.track.rim.png",
       "bytes": 70152,
       "sha256": "dcbce8029628afaf6df041965621fedfdf8e004f0066f7fbe3d19f24bc85e23c",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.escape.track.webp",
+      "bytes": 98766,
+      "sha256": "2741d110a462196e471c6d11825ad03fd8ed02aaf2991bf3986aeff3b78397d2",
       "hold": "run"
     },
     {
@@ -530,15 +530,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.groove.track.png",
-      "bytes": 98949,
-      "sha256": "663dd0a6d77e1ea104f817c921232dac5eb911a74faee6523e49a1cc1cdb3d17",
-      "hold": "run"
-    },
-    {
       "file": "kit/bar.groove.track.rim.png",
       "bytes": 58915,
       "sha256": "0c97babf694765bb2af0f3c61bced07cbfd77db0ef8dba6d5ed483ad9c2dc5ed",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.groove.track.webp",
+      "bytes": 74318,
+      "sha256": "5a461c6c82df5925b788fd0f7f466b267eb3a684a656614edb63114458fd8122",
       "hold": "run"
     },
     {
@@ -548,15 +548,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/bar.health.track.png",
-      "bytes": 108847,
-      "sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
-      "hold": "run"
-    },
-    {
       "file": "kit/bar.health.track.rim.png",
       "bytes": 54266,
       "sha256": "13c477f64625460a7335471de81c3b6891154f51f33c17fa32ee79b7322b89c6",
+      "hold": "run"
+    },
+    {
+      "file": "kit/bar.health.track.webp",
+      "bytes": 76474,
+      "sha256": "a1eded492d1ef8fda23138ef218941f5303c5cb2f370fdba7afddd3102e0db61",
       "hold": "run"
     },
     {
@@ -1424,9 +1424,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/panel.frame.png",
-      "bytes": 149927,
-      "sha256": "1836e09f48cb9eed39e3e33e01cea783da6e0f8086323873919f71b65834fc36",
+      "file": "kit/panel.frame.webp",
+      "bytes": 98254,
+      "sha256": "6dd002f0cb5dcec135e31f90382dc66228331aaae488c367f3d2d6014086c4f4",
       "hold": "run"
     },
     {
@@ -1574,9 +1574,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/pill.dark.riveted.png",
-      "bytes": 126989,
-      "sha256": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
+      "file": "kit/pill.dark.riveted.webp",
+      "bytes": 83996,
+      "sha256": "7cc0b5672eef432cb412af5d2dbab0e9676c32d4e45aa5256c561c9713448a8b",
       "hold": "run"
     },
     {
@@ -1634,16 +1634,16 @@
       "hold": "menus"
     },
     {
-      "file": "kit/plate.boss_name.png",
-      "bytes": 121654,
-      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
-      "hold": "run"
-    },
-    {
       "file": "kit/plate.boss_name.tall.webp",
       "bytes": 186702,
       "sha256": "3c7d8f41982bb1d70a88bc422678f333318c554c7513df33a2cea175cecf61d0",
       "hold": "menus"
+    },
+    {
+      "file": "kit/plate.boss_name.webp",
+      "bytes": 85130,
+      "sha256": "500ad933937ae9b012f4024d789c4752733eeaca649f10e4f71d88f8a5265e5a",
+      "hold": "run"
     },
     {
       "file": "kit/plate.lesson.stud.png",
@@ -1676,15 +1676,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/plate.notice.png",
-      "bytes": 154641,
-      "sha256": "6c6f23f8d5873ae0b8d39d06bfa9abdbd5b19b49a97007bc195cc1e0768c40ad",
-      "hold": "run"
-    },
-    {
       "file": "kit/plate.notice.stud.png",
       "bytes": 357,
       "sha256": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15",
+      "hold": "run"
+    },
+    {
+      "file": "kit/plate.notice.webp",
+      "bytes": 100418,
+      "sha256": "00fd529d4dad2ac51b22fc153441ee584336c3337abd42994c098beb537e6fe3",
       "hold": "run"
     },
     {
@@ -1767,8 +1767,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 448668,
-      "sha256": "0dd8a3594d03aa2fb62d6965cd7244784be78bec240fe79f530926e2c023821d"
+      "bytes": 448683,
+      "sha256": "b0ec3bebee16d32823aedba64d9fff8d8e39e0dba16f9ba158f6ab7fc9e39138"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1861,9 +1861,9 @@
       "hold": "menus"
     },
     {
-      "file": "kit/slot.hud.final.png",
-      "bytes": 125055,
-      "sha256": "25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be",
+      "file": "kit/slot.hud.final.webp",
+      "bytes": 86132,
+      "sha256": "db39db8f26b0959d45c1c7090a5638b6abdf72450f4a93cbf6f908e9bf727658",
       "hold": "run"
     },
     {
@@ -1891,15 +1891,15 @@
       "hold": "run"
     },
     {
-      "file": "kit/tab.selected.png",
-      "bytes": 127820,
-      "sha256": "9f9202583b73c33217c10e1e6762ac91a1d186406a351511426054ef39d707c0",
+      "file": "kit/tab.selected.webp",
+      "bytes": 91758,
+      "sha256": "740c122055ffe1ee3b3abb29fc6ee7a55094a1f6c8f2b03500606ea26798dbcd",
       "hold": "run"
     },
     {
-      "file": "kit/tab.unselected.png",
-      "bytes": 132289,
-      "sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "file": "kit/tab.unselected.webp",
+      "bytes": 92726,
+      "sha256": "6c83e8169e26e3f87d9bb3985e755f778bc29232bad3383bcf1231195fa99a1c",
       "hold": "run"
     },
     {
@@ -1939,9 +1939,9 @@
       "hold": "over"
     },
     {
-      "file": "kit/well.art.chosen.lock.png",
-      "bytes": 139728,
-      "sha256": "dffa4bf6440855035df46f599c0db143c9af2fe0580d85d76835cbf361824105",
+      "file": "kit/well.art.chosen.lock.webp",
+      "bytes": 99668,
+      "sha256": "4772a411b42494bde64d5d346d06b4285baadaff29531624ea9b86346b5b93db",
       "hold": "run"
     },
     {
@@ -2344,22 +2344,22 @@
         "assets-src/ui-kit/original/takes/badge_tick_t1.png"
       ]
     },
-    "banner.danger/whole": {
+    "banner.danger.tall/whole": {
       "sheet": 29,
       "x": 0,
       "y": 0,
       "w": 715,
-      "h": 153,
+      "h": 240,
       "from": [
         "assets-src/ui-kit/original/redraw/banner.danger.plate.png"
       ]
     },
-    "banner.danger.tall/whole": {
+    "banner.danger/whole": {
       "sheet": 30,
       "x": 0,
       "y": 0,
       "w": 715,
-      "h": 240,
+      "h": 153,
       "from": [
         "assets-src/ui-kit/original/redraw/banner.danger.plate.png"
       ]
@@ -2444,7 +2444,7 @@
         "assets-src/ui-kit/original/bar.boss.notch.notch.webp"
       ]
     },
-    "bar.boss.track/whole": {
+    "bar.boss.track.rim/whole": {
       "sheet": 39,
       "x": 0,
       "y": 0,
@@ -2454,7 +2454,7 @@
         "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
       ]
     },
-    "bar.boss.track.rim/whole": {
+    "bar.boss.track/whole": {
       "sheet": 40,
       "x": 0,
       "y": 0,
@@ -2484,7 +2484,7 @@
         "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png"
       ]
     },
-    "bar.escape.track/whole": {
+    "bar.escape.track.rim/whole": {
       "sheet": 43,
       "x": 0,
       "y": 0,
@@ -2495,7 +2495,7 @@
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
       ]
     },
-    "bar.escape.track.rim/whole": {
+    "bar.escape.track/whole": {
       "sheet": 44,
       "x": 0,
       "y": 0,
@@ -2517,7 +2517,7 @@
         "assets-src/ui-kit/original/redraw/bar.escape.track.track.png"
       ]
     },
-    "bar.groove.track/whole": {
+    "bar.groove.track.rim/whole": {
       "sheet": 46,
       "x": 0,
       "y": 0,
@@ -2528,7 +2528,7 @@
         "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
       ]
     },
-    "bar.groove.track.rim/whole": {
+    "bar.groove.track/whole": {
       "sheet": 47,
       "x": 0,
       "y": 0,
@@ -2550,7 +2550,7 @@
         "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
       ]
     },
-    "bar.health.track/whole": {
+    "bar.health.track.rim/whole": {
       "sheet": 49,
       "x": 0,
       "y": 0,
@@ -2560,7 +2560,7 @@
         "assets-src/ui-kit/original/redraw/bar.health.track.track.png"
       ]
     },
-    "bar.health.track.rim/whole": {
+    "bar.health.track/whole": {
       "sheet": 50,
       "x": 0,
       "y": 0,
@@ -4361,22 +4361,22 @@
         "assets-src/ui-kit/original/redraw/plaque.land.plaque.png"
       ]
     },
-    "plate.boss_name/whole": {
-      "sheet": 230,
-      "x": 0,
-      "y": 0,
-      "w": 1021,
-      "h": 147,
-      "from": [
-        "assets-src/ui-kit/original/redraw/plate.boss_name.png"
-      ]
-    },
     "plate.boss_name.tall/whole": {
-      "sheet": 231,
+      "sheet": 230,
       "x": 0,
       "y": 0,
       "w": 1809,
       "h": 195,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.boss_name.png"
+      ]
+    },
+    "plate.boss_name/whole": {
+      "sheet": 231,
+      "x": 0,
+      "y": 0,
+      "w": 1021,
+      "h": 147,
       "from": [
         "assets-src/ui-kit/original/redraw/plate.boss_name.png"
       ]
@@ -4432,24 +4432,24 @@
         "assets-src/ui-kit/original/redraw/plate.note.plate.png"
       ]
     },
-    "plate.notice/whole": {
-      "sheet": 237,
-      "x": 0,
-      "y": 0,
-      "w": 1391,
-      "h": 139,
-      "from": [
-        "assets-src/ui-kit/original/redraw/plate.notice.frame.png"
-      ]
-    },
     "plate.notice.stud/whole": {
-      "sheet": 238,
+      "sheet": 237,
       "x": 0,
       "y": 0,
       "w": 9,
       "h": 9,
       "from": [
         "assets-src/ui-kit/original/redraw/plate.notice.stud.png"
+      ]
+    },
+    "plate.notice/whole": {
+      "sheet": 238,
+      "x": 0,
+      "y": 0,
+      "w": 1391,
+      "h": 139,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.notice.frame.png"
       ]
     },
     "plate.row/whole": {

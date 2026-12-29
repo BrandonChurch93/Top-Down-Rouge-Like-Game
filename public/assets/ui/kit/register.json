@@ -981,7 +981,7 @@
       "hold": "menus"
     },
     "banner.danger": {
-      "file": "kit/banner.danger.png",
+      "file": "kit/banner.danger.webp",
       "size": [
         715,
         153
@@ -1238,7 +1238,7 @@
       "hold": "menus"
     },
     "bar.boss.dread": {
-      "file": "kit/bar.boss.dread.png",
+      "file": "kit/bar.boss.dread.webp",
       "size": [
         1875,
         152
@@ -1337,7 +1337,7 @@
       "hold": "run"
     },
     "bar.boss.track": {
-      "file": "kit/bar.boss.track.png",
+      "file": "kit/bar.boss.track.webp",
       "size": [
         2048,
         94
@@ -1427,7 +1427,7 @@
       "hold": "run"
     },
     "bar.escape.track": {
-      "file": "kit/bar.escape.track.png",
+      "file": "kit/bar.escape.track.webp",
       "size": [
         1651,
         104
@@ -1505,7 +1505,7 @@
       "hold": "run"
     },
     "bar.groove.track": {
-      "file": "kit/bar.groove.track.png",
+      "file": "kit/bar.groove.track.webp",
       "size": [
         1254,
         73
@@ -1580,7 +1580,7 @@
       "hold": "run"
     },
     "bar.health.track": {
-      "file": "kit/bar.health.track.png",
+      "file": "kit/bar.health.track.webp",
       "size": [
         943,
         130
@@ -6762,7 +6762,7 @@
       "hold": "run"
     },
     "panel.frame": {
-      "file": "kit/panel.frame.png",
+      "file": "kit/panel.frame.webp",
       "size": [
         752,
         701
@@ -7587,7 +7587,7 @@
       "hold": "run"
     },
     "pill.dark.riveted": {
-      "file": "kit/pill.dark.riveted.png",
+      "file": "kit/pill.dark.riveted.webp",
       "size": [
         821,
         156
@@ -7937,7 +7937,7 @@
       "hold": "menus"
     },
     "plate.boss_name": {
-      "file": "kit/plate.boss_name.png",
+      "file": "kit/plate.boss_name.webp",
       "size": [
         1021,
         147
@@ -8303,7 +8303,7 @@
       "hold": "run"
     },
     "plate.notice": {
-      "file": "kit/plate.notice.png",
+      "file": "kit/plate.notice.webp",
       "size": [
         1391,
         139
@@ -9581,7 +9581,7 @@
       "hold": "run"
     },
     "slot.hud.final": {
-      "file": "kit/slot.hud.final.png",
+      "file": "kit/slot.hud.final.webp",
       "size": [
         349,
         349
@@ -9749,7 +9749,7 @@
       "hold": "run"
     },
     "tab": {
-      "file": "kit/tab.unselected.png",
+      "file": "kit/tab.unselected.webp",
       "size": [
         603,
         172
@@ -9834,7 +9834,7 @@
       "hold": "run"
     },
     "tab.selected": {
-      "file": "kit/tab.selected.png",
+      "file": "kit/tab.selected.webp",
       "size": [
         608,
         172
@@ -9896,7 +9896,7 @@
       "hold": "run"
     },
     "tab.unselected": {
-      "file": "kit/tab.unselected.png",
+      "file": "kit/tab.unselected.webp",
       "size": [
         603,
         172
@@ -10290,7 +10290,7 @@
       "hold": "menus"
     },
     "well.art.chosen.lock": {
-      "file": "kit/well.art.chosen.lock.png",
+      "file": "kit/well.art.chosen.lock.webp",
       "size": [
         400,
         383
