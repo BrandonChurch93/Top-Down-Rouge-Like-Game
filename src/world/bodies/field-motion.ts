@@ -189,7 +189,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (item.pose === 'out') {
     // Only the shadow travels to the launch rim. Follow the simulated
     // ground point, including a shortened lane or a cancelled second dive.
-    if ((item.look !== 'enemy_la6_ember_wyrm' && item.look !== 'enemy_la2_hollowmoon_owl') || item.form !== 'boss' ||
+    if ((item.look !== 'enemy_la6_ember_wyrm' && item.look !== 'enemy_la2_hollowmoon_owl' &&
+        item.look !== 'enemy_la4_great_roc') || item.form !== 'boss' ||
         (item.card !== 'S1' && item.card !== 'S4') || item.state !== 'tell' ||
         item.deadAt !== undefined || item.flags & FLAG.leaving) return;
     const shadow = frameInfo(SHADOW_FRAME);
