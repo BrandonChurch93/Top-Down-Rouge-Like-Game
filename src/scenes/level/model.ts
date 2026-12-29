@@ -6055,6 +6055,11 @@ export class SceneModel {
         if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = !!released || seraphHeadOut(fight);
         it.pose = poseWord(e.pose);
         it.poseSince = this.moments.poseSinceOf(e.id, it.pose);
+      } else if (e.form === 'regular' && e.body === 'enemy_la8_winged_sentinel' &&
+                 e.act?.card === 'Dive, Flier' && e.pose === 'air') {
+        // The Sentinel's dive pays back the airborne lift as the spear
+        // descends. Without it the point is planted throughout the warning.
+        it.pose = 'air';
       }
       // THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of Dec 7, 2026,
       // 6:56 AM MT): on the fight's own body, the rules' count on every tick the rules say the crank spins
