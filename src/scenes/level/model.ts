@@ -2509,6 +2509,12 @@ export class SceneModel {
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
+        // The Hunt dives from an orbiting perch, not the rider. Keep the
+        // final approach while the strike stays put and the rider moves on.
+        if (sh.weapon === 'the_wild_hunt' && sh.shape.kind === 'circle' && sh.phase === SHAPE_LIVE &&
+            sh.what === undefined && (seen.dx !== 0 || seen.dy !== 0)) {
+          it.falconApproach = Math.atan2(seen.dy, seen.dx);
+        }
         // sinceTurn resets at the tip. The first return segment aims at this
         // tick's rider, so undo just that segment to recover the exact corner.
         if (sh.weapon === 'rime_glaive' && !seen.glaiveTurn && sh.sinceTurn !== undefined && sh.sinceTurn < previousArc) {
@@ -4327,6 +4333,7 @@ export class SceneModel {
     it.swordAim = undefined;
     it.bowShot = undefined;
     it.bowLaunch = undefined;
+    it.falconApproach = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
     it.glaivePose = undefined;
@@ -6759,6 +6766,7 @@ export class SceneModel {
       // that tick (tick, SeenShape.firstAngle); a scene that has not seen the shape says the angle as it
       // stands, the angle of the tick it first lists it on (scene248: "a ride taken up again").
       it.firstAngle = seen !== undefined ? seen.firstAngle : roundAngle(sh);
+      it.falconApproach = seen?.item.falconApproach;
       // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
       // scene242), under every word of Flashing; no other shape says them.
       // PICK 1 (O2121): fx174 (1)(b) and scene242 are silent on a box of the look that the rules list with
@@ -6845,6 +6853,7 @@ export class SceneModel {
       it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
       it.firstAngle = seen.firstAngle;
+      it.falconApproach = from.falconApproach;
       // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
       // scene242), under every word of Flashing; no other shape says them.
       // PICK 2 (O2121): fx174 (1)(b) names "the one-tick box of reduced and off" and is silent on the short
