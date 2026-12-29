@@ -50,7 +50,7 @@ const RAIL = {
 
 /** Immediately after the field cut. Its signed width handles mirroring before lean. */
 export function fusedGroove(heat: Heat | undefined, sink: Ink, x: number, y: number, w: number,
-  h: number, rot: number, alpha: number, key: string): void {
+  h: number, rot: number, alpha: number, key: string, phase = 0, quiet = false): void {
   if (!heat || alpha <= 0) return;
   const [ax, ay, bx, by] = key.endsWith('_open') ? RAIL.open : key.endsWith('_tell') ? RAIL.tell
     : key.endsWith('_strike') ? RAIL.strike : RAIL.rest;
@@ -61,6 +61,18 @@ export function fusedGroove(heat: Heat | undefined, sink: Ink, x: number, y: num
   const left = x + px * Math.cos(rot) - py * Math.sin(rot);
   const top = y + px * Math.sin(rot) + py * Math.cos(rot);
   const u = Math.cos(angle), v = Math.sin(angle);
+  // The third bolt is still dangerous on the strike cut. Only the lowered
+  // jammed stock counts down the opening, clearing from tip to breech.
+  if (heat === 'fused' && key.endsWith('_open')) {
+    const leftHot = 1 - (quiet ? Math.floor(phase * 3) / 3 : phase);
+    const hot = length * leftHot;
+    const xHot = left + u * hot / 2, yHot = top + v * hot / 2;
+    sink.add('disc', xHot, yHot, hot * .5, length * .19, angle, 0xf78332, alpha * .55);
+    sink.add('box', xHot, yHot, hot, length * .18, angle, 0xff742b, alpha);
+    sink.add('box', xHot, yHot, hot, length * .085, angle, 0xfff4ce, alpha);
+    sink.add('diamond', left + u * hot, top + v * hot, length * .27, length * .35, angle, 0xfff5cf, alpha);
+    return;
+  }
   const cx = left + u * length / 2, cy = top + v * length / 2;
   const fused = heat === 'fused';
   sink.add('disc', cx, cy, length, length * (fused ? 0.28 : 0.18), angle, 0xf78332, alpha * 0.48);
