@@ -128,7 +128,9 @@ function tick(f: Fire): void {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
       taken.push(e.id);
       // For a guard: a cut made from the knight's place, direct, no pierce.
-      const result = hit(f, e, damage, { from: at, gain });
+      // Collect can change the slot mid-cut. Keep Big Hits on the same
+      // form as the painted arc until the next attack actually starts.
+      const result = hit(f, e, damage, { from: at, gain, castForm: f.sourceForm ?? f.slot.form });
       addBleed(f, e, result.basis, bleed, num('w_greatsword_bleed_stacks_per_hit'));
     }
   }
