@@ -8,6 +8,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { WorldBoot } from '../../../src/app/world';
+import { blankItem } from '../../../src/scenes/level/kinds';
+import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
 import { buildData, parseLevelId } from '../../../src/sim/contract/index';
@@ -35,9 +38,14 @@ const loaded: string[] = [];
 const unloaded: string[] = [];
 const decoded: string[] = [];
 const destroyed: string[] = [];
+let beforeSheet: ((src: string) => Promise<void>) | undefined;
 vi.mock('pixi.js', () => ({
   Assets: {
-    load: (ask: { alias: string; src: string }) => { loaded.push(ask.src); return Promise.resolve({ source: { of: ask.src, autoGarbageCollect: true } }); },
+    load: async (ask: { alias: string; src: string }) => {
+      loaded.push(ask.src);
+      if (beforeSheet) await beforeSheet(ask.src);
+      return { source: { of: ask.src, autoGarbageCollect: true } };
+    },
     unload: (name: string) => { unloaded.push(name); return Promise.resolve(); },
   },
   Rectangle: class { constructor(readonly x: number, readonly y: number, readonly width: number, readonly height: number) {} },
@@ -95,6 +103,107 @@ afterEach(() => {
 /** Every promise that is already answered runs to its end (a test's wait, not the game's). */
 const TURNS = 12;
 const settle = async (): Promise<void> => { for (let i = 0; i < TURNS; i += 1) await new Promise((done) => { setTimeout(done, 0); }); };
+
+describe('fresh Keep opening', () => {
+  const level = 'LA1.1';
+  const captain = 'body-la1-ironclad-captain';
+  const giant = 'body-la1-giant-boar-raider';
+  const ogre = 'body-la1-siege-breaker-ogre';
+  const early = ['body-la1-boar-raider', 'body-la1-gargoyle-hound'];
+  const base = json.sheets.filter(s => !s.group).map(s => BASE + PACK + '/' + s.file);
+  const first = [...base, ...filesOf(early)].sort();
+  const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: { firstRun: true } } } as unknown as State;
+  afterEach(() => { beforeSheet = undefined; });
+
+  async function heldCaptain() {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    beforeSheet = async src => { if (src === filesOf([captain])[0]) await gate; };
+    return { door, requests: loaded, release };
+  }
+
+  it('warms and blocks on only base + ordinary foes; begin does not rejoin the delayed Captain', async () => {
+    const { door, requests, release } = await heldCaptain();
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    door.warm?.(level);
+    await settle();
+    expect(asked.filter(f => f.endsWith('.webp')).sort()).toEqual(first);
+    const press = boot.ask(level, undefined, true);
+    await settle();
+    expect(sheetsOf(door.sheets(level))).toEqual(first);
+    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual(filesOf([captain]));
+    expect(await press).toBe(true);
+    await boot.begin(level, start);
+    await settle();
+    boot.pictured();
+    expect(boot.renewing()).toBe(false);
+    expect(draw([lookOf(captain)])).toEqual([false]);
+    release();
+    await settle();
+    expect(draw([lookOf(captain), lookOf(giant), lookOf(ogre)])).toEqual([true, true, true]);
+    expect(requests.filter(f => f === filesOf([captain])[0])).toHaveLength(1);
+    expect(sheetsOf(door.tend!(level, start))).toEqual(filesOf([captain]));
+  });
+
+  it('retries before use, exposes a visible offline body, then restores the actual painter and GPU sheet', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    const file = filesOf([captain])[0]!;
+    let attempts = 0;
+    beforeSheet = async src => {
+      if (src.startsWith(file) && ++attempts <= 2) throw new Error('offline');
+    };
+    await door.enter(level, undefined, null, true);
+    await settle();
+    expect(attempts).toBe(2);
+    const shapes: string[] = [];
+    const item = Object.assign(blankItem(), lookOf(captain), { kind: 'enemy' as const, size: 1 });
+    layItem(item, { add: (shape, _x, _y, w, h, _r, _c, a) => { if (a && w && h) shapes.push(shape); }, picture: () => {} });
+    expect(shapes.length).toBeGreaterThan(1);
+    await settle();
+    expect(attempts).toBe(3);
+    expect(draw([lookOf(captain)])).toEqual([true]);
+    const sheet = door.sheets(level).find(s => fileOf(s).startsWith(file))!;
+    const source = (sheet as unknown as Sheet).source;
+    source.resource = { of: file, close: () => {} };
+    source.update = vi.fn();
+    door.carded(sheet);
+    await expect(door.again()).resolves.toBe(true);
+    expect(source.update).toHaveBeenCalledOnce();
+    expect(source.resource.of).toBe(file);
+  });
+
+  it('does not shorten a normal resume press or a repeated ride', async () => {
+    const { door, requests, release } = await heldCaptain();
+    let answered = false;
+    const press = door.enter(level, undefined, null).then(() => { answered = true; });
+    await settle();
+    expect(answered).toBe(false);
+    expect(requests).toContain(filesOf([ogre])[0]);
+    release();
+    await press;
+    await door.enter(level, undefined, start);
+    expect(requests.filter(f => f === filesOf([captain])[0])).toHaveLength(1);
+    expect(draw([lookOf(captain), lookOf(ogre)])).toEqual([true, true]);
+  });
+
+  it('joins the full load for a jump, and leaves no Captain behind on leaving the land', async () => {
+    const { door, release } = await heldCaptain();
+    await door.enter(level, undefined, null, true);
+    let answered = false;
+    const jump = door.enter(level, undefined, stateOf(ride([0]))).then(() => { answered = true; });
+    await settle();
+    expect(answered).toBe(false);
+    expect(draw([lookOf(ogre)])).toEqual([true]);
+    door.leave(level);
+    release();
+    await jump;
+    expect(draw([lookOf(captain), lookOf(ogre)])).toEqual([false, false]);
+  });
+});
 /** A sheet's file: the engine's loader's double names it; a sheet decoded from bytes carries the loader's own label (its unpacked picture may be let go: `carded`). */
 const fileOf = (sheet: unknown): string => { const s = (sheet as Sheet).source; return s.of ?? s.label ?? ''; };
 const sheetsOf = (list: readonly unknown[]): string[] => list.map(fileOf).filter((f) => f.includes(`/${PACK}/`)).sort();

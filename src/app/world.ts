@@ -52,7 +52,7 @@ export interface WorldDoor {
    * AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER ... THE DRIVEN DRIVE HANDS NOTHING"): `WorldBoot.begin` and
    * `ask` hand it where the page is the played game (`card`), and no third word at all where it is not.
    */
-  enter(level: string, shown?: readonly ShownBody[], ride?: State | null): Promise<boolean>;
+  enter(level: string, shown?: readonly ShownBody[], ride?: State | null, opening?: boolean): Promise<boolean>;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL, src/world/index.ts `WorldDoor.tend`: "Called by the one who holds
    * the renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card
@@ -613,7 +613,7 @@ export class WorldBoot {
    * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
    * (`drop`) leaves the level that stands, once.
    */
-  private enter(level: string, ride: State | null = null): Promise<boolean> {
+  private enter(level: string, ride: State | null = null, opening = false): Promise<boolean> {
     if (this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
@@ -622,7 +622,8 @@ export class WorldBoot {
     this.renewed = null;
     this.anew = false;
     // The played game hands the ride's state, and null at the press; the driven drive hands no third word at all.
-    const asked = this.tells ? this.door.enter(level, this.looks(level), ride) : this.door.enter(level, this.looks(level));
+    const asked = this.tells && opening ? this.door.enter(level, this.looks(level), ride, true)
+      : this.tells ? this.door.enter(level, this.looks(level), ride) : this.door.enter(level, this.looks(level));
     const mine: Promise<boolean> = asked.then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
       if (this.waiting !== mine) return false;
@@ -653,8 +654,8 @@ export class WorldBoot {
    * Escape leaves the load running. RIDE again can join either enter. Only the owner of that exact
    * enter may read the missing packs or leave them: even the same level may have been entered anew.
    */
-  private checkLand(level: string) {
-    const entry = this.enter(level);
+  private checkLand(level: string, opening: boolean) {
+    const entry = this.enter(level, null, opening);
     if (this.checking?.entry === entry) return this.checking;
     const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
     const check = async (): Promise<boolean> => {
@@ -690,10 +691,10 @@ export class WorldBoot {
    * beginning finds it entered and loads nothing again (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding
    * (2); MEASURED 5:41 AM MT: a land that answered first was let go by the next picture and entered twice).
    */
-  async ask(level: string, beside?: Promise<unknown>): Promise<boolean> {
+  async ask(level: string, beside?: Promise<unknown>, opening = false): Promise<boolean> {
     this.asks += 1;
     try {
-      const share = this.checkLand(level);
+      const share = this.checkLand(level, opening);
       const stands = await share.answer;
       if (stands && beside !== undefined) await beside.then(() => undefined, () => undefined);
       return stands && this.waiting === share.entry;
