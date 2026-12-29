@@ -7,6 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { duchessHem } from '../glade-bomb';
+import { nockLure } from './boss-la7';
 import { plantHerald } from '../herald-stilts';
 import { paintArbiterAngles } from '../arbiter-angles';
 import { horizonBarrage } from './boss-la4';
@@ -765,6 +766,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (rising) duchessHem(item, sink, false);
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (rising) duchessHem(item, sink, true);
+  if (active && item.look === 'enemy_la7_lantern_courtier') nockLure(item, sink, key, x, y, w, h, rot, alpha, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot, bend);
   if (!dead && !figure) {
     if (item.card === 'W1' && item.stateSince !== undefined && key.endsWith('/enemy_la3_drowned_bell_captain_tell') &&
