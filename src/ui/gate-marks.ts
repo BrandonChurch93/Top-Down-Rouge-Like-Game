@@ -16,7 +16,7 @@
 // PICK, THE FORM, A WORKING LOOK AND NOT A FINISHED ONE (the screens app builder's pick of Dec 10, 2026, 2:01 AM
 // MT; BALANCE-feel.md l.127 and l.405 name the marks and no form, and no composed file holds one): the composed
 // boss's marker (`boss edge marker, right` of boss_warning), its backing and its guide arrow, with the kit's
-// `icon.gate` where the boss's mark stands; the same for a barred and an open gate. Drawn from rows the kit
+// `icon.gate` where the boss's mark stands. The Gold-Thief's chosen exit also carries his coin. Drawn from rows the kit
 // holds (public/assets/ui/kit/register.json, `icon.gate`, the portcullis the Runner's bar shows in its tile:
 // src/ui/layouts/boss_bar/bar_runner_*.json); nothing new is painted. It waits on the look sample. To undo:
 // GATE_PIECE and gateMarkForm.
@@ -58,9 +58,17 @@ export function gatesToMark(state: State): GatePlace[] {
  * (the one part with a picture of the kit that is neither the backing nor the arrow), which asks the gate's
  * piece in the same box. The composed form is not written on.
  */
-export function gateMarkForm(form: LayoutElement): LayoutElement {
+export function gateMarkForm(form: LayoutElement, thiefExit = false): LayoutElement {
   const made = structuredClone(form);
   made.children = (made.children ?? []).map((child) => (child.part !== undefined && !isChevronPart(child) ? { ...child, name: GATE_MARK, part: GATE_PIECE } : child));
+  if (thiefExit) {
+    const box = made.children.find(child => child.name === GATE_MARK)?.box;
+    if (box) {
+      const [x, y, w, h] = box as [number, number, number, number];
+      const size = 0.72 * Math.min(w, h);
+      made.children.push({ name: 'Gold-Thief exit', part: 'icon.coin', box: [x + w - size, y - size / 2, size, size] });
+    }
+  }
   return made;
 }
 
@@ -71,18 +79,20 @@ export function gateMarkForm(form: LayoutElement): LayoutElement {
  * `form` is the composed boss's marker (src/ui/edge-marker.ts, bossMarkerForm). `stripShare` as entryChevrons
  * takes it: the top row's share of the window's height where no boss's block stands on the screen; with none
  * given the border is laid from the view's own strip (the boss's block), as the boss's marker's is.
- * The same mark for a barred and an open gate (the PICK above): `open` is not read here.
+ * Both pins can be visible throughout the Gold-Thief's last run. Badge the unbarred
+ * one before placing it so the coin turns with the gate, clear of the guide arrow.
  */
 export function gateMarks(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const gates = gatesToMark(state);
   if (gates.length === 0) return [];
   const view = state.view;
   const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
-  const gateForm = gateMarkForm(form);
   const out: LayoutElement[] = [];
   for (const gate of gates) {
     const pin = pinOnBorder(safe, gate);
-    if (pin !== null) out.push(place(gateForm, `${GATE_MARKER}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe));
+    if (pin === null) continue;
+    const chosen = gate.open && state.meta.start.level.startsWith('LA4.');
+    out.push(place(gateMarkForm(form, chosen), `${GATE_MARKER}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe));
   }
   return out;
 }
