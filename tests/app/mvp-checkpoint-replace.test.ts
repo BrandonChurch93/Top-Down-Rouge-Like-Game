@@ -1,0 +1,58 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore, SETTINGS } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { CONTINUE, IMPORT } from '../../src/ui/binders/import_save';
+import { composed, SEED, windowOf } from './helpers';
+import { browser, openPage, turn, until } from './save/web';
+
+it('requires a fresh import preview after takeover and retires the suspended ride on confirmed replacement', async () => {
+  const source = createSaves({ door: memoryDoor() });
+  await source.open();
+  await source.changeAccount(draft => { draft.gold = 345; draft.rides = 7; });
+  const web = browser(), disk = new Map<string, string>(), tab = web.tab();
+  const a = await openPage(memoryDoor(disk), tab);
+  await a.begin();
+  a.sim = null;
+  expect(a.saves.canResume()).toBe(true);
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves: a.saves });
+  const press = (id: string) => {
+    expect(composed(core).controls.filter(c => c.enabled).map(c => c.id), core.screen().id).toContain(id);
+    expect(core.act(id), id).not.toBe('none');
+  };
+  core.act(SETTINGS);
+  core.act('menu.settings.import');
+  expect(core.paste(source.exportCode())).toBe(true);
+  press(CONTINUE);
+  expect(core.screen().moment).toBe('preview_valid');
+  const b = await openPage(memoryDoor(disk), web.tab());
+  expect((await b.saves.takeOver()).status).toBe('saved');
+  await b.begin();
+  await b.ride(40);
+  const replacement = b.saves.run();
+  if (replacement.kind !== 'ready') throw new Error('Missing replacement ride');
+  press('menu.save.take_over');
+  expect(composed(core).controls.some(c => c.id === CONTINUE && c.enabled)).toBe(false);
+  await until(() => {
+    const run = a.saves.run();
+    return a.saves.status() === 'saved' && run.kind === 'ready' && run.runId === replacement.runId;
+  }, 'new destination ride');
+  await turn();
+  expect(core.act(IMPORT)).toBe('none');
+  expect(a.saves.canResume()).toBe(true);
+  expect(a.saves.account().gold).toBe(0);
+  press(CONTINUE);
+  press(IMPORT);
+  tab.freeze();
+  await turn();
+  const snapshot = new Map(disk);
+  tab.end();
+  const fresh = await openPage(memoryDoor(snapshot), web.tab());
+  expect(fresh.saves.account().gold).toBe(source.account().gold);
+  expect(fresh.saves.rides()).toBe(source.rides());
+  expect(fresh.saves.hasRun()).toBe(false);
+  expect(fresh.saves.canResume()).toBe(false);
+  const reopened = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh.saves });
+  expect(reopened.screen().id).toBe('title');
+  expect(reopened.view()).toMatchObject({ run: false });
+});
