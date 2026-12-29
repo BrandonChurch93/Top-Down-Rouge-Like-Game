@@ -1,7 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { flashes, REDUCE_MOTION_BIT } from './numbers';
 
-const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
+export const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const INK = 0x212711, OLIVE = 0x859927, FOAM = 0xd3df76;
 
 /** Take over the neutral patch only after cutoff: no stripes, rim or timer. */
