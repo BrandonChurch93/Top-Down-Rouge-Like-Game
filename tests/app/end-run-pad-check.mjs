@@ -1,4 +1,4 @@
-// node tests/app/end-run-pad-check.mjs
+// node tests/app/end-run-pad-check.mjs [--end-keys|--abandon-keys]
 // Disposable player origin. Only the physical controller is simulated.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -18,7 +18,7 @@ const site = await createServer({
   }],
 });
 let browser;
-try {
+async function check() {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
   const page = await browser.newPage();
@@ -28,7 +28,46 @@ try {
     await page.waitForFunction(id => game.controls().some(c => c.id === id && c.enabled), id);
     await page.evaluate(id => game.pressControl(id), id);
   };
-  for (const id of ['menu.title.ride', 'pause', 'run.pause.leave', 'run.pause.leave_end_btn']) await press(id);
+  for (const id of ['menu.title.ride', 'pause']) await press(id);
+  const abandon = process.argv.includes('--abandon-keys');
+  if (abandon || process.argv.includes('--end-keys')) {
+    const target = abandon ? 'menu.abandon.action' : 'run.pause.leave_end_btn';
+    const prompt = abandon ? 'abandon_confirm' : 'end_run_confirm';
+    const open = async () => {
+      if (abandon) await press('menu.resume.abandon');
+      else {
+        await press('run.pause.leave');
+        await press('run.pause.leave_end_btn');
+      }
+      await page.waitForFunction(id => game.screen().id === id && game.controls().length > 0, prompt);
+      const selected = () => page.evaluate(id => game.focus() === id, target);
+      for (let n = 0; n < 4 && !await selected(); n++) await page.keyboard.press('ArrowDown');
+      assert.ok(await selected());
+    };
+    if (abandon) for (const id of ['run.pause.leave', 'run.pause.leave_save_btn', 'resume_card']) await press(id);
+    const hold = async key => {
+      await page.keyboard.down(key);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      assert.ok(await page.evaluate(id => game.screen().id === id && hasRun(), prompt));
+    };
+    for (const key of ['Enter', 'Space']) {
+      await open();
+      await hold(key);
+      await page.evaluate(() => {
+        window.dispatchEvent(new Event('blur'));
+        window.dispatchEvent(new Event('focus'));
+      });
+      await page.keyboard.up(key);
+      await page.waitForFunction(id => game.screen().id === id, abandon ? 'resume_panel' : 'pause');
+      assert.ok(await page.evaluate(() => hasRun()));
+    }
+    await open();
+    await hold('Enter');
+    await page.keyboard.up('Enter');
+    await page.waitForFunction(() => game.screen().id === 'main_menu' && !hasRun());
+    return;
+  }
+  for (const id of ['run.pause.leave', 'run.pause.leave_end_btn']) await press(id);
   await page.waitForFunction(() => game.screen().id === 'end_run_confirm' && game.controls().length > 0);
   await page.evaluate(() => {
     window.ride = game.core.state();
@@ -69,6 +108,9 @@ try {
   await sample(null);
   await page.waitForFunction(() => game.screen().id === 'main_menu');
   assert.equal(await page.evaluate(() => hasRun()), false);
+}
+try {
+  await check();
 } finally {
   await browser?.close();
   await site.close();
