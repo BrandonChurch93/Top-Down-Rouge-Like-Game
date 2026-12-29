@@ -65,7 +65,7 @@ export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
   if (item.look !== look || item.card !== shove ||
       item.deadAt !== undefined || item.pale !== undefined ||
-      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.untargetable)) return;
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const state = item.state, now = sink.now, end = item.until;
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
   if (!(h > 0) || now === undefined || item.stateSince === undefined || now < item.stateSince ||
@@ -73,6 +73,13 @@ export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + look;
   const raised = key === base + '_strike';
   const standing = item.form === 'regular' && key === 'field-la5/' + look && state !== 'recover' && w !== 0;
+  if (item.flags & FLAG.reduceMotion) {
+    // Match the painted tell's boss (134,99) from standing (161,112).
+    // Mirror the brace with the plate, cancelling the generic tell lean.
+    if (standing && state === 'tell')
+      return standingShield(w, h, rot, w < 0 ? Math.PI : 0, -27/192, -13/192);
+    return;
+  }
   if (!standing && (state === 'tell' ? key !== base + '_tell' : state === 'strike' ? !raised : !raised && key !== base)) return;
 
   // standStill shifts the deadline without restarting the tell. Count back
