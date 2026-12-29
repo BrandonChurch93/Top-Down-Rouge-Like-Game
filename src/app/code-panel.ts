@@ -53,6 +53,12 @@ export function codePanel(action: Action, dismissed: () => void) {
     .manual-code.short h2 { font-size:18px }
     .manual-code.short textarea { flex:none; height:48px; padding:5px }
     .manual-code.short footer { flex:none; margin:0 }
+    @media (max-width:399px) {
+      .manual-export.low[open] { padding:6px; gap:4px }
+      .manual-export.low header { gap:4px }
+      .manual-export.low h2,.manual-export.low [role=status] { font-size:14px }
+      .manual-export.low textarea { height:42px }
+    }
     @media (min-width:400px) {
       .manual-code.low[open] { display:grid; grid-template-columns:minmax(0,1fr) auto;
         grid-template-rows:auto minmax(0,1fr) auto; gap:4px 10px; padding:6px }
@@ -112,8 +118,8 @@ export function codePanel(action: Action, dismissed: () => void) {
     if (closed) return;
     closed = true;
     revision++;
-    window.removeEventListener('blur', forgetPad);
-    document.removeEventListener('visibilitychange', forgetPad);
+    document.defaultView?.removeEventListener('blur', forgetPad);
+    document.removeEventListener?.('visibilitychange', forgetPad);
     viewport?.removeEventListener('resize', fit);
     viewport?.removeEventListener('scroll', fit);
     field.value = '';
@@ -250,8 +256,8 @@ export function codePanel(action: Action, dismissed: () => void) {
     if (field.value) field.select();
   }
   const buttons = copied ? [fileAction, close] : [primary, fileAction, close];
-  window.addEventListener('blur', forgetPad);
-  document.addEventListener('visibilitychange', forgetPad);
+  document.defaultView?.addEventListener('blur', forgetPad);
+  document.addEventListener?.('visibilitychange', forgetPad);
   let device: Pick<Gamepad, 'index' | 'id'> | undefined;
   const release = () => {
     if (device && buttons.some(b => b === document.activeElement)) close.focus();

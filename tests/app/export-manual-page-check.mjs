@@ -99,6 +99,37 @@ try {
   };
   await reselect(true);
   await reselect(true);
+  // A panned phone keyboard leaves the layout viewport unchanged. The note
+  // must still show a line, and no action should require scrolling the panel.
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => {
+    Object.defineProperties(visualViewport, {
+      height: { configurable: true, value: 180 },
+      offsetTop: { configurable: true, value: 44 },
+    });
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  const reachable = () => dialog.evaluate(el => {
+    const note = el.querySelector('p');
+    const top = visualViewport.offsetTop;
+    return note.clientHeight >= parseFloat(getComputedStyle(note).lineHeight) &&
+      [...el.querySelectorAll('textarea,button')].every(control => {
+        const r = control.getBoundingClientRect();
+        return r.top >= top && r.bottom <= top + visualViewport.height &&
+          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === control;
+      });
+  });
+  assert.ok(await reachable(), 'manual code, instructions and actions fit above the keyboard');
+  await reselect(true);
+  await page.keyboard.press('ControlOrMeta+c');
+  assert.equal(await page.evaluate(() => window.complete), true);
+  assert.ok(await reachable(), 'selecting the full code must not push Download or Close offscreen');
+  await page.evaluate(() => {
+    window.complete = false;
+    delete visualViewport.height;
+    delete visualViewport.offsetTop;
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
   await page.setViewportSize({ width: 1280, height: 720 });
   await checkScope();
   await reselect(false);
