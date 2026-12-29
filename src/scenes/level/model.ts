@@ -3923,10 +3923,13 @@ export class SceneModel {
       stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     const met = this.metNumbers;
-    // A phone-sized sweep can fill more than a whole stack across the knight.
+    // A sweep can fill more than a whole stack across the knight.
     // Open a lane for the mount before stacking, not on every frame of the rise:
     // the offset then follows the struck body without flipping sides as it moves.
-    const crowded = state.meta.capRow.name === 'phone' && count + born.length > NUMBER_STEPS_MOST + 1;
+    const phone = state.meta.capRow.name === 'phone';
+    const crowded = count + born.length > (phone ? 1 : 2) * (NUMBER_STEPS_MOST + 1);
+    // In a full ring of melee attackers, leave their inward swing visible too.
+    const laneRadius = phone ? MOUNT_HALF_LENGTH_L : 2 * MOUNT_HALF_LENGTH_L;
     const rider = state.rider.pos;
     const gap = crowded ? Math.max(clear, NUMBER_CLEAR_PX * pointL) : 0;
     const sideSpace = Math.max(clear, gap);
@@ -3952,10 +3955,10 @@ export class SceneModel {
       const ownY = fx.y;
       const ownPx = fx.px;
       const ownPy = fx.py;
-      if (crowded && ownY + box.y1 > rider.y - MOUNT_HALF_LENGTH_L &&
+      if (crowded && ownY + box.y1 > rider.y - laneRadius &&
           ownY + box.y0 - rises < rider.y + this.riderR) {
         const dx = ownX - rider.x;
-        const lane = MOUNT_HALF_LENGTH_L + (box.x1 - box.x0) / 2 + clear;
+        const lane = laneRadius + (box.x1 - box.x0) / 2 + clear;
         // Taper the shift so neighbouring labels don't all land on the same edge.
         const shift = Math.max(0, lane - Math.abs(dx) / 3);
         fx.ox = dx < 0 ? -shift : shift;
@@ -7845,7 +7848,11 @@ export class SceneModel {
           const { x, y, x0, y0, span, coverAt } = seen.bow;
           const travel = Math.hypot(shot.x2 - x0, shot.y2 - y0);
           const lift = span > 0 ? Math.max(0, 1 - travel / span) : 0;
-          const share = coverAt === undefined ? lift : Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L));
+          // Let the shaft leave along the string's aim before lowering it
+          // onto the ground lane. Close hits and cover need the full descent.
+          const clear = shot.look === 'longbow' && shot.form === 'base' && span === BOW_LIFT_L;
+          const share = coverAt !== undefined ? Math.min(lift, Math.max(0, (coverAt - travel) / BOW_LIFT_L))
+            : clear ? lift + lift * lift * (1 - lift) : lift;
           shot.bowLaunch = shot.stateSince === now
             ? { x: x + rx - x0, y: y + ry - y0, share, travel }
             : { x, y, share, travel };
