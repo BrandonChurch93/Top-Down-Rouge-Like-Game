@@ -21,7 +21,6 @@ import { arbiterAngles, arbiterWall } from '../../world/arbiter-angles';
 import { listBankBells } from '../../world/bank-bells';
 import { chariotRails } from '../../world/chariot-rails';
 import { cinderHuskOf } from '../../world/cinder-husk';
-import { courtierArchesOf } from '../../world/courtier-arches';
 import { cutLooseOf } from '../../world/cut-loose';
 import { emptyBanner } from '../../world/empty-banner';
 import { captainMuster } from '../../world/captain-muster';
@@ -258,7 +257,7 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
     if (split) Object.assign(add('ring', fight.fight, split.x, split.y, split.size), split,
       { flags, t: reduceMotion ? .5 : split.t });
   }
-  const sign = pinShadowOf(state, fight) ?? courtierArchesOf(state, fight);
+  const sign = pinShadowOf(state, fight);
   if (fight.own[SUN_MIRROR_FLANK_KEY]) {
     const sight = mirrorOwn(fight).sight;
     const archer = sight && enemyById(state, fight.enemyId);
