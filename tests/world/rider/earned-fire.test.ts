@@ -22,10 +22,11 @@ it('pins three distinct packed fire ranks to both paws on a gallop and both claw
     for (const rank of [1, 2, 3]) {
       const { drawn, calls } = draw(part, key, rank, marks);
       expect(drawn).toBe(true);
-      expect(calls.length).toBe(2 * rank);
+      const fourClaws = marks === drake && rank === 3;
+      expect(calls.length).toBe(fourClaws ? 8 : 2 * rank);
       for (const i of [2, 4]) {
         const foot = calls.filter(([, u, v]) => Math.hypot(u - marks[i]!, v - marks[i + 1]!) < 5);
-        expect(foot).toHaveLength(rank);
+        expect(foot).toHaveLength(fourClaws ? 2 : rank);
         expect(foot[0]![0]).toBe('fx-trail/soft-ab');
         expect(foot[0]![7]).toBe(pack['fx-trail/soft-ab'].ay);
       }
@@ -44,6 +45,22 @@ it('runs Scorched Earth from all four Sabre Cat paws to their own bends at full 
     expect(x + Math.sin(angle) * h * ay).toBeCloseTo(kneeX);
     expect(y - Math.cos(angle) * h * ay).toBeCloseTo(kneeY);
   }
+});
+
+it('covers the two crossing Drake legs without filling the gap between them on gallop five', () => {
+  const { calls } = draw('ride-mount_wingless_drake', 'gallop-5', 3, [121,18,124,76,10,83,50,42]);
+  const fires = calls.filter(([name]) => name === 'fx-trail/front');
+  const covers = (x: number, y: number) => fires.some(([, u, v, w, h, angle, ax, ay]) => {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const across = ax + ((x - u) * c + (y - v) * s) / w;
+    const along = ay + ((y - v) * c - (x - u) * s) / h;
+    return across >= 0 && across <= 1 && along >= 0 && along <= 1;
+  });
+  expect(fires).toHaveLength(4);
+  expect(covers(65, 67)).toBe(true);
+  expect(covers(91, 63)).toBe(true);
+  expect(covers(78, 61)).toBe(false);
+  expect(covers(48, 74)).toBe(false);
 });
 
 it('hands the whole mark back to the fallback before any partial drawing', () => {
