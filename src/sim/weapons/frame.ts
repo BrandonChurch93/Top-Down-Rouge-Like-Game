@@ -129,7 +129,7 @@ function rowValue(f: { key: string; slot: Slot; prefix?: 'w' | 'f'; sourceForm?:
 }
 
 /** A number of the weapon's row for its rank or its evolved form (w_<key>_<stat>, w_<key>_<stat>_evolved). */
-export function row(f: Fire, stat: string): number {
+export function row(f: Pick<Fire, 'key' | 'id' | 'slot' | 'prefix' | 'sourceForm'>, stat: string): number {
   const v = rowValue(f, stat);
   if (typeof v !== 'number') throw new Error(`The row of ${f.id} holds no number ${stat} (rank ${f.slot.rank}, ${f.slot.form})`);
   return v;
@@ -149,7 +149,7 @@ export function rowHas(f: Fire, stat: string): boolean {
 // Timers (LR86: a length is whole ticks, a timer counts from the tick it starts)
 
 /** A scaled period in seconds: max(cooldown_min_s, row period / attack rate) (BALANCE-build.md l.35). */
-export function periodS(f: Fire, rowSeconds: number): number {
+export function periodS(f: Pick<Fire, 'd'>, rowSeconds: number): number {
   return Math.max(num('cooldown_min_s'), rowSeconds / f.d.attackRateMult);
 }
 
@@ -175,6 +175,8 @@ export const ANEW = 'anewFrom';
  * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
 export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
+  // All awards at a frozen chest tick have now settled.
+  delete f.own['cooldownBasis'];
   // O158, clause 6 (resumed.ts): a take-up from the store wrote its tick under ANEW where a shape of this
   // weapon was under way: the cooldown begins anew, the row's whole period from that tick. Read once.
   const anew = f.own[ANEW];

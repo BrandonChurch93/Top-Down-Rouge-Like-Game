@@ -599,8 +599,8 @@ export interface WeaponsModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 7: the weapons fire and hit, through enemies.damage. */
   fire(state: State, ctx: Ctx): void;
-  /** For the cards and the chests: the build changed; make build.derived again by the stat order. */
-  rebuild(state: State, ctx: Ctx): void;
+  /** Rebuild stats and keep the fraction spent on any cooldown changed by this award. */
+  rebuild(state: State, ctx: Ctx, previousSlot?: { item: DataId; rank: number }): void;
   /** For the chests: the recipes ready now, in the order a chest shows them. */
   readyRecipes(state: State, ctx: Ctx): Recipe[];
   /** For the chests: make a ready recipe; then rebuild. */

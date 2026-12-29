@@ -48,7 +48,7 @@ import { ANEW } from './frame';
  *    charges are kept);
  *  - knight_lance.ts and unbroken_charge.ts: `couchFrom`, `couchHeading`, `couchTold`, `rideFrom` (how long
  *    he has ridden straight: his own ride, which H4 keeps with his position and facing);
- *  - storm_falcons.ts: `birds`, `round`, `roundAt`, `next`.
+ *  - storm_falcons.ts: `birds`, `round`, `roundAt`, `roundPeriod`, `next`.
  */
 export const RESUME_KEPT: readonly string[] = [
   'nextAt', 'attackNo', 'named', ANEW,
@@ -56,7 +56,7 @@ export const RESUME_KEPT: readonly string[] = [
   'angle', 'turned',
   'blockAt', 'blocks', 'charges', 'recharge',
   'couchFrom', 'couchHeading', 'couchTold', 'rideFrom',
-  'birds', 'round', 'roundAt', 'next',
+  'birds', 'round', 'roundAt', 'roundPeriod', 'next',
 ];
 
 /** The keys of a slot's own that are a bag of a second clock of the weapon, kept by the same rule: cathedral_of_dawn.ts `star`, the_wild_hunt.ts `flock`. */

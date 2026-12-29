@@ -10,11 +10,19 @@ import { resumeWeapons } from './resumed';
 import { shapeHits } from './shape_hits';
 import { rebuildDerived } from './stats';
 import { retimeBulwarkRecharge } from './iron_bulwark';
+import { retimeCooldown } from './cooldown';
 
-function rebuild(state: State, ctx: Ctx): void {
+function rebuild(state: State, ctx: Ctx, previousSlot?: Pick<Slot, 'item' | 'rank'>): void {
   const previous = state.build.derived;
   rebuildDerived(state, ctx);
-  if (previous.attackRateMult !== state.build.derived.attackRateMult) retimeBulwarkRecharge(state, ctx, previous);
+  const rateChanged = previous.attackRateMult !== state.build.derived.attackRateMult;
+  for (const slot of state.build.weapons) {
+    const ranked = previousSlot?.item === slot.item;
+    if (!ranked && !rateChanged) continue;
+    const before = ranked ? { ...slot, rank: previousSlot.rank } : slot;
+    retimeCooldown(state.clock.tick, before, previous, slot, state.build.derived);
+    if (slot.item === 'iron_bulwark') retimeBulwarkRecharge(state, ctx, previous, before.rank);
+  }
   updateMutation(state, ctx);
 }
 

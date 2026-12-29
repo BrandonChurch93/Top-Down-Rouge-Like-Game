@@ -163,8 +163,9 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
   } else if (!legalPicks(state).includes(item)) {
     throw new Error(`"${item}" is no legal new item now: it is out of the pool, banished, closed, or its row is full (exact-rules A3)`);
   }
+  const previousSlot = slot && { item, rank: slot.rank };
   place(state, item);
-  ctx.modules.weapons.rebuild(state, ctx);
+  ctx.modules.weapons.rebuild(state, ctx, previousSlot);
   // The knight's most follows the build at the pick, not at the world's next tick (the lead's ruling of Dec 8, 2026; BALANCE-build.md l.40).
   ctx.modules.rider.follow(state, ctx);
   checkHold(state, ctx);

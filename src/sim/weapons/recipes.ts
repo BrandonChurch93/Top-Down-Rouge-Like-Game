@@ -4,7 +4,8 @@
 import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Build, Ctx, DataId, Recipe, SimEventBody, Slot, State, Tick } from '../contract/index';
 import { ticksOf } from '../contract/ticks';
-import { animScale, num, nums } from './frame';
+import { num } from './frame';
+import { retimeCooldown } from './cooldown';
 import { relicHeld } from './stats';
 import { carryCurses } from './blight_curse';
 
@@ -126,45 +127,24 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     // The weapon is replaced in its own slot; the relic stays in its slot at its rank (D4). The slot keeps
     // the base weapon's id (exact-rules A1: its identity stays attached) with form 'evolved'.
     const slot = carried(build, ready.from[0]!)!;
+    const before = { ...slot };
     slot.form = 'evolved';
-    // Preserve progress on the current cooldown; a hit already due stays due.
-    const { startAt, nextAt } = slot.own;
-    if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
-      if (slot.item === 'censer') {
-        // A smoke tick is a whole-tick interval. Collect never burns or heals.
-        const period = ticksOf(Math.max(num('cooldown_min_s'), num('w_censer_tick_s_evolved') / build.derived.attackRateMult));
-        slot.own['nextAt'] = now + Math.ceil(period * (nextAt - now) / (nextAt - startAt));
-      } else if (slot.item === 'greatsword') {
-        // Never start a fresh side cut while Oath's new circle can still hit.
-        const left = (nextAt - now) / (nextAt - startAt);
-        const period = Math.max(num('cooldown_min_s'), num('w_greatsword_cooldown_s_evolved') / build.derived.attackRateMult);
-        const scale = animScale(period, proseNumber('w_greatsword_cut3_end_s'));
-        const finished = startAt + ticksOf(proseNumber('w_greatsword_cut3_hit_to_s') * scale);
-        slot.own['nextAt'] = Math.max(finished, now + ticksOf(period * left));
-      }
-    }
+    retimeCooldown(now, before, build.derived, slot, build.derived);
     return [{ type: 'evolved', item: ready.from[0]!, into: ready.into }];
   }
   // The fused item takes the earlier parent slot; the other slot is emptied (D4).
   const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
   const keep = build.weapons[at[0]!]!;
   const own: Slot['own'] = {};
+  const fused: Slot = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   if (ready.into === 'unbroken_charge') {
     const lance = carried(build, 'knight_lance')!;
     const shield = carried(build, 'iron_bulwark')!;
     const { startAt, nextAt, couched, hitIds, burst } = lance.own;
-    if (typeof nextAt === 'number' && nextAt > now) {
-      // Transfer the running clock on Collect, even after the hit span ends.
-      // Resume keeps nextAt but drops the cast; recover its period without reviving it.
-      const period = (seconds: number) => ticksOf(Math.max(num('cooldown_min_s'), seconds / build.derived.attackRateMult));
-      const beforeTicks = typeof startAt === 'number' && startAt <= now ? nextAt - startAt
-        : period(lance.form === 'evolved' ? num('w_lance_cooldown_s_evolved') : nums('w_lance_cooldown_s').at(-1)!);
-      const afterTicks = period(num('f_unbroken_cooldown_s'));
-      own['nextAt'] = now + Math.ceil((nextAt - now) * afterTicks / beforeTicks);
-      if (typeof startAt === 'number' && startAt <= now) {
-        own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
-          hitIds: hitIds ?? [], burst: burst === true };
-      }
+    retimeCooldown(now, lance, build.derived, fused, build.derived);
+    if (typeof startAt === 'number' && startAt <= now && typeof nextAt === 'number' && nextAt > now) {
+      own['pendingThrust'] = { form: lance.form, startAt, nextAt, couched: couched === true,
+        hitIds: hitIds ?? [], burst: burst === true };
     }
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
@@ -177,11 +157,7 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     }
   } else if (ready.into === 'cathedral_of_dawn') {
     // The smoke continues its interval (BALANCE-build.md l.30); only the new star starts ready.
-    const { startAt, nextAt } = carried(build, 'censer')!.own;
-    if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
-      const period = ticksOf(Math.max(num('cooldown_min_s'), num('f_cathedral_tick_s') / build.derived.attackRateMult));
-      own['nextAt'] = now + Math.ceil(period * (nextAt - now) / (nextAt - startAt));
-    }
+    retimeCooldown(now, carried(build, 'censer')!, build.derived, fused, build.derived);
     const ray = carried(build, 'saints_ray')!;
     const sweeps = ray.own['sweeps'];
     if (Array.isArray(sweeps) && sweeps.length) own['pendingRay'] = { form: ray.form, rank: ray.rank, sweeps };
@@ -198,7 +174,9 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
       if (orbit['gate']) own['gate'] = structuredClone(orbit['gate']);
     }
   } else if (ready.into === 'the_wild_hunt') {
-    const { arrows, quiver } = carried(build, 'longbow')!.own;
+    const bow = carried(build, 'longbow')!;
+    retimeCooldown(now, bow, build.derived, fused, build.derived);
+    const { arrows, quiver } = bow.own;
     if (Array.isArray(arrows) && arrows.length) own['pendingLongbow'] = { arrows, quiver: quiver ?? [] };
     const birds = carried(build, 'storm_falcons')!;
     // Continue the spent part of this round. Parent dives still resolve
@@ -232,7 +210,7 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
       own['pendingBell'] = { form: bell.form, bolts, quiver: quiver ?? [], attackNo: attackNo ?? 0 };
     }
   }
-  build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
+  build.weapons[at[0]!] = fused;
   build.weapons.splice(at[1]!, 1);
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
   // so the two ids are added here.
