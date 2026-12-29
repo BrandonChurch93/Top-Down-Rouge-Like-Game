@@ -287,6 +287,11 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       item.card === 'Crossing Pair, elite Pack Flanker' && item.state === 'tell';
     let pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item),
       heldRam || heldHound ? Math.floor(now) : now);
+    // V6 releases its Rammers before the wave arrival clip ends. Take the
+    // normal walk key on the first moving tick, not the last planted pose.
+    if (pose.clip === 'arrival' && item.form === HELPER_FORM &&
+        item.look === 'enemy_la1_battering_rammer' && (item.speed ?? 0) > 0)
+      pose = poseAt(body.clips, { ...momentOf(item), since: undefined }, now);
     // Rally lifts the linked Keep fighters about their planted feet, not
     // their shadows. Keep the attack and recoil on the same raised pose.
     if (item.rallyRise !== undefined && body.part.startsWith('body-la1-') && item.deadAt === undefined)
