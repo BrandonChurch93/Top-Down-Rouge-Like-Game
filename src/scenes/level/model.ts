@@ -1353,6 +1353,7 @@ export class SceneModel {
   /** Which barrier is which block of the Skylord, and the fight of the list being made (skylord-blocks.ts). */
   private readonly skylordBlocks = new SkylordBlocks();
   private fightNow: BossFight | null = null;
+  private mirrorLock: { enemy: number; broken: number; x: number; y: number } | null = null;
   private readonly shotFlights = new ShotFlights();
   private readonly shardLife = ticksOf(enemyCardNumber(SHATTER_CARD, 'Recovery', 'time_s'));
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
@@ -1657,6 +1658,7 @@ export class SceneModel {
     this.goneBarriers.reset();
     this.skylordBlocks.reset();
     this.fightNow = null;
+    this.mirrorLock = null;
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
@@ -2056,6 +2058,20 @@ export class SceneModel {
     // The flash's own count at this tick of the world : an event of this tick is stamped by it. A mark of
     // the scene's own (Effect) is born by the same count.
     const flashTick = now + this.stoodBefore;
+    // The break clears the sight on the same step. Keep its contact, not
+    // the rider's position; a normal release must never spark the frame.
+    if (worldNew) {
+      const fight = state.boss, lock = this.mirrorLock;
+      if (fight?.own[SUN_MIRROR_FLANK_KEY]) {
+        const { sight, broken } = mirrorOwn(fight);
+        if (lock && lock.enemy === fight.enemyId && broken > lock.broken) {
+          const spark = this.add('spark', '', flashTick, this.life.spark, lock.x, lock.y, 0, 0, this.loose, 0, 0, false);
+          const bow = enemyById(state, fight.enemyId)?.pos;
+          if (bow) spark.angle = Math.atan2(lock.y - bow.y, lock.x - bow.x);
+        }
+        this.mirrorLock = sight ? { enemy: fight.enemyId, broken, x: sight.fx, y: sight.fy } : null;
+      } else this.mirrorLock = null;
+    }
     this.roarGust.tell(state.boss, now);
     this.seamRoots.tell(state.boss, state.rider.pos.x, state.rider.pos.y, now);
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
