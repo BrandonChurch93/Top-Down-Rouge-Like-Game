@@ -35,7 +35,10 @@ import { settingNumber } from '../../src/data/index';
 import { buildModules } from '../../src/sim/index';
 import type { Ctx, Modules, State } from '../../src/sim/index';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { SEED, handLimit, toDefeat, windowOf } from './helpers';
+import { createSaves, memoryDoor, type Saves } from '../../src/app/save/index';
+import { CHEST_COLLECT } from '../../src/ui/binders/teach_captions';
+import { words } from '../../src/ui/words';
+import { SEED, composed, handLimit, toDefeat, windowOf } from './helpers';
 
 const WINDOW = 'wide';
 const RIDE = 'menu.title.ride';
@@ -53,7 +56,7 @@ const TEACH = settingNumber('first_chest_rank_count');
 /** A ride on the page's core, and the test's hand on its one chest: while `ask` stands, a chest is dropped under the rider if the ride has had none. */
 interface Ridden { core: Core; hand: { ask: boolean } }
 
-function ridden(seed: number): Ridden {
+function ridden(seed: number, window = WINDOW, saves?: Saves): Ridden {
   const hand = { ask: false };
   const modules = (): Modules => {
     const base = buildModules();
@@ -68,7 +71,7 @@ function ridden(seed: number): Ridden {
       },
     };
   };
-  const core = createCore({ window: windowOf(WINDOW), seed, modules });
+  const core = createCore({ window: windowOf(window), seed, modules, saves });
   expect(core.act(RIDE)).toBe('screen');
   core.step();
   expect(core.state(), 'a ride stands').not.toBeNull();
@@ -151,6 +154,30 @@ const BEFORE = [
 ] as const;
 
 describe('the teaching chest is given once: no later ride holds it (O2194; exact-rules D2 and J21)', () => {
+  it('remembers the visible lone Collect lesson after Skip on the first chest reached after Retry', async () => {
+    const door = memoryDoor(new Map());
+    const saves = createSaves({ door });
+    await saves.open();
+    const ride = ridden(SEED, 'phoneUpright', saves);
+    const { core } = ride;
+    toDefeat(core);
+    await saves.retry();
+    expect(saves.account().first_ride).not.toContain(CHEST_COLLECT);
+    core.act('run.result.retry');
+    core.act('menu.loadout.ride_out');
+    core.step();
+    expect(firstChest(ride).held).toBe(1);
+    until(core, () => core.act(SKIP) !== 'none', 'Skip');
+    until(core, () => composed(core).controls.some(c => c.id === COLLECT && c.enabled), 'summary');
+    expect(composed(core).items.some(item => item.kind === 'text' && item.text === words(CHEST_COLLECT))).toBe(true);
+    expect(saves.account().first_ride).not.toContain(CHEST_COLLECT);
+    collected(core);
+    await saves.retry();
+    const reopened = createSaves({ door });
+    await reopened.open();
+    expect(reopened.account().first_ride.filter(key => key === CHEST_COLLECT)).toHaveLength(1);
+  }, RIDES_LOOP_MS);
+
   it('THE CONTROL: the first chest of a first ride holds first_chest_rank_count whatever was rolled, on a seed whose roll is another count', () => {
     for (let n = 0; n < SEEDS_TRIED; n += 1) {
       const chest = firstChest(ridden(SEED + n));
