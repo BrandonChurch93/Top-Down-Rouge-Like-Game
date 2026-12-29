@@ -3599,9 +3599,7 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   // living body of form 'helper' is counted, a helper's child with it, as the enemies bear one
   // (ENEMIES-behaviours.md l.699, "including anything those helpers spawn"). To undo: count the bodies this
   // giant's own calls bore, and no child of theirs.
-  let live = 0;
-  for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
-  let room = kit.giant.helperCap - live;
+  let room = callRoom(state, kit);
   const born: Enemy[] = [];
   for (const mark of own.marks) {
     if (room <= 0) break;
@@ -3612,8 +3610,19 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
     }
   }
   const giant = enemyById(state, fight.enemyId);
+  // At release only the actual wall entries remain. A rider arriving at
+  // the last instant may have moved a head off the preceding tell.
+  if (giant?.body === 'enemy_la8_giant_marble_acolyte' && fight.entryMarks) {
+    fight.entryMarks.marks = born.map(e => ({ x: e.pos.x, y: e.pos.y }));
+  }
   if (giant && born.length > 0) ctx.modules.enemies.landRuleCalled?.(state, ctx, giant, born);
   marksAtBirth(fight, born);
+}
+
+function callRoom(state: State, kit: Kit): number {
+  let room = kit.giant.helperCap;
+  for (const e of state.enemies) if (e.form === 'helper' && !e.gone) room--;
+  return room;
 }
 
 /**
@@ -5065,17 +5074,36 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  * A role's call is the role's own to write and to take off (role.ts): showFight asks this of no role's
  * fight, and the frame takes a role's key off at the fight's end alone.
  */
-function keepMarks(state: State, fight: BossFight, own: BossOwn): void {
+function keepMarks(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): void {
   const told = fight.entryMarks;
-  if (!told) return;
+  const preview = fight.card === 'Giant Marble Acolyte' && own.phase === 'tell' && own.attack === 'warcry'
+    ? ctx.modules.enemies.acolyteMarks : undefined;
+  if (!told && !preview) return;
   let call: Hazard | undefined;
   if (own.attack === 'warcry') for (const h of state.hazards) if (h.owner === 'boss' && h.id === own.hazard && h.phase !== 'spent') call = h;
   if (!call) {
     delete fight.entryMarks;
     return;
   }
-  told.liveAt = call.liveAt;
-  told.endAt = call.endAt;
+  if (preview) {
+    // Radial marks are spawn requests. Only file heads enter on the wall.
+    // Recheck clearance and the cap until release, preserving the locked requests.
+    const entries: Vec[] = [];
+    const room = callRoom(state, kitFor(state, ctx));
+    for (const mark of own.marks) {
+      if (entries.length >= room) break;
+      const entry = helperEntry(state, ctx, fight, 'Swarmer', mark);
+      if (entry) entries.push(entry.borne(entry.pos));
+    }
+    if (!entries.length) delete fight.entryMarks;
+    else fight.entryMarks = {
+      marks: preview(state, ctx, entries, calledRadius(state, ctx, fight)),
+      from: told?.from ?? own.since, liveAt: call.liveAt, endAt: call.endAt,
+    };
+  } else if (told) {
+    told.liveAt = call.liveAt;
+    told.endAt = call.endAt;
+  }
 }
 
 /**
@@ -5120,7 +5148,7 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
     body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
     return;
   }
-  if (!role) keepMarks(state, fight, own);
+  if (!role) keepMarks(state, ctx, fight, own);
   const sign = own.phase === 'earned' || own.phase === 'sign' ? signOf(state)?.seams.poses : undefined;
   const pose = own.phase === 'earned' ? sign?.earned ?? 'earned' : own.phase === 'sign' ? sign?.beat ?? 'sign' : own.phase;
   // A new phase is told by its words: the phase, its attack, and the run of a Twin Charge. A Rise again

@@ -27,6 +27,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, bileReplacesTouch, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { acolyteMarks } from './formation';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
@@ -3205,6 +3206,7 @@ export const enemies: EnemiesModule = {
     rulesEnded(state, ctx, hostOf(state, ctx), body, end);
   },
 
+  acolyteMarks,
   // The fifth word: the helpers of one call of a giant, handed on as the boss gave them, once.
   landRuleCalled(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void {
     rulesCalled(state, ctx, hostOf(state, ctx), body, born);
