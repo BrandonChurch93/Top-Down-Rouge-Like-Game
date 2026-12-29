@@ -203,6 +203,15 @@ const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.star
 const isTool = (el: LayoutElement): boolean => el.kind === 'tool';
 const shown = (el: LayoutElement): boolean => el.hidden !== true;
 
+// The lesson fit asks for the rows several times per animated frame. Walk
+// the current tree once, retaining only cards, never a previous deal.
+function collectCards(elements: readonly LayoutElement[], rows: LayoutElement[]): void {
+  for (const el of elements) {
+    if (isCard(el) && shown(el)) rows.push(el);
+    if (el.children) collectCards(el.children, rows);
+  }
+}
+
 /**
  * THE WHOLE CHOICE BESIDE THE LIST, AND THE ROW OF THE LIST IT SAYS AGAIN (the keeper's row O2768, Dec 10, 2026;
  * these lines lent to the sound's builder by the second screens helper, whose file this is, 1:20 PM MT). The rule,
@@ -212,19 +221,25 @@ const shown = (el: LayoutElement): boolean => el.hidden !== true;
  * wears the rim of a row shown before it, and `row` that row; null where the last wears no earlier one's rim.
  * Read by rim and place alone: no name of a row. NOT HELD: a hand of more cards than the list has rows.
  */
+function cardRows(elements: readonly LayoutElement[]) {
+  const rows: LayoutElement[] = [];
+  collectCards(elements, rows);
+  const whole = rows.at(-1);
+  if (whole?.state !== undefined) {
+    const row = rows.find((el, i) => i < rows.length - 1 && el.state === whole.state);
+    if (row) return { cards: rows.filter(el => el !== whole), again: { whole, row } };
+  }
+  return { cards: rows, again: null };
+}
 export function handWhole(elements: readonly LayoutElement[]): { whole: LayoutElement; row: LayoutElement } | null {
-  const rows = [...all(elements)].filter((el) => isCard(el) && shown(el));
-  const whole = rows.pop();
-  const row = whole === undefined || whole.state === undefined ? undefined : rows.find((el) => el.state === whole.state);
-  return whole === undefined || row === undefined ? null : { whole, row };
+  return cardRows(elements).again;
 }
 /**
  * The cards a laid hand shows, in their order: the cards the schedule's `cards` are said of, one for one.
  * The whole choice beside the list is none of them: it says again a card that is counted in its row.
  */
 export function handCards(elements: readonly LayoutElement[]): LayoutElement[] {
-  const whole = handWhole(elements)?.whole;
-  return [...all(elements)].filter((el) => isCard(el) && shown(el) && el !== whole);
+  return cardRows(elements).cards;
 }
 /** The tools a laid hand shows and what stands by each: whatever lies beside a tool and is named by its name (its helper line). */
 export function handTools(elements: readonly LayoutElement[]): LayoutElement[] {
@@ -562,8 +577,8 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
   const fresh = laysNew(shares);
   const over = shares.swap === null ? WHOLE : fresh ? (shares.swap - HALF) / HALF : WHOLE - shares.swap / HALF;
   const made = new Map<LayoutElement, LayoutElement>();
-  const again = handWhole(elements);
-  handCards(elements).forEach((card, at) => {
+  const { cards, again } = cardRows(elements);
+  cards.forEach((card, at) => {
     const said = fresh ? RESTING : shares.cards[at];
     // PICK H5: a card nothing is said of is not there.
     made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady, travel?.rises[at]));
