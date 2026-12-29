@@ -5115,7 +5115,10 @@ export class SceneModel {
     // MT): every mark of the look `neutral` lies under the others, since none of them hurts (types.ts, H4
     // and H5) and a danger mark must read over it; among themselves, and the others among themselves, the
     // order above stands. To undo, or to narrow it to the aura when a hazard names it: underMarks below.
-    marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
+    // Both Last Door pairs share liveAt. Keep the burning first pair over
+    // the second pair's waiting tiles at all four crossings.
+    marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt ||
+      Number(p.card === 'D7' && p.phase === 'live') - Number(q.card === 'D7' && q.phase === 'live'));
     // The walls a clipped mark is cut by, once for this tick's solids (clipOf).
     this.clipsFor(state, now);
     // The Fox's dust trail (fox-trail.ts; card LA1 l.175: "a faint dust trail (neutral, not the danger
