@@ -7946,7 +7946,11 @@ export class SceneModel {
       if (!ended && sh.phase === SHAPE_LIVE) {
         // Ray sweeps with the saddle. Dawn flashes once: its first frame
         // must use the same planted hit box as the fading spoke.
-        if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
+        if (sh.thread) {
+          // New jumps have no prior shape to interpolate. Use the same
+          // displayed bodies (or final death points) as the fading vine.
+          placeThread(state, sh.thread, it, a);
+        } else if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
           const { hx, hy } = sh.shape;
           it.x = rx + hx; it.y = ry + hy;
           it.x2 = rx + 2 * hx; it.y2 = ry + 2 * hy;
