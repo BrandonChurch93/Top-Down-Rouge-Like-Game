@@ -361,7 +361,10 @@ export const iceCluster: WorldPainter = (item, sink) => {
   // Seat the rock at the near edge and keep the tips inside the far edge.
   const foot = item.y + item.size;
   const height = Math.min(width * frame.h / frame.w, width * 0.9);
-  if (frameInfo(base)) sink.picture(base, item.x, foot, width, width * 0.55, 0, WHITE, alpha, 0.5, 1);
+  // The rock overlaps the spikes. Seat it only when the column blocks:
+  // two translucent layers otherwise darken the rider's exit.
+  if (item.state !== RAISED.passing && frameInfo(base))
+    sink.picture(base, item.x, foot, width, width * 0.55, 0, WHITE, alpha, 0.5, 1);
   sink.picture(ice, item.x, foot - width * 0.1, width, height, 0,
     item.value === 1 ? 0x45ffff : WHITE, alpha, 0.5, 1);
 };
