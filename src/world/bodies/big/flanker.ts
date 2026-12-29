@@ -12,6 +12,7 @@ import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigOwnClip, BigPace } from './big';
 import { attackOf, bigPoseAt, even } from './big';
+import { leechCrouch } from './leech-la3';
 import type { CardTimes } from './cards';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
@@ -188,6 +189,10 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
   // boss-cards/LA1-borderland-keep.md l.206), and the effects painter's spray of a body of stone is grit and dust, never
   // blood (src/world/effects/index.ts, STONE); the others' cards name elements that are not painted
   const body: BigBody = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_HOUND_PART ? true : undefined };
+  if (part === GIANT_LEECH_PART) return {
+    ...body,
+    poseAt: (at, now) => leechCrouch(bigPoseAt(clips, at, now), at, now),
+  };
   if (part !== GIANT_WHEEL_PART) return body;
   return {
     ...body,
