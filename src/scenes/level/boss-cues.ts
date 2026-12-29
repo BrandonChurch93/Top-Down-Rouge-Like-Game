@@ -203,13 +203,23 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       (it.state === 'tell' || it.state === 'strike')) {
     // The act aims at the newest lock. At release the bow must recoil along
     // the firing line instead, even when two later warnings already exist.
+    const role = marksmanOwn(fight);
+    const cinder = it.look === 'enemy_la6_ruin_arbalester';
     let firing: Shot | undefined, pending: Shot | undefined;
-    for (const shot of marksmanOwn(fight).shots) {
-      if (trackLock && shot.attack === 'burst' && shot.liveAt > now && (!pending || shot.liveAt > pending.liveAt)) pending = shot;
+    for (const shot of role.shots) {
+      if (trackLock && shot.attack === 'burst' && shot.liveAt > now &&
+          (!pending || (cinder ? shot.liveAt < pending.liveAt : shot.liveAt > pending.liveAt))) pending = shot;
       if (shot.attack === 'burst' && shot.liveAt <= now && now < shot.endAt &&
           (!firing || shot.liveAt > firing.liveAt)) firing = shot;
     }
-    // Cinder Bead can cross the bow between locks. Fixed Angles can snap
+    // The burst stays in strike across all three bolts. Crank the stock
+    // between flights, even if a later lock has already crossed the bow.
+    if (cinder && it.state === 'strike' && !firing && pending) {
+      it.state = 'tell';
+      it.stateSince = pending.endAt - ticksOf(settingNumber('marksman.burst.gap_s'));
+      it.until = pending.liveAt;
+    }
+    // Fixed Angles can snap
     // the sceptre to a compass stop while its halo previews the next one.
     const aim = firing ?? pending;
     if (it.look === 'enemy_la8_arbiter_of_rays' && firing) it.arbiterRelease = firing.liveAt;
