@@ -27,7 +27,7 @@ import { paintEmptyBanner } from '../empty-banner';
 import { ettinHeads, ettinRushFace, paintEttinSide } from '../ettin-side';
 import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
-import { slagFan } from './boss-la6';
+import { rushHeel, slagFan } from './boss-la6';
 import { titheExit } from './travel-la6';
 import { chariotExit } from './travel-la8';
 import { paintHartHinge } from '../hart-hinge';
@@ -967,6 +967,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot, bend);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
+    if (active && item.state === 'tell' && (item.card === 'B1' || item.card === 'B4') &&
+        key.endsWith('/enemy_la6_basalt_behemoth_tell'))
+      rushHeel(sink, x, y, w, h, rot, phase, quiet);
     if ((item.card === 'M1' || item.card === 'M4') && alpha === 1)
       slagFan(item, sink, key, x, y, w, h, rot, bend);
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key, phase, quiet);
