@@ -2840,9 +2840,12 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // The safety starts with live play, after any pending card or touched chest (G2): the loop then calls
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
-    r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
+    // The prompt closes before worldTick increments the clock. The first
+    // hit check is next tick, and the safety and aura ends are exclusive.
+    const until = state.clock.tick + 1 + ctx.ticks(ctx.data.number('revive_safety_s'));
+    r.safetyUntil = Math.max(r.safetyUntil, until);
     // Contract 3 (R5; SCREENS-run.md l.1128, l.1147): the revive's own safety, for the golden aura.
-    r.reviveSafetyUntil = state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s'));
+    r.reviveSafetyUntil = until;
     // The event carries its source (CONTRACT 3, item 7).
     ctx.emit({ type: 'revived', source });
   },
@@ -2891,11 +2894,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const risen = own.riseTick === state.clock.tick;
     const seconds = risen ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
     // Contract 3 (R5): the revive's own safety is moved as safetyUntil is: it starts with live play (G2).
-    if (risen) r.reviveSafetyUntil = state.clock.tick + ctx.ticks(seconds);
     own.riseTick = -1;
     // J24: the reward gate closes before worldTick increments the clock.
     // The first protected hit check is on the next tick, and the end is exclusive.
-    const from = risen ? state.clock.tick : state.clock.tick + 1;
-    r.safetyUntil = Math.max(r.safetyUntil, from + ctx.ticks(seconds));
+    const until = state.clock.tick + 1 + ctx.ticks(seconds);
+    if (risen) r.reviveSafetyUntil = until;
+    r.safetyUntil = Math.max(r.safetyUntil, until);
   },
 };

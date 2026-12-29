@@ -544,8 +544,8 @@ describe.each(VIEWS.map((view) => ({ view, name: VIEW_NAME[view] })))('a chest t
         if (s !== closing && (s.worldTick || s.tick1 !== s.tick0)) faults.push(`${where(m)}, gate ${s.gate}: a tick of the world ran under the ${s.overlay0}`);
       }
       if (closing.overlay1 !== null || !closing.worldTick || closing.tick1 !== closing.tick0 + ONCE) faults.push(`${where(m)}: the chain closed onto ${closing.overlay1}, a world tick ${closing.worldTick}, tick ${closing.tick0} to ${closing.tick1}`);
-      if (closing.safe1 !== closing.tick0 + SAFE) faults.push(`${where(m)}: his safety stands till ${closing.safe1}, the chain closed at ${closing.tick0} and the safety is ${SAFE} ticks`);
-      if (closing.aura1 !== closing.tick0 + SAFE) faults.push(`${where(m)}: the revive's own safety stands till ${closing.aura1}, the chain closed at ${closing.tick0} and the safety is ${SAFE} ticks`);
+      if (closing.safe1 !== closing.tick1 + SAFE) faults.push(`${where(m)}: his safety stands till ${closing.safe1}, the first live tick is ${closing.tick1} and the safety is ${SAFE} ticks`);
+      if (closing.aura1 !== closing.tick1 + SAFE) faults.push(`${where(m)}: the revive's own safety stands till ${closing.aura1}, the first live tick is ${closing.tick1} and the safety is ${SAFE} ticks`);
       if (!closing.waiting1.opened.includes(m.chest) || closing.waiting1.touched.length !== NONE) faults.push(`${where(m)}: after the chain ${JSON.stringify(closing.waiting1)}`);
       const again = m.live.filter((s) => s.open1 === m.chest || s.events.includes(`chestOpened ${m.chest}`));
       if (again.length !== NONE) faults.push(`${where(m)}: the chest opened again, ${again.length} times`);
@@ -562,10 +562,10 @@ describe.each(VIEWS.map((view) => ({ view, name: VIEW_NAME[view] })))('a chest t
         faults.push(`${where(m)}: no reward stood open after his answer`);
         continue;
       }
-      const end = closing.tick0 + SAFE;
+      const end = closing.tick1 + SAFE;
       // A hit is turned on a tick before the safety's end: the ticks inside it are those after the chain's and before that end.
       const inside = [closing, ...m.live].filter((s) => s.worldTick && s.tick1 < end);
-      if (inside.length !== SAFE - ONCE) faults.push(`${where(m)}: ${inside.length} ticks of the world were ridden inside a safety that ends ${SAFE} ticks after the chain's`);
+      if (inside.length !== SAFE) faults.push(`${where(m)}: expected ${SAFE} protected world ticks, saw ${inside.length}`);
       if (!m.live.some((s) => s.tick1 >= end)) faults.push(`${where(m)}: the ride ended inside the safety`);
       let alone = NONE;
       for (const s of inside) {

@@ -120,7 +120,7 @@ describe('M12.17: the rise, one routine that takes its source (STORES.md l.184, 
       expect([shot.phase, tell.phase, pool.phase], source).toEqual(['spent', 'spent', 'live']);
       expect(pushes, source).toEqual([[at, settingNumber('revive_push_radius_l'), settingNumber('revive_push_distance_l')]]);
       expect(rests, source).toEqual([[settingNumber('revive_boss_rest_s')]]);
-      expect(r.safetyUntil, source).toBe(f.state.clock.tick + ticksOf(settingNumber('revive_safety_s')));
+      expect(r.safetyUntil, source).toBe(f.state.clock.tick + 1 + ticksOf(settingNumber('revive_safety_s')));
       expect(NAMES.revived(f), source).toMatchObject([{ source }]);
       // He is up: the death step that follows opens no prompt and ends no run.
       rider.death(f.state, f.ctx);

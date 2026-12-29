@@ -1,0 +1,80 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { SceneModel } from '../../src/scenes/level/model';
+import { isKnight } from '../../src/scenes/level/kinds';
+import { addHazard, STEER_GRID, ticksOf } from '../../src/sim/contract/index';
+import { CONFIRM } from '../../src/ui/binders/buy_confirm';
+import { START } from '../../src/ui/binders/land_view';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { LEVEL_SELECT, RESUME_CARD, UPGRADES } from '../../src/ui/binders/main_menu';
+import { RESUME } from '../../src/ui/binders/resume_panel';
+import { RISE } from '../../src/ui/binders/revive_prompt';
+import { MAIN_MENU } from '../../src/ui/binders/title';
+import { BUY, rowControl, singlePrice } from '../../src/ui/binders/upgrades';
+import { ENTER } from '../../src/ui/binders/world_map';
+import { SEED, presentHand, windowOf } from './helpers';
+import { reviveSingle } from './save/review-codes';
+import { browser, turn } from './save/web';
+
+it('keeps all live ticks of Rise Again when saved before the wave resumes', async () => {
+  const web = browser(), tab = web.tab(), store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  const revive = reviveSingle();
+  await saves.changeAccount(a => { a.rides = 1; a.gold = singlePrice(revive); });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  for (const id of [MAIN_MENU, UPGRADES, rowControl(revive), BUY, CONFIRM]) expect(core.act(id), id).toBe('screen');
+  await saves.retry();
+  core.step();
+  for (const id of ['back', LEVEL_SELECT, ENTER, START, RIDE_OUT]) expect(core.act(id), id).not.toBe('none');
+  const s = core.state()!;
+  expect(s.rider.reviveLeft).toBe(1);
+  core.steer(STEER_GRID, 0);
+  core.step();
+  core.steer(0, 0);
+  // A lethal series of hits, not an edit to the rider's HP or charges.
+  addHazard(s, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
+    shape: { kind: 'circle', ...s.rider.pos, r: 10 }, liveAt: s.clock.tick, endAt: 2000, once: false, own: {} });
+  for (let i = 0; i < 1800; i++) {
+    core.step();
+    const p = s.run.overlay;
+    if (p?.kind === 'revive' && s.run.gateTick >= p.inputFrom) break;
+  }
+  expect(presentHand(core).controls.some(c => c.id === RISE && c.enabled)).toBe(true);
+  const fall = s.clock.tick, wave = s.clock.wave, x = s.rider.pos.x;
+  expect(core.act(RISE)).toBe('input');
+  const away = core.away()!;
+  await saves.leave(away.state, away.why);
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh });
+  for (const id of [MAIN_MENU, RESUME_CARD, RESUME]) expect(page.act(id), id).not.toBe('none');
+  const back = page.state()!;
+  expect(back.clock.wave).toBe(wave);
+  expect(back.stats.rises).toBe(1);
+  expect(back.rider.reviveLeft).toBe(0);
+  const hp = back.rider.maxHp * page.data.number('revive_health');
+  expect(back.rider.hp).toBe(hp);
+  const span = ticksOf(page.data.number('revive_safety_s'));
+  if (back.run.pause) page.act('run.pause.resume');
+  page.step();
+  page.steer(STEER_GRID, 0);
+  const scene = new SceneModel();
+  for (let i = 0; i < span + 20 && back.clock.tick < fall + span - 1; i++) page.step();
+  addHazard(back, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
+    shape: { kind: 'circle', ...back.rider.pos, r: 1 }, liveAt: back.clock.tick, endAt: back.clock.tick + 4, once: false, own: {} });
+  page.step();
+  expect(back.clock.tick).toBe(fall + span);
+  expect(back.rider.pos.x).toBeGreaterThan(x);
+  expect(back.rider.hp).toBe(hp);
+  expect(scene.list(back, 0).find(isKnight)?.state).toBe('risen');
+  page.step();
+  expect(back.rider.hp).toBeLessThan(hp);
+  expect(scene.list(back, 0).find(isKnight)?.state).not.toBe('risen');
+}, 30000);

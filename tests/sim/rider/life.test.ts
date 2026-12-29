@@ -193,7 +193,7 @@ describe('the revive prompt (exact-rules G1, G2)', () => {
     expect(near.pos).toEqual({ x: reach / 2, y: 0 });
     expect(far.pos).toEqual({ x: reach + reach, y: 0 });
     expect(lord.pos).toEqual({ x: 0, y: reach / 2 });
-    const safe = f.state.clock.tick + ticksOf(settingNumber('revive_safety_s'));
+    const safe = f.state.clock.tick + 1 + ticksOf(settingNumber('revive_safety_s'));
     expect(r.safetyUntil).toBe(safe);
     expect(f.ctx.takeEvents().map((e) => e.type)).toContain('revived');
     // The loop's call when the gate closes keeps the revive's safety and gives no shorter one.
