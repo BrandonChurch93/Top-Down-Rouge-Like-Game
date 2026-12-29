@@ -97,7 +97,7 @@ it('swings the chained Dread Toadback chest only on a live, unobstructed R4', ()
   const attack = item('hazard', { form: 'live', swingLand: 'LA3', card: 'R4', liveAt: 30, endAt: 50 });
   const { sink, parts } = recorder(.01, 40);
   const pictures: string[] = [];
-  sink.picture = (name, x, y, w, h, rot, tint, alpha, ax, ay) => {
+  sink.picture = (name, x, y, w, h, rot, tint, alpha, _ax, ay) => {
     pictures.push(name);
     const foot = (ay! - .5) * h;
     sink.add('box', x + foot * Math.sin(rot), y - foot * Math.cos(rot), w, h, rot, tint, alpha);
