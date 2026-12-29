@@ -598,10 +598,12 @@ export const skirmisher: Hand = {
   },
 
   leave(state: State, _ctx: Ctx, e: Enemy): void {
-    // Lock and resolve: visible arrows survive a
-    // kill, not a withdrawal. A tell or a same-tick release was never seen in flight.
+    // Lock and resolve: a visible missile survives a kill, not withdrawal.
+    // Toad globs already persist from release. A fallen Javelineer keeps
+    // only the spear: shotsEnded requires a living caster for new shards.
     const thorn = e.body === 'enemy_la2_thorn_archer' && e.form === 'regular';
-    if ((thorn || e.body === 'enemy_la4_sun_cult_archer') && e.hp === 0) {
+    const spear = e.body === 'enemy_la5_rime_javelineer' && e.form === 'regular';
+    if ((thorn || spear || e.body === 'enemy_la4_sun_cult_archer') && e.hp === 0) {
       for (const h of state.hazards) {
         if (h.ownerId === e.id && h.own['hand'] === SHOT && h.phase === 'live' && h.liveAt < state.clock.tick) {
           h.own['stays'] = true;

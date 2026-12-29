@@ -8,6 +8,45 @@ import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { made, put, standOutStart, step } from '../../sim/weapons/made_loop';
 import { recorder } from '../marks/raster';
+import { JAVELIN, shotPainter } from '../../../src/world/effects/shots';
+import { recorder as recordShot } from '../../scenes/level/run';
+
+it('keeps the released Rime javelin visible past its dead thrower without starting new shards', () => {
+  const run = made('LA5.2', null);
+  standOutStart(run);
+  const { state, ctx, data } = run.sim;
+  const scene = new SceneModel();
+  const { x, y } = state.rider.pos;
+  const e = put(run, bodyId(data, 'LA5', 'Rime Javelineer'), { x: x - 3.5, y });
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const paint = shotPainter(key => pack.frames[key]);
+  for (let i = 0; i < ctx.ticks(5) && e.act?.state !== 'strike'; i++) scene.tick(state, step(run));
+  const h = state.hazards.find(q => q.ownerId === e.id && q.attack === 'Single Bolt')!;
+  const dodge = () => scene.tick(state, step(run, [{ type: 'steer', x: 0, y: STEER_GRID }]));
+  const visible = () => scene.list(state, 1).find(q => q.kind === 'shot' && q.id === h.id);
+  expect(visible()?.by).toBe(e.body);
+  dodge();
+  run.modules.enemies.kill(state, ctx, e.id, null);
+  scene.tick(state, ctx.takeEvents());
+  let passed = false;
+  for (let i = 0; i < ctx.ticks(1); i++) {
+    dodge();
+    if (h.shape.kind !== 'capsule') throw Error('Expected swept javelin');
+    if (h.phase === 'spent') {
+      expect(passed).toBe(true);
+      expect(visible()).toBeUndefined();
+      expect(state.hazards.some(q => q.ownerId === e.id && q.phase !== 'spent')).toBe(false);
+      return;
+    }
+    const shot = visible()!;
+    expect(shot).toMatchObject({ by: e.body, x: h.shape.x1, y: h.shape.y1 });
+    const rec = recordShot();
+    paint(shot, { ...rec.sink, now: state.clock.tick });
+    expect(rec.pictures.some(p => p.frame === JAVELIN && p.alpha > 0)).toBe(true);
+    if (shot.x > x) passed = true;
+  }
+  throw Error('Javelin never expired');
+});
 
 it('raises the carried Rime spear, holds aim through a dodge and releases on the locked line', () => {
   const run = made('LA5.3', null);
