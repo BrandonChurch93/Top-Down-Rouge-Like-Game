@@ -10,7 +10,7 @@ const crown = 'field-la5/enemy_la5_the_winter_sovereign_phase3_strike';
 
 // EN25: dark shoulders, a cold blue face and a narrow snow-lit facet.
 export function diamond(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number,
-  long: number, wide: number, liveCrown = false): void {
+  long: number, wide: number, paintedCrown = false): void {
   const u = Math.cos(angle), v = Math.sin(angle);
   const rider = sink.riderBox?.();
   if (rider) {
@@ -20,7 +20,7 @@ export function diamond(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, 
   }
   // Only the central floating crystal, (181,23)..(201,82). Its diagonal
   // fits the jewel circle and its short axis stays inside the rail inset.
-  const art = liveCrown && sink.part && !cutting(sink, x, y, long) && frameInfo(crown);
+  const art = paintedCrown && sink.part && !cutting(sink, x, y, long) && frameInfo(crown);
   if (sink.part && art && art.w === 320 && art.h === 272) {
     const px = Math.min(2*long/Math.hypot(20,59), 2*wide/20);
     const hw = 10*px, hh = 29.5*px;
@@ -64,7 +64,7 @@ export function rimeRails(it: WorldItem, card: Card, sink: WorldSink, n: PaintNu
     const a = card.dir + side * card.half;
     const u = Math.cos(a), v = Math.sin(a);
     diamond(sink, card.x + radius * u + side * inset * v, card.y + radius * v - side * inset * u,
-      a + Math.PI, length, wide, it.form === 'live' && it.card === 'F7');
+      a + Math.PI, length, wide, it.card === 'F7');
   }
 }
 

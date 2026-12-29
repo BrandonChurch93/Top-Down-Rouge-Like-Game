@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
@@ -6,7 +9,7 @@ import type { Card } from './shapes';
 // The two arms are already printed as fissures by crownInTheOak. Only the
 // round at the front hoof needs a joint. It carries no bearing, so use a
 // radial knot rather than guessing a direction into the safe notch.
-export function oakTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function oakTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (it.card !== 'W6' || it.form !== 'tell' || it.seen === 'spent' ||
       card.kind !== 'round' || card.hole !== 0) return false;
 
@@ -21,6 +24,21 @@ export function oakTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumb
   // One continuous fill from lock to launch, no repeated damage pulses.
   const radius = reach * (.24 + .76 * progress);
   sink.add('disc', x, y, radius, radius, 0, n.palette.core, n.coreStrength);
+
+  // Only the trailing rootlets of the Blackwood cut, (0,74)..(52,130).
+  // Grow under the warning strokes, wholly within the advancing core.
+  const key = 'field-la2/enemy_la2_root_creeper';
+  const roots = sink.part && frameInfo(key);
+  if (sink.part && roots?.w === 192 && roots.h === 131 && !cutting(sink, x, y, radius)) {
+    const scale = .49 * radius / Math.hypot(26, 28);
+    for (let i = 0; i < 3; i++) {
+      const a = i * 2 * Math.PI / 3 - Math.PI / 2;
+      const px = x + .5 * radius * Math.cos(a), py = y + .5 * radius * Math.sin(a);
+      sink.part(key, px, py, roots.w * scale, roots.h * scale, a - Math.atan2(56, -52),
+        0xffffff, 1, 26/roots.w, 102/roots.h, false,
+        px - 26*scale, py - 28*scale, px + 26*scale, py + 28*scale);
+    }
+  }
 
   // Three curled roots join at the same eye. All ends stay a whole stroke
   // inside the rim, including the square corners of the bar surrounds.
