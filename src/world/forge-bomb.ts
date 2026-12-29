@@ -3,6 +3,7 @@ import { kitCardNumber, settingNumber } from '../data/index';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { ticksOf } from '../sim/contract/ticks';
 import { cannonMuzzle } from './bodies/release-la6';
+import { forgePlate } from './bodies/forge-primary';
 import { CROSSFIRE_KEY } from '../sim/boss/bombardier-la6';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
@@ -10,7 +11,7 @@ import { frameInfo } from './sheets/pack';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const ink = 0x100e12, orange = 0xff7920, core = 0xffedac;
-const wardens = 'field-la6/enemy_la6_twin_forge_wardens_';
+const wardens = forgePlate + '_';
 
 // EN26, 320×247 packed cuts. Trace each row between its two painted
 // edges and map it onto the prop, excluding the bearer and hammer haft.
@@ -43,24 +44,51 @@ const slag = metal([
   [247, 256, 204, .38, 1],
 ]);
 
+// On the unsplit EN26 plate the chest sits left of centre and the
+// hammer is still in the foreground suit's hands. Use only their metal.
+const sharedGrate = metal([
+  [110, 125, 109, .31, 0], [102, 130, 112, .12, .13],
+  [96, 128, 121, 0, .46], [94, 122, 130, .09, .79],
+  [99, 115, 134, .27, .96], [103, 111, 135, .41, 1],
+]);
+const sharedBillet = metal([
+  [173, 201, 136, .17, 0], [164, 213, 149, 0, .18],
+  [157, 206, 201, 0, .85], [172, 196, 212, .15, 1],
+]);
+const sharedSlag = metal([
+  [187, 195, 147, .42, 0], [181, 201, 155, .14, .2],
+  [177, 198, 177, 0, .54], [175, 192, 194, .16, .83],
+  [179, 189, 204, .38, 1],
+]);
+
+function usePlate(role: 'hammer' | 'cannon'): boolean {
+  if (frameInfo(wardens + role)) return false;
+  const src = frameInfo(forgePlate);
+  return src?.w === 320 && src.h === 247;
+}
+
+function drawGrate(sink: WorldSink, x: number, y: number, w: number, h: number, a: number) {
+  const shared = usePlate('cannon');
+  sink.picture(shared ? forgePlate : wardens + 'cannon', x, y, w, h, a, 0xffffff, 1, .5, .5,
+    false, 0, shared ? sharedGrate : grate);
+}
+
 function shell(sink: WorldSink, x: number, y: number, r: number, a: number) {
-  sink.picture(wardens + 'cannon', x, y, 2*r, 2*r, a, 0xffffff, 1, .5, .5, false, 0, grate);
+  drawGrate(sink, x, y, 2*r, 2*r, a);
 }
 
 function furnace(sink: WorldSink, x: number, y: number, r: number, t: number, lit?: number) {
   sink.add('disc', x, y, 1.14*r, .39*r, 0, ink, .66);
   if (lit === undefined) {
     // The split remains at the marked foot while its molten throat opens.
-    sink.picture('floor-la6/fissure', x, y, 2.16*r, .94*r, 0, 0xffffff, 1, .5, .6);
-    sink.picture(wardens + 'cannon', x, y - .14*r, 1.28*r, (.32 + .27*t)*r, 0,
-      0xffffff, 1, .5, .5, false, 0, grate);
+    if (frameInfo('floor-la6/fissure')) sink.picture('floor-la6/fissure', x, y, 2.16*r, .94*r, 0, 0xffffff, 1, .5, .6);
+    drawGrate(sink, x, y - .14*r, 1.28*r, (.32 + .27*t)*r, 0);
     return;
   }
   // The Citadel's three-legged iron brazier, not a loot barrel. Fit the
   // hot grate inside the bowl; keep the count visible across the apron.
-  sink.picture('props-la6/small', x, y, 2*r, 1.83*r, 0, 0xffffff, 1, .5, 1);
-  sink.picture(wardens + 'cannon', x, y - 1.28*r, 1.39*r, (.4 + .14*t)*r, 0,
-    0xffffff, 1, .5, .5, false, 0, grate);
+  if (frameInfo('props-la6/small')) sink.picture('props-la6/small', x, y, 2*r, 1.83*r, 0, 0xffffff, 1, .5, 1);
+  drawGrate(sink, x, y - 1.28*r, 1.39*r, (.4 + .14*t)*r, 0);
   for (let i = 0; i < 3; i++) {
     const px = x + (i - 1)*.44*r;
     sink.add('box', px, y - .62*r, .36*r, .55*r, 0, ink, 1);
@@ -91,8 +119,9 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const cy = gy - 2*size*KEGS.rollLift;
     const a = angle + (still ? 0 : (it.flown ?? 0)/size);
     sink.add('disc', cx, gy, size, size*.4, 0, ink, .55);
-    sink.picture(wardens + 'hammer', cx, cy, 1.16*size, 1.6*size, a - Math.PI/2,
-      0xffffff, 1, .5, .5, false, 0, billet);
+    const shared = usePlate('hammer');
+    sink.picture(shared ? forgePlate : wardens + 'hammer', cx, cy, 1.16*size, 1.6*size, a - Math.PI/2,
+      0xffffff, 1, .5, .5, false, 0, shared ? sharedBillet : billet);
   } else if (look === 'keg_set') {
     furnace(sink, x, y, size*.28, t);
   } else if (look === 'great_barrel') {
@@ -106,7 +135,9 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     // The scene retains only the locked radius after hazard retirement.
     // Bo3's four vents throw slag vertically; other shells split radially.
     const vent = look === 'keg_blast' && size === kitCardNumber('Bo3', 'Tell', 'radius_L');
-    const face = vent ? frameInfo(wardens + 'hammer') : undefined;
+    const shared = vent && usePlate('hammer');
+    const key = shared ? forgePlate : wardens + 'hammer';
+    const face = vent ? frameInfo(key) : undefined;
     const travel = still ? .56 : Math.sqrt(t);
     for (let i = 0; i < 8; i++) {
       const a = (i + (it.id % 7)/7)*Math.PI/4;
@@ -116,8 +147,8 @@ export function forgeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       const tilt = vent ? -Math.PI/2 + .24*Math.cos(a) : a;
       const len = size*(vent ? .53 : .32);
       if (face?.w === 320 && face.h === 247) {
-        sink.picture(wardens + 'hammer', px, py, size*.14, len, tilt + Math.PI/2,
-          0xffffff, 1-t, .5, .5, false, 0, slag);
+        sink.picture(key, px, py, size*.14, len, tilt + Math.PI/2,
+          0xffffff, 1-t, .5, .5, false, 0, shared ? sharedSlag : slag);
         continue;
       }
       sink.add('diamond', px, py, len, size*.15, tilt, ink, 1-t);
