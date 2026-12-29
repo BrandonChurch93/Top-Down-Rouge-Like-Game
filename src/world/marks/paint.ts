@@ -476,7 +476,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // lane for the FX6-2 pair over the sweep, as on Twin Avalanche.
   // Keep them off waiting cross lanes and the live hit.
   if (!live && card.kind === 'lane' && it?.rushLand &&
-      (it.card === 'S1' || ((it.rushLand === 'LA4' || it.rushLand === 'LA7') && it.card === 'S4') ||
+      (it.card === 'S1' || ((it.rushLand === 'LA4' || it.rushLand === 'LA6' || it.rushLand === 'LA7') && it.card === 'S4') ||
        (it.rushLand === 'LA1' && it.card === 'B1') || (it.rushLand === 'LA5' && (it.card === 'B4' || it.card === 'R3')))) {
     laneChevrons(card, p, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w,
       { train: false, filled: CHEVRON.filled, stepped: (it.flags & REDUCE_MOTION_BIT) !== 0 },
@@ -1690,15 +1690,20 @@ function firstLightPreview(it: WorldItem): boolean {
     (it.firstLightPreview ?? it.t === 0);
 }
 
-function previewCone(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+function previewOutline(card: Exclude<Card, { kind: 'round' }>, sink: WorldSink, n: PaintNumbers, w: Widths): void {
   const dash = settingNumber('mark_preview_dash_L');
   const pitch = dash + settingNumber('mark_preview_gap_L');
   // Split the ordinary grown outline, including its rounded corners. Both
   // colours use the same intervals so a pale stroke never bridges a gap.
   const dashed = (lay: Lay, inset: number): Lay => (shape, x, y, sx, sy, rot, half = 0, hole = 0) => {
     const side = shape === 'box';
-    const inner = x === card.x && y === card.y && sx < card.r;
-    const radius = inner ? card.hole - n.outsetL : sx + inset;
+    // A rectangular lane's end caps run across its local y axis.
+    if (side && card.kind === 'lane' && sy > sx) {
+      [sx, sy] = [sy, sx];
+      rot += Math.PI / 2;
+    }
+    const radius = card.kind === 'wedge' && x === card.x && y === card.y && sx < card.r
+      ? card.hole - n.outsetL : sx + inset;
     const length = side ? sx : 2 * half * radius;
     if (!(length > 0) || !Number.isFinite(length)) return;
     const count = Math.max(1, Math.round(length / pitch));
@@ -1760,7 +1765,8 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
     }
     if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
-    else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
+    else if (card.kind === 'wedge' && firstLightPreview(it)) previewOutline(card, into, n, w);
+    else if (card.kind === 'lane' && it.state === 'cinderCrossPreview') previewOutline(card, into, n, w);
     else if (patch) {
       const age = spentOf(it, sink);
       paintPatch(card, age, into, strikesNow(it, sink), tol, about);
@@ -2090,7 +2096,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
  */
 export function hazard(it: WorldItem, sink: WorldSink): void {
   // The over-body edge passes would redraw the dashed preview as solid.
-  if ((it.edges || it.line) && firstLightPreview(it)) return;
+  if ((it.edges || it.line) && (firstLightPreview(it) || it.state === 'cinderCrossPreview')) return;
   // `edges` before `line`: the item with both is the edges' listing (the contract, WorldItem.edges).
   if (it.edges) {
     edgesOf(it, sink);
