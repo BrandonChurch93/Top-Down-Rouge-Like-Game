@@ -17,7 +17,7 @@ import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, volleyOwn } from '../../sim/bos
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
 import { lookFor } from '../../world/index';
 import { listAcidBackwash } from '../../world/acid-backwash';
-import { arbiterAngles } from '../../world/arbiter-angles';
+import { arbiterAngles, arbiterWall } from '../../world/arbiter-angles';
 import { listBankBells } from '../../world/bank-bells';
 import { chariotRails } from '../../world/chariot-rails';
 import { cinderHuskOf } from '../../world/cinder-husk';
@@ -213,6 +213,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   it.arbiterAngles = arbiterAngles(fight, now);
+  if (it.card === 'M4') it.arbiterWall = arbiterWall(fight, now);
   const breath = frostBreathStage(fight, e.id);
   if (breath) {
     const role = skylordOwn(fight);

@@ -25,17 +25,51 @@ export function arbiterAngles(fight: BossFight, now: number): number | undefined
   return mask || undefined;
 }
 
+// M4 can retry on the opposite side and widen at close range. Never round
+// its opening to a compass stop or infer it from the current rider position.
+export function arbiterWall(fight: BossFight, now: number): number[] | undefined {
+  if (fight.stage !== 'fight' || !fight.own[FIXED_ANGLES_KEY]) return;
+  const own = marksmanOwn(fight);
+  if (own.attack !== 'wall' || own.phase !== 'tell') return;
+  const angles = own.shots.filter(s => s.attack === 'wall' && s.liveAt > now)
+    .map(s => Math.atan2(s.y1 - s.y0, s.x1 - s.x0));
+  return angles.length ? angles : undefined;
+}
+
 /** Halo centres on the packed 182 x 320 cuts. Mirror and lean the pivot with
  * the body, but never mirror the compass directions the player reads. */
 export function paintArbiterAngles(item: WorldItem & { arbiterAngles?: number | undefined },
-  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number): void {
+  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number, phase = 1): void {
   const mask = item.arbiterAngles;
-  if (!mask || item.look !== 'enemy_la8_arbiter_of_rays' || key.endsWith('_fall')) return;
+  if (item.look !== 'enemy_la8_arbiter_of_rays' || key.endsWith('_fall')) return;
   const [px, py] = key.endsWith('_tell') ? [102, 55] as const : key.endsWith('_strike') ? [90, 60] as const
     : key.endsWith('_open') ? [98, 116] as const : [98, 49] as const;
   const u = (px / 182 - 0.5) * w, v = (py / 320 - 1) * h;
   const cx = x + u*Math.cos(rot) - v*Math.sin(rot), cy = y + u*Math.sin(rot) + v*Math.cos(rot);
   const scale = Math.min(Math.abs(w) / 182, h / 320);
+  if (item.arbiterWall) {
+    // Send opposed glints down the exposed crescent and round the front
+    // rim. Only the metal turns; the projected tips hold their world angles.
+    const turn = item.flags & FLAG.reduceMotion ? 0 : phase * Math.PI;
+    for (let i = 0; i < 5; i++) {
+      const a = 2.2 + (i*Math.PI/8 + turn) % (5*Math.PI/8);
+      const u = (76 - px + 47*Math.cos(a) - 26*Math.sin(a))*w/182;
+      const v = (57 - py + 41*Math.cos(a) + 30*Math.sin(a))*h/320;
+      const b = i*2*Math.PI/5 - turn;
+      sink.add('disc', cx + u*Math.cos(rot) - v*Math.sin(rot), cy + u*Math.sin(rot) + v*Math.cos(rot),
+        6*scale, 6*scale, 0, 0xffedaa, 1);
+      sink.add('disc', cx + 36*scale*Math.cos(b)*Math.sign(w), cy + 36*scale*Math.sin(b),
+        6*scale, 6*scale, 0, 0xffedaa, 1);
+    }
+    for (const a of item.arbiterWall) {
+      const bx = cx + 55*scale*Math.cos(a), by = cy + 55*scale*Math.sin(a);
+      sink.add('diamond', bx, by, 26*scale, 12*scale, a, 0x130f12, 1);
+      sink.add('diamond', bx, by, 21*scale, 8*scale, a, 0xffbc42, 1);
+      sink.add('diamond', bx, by, 16*scale, 5*scale, a, 0xfff7cf, 1);
+    }
+    return;
+  }
+  if (!mask) return;
   const moving = mask === grind && !(item.flags & FLAG.reduceMotion);
   const shift = mask === jam ? step/2 : moving ? (sink.now ?? 0) * 0.046 : 0;
   if (mask < 0) {
