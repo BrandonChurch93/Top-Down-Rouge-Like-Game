@@ -14,7 +14,9 @@
 // land's `enter` and `leave`. Nothing else of this folder is called by the app.
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldKind, WorldPainter } from '../contracts/world';
-import type { State } from '../sim/contract/index';
+import type { RunStart, State } from '../sim/contract/index';
+import { poolOf } from '../sim/cards/hand';
+import { fusionParents } from '../sim/cards/pool';
 // The words first: a painter's file is read while this one is still being read (each of them imports this
 // file, and this file imports each of them), so a word a painter uses as its file is read (`ANY` in a table
 // of rows) must already stand. `ANY` and `FLAG` lie in ./sheets/words, which imports nothing of the painters,
@@ -109,6 +111,26 @@ const LATER_FX = new Set([
   'fx-mire', 'fx-eagle', 'fx-eaglebolt', 'fx-falcon', 'fx-glaive',
   'fx-hatchet', 'fx-maw', 'fx-snare', 'fx-stone',
 ]);
+// Only these deferred groups may be omitted. The pack names their users;
+// the same card pool as the hand decides which ones can appear this ride.
+type CommonNeed = (group: string, json: PackJson) => boolean;
+const allCommon: CommonNeed = () => true;
+const deferCommon: CommonNeed = () => false;
+function commonFor(start?: RunStart): CommonNeed {
+  if (!start) return allCommon;
+  const pool = new Set(poolOf({ meta: { start } } as State));
+  const earned = start.loadout.mount !== 'mount_destrier';
+  const reachable = (weapon: string): boolean => {
+    if (pool.has(weapon)) return true;
+    const parents = fusionParents(weapon);
+    return parents.length > 0 && parents.every(parent => pool.has(parent));
+  };
+  return (group, json) => {
+    if (group === EARNED_MOUNTS) return earned;
+    const weapons = json.groups?.[group]?.weapons;
+    return !weapons?.length || weapons.some(reachable);
+  };
+}
 // LA1.1 starts with Boar Raiders alone. Stream the Pack Flanker for
 // the 1:00 lesson before the first 1:30 elite, then the later fights.
 // Never hold back an unknown group or wait until a timer to start fetching.
@@ -796,7 +818,7 @@ export interface WorldDoor {
    * stands answers true at once. A level's `enter` asks for it where no one has, waits for it and counts its
    * files in `coming`; `warm` and `ahead` leave it alone, as before.
    */
-  common?(starter?: boolean): Promise<boolean>;
+  common?(starter?: boolean, start?: RunStart): Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
    * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
@@ -821,7 +843,7 @@ export interface WorldDoor {
    * already. THE DRIVEN DRIVE HANDS NOTHING: with no third thing every level is loaded whole, as before, and
    * a recording is the same byte for byte. For a level that is not staged the third thing changes nothing.
    */
-  enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean): Promise<boolean>;
+  enter(level: string, shown?: readonly Shown[], ride?: State | null, opening?: boolean, start?: RunStart): Promise<boolean>;
   /**
    * ONCE A PICTURE (THE STAGES OF A LEVEL; the contract of the call). Called by the one who holds the
    * renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card is
@@ -1003,18 +1025,19 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   };
   // Common outlives the land. A new press (including an imported save)
   // must join the held-back sheets even if common itself already stands.
-  let requireAll = true;
-  const pendingCommon = (): string[] => {
+  let currentNeed = allCommon;
+  const pendingCommon = (need: CommonNeed): string[] => {
     const here = standing.get(SHARED);
     if (!here) return [];
     // A failed full preload and an intentionally deferred sheet leave
     // the same hole. FX have no body look rows to retry them on sight.
-    return [EARNED_MOUNTS, ...LATER_FX].filter(group => here.groups.has(group) && !here.loaded.has(group));
+    return [EARNED_MOUNTS, ...LATER_FX].filter(group =>
+      here.groups.has(group) && !here.loaded.has(group) && need(group, here.loaded.json));
   };
-  const completeCommon = async (parts: Part[]): Promise<boolean> => {
+  const completeCommon = async (parts: Part[], need: CommonNeed): Promise<boolean> => {
     const here = standing.get(SHARED);
     if (!here) return true;
-    const loaded = await Promise.all(pendingCommon().map(async group => {
+    const loaded = await Promise.all(pendingCommon(need).map(async group => {
       try {
         if (!await here.loaded.add(group, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
         arrive(here, group);
@@ -1029,8 +1052,11 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   };
   return {
     get ready() { return first ?? shared(); },
-    common: (starter) => shared(null, starter),
-    enter: (level, shown, ride, opening) => {
+    // A common-only retry keeps the land on screen and needs the same
+    // groups as the press. A Title preload has no start to complete yet.
+    common: (starter, start) => !start || starter ? shared(null, starter)
+      : shared(null, true).then(ok => ok && completeCommon([], commonFor(start))),
+    enter: (level, shown, ride, opening, start) => {
       const land = packOf(level);
       const parts: Part[] = [];
       asking = { level, parts };
@@ -1045,9 +1071,12 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
         (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
           ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier' &&
           ride.meta.start.loadout.starter === 'greatsword' && ride.meta.start.loan === null && !ride.meta.start.poolUnlocks.length));
-      requireAll = !starter;
-      const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), starter);
-      const ready = common.then(() => starter ? true : completeCommon(parts));
+      // Keep this press's decision even if another ride replaces it while
+      // the manifest is in flight. Only missing() uses the latest press.
+      const need = starter ? deferCommon : commonFor(ride?.meta?.start ?? start);
+      currentNeed = need;
+      const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), need !== allCommon);
+      const ready = common.then(() => starter || completeCommon(parts, need));
       return Promise.all([ready, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([held, stood]) => held && stood);
     },
     leave: (level) => {
@@ -1092,15 +1121,15 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (!packs.includes(pack)) return false;
       const here = standing.get(pack);
       if (!here) return true;
-      if (pack === SHARED) return requireAll && pendingCommon().length > 0;
+      if (pack === SHARED) return pendingCommon(currentNeed).length > 0;
       return !omitWallRuns(level) && here.groups.has(KEEP_RUNS) && !here.loaded.has(KEEP_RUNS);
     }),
     ahead: (level) => {
       // Only after the first step. Keep compressed for the next ride,
       // without allocating another texture on the Destrier field.
       const sharedPack = standing.get(SHARED);
-      if (sharedPack && !requireAll) {
-        const pending = pendingCommon();
+      if (sharedPack && currentNeed === deferCommon) {
+        const pending = pendingCommon(allCommon);
         if (typeof createImageBitmap === 'function') {
           for (const group of pending) void sharedPack.loaded.keep(group).catch(() => {});
         } else fetchAhead(SHARED, sharedPack.loaded.json, pending, base, fetched);

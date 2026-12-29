@@ -17,7 +17,7 @@ import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
 import { buildData, firstRideStart, parseLevelId } from '../../../src/sim/contract/index';
-import { fusionParents } from '../../../src/sim/cards/pool';
+import { fusionParents, loanAt } from '../../../src/sim/cards/pool';
 import { poolOf } from '../../../src/sim/cards/hand';
 import { levelBodies } from '../../../src/sim/director/index';
 import type { State } from '../../../src/sim/contract/types';
@@ -238,6 +238,71 @@ describe('fresh Keep opening', () => {
     expect(await door.enter(level, undefined, null)).toBe(true);
     expect(frameInfo('fx-mire/pool')).not.toBeNull();
     expect(door.missing?.(level)).toEqual([]);
+  });
+
+  it('rides past a locked Mire sheet but retries it after a same-level purchase', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-mire')!.file;
+    beforeSheet = async src => { if (src.startsWith(file)) throw Error('offline'); };
+    const played = { ...firstRideStart(), firstRun: false };
+    boot.common(true);
+    expect(await boot.ask(level, undefined, false, played)).toBe(true);
+    await boot.begin(level, { ...start, meta: { ...start.meta, start: played } });
+    await settle();
+    boot.pictured();
+    expect(boot.renewing()).toBe(false);
+    expect(door.missing(level)).toEqual([]);
+    expect(loaded).not.toContain(file);
+    expect(loaded).not.toContain(mountsFile);
+    expect(frameInfo('fx-horn/front-a')).not.toBeNull();
+    expect(frameInfo('fx-cathedral/smoke')).not.toBeNull();
+    const bought = { ...played, poolUnlocks: ['plague_mire'] };
+    expect(await boot.ask(level, undefined, false, bought)).toBe(false);
+    expect(loaded.filter(src => src.startsWith(file))).toHaveLength(2);
+    beforeSheet = undefined;
+    expect(await boot.ask(level, undefined, false, bought)).toBe(true);
+    expect(frameInfo('fx-mire/pool')).not.toBeNull();
+    expect(door.missing(level)).toEqual([]);
+  });
+
+  it('includes a real Mire loan on entry and keeps it on the common-only retry', async () => {
+    const common = commonPack();
+    const mire = JSON.parse(readFileSync(join(ROOT, 'public/assets/la3/pack.json'), 'utf8')) as PackJson;
+    page(common, mire);
+    const door = install(BASE, [SHARED, 'la3']);
+    const lent = { ...firstRideStart(), firstRun: false, level: 'LA3.3' as const, loan: loanAt('LA3.3', []) };
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-mire')!.file;
+    beforeSheet = async src => { if (src.startsWith(file)) throw Error('offline'); };
+    try {
+      expect(await door.enter(lent.level, undefined, null, false, lent)).toBe(false);
+      expect(door.missing(lent.level)).toEqual([SHARED]);
+      beforeSheet = undefined;
+      expect(await door.common!(false, lent)).toBe(true);
+      expect(door.missing(lent.level)).toEqual([]);
+      expect(frameInfo('fx-mire/fen')).not.toBeNull();
+      expect(frameInfo('fx-snare/open')).toBeNull();
+      expect(frameInfo(earned)).toBeNull();
+    } finally { leave('la3'); }
+  });
+
+  it('changes the required mount when a cancelled Destrier press is replaced', async () => {
+    page(commonPack());
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const played = { ...firstRideStart(), firstRun: false };
+    const mounted = { ...played, loadout: { ...played.loadout, mount: 'mount_aurochs' } };
+    const first = boot.ask(level, undefined, false, played);
+    const second = boot.ask(level, undefined, false, mounted);
+    const same = boot.ask(level, undefined, false, structuredClone(mounted));
+    expect(await Promise.all([first, second, same])).toEqual([false, true, true]);
+    expect(frameInfo(earned)).not.toBeNull();
+    expect(loaded.filter(src => src.startsWith(mountsFile))).toHaveLength(1);
+    expect(frameInfo('fx-mire/pool')).toBeNull();
   });
 
   it('retries a failed full-preload snare after cancelling Title and paints the armed trap', async () => {
