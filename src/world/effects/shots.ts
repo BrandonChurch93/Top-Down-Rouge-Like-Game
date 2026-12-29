@@ -577,8 +577,8 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
     const painted = look() !== 'code' && book ? book(PIECE) : null, mask = painted && book ? book(PIECE_MASK) : null;
     // Both bow and crossbow points lead the disk. Stop the painted point
     // against cover without moving the damage shadow.
-    if (item.lineEnd && item.state === 'singleBolt' &&
-        (item.by === 'enemy_la4_sun_cult_archer' || item.by === 'enemy_la1_brigand_crossbowman')) {
+    if (item.lineEnd && (item.by === 'enemy_la4_sun_cult_archer' ||
+        (item.state === 'singleBolt' && item.by === 'enemy_la1_brigand_crossbowman'))) {
       const room = (item.lineEnd.x - item.x) * cos + (item.lineEnd.y - item.y) * sin;
       const tip = painted ? painted.wL * (1 - (painted.ax ?? .5)) : len / 2;
       const back = Math.max(0, at.lead + tip - room);

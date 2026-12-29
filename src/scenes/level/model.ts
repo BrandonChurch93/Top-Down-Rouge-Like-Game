@@ -9201,8 +9201,11 @@ export class SceneModel {
         // The painted crystal leads the swept disk by more than a step.
         // Catch the parapet before the last step, or the point crosses it
         // and jumps back when stoppedJavelin supplies the break location.
-        const arrow = h.attack === 'Single Bolt' &&
-          (shot.by === 'enemy_la4_sun_cult_archer' || shot.by === 'enemy_la1_brigand_crossbowman');
+        // Each fan ray can meet a different part of a newly raised ridge.
+        // Keep the elite release pose; only the painted tip shares the stop.
+        const arrow = (shot.by === 'enemy_la4_sun_cult_archer' &&
+          (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')) ||
+          (shot.by === 'enemy_la1_brigand_crossbowman' && h.attack === 'Single Bolt');
         if (!shot.lineEnd && (arrow || (shot.by === 'enemy_la5_rime_javelineer' &&
             (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')))) {
           const reach = settingNumber('shot_body_max_len_L');
