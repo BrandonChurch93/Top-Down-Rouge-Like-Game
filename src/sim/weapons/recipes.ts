@@ -201,6 +201,14 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const { arrows, quiver } = carried(build, 'longbow')!.own;
     if (Array.isArray(arrows) && arrows.length) own['pendingLongbow'] = { arrows, quiver: quiver ?? [] };
     const birds = carried(build, 'storm_falcons')!;
+    // Continue the spent part of this round. Parent dives still resolve
+    // separately with their original damage, lightning and attribution.
+    const flock: Slot['own'] = {};
+    for (const key of ['birds', 'roundAt', 'roundPeriod', 'round', 'next', 'aimed', 'quiver']) {
+      const value = birds.own[key];
+      if (value !== undefined) flock[key] = value;
+    }
+    own['flock'] = flock;
     const dives = birds.own['dives'];
     if (Array.isArray(dives) && dives.length) {
       own['pendingFalcons'] = { form: birds.form, dives, quiver: birds.own['quiver'] ?? [] };

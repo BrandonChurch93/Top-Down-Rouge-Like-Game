@@ -178,14 +178,15 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
 }
 
 /** Only the new flock may launch a dive or mark a foe. */
-export function finishFalcons(f: Fire): void {
+export function finishFalcons(f: Fire): Dive[] {
   const pending = f.own['pendingFalcons'];
-  if (!pending || typeof pending !== 'object' || Array.isArray(pending)) return;
+  if (!pending || typeof pending !== 'object' || Array.isArray(pending)) return [];
   const sourceForm = pending['form'] === 'evolved' ? 'evolved' : 'base';
   const kept = resolveDives({ ...f, id: 'storm_falcons', sourceForm, own: pending },
     ownList<Dive>(pending, 'dives'), ownList<[number, number]>(pending, 'quiver'));
   if (kept.length) pending['dives'] = kept;
   else delete f.own['pendingFalcons'];
+  return kept;
 }
 
 function resolveDives(f: Fire, dives: Dive[], quiver: [number, number][], struck?: Flock['struck']): Dive[] {
@@ -226,7 +227,7 @@ function resolveDives(f: Fire, dives: Dive[], quiver: [number, number][], struck
 }
 
 /** A flock's tick: its clock, the dive that is due, and every dive on the wing. Its timers stand in `f.own`. */
-export function flock(f: Fire, spec: Flock): void {
+export function flock(f: Fire, spec: Flock, incoming: readonly Dive[] = []): void {
   const own = spec.count;
   const count = own + f.d.extraCount;
   const periodSeconds = periodS(f, spec.diveS);
@@ -265,7 +266,7 @@ export function flock(f: Fire, spec: Flock): void {
   if (k >= count) turn();
   const aimed = ownList<[number, number]>(f.own, 'aimed').filter((a) => a[0] === round);
   const due = roundAt + Math.floor((k * period) / count);
-  const busy = dives.some((d) => d.falcon === k);
+  const busy = dives.some((d) => d.falcon === k) || incoming.some((d) => d.falcon === k);
   const target = f.now >= due && !busy ? choose(f, round, aimed) : undefined;
   if (target) {
     // Held while nothing was in reach (aim_hold_when_empty, l.75), or while the falcon was still in its last
@@ -324,7 +325,7 @@ export function flock(f: Fire, spec: Flock): void {
   f.own['perchedOf'] = count;
   const waitRadius = sized(f, num('w_falcons_strike_radius_L'));
   for (let i = 0; i < count; i++) {
-    if (kept.some((d) => d.falcon === i)) {
+    if (kept.some((d) => d.falcon === i) || incoming.some((d) => d.falcon === i)) {
       perched[i] = -1;
       continue;
     }
