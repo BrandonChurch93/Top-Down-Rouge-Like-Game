@@ -6,6 +6,24 @@ function ease(t: number): number {
   return u*u*(3-2*u);
 }
 
+// Broken Hunt Count: brace against the straight staff instead of bending
+// the staff with the whole chest. Follow its slant on the 265 x 320 cut.
+function brokenCount(hold: number, breath: number): PictureBend {
+  const points = [];
+  for (const y of [0, 72, 110, 146, 178, 207, 242, 280, 320]) {
+    const shaft = 231 - .114 * y;
+    for (const x of [0, 72, 106, 143, shaft - 29, shaft - 7, 265]) {
+      const muzzle = x >= 143 && x < shaft - 7 && y >= 110 && y <= 146;
+      const paw = x === 106 && y >= 207 && y <= 242;
+      const pelt = x >= 72 && x <= 143 && y >= 146 && y <= 178;
+      const dx = muzzle ? 12 * hold : paw ? -8 * hold : 0;
+      const dy = (muzzle ? 15 * hold : paw ? 18 * hold : 0) + (pelt ? 9 * hold + 5 * breath : 0);
+      points.push({ u: x / 265, v: y / 320, du: dx / 265, dv: dy / 320 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 /** A won opening, not the recovery of a missed attack. The fight moves
  * both act endpoints during a freeze, so don't subtract lifetime holds. */
 export function vulnerableLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
@@ -47,6 +65,7 @@ export function vulnerableLA2(item: WorldItem, sink: WorldSink, key: string, _x:
       drop = .102*hold + .033*breath - .048*rise;
       break;
     case 'enemy_la2_wolfmother_thane':
+      if (item.picture === 2 && state === 'beat') return brokenCount(hold, breath);
       // Muzzle folds towards the staff; let the high pelt heave above the paw.
       from = 87/320; to = 156/320;
       lean = .071*hold - .032*rise;
