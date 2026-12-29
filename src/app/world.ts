@@ -18,6 +18,7 @@ import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
 import { pinnedRect } from '../ui/window-rule';
 import type { Family, Pin, WindowLayout } from '../ui/window-rule';
 import * as world from '../world/index';
+import { onLoopback } from '../loopback';
 import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
 /**
@@ -614,8 +615,8 @@ export class WorldBoot {
    * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
    * (`drop`) leaves the level that stands, once.
    */
-  private enter(level: string, ride: State | null = null, opening = false): Promise<boolean> {
-    if (this.level === level && this.waiting !== null) return this.waiting;
+  private enter(level: string, ride: State | null = null, opening = false, commonOnly = false): Promise<boolean> {
+    if (!commonOnly && this.level === level && this.waiting !== null) return this.waiting;
     if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
@@ -623,7 +624,8 @@ export class WorldBoot {
     this.renewed = null;
     this.anew = false;
     // The played game hands the ride's state, and null at the press; the driven drive hands no third word at all.
-    const asked = this.tells && opening ? this.door.enter(level, this.looks(level), ride, true)
+    const asked = commonOnly && this.door.common ? this.door.common(opening)
+      : this.tells && opening ? this.door.enter(level, this.looks(level), ride, true)
       : this.tells ? this.door.enter(level, this.looks(level), ride) : this.door.enter(level, this.looks(level));
     const mine: Promise<boolean> = asked.then((painted) => {
       // An answer that comes after the level was left, or after another began, is no answer for what shows.
@@ -662,17 +664,26 @@ export class WorldBoot {
     this.openingPress = opening;
     const entry = this.enter(level, null, opening);
     if (this.checking?.entry === entry) return this.checking;
-    const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
+    const missing = (): readonly string[] => this.door.missing?.(level) ?? [];
     const check = async (): Promise<boolean> => {
       try {
         await entry;
         if (this.waiting !== entry) return false;
-        if (!refused()) return true;
-        this.drop();
-        share.entry = this.enter(level);
+        const failed = missing();
+        if (!failed.length) return true;
+        // A timed-out warm land list gets a fresh fetch inside loadPack.
+        // If only common failed, keep the recovered land. A standing common
+        // with incomplete groups still needs the normal full entry below.
+        if (import.meta.env?.LOCAL_PLAY && !onLoopback() && this.door.common &&
+            failed.length === 1 && failed[0] === world.SHARED && !world.entered(world.SHARED)) {
+          share.entry = this.enter(level, null, opening, true);
+        } else {
+          this.drop();
+          share.entry = this.enter(level);
+        }
         await share.entry;
         if (this.waiting !== share.entry) return false;
-        if (!refused()) return true;
+        if (!missing().length) return true;
         this.drop();
         return false;
       } finally {
