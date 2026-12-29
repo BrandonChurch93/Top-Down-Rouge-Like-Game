@@ -7,6 +7,24 @@ function ease(t: number) {
   return u*u*(3-2*u);
 }
 
+// The snag is an open beat, not the ordinary recovery after a cast.
+// Catch the light inside the hood as the shoulders pitch, then lose it on the knees.
+export function snagFace(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  if (item.state !== 'beat' || !bend || item.stateSince === undefined || item.until === undefined ||
+      sink.now === undefined || sink.flashing === 'off' || item.flags & (FLAG.reduceMotion | FLAG.stunned)) return;
+  const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+  if (!(t > 0 && t < .32)) return;
+  const light = alpha * ease(t / .12) * ease((.32 - t) / .14) * (sink.flashing === 'reduced' ? .4 : 1);
+  // Both 198 x 320 open cuts share the same face, midway through the row bend.
+  const u = (115 / 198 - .5) * w, v = (159 / 320 - 1) * h;
+  const share = Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from)));
+  const cx = x + u * Math.cos(rot) - v * Math.sin(rot) + bend.dx * share;
+  const cy = y + u * Math.sin(rot) + v * Math.cos(rot) + bend.dy * share;
+  sink.add('disc', cx, cy, .053*h, .048*h, rot, 0xff9c22, .38*light);
+  sink.add('disc', cx, cy, .028*h, .025*h, rot, 0xffdf80, .78*light);
+}
+
 export function vulnerableLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, _rot: number): PictureBend | undefined {
   const { look, state, stateSince, until, flags } = item;
