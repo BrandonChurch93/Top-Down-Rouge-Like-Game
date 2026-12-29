@@ -185,6 +185,15 @@ function laneCard(it: WorldItem): Card {
   const square = lordBox || hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
+  // R7 seals behind its moving stone. Keep the locked stop in every
+  // paint pass, but release the crossing behind the actual rear edge.
+  if (hingeLine(it) && it.form === 'live' && it.liveBox && !it.seen) {
+    const { x, y, hx, hy } = it.liveBox;
+    const way = Math.atan2(hy, hx);
+    const tip = Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2);
+    return { ...card, x: x - hx, y: y - hy, reach: 0, way,
+      x2: it.x2 + tip * Math.cos(way), y2: it.y2 + tip * Math.sin(way) };
+  }
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
 }
 
@@ -1637,7 +1646,7 @@ function hingeLine(it: WorldItem): boolean {
   return it.card === 'R7' && it.mark === 'boltLine' && it.size2 > 0;
 }
 
-// Keep the locked lane visible, but light only the advancing box. The
+// Keep the remaining lane visible, but light only the advancing box. The
 // Archon moves it one step on the very first live tick (archon.ts, hingeLine).
 function hingeStrike(it: WorldItem, lane: Extract<Card, { kind: 'lane' }>, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
   if (!it.liveBox) return false;

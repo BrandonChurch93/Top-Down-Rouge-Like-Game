@@ -79,7 +79,13 @@ it.each([0, Math.PI / 2])('matches Hinge Line after R8 at axis offset %s', offse
   while (f.state.clock.tick < h.endAt) {
     const head = h.shape;
     if (head.kind !== 'box') throw new Error('expected the moving Hinge Line box');
-    const core = paint().filter(p => p.colour === n.palette.core);
+    const painted = paint();
+    const core = painted.filter(p => p.colour === n.palette.core);
+    // The lane ahead remains forecast, but the split closes behind the
+    // travelling stone. The rider can cross the hinge once its pad clears.
+    const back = Math.hypot(head.x - head.hx - (lane.x - lane.hx), head.y - head.hy - (lane.y - lane.hy));
+    if (back > n.outsetL) expect(painted.some(p => inPart(p, lane.x - lane.hx, lane.y - lane.hy))).toBe(false);
+    expect(painted.some(p => inPart(p, lane.x + ux * (half - .1), lane.y + uy * (half - .1)))).toBe(true);
     // The middle rectangle spans the actual head; the rounded clearance
     // beyond it must not light up the remainder of the lane.
     const middle = core.find(p => p.shape === 'box' && inPart(p, head.x, head.y))!;
