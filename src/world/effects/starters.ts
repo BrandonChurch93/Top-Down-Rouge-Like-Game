@@ -242,7 +242,14 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
     const k = item.size / arrowRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const rot = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : item.angle;
-    const width = f.wL * k;
+    // The simulation fires from ground level. Start the nock at the painted
+    // glove instead, clearing the bow before reaching full shaft length.
+    const launch = item.bowLaunch;
+    const share = launch?.share ?? 0;
+    const width = f.wL * k * (1 - .6 * share);
+    const lead = f.wL * k * .4 * f.ax;
+    let x = item.x + share * ((launch?.x ?? 0) + lead * Math.cos(rot));
+    let y = item.y + share * ((launch?.y ?? 0) + lead * Math.sin(rot));
     let ax = f.ax;
     const b = item.bounds;
     if (b && width > 0) {
@@ -252,11 +259,13 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
       const ux = Math.cos(rot), uy = Math.sin(rot);
       const xFace = ux > 0 ? b.x1 : b.x0;
       const yFace = uy > 0 ? b.y1 : b.y0;
-      const xRoom = xFace !== null && Math.abs(ux) > Number.EPSILON ? (xFace - item.x) / ux : Infinity;
-      const yRoom = yFace !== null && Math.abs(uy) > Number.EPSILON ? (yFace - item.y) / uy : Infinity;
+      x = Math.max(b.x0 ?? -Infinity, Math.min(b.x1 ?? Infinity, x));
+      y = Math.max(b.y0 ?? -Infinity, Math.min(b.y1 ?? Infinity, y));
+      const xRoom = xFace !== null && Math.abs(ux) > Number.EPSILON ? (xFace - x) / ux : Infinity;
+      const yRoom = yFace !== null && Math.abs(uy) > Number.EPSILON ? (yFace - y) / uy : Infinity;
       const room = Math.max(0, Math.min(xRoom, yRoom));
       ax = Math.max(ax, 1 - room / width);
     }
-    sink.picture(`${LONGBOW_PART}/arrow`, item.x, item.y, width, f.hL * k, rot, WHITE, 1, ax, f.ay, false);
+    sink.picture(`${LONGBOW_PART}/arrow`, x, y, width, f.hL * k, rot, WHITE, 1, ax, f.ay, false);
   };
 }
