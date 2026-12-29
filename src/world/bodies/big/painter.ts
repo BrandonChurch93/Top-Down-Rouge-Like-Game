@@ -111,18 +111,19 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
-    if (body.id === 'enemy_la5_giant_glacial_ram' && at.card === 'G3' &&
+    const lancer = body.id === 'enemy_la8_giant_dawn_lancer';
+    if ((lancer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
         (at.state === 'slam' || at.state === 'recovery')) {
       // endRingOf stops the front, not the feet, on the landing mark.
-      // Trace the horn contact on the slam and first two release cuts.
-      const horn = pose.frame === 'breaker-strike-2' ? 127 / 164
-        : pose.frame === 'breaker-recovery-1' ? 124 / 174
-        : pose.frame === 'breaker-recovery-2' ? 146 / 189 : 0;
-      if (horn) {
+      // Trace the buried spear or horn on the slam and first two release cuts.
+      const contact = pose.frame === 'breaker-strike-2' ? (lancer ? 101 / 137 : 127 / 164)
+        : pose.frame === 'breaker-recovery-1' ? (lancer ? 71 / 81 : 124 / 174)
+        : pose.frame === 'breaker-recovery-2' ? (lancer ? 94 / 104 : 146 / 189) : 0;
+      if (contact) {
         const from = at.stateSince ?? now, until = at.until ?? now;
         const held = at.state === 'slam' ? 1 : Math.max(0, Math.min(1, (until - now) / Math.max(1, until - from)));
         const front = settingNumber('enemy_giant_hurt_radius_L');
-        const ahead = (horn - f.ax) * f.wL * scale * side;
+        const ahead = (contact - f.ax) * f.wL * scale * side;
         item = { ...item, x: item.x + held * (front * Math.cos(item.angle) - ahead),
           y: item.y + held * front * Math.sin(item.angle) };
       }
