@@ -103,9 +103,10 @@ function tick(f: Fire): void {
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= ownNumber(f.own, 'attackNo', 0) - 1);
   // A hatchet's step and radius, its hit, its Burn and its burst are its own, taken at its throw
   // (BALANCE-build.md l.30; the note at the end of this file).
-  const pierces = row(f, 'pierce') + f.d.extraPierce > 0;
   const live: Hatchet[] = [];
   for (const h of hatchets) {
+    // Each hit moves one from hits to taken; their sum stays at the launch budget across Collect.
+    const pierces = h.hits + h.taken.length > 1;
     const go = Math.min(h.step, h.left);
     const from: Vec = { x: h.x, y: h.y };
     h.x += h.dx * go;
@@ -170,6 +171,5 @@ export const cinderHatchets: WeaponDef = {
 // PICK (BALANCE-build.md l.30 names "hit, speed and shape values" and no list; BALANCE-weapons.md l.379, "each hatchet bursts at
 // its last hit"): the burst is a hit of its hatchet and a shape of it, so its share, its size and its Burn are
 // taken with the hatchet's. The chance of a critical hit is no value of the shot (BALANCE-build.md l.45) and is
-// read on the tick of the hit, as before; so is the word a guard reads (`pierces`): every row of the file holds
-// a pierce of 1, so no rank and no card moves it. To undo: read the named part on the tick of the hit again.
+// read on the tick of the hit, unlike the penetration a guard reads from the shot.
 // The note stands at the file's end so that no line above it moves (the records name lines of this file).
