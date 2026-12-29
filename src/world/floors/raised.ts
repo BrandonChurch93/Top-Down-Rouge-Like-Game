@@ -330,12 +330,25 @@ export const iceCluster: WorldPainter = (item, sink) => {
   if (item.brokenAt !== undefined) return;
   const ice = 'body-ice/cluster-' + (1 + Math.abs(item.id) % 3);
   const frame = frameInfo(ice);
-  if (!frame) return plainWall(item, sink);
   const width = 2 * item.size;
   // Bo1 can land all three shells on one spot. Composite each matching
   // layer to the same transparency as a single passable cluster.
   const alpha = item.state !== RAISED.passing ? 1 : 1 - .65 ** (1 / (item.passingClusters ?? 1));
   const base = 'props-la5/small';
+  if (!frame) {
+    // Without the common ice sheet, keep the snowy foot low until the
+    // rider clears it. Only a blocking cluster gets a closed edge.
+    const { x, y, size: r } = item;
+    const tint = item.value === 1 ? 0x45ffff : WHITE;
+    const shard = 'arena-la5/rim_0';
+    if (frameInfo(base)) sink.picture(base, x, y + .28*r, 1.6*r, .88*r, 0, tint, alpha, .5, .5);
+    else sink.add('disc', x, y, .86*r, .86*r, 0, item.value === 1 ? tint : 0x89bdd9, alpha);
+    if (item.state !== RAISED.passing) {
+      if (frameInfo(shard)) sink.picture(shard, x, y + .48*r, .96*r, 1.28*r, 0, tint, 1, .5, 1);
+      sink.add('annulus', x, y, r, r, 0, 0x102033, 1, .84);
+    }
+    return;
+  }
   // Tall tips used to cover the rideable gap above a fresh cluster.
   // Seat the rock at the near edge and keep the tips inside the far edge.
   const foot = item.y + item.size;
