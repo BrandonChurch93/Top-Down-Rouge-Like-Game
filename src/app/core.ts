@@ -3517,6 +3517,17 @@ export function createCore(options: CoreOptions): Core {
     // The hand that first shows a loan can itself be the last checkpoint before Resume.
     revealLoan(state);
     slay(state, report.events);
+    // H5: the Clear is earned before the first fly-in frame. F4 already
+    // credited every pickup and closed combat. Finish only the presentation
+    // on a copy so the rules produce the exact final receipt and result.
+    // The live sim still plays every frame; settle releases ownership so
+    // neither the boss checkpoint nor the later runEnded can pay it again.
+    if (ours && saves !== null && state.run.phase === 'settling' && report.worldTick) {
+      const finish = resumeSim(structuredClone(state), modules(), { data });
+      const remaining = state.run.settleUntil - state.clock.tick;
+      for (let i = 0; i < remaining && finish.state.run.end === null; i++) finish.step();
+      settle(finish.state);
+    }
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
