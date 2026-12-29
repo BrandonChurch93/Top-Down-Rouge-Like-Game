@@ -20,18 +20,18 @@ export function lowDiamondsTell(it: WorldItem, card: Card, sink: WorldSink, n: P
   const run = t < 1 && (it.flags & REDUCE_MOTION_BIT) ? chevronStep(t) : t;
   const u = Math.cos(turn), v = Math.sin(turn);
   const start = inset - reach;
-  const back = run * (length - 2 * long);
-  const x = card.x + (start + back + long) * u, y = card.y + (start + back + long) * v;
+  const x = card.x + (start + long) * u, y = card.y + (start + long) * v;
   const ink = (colour: number, alpha = 1): Lay =>
     (shape, a, b, sx, sy, rot, p0, p1) => sink.add(shape, a, b, sx, sy, rot, colour, alpha, p0, p1);
 
-  // Pin FX6-2 to the moving rear point. The pair emerges only once both
-  // chevrons fit, leaving the actual wash and rim to the caller.
-  const trail = back - w.surround;
+  // Only the chevrons travel during the warning. Reserve the near end
+  // for this cut's low diamond until its own live head takes over.
+  const lead = 2 * long + w.surround;
+  const trail = length - lead;
   if (trail > 0) {
-    const cx = card.x + (start + trail / 2) * u, cy = card.y + (start + trail / 2) * v;
+    const cx = card.x + (start + lead + trail / 2) * u, cy = card.y + (start + lead + trail / 2) * v;
     laneChevrons({ ...card, x: cx, y: cy, x2: cx, y2: cy, reach: trail / 2, way: turn, r: wide },
-      1, ink(n.edge), ink(n.palette.bright), w.dark + w.pale, w, THE_TWO, ink(n.palette.bright, CHEVRON.fillOf));
+      run, ink(n.edge), ink(n.palette.bright), w.dark + w.pale, w, THE_TWO, ink(n.palette.bright, CHEVRON.fillOf));
   }
   for (const side of [-1, 1]) {
     const a = turn + (side < 0 ? Math.PI : 0);
