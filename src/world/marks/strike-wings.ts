@@ -2,17 +2,21 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ticksOf } from '../../sim/contract/ticks';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
 
 const terrace = 'R8. A Terrace Apart, The Dawn Archon';
+const pinion = 'field-la8/enemy_la8_the_dawn_archon_phase3';
 const hold = ticksOf(lordNumber(terrace, 'hold_s'));
 const wings = ticksOf(enemyCardNumber(terrace, 'Strike', 'duration_s'));
 
 /** First Light carries short gold pinions on its leading edge. A Terrace Apart
  * holds longer flight feathers over the live floor, well beyond its dotted hem. */
-export function wingsStrike(it: WorldItem, card: Card, sink: WorldSink, _n: PaintNumbers, w: Widths): void {
+export function wingsStrike(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, _n: PaintNumbers, w: Widths): void {
   if (!it.lordMark || it.kind !== 'hazard' || it.form !== 'live' || it.seen === 'spent'
     || (it.card !== 'R6' && it.card !== 'R8') || card.kind !== 'wedge') return;
 
@@ -31,6 +35,7 @@ export function wingsStrike(it: WorldItem, card: Card, sink: WorldSink, _n: Pain
   const span = card.half - Math.atan2(margin + width / 2, tip - length);
   if (!(span > 0 && tip - length > inner)) return;
   const count = sweep ? 4 : 3;
+  const art = sink.part && frameInfo(pinion);
   // The dotted sector receives its extended endAt only on the last wing beat.
   // Unthread the veneer, never the danger wash or the dotted hem.
   const remaining = !sweep && it.lingeringSector && !(it.flags & REDUCE_MOTION_BIT) &&
@@ -44,9 +49,16 @@ export function wingsStrike(it: WorldItem, card: Card, sink: WorldSink, _n: Pain
     const long = length * (sweep ? (j % 2 === 0 ? 1 : 0.75) : 1 - 0.12 * Math.abs(j)) * thread;
     const r = tip - length + long / 2;
     const x = card.x + c * r, y = card.y + s * r;
+    const breadth = width * Math.sqrt(thread);
+    // One ink-edged primary above the blade (345,151)..(387,172).
+    // Its point already faces right. Only the shape version can be cut.
+    if (sink.part && art?.w === 397 && art.h === 261 && !cutting(sink, x, y, Math.hypot(long, breadth) / 2)) {
+      sink.part(pinion, x, y, art.w * long / 42, art.h * breadth / 21, a, 0xffffff, 1,
+        366 / art.w, 161.5 / art.h, false, x - long / 2, y - breadth / 2, x + long / 2, y + breadth / 2);
+      continue;
+    }
     // Two tapered vanes meet on a narrow, ivory shaft. The contract's
     // diamond reaches 0.36 of its supplied length on either side.
-    const breadth = width * Math.sqrt(thread);
     sink.add('diamond', x, y, long / 0.72, breadth, a, 0x000000, 1);
     for (const side of [-1, 1]) {
       const offset = side * breadth * 0.15;
