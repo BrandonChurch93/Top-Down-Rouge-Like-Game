@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import { settingNumber } from '../data/settings';
 import type { BossFight } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
@@ -25,6 +26,24 @@ export function platformPose(fight: BossFight): CrewPose | undefined {
 
 const JAVELIN = 'field-la5/enemy_la5_rime_javelineer';
 
+// The blind side during aim isn't the whole counter. In recovery the
+// harness can be rattled from anywhere except the forward quarter.
+// Keep these short frost-blue studs on the body, not across the lanes.
+export function paintCrewFlank(item: WorldItem, sink: WorldSink, alpha: number): void {
+  const exposed = item.platformCrew === 'exposed';
+  if (!exposed && item.platformCrew !== 'tell') return;
+  const arc = exposed ? 1.5 * Math.PI : (360 - settingNumber('mammoth.crew_arc_deg')) * Math.PI / 180;
+  const count = exposed ? 13 : 7;
+  const radius = item.size * 1.28;
+  for (let i = 0; i < count; i++) {
+    const a = item.angle + Math.PI + arc * ((i + .5) / count - .5);
+    const x = item.x + radius * Math.cos(a), y = item.y + radius * Math.sin(a);
+    const length = radius * arc / count * .68;
+    sink.add('box', x, y, .115, length + .045, a, 0x192839, alpha);
+    sink.add('box', x, y, .065, length, a, exposed ? 0xffedab : 0x83d5ff, alpha);
+  }
+}
+
 /** After the Mammoth body. Seat coordinates in its 320×247 packed cuts,
  * on the upper lip of the slatted rail. The same rail carries Dread. */
 export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: CrewPose | undefined },
@@ -40,6 +59,7 @@ export function paintPlatformCrew(item: WorldItem & { readonly platformCrew?: Cr
   // the silenced crew's grip or substitute the owner's art for a missing cut.
   const frame = watch ? JAVELIN : JAVELIN + (aiming ? '_tell' : '_strike');
   if (!frameInfo(frame)) return;
+  if (item.size > 0) paintCrewFlank(item, sink, alpha);
   const open = key.endsWith('_open');
   const strike = key.endsWith('_strike');
   const side = Math.sign(w);
