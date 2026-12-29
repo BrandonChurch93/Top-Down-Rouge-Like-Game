@@ -13,6 +13,48 @@ import { tellOf } from '../../sim/enemies/elites/looks';
 import { lookFor } from '../../../src/world';
 import { drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 
+it.each([
+  ['Belly Belch, Bile-Belly Troll', 0xc4d625, 188/320, 147/280],
+  ['Drowned Toll, Coven Mire-Witch', 0xe3ffb4, 250/280, 75/320],
+] as const)('keeps %s on the bent standing cut from windup through release', (card, colour, u, v) => {
+  const { bed } = tellOf(card);
+  const scene = new SceneModel(), { state, e } = bed;
+  const key = 'field-la3/' + e.body;
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8'));
+  showSheet(pack, pack.frames[key]!.sheet, true);
+  try {
+    bed.step(Math.floor((e.act!.until - state.clock.tick)/2));
+    for (const phase of ['tell', 'strike']) {
+      scene.tick(state, []);
+      const row = scene.list(state, 1).find(r => r.kind === 'enemy' && r.id === e.id)!;
+      expect(row.state).toBe(phase);
+      const { sink, parts } = recorder(0, state.clock.tick);
+      let anchor: number[] = [];
+      sink.picture = (id, x, y, w, h, rot, _rgb, _a, ax, ay, _add, _clip, bend) => {
+        if (id !== key) return;
+        expect(Math.abs(bend?.dy ?? 0)).toBeGreaterThan(0);
+        const px = (u-ax!)*w, py = (v-ay!)*h;
+        const k = bend ? Math.max(0, Math.min(1, (py-bend.from)/(bend.to-bend.from))) : 0;
+        anchor = [x + px*Math.cos(rot) - py*Math.sin(rot) + k*(bend?.dx ?? 0),
+          y + px*Math.sin(rot) + py*Math.cos(rot) + k*(bend?.dy ?? 0)];
+      };
+      lookFor(row.kind, row.look, row.form)!(row, sink);
+      const cue = parts.find(p => p.colour === colour);
+      expect(cue).toBeDefined();
+      expect(cue!.x).toBeCloseTo(anchor[0]!);
+      expect(cue!.y).toBeCloseTo(anchor[1]!);
+      const quiet = (now: number) => {
+        const out = recorder(0, now);
+        eliteLA3({ ...row, flags: row.flags | FLAG.reduceMotion }, out.sink, key, 0, 0, -1, 1, 0);
+        return out.parts;
+      };
+      expect(quiet(row.stateSince!).some(p => p.colour === colour)).toBe(true);
+      expect(quiet(row.until! - 1)).toEqual(quiet(row.stateSince!));
+      if (phase === 'tell') bed.step(row.until! - state.clock.tick);
+    }
+  } finally { drop(pack); }
+});
+
 it.each(['Acid Stampede, Bile-Belly Troll', 'Mire Grasp, Coven Mire-Witch'])(
   'shows the standing windup and live beats of %s', card => {
     const { bed, marks } = tellOf(card), scene = new SceneModel();
