@@ -7377,11 +7377,11 @@ export class SceneModel {
       else if (flight !== undefined) it.from = flight.mouth;
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * stepL;
       else if (flight !== undefined) it.flown = flight.behind + alpha * stepL;
-      // On short Cinder Beads, boltOn turns the clipped end slice across
+      // On short Cinder Bead and Furnace Fan lanes, boltOn turns the clipped end slice across
       // the lane to keep its full width. Its ends are no longer a path.
       // The locked capsule is symmetric about the mouth-to-wall midpoint.
       if (it.by === 'enemy_la6_ruin_arbalester' && h.mouth && h.mark?.kind === 'boltLine' &&
-          h.mark.shape.kind === 'capsule' && h.attack === kitCard('M2').name) {
+          h.mark.shape.kind === 'capsule' && (h.attack === kitCard('M2').name || h.attack === kitCard('M4').name)) {
         const line = h.mark.shape;
         if (s.r < line.r || stepL === 0) {
           const x = line.x0 + line.x1 - h.mouth.x, y = line.y0 + line.y1 - h.mouth.y;
