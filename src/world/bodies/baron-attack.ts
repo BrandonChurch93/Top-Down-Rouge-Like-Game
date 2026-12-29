@@ -13,14 +13,15 @@ const clamp = (t: number): number => Math.max(0, Math.min(1, t));
 function beat(it: WorldItem, sink: WorldSink, key: string) {
   if (it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.open)) return;
   const fall = it.card === 'B1';
-  if (!fall && it.card !== 'B5') return;
+  const basin = it.card === 'B6' && it.basinArm === 'stem';
+  if (!fall && !basin && it.card !== 'B5') return;
   const strike = it.state === 'strike';
   if (!strike && it.state !== 'tell') return;
   if (key !== base + (fall ? '' : '_phase3') + (strike ? '_strike' : '_tell')) return;
   if (it.stateSince === undefined || it.until === undefined || sink.now === undefined) return;
   const t = sink.now - it.stateSince, span = it.until - it.stateSince;
   if (t < 0 || t >= span) return;
-  return { fall, strike, t, span, p: t / span };
+  return { fall, basin, strike, t, span, p: t / span };
 }
 
 // Hinge the rows of the actual painted iron. No second shaft, shadow or
@@ -29,7 +30,7 @@ export function baronBend(it: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (it.flags & FLAG.reduceMotion) return;
   const b = beat(it, sink, key);
-  if (!b) return;
+  if (!b || b.basin) return; // lordBendLA3 owns the B6 knee, bow and lift.
   const { fall, strike, t, span, p } = b;
   const low = fall === strike;
   let dx: number, dy: number;
@@ -68,7 +69,39 @@ export function baronBend(it: WorldItem, sink: WorldSink, key: string,
 export function baronAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, painted?: PictureBend): void {
   const b = beat(it, sink, key);
-  if (!b || !b.strike) return;
+  if (!b || (!b.strike && !b.basin)) return;
+  if (b.basin) {
+    // As the gutter reaches its join, split the water on the low iron.
+    // The same two streams crest on the lifted flukes at strike zero.
+    const still = (it.flags & FLAG.reduceMotion) !== 0;
+    const split = b.strike ? 1 : clamp((b.p - 5/8) / (3/8));
+    if (!split) return;
+    const p = still ? .4 : b.strike ? b.p : split;
+    const reach = b.strike ? .22 + .16 * Math.sin(Math.PI * p) : .22 * p;
+    const fade = b.strike ? clamp((1 - p) * 6) : p;
+    const v = ((b.strike ? 49 : 194) / 223 - 1) * h;
+    const k = painted && painted.from !== painted.to ? clamp((v - painted.from) / (painted.to - painted.from)) : 0;
+    // Assign the two ends of the locked crossbar to the nearest painted
+    // flukes. On a north/south stem a left-facing grip swaps those ends.
+    const across = it.angle + Math.PI / 2;
+    const swap = w * Math.cos(across - rot) < 0 ? -1 : 1;
+    for (const side of [-1, 1]) {
+      const u = ((b.strike ? 145 + 45 * side : 62 + 39 * side) / 320 - .5) * w;
+      const fx = x + u * Math.cos(rot) - v * Math.sin(rot) + k * (painted?.dx ?? 0);
+      const fy = y + u * Math.sin(rot) + v * Math.cos(rot) + k * (painted?.dy ?? 0);
+      const a = side === swap ? across : across + Math.PI;
+      for (let i = 0; i < 3; i++) {
+        const d = h * reach * (.28 + .32 * i);
+        const px = fx + Math.cos(a) * d;
+        const py = fy + Math.sin(a) * d + h * (.018 * i * i - .045 * i);
+        const r = h * (.034 - .006 * i);
+        sink.add('disc', px, py, 1.9*r, r, a, 0x172a25, fade);
+        sink.add('disc', px, py, 1.55*r, .64*r, a, 0x94b29a, fade);
+        sink.add('disc', px, py - .18*r, .92*r, .29*r, a, 0xdee4c6, fade);
+      }
+    }
+    return;
+  }
   const { fall, t, span } = b;
   if (fall ? t < stamp : t >= lift && t < torque) return;
   const back = !fall && t >= torque;
