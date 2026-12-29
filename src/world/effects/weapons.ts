@@ -169,7 +169,8 @@ function huntOf(falcon: WorldPainter, arrow: WorldPainter, mark: WorldPainter): 
   return (item, sink): void => {
     if (item.shape === 'capsule') arrow(item, sink);
     else if (item.shape !== 'circle') return;
-    else if (item.what === undefined) falcon(item, sink);
+    else if (item.what === undefined || (item.form === 'fusion' && item.state === 'armed' &&
+      item.what.startsWith('perch '))) falcon(item, sink);
     else if (item.what === HUNT_MARK) mark(item, sink);
   };
 }
