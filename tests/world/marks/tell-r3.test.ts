@@ -32,8 +32,18 @@ describe('R3 Procession of Blades', () => {
     for (const side of [1, -1]) {
       let previous = -Infinity;
       for (const t of [0, .3, .7, 1]) {
-        const { replaced, parts } = draw(chord(axis, side), t);
+        const { replaced, parts: all } = draw(chord(axis, side), t);
         expect(replaced).toBe(true);
+        // The transverse stripes span the strip. The shorter FX6 arms
+        // stay at the entry, never following them to the wrong end.
+        const parts = all.filter(p => p.shape === 'box' && p.sy > r);
+        const entry = all.filter(p => !parts.includes(p));
+        if (t === 0) expect(entry).toHaveLength(0);
+        if (t === 1) expect(entry.some(p => p.colour === n.palette.bright)).toBe(true);
+        for (const p of entry) {
+          expect(side * (ux*p.x + uy*p.y)).toBeLessThan(-half / 2);
+          expect(Math.abs(ux*p.y - uy*p.x - 2*side)).toBeLessThan(r);
+        }
         const bright = parts.filter(p => p.colour === n.palette.bright);
         const ink = parts.filter(p => p.colour === n.edge);
         const core = parts.filter(p => p.colour === n.palette.core);
