@@ -29,6 +29,7 @@ import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { slagFan } from './boss-la6';
 import { titheExit } from './travel-la6';
+import { chariotExit } from './travel-la8';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
 import { commandGlove, paintHuntHand, paintWolfCount } from '../wolf-count';
@@ -801,7 +802,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     : mudDig ? { from: -.22 * h, to: -.83 * h, dx: w * (1 - stretch) * .31, dy: h * (1 - stretch) * .32 }
     // Only the mounted exit keeps its gait. Leaving is still non-combat:
     // no attack, targeting, flinch or live outline is restored.
-    : (active || titheExit(item)) && canAct && !(orbit && !flight)
+    : (active || titheExit(item) || chariotExit(item)) && canAct && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
   if (hitAge >= 0 && (free || bossBody)) {
     const duration = bossBody ? s.flinch : gaitOf(item.look, elite).hitTicks;

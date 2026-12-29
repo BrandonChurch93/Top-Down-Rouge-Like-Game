@@ -2,13 +2,18 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { stepHz } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
+export function chariotExit(item: WorldItem): boolean {
+  return item.look === 'enemy_la8_treasury_chariot' && item.state === 'gate' && (item.flags & FLAG.leaving) !== 0;
+}
+
 export function travelBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, _rot: number): PictureBend | undefined {
   const { look, state, speed, stateSince } = item;
   if (item.kind !== 'enemy' || item.form !== 'boss' || item.card ||
       item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined ||
       item.pose === 'out' || item.pose === 'under' || item.censerOut || item.glamour ||
-      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
+      item.flags & (FLAG.stunned | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
+      (item.flags & FLAG.leaving && !chariotExit(item)) ||
       (key !== 'field-la8/'+look && key !== 'field-la8-dread/'+look) ||
       sink.now === undefined || stateSince === undefined || sink.now < stateSince) return;
 
