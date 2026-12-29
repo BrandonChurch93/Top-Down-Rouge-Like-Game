@@ -52,6 +52,7 @@ export interface BossCues {
   seraphHeadOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
+  huntHand?: 'held' | 'interrupt' | undefined;
   platformCrew?: CrewPose | undefined;
   ettinSide?: EttinSide | undefined;
   emptyBanner?: EmptyBanner | undefined;

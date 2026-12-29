@@ -1,9 +1,34 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { Enemy, State } from '../sim/contract/index';
 import { makerOf } from '../sim/contract/maker';
+import { warlordOwn } from '../sim/boss/warlord';
 import { BROKEN_HUNT_COUNT, BROKEN_HUNT_COUNT_KEY, huntOwn } from '../sim/boss/warlord-la2';
 
 type Count = 1 | 2;
+
+// The empty lane between wolves is not enough: only the first recovery
+// accepts a counter, and the hit blanks the count before the pose changes.
+export function huntHand(fight: NonNullable<State['boss']>): WorldItem['huntHand'] {
+  if (fight.stage !== 'fight' || fight.open || !fight.own[BROKEN_HUNT_COUNT_KEY]) return;
+  const hunt = huntOwn(fight), role = warlordOwn(fight);
+  if (hunt.blank || hunt.loop !== role.loop || role.phase !== 'beat' ||
+      role.inter?.name !== BROKEN_HUNT_COUNT) return;
+  return hunt.counted.length === 1 && role.inter.part === 'recovery' ? 'interrupt' : 'held';
+}
+
+// Bracket the raised glove without covering its claws. Both tell cuts use
+// the same socket (195,310 on the 423x510 painting), mirrored by signed w.
+export function paintHuntHand(sink: WorldSink, x: number, y: number, w: number, h: number, rot: number): void {
+  const u = w * (195/423 - .5), v = h * (310/510 - 1);
+  const cx = x + u*Math.cos(rot) - v*Math.sin(rot), cy = y + u*Math.sin(rot) + v*Math.cos(rot);
+  const unit = Math.max(h/68, sink.pointL ?? 0, sink.pixelL ?? 0);
+  for (let i = 0; i < 4; i++) {
+    const a = rot + i * Math.PI/2;
+    const px = cx + 6*unit*Math.cos(a), py = cy + 6*unit*Math.sin(a);
+    sink.add('box', px, py, 4.8*unit, 2.8*unit, a, 0x171115, 1);
+    sink.add('box', px, py, 3.6*unit, 1.6*unit, a, 0xfff1ce, 1);
+  }
+}
 
 // A guard can die, have no room for its lane, or lose its turn when the
 // Thane is interrupted. Only a laid lane confirms the next counted wolf.

@@ -16,7 +16,7 @@ import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
-import { paintWolfCount } from '../wolf-count';
+import { paintHuntHand, paintWolfCount } from '../wolf-count';
 import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
@@ -473,6 +473,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const tier = veteran ? 'veteran' : dread ? 'dread' : usesToughField(item) ? 'tough' : null;
   // Death keeps the opening on the standing footprint only until the
   // fallen cut replaces it. The fallen cut still gets its normal tier.
+  // The wolf owns the lunge. Keep the Thane's forearm out instead of
+  // swapping her to the horizontal spear and back on each wolf's release.
+  const counting = targetable && !openBoss && item.huntHand && item.look === 'enemy_la2_wolfmother_thane';
+  if (counting && frameInfo(baseKey + '_tell')) key = baseKey + '_tell';
   if (openBoss && key === baseKey) {
     // Resolve each tier independently. Missing Dread open falls back to
     // Dread standing, never a normal open or a lord's phase cut.
@@ -594,6 +598,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     return;
   }
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
+  if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
     if (item.state === 'wallStun') titanImpact(item, sink);
     // The field painter admits enemy_laN_* only. Use its signed width so the
