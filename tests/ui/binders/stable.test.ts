@@ -459,20 +459,26 @@ describe('the road of the Stable', () => {
   });
   it('the view of an account: its wallet, its clears, its mounts, the mount of its loadout, its cloth; the stall, the preview and the legend kept', () => {
     const empty = emptyKept();
-    expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold, owned: [], looks: [], deeds: {} });
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold, owned: [], looks: [], deeds: {}, fresh: [] });
     const held = HELD[0]!, land = held.land!, cloth = CLOTHS.find((c) => c.lock.kind === 'none')!, line = lineNames[0]!;
     const account = {
       ...empty, gold: land.levels.length, clears: { [land.code!]: land.levels.map((l) => l.level) }, unlocks: { weapons: [], mounts: [held.id], cosmetics: [cloth.id] },
-      look: { [KIND]: cloth.id }, loadout: { starter: '', mount: held.id },
+      look: { [KIND]: cloth.id }, loadout: { starter: '', mount: held.id }, fresh: [held.id],
     };
     const was: StableView = { ...newSaveView(), picked: START.id, preview: { [line]: LINES[line]!.length }, legend: line };
     const view = road.viewOf(account, was);
-    expect(view).toEqual({ gold: account.gold, cleared: { [land.number]: land.levels.length }, owned: [held.id], mount: held.id, picked: START.id, cloth: cloth.id, looks: [cloth.id], deeds: {}, preview: was.preview, legend: line });
+    expect(view).toEqual({ gold: account.gold, cleared: { [land.number]: land.levels.length }, owned: [held.id], fresh: [held.id], mount: held.id, picked: START.id, cloth: cloth.id, looks: [cloth.id], deeds: {}, preview: was.preview, legend: line });
     expect(riddenOf(view)!.id).toBe(held.id);
     expect(clothOf(view)).toBe(cloth.id);
     expect(pickedOf(view)!.id).toBe(START.id);
     // The deed done, the view made again of the account rides the mount: EQUIP is gone.
+    const waiting = road.viewOf({ ...account, loadout: null });
     const before = road.viewOf({ ...account, loadout: null }, { ...was, picked: held.id });
+    const ready = road.stallForms(waiting, LAID_MOMENTS);
+    expect(ready).toContain(momentOf(before, LAID_MOMENTS));
+    expect(ready).toContain(momentOf({ ...waiting, preview: was.preview }, LAID_MOMENTS));
+    expect(waiting.fresh).toEqual([held.id]);
+    expect(riddenOf(waiting)).toBe(START);
     expect(road.press(before, EQUIP)?.kind).toBe('deed');
     expect(road.press(road.viewOf(account, { ...was, picked: held.id }), EQUIP)).toBeNull();
   });
