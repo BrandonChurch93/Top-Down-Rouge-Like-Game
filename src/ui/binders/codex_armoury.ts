@@ -482,9 +482,11 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
     }
     const link = LINK.exec(el.name);
     if (link !== null && el.hidden !== true) {
-      // Preview the result in colour, but don't offer a dead button before its first collection.
-      if (link[1] === 'evolve' && Number(link[3]) === FORM && !view.made.includes(evolvedOf(link[2]!))) delete el.role;
-      const dark = linkDark(view, link[1] as Recipe['kind'], link[2]!, Number(link[3]));
+      // A locked recipe tile is a clue, not a focus stop. The uncollected
+      // evolution is also just a preview, even when drawn in colour.
+      const kind = link[1] as Recipe['kind'], id = link[2]!, at = Number(link[3]);
+      if (!isMet(view, linksOf({ kind, id })[at - 1]!)) delete el.role;
+      const dark = linkDark(view, kind, id, at);
       const sample = dark ? worn.dark : worn.lit;
       if (dark !== isDark(el) && sample !== null) wear(el, el.name.slice(TILE.length), sample);
     }
@@ -510,8 +512,31 @@ export const atRest = (view: ArmouryView): ArmouryView => (view.section === unde
  */
 export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
   show(elements, atRest(view), room);
+  if (view.chosen && sectionOf(view.chosen) === 'relic') {
+    const second = evolvesOf(view.chosen)[1];
+    if (second && isMet(view, second)) secondChestNote(elements, second);
+  }
   bringSections(elements, tilesOf(elements));
   if (room && view.deeds) showDeeds(elements, view.deeds, room);
+}
+
+// A shared relic borrows the fusion box for its second evolution. That
+// box has no chest note. Add it below the measured recipe, never a hint.
+function secondChestNote(elements: LayoutElement[], weapon: string): void {
+  const detail = named(elements, 'detail');
+  if (!detail?.children) return;
+  const rows = detail.children;
+  const note = rows.find(el => el.text_key === 'menu.codex.rank_note');
+  const line = named(rows, `evolve ${weapon} line 2`);
+  const box = named(rows, `evolve ${weapon} box`);
+  const name = `evolve ${weapon} line 3`;
+  if (!note?.box || !line?.box || !box?.box || named(rows, name)) return;
+  const top = line.box[1]! + line.box[3]!, height = note.box[3]!;
+  box.box[3] = box.box[3]! + height;
+  for (const row of rows) if (row.box && row.box[1]! >= top) row.box[1] = row.box[1]! + height;
+  if (detail.content_h !== undefined) detail.content_h += height;
+  rows.splice(rows.indexOf(line) + 1, 0, { ...note, name, hidden: false,
+    box: [line.box[0]!, top, line.box[2]!, height] });
 }
 
 // The header stays with the section chips. The fusion tally travels with its
