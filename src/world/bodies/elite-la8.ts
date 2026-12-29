@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { frameInfo } from '../sheets/pack';
+import { shoveBendLA8 } from './shove-la8';
 import type { FrameBook } from './regular';
 import { eliteRim, HIT_LOOK, hitLookOf, reducedHitTint } from './plan';
 
@@ -136,6 +137,20 @@ export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined ||
     it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  if (!strike && it.card === 'Braced Shove, elite Heavy Shieldbearer') {
+    if (sink.now === undefined || it.stateSince === undefined || it.until === undefined ||
+        it.until - sink.now > (it.until - it.stateSince)/4) return;
+    const bend = shoveBendLA8(it, sink, key, x, y, w, h, rot);
+    if (!bend) return;
+    // W4: a steady scuff at the lower point of the star shield (141 x 192).
+    const dx = (75/141-.5)*w, dy = (168/192-1)*h;
+    const k = Math.max(0, Math.min(1, (dy-bend.from)/(bend.to-bend.from)));
+    const px = x + dx*Math.cos(rot) - dy*Math.sin(rot) + k*bend.dx;
+    const py = y + dx*Math.sin(rot) + dy*Math.cos(rot) + k*bend.dy;
+    sink.add('diamond', px, py, .21*h, .096*h, rot, 0x382113, 1);
+    sink.add('diamond', px, py, .17*h, .057*h, rot, 0xffedb1, 1);
+    return;
+  }
   const judge = it.card === march || it.card === cross;
   if (!judge && it.card !== staff && it.card !== cadence) return;
   const name = judge ? 'enemy_la8_judicator_of_the_gate' : 'enemy_la8_chime_caller';
