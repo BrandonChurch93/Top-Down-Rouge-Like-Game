@@ -1,10 +1,44 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { SceneModel } from '../../src/scenes/level/model';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { drop, hold } from '../../src/world/sheets/pack';
 import { bombardier } from '../../src/sim/boss/bombardier';
 import { trampleTheBuds } from '../../src/sim/boss/bombardier-la7';
 import { gladeBomb } from '../../src/world/glade-bomb';
 import { SPORE_BUD } from '../../src/world/spore-buds';
 import { roleFixture, until } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+
+it('raises the Duchess from a circle of hem caps that clears before her first cast', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(), level: 'LA7.5', firstRun: false }, 20261202, 'computer', buildModules());
+  const { state } = sim, scene = new SceneModel();
+  state.clock.wave = sim.ctx.ticks(600) - 1;
+  state.fightsDone = [0, 1];
+  let ring = false;
+  for (let i = 0; i < 600; i++) {
+    const { events } = sim.step();
+    scene.tick(state, events);
+    const body = scene.list(state, 1).find(o => o.kind === 'enemy' && o.look === 'enemy_la7_spore_duchess');
+    if (!body) continue;
+    const { sink, parts } = recorder(0, state.clock.tick);
+    sink.picture = () => {};
+    fieldPainter(body.look)!(body, sink);
+    const caps = parts.filter(p => p.colour === 0x983f19);
+    if (body.state === 'entry') {
+      if (caps.some(p => p.x < body.x && p.y < body.y) && caps.some(p => p.x > body.x && p.y > body.y)) ring = true;
+    } else if (body.state === 'tell') {
+      expect(ring).toBe(true);
+      expect(caps).toHaveLength(0);
+      return;
+    }
+  }
+  throw new Error('Duchess did not reach her first tell');
+});
 
 it('keeps Duchess payloads on their lob, roll and set anchors without claiming the shadow, buds or other bosses', () => {
   const { state, kit } = roleFixture(frame => bombardier(frame, [trampleTheBuds(frame)]), 'Bombardier', false, 7);
