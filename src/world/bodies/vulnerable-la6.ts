@@ -39,6 +39,14 @@ export function vulnerableLA6(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from*h, to: -to*h, dx: c*u - s*v, dy: s*u + c*v };
   }
   switch (look) {
+    case 'enemy_la6_ember_wyrm': {
+      // S1 clears its card on impact. Only the open perch brakes on
+      // the wing knuckles and gathers for lift; a slab vent is not a dive.
+      if (state !== 'perch') return;
+      const plant = ease(age / (pulse * .45)) * fall;
+      return bend(.15, .79, .08*fall - .06*plant + .045*rise,
+        -.18*fall + .24*plant + .042*pant*held - .31*rise);
+    }
     case 'enemy_la6_basalt_behemoth': // Set the shoulder against the column.
       return bend(.19, .57, -.055*fall - .036*rise, -.12*fall + .023*heave*held - .105*rise);
     case 'enemy_la6_ruin_arbalester': // Wipe the visor above the lowered stock.
