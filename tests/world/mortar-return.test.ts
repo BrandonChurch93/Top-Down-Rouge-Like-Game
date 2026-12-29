@@ -52,7 +52,8 @@ it('rebuilds the Mortarman lob while a shell bursts under the next falling shell
       if (!burst) return false;
       const rec = recorder();
       expect(layItem(burst, rec.sink, undefined, false, s)).toBe(true);
-      return rec.pictures.some(p => p.frame === 'body-ice/chunk');
+      return ['body-ice/chunk', 'body-ice/pane-1', 'body-ice/pane-2'].every(key =>
+        rec.pictures.some(p => p.frame === key));
     }
     expect(ice(scene, state, impact.id)).toBe(true);
     expect(ice(rebuilt, replay.state, impact.id)).toBe(true);
