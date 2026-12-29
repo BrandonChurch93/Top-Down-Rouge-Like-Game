@@ -136,7 +136,7 @@ async function sideways(held: boolean, profile = new Map<string, string>()) {
   return { c, game, saves, frame, send, point, win, now: () => time };
 }
 
-it('takes fresh drags during Ride Out loading into the first field step', async () => {
+it.each(['retry', 'next'] as const)('takes fresh drags during Ride Out loading into the first field step after %s', async route => {
   const { c, game, saves, send, frame, point } = await sideways(false);
   async function tap(id: string) {
     await game.draw(); frame();
@@ -150,13 +150,18 @@ it('takes fresh drags during Ride Out loading into the first field step', async 
     if (c.asking() || game.world().entering) await game.draw();
     frame();
   }
-  // The old rider's finger still rests on the glass while another finger
-  // retries. Its last direction must not occupy the new ride's stick.
+  // Old contacts remain on the glass while another finger navigates results.
   send('down', 8, [145, 300]); send('move', 8, [64, 300]); frame();
   expect(c.state()!.rider.steer.x).toBeLessThan(0);
-  toDefeat(c);
+  if (route === 'next') {
+    send('down', 13, [725, 242]); send('move', 13, [810, 242]); frame();
+    expect(c.state()!.rider.faceTold).toBe(1);
+    c.state()!.clock.held = 'cleared'; // last boss down; play the settlement
+    for (let i = 0; i < handLimit() && !c.state()!.run.end; i++) frame();
+    expect(c.screen().id).toBe('victory');
+  } else toDefeat(c);
   await saves.retry();
-  await tap('run.result.retry');
+  await tap(route === 'next' ? 'run.victory.next' : 'run.result.retry');
   await tap('menu.loadout.ride_out');
   frame();
   expect(c.asking()).toBe(true);
@@ -172,6 +177,7 @@ it('takes fresh drags during Ride Out loading into the first field step', async 
   expect(LIVE_SCREENS).toContain(c.screen().id);
   expect(s.clock.tick).toBe(1);
   expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  if (route === 'next') return;
   send('up', 8, [64, 300]); frame();
   expect(s.rider.steer.x).toBeGreaterThan(0);
   send('up', 10, [231, 300]); send('up', 11, [725, 242]); frame();
