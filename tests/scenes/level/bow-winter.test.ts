@@ -10,6 +10,49 @@ import pack from '../../../public/assets/common/pack.json';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import type { InputBody } from '../../../src/sim/index';
 
+it('trails the locked Winter shaft when the rider passes the nearest foe during draw', () => {
+  const start = firstRideStart(), bow = 'longbow';
+  const sim = createSim({ ...start, level: 'LA1.9', firstRun: false, loadout: { ...start.loadout, starter: bow } },
+    1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies } = ctx.modules;
+  for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, bow);
+  cards.grant(state, ctx, partnerRelic(bow));
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  const scene = new SceneModel(), { x, y } = state.rider.pos;
+  const [foe] = [[.28, 3], [-4, -1], [-3, -3]].map(([dx, dy]) => {
+    const e = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x: x + dx!, y: y + dy! }, hpMult: 1, hp: 500, slot: -1 });
+    e.spawnTick = e.onScreenTick = -100;
+    return e;
+  });
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  let lane: number | undefined, way = 0;
+  for (let i = 0; i < ctx.ticks(.7); i++) {
+    const { events } = sim.step([{ type: 'steer', x: 1000, y: 0 }, { type: 'face', side: 1, x: 1000, y: 0 }]);
+    scene.tick(state, events);
+    const arrow = scene.list(state, 1).find(q => q.look === bow && q.shape === 'capsule' && (lane === undefined || q.id === lane));
+    if (!arrow) continue;
+    if (lane === undefined) {
+      expect(foe!.pos.x).toBeLessThan(state.rider.pos.x);
+      lane = arrow.id;
+      way = Math.atan2(arrow.y2 - arrow.y, arrow.x2 - arrow.x);
+      expect(Math.cos(way)).toBeLessThan(0);
+    }
+    const hit = events.find(e => e.type === 'enemyHit' && e.weapon === bow);
+    if (hit?.type !== 'enemyHit') continue;
+    expect(hit.id).toBe(foe!.id);
+    expect(hit.arrowWay).toBeCloseTo(way);
+    const trails: number[] = [];
+    paint(arrow, { now: state.clock.tick + 1, picture(_key, _x, _y, _w, _h, rot) { expect(rot).toBeCloseTo(way); },
+      add(shape, _x, _y, _w, _h, rot) { if (shape === 'fade') trails.push(rot); } });
+    expect(trails.length).toBeGreaterThan(0);
+    expect(trails.every(rot => Math.cos(rot - way) < -.99999)).toBe(true);
+    return;
+  }
+  throw Error('No lead Winter hit');
+});
+
 it('stops Winter at a ridge raised after release while the other lanes keep flying', () => {
   const bow = 'longbow', start = firstRideStart();
   const sim = createSim({ ...start, level: 'LA1.5', firstRun: false, loadout: { ...start.loadout, starter: bow } },

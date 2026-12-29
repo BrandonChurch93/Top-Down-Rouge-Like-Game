@@ -9,6 +9,7 @@
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
+import { effects } from './said';
 import { flailHand, lanceGrip, riderPlan } from '../rider/index';
 import { drawLinks, FLAIL_SOCKET } from '../rider/flail-links';
 import { clamp01, thrown, LANCE, lanceOutL } from './lance-reach';
@@ -201,8 +202,7 @@ export function flailLinks(item: WorldItem, sink: WorldSink, book: FrameBook, ch
  * where it was a tick before (it points from there to here; `angle` where the two are one place); size = the
  * disc's radius. `arrowRadiusL`: the radius the arrow was painted for (the setting part.json names). The root
  * of the steel head lies on the disc's middle. It is wood and steel, not light: `vfx_brightness_pct` does not
- * dim it. It has no trail: a copy of the arrow behind it reads as a second arrow (tried twice on the dev page),
- * and a trail of its own would be a piece of its own.
+ * dim it. Winter leaves a frost wake, never a second copy of the shaft.
  */
 export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -210,6 +210,20 @@ export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter
     const f = book(`${LONGBOW_PART}/arrow`);
     if (!f) return;
     const { x, y, width, rot, ax } = arrowPose(item, f, arrowRadiusL);
+    if (item.form === 'evolved') {
+      // Each lane locks separately. Trail the painted nock, not the moving
+      // saddle or the foe's new position. Leave the release hand clear.
+      const ticks = (item.until ?? 0) - (item.stateSince ?? 0) + 1;
+      const flown = item.bowLaunch?.travel ?? ticks * Math.hypot(item.x - item.x2, item.y - item.y2);
+      const length = Math.min(item.size * 11, flown - width * ax - item.size * 3);
+      const light = effects(sink).brightness;
+      if (length > 0 && light > 0) {
+        const back = width * ax + length / 2;
+        const mx = x - Math.cos(rot) * back, my = y - Math.sin(rot) * back;
+        sink.add('fade', mx, my, length, item.size * .94, rot + Math.PI, 0x4dd0ec, .66 * light);
+        sink.add('fade', mx, my, length, item.size * .31, rot + Math.PI, 0xfdffff, .9 * light);
+      }
+    }
     sink.picture(`${LONGBOW_PART}/arrow`, x, y, width, f.hL * item.size / arrowRadiusL, rot, WHITE, 1, ax, f.ay, false);
   };
 }
