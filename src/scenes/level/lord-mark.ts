@@ -6,6 +6,9 @@ import { edictClock } from './three-edicts';
 import type { DrawItem } from './kinds';
 
 const rootBreach = ticksOf(enemyCardNumber('W3. Root Snare, The Horned Warden', 'Keys', 'time_s'));
+export function rootImpact(h: Hazard): number {
+  return h.liveAt + rootBreach;
+}
 const sight = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const horizons = 'D5. Crossed Horizons, Pharaoh of Dust';
 const glasses = 'D6. The Two Sand Glasses, Pharaoh of Dust';
@@ -100,7 +103,7 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number, firstSeen?: n
   // The wrist starts turning before the roots break the soil. Close the
   // spiral on the single damaging tick, not at the start of the twist.
   if (h.card === 'W3' && h.attack === 'Root Snare' && h.shape.kind === 'circle') {
-    it.liveAt = h.liveAt + rootBreach;
+    it.liveAt = rootImpact(h);
     it.endAt = it.liveAt + 1;
     const from = h.tellAt ?? firstSeen;
     if (h.phase === 'tell' && now !== undefined && from !== undefined && from < it.liveAt) {

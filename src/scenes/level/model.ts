@@ -23,7 +23,7 @@ import {
   STATUS_MARKS, STATUS_UNDER, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, RIDER_FORM, SPARKS_LIE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
-import { breathImpact, jawCut, setLordMark } from './lord-mark';
+import { breathImpact, jawCut, rootImpact, setLordMark } from './lord-mark';
 import { chargeContact } from './charge-contact';
 import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
@@ -2174,7 +2174,8 @@ export class SceneModel {
     // First-tick hits can consume the disk before list(). Restore just
     // the confirmed impact frame, never a cancelled tell or a birth spot.
     if (worldNew) for (const [id, h] of this.impactSnaps) {
-      if (now === (h.card === 'B3' ? breathImpact(h) : h.liveAt) && !hazardPresent(state.hazards, id) &&
+      const impact = h.card === 'B3' ? breathImpact(h) : h.card === 'W3' ? rootImpact(h) : h.liveAt;
+      if (now === impact && !hazardPresent(state.hazards, id) &&
           events.some(e => e.type === 'riderHit' && e.from === h.ownerId && e.attack === h.attack)) {
         h.phase = 'live';
       } else this.impactSnaps.delete(id);
@@ -2239,7 +2240,10 @@ export class SceneModel {
         if (this.cinders.get(h.ownerId)?.phase !== h.phase) this.cinders.set(h.ownerId, { ...h });
       }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
-        h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
+        h.ownerId === state.boss.enemyId && h.attack === 'Root Snare') {
+        if (this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
+        if (h.phase === 'tell' && rootImpact(h) === now + 1) this.impactSnaps.set(h.id, { ...h });
+      }
       if (h.card === 'D4' && h.phase !== 'spent' && h.shape.kind === 'circle' &&
           state.boss?.role === LORD_ROLE && h.ownerId === state.boss.enemyId) {
         const { x, y, r } = h.shape;
