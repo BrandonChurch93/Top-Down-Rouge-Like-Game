@@ -4625,6 +4625,11 @@ export function createCore(options: CoreOptions): Core {
       // The keys a player set are said for the caps of the hand's tools (row O3081; `RunFacts.toolKeys`), as
       // the core holds them at the asking; no key where none was set.
       if (bindings.keyboard !== undefined) ui.toolKeys = bindings.keyboard; else delete ui.toolKeys;
+      if (sim?.state.run.overlay?.kind === 'hand' && lay.family === 'computer'
+          && attached.controller && deviceNow() === 'controller' && !ui.controllerLost) {
+        const { controller, prompts } = handed();
+        ui.handPad = { buttons: controller ?? ownButtons(prompts), confirm: padCap(fixedPlaces(prompts).confirm, prompts) };
+      } else delete ui.handPad;
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
       const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };

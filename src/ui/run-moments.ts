@@ -165,6 +165,7 @@ export interface RunFacts {
    * `bindToolKeys` on the key caps of the hand's four tools.
    */
   toolKeys?: Keys;
+  handPad?: { buttons: Keys; confirm: string | null };
   /**
    * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
    * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the

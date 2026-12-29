@@ -1167,8 +1167,18 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
-  bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   const facts = ui as RunUiFacts;
+  const pad = facts.handPad;
+  bindToolKeys(elements, pad?.buttons ?? facts.toolKeys);
+  // The pad confirms only the focused card. Other cards have no shortcut unless bound.
+  if (pad) cards.forEach((card, i) => {
+    const cap = kids(card).find(k => k.name.startsWith('key cap '));
+    if (!cap) return;
+    const focused = facts.handFocus && 'card' in facts.handFocus && facts.handFocus.card === i;
+    const text = focused ? pad.confirm : pad.buttons['quick_pick_' + (i + 1)]?.[0];
+    if (text) cap.text = text;
+    else cap.hidden = true;
+  });
   const tabletLegends = carried?.shape === 'ipad' &&
     (facts.lesson?.device === 'keys' || facts.lesson?.device === 'controller');
   if (!tabletLegends) roundTools(elements, file, c);
