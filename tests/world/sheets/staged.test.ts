@@ -659,6 +659,52 @@ describe('fresh Keep opening', () => {
     } finally { leave('la2'); }
   });
 
+  it.each(['success', 'failure', 'before retry'])('Back detaches a stalled Giant Boar decode without losing its download: %s', async outcome => {
+    page(commonPack());
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const played = { ...firstRideStart(), firstRun: false };
+    const mounted = { ...played, loadout: { ...played.loadout, mount: 'mount_giant_boar' } };
+    const key = 'ride-mount_giant_boar/gallop-1';
+    const decode = globalThis.createImageBitmap;
+    const close = vi.fn();
+    let release!: () => void, attempts = 0;
+    const stalled = new Promise<void>(resolve => { release = resolve; });
+    vi.stubGlobal('createImageBitmap', async (from: Blob & { of?: string }) => {
+      if (from.of !== mountsFile || ++attempts !== 1) return decode(from);
+      await stalled;
+      if (outcome === 'failure') throw new DOMException('stale mount', 'InvalidStateError');
+      return { of: mountsFile, close };
+    });
+    try {
+      const abandoned = boot.ask(level, undefined, false, mounted);
+      await settle();
+      expect(attempts).toBe(1);
+      expect(frameInfo(key)).toBeNull();
+      boot.cancelPending(level);
+      if (outcome === 'before retry') {
+        release();
+        await settle();
+        expect(frameInfo(key)).toBeNull();
+      }
+      const retry = boot.ask(level, undefined, false, mounted);
+      await settle();
+      expect(await Promise.race([retry, 'blocked'])).toBe(true);
+      expect(attempts).toBe(2);
+      const current = frame(key);
+      expect(current).not.toBeNull();
+      expect(frameInfo(key)).not.toBeNull();
+      release();
+      expect(await abandoned).toBe(false);
+      expect(close).toHaveBeenCalledTimes(outcome === 'failure' ? 0 : 1);
+      expect(frame(key)).toBe(current);
+      expect([...asked, ...loaded].filter(src => src.startsWith(mountsFile))).toHaveLength(1);
+      expect(door.missing(level)).toEqual([]);
+      expect(door.faults()).toEqual([]);
+    } finally { release(); }
+  });
+
   it('restores a cold earned Giant Boar offline from its single ride download', async () => {
     page(commonPack());
     const door = install(BASE, [SHARED, PACK]);

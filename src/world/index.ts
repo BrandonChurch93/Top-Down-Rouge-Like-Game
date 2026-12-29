@@ -1406,8 +1406,12 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       if (land?.groups.has(KEEP_RUNS) && !omitWallRuns(level) && !land.loaded.has(KEEP_RUNS))
         land.loaded.drop(KEEP_RUNS);
       const here = standing.get(SHARED);
-      if (here && pendingCommon(currentNeed).includes(EARNED_MOUNTS) && !here.loaded.keeps(EARNED_MOUNTS))
-        here.loaded.forget(EARNED_MOUNTS);
+      if (here && pendingCommon(currentNeed).includes(EARNED_MOUNTS)) {
+        // A completed download can still be decoding. Detach that attempt
+        // so the next Ride can decode the same bytes without waiting for it.
+        here.loaded.drop(EARNED_MOUNTS);
+        if (!here.loaded.keeps(EARNED_MOUNTS)) here.loaded.forget(EARNED_MOUNTS);
+      }
     },
     leave: (level) => {
       const pack = packOf(level);
