@@ -13,12 +13,21 @@
 // nothing since. To undo: drop the second reading in `tick`.
 // Everything here moves in ticks of the rules: the same run gives the same list at any picture rate.
 import { enemyById, makerOf } from '../../sim/contract/index';
-import type { State } from '../../sim/contract/index';
+import type { Hazard, State } from '../../sim/contract/index';
 import { isShot } from './footprint';
 import { bodyLook, landBodies } from './kinds';
 
 /** What the scene holds of one missile: its word, read once (undefined: none to say), and the last tick it was seen. */
 interface Loosed { by: string | undefined; seenAt: number }
+
+// A paused snapshot may be painted before the first tick. Resolve the
+// surviving shot without populating or advancing the scene's tick cache.
+function snapshotShooter(h: Hazard): string | undefined {
+  if (h.owner !== 'enemies' || h.own['hand'] !== 'skirmisher.shot' ||
+      h.own['stays'] !== true || makerOf(h) === null) return;
+  const by = h.own['by'];
+  return typeof by === 'string' && landBodies().some(b => b.id === by) ? by : undefined;
+}
 
 export class ShotBy {
   private readonly shots = new Map<number, Loosed>();
@@ -38,15 +47,7 @@ export class ShotBy {
       let s = this.shots.get(h.id);
       if (s === undefined) {
         const maker = makerOf(h);
-        let body = maker === null ? undefined : enemyById(state, maker)?.body ?? sawBody(maker);
-        // A fresh scene over a paused snapshot has no previous body frame.
-        // Surviving skirmisher shots carry the launcher's catalogue id.
-        // Never infer one from a nearby enemy or recreate a cleared shot.
-        if (body === undefined && maker !== null && h.owner === 'enemies' &&
-            h.own['hand'] === 'skirmisher.shot' && h.own['stays'] === true) {
-          const by = h.own['by'];
-          if (typeof by === 'string' && landBodies().some(b => b.id === by)) body = by;
-        }
+        const body = maker === null ? undefined : enemyById(state, maker)?.body ?? sawBody(maker) ?? snapshotShooter(h);
         s = { by: body === undefined ? undefined : bodyLook(body).id, seenAt: now };
         this.shots.set(h.id, s);
       }
@@ -56,7 +57,8 @@ export class ShotBy {
   }
 
   /** The word of the missile `id`, or undefined where it has none or the scene has not seen it at a tick. */
-  of(id: number): string | undefined {
-    return this.shots.get(id)?.by;
+  of(id: number, held?: Hazard): string | undefined {
+    const shot = this.shots.get(id);
+    return shot ? shot.by : held && snapshotShooter(held);
   }
 }
