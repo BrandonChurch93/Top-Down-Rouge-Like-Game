@@ -58,6 +58,16 @@ it('keeps the D3 crown on the moving seam until the first live column, not the s
       if (row.state === 'strike') {
         expect(cut).toBeGreaterThan(.6);
         if (!buried) {
+          const lip = pictures.find(p => p[0] === 'floor-la4/wind_0')!;
+          expect(lip.slice(1, 3)).toEqual([x, y]);
+          expect(lip[3]).toBeGreaterThan(.33 * Math.abs(width));
+          expect(lip[4]).toBeLessThan(anchor!);
+          pictures.length = 0;
+          paintPharaohSeam(row, { ...sink, riderBox: () => ({
+            x0: x + lip[3]*.45, x1: x + 1, y0: y - .1, y1: y + .1,
+          }) }, key, x, y, width, 1, .12, 0xffffff, 1);
+          expect(pictures.some(p => p[0] === lip[0])).toBe(false);
+          expect(pictures[0]![11]).toBe(cut);
           pictures.length = 0;
           paint({ ...row, flags: row.flags | FLAG.hitTint, hitAt: now });
           expect(pictures[1]![0]).toBe(key);

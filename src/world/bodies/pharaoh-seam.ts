@@ -43,6 +43,13 @@ export function paintPharaohSeam(item: WorldItem, sink: WorldSink, key: string,
   if (depth > 0) {
     const rider = sink.riderBox?.();
     const drift = quiet || state === 'strike' ? 0 : Math.sin(4 * Math.PI * elapsed / (until - stateSince));
+    // The side grit stops short of the straight cut across the breastplate
+    // at row 104. Bridge only that gap with the lip of the sand funnel.
+    const width = .54 * Math.abs(w), height = .12 * h;
+    if (!rider || x + width/2 < rider.x0 || x - width/2 > rider.x1 ||
+        y + height/2 < rider.y0 || y - height/2 > rider.y1) {
+      sink.picture('floor-la4/wind_0', x, y, width, height, 0, 0xffffff, alpha*depth, .5, .5);
+    }
     for (const side of [-1, 1]) {
       const u = x + side * (.28 + .035 * drift) * w;
       const size = .33 * Math.abs(w);
