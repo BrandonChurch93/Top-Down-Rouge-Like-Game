@@ -14,6 +14,26 @@ function ease(t: number): number {
   return p*p*(3-2*p);
 }
 
+// EN18-3 standing: the round shield overlaps the leading boot. Follow its
+// inner rim down to the clear strip beside the toe instead of pinning the
+// bottom of the shield to the boot when the upper edge punches forward.
+function standingShield(w: number, h: number, rot: number, angle: number, reach: number, drop: number): PictureBend {
+  const c = Math.cos(rot), s = Math.sin(rot), height = Math.abs(w)*192/189;
+  const dx = height*reach*Math.cos(angle);
+  const dy = height*(reach*Math.sin(angle) + drop*Math.abs(Math.cos(angle)));
+  const rows = [[0, 144], [55, 141], [75, 121], [112, 114], [140, 119],
+    [155, 128], [165, 140], [171, 151], [179, 151], [192, 151]] as const;
+  const points = rows.flatMap(([y, rim]) => [0, 19, 65, Math.min(119, rim-6), rim, 151, 161, 189].map(x => {
+    const u = x/189, v = y/192;
+    // Blend over the whole sleeve, narrowing only where the boot starts.
+    const fixed = 48 + 71*ease((y-128)/43);
+    const carry = Math.max(0, Math.min(1, (x-fixed)/(rim-fixed))) * (.45 + .55*ease(y/55));
+    const px = (u-.5)*w + carry*dx, py = (v-1)*height + carry*dy;
+    return { u, v, du: (c*px + s*py)/w - (u-.5), dv: (c*py - s*px)/h - (v-1) };
+  }));
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 8, points } };
+}
+
 /** EN18-3: load the timber shield over the rear heel, then drive it on the
  * original cone axis. The low mace and the stance are not a second attack. */
 export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
@@ -52,7 +72,8 @@ export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
       end === undefined || now >= end) return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + look;
   const raised = key === base + '_strike';
-  if (state === 'tell' ? key !== base + '_tell' : state === 'strike' ? !raised : !raised && key !== base) return;
+  const standing = item.form === 'regular' && key === 'field-la5/' + look && state !== 'recover' && w !== 0;
+  if (!standing && (state === 'tell' ? key !== base + '_tell' : state === 'strike' ? !raised : !raised && key !== base)) return;
 
   // standStill shifts the deadline without restarting the tell. Count back
   // from that deadline so a held arm resumes on the same key after a stun.
@@ -71,6 +92,7 @@ export function shoveBendLA5(item: WorldItem, sink: WorldSink, key: string,
     drop = (.045 + .045*ease(p-1))*close;
   }
 
+  if (standing) return standingShield(w, h, rot, item.angle, reach, drop);
   // Boss of the round shield on the 189 x 192 normal and tough cuts.
   // Remove the generic lean at that rivet before applying the locked reach.
   // The boots start below row 158, and the hanging fist stays near row 135.
