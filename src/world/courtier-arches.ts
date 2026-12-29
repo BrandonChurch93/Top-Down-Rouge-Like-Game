@@ -2,6 +2,7 @@ import type { WorldPainter } from '../contracts/world';
 import { buildData, buildModules, ticksOf } from '../sim/index';
 import type { BossFight, Ctx, State } from '../sim/contract/index';
 import { archesOf, FOLLOW_KEY } from '../sim/boss/marksman-la7';
+import { frameInfo } from './sheets/pack';
 
 export const COURTIER_ARCHES_LOOK = 'courtierArches';
 
@@ -49,6 +50,8 @@ export const courtierArches: WorldPainter = (it, sink) => {
   const r = it.size;
   const hoof = it.path?.[0];
   const open = it.state === 'stands' && !!hoof && it.t > 0;
+  const braid = 'walls-la7/braid';
+  const woven = frameInfo(braid);
   const stroke = (x: number, y: number, u: number, v: number, width: number, colour: number) => {
     const length = Math.hypot(u-x, v-y);
     const a = Math.atan2(v-y, u-x);
@@ -75,12 +78,25 @@ export const courtierArches: WorldPainter = (it, sink) => {
     const width = (near ? .14 : .06)*r;
     for (const sign of [-1, 1]) {
       let u = x + sign*r, v = y;
-      stroke(u,v,u,y-height,width,tint);
+      if (near && woven) {
+        // Fold the two jambs and the crown with the mouth. No timber
+        // across the rider's route, and no vines on the silver exit.
+        for (let i = 0; i <= 2; i++) {
+          const a = i * Math.PI / 4;
+          const px = x + sign*r*Math.cos(a), py = y-height*(1+Math.sin(a));
+          const length = Math.hypot(px-u, py-v);
+          if (length > 0) sink.picture(braid, (u+px)/2, (v+py)/2, length+.14*r, sign*.26*r,
+            Math.atan2(py-v, px-u), open ? 0xffffff : 0xb0b593, alpha, .5, .5);
+          u = px; v = py;
+        }
+        u = x + sign*r;
+      }
+      if (!near || !woven) stroke(u,v,u,y-height,width,tint);
       v = y-height;
       for (let i = 1; i <= 6; i++) {
         const a = Math.PI*i/12;
         const px = x + sign*r*Math.cos(a), py = y-height*(1+Math.sin(a));
-        stroke(u,v,px,py,width,tint);
+        if (!near || !woven) stroke(u,v,px,py,width,tint);
         if (near && (i === 1 || i === 4)) {
           sink.add('tri', px+sign*.16*r, py, .43*r, .23*r, -Math.PI/2+sign*.88, INK, alpha);
           sink.add('tri', px+sign*.16*r, py, .32*r, .14*r, -Math.PI/2+sign*.88, 0x9bac68, alpha);
