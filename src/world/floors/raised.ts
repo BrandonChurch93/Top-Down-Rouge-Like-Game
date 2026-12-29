@@ -86,6 +86,9 @@ function clumpsOf(item: WorldItem): Clump[] {
     }
   }
   const step = count > 1 ? (len - 2 * inset) / (count - 1) : len;
+  // Vane's overlapping keys need the same clearance at the moving
+  // rider opening as at the fixed aisle, including the band underfoot.
+  const halfFoot = item.what === 'pikes' ? inset : step / 2;
   const hole = item.hole;
   const out: Clump[] = [];
   for (let n = 0; n < count; n++) {
@@ -96,8 +99,8 @@ function clumpsOf(item: WorldItem): Clump[] {
       // The square's own frame: `size2` along its `angle`, `size` across (the contract's hole).
       const c = Math.cos(hole.angle), s = Math.sin(hole.angle);
       const dx = x - (hole.x + hole.x2) / 2, dy = y - (hole.y + hole.y2) / 2;
-      const reachAlong = Math.abs(ux * c + uy * s) * step / 2 + Math.abs(-ux * s + uy * c) * item.size;
-      const reachAcross = Math.abs(-ux * s + uy * c) * step / 2 + Math.abs(ux * c + uy * s) * item.size;
+      const reachAlong = Math.abs(ux * c + uy * s) * halfFoot + Math.abs(-ux * s + uy * c) * item.size;
+      const reachAcross = Math.abs(-ux * s + uy * c) * halfFoot + Math.abs(ux * c + uy * s) * item.size;
       const inside = Math.abs(dx * c + dy * s) <= hole.size2 + reachAlong && Math.abs(-dx * s + dy * c) <= hole.size + reachAcross;
       if (inside) {
         if (item.state === RAISED.passing || item.state === RAISED.sunk) continue;

@@ -83,6 +83,38 @@ it('never applies a discard decision to a different campaign or an active ride',
   expect(reload).toHaveBeenCalledOnce();
 });
 
+it('lets a stranded rider leave only after exporting the current campaign and separately confirming', async () => {
+  const { nodes, reload, state, saves, check, unsaved, give } = setup();
+  state.mockReturnValue({ run: { end: null } });
+  saves.status.mockReturnValue('cannotSave');
+  unsaved.mockReturnValue('campaign');
+  const fail = () => Promise.reject(new Error('old chunk missing'));
+  await expect(screenRequests(check)('./leave-old.js', fail)(fail)).rejects.toThrow('old chunk missing');
+  await vi.waitFor(() => expect(nodes).toHaveLength(1));
+  const [message, button, , backup, discard] = nodes[0].children;
+  button.click!();
+  expect(discard.hidden).toBe(true);
+  await backup.click!();
+  expect(give).toHaveBeenCalledWith('campaign');
+  expect(discard.hidden).toBe(true);
+  button.click!();
+  expect(discard.hidden).toBe(false);
+  expect(message.textContent).toContain('lose the active ride');
+  button.click!(); // Same position cancels.
+  expect(discard.hidden).toBe(true);
+  button.click!();
+  unsaved.mockReturnValue('changed');
+  discard.click!();
+  button.click!();
+  expect(discard.hidden).toBe(true);
+  await backup.click!();
+  expect(give).toHaveBeenLastCalledWith('changed');
+  button.click!();
+  expect(reload).not.toHaveBeenCalled();
+  discard.click!();
+  expect(reload).toHaveBeenCalledOnce();
+});
+
 it('offers a same-page reload after an old Ride import fails, never automatically or over a live ride', async () => {
   const { fetch, nodes, reload, state, check } = setup();
   const fail = () => Promise.reject(new Error('old chunk missing'));
