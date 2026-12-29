@@ -1,11 +1,29 @@
 import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
-import { newSaveView, viewOf } from '../../../src/ui/binders/world_map';
+import { ENTER, landControl, newSaveView, press, viewOf } from '../../../src/ui/binders/world_map';
 import { bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import { addressOf, COMMITTED } from '../../../src/ui/kit-register';
 import { carried, composedOf } from './g2-kit';
+
+it('keeps the newly opened Mire selected after reload, without replaying the fog or moving the knight', () => {
+  const cleared = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const account = { ...emptyKept(), rides: 21, last_land: 'LA2', clears: { LA1: cleared, LA2: cleared },
+    loadout: { starter: 'greatsword', mount: 'mount_giant_boar' },
+    receipts: {
+      'r20-s1': { level: 'LA2.10', mount_awarded_id: 'mount_war_wolf' },
+      'r9-s1': { level: 'LA1.10', mount_awarded_id: 'mount_giant_boar' },
+    } };
+  const reopened = viewOf(account);
+  expect(reopened).toMatchObject({ knight: 2, picked: 3, lifting: null, mount: 'mount_giant_boar' });
+  expect(press(reopened, ENTER)).toMatchObject({ with: { land: 'LA3' } });
+  const picked = press(reopened, landControl('LA1'))!.view;
+  expect(viewOf(account, press(picked, ENTER)!.view).picked).toBe(1);
+  expect(viewOf({ ...account, run: {} }).picked).toBe(2);
+  expect(viewOf({ ...account, rides: 22, receipts: { ...account.receipts,
+    'r21-s2': { level: 'LA2.10', mount_awarded_id: '' } } }).picked).toBe(2);
+});
 
 it('shows the equipped War Wolf at Blackwood while the Mire opens, with its painting held by the menu kit', async () => {
   const mount = 'mount_war_wolf';
