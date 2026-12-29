@@ -1,8 +1,8 @@
 import type { WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
-import { drumLanding, LOOSE_DRUM_KEY, looseDrumOwn } from '../sim/boss/breaker-la8';
+import { drumLanding, LOOSE_DRUM_KEY, looseDrumOwn, rollStops } from '../sim/boss/breaker-la8';
 import { stepHz } from '../sim/contract/ticks';
-import { RIDER_PASSING, firstHit, solidGap, solidsOf, type BossFight, type Solid, type State } from '../sim/contract/index';
+import { RIDER_PASSING, firstHit, solidGap, type BossFight, type State } from '../sim/contract/index';
 import { frameInfo } from './sheets/pack';
 
 export type LooseDrum = {
@@ -10,23 +10,6 @@ export type LooseDrum = {
   rolling: { x: number; y: number } | null;
   guide?: { x: number; y: number; angle: number };
 }[];
-
-// Sweep the drum's centre against the fixed scenery expanded by its spine.
-// A pillar becomes a capsule; a slab has two offset sides and two end caps.
-function rollStops(state: State, hx: number, hy: number): Solid[] {
-  const stops: Solid[] = [];
-  for (const solid of solidsOf(state)) {
-    if (solid.class === 'barrier') continue; // A second pushable drum isn't permanent scenery.
-    const s = solid.shape;
-    const cap = (x: number, y: number) => stops.push({ ...solid, shape: { kind: 'capsule', x, y, hx, hy, r: s.r } });
-    if (s.kind === 'circle') cap(s.x, s.y);
-    else for (const side of [-1, 1]) {
-      cap(s.x + side*s.hx, s.y + side*s.hy);
-      stops.push({ ...solid, shape: { ...s, x: s.x + side*hx, y: s.y + side*hy } });
-    }
-  }
-  return stops;
-}
 
 /** Only the signature knows whether the rider has approached a side.
  * Its axis is fixed even if the rider leaves or pushes from the other side. */
@@ -77,7 +60,7 @@ export function looseDrum(fight: BossFight, state?: State): LooseDrum | undefine
 
 /** Follow the piece knocked off the capital until the field takes over.
  * No roll line yet: only approaching the resting drum reveals that. */
-export function paintDrumRelease(fight: BossFight, sink: WorldSink): void {
+export function paintDrumRelease(fight: BossFight, sink: WorldSink, state: State): void {
   const { phase, from, until } = fight.own;
   const now = sink.now;
   if (fight.stage !== 'fight' || phase !== 'strike' || !fight.own[LOOSE_DRUM_KEY] ||
@@ -89,7 +72,7 @@ export function paintDrumRelease(fight: BossFight, sink: WorldSink): void {
   if (!frame) return;
   const width = settingNumber('titan.drum_long_L');
   const height = settingNumber('titan.drum_across_L');
-  const end = drumLanding(fight, width);
+  const end = drumLanding(fight, width, height, state);
   const t = Math.min(1, (now - from) / Math.max(1, until - from - 1));
   const roll = t * (2 - t);
   const x = drum.x + (end.x - drum.x) * roll;

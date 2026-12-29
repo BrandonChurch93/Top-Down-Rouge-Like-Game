@@ -44,7 +44,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { cardOverride, proseNumber } from '../../data/index';
 import { RIDER_PASSING, firstHit, leftOf, rightOf, solidCapsule, solidGap, solidsOf } from '../contract/index';
-import type { BossFight, Ctx, Enemy, SolidShape, State } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Solid, SolidShape, State } from '../contract/index';
 import { sayMoment } from './beats';
 import type { BreakerGaps, BreakerSignature } from './breaker';
 import { rad } from './kit';
@@ -101,8 +101,25 @@ export function looseDrumOwn(fight: BossFight): LooseDrumOwn {
   return signOwn<LooseDrumOwn>(fight, LOOSE_DRUM_KEY);
 }
 
+// Sweep the drum's centre against fixed scenery expanded by its spine.
+// The release and the rider's roll guide stop against the same metal ends.
+export function rollStops(state: State, hx: number, hy: number): Solid[] {
+  const stops: Solid[] = [];
+  for (const solid of solidsOf(state)) {
+    if (solid.class === 'barrier') continue;
+    const s = solid.shape;
+    const cap = (x: number, y: number) => stops.push({ ...solid, shape: { kind: 'capsule', x, y, hx, hy, r: s.r } });
+    if (s.kind === 'circle') cap(s.x, s.y);
+    else for (const side of [-1, 1]) {
+      cap(s.x + side*s.hx, s.y + side*s.hy);
+      stops.push({ ...solid, shape: { ...s, x: s.x + side*hx, y: s.y + side*hy } });
+    }
+  }
+  return stops;
+}
+
 /** Share the ring-clamped landing and compass axis with the departing drum's picture. */
-export function drumLanding(fight: BossFight, length: number) {
+export function drumLanding(fight: BossFight, length: number, across: number, state: State) {
   const own = looseDrumOwn(fight);
   // PICK (l.56 "It rolls to a stop at the far edge of the Landing ring" names no tick and no place
   // where the ring of light is nearer than that edge): the drum lies from the tick the Smash ends, its
@@ -128,7 +145,10 @@ export function drumLanding(fight: BossFight, length: number) {
   // roll along the Titan's line): it rolls square to its long axis, as a drum does; and on a line that
   // lies evenly between the two compass axes it rolls east and west. To undo: `rollsX`.
   const rollsX = Math.abs(cos(own.line)) >= Math.abs(sin(own.line));
-  return { x, y, rollsX };
+  const spine = (length - across) / 2;
+  const stops = rollStops(state, rollsX ? 0 : spine, rollsX ? spine : 0);
+  const hit = firstHit(stops, own.x, own.y, x, y, across / 2);
+  return { x: hit?.x ?? x, y: hit?.y ?? y, rollsX, blocked: hit !== null };
 }
 
 /** The drum's body on the floor: as long and as far across as the card says, its long axis square to its roll. */
@@ -331,8 +351,12 @@ export function looseDrum(): BreakerSignature {
         const own = looseDrumOwn(fight);
         if (now.attack !== SMASH || !own.armed) return;
         own.armed = false;
-        const { x, y, rollsX } = drumLanding(fight, ctx.data.number('titan.drum_long_L'));
+        const { x, y, rollsX, blocked } = drumLanding(fight, ctx.data.number('titan.drum_long_L'),
+          ctx.data.number('titan.drum_across_L'), state);
         const until = state.clock.tick + ctx.ticks(ctx.data.number('titan.drum_life_s'));
+        const drum: Drum = { x, y, rollsX, until, shown: false, way: 0 };
+        // The capital rolled into a pillar before it could settle. No barrier to push.
+        if (blocked) return breaks(state, ctx, boss, own, drum, 'solid');
         // A knight or a body that stands where it comes to lie passes it until once clear (the contract's S1).
         const solid = ctx.modules.field.raise?.(state, ctx, {
           shape: drumShape(ctx, { x, y, rollsX }), until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'drum',
@@ -340,7 +364,7 @@ export function looseDrum(): BreakerSignature {
         // A field that lays no barrier holds no drum: nothing to lie, nothing to push. The id is whatever
         // number the field gave, of either sign.
         if (solid === undefined) return;
-        own.drums.push({ solid, x, y, rollsX, until, shown: false, way: 0 });
+        own.drums.push({ ...drum, solid });
       },
       // The card's own row of the Quake Stomp (l.52): four gaps on the compass points, in place of the kit's one.
       gaps(_state, _ctx, _fight, boss) {
