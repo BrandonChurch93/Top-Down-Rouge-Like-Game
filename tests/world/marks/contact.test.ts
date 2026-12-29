@@ -52,6 +52,35 @@ function inside(parts: Part[], card: Card) {
   expect(Math.max(...points.map(p => outside(card, p.x, p.y)))).toBeLessThan(1e-7);
 }
 
+it('swings the chained Dread Toadback chest only on a live, unobstructed R4', () => {
+  const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const key = 'field-loot/chest_war';
+  const cut = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const rear = { ...cone, half: Math.PI / 3 };
+  const attack = item('hazard', { form: 'live', swingLand: 'LA3', card: 'R4', liveAt: 30, endAt: 50 });
+  const { sink, parts } = recorder(.01, 40);
+  const pictures: string[] = [];
+  sink.picture = (name, x, y, w, h, rot, tint, alpha, ax, ay) => {
+    pictures.push(name);
+    const foot = (ay! - .5) * h;
+    sink.add('box', x + foot * Math.sin(rot), y - foot * Math.cos(rot), w, h, rot, tint, alpha);
+  };
+  hold(cut);
+  try {
+    contact(attack, rear, sink);
+    expect(pictures).toEqual([key]);
+    expect(parts.some(p => p.shape === 'disc')).toBe(true);
+    inside(parts, rear);
+    parts.length = 0;
+    const wall = -1.15;
+    contact(attack, rear, cutSink(sink, lessOf([[1, 0, wall]]), .001));
+    expect(parts.length).toBeGreaterThan(0);
+    expect(Math.min(...parts.flatMap(rim).map(p => p.x))).toBeGreaterThanOrEqual(wall - 1e-7);
+    contact({ ...attack, form: 'tell' }, rear, sink);
+    expect(pictures).toEqual([key]);
+  } finally { drop(cut); }
+});
+
 it('paints the Highdawn Coffer Flare with the chest star only inside its live cone', () => {
   const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
   const key = 'fx-rings/star';

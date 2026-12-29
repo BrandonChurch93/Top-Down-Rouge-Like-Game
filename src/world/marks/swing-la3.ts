@@ -1,4 +1,6 @@
 import type { WorldSink } from '../../contracts/world';
+import { frameInfo, lay } from '../sheets/pack';
+import { cutting } from './hole';
 
 // Dread Toadback R4. Keep the links on the pivot bearing while the weight
 // cants across it. The moving contact owns the sweep, not this drawing.
@@ -17,6 +19,18 @@ export function swingLA3(sink: WorldSink, x: number, y: number, angle: number, s
   const a = angle - Math.PI / 2 + .19 * (1 - 2 * t);
   const c = span * Math.cos(a), s = span * Math.sin(a);
   const cx = x + u * .099, cy = y + v * .099;
+  // The chained war chest is anchored at its feet on the field. Swing
+  // about its centre instead. Pictures bypass cuts, so keep the planks
+  // when even a tilted corner could reach through a wall.
+  const key = 'field-loot/chest_war';
+  const chest = frameInfo(key);
+  if (chest) {
+    const scale = .65 * span / chest.wL;
+    const reach = Math.hypot(chest.wL, chest.hL) * scale / 2;
+    const foot = (chest.ay - .5) * chest.hL * scale;
+    if (!cutting(sink, cx, cy, reach) &&
+        lay(sink, key, cx - foot * Math.sin(a), cy + foot * Math.cos(a), scale, false, a)) return;
+  }
   function plank(dx: number, dy: number, w: number, h: number, colour: number): void {
     sink.add('box', cx + dx * c - dy * s, cy + dx * s + dy * c, w * span, h * span, a, colour, 1);
   }
