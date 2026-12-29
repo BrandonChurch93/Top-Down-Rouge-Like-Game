@@ -59,9 +59,14 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
       sink.add('sector', item.x, item.y, r, r, (i + .5) * step - Math.PI / 2,
         lit ? 0xeceae7 : colour, alpha, step * .34, lit ? .968 : .982);
     }
-    const foot = item.y + r;
-    sink.add('box', item.x, foot - .12, .042, .32, 0, 0x382f25, 1);
-    sink.add('tri', item.x + .13, foot - .19, .24, .16, 0, colour, 1);
+    // FX9-5: keep the ally pennant with the bearer. At the gate the
+    // southern edge of the aura runs through the arena spikes.
+    const side = Math.sign(w);
+    const staff = x + w * .34, top = y - h * .77;
+    const way = side < 0 ? Math.PI : 0;
+    sink.add('box', staff, top + .12, .055, .38, 0, 0x241c1b, 1);
+    sink.add('tri', staff + side * .17, top + .08, .38, .28, way, 0x241c1b, 1);
+    sink.add('tri', staff + side * .15, top + .08, .26, .17, way, colour, 1);
   }
   if (mark.smoke) {
     // Both 214 x 320 kneeling cuts have the crossbar at (147, 74),
