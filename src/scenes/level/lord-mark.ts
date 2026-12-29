@@ -19,6 +19,10 @@ const needles = 'F2. Needles in the Snow, The Winter Sovereign';
 const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
 const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
 const faultRise = ticksOf(lordNumber('F5. Glass Faults, The Winter Sovereign', 'live_s'));
+const crown = 'F7. Crown of Rime, The Winter Sovereign';
+const crownTell = ticksOf(enemyCardNumber(crown, 'Tell', 'time_s'));
+const crownCollapse = ticksOf(lordNumber(crown, 'outerOff_s'));
+const crownPlant = ticksOf(lordNumber(crown, 'innerOn_s'));
 const draught = 'A7. Last Draught, The Ashen Monarch';
 const firstVent = ticksOf(lordNumber(draught, 'firstOff_s'));
 const secondInhale = ticksOf(lordNumber(draught, 'secondOn_s'));
@@ -81,6 +85,18 @@ export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   }
   pharaohClock(it, h, now);
   const part = h.own['part'];
+  if (h.card === 'F7') {
+    if (part === 'outer') it.endAt = h.liveAt + crownCollapse;
+    if (part === 'inner') {
+      it.liveAt = h.liveAt + crownPlant;
+      // rimeTell hands the inward run to the inner band at half tell.
+      // Keep that handoff, then carry the tips to the staff plant, not the outer snap.
+      const handoff = h.liveAt - crownTell / 2;
+      if (h.phase === 'tell' && now !== undefined && now >= handoff) {
+        it.t = Math.min(1, .5 + .5 * (now - handoff) / (it.liveAt - handoff));
+      }
+    }
+  }
   if (it.strikeBeat === undefined) {
     switch (h.card) {
       case 'R5': {
