@@ -5,6 +5,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { lanceThrust } from '../../../src/world/effects/starters';
+import { lanceBand } from '../../../src/world/effects/reach';
 import { riderPainter } from '../../../src/world/rider/index';
 
 it.each(['base', 'evolved', 'fusion'])('%s: joins the active jab to the glove while riding away, but leaves the spent lane behind', form => {
@@ -36,7 +37,7 @@ it.each(['base', 'evolved', 'fusion'])('%s: joins the active jab to the glove wh
         { type: 'face', side, x: side * 800, y: 600 }]);
       const s = sim.state;
       scene.tick(s, events);
-      const rows = scene.list(s, 1);
+      const rows = scene.list(s, !live && form !== 'fusion' ? 0 : 1);
       const lane = rows.find(q => q.look === look && q.state === 'live' && q.shape === 'capsule');
       if (!lane) continue;
       if (lane.endAt !== undefined) {
@@ -47,6 +48,16 @@ it.each(['base', 'evolved', 'fusion'])('%s: joins the active jab to the glove wh
       live++;
       const rider = rows.find(q => q.kind === 'rider')!;
       expect(lane.lanceRider).toBe(rider);
+      if (form !== 'fusion' && live === 1) {
+        const band = rows.find(q => q.look === look && q.state === 'reach' && q.shape === 'capsule')!;
+        const boxes: Parameters<WorldSink['add']>[] = [];
+        lanceBand(() => true)(band, { now: s.clock.tick, picture() {}, add(...args) { boxes.push(args); } });
+        // The full-width ground strip reaches the end of the damage lane immediately.
+        const [, cx, cy, length, width, angle] = boxes[0]!;
+        expect(width).toBeCloseTo(2 * lane.size);
+        expect(cx + length / 2 * Math.cos(angle)).toBeCloseTo(lane.x2);
+        expect(cy + length / 2 * Math.sin(angle)).toBeCloseTo(lane.y2);
+      }
       const layers: Parameters<WorldSink['picture']>[] = [];
       const sink: WorldSink = { now: s.clock.tick, add() {}, picture(...args) { layers.push(args); } };
       paint(rider, sink);
