@@ -4129,10 +4129,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
-    // Replace only the old aim, before Rise reads the new landing.
+    // Replace only the old aim, before the closing prompt reads the new landing.
     const rising = core.riseOwed() && ground() === 'page' && !stopStands();
     if (carriedPromptAim !== null && e.pointerType === 'touch' && under === null &&
-        (rising || closingChest() || ground() === 'ride') && p.x >= win.width / 2 &&
+        (rising || closingChest() || closingPick() || ground() === 'ride') && p.x >= win.width / 2 &&
         core.store.setting(SECOND_THUMB) === flagWords()[0]) {
       if (thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
       carriedPromptAim = null;
@@ -4497,6 +4497,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         focus.press(core.screen(), tap.id); pressedOn(tap.id);
         bayTapped(core, tap);
         core.act(tap.id, tap.along);
+        // Keep both sticks through a Level Up tap. Only a fresh aim
+        // landing after the accepted pick can replace the held aim.
+        if (e.pointerType === 'touch' && core.pickOwed()) carriedPromptAim = thumbs.aims();
       }
       return;
     }
