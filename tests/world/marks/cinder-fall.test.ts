@@ -99,6 +99,10 @@ it('gathers three embers over a real LA6 death and spends one pulse inside the l
   const coals = (t: number) => draw({ ...tell, t }).filter(p => p.shape === 'disc' && p.colour === n.palette.bright);
   const first = coals(0), last = coals(.99);
   expect(first).toHaveLength(3);
+  const cinderTop = feet.y + radius / 2;
+  const cropped = draw({ ...tell, cinderTop, t: 0 }).filter(p => p.colour === n.palette.bright);
+  expect(cropped).toHaveLength(3);
+  expect(cropped.every(p => p.y - p.sy >= cinderTop)).toBe(true);
   expect(last).toHaveLength(3);
   expect(last[1]!.y).toBeGreaterThan(first[1]!.y);
   expect(last[2]!.x - last[0]!.x).toBeLessThan(first[2]!.x - first[0]!.x);
@@ -128,6 +132,8 @@ it('gathers three embers over a real LA6 death and spends one pulse inside the l
   const hit = { ...row() };
   expect(hit.form).toBe('live');
   const impact = draw(hit);
+  const splash = draw({ ...hit, cinderTop })[0]!;
+  expect(splash.y - splash.sy).toBeGreaterThanOrEqual(cinderTop);
   expect(impact[0]).toMatchObject({ shape: 'disc', ...feet, alpha: 1 });
   expect(draw(hit, h.endAt - 1)[0]!.alpha).toBeLessThan(1);
   const quiet = { ...hit, flags: REDUCE_MOTION_BIT };

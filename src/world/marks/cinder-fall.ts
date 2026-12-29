@@ -22,14 +22,20 @@ export function cinderAsh(it: WorldItem, sink: WorldSink): void {
 export function cinderFall(it: WorldItem, sink: WorldSink): void {
   if (it.kind !== 'hazard' || it.card !== CINDER_FALL || it.seen === 'spent' || it.line || it.edges ||
       (it.form !== 'tell' && it.form !== 'live')) return;
-  const { x, y, size, liveAt, endAt } = it;
+  const { x, size, liveAt, endAt } = it;
   const live = it.form === 'live';
   const now = sink.now;
   if (liveAt === undefined || endAt === undefined || !(endAt > liveAt) ||
       (now !== undefined && (now >= endAt || live !== (now >= liveAt)))) return;
   const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
   const w = widths(n, sink.pointL, true, sink.pixelL);
-  const s = Math.min(size, size + n.outsetL - w.dark - w.pale - w.surround);
+  const inner = Math.min(size, size + n.outsetL - w.dark - w.pale - w.surround);
+  // A death above the camera can leave a damaging crescent on screen.
+  // Inscribe the details between the cut and the inner rim, keeping the
+  // same landing point across the tell/live handoff and both paint passes.
+  const cut = Math.max(0, (it.cinderTop ?? -Infinity) - (it.y - inner));
+  const s = inner - cut / 2;
+  const y = it.y + cut / 2;
   if (!(s > 0)) return;
   const still = (it.flags & REDUCE_MOTION_BIT) !== 0;
   const bright = n.palette.bright;

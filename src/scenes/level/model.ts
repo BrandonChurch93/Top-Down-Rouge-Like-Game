@@ -4394,6 +4394,7 @@ export class SceneModel {
     }
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
+    it.cinderTop = undefined;
     it.gustLand = undefined;
     it.lingeringSector = undefined;
     it.reaveLand = undefined;
@@ -7863,6 +7864,7 @@ export class SceneModel {
     if (h.attack === 'Acid Glob and Puddle' && printed?.kind === 'patch') {
       it.card = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
     }
+    if (h.card === CINDER_FALL) it.cinderTop = this.camera.y - this.camera.h / 2;
     if (h.attack === 'Chain Blast') it.state = 'cinderBurst';
     // R8 chooses at lock, not from the rider's position later in the tell.
     if (h.card === 'R8' && s.kind === 'sector' && h.own['dotted'] === true) it.lingeringSector = true;
