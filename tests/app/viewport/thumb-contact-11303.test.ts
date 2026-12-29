@@ -67,7 +67,8 @@ vi.mock('../../../src/ui/paint', async () => {
 
 
 it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'unsettled', 'resume', 'committed cut',
-  'aim after card detail', 'steer on departing card', 'aim first on departing card', 'aim after giant Collect'])(
+  'aim after card detail', 'steer on departing card', 'aim first on departing card', 'aim after giant Collect',
+  'both thumbs before choice frame', 'drag across queued hand'])(
   'contact lifetime at physical fit: %s', async route => {
   const width = 1024;
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -171,17 +172,42 @@ it.each(['stationary', 'one thumb', 'fresh landing', 'neutral then beyond', 'uns
     };
     live();
     const card = (position: number) => sink.shown!.controls.find(k => k.id === 'card:' + position && !k.unseen)!.hit;
-    if (route === 'steer on departing card' || route === 'aim first on departing card') {
+    const immediate = route === 'both thumbs before choice frame', chained = route === 'drag across queued hand';
+    if (immediate || chained || route === 'steer on departing card' || route === 'aim first on departing card') {
       const { xpNeed } = await import('../../../src/sim/cards/xp');
-      state.field.gems.push({ id: 1, xp: xpNeed(state.xp.level), tier: 1, pos: { ...state.rider.pos } });
+      const xp = xpNeed(state.xp.level) + (chained ? xpNeed(state.xp.level + 1) : 0);
+      state.field.gems.push({ id: 1, xp, tier: 1, pos: { ...state.rider.pos } });
       for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
       const tick = state.clock.tick, pick = card(1);
-      for (const kind of ['down', 'up'] as const) {
-        send(kind, 2, pick.x + pick.width / 2, pick.y + pick.height / 2);
+      const px = pick.x + pick.width / 2, py = pick.y + pick.height / 2;
+      send('down', 2, px, py);
+      frame();
+      send('up', 2, px, py);
+      if (chained) {
+        expect(c.pickOwed()).toBe(false);
         frame();
+        expect(c.ui().handMoment?.name).toBe('swap');
+        const nextHand = state.run.overlay;
+        send('down', 4, px, py);
+        send('move', 4, px - 72, py);
+        for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) frame();
+        send('up', 4, px, py);
+        frame();
+        expect(state.run.overlay).toBe(nextHand);
+        expect([state.stats.cards, c.ui().handMoment?.name]).toEqual([1, 'rest']);
+        const next = card(0);
+        for (const kind of ['down', 'up'] as const) {
+          send(kind, 5, next.x + next.width / 2, next.y + next.height / 2);
+          frame();
+        }
+        for (let n = 0; n < handLimit() && state.clock.tick === tick; n++) frame();
+        live();
+        expect([state.stats.cards, state.rider.steer.x, state.rider.steer.y]).toEqual([2, 0, 0]);
+        return;
       }
-      expect(c.ui().handMoment?.name).toBe('choice');
-      const aimFirst = route === 'aim first on departing card';
+      if (immediate) expect([c.ui().handMoment?.name, c.pickOwed()]).toEqual(['rest', true]);
+      else { frame(); expect(c.ui().handMoment?.name).toBe('choice'); }
+      const aimFirst = immediate || route === 'aim first on departing card';
       if (aimFirst) {
         const right = card(2), x = right.x + right.width / 2, y = right.y + right.height - 8;
         send('down', 4, x, y);

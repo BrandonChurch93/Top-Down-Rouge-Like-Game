@@ -4054,6 +4054,29 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the device from the keys or a controller the mouse stays as it was behind them, steering nothing, until
     // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
     const p = toCanvas(e);
+    // The last pick belongs to the ride as soon as it is accepted, even
+    // before the next paint. The outgoing hand's one-finger hit checks
+    // would discard the second stick. A queued hand still owns its taps.
+    if (e.pointerType === 'touch' && closingPick()) {
+      const win = core.window();
+      const right = p.x >= win.width / 2;
+      if (right ? core.store.setting(SECOND_THUMB) === flagWords()[0] : p.y >= stickZoneTop(win.height)) {
+        const carried = right ? carriedPromptAim : carriedPickRider;
+        const owner = right ? thumbs.aims() : stick.pointer;
+        if (owner === null || owner === carried) {
+          if (owner !== null) thumbWire.lifted(owner);
+          if (right) carriedPromptAim = null;
+          else carriedPickRider = null;
+          if (lastDevice !== 'pointer') fingerLed = true;
+          lastDevice = 'pointer';
+          fingerLast = true;
+          if (win.touch) core.setRideDevice('touch');
+          thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        }
+      }
+      e.preventDefault();
+      return;
+    }
     const gate = driven ? undefined : tabletInput.down(e, p);
     if (gate === null) { breakPen(); e.preventDefault(); return; }
     const phoneGate = phoneDown(e, p);
@@ -4134,22 +4157,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         return;
       }
     }
-    // The last pick is committed, but the outgoing cards still cover both
-    // stick zones. Keep the first drag in either order, never on a hand swap.
-    if (e.pointerType === 'touch' && under?.id.startsWith('card:')
-        && core.ui().handMoment?.name === 'choice' && closingPick()) {
-      const right = p.x >= win.width / 2;
-      if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
-                : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
-        return;
-      }
-    }
-    // A departing card can still cover the left stick. Once the pick is
-    // committed, a fresh ride-zone landing replaces only the old rider.
+    // An old steering thumb can still be down on the first live frame.
     if (carriedPickRider !== null && e.pointerType === 'touch' && p.x < win.width / 2 &&
-        p.y >= stickZoneTop(win.height) && ((closingPick() && (!under || under.id.startsWith('card:'))) ||
-          (ground() === 'ride' && !under))) {
+        p.y >= stickZoneTop(win.height) && ground() === 'ride' && !under) {
       if (stick.pointer === carriedPickRider) {
         thumbWire.lifted(carriedPickRider);
         thumbWire.landed(e.pointerId, p.x, p.y, win.height);
@@ -4357,15 +4367,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Replace only the old aim, before the closing prompt reads the new landing.
     const rising = closingRise();
     if (carriedPromptAim !== null && e.pointerType === 'touch' && under === null &&
-        (rising || closingChest() || closingPick() || ground() === 'ride') && p.x >= win.width / 2 &&
+        (rising || closingChest() || ground() === 'ride') && p.x >= win.width / 2 &&
         core.store.setting(SECOND_THUMB) === flagWords()[0]) {
       if (thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
       carriedPromptAim = null;
     }
-    // Both thumbs can land after Rise or Collect or during the last flight, before the next reading
+    // Both thumbs can land after Rise or Collect, before the next reading
     // assigns the stick. Keep the original anchors: waiting would start the
     // stick at the end of the drag and lose the first steer.
-    if (e.pointerType === 'touch' && under === null && (rising || closingPick() || closingChest())) {
+    if (e.pointerType === 'touch' && under === null && (rising || closingChest())) {
       const right = p.x >= win.width / 2;
       // The old finger can still be on the evolution card when a new drag
       // starts. Retire only the stick carried into Collect, before its late lift.
@@ -4376,7 +4386,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
                 : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-        if (!right && (rising || closingChest())) promptRider = e.pointerId;
+        if (!right) promptRider = e.pointerId;
         thumbWire.landed(e.pointerId, p.x, p.y, win.height);
         return;
       }
