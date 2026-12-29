@@ -286,7 +286,11 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
 /** The line on a broadcast channel. Only words are heard. */
 export function webLine(channel: WebChannel): TabLine {
   return {
-    say: (word) => channel.postMessage(word),
+    say(word) {
+      // Navigation can close the channel before a request or reply. Treat
+      // that like silence: the lock and token, not the message, decide ownership.
+      try { channel.postMessage(word); } catch { /* No delivery. */ }
+    },
     hear: (listener) => channel.addEventListener('message', (event) => {
       if (typeof event.data === 'string') listener(event.data);
     }),

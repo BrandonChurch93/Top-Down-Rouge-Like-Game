@@ -1497,6 +1497,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const [sx, sy, srot] = sweep[name] as [number, number, number];
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
       const hart = species === 'ride-mount_ninth';
+      // The running cape buries the Hart's far feathers. Open them
+      // above the cape about their own pin, clear of the antler rack.
+      if (hart && name === high.far) rot += .52 * (1 - up);
       const crown = ownWings ? gryphonCrown[baseKey] : hart ? hartCrown[baseKey] : undefined;
       if (crown !== undefined && name === high.ring) {
         const centre = crown / 98.534446 - baseFrame.ax * baseFrame.wL;
