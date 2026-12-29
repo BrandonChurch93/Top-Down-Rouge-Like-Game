@@ -96,6 +96,7 @@ import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { behaviourAttackNumber, kitCard } from '../../data/index';
 import { SHATTER_CARD, SHARD_DUST, stoppedJavelin } from '../../world/marks/shatter-shards';
+import { splashTicks, TOAD_STOP } from '../../world/effects/toad-stop';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
@@ -701,6 +702,7 @@ export class SceneModel {
   private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
   private readonly wispFlights = new Map<number, Hazard>();
+  private readonly toadFlights = new Map<number, Hazard>();
   private wispHit?: { shot: Hazard; at: number; x: number; y: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
   private flashing: string = FLASHING.on;
@@ -1655,6 +1657,7 @@ export class SceneModel {
     this.lashHit = undefined;
     this.beadHit = undefined;
     this.wispFlights.clear();
+    this.toadFlights.clear();
     this.wispHit = undefined;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -2222,7 +2225,10 @@ export class SceneModel {
     // Single Bolt has only one flight per shooter. Keep its original mouth
     // until riderHit has read it, even when the Wisp has moved on.
     if (worldNew) this.wispFlights.clear();
+    if (worldNew) this.toadFlights.clear();
     for (const h of state.hazards) {
+      if (h.phase === 'live' && h.own['by'] === 'enemy_la3_venom_toad' && h.own['rays'] === 1)
+        this.toadFlights.set(h.ownerId, h);
       if (h.phase === 'live' && h.attack === 'Single Bolt' && h.own['by'] === 'enemy_la7_will_o_wisp')
         this.wispFlights.set(h.ownerId, h);
       if (worldNew && h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
@@ -2828,6 +2834,17 @@ export class SceneModel {
   private onEvent(state: State, e: SimEvent): void {
     const r = state.rider.pos;
     switch (e.type) {
+      case 'hazardEnded': {
+        // A miss ends at the last clipped tip. The real pool, if granted,
+        // already owns its spatter; a field clear sends no landing event.
+        if (e.hit || e.id === undefined || e.body !== 'enemy_la3_venom_toad') break;
+        const shot = this.toadFlights.get(e.id);
+        if (!shot || shot.attack !== e.attack || shot.shape.kind !== 'capsule' ||
+            state.hazards.some(h => h.ownerId === e.id && h.attack === e.attack && h.mark?.kind === 'patch')) break;
+        const { x1, y1, r } = shot.shape;
+        this.add('ring', TOAD_STOP, e.tick + this.stoodBefore, splashTicks, x1, y1, 0, 0, r, 0, 0, false);
+        break;
+      }
       case 'enemySpawned':
         if (e.form === 'regular') this.moments.spawned(e.id, e.tick, e.body, e.pos.x, e.pos.y);
         break;
@@ -9718,7 +9735,7 @@ function halfTurn(a: number): number {
 
 /** True for a ring that lies on the ground under the marks (kinds.ts, RINGS_UNDER_THE_MARKS): the Level Up ring. */
 function isRingUnderMarks(fx: { kind: string; look: string }): boolean {
-  return fx.kind === 'ring' && (RINGS_UNDER_THE_MARKS as readonly string[]).includes(fx.look);
+  return fx.kind === 'ring' && (fx.look === TOAD_STOP || (RINGS_UNDER_THE_MARKS as readonly string[]).includes(fx.look));
 }
 
 /** True for the ring of a take: listed under the knight and over the enemies (list; kinds.ts, RINGS_OF_A_TAKE). */
