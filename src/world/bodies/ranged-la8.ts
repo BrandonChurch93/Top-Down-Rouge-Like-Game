@@ -1,6 +1,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
-import { cantorSocket } from './bolt-la8';
+import { cantorSocket, standingSocket } from './bolt-la8';
 
 const ink = 0x190f0c, bronze = 0xba712e, amber = 0xffba42, ivory = 0xffefc5;
 
@@ -13,7 +13,8 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
   const cantor = item.card === 'Single Bolt, Skirmisher';
   if (!cantor && item.card !== 'Lit Fuse, Sapper') return;
   const body = cantor ? 'enemy_la8_choir_cantor' : 'enemy_la8_votive_censer';
-  if (!key.endsWith('/' + body + (tell ? '_tell' : '_strike'))) return;
+  const standing = cantor && item.form === 'regular' && key === 'field-la8/' + body;
+  if (!standing && !key.endsWith('/' + body + (tell ? '_tell' : '_strike'))) return;
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now >= item.until) return;
   const t = (now - item.stateSince)/(item.until - item.stateSince);
@@ -34,9 +35,9 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
   if (cantor) {
     // The vertical sceptre turns almost horizontal on release. Its finial
     // changes sockets, but the bolt itself belongs to the projectile painter.
-    const u = tell ? .275 : cantorSocket.u, v = tell ? .254 : cantorSocket.v;
+    const { u, v } = standing ? standingSocket : tell ? { u: .275, v: .254 } : cantorSocket;
     const charge = tell ? .32+.68*t : 1-.8*t;
-    const tilt = tell ? 0 : Math.PI/2-.36;
+    const tilt = tell || standing ? 0 : Math.PI/2-.36;
     const length = .07+.09*charge;
     part('diamond', u, v, .098, length+.024, ink, tilt);
     part('diamond', u, v, .076, length, tough ? ivory : amber, tilt);
