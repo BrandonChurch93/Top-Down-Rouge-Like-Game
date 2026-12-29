@@ -1,4 +1,8 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
+import { bendWeight } from '../../../src/scenes/level/bend';
 import { levels } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { skylordOwn } from '../../../src/sim/boss/skylord';
@@ -61,6 +65,36 @@ it('keeps the Queen out during the offscreen lock and lands on the actual perch'
   expect(draw(0, lifted)!.dy).toBeCloseTo(0.42);
   tick(f);
   expect(draw(0, lifted)!.dy).toBeLessThan(0.42);
+});
+
+it('keeps Lance-Beak Dive on the live lane through touchdown with only the Mire base sheet', () => {
+  const { f, e, fight } = stage('Skylord');
+  const model = new SceneModel();
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  const key = 'field-la3/' + e.body;
+  const art = { ...pack, frames: { [key]: pack.frames[key]! } };
+  expect(pack.sheets[art.frames[key]!.sheet]!.file).toBe('field-la3.webp');
+  until(f, () => e.act?.card === 'S1' && fight.pose === 'strike' &&
+    e.act.until === f.state.clock.tick + 1, 'last dive tick');
+  expect(f.state.hazards.some(h => h.card === 'S1' && h.phase === 'live')).toBe(true);
+  hold(art);
+  try {
+    const feet = () => {
+      model.tick(f.state, []);
+      const body = model.list(f.state, 1).find(i => i.kind === 'enemy' && i.id === e.id)!;
+      const { sink } = recorder(0, f.state.clock.tick);
+      let foot = NaN;
+      sink.picture = (frame, _x, y, _w, _h, _rot, _rgb, _alpha, _ax, _ay, _add, _cut, bend) => {
+        if (frame === key) foot = y + (bend ? bendWeight(bend, 0) * bend.dy : 0);
+      };
+      fieldPainter(body.look)!(body, sink);
+      expect(foot).toBeCloseTo(e.pos.y, 5);
+    };
+    feet();
+    tick(f);
+    expect(fight.open).toBe(true);
+    feet();
+  } finally { drop(art); }
 });
 
 it('drives the Queen needle along each live Double-Whine lane, not the first aim twice', () => {
