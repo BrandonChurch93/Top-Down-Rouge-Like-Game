@@ -27,9 +27,6 @@ export function vulnerableLA5(item: WorldItem, sink: WorldSink, key: string,
     return { from: -.2*h, to: -.55*h, dx: push * Math.cos(item.angle),
       dy: push * Math.sin(item.angle) + h * .08 * (1 - t) };
   }
-  // Only the signature stand. The loop opening and wall stun can share
-  // this cut but are not another counter. The sled has its own painter.
-  if (state !== (item.look === 'enemy_la5_avalanche_ettin' ? 'quarrel' : 'beat')) return;
   const p = (now-start)/(end-start);
   const recoil = 1-ease(p*5), rise = ease((p-.75)*4);
   function bend(from: number, to: number, across: number, down: number): PictureBend {
@@ -37,6 +34,19 @@ export function vulnerableLA5(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from*h, to: -to*h,
       dx: u*Math.cos(rot)-v*Math.sin(rot), dy: u*Math.sin(rot)+v*Math.cos(rot) };
   }
+  // The dive clears its card on landing. Only the open perch ends in
+  // this push-off, not the interrupted breath or the loop's opening.
+  // Keep the talons and wing knuckles on the stop as the shoulders fold.
+  if (item.look === 'enemy_la5_crag_wyvern_matriarch' && state === 'perch') {
+    const plant = ease(12*p) * (1-ease(7*p-.6));
+    const heave = Math.sin(6*Math.PI*p) * (1-recoil) * (1-rise);
+    const brace = ease(12*p-8) * (1-rise);
+    return bend(.19, .76, -.09*plant + .035*heave + .11*rise,
+      .16*plant + .04*heave + .09*brace - .22*rise);
+  }
+  // Only the signature stand. The loop opening and wall stun can share
+  // this cut but are not another counter. The sled has its own painter.
+  if (state !== (item.look === 'enemy_la5_avalanche_ettin' ? 'quarrel' : 'beat')) return;
   switch (item.look) {
     case 'enemy_la5_avalanche_ettin': {
       // Pull both shoulders against the low club, then square up together.
