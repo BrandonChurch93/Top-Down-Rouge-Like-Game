@@ -153,7 +153,7 @@ export interface Kit {
    * on their way, `rest` is `ready`, and `whole` is true once it has settled.
    * All absent on a kit that loads nothing of its own (a test's).
    */
-  take?(addresses: readonly string[]): Promise<void>;
+  take?(addresses: readonly string[], phase?: 'before-layout'): Promise<void>;
   rest?(): Promise<void>;
   whole?(): boolean;
   /**
@@ -781,14 +781,14 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       more();
     });
   };
-  const take = (addresses: readonly string[]): Promise<void> => {
+  const take = (addresses: readonly string[], phase?: 'before-layout'): Promise<void> => {
     if (io === null) return Promise.resolve();
     const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
     const taken = Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
     // On a remote host leave the connection to Title until its art and face
     // settle. A quick Ride can start the normal queue first and take over.
-    if (import.meta.env.LOCAL_PLAY && behind && pageTold === 'title' && queue === null) {
+    if (import.meta.env.LOCAL_PLAY && phase !== 'before-layout' && behind && pageTold === 'title' && queue === null) {
       const warmRide = (): void => {
         if (pageTold !== 'title' || queue !== null) return;
         for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {

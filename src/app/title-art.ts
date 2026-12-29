@@ -66,7 +66,7 @@ import { mountedFigure } from '../ui/binders/g2/portraits';
 import { firstRide } from '../ui/binders/g2/ride';
 import { viewOf } from '../ui/binders/loadout';
 import { artLaid, itemAddress } from '../ui/item-art';
-import { COMMITTED, lay } from '../ui/kit-register';
+import { addressOf, COMMITTED, lay } from '../ui/kit-register';
 import type { KitRegister } from '../ui/kit-register';
 import type { Kit } from '../ui/paint';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
@@ -77,6 +77,17 @@ const shapes = rules.shapes as unknown as Record<string, { pt: readonly [number,
 export const paintingOf = (family: string): string => `art.title.${family}`;
 export const RIDER_ROW = 'art.title.rider';
 const letteringOf = (family: string): string => `art.title.lettering.${family}`;
+// Returning profiles can replace the original rider with their own equipped mount.
+export function startTitleArt(kit: Kit, family: string, fresh: boolean): void {
+  const parts = [paintingOf(family), letteringOf(family)];
+  if (fresh) parts.unshift(RIDER_ROW);
+  const addresses = parts.flatMap(part => {
+    const row = kit.register.parts[part];
+    return row ? [addressOf(row.file)] : [];
+  });
+  void kit.take?.(addresses, 'before-layout');
+}
+
 export function retryTitleArt(kit: Kit, family: string): void {
   kit.retryMenu?.([paintingOf(family), RIDER_ROW, letteringOf(family)]);
 }

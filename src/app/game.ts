@@ -86,7 +86,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
-import { overRide, prepareHomeRider, retryTitleArt, withPaintings } from './title-art';
+import { overRide, prepareHomeRider, retryTitleArt, startTitleArt, withPaintings } from './title-art';
 import { underBanner } from './leave-banner';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
@@ -473,6 +473,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Dec 12, 2026): the kit is told the screen that stands, so a row held by its page is fetched while a screen
   // of its list stands and let go when it is left; `world.holds` tells it again where the page's rows change.
   const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true, null, () => core.screen().id) : committedKit(() => core.layout().family, twoParts, undefined, null, () => core.screen().id);
+  // After game JS and save selection, overlap stage setup with the font and
+  // known Title layers. The composed screen joins these same kit requests.
+  if (import.meta.env.LOCAL_PLAY && twoParts && !onLoopback() && core.screen().id === 'title') {
+    startTitleArt(kit, core.layout().family, core.screen().moment?.startsWith('first_ride') === true);
+  }
   /** The rows the screen that stands lays by the word of its page, as one word (`world.holds`); worked out once a screen. */
   let pagedOn: string | null = null;
   let pagedWord = '';
