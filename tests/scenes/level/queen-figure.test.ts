@@ -6,9 +6,56 @@ import { layItem, type PictureSink } from '../../../src/scenes/level/table';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { hold } from '../../../src/world/sheets/pack';
-import { at, enter, hazards, hit, lordFixture, rideTo, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { at, enter, hazards, hit, lordFixture, rideTo, ticks, toGate, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { enemies } from '../../../src/sim/enemies/index';
-import { toTell } from '../../sim/boss/lords/lord-suite';
+import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
+
+it('keeps Mirror Court unarmed and offers an empty hand only beside the Kindly Lie disk', () => {
+  for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+  const f = lordFixture({ land: 7 }), scene = new SceneModel();
+  const queen = enter(f);
+  const draw = (count: number) => {
+    scene.tick(f.state, []);
+    const rows = scene.list(f.state, 1);
+    const copies = rows.filter(o => o.pale !== undefined && o.look === queen.body);
+    expect(copies).toHaveLength(count);
+    const whole: string[] = [];
+    let reach = 0;
+    const sink: PictureSink = {
+      now: f.state.clock.tick, add() {}, picture(key) { whole.push(key); },
+      part(_key, x, y, w, h, _rot, _tint, _alpha, _ax, _ay, _add, left, top, right, bottom) {
+        const u = [(left - x) / w + .5, (right - x) / w + .5];
+        expect(Math.min(...u)).toBeGreaterThan(.4);
+        expect(bottom).toBeLessThan(y - .4 * h);
+        if (Math.max(...u) > .85) {
+          // The mirror is above the fingers in the standing portrait.
+          expect(top).toBeGreaterThan(y - .65 * h);
+          reach = Math.abs(right - left);
+        }
+      },
+    };
+    for (const copy of copies) layItem(copy, sink, undefined, false, f.state);
+    expect(whole).toEqual([]);
+    layItem(rows.find(o => o.kind === 'enemy' && o.id === queen.id)!, sink, undefined, false, f.state);
+    expect(whole).toContain(SHADOW_FRAME);
+    return reach;
+  };
+  toTell(f, 'G2', () => inRange(f));
+  expect(draw(2)).toBe(0);
+  toPhase(f, 2);
+  toTell(f, 'G5', () => inRange(f));
+  const disk = hazards(f).find(h => h.card === 'G5')!;
+  const start = draw(1);
+  rideTo(f, f.state.boss!.figures![0]!);
+  ticks(f, disk.liveAt - f.state.clock.tick - 1);
+  expect(draw(1)).toBeGreaterThan(start);
+  ticks(f, f.ctx.ticks(.28) + 1);
+  expect(disk.phase).toBe('live');
+  expect(shapeTouchesRider(disk.shape, f.state.rider.pos, f.state.rider.pos, f.data.number('rider_hurt_radius_L'))).toBe(false);
+  ticks(f, f.ctx.ticks(.93) - f.ctx.ticks(.28));
+  scene.tick(f.state, []);
+  expect(scene.list(f.state, 1).some(o => o.kind === 'hazard' && o.card === 'G5')).toBe(false);
+});
 
 it('drops the empty Thorn Through Glass torso on the hit, then clears the Hunt on the gate tick', () => {
   for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
