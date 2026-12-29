@@ -1891,7 +1891,7 @@ export class ScreenPainter {
   // The saved ride and today's equipped rider can stand on the same screen.
   private readonly stalls = new Set<{ original: Texture; key: string; weapon?: Texture; sheet?: HTMLImageElement; copy: Texture; used: boolean }>();
 
-  private dressedMount(original: Texture, mount: string, cloth?: string, stages?: Piece['stages'], starter?: string, hidePlume = false): Texture {
+  private dressedMount(original: Texture, mount: string, cloth?: string, stages?: Piece['stages'], starter?: string, hidePlume = false, marshal = false): Texture {
     const address = starter && starterPaint.has(starter) ? itemAddress(starter) : undefined;
     const weapon = address ? this.kit.texture(address) : undefined;
     if (address) {
@@ -1899,8 +1899,8 @@ export class ScreenPainter {
       else if (!this.quiet) this.kit.ask?.(address);
     }
     const sheet = stages && this.kit.mutationSheet?.();
-    if (!cloth && !weapon && !sheet && !hidePlume) return original;
-    const key = JSON.stringify([mount, cloth, stages, starter, hidePlume]);
+    if (!cloth && !weapon && !sheet && !hidePlume && !marshal) return original;
+    const key = JSON.stringify([mount, cloth, stages, starter, hidePlume, marshal]);
     for (const stall of this.stalls) {
       if (stall.original !== original || stall.key !== key || stall.weapon !== weapon || stall.sheet !== sheet) continue;
       stall.used = true;
@@ -1908,7 +1908,7 @@ export class ScreenPainter {
     }
     try {
       const canvas = mountCanvas(original.source.resource, original.width, original.height, mount,
-        cloth, stages, sheet, starter, weapon?.source.resource, hidePlume);
+        cloth, stages, sheet, starter, weapon?.source.resource, hidePlume, marshal);
       if (!canvas) return original;
       const copy = new Texture({ source: new ImageSource({ resource: canvas }) });
       this.stalls.add({ original, key, weapon, sheet, copy, used: true });
@@ -2334,8 +2334,8 @@ export class ScreenPainter {
     this.arts.add(art.address);
     // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
     const cloth = art.wears?.startsWith('horse_cloth_') ? art.wears : undefined;
-    const mount = (cloth || art.starter || art.stages) && art.address.match(/(?:^|\/)(?:picture\.)?((?:mount|mutation)_[a-z0-9_]+)\.webp$/)?.[1];
-    const painting = mount ? this.dressedMount(texture, mount, cloth, art.stages, art.starter) : texture;
+    const mount = (cloth || art.starter || art.stages || art.marshalCape) && art.address.match(/(?:^|\/)(?:picture\.)?((?:mount|mutation)_[a-z0-9_]+)\.webp$/)?.[1];
+    const painting = mount ? this.dressedMount(texture, mount, cloth, art.stages, art.starter, false, art.marshalCape) : texture;
     const fitted = mount || (art.fit === 'contain' && art.address.startsWith('assets/outfit/loadout/'));
     const drawn = artSprite(painting, item.rect, art.fit === 'cover', art.anchor, fitted ? texture : undefined);
     drawn.label = art.address;
@@ -2359,8 +2359,8 @@ export class ScreenPainter {
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
     const cloth = piece?.wears?.startsWith('horse_cloth_') ? piece.wears : undefined;
-    const painting = laid.kind === 'whole' && (cloth || piece?.starter || piece?.stages || piece?.hidePlume) && laid.part.startsWith('picture.mount_')
-      ? this.dressedMount(texture, laid.part.slice('picture.'.length), cloth, piece?.stages, piece?.starter, piece?.hidePlume) : texture;
+    const painting = laid.kind === 'whole' && (cloth || piece?.starter || piece?.stages || piece?.hidePlume || piece?.marshalCape) && laid.part.startsWith('picture.mount_')
+      ? this.dressedMount(texture, laid.part.slice('picture.'.length), cloth, piece?.stages, piece?.starter, piece?.hidePlume, piece?.marshalCape) : texture;
     if (laid.kind === 'whole' && painting.width !== texture.width) {
       const dx = laid.width * (painting.width / texture.width - 1) / 2;
       const dy = laid.height * (painting.height / texture.height - 1) / 2;

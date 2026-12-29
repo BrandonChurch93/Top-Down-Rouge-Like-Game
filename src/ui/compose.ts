@@ -123,7 +123,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages'> {
+export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' | 'marshalCape'> {
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }
 
@@ -1766,6 +1766,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         ...(el.wears !== undefined ? { wears: el.wears } : {}),
         ...(el.starter !== undefined ? { starter: el.starter } : {}),
         ...(el.hidePlume ? { hidePlume: true } : {}),
+        ...(el.marshalCape ? { marshalCape: true } : {}),
         ...(el.stages !== undefined ? { stages: el.stages } : {}),
       };
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...dress };
