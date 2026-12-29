@@ -7577,6 +7577,9 @@ export class SceneModel {
       it.facing = seen.sense;
       it.firstAngle = seen.firstAngle;
       it.falconApproach = from.falconApproach;
+      // A close impact can end before the hatchet clears its release pose.
+      // Keep that grip so the blade and its embers don't jump as they fade.
+      it.hatchetGrip = from.hatchetGrip;
       // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
       // scene242), under every word of Flashing; no other shape says them.
       // PICK 2 (O2121): fx174 (1)(b) names "the one-tick box of reduced and off" and is silent on the short
