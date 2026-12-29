@@ -20,6 +20,24 @@ function snap(t: number) {
   return { columns: cols.length, points };
 }
 
+// The standing EN12-2 cut carries its nose at (185,53) and its long
+// forepaw at (180,104). On steep lanes the row bend alone leaves the
+// muzzle behind the hit. Follow the locked bearing, not the rider.
+function standingBite(t: number, aim: number, w: number, h: number) {
+  const leap = ease(t/.32)*(1-ease((t-.6)/.4));
+  const c = Math.cos(aim), s = Math.sin(aim);
+  const cols = [0, 95, 136, 161, 175, 185, 192];
+  const points = [0, 43, 53, 67, 78, 104, 115].flatMap(y => cols.map(x => {
+    const paw = ease((y-67)/37);
+    const jaw = ease((x-161)/14)*ease((y-53)/14)*(1-ease((y-67)/11));
+    const front = ease((x-95)/80);
+    const reach = Math.abs(w)*leap*front*(.055+.1*s*s-.035*paw);
+    return { u: x/192, v: y/115, du: reach*c/w + .022*jaw*leap,
+      dv: reach*s/h - (.069*jaw + .035*paw*front)*leap };
+  }));
+  return { columns: cols.length, points };
+}
+
 // EN12-1 strike: the lower talons (row 130) sit just above the foot
 // lock. Bring them through with the high hand, not back with the hips.
 function rake(t: number, aim: number, w: number, h: number, travel: number) {
@@ -120,6 +138,8 @@ export function meleeBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: 
     dx: Math.cos(item.angle)*travel - Math.sin(rot)*sinkBy,
     dy: Math.sin(item.angle)*travel + Math.cos(rot)*sinkBy,
     ...(giant && key.endsWith('/enemy_la2_briar_thrall') ? { pins: giantClaws(item.state, t) } :
+      wolf && item.form === 'regular' && item.state === 'strike' && key === 'field-la2/enemy_la2_dire_wolf' && w && h
+      ? { pins: standingBite(t, item.angle-rot, w, h) } :
       (giant || item.form === 'regular') && item.state === 'strike' && key.endsWith('_strike') && w && h
       ? { pins: wolf ? snap(t) : rake(t, item.angle-rot, w, h, travel) } : {}),
   };
