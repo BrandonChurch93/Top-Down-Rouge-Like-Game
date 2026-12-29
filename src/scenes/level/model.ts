@@ -1364,6 +1364,7 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly wispOutlines = new Map<number, { x: number; y: number; r: number; at: number }>();
   private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
   private readonly budPuffs: BudPuff[] = [];
@@ -1669,6 +1670,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.wispOutlines.clear();
     this.glamourSteps.clear();
     this.budPuffs.length = 0;
     this.duchessFall = undefined;
@@ -2297,6 +2299,16 @@ export class SceneModel {
         this.shardStops.push({ id: this.nextEffectId++, at: now + 1, x: x1, y: y1, r, javelin });
       }
       if (h.shape.kind !== 'circle') continue;
+      if (worldNew && h.attack === GLAMOUR_RULE && h.phase === 'tell') {
+        const point = this.wispOutlines.get(h.ownerId);
+        const { x, y, r } = h.shape;
+        if (point) { point.x = x; point.y = y; point.at = now; }
+        else {
+          const carrier = enemyById(state, h.ownerId);
+          if (carrier?.form === 'regular' && carrier.body === 'enemy_la7_will_o_wisp')
+            this.wispOutlines.set(h.ownerId, { x, y, r, at: now });
+        }
+      }
       if (h.card === 'Fairy-ring Raise, LA7 Ring-Weaver' && h.phase === 'tell' &&
           h.liveAt === now + 1 && !h.mark && (h.raw ?? 0) > 0) this.impactSnaps.set(h.id, { ...h });
       if (h.card === 'B3' && h.attack === 'Mire Breath' && h.phase === 'tell' &&
@@ -2326,6 +2338,13 @@ export class SceneModel {
         }
         this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r, fromX: owner ? owner.pos.x : h.shape.x, fromY: owner ? owner.pos.y : h.shape.y });
       }
+    }
+    // A successful step, death or exit silently retires the outline.
+    // Break its threads at the last copy point, not at the moving shooter.
+    if (worldNew) for (const [id, point] of this.wispOutlines) {
+      if (point.at === now) continue;
+      this.wispOutlines.delete(id);
+      if (point.at === now - 1) this.threadPops.push({ ...point, id: this.nextEffectId++, at: now });
     }
     // The rolling kegs (kegs.ts, rollOf): how far each front is along its lane at this tick and was at the
     // tick before, so that a picture between two ticks lies between the two. One not told the tick before
@@ -3005,6 +3024,8 @@ export class SceneModel {
       case 'attackBeat': {
         // A popped outline has no damaging hazard. Keep only its last ground point.
         if (e.attack === GLAMOUR_RULE && e.beat === BEAT_STRIKE) {
+          // A real pop supplies its own exact swept point. Never draw both.
+          this.wispOutlines.delete(e.id);
           const carrier = enemyById(state, e.id);
           if (carrier?.form === 'regular') this.threadPops.push({
             id: this.nextEffectId++, at: e.tick, x: e.pos.x, y: e.pos.y, r: carrier.radius,
