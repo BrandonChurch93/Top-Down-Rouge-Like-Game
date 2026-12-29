@@ -66,7 +66,8 @@ it('banks the Ember Wyrm down the committed lane before each live skim', ({ onTe
       expect(paint(item.flags | FLAG.reduceMotion)).toMatchObject([{ key: base + '_tell', x, y: item.y, rot: 0 }]);
       if (now === bank) {
         expect(y).toBeLessThan(item.y);
-        expect(Math.sign(rot * w)).toBe(Math.sign(Math.sin(item.angle)));
+        expect(item.angle).toBeCloseTo(Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0));
+        expect(Math.sign(rot * w)).toBe(Math.sign(lane.y1 - lane.y0));
       }
       if (now === role.until - 1) {
         expect(y).toBe(item.y);
