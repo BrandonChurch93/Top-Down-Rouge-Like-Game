@@ -8,7 +8,7 @@ import { BACKDRAFT_BLOOM_KEY, bloomOwn } from '../sim/boss/bombardier-la2';
 import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { kegLobAt, KEGS } from './effects/kegs';
-import { bloomCue, paintBackdraftBloom } from './backdraft-bloom';
+import { bloomCue, bloomLob, paintBackdraftBloom } from './backdraft-bloom';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const bark = 0x351d11, rind = 0xcf5417, flesh = 0xffce73, moss = 0x737127;
@@ -117,7 +117,13 @@ export function blackwoodBomb(state: State, it: Bomb, sink: SkinSink): boolean {
     }
     sink.add('disc', x, cy, gap*.57*r, .7*r, -.35, 0xfff4bb, 1);
   } else if (it.look === 'keg_blast' || it.look === 'great_burst') {
-    // No lingering haze or rim: the independent Bloom hazard owns both.
+    // A hit spends the ring before Bloom takes over. Keep just its stripes
+    // while the final bulb is still committed, never for the fading debris.
+    const lob = !great && bloomLob(fight, it.id);
+    if (lob && lob.lit && state.clock.tick < lob.endAt &&
+        !state.hazards.some(h => h.id === it.id && h.phase !== 'spent')) {
+      paintBackdraftBloom({ x, y, size, flags: 0, form: 'tell', backdraftBloom: 'rim' }, sink);
+    }
     const t = Math.max(0, Math.min(1, it.t));
     if (t === 1) return true;
     const count = great ? 9 : 6;
