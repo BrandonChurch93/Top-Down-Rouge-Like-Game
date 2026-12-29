@@ -4170,6 +4170,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           (hit.id === 'run.chest.collect' || hit.id === 'run.revive.rise')) {
         carriedPromptAim = thumbs.aims();
         promptRider = stick.pointer;
+        if (hit.id === 'run.chest.collect') carriedPickRider = stick.pointer;
       }
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
@@ -4243,6 +4244,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // stick at the end of the drag and lose the first steer.
     if (e.pointerType === 'touch' && under === null && (rising || closingPick() || closingChest())) {
       const right = p.x >= win.width / 2;
+      // The old finger can still be on the evolution card when a new drag
+      // starts. Retire only the stick carried into Collect, before its late lift.
+      if (!right && closingChest() && p.y >= stickZoneTop(win.height) &&
+          carriedPickRider !== null && stick.pointer === carriedPickRider) {
+        thumbWire.lifted(carriedPickRider);
+        carriedPickRider = null;
+      }
       if (right ? thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]
                 : stick.pointer === null && p.y >= stickZoneTop(win.height)) {
         if (!right && (rising || closingChest())) promptRider = e.pointerId;
