@@ -44,7 +44,8 @@ export function matriarchDescent(item: WorldItem, sink: WorldSink, key: string, 
       until <= stateSince || now >= until) return;
   const p = 1 - 4 * (until - now) / (until - stateSince);
   if (p <= 0) return;
-  const pose = (item.picture === 2 ? key.replace('/', '-dread/') : key) + '_tell';
+  const tell = (item.picture === 2 ? key.replace('/', '-dread/') : key) + '_tell';
+  const pose = frameInfo(tell) ? tell : key;
   const cut = frameInfo(pose);
   if (!cut) return;
   const scale = length / Math.max(cut.h, cut.w / 1.3);
