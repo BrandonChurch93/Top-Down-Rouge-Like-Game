@@ -1207,6 +1207,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let taken: {
     mark: PressTaken; on: LayoutFile; family: Family; level: string;
     keyboardRideOut?: boolean;
+    padLaunch?: boolean;
     meter: ReturnType<typeof rideMeter>;
     failedFit?: { shape: string; address: string };
     /** As for pickOrigin, null means a first-ever move. Discarded with this launch. */
@@ -1499,6 +1500,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
       ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;
     if (taken && control === RIDE_OUT && lastDevice === 'keys') taken.keyboardRideOut = true;
+    if (taken && lastDevice === 'pad' && padThere) taken.padLaunch = true;
     // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
     // counted here, in the press, so an answer to an asking before it is none to this one though this one's
     // own asking is still owed.
@@ -1574,6 +1576,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pauseAim = undefined;
     resumeMouse = null;
     if (taken && !run.pause && !run.overlay && !run.frozen && !run.end) {
+      // A disconnect during loading had no live run to stop. Only this press
+      // owns the wait; a fresh key or pointer press takes over instead.
+      if (taken.padLaunch && !padThere && lastDevice === 'pad' && !loadingThumbs.size)
+        core.setControllerLost(true);
       if (taken.aimFrom !== undefined && !loadingThumbs.size && !touchLanded && !padUsed
           && !core.ui().controllerLost && core.store.setting(FACE_MODE) === MOUSE_FACE) {
         if (taken.aimFrom === null) voice.firstMove();
