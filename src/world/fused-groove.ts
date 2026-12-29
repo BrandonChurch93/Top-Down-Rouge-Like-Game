@@ -1,14 +1,23 @@
 import type { WorldSink } from '../contracts/world';
 import { marksmanOwn } from '../sim/boss/marksman';
-import { grooveOf, SLAG_GROOVE_KEY } from '../sim/boss/marksman-la6';
+import { grooveOf, slagGrooveOwn, SLAG_GROOVE_KEY } from '../sim/boss/marksman-la6';
+import { kitNumber } from '../data/index';
 import type { BossFight } from '../sim/contract/types';
 
 type Heat = Exclude<ReturnType<typeof grooveOf>, 'cold'>;
 type Ink = Pick<WorldSink, 'add'>;
 
-export function fusedGrooveState(fight: BossFight | null, id: number): Heat | undefined {
+export function fusedGrooveState(fight: BossFight | null, id: number, now?: number): Heat | undefined {
   if (!fight || fight.stage !== 'fight' || fight.enemyId !== id || !fight.own[SLAG_GROOVE_KEY]) return;
   const heat = grooveOf(fight);
+  // The breech fuses at the third recoil. The bolt still travels its full
+  // locked line before the open recovery replaces the firing pose.
+  if (heat === 'flare' && now !== undefined) {
+    const slag = slagGrooveOwn(fight);
+    const count = kitNumber('M2', 'Tell', 'count');
+    if (!slag.spent && slag.inside === count && marksmanOwn(fight).shots.some(s =>
+      s.attack === 'burst' && s.nth === count - 1 && s.liveAt <= now && now < s.endAt)) return 'fused';
+  }
   return heat === 'cold' ? undefined : heat;
 }
 

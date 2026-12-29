@@ -128,7 +128,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   if (it.look === 'enemy_la5_mammoth_bull') it.platformCrew = platformPose(fight);
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);
   it.cutLoose = cutLooseOf(state, e.id, alpha);
-  it.groove = fusedGrooveState(fight, e.id);
+  it.groove = fusedGrooveState(fight, e.id, now);
   if (it.look === 'enemy_la2_briar_huntmistress') it.thornTie = thornTie(fight, now);
   it.arbiterAngles = arbiterAngles(fight, now);
   const breath = frostBreathStage(fight, e.id);
