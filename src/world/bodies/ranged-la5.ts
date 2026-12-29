@@ -18,7 +18,10 @@ export function rangedLA5(item: WorldItem, sink: WorldSink & Pick<PictureSink, '
   if (!tell) return;
   const tough = key.startsWith('field-la5-tough/');
   const prefix = tough ? 'field-la5-tough/enemy_la5_' : 'field-la5/enemy_la5_';
-  if (key !== prefix + (bolt ? 'rime_javelineer' : 'shatter_wisp') + '_tell') return;
+  // The standing Wisp keeps the tell's cage at (94,95); only its outer
+  // crystals differ. The Javelineer's raised grip still needs its tell.
+  const base = prefix + (bolt ? 'rime_javelineer' : 'shatter_wisp');
+  if (key !== base + '_tell' && (bolt || key !== base)) return;
   const from = item.stateSince, until = item.until, now = sink.now;
   if (from === undefined || until === undefined || now === undefined || now < from || now >= until) return;
   const t = (now - from) / (until - from);
