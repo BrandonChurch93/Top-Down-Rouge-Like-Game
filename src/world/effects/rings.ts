@@ -11,6 +11,7 @@
 // memory. No approved picture shows these lights: the pieces of assets-src/fx-rings/ are painted in the light
 // of approved FX5-3 and FX7-1, and Brandon's eye is their only pass.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { CENSER_FRAME } from './open';
 import type { FrameBook, FrameFacts, SettingsOf } from './steel';
 import { LOOK } from './steel';
 
@@ -223,16 +224,20 @@ function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RING
   }
   // One burst at the keg, not a projectile or a travelling damage ring.
   if (item.form === 'keg') {
-    const smoke = book('fx-cathedral/smoke');
-    const blast = book('fx-fireball/blast');
-    if (smoke && blast) {
-      const out = still ? 1 : t * (2 - t);
-      lay(sink, 'fx-cathedral/smoke', smoke, item.x, item.y, item.size * (3 + 2 * out) / smoke.wL,
+    // The base pack has these curls even without Cathedral of Dawn. Keep
+    // the dark smoke under Flashing Off and never fall through to coins.
+    const out = still ? 1 : t * (2 - t);
+    const smoke = book(CENSER_FRAME);
+    if (smoke && smoke.wL > 0) {
+      lay(sink, CENSER_FRAME, smoke, item.x, item.y, item.size * (3 + 2 * out) / smoke.wL,
         0, held(t, c.holds) * brightness, 0x563f37, false);
+    }
+    const blast = book('fx-fireball/blast');
+    if (blast && blast.wL > 0) {
       lay(sink, 'fx-fireball/blast', blast, item.x, item.y, item.size * (4 + out) / blast.wL,
         0, Math.max(0, 1 - 2 * t) * brightness);
-      return;
     }
+    return;
   }
   // Break the Phial at the take, not on the moving rider. These are the
   // same ice chips that fall at thaw, not a travelling damage front.
