@@ -4,6 +4,38 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const riseTicks = ticksOf(.3);
+const breathTicks = ticksOf(.64);
+
+// The last crushed bud can precede the next rest by a whole attack.
+// Shed the bud's ochre and bone flecks DOWN the standing bonnet until
+// the earned sit. Only the seated cut exhales upwards with each breath.
+export function duchessSpores(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, h: number, rot: number, bend?: PictureBend): void {
+  const now = sink.now;
+  if (now === undefined || item.flags & (FLAG.stunned | FLAG.untargetable)) return;
+  const sitting = item.state === 'beat' && !!(item.flags & FLAG.open) && key.endsWith('_open');
+  if (!sitting && !item.wiltOwed) return;
+  const age = sitting ? now - (item.stateSince ?? now) : now;
+  const still = item.flags & FLAG.reduceMotion;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const top = sitting ? .62 : .87;
+  const cx = x + h * top * s + (bend?.dx ?? 0);
+  const cy = y - h * top * c + (bend?.dy ?? 0);
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i++) {
+      const time = still ? .32 : age / breathTicks;
+      const p = (time + (sitting ? 0 : i / 5 + (side > 0 ? .13 : 0))) % 1;
+      const drift = Math.sin(i * 4 + side);
+      const u = side * h * (sitting ? .10 + .055 * drift + .18 * p : .21 + .1 * p + .044 * drift);
+      const v = h * (sitting ? -.14 - .19 * p + .021 * i : .32 * p);
+      const a = 1 - p * p;
+      const r = h * (.032 - .004 * i) * (sitting ? 1.34 : 1);
+      const px = cx + c * u - s * v, py = cy + s * u + c * v;
+      sink.add('disc', px, py, r, r, 0, 0x221921, a);
+      sink.add('disc', px, py, .74 * r, .74 * r, 0, i ? 0xffe2a0 : 0xdea340, a);
+    }
+  }
+}
 const fanKey = cueNumber('B317', 'lostInTheDustKey');
 const eyesKey = cueNumber('B319', 'lostInTheDustKey');
 
@@ -49,7 +81,7 @@ export function vulnerableLA7(item: WorldItem, sink: WorldSink, key: string,
   // The role shifts both endpoints during Freeze. Use only this act's
   // age and time left, never elapsed screen time or the previous act.
   const fall = ease(t / ticksOf(.24));
-  const breath = Math.sin(t * 2 * Math.PI / ticksOf(.64));
+  const breath = Math.sin(t * 2 * Math.PI / breathTicks);
   const rise = ease(1 - left / Math.min(riseTicks, (t + left) / 3));
   const hold = 1 - rise;
   let from: number, to: number, x: number, y: number;
