@@ -111,11 +111,17 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
     let item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
-    const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
+    const lancer = body.id === 'enemy_la8_giant_dawn_lancer';
+    // Both recovery cuts put the spike overhead. The exposed G3 heave
+    // needs the same buried point as the slam: bow, then strain upright.
+    const planted = lancer && at.card === 'G3' && at.state === 'recovery' && at.open
+      ? asked.frame === 'breaker-recovery-1' ? 'open-2' : asked.frame === 'breaker-recovery-2' ? 'open-1' : undefined
+      : undefined;
+    const pose = planted && frames(`${body.part}/${planted}`) ? { ...asked, frame: planted }
+      : asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
-    const lancer = body.id === 'enemy_la8_giant_dawn_lancer';
     const iron = body.id === 'enemy_la6_giant_iron_juggernaut';
     if ((iron || lancer || body.id === 'enemy_la5_giant_glacial_ram') && at.card === 'G3' &&
         (at.state === 'slam' || at.state === 'recovery')) {
@@ -126,7 +132,9 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         pose.frame === 'breaker-strike-2' ? 155 / 214
         : pose.frame === 'breaker-recovery-1' ? 108 / 186
         : pose.frame === 'breaker-recovery-2' ? 99 / 180 : 0
-      ) : pose.frame === 'breaker-strike-2' ? (lancer ? 101 / 137 : 127 / 164)
+      ) : lancer && pose.frame === 'open-2' ? 88 / 106
+        : lancer && pose.frame === 'open-1' ? 91 / 107
+        : pose.frame === 'breaker-strike-2' ? (lancer ? 101 / 137 : 127 / 164)
         : pose.frame === 'breaker-recovery-1' ? (lancer ? 71 / 81 : 124 / 174)
         : pose.frame === 'breaker-recovery-2' ? (lancer ? 94 / 104 : 146 / 189) : 0;
       if (contact) {
