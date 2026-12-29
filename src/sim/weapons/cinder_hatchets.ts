@@ -4,7 +4,7 @@
 // pierce count of bodies. Burn from the row. Evolved (Wildfire Volley): a wider fan, and each hatchet bursts
 // at its last hit. Quiver adds hatchets at quiver_extra_hit_share, Fletching speed and pierce, Area the
 // hatchet's and the burst's size (not the range); Duration does nothing; a crit rolls for each hit.
-import { cos, sin } from '../../core/math';
+import { atan2, cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
@@ -80,7 +80,11 @@ function burst(f: Fire, h: Hatchet): void {
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     // For a guard: a burst, an area hit from the burst's centre.
-    const result = hit(f, e, h.damage, { local: h.share * h.burst, gain: h.gain, from: at, area: true });
+    // Throw sparks out from the last contact. Right at its centre the
+    // incoming blade supplies the only bearing, even after a rider turn.
+    const dx = e.pos.x - at.x, dy = e.pos.y - at.y;
+    const result = hit(f, e, h.damage, { local: h.share * h.burst, gain: h.gain, from: at, area: true,
+      arrowWay: dx || dy ? atan2(dy, dx) : atan2(h.dy, h.dx) });
     if (h.burn) addBurn(f, e, result.basis);
   }
 }
@@ -141,7 +145,7 @@ function tick(f: Fire): void {
       h.lastY = e.pos.y;
       // For a guard: a direct hit from the hatchet's place at the tick's start (the side it flew in from, as
       // the Longbow's arrow has it); it pierces when its pierce count is 1 or more, whatever gave it.
-      const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces });
+      const result = hit(f, e, h.damage, { local: h.share, gain: h.gain, from, pierces, arrowWay: atan2(h.dy, h.dx) });
       if (h.burn) addBurn(f, e, result.basis);
     }
     if (h.hits > 0 && h.left > 0) live.push(h);
