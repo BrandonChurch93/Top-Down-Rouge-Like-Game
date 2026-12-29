@@ -5314,6 +5314,12 @@ export class SceneModel {
         if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       }
     }
+    // A landed cap can overlap two pending Heavy rings and the previous
+    // trample bud. Set the spores below all three, not over the saddle.
+    const sporeFloor = fight?.stage === 'fight' && !!fight.own[TRAMPLE_KEY];
+    if (sporeFloor) {
+      for (const fx of this.effects) if (isSporeBlast(fx)) this.effect(fx, flashNow, a, rx, ry);
+    }
     if (fight?.stage === 'fight') {
       bossFloorCues(state, fight, this.reduceMotion, seen, (kind, id, x, y, size) => this.item(kind, id, x, y, size));
     }
@@ -7197,7 +7203,7 @@ export class SceneModel {
     // the shots' own comment and call, so they stay over the marks' edges as before and lie now UNDER the
     // gold cues, the keg in the air, the leg of the Runner's knives and the Hart's arrow, which they lay
     // over. To undo: move this one loop.
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isDustCloud(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (!(sporeFloor && isSporeBlast(fx)) && fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isDustCloud(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
 
     // THE NUMBERS, over the scene's other marks and UNDER THE SHOTS (the lead's ruling of Dec 12, 2026,
     // 10:37 PM MT, scene231: "the damage numbers are of the field and lie UNDER a foes missile, since a
@@ -9742,6 +9748,11 @@ function isDeadFuseShown(fx: { kind: string; look: string; form: string }, look:
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
+}
+
+function isSporeBlast(fx: Effect): boolean {
+  return fx.kind === KEG_KIND && (fx.look === KEG_BLAST || fx.look === GREAT_BURST) &&
+    lookFor(KEG_KIND, fx.look, fx.form) !== null;
 }
 
 /** The status marks that lie under their body (kinds.ts, STATUS_UNDER), with the bit each stands for. */
