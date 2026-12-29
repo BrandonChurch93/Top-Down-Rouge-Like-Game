@@ -75,7 +75,7 @@ import { clerestoryRoute, ridingHand } from './hand-clerestory-route';
 import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
-import { filigree } from './hand-filigree';
+import { filigree, seatedBanish } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD, PAD_AXES, PAD_SOURCES, PadReader, fixedPlaces, padSource, promptsFamily } from './inputs/gamepad';
@@ -394,7 +394,11 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
 export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
   standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
   rideScreens?: (action: 'back' | 'start') => void;
-  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => (() => void) & { sound?(back?: Rect, fromTab?: boolean): boolean };
+  cueDrop?: (canvas: HTMLCanvasElement, add: NonNullable<ReturnType<typeof createSoundDoor>['localCues']>['addFiles'],
+    makeReader: () => PadReader) => (() => void) & {
+      sound?(back?: Rect, fromTab?: boolean): boolean;
+      panel?(): Pick<ReturnType<typeof loadSavedPrompt>, 'poll' | 'disconnect'> | undefined;
+    };
 } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
@@ -423,7 +427,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     setting: (name) => core.store.setting(name),
     suppliedCues: cueDrop ? {} : undefined,
   });
-  const stopCueDrop = soundDoor.localCues && cueDrop?.(canvas, soundDoor.localCues.addFiles);
+  const stopCueDrop = soundDoor.localCues && cueDrop?.(canvas, soundDoor.localCues.addFiles, () => new PadReader());
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); }, soundDoor.localCues?.tracks);
   const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const shownLandRules = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
@@ -599,7 +603,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let recipeFocus: string | null = null;
   const keys = new KeySteer();
   const pad = new PadReader();
-  const saveDialog = () => loadPrompt.active() ? loadPrompt : exportHand.panel() ?? importHand.panel();
+  const pageDialog = () => loadPrompt.active() ? loadPrompt : exportHand.panel() ?? importHand.panel() ?? stopCueDrop?.panel?.();
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
   // THE THUMBS (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md; src/app/inputs/touch.ts
   // `Thumbs`): the stick is the riding thumb's, as it was. The touches of the ride are told to them by the wire
@@ -839,6 +843,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     | { id: number; phase: 'live'; at: { x: number; y: number } };
   let thumbReturn: ThumbReturn | null = null;
   let resumeButton: number | null = null;
+  let padImport: { slot: number; button: number; preview: unknown } | null = null;
   /**
    * A finger's press turned the device to the pointer from the keys or a controller, and the mouse has not been
    * pressed since (row O4513): the mouse steers nothing then (`steerFromMouse`). Not `fingerLast`, which a move
@@ -2513,6 +2518,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (fittedPlan) laid = fittedPlan.laid;
     else if (passive) laid = passive;
     else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
+    if (!fittedPlan && !driven && !plated && !fades && !troubled && laidNow && lay.family === 'ipad'
+        && (screen.id === HAND_SCREEN || screen.id === 'banish_confirm'))
+      laid = seatedBanish(core, laidNow.laid, laid);
     let key: string, next: Composed, receipt: HandFrame | null;
     if (portrait?.kind === 'install') {
       ({ laid, key, next, receipt } = portrait);
@@ -3396,10 +3404,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
-    const panel = saveDialog();
+    const panel = pageDialog();
     if (panel) {
       // The dialog owns this entire poll, including the frame it closes.
       // Held Confirm must not carry through to the canvas import preview.
+      padImport = null;
       pad.forget();
       if (panel === loadPrompt) loadPrompt.checkScreen(core.screen().id);
       panel.poll(readGamepads().find(p => p?.connected), core.bindings());
@@ -3408,6 +3417,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
+    // Only uninterrupted samples may carry a destructive press forward.
+    const pendingImport = padImport;
+    padImport = null;
     const pads = readGamepads();
     const first = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
     // THE CONTROLLER THAT WAS READ IS GONE AND ANOTHER STANDS IN ITS PLACE (row O4510; GAME-PLAN-settings.md
@@ -3541,11 +3553,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // too. It makes the controller no steering device: the device used last stands as it was.
     if (padUsed) padSteered = true;
     if (lastDevice === 'pad') steerBy(read.steer);
+    const ownsImport = () => !update && !document.hidden && document.hasFocus()
+      && lastDevice === 'pad' && focus.peek(core.screen(), controlsNow()) === IMPORT_BUTTON;
+    if (pendingImport && pendingImport.slot === slot && !read.intents.length
+        && pendingImport.preview === core.view() && ownsImport()) {
+      const button = pendingImport.button;
+      if (alone(button)) padImport = pendingImport;
+      else if (found.buttons[button]?.pressed === false && read.lifted.includes(button)
+          && !padUsed && core.pressed()) intent({ kind: 'confirm' });
+    }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
     if (!putAway() && read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
       // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
       // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
       const by = read.by[n] ?? null;
+      if (i.kind === 'confirm' && core.screen().id === 'import_save') {
+        refresh();
+        if (focus.peek(core.screen(), controlsNow()) === IMPORT_BUTTON) {
+          if (by !== null && alone(by) && ownsImport()) padImport = { slot, button: by, preview: core.view() };
+          continue;
+        }
+      }
       const landing = i.kind === 'confirm' && read.intents.length === 1 && galleryPad && porchOwner
         && by === fixedPlaces(core.bindings().prompts).confirm && !stale && !handBlocked(galleryPad)
         ? porchOwner : null;
@@ -4130,6 +4158,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.act('pause');
   });
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    if (stopCueDrop?.panel?.()) return;
     // Keep native Tab and button activation. Before Tab reaches the notice,
     // a confirm must not select the canvas menu item underneath it.
     const confirmKey = e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space';
@@ -5166,6 +5195,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (recoverTouches: boolean | 'retain' = false): void => {
+    padImport = null;
     loadingThumbs.clear();
     if (taken) taken.aimFrom = undefined;
     escapeTouch = null;
@@ -5318,7 +5348,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     passenger = null;
     const gone = (e as Partial<GamepadEvent>).gamepad;
     if (gone == null) return;
-    if (gone.connected === false) saveDialog()?.disconnect(gone);
+    if (gone.connected === false) pageDialog()?.disconnect(gone);
     if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) {
       padGoneHeard = true;
       retireGalleryPad();
@@ -5329,7 +5359,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPadArrival = (e: Event) => {
     passenger = null;
     const arrived = (e as Partial<GamepadEvent>).gamepad;
-    if (arrived?.connected) saveDialog()?.disconnect(arrived);
+    if (arrived?.connected) pageDialog()?.disconnect(arrived);
   };
 
   function loop(t: number): void {
