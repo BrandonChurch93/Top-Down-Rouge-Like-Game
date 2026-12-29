@@ -10,8 +10,8 @@ const crown = 'fx-trail/front';
 // MO9-3: sole to first bend on the trimmed keys, far pair first. In the
 // collected stride the front paws trade places; the longest reach can be
 // almost horizontal, so the horse's upright flame misses the leg.
-type CatLeg = readonly [x: number, y: number, kneeX: number, kneeY: number];
-const catLegs: Record<string, readonly CatLeg[]> = {
+type Leg = readonly [x: number, y: number, kneeX: number, kneeY: number];
+const catLegs: Record<string, readonly Leg[]> = {
   'gallop-1': [[33,72,50,52], [130,72,111,55], [9,60,25,46], [142,56,117,47]],
   'gallop-2': [[43,74,37,54], [101,73,88,55], [9,68,23,47], [126,75,116,58]],
   'gallop-3': [[50,58,34,54], [63,64,78,49], [36,69,23,54], [95,67,85,50]],
@@ -22,6 +22,22 @@ const catLegs: Record<string, readonly CatLeg[]> = {
   'halt-2': [[47,76,40,58], [104,74,95,56], [24,78,29,57], [87,76,86,55]],
   'rear-1': [[60,115,53,99], [115,71,113,62], [30,119,26,101], [124,53,104,49]],
   'rear-2': [[55,147,45,126], [109,59,106,51], [27,150,18,129], [111,47,98,47]],
+};
+
+// MO14-2 / MU9-2: the far hind reaches forward under the belly as
+// the near fore folds back. Follow the visible claws, not the two
+// outermost foot marks. On key six the hind claws share one silhouette.
+const drakeLegs: Record<string, readonly Leg[]> = {
+  'gallop-1': [[7,59,31,45], [94,74,100,56], [47,74,50,53], [121,73,110,58]],
+  'gallop-2': [[66,77,58,55], [76,76,89,64], [16,81,34,58], [102,78,98,64]],
+  'gallop-3': [[80,70,67,56], [104,56,97,53], [45,74,47,55], [91,73,95,63]],
+  'gallop-4': [[32,77,41,57], [119,63,99,55], [64,77,53,56], [75,76,87,64]],
+  'gallop-5': [[73,74,57,60], [123,76,113,59], [10,83,31,59], [84,68,98,57]],
+  'gallop-6': [[105,75,103,65], [25,76,41,55], [115,68,98,59]],
+  'halt-1': [[26,88,34,66], [102,87,98,65], [42,90,41,68], [86,90,87,67]],
+  'halt-2': [[28,84,35,62], [104,83,100,65], [45,85,44,64], [89,83,90,65]],
+  'rear-1': [[62,112,55,98], [109,65,101,53], [46,113,43,94], [93,79,92,62]],
+  'rear-2': [[64,141,57,115], [109,48,91,46], [49,141,44,113], [94,61,82,56]],
 };
 
 // MO7-1 / MU9-4: near hind, near fore, then the visible far soles.
@@ -76,12 +92,13 @@ export function earnedFire(_sink: WorldSink, frames: FrameBook, part: string, ke
   const span = broad ? 15 : 12;
   const length = rank === 1 ? 16 : rank === 2 ? 23 : 30;
   const rake = running ? .62 : 1.21;
-  const legs = part === 'ride-mount_sabre_cat' && rank === 3 && catLegs[key];
+  const legs = rank === 3 && (part === 'ride-mount_sabre_cat' ? catLegs[key]
+    : part === 'ride-mount_wingless_drake' && drakeLegs[key]);
   if (legs && flare) {
     legs.forEach(([x, y, kneeX, kneeY], i) => {
       const dx = kneeX - x, dy = kneeY - y;
       const reach = Math.hypot(dx, dy);
-      const width = i < 2 ? 10 : 14;
+      const width = i < legs.length - 2 ? 10 : 14;
       // MU5-6: bright lip at the toes, tapered end running up the leg.
       stamp(plume, x, y, reach * 1.2, width, Math.atan2(-dy, -dx), .78, seam);
       stamp(crown, x, y, width, reach / flare.ay, Math.atan2(dx, -dy), flare.ax, flare.ay);
