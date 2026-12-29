@@ -294,6 +294,13 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   }
   if (it.look === 'enemy_la2_hollowmoon_owl' && fight.enemyId === e.id && fight.own[BARE_WING_VOLLEY_KEY]) {
     const role = skylordOwn(fight), beat = role.inter;
+    // Touchdown clears the card. Keep the talons on the completed pass
+    // rather than mirroring back toward the rider as the bite ends.
+    if (role.phase === 'perch') {
+      const { x0, y0, x1, y1 } = role.lane;
+      it.angle = Math.atan2(y1 - y0, x1 - x0);
+      if (Math.abs(x1 - x0) > facingDeadShare() * Math.hypot(x1 - x0, y1 - y0)) it.facing = x1 < x0 ? -1 : 1;
+    }
     // The second perch is vulnerable even while the six quills are winding up.
     // Follow their locked fan, not the rider crossing the Owl's facing line.
     if (role.phase === 'beat' && beat?.name === BARE_WING_VOLLEY &&
