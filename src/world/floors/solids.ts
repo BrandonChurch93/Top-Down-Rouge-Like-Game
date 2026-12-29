@@ -175,6 +175,35 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
+// The Mire's props share one sheet. Keep the actual circle or capsule
+// visible with the old crossing's timber from the separate arena sheet.
+function mireBlock(item: WorldItem, sink: WorldSink): void {
+  if (item.clearedAt !== undefined) return;
+  const { x, y, size: r } = item;
+  const long = item.look === 'long';
+  const hx = long ? item.x2 : 0, hy = long ? item.y2 : 0;
+  const span = 2 * Math.hypot(hx, hy), turn = Math.atan2(hy, hx);
+  function bed(radius: number, colour: number): void {
+    if (span) {
+      sink.add('box', x, y, span, 2 * radius, turn, colour, 1);
+      sink.add('disc', x - hx, y - hy, radius, radius, 0, colour, 1);
+    }
+    sink.add('disc', x + hx, y + hy, radius, radius, 0, colour, 1);
+  }
+  bed(r, 0x18130f);
+  bed(.91 * r, 0x716e5c);
+  bed(.81 * r, 0x37382e);
+  if (long) {
+    const timber = 'arena-la3/rim_8';
+    if (frameInfo(timber)) for (const at of [-1, 0, 1]) {
+      sink.picture(timber, x + at * hx, y + at * hy, 1.55*r, .85*r, turn, WHITE, 1, .5, .5);
+    }
+  } else {
+    const post = 'arena-la3/rim_0';
+    if (frameInfo(post)) sink.picture(post, x, y, 1.2*r, 1.6*r, 0, WHITE, 1, .5, .5);
+  }
+}
+
 // The Mire pile spans its diameter across the lane but only half that
 // depth. Bed both approaches in the same rubble below the danger marks.
 function mireRubbleFoot({ x, y, size: r }: WorldItem, sink: WorldSink): void {
@@ -217,6 +246,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     if (left <= 0) return;
     const { row, spin } = worn(item);
     if (frameInfo(row.frame)) shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    else if (row.frame.startsWith('props-la3/')) return mireBlock(item, sink);
     else if (!row.frame.startsWith('props-la2/')) return;
     // The Keep tower and mound both end .57 L below centre, leaving
     // more than a rider radius of apparently open deck at the rail.
@@ -251,6 +281,8 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     const { row, mirror, rot } = worn(item);
     const f = frameInfo(row.frame);
     if (!f) {
+      // Only the courtyard pillar has no foot pass below the marks.
+      if (row.frame === 'props-la3/pillar') return mireBlock(item, sink);
       if (keepPillars) {
         for (const key of keepPillars) {
           const spare = frameInfo(key);

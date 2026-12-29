@@ -5,7 +5,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/settings';
 import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
-import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../../src/world/sheets/pack';
 import { SHADOW_FRAME } from '../../../src/world/floors/things';
 
 // Enter successive shipped packs: finding a painter is not sufficient if it
@@ -39,6 +39,45 @@ function openPacks() {
   holdSide(2048);
   return install('/assets/');
 }
+
+it('shows the Mire collision footprints under the marks while its prop sheet is unavailable', async () => {
+  const door = openPacks();
+  const pack: PackJson = JSON.parse(readFileSync(join(import.meta.dirname, '../../../public/assets/la3/pack.json'), 'utf8'));
+  try {
+    expect(await door.enter('LA3.1')).toBe(true);
+    const key = 'props-la3/long', slot = pack.frames[key]!.sheet;
+    showSheet(pack, slot, false);
+    const picture = vi.fn<WorldSink['picture']>(), add = vi.fn<WorldSink['add']>();
+    const sink: WorldSink = { now: 100, picture, add };
+    const wall = { kind: 'solid', look: 'long', form: 'foot', id: 1, x: 2, y: -3, x2: 0, y2: .8, size: .5 } as WorldItem;
+    const foot = lookFor('solid', 'long', 'foot')!;
+    const body = lookFor('solid', 'long', '')!;
+    foot(wall, sink);
+    expect(add.mock.calls[0]?.slice(0, 6)).toEqual(['box', 2, -3, 1.6, 1, Math.PI / 2]);
+    expect(add.mock.calls.slice(1, 3).map(c => c.slice(0, 5))).toEqual([
+      ['disc', 2, -3.8, .5, .5], ['disc', 2, -2.2, .5, .5],
+    ]);
+    expect(picture.mock.calls.some(([name]) => name.startsWith('arena-la3/') && frameInfo(name))).toBe(true);
+    add.mockClear();
+    picture.mockClear();
+    body({ ...wall, form: '' }, sink);
+    foot({ ...wall, clearedAt: 99, t: .1 }, sink);
+    expect(add).not.toHaveBeenCalled();
+    expect(picture).not.toHaveBeenCalled();
+    const size = settingNumber('prop_small_radius_L');
+    lookFor('solid', 'pillar', '')!({ ...wall, look: 'pillar', form: '', size, y2: 0 }, sink);
+    expect(add.mock.calls[0]?.slice(0, 5)).toEqual(['disc', 2, -3, size, size]);
+    showSheet(pack, slot, true);
+    picture.mockClear();
+    body({ ...wall, form: '' }, sink);
+    expect(picture.mock.calls.map(c => c[0])).toEqual([key]);
+  } finally {
+    door.leave('LA3.1');
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
 
 it('keeps the Blackwood block readable through frame loss, sheet loss and recovery', async () => {
   const door = openPacks();
