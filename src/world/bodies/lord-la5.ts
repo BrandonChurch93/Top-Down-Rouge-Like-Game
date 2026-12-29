@@ -16,6 +16,9 @@ const hit = ticksOf(lordNumber(needles, 'hit_s'));
 const cutoff = ticksOf(lordNumber(needles, 'end_s'));
 const fault = ticksOf(lordNumber('F5. Glass Faults, The Winter Sovereign', 'live_s'));
 const close = ticksOf(lordNumber('F3. Glacier Draws In, The Winter Sovereign', 'strike_s'));
+const crown = 'F7. Crown of Rime, The Winter Sovereign';
+const recoil = ticksOf(lordNumber(crown, 'outerOff_s'));
+const plant = ticksOf(lordNumber(crown, 'innerOn_s'));
 function ease(t: number): number {
   const p = Math.min(1, Math.max(0, t));
   return p*p*(3-2*p);
@@ -95,6 +98,26 @@ export function lordBendLA5(item: WorldItem, sink: WorldSink, key: string,
       // Same inward share as the two banks, including the last live tick.
       const front = Math.min(1, (age+1)/(end-start));
       return staff(.095-.18*front, .1-.055*Math.sin(Math.PI*front));
+    }
+    case 'F7': {
+      if (phase !== 3) return;
+      // Move the packed haft with the grip in sovereignAttack. Keep the
+      // boots fixed as the shoulders load, then tip the crown into the snap.
+      if (tell) {
+        const lift = ease(3*p), bow = ease(3*p-2);
+        return staff(-.08*lift+.14*bow, -.10*lift+.15*bow);
+      }
+      if (age < recoil) {
+        const settle = ease(age/recoil);
+        return staff(.105-.06*settle, .106-.045*settle);
+      }
+      if (age < plant) {
+        // The empty beat pulls the shaft back to the hip, not a third hit.
+        const draw = ease((age-recoil)/(plant-recoil));
+        return staff(-.105+.075*draw, .04-.14*draw);
+      }
+      // Set the heel on inner ignition and hold until the open cut takes over.
+      return staff(.035, .148-.036*ease((age-plant)/(end-start-plant)));
     }
   }
 }
