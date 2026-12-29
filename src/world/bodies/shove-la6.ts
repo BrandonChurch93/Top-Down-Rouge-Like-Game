@@ -100,11 +100,18 @@ function standingShove(tell: boolean, p: number, angle: number, w: number, h: nu
 export function shoveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.deadAt !== undefined ||
-      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const { state, stateSince, until } = item;
   if (state !== 'tell' && state !== 'strike') return;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  const standing = item.look === knight && item.card === shove && item.form === 'regular' &&
+    key === 'field-la6/' + knight && item.pale === undefined && w && h;
+  if (item.flags & FLAG.reduceMotion) {
+    // No floor mark: hold the fully braced slab from the first warning tick.
+    if (!standing || state !== 'tell' || (item.heldUntil !== undefined && now < item.heldUntil)) return;
+    return standingShove(true, 1, item.angle, w, h, rot);
+  }
   if (item.look === 'enemy_la6_giant_iron_juggernaut' && item.form === 'giant' &&
       item.card === 'Giant Ram, inherited giant Telegraphed Charger move' &&
       key.endsWith('/enemy_la6_iron_juggernaut') && item.pale === undefined && w && h)
@@ -115,8 +122,7 @@ export function shoveBendLA6(item: WorldItem, sink: WorldSink, key: string,
   const tell = state === 'tell';
   const span = Math.min(until - stateSince, tell ? clock.tell : clock.strike);
   const p = Math.max(0, 1 - (until - now)/span);
-  if (item.form === 'regular' && key === 'field-la6/' + knight && item.pale === undefined && w && h)
-    return standingShove(tell, p, item.angle, w, h, rot);
+  if (standing) return standingShove(tell, p, item.angle, w, h, rot);
   if (!key.endsWith('/' + knight + '_' + state)) return;
   let reach: number, dip: number;
   if (tell) {
