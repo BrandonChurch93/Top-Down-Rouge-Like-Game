@@ -7,7 +7,7 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Composed, Item } from '../../src/ui/compose';
 import { MOUSE_MODE } from '../../src/app/inputs/mouse';
 import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
-import { handLimit } from './helpers';
+import { handLimit, SEED } from './helpers';
 import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
 import { itemAddress } from '../../src/ui/item-art';
 import { pinnedRect, type Rect } from '../../src/ui/window-rule';
@@ -70,7 +70,9 @@ it('PC150 Blight direct: first click after keyboard Ride flies to W2', () => rid
 it('keeps the first free aim between a Resume click and its input tick, even with A held', () => ride('resume'));
 it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
 
-async function ride(bare: boolean | 'resume' | 'rise') {
+it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
+
+async function ride(bare: boolean | 'resume' | 'rise' | 'collect') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -118,6 +120,41 @@ async function ride(bare: boolean | 'resume' | 'rise') {
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
+    if (bare === 'collect') {
+      const { firstRideStart } = await import('../../src/sim/index');
+      const start = firstRideStart();
+      game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
+      await game.draw();
+      const s = c.state()!;
+      for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
+      key('KeyA'); frame();
+      expect(s.rider.steer.x).toBeLessThan(0);
+      s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
+      const collect = () => sink.rendered!.controls.find(k => k.id === 'run.chest.collect' && k.enabled);
+      for (let n = 0; n < 500 && !collect(); n++) frame();
+      const chest = s.run.overlay;
+      if (chest?.kind !== 'chest' || chest.stage !== 'summary') throw Error('Expected the chest summary');
+      for (let n = 0; n < 60 && s.run.gateTick <= chest.inputFrom; n++) frame();
+      const button = collect()!.hit;
+      const x = cx(button), y = cy(button);
+      pointer('move', x, y); frame();
+      const before = s.clock.tick;
+      pointer('down', x, y); pointer('up', x, y);
+      expect(c.closeOwed()).toBe(true);
+      pointer('move', 1169, 340); frame();
+      expect([s.run.overlay, s.clock.tick]).toEqual([null, before + 1]);
+      expect(s.rider.faceTold).toBe(1);
+      for (let n = 0; n < ticksOf(2); n++) {
+        const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+        if (lane?.kind === 'capsule') {
+          expect(lane.x1).toBeGreaterThan(lane.x0);
+          expect(lane.y1).toBeLessThan(lane.y0);
+          return;
+        }
+        frame();
+      }
+      throw Error('No new lance strike after Collect');
+    }
     // Title only. No card uses a key to aim, press or release.
     key('Enter');
     key('Enter', 'keyup');
