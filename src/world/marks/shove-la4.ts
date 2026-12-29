@@ -1,9 +1,13 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 
+const strike = 'body-la4-giant-sandstone-golem/shove-strike-1';
 const ink = 0x100e10, mortar = 0x62382f, rose = 0xc88060, ochre = 0xedae7b;
 const iron = 0x514b4b, steel = 0xb89f87;
 
-export function shoveLA4(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
+export function shoveLA4(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, angle: number, span: number, t: number): void {
   if (!(span > 0) || !Number.isFinite(x + y + angle + span + t)) return;
   // Square the forearm into the stamp. The cone painter owns all travel.
   const brace = (1 - Math.max(0, Math.min(1, t))) ** 3;
@@ -16,6 +20,22 @@ export function shoveLA4(sink: WorldSink, x: number, y: number, angle: number, s
   // The indigo cuff stays behind the dome, not across the hitting face.
   part('box', -.29, .035, .28, .26, ink, -.07);
   part('box', -.29, .035, .22, .17, 0x373853, -.07);
+  const art = frameInfo(strike);
+  if (sink.part && art && art.w === 196 && art.h === 155) {
+    // Shield and gripping fingertips only, (139,3)..(196,104). Keep the
+    // leading rim at the same reach as the dome below, even while bracing.
+    const scale = .92*span/101;
+    const hw = 28.5*scale, hh = 50.5*scale;
+    const centre = .364 - hw/span;
+    const px = x + centre*c, py = y + centre*s;
+    if (!cutting(sink, px, py, Math.hypot(hw, hh))) {
+      sink.part(strike, px, py, art.w*scale, art.h*scale, turn, 0xffffff, 1,
+        167.5/art.w, 53.5/art.h, false, px-hw, py-hh, px+hw, py+hh);
+      return;
+    }
+  }
+
+  // Pictures bypass cuts. Keep the trimmable shield at cover or without art.
   part('disc', .055, 0, .309, .467, ink);
   part('disc', .055, 0, .264, .426, mortar);
   part('disc', .092, -.014, .213, .39, rose);
