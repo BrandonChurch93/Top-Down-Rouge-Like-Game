@@ -130,6 +130,8 @@ export interface Kit {
   takePicture?(address: string): Promise<void> | undefined;
   /** Keep the reveal interactive on its portrait until the next ride. */
   rewardMount?(mount: string | null): void;
+  /** Matching tile for a slow body, only while the live Stable is open. */
+  stallHead?(body: string): string | undefined;
   /** Warm the portrait before leaving a ride; keep only the saved strip's gear alongside it on return. */
   menuPicture?(address: string | null, gear: readonly string[]): void;
   /** Stills await everything. Live launch can show named gear before its optional tile arrives. */
@@ -641,7 +643,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // every telling (`hold`), not between; null where none is told.
   let pageTold: string | null = pages === null ? null : pages();
   // Forge, Stable and finale scenery can arrive after the controls.
-  // Keep mount bodies mandatory and driven captures complete.
+  // Driven captures still require the complete kit.
   const scenery = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([key]) => key.startsWith('art.forge.') || key.startsWith('art.stall.') ||
       key.startsWith('art.ending.') || (import.meta.env.LOCAL_PLAY && key === 'plinth'))
@@ -679,10 +681,20 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // tiles optional. Never join those requests in the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
+  // Stable already requests every tile. Don't hold the entire menu for
+  // the full paintings when the same animals have matching portraits.
+  const stallHeads = new Map<string, string>();
+  if (behind && pages) for (const [name, body] of Object.entries(register.parts)) {
+    if (!name.startsWith('picture.mount_')) continue;
+    const head = register.parts[name.replace('picture.', 'portrait.')];
+    if (head) stallHeads.set(addressOf(body.file), addressOf(head.file));
+  }
+  const stallBody = (address: string) => stallHeads.has(address) && pages?.() === 'stable';
   const spareLooks = new Set<string>();
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || stallBody(address)
     || (spareLooks.has(address) && pages?.() === 'loadout')
     || ((laterFloors.has(address) || ornaments.has(address)) && openingPage())
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
@@ -739,7 +751,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const coming = new Map<string, Promise<void>>();
   const retrying = new Set<string>();
   const refitting = new Set<string>();
-  const optionalTile = (address: string) => mountTiles.has(address) && (refitting.has(address) || pages?.() === 'loadout');
+  const optionalTile = (address: string) => mountTiles.has(address) && (refitting.has(address) || pages?.() === 'loadout' || pages?.() === 'stable');
   // Late reward art → its already-held painted fallback. The closed chest
   // belongs to the HUD and the riveted ribbon also serves early lessons.
   const deferred = new Map<string, string>();
@@ -939,6 +951,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     const missing = addresses.filter(address => open.has(address) && !textures.has(address) && !faults.includes(address));
     const taken = Promise.all([faceComes, ...missing.map(address => {
+      if (stallBody(address)) {
+        const body = load(io, address);
+        const head = stallHeads.get(address)!;
+        if (textures.has(head)) return;
+        return faults.includes(head) ? body : Promise.race([body, load(io, head).then(() => textures.has(head) ? undefined : body)]);
+      }
       if (optionalArt.has(address) || (ornaments.has(address) && openingPage())) { void load(io, address); return; }
       const tile = optionalTile(address);
       if (tile && coming.has(address)) return;
@@ -964,6 +982,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)
       && !optionalArt.has(address)
+      && !(stallBody(address) && textures.has(stallHeads.get(address)!) && coming.has(address))
       && !(ornaments.has(address) && openingPage() && coming.has(address))
       && !(previews.has(address) && coming.has(address))
       && !(optionalTile(address) && coming.has(address)));
@@ -1370,7 +1389,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     }
     return textures.get(fallback) ?? previews.get(fallback);
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  const stallHead = (body: string) => stallBody(body) ? stallHeads.get(body) : undefined;
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture, openingChest, deferEvolutions, face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, retryEnding, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, rewardMount, stallHead, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -2723,22 +2743,7 @@ export class ScreenPainter {
         const row = this.kit.register.parts['portrait.' + art.wonMount];
         const address = row && addressOf(row.file);
         const portrait = address && this.kit.texture(address);
-        if (address && portrait) {
-          const { x, y, width, height } = item.rect;
-          const side = Math.min(width, height) * .76;
-          const face = new Sprite(portrait);
-          face.setSize(side, side);
-          face.label = address;
-          const frame = new Container();
-          frame.position.set(x + (width - side) / 2, y + (height - side) / 2);
-          const rim = side * .024;
-          frame.addChild(new Graphics().roundRect(-rim, -rim, side + 2 * rim, side + 2 * rim, rim)
-            .fill(0x24180f).stroke({ color: 0x100905, width: rim }), face);
-          frame.addChild(new Graphics().rect(0, 0, side, side)
-            .stroke({ color: 0xf4c86d, width: rim / 2 }));
-          frame.alpha = item.alpha;
-          return frame;
-        }
+        if (address && portrait) return this.mountPortrait(item, address, portrait);
       }
     }
     if (texture === undefined) {
@@ -2806,6 +2811,23 @@ export class ScreenPainter {
     return drawn;
   }
 
+  private mountPortrait(item: Item, address: string, portrait: Texture): Container {
+    const { x, y, width, height } = item.rect;
+    const side = Math.min(width, height) * .76;
+    const face = new Sprite(portrait);
+    face.setSize(side, side);
+    face.label = address;
+    const frame = new Container();
+    frame.position.set(x + (width - side) / 2, y + (height - side) / 2);
+    const rim = side * .024;
+    frame.addChild(new Graphics().roundRect(-rim, -rim, side + 2 * rim, side + 2 * rim, rim)
+      .fill(0x24180f).stroke({ color: 0x100905, width: rim }), face);
+    frame.addChild(new Graphics().rect(0, 0, side, side)
+      .stroke({ color: 0xf4c86d, width: rim / 2 }));
+    frame.alpha = item.alpha;
+    return frame;
+  }
+
   /**
    * The pictures of an item's part in their order (a frame's floor, the soft edge inside it, then the part), or
    * null where the register has none or it has not loaded: the stand-in is drawn.
@@ -2818,6 +2840,11 @@ export class ScreenPainter {
     // Keep the seal and divider star without black rectangles beside them.
     if (import.meta.env.LOCAL_PLAY && texture === undefined && TITLE_ORNAMENTS.includes(laid.part)) return [];
     if (!texture && laid.part === 'floor.parchment') return this.palePaper(item.rect, item.alpha);
+    if (!texture && laid.kind === 'whole' && laid.part.startsWith('picture.mount_')) {
+      const head = this.kit.stallHead?.(laid.address);
+      const portrait = head && this.kit.texture(head);
+      if (head && portrait) return [this.mountPortrait(item, head, portrait)];
+    }
     // Keep the live icon's ink and fade (including spent tools) but fit the
     // original non-square glyph in its place until the round version lands.
     if (!texture && piece && laid.kind === 'whole' && laid.part.startsWith('icon.tool.') && this.kit.ask) {
