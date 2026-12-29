@@ -82,10 +82,12 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
     if (!shot) continue;
     const side = Math.sign((shot.bent?.mx ?? shot.x0) - e.pos.x);
     const body = scene.list(s, 1).find(v => v.kind === 'enemy' && v.id === e.id)!;
-    const { sink } = recorder(0, s.clock.tick);
+    const { sink, parts } = recorder(0, s.clock.tick);
+    let lean = 0;
     sink.picture = (frame, _x, _y, width, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
       if (frame !== 'field-la7/' + e.body + (lock ? '_tell' : '_strike')) return;
       expect(Math.sign(width)).toBe(side);
+      lean = rot;
       (lock ? locks : fired).push(side);
       if (!lock && !shot.bent) {
         expect(bend!.dy * Math.cos(rot) - bend!.dx * Math.sin(rot)).toBeCloseTo(0);
@@ -93,6 +95,14 @@ it('turns the Courtier with each lock and its own release as the rider crosses r
       }
     };
     fieldPainter(body.look)!(body, sink);
+    const nocked = parts.filter(p => p.shape === 'box' && p.colour === 0xffe3ab);
+    expect(nocked).toHaveLength(lock ? 1 : 0);
+    if (lock) {
+      const shaft = nocked[0]!;
+      const curl = shot.bent ? (shot.nth % 2 ? -1 : 1) : 0;
+      expect(Math.sin(shaft.rot - lean)).toBeCloseTo(-side * curl * Math.sin(.4));
+      expect(parts.filter(p => p.shape === 'diamond' && p.colour === 0xffb339)).toHaveLength(1);
+    }
   }
   expect(locks).toEqual([-1, -1, 1]);
   expect(fired).toEqual(locks);

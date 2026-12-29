@@ -11,6 +11,29 @@ const ease = (v: number): number => {
   return t * t * (3 - 2 * t);
 };
 
+// Only the lock the rider can already see gets a wisp. The real shot
+// painter owns the arrow once the string lets go, even between flights.
+export function nockLure(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  if (item.card !== 'M2' || item.state !== 'tell' || item.run === undefined ||
+      !key.endsWith('/enemy_la7_lantern_courtier_tell') || item.flags & (FLAG.open | FLAG.stunned)) return;
+  // The silver grip is at (152, 164) in both 193 × 320 tell cuts.
+  const u = (152 / 193 - .5) * w, v = (164 / 320 - 1) * h;
+  const weight = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
+  const gx = x + u * Math.cos(rot) - v * Math.sin(rot) + (bend?.dx ?? 0) * weight;
+  const gy = y + u * Math.sin(rot) + v * Math.cos(rot) + (bend?.dy ?? 0) * weight;
+  // Left is relative to flight, not screen left. A straight fallback
+  // has zero arc even if the previous shot used a curve.
+  const angle = rot + (w < 0 ? Math.PI : 0) - item.arc * .4;
+  const dx = h * Math.cos(angle), dy = h * Math.sin(angle);
+  const tx = gx + .16 * dx, ty = gy + .16 * dy;
+  sink.add('box', gx - .02 * dx, gy - .02 * dy, .36 * h, .033 * h, angle, 0x271727, alpha);
+  sink.add('box', gx - .02 * dx, gy - .02 * dy, .36 * h, .015 * h, angle, 0xffe3ab, alpha);
+  sink.add('diamond', tx, ty, .115 * h, .077 * h, angle, 0x47222b, alpha);
+  sink.add('diamond', tx, ty, .097 * h, .06 * h, angle, 0xffb339, alpha);
+  sink.add('diamond', tx, ty, .06 * h, .034 * h, angle, 0xffffd6, alpha);
+}
+
 export function bossBendLA7(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const card = item.card;
