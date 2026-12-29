@@ -123,7 +123,7 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       && screen === file.screen_id && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
     if (typeof upright === 'function') upright(ordinary);
     return uprightGear(file, ordinary, state, ui as RunUiFacts,
-      upright === 'driven' ? 'driven' : upright ? 'live' : 'legacy');
+      upright === 'driven' ? 'driven' : upright ? 'live' : 'legacy', flashing);
   }
   if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand') {
     // The live presenter must start with stock. A refused projection
