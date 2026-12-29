@@ -2893,6 +2893,9 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // Contract 3 (R5): the revive's own safety is moved as safetyUntil is: it starts with live play (G2).
     if (risen) r.reviveSafetyUntil = state.clock.tick + ctx.ticks(seconds);
     own.riseTick = -1;
-    r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(seconds));
+    // J24: the reward gate closes before worldTick increments the clock.
+    // The first protected hit check is on the next tick, and the end is exclusive.
+    const from = risen ? state.clock.tick : state.clock.tick + 1;
+    r.safetyUntil = Math.max(r.safetyUntil, from + ctx.ticks(seconds));
   },
 };
