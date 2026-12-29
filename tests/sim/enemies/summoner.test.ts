@@ -278,7 +278,7 @@ for (const [heading, form] of [[FAIRY, 'regular'], [FAIRY_RANK, 'elite']] as con
       expect(ring[0]!.raw).toBeGreaterThan(0);
       expect(ring[0]!.shape).toEqual({ kind: 'circle', x: num(heading, 'diskAhead_L'), y: 0, r: num(heading, 'diskRadius_L') });
       expect(ring[0]!.liveAt).toBe(state.clock.tick + ctx.ticks(num(heading, 'tell_s')));
-      expect(ring[0]!.endAt - ring[0]!.liveAt).toBe(ctx.ticks(1 / data.stepHz));
+      expect(ring[0]!.endAt - ring[0]!.liveAt).toBe(1);
       const spots = heading === FAIRY ? sides(heading) : [...sides(heading), third(heading)];
       expect(spots.length).toBe(num(heading, 'count'));
       expect(places(cues(bed))).toEqual(spots);
@@ -292,6 +292,20 @@ for (const [heading, form] of [[FAIRY, 'regular'], [FAIRY_RANK, 'elite']] as con
       bed.step(ctx.ticks(num(heading, 'strike_s')));
       expect(bed.touches.length).toBe(1);
       expect(state.hazards).toEqual([]);
+    });
+
+    it('lets the rider cross the rim just after the snap while the children rise', () => {
+      const { bed } = bedWith(WEAVER, form, heading);
+      const edge = num(heading, 'diskAhead_L') + num(heading, 'diskRadius_L') + bed.data.number('rider_hurt_radius_L');
+      bed.step();
+      bed.step(bed.ctx.ticks(num(heading, 'tell_s')) - 1);
+      bed.rider({ x: edge + .01, y: 0 });
+      bed.step();
+      expect(adds(bed)).toHaveLength(num(heading, 'count'));
+      bed.rider({ x: edge - .01, y: 0 });
+      bed.step();
+      expect(bed.touches).toEqual([]);
+      expect(bed.state.hazards).toEqual([]);
     });
 
     it('cancels the pulse and the births when the caster is killed in the warning', () => {
