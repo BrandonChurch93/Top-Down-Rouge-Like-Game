@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { draughtTell } from '../../../src/world/marks/tell-a7';
@@ -18,6 +22,44 @@ function draw(t: number, strikeBeat: number, half: number = funnel.half, flags =
 }
 
 describe('Last Draught', () => {
+  it.each([1,2])('keeps %i painted gate notches pinned beneath the count and off the rider', beat => {
+    const pack: PackJson = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+    const key = 'field-la6/enemy_la6_the_ashen_monarch_phase3_strike';
+    const art = { ...pack, frames: { [key]: pack.frames[key]! } };
+    function gates(t: number, flags = 0, block = '') {
+      const { sink, parts } = recorder();
+      const centres: number[][] = [];
+      const part: NonNullable<PictureSink['part']> = (name,x,y,_sx,_sy,a,_tint,_alpha,_ax,_ay,_add,l,top,r,b) => {
+        expect(name).toBe(key);
+        expect(parts).toHaveLength(1);
+        for (const u of [l-x,r-x]) for (const v of [top-y,b-y]) {
+          const dx = x-funnel.x + u*Math.cos(a)-v*Math.sin(a);
+          const dy = y-funnel.y + u*Math.sin(a)+v*Math.cos(a);
+          expect(Math.hypot(dx,dy)).toBeLessThan(funnel.r);
+          expect(Math.hypot(dx,dy)).toBeGreaterThan(funnel.hole);
+          expect(Math.abs(Math.atan2(dy,dx)-funnel.dir)).toBeLessThan(funnel.half);
+        }
+        centres.push([x,y]);
+      };
+      const riderBox = () => block === 'rider' ? { x0:-11, y0:2, x1:-8, y1:6 } : null;
+      const out = Object.assign(sink, { part, riderBox });
+      const mark = item('hazard', { card:'A7', form:'tell', t, strikeBeat:beat, flags });
+      draughtTell(mark,funnel,block === 'wall' ? cutSink(out,lessOf([[1,0,0]]),.001) : out,n,w);
+      if (!block) expect(parts).toEqual(draw(t,beat,funnel.half,flags).parts);
+      return centres;
+    }
+    expect(gates(0)).toHaveLength(0);
+    hold(art);
+    try {
+      const lock = gates(0);
+      expect(lock).toHaveLength(beat);
+      expect(gates(1)).toEqual(lock);
+      expect(gates(.7, REDUCE_MOTION_BIT)).toEqual(lock);
+      expect(gates(.5,0,'rider')).toHaveLength(0);
+      expect(gates(.5,0,'wall')).toHaveLength(0);
+    } finally { drop(art); }
+  });
+
   it.each([1, 2])('keeps beat %i at the mouth while the tapered fill advances into the throat', beat => {
     const frames = [0, .5, 1].map(t => draw(t, beat));
     const fronts: number[] = [];
