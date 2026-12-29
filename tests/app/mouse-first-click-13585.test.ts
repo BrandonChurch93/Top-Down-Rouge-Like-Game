@@ -71,11 +71,12 @@ it('keeps the first free aim between a Resume click and its input tick, even wit
 it('counts only free mouse travel after Escape leaves Pause with A held', () => ride('escape'));
 it('takes fresh aim after Enter on Resume with A held and ignores a parked hover on Space', () => ride('confirm'));
 it('takes the first free move after a Rise Again click on the revival tick with A held', () => ride('rise'));
+it('takes the first free move after Enter on Rise Again with A held', () => ride('raise'));
 
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 it('takes the first free mouse move after keyboard Collect without a click', () => ride('claim'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'collect' | 'claim') {
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -95,7 +96,7 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
   vi.stubGlobal('cancelAnimationFrame', () => {});
   const saves = createSaves({ door: memoryDoor(new Map()) });
   await saves.open();
-  if (bare === 'rise') await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
+  if (bare === 'rise' || bare === 'raise') await saves.changeAccount(a => { a.purchases.push(reviveSingle()); });
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   await game.ready;
   const c = game.core;
@@ -169,7 +170,8 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         frame();
       }
       const state = c.state()!;
-      if (bare === 'rise') {
+      if (bare === 'rise' || bare === 'raise') {
+        if (bare === 'raise') key('KeyA');
         state.rider.hp = 1; // One pool hit from Fallen, before an unrelated level-up can open.
         addHazard(state, { owner: 'enemies', ownerId: -1, attack: 'pool', class: 'Hit', phase: 'live',
           shape: { kind: 'circle', ...state.rider.pos, r: 10 }, liveAt: state.clock.tick, endAt: 2000, once: false, own: {} });
@@ -178,9 +180,10 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
         const button = rise()!.hit;
         const x = cx(button), y = cy(button);
         pointer('move', x, y); frame();
-        key('KeyA');
+        if (bare === 'rise') key('KeyA');
         const begin = c.replay()!.inputs.length;
-        pointer('down', x, y); pointer('up', x, y);
+        if (bare === 'raise') { key('Enter'); key('Enter', 'keyup'); }
+        else { pointer('down', x, y); pointer('up', x, y); }
         pointer('move', 1169, 340); frame();
         const inputs = c.replay()!.inputs.slice(begin);
         expect(state.stats.rises).toBe(1);
