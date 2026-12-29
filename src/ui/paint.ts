@@ -2659,6 +2659,23 @@ export class ScreenPainter {
    */
   private art(item: Item, art: Art): Container | null {
     const texture = this.kit.texture(art.address);
+    // Loadout can already show the beast on the plinth while its tile is
+    // in flight. Borrow only that resident painting, never request a body.
+    if (!texture && art.mountHead && this.kit.ask) {
+      const part = this.kit.register.parts[art.mountHead.part];
+      const body = part && this.kit.texture(addressOf(part.file));
+      const box = art.mountHead.crop;
+      if (part && body && box.x >= 0 && box.y >= 0 && box.width > 0 && box.height > 0 &&
+          box.x + box.width <= body.width && box.y + box.height <= body.height) {
+        if (!this.quiet) this.kit.ask(art.address);
+        const head = artSprite(cropOf(body, box, false), item.rect, true);
+        head.label = addressOf(part.file);
+        head.alpha = item.alpha;
+        const level = Math.round((1 - art.darken) * WHITE_LEVEL);
+        head.tint = (level << 16) | (level << 8) | level;
+        return head;
+      }
+    }
     // Mount Won: never float the equipped rider over a head portrait.
     // asksOf uses a read-only kit without ask. Keep the optional portrait
     // out of that request list, including when reconnecting.
