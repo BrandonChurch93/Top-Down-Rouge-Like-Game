@@ -34,7 +34,7 @@ import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { huntHand } from '../../world/wolf-count';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
-import { burrowWakeOf } from '../../world/burrow-wake';
+import { burrowWakeOf, sandPlungeOf } from '../../world/burrow-wake';
 import { hartSeeds } from '../../world/marks/hart-solid';
 import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
@@ -4301,6 +4301,7 @@ export class SceneModel {
     it.hartHinge = undefined;
     it.wolfCount = undefined;
     it.huntHand = undefined;
+    it.sandPlunge = undefined;
     it.platformCrew = undefined;
     it.ettinSide = undefined;
     it.emptyBanner = undefined;
@@ -5852,6 +5853,8 @@ export class SceneModel {
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
       if (it.look === 'enemy_la2_wolfmother_thane' && fight?.enemyId === e.id) it.huntHand = huntHand(fight);
+      if (it.look === 'enemy_la4_gold_thief_on_a_sand_strider' && fight?.enemyId === e.id)
+        it.sandPlunge = sandPlungeOf(state);
       // The Archon keeps his cast clock after a hit. Count the future
       // pair too: during a normal handover neither pair is live.
       if (it.look === 'enemy_la8_the_dawn_archon' && it.card === 'R6' && it.state === 'strike' &&

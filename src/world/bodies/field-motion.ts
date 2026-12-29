@@ -442,6 +442,22 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift = orbit ? .16 : air ? .42 : 0;
     }
   }
+  if (item.sandPlunge && targetable && !openBoss) {
+    // Claw into the loose sand, then spring up at the locked Landing.
+    // The wake alone paints the submerged interval (pose 'under').
+    const digging = item.sandPlunge === 'dig';
+    const pose = baseKey + (digging ? '_tell' : '_strike');
+    const cut = frameInfo(pose);
+    if (cut && cut.w > 0 && cut.h > 0) {
+      key = pose;
+      frame = cut;
+      if (!quiet) {
+        const claw = Math.sin(phase * 6 * Math.PI);
+        lean = digging ? .16*phase + .035*claw : -.19*(1-phase);
+        stretch = digging ? 1 - .18*phase + .035*claw : 1 + .12*Math.sin(Math.PI*phase);
+      }
+    }
+  }
   if (!dead && !figure && chimeReforming(item)) {
     const cut = frameInfo(baseKey + '_strike');
     if (cut && cut.w > 0 && cut.h > 0) {

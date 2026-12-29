@@ -1,13 +1,22 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import type { RunnerOwn } from '../sim/boss/runner';
+import { SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE } from '../sim/boss/runner-la4';
 import type { State } from '../sim/contract/index';
+
+// The Runner calls every part of the signature "beat", including the
+// counter opening. Read the actual part, not a guess from its duration.
+export function sandPlungeOf(state: State): WorldItem['sandPlunge'] {
+  const beat = (state.boss?.own['runner'] as RunnerOwn | undefined)?.inter;
+  if (beat?.name === SAND_PLUNGE_COLLAPSE && beat.part === 'tell') return 'dig';
+  if (beat?.name === SAND_PLUNGE_BREACH && beat.part === 'strike') return 'breach';
+}
 
 // The body stays at the dig until it surfaces. The neutral capsule already
 // accounts for the arena wall and exists even before the Landing locks.
 export function burrowWakeOf(state: State, alpha = 0) {
   const bag = state.boss?.own['runner'] as RunnerOwn | undefined;
   const beat = bag?.inter;
-  if (!bag || beat?.name !== 'Sand-Plunge Breach' || beat.part !== 'tell' || !beat.under) return;
+  if (!bag || beat?.name !== SAND_PLUNGE_BREACH || beat.part !== 'tell' || !beat.under) return;
   const path = beat.neutral.find(m => m.kind === 'capsule');
   if (path?.kind !== 'capsule' || state.clock.tick >= bag.until) return;
   const t = Math.max(0, Math.min(1, (state.clock.tick + alpha - bag.from) / Math.max(1, bag.until - bag.from)));
