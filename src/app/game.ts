@@ -4449,7 +4449,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId)) {
       const kind = core.state()?.run.overlay?.kind;
       if ((kind === 'chest' && controlAt(p, true)?.id === 'run.chest.collect') ||
-          (kind === 'revive' && controlAt(p, true)?.id === 'run.revive.rise')) {
+          (kind === 'revive' && controlAt(p, true)?.id === 'run.revive.rise' &&
+            // A fresh aim anchored on the field after Rise was accepted
+            // can cross the old button before the next combat frame.
+            !(closingRise() && thumbs.aims() === e.pointerId && carriedPromptAim !== e.pointerId))) {
         thumbWire.lifted(e.pointerId);
         return;
       }

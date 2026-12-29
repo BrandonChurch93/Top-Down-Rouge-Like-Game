@@ -404,6 +404,51 @@ it('dodges and aims on the first step after touch Resume from a hidden fight', a
   expect([rider.steer.x, rider.faceTold]).toEqual([0, undefined]);
 });
 
+it('takes a fresh upward aim across the closing Rise button after a lethal hit', async () => {
+  const { c, game, saves, frame, send, point } = await sideways(true);
+  const { firstRideStart } = await import('../../src/sim/index');
+  const start = firstRideStart();
+  await saves.retry();
+  await game.draw(); frame();
+  game.startRun({ ...start, firstRun: false, purchases: { ...start.purchases, revive: true },
+    loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, c.capRow());
+  await game.draw();
+  const s = c.state()!;
+  for (let i = 0; i < handLimit() && s.clock.tick < 15; i++) frame();
+  send('down', 10, [180, 312]); send('move', 10, [260, 312]);
+  send('down', 15, [740, 300]); send('move', 15, [650, 300]);
+  for (let i = 0; i < 12; i++) frame();
+  expect(s.rider.faceToldDir).toEqual({ x: -1, y: 0 });
+  s.rider.hp = 1;
+  s.hazards.push({ id: -1, ownerId: -1, owner: 'boss', attack: 'strike', class: 'Hit', phase: 'live',
+    shape: { kind: 'circle', ...s.rider.pos, r: 1 }, liveAt: s.clock.tick, endAt: s.clock.tick + 2, once: true, own: {} });
+  for (let i = 0; i < 5 && !s.run.overlay; i++) frame();
+  const prompt = s.run.overlay;
+  if (prompt?.kind !== 'revive') throw Error('Expected Rise Again');
+  send('up', 15, [650, 300]);
+  for (let i = 0; i < handLimit() && s.run.gateTick <= prompt.inputFrom; i++) frame();
+  const rise = point('run.revive.rise');
+  send('down', 11, rise); send('up', 11, rise);
+  expect(c.riseOwed()).toBe(true);
+  const before = s.clock.tick;
+  send('down', 12, [rise[0], rise[1] + 65]);
+  send('move', 12, rise);
+  frame();
+  expect(s.stats.rises).toBe(1);
+  expect(s.rider.faceToldDir).toEqual({ x: 0, y: -1 });
+  for (let i = 0; i < 120; i++) {
+    const lane = s.shapes.find(a => a.weapon === 'knight_lance' && a.phase === 'live' && a.from > before)?.shape;
+    if (lane?.kind === 'capsule') {
+      expect(s.rider.vel.x).toBeGreaterThan(0);
+      expect(lane.y1).toBeLessThan(lane.y0);
+      expect(lane.x1).toBeCloseTo(lane.x0);
+      return;
+    }
+    frame();
+  }
+  throw Error('No revived Lance strike');
+});
+
 it('aims the first revived Lance from a new drag after Rise, with the riding thumb still down', async () => {
   const { c, game, saves, frame, send, point } = await sideways(true);
   const { firstRideStart } = await import('../../src/sim/index');
