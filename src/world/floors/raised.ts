@@ -250,8 +250,9 @@ function regionalDrop(item: WorldItem, sink: WorldSink): boolean {
     : falls(item) ? 'fall' : 'rest';
   const t = phase === 'rest' ? .5 : clamp01(item.t);
   if (gone && t >= 1) return true;
-  // The Queen and Roc release at claw height, not above their wings.
-  const lift = item.dropLand === 'LA3' || item.dropLand === 'LA4' ? 1 : FALLEN_BLOCK.fall.fromL;
+  // The Queen, Roc and Wyrm release at claw height, not above their wings.
+  const lift = item.dropLand === 'LA6' ? .72 :
+    item.dropLand === 'LA3' || item.dropLand === 'LA4' ? 1 : FALLEN_BLOCK.fall.fromL;
   const up = phase === 'fall' ? lift * (1 - t*t) : 0;
   const alpha = gone && t > FALLEN_BLOCK.fadeFrom ? (1 - t) / (1 - FALLEN_BLOCK.fadeFrom)
     : item.state === RAISED.passing ? .35 : 1;

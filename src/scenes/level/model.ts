@@ -7468,7 +7468,9 @@ export class SceneModel {
     // PICK (the ruling says "over the bodies" and names no place among what else lies over them): under
     // the knight's weapons' shapes and the scene's own marks, so that none hides where a weapon hits, and
     // so under the shots too, which lie over the shapes (below). To undo: move this block.
-    const falls = released;
+    // The Wyrm's painted claws are empty. Keep the same slab in them
+    // until release; its locked shadow stays on the landing ring.
+    const falls = this.landCode === 'LA6' ? load : released;
     const fallPainter = falls && lookFor('solid', BARRIER, BARRIER_FALLING);
     if (falls && fallPainter && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
       const span = falls.from - release;
@@ -7476,7 +7478,11 @@ export class SceneModel {
       // Flight can leave the carrier short of the lock. Carry only the
       // load across that gap, never the shadow or the damage footprint.
       const carrier = t < 1 && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
-      const x = carrier ? lerp(lerp(carrier.prev.x, carrier.pos.x, a), falls.x, t) : falls.x;
+      let x = carrier ? lerp(lerp(carrier.prev.x, carrier.pos.x, a), falls.x, t) : falls.x;
+      if (carrier && this.landCode === 'LA6') {
+        const face = this.moments.facingOf(carrier.id, now) || facingAtFirst(carrier, rx, x);
+        x -= face * falls.r * .5 * (1 - t);
+      }
       const y = carrier ? lerp(lerp(carrier.prev.y, carrier.pos.y, a), falls.y, t) : falls.y;
       const it = this.item('solid', falls.id, x, y, falls.r);
       it.look = BARRIER;

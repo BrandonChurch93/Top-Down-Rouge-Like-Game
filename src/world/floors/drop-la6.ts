@@ -1,4 +1,5 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 
 const rock = 'props-la6/medium', seam = 'floor-la6/fissure';
 const white = 0xffffff;
@@ -7,14 +8,20 @@ const pieces = [[-.52, -.18, .62, -.56], [.33, -.21, .7, .41], [.61, .12, .43, -
   [-.09, .17, .79, .23], [-.56, .28, .36, .85]] as const;
 
 /** S2 only. The foot, landing mark, bolts and vent each have their own painter. */
-export function dropLA6(sink: WorldSink, x: number, y: number, r: number,
+export function dropLA6(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number,
   phase: 'fall' | 'rest' | 'spent' | 'shattered', t: number, alpha: number, cracked: boolean): void {
   if (!(r > 0 && alpha > 0)) return;
   if (phase === 'fall' || phase === 'rest') {
-    // Match hotSlab's exact footprint at touchdown. The closed seam is still hot in flight.
+    // Cut the squared basalt head above the iron straps and chains of
+    // the 108 × 198 Citadel pillar. Its broad face spans the whole target,
+    // unlike the thin spires of the field obstacle used for rubble.
     const width = 2 * r;
-    sink.picture(rock, x, y, width, width * .93, 0, white, alpha, .5, .68);
-    const open = cracked || phase === 'rest';
+    const scale = width / 60;
+    if (sink.part) sink.part('props-la6/pillar', x, y, 108 * scale, 198 * scale, 0, white, alpha,
+      44 / 108, 31 / 198, false, x - r, y - 31 * scale, x + r, y + 18 * scale);
+    else sink.picture(rock, x, y, width, width * .93, 0, white, alpha, .5, .68);
+    // The landing hit precedes the handoff to the standing obstacle.
+    const open = cracked || phase === 'rest' || t >= 1;
     sink.picture(seam, x, y, width * .8, width * (open ? .47 : .29), 0, white, alpha, .5, .5);
     return;
   }
