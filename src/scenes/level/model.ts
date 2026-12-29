@@ -85,7 +85,7 @@ import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from '.
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
 import { hasBar } from './standard-bar';
-import { BEAT_STRIKE, GREAT_BURST, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { BEAT_STRIKE, GREAT_BURST, HAUL_BOSS, KEG_BLAST, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
@@ -127,6 +127,7 @@ import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
+import { bombardierOwn } from '../../sim/boss/bombardier';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -1621,6 +1622,7 @@ export class SceneModel {
     this.cutAt = -1;
     this.zoomStood = true;
     this.hazardSeen.clear();
+    this.kegRings.clear();
     this.kegRolls.clear();
     this.censerRolled.tick = -1;
     this.patchFades.reset();
@@ -1961,6 +1963,7 @@ export class SceneModel {
     // A boss in its stronger form keeps his further picture after his fight is gone (strongerSeen; pictureOf).
     if (state.boss !== null && state.boss.stronger === true && state.boss.role !== LORD_ROLE) this.strongerSeen.add(state.boss.enemyId);
     // True on the first telling of a tick of the rules: a held world tells the same tick again.
+    const firstFrame = this.worldTickSeen < 0;
     const worldNew = now !== this.worldTickSeen;
     if (worldNew) {
       this.stoneRails.clear();
@@ -2046,6 +2049,16 @@ export class SceneModel {
     this.tickEvents = events;
     for (const e of events) this.onEvent(state, e);
     this.tickEvents = [];
+    // A replay can open after the shell hit and spent its hazard but before
+    // the ice rises. Restore only the unexpired picture, not a new strike.
+    if (firstFrame && fight?.stage === 'fight' && fight.own[ICE_SPIKE_BOX_IN_KEY]) {
+      const life = burstLifeTicks(KEG_BLAST);
+      for (const b of bombardierOwn(fight).blasts) {
+        if (b.attack !== 'lob' || !b.lit || now < b.liveAt || now >= b.liveAt + life) continue;
+        if (this.effects.some(fx => fx.look === KEG_BLAST && fx.itemId === b.id)) continue;
+        this.add(KEG_KIND, KEG_BLAST, b.liveAt, life, b.x, b.y, 0, 0, b.r, 0, 0, false).itemId = b.id;
+      }
+    }
     // A held step ends the attack at the move reached. Only a fresh jolt may raise
     // its target again; the original trauma still sets the full culling allowance.
     this.kickBefore = this.kickNow;
