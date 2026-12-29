@@ -9,14 +9,16 @@
 //                 store's.
 // Silent unless the caller supplies local cue files (src/sound/engine.ts, `hold`). No number
 // of the game stands here: the volumes and the flag are the data's settings, read by their names.
-import type { RunStart, SimEvent } from '../sim/contract/index';
 import type { Moves } from '../sound/count';
+import { cuesOf, OWN_TRACKS } from '../sound/pairing';
 import { COVER, SoundEngine, planLevels } from '../sound/engine';
 import type { ContextLike, SoundLevels } from '../sound/engine';
 import { SoundSession } from '../sound/session';
 import type { Signal } from '../sound/triggers';
 import { flagWords, isChoice } from '../ui/settings-rows';
-import { suppliedCues, type SuppliedCues } from './supplied-cues';
+import { LocalTracks, suppliedCues, type SuppliedCues } from './supplied-cues';
+
+const alternatives = Object.entries(OWN_TRACKS);
 
 /** The settings of the three volumes, by the engine's names of them (game-plan/GAME-PLAN-settings.md, the Sound group; src/sound/engine.ts, planLevels). */
 export const LEVEL_SETTINGS = { masterPct: 'audio_master_pct', sfxPct: 'audio_sfx_pct', musicPct: 'audio_music_pct' } as const;
@@ -33,21 +35,30 @@ export class HeardSession extends SoundSession {
     super(suppliedTracks);
   }
 
-  private say(moves: Moves): Moves {
+  protected override take(moves: Moves): Moves {
+    super.take(moves);
     if (Object.values(moves).some((cues: readonly string[]) => cues.length > 0)) this.heard(moves);
     return moves;
   }
 
-  override runBegins(start: RunStart): Moves {
-    return this.say(super.runBegins(start));
-  }
-
-  override event(event: SimEvent): Moves {
-    return this.say(super.event(event));
-  }
-
-  override signal(signal: Signal): Moves {
-    return this.say(super.signal(signal));
+  protected override fromSignals(signals: readonly Signal[]): Moves {
+    const moves = super.fromSignals(signals);
+    const tracks = this.suppliedTracks;
+    if (!(tracks instanceof LocalTracks)) return moves;
+    // The fallback alone cannot tell an ordinary lord from the Archon.
+    // Remember the original request, but never replay the ring's effects.
+    const pending = tracks.pending;
+    if (pending && (moves.end.includes(pending.fallback) || moves.end.includes(pending.id))) tracks.pending = undefined;
+    for (const [id, fallback] of alternatives) {
+      // A file present at ring lock can still fail its first decode.
+      const exact = moves.fire.includes(id);
+      if (!exact && !moves.fire.includes(fallback)) continue;
+      tracks.pending = exact || signals.some(signal => cuesOf(signal).includes(id)) ? {
+        id, fallback,
+        switchTo: track => this.take({ end: [track === id ? fallback : id], fire: [track], cut: [], low: [] }),
+      } : undefined;
+    }
+    return moves;
   }
 }
 

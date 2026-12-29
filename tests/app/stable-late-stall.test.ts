@@ -8,7 +8,10 @@ import { EQUIP, mountControl } from '../../src/ui/binders/stable';
 import { addressOf, COMMITTED } from '../../src/ui/kit-register';
 import { composed, quietField, SEED, windowOf } from './helpers';
 
-it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plinth are still pending', async ({ onTestFinished }) => {
+it.for([
+  { mount: 'mount_giant_boar', late: 'Stable backdrop and Loadout plinth' },
+  { mount: 'mount_gryphon', late: 'portrait' },
+])('equips $mount and rides with late $late', async ({ mount }, { onTestFinished }) => {
   vi.stubEnv('LOCAL_PLAY', 'true');
   onTestFinished(() => { vi.unstubAllEnvs(); });
   if (typeof navigator === 'undefined') {
@@ -18,7 +21,6 @@ it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plin
   const { Texture } = await import('pixi.js');
   const { kitOf } = await import('../../src/ui/paint');
   const saves = createSaves({ door: memoryDoor(new Map()) });
-  const mount = 'mount_giant_boar';
   await saves.open();
   await saves.changeAccount(a => {
     a.rides = 10;
@@ -30,12 +32,14 @@ it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plin
   const stall = addressOf(COMMITTED.parts['art.stall.' + core.layout().family]!.file);
   const plinth = addressOf(COMMITTED.parts['plinth']!.file);
   const body = addressOf(COMMITTED.parts[BODY + mount]!.file);
+  const delayed = new Set(mount === 'mount_gryphon'
+    ? [addressOf(COMMITTED.parts['portrait.' + mount]!.file)] : [stall, plinth]);
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
   const requested = new Set<string>();
   const kit = kitOf(COMMITTED, {
     async load(address) {
-      if (address === stall || address === plinth) { requested.add(address); await pending; }
+      if (delayed.has(address)) { requested.add(address); await pending; }
       return Texture.EMPTY;
     },
     async unload() {},
@@ -51,7 +55,7 @@ it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plin
     expect(core.screen().id).toBe('stable');
     expect(kit.lacks!([stall, plinth, body])).toEqual([body]);
     await free(kit.hold!('menus'));
-    expect(requested).toEqual(new Set([stall, plinth]));
+    expect(requested).toEqual(delayed);
     for (const id of [mountControl(mount), EQUIP, 'back', 'level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) {
       if (id === EQUIP) expect(kit.texture(body)).toBeDefined();
       if (id === RIDE_OUT) {
@@ -66,7 +70,6 @@ it('equips a new Giant Boar and rides while the Stable backdrop and Loadout plin
     expect(core.state()!.meta.start.loadout.mount).toBe(mount);
     release();
     await new Promise(resolve => setTimeout(resolve, 0));
-    expect(kit.texture(stall)).toBeUndefined();
-    expect(kit.texture(plinth)).toBeUndefined();
+    for (const address of delayed) expect(kit.texture(address)).toBeUndefined();
   } finally { release(); }
 });

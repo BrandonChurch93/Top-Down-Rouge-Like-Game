@@ -12,13 +12,18 @@ export type SuppliedCues = Readonly<Partial<Record<SoundCueId, {
 
 type Decode = (bytes: ArrayBuffer) => Promise<unknown>;
 
+export class LocalTracks extends Set<string> {
+  pending: { id: string; fallback: string; switchTo(track: string): void } | undefined;
+}
+
 export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
   type Entry = NonNullable<SuppliedCues[SoundCueId]> & { failed?: () => void };
   const entries = new Map<string, Entry>(Object.entries(files).filter(([id]) => Object.hasOwn(soundCues, id)));
-  const tracks = new Set([...entries.keys()].filter(isTrack));
+  const tracks = new LocalTracks([...entries.keys()].filter(isTrack));
   const wanted = new Set<string>();
   const reading = new Set<string>();
   let decode: Decode | undefined;
+  const needed = (id: string) => !isLoop(id) || wanted.has(id) || tracks.pending?.id === id;
 
   async function load(id: string) {
     const entry = entries.get(id);
@@ -26,12 +31,20 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
     reading.add(id);
     try {
       const buffer = await decode(await entry.file.arrayBuffer());
+      const pending = tracks.pending;
+      if (pending?.id === id) {
+        tracks.pending = undefined;
+        if (wanted.has(pending.fallback)) pending.switchTo(id);
+      }
       // A slow read must not bring back the music of a screen we already left.
       if (!isLoop(id) || wanted.has(id)) engine.hold(id, buffer, entry.points);
     } catch {
-      // A replacement can be dropped, and the next lord can use its fallback.
+      // Keep the current ring eligible for a same-name retry. A late failed
+      // replacement must not restart a fallback that is already running.
       entries.delete(id);
       tracks.delete(id);
+      const pending = tracks.pending;
+      if (pending?.id === id && wanted.has(id)) pending.switchTo(pending.fallback);
       entry.failed?.();
     } finally {
       reading.delete(id);
@@ -52,7 +65,7 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
         entries.set(id, { file, failed });
         counts.accepted++;
         if (isTrack(id)) tracks.add(id);
-        if (decode && (!isLoop(id) || wanted.has(id))) void load(id);
+        if (decode && needed(id)) void load(id);
       }
       return counts;
     },
@@ -60,7 +73,7 @@ export function suppliedCues(files: SuppliedCues, engine: SoundEngine) {
       if (decode || typeof context.decodeAudioData !== 'function') return;
       decode = context.decodeAudioData.bind(context);
       // One-shots must be ready before their event; never replay missed presses.
-      for (const id of entries.keys()) if (!isLoop(id) || wanted.has(id)) void load(id);
+      for (const id of entries.keys()) if (needed(id)) void load(id);
     },
     hear({ end, fire }: Moves) {
       for (const id of end) {
