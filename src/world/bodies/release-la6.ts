@@ -28,6 +28,13 @@ function ease(t: number): number {
   return p * p * (3 - 2 * p);
 }
 
+export function bowlDrive(w: number, h: number, rot: number, phase: number, weight = 1): PictureBend {
+  const snap = (1 - ease(phase * 2)) * weight;
+  const u = w * (.105 * snap), v = h * (.024 * snap);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { dx: c*u - s*v, dy: s*u + c*v, from: -.18*h, to: -.51*h };
+}
+
 export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number | undefined },
   sink: WorldSink, key: string, _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { look, state, card, stateSince, until } = item;
@@ -66,7 +73,7 @@ export function releaseBendLA6(item: WorldItem & { readonly lobThrown?: number |
     }
     // Bowl drives through the ingot; the vent slam seats the head low.
     if (card === 'Bo2') return tell ? pivot(-.078*load, -.03*load, .18, .51)
-      : pivot(.105*snap, .024*snap, .18, .51);
+      : bowlDrive(w, h, rot, p);
     if (card === 'Bo3') return tell ? pivot(-.025*load, -.096*load, .21, .59)
       : pivot(.022, .105*(1 - .55*ease(p)), .15, .48);
     return;

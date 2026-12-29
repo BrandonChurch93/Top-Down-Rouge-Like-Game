@@ -36,6 +36,7 @@ export const screens = ['chest'] as const;
 
 export const KEY_RANK = 'run.chest.rank_change';
 export const KEY_OVERFLOW = 'run.chest.overflow';
+const KEY_GOLD_ONLY = 'run.chest.gold_only';
 export const KEY_GOLD = 'run.chest.gold';
 const KEY_WAR = 'run.chest.war_gold';
 export const KEY_REDRAW = 'run.chest.redraw';
@@ -1732,20 +1733,22 @@ const bindChest: Binder = (elements, ctx) => {
   const stand = lay(elements, ctx);
   // Said last, when everything over the chest stands.
   if (stand !== null) stand.hidden = goneThisShowing(elements, stand, ctx, peak);
-  // All-gold summaries have no rank cards. Use the supply painting once
-  // in the vacated reward space, not one fictitious upgrade per position.
+  // Gold has no rank tile. Keep one painting above the lid from burst through
+  // Collect, clear of the conversion note and outside the item lock animation.
   const overlay = ctx.state && chestOf(ctx.state);
-  if ((!stand || stand.hidden) && overlay?.stage === 'summary' && overlay.places.length &&
-      overlay.places.every(p => p.kind === 'gold') && byKey(elements, KEY_COLLECT).length) {
-    const note = elements.find(el => !el.hidden && find([el], d => d.text_key === KEY_OVERFLOW));
-    const rows = rewardRows(elements).filter(row => elements.includes(row));
-    if (note && rows.length) {
-      const top = Math.min(...rows.map(row => boxOf(row)[Y]!));
-      const room = boxOf(note)[Y]! - top;
-      const side = Math.min(room * 0.9, boxOf(note)[W]! / 2);
+  if (overlay?.places.length && overlay.places.every(p => p.kind === 'gold') &&
+      (peak || showPlaces(elements).length || byKey(elements, KEY_COLLECT).length)) {
+    const note = elements.find(el => !el.hidden && find([el], d => d.text_key === KEY_GOLD_ONLY));
+    const title = byKey(elements, 'run.chest.title')[0];
+    const floor = [note, stand, byKey(elements, KEY_COLLECT)[0], byKey(elements, KEY_SKIP)[0]]
+      .filter((el): el is LayoutElement => !!el && !el.hidden && !!el.box);
+    if (title && floor.length) {
+      const top = Math.max(bottom(title), ...elements.filter(el => el.part === 'header.plate').map(bottom));
+      const room = Math.min(...floor.map(el => boxOf(el)[Y]!)) - top;
+      const side = Math.min(room * 0.85, boxOf(title)[W]! * 0.32);
       if (side > 0) elements.push({
         name: 'Overflow gold', picture: composedPicture(supplyOf('gold')), fit: 'contain',
-        box: [boxOf(note)[X]! + (boxOf(note)[W]! - side) / 2, top + (room - side) / 2, side, side],
+        box: [midX(title) - side / 2, top + side / 12, side, side],
       });
     }
   }
@@ -1849,6 +1852,7 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
   for (const note of notes) {
+    if (spare > 0 && overlay.places.every(p => p.kind === 'gold')) note.text_key = KEY_GOLD_ONLY;
     if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: coins(shownOverflow) };
   }
   // The rows, each with the lines of the rank it brings; then the rows that changed their height are taken up.

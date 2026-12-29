@@ -1,4 +1,4 @@
-// node tests/app/import-manual-page-check.mjs [--cancel|--pad]
+// node tests/app/import-manual-page-check.mjs [--cancel|--pad|--keys|--remap]
 // A touch tap, a denied read and a missing API. Only synthetic data and a
 // temporary browser download; neither a real clipboard nor a real profile.
 import assert from 'node:assert/strict';
@@ -24,7 +24,9 @@ async function check() {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
   const controller = process.argv.includes('--pad');
-  const cancel = controller || process.argv.includes('--cancel');
+  const remap = process.argv.includes('--remap');
+  const keyboard = remap || process.argv.includes('--keys');
+  const cancel = controller || keyboard || process.argv.includes('--cancel');
   const page = await browser.newPage(cancel ? {} : { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
   await page.goto(site.resolvedUrls.local[0] + `?mode=capture&window=${cancel ? 'wide' : 'phoneUpright'}&scene=game&save=page`);
   await page.evaluate(async () => {
@@ -83,6 +85,20 @@ async function check() {
     })), true, 'paste, Continue, Open File and Cancel must be reachable above the keyboard');
   };
   await press('settings');
+  if (remap) await page.evaluate(async () => {
+    const { ROW, ownKeys, codeCap } = await import('/src/app/inputs/keyboard.ts');
+    const { slotControl } = await import('/src/ui/binders/remap_keys.ts');
+    const core = game.core;
+    core.setAttached({ keyboard: true });
+    core.act('menu.settings.group_controls');
+    core.act('menu.settings.key_bindings.label');
+    const slot = ownKeys()[ROW.pause].findIndex(cap => cap !== codeCap('Escape'));
+    core.act(slotControl(ROW.pause, slot));
+    core.heard(codeCap('Space'));
+    if (core.bindings().keyboard?.[ROW.pause]?.[slot] !== codeCap('Space')) throw Error('Pause binding not set');
+    core.act('back');
+    await game.draw();
+  });
   await press('menu.settings.group_save');
   if (cancel) {
     const enterCode = async () => {
@@ -96,6 +112,37 @@ async function check() {
       window.dispatchEvent(new Event('blur'));
       window.dispatchEvent(new Event('focus'));
     });
+    if (keyboard) {
+      await panel.getByRole('button', { name: 'CONTINUE' }).click();
+      const hold = async key => {
+        await page.evaluate(() => game.draw());
+        const selected = () => page.evaluate(() => game.focus() === 'menu.save.import_btn');
+        for (let n = 0; n < 4 && !await selected(); n++) await page.keyboard.press('ArrowDown');
+        assert.ok(await selected());
+        await page.keyboard.down(key);
+        assert.ok(await page.evaluate(() => game.screen().id === 'import_save' && game.core.view().facts?.gold === 77));
+      };
+      for (const key of remap ? ['Space'] : ['Enter', 'Space']) {
+        await hold(key);
+        await blur();
+        await page.keyboard.down(key);
+        await page.keyboard.up(key);
+        assert.ok(await page.evaluate(() => game.screen().id === 'import_save' && !game.core.view().facts));
+        await press('menu.common.continue');
+      }
+      await hold('Enter');
+      await page.keyboard.press('Escape');
+      await page.keyboard.up('Enter');
+      assert.equal(await page.evaluate(() => game.screen().id), 'settings');
+      await press('menu.settings.import');
+      await enterCode();
+      await panel.getByRole('button', { name: 'CONTINUE' }).click();
+      const key = remap ? 'Space' : 'Enter';
+      await hold(key);
+      await page.keyboard.up(key);
+      assert.equal(await page.evaluate(() => game.screen().id), 'title');
+      return;
+    }
     if (controller) {
       await panel.getByRole('button', { name: 'CONTINUE' }).click();
       await page.evaluate(() => game.draw());

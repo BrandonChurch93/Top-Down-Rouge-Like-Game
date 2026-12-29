@@ -128,6 +128,7 @@ export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' 
   wonMount?: string;
   mountHead?: { part: string; crop: Rect };
   mapThumbnail?: string;
+  weaponDiscovery?: true;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }
@@ -1437,6 +1438,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
 }
 
 function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  const stallMount = carried.screen_id === 'UI76'
+    ? carried.elements.find(el => el.name === 'stall art')?.children?.find(el => el.part?.startsWith('picture.mount_'))?.part?.slice('picture.'.length)
+    : undefined;
   const wonMount = carried.screen_id === 'UI81'
     ? carried.elements.find(el => el.name.startsWith(WON_MOUNT))?.name.slice(WON_MOUNT.length) : undefined;
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
@@ -1796,6 +1800,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
         const laid = artLaid(el, carried.screen_id);
         if (laid !== null) art = { ...laid, darken: el.darken ?? 0, ...dress };
         if (art && el.outfitTile) art.outfitTile = el.outfitTile;
+        if (art && el.name === 'revealed weapon picture') art.weaponDiscovery = true;
         if (art && carried.screen_id === 'loadout' && el.crop?.length === 4) {
           const mount = /^art\/cache\/(mount_[a-z0-9_]+)\.webp$/.exec(el.picture)?.[1];
           if (mount) {
@@ -1804,6 +1809,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
           }
         }
         if (art && wonMount && (el.name.startsWith(WON_MOUNT) || el.name.startsWith('worn rider '))) art.wonMount = wonMount;
+        if (art && stallMount && el.name.startsWith('worn rider ')) art.wonMount = stallMount;
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.

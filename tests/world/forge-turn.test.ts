@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
 import { SceneModel } from '../../src/scenes/level/model';
 import { layItem } from '../../src/scenes/level/table';
 import { bombardierOwn } from '../../src/sim/boss/bombardier';
@@ -10,7 +10,7 @@ import { drop, hold } from '../../src/world/sheets/pack';
 import { StandRider } from '../sim/integration/bed';
 import { recorder } from './marks/raster';
 
-it('holds Hammer on the locked Ingot Bowl lane after the rider cuts behind him', ({ onTestFinished }) => {
+function ingotBowl() {
   const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
   hold(pack);
   onTestFinished(() => drop(pack));
@@ -29,6 +29,11 @@ it('holds Hammer on the locked Ingot Bowl lane after the rider cuts behind him',
   expect([loop.attack, loop.phase]).toEqual(['roll', 'tell']);
   const { x0, x1, y0, y1 } = loop.roll;
   const angle = Math.atan2(y1 - y0, x1 - x0);
+  return { sim, state, scene, step, fight, loop, hammer, angle, x0, x1 };
+}
+
+it('holds Hammer on the locked Ingot Bowl lane after the rider cuts behind him', () => {
+  const { state, scene, step, fight, loop, hammer, angle, x0, x1 } = ingotBowl();
   const hp = state.rider.hp;
   const painted = new Set<string>();
   for (let i = 0; i < 300 && loop.phase !== 'recovery'; i++) {
@@ -51,4 +56,35 @@ it('holds Hammer on the locked Ingot Bowl lane after the rider cuts behind him',
   expect(loop.phase).toBe('recovery');
   expect(state.rider.pos.x).toBeGreaterThan(hammer.pos.x);
   expect(state.rider.hp).toBe(hp);
+});
+
+it('keeps the Hammer drive on the shared lethal hit, without keeping its lane', () => {
+  const { sim, state, scene, step, fight, loop, hammer, angle } = ingotBowl();
+  for (let i = 0; i < 150 && loop.phase === 'tell'; i++) {
+    if (i < 24) step(Math.sin(angle), -Math.cos(angle));
+    else if (i < 65) step(1, 0);
+    else step();
+  }
+  for (let i = 0; i < 12; i++) step();
+  expect(loop.phase).toBe('strike');
+  const sample = () => {
+    const rows = scene.list(state, .5);
+    const twins = rows.filter(q => q.kind === 'enemy' && (q.id === hammer.id || q.id === fight.enemyId));
+    expect(twins).toHaveLength(2);
+    const { sink } = recorder(.01, state.clock.tick);
+    const pose: number[] = [];
+    sink.picture = (key, _x, _y, w, h, rot, _tint, _alpha, _ax, _ay, add, _cut, bend) => {
+      if (!add && key.endsWith('_hammer_strike')) pose.push(w, h, rot, bend?.dx ?? 0, bend?.dy ?? 0);
+    };
+    layItem(twins.find(q => q.id === hammer.id)!, sink, undefined, false, state);
+    return { pose, lane: rows.some(q => q.kind === 'hazard' && q.card === 'Bo2') };
+  };
+  const live = sample();
+  expect(live.lane).toBe(true);
+  expect(live.pose).toHaveLength(5);
+  sim.modules.enemies.damage(state, sim.ctx, { enemyId: hammer.id, amount: hammer.maxHp * 100, weapon: 'greatsword', crit: false });
+  step();
+  expect(sample()).toEqual({ pose: live.pose, lane: false });
+  for (let i = 0; i < 4; i++) step();
+  expect(sample().pose).toEqual(live.pose);
 });
