@@ -151,15 +151,25 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     // The extended Leech is all stripe and jaw. A side flip alone points it
     // across a vertical lane, especially on a short final pounce at the rim.
-    const pouncing = body.id === 'enemy_la3_giant_marsh_leech' && at.state === 'strike' && item.run !== undefined;
-    const tall = 1 + pose.squash, rot = pouncing
+    // The first two Cut-in keys dip and coil. From the open lip onward,
+    // centre the tooth ring on the locked act direction, not the feet.
+    // Mouth heights measured from the top of each cropped LA3 key.
+    const leech = body.id === 'enemy_la3_giant_marsh_leech';
+    const jaw = !leech ? undefined
+      : pose.frame === 'cutin-tell-3' ? 30 / 102
+      : pose.frame === 'cutin-tell-4' ? 30 / 70
+      : pose.frame === 'cutin-strike-1' ? 25 / 101
+      : pose.frame === 'cutin-strike-2' ? 28 / 60
+      : pose.frame === 'cutin-strike-3' ? 84 / 101
+      : at.state === 'strike' && item.run !== undefined ? .5 : undefined;
+    const tall = 1 + pose.squash, rot = jaw !== undefined
       ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
     let x = item.x, y = item.y;
-    if (pouncing) {
+    if (jaw !== undefined) {
       // Pin the mouth end to the front radius instead of revolving the
       // feet anchor around the lane (which can put the jaw past the wall).
       const along = (body.radiusL - (1 - f.ax) * f.wL) * scale * item.facing;
-      const across = (f.ay - .5) * f.hL * scale * tall;
+      const across = (f.ay - jaw) * f.hL * scale * tall;
       x += along * Math.cos(rot) - across * Math.sin(rot);
       y += along * Math.sin(rot) + across * Math.cos(rot);
     }
