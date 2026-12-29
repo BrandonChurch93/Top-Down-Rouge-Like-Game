@@ -669,6 +669,12 @@ export function muzzleOf(key: string): readonly number[] | null {
 // Front edge of the nose or beak on each ride-* key, before atlas trimming.
 // mount_pack.py: 192 px/L about (192,320). Gallop 1–6, halt 1–2, rear 1–2.
 const muzzleKeys = [...RIG.gallop, ...RIG.halt, ...RIG.rear];
+// Midpoint between the outer antler tips on the trimmed White Hart cuts.
+// The horse's halo socket crosses the brow behind the rider's sword.
+const hartCrown: Record<string, number> = {
+  'gallop-1': 86, 'gallop-2': 84, 'gallop-3': 116, 'gallop-4': 113,
+  'gallop-5': 91, 'gallop-6': 82, 'halt-1': 81, 'halt-2': 90,
+};
 const mountNoses: Record<string, readonly (readonly [number, number])[]> = {
   mount_aurochs: [[296,219],[295,216],[300,235],[297,225],[300,210],[296,207],[290,192],[291,205],[239,117],[213,57]],
   mount_giant_boar: [[303,225],[304,219],[305,239],[305,228],[307,213],[307,210],[309,195],[305,213],[249,117],[229,44]],
@@ -1430,10 +1436,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const [x, y, rot] = at[name] as [number, number, number];
       const [sx, sy, srot] = sweep[name] as [number, number, number];
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
-      const crown = ownWings ? gryphonCrown[baseKey] : undefined;
+      const hart = species === 'ride-mount_ninth';
+      const crown = ownWings ? gryphonCrown[baseKey] : hart ? hartCrown[baseKey] : undefined;
       if (crown !== undefined && name === high.ring) {
         const centre = crown / 98.534446 - baseFrame.ax * baseFrame.wL;
-        const above = -baseFrame.ay * baseFrame.hL - .26;
+        const above = -baseFrame.ay * baseFrame.hL - (hart ? .1 : .26);
         return [frame, turnedAbout([centre + beatX, above + beatY], pose.pivot, pose.turn), rot + beatRot + pose.turn];
       }
       return [frame, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
