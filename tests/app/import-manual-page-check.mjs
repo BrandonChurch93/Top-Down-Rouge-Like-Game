@@ -23,10 +23,17 @@ let browser;
 try {
   await site.listen();
   browser = await chromium.launch({ executablePath: findBrowser().path });
-  const page = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true });
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
   await page.goto(site.resolvedUrls.local[0] + '?mode=capture&window=phoneUpright&scene=game&save=page');
   await page.evaluate(async () => {
     await window.showcase.ready;
+    // Headless touch has no OS keyboard. Shrink just the visual viewport,
+    // leaving the layout viewport and dvh at their pre-keyboard height.
+    const full = visualViewport.height;
+    window.keyboard = height => {
+      Object.defineProperty(visualViewport, 'height', { configurable: true, value: height ?? full });
+      visualViewport.dispatchEvent(new Event('resize'));
+    };
     const { createSaves, memoryDoor } = await import('/src/app/save/index.ts');
     const fixture = createSaves({ door: memoryDoor() });
     await fixture.open();
@@ -62,18 +69,26 @@ try {
     await page.touchscreen.tap(x, y);
     await panel.waitFor({ timeout: 4000 });
     await panel.locator('textarea').tap();
+    await page.evaluate(() => window.keyboard(300));
     await page.evaluate(() => window.insertFixture());
+    assert.equal(await panel.evaluate(el => [...el.querySelectorAll('textarea,button')].every(control => {
+      const r = control.getBoundingClientRect();
+      return r.top >= visualViewport.offsetTop && r.bottom <= visualViewport.offsetTop + visualViewport.height
+        && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === control;
+    })), true, 'paste, Continue and Cancel must all be reachable above the keyboard');
   };
   await press('settings');
   await press('menu.settings.group_save');
   await press('menu.settings.import');
   await tapBox();
   await panel.getByRole('button').last().tap();
+  await page.evaluate(() => window.keyboard());
   assert.equal(await page.evaluate(() => game.core.view().pasted === '' && !game.core.view().facts), true);
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
   for (const action of ['menu.common.cancel', 'menu.save.import_btn']) {
     await tapBox();
     await panel.getByRole('button').first().tap({ timeout: 3000 });
+    await page.evaluate(() => window.keyboard());
     assert.equal(await page.evaluate(() => game.core.view().facts?.gold), 77);
     assert.equal(await page.locator('textarea').count(), 0);
     await press(action);

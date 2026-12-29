@@ -47,7 +47,18 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   const primary = document.createElement('button');
   const close = document.createElement('button');
   close.textContent = words(exporting ? 'menu.common.close' : 'menu.common.cancel');
+  // A phone keyboard can shrink and pan the visible area without changing
+  // dvh. Keep the modal's auto margins centred in the part above it.
+  const viewport = exporting ? null : globalThis.visualViewport;
+  const fit = () => {
+    if (!viewport) return;
+    panel.style.top = viewport.offsetTop + 'px';
+    panel.style.bottom = `calc(100% - ${viewport.offsetTop + viewport.height}px)`;
+    panel.style.maxHeight = viewport.height * .92 + 'px';
+  };
   const dismiss = () => {
+    viewport?.removeEventListener('resize', fit);
+    viewport?.removeEventListener('scroll', fit);
     field.value = '';
     panel.close();
     panel.remove();
@@ -85,6 +96,9 @@ export function codePanel(action: Action, dismissed: () => void): () => void {
   panel.onkeydown = event => event.stopPropagation();
   panel.oncancel = event => { event.preventDefault(); dismiss(); };
   document.body.append(panel);
+  viewport?.addEventListener('resize', fit);
+  viewport?.addEventListener('scroll', fit);
+  fit();
   panel.showModal();
   if (copied) close.focus();
   else {
