@@ -88,7 +88,7 @@ export function finishRings(f: Fire): void {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;
       r.hit.push(e.id);
       // For a guard: the kind of l.424: an area hit; the ring's centre is the knight's place.
-      const result = hit(source, e, damage, { gain, from: at, area: true });
+      const result = hit(source, e, damage, { gain, from: at, area: true, castForm: form });
       // "Push: outward from the knight, the listed distance" (l.439); none on a giant or a boss (the frame's push).
       push(f, e, at, reach);
       // "the second leaves Burn" (l.426): every ring after the first of an attack.
