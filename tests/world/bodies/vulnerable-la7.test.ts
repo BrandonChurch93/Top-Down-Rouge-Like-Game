@@ -22,26 +22,34 @@ import { rideFight, steerRound } from '../../sim/boss/can-do-ride';
 import { data } from '../../sim/integration/bed';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 
-it('pounds twice in the earned Standing Stone window before hauling the slab', () => {
+it('leaves the single slab planted through both pounds and the open haul', () => {
   for (const name of ['common', 'la7']) {
     const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8')) as PackJson;
     hold(pack);
     onTestFinished(() => drop(pack));
   }
   const scene = new SceneModel(), poses: string[] = [];
-  let earned = 0, haul = false;
+  let earned = 0, overhead = false;
+  const planted = new Set<string>();
   rideFight({ level: 'LA7.2', fight: 1, stronger: false }, 20261202, 1, ({ state, fight, boss, events, p, body }) => {
     const stone = standingStoneOwn(fight);
     scene.tick(state, events);
-    if (fight.open && (fight.pose === 'tantrum' || fight.pose === 'opening')) {
+    if (stone.solid !== undefined || fight.pose === 'tell') {
       const row = scene.list(state, 1).find(v => v.kind === 'enemy' && v.id === boss.id)!;
       const { sink } = recorder(0, state.clock.tick);
       sink.picture = key => {
+        if (key === 'props-la7/pillar') {
+          expect([row.card, row.state, stone.solid]).toEqual(['B2', 'tell', undefined]);
+          overhead = true;
+        }
         if (!key.includes(boss.body)) return;
         if (fight.pose === 'tantrum') {
           earned++;
           if (poses.at(-1) !== key) poses.push(key);
-        } else if (earned && key.endsWith('_open')) haul = true;
+        } else if (fight.pose === 'rest' || fight.pose === 'recovery' || fight.pose === 'opening') {
+          expect(key.endsWith('_strike')).toBe(true);
+          planted.add(fight.pose);
+        }
       };
       fieldPainter(row.look)!(row, sink);
     }
@@ -51,9 +59,10 @@ it('pounds twice in the earned Standing Stone window before hauling the slab', (
     const q = { x: stone.x + (r + body) * Math.cos(dir), y: stone.y + (r + body) * Math.sin(dir) };
     return steerRound(p, q, stone, r);
   });
+  expect(overhead).toBe(true);
   expect(earned).toBe(ticksOf(data.number('boggart.tantrum_open_s')));
   expect(poses.map(key => key.split('_').at(-1))).toEqual(['tell', 'strike', 'tell', 'strike']);
-  expect(haul).toBe(true);
+  expect(planted).toEqual(new Set(['recovery', 'rest', 'opening']));
 });
 
 it('beats back to the dust, searches both ways and clears below the next Swoop tell', () => {

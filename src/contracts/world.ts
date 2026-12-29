@@ -59,6 +59,8 @@ export interface BossCues {
   snagWindow?: number | undefined;
   /** Great Roc S2: the column is no longer in the claws. */
   drumOut?: boolean | undefined;
+  /** Plain Boggart: its only slab is still a solid on the floor. */
+  stonePlanted?: boolean | undefined;
   rocGust?: number | undefined;
   /** Passable length of each Great Roc sand stream, in angular order. */
   rocReach?: readonly number[] | undefined;
