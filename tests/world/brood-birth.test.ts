@@ -42,7 +42,7 @@ it.each([
   };
   const paint = (item: DrawItem) => {
     const rec = recorder();
-    if (land === 2) rec.sink.part = rec.sink.picture;
+    if (land === 2 || land === 4) rec.sink.part = rec.sink.picture;
     const sink = land === 8 ? { ...rec.sink, now: state.clock.tick } : rec.sink;
     expect(layItem(item, sink, undefined, false, state)).toBe(true);
     return rec;
@@ -92,6 +92,12 @@ it.each([
   expect(born.map(o => ({ x: o.x, y: o.y }))).toEqual(expect.arrayContaining(points));
   const height = (o: DrawItem) => {
     const { pictures, parts } = paint(o);
+    if (land === 4) {
+      expect(pictures).toHaveLength(1);
+      expect(pictures[0]!.frame).toMatch(/^field-la4\/enemy_la4_sand_wraith(_stride)?$/);
+      expect(parts.some(p => p.colour === 0x463970)).toBe(false);
+      return pictures[0]!.sy;
+    }
     if (land === 2) {
       const cuts = pictures.filter(p => p.frame === 'field-la2/enemy_la2_bramble_pod_fall');
       expect(cuts).toHaveLength(3);
