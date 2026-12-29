@@ -1,11 +1,16 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { CHEVRON, chevronStep, REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import { laneChevrons } from './chevrons';
 import type { Widths } from './paint';
 import { laneFrame, type Card, type Lay } from './shapes';
 
+const blade = 'field-la8/enemy_la8_the_dawn_archon';
+
 /** R3: the simulation already reverses the second chord. Never swap its ends again. */
-export function processionTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function processionTell(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths): boolean {
   if (card.kind !== 'lane' || it.form !== 'tell' || it.seen === 'spent') return false;
   const { len, turn, reach } = laneFrame(card);
   const ux = Math.cos(turn), uy = Math.sin(turn);
@@ -35,6 +40,28 @@ export function processionTell(it: WorldItem, card: Card, sink: WorldSink, n: Pa
       const along = start + j * pitch + offset;
       sink.add('box', card.x + ux * along, card.y + uy * along, depth, breadth, turn,
         colour, pass === 0 ? n.stripeStrength : 1);
+    }
+  }
+  // The top 44 pixels of the live blade, without its socket. Fit the three
+  // points in the core tail only; the bright front stays unbroken.
+  const art = sink.part && frameInfo(blade);
+  if (sink.part && art?.w === 189 && art.h === 320) {
+    const rider = sink.riderBox?.();
+    const unit = Math.min(tail / 44, span / 75);
+    const pad = Math.hypot(10, 22) * unit;
+    for (let j = 0; j < count; j++) {
+      const along = start + j * pitch + tail / 2;
+      for (let row = -1; row <= 1; row++) {
+        const across = row * span / 3;
+        const x = card.x + ux * along - uy * across;
+        const y = card.y + uy * along + ux * across;
+        if (rider && x + pad >= rider.x0 && x - pad <= rider.x1 &&
+            y + pad >= rider.y0 && y - pad <= rider.y1) continue;
+        if (cutting(sink, x, y, pad)) continue;
+        sink.part(blade, x, y, art.w * unit, art.h * unit, turn + Math.PI / 2,
+          0xffffff, 1, 176 / art.w, 22 / art.h, false,
+          x - 10 * unit, y - 22 * unit, x + 10 * unit, y + 22 * unit);
+      }
     }
   }
   // At release the stripes mark the exit, not where the blades emerge.
