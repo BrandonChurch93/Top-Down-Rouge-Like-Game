@@ -1,4 +1,9 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
+
+const marble = 'props-la8/small';
 
 export function splitInlay(sink: WorldSink, x: number, y: number, r: number): void {
   for (const side of [-1, 1]) {
@@ -10,7 +15,7 @@ export function splitInlay(sink: WorldSink, x: number, y: number, r: number): vo
 
 /** Giant Dawn Lancer G3. Only the buried bronze point and split inlay;
  * the impact pose carries the upright haft and the rider-facing silhouette. */
-export function breachLA8(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+export function breachLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number, y: number, r: number, t: number): void {
   if (!(r > 0 && t >= 0 && t < 1)) return;
   const ink = 0x000000, fade = Math.min(1, 4 * (1 - t));
   const out = t * (2 - t);
@@ -26,11 +31,21 @@ export function breachLA8(sink: WorldSink, x: number, y: number, r: number, t: n
   sink.add('box', x, collar, .215 * r, .05 * r, 0, 0xe2aa54, fade);
 
   // Broken blue-grey flags lift from the split, showing ivory facets.
+  const stone = sink.part && frameInfo(marble);
   const chip = (u: number, v: number, size: number): void => {
     const cx = x + u * r * (.39 + .61 * out);
     const cy = y + r * (v * out - .64 * t * (1 - t));
     const a = u * (1 + 3 * out), w = size * r;
     sink.add('box', cx, cy, w, w * .66, a, ink, fade);
+    // Just the chipped ivory cap above the gilt rim. The wall cutter
+    // trims primitives, not pictures, so keep each obstructed chip cuttable.
+    if (stone && stone.w === 70 && stone.h === 76 && sink.part && !cutting(sink, cx, cy, .6 * w)) {
+      const scale = .86 * w / 43;
+      sink.part(marble, cx, cy, stone.w * scale, stone.h * scale, a, 0xffffff, fade,
+        35.5 / stone.w, 13.5 / stone.h, false,
+        cx - 21.5 * scale, cy - 12.5 * scale, cx + 21.5 * scale, cy + 12.5 * scale);
+      return;
+    }
     sink.add('box', cx, cy, w * .76, w * .44, a, 0x909eb3, fade);
     sink.add('tri', cx, cy, w * .72, w * .42, a, 0xfff1d5, fade);
   };
