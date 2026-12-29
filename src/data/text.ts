@@ -700,6 +700,7 @@ export type TextKey =
   | "run.chest.collect"
   | "run.chest.gold"
   | "run.chest.not_now"
+  | "run.chest.not_now_gold"
   | "run.chest.not_now_helper"
   | "run.chest.overflow"
   | "run.chest.rank_change"
