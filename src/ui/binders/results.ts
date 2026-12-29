@@ -1848,7 +1848,9 @@ export const bind: Binder = (elements, ctx) => {
   bindEnded(elements, ctx);
   layPointedRules(elements);
   layPlainRules(elements);
-  if (ctx.screen === 'victory') hangStandard(elements, (ctx.ui as RunUiFacts).look);
+  if (ctx.screen === 'victory' || ctx.screen === 'defeat') {
+    hangStandard(elements, (ctx.ui as RunUiFacts).look, ctx.screen === 'victory' ? 'Victory' : 'Defeat');
+  }
   if (ctx.screen === 'defeat') dressFallen(elements, (ctx.ui as RunUiFacts).look);
 };
 
@@ -1886,22 +1888,26 @@ function dressFallen(elements: LayoutElement[], look: RunUiFacts['look']): void 
 
 // Keep the pole on the frame, left of both the crest and title, above the first stat.
 const bannerKind = kindOf('banners');
-function hangStandard(elements: LayoutElement[], look: RunUiFacts['look']): void {
+function hangStandard(elements: LayoutElement[], look: RunUiFacts['look'], result: 'Victory' | 'Defeat'): void {
   if (!bannerKind || !look) return;
   const worn = itemOf(look[bannerKind] ?? '');
   if (!worn || worn.tab !== 'banners' || worn.id === 'banner_default') return;
-  const panel = elements.find(el => el.part === PANEL)?.box;
-  const crest = named(elements, 'Victory panel head crest')?.box;
-  const title = named(elements, 'Victory panel head word')?.box;
+  const frame = elements.find(el => el.part === PANEL);
+  const panel = frame?.box;
+  const crest = named(elements, result + ' panel head crest')?.box;
+  const title = named(elements, result + ' panel head word')?.box;
   const stats = elements.find(el => el.part === 'plate.stat')?.box;
   if (!panel || !crest || !title || !stats) return;
   const inset = stats[X]! - panel[X]!;
   const space = Math.min(crest[X]!, title[X]!) - inset * 2;
-  const height = stats[Y]! - panel[Y]! - inset / 2;
+  // A boss defeat can put its health row between the heading and stats.
+  const room = stats[Y]! - panel[Y]! - inset / 2;
+  const height = result === 'Defeat' ? Math.min(room, title[Y]! + title[H]!) : room;
   if (space <= 0 || height <= 0) return;
   const width = Math.min(space, height * 0.85);
   elements.push({
-    name: 'Victory player standard', picture: composedPicture(worn.id), fit: 'contain',
+    name: result + ' player standard', picture: composedPicture(worn.id), fit: 'contain',
+    ...(frame?.opacity === undefined ? {} : { opacity: frame.opacity }),
     box: [stats[X]!, panel[Y]!, width, Math.min(height, width / 0.85)],
   });
 }

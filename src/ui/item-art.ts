@@ -169,7 +169,8 @@ export function artLaid(el: { name?: string; picture?: string; crop?: unknown; f
     return { address: `assets/bestiary/${enemy[1]}.webp`, fit: FIT_WHOLE };
   }
   if (enemy && (el.darken || el.name?.startsWith('unmet '))) return null;
-  if (el.name === 'Victory player standard' && el.picture?.startsWith(COMPOSED_AT + 'banner_') && el.picture.endsWith(KIND)) {
+  if ((el.name === 'Victory player standard' || el.name === 'Defeat player standard') &&
+      el.picture?.startsWith(COMPOSED_AT + 'banner_') && el.picture.endsWith(KIND)) {
     const id = el.picture.slice(COMPOSED_AT.length, -KIND.length);
     if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
   }
