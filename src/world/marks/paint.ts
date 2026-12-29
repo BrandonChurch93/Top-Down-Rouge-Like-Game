@@ -15,6 +15,7 @@ import { formationStep } from '../formation-step';
 import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
 import { CINDER_FALL } from './cinder-card';
+import { cinderTell } from './cinder-burst';
 import { cinderAsh, cinderFall } from './cinder-fall';
 import { comingRidge, packedRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
@@ -421,6 +422,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
   if (live && it?.rushLand && card.kind === 'lane') rush(it, sink);
   if (live && it?.card) eliteContact(it, card, sink);
+  if (!live && it?.form === 'tell' && it.card === 'Tri-Orb Barrage, Brimstone Warlock' &&
+      it.look === 'circle.Graze' && card.kind === 'round' && !card.hole) {
+    cinderTell(sink, card.x, card.y, card.r, it.flags & REDUCE_MOTION_BIT ? .5 : p);
+  }
   if (!live && it?.form === 'tell' && it.card === 'Chain-Snare Orbit, Huntsman of the Glade' &&
       card.kind === 'round' && card.hole > 0) {
     orbitTell(sink, card.x, card.y, card.hole, card.r, it.flags & REDUCE_MOTION_BIT ? 0 : p);
