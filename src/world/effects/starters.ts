@@ -145,18 +145,22 @@ export const SUNDER = {
 export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
-    const f = book(`${SUNDER_PART}/burst`);
+    const burst = book(`${SUNDER_PART}/burst`);
+    const name = burst ? `${SUNDER_PART}/burst` : 'fx-rings/burst';
+    const f = burst ?? book(name);
     if (!f) return;
     const u = clamp01(item.t);
     const left = 1 - clamp01((u - SUNDER.fadeFrom) / (1 - SUNDER.fadeFrom));
     const alpha = Math.min(1, left * left * settings(sink).brightness);
     if (alpha <= 0) return;
-    const k = item.size / radiusL;
-    const name = `${SUNDER_PART}/burst`;
+    // The resident starburst is cut to its rays, not the Sunder rim.
+    // Fit those tips to the live diameter while the dedicated sheet loads.
+    const width = burst ? f.wL * item.size / radiusL : 2 * item.size;
+    const height = burst ? f.hL * item.size / radiusL : 2 * item.size;
     const share = flareShare(sink);
-    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, paintUnder(alpha * SUNDER.body, alpha * SUNDER.glow, share), f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y, width, height, item.angle, WHITE, paintUnder(alpha * SUNDER.body, alpha * SUNDER.glow, share), f.ax, f.ay, false);
     // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
-    if (share > 0) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow * share, f.ax, f.ay, true);
+    if (share > 0) sink.picture(name, item.x, item.y, width, height, item.angle, WHITE, alpha * SUNDER.glow * share, f.ax, f.ay, true);
   };
 }
 
