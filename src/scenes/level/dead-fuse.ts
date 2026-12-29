@@ -28,6 +28,26 @@ import type { BehaviourAttackCard } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Hazard } from '../../sim/contract/index';
 import * as effectsOfTheWorld from '../../world/effects/index';
+import type { DrawItem } from './kinds';
+import type { Camera } from './model';
+
+/** Only delayed links carry the dead body's id. */
+export function siegeLink(h: Hazard): boolean {
+  return h.own['body'] === 'enemy_la1_siege_sapper' && isDeadFusePop(h);
+}
+
+/** The neutral spark, flash and smoke share one anchor. If only a cap of
+ * the blast reaches the screen, keep the near half of the art in that cap.
+ * Never pull an entirely offscreen pop into view. */
+export function fitSiegeLink(it: DrawItem, cam: Camera): void {
+  const x = Math.max(cam.x - cam.w / 2, Math.min(it.x, cam.x + cam.w / 2));
+  const y = Math.max(cam.y - cam.h / 2, Math.min(it.y, cam.y + cam.h / 2));
+  const cut = Math.hypot(x - it.x, y - it.y);
+  if (cut <= 0 || cut >= it.size) return;
+  it.x = x;
+  it.y = y;
+  it.size -= cut;
+}
 
 /** The kind and the two looks the pop is listed under (src/world/effects/deadfuse.ts, DEAD_FUSE_KIND, DEAD_FUSE_LOOKS). */
 export const DEAD_FUSE_KIND = 'burst';
