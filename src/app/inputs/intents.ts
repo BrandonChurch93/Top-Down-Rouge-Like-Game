@@ -824,6 +824,9 @@ export function tabbed(screen: string): boolean {
  * `]`, `LT`, `RT`), one row with two names, so where no plinth stands the row's press is the page. -1 is up.
  */
 export function pageStep(screen: string, controls: readonly ControlLike[], intent: Intent): 1 | -1 | 0 {
+  // Stable's mutation legend follows the last focusable row on phones.
+  // Page keys can reach it; the turn buttons still rotate the mount.
+  if (intent.kind === 'scroll' && screen === STABLE_SCREENS[0]) return intent.step;
   if (!Object.values(CODEX_TABS).includes(screen)) return 0;
   if (intent.kind === 'scroll') return intent.step;
   return intent.kind === 'turn' && !controls.some((c) => c.id === TURN.left || c.id === TURN.right) ? intent.step : 0;
