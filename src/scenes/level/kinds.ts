@@ -194,6 +194,7 @@ export interface DrawItem extends BossCues {
   glaivePose?: WorldItem['glaivePose'];
   flailRider?: WorldItem | undefined;
   flailOrbit?: number | undefined;
+  flailNear?: WorldItem['flailNear'];
   hatchetGrip?: { x: number; y: number } | undefined;
   hitAt: number | undefined;
   /**

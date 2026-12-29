@@ -16,6 +16,7 @@ import * as world from '../index';
 import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
 import { fist, paintedSlope } from './lance-cut';
+import { drawLinks, FLAIL_SOCKET } from './flail-links';
 import { beastMarks } from './beast-marks';
 import { FEATHERS, GRYPHON, gryphonCrown } from './gryphon-light';
 
@@ -1346,6 +1347,17 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // the whole safety, at the breath's least too; light added to a pale place can only whiten it, so the gold is
     // laid there as paint first, by the same frame; none of his own frames is dyed or changed).
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
+      if (at === seat && item.flailNear) {
+        const chain = frames('fx-flail/chain'), carry = frames('rider/knight-spiked_flail');
+        const hand = carry && flailHand(item, sink, carry);
+        if (chain && hand) {
+          const head = item.flailNear, comet = head.look === 'comet_flail';
+          const dx = head.x - hand.x, dy = head.y - hand.y;
+          const scale = head.size / settingNumber(comet ? 'f_comet_comet_radius_L' : 'w_flail_ball_radius_L');
+          drawLinks(sink, chain, hand.x, hand.y, dx, dy, Math.hypot(dx, dy), Math.atan2(dy, dx),
+            scale, 0, head.size * (comet ? 1 : FLAIL_SOCKET), 'inner');
+        }
+      }
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
       if (ownWings && holy >= RIG_WING.fromStage &&
