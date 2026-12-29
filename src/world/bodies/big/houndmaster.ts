@@ -6,6 +6,7 @@
 import type { Card } from '../../../sim/enemies/elites/index';
 import type { EliteBody } from './elite';
 import { lashChain } from '../../marks/lash-chain';
+import { eliteLA1 } from '../../marks/elite-la1';
 import { namedEliteBody } from './named';
 import type { PartName } from './plan';
 
@@ -29,8 +30,21 @@ const heldDetail: NonNullable<EliteBody['heldDetail']> = (sink, item, pose, fram
   const x = (u - frame.ax) * frame.wL * item.facing * scale;
   const y = (v - frame.ay) * frame.hL * (1 + pose.squash) * scale;
   const a = pose.tilt * item.facing, c = Math.cos(a), s = Math.sin(a);
+  const gx = item.x + x*c - y*s, gy = item.y + x*s + y*c;
+  const hit = item.lashReturn;
+  if (hit) {
+    if (!item.windPart || item.until === undefined || sink.now === undefined || sink.now < hit.at || sink.now >= item.until) return;
+    // The floor pass ends on contact. Reel the spent iron up to the
+    // painted hand, not down the rest of the lane through the hounds.
+    const t = (sink.now - hit.at) / (item.until - hit.at);
+    const dx = hit.x - gx, dy = hit.y - gy;
+    const px = hit.x - dx*t*t, py = hit.y - dy*t*t;
+    lashChain(sink, gx, gy, px, py, .55 * scale);
+    eliteLA1(sink, px, py, Math.atan2(dy, dx), .65 * scale, .55 * scale, t);
+    return;
+  }
   // Only the drop to the planted origin. The mark owns all travelling links.
-  lashChain(sink, item.x + x*c - y*s, item.y + x*s + y*c, item.x, item.y, .55 * scale);
+  lashChain(sink, gx, gy, item.x, item.y, .55 * scale);
 };
 
 /** His body of a part: the clips of its keys on the plan's times and his cards' (./named.ts). */

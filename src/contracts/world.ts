@@ -1126,6 +1126,10 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly flown?: number | undefined;
   /** Regular Venom Toad: its live glob's interpolated ground point during release. */
   readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
+  /** A landed Houndmaster collar returning to the fist. Never a live lane. */
+  readonly lashReturn?: { readonly x: number; readonly y: number; readonly at: number } | undefined;
+  /** Foreground copy: draw only the striking part, never the body. */
+  readonly windPart?: boolean;
   /**
    * kind shot (the lead's ct86 of Dec 10, 2026, 10:04 PM MT; the effects' painter's ask fx88 and his word
    * of 10:10 PM MT: "on kind `shot` the item says which missile it is"): the id of the data of the body

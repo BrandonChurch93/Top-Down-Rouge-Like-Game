@@ -323,6 +323,10 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
+    if (item.windPart && item.lashReturn) {
+      body.heldDetail?.(sink, item, pose, f, scale);
+      return;
+    }
     const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
     const alpha = pose.alpha * gone;
     const shadow = frames(SHADOW_FRAME);
