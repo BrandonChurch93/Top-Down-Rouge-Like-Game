@@ -59,8 +59,25 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
     return bend(.44, .95, 0, tell ? -.04*raise : .065*snap);
   if (card !== 'Rally, War Banner' && card !== 'Marching Rally, elite War Banner') return;
   switch (look) {
-    case 'enemy_la3_swamp_hag': // lantern arcs up, then drops
-      return bend(.32, .82, tell ? .065*Math.sin(2*Math.PI*t) : .05*snap, tell ? -.07*raise : .086*snap);
+    case 'enemy_la3_swamp_hag': {
+      if (!tell || item.form !== 'regular')
+        return bend(.32, .82, tell ? .065*Math.sin(2*Math.PI*t) : .05*snap, tell ? -.07*raise : .086*snap);
+      // EN15: lift the crook, then let the hanging cage describe one loop
+      // relative to it. The chalk variant carries its staff farther in.
+      const chalk = key.startsWith('field-la3-tough/');
+      const shaft = chalk ? .735 : .79, cage = chalk ? .77 : .83;
+      const turn = 2 * Math.PI * t;
+      const points = [];
+      for (const v of [0, .2, .32, .56, .78, 1]) {
+        for (const u of [0, .58, shaft, cage, 1]) {
+          const lift = u >= shaft && v <= .56 ? -.067 * raise : 0;
+          const swing = u >= cage && v >= .32 && v <= .56;
+          points.push({ u, v, du: swing ? .028 * Math.sin(turn) : 0,
+            dv: lift + (swing ? .023 * (Math.cos(turn) - 1) : 0) });
+        }
+      }
+      return { ...bend(.32, .82, .012 * Math.sin(turn), -.029 * raise), pins: { columns: 5, points } };
+    }
     case 'enemy_la5_runecarver': // pull the mallet back, drive it into the rune
       return bend(.24, .66, tell ? -.072*raise : .093*snap, tell ? -.026*raise : .045*snap);
     case 'enemy_la6_banner_of_ruin': // cloth above the fist whips back
