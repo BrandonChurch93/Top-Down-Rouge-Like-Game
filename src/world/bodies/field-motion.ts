@@ -5,6 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust as diveDust } from './dive-la7';
+import { sentinelLanding, sentinelRelease } from './dive-la8';
 import { lancerDust } from './ram-field';
 import { drakeLanding } from './dive-la6';
 import { wyvernDrop } from './dive-la5';
@@ -175,6 +176,7 @@ function striking(state: string | undefined): boolean {
 }
 
 function releasing(item: WorldItem, state: string | undefined, since: number | undefined, at: number): boolean {
+  if (sentinelLanding(item)) return false;
   // Keep the planted fork for R1, including a lethal flank hit during the stop.
   if (marchRecovery(item, state) && since !== undefined && item.until !== undefined)
     return at >= since && at - since < (item.until - since) / 3;
@@ -650,8 +652,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // W4's rise owns the shoulders, not the feet. Use the chase clock for
   // the paw cut so it keeps its phase when the summoning strike ends.
+  const takeoff = regular && canAct && !quiet && item.state === 'recover' && sentinelLanding(item) && duration > 0
+    ? sentinelRelease(phase) : undefined;
+  if (takeoff) lift = takeoff.lift;
   const stroke = flight?.cycle ?? cycle ?? lastStroke ?? (item.huntStride ? paceCycle(item, now) : undefined);
-  if (!arrival && stroke !== undefined && stroke < .5) {
+  if (!arrival && (takeoff?.folded || (stroke !== undefined && stroke < .5))) {
     const next = key + '_stride';
     const cut = frameInfo(next);
     if (cut && cut.w > 0 && cut.h > 0) key = next;
@@ -856,6 +861,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // no attack, targeting, flinch or live outline is restored.
     : (active || titheExit(item) || chariotExit(item) || (hobGate(item) && !!(item.flags & FLAG.leaving))) && canAct && !(orbit && !flight)
     ? pace ?? (approach ? undefined : fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite)) : undefined;
+  if (takeoff) bend = takeoff.bend(h);
   if (hitAge >= 0 && (free || bossBody)) {
     const duration = bossBody ? s.flinch : gaitOf(item.look, elite).hitTicks;
     if (hitAge < duration) {

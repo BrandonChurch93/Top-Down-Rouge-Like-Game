@@ -8,6 +8,36 @@ const dive = 'Dive, Flier';
 const sentinel = 'enemy_la8_winged_sentinel';
 const smooth = (t: number) => t*t*(3-2*t);
 
+export function sentinelLanding(item: WorldItem): boolean {
+  return item.look === sentinel && item.form === 'regular' && item.card === dive;
+}
+
+// R1 holds the folded fan on the marble. R2 opens it in place; only
+// R3 lifts the painting back to orbit height, leaving the shadow behind.
+export function sentinelRelease(phase: number) {
+  const kick = smooth(Math.max(0, 3*phase - 2));
+  return { folded: phase < 1/3 || (kick > .26 && kick < .9), lift: .16*kick,
+    bend: (h: number) => releaseWings(phase, h) };
+}
+
+// The two 192×129 fans hinge outside the shoulders. Keep the centre
+// column rigid so the spear doesn't swing through the expired disk.
+function releaseWings(phase: number, h: number): PictureBend {
+  const rise = smooth(Math.min(1, Math.max(0, 3*phase - 1)));
+  const sweep = Math.sin(Math.PI * Math.max(0, 3*phase - 2));
+  const fold = .14*(1-rise) + .18*sweep;
+  const points = [];
+  for (const y of [0, 38, 76, 129]) {
+    for (const x of [0, 45, 76, 117, 148, 192]) {
+      const span = x < 76 ? x - 76 : x > 117 ? x - 117 : 0;
+      const weight = y === 129 ? 0 : fold * span/76;
+      points.push({ u: x/192, v: y/129, du: -.46*weight, dv: Math.abs(weight) });
+    }
+  }
+  return { from: -.12*h, to: -.72*h, dx: 0, dy: .105*h*(1-rise),
+    pins: { columns: 6, points } };
+}
+
 /** Move the Sentinel's painted wing roots, not the simulation's travelling shadow. */
 export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
