@@ -11,7 +11,9 @@ import { holdStillKept } from '../../sim/boss/bombardier-la1';
 import { CROSSFIRE_KEY, rimsOf } from '../../sim/boss/bombardier-la6';
 import { CRACKED_STEP_PLATES_KEY, platesOwn } from '../../sim/boss/breaker-la6';
 import { trampleOwn, TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
-import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
+import { SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
+import { sandPlungeOf } from '../../world/burrow-wake';
+import { ticksOf } from '../../sim/contract/ticks';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { warlordOwn } from '../../sim/boss/warlord';
 import { crewOwn } from '../../sim/boss/warlord-la5';
@@ -344,13 +346,25 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
   }
   if (fight.own[SAND_PLUNGE_COLLAPSE_KEY] !== undefined) {
     const role = runnerOwn(fight), beat = role.inter;
-    if (beat?.name === SAND_PLUNGE_COLLAPSE && beat.part === 'tell') {
+    const plunge = sandPlungeOf(state);
+    if (plunge === 'dig' && beat) {
       for (const shape of beat.neutral) {
         if (shape.kind !== 'circle') continue;
         const it = add('warning', 0, shape.x, shape.y, shape.r);
         it.look = 'burrow';
         it.shape = shape.kind;
         it.t = progress(now, role);
+        it.flags = flags;
+      }
+    } else if (plunge === 'collapse' && now - role.from < ticksOf(.32)) {
+      // The counter spends the neutral circle immediately. Fold its sand
+      // into the stationary claws, never into the escaping ridge.
+      const body = enemyById(state, fight.enemyId);
+      if (body && !body.gone) {
+        const it = add('warning', 0, body.pos.x, body.pos.y, settingNumber('goldthief.burrow_ring_L'));
+        it.look = 'burrow';
+        it.sandPlunge = plunge;
+        it.t = (now - role.from) / ticksOf(.32);
         it.flags = flags;
       }
     }

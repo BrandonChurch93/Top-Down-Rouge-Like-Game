@@ -64,6 +64,20 @@ export function vulnerableLA4(item: WorldItem, sink: WorldSink, key: string,
       break;
     case 'enemy_la4_gold_thief_on_a_sand_strider':
       if (state !== 'beat' && state !== 'opening') return;
+      if (item.sandPlunge === 'collapse') {
+        // Both cuts face right. Keep the saddle planted while the hind
+        // foot lashes back and the beak stays buried until pickup.
+        const points = [];
+        const kick = (.5 + .5 * Math.cos(3*t)) ** 2;
+        for (const v of [0, .4, .65, .82, 1]) {
+          for (const u of [0, .22, .4, .6, .8, 1]) {
+            const heel = u >= .22 && u <= .4 && v > .65 ? (v - .65) * kick : 0;
+            const jam = Math.max(0, u - .6) * (.52 + .12 * recoil);
+            points.push({ u, v, du: -.22 * heel * (1-up), dv: (jam - .45 * heel) * (1-up) });
+          }
+        }
+        return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+      }
       // Pull the rider back through the saddle while the foreclaws hold.
       from = .16; to = .65;
       x = .12 * recoil - .052 * breath - .11 * up;

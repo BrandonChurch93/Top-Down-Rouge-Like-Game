@@ -66,7 +66,7 @@ export interface BossCues {
   huntHand?: 'held' | 'interrupt' | undefined;
   /** Bearing to the wolf currently taking the Thane's order, not the rider. */
   huntAim?: number | undefined;
-  sandPlunge?: 'dig' | 'breach' | undefined;
+  sandPlunge?: 'dig' | 'collapse' | 'breach' | undefined;
   platformCrew?: CrewPose | undefined;
   /** Locked platform javelin bearings in the Bull's rail order, not the rider's current bearing. */
   platformLines?: readonly number[] | undefined;
