@@ -7,6 +7,59 @@ import { steerTo } from '../sim/boss/can-do-ride';
 import { StandRider } from '../sim/integration/bed';
 import { inPart, recorder } from './marks/raster';
 
+it('rounds the north crossbar, then spends all three gutters on one hit until the drain', () => {
+  const level = 'LA3.10';
+  const sim = createSim({ ...firstRideStart(), level, firstRun: false }, 1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  const scene = new SceneModel();
+  state.due.bossWarning = ctx.data.level(level).fights.length - 1;
+  const hits: string[] = [];
+  const ride = (x: number, y: number) => {
+    const r = state.rider.pos;
+    const events = sim.step(steerTo(x - r.x, y - r.y)).events;
+    scene.tick(state, events);
+    for (const e of events) if (e.type === 'riderHit') hits.push(e.attack);
+  };
+  for (let i = 0; i < 650; i++) {
+    const fight = state.boss;
+    if (fight?.stage === 'fight') {
+      const own = lordOwn(fight);
+      if (own.card === 'B6') break;
+      if (own.phase === 3) { ride(2.7, -5); continue; }
+      if (own.step === 'tell') modules.enemies.damage(state, ctx, {
+        enemyId: fight.enemyId, amount: 1e6, weapon: 'greatsword', crit: false,
+      });
+    }
+    ride(0, 0);
+  }
+  const arm = state.hazards.find(h => h.card === 'B6' && h.own['part'] === 'forth')!;
+  const { liveAt, endAt } = arm;
+  const rows = () => scene.list(state, 1).filter(i => i.basinArm && !i.edges && !i.line && i.kind === 'hazard');
+  while (state.clock.tick < liveAt + 20) ride(4.2, -5.4);
+  expect(hits).toEqual([]);
+  const check = (spent: boolean) => {
+    const arms = rows();
+    expect(arms).toHaveLength(3);
+    for (const row of arms) {
+      const { sink, parts } = recorder(1 / 64, state.clock.tick);
+      hazard(row, sink);
+      expect(parts.length).toBeGreaterThan(0);
+      const x = (row.x + row.x2) / 2, y = (row.y + row.y2) / 2;
+      expect(parts.some(p => inPart(p, x, y))).toBe(!spent);
+      if (spent) expect(row.seen).toBe('spent');
+    }
+  };
+  check(false);
+  while (state.clock.tick < endAt && !hits.length) ride(2, -5);
+  expect(hits).toEqual(['Empty Basin']);
+  check(true);
+  while (state.clock.tick < endAt - 1) ride(0, -5);
+  check(true);
+  ride(0, -5);
+  expect(rows()).toEqual([]);
+  expect(hits).toEqual(['Empty Basin']);
+});
+
 it('rides off Empty Basin and through both painted Toll beats before finishing the Baron', () => {
   const level = 'LA3.10';
   const sim = createSim({ ...firstRideStart(), level, firstRun: false }, 20261204, 'computer', buildModules());

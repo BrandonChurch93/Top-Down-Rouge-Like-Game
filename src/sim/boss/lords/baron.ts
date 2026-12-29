@@ -417,6 +417,9 @@ function emptyBasin(code: string, heading: string): LordCard {
         // they are the one crossbar of l.274 and no more.
         layLane(c, this, 'boltLine', along(end, across, -back), across, back, barWide, strikeAt, of).own['part'] = 'back';
         layLane(c, this, 'boltLine', end, across, forth, barWide, strikeAt, of).own['part'] = 'forth';
+        // A hit anywhere spends the whole T. Keep the three empty outlines
+        // together until the gutter arms drain, not just the struck arm.
+        for (const h of laid(c)) seenToItsEnd(h);
         if (answerable(c, this)) break;
       }
       return of;
