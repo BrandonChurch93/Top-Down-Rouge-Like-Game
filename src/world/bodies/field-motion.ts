@@ -5,6 +5,7 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust as diveDust } from './dive-la7';
+import { lancerDust } from './ram-field';
 import { drakeLanding } from './dive-la6';
 import { owlLanding } from './dive-la2';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
@@ -182,6 +183,8 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   if (item.card === 'Double Break, elite Burrower' && item.look === 'enemy_la2_root_creeper') return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
+  // The couched point only leads a live Ram; brake on the planted cut.
+  if (item.look === 'enemy_la8_dawn_lancer' && item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') return false;
   // The Marshal can turn toward a rider behind him on recovery. Both
   // attacks already held the strike through the last live row or cone.
   if (item.look === 'enemy_la6_marshal_of_ruin' && (item.card === 'W4' || item.card === 'W3')) return false;
@@ -782,6 +785,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (regular && item.look === 'enemy_la2_night_owlkin') owlLanding(item, sink, elapsed, duration);
+  if (regular && !quiet && item.look === 'enemy_la8_dawn_lancer' && duration > 0 && elapsed >= 0)
+    lancerDust(item, sink, phase);
   if (active && item.form === 'regular' && item.look === 'enemy_la6_ash_drake')
     drakeLanding(item, sink, elapsed, duration);
   // A hit can spend the landing disk before paint. Both fliers share the
