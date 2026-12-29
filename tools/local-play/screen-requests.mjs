@@ -1,6 +1,6 @@
 // One promise per emitted screen chunk, not per pose. The two bar maps,
 // for example, both select exports from the very same script.
-export function screenRequests() {
+export function screenRequests(onFailure = () => {}) {
   const chunks = new Map();
   return (name, reload) => {
     if (chunks.has(name)) return chunks.get(name);
@@ -31,6 +31,9 @@ export function screenRequests() {
         globalThis.removeEventListener?.('offline', lost);
       }).catch(error => {
         held = undefined;
+        // A replacement URL still points to the old build. Check the entry
+        // independently; do not hold up Back / Try Again on that request.
+        onFailure();
         throw error;
       });
       return held;
