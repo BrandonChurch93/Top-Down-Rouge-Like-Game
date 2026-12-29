@@ -35,6 +35,10 @@ it('rebuilds the Mortarman lob while a shell bursts under the next falling shell
     const impact = blasts.find(b => b.attack === 'lob' && b.lit && state.clock.tick === b.liveAt + 2);
     const falling = blasts.find(b => b.attack === 'lob' && !b.lit);
     if (!impact || !falling) continue;
+    // The first shell landed on the rider. Its spent hazard cannot be
+    // used to drive the remaining ice, or to stand in for the next lob.
+    expect(state.hazards.some(h => h.id === impact.id)).toBe(false);
+    expect(state.hazards.some(h => h.id === falling.id && h.phase === 'tell')).toBe(true);
     const replay = resumeSim(structuredClone(state), buildModules());
     const rebuilt = new SceneModel();
     rebuilt.tick(replay.state, []);
@@ -43,10 +47,15 @@ it('rebuilds the Mortarman lob while a shell bursts under the next falling shell
       .map(({ id, look, form, t, x, y, x2, y2, size, stateSince, until }) =>
         ({ id, look, form, t, x, y, x2, y2, size, stateSince, until }));
     expect(items(rebuilt,replay.state)).toEqual(items(scene,state));
-    const burst = rebuilt.list(replay.state, 0).find(p => p.look === 'keg_blast' && p.id === impact.id)!;
-    const rec = recorder();
-    expect(layItem(burst, rec.sink, undefined, false, replay.state)).toBe(true);
-    expect(rec.pictures.some(p => p.frame === 'body-ice/chunk')).toBe(true);
+    function ice(model: SceneModel, s: typeof state, id: number) {
+      const burst = model.list(s, 0).find(p => p.look === 'keg_blast' && p.id === id);
+      if (!burst) return false;
+      const rec = recorder();
+      expect(layItem(burst, rec.sink, undefined, false, s)).toBe(true);
+      return rec.pictures.some(p => p.frame === 'body-ice/chunk');
+    }
+    expect(ice(scene, state, impact.id)).toBe(true);
+    expect(ice(rebuilt, replay.state, impact.id)).toBe(true);
     const spikes = () => replay.state.field.barriers?.filter(b => b.what === 'cluster') ?? [];
     for (let tick = state.clock.tick + 1; tick <= falling.endAt; tick++) {
       const live = sim.step(), resumed = replay.step();
@@ -56,6 +65,8 @@ it('rebuilds the Mortarman lob while a shell bursts under the next falling shell
       expect(replay.state.rider.hp).toBe(state.rider.hp);
       expect(replay.state.rider.safetyUntil).toBe(state.rider.safetyUntil);
       expect(items(rebuilt, replay.state)).toEqual(items(scene, state));
+      expect(ice(scene, state, impact.id)).toBe(tick < impact.endAt);
+      expect(ice(rebuilt, replay.state, falling.id)).toBe(tick >= falling.liveAt && tick < falling.endAt);
       expect(spikes()).toHaveLength(Number(tick >= impact.endAt) + Number(tick >= falling.endAt));
     }
     expect(spikes()[1]!.shape).toMatchObject({ x: falling.x, y: falling.y });
