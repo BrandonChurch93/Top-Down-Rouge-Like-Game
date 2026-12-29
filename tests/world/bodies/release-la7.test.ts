@@ -1,11 +1,41 @@
 import { expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
 import { bombardierOwn } from '../../../src/sim/boss/bombardier';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { releaseBendLA7 } from '../../../src/world/bodies/release-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { bossFixture, enter, rideTo, tick, until } from '../../sim/boss/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('banks the Dread Moth and its wing sweep with the second Cross Swoop until the open perch', () => {
+  const f = bossFixture({ level: 'LA7.9' });
+  const e = enter(f, 1), boss = f.state.boss!, scene = new SceneModel();
+  const role = skylordOwn(boss);
+  until(f, () => boss.pose === 'strike' && e.act?.card === 'S3', 'rookery call');
+  until(f, () => boss.pose === 'strike' && e.act?.card === 'S1', 'return swoop');
+  rideTo(f, { x: boss.ring!.x, y: boss.ring!.y - 2 });
+  const draw = () => {
+    scene.tick(f.state, []);
+    return scene.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === e.id)!;
+  };
+  until(f, () => role.dive === 1 && boss.pose === 'strike', 'first pass');
+  const first = draw().facing;
+  until(f, () => role.dive === 2 && boss.pose === 'strike', 'second pass');
+  const { x0, y0, x1, y1 } = role.lane;
+  expect(Math.sign(x1 - x0)).toBe(-first);
+  expect(draw().facing).toBe(-first);
+  tick(f);
+  const body = draw();
+  const bend = releaseBendLA7(body, recorder(0, f.state.clock.tick).sink,
+    'field-la7-dread/' + e.body + '_strike', 0, 0, body.facing, 1, 0)!;
+  expect(Math.sign(bend.dx)).toBe(Math.sign(x1 - x0));
+  expect(body.angle).toBeCloseTo(Math.atan2(y1 - y0, x1 - x0));
+  until(f, () => boss.pose === 'perch', 'landing');
+  expect(draw().flags & FLAG.open).toBeTruthy();
+  expect(e.targetable).toBe(true);
+});
 
 function fight(role: string) {
   for (const level of levels.find(l => l.number === 7)!.levels) {
