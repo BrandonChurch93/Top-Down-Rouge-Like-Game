@@ -36,7 +36,7 @@
 //   card lets no helper begin an attack (SkylordSeams.quiet; `hush`), on nobody else and at no other time.
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, enemyById, wholeOf } from '../contract/index';
+import { addHazard, enemyById, firstHit, wholeOf } from '../contract/index';
 import type { BarrierWhat, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayChain, sayKeyedBeat, sayMoment } from './beats';
@@ -979,7 +979,16 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     if (d.roll) {
       const u = unitOf(aim);
       const lies = own.blocks.filter((b) => b.until > landsAt);
-      const far = rollLength(fight.ring!, lies, rider, u, d.roll.lenL, d.blockR);
+      let far = rollLength(fight.ring!, lies, rider, u, d.roll.lenL, d.blockR);
+      // The Roc flies over sand crests; the grounded drum does not. Clip
+      // before the way-out check, but ignore crests gone by rim contact.
+      for (const ridge of state.field.barriers ?? []) {
+        if (ridge.what !== 'ridge' || ridge.until <= landsAt) continue;
+        const hit = firstHit([ridge], rider.x, rider.y, rider.x + u.x * far, rider.y + u.y * far, d.blockR);
+        if (!hit) continue;
+        const reach = far * hit.t;
+        if (landsAt + ctx.ticks(d.roll.s * reach / d.roll.lenL) < ridge.until) far = reach;
+      }
       if (far > 0) way = { x0: rider.x + 0, y0: rider.y + 0, x1: rider.x + u.x * far + 0, y1: rider.y + u.y * far + 0, length: far };
     }
     // The drum's lane as it is told and checked: the card's rectangle (role.ts, laneTold), inside the card's two ends.

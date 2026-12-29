@@ -11,6 +11,8 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossCards, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { Vec } from '../../../src/sim/contract/index';
+import { raiseBarrier } from '../../../src/sim/field/barriers';
+import { ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { boxOfLane, cardLane, hazardById, rawOfClass, reachAlong, rideTo, roleFixture, sameLaneBox, tick, ticks, until } from './role-helpers';
@@ -37,6 +39,26 @@ const TIME = 'greatroc.roll_s';
 const WIDE = 'greatroc.roll_width_L';
 const S2 = kitCard('S2').name;
 const marks = (f: F) => f.state.hazards.filter((h) => h.attack === S2);
+
+it.each([true, false])('locks the Roc drum against a sand ridge only if still standing at contact (%s)', standing => {
+  const f = fixture();
+  const mid = f.fight.ring!, u = toward(f, mid);
+  const { across, thick, solid } = ridgeMeasures();
+  const half = (across - thick) / 2, distance = 2.7;
+  raiseBarrier(f.state, f.ctx, {
+    what: 'ridge', owner: 'enemies', stopsShots: true, until: f.state.clock.tick + f.ctx.ticks(standing ? solid : .5),
+    shape: { kind: 'capsule', x: mid.x + u.x * distance, y: mid.y + u.y * distance,
+      hx: -half * u.y, hy: half * u.x, r: thick / 2 },
+  });
+  const { o, lane } = locked(f, mid);
+  const length = standing ? distance - thick / 2 - f.kit.drop.blockR : n(f, LEN);
+  const end = { x: mid.x + u.x * length, y: mid.y + u.y * length };
+  expect(lane!.mark?.shape).toEqual(lane!.shape);
+  expect(sameLaneBox(lane!.shape, { kind: 'capsule', x0: mid.x, y0: mid.y, x1: end.x, y1: end.y, r: n(f, WIDE) / 2 })).toBe(true);
+  expect(lane!.endAt - lane!.liveAt).toBe(f.ctx.ticks(n(f, TIME) * length / n(f, LEN)));
+  until(f, () => o.blocks.length === 1, 'drum stops');
+  expect(far(o.blocks[0]!, end)).toBeCloseTo(0);
+});
 
 /** The rider at a place, the Skylord's first Block Drop locked on him: the ring's hazard and the lane's. */
 function locked(f: F, rider: Vec) {
