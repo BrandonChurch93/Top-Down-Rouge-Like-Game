@@ -6,6 +6,7 @@
 // Evolved (Pestilence): a cursed foe that dies bursts into a new curse of the row's share of the damage,
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
+import { atan2 } from '../../core/math';
 import type { Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 import {
   addRot, aimable, animScale, beat, bossSteps, cycle, flash, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
@@ -76,7 +77,7 @@ function thread(f: Fire, n: number, from: Vec, to: Vec): void {
 }
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
-function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
+function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[], arrowWay?: number): void {
   t.taken.push(e.id);
   t.last = e.id;
   t.x = e.pos.x;
@@ -84,7 +85,7 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   const before = bossSteps(e);
   // For a guard: a curse, a direct hit with no place on the ground, on its first strike and on its jumps: it
   // passes (the lead's pick of Dec 2, 2026, 10:47 PM MT).
-  const result = hit(f, e, t.damage, { gain: t.gain, local: t.share, from: null });
+  const result = hit(f, e, t.damage, { gain: t.gain, local: t.share, from: null, arrowWay });
   t.amount = result.amount;
   addRot(f, e, t.rotS);
   if (!rowHas(f, 'pestilence_share')) return;
@@ -128,8 +129,12 @@ function advance(f: Fire, t: Thread, marks: Mark[], n: number): void {
     const opening = t.pest ? t.left === 1 + row(f, 'pest_jumps') : t.last < 0;
     if (!opening) beat(f, 'jump', next.pos);
     // A cast's first strike leaves the knight; a jump, and a burst's first strike, the body last hit.
-    thread(f, n, t.last < 0 && !t.pest ? f.state.rider.pos : from, next.pos);
-    strike(f, t, next, marks);
+    const first = t.last < 0 && !t.pest;
+    thread(f, n, first ? f.state.rider.pos : from, next.pos);
+    // Use the painted jump before strike replaces the previous target.
+    // The opening cast and coincident endpoints have no new bearing.
+    const dx = next.pos.x - from.x, dy = next.pos.y - from.y;
+    strike(f, t, next, marks, !first && (dx || dy) ? atan2(dy, dx) : undefined);
     t.left -= 1;
     t.nextAt = f.now + gap;
     return;
