@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../src/scenes/level/model';
+import { asWorldItem } from '../../src/scenes/level/kinds';
 import { kitCardNumber } from '../../src/data/index';
 import { addHazard } from '../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../src/sim/boss/marksman';
@@ -9,6 +10,33 @@ import { field } from '../../src/sim/field/index';
 import { courtierArches, courtierArchesOf } from '../../src/world/courtier-arches';
 import { rideTo, roleFixture, tick, ticks, until } from '../sim/boss/role-helpers';
 import { item, recorder } from './marks/raster';
+import { ANY, register, unregister } from '../../src/world/index';
+
+it('keeps the accepted landing print above the Courtier without lifting the vine arch', () => {
+  const { f, read } = standing(false);
+  const row = read()!;
+  register('warning', row.look, ANY, courtierArches);
+  try {
+    const scene = new SceneModel();
+    const items = scene.list(f.state, 1);
+    const boss = items.findIndex(i => i.kind === 'enemy' && i.id === f.body.id);
+    const ground = items.findIndex(i => i.look === row.look && !i.form);
+    const print = items.findIndex(i => i.look === row.look && i.form === 'hoof');
+    expect(ground).toBeGreaterThanOrEqual(0);
+    expect(ground).toBeLessThan(boss);
+    expect(print).toBeGreaterThan(boss);
+    expect(print).toBeLessThan(items.findIndex(i => i.kind === 'rider' && !i.form));
+    const { sink, parts } = recorder();
+    courtierArches(asWorldItem(items[print]!), sink);
+    const exit = row.path[0]!;
+    expect(parts.length).toBeGreaterThan(0);
+    expect(parts.every(p => Math.hypot(p.x - exit.x, p.y - exit.y) < row.size)).toBe(true);
+    f.state.field.bounds = { x0: row.x-.75, x1: row.x+.75, y0: row.y-.75, y1: row.y+.75 };
+    expect(scene.list(f.state, 1).some(i => i.look === row.look && i.form === 'hoof')).toBe(false);
+  } finally {
+    unregister('warning', row.look, ANY);
+  }
+});
 
 function standing(strong: boolean) {
   const f = roleFixture(frame => marksman(frame, [followHerThrough()]), 'Marksman', strong, 7);

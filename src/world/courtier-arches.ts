@@ -60,6 +60,18 @@ export const courtierArches: WorldPainter = (it, sink) => {
       sink.add('box', (x+u)/2, (y+v)/2, length+w*.38, w, a, edge ? INK : colour, alpha);
     }
   };
+  if (it.form === 'hoof') {
+    // Before entry this follows the Courtier; in transit it is the fixed
+    // destination of the accepted carry. Never invent a blocked landing.
+    if (!hoof || wilt) return;
+    const a = Math.atan2(it.y2-it.y, it.x2-it.x);
+    for (let i = -5; i < 5; i++) {
+      const u = a + i*Math.PI/7, v = u + Math.PI/7;
+      stroke(hoof.x+.34*r*Math.cos(u), hoof.y+.34*r*Math.sin(u),
+        hoof.x+.34*r*Math.cos(v), hoof.y+.34*r*Math.sin(v), .105*r, SILVER);
+    }
+    return;
+  }
   if (open || it.state === 'passes') {
     // A single slack thread, not a hazard lane or a promise of arrival here.
     let x = it.x, y = it.y-r;
@@ -108,16 +120,6 @@ export const courtierArches: WorldPainter = (it, sink) => {
         }
         u = px; v = py;
       }
-    }
-  }
-  // The landing print follows the Courtier until entry. In transit the
-  // simulation returns the fixed destination of the accepted carry instead.
-  if (hoof && !wilt) {
-    const a = Math.atan2(it.y2-it.y, it.x2-it.x);
-    for (let i = -5; i < 5; i++) {
-      const u = a + i*Math.PI/7, v = u + Math.PI/7;
-      stroke(hoof.x+.34*r*Math.cos(u), hoof.y+.34*r*Math.sin(u),
-        hoof.x+.34*r*Math.cos(v), hoof.y+.34*r*Math.sin(v), .105*r, SILVER);
     }
   }
 };
