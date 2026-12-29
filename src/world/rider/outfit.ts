@@ -8,6 +8,7 @@ import { embroider, ridingFabric } from './riding-cloth';
 import { loadPlate, mountedKnight, seatPlate } from './plates';
 import { marshalCape } from './marshal-cape';
 import { swordSheaths } from './sword-sheaths';
+import { wingedCape } from './winged-cape';
 
 // Catalogue materials (KN1, CO1–4, CO8–13). The stock plate and crimson cloth
 // are already painted. Unknown or unworn choices leave their pixels alone.
@@ -159,8 +160,10 @@ export class RiderOutfit {
     const metal = mounted || falling;
     const palette = accent ? this.plate : metal ? this.dye ?? this.plate : undefined;
     const fabric = name.startsWith('mount-destrier/horse-') || name.startsWith('ride-mount_') ? this.fabric : undefined;
-    const marshal = name.startsWith('rider/cape-') && this.plate === armour.armour_crowned_marshal;
-    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !marshal) return original;
+    const cape = name.startsWith('rider/cape-') && (
+      this.plate === armour.armour_crowned_marshal ? marshalCape :
+      this.plate === armour.armour_winged_helm ? wingedCape : undefined);
+    if (!drop && !palette && !fabric && !feather && !split && !hoodEdge && !cape) return original;
     const cached = this.copies.get(name);
     const dropped = !!drop?.image.naturalWidth && drop.image.complete;
     if (cached?.original === original && cached.fitted === !!helmet && cached.dropped === dropped) return cached.dressed;
@@ -184,7 +187,7 @@ export class RiderOutfit {
       else if (palette) finishMetal(image, palette, mounted, this.dye && this.plate);
       ctx.putImageData(image, 0, 0);
     }
-    if (marshal) marshalCape(ctx, name);
+    if (cape) cape(ctx, name);
     if (helmet) seatPlate(ctx, sourceKey, helmet);
     if (mounted && helmet && this.plate === armour.armour_crown_of_swords) swordSheaths(ctx, helmet.image);
     if (drop) dropStarter(ctx, name, drop);
