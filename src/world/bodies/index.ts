@@ -3,6 +3,7 @@
 // the line stands only while that pack's textures stand, so a body whose sheet is not loaded keeps the scene's
 // stand-in, and every body not named here stays a stand-in and still flags itself.
 import * as world from '../index';
+import { frameInfo } from '../sheets/pack';
 import { poseAt } from './clip';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { FROZEN_ITEM, THAWED_ITEM, frozenMarkOf, thawMarkOf } from './ice';
@@ -131,6 +132,22 @@ export interface BodyLine {
  * where it stands: with no such file this is an empty list and the build is the same.
  */
 const BIG = import.meta.glob<{ BODIES?: readonly BodyLine[] }>('./big/index.ts', { eager: true });
+
+const keepElites = new Map<string, WorldPainter>();
+/** An aborted elite group has no registered line. Only offer its own
+ * painter while the same Keep enemy's regular atlas is actually here. */
+export function keepEliteFallback(look: string): WorldPainter | null {
+  const elite = PAINTED.find(b => b.pack === 'la1' && b.id === look && b.elite);
+  if (!elite) return null;
+  const plain = PAINTED.find(b => b.id === look && b.forms.includes('regular'));
+  if (!plain || !frameInfo(plain.part + '/idle-1')) return null;
+  let paint = keepElites.get(look);
+  if (!paint) {
+    paint = regularPainter(regularBody(look, elite.part, true), frameInfo);
+    keepElites.set(look, paint);
+  }
+  return paint;
+}
 
 /** Every further picture of the painted bodies: the body, the form, the picture's number in its entry and its part. */
 export function furtherPictures(): { id: string; form: string; picture: number; part: string }[] {

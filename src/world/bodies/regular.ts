@@ -246,6 +246,9 @@ export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: re
  */
 export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
+  const plain = body.elite && body.part.startsWith('body-la1-') && body.part.endsWith('-elite')
+    ? body.part.slice(0, -'-elite'.length) : undefined;
+  const plainScale = plain ? body.drawnL / drawnLengthL(bodyOfPlan(body.id).drawnClass) : 1;
   // Which plain frame a flash frame of this body is the shape of, where the draw can make it (flash.ts,
   // flashFrom; null: a layer whose flash stays stored): asked once a frame's name, kept for the painter.
   const made = new Map<string, string | null>();
@@ -309,10 +312,20 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // part's own death is mostly shorter, and by its end its last key has gone to nothing (clip.ts, keyPose), so
     // each later draw laid a shadow, a key and an edge nobody saw. Told by the clip's own end, not by an opacity.
     if (item.deadAt !== undefined && pose.clip === 'death' && pose.t >= body.clips.death.ticks) return;
-    const key = frameOf(pose);
-    const f = frames(`${body.part}/${key}`);
+    let part = body.part, key = frameOf(pose);
+    let f = frames(`${part}/${key}`);
+    if (!f && plain) {
+      // Keep the elite clock and rim. A shorter regular clip holds its
+      // last matching pose rather than dropping the body on release.
+      part = plain;
+      for (let i = pose.key; i >= 0 && !f; i--) {
+        key = frameOf({ ...pose, key: i });
+        f = frames(`${part}/${key}`);
+      }
+    }
     if (!f) return;
-    const scale = radiusL > 0 && item.size > 0 ? item.size / radiusL : 1;
+    const groundScale = radiusL > 0 && item.size > 0 ? item.size / radiusL : 1;
+    const scale = part === plain ? groundScale * plainScale : groundScale;
     // THE BAKED EDGE (FrameFacts.baked): the key holds its dark edge, so the body is ONE picture, and no `edge-`
     // frame is laid even where a book should hold one.
     const baked = f.baked === true;
@@ -331,7 +344,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       // (a body whose flight is not its own length high says its share of it: Pose.high, a sweep's bird)
       const high = pose.high !== undefined ? Math.min(1, Math.max(0, pose.high)) : pose.lift === undefined ? 0 : Math.min(1, Math.max(0, pose.lift));
       const strength = look.shadowAlpha + (look.aloftShadowAlpha - look.shadowAlpha) * high;
-      sink.picture(SHADOW_FRAME, gx, gy, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
+      sink.picture(SHADOW_FRAME, gx, gy, shadow.wL * shadowShare * groundScale, shadow.hL * shadowShare * groundScale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
     }
     if (item.rushFront !== undefined && item.deadAt === undefined) {
       const dash = frames('fx-rings/dash');
@@ -393,7 +406,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       }
     }
     // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
-    const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
+    const shift = alpha >= 1 && part !== plain ? headShift(part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
     // facing's mirror, the squash and the lean take a moved head with the body.
     // THE FLASH MADE AT THE DRAW (flash.ts; the contract's WorldSink.shapeOf): a flash frame is its plain frame's
@@ -403,7 +416,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
     // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
     const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0, add = false): void => {
-      const frame = `${body.part}/${name}`;
+      const frame = `${part}/${name}`;
       const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
       const p = frames(from ?? frame);
       if (!p) return;
