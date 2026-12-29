@@ -3291,6 +3291,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   // Only a new riding contact after Collect can steer the summary's closing step.
   let collectRider: number | null = null;
+  let carriedPickRider: number | null = null;
   let carriedPromptAim: number | null = null;
   const closingChest = () => core.closeOwed() && ground() === 'hand' && !stopStands();
 
@@ -3993,6 +3994,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // and the controller press as they did: their detail is the focus's (rule 4: "Computer: when a card has focus").
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
+    const win = core.window();
+    // A departing card can still cover the left stick. Once the pick is
+    // committed, a fresh ride-zone landing replaces only the old rider.
+    if (carriedPickRider !== null && e.pointerType === 'touch' && p.x < win.width / 2 &&
+        p.y >= stickZoneTop(win.height) && ((closingPick() && (!under || under.id.startsWith('card:'))) ||
+          (ground() === 'ride' && !under))) {
+      if (stick.pointer === carriedPickRider) {
+        thumbWire.lifted(carriedPickRider);
+        thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+        carriedPickRider = null;
+        return;
+      }
+      carriedPickRider = null;
+    }
     const contact = gate?.(e, p, under);
     if (gate && !contact) { e.preventDefault(); return; }
     const landed = landing(phoneGate, under);
@@ -4156,7 +4171,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
-    const win = core.window();
     // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
     if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
     if (e.pointerType === 'touch' && core.asking() && loadingField()) {
@@ -4544,7 +4558,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         core.act(tap.id, tap.along);
         // Keep both sticks through a Level Up tap. Only a fresh aim
         // landing after the accepted pick can replace the held aim.
-        if (e.pointerType === 'touch' && core.pickOwed()) carriedPromptAim = thumbs.aims();
+        if (e.pointerType === 'touch' && core.pickOwed()) {
+          carriedPromptAim = thumbs.aims();
+          carriedPickRider = stick.pointer;
+        }
       }
       return;
     }
@@ -4585,6 +4602,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The riding thumb's lift ends the stick and tells a rest, in the event, as it was (src/app/thumb-wire.ts `lifted`).
     if (e.pointerId === collectRider) collectRider = null;
+    if (e.pointerId === carriedPickRider) carriedPickRider = null;
     if (e.pointerId === carriedPromptAim) carriedPromptAim = null;
     thumbWire.lifted(e.pointerId);
     // A finger that waited for the ride and lifted waits no more (row O1929).
@@ -4609,6 +4627,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     margin.letGo();
     keys.clear();
     collectRider = null;
+    carriedPickRider = null;
     carriedPromptAim = null;
     thumbWire.letGo();
     stick.lifted();
