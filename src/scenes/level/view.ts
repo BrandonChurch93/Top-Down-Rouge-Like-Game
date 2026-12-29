@@ -23,7 +23,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { asWorldSink, layItem, standInIdsLeft } from './table';
 import { bareWing } from '../../world/bare-wing';
 import { feedingReach } from '../../world/feeding-reach';
-import { frostCounter } from '../../world/frost-counter';
+import { frostCounter, frostPressure } from '../../world/frost-counter';
 import { queenCounter } from '../../world/queen-counter';
 import { thornString } from '../../world/thorn-string';
 import { wyrmCounter } from '../../world/wyrm-counter';
@@ -39,7 +39,7 @@ import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table'
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { endGateTick, isKnight, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
-import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
+import { asWorldItem, EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
@@ -1329,6 +1329,8 @@ export class LevelView implements LevelScene {
           // The suspended weapon is not part of the rider's occlusion box.
           this.riderLaying = false;
           bellToll(this.litState, it, sink);
+        } else if (it.kind === 'enemy' && it.look === 'enemy_la5_icebound_mortarman' && !it.line) {
+          frostPressure(asWorldItem(it), asWorldSink(sink));
         } else if (it.kind === 'arena' && !it.line && it.form !== 'dead') {
           marshCounter(this.litState, sink);
           stepPlates(this.litState, sink);

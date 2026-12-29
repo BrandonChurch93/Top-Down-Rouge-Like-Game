@@ -2221,7 +2221,7 @@ export class SceneModel {
         } else this.cinders.delete(owner);
       }
     }
-    let badgerThrow: { id: number; owner: Enemy } | undefined;
+    let lobRelease: { id: number; owner: Enemy } | undefined;
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
@@ -2289,7 +2289,9 @@ export class SceneModel {
       else {
         // Where the body that laid it stands on the tick it is first seen: a lobbed keg flies from there (kegs.ts).
         const owner = enemyById(state, h.ownerId);
-        if (owner?.body === 'enemy_la1_powder_badger' && isLobRing(h)) badgerThrow = { id: h.id, owner };
+        if ((owner?.body === 'enemy_la1_powder_badger' || owner?.body === 'enemy_la5_icebound_mortarman') && isLobRing(h)) {
+          lobRelease = { id: h.id, owner };
+        }
         this.kegRings.set(h.id, { look, x: h.shape.x, y: h.shape.y, r: h.shape.r, fromX: owner ? owner.pos.x : h.shape.x, fromY: owner ? owner.pos.y : h.shape.y });
       }
     }
@@ -2395,7 +2397,7 @@ export class SceneModel {
     this.sideRiderX = state.rider.pos.x;
     // The release can turn him this tick. Keep that painted side even
     // when the next throw faces elsewhere before this one lands.
-    if (badgerThrow) this.kegRings.get(badgerThrow.id)!.pawSide = this.sideOf(badgerThrow.owner);
+    if (lobRelease) this.kegRings.get(lobRelease.id)!.pawSide = this.sideOf(lobRelease.owner);
     // The bodies that left through a gate (gate-leaving.ts): after the tick's events and the bodies' moments.
     this.gateLeavers.tick(state, this.sideOf);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
