@@ -1393,7 +1393,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const start = core.wantedStart();
     // Resume can carry the original firstRun bit too; only Title Ride starts empty.
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
-      start.loadout.mount === 'mount_destrier';
+      start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
+      start.loan === null && start.poolUnlocks.length === 0;
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
