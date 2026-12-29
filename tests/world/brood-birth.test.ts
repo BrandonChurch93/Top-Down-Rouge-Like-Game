@@ -42,7 +42,7 @@ it.each([
   };
   const paint = (item: DrawItem) => {
     const rec = recorder();
-    if (land === 2) rec.sink.part = rec.sink.picture;
+    if (land === 2 || land === 7) rec.sink.part = rec.sink.picture;
     const sink = land === 8 ? { ...rec.sink, now: state.clock.tick } : rec.sink;
     expect(layItem(item, sink, undefined, false, state)).toBe(true);
     return rec;
@@ -92,6 +92,12 @@ it.each([
   expect(born.map(o => ({ x: o.x, y: o.y }))).toEqual(expect.arrayContaining(points));
   const height = (o: DrawItem) => {
     const { pictures, parts } = paint(o);
+    if (land === 7) {
+      const masks = pictures.filter(p => p.frame === 'field-la7/enemy_la7_glamour_changeling');
+      expect(masks).toHaveLength(1);
+      expect(masks[0]).toMatchObject({ x: o.x });
+      return masks[0]!.sy;
+    }
     if (land === 2) {
       const cuts = pictures.filter(p => p.frame === 'field-la2/enemy_la2_bramble_pod_fall');
       expect(cuts).toHaveLength(3);
@@ -125,13 +131,13 @@ it.each([
   standing.forEach((o, i) => expect(height(o)).toBeGreaterThan(low[i]!));
   bed.step(grace - rise - 1, harmless);
   const glints = (o: DrawItem) => paint(o).parts.filter(p => p.colour === 0xfff5d7 && p.alpha > 0);
-  if (land === 4 || land === 8) for (const o of seeds()) expect(glints(o)).toHaveLength(0);
+  if (land === 4 || land === 7 || land === 8) for (const o of seeds()) expect(glints(o)).toHaveLength(0);
   if (land === 2) seeds().forEach(height);
   bed.step();
   expect(children.every(e => e.contact && e.contactClass === 'Graze')).toBe(true);
   if (land === 2) for (const o of seeds())
     expect(paint(o).parts.filter(p => p.colour === 0xffcf69)).toHaveLength(2);
-  if (land === 4 || land === 8) {
+  if (land === 4 || land === 7 || land === 8) {
     const live = seeds();
     expect(live).toHaveLength(2);
     for (const o of live) expect(glints(o)).toHaveLength(2);
