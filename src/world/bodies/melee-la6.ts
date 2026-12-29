@@ -90,6 +90,32 @@ function regularHook(state: string, t: number, angle: number, w: number, h: numb
     from: -20*h/164, to: -54*h/164, pins: { columns: cleaver.length, points } };
 }
 
+// EN20-2 standing cut. The regular's position travels with the front
+// of the clipped box, not its centre. Turn about the nose (188,65).
+function regularCut(state: string, t: number, angle: number, w: number, h: number, rot: number): PictureBend {
+  const strike = state === 'strike';
+  const load = state === 'tell' ? ease(t/.72) : strike ? 1 : 1-ease(t/.7);
+  const spring = strike ? Math.sin(Math.PI*t) : 0;
+  const snap = strike ? ease((t-.15)/.32) : state === 'recover' ? load : 0;
+  const aim = angle-rot, face = Math.sign(w);
+  const turn = load*Math.atan2(face*Math.sin(aim), face*Math.cos(aim));
+  const c = Math.cos(turn), s = Math.sin(turn);
+  const points = [];
+  for (const y of [0, 43, 65, 75, 83, 94, 110, 119]) {
+    for (const x of [0, 60, 95, 125, 155, 160, 175, 188, 192]) {
+      const paw = ease((x-95)/60)*ease((y-83)/27);
+      const jaw = ease((x-160)/15)*(y === 75 || y === 83 ? 7 : 0);
+      // Gather the hind legs, reach out under the jaw and tuck on landing.
+      const along = ((x-188)*(1-.23*load+.12*spring) + 14*paw*spring)*w/192;
+      const across = (y-65-jaw*snap)*(1-.32*load)*h/119;
+      const dx = (1-load)*92*w/192 + c*along - s*across;
+      const dy = (1-load)*-54*h/119 + s*along + c*across;
+      points.push({ u: x/192, v: y/119, du: dx/w - (x-96)/192, dv: dy/h - (y-119)/119 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 9, points } };
+}
+
 export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look === 'enemy_la6_giant_hellhound' && key === 'field-la6/enemy_la6_hellhound')
@@ -109,6 +135,9 @@ export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return giantHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
   }
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
+  if (dog && item.form === 'regular' && key === 'field-la6/enemy_la6_hellhound' &&
+      item.pale === undefined && w && h)
+    return regularCut(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
   if (item.form === 'regular' && key === 'field-la6/enemy_la6_ash_thrall' && !dog &&
       item.pale === undefined && w && h)
     return regularHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
