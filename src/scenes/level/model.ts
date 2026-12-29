@@ -6005,7 +6005,7 @@ export class SceneModel {
               (h.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move' && h.attack === 'Giant Shield Shove' && shape === 'sector') ||
               (h.card === 'G3' && h.attack === 'Wall Breaker' && shape === 'circle')) {
             it.contactLand = this.landCode;
-            if (this.landCode === 'LA1' && h.attack === 'Giant Hook') {
+            if ((this.landCode === 'LA1' || this.landCode === 'LA8') && h.attack === 'Giant Hook') {
               it.facing = this.moments.facingOf(fight.enemyId, now) || it.facing;
             }
           }
