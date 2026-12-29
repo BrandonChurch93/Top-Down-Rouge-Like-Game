@@ -33,6 +33,7 @@ import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
 import { BIG_SHARES, STRONGER_PICTURE, attackOf, bigPoseAt, blowMoment, even, holds } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
+import { FLAG } from '../../sheets/words';
 import type { PartName } from './plan';
 import { bigTimes, bossMovePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
 import { leanAt } from './way';
@@ -346,7 +347,28 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
   };
   // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.83): "a short dark-red spray and a puff of black
   // powder, fading"; the spray is laid, the puff of powder is not painted
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, spray: true };
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, spray: true,
+    behind: part !== BADGER_PART ? undefined : frames => (item, sink, pose, scale, alpha) => {
+      // Hold Still: hold-2 includes the falling keg. Carry it into the empty
+      // hold-3 cut as a dud, never a lit projectile or a landing ring.
+      if (pose.clip !== SINGED || pose.frame !== 'hold-3') return;
+      const age = pose.t - quick;
+      const life = ticksOf(.48);
+      if (age < 0 || age >= life) return;
+      const keg = frames('fx-keg/side-1'), puff = frames('fx-keg/puff-soft');
+      if (!keg || !puff) return;
+      const calm = (item.flags & FLAG.reduceMotion) !== 0;
+      const fall = calm ? 1 : Math.min(1, age / ticksOf(.12));
+      const t = age / life, side = item.facing;
+      // EN4-3: centre at (112,98) in the 130x170 yelp cut, anchored at the boots.
+      const x = item.x + side * (.60 + .22 * fall) * scale;
+      const y = item.y - (.73 - .56 * fall * fall) * scale;
+      sink.picture('fx-keg/side-1', x, y, side * keg.wL * scale, keg.hL * scale,
+        side * (fall - 1), 0xffffff, alpha * (1 - t ** 3), keg.ax, keg.ay);
+      const haze = (calm ? .35 : .17 + .32 * t) * scale;
+      sink.picture('fx-keg/puff-soft', x + side * .20 * scale, y - (.12 + (calm ? 0 : .30 * t)) * scale,
+        puff.wL * haze, puff.hL * haze, 0, 0xffffff, alpha * (1 - t), puff.ax, puff.ay);
+    } };
 }
 
 /** The singed paw over the time he stands open: the yelp, the shaken paw held, the relight that ends it. */
