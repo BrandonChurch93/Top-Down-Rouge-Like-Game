@@ -8406,13 +8406,14 @@ export class SceneModel {
       const hex = h.card === 'Crossed Hex-Wands, Elder Briar Witch';
       // W5's split leaves the planted Warden behind. As with the flying
       // bolts, keep only the moving front and the remaining path.
-      // Clear the Priestess's split point and the Arbiter's common fan origin
-      // as each ray passes. The five compass lanes have different lengths.
+      // Clear the split point and each fan's common origin as the shots
+      // pass. The Hydra's reserved landing disk is separate from its ray.
+      const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
       // Rake the Furnace leaves harmless cinders behind the moving censer.
       const rake = h.card === 'A4' && h.attack === 'Rake the Furnace';
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
+           fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
