@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT } from './numbers';
 import type { Card } from './shapes';
 import { shoveLA2 } from './shove-la2';
@@ -6,12 +9,14 @@ import { shoveLA3 } from './shove-la3';
 import { shoveLA4 } from './shove-la4';
 import { shoveLA7 } from './shove-la7';
 
+const shield = 'body-la1-ogre-knight-elite/strike-3';
+
 // Stamp, punch, lean through, drop the lower corner. The bearer stays planted.
 const keys = [
   [.55, 0, .19], [.69, 0, .06], [.74, 0, -.09], [.68, .065, -.23],
 ] as const;
 
-export function bracedShove(it: WorldItem, card: Card, sink: WorldSink): void {
+export function bracedShove(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   const { liveAt, endAt } = it, now = sink.now;
   if (it.card !== 'Braced Shove, elite Heavy Shieldbearer' || it.kind !== 'hazard' ||
     it.form !== 'live' || it.line || it.edges || it.seen || it.lordMark ||
@@ -86,6 +91,15 @@ export function bracedShove(it: WorldItem, card: Card, sink: WorldSink): void {
   }
   // EN1 Ogre-Knight: bound planks, ochre chevron, rivets in both straps.
   plate(0, 0, .30, .57, ink);
+  const face = it.contactLand === 'LA1' && sink.part && frameInfo(shield);
+  if (sink.part && face && face.w === 171 && face.h === 120 && !cutting(sink, cx, cy, .30*r)) {
+    // Beyond the knuckles, (132,10)..(171,110). Keep the heel down
+    // when the lane turns left, matching the four mirrored plate poses.
+    const w = .13*r, h = .265*r;
+    sink.part(shield, cx, cy, face.w*2*w/39, side*face.h*2*h/100, turn, 0xffffff, 1,
+      151.5/face.w, 60/face.h, false, cx-w, cy-h, cx+w, cy+h);
+    return;
+  }
   plate(0, 0, .26, .53, 0x756456);
   plate(0, -.009, .222, .394, 0x75482a);
   plate(.044, -.009, .097, .394, 0xa66f45);

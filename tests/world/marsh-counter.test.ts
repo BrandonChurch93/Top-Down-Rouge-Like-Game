@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { bossBodyCues } from '../../src/scenes/level/boss-cues';
+import type { PictureSink } from '../../src/scenes/level/table';
 import { blankItem, FLAG } from '../../src/scenes/level/kinds';
 import { fieldPainter } from '../../src/world/bodies/field-motion';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
@@ -43,6 +44,35 @@ it('keeps the spent vent harmless, then vents the rack at the linked blast and l
     return parts.filter(p => p.colour === 0xb3de4c);
   };
   expect(paint().some(p => p.x === pocket.x && p.y < pocket.y)).toBe(true);
+  const key = 'fx-censer/curls-inked';
+  const common = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as PackJson;
+  const frame = common.frames[key]!;
+  const gas = { ...common, frames: { [key]: frame } };
+  const curls = (now: number, floor: boolean, quiet = false) => {
+    const { sink, parts } = recorder(1 / 96, now);
+    const lid = floor ? pocket : partner;
+    const jets: number[][] = [];
+    const part: NonNullable<PictureSink['part']> = (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => {
+      expect([name, add]).toEqual([key, false]);
+      expect([x0, x1].map(u => Math.round(frame.w * (ax! + (u - x) / sx)))).toEqual([122, 212]);
+      expect(frame.h * (ay! + (y0 - y) / sy)).toBeCloseTo(0);
+      expect(frame.h * (ay! + (y1 - y) / sy)).toBeCloseTo(69);
+      expect(Math.hypot(x - lid.x, y - lid.y) + Math.hypot(x1 - x0, y1 - y0) / 2)
+        .toBeLessThan(settingNumber('ferryman.pocket_radius_L'));
+      jets.push([x, y, rot, tint, alpha]);
+    };
+    const view = { ...sink, part };
+    const scene = { boss: state.boss, hazards: state.hazards, clock: state.clock, options: { reduceMotion: quiet } };
+    if (floor) marshCounter(scene, view);
+    else marshVent(scene, partner.id, view);
+    return { jets, parts };
+  };
+  hold(gas);
+  try {
+    expect(curls(state.clock.tick, true).jets).toHaveLength(3);
+    expect(curls(state.clock.tick, false).jets).toEqual([]);
+    expect(curls(pocket.endAt, true).jets).toEqual([]);
+  } finally { drop(gas); }
   for (let t = state.clock.tick; t < pocket.endAt; t++) ride(pocket.x, pocket.y);
   expect(paint()).toEqual([]);
   for (let t = state.clock.tick; t < partner.liveAt; t++) ride(pocket.x, pocket.y);
@@ -51,6 +81,17 @@ it('keeps the spent vent harmless, then vents the rack at the linked blast and l
   const { sink, parts } = recorder(1 / 96, state.clock.tick);
   marshVent(state, partner.id, sink);
   expect(parts.some(p => p.x === partner.x && p.colour === 0xb3de4c)).toBe(true);
+  hold(gas);
+  try {
+    const start = partner.liveAt, last = partner.endAt - 1;
+    expect(curls(start, true).jets).toEqual([]);
+    const plume = curls(start, false);
+    expect(plume.parts).toEqual([]);
+    expect(plume.jets).toHaveLength(3);
+    expect(curls(last, false).jets[2]![4]).toBeLessThan(plume.jets[2]![4]!);
+    expect(curls(start, false, true)).toEqual(curls(last, false, true));
+    expect(curls(partner.endAt, false).jets).toEqual([]);
+  } finally { drop(gas); }
   expect(hits).toHaveLength(1);
   const fight = state.boss!;
   const body = state.enemies.find(e => e.id === fight.enemyId)!;
@@ -132,7 +173,9 @@ it('hands warned pockets to the hazard painter and runs a puff only for an actua
   const distance = (parts: typeof start) => Math.hypot(parts.at(-1)!.x - to.x, parts.at(-1)!.y - to.y);
   expect(distance(end)).toBeLessThan(distance(start));
   expect(draw(101, true)).toEqual(draw(109, true));
-  expect(draw(110)).toHaveLength(start.length - 2);
+  const arrived = draw(110);
+  expect(arrived.some(p => p.shape === 'box' || p.colour === 0xb3de4c)).toBe(false);
+  expect(arrived.filter(p => p.shape === 'sector')).toEqual(start.filter(p => p.shape === 'sector'));
   to.by = 'blast';
   expect(draw(101).some(p => p.shape === 'box')).toBe(false);
   for (const p of own.pockets) p.state = 'vented';

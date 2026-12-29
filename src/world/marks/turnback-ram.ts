@@ -1,8 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { behaviourAttackNumber } from '../../data/views';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import type { Card } from './shapes';
 
 const ram = 'Ram, Telegraphed Charger';
+const helmet = 'body-la1-battering-rammer/strike-2';
 
 // cardBox stores the longer axis first. While the rear is clipped to
 // the launch point that axis is across the lane, rotated clockwise.
@@ -12,7 +16,7 @@ export function ramAcrossFirst(half: number, w: number): boolean {
 }
 
 /** The regular Charger's leading shoulder, not a second lane or a return tell. */
-export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
+export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   const { liveBox, liveAt, endAt } = it;
   const now = sink.now;
   if (it.card !== ram || it.kind !== 'hazard' || it.form !== 'live' || it.mark !== 'lane' ||
@@ -82,6 +86,28 @@ export function turnbackRam(it: WorldItem, card: Card, sink: WorldSink): void {
   if (it.contactLand !== 'LA1') return;
   // EN2-2's riveted wedge. Leave the centre wash and both rear corners exposed.
   plate('tri', .56, 0, .84, 1.88, ink);
+  const art = sink.part && frameInfo(helmet);
+  if (sink.part && art && art.w === 199 && art.h === 113 && !cutting(sink, x, y, Math.hypot(depth, width))) {
+    // The faceplate points down in the sheet. Narrow its windows inside
+    // the ink, scaling only their forward dimension with the swept depth.
+    const metal = (u: number, v: number, du: number, dv: number, px: number, py: number, pw: number, ph: number) => {
+      const cx = x + u*depth*c - v*width*s, cy = y + u*depth*s + v*width*c;
+      const h = du*depth, b = Math.abs(dv)*width;
+      sink.part!(helmet, cx, cy, art.w*dv*width/pw, art.h*h/ph, angle - Math.PI/2, 0xffffff, 1,
+        px/art.w, py/art.h, false, cx-b/2, cy-h/2, cx+b/2, cy+h/2);
+    };
+    metal(.30, 0, .22, 1.19, 166, 23, 21, 9);
+    metal(.51, 0, .22, .76, 170, 31, 16, 9);
+    metal(.71, 0, .20, .35, 175, 38, 10, 7);
+    for (const side of [-1, 1]) {
+      const shoulder = side*.73;
+      plate('disc', .04, shoulder, .34, .26, ink);
+      plate('tri', .48, shoulder, .92, .52, ink);
+      metal(.47, shoulder, .44, side*.13, 173, 31, 10, 17);
+      metal(.04, shoulder, .48, side*.36, 151, 13, 21, 20);
+    }
+    return;
+  }
   plate('tri', .54, 0, .66, 1.55, iron);
   plate('tri', .53, -.12, .54, .66, light);
   // Down the screen his torso hides the brow. Carry the same taper out
