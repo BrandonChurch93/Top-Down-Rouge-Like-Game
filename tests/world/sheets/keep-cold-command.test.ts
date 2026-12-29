@@ -45,7 +45,8 @@ it('cold LA1.10 paints the Warchief call before native sheets answer and leaves 
 
   const start = { ...firstRideStart(), level, firstRun: false };
   const door = install('/test/', [SHARED, 'la1']);
-  const ride = door.enter(level, levelLooks(level), null, false, start);
+  const shown = levelLooks(level);
+  const ride = door.enter(level, shown, null, false, start);
   await vi.dynamicImportSettled();
   expect(await Promise.race([ride, 'blocked'])).toBe(true);
   expect(frame(command)?.source.label).toBe(file(land.frames[command]!.sheet));
@@ -54,6 +55,11 @@ it('cold LA1.10 paints the Warchief call before native sheets answer and leaves 
 
   const modules = buildModules(), sim = createSim(start, 1, 'computer', modules);
   const { state, ctx } = sim, scene = new SceneModel();
+  const begin = door.enter(level, shown, state);
+  await vi.dynamicImportSettled();
+  expect(await Promise.race([begin, 'blocked'])).toBe(true);
+  for (const url of native) expect(load.mock.calls.filter(([ask]) => ask.src.startsWith(url))).toHaveLength(1);
+  for (const sheet of door.sheets(level)) door.carded(sheet);
   state.due.bossWarning = 0;
   modules.boss.warning(state, ctx);
   for (let i = 0; i < ctx.ticks(10); i++) {
@@ -64,6 +70,12 @@ it('cold LA1.10 paints the Warchief call before native sheets answer and leaves 
     layItem(body, { ...rec.sink, now: state.clock.tick });
     expect(frameInfo(tell)).toBeNull();
     expect(rec.pictures.some(p => p.frame === command && p.alpha > 0)).toBe(true);
+    release();
+    await vi.dynamicImportSettled();
+    expect(frame(tell)?.source.label).toBe(file(land.frames[tell]!.sheet));
+    expect(door.tend!(level, state).map(sheet => sheet.source.label).sort()).toEqual([...native].sort());
+    expect(door.tend!(level, state)).toEqual([]);
+    expect(framesOfGroup(land, vane).some(key => frameInfo(key) !== null)).toBe(false);
     return;
   }
   throw Error('Warchief did not reach his first Call warning');
