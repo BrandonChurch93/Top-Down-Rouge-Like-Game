@@ -10,13 +10,26 @@ Use the same browser and profile each time. Saves live in that browser, not in t
 
 When finished, return to Terminal and press Control-C. To play again, double-click the launcher.
 
+## Back up campaign progress
+
+1. If the browser can’t save, choose Export code on the warning, then Download before closing the tab. If copying fails under Settings → Save → Export Save Code, choose Download there instead.
+2. Check Downloads for `Dusk-Knight-campaign.txt`. Keep it private. It saves campaign progress only, not an unfinished ride.
+3. To restore, choose the gear on the title screen → Save → Import Save Code. Click the paste box, choose Open File, select the backup, then choose Continue.
+4. Check the preview. Choose Import only if you want to replace the current browser save with this backup.
+
 ## Optional local sound
 
 1. Make a copy of a track and rename the copy to a cue ID below, keeping its real extension. For example, use `S001.mp3` for the first land or `S027.wav` for the menus. The player accepts MP3, WAV, M4A, OGG and FLAC if your browser can decode them.
 2. In the Mac launcher's local game tab, drag the files from Finder onto the Title screen. Click or press a game control to enable sound. Choose Ride to hear the first land track. A file plays only when its cue comes up.
 3. Adjust Music and Master in Settings. To silence the music without leaving the ride, turn Music down to zero. To clear or replace working files, save and leave the ride before reloading the tab. If a file fails to decode, drop a working copy with the same cue name without reloading.
 
-Nothing is uploaded or added to your save. Files stay in the current tab only, and the game stays silent without them.
+Dragged files stay in this tab only. Nothing is uploaded or added to your save. Without supplied files the game stays silent.
+
+### Keep music between launches
+
+Before starting the Mac launcher, create a folder named `Dusk Music` next to `Game`, not inside it. Put one copy per music ID directly inside, for example `Dusk Music/S027.wav` and `Dusk Music/S001.mp3`. Use regular files, not links or subfolders. The launcher checks this folder at startup. Click or press a game control as usual; you don't need to drop the files again after a reload.
+
+Folder music takes priority over drops with the same ID. To change or remove it, first **Save and Leave** any active ride, close the tab and stop the launcher with Control-C. Replace the files or move the folder away, then start the launcher again. When upgrading, move the folder beside the new `Game` folder yourself.
 
 | Music cue | When it plays |
 | --- | --- |

@@ -167,5 +167,46 @@ describe('a number the top strip pushes down goes beside its body\'s health mark
     unregister('health', ANY, ANY);
     drop(COMMON);
   });
+  it('keeps a HUD-displaced regular hit off the neighbouring crit and both painted bars', () => {
+    const key = 'wide';
+    const win = referenceWindow(key, windowPx(key));
+    const pts = fieldNumbersPt(layoutWindow(win));
+    const { state } = demoScene(aspectOf(key));
+    const v = state.view;
+    v.base.hudTop = v.base.h * hudTopShareOf(win, textScales()[0]! * PER_CENT);
+    const edge = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+    const point = win.deviceScale / Math.max(win.width / v.w, win.height / v.h);
+    const body = state.enemies.find(e => !e.gone && FORMS_WITH_HEALTH.includes(e.form))!;
+    body.form = 'elite';
+    body.pos = { x: v.x, y: v.y };
+    body.prev = { ...body.pos };
+    state.enemies = [body];
+    const model = new SceneModel();
+    model.setScreen(win.width / win.deviceScale, win.height / win.deviceScale, pts);
+    model.setDamageNumbers('all');
+    model.tick(state, []);
+    const bar = laid(model.list(state, 0).find(o => o.kind === 'health' && o.id === body.id)!, point, pts);
+    const lift = body.pos.y - bar.y0;
+    const other = structuredClone(body);
+    other.id++;
+    body.pos.y = edge + lift;
+    other.pos = { x: body.pos.x + (bar.x1 - bar.x0) * .75, y: body.pos.y + pts.big * point * 1.5 };
+    body.prev = { ...body.pos };
+    other.prev = { ...other.pos };
+    state.enemies.push(other);
+    state.clock.tick++;
+    const plain = { ...hitOn(state, body), crit: false, amount: 28 };
+    model.tick(state, [{ ...hitOn(state, other), amount: 43 } as SimEvent, plain]);
+    const items = model.list(state, 0);
+    const hits = items.filter(o => o.kind === 'number');
+    expect(hits).toHaveLength(2);
+    const shifted = hits.find(o => o.value === 28)!;
+    expect(shifted.x).toBeLessThan(body.pos.x);
+    const box = laid(shifted, point, pts);
+    expect(box.y0).toBeGreaterThanOrEqual(edge - NEAR);
+    for (const o of items) if (o !== shifted && (o.kind === 'number' || o.kind === 'health')) {
+      expect(meet(box, laid(o, point, pts))).toBe(false);
+    }
+  });
   cases();
 });
