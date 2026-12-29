@@ -71,6 +71,30 @@ function ironRam(item: WorldItem, t: number, w: number, h: number, rot: number):
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
 }
 
+// EN20-3 standing: the slab slopes from the visor to the outside of
+// the forward boot. Cancel the generic lean so it cannot swing the low
+// hammer or turn the shield away from a diagonal lock.
+function standingShove(tell: boolean, p: number, angle: number, w: number, h: number, rot: number): PictureBend {
+  const brace = tell ? ease(2*p) : 0;
+  const drive = tell ? -.09*brace : .12 + .095*ease(1.8*p) - .035*ease(3*p-2);
+  const dip = tell ? .075*ease(3*p) - .055*ease(3*p-1) : .02*ease(3*p-2);
+  const c = Math.cos(rot), s = Math.sin(rot), scale = Math.abs(w)/176;
+  const points = [];
+  for (const y of [0, 26, 56, 108, 144, 156, 175, 192]) {
+    const edge = 112 + 40*ease((y-56)/119);
+    for (const x of [0, 62, 96, 112, 131, 152, 176]) {
+      const slab = ease((x-edge+42)/42) * (x <= 131 ? 1-ease((y-144)/31) : 1);
+      const shoulder = .38*ease((x-24)/72)*(1-ease((y-56)/88));
+      const weight = Math.max(slab, shoulder);
+      const dx = (x-88)*w/176 + weight*Math.abs(w)*drive*Math.cos(angle);
+      const dy = (y-192)*scale + weight*Math.abs(w)*(drive*Math.sin(angle)+dip);
+      points.push({ u: x/176, v: y/192, du: (dx*c + dy*s)/w - (x-88)/176,
+        dv: (dy*c - dx*s)/h - (y-192)/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
+}
+
 /** The top lip of the obsidian slab shares the visor row. Hinge from
  * above the planted greaves and low hammer head on both 176 x 192 cuts. */
 export function shoveBendLA6(item: WorldItem, sink: WorldSink, key: string,
@@ -85,12 +109,15 @@ export function shoveBendLA6(item: WorldItem, sink: WorldSink, key: string,
       item.card === 'Giant Ram, inherited giant Telegraphed Charger move' &&
       key.endsWith('/enemy_la6_iron_juggernaut') && item.pale === undefined && w && h)
     return ironRam(item, (now-stateSince)/(until-stateSince), w, h, rot);
-  if (item.look !== knight || item.card !== shove || !key.endsWith('/' + knight + '_' + state)) return;
+  if (item.look !== knight || item.card !== shove) return;
   // Stun advances until but not since. The remaining authored ticks, not
   // wall time since the lock, determine how far back the shield is held.
   const tell = state === 'tell';
   const span = Math.min(until - stateSince, tell ? clock.tell : clock.strike);
   const p = Math.max(0, 1 - (until - now)/span);
+  if (item.form === 'regular' && key === 'field-la6/' + knight && item.pale === undefined && w && h)
+    return standingShove(tell, p, item.angle, w, h, rot);
+  if (!key.endsWith('/' + knight + '_' + state)) return;
   let reach: number, dip: number;
   if (tell) {
     const drop = ease(3*p), rock = ease(3*p - 1), brace = ease(4*(p - .64));
