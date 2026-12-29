@@ -2864,6 +2864,10 @@ export class SceneModel {
       }
     }
     for (const [id, seen] of this.shapesSeen) {
+      // The cone landed in one tick. Once aim turns away, don't stretch its
+      // fading plume through the saddle or reconnect it on the next turn.
+      if (seen.tick < now && seen.item.look === BREATH_FROM_THE_MUZZLE[0] &&
+          Math.cos(aimAngle(state) - seen.item.angle) < 0) seen.breathReleased = true;
       if (seen.thread && seen.tick < now) {
         // Remember the final contact even after the departure record expires.
         placeThread(state, seen.thread, seen.item, 1);
@@ -7133,7 +7137,8 @@ export class SceneModel {
         // and is not laid off from the breath's own point as `x2` is, so that the puff stands on the head
         // while he rides. To undo: `it.x + (d.x - r.x)` and `it.y + (d.y - r.y)` in the line below.
         const d = muzzleAt(r, now + a);
-        it.muzzle = d === null ? undefined : { x: d.x, y: d.y };
+        it.muzzle = d === null ? undefined : this.shapesSeen.get(it.id)?.breathReleased
+          ? { x: d.x, y: d.y, released: true } : { x: d.x, y: d.y };
       }
     }
 
@@ -9470,6 +9475,7 @@ function catchUntil(state: State, id: number): number | undefined {
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  breathReleased?: boolean;
   thread?: WeaponShape['thread'];
   crestArc?: boolean;
   perch?: string;

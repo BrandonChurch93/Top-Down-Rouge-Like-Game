@@ -610,7 +610,7 @@ export interface DrawItem extends BossCues {
    * 13, 2026, 7:24 PM MT): where the muzzle of the knight's picture of this list is drawn, in L (the rider's
    * painter, muzzleAt). Undefined where it answers none, after the run's end, and on every other item.
    */
-  muzzle: { x: number; y: number } | undefined;
+  muzzle: WorldItem['muzzle'];
   /**
    * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
    * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
