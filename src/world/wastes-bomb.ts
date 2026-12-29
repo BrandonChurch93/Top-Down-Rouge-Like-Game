@@ -53,10 +53,18 @@ export function wastesBomb(state: State, it: Bomb, sink: WorldSink): boolean {
     const p = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
     cinder(sink, p.x, p.y, size * .21 * p.scale, still ? 0 : p.rot, false, time);
   } else if (look === 'keg_roll') {
-    const cx = x - size * Math.cos(angle), cy = y - size * Math.sin(angle);
+    const ux = Math.cos(angle), uy = Math.sin(angle);
+    const cx = x - size * ux, cy = y - size * uy;
     sink.add('disc', cx, cy, size, size * .42, 0, COAL, .48);
     const turn = still ? 0 : (it.flown ?? 0) / size * (Math.cos(angle) < 0 ? -1 : 1);
     cinder(sink, cx, cy - size * 2 * KEGS.rollLift, size, turn, false, time);
+    // The lifted sphere can hide the front corners of the live ground band.
+    // End the hot contact edge exactly at the lane front, even on release.
+    const lip = Math.min(it.flown ?? 0, size * .18);
+    if (lip > 0) {
+      sink.add('box', x - ux * lip / 2, y - uy * lip / 2, lip, size * 2, angle, COAL, .95);
+      sink.add('box', x - ux * lip / 4, y - uy * lip / 4, lip / 2, size * 2, angle, CORE, 1);
+    }
   } else if (look === 'keg_set' || look === 'great_barrel') {
     const great = look === 'great_barrel', r = size * .22;
     sink.add('disc', x, y, r * 1.23, r * .47, 0, COAL, .56);
