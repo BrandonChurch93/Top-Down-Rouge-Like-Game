@@ -103,7 +103,11 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // Standing between rolls can face the rider even after the next lane locked.
     const wheel = body.id === 'enemy_la8_giant_brazen_eye_wheel';
     const roll = wheel && (at.state === 'tell' || at.state === 'strike' || at.state === 'crouch' || at.state === 'recovery');
-    const side = roll && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
+    // The rider can cross the slab while the wave travels. The planted
+    // shield still guards the original half through G4 recovery.
+    const slab = body.id === 'enemy_la7_giant_blackthorn_knight' && at.card === 'G4' &&
+      (at.state === 'tell' || at.state === 'strike' || at.state === 'recovery');
+    const side = (roll || slab) && Math.abs(Math.cos(given.angle)) >= DEAD_SHARE()
       ? Math.cos(given.angle) < 0 ? -1 : 1 : drawnSide(given, asked.away);
     let item = side === given.facing ? given : { ...given, facing: side };
     // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
