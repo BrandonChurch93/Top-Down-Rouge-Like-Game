@@ -27,7 +27,7 @@
 //
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { firstHit, solidCircle, solidGap, solidsOf } from '../contract/index';
+import { firstHit, RIDER_PASSING, solidCircle, solidGap, solidsOf } from '../contract/index';
 import type { BossFight, SolidShape, Vec } from '../contract/index';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
@@ -195,6 +195,9 @@ export function bellsideSinkhole(): BreakerSignature {
       recovering(state, ctx, fight, _boss, now) {
         const own = sinkholeOwn(fight);
         if (now.attack !== SMASH || !own.shown || own.reached) return null;
+        // A rider caught under the landing passes through the rim on the
+        // way out. Only closing from outside can hook the bell (l.34).
+        if (state.field.barriers?.some(b => b.id === own.solid && b.passing?.includes(RIDER_PASSING))) return null;
         // PICK (l.34 "If the rider reaches the marked ... arc" names no measure of reaching): he reaches it
         // when his body touches the rim from outside within the arc: his place is no nearer the disk's middle
         // than the rim, no farther than the rim and rider_body_radius_L, and its bearing lies in the arc.
