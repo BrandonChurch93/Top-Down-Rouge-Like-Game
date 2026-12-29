@@ -1,6 +1,6 @@
 // The binder of the Codex's Armoury: the four sections' tiles open or dark by what the account has revealed
 // and made, the detail of the entry the file chose with its recipes' names read from the data, the notice of a
-// revealed weapon not bought, and the next weapon to find with its land and level
+// revealed weapon's ownership, and the next weapon to find with its land and level
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -437,14 +437,17 @@ function linkDark(view: ArmouryView, kind: Recipe['kind'], id: string, at: numbe
   if (kind === 'evolve') return !isMet(view, id) && linksOf({ kind, id })[at - 1] !== relicOf(id);
   return at === FORM ? !view.made.includes(id) : !isMet(view, linksOf({ kind, id })[at - 1]!);
 }
-/** The detail of the chosen entry: its recipes' names, the notice of a weapon revealed and not bought, the next weapon to find. */
+/** The chosen entry's recipes, found weapon status and next weapon to find. */
 function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string | null): void {
   const detail = named(elements, 'detail');
   if (detail === null) return;
   const notice = named([detail], 'revealed');
   if (notice !== null) {
-    if (chosen !== null && view.revealed.includes(chosen) && !view.bought.includes(chosen)) delete notice.hidden;
-    else notice.hidden = true;
+    if (chosen !== null && view.revealed.includes(chosen)) {
+      delete notice.hidden;
+      const label = named([notice], 'revealed words');
+      if (label !== null) label.text_key = view.bought.includes(chosen) ? 'menu.loadout.owned' : 'menu.codex.found_on_sale';
+    } else notice.hidden = true;
   }
   // A tile the file composed dark and one it composed lit, as they stand before any is changed: what a link wears by.
   const tiles = [...each([detail])].filter((el) => el.name.startsWith(TILE) && kids(el).some((k) => k.picture !== undefined));
