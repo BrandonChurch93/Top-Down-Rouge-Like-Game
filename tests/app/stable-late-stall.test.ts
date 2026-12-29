@@ -9,7 +9,7 @@ import { addressOf, COMMITTED } from '../../src/ui/kit-register';
 import { composed, quietField, SEED, windowOf } from './helpers';
 
 it.for([
-  { mount: 'mount_giant_boar', late: 'Stable backdrop and Loadout plinth' },
+  { mount: 'mount_giant_boar', late: 'Stable body, backdrop and Loadout plinth' },
   { mount: 'mount_gryphon', late: 'portrait' },
 ])('equips $mount and rides with late $late', async ({ mount }, { onTestFinished }) => {
   vi.stubEnv('LOCAL_PLAY', 'true');
@@ -32,6 +32,9 @@ it.for([
   const stall = addressOf(COMMITTED.parts['art.stall.' + core.layout().family]!.file);
   const plinth = addressOf(COMMITTED.parts['plinth']!.file);
   const body = addressOf(COMMITTED.parts[BODY + mount]!.file);
+  let showBody!: () => void;
+  const bodyPending = new Promise<void>(resolve => { showBody = resolve; });
+  onTestFinished(() => showBody());
   const delayed = new Set(mount === 'mount_gryphon'
     ? [addressOf(COMMITTED.parts['portrait.' + mount]!.file)] : [stall, plinth]);
   let release!: () => void;
@@ -39,6 +42,7 @@ it.for([
   const requested = new Set<string>();
   const kit = kitOf(COMMITTED, {
     async load(address) {
+      if (mount === 'mount_giant_boar' && address === body) await bodyPending;
       if (delayed.has(address)) { requested.add(address); await pending; }
       return Texture.EMPTY;
     },
@@ -57,7 +61,14 @@ it.for([
     await free(kit.hold!('menus'));
     expect(requested).toEqual(delayed);
     for (const id of [mountControl(mount), EQUIP, 'back', 'level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) {
-      if (id === EQUIP) expect(kit.texture(body)).toBeDefined();
+      if (id === EQUIP && mount === 'mount_giant_boar') {
+        await free(kit.take!([body]));
+        expect(kit.lacks!([body])).toEqual([]);
+        expect(kit.texture(body)).toBeUndefined();
+        const head = addressOf(COMMITTED.parts['portrait.' + mount]!.file);
+        expect(kit.stallHead!(body)).toBe(head);
+        expect(kit.texture(head)).toBeDefined();
+      } else if (id === EQUIP) expect(kit.texture(body)).toBeDefined();
       if (id === RIDE_OUT) {
         expect(core.view()).toMatchObject({ mount });
         await free(kit.short!());
@@ -65,6 +76,11 @@ it.for([
       }
       expect(composed(core).controls.some(c => c.id === id && c.enabled), id).toBe(true);
       expect(core.act(id), id).not.toBe('none');
+      if (id === EQUIP && mount === 'mount_giant_boar') {
+        showBody();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(kit.texture(body)).toBeDefined();
+      }
     }
     await free(kit.hold!('run', []));
     expect(core.state()!.meta.start.loadout.mount).toBe(mount);

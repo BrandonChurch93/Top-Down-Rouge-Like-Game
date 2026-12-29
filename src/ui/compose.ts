@@ -1438,6 +1438,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
 }
 
 function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  const stallMount = carried.screen_id === 'UI76'
+    ? carried.elements.find(el => el.name === 'stall art')?.children?.find(el => el.part?.startsWith('picture.mount_'))?.part?.slice('picture.'.length)
+    : undefined;
   const wonMount = carried.screen_id === 'UI81'
     ? carried.elements.find(el => el.name.startsWith(WON_MOUNT))?.name.slice(WON_MOUNT.length) : undefined;
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
@@ -1806,6 +1809,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
           }
         }
         if (art && wonMount && (el.name.startsWith(WON_MOUNT) || el.name.startsWith('worn rider '))) art.wonMount = wonMount;
+        if (art && stallMount && el.name.startsWith('worn rider ')) art.wonMount = stallMount;
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
