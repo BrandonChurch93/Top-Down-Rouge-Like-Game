@@ -160,7 +160,9 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   // CO9-2's low sallet, like the Gravewarden hood, has no trailing plume.
   const plumeless = armour === 'armour_gravewarden' || armour === 'armour_winged_lancer';
   const earned = mount !== 'mount_destrier' && !stage;
-  if (earned && (marshal || plumeless)) preview.hidePlume = true;
+  // Borderland Keep's own crest sits above the Gryphon painting's stock plume.
+  const doublePlume = mount === 'mount_gryphon' && armour === 'armour_borderland_keep';
+  if (earned && (marshal || plumeless || doublePlume)) preview.hidePlume = true;
   else delete preview.hidePlume;
   if (earned && marshal) preview.marshalCape = true;
   else delete preview.marshalCape;
