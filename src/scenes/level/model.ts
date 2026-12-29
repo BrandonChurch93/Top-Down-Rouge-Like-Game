@@ -4527,6 +4527,7 @@ export class SceneModel {
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
     it.orbIndex = undefined;
+    it.starTurn = undefined;
     it.hungChain = undefined;
     it.censerOut = undefined;
     it.snagWindow = undefined;
@@ -6097,6 +6098,8 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (act.card === 'Judgement Halberd-Cross, Judicator of the Gate' &&
+            (e.ai['elite'] as { act?: number } | undefined)?.act === 1) it.starTurn = true;
         if (it.look === 'enemy_la3_toadback_smuggler') it.liveAt = smugglerImpact(state);
         if (act.card === 'Solar Standard, Sun-Priestess' && act.state === 'recover') {
           const zone = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' &&

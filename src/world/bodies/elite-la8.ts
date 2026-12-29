@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 import { frameInfo } from '../sheets/pack';
 import type { FrameBook } from './regular';
@@ -6,6 +6,28 @@ import { eliteRim, HIT_LOOK, hitLookOf, reducedHitTint } from './plan';
 
 const march = 'Cardinal Bastion March, Judicator of the Gate';
 const cross = 'Judgement Halberd-Cross, Judicator of the Gate';
+
+// The veteran star on the packed cut covers both teeth. Keep the double
+// elite rim, but expose the bronze fork for the cross and its planted turn.
+export function bareHalberd(it: WorldItem): boolean {
+  return it.card === cross && (it.state === 'tell' || it.state === 'strike' || it.state === 'recover');
+}
+
+// The strike cut is 228 x 320. Turn the two teeth about the shaft at
+// x=47, keeping the hands, boots and shield still. Clockwise in either facing.
+export function turnHalberd(it: WorldItem, w: number, phase: number, quiet: boolean): PictureBend {
+  const p = quiet || it.state !== 'tell' ? 1 : Math.min(1, Math.max(0, phase * 1.5));
+  const angle = Math.PI / 4 * p*p*(3-2*p);
+  const points = [];
+  for (const y of [0, 232, 248, 300, 320]) {
+    for (const x of [0, 21, 47, 74, 96, 228]) {
+      const arm = y <= 232 || x === 0 || x >= 96 ? 0 : x - 47;
+      points.push({ u: x/228, v: y/320, du: arm*(Math.cos(angle)-1)/228,
+        dv: Math.sign(w)*arm*Math.sin(angle)*.55/320 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
 const staff = 'Resonant Chime-Staff, Chime Caller';
 const cadence = 'Harmonic Cadence, Chime Caller';
 let staffRim: ReturnType<typeof eliteRim> | undefined;
@@ -139,6 +161,7 @@ export function eliteLA8(it: WorldItem, sink: WorldSink, key: string,
     const u = (strike ? .84 : .86) + Math.cos(it.angle)*Math.sign(w)*.035;
     glint(u, v, .052, .14 + .10*power, strike ? .15 : -.04);
   } else if (it.card === cross) {
+    if (it.starTurn) return; // Fixed catches would float off the turning teeth.
     // Both teeth, not the shield. The strike cut drops the blade to the floor.
     const down = strike ? .07 : 0;
     glint(.112, .776 + down, .038, .145, -.06);

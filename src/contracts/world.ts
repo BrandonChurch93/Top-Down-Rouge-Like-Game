@@ -45,6 +45,8 @@ export interface BossCues {
   lobThrown?: number | undefined;
   /** Zero-based lock in the current Tri-Orb Barrage. */
   orbIndex?: number | undefined;
+  /** Veteran Judicator's second act, not the cardinal cross. */
+  starTurn?: boolean | undefined;
   /** Crossfire: a partner's blast reaches this Warden. Only the tell marks the feet. */
   forgeRim?: 'tell' | 'blast' | 'both' | undefined;
   /** Phase II Hung Chain: neither weapon is active during the heel turn. */

@@ -54,7 +54,7 @@ import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7, spearVault, vaultFeathers } from './elite-la7';
-import { chimeReforming, chimeReleased, chimeStaff, eliteLA8 } from './elite-la8';
+import { bareHalberd, chimeReforming, chimeReleased, chimeStaff, eliteLA8, turnHalberd } from './elite-la8';
 import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3, toadRelease } from './ranged-la3';
 import { hydraRelease } from './boss-la3';
@@ -548,7 +548,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const fallback = frameInfo(stand);
       if (fallback && fallback.w > 0 && fallback.h > 0) key = stand;
     }
-  } else if (tier && !tierResolved && !(veteran && !dead && chimeReleased(item))) {
+  } else if (tier && !tierResolved && !(veteran && !dead && (chimeReleased(item) || bareHalberd(item)))) {
     const tierKey = key.replace('/', '-' + tier + '/');
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
@@ -572,6 +572,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (!quiet) lift += .055 * Math.max(0, travelStride);
   }
   let h = frame.h * scale * stretch * (item.rallyRise ?? 1), rot = face * lean;
+  const turning = item.starTurn && !dead && !figure && bareHalberd(item) &&
+    !(item.flags & (FLAG.stunned | FLAG.leaving)) && frameInfo(baseKey + '_strike');
+  if (turning) {
+    key = baseKey + '_strike';
+    rot = 0;
+    h = frame.h * scale;
+  }
   const x = item.x, y = item.y - lift * length;
   if (regular && item.state === 'strike' && item.card === 'Single Bolt, Skirmisher' &&
       key.endsWith('/enemy_la8_choir_cantor_strike')) {
@@ -676,6 +683,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
+  if (turning) bend = turnHalberd(item, w, phase, quiet);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
