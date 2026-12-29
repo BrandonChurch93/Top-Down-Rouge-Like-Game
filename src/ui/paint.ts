@@ -661,10 +661,15 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // Unlike optionalArt, a prompt that actually names it still joins it in take().
   const faceButton = behind && pages && register.parts['cap.round']
     ? addressOf(register.parts['cap.round'].file) : undefined;
+  // The iron floor belongs to later menus and Defeat, never Title or the
+  // field. Keep warming it, but only join it once we leave the launch path.
+  const ironFloor = import.meta.env.LOCAL_PLAY && behind && pages && register.parts['floor.iron']
+    ? addressOf(register.parts['floor.iron'].file) : undefined;
   let rewardBody: string | undefined;
   // The land plaques work without their flags and terrain. Leaving the
   // map must not make Level Select or Ride Out wait for those paintings.
   const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address)
+    || (address === ironFloor && (pageTold === 'title' || pageTold === 'teach_captions' || pageTold === 'hud'))
     || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   // Loadout's mount tiles have separate portraits from the equipped body.
   // Let them arrive like a refit, without holding Back or the ride's short kit.
