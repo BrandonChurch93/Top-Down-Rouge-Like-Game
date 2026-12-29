@@ -146,7 +146,9 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
         // "sharp flame-snuff recoil hiss; signature or counter moment: Empty the Banner" (the cue B264): the
         // tick the banner goes out.
         sayMoment(ctx, body, 'B264');
-        return { openS: ctx.data.number('marshal.isolate_open_s') };
+        // A guard can follow the rider back during the kneel. The replanted
+        // shaft cannot shield it until the Marshal has rekindled the banner.
+        return { openS: ctx.data.number('marshal.isolate_open_s'), noGlow: role.guards.map(g => g.id) };
       },
 
       /**
