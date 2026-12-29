@@ -50,6 +50,7 @@ import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
+import { inSummonGrace } from '../../sim/enemies/summoner';
 import { eliteNumber } from '../../sim/enemies/elites/reads';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
@@ -5815,6 +5816,8 @@ export class SceneModel {
     const raised = this.raised;
     raised.length = 0;
     for (const h of marks) {
+      // The disk's own wash would dye these two harmless broken arcs red.
+      if (this.landCode === 'LA7' && h.attack === 'Fairy-ring Raise' && h.mark?.kind === 'spot') continue;
       // A harmless patch's tell its own maker stands on (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): not
       // here, under him, but once after the bodies (below, before the lines).
       if (this.tellOverMaker && isTellUnderItsMaker(h, state.enemies)) {
@@ -5935,6 +5938,22 @@ export class SceneModel {
       }
       if (this.markLine && isLined(h)) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') lined.push(i);
       if (this.markEdges) for (let i = from; i < this.out.length; i++) if (this.out[i]!.kind === 'hazard') edged.push(i);
+    }
+    // Keep the ritual's open arcs above the fill but below bodies and
+    // danger edges. At S1 the promised spots expire; only actual births
+    // carry a broken ring, following their feet until touch and Hook unlock.
+    if (this.landCode === 'LA7') {
+      for (const h of marks) if (h.attack === 'Fairy-ring Raise' && h.mark?.kind === 'spot')
+        this.hazard(h, now, a, false, state.enemies);
+      for (const e of state.enemies) {
+        if (e.body !== 'enemy_la7_redcap_cutthroat' || e.gone || e.hp <= 0 || !inSummonGrace(state, e)) continue;
+        const x = lerp(e.prev.x, e.pos.x, a), y = lerp(e.prev.y, e.pos.y, a);
+        const r = behaviourAttackNumber('Fairy-ring Raise, LA7 Ring-Weaver', 'circleRadius_L');
+        if (!seen(x, y, r) || !lookFor('ring', 'hexerRelease', '')) continue;
+        const ring = this.item('ring', e.id, x, y, r);
+        ring.look = 'hexerRelease';
+        ring.t = 0;
+      }
     }
     if (fight) this.wallMarks(state, fight, now, a);
     if (fight) this.gust(state, fight, now, a);
