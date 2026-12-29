@@ -1617,6 +1617,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const edge = frames('rider/edge-knight');
       if (edge) sink.picture('rider/edge-lance-shaft', grip.x, grip.y, edge.wL, edge.hL, rot, WHITE, 1,
         edge.ax + (ax - key.ax) * key.wL / edge.wL, edge.ay + (ay - key.ay) * key.hL / edge.hL);
+      // The white silhouette erases the fingers between the two lengths
+      // of wood. Keep the original gauntlet at their shared pivot.
+      if (body > 0) sink.picture('rider/knight-gauntlet', grip.x, grip.y, key.wL * w, key.hL,
+        lean * side, WHITE, body, ax, ay);
     }
     rising(false);
   };

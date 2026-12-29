@@ -151,8 +151,9 @@ export class RiderOutfit {
     // Virtual cuts share the base sheet and its lifetime. Cache them like
     // armour so neither turning nor thrusting reads back pixels per frame.
     const shaft = name.endsWith('/lance-shaft') || name === 'rider/edge-lance-shaft';
-    const split = shaft || name.endsWith('knight-grip');
-    const sourceKey = split ? name.replace(/(?:lance-shaft|knight-grip)$/, 'knight') : name;
+    const glove = name === 'rider/knight-gauntlet';
+    const split = shaft || glove || name.endsWith('knight-grip');
+    const sourceKey = split ? name.replace(/(?:lance-shaft|knight-grip|knight-gauntlet)$/, 'knight') : name;
     if (split) original = frame(sourceKey);
     const storm = name.startsWith('gryphon-storm/') ? name.split('/') : undefined;
     const feather = storm?.[2] ?? (name.startsWith(FEATHERS + '/') ? name.slice(FEATHERS.length + 1) : undefined);
@@ -210,7 +211,15 @@ export class RiderOutfit {
     else if (helmet) seatPlate(ctx, sourceKey, helmet);
     if (mounted && helmet && this.plate === armour.armour_crown_of_swords) swordSheaths(ctx, helmet.image);
     if (drop) dropStarter(ctx, name, drop);
-    if (split) splitLance(ctx, sourceKey, shaft);
+    if (glove) {
+      // KN1-1: keep just the fingers and cuff around the open shaft cut.
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.moveTo(53, 58); ctx.lineTo(61, 56); ctx.lineTo(65, 57);
+      ctx.lineTo(65, 64); ctx.lineTo(60, 67); ctx.lineTo(53, 66);
+      ctx.fill();
+    } else if (split) splitLance(ctx, sourceKey, shaft);
     const dressed = new Texture({
       source: new CanvasSource({ resource: canvas, resolution: 1, scaleMode: 'linear' }),
       label: name, defaultAnchor: original.defaultAnchor,
