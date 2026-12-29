@@ -12,13 +12,14 @@ function pressure(item: WorldItem, sink: WorldSink, key: string) {
   const release = toad && item.state === 'strike';
   if (!release && item.state !== 'tell') return;
   const body = toad ? 'venom_toad' : 'bloat_corpse';
-  if (!key.endsWith('/enemy_la3_' + body + (release ? '_strike' : '_tell'))) return;
+  const standing = toad && item.form === 'regular' && key === 'field-la3/enemy_la3_venom_toad';
+  if (!standing && !key.endsWith('/enemy_la3_' + body + (release ? '_strike' : '_tell'))) return;
   if (item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   if (sink.now < item.stateSince || sink.now >= item.until) return;
   const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
   const swell = quiet ? (release ? 0 : 1) : release ? 1 - t : Math.min(1, t / .7);
-  return { toad, release, swell, t: quiet ? .65 : t };
+  return { toad, standing, release, swell, t: quiet ? .65 : t };
 }
 
 // Stretch the painted skin between jaw and forefeet or between ribs and
@@ -28,7 +29,10 @@ export function rangedBend(item: WorldItem, sink: WorldSink, key: string,
   if (item.flags & FLAG.reduceMotion) return;
   const p = pressure(item, sink, key);
   if (!p) return;
-  const dx = w * (p.toad ? .065 : .105) * (p.swell - .35);
+  // The standing jaw has no cut change on launch. Thrust it forward
+  // from the loaded throat, then let it fall back as the sac empties.
+  const dx = w * (p.standing ? (p.release ? .12 : -.055) * p.swell
+    : (p.toad ? .065 : .105) * (p.swell - .35));
   const dy = h * (p.toad ? .17 : .12) * (.5 - p.swell);
   const c = Math.cos(rot), s = Math.sin(rot);
   return { from: -.24*h, to: (p.toad ? -.81 : -.72)*h, dx: dx*c - dy*s, dy: dx*s + dy*c };
@@ -40,8 +44,8 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   if (!p) return;
   const bend = rangedBend(item, sink, key, x, y, w, h, rot);
   const c = Math.cos(rot), s = Math.sin(rot);
-  const u = w * (p.toad ? p.release ? .285 : .206 : .20);
-  const v = h * (p.toad ? p.release ? -.56 : -.54 : -.545);
+  const u = w * (p.standing ? 45/192 : p.toad ? p.release ? .285 : .206 : .20);
+  const v = h * (p.standing ? -91/163 : p.toad ? p.release ? -.56 : -.54 : -.545);
   const k = bend ? (v - bend.from) / (bend.to - bend.from) : 0;
   const cx = x + u*c - v*s + k*(bend?.dx ?? 0);
   const cy = y + u*s + v*c + k*(bend?.dy ?? 0);
@@ -50,7 +54,7 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx, cy, r, r*(p.release ? .5 : .72), rot, 0xfff7cd, .29);
   if (p.toad) {
     sink.add('disc', cx - w*.045, cy - h*.053, r*.43, r*.18, rot - Math.sign(w)*.48, 0xffffee, .83);
-    if (p.release && item.spit) toadRelease(sink, item.spit, x, y, w, h, rot, bend);
+    if (p.release && item.spit) toadRelease(sink, item.spit, x, y, w, h, rot, bend, p.standing);
     return;
   }
   // The fuse burns down to the centre of the rope-bound belly. No new
@@ -68,10 +72,10 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
 // The same lip on both 192 x 163 strike cuts. The elite has a different
 // recoil hinge, so follow the bend used to draw that particular body.
 export function toadRelease(sink: WorldSink, spit: NonNullable<WorldItem['spit']>, x: number, y: number,
-  w: number, h: number, rot: number, bend: PictureBend | undefined): void {
+  w: number, h: number, rot: number, bend: PictureBend | undefined, standing = false): void {
   const left = 1 - spit.flown / settingNumber('shot_settle_L');
   if (!(left > 0)) return;
-  const u = w * (173 - 96) / 192, v = h * (32 - 163) / 163;
+  const u = w * ((standing ? 158 : 173) - 96) / 192, v = h * ((standing ? 28 : 32) - 163) / 163;
   const c = Math.cos(rot), s = Math.sin(rot);
   x += u*c - v*s;
   y += u*s + v*c;
