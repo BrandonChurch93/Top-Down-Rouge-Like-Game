@@ -79,18 +79,21 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   ctx.translate(pad, pad);
   ctx.drawImage(base ?? original, 0, 0);
   if (marshal) marshalCape(ctx, mount);
-  // Follow the cape seam in the original cut, before the stand is turned.
-  if (hidePlume && mount === 'mount_gryphon') {
-    ctx.clearRect(170, 0, 124, 54);
-    ctx.clearRect(202, 54, 32, 6);
-  } else if (hidePlume && mount === 'mount_war_wolf') {
-    ctx.clearRect(150, 0, 142, 58);
-  } else if (hidePlume && mount === 'mount_war_bear') {
-    ctx.clearRect(132, 0, 137, 46);
-    ctx.clearRect(132, 46, 100, 20);
-  }
+  if (hidePlume) for (const rect of plumes[mount] ?? []) ctx.clearRect(...rect);
   if (drawWeapon) eraseLance(ctx, mount);
   if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);
   if (drawWeapon && weapon) drawWeapon(ctx, mount, weapon);
   return canvas;
 }
+
+// Stop at the cape seam or the Hart's antlers, before the stand is turned.
+const plumes: Record<string, [number, number, number, number][]> = {
+  mount_aurochs: [[175, 0, 127, 57]],
+  mount_giant_boar: [[147, 0, 132, 59]],
+  mount_gryphon: [[170, 0, 124, 54], [202, 54, 32, 6]],
+  mount_ninth: [[164, 0, 135, 62]],
+  mount_sabre_cat: [[144, 0, 124, 52]],
+  mount_war_bear: [[132, 0, 137, 46], [132, 46, 100, 20]],
+  mount_war_wolf: [[150, 0, 142, 58]],
+  mount_wingless_drake: [[202, 0, 119, 55]],
+};
