@@ -1,10 +1,56 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { PictureSink } from '../../../src/scenes/level/table';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
+import { bossFixture, enter, tick, until } from '../../sim/boss/helpers';
+import { fightOf } from '../../sim/boss/role-helpers';
+import { hazard } from '../../../src/world/marks/paint';
 import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder } from './raster';
+
+it('keeps the Seraph fans through the last clear dive step and clips them at the ring', () => {
+  const where = fightOf('Skylord', false, 8);
+  const f = bossFixture({ level: where.level });
+  enter(f, where.fight);
+  const role = skylordOwn(f.state.boss!);
+  until(f, () => role.attack === 'swoop' && role.phase === 'strike' && f.state.clock.tick === role.until - 2, 'last clear dive tick');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const ground = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === role.hazard && !i.edges && !i.line)!;
+  const ring = ground.paintCut!.ring!, box = ground.liveBox!;
+  expect(Math.hypot(box.x + box.hx - ring.x, box.y + box.hy - ring.y)).toBeLessThan(ring.r);
+  const key = 'field-la8/enemy_la8_seraph_of_the_long_watch_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const loaded = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const fans: number[] = [];
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, _sx, sy, rot, _tint, _alpha, _ax, _ay, _add, l, t, r, b) {
+      expect(name).toBe(key);
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px - ring.x, py - ring.y)).toBeLessThan(ring.r);
+      }
+      fans.push(Math.sign(sy));
+    } };
+  hold(loaded);
+  try {
+    hazard(asWorldItem(ground), draw);
+    expect(fans).toEqual([-1, 1]);
+    tick(f);
+    model.tick(f.state, []);
+    const last = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === role.hazard && !i.edges && !i.line)!;
+    const end = last.liveBox!;
+    expect(Math.hypot(end.x + end.hx - ring.x, end.y + end.hy - ring.y)).toBeCloseTo(ring.r);
+    fans.length = 0;
+    hazard(asWorldItem(last), { ...draw, now: f.state.clock.tick });
+    expect(fans).toHaveLength(0);
+  } finally { drop(loaded); }
+});
 
 it('keeps the Chariot shoes and Seraph fans inside their live Highdawn travel boxes', () => {
   const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
@@ -46,9 +92,9 @@ it('keeps the Chariot shoes and Seraph fans inside their live Highdawn travel bo
       rush({ ...hit, liveBox: { ...box, hx: .02*c, hy: .02*s } }, draw);
       expect(parts.length).toBeGreaterThan(0);
       parts.length = 0;
-      rush(hit, cutSink(draw, lessOf([[1, 0, box.x]]), .001));
+      rush(hit, cutSink(draw, lessOf([[1, 0, box.x - .35]]), .001));
       expect(parts.length).toBeGreaterThan(0);
-      expect(sides).toHaveLength(0);
+      expect(sides).toEqual(card === 'R3' ? [] : [1]);
     } finally { drop(loaded); }
   }
 });

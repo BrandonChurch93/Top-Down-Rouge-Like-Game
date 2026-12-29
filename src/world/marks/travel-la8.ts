@@ -1,16 +1,15 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 const ink = 0x000000;
 type TravelSink = WorldSink & Pick<PictureSink, 'part'>;
 
 // Both editions share these extremities. The strip behind a wall must
 // still be cut from primitives, never covered by an uncut picture.
-function strikeFrame(sink: TravelSink, x: number, y: number, depth: number, width: number,
-  pose: string, fw: number, fh: number): string | null {
-  if (!sink.part || cutting(sink, x, y, Math.hypot(depth, width) / 2)) return null;
+function strikeFrame(sink: TravelSink, pose: string, fw: number, fh: number): string | null {
+  if (!sink.part) return null;
   const base = 'field-la8/' + pose;
   const key = frameInfo(base) ? base : 'field-la8-dread/' + pose;
   const art = frameInfo(key);
@@ -25,7 +24,7 @@ export function swoopLA8(sink: TravelSink, x: number, y: number, angle: number, 
   const w = Math.min(0.52, width * 0.22), d = Math.min(depth, w * 1.45);
   const beat = Math.sin(Math.PI * t), fade = Math.min(1, 8 * (1 - t));
   const key = w >= .08 && d >= w * 1.2 &&
-    strikeFrame(sink, x, y, depth, width, 'enemy_la8_seraph_of_the_long_watch_strike', 296, 320);
+    strikeFrame(sink, 'enemy_la8_seraph_of_the_long_watch_strike', 296, 320);
   for (let side = -1; side <= 1; side += 2) {
     if (key && sink.part) {
       // The lower wing's outer fan (26,117)..(98,166) already has both ranks.
@@ -33,9 +32,14 @@ export function swoopLA8(sink: TravelSink, x: number, y: number, angle: number, 
       const along = depth * .5 - d * (.52 - beat * .05);
       const across = side * (width * .5 - w * (.58 - beat * .1));
       const u = x + c * along - s * across, v = y + s * along + c * across;
-      sink.part(key, u, v, -296 * scale, side * 320 * scale, angle, 0xffffff, fade,
-        62 / 296, 141.5 / 320, false, u - length / 2, v - 24.5 * scale, u + length / 2, v + 24.5 * scale);
-      continue;
+      // The front reaches the rim before either inset fan. Test the
+      // actual feather cut, independently on each side of an oblique dive.
+      const hw = length / 2, hh = 24.5 * scale;
+      if (!cuttingCrop(sink, u, v, hw, hh, angle)) {
+        sink.part(key, u, v, -296 * scale, side * 320 * scale, angle, 0xffffff, fade,
+          62 / 296, 141.5 / 320, false, u - hw, v - hh, u + hw, v + hh);
+        continue;
+      }
     }
     for (let rank = 0; rank < 2; rank++) {
       const length = d * (0.86 - rank * 0.26);
@@ -58,8 +62,8 @@ export function goreLA8(sink: TravelSink, x: number, y: number, angle: number, d
   const c = Math.cos(angle), s = Math.sin(angle);
   const w = Math.min(0.35, width * 0.18), d = Math.min(depth, w * 1.65);
   const stride = Math.cos(4 * Math.PI * t), fade = Math.min(1, 8 * (1 - t));
-  const key = w >= .08 && d >= w * 1.3 &&
-    strikeFrame(sink, x, y, depth, width, 'enemy_la8_treasury_chariot_strike', 320, 248);
+  const key = w >= .08 && d >= w * 1.3 && !cutting(sink, x, y, Math.hypot(depth, width) / 2) &&
+    strikeFrame(sink, 'enemy_la8_treasury_chariot_strike', 320, 248);
   for (let side = -1; side <= 1; side += 2) {
     const along = depth * 0.5 - d * (0.54 + side * 0.1 * stride);
     const across = side * width * 0.32;
