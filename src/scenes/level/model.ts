@@ -2917,9 +2917,9 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
-        // A piercing pass, Sunderlance tip burst or orbiting head can hit
+        // A beam, piercing pass, Sunderlance tip burst or orbiting head can hit
         // across the rider's bearing. Keep the lethal contact's direction.
-        if (e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
+        if (e.weapon === CATHEDRAL_LOOK || e.weapon === RUNE_STONES_LOOK || e.weapon === VOLLEY_LOOK || e.weapon === 'the_wild_hunt' ||
             e.weapon === FLAIL_LOOK || e.weapon === 'rime_glaive' || e.weapon === 'knight_lance' || e.weapon === CHARGE_LOOK) {
           for (let i = this.tickEvents.length - 1; i >= 0; i--) {
             const hit = this.tickEvents[i]!;
