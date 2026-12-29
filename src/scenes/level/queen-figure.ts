@@ -19,7 +19,8 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
   let bow = 0;
   let offer = 0;
   let fold = 0;
-  if (card === 'G2' || card === 'G5') {
+  let lower = 0;
+  if (card === 'G2' || card === 'G5' || card === 'G6') {
     const { step, from, until } = state.boss.own;
     const t = typeof from === 'number' && typeof until === 'number' && until > from
       ? ((sink.now ?? state.clock.tick) - from) / (until - from) : 0;
@@ -29,9 +30,18 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
     };
     // No cast from either reflection. G2 holds still through the lock
     // and bows late. G5 offers the hand on the second wind-up key.
-    // A hit on the real Queen does not kill a reflection. Keep the
-    // late bow and fold it into the waist as Mirror Court winds down.
-    if (card === 'G2' && step === 'recovery') {
+    if (card === 'G6') {
+      // No afterimage on a hit: this pose exists only while the fight
+      // supplies a reflection. Lower the empty cuff before the bow.
+      offer = 1;
+      lower = 1;
+      if (!(it.flags & FLAG.reduceMotion)) {
+        if (step === 'tell') lower = ease(2.5 * t - .5);
+        if (step === 'strike') bow = ease(2 * t);
+        if (step === 'recovery') bow = 1 - ease(t);
+      }
+    } else if (card === 'G2' && step === 'recovery') {
+      // G2 folds on recovery, not on a hit to the real Queen.
       fold = ease(t);
       if (!(it.flags & FLAG.reduceMotion)) bow = 1;
     } else if (it.flags & FLAG.reduceMotion) offer = card === 'G5' ? 1 : 0;
@@ -72,12 +82,17 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
       // Extend only the sleeve cuff and fingers (rows 116–131 on the
       // 206 × 320 standing cut), pinned to the torso crop on either facing.
       const wrist = b + .125 * w * offer;
-      const cuff = (left: number, right: number, width: number, origin: number) =>
-        sink.part!(key, origin, y, width, h, rot, 0xb8f4ff, alpha * strength * offer, ax, ay, false,
-          Math.min(left, right), y + (116 / 320 - ay) * h, Math.max(left, right), y + (132 / 320 - ay) * h);
+      const cuff = (left: number, right: number, width: number, origin: number, drop: number) =>
+        sink.part!(key, origin, y + drop, width, h, rot, 0xb8f4ff, alpha * strength * offer, ax, ay, false,
+          Math.min(left, right), y + drop + (116 / 320 - ay) * h, Math.max(left, right), y + drop + (132 / 320 - ay) * h);
       const sleeve = 1.6 * w;
-      cuff(b, wrist, sleeve, wrist - (.845 - ax) * sleeve);
-      cuff(wrist, wrist + (187 / 206 - .845) * w, w, wrist - (.845 - ax) * w);
+      const drop = .09 * h * lower;
+      const strips = lower ? 5 : 1;
+      for (let i = 0; i < strips; i++) {
+        cuff(b + (wrist - b) * i / strips, b + (wrist - b) * (i + 1) / strips,
+          sleeve, wrist - (.845 - ax) * sleeve, drop * (i + .5) / strips);
+      }
+      cuff(wrist, wrist + (187 / 206 - .845) * w, w, wrist - (.845 - ax) * w, drop);
     }
   };
   return out;
