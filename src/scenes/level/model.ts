@@ -7893,9 +7893,11 @@ export class SceneModel {
       // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
       // Keep the swept disk and remaining path, not the safe road back.
-      // This also leaves the Priestess's split point clear once the rays pass.
+      // Clear the Priestess's split point and the Arbiter's common fan origin
+      // as each ray passes. The five compass lanes have different lengths.
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess')) {
+          (h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+           (h.card === 'M1' && this.shotBy.of(h.id) === 'enemy_la8_arbiter_of_rays'))) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
