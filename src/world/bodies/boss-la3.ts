@@ -107,6 +107,28 @@ function tollHook(p: number): PictureBend {
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
 
+// Rust Hook on the standing cut. Sweep the barb (256,164) about the
+// wrapped glove (62,164), not the rider's position after the cone locks.
+function rustHook(angle: number, p: number, w: number, h: number, rot: number): PictureBend {
+  const side = Math.abs(Math.cos(angle)), down = Math.sin(angle);
+  const arc = -Math.cos(Math.PI * p);
+  const x = w * (.22 + .34 * side - .08 * arc * down);
+  const y = h * (-.5 + .32 * down + .17 * arc * side);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const du = (x*c + y*s) / w - (256/281 - .5);
+  const dv = (y*c - x*s) / h - (164/320 - 1);
+  const points = [];
+  for (const py of [0, 112, 164, 178, 320]) {
+    for (const px of [0, 62, 148, 222, 256, 281]) {
+      const lever = Math.max(0, Math.min(1, (px - 62) / (256 - 62)));
+      // Below the shaft the coat settles back into the planted boots.
+      const weight = py === 320 ? 0 : lever;
+      points.push({ u: px/281, v: py/320, du: weight * du, dv: weight * dv });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
+}
+
 // Lantern Procession: the Dread tell carries all three cages on a low
 // shaft. Lift from the glove, let the outside pair swing, then point
 // down the march before the strike cut takes over.
@@ -199,6 +221,8 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   if (!hydra && !bell && card !== 'W1' && card !== 'W2' && card !== 'W3' && card !== 'W4') return;
   const cut = hydra ? '/enemy_la3_fen_hydra_spawn' : bell ? '/enemy_la3_drowned_colossus' : '/enemy_la3_drowned_bell_captain';
   const p = t / span;
+  if (card === 'W3' && item.state === 'strike' && key.endsWith(cut))
+    return rustHook(item.angle, p, w, h, rot);
   const load = Math.min(1, p * 1.4);
   const settle = 1 - p;
   let reach: number, drop: number;
