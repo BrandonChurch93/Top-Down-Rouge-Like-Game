@@ -325,6 +325,19 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
     // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
     const iy = pose.lift === undefined ? gy : gy - pose.lift * body.drawnL * scale;
+    // EN2-3: the first hit can spend the ring while the horse covers the
+    // talons. Kick dust out from S2 once, fading through S3 on the same clock.
+    if (body.id === 'enemy_la1_rookery_gargoyle' && item.card === 'Dive, Flier' &&
+        pose.clip === 'strike' && pose.key >= 1 && !frozen && frames('fx-steel/dust-1')) {
+      const strike = body.clips.attacks.get(item.card)!.strike;
+      const touch = strike.starts[1]!;
+      const t = (pose.t - touch) / (strike.ticks - touch);
+      const spread = item.flags & FLAG.reduceMotion ? .5 : t;
+      for (const side of [-1, 1]) {
+        sink.picture('fx-steel/dust-1', gx + side * (.57 + .14 * spread), gy,
+          side * .64, .24 - .09 * spread, 0, 0xe3cfaa, alpha * (1 - t * t), .5, .54);
+      }
+    }
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     // a body turned to its heading faces and turns by the way of its act; any other by the item's facing
     const heading = body.turned === true ? headingOf(item.angle) : null;
