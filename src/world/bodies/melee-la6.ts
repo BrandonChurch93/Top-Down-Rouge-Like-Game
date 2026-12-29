@@ -10,6 +10,33 @@ function ease(t: number) {
   return p*p*(3 - 2*p);
 }
 
+// EN20-2 strike, measured on the 509 × 316 source. Follow the diagonal
+// bite from the hinge to the canines; the forepaw runs right under the chin.
+// Each column gives x, upper teeth, lower teeth, chin and first fixed row.
+const jaws = [
+  [0, 119, 137, 146, 154], [417, 119, 137, 146, 154],
+  [428, 123, 135, 145, 152], [445, 125, 143, 151, 157],
+  [462, 130, 153, 165, 176], [477, 130, 154, 166, 178],
+  [495, 130, 154, 166, 178], [509, 130, 154, 166, 178],
+] as const;
+
+const clampPose = Array.from({ length: 7 }, (_, row) =>
+  jaws.map(([x, top, bottom, chin, paw]) => {
+    const v = [0, 106, top, bottom, chin, paw, 316][row]!;
+    const turn = ease((x - 417) / 48);
+    const lower = row === 3 || row === 4;
+    return { u: x / 509, v: v / 316, du: lower ? 5 * turn / 509 : 0,
+      dv: (row === 2 ? .29 : lower ? -.53 : 0) * (bottom - top) * turn / 316 };
+  })).flat();
+
+function bite(p: number): PictureBend['pins'] {
+  // Open on push-off, clamp on extension and release into the skid.
+  const snap = ease((p - .18) / .32) - ease((p - .65) / .35);
+  if (!snap) return;
+  return { columns: jaws.length, points: clampPose.map(({ u, v, du, dv }) =>
+    ({ u, v, du: du * snap, dv: dv * snap })) };
+}
+
 export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.look === 'enemy_la6_hellhound';
@@ -68,5 +95,6 @@ export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
     dx: push*Math.cos(item.angle) - h*low*Math.sin(rot),
     dy: push*Math.sin(item.angle)*.44 + h*low*Math.cos(rot),
     from: (dog ? -.13 : -.25)*h, to: (dog ? -.54 : -.69)*h,
+    ...(dog && state === 'strike' ? { pins: bite(p) } : {}),
   };
 }
