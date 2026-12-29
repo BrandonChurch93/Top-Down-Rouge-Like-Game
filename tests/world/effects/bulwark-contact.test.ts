@@ -23,11 +23,13 @@ function paint() {
 }
 
 it('braces on the rear bolt while riding away, then hits outward with the answering wave', () => {
-  const sim = createSim({ ...firstRideStart(), level: 'LA1.3', firstRun: false },
+  const start = firstRideStart();
+  const sim = createSim({ ...start, loadout: { ...start.loadout, mount: 'mount_gryphon' }, level: 'LA1.3', firstRun: false },
     1, 'computer', { ...buildModules(), director: stubModules().director });
   const { state, ctx, modules } = sim;
   state.build.weapons = [];
   modules.cards.grant(state, ctx, look);
+  state.build.mutation['Holy'] = 3;
   const model = new SceneModel();
   const { draw, picture } = paint();
   const spawn = (body: string, x: number, y: number) => modules.enemies.spawn(state, ctx, {
@@ -49,10 +51,14 @@ it('braces on the rear bolt while riding away, then hits outward with the answer
           expect(state.rider.pos.x).toBeGreaterThan(previous);
           expect(state.rider.hp).toBe(hp);
           const block = rows.find(r => r.look === look && r.state === 'block')!;
+          expect(rows.some(r => r.mountId === 'mount_gryphon' && r.look?.includes('holy3'))).toBe(true);
           draw(block, { picture, add: vi.fn() });
+          const shield = picture.mock.calls.find(([name]) => name === 'rider/iron_bulwark')!;
+          expect(shield).toBeDefined();
+          expect(shield[1] + shield[3] / 2).toBeLessThan(block.x2 - 0.75);
           const sparks = picture.mock.calls.filter(([name]) => name.endsWith('guard-1'));
           expect(sparks.length).toBeGreaterThan(0);
-          expect(sparks.every(p => p[1] < block.x2)).toBe(true);
+          expect(sparks.every(p => p[1] < shield[1] && p[1] > shield[1] - shield[3] / 2)).toBe(true);
           const foe = spawn('enemy_la1_boar_raider', state.rider.pos.x + 1, 1.2);
           foe.stunUntil = state.clock.tick + ctx.ticks(1);
           target = foe.id;

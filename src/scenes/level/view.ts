@@ -918,10 +918,16 @@ export class LevelView implements LevelScene {
     // time for the base picture, then keep the evolution ready for Collect.
     const hand = state.run.overlay;
     if (state.build.weapons.some(w => w.item === 'thunder_bell')) {
-      this.outfit.warmBell('thunder_bell');
-      this.outfit.warmBell('evolved_doom_bell');
+      this.outfit.warmItem('thunder_bell');
+      this.outfit.warmItem('evolved_doom_bell');
     } else if (hand?.kind === 'hand' && hand.cards.some(c => c.item === 'thunder_bell')) {
-      this.outfit.warmBell('thunder_bell');
+      this.outfit.warmItem('thunder_bell');
+    }
+    if (state.build.weapons.some(w => w.item === 'iron_bulwark')) {
+      this.outfit.warmItem('iron_bulwark');
+      this.outfit.warmItem('evolved_aegis_of_the_last_keep');
+    } else if (hand?.kind === 'hand' && hand.cards.some(c => c.item === 'iron_bulwark')) {
+      this.outfit.warmItem('iron_bulwark');
     }
     // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
     this.warmCap.visible = false;
