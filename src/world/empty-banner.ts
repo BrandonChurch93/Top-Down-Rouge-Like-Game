@@ -36,14 +36,20 @@ export function paintEmptyBanner(item: WorldItem & { readonly emptyBanner?: Empt
   const mark = item.emptyBanner;
   if (!mark || item.deadAt !== undefined || item.state === 'dying') return;
   if ('haste' in mark) {
-    // One contour even when both effects apply: haste pales the guard gold.
-    if (!sink.shapeOf) return;
+    const shape = sink.shapeOf;
+    if (!shape) return;
     const d = Math.max(.025, (sink.pixelL ?? 0) * 1.5);
-    for (let i = 0; i < 8; i++) {
-      const a = i * Math.PI / 4;
-      sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot,
-        mark.haste ? 0xffefb2 : 0xe8a941, .86, ax, ay);
-    }
+    const rim = (offset: number, ink: number) => {
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        shape.call(sink, key, x + offset * Math.cos(a), y + offset * Math.sin(a), w, h, rot,
+          ink, .86, ax, ay);
+      }
+    };
+    // Strike the Standard removes protection, not Rallying Roar. Keep the
+    // amber layer visible outside the pale haste rim until the pole falls.
+    if (mark.guarded && mark.haste && item.look.startsWith('enemy_la1_')) rim(2.4 * d, 0xe8a941);
+    rim(d, mark.haste ? 0xffefb2 : 0xe8a941);
     return;
   }
   const quiet = (item.flags & FLAG.reduceMotion) !== 0 || sink.flashing === 'off';
