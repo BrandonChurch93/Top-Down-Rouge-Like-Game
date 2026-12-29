@@ -45,8 +45,12 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
     if (loot) {
       // Confirm follows the selection, not the gold plate. Redraw also has a direct shortcut.
       const redraw = (keys.controller?.[ROW.reroll] ?? ownButtons(family)[ROW.reroll])?.[0];
-      const elements = file.elements.map(el => {
+      const mark = (el: LayoutElement): LayoutElement => {
         if (!el.box || el.hidden || el.off || el.state === 'disabled') return el;
+        // Overflow recipes live inside the scrolling row; Not Now stays outside it.
+        if (screen === 'evolve_fuse_choice' && el.clip && el.children) {
+          return { ...el, children: el.children.map(mark) };
+        }
         const id = el.control ?? el.text_key;
         const text = id === focus ? enter : id === 'run.chest.redraw' ? redraw : null;
         if (!text) return el;
@@ -57,8 +61,8 @@ export function rideCaps(file: LayoutFile, screen: string, keys: Bindings, focus
           cap.box![2] = side * 1.7;
         }
         return { ...el, children: [...(el.children ?? []), cap] };
-      });
-      return { ...file, elements };
+      };
+      return { ...file, elements: file.elements.map(mark) };
     }
     // First Credits splits the two key hints into separately numbered rows.
     const onBack = screen === 'credits' && focus === 'back';
