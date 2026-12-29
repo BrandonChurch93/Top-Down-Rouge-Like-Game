@@ -33,6 +33,27 @@ export const SMITE = 'smite';
 /** The piece: the gold starburst of the rings' part. */
 export const SMITE_FRAME = `${RINGS_PART}/burst`;
 
+/** The Holy fall uses the gold heart, not a second Smite hit or a pickup ring. */
+export function holyDeath(book: FrameBook, settings: SettingsOf, clip: number): WorldPainter {
+  return (item, sink) => {
+    const star = book(SMITE_FRAME);
+    if (!star || !(item.size > 0)) return;
+    const t = clamp01(item.t), bright = clamp01(settings(sink).brightness);
+    if (t >= 1 || !bright) return;
+    const r = Math.min(item.size, star.hL / 4);
+    const x = item.x, y = item.y - r;
+    const shaft = 1 - clamp01(t / clip);
+    if (shaft > 0) sink.picture(SMITE_FRAME, x, y, r * .65, r * 4, 0, WHITE, shaft * bright, star.ax, star.ay, false);
+    const rise = item.flags & REDUCE_MOTION ? .5 : t;
+    for (let i = 0; i < 5; i++) {
+      const dx = (shareOf(item.id, i + 1) - .5) * r * 2;
+      const dy = r * (1 + shareOf(item.id, i + 7)) * rise;
+      const size = r * (.3 + .3 * shareOf(item.id, i + 13));
+      sink.picture(SMITE_FRAME, x + dx, y - dy, size, size, 0, WHITE, (1 - t) * bright, star.ax, star.ay, false);
+    }
+  };
+}
+
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
 const QUARTER = TURN / 4;

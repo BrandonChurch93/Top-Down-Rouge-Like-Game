@@ -197,7 +197,7 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number,
     };
   });
   return (item: WorldItem, sink: WorldSink): void => {
-    const death = item.kind === 'burst' && item.state === 'frost';
+    const death = item.kind === 'burst' && item.what === 'frost';
     if (!death && (item.shape !== 'circle' || item.state !== MAELSTROM_SHATTER)) return;
     const t = Math.max(0, item.t ?? 0) / clipShare;
     if (!(t < 1)) return;
