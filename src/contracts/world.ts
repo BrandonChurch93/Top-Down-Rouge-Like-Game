@@ -61,6 +61,7 @@ export interface BossCues {
   censerOut?: boolean | undefined;
   /** Progress through the stationary, crossable refill only. */
   snagWindow?: number | undefined;
+  snagRoot?: { x: number; y: number } | undefined;
   /** Great Roc S2: the column is no longer in the claws. */
   drumOut?: boolean | undefined;
   /** Plain Boggart: its only slab is still a solid on the floor. */

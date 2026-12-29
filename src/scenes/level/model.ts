@@ -4791,6 +4791,7 @@ export class SceneModel {
     it.hungDisk = undefined;
     it.censerOut = undefined;
     it.snagWindow = undefined;
+    it.snagRoot = undefined;
     it.drumOut = undefined;
     it.stonePlanted = undefined;
     it.rocGust = undefined;
@@ -6446,6 +6447,7 @@ export class SceneModel {
         if (e.body === HAUL_BOSS) {
           it.censerOut = !!bowl;
           it.snagWindow = snagWindow;
+          if (!returning && remnant?.id === e.id) it.snagRoot = { x: remnant.x2, y: remnant.y2 };
           if (bowl) { it.x2 = bowl.x2; it.y2 = bowl.y2; }
         }
         if (fight?.enemyId === e.id && fight.own[KEEP_THE_HEAD_KEY]) it.seraphHeadOut = !!released || seraphHeadOut(fight);
