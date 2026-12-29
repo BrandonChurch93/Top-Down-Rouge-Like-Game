@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { layItem } from '../../../src/scenes/level/table';
-import { hold, drop } from '../../../src/world/sheets/pack';
+import { hold, drop, showSheet, type PackJson } from '../../../src/world/sheets/pack';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim';
+import { lookFor } from '../../../src/world';
 import type { PictureBend } from '../../../src/contracts/world';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { recoilChart } from '../../../src/scenes/level/recoil';
@@ -11,6 +13,43 @@ import { meleeBendLA2 } from '../../../src/world/bodies/melee-la2';
 import { FLAG } from '../../../src/world/sheets/words';
 import { cardOf, makeBed, nearOf, toItsSide } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
+
+it('winds and sweeps the first Giant Hook along its locked fan on the resident Thrall', ({ onTestFinished }) => {
+  const pack: PackJson = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8'));
+  const base = 'field-la2/enemy_la2_briar_thrall';
+  showSheet(pack, pack.frames[base]!.sheet, true);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(), level: 'LA2.2', firstRun: false }, 4, 'computer', buildModules());
+  const { state, ctx } = sim, scene = new SceneModel();
+  state.clock.wave = ctx.ticks(ctx.data.level('LA2.2').fights[0]!.atS) - 1;
+  const seen = new Set<string>();
+  for (let i = 0; i < ctx.ticks(15); i++) {
+    scene.tick(state, sim.step([{ type: 'steer', x: 0, y: i < 14 ? 1000 : 0 }]).events);
+    const rows = scene.list(state, .5);
+    const row = rows.find(r => r.kind === 'enemy' && r.look === 'enemy_la2_giant_briar_thrall');
+    if (!row?.state || !row.card?.startsWith('Giant Hook') || seen.has(row.state)) continue;
+    const now = state.clock.tick + .5;
+    if ((now - row.stateSince!) / (row.until! - row.stateSince!) < .5) continue;
+    const { sink } = recorder(0, now);
+    let bend: PictureBend | undefined;
+    sink.picture = (key, ...p) => { if (key === base) bend = p[11]; };
+    lookFor(row.kind, row.look, row.form)!(row, sink);
+    expect(bend).toBeDefined();
+    if (row.state !== 'recovery') {
+      const fan = rows.find(r => r.kind === 'hazard' && r.look === 'sector.Hit')!;
+      const along = bend!.dx * Math.cos(fan.angle) + bend!.dy * Math.sin(fan.angle);
+      expect(Math.sign(along)).toBe(row.state === 'tell' ? -1 : 1);
+      const fingers = bend!.pins!.points;
+      const high = fingers.find(p => p.u > .85 && p.v > .5)!.dv;
+      const low = fingers.find(p => p.u > .65 && p.v > .68)!.dv;
+      expect(Math.sign(high - low)).toBe(row.state === 'tell' ? -1 : 1);
+      expect(bendWeight(bend!, 0)).toBe(0);
+    }
+    seen.add(row.state);
+    if (row.state === 'recovery') break;
+  }
+  expect([...seen]).toEqual(['tell', 'strike', 'recovery']);
+});
 
 it.each([['Dire Wolf', 'Cut-in'], ['Briar Thrall', 'Hook']] as const)(
   '%s loads and releases on the unmarked act, not the rider’s new position', (name, attack) => {
