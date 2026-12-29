@@ -24,6 +24,7 @@ import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
+import { OUTRIDER_FORK_KEY, showForkEntries } from './warlord-la4';
 import { runnerGateBlind, runnerGatePoints, runnerGates, runnerLeaves } from './runner';
 
 /** The attacks of the two loops, by a code name. */
@@ -3656,6 +3657,20 @@ const FLYING_HELPER = 'Flier';
  * is the caller's: the giant's own (callHelpers), a role's (role.ts, Frame.helper).
  */
 function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, mark: Vec): Enemy | null {
+  const entry = helperEntry(state, ctx, fight, behaviour, mark);
+  if (!entry) return null;
+  const { level, body, pos } = entry;
+  // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
+  // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
+  const n = ctx.data.number;
+  const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
+  const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
+  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
+  return ctx.modules.enemies.spawn(state, ctx, { body: bodyIdOf(ctx.data, level.land, body.name), form: 'helper', pos, hpMult, hp: null, slot: -1 });
+}
+
+/** Share the arrival calculation with the Khan's sand trails, without spawning a helper. */
+function helperEntry(state: State, ctx: Ctx, fight: BossFight, behaviour: string, mark: Vec) {
   const kit = kitFor(state, ctx);
   const level = ctx.data.level(state.meta.start.level);
   const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
@@ -3673,14 +3688,7 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
   const free = ctx.modules.field.freePlace;
   const borne = (p: Vec): Vec => (free && helperR > 0 && behaviour !== FLYING_HELPER ? free(state, ctx, p, helperR) : p);
   const pos = entryOf(fight, kit, mark, state.rider.pos, boss ? { x: boss.pos.x, y: boss.pos.y, r: boss.radius + helperR } : null, borne);
-  if (!pos) return null;
-  // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
-  // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
-  const n = ctx.data.number;
-  const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
-  const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
-  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
-  return ctx.modules.enemies.spawn(state, ctx, { body: bodyIdOf(ctx.data, level.land, body.name), form: 'helper', pos, hpMult, hp: null, slot: -1 });
+  return pos && { level, body, pos, borne };
 }
 
 /**
@@ -4395,6 +4403,12 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     }
     own.phase = 'role';
     role.move(state, ctx, fight, boss);
+    if (fight.entryMarks && fight.own[OUTRIDER_FORK_KEY]) {
+      showForkEntries(state, ctx, fight, (kind, mark) => {
+        const entry = helperEntry(state, ctx, fight, kind, mark);
+        return entry && entry.borne(entry.pos);
+      });
+    }
     if (gotAway(fight, role)) leave(state, ctx, fight, boss);
     return;
   }
