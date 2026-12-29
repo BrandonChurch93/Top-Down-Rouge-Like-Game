@@ -8,6 +8,10 @@
 // shown never came to the Store.
 // No number of the game is typed here: the schedule, the ids and the levels are the data's.
 import '../ui/fit/limit-loop';
+import { Texture } from 'pixi.js';
+import { COMMITTED } from '../../src/ui/kit-register';
+import { kitOf } from '../../src/ui/paint';
+import { pageItemAddresses } from '../../src/ui/item-art';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -113,9 +117,29 @@ describe('the reveal flag of a found weapon (exact-rules E3)', () => {
     expect(says(core, words('run.result.ground_chests'))).toBe(true);
     expect(says(core, REVEALED_LINE)).toBe(true);
     expect(says(core, PRICE_LINE)).toBe(true);
+    const picture = 'assets/items/' + LENT.weapon + '.webp';
+    const foundArt = () => composed(core).items.find(i => i.kind === 'rect' && i.art?.address === picture);
+    const reveal = foundArt();
+    expect(reveal).toBeDefined();
+    const line = composed(core).items.find(i => i.kind === 'text' && i.text === REVEALED_LINE)!;
+    expect(reveal!.rect.x + reveal!.rect.width).toBeLessThanOrEqual(line.rect.x);
+    let online = false;
+    const kit = kitOf(COMMITTED, {
+      async load() {
+        if (!online) throw new Error('offline');
+        return Texture.WHITE;
+      },
+      async unload() {},
+    }, false, () => 'computer', true);
+    await kit.takePicture!(picture);
+    expect(kit.faults()).toContain(picture);
+    online = true;
+    await kit.retryEnding!(pageItemAddresses(composed(core)));
+    expect(kit.texture(picture)).toBe(Texture.WHITE);
     press(core, 'run.victory.next');
     expect(core.screen().id).toBe('loadout');
     expect(core.view()).toMatchObject({ found: [LENT.weapon] });
+    expect(pageItemAddresses(composed(core))).toContain(picture);
     expect(saves.account().gold).toBe(receipt.total);
   });
 

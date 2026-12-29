@@ -1746,6 +1746,23 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
     return target === null ? [] : [{ key: MOVED, vars: { achievement: nameOf(deed), done: count(Math.min(done, target)), count: count(target) } }];
   });
   layDeedLines(elements, file, forms.deeds, [...told, ...moved]);
+  // A loan is discovered even when the player passes on the card. Its
+  // picture then has no damage row. Keep the name and price together,
+  // using only spare space on the name line for the Loadout artwork.
+  const reveal = found && end.route === 'clear' ? placeOf(elements, k => k.text_key === REVEALED && !k.hidden) : null;
+  if (found && reveal && reveal.el.box) {
+    const box = reveal.el.box;
+    const side = box[H]!;
+    const gap = side / 5;
+    const wide = wordWidth(reveal.el, file) ?? Math.max(8 * side, box[W]! - side - gap * 2);
+    if (side > 0 && wide + side + gap * 2 <= box[W]!) {
+      const left = box[X]! + (box[W]! - wide - side - gap * 2) / 2;
+      reveal.home.push({ name: 'revealed weapon picture', picture: composedPicture(found), fit: 'contain',
+        box: [left, box[Y]!, side, side] });
+      box[X] = left + side + gap;
+      box[W] = wide + gap;
+    }
+  }
   // The lists where they scroll: the sum outside them, the damage's box about its rows, whole rows at rest, the fade of a cut edge.
   listsAtRest(elements, file, shorter, holdRows);
 }
