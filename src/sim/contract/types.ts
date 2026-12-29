@@ -220,7 +220,7 @@ export interface RunStart {
 }
 
 /** Enough to select the ride's pictures before the HUD can measure a live view. */
-export type RideArt = Pick<RunStart, 'level' | 'loadout' | 'poolUnlocks' | 'loan' | 'firstRun'>;
+export interface RideArt extends Pick<RunStart, 'level' | 'loadout' | 'poolUnlocks' | 'loan'> { firstRun: boolean; }
 
 // ---------------------------------------------------------------------------------------------------
 // The clock and the run
