@@ -59,8 +59,8 @@ it('burns the primary dome down to the last live Lit Fuse tick and clears at bla
   function paint(puff: WorldItem) {
     const { sink, parts } = recorder(0, bed.state.clock.tick);
     const caps: number[] = [];
-    sink.picture = (key, x, y, w, h, rot, tint, alpha, ax, ay, flip, cut) => {
-      if (key === base && cut === .22) caps.push(h);
+    sink.picture = (...p) => {
+      if (p[0] === base && p[11] === .22) caps.push(p[4]);
     };
     lookFor(puff.kind, puff.look, puff.form)!(puff, sink);
     return { cap: caps[0], fuse: parts.find(p => p.shape === 'box' && p.colour === 0xffcd49)?.sx };
