@@ -575,6 +575,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let recipeFocus: string | null = null;
   const keys = new KeySteer();
   const pad = new PadReader();
+  let panelBack: { id: string; index: number; button: number } | null = null;
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
   // THE THUMBS (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md; src/app/inputs/touch.ts
   // `Thumbs`): the stick is the riding thumb's, as it was. The touches of the ride are told to them by the wire
@@ -3300,7 +3301,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
-    if (exportHand.active() || importHand.active()) { pad.forget(); return; }
+    const panel = exportHand.active() ? exportHand : importHand.active() ? importHand : null;
+    if (panel) {
+      // Only a fresh Back inside the native dialog may cancel it. Never pass
+      // its held buttons to the canvas, even on the frame the dialog closes.
+      pad.forget();
+      const device = readGamepads().find(p => p?.connected);
+      const button = fixedPlaces(core.bindings().prompts).back;
+      if (!device || !device.buttons[button]) panelBack = null;
+      else if (!device.buttons[button].pressed) panelBack = { id: device.id, index: device.index, button };
+      else {
+        if (panelBack?.id === device.id && panelBack.index === device.index && panelBack.button === button)
+          panel.destroy();
+        panelBack = null;
+      }
+      return;
+    }
+    panelBack = null;
     // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
     const goneHeard = padGoneHeard;
     padGoneHeard = false;
@@ -5139,6 +5156,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     passenger = null;
     const gone = (e as Partial<GamepadEvent>).gamepad;
     if (gone == null) return;
+    if (!gone.connected && panelBack?.index === gone.index && panelBack.id === gone.id) panelBack = null;
     if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) {
       padGoneHeard = true;
       retireGalleryPad();
