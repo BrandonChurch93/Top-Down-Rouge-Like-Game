@@ -1,4 +1,6 @@
 import type { BossFight, Enemy, State } from '../../sim/contract/index';
+import { enemyById } from '../../sim/contract/index';
+import { kitCardNumber } from '../../data/index';
 import { runnerOwn } from '../../sim/boss/runner';
 import { marksmanOwn, type Shot } from '../../sim/boss/marksman';
 import { facingDeadShare } from './bodies';
@@ -206,6 +208,13 @@ export function bossFloorCues(state: State, fight: BossFight, reduceMotion: bool
         it.angle = shape.dir;
         it.arc = shape.halfAngle;
         it.value = gust.outside ? 1 : 0;
+        // The Cry tests distance from the body, but the gust starts at its chest.
+        const roc = enemyById(state, fight.enemyId);
+        if (!gust.outside && roc) {
+          const radius = kitCardNumber('S3', 'Strike', 'to_L');
+          it.x2 = roc.pos.x + radius * Math.cos(shape.dir);
+          it.y2 = roc.pos.y + radius * Math.sin(shape.dir);
+        }
         it.t = beat.part === 'tell' ? 0 : progress(now, role);
         it.flags = flags;
       }

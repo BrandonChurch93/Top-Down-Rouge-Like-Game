@@ -27,9 +27,23 @@ export const rocDowndraft: WorldPainter = (item, sink) => {
         length * 0.59, width * 0.72, angle, 0xffe5ac, 0.98);
     }
   }
-  // Only once the knight has cleared the Cry: two bright, folded vanes
-  // pointing into the wind. Their tails meet the actual stall threshold.
-  if (item.value !== 1) return;
+  // After the shockwave disappears, show the way out until the rider has
+  // qualified. The ochre point sits on the old ring, not the stall radius.
+  if (item.value !== 1) {
+    const c = Math.cos(item.angle), s = Math.sin(item.angle);
+    const reach = (item.x2 - item.x) * c + (item.y2 - item.y) * s;
+    if (reach > 0 && reach <= r) {
+      const span = Math.min(.5, reach * .35);
+      for (const side of [-1, 1]) {
+        const turn = item.angle + side * item.arc;
+        const x = item.x2 - span * .5 * Math.cos(turn), y = item.y2 - span * .5 * Math.sin(turn);
+        sink.add('disc', x, y, span / 2, .075, turn, 0x714528, 1);
+        sink.add('disc', x, y, span / 2, .044, turn, 0xffe5ac, 1);
+      }
+    }
+    return;
+  }
+  // Once clear, two bright, folded vanes point back to the stall threshold.
   for (const side of [-1, 1]) {
     const a = item.angle + side * item.arc * 0.46;
     const d = Math.min(close, r);
