@@ -439,6 +439,42 @@ export function arcadeDeparture(file: LayoutFile, source: LayoutFile, state: Sta
   return { ...file, elements: [...elements, ...cue] };
 }
 
+// On earned deals a rank upgrade and a New badge can share the same
+// hand. Each face earns its own caption fit; the rack is independent.
+export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
+  const hand = state.run.overlay, frame = ui.handMoment;
+  if (!ui.lesson || hand?.kind !== 'hand' || !state.stats.cards || hand.banishAsk !== null || ui.handOpen != null
+      || source.screen_id !== HAND_STANDARD.id || state.run.pause || state.run.frozen || state.run.end
+      || (frame && frame.name !== 'entrance' && frame.name !== 'rest')) return null;
+  const room = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!room || room.window.touch || room.textPct !== 100) return null;
+  const { layout } = room, elements = file.elements.slice();
+  // fitOpeningRims returns true only for an all-New deal. Keep each
+  // independently proven replacement, including during a stagger.
+  fitOpeningRims(elements, source, state, hand.cards, layout, true);
+  const panel = elements.find(e => e.name === 'build strip panel');
+  const dim = elements.findIndex(e => e.dim === 'play');
+  if (panel && dim >= 0 && elements.indexOf(panel) > dim && !elements.some(slots)
+      && panel.children?.[0]?.children?.filter(slots).length === 12
+      && (fullComputerBlock(layout) || roundingGutter(layout))) {
+    const gear = waveGear(state);
+    if (gear && gear.every(({ box: b }) => b && b[0] >= 0 && b[1] >= 0 && b[2] > 0 && b[3] > 0
+        && b[0] + b[2] <= width && b[1] + b[3] <= height)) {
+      // Top-left pins start at the safe origin. Reserve the gap plus
+      // any rounding gutter against the centred cards and their tags.
+      const margin = gap + Math.max(0, layout.safe.width - layout.block.width,
+        layout.safe.height - layout.block.height) / layout.pxPerUnit;
+      const clear = gear.map(e => {
+        const [x, y, w, h] = e.box!;
+        return { name: e.name, box: [x - margin, y - margin, w + 2 * margin, h + 2 * margin] };
+      });
+      if (!elements.slice(dim + 1).some(e => e !== panel && lit(e) && underLesson([e], clear, e)))
+        elements.splice(elements.indexOf(panel), 1, ...gear);
+    }
+  }
+  return elements.some((e, i) => e !== file.elements[i]) ? { ...file, elements } : null;
+}
+
 // H10 still retires the colliding strip. On a full computer block the HUD
 // and the hand share a coordinate system; test the whole bay before lending
 // any gear. Never bind a second set of bars, depths, choices or lessons.

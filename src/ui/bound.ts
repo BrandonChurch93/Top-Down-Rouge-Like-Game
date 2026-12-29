@@ -4,7 +4,7 @@
 // being there: nothing is listed by hand, so two people add binders without touching one file.
 import type { BinderModule } from './bind';
 import { underTrouble } from './binders/g2/banner-room';
-import { ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
+import { earnedGear, ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
 import { ordinaryTabletRows, tabletToolRows } from './binders/g2/hand-cloister-rows';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
@@ -143,7 +143,8 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     return secondNave(file, ordinary, state, ui as RunUiFacts)
       // Only the ordinary presenter and its identical tool-help rebind.
       ?? (file.text_scale === 1 && !underTrouble(sibling)
-        ? ordinaryFirstGear(file, ordinary, state, ui as RunUiFacts, route === 'presenter') : null)
+        ? ordinaryFirstGear(file, ordinary, state, ui as RunUiFacts, route === 'presenter')
+          ?? earnedGear(file, ordinary, state, ui as RunUiFacts) : null)
       ?? ordinary;
   }
   if (route === 'presenter' && (upright === 'driven' || typeof upright === 'function') && live && state
