@@ -802,6 +802,7 @@ export type TextKey =
   | "run.result.look_won"
   | "run.result.main_menu"
   | "run.result.mount_won"
+  | "run.result.purse"
   | "run.result.retry"
   | "run.result.survival_bonus"
   | "run.result.time"
