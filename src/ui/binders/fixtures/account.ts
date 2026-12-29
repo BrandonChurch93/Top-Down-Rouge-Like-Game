@@ -13,6 +13,7 @@ export interface SavedRun {
   /** The original starter, even after a fusion replaces its slot. */
   starter?: string;
   /** Collected from chests before Save and Leave, not yet in a receipt. */
+  evolved?: readonly string[];
   fused?: readonly string[];
   stages?: Readonly<Record<string, number>>;
   /** Presentation only: the same account look worn on resuming combat. */

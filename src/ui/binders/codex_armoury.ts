@@ -53,17 +53,18 @@ export function shownView(): ArmouryView {
  */
 export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
   const made = new Set<string>();
-  // Save and Leave parks the grant on the ride until settlement writes its receipt.
-  for (const fusion of rideOf(account)?.fused ?? []) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
-  for (const { evidence } of Object.values(account.receipts)) {
-    if (!evidence) continue;
-    for (const base of evidence.evolved) {
+  const collect = ({ evolved = [], fused = [] }: { evolved?: readonly string[]; fused?: readonly string[] }): void => {
+    for (const base of evolved) {
       if (!Object.hasOwn(weapons, base)) continue;
       const form = evolvedOf(base);
       if (form) made.add(form);
     }
-    for (const fusion of evidence.fused) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
-  }
+    for (const fusion of fused) if (Object.hasOwn(fusions, fusion)) made.add(fusion);
+  };
+  // Save and Leave parks the grant on the ride until settlement writes its receipt.
+  const ride = rideOf(account);
+  if (ride) collect(ride);
+  for (const { evidence } of Object.values(account.receipts)) if (evidence) collect(evidence);
   return {
     wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [...made], bought: [...account.unlocks.weapons],
     deeds: { ...account.records.achievements },
