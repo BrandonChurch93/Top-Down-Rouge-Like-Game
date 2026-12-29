@@ -5,6 +5,7 @@ import type { Texture } from 'pixi.js';
 import { onLoopback } from '../../loopback';
 import { keepOutfitSource } from '../rider/outfit-source';
 import { overSide } from './pack';
+import { expandFrames } from './frame-tuples.mjs';
 import type { PackJson } from './pack';
 import packsJson from './packs.json';
 
@@ -323,7 +324,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const dir = `${base}${pack}/`;
   const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
     if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
-    return answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
+    return answer.json().then(expandFrames).catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
   });
   // The Courtier's open arch uses the flowering braid between the two
   // gateposts, never the closed gate. Share its sheet and release cycle.
@@ -711,7 +712,7 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
   if (!list) {
     let asked: Promise<PackJson | null>;
     try {
-      asked = download(`${dir}pack.json`, async (answer) => (answer.ok ? (answer.json() as Promise<PackJson | null>) : null))
+      asked = download(`${dir}pack.json`, async (answer) => (answer.ok ? expandFrames(await answer.json()) : null))
         .then((json) => (json !== null && typeof json === 'object' && Array.isArray(json.sheets) ? json : null), () => null);
     } catch { return; }
     list = asked;
