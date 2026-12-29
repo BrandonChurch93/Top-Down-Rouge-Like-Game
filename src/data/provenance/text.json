@@ -11442,6 +11442,15 @@
     ],
     "status": "PROPOSAL (exact rules D3)"
   },
+  "run.chest.next_evolution": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Rank reward that unlocks an evolution",
+    "line": 22,
+    "pick": "PICK: the current chest already determined its choices before awarding ranks.",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.chest.not_now_gold": {
     "file": "pipeline/words.picks.tsv",
     "fills": "Not Now when no carried item can gain a rank",

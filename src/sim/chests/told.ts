@@ -34,6 +34,11 @@ import { mutationAfter, readyIn, recipeAfter } from '../weapons/recipes';
  * every frame does not throw where the press would. Undone by throwing in Collect's words at the line marked.
  */
 export function chestTold(state: State, overlay: ChestOverlay): MountTold[][] {
+  return chestGains(state, overlay).map(gain => gain.stages);
+}
+
+/** Choices freeze at opening. Preview readiness on the exact rank that earns it, before Collect. */
+export function chestGains(state: State, overlay: ChestOverlay) {
   let build: Build = mutationAfter(state.build).build;
   return overlay.places.map((given) => {
     if (given.kind === 'evolve' || given.kind === 'fuse') {
@@ -46,6 +51,8 @@ export function chestTold(state: State, overlay: ChestOverlay): MountTold[][] {
     }
     const after = mutationAfter(build);
     build = after.build;
-    return stagesTold(after.events);
+    const ready = given.kind === 'rank' && readyIn(build).some(recipe =>
+      recipe.kind === 'evolve' && recipe.from[0] === given.item);
+    return { stages: stagesTold(after.events), ready };
   });
 }

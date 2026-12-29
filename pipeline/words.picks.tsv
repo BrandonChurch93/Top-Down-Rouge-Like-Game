@@ -19,3 +19,4 @@ menu.save.export_none	Nothing of this save can be read.	The one sentence the ful
 menu.save.export_manual	Automatic copy failed. Copy the full code below using your device’s Copy command. Keep it private.	Instructions above the selectable profile code	PICK: manual copy when the browser cannot write the account code to the clipboard (H8).
 menu.save.export_select	SELECT ALL	Select the full profile code for manual copying	PICK: manual copy when the browser cannot write the account code to the clipboard (H8).
 run.chest.not_now_gold	Take gold instead. The change stays ready for a later chest.	Not Now when no carried item can gain a rank	PICK: every unfilled chest position pays gold (D5).
+run.chest.next_evolution	Evolve at next chest	Rank reward that unlocks an evolution	PICK: the current chest already determined its choices before awarding ranks.
