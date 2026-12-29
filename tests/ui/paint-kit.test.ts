@@ -544,6 +544,27 @@ describe('the painter (R5)', () => {
     half.destroy();
   });
 
+  it('keeps each round tool distinct and preserves opacity until its own glyph arrives', () => {
+    const names = ['reroll', 'hold', 'banish', 'skip'];
+    const icons = names.map(name => 'icon.tool.' + name);
+    const plain = names.map(name => 'icon.' + name);
+    const known = new Set(plain.map(name => addressOf(COMMITTED.parts[name]!.file)));
+    let ready = false;
+    const kit: Kit = { ...kitWith(COMMITTED, () => ready),
+      texture: address => ready || known.has(address) ? pixi.Texture.WHITE : undefined,
+      ask: () => { throw Error('Unexpected request'); } };
+    const painter = new paint.ScreenPainter(kit);
+    const page = { items: icons.map(icon => rect(icon, BOX)), controls: [], scrolls: [] };
+    expect(paint.asksOf(kit, page).some(address => known.has(address))).toBe(false);
+    painter.show(page, null, null);
+    expect(painter.root.children.map(child => child.label)).toEqual(plain);
+    expect(painter.root.children.every(child => child.alpha === 0.5)).toBe(true);
+    ready = true;
+    painter.show(page, null, null);
+    expect(painter.root.children.map(child => child.label)).toEqual(icons);
+    painter.destroy();
+  });
+
   it('keeps the Level Up card and reading rail pale until parchment arrives', () => {
     const names = ['floor.parchment', 'pill.pale', 'card.frame.default'];
     const textures = new Map(names.map(name => {
