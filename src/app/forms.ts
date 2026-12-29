@@ -70,7 +70,7 @@ const lists = new Map<string, readonly (readonly [string, string])[]>();
 
 // None of these can be drawn over a moving field. Pause itself and its
 // confirmations, the hand, and the revive prompt still gate the first step.
-const STOPPED = new Set(['victory', 'defeat', SETTINGS_SCREEN, 'remap_keys', 'credits']);
+const STOPPED = new Set(['victory', 'defeat', SETTINGS_SCREEN, 'remap_keys', 'credits', 'evolve_fuse_choice']);
 /**
  * THE ROOM OF TEXT 100 (row O2673; PICK H6 of src/ui/binders/first-hand-lesson.ts, the owner's word of Dec 10,
  * 2026, 11:09 AM MT: "the page holds teach_first_hand_* and teach_second_hand_* of Text 100 beside its own
@@ -223,7 +223,7 @@ export function formsOf(given: Partial<FormsIo> = {}, deferStopped = false): For
       const held = io.loaded(id, moment, family, textPct);
       if (held !== null) return held;
       const pending = askForm(id, moment, family, textPct, 'demand');
-      if (pending && deferStopped && (id === SETTINGS_SCREEN || id === 'land_view')) {
+      if (pending && deferStopped && (id === SETTINGS_SCREEN || id === 'land_view' || id === 'evolve_fuse_choice')) {
         // Count only consecutive pictures asking to show this layout, never the background warm-up.
         const at = asks.get(layoutPath(id, moment, family, textPct))!;
         if (!at.demandWait || at.demandWait.last < frame - 1) at.demandWait = { start: frame, last: frame };
