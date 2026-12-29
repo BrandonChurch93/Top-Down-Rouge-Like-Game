@@ -36,7 +36,7 @@ import { flareShare, paintUnder } from './flare';
 import { PULSE_PART, WINGS } from './mutations';
 import { BULWARK, BULWARK_PART, bulwarkWave } from './open';
 import { LANCE } from './starters';
-import type { EffectSettings, FrameBook, SettingsOf } from './steel';
+import { PART as STEEL_PART, type EffectSettings, type FrameBook, type SettingsOf } from './steel';
 import { CHARGE_ARMED, CHARGE_BLOCK, UNBROKEN_CHARGE, lightLeft } from './weapons';
 
 export { CHARGE_ARMED, CHARGE_BLOCK };
@@ -111,13 +111,11 @@ export function blockStands(t: number): number {
 
 /**
  * The shield's flash on a block: the scene's item (kinds.ts, CHARGE_BLOCK): x, y the knight's shown place,
- * `angle` his facing in radians, `t` the share of the flash's life gone (0 on the block's tick). One crescent
- * of the steel line's pulse before him on his facing over its dark edge, as paint; its light added over it
+ * `angle` the incoming bearing or facing fallback, `t` the share of the flash's life gone. One crescent
+ * of the steel line's pulse over its dark edge, as paint; its light added over it
  * with Flashing on, at the light's share with the paint raised (flare.ts), NOT LAID under reduced and off,
  * where the paint stays. The weight of the leaving is laid after the paint's hold at 1 (open.ts, `twice`,
- * `stands`). NO SPARK of its own: the scene lists the spark of the guarded hit itself for the same ticks
- * (kinds.ts, CHARGE_BLOCK, "so the two end on one picture"), and the steel line's painter lays it; the sheet
- * laid one at the crescent's middle because its page listed none (PICK: one spark for one block).
+ * `stands`). Only guarded enemy hits get a separate spark. A mounted block carries its own contact.
  * `bodyL`: the knight's body radius (`rider_body_radius_L`); `pulseL`: the radius the crescents were laid for.
  */
 export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: number, pulseL: number): WorldPainter {
@@ -153,6 +151,18 @@ export function unbrokenBlock(book: FrameBook, settings: SettingsOf, bodyL: numb
     const share = flareShare(sink);
     sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * paintUnder(bright, bright * CHARGE_SHIELD.blockGlow, share), f.ax, f.ay, false);
     if (share > 0) sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, left * bright * CHARGE_SHIELD.blockGlow * share, f.ax, f.ay, true);
+    // No known source means no contact point. Otherwise follow the shield's
+    // moving rim, never the cursor or the rider's later position relative to the foe.
+    if (!item.from) return;
+    const spark = `${STEEL_PART}/guard-1`;
+    const star = book(spark);
+    if (!star || !(star.wL > 0)) return;
+    const radius = pulseL * k * 0.9;
+    const x = item.x + Math.cos(item.angle) * radius, height = y + Math.sin(item.angle) * radius;
+    const width = (2.6 - t) * bodyL, h = width * star.hL / star.wL;
+    const strength = left * bright;
+    sink.picture(spark, x, height, width, h, rot, 0xffdda4, strength, star.ax, star.ay);
+    if (share > 0) sink.picture(spark, x, height, width, h, rot, 0xffdda4, strength * share, star.ax, star.ay, true);
   };
 }
 
