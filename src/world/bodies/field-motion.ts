@@ -12,6 +12,7 @@ import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
 import { paintEmptySeraph } from '../seraph-carry';
+import { rocTalons } from './release-la4';
 import { paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
@@ -704,7 +705,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       alpha *= 1 - share;
     }
   }
-  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
+  const cut = item.drumOut && !dead && !figure ? rocTalons(sink, key, x, y, w, h, rot, alpha) : undefined;
+  sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, cut, bend);
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
     if (item.hydraFan && key.endsWith('/enemy_la3_fen_hydra_spawn_strike'))

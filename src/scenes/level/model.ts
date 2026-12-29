@@ -4523,6 +4523,7 @@ export class SceneModel {
     it.orbIndex = undefined;
     it.hungChain = undefined;
     it.censerOut = undefined;
+    it.drumOut = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
@@ -4807,6 +4808,11 @@ export class SceneModel {
     // `until` and `t` beside it, as the falling block's item carries them, so that a painter needs no clock
     // of its own. To undo: these lines.
     const drop = droppedBlock(state);
+    // S2 Heavy is live at the start of the strike. Use the last third of
+    // the warning for release, then keep the drum down until the roll.
+    const drum = this.landCode === 'LA4' ? drop?.block : undefined;
+    const release = drum ? drum.from - (drum.from - (drop?.hazard.tellAt ?? this.hazardSeen.get(drum.id) ?? drum.from)) / 3 : Infinity;
+    const released = drum && now + a >= release ? drum : undefined;
     if (drop !== null && now + a < drop.block.lands) {
       const shadowPainter = lookFor('solid', BARRIER, BARRIER_FOOT_FORM);
       const d = drop.block;
@@ -4820,8 +4826,8 @@ export class SceneModel {
         it.y2 = d.hy;
         it.state = BARRIER_FALLING;
         it.stateSince = began;
-        it.until = d.lands;
-        const span = d.lands - began;
+        it.until = drum ? d.from : d.lands;
+        const span = it.until - began;
         it.t = span > 0 ? clamp01((now + a - began) / span) : 0;
       }
     }
@@ -6128,6 +6134,9 @@ export class SceneModel {
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
       if (fight) bossBodyCues(it, state, fight, e, a);
+      if (it.look === 'enemy_la4_great_roc' && fight?.enemyId === e.id) {
+        it.drumOut = !!released || it.state === 'flight';
+      }
       // The boots move with B016, not two steps after the opening starts.
       if (it.look === 'enemy_la1_siege_breaker_ogre' && fight?.enemyId === e.id && !fight.open &&
           (it.state === 'rest' || it.state === 'recovery')) {
@@ -6655,20 +6664,27 @@ export class SceneModel {
     // PICK (the ruling says "over the bodies" and names no place among what else lies over them): under
     // the knight's weapons' shapes and the scene's own marks, so that none hides where a weapon hits, and
     // so under the shots too, which lie over the shapes (below). To undo: move this block.
-    const falls = fallingBlock(state);
+    const falls = released ?? fallingBlock(state);
     const fallPainter = falls === null ? null : lookFor('solid', BARRIER, BARRIER_FALLING);
     if (falls !== null && fallPainter !== null && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
-      const it = this.item('solid', falls.id, falls.x, falls.y, falls.r);
+      const from = released ? release : falls.from;
+      const until = released ? falls.from : falls.lands;
+      const t = until > from ? clamp01((now + a - from) / (until - from)) : 1;
+      // Run-speed flight can leave the Roc short of the lock. Carry the
+      // stone across that gap, never the shadow or the damage footprint.
+      const roc = released && state.boss ? enemyById(state, state.boss.enemyId) : undefined;
+      const x = roc ? lerp(lerp(roc.prev.x, roc.pos.x, a), falls.x, t) : falls.x;
+      const y = roc ? lerp(lerp(roc.prev.y, roc.pos.y, a), falls.y, t) : falls.y;
+      const it = this.item('solid', falls.id, x, y, falls.r);
       it.look = BARRIER;
       it.form = BARRIER_FALLING;
       it.dropLand = this.landCode;
       it.x2 = falls.hx;
       it.y2 = falls.hy;
       it.state = BARRIER_FALLING;
-      it.stateSince = falls.from;
+      it.stateSince = from;
       it.until = falls.lands;
-      const span = falls.lands - falls.from;
-      it.t = span > 0 ? clamp01((now + a - falls.from) / span) : 0;
+      it.t = t;
     }
 
     // The knight's weapons' shapes (R24), under the shots: those of the rules' list in its order (slot order),
