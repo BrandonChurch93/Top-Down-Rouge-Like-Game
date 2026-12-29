@@ -26,7 +26,7 @@ it('keeps the veteran Brigand’s painted quarrel inside the wall after a dodge'
     expect(shot.by).toBe(shooter.body);
     expect([shot.x, shot.y]).toEqual([h.shape.x1, h.shape.y1]);
     let tip = Infinity;
-    paint(shot, { now: state.clock.tick, add() {}, picture(key, x, y, w, _h, angle, _t, _a, ax) {
+    paint(shot, { now: state.clock.tick, add() {}, picture(key, x, _y, w, _h, angle, _t, _a, ax) {
       if (key === PAINTED) tip = x + Math.cos(angle) * w * (1 - (ax ?? .5));
     } });
     expect(Number.isFinite(tip)).toBe(true);
