@@ -28,18 +28,13 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS (the role's, warlord.ts. CONTRACT 3 is no wait any more: `Enemy.holdAttackUntil` stands and the role
-// writes it on her guards, `writeGuards`):
-// - The wolf's body down its lane, and "Other guards hold off" (l.141): the count's beat lays the lane with
-//   the wolf as its owner (`Beat.by`) and no more. A beat's time is not her own tell: the role holds the
-//   guards in her tells (l.143 "No guard bite while her own tell runs"), where a beat sends them, in a
-//   stagger's pause, in a beat's grace and by the turn of one guard at a time; a beat by a guard is none of
-//   these.
-// - A counted wolf that falls inside its own tell: the role's, by `Beat.by` (the mark of a body that is gone).
+// The role holds the other guards. This beat takes over the counted wolf's steps
+// and the leading bite; a fallen wolf still leaves its promised lane.
 import { enemyCardNumber } from '../../data/index';
+import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Json, Vec } from '../contract/index';
 import { laneTold } from './lane';
-import { angleTo, dist, laySignOwn, signOwn, unitOf } from './role';
+import { angleTo, dist, laySignOwn, leadingBand, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
@@ -67,6 +62,8 @@ export type HuntOwn = {
   loop: number;
   /** The wolves this count has shown a lane for, in their order: the id of each. */
   counted: number[];
+  /** Locked endpoints survive the live box shrinking to the advancing bite. */
+  cut?: { x0: number; y0: number; x1: number; y1: number; length: number };
   /** A hit in the first wolf's recovery blanked what was left of this count. */
   blank: boolean;
   /** The guards that were faced at their entry (l.124): the id of each, so that none is faced twice. */
@@ -166,13 +163,16 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
           if (!wolf) continue;
           const u = unitOf(angleTo(wolf.pos, rider, angleTo(wolf.pos, body.pos, 0)));
           const end = { x: wolf.pos.x + u.x * long + 0, y: wolf.pos.y + u.y * long + 0 };
-          if (dist(end, ring) + half > ring.r) continue;
+          if (dist(end, ring) + Math.max(half, wolf.radius) > ring.r ||
+              firstHit(solidsOf(state), wolf.pos.x, wolf.pos.y, end.x, end.y, wolf.radius)) continue;
           // "regular Cut-in lane 1.50 L by 0.52 L" (l.141; ENEMIES-behaviours.md l.135, "clipping its feet-side
           // edge at the locked origin"): a lane, so its card's rectangle, the contract's box (./lane.ts,
           // BUILD-36 "nothing of a lane hurts beyond its card's rectangle"). The ring test above is the one
           // of the capsule this was (the lane's end and its half width all round): the box lies inside it.
           const lane = laneTold({ x0: wolf.pos.x + 0, y0: wolf.pos.y + 0, x1: end.x, y1: end.y, r: half });
           own.counted.push(wolf.id);
+          own.cut = { x0: wolf.pos.x, y0: wolf.pos.y, x1: end.x, y1: end.y, length: long };
+          standing(bag.paused, wolf.id, state.clock.tick + AHEAD + AHEAD);
           return {
             name: BROKEN_HUNT_COUNT,
             marks: [{ shape: lane, class: 'Hit' }],
@@ -189,6 +189,32 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
             // "Other guards hold off" (l.141): the role holds her guards through the beat (Beat.guardsHold).
             guardsHold: true,
           };
+        }
+        return null;
+      },
+
+      beatTick(state, _ctx, fight, _body, now) {
+        if (now.name !== BROKEN_HUNT_COUNT || now.phase === 'recovery') return null;
+        const bag = warlordOwn(fight);
+        const hunt = huntOwn(fight);
+        const id = hunt.counted[hunt.counted.length - 1];
+        const cut = hunt.cut;
+        if (id === undefined || !cut) return null;
+        const tick = state.clock.tick;
+        standing(bag.paused, id, tick + AHEAD + AHEAD);
+        const wolf = state.enemies.find(e => e.id === id && !e.gone);
+        const t = now.phase === 'tell' ? 0 : (tick - now.from + 1) / (now.until - now.from);
+        if (wolf) {
+          wolf.pos.x = cut.x0 + (cut.x1 - cut.x0) * t;
+          wolf.pos.y = cut.y0 + (cut.y1 - cut.y0) * t;
+        }
+        if (now.phase === 'strike') {
+          const bite = state.hazards.find(h => h.id === bag.inter?.hazards[0]);
+          if (bite) {
+            const wide = enemyCardNumber(CUT_IN, 'Strike', 'wide_L');
+            const deep = enemyCardNumber(CUT_IN, 'Strike', 'deep_L');
+            bite.shape = leadingBand(cut, wide, deep, cut.length * t);
+          }
         }
         return null;
       },
