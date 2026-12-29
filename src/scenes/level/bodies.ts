@@ -282,10 +282,11 @@ export function toldWay(e: Enemy): { x: number; y: number } | undefined {
  * moves; one that stands, to the rider.
  */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
-  // A first look mid-Hook or on the last crouch tick of a chain has no
+  // A first look mid-Hook, during a Ram tell or on a chain's last crouch has no
   // remembered wind-up. A rider behind the locked attack cannot turn it.
   const giantLock = e.act && TURN_LOCKED_STATES.includes(e.act.state) &&
     ((e.body === 'enemy_la1_giant_boar_raider' && e.act.card === 'Giant Hook, inherited giant Swarmer move') ||
+     (e.body === 'enemy_la5_giant_glacial_ram' && e.act.card === 'Giant Ram, inherited giant Telegraphed Charger move') ||
      (e.body === 'enemy_la5_giant_snow_stalker' && e.act.card === 'G2'));
   if (e.act && (giantLock || buriedCrown(e))) {
     const side = aimSide(e.act, facingDeadShare());
