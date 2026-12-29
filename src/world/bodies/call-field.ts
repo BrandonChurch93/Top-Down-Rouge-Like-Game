@@ -29,10 +29,12 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
   }
   const lowerPipes = state === 'recover' && card === 'Rally, War Banner' && item.form === 'regular' &&
     look === 'enemy_la7_gloom_piper' && (key.endsWith('/' + look) || key.endsWith('/' + look + '_strike'));
+  const dawn = card === 'Rally, War Banner' && item.form === 'regular' &&
+    look === 'enemy_la8_standard_of_dawn' && key === 'field-la8/' + look;
   if ((!lowerPipes && state !== 'tell' && state !== 'strike') || !card || item.glamour || item.deadAt !== undefined ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
     !w || !h || stateSince === undefined || until === undefined || sink.now === undefined ||
-    sink.now < stateSince || sink.now >= until || (!lowerPipes && !key.endsWith('/' + look + '_' + state))) return;
+    sink.now < stateSince || sink.now >= until || (!lowerPipes && !dawn && !key.endsWith('/' + look + '_' + state))) return;
 
   const t = (sink.now - stateSince) / (until - stateSince);
   const tell = state === 'tell';
@@ -124,6 +126,25 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
       return { ...chin, pins: { columns: 6, points } };
     }
     case 'enemy_la8_standard_of_dawn': // straighten the crossbar, vertical pulse
+      if (dawn) return raiseDawn(w, h, rot, tell ? raise : snap, tell ? 16 : 32);
       return bend(.38, .89, tell ? -.067*(1-raise) : 0, tell ? -.035*raise : -.105*snap);
   }
+}
+
+// On the 174×192 standing painting the socket is at (87,41), the brass
+// finial at (161,25). Level the cloth under the bar as the astrolabe rises.
+function raiseDawn(w: number, h: number, rot: number, phase: number, lift: number): PictureBend {
+  const c = Math.cos(rot), s = Math.sin(rot), unit = Math.abs(w)/174;
+  const points = [];
+  for (const y of [0, 20, 25, 41, 70, 102, 130, 166, 185, 192]) {
+    for (const x of [0, 65, 87, 110, 161, 174]) {
+      const u = x/174, v = y/192;
+      const cloth = Math.max(0, x-87) * 16/74;
+      const weight = Math.max(0, Math.min(1, (166-y)/96));
+      const px = (u-.5)*w, py = (y-192 + (cloth-lift)*phase*weight)*unit;
+      // Cancel the shared combat lean and squash at the planted plinth.
+      points.push({ u, v, du: (px*c + py*s)/w - (u-.5), dv: (py*c - px*s)/h - (v-1) });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
