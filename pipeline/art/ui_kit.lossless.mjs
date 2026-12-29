@@ -11,7 +11,7 @@
 // ... are kept, so the menus come back with no network"), and the ledger of picture memory counts those bytes
 // beside the land (src/app/doorways/picture-memory.mjs). The same pixels as lossless WebP are fewer bytes.
 // WHAT IT TAKES. Every picture the kit ships with the hold `menus` or `over` whose file is a PNG, but the ones
-// `LEFT_AS_PNG` of ui_kit.mjs names with their reason. Also the three run-held chest poses.
+// `LEFT_AS_PNG` of ui_kit.mjs names with their reason. Also the run-held pictures in RUN_LOSSLESS.
 // HOW. The PNG as the kit cuts it (ui_kit.mjs `build` with the step left out) is read by Pillow and written as
 // WebP, lossless, `exact` (the colour under a clear pixel is kept as given), by the slowest search. The written
 // file is read back and held to the PNG px for px, and against this repo's own PNG reader too
@@ -111,7 +111,7 @@ export function makeLossless(root = ROOT) {
   rmSync(join(root, SRC, FOLDER), { recursive: true, force: true });
   for (const [path, webp] of out) { mkdirSync(dirname(join(root, SRC, path)), { recursive: true }); writeFileSync(join(root, SRC, path), webp); }
   const index = {
-    note: 'Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land\'s load (hold `menus` or `over`) and the three run-held chest poses, each as a lossless WebP of the PNG the kit cuts: `ships` is the file\'s place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG\'s (the script\'s --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).',
+    note: 'Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land\'s load (hold `menus` or `over`) and the run-held pictures in RUN_LOSSLESS, each as a lossless WebP of the PNG the kit cuts: `ships` is the file\'s place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG\'s (the script\'s --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).',
     made_by: { ...versions(), lossless: true, exact: true, method: METHOD, quality: EFFORT },
     from_bytes: from,
     bytes,

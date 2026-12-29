@@ -1,5 +1,5 @@
 {
-  "note": "Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land's load (hold `menus` or `over`) and the three run-held chest poses, each as a lossless WebP of the PNG the kit cuts: `ships` is the file's place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG's (the script's --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).",
+  "note": "Written by `node pipeline/art/ui_kit.lossless.mjs`; never by hand. The pictures the kit lets go at a land's load (hold `menus` or `over`) and the run-held pictures in RUN_LOSSLESS, each as a lossless WebP of the PNG the kit cuts: `ships` is the file's place under assets/ui/, `file` its place under assets-src/ui-kit/, `from_sha256` and `from_bytes` the PNG it was made of, `sha256` and `bytes` the WebP, `size` its px. Every pixel is the PNG's (the script's --check). The kit ships each byte for byte in place of the PNG (pipeline/art/ui_kit.mjs `build`).",
   "made_by": {
     "pillow": "13.0.0",
     "libwebp": "1.6.0",
@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 16872893,
-  "bytes": 12086994,
+  "from_bytes": 18718760,
+  "bytes": 13348864,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -107,6 +107,18 @@
         72
       ]
     },
+    "kit/banner.danger.tall.png": {
+      "ships": "kit/banner.danger.tall.webp",
+      "file": "lossless/kit/banner.danger.tall.webp",
+      "from_sha256": "f126b639a8102a4115d45c08eaa7990cb4de929c782466b10d04873847a69466",
+      "from_bytes": 241575,
+      "sha256": "2ec7876231ce0126b84677042d51036d756cd1d803d720a5256327c44e816bf3",
+      "bytes": 150308,
+      "size": [
+        715,
+        240
+      ]
+    },
     "kit/bar.bestlord.track.png": {
       "ships": "kit/bar.bestlord.track.webp",
       "file": "lossless/kit/bar.bestlord.track.webp",
@@ -167,6 +179,18 @@
         204
       ]
     },
+    "kit/button.disabled.png": {
+      "ships": "kit/button.disabled.webp",
+      "file": "lossless/kit/button.disabled.webp",
+      "from_sha256": "03a018d238b8abb62c8f05a26a9da74ffe4cd8f4454fdae6fef030c6611a7130",
+      "from_bytes": 439014,
+      "sha256": "a9fe977c408a45a952c1a5907db2563aae467f61dedf85c15989a2675c3e082e",
+      "bytes": 315270,
+      "size": [
+        2048,
+        210
+      ]
+    },
     "kit/button.dock.png": {
       "ships": "kit/button.dock.webp",
       "file": "lossless/kit/button.dock.webp",
@@ -177,6 +201,18 @@
       "size": [
         1112,
         240
+      ]
+    },
+    "kit/button.iron.png": {
+      "ships": "kit/button.iron.webp",
+      "file": "lossless/kit/button.iron.webp",
+      "from_sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
+      "from_bytes": 337647,
+      "sha256": "3e1b3a982ab5777f75055d733cec4d95644c567f7d69ab086c1f8fcea3ffc3da",
+      "bytes": 231042,
+      "size": [
+        1500,
+        156
       ]
     },
     "kit/button.seat.png": {
@@ -1091,6 +1127,18 @@
         390
       ]
     },
+    "kit/pill.dark.plain.h160.png": {
+      "ships": "kit/pill.dark.plain.h160.webp",
+      "file": "lossless/kit/pill.dark.plain.h160.webp",
+      "from_sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8",
+      "from_bytes": 220234,
+      "sha256": "19999089db03f85af5ca53574dc1d991f413e82ad30a106e7cd6e3dc075c08f1",
+      "bytes": 139812,
+      "size": [
+        594,
+        432
+      ]
+    },
     "kit/pips.dot.empty.png": {
       "ships": "kit/pips.dot.empty.webp",
       "file": "lossless/kit/pips.dot.empty.webp",
@@ -1137,6 +1185,18 @@
       "size": [
         1809,
         195
+      ]
+    },
+    "kit/plate.lesson.png": {
+      "ships": "kit/plate.lesson.webp",
+      "file": "lossless/kit/plate.lesson.webp",
+      "from_sha256": "4fece874c96d89607523f0d4191a86e9a826019ee82369549ffbf77200f9130c",
+      "from_bytes": 179510,
+      "sha256": "6a1f8e004191b1861a74eafd486898c5a3fb809612e6dda0f6c3d43bb13282bf",
+      "bytes": 122960,
+      "size": [
+        1189,
+        133
       ]
     },
     "kit/plate.name.mount.png": {
@@ -1331,6 +1391,18 @@
         108
       ]
     },
+    "kit/strip.parchment.png": {
+      "ships": "kit/strip.parchment.webp",
+      "file": "lossless/kit/strip.parchment.webp",
+      "from_sha256": "34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5",
+      "from_bytes": 200264,
+      "sha256": "76402850c98ca7b392c314e672c88feb2161893c9031b9c28aee70cbbcc41d2c",
+      "bytes": 141052,
+      "size": [
+        758,
+        261
+      ]
+    },
     "kit/tag.new.png": {
       "ships": "kit/tag.new.webp",
       "file": "lossless/kit/tag.new.webp",
@@ -1386,6 +1458,18 @@
       "from_bytes": 2241,
       "sha256": "9c72c8501b051a411b676cc427677a7e4692e192175218b6162c0780615a166a",
       "bytes": 228,
+      "size": [
+        564,
+        540
+      ]
+    },
+    "kit/well.art.png": {
+      "ships": "kit/well.art.webp",
+      "file": "lossless/kit/well.art.webp",
+      "from_sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "from_bytes": 227623,
+      "sha256": "83218724bf21ec9267ba593a45bfb645b4cf7e805e3ac4beb0dd50ff0c6a55e5",
+      "bytes": 161426,
       "size": [
         564,
         540

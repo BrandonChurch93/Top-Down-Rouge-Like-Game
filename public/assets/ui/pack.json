@@ -434,9 +434,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/banner.danger.tall.png",
-      "bytes": 241575,
-      "sha256": "f126b639a8102a4115d45c08eaa7990cb4de929c782466b10d04873847a69466",
+      "file": "kit/banner.danger.tall.webp",
+      "bytes": 150308,
+      "sha256": "2ec7876231ce0126b84677042d51036d756cd1d803d720a5256327c44e816bf3",
       "hold": "run"
     },
     {
@@ -608,15 +608,15 @@
       "hold": "menus"
     },
     {
-      "file": "kit/button.disabled.png",
-      "bytes": 439014,
-      "sha256": "03a018d238b8abb62c8f05a26a9da74ffe4cd8f4454fdae6fef030c6611a7130",
-      "hold": "run"
-    },
-    {
       "file": "kit/button.disabled.run970.webp",
       "bytes": 264452,
       "sha256": "7b342860c06f4ff454d6fa141b81b8f19bd3ec17038b1d24860519783a8a82c3",
+      "hold": "run"
+    },
+    {
+      "file": "kit/button.disabled.webp",
+      "bytes": 315270,
+      "sha256": "a9fe977c408a45a952c1a5907db2563aae467f61dedf85c15989a2675c3e082e",
       "hold": "run"
     },
     {
@@ -644,9 +644,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/button.iron.png",
-      "bytes": 337647,
-      "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
+      "file": "kit/button.iron.webp",
+      "bytes": 231042,
+      "sha256": "3e1b3a982ab5777f75055d733cec4d95644c567f7d69ab086c1f8fcea3ffc3da",
       "hold": "run"
     },
     {
@@ -1556,9 +1556,9 @@
       "hold": "menus"
     },
     {
-      "file": "kit/pill.dark.plain.h160.png",
-      "bytes": 220234,
-      "sha256": "4f4d98e89adc11881c76222d1b8d5e95c15a30ca1750734afb99ab3ce337ecf8",
+      "file": "kit/pill.dark.plain.h160.webp",
+      "bytes": 139812,
+      "sha256": "19999089db03f85af5ca53574dc1d991f413e82ad30a106e7cd6e3dc075c08f1",
       "hold": "run"
     },
     {
@@ -1646,15 +1646,15 @@
       "hold": "menus"
     },
     {
-      "file": "kit/plate.lesson.png",
-      "bytes": 179510,
-      "sha256": "4fece874c96d89607523f0d4191a86e9a826019ee82369549ffbf77200f9130c",
-      "hold": "run"
-    },
-    {
       "file": "kit/plate.lesson.stud.png",
       "bytes": 1046,
       "sha256": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b",
+      "hold": "run"
+    },
+    {
+      "file": "kit/plate.lesson.webp",
+      "bytes": 122960,
+      "sha256": "6a1f8e004191b1861a74eafd486898c5a3fb809612e6dda0f6c3d43bb13282bf",
       "hold": "run"
     },
     {
@@ -1767,8 +1767,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 448659,
-      "sha256": "b0d6b66f4e49ceca2259438cdb341b11d31036ad1dbd7ce8c777f7c75669790e"
+      "bytes": 448668,
+      "sha256": "0dd8a3594d03aa2fb62d6965cd7244784be78bec240fe79f530926e2c023821d"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1885,9 +1885,9 @@
       "hold": "run"
     },
     {
-      "file": "kit/strip.parchment.png",
-      "bytes": 200264,
-      "sha256": "34e37cc4c24ba2dfb63a56fcd4e168fa9fd8c2dbfe4b1ffc1678071a5a793bf5",
+      "file": "kit/strip.parchment.webp",
+      "bytes": 141052,
+      "sha256": "76402850c98ca7b392c314e672c88feb2161893c9031b9c28aee70cbbcc41d2c",
       "hold": "run"
     },
     {
@@ -1969,9 +1969,9 @@
       "hold": "menus"
     },
     {
-      "file": "kit/well.art.png",
-      "bytes": 227623,
-      "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "file": "kit/well.art.webp",
+      "bytes": 161426,
+      "sha256": "83218724bf21ec9267ba593a45bfb645b4cf7e805e3ac4beb0dd50ff0c6a55e5",
       "hold": "run"
     },
     {
@@ -2650,24 +2650,24 @@
         "assets-src/ui-kit/original/redraw/button.danger.plate.png"
       ]
     },
-    "button.disabled/whole": {
-      "sheet": 59,
-      "x": 0,
-      "y": 0,
-      "w": 2048,
-      "h": 210,
-      "from": [
-        "assets-src/ui-kit/original/redraw/button.disabled.plate.png"
-      ]
-    },
     "button.disabled.run970/whole": {
-      "sheet": 60,
+      "sheet": 59,
       "x": 0,
       "y": 0,
       "w": 1724,
       "h": 180,
       "from": [
         "assets-src/ui-kit/original/redraw/button.disabled.run970_t2.webp"
+      ]
+    },
+    "button.disabled/whole": {
+      "sheet": 60,
+      "x": 0,
+      "y": 0,
+      "w": 2048,
+      "h": 210,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.disabled.plate.png"
       ]
     },
     "button.dock/whole": {
@@ -4381,24 +4381,24 @@
         "assets-src/ui-kit/original/redraw/plate.boss_name.png"
       ]
     },
-    "plate.lesson/whole": {
-      "sheet": 232,
-      "x": 0,
-      "y": 0,
-      "w": 1189,
-      "h": 133,
-      "from": [
-        "assets-src/ui-kit/original/redraw/plate.lesson.frame.png"
-      ]
-    },
     "plate.lesson.stud/whole": {
-      "sheet": 233,
+      "sheet": 232,
       "x": 0,
       "y": 0,
       "w": 18,
       "h": 18,
       "from": [
         "assets-src/ui-kit/original/redraw/plate.lesson.stud.png"
+      ]
+    },
+    "plate.lesson/whole": {
+      "sheet": 233,
+      "x": 0,
+      "y": 0,
+      "w": 1189,
+      "h": 133,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.lesson.frame.png"
       ]
     },
     "plate.level/whole": {
