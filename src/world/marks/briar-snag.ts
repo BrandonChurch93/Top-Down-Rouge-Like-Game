@@ -1,4 +1,7 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { CUE, REDUCE_MOTION_BIT } from './numbers';
 
 // LA2's slow only. The scene carries Hazard.card, not the shorter attack name.
@@ -8,9 +11,10 @@ const ALPHA = 'Triple Briar Lunge, Alpha Dire Wolf';
 const BARK = 0x30261f;
 const RIDGE = 0xb08248;
 const TIP = 0xd4a45a;
+const ROOT = 'field-la2/enemy_la2_root_creeper_strike';
 
 /** Inside the existing broken rim, through warningOf's wall and hole cuts. */
-export function briarSnag(it: WorldItem, sink: WorldSink, fade = -1): void {
+export function briarSnag(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>, fade = -1): void {
   if (it.kind !== 'warning' || it.look !== 'neutral' || (it.card !== SNAGS && it.card !== ALPHA) ||
       it.mark !== 'patch' || it.shape !== 'circle' || (it.form !== 'tell' && it.form !== 'live')) return;
   const r = it.size;
@@ -31,12 +35,25 @@ export function briarSnag(it: WorldItem, sink: WorldSink, fade = -1): void {
   if (it.keptUntil !== undefined || (it.endAt !== undefined && sink.now !== undefined && sink.now >= it.endAt)) return;
   const live = it.form === 'live';
   const key = live || (it.flags & REDUCE_MOTION_BIT) !== 0 || it.t >= 2 / 3 ? 3 : it.t >= 1 / 3 ? 2 : 1;
+  const root = key === 3 && sink.part && !cutting(sink, it.x, it.y, .72 * r) && frameInfo(ROOT);
 
   // Two hooked canes in radius units. Finish one before drawing the other
   // so the bark separates them at the crossing, not at each knuckle.
   function cane(turn: number): void {
     const c = Math.cos(turn) * r;
     const s = Math.sin(turn) * r;
+    if (root && root.w === 192 && root.h === 131 && sink.part) {
+      // Only the hooked root below the Creeper's jaw. Join the cut ends
+      // at the crossing; the outer fingers stay inside the broken rim.
+      const scale = .0106 * r;
+      for (const side of [-1, 1]) {
+        const x = it.x + side * (.26 * c + .14 * s);
+        const y = it.y + side * (.26 * s - .14 * c);
+        sink.part(ROOT, x, y, side * root.w * scale, -side * root.h * scale, turn, 0xffffff, 1,
+          156 / root.w, 88 / root.h, false, x - 30 * scale, y - 23 * scale, x + 30 * scale, y + 23 * scale);
+      }
+      return;
+    }
     for (const edge of [true, false]) {
       const twig = (ax: number, ay: number, bx: number, by: number, width: number, thorn = false): void => {
         const dx = bx - ax;
