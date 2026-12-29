@@ -16,6 +16,12 @@ import { FAMILIES, referenceSize, textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { chestOfFive, fiveWithOverflow, noRankChest, overflowChest, warChest } from '../sim/chests/fixtures';
+import { standInPart } from '../../src/ui/compose';
+import { COMMITTED } from '../../src/ui/kit-register';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { RELIC_IDS, partnerRelic } from '../../src/sim/cards/pool';
+import { STEER_GRID } from '../../src/sim/contract/index';
+import { slots } from '../sim/cards/helpers';
 
 /** One of a count; the first of a list. */
 const ONE = 1;
@@ -71,6 +77,77 @@ const every = (run: (family: Family, scale: number, label: string) => void): voi
   expect(faults).toEqual([]);
 };
 const text = (p: Placed): string => words(p.el.text_key!, p.el.vars);
+
+it('pays the full-build elite chest once and rides out of the gold-only summary', () => {
+  const start = firstRideStart();
+  const weapons = [start.loadout.starter, 'longbow', 'pyre_nova', 'censer', 'blight_curse', 'rime_glaive'];
+  // No partner evolution can take a place. Seed 3 rolls three places on this elite.
+  const partners = weapons.map(partnerRelic);
+  const relics = RELIC_IDS.filter(id => !partners.includes(id)).slice(0, slots().relics);
+  const seed = 3;
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: weapons }, seed, 'computer', buildModules());
+  const { ctx, state } = sim;
+  const { cards, enemies } = ctx.modules;
+  for (const id of [...weapons, ...relics]) {
+    const rank = [...state.build.weapons, ...state.build.relics].find(s => s.item === id)?.rank ?? 0;
+    for (let i = rank; i < settingNumber('rank_cap'); i++) cards.grant(state, ctx, id);
+  }
+  expect(state.build.weapons).toHaveLength(slots().weapons);
+  expect(state.build.relics).toHaveLength(slots().relics);
+  const elite = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'elite',
+    pos: { x: 3, y: 0 }, hp: 1, hpMult: 1, slot: -1 });
+  elite.stunUntil = ctx.ticks(2);
+  const ride = () => sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+  for (let i = 0; i < ctx.ticks(2) && !state.field.chests.length; i++) sim.step([]);
+  const chest = state.field.chests[0]!;
+  expect(chest.source).toBe('elite');
+  let picks = 0;
+  for (let i = 0; i < ctx.ticks(5) && !chestOf(state); i++) {
+    const hand = state.run.overlay;
+    if (hand?.kind === 'hand') {
+      if (state.run.gateTick < hand.inputFrom) { sim.step([]); continue; }
+      const position = hand.cards.findIndex(c => c.kind === 'gold');
+      expect(position).toBeGreaterThanOrEqual(0);
+      sim.step([{ type: 'pick', position }]);
+      picks++;
+    } else ride();
+  }
+  expect(picks).toBeGreaterThan(0);
+  expect(state.gold.lines.full_build_gold).toBe(picks * settingNumber('full_build_gold'));
+  const o = chestOf(state)!;
+  expect(o.count).toBe(3);
+  const before = state.gold.collected;
+  const guard = () => {
+    for (let i = 0; i < ctx.ticks(2) && state.run.gateTick < o.inputFrom; i++) sim.step([]);
+  };
+  guard();
+  sim.step([{ type: 'skip' }]);
+  guard();
+  expect(o.stage).toBe('summary');
+  const spare = settingNumber('chest_overflow_gold') * o.count;
+  const total = chest.baseGold + spare;
+  const page = laid(state, 'computer', textScales()[0]!);
+  const cut = (part: string) => Object.hasOwn(COMMITTED.parts, part);
+  expect(page.placed.some(p => page.inside(p) && standInPart(p.el.picture, cut) === 'chest.front.open')).toBe(true);
+  const counter = page.plateOf(page.by(KEY_GOLD)[0]!);
+  expect(onPage([counter.el]).some(p => p.el.icon === 'icon.coin' && cut(p.el.icon))).toBe(true);
+  expect(page.shownRows).toHaveLength(0);
+  expect(page.by(KEY_OVERFLOW).map(text)).toEqual([words(KEY_OVERFLOW, { amount: count(spare) })]);
+  expect(page.by(KEY_GOLD).map(text)).toEqual([words(KEY_GOLD, { amount: count(total) })]);
+  expect(state.gold.collected).toBe(before);
+  const collect = () => sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  const events = [...collect().events, ...collect().events];
+  expect(events.filter(e => e.type === 'chestCollected')).toMatchObject([{ id: chest.id, gold: total }]);
+  expect(state.run.overlay).toBeNull();
+  expect(state.gold.lines).toMatchObject({ chest_gold: chest.baseGold, chest_overflow_gold: spare });
+  expect(state.gold.collected - before).toBe(total);
+  const tick = state.clock.tick;
+  const x = state.rider.pos.x;
+  for (let i = 0; i < ctx.ticks(.5); i++) ride();
+  expect(state.clock.tick).toBeGreaterThan(tick);
+  expect(state.rider.pos.x).toBeGreaterThan(x);
+  expect(state.gold.collected - before).toBe(total);
+});
 
 describe('Redraw on a chest of five', () => {
   for (const [name, make] of [['a chest of five', chestOfFive], ['a war chest', warChest]] as const) {
