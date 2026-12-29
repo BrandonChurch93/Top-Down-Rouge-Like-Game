@@ -11,6 +11,7 @@
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { paintBackdraftBloom } from '../backdraft-bloom';
 import { paintCinderHusk } from '../cinder-husk';
+import { venomNeedle } from './smash-la4';
 import { formationStep } from '../formation-step';
 import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
@@ -1777,6 +1778,8 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
       if (it.card) eliteContact(it, card, into);
     }
     else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink), it);
+    if (!spent && it.state === 'venomSpray' && it.form === 'live' && card.kind === 'lane')
+      venomNeedle(into, card, it.flags & REDUCE_MOTION_BIT ? .5 : spentOf(it, sink));
     if (it.backdraftBloom) paintBackdraftBloom(it, into);
     if (!spent && it.quakeStar && it.form === 'tell') {
       const { x, y } = it.quakeStar;

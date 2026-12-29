@@ -2,6 +2,31 @@ import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
 import { cutting } from './hole';
+import type { Card } from './shapes';
+
+// Each bolt owns its full live lane even if the rider has already pulled
+// the hook free. The moving needle is an accent, never a shorter hitbox.
+export function venomNeedle(sink: WorldSink & Pick<PictureSink, 'part'>,
+  ray: Extract<Card, { kind: 'lane' }>, age: number): void {
+  const dx = ray.x2 - ray.x, dy = ray.y2 - ray.y;
+  const length = Math.hypot(dx, dy);
+  if (!(length > 0 && ray.r > 0)) return;
+  const turn = Math.atan2(dy, dx);
+  const reach = Math.min(8 * ray.r, length * .28);
+  const along = reach + (length - reach - ray.r) * age;
+  const x = ray.x + dx*along/length, y = ray.y + dy*along/length;
+  const cx = x - dx*reach/(2*length), cy = y - dy*reach/(2*length);
+  sink.add('tri', cx, cy, reach, 1.45*ray.r, turn + Math.PI, 0x310f1a, 1);
+  sink.add('tri', cx, cy, reach, ray.r, turn + Math.PI, 0xdd1239, 1);
+  sink.add('tri', cx, cy, reach, .36*ray.r, turn + Math.PI, 0xffb391, 1);
+  // EN24-3: the crimson droplet on the underside of the gold socket.
+  const key = 'field-la4/enemy_la4_giant_dune_scorpion';
+  const art = sink.part && frameInfo(key);
+  const scale = ray.r/17;
+  if (sink.part && art && art.w === 320 && art.h === 243 && !cutting(sink, x, y, ray.r))
+    sink.part(key, x, y, art.w*scale, art.h*scale, turn - .68, 0xffffff, 1,
+      164/320, 62/243, false, x-12*scale, y-10*scale, x+12*scale, y+10*scale);
+}
 
 const grit = 'floor-la4/grit_1';
 
