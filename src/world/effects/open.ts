@@ -193,7 +193,8 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     let gustName = `${HORN_PART}/gust-${deg}`, afterName = `${HORN_PART}/after-${deg}`;
     let gust = book(gustName), after = book(afterName);
     let reach = lengthL;
-    if (!gust || !after) {
+    const resident = !gust || !after;
+    if (resident) {
       // The resident Winter Crown cut shares the cone origin, but not
       // the Horn's baked reach. Recheck the real sheet on every draw.
       const crown = settingNumbers('mutation_frost_winter_crown');
@@ -214,11 +215,11 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     // Wind-up is a separate tell. Chill and Freeze both hit the entire moving sector from tick one.
     const light = (1 - late * (1 - HORN.fadeTo)) * brightness;
     twice(sink, gustName, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, light, HORN.body, HORN.glow);
-    // The wide gust's feathered corners leave outer targets frozen in clear air.
-    // Lay the Horn's own ice fronts inward from the two live sector boundaries.
-    if (item.form === 'evolved' && item.state === 'live' && item.endAt === undefined) {
+    // Winter Crown's feathered sides are clear at grazing contacts even
+    // on the base Horn. Anchor the resident ice inward like the wide gust.
+    if ((resident || item.form === 'evolved') && item.state === 'live' && item.endAt === undefined) {
       for (const side of [-1, 1]) {
-        const name = `${HORN_PART}/front-${side < 0 ? 'a' : 'b'}`;
+        const name = resident ? 'body-ice/row' : `${HORN_PART}/front-${side < 0 ? 'a' : 'b'}`;
         const front = book(name);
         if (!front) continue;
         const edge = item.angle + side * item.arc;
