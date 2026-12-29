@@ -2593,6 +2593,7 @@
     "menu.save.export_requested": "Download requested. Check your downloads for {filename}.",
     "menu.save.export_scope": "The code and .txt file back up campaign progress, not an unfinished ride. To restore, open the gear on the title screen → Save → Import Save Code. Importing replaces the save on this device. Keep both private.",
     "menu.save.export_select": "SELECT ALL",
+    "menu.save.export_select_copy": "Download unavailable. Choose Copy to keep the selected code.",
     "menu.save.export_unavailable": "Download unavailable. Keep a copy of the code instead.",
     "menu.save.import_btn": "IMPORT",
     "menu.save.import_cleared": "Lands and levels cleared",
