@@ -2,8 +2,10 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber, lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { lineNumber } from './plan';
 
 const base = 'field-la3/enemy_la3_the_drowned_baron';
+const gateKey = ticksOf(lineNumber('lord_gate_key_every_s'));
 const toll = 'B5. The Toll Returns, The Drowned Baron';
 const stamp = ticksOf(enemyCardNumber('B1. Anchor Fall, The Drowned Baron', 'Keys', 'time_s'));
 const lift = ticksOf(lordNumber(toll, 'outEnd_s'));
@@ -68,6 +70,27 @@ export function baronBend(it: WorldItem, sink: WorldSink, key: string,
 
 export function baronAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number, painted?: PictureBend): void {
+  // The Baron may be well off the central plug. Keep the high water on
+  // his knees until the flukes land, then drain with the floor's seal.
+  if (it.state === 'break' && key === base + '_phase3' && it.stateSince !== undefined && sink.now !== undefined) {
+    const t = sink.now - it.stateSince;
+    const drain = t < gateKey ? 0 : it.flags & FLAG.reduceMotion ? 1 : clamp((t - gateKey) / gateKey);
+    if (drain === 1) return;
+    const depth = h * (.44 - .35 * drain);
+    const width = h * (1.42 - .48 * drain);
+    const fade = 1 - drain * drain;
+    sink.picture('floor-la3/pool_2', x, y - depth * .27, width, depth * 1.65, 0,
+      0xbdd6cf, .94 * fade, .5, .5);
+    // Broken glints across the iron and cloth, not a closed hazard rim.
+    for (const side of [-1, 1]) {
+      const px = x + side * width * .16;
+      const py = y - depth * (side < 0 ? .79 : .73);
+      sink.add('disc', px, py, width * .12, h * .018, -.04 * side, 0x94b29a, .64 * fade);
+      sink.add('disc', px + width * .05, py + h * .038, width * .052, h * .01,
+        .03 * side, 0xdee4c6, .72 * fade);
+    }
+    return;
+  }
   const b = beat(it, sink, key);
   if (!b || (!b.strike && !b.basin)) return;
   if (b.basin) {
