@@ -101,7 +101,7 @@ export const lookFor: LookFor = (kind, look, form) => {
 
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
 /** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
-interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening }
+interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening; fx?: LiveSheets }
 // Only effects exclusive to found weapons (and their fusions) outside
 // the fresh LA1.1 pool. Don't infer this from a missing starter alone:
 // e.g. Frost Horn can be the first card, Cathedral smoke paints Keep kegs.
@@ -117,7 +117,8 @@ const LATER_KEEP = [
   'body-la1-ironclad-captain', 'body-la1-boar-raider-elite',
   'body-la1-giant-boar-raider', 'body-la1-gargoyle-hound-elite', 'body-la1-siege-breaker-ogre',
 ];
-interface Opening { renew: boolean; fresh: Set<Texture>; tick: number; retries: Map<Owed, number> }
+interface LiveSheets { fresh: Set<Texture>; tick: number; retries: Map<Owed, number> }
+interface Opening extends LiveSheets { renew: boolean }
 function openingGroups(level: string, groups: string[] | null): string[] | null {
   return level === 'LA1.1' && groups ? groups.filter(g => !LATER_KEEP.includes(g)) : groups;
 }
@@ -206,7 +207,7 @@ function depart(pack: string, here: Standing, group: string): void {
 }
 
 /** Ask for a group that waits; where it does not come, the wait doubles. */
-function ask(o: Owed, liveFx?: Opening): Promise<void> | void {
+function ask(o: Owed, liveFx?: LiveSheets): Promise<void> | void {
   const here = standing.get(o.pack);
   if (!here || o.coming) return;
   o.coming = true;
@@ -216,7 +217,7 @@ function ask(o: Owed, liveFx?: Opening): Promise<void> | void {
     here.opening?.retries.delete(o);
     if (stood && standing.get(o.pack) === here) {
       arrive(here, o.group);
-      if (liveFx && standing.get('la1')?.opening === liveFx)
+      if (liveFx && here.fx === liveFx)
         for (const sheet of here.loaded.of(o.group)) liveFx.fresh.add(sheet);
     }
   }, (e: unknown) => {
@@ -233,28 +234,20 @@ function ask(o: Owed, liveFx?: Opening): Promise<void> | void {
   });
 }
 
-function tendOpening(here: Standing, opening: Opening, tick: number): void {
-  if (tick <= opening.tick) return;
-  const first = opening.tick === 0;
-  opening.tick = tick;
-  // The first actual step, not the end of the land load (still on
-  // Title) or next-level prefetch (which can wait behind the menus).
-  if (first) {
-    void streamOpening(here, opening);
-    // Starter effects have painters but no body look to trigger sight().
-    // Retry only actual preload failures, never the deferred weapon pool.
-    for (const failure of standing.get(SHARED)?.loaded.failed ?? []) {
-      const group = failure.split(':', 1)[0]!;
-      if (group.startsWith('fx-') && !LATER_FX.has(group))
-        opening.retries.set({ pack: SHARED, group, seen: 0, wait: 0, coming: false }, tick);
-    }
+function tendLive(here: Standing, live: LiveSheets, tick: number): void {
+  // Common survives a restart or a change of land; its retry deadlines
+  // must not stay relative to the end of the previous ride.
+  if (here.fx && tick < live.tick) {
+    for (const line of live.retries.keys()) live.retries.set(line, 0);
+    live.tick = 0;
   }
-  for (const [line, due] of opening.retries) {
+  if (tick <= live.tick) return;
+  if (here.opening && live.tick === 0) void streamOpening(here, here.opening);
+  live.tick = tick;
+  for (const [line, due] of live.retries) {
     if (tick < due || line.coming) continue;
-    opening.retries.delete(line);
-    const common = line.pack === SHARED;
-    if (!(common ? standing.get(SHARED) : here)?.loaded.has(line.group))
-      void ask(line, common ? opening : undefined);
+    live.retries.delete(line);
+    if (!here.loaded.has(line.group)) void ask(line, here.fx);
     break;
   }
 }
@@ -528,6 +521,13 @@ function stand(pack: string, loaded: LoadedPack): void {
   for (const l of all) (here.groups.get(groupOfLine(loaded.json, l.kind, l.look, l.form) ?? '') ?? here.lines).push(l);
   for (const l of here.lines) register(l.kind, l.look, l.form, l.painter);
   const failed = new Set((loaded.failed ?? []).map((line) => line.slice(0, line.indexOf(':'))));
+  // Optional FX have painters but no body look to trigger sight(). Keep
+  // their recovery with common on every ride, not just the short opening.
+  if (pack === SHARED) for (const group of failed) {
+    if (!group.startsWith('fx-') || LATER_FX.has(group)) continue;
+    here.fx ??= { fresh: new Set(), tick: 0, retries: new Map() };
+    here.fx.retries.set({ pack, group, seen: 0, wait: 0, coming: false }, 0);
+  }
   for (const [group, lines] of here.groups) {
     if (has(group)) for (const l of lines) register(l.kind, l.look, l.form, l.painter);
     // a group the level's list named that did not come waits on the slowing clock; one the list did not name, for a first sight
@@ -1051,8 +1051,10 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     tend: (level, state, atRest) => {
       const pack = packOf(level);
       const here = standing.get(pack);
-      if (here?.opening) tendOpening(here, here.opening, state.clock.tick);
-      const fresh = here?.opening?.fresh;
+      if (here?.opening) tendLive(here, here.opening, state.clock.tick);
+      const common = standing.get(SHARED);
+      if (common?.fx) tendLive(common, common.fx, state.clock.tick);
+      const fresh = common?.fx?.fresh.size ? common.fx.fresh : here?.opening?.fresh;
       if (fresh?.size) {
         const sheet = fresh.values().next().value!;
         fresh.delete(sheet);
@@ -1062,6 +1064,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       return !st || st.level !== level || standing.get(pack) !== st.here ? NO_SHEETS : tendStage(pack, st, state, atRest === true);
     },
     carded: (sheet) => {
+      standing.get(SHARED)?.fx?.fresh.delete(sheet);
       standing.get('la1')?.opening?.fresh.delete(sheet);
       // a sheet that is on the card is owed to it no more (a sending of every sheet that stands: the land's lay, a card that came back)
       for (const st of stagings.values()) st.fresh.delete(sheet);
