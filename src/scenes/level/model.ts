@@ -5490,9 +5490,9 @@ export class SceneModel {
       }
       if (fight?.role === 'boss' && h.owner === 'boss' && h.ownerId === fight.enemyId &&
           h.phase === 'tell' && it.mark === 'stampede' && !h.mark?.preview &&
-          (((this.landCode === 'LA1' || this.landCode === 'LA3' || this.landCode === 'LA4' || this.landCode === 'LA6') &&
+          (((this.landCode === 'LA1' || this.landCode === 'LA3' || this.landCode === 'LA4' || this.landCode === 'LA6' || this.landCode === 'LA7') &&
             h.card === 'S1' && h.attack === 'Swoop') ||
-           (this.landCode === 'LA4' && h.card === 'S4' && h.attack === 'Cross Swoop'))) {
+           ((this.landCode === 'LA4' || this.landCode === 'LA7') && h.card === 'S4' && h.attack === 'Cross Swoop'))) {
         it.rushLand = this.landCode;
       }
       if (this.landCode === 'LA1' && fight?.role === 'boss' && h.owner === 'boss' &&
