@@ -141,6 +141,7 @@ describe('Empty the Banner, Sees (LA6 l.132): the rifts', () => {
     const all = guards(f).length;
     run(f, all, () => f.state.clock.tick === laid[0]!.liveAt, 'the fill ends');
     expect(laid.every((h) => h.phase === 'live')).toBe(true);
+    for (const h of laid) expect(h.mark).toMatchObject({ kind: 'patch', shape: h.shape });
     run(f, all, () => f.state.clock.tick === laid[0]!.endAt - 1, 'the last live tick');
     expect(laid.every((h) => h.phase === 'live')).toBe(true);
     step(f, all);
@@ -151,7 +152,7 @@ describe('Empty the Banner, Sees (LA6 l.132): the rifts', () => {
     const f = marshal();
     const marks = [{ x: f.fight.ring!.x, y: f.fight.ring!.y }, { ...f.body.pos }];
     expect(S.called!(f.state, f.ctx, f.fight, f.body, marks)).toEqual({
-      name: EMBER_RIFT, class: 'Graze', tellS: n(f, 'marshal.rift_tell_s'), lifeS: n(f, 'marshal.rift_life_s'), once: false,
+      name: EMBER_RIFT, class: 'Graze', tellS: n(f, 'marshal.rift_tell_s'), lifeS: n(f, 'marshal.rift_life_s'), once: false, mark: 'patch',
       marks: marks.map((m) => ({ kind: 'circle', x: m.x, y: m.y, r: n(f, 'marshal.rift_radius_L') })),
     });
     expect(S.called!(f.state, f.ctx, f.fight, f.body, [])).toBeNull();
