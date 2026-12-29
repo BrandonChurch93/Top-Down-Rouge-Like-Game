@@ -7,6 +7,7 @@ import type { State } from '../sim/contract/index';
 
 export const CHARIOT_RAILS = 'chariot_rails';
 const quarter = Math.PI / 2;
+const glintLength = .64;
 const tracks = ['outer', 'inner', 'spoke'] as const;
 const bearing = (at: number) => (at - 1) * quarter;
 
@@ -47,13 +48,15 @@ export function chariotRails(state: State) {
   const radius = next.rail === 'inner' || (spoke && next.way > 0) ? inner : outer;
   const a = bearing(next.at);
   const remaining = Math.hypot(body.pos.x - x - radius*Math.cos(a), body.pos.y - y - radius*Math.sin(a));
-  // Launch on the switch stud. Earlier saves only carry the locked leg.
+  // Start with the tail on the switch, not the centre: the first flash
+  // must distinguish the two curves even before the wheels move.
   const progress = own.glintReach ? Math.max(0, 1 - remaining / own.glintReach) : 1 / (1 + remaining);
-  const travel = next.way * 2.25 * progress;
+  const half = glintLength / 2;
+  const travel = next.way * (half + (2.25 - half) * progress);
   const angle = spoke ? a : a + travel/radius;
   const r = spoke ? radius + travel : radius;
   return { ...floor, t: 1, x2: x + r*Math.cos(angle), y2: y + r*Math.sin(angle),
-    angle: spoke ? a : angle + quarter };
+    angle: (spoke ? a : angle + quarter) + (next.way < 0 ? Math.PI : 0) };
 }
 
 export function paintChariotRails(it: WorldItem, sink: WorldSink): void {
@@ -92,6 +95,8 @@ export function paintChariotRails(it: WorldItem, sink: WorldSink): void {
   }
   if (it.t === 1) {
     sink.add('box', it.x2, it.y2, 0.58, 0.11, it.angle, ink, 1);
-    sink.add('diamond', it.x2, it.y2, 0.64, 0.14, it.angle, 0xfff8cb, 1);
+    sink.add('diamond', it.x2, it.y2, glintLength, 0.14, it.angle, 0xffdb80, 1);
+    sink.add('tri', it.x2 + .15*Math.cos(it.angle), it.y2 + .15*Math.sin(it.angle),
+      .33, .14, it.angle, 0xffffe3, 1);
   }
 }
