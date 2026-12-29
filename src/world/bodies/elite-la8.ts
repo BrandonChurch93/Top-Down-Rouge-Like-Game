@@ -303,7 +303,8 @@ export function eliteLA8(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'par
   const judge = it.card === march || it.card === cross;
   if (!judge && it.card !== staff && it.card !== cadence) return;
   const name = judge ? 'enemy_la8_judicator_of_the_gate' : 'enemy_la8_chime_caller';
-  if (!key.endsWith('/' + name + (strike ? '_strike' : '_tell'))) return;
+  const standing = judge && key === 'field-la8/' + name;
+  if (!standing && !key.endsWith('/' + name + (strike ? '_strike' : '_tell'))) return;
 
   const start = it.stateSince ?? 0;
   const t = (it.flags & FLAG.reduceMotion) ? .75 :
@@ -321,10 +322,17 @@ export function eliteLA8(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'par
   }
   if (it.card === march) {
     // The march lock is cardinal in world space; the cut is already mirrored.
-    const v = (strike ? .59 : .49) + Math.sin(it.angle)*.09;
-    const u = (strike ? .84 : .86) + Math.cos(it.angle)*Math.sign(w)*.035;
+    const v = (standing ? 155/320 : strike ? .59 : .49) + Math.sin(it.angle)*.09;
+    const u = (standing ? 192/228 : strike ? .84 : .86) + Math.cos(it.angle)*Math.sign(w)*.035;
     glint(u, v, .052, .14 + .10*power, strike ? .15 : -.04);
   } else if (it.card === cross) {
+    if (standing) {
+      // This fork stays upright even on the veteran follow-up: only the
+      // dedicated strike painting turns its teeth down by the boots.
+      glint(11/228, 43/320, .032, .13, .26);
+      glint(47/228, 43/320, .032, .13, -.26);
+      return;
+    }
     if (it.starTurn) return; // Fixed catches would float off the turning teeth.
     // Both teeth, not the shield. The strike cut drops the blade to the floor.
     const down = strike ? .07 : 0;
