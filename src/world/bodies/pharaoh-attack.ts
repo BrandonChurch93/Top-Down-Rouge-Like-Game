@@ -5,6 +5,8 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const LAST_DOOR = 'D7. Pillars of the Last Door, Pharaoh of Dust';
+const firstOff = ticksOf(lordNumber(LAST_DOOR, 'firstEnd_s'));
+const secondOn = ticksOf(lordNumber(LAST_DOOR, 'secondAt_s'));
 const SIGHT = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const INK = 0x211619, BRASS = 0xc58842, SUN = 0xffe4a1, TILE = 0x237876;
 // Inner shaft to outer ferrule, in each 285 x 320 cut, left then right.
@@ -17,6 +19,11 @@ const rails = [
 function ease(t: number): number {
   const u = Math.max(0, Math.min(1, t));
   return u * u * (3 - 2 * u);
+}
+
+// The mask and both stone caps turn only between the two live pairs.
+export function doorTurn(t: number): number {
+  return ease((t - firstOff) / (secondOn - firstOff));
 }
 
 // The hourglass waist sits on each stone's turquoise band. Match the
@@ -79,20 +86,17 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   if (elapsed < 0 || elapsed >= span) return;
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const t = quiet ? 1 : elapsed / span;
-  let slide = ease((t - .1) / .65), axis = it.angle, lit = false, unfold = 1;
-  if (tell) {
-    // D1 slides both sights out in parallel. D7 folds a second, transverse
-    // gold leaf into each cap as the pair seats on the first axis.
-    if (door) unfold = ease((t - .43) / .48);
-  } else {
-    const first = door ? ticksOf(lordNumber(LAST_DOOR, 'firstEnd_s')) : 0;
-    const lock = door ? ticksOf(lordNumber(LAST_DOOR, 'secondAt_s'))
+  let slide = ease((t - .1) / .65), axis = it.angle, lit = false, bands = 0;
+  if (!tell) {
+    const first = door ? firstOff : 0;
+    const lock = door ? secondOn
       : ticksOf(enemyCardNumber(SIGHT, 'Keys', 'time_s'));
     const second = elapsed >= lock;
     lit = second || (door && elapsed < first);
     if (door) {
-      const turn = quiet ? Number(second) : ease((elapsed - first) / (lock - first));
+      const turn = quiet ? Number(elapsed >= first) : doorTurn(elapsed);
       axis += turn * lordNumber(LAST_DOOR, 'turn_deg') * Math.PI / 180;
+      bands = turn;
     }
     // The caps recoil together at each ignition. During the harmless pivot
     // the brass closes over the pale inset; neither axis is lit.
@@ -104,13 +108,22 @@ export function pharaohAttack(it: WorldItem, sink: WorldSink, key: string, x: nu
   for (const [u, v, tipX, tipY] of rails[phase][tell ? 'tell' : 'strike']) {
     const dx = ((u + (tipX - u) * slide) / 285 - .5) * w;
     const dy = ((v + (tipY - v) * slide) / 320 - 1) * h;
-    const px = x + c * dx - s * dy, py = y + s * dx + c * dy;
+    const lift = door && bend && bend.from !== bend.to
+      ? Math.max(0, Math.min(1, (dy - bend.from) / (bend.to - bend.from))) : 0;
+    const px = x + c * dx - s * dy + lift * (bend?.dx ?? 0);
+    const py = y + s * dx + c * dy + lift * (bend?.dy ?? 0);
     // Position mirrors with the sprite; the articulated cap follows the
     // actual cast in world space, never a reflected copy of its direction.
-    const a = axis + (1 - unfold) * Math.PI / 2;
+    const a = axis;
     sink.add('box', px, py, length * scale, 15 * scale, a, INK, 1);
     sink.add('box', px, py, (length - 4) * scale, 10 * scale, a, BRASS, 1);
-    sink.add('box', px, py, (length - 10) * scale, 5 * scale, a, lit ? SUN : TILE, 1);
+    // Keep the single inlay on the first corridor from tell zero. Split
+    // it into the return pair's two tile rows as the unlit wrists turn.
+    for (const side of bands ? [-1, 1] : [0]) {
+      const offset = side * bands * 3.5 * scale;
+      sink.add('box', px - Math.sin(a) * offset, py + Math.cos(a) * offset,
+        (length - 10) * scale, (5 - 2 * bands) * scale, a, lit ? SUN : TILE, 1);
+    }
     sink.add('diamond', px, py, 27 * scale, 26 * scale, a, INK, 1);
     sink.add('diamond', px, py, 21 * scale, 20 * scale, a, lit ? SUN : BRASS, 1);
     sink.add('diamond', px, py, 13 * scale, 13 * scale, a, lit ? 0xfffcdf : TILE, 1);
