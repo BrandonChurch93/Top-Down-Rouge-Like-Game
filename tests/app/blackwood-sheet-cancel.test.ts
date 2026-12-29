@@ -47,11 +47,16 @@ it('Escape during cold Blackwood field download lets the next Ride Out use a fre
   });
   const world = new WorldBoot(() => install('/assets/'));
   world.card(() => {}, true);
-  let press = 0;
+  let press = 0, generation = 0;
+  core.onLandCancel = level => {
+    generation++;
+    world.cancelPending(level);
+  };
   core.onLandAsk = level => {
-    const mine = ++press;
+    press++;
+    const mine = ++generation;
     void world.ask(level, Promise.resolve(), false, core.wantedStart()!).then(ok => {
-      if (mine === press && core.asking()) core.landAnswer(ok);
+      if (mine === generation && core.asking()) core.landAnswer(ok);
     });
   };
   vi.useFakeTimers({ toFake: ['setTimeout','clearTimeout','performance'] });
