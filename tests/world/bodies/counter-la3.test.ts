@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
+import { recoilChart } from '../../../src/scenes/level/recoil';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { counterLA3 } from '../../../src/world/bodies/counter-la3';
 import { FLAG } from '../../../src/world/sheets/words';
@@ -38,6 +39,19 @@ it.each([[1, 'B1', .28], [2, 'B2', .08], [3, 'B5', .35]] as const)(
     expect(draw()).toBeUndefined();
     const first = beats[0]!, breath = beats[Math.round(.55 * beats.length)]!;
     const guard = beats[Math.round(.9 * beats.length)]!, last = beats[beats.length - 1]!;
+    if (card === 'B5') {
+      // The iron stays buried through the heave, then clears the floor
+      // on the same painted row as the planted forward boot.
+      expect(breath.pins).toBeUndefined();
+      const { uvs, positions } = recoilChart(last, 320 / 223, 1, 0, .5, 1);
+      const height = (x: number) => {
+        const index = uvs.findIndex((u, i) => i % 2 === 0 && u === x / 320 && uvs[i + 1] === 1);
+        expect(index).toBeGreaterThanOrEqual(0);
+        return positions[index + 1]!;
+      };
+      expect(height(110)).toBeLessThan(-.05);
+      expect(height(225)).toBeCloseTo(0);
+    }
     expect(breath.dy).toBeLessThan(first.dy - .07);
     expect(guard.dy).toBeGreaterThan(breath.dy);
     expect(last.dy).toBeLessThan(guard.dy - .1);

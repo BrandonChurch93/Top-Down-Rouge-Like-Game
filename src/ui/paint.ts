@@ -34,6 +34,7 @@
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, Mesh, MeshGeometry, NineSliceSprite, Rectangle, RenderTexture, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import { textureImage } from '../core/texture-image';
+import { frame as worldFrame } from '../world/index';
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
@@ -2729,6 +2730,22 @@ export class ScreenPainter {
         const row = this.kit.register.parts['portrait.' + art.wonMount];
         const address = row && addressOf(row.file);
         const portrait = address && this.kit.texture(address);
+        // Borrow only a resident field pose. Preserve the normal painting
+        // request when neither menu picture has arrived.
+        const pose = 'ride-' + art.wonMount + '/halt-1';
+        const mounted = worldFrame(pose);
+        if (mounted) {
+          if (!portrait && !this.quiet) this.kit.ask(art.address, art.outfitTile);
+          const { x, y, width, height } = item.rect;
+          const preview = new Sprite(mounted);
+          // Field frames pivot at the hooves, not the centre of the reward slot.
+          preview.anchor.set(.5);
+          preview.position.set(x + width / 2, y + height / 2);
+          preview.scale.set(Math.min(width / mounted.width, height / mounted.height));
+          preview.label = pose;
+          preview.alpha = item.alpha;
+          return preview;
+        }
         if (address && portrait) {
           const { x, y, width, height } = item.rect;
           const side = Math.min(width, height) * .76;
