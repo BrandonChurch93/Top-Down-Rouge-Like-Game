@@ -319,6 +319,7 @@ const openFields = [
   { level: 'LA6.1', pack: 'la6', freshOnly: false, run: perimeterStrip },
   { level: 'LA7.1', pack: 'la7', freshOnly: false, run: perimeterStrip },
   { level: 'LA8.1', pack: 'la8', freshOnly: false, run: perimeterStrip },
+  { level: 'LA3.1', pack: 'la3', freshOnly: false, run: perimeterStrip },
 ];
 export function omitWallRuns(level: string | null, fresh = true): boolean {
   return openFields.some(field => field.level === level && (fresh || !field.freshOnly));
