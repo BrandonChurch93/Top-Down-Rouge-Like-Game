@@ -6,6 +6,7 @@ import { BACKDRAFT_BLOOM_KEY, bloomOwn } from '../sim/boss/bombardier-la2';
 import type { State } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
 import { kegLobAt, KEGS } from './effects/kegs';
+import { bloomCue, paintBackdraftBloom } from './backdraft-bloom';
 
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'stateSince' | 'until'> & { readonly kind: string };
 const bark = 0x351d11, rind = 0xcf5417, flesh = 0xffce73, moss = 0x737127;
@@ -38,8 +39,19 @@ function bulb(s: WorldSink, x: number, y: number, r: number, turn: number, fille
 
 export function blackwoodBomb(state: State, it: Bomb, sink: WorldSink): boolean {
   const fight = state.boss;
-  if (it.kind !== 'burst' || it.form === 'shadow' || fight?.stage !== 'fight' || !fight.own[BACKDRAFT_BLOOM_KEY]) return false;
+  if (it.kind !== 'burst' || fight?.stage !== 'fight' || !fight.own[BACKDRAFT_BLOOM_KEY]) return false;
   const { x, y, size, angle } = it;
+  if (it.form === 'shadow') {
+    // Earlier lobs wash over the last lock. Restore only its striped rim
+    // above those fills, below bodies, then let the ordinary shadow paint.
+    if (it.look === 'keg_lob') {
+      const ring = state.hazards.find(h => h.id === it.id);
+      if (ring?.phase === 'tell' && bloomCue(fight, ring) === 'rim') {
+        paintBackdraftBloom({ x, y, size, flags: 0, form: 'tell', backdraftBloom: 'rim' }, sink);
+      }
+    }
+    return false;
+  }
   const still = state.options?.reduceMotion;
   const great = it.look === 'great_barrel' || it.look === 'great_burst';
   if (great && !(fight.own['bombardier'] as unknown as BombardierOwn | undefined)?.strong) return false;
