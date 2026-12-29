@@ -11,7 +11,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigOwnClip, BigPace } from './big';
-import { even } from './big';
+import { attackOf, bigPoseAt, even } from './big';
 import type { CardTimes } from './cards';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
@@ -187,5 +187,20 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
   // the Giant Gargoyle Hound alone of this family: his card's last death key is "dust and moss, fading" (game-plan/
   // boss-cards/LA1-borderland-keep.md l.206), and the effects painter's spray of a body of stone is grit and dust, never
   // blood (src/world/effects/index.ts, STONE); the others' cards name elements that are not painted
-  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_HOUND_PART ? true : undefined };
+  const body: BigBody = { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_HOUND_PART ? true : undefined };
+  if (part !== GIANT_WHEEL_PART) return body;
+  return {
+    ...body,
+    poseAt(at, now) {
+      // The ring can cut a roll short. Fit drive, travel and skid to that lane instead
+      // of starting partway through the clip; keep recoil on the real clock.
+      if (at.state === 'strike' && at.deadAt === undefined && at.stateSince !== undefined && at.until !== undefined) {
+        const span = at.until - at.stateSince, full = attackOf(clips, at.card)?.strike.ticks;
+        if (full !== undefined && span > 0 && span < full) {
+          return bigPoseAt(clips, { ...at, until: now + (at.until - now) * full / span }, now);
+        }
+      }
+      return bigPoseAt(clips, at, now);
+    },
+  };
 }
