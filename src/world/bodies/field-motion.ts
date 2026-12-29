@@ -601,6 +601,20 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (regular && item.look === 'enemy_la7_gorget_moth') mothDust(item, sink, elapsed, duration);
+  if (item.look === 'enemy_la8_treasury_chariot' && item.state === 'gate' && !dead && !figure &&
+      item.moveAngle !== undefined && item.speed && !quiet && frameInfo('fx-pulse/streak')) {
+    // The attack angle can still be the last throw. Trail the actual
+    // wheel tracks as it leaves the rails; flare only once through the
+    // gate, when the departing cut and its wake fade together.
+    const a = item.moveAngle, c = Math.cos(a), s = Math.sin(a);
+    const through = (item.flags & FLAG.leaving) !== 0;
+    const length = item.size * (through ? 2.8 : 1.45);
+    for (const side of [-1, 1]) {
+      const offset = side * item.size * .36;
+      sink.picture('fx-pulse/streak', item.x - s * offset, item.y + c * offset,
+        length, item.size * (through ? .4 : .21), a, 0xffcf64, alpha * (through ? .95 : .72), 1, .5);
+    }
+  }
   if (active && item.liveBox && item.look === 'enemy_la2_dire_wolf' && frameInfo('fx-pulse/streak')) {
     // cardBox can put the long axis across the lane during takeoff.
     // Keep the pointed end at the swept rear, even on a vertical cut.
