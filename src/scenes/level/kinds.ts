@@ -656,6 +656,7 @@ export interface DrawItem extends BossCues {
   spillLand?: string | undefined;
   swingLand?: string | undefined;
   contactLand?: string | undefined;
+  cinderTop?: number | undefined;
   crestLand?: string | undefined;
   quakeStar?: { x: number; y: number } | undefined;
   basinArm?: 'stem' | 'back' | 'forth' | undefined;

@@ -1314,6 +1314,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly swingLand?: string | undefined;
   /** Regional material for a live enemy strike, such as roots, stone or ice. */
   readonly contactLand?: string | undefined;
+  /** Camera top in world units for the Cinder Fall detail, not its landing rim. */
+  readonly cinderTop?: number | undefined;
   /** Material carried by the moving Warcry, Bulwark or Quake band. */
   readonly crestLand?: string | undefined;
   /** Clear spot on a compass gap during the Titan's Quake tell. */
