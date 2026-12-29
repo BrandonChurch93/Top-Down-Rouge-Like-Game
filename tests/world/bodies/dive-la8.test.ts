@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -5,6 +6,8 @@ import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { diveBendLA8 } from '../../../src/world/bodies/dive-la8';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { hold } from '../../../src/world/sheets/pack';
 import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
@@ -139,6 +142,28 @@ it('banks above the fixed spear, descends to the real live tick and plants the p
   expect(e.pose).not.toBe('air');
   expect(bendWeight(draw()!, 0)).toBe(0);
   expect(draw()!.dy).toBeGreaterThan(0);
+});
+
+it('flashes marble dust only during the Sentinel’s touchdown window', () => {
+  for (const pack of ['common', 'la8']) hold(JSON.parse(readFileSync('public/assets/'+pack+'/pack.json', 'utf8')));
+  const { bed, e, ring } = sentinel();
+  const scene = new SceneModel();
+  const paint = fieldPainter(e.body)!;
+  const { liveAt, endAt } = ring;
+  while (bed.state.clock.tick < endAt) {
+    bed.step();
+    const now = bed.state.clock.tick;
+    scene.tick(bed.state, []);
+    const body = scene.list(bed.state, 1).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    const dust: number[] = [];
+    paint(body, { now, add() {}, picture(key, x, y) {
+      if (key !== 'fx-steel/dust-1') return;
+      expect(y).toBeCloseTo(e.pos.y);
+      dust.push(x);
+    } });
+    expect(dust, 'tick '+now).toHaveLength(now >= liveAt && now < endAt ? 2 : 0);
+    if (dust.length) expect((dust[0]! + dust[1]!)/2).toBeCloseTo(e.pos.x);
+  }
 });
 
 it('drops the tough-cut bend as soon as root cancels descent despite the lingering strike cut', () => {

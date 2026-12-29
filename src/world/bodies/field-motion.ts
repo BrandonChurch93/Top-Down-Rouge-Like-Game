@@ -4,7 +4,7 @@ import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../cont
 import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
-import { mothDust } from './dive-la7';
+import { mothDust as diveDust } from './dive-la7';
 import { owlLanding } from './dive-la2';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
@@ -736,9 +736,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (regular && item.look === 'enemy_la2_night_owlkin') owlLanding(item, sink, elapsed, duration);
-  // Rookery helpers spend their landing disk on a hit just like wave moths.
-  if (item.look === 'enemy_la7_gorget_moth' && (regular || (item.form === 'helper' && reinforcement)))
-    mothDust(item, sink, elapsed, duration);
+  // A hit can spend the landing disk before paint. Both fliers share the
+  // Dive clock, so the flat flash follows touchdown, not the ring's lifetime.
+  if ((item.look === 'enemy_la7_gorget_moth' || item.look === 'enemy_la8_winged_sentinel') &&
+      (regular || (item.form === 'helper' && reinforcement)))
+    diveDust(item, sink, elapsed, duration);
   if (item.look === 'enemy_la8_treasury_chariot' && item.state === 'gate' && !dead && !figure &&
       item.moveAngle !== undefined && item.speed && !quiet && frameInfo('fx-pulse/streak')) {
     // The attack angle can still be the last throw. Trail the actual
