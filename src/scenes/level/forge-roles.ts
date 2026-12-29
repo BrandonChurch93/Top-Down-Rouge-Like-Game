@@ -29,6 +29,22 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
 
   const action = loop.phase === 'windup' || loop.phase === 'tell' ||
     loop.phase === 'strike' || loop.phase === 'recovery';
+  // Crossfire can interrupt Cannon's clock on the very tick Hammer
+  // strikes. The four vents still finish together on their own clock.
+  const ahead = !cannon && (loop.phase === 'beat' || (loop.attack === 'ring' &&
+    (loop.phase === 'tell' || loop.phase === 'strike')))
+    ? loop.blasts.find(b => b.attack === 'ring' && b.nth === 0) : undefined;
+  if (ahead) {
+    it.angle = Math.atan2(ahead.y - e.pos.y, ahead.x - e.pos.x);
+    it.facing = ahead.x < e.pos.x ? -1 : 1;
+    if (loop.phase === 'beat' && ahead.lit) {
+      it.state = 'strike';
+      it.card = 'Bo3';
+      it.stateSince = ahead.liveAt;
+      it.until = ahead.endAt;
+      return;
+    }
+  }
   if (action && forgeActs(loop, cannon)) {
     // The ordinary turn hold can point away from a newly locked ring.
     if (cannon && loop.attack === 'lob' && loop.phase === 'tell') it.facing = Math.cos(loop.aim) < 0 ? -1 : 1;
@@ -37,15 +53,6 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
     if (!cannon && loop.attack === 'roll' && (loop.phase === 'tell' || loop.phase === 'strike')) {
       it.angle = loop.roll.heading;
       it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
-    }
-    // Slag-Vent's first ring is straight ahead of Hammer at lock, not
-    // along Cannon's shared aim or toward the rider after a dodge.
-    if (!cannon && loop.attack === 'ring' && (loop.phase === 'tell' || loop.phase === 'strike')) {
-      const ahead = loop.blasts.find(b => b.attack === 'ring' && b.nth === 0);
-      if (ahead) {
-        it.angle = Math.atan2(ahead.y - e.pos.y, ahead.x - e.pos.x);
-        it.facing = ahead.x < e.pos.x ? -1 : 1;
-      }
     }
     it.state = loop.phase;
     it.card = loop.card;
