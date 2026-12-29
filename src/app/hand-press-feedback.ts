@@ -20,8 +20,9 @@ function liftGlyph(page: Composed, tool: 'hold' | 'banish' | 'reroll' | 'skip', 
 // Only move the painted glyph. Controls, captions and cached deal geometry
 // stay put, even when the player cancels halfway through the lift.
 export function toolLift() {
-  let owner: object | undefined, tick = 0, progress = 0;
-  let tool: 'hold' | 'banish' | undefined;
+  let owner: object | undefined, tick = 0;
+  const progress = { hold: 0, banish: 0 };
+  let previous: string | undefined;
   const liftTicks = 8;
   return (core: Core, page: Composed | null): Composed | null => {
     const run = core.state()?.run, hand = run?.overlay, ui = core.ui();
@@ -43,22 +44,27 @@ export function toolLift() {
       return page;
     }
     const mode = ui.handMode;
-    if (owner !== hand || (mode !== 'pick' && mode !== tool)) {
+    if (owner !== hand) {
       owner = hand;
-      progress = 0;
+      progress.hold = progress.banish = 0;
+      previous = undefined;
       tick = run.gateTick;
-      tool = mode === 'pick' ? undefined : mode;
     }
-    if (!tool) return page;
     const elapsed = Math.max(0, run.gateTick - tick);
     tick = run.gateTick;
-    progress = Math.min(liftTicks, Math.max(0, progress + (mode === tool ? elapsed : -elapsed)));
-    if (!progress) {
-      if (mode === 'pick') tool = undefined;
-      return page;
+    // A new selection can start while the other glyph is still settling.
+    // Give each its own return, starting a fresh lift at the resting pose.
+    let painted = page;
+    for (const tool of ['hold', 'banish'] as const) {
+      if (!progress[tool] && (mode !== tool || previous !== tool)) continue;
+      const step = mode === tool ? elapsed : -elapsed;
+      progress[tool] = Math.min(liftTicks, Math.max(0, progress[tool] + step));
+      if (!progress[tool]) continue;
+      const t = progress[tool] / liftTicks;
+      painted = liftGlyph(painted, tool, t * t * (3 - 2 * t));
     }
-    const t = progress / liftTicks;
-    return liftGlyph(page, tool, t * t * (3 - 2 * t));
+    previous = mode;
+    return painted;
   };
 }
 

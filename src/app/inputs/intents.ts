@@ -10,6 +10,8 @@ import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf 
 import { TABS as CODEX_TABS, screens as ARMOURY_SCREENS, entryControl, linkOf as armouryLinkOf, press as armouryPress, sectionOf } from '../../ui/binders/codex_armoury';
 import type { ArmouryView } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
+import { screens as DELETE_SCREENS } from '../../ui/binders/delete_save';
+import { screens as IMPORT_SCREENS } from '../../ui/binders/import_save';
 import { TURN } from '../../ui/binders/g2/turn';
 import { START as LAND_START, screens as LAND_SCREENS, press as landPress } from '../../ui/binders/land_view';
 import type { LandView } from '../../ui/binders/land_view';
@@ -1061,6 +1063,10 @@ function tileIn(core: Core, screen: ScreenNow, id: string): { of: string; picked
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
+  // Visible, unfocused windows still poll controllers. Do not re-arm a save
+  // choice after the page backed out of it on blur.
+  if ((screen.id === DELETE_SCREENS[0] || screen.id === IMPORT_SCREENS[0])
+      && typeof document !== 'undefined' && (document.hidden || !document.hasFocus())) return 'none';
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
   /** Previous tab and Next tab: the tap on a tab, and the focus told of the tab that opened (the row O3165). */
   const opensTab = (id: string): Taken => {
