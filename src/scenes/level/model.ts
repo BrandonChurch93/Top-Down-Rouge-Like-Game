@@ -91,7 +91,7 @@ import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { kitCard } from '../../data/index';
-import { SHATTER_CARD, SHARD_DUST } from '../../world/marks/shatter-shards';
+import { SHATTER_CARD, SHARD_DUST, stoppedJavelin } from '../../world/marks/shatter-shards';
 import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
@@ -1281,7 +1281,7 @@ export class SceneModel {
   private fightNow: BossFight | null = null;
   private readonly shotFlights = new ShotFlights();
   private readonly shardLife = ticksOf(enemyCardNumber(SHATTER_CARD, 'Recovery', 'time_s'));
-  private readonly shardStops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
   private readonly budPuffLife = ticksOf(.3);
@@ -2135,6 +2135,11 @@ export class SceneModel {
       if (worldNew && h.card === SHATTER_CARD && h.phase === 'live' && h.endAt === now + 1 && h.shape.kind === 'capsule') {
         const { x1, y1, r } = h.shape;
         this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
+      } else if (worldNew && h.shape.kind === 'capsule' && stoppedJavelin(h)) {
+        // A wall spends the shot on the next tick, before its nominal endAt.
+        const { x0, y0, x1, y1, r } = h.shape;
+        const javelin = Math.atan2(y1 - (h.mouth?.y ?? y0), x1 - (h.mouth?.x ?? x0));
+        this.shardStops.push({ id: this.nextEffectId++, at: now + 1, x: x1, y: y1, r, javelin });
       }
       if (h.shape.kind !== 'circle') continue;
       if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent') {
@@ -5046,6 +5051,10 @@ export class SceneModel {
       if (now < stop.at || !seen(stop.x, stop.y, 2 * stop.r)) continue;
       const dust = this.item('ring', stop.id, stop.x, stop.y, stop.r);
       dust.look = SHARD_DUST;
+      if (stop.javelin !== undefined) {
+        dust.state = 'javelin';
+        dust.angle = stop.javelin;
+      }
       dust.t = clamp01((now - stop.at + a) / this.shardLife);
       if (this.reduceMotion) dust.flags = FLAG.reduceMotion;
     }
@@ -7647,6 +7656,7 @@ export class SceneModel {
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
       // Where the printed line it flies over ends (footprint.ts, lineEndOf; row O3844): absent with no line.
       it.lineEnd = lineEndOf(h, it.angle);
+      if (stoppedJavelin(h)) it.lineEnd = { x: s.x1, y: s.y1 };
       // THE RULES' OWN WORDS where its maker writes them (T49: src/sim/contract/types.ts, Hazard.mouth and
       // Hazard.flown) stand over the scene's memory, each for itself: the mouth as written; the way flown
       // behind the head of this picture.
