@@ -1675,7 +1675,7 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     const near = t < FROST.outBy ? most : under;
     const own = places.muzzleL;
     const ox = own[0] ?? 0, oy = own[1] ?? 0;
-    if (!(near > 0)) return;
+    if (!(near > 0) || item.muzzle?.released) return;
     const c = Math.cos(rot), s = Math.sin(rot);
     const named = item.x2 !== item.x || item.y2 !== item.y;
     // PICK (ROW O3839): where the item carries `muzzle`, the place where the horse's muzzle is DRAWN, the fall's anchor is on it and not on x2, y2 (the

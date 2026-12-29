@@ -1240,9 +1240,9 @@ export interface WorldItem extends Readonly<BossCues> {
    * painter of a rider answers for the knight, where that painter answers no muzzle, after the run's end,
    * and on every other item. By it a painter may stand the breath's puff on the head while he rides. A
    * painter that does not read it lays the breath as before the word. Written by the scene from the rev
-   * that fills it. A reader reads it and never writes it. To undo: the field line and this comment.
+   * that fills it. A released breath still has a painted muzzle, but no longer feeds from it.
    */
-  readonly muzzle?: { readonly x: number; readonly y: number } | undefined;
+  readonly muzzle?: { readonly x: number; readonly y: number; readonly released?: true } | undefined;
   /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
