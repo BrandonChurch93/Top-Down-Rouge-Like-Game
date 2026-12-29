@@ -68,7 +68,7 @@ export const HATCHET_BURST_ENDS_AT = 0.95;
  * no Area it read as the spark of a hit.
  */
 export const HATCHET_BURST = {
-  /** The flame is this share of its size on the first tick and whole at `fullBy` of the life (the Fireball's own two shares). */
+  /** The burning death alone grows from this share to whole at `fullBy` of its life. */
   from: 0.45,
   fullBy: 0.3,
   /** From this share of the life on the flame thins; the ring from `ringFadeFrom`. Both are nothing at the life's end. */
@@ -256,8 +256,8 @@ const left = (t: number, from: number, power: number): number => Math.pow(1 - cl
  * WILDFIRE VOLLEY'S BURST. It reads: x, y = the burst's middle; size = the radius the rules hurt in, Area in it;
  * t = the share of its life (the fit counts it over the ticks the scene lists the circle). `radiusL`: the radius
  * the Fireball's pieces were painted for (assets-src/fx-fireball/part.json).
- * What it lays, of the Fireball's two pictures and no other: THE FLAME, flung to its whole size in the first
- * third of the life and thinning from there; over it THE RING, riding out from the middle to the circle through
+ * What it lays, of the Fireball's two pictures and no other: THE FLAME at full reach on the single damage
+ * tick, then thinning; over it THE RING, riding out from the middle to the circle through
  * the whole life and thinning in its second half. Both are laid so much smaller than the Fireball lays them that their
  * farthest paint ends at HATCHET_BURST_ENDS_AT of the circle (the lead's fx90: within a tenth of the circle that
  * hurts); nothing is cut. Under the player's `flashing` reduced and off the light is not laid and the paint
@@ -273,7 +273,9 @@ export function hatchetBurst(book: FrameBook, settings: SettingsOf, radiusL: num
     const { brightness } = settings(sink);
     const ends = (item.size * HATCHET_BURST_ENDS_AT) / radiusL;
     const rot = turnOf(item.x, item.y);
-    const s = (ends / HATCHET_BURST_PAINT_REACH) * (HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy));
+    const scale = deathShare === undefined ? 1
+      : HATCHET_BURST.from + (1 - HATCHET_BURST.from) * flung(t / HATCHET_BURST.fullBy);
+    const s = (ends / HATCHET_BURST_PAINT_REACH) * scale;
     twice(sink, flameName, flame, item.x, item.y, flame.wL * s, flame.hL * s, rot, left(t, HATCHET_BURST.fadeFrom, HATCHET_BURST.flameFall) * brightness, HATCHET_BURST.body, HATCHET_BURST.glow);
     // A burning death uses the flame alone. Only a damaging burst sends a ring.
     if (deathShare !== undefined) return;
