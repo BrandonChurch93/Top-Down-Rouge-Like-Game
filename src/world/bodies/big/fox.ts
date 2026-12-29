@@ -237,10 +237,14 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
         const c = leadIn(lead, at.until - at.stateSince), prefix = word === GORED ? 'gore-recovery' : 'headoff';
         if (since < c.ticks) {
           const key = keyAt(c, since);
-          return recoiled(clips, held(`${prefix}-${key + 1}`, prefix, key, since), at, now);
+          const pose = recoiled(clips, held(`${prefix}-${key + 1}`, prefix, key, since), at, now);
+          // The third Head Off key already twists the snout across the chest.
+          // Land the fourth and hold the opening facing back along the old trail.
+          return word === SHIED && key === lead - 1 ? { ...pose, away: true } : pose;
         }
       }
-      return bigPoseAt(clips, { ...at, state: OPENING }, now);
+      const opening = bigPoseAt(clips, { ...at, state: OPENING }, now);
+      return word === SHIED ? { ...opening, away: true } : opening;
     }
     // THE ESCAPE (the card: "1, the fox points at the gate; 2, the boar's full Sprint; 3, through the gate, the
     // fox waving its tail"). Stretch out for one Sprint key, then cycle the legs for as long

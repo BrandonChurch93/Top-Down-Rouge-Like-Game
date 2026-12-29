@@ -135,6 +135,13 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la1_fox_plunder_rider' && it.state === 'shied' && fight.own.runner) {
+    // The dust has gone, but the last stride still gives the side of the rear.
+    // A rider cutting past the planted boar must not turn the pose a second time.
+    it.angle = runnerOwn(fight).head;
+    const dx = Math.cos(it.angle);
+    if (Math.abs(dx) >= facingDeadShare()) it.facing = dx < 0 ? -1 : 1;
+  }
   if (fight.own[BREAK_THE_SQUARE_KEY]) {
     const square = squareOwn(fight), role = warlordOwn(fight);
     // A broken door can still owe a marked Reave. Wait for the actual stand.
