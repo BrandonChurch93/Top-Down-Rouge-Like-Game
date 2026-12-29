@@ -104,8 +104,18 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
     if (raw.status !== 0 || raw.stdout.length !== width * height * 4) throw Error('Cannot read ' + sheet.file);
     return { width, height, data: raw.stdout };
   };
-  const pic = blank(base.width, height), sources = new Map();
-  pic.data.set(read(base).data);
+  // Vane spans three optional sheets. Keep a single column of his guards,
+  // paired warnings and strikes, and defeat beside the untouched gate.
+  const cards = ['p1-v1', 'p1-v2', 'p2-v2', 'p2-v3', 'p2-v6', 'p3-v2', 'p3-v4', 'p3-v5'];
+  const vane = bakedCuts(json, bytesOf, {
+    'castellan-vane': ['p1-guard-1', 'p2-guard-1', 'p3-guard-1', 'death-6',
+      ...cards.flatMap(card => [card + '-tell-3', card + '-strike-1'])],
+  }, 'first-la1', .47) ?? new Map();
+  const column = Math.ceil(Math.max(0, ...[...vane.values()].map(({ img }) => img.width + 2)) / 4) * 4;
+  const width = base.width + column;
+  if (width > maxSide) throw Error('Vane exceeds the gate atlas width');
+  const pic = blank(width, height), sources = new Map();
+  place(pic, read(base), 0, 0, 0);
   let x = 1;
   const y = base.height + 1;
   for (const [i, f] of frames.entries()) {
@@ -121,16 +131,23 @@ export function keepFirstStrip(json, bytesOf, maxSide) {
     'warchief-standard': ['stand-1', 'dreadstand-1', 'lie-1', 'dreadlie-1'],
   }, 'first-la1', .42);
   for (const [key, { img, frame }] of standards ?? []) {
-    if (x + img.width >= pic.width || y + img.height >= pic.height)
+    if (x + img.width >= base.width || y + img.height >= pic.height)
       throw Error('Keep standard exceeds the gate atlas');
     place(pic, img, x, y, 1);
     json.frames[key] = { ...frame, sheet: 0, x, y, w: img.width, h: img.height };
     x += img.width + 2;
   }
+  let top = 1;
+  for (const [key, { img, frame }] of vane) {
+    if (top + img.height >= height) throw Error('Vane exceeds the gate atlas height');
+    place(pic, img, base.width + 1, top, 1);
+    json.frames[key] = { ...frame, sheet: 0, x: base.width + 1, y: top, w: img.width, h: img.height };
+    top += img.height + 2;
+  }
   const bytes = encodeWebp(pic);
   json.parts['first-la1'] = { ...json.parts['command-la1'] };
-  json.memoryBytes += base.width * row * 4;
-  Object.assign(base, { height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+  json.memoryBytes += (width * height - base.width * base.height) * 4;
+  Object.assign(base, { width, height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
   return { file: base.file, bytes };
 }
 
