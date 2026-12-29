@@ -205,8 +205,9 @@ export interface LoadedPack {
    * go); rejects where a file did not come, and that sheet stays as it was (ask again). The sender sends the
    * sheets after it and tells `carded` anew. Asked twice at once it is one load.
    * With a retry callback, repair only failed slots and report each one as it returns.
+   * Visibility changes only when a slot first fails or becomes drawable again.
    */
-  again(retryMissing?: (sheet: Texture) => void): Promise<void>;
+  again(retryMissing?: (sheet: Texture) => void, visibility?: (slot: number, missing: ReadonlySet<number>) => void): Promise<void>;
   /** Milliseconds are not measured here (no clock in src/): pipeline/art/measure.mjs times a load from outside. */
   release(): void;
 }
@@ -756,7 +757,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       closed.add(i);
       shut(picture);
     },
-    again(retryMissing) {
+    again(retryMissing, visibility) {
       const due = retryMissing ? failedRestore : closed;
       return Promise.allSettled([...due].map((i) => {
         const on = returning.get(i);
@@ -795,15 +796,18 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
           if (returning.get(i) !== mine || slots[i] !== sheet) { shut(picture); return; }
           returning.delete(i);
           closed.delete(i);
-          failedRestore.delete(i);
           sheet.source.resource = picture;
           // the engine's own word for a picture changed by another hand: a card that holds the sheet takes it anew
           sheet.source.update();
+          if (failedRestore.delete(i)) visibility?.(i, failedRestore);
           retryMissing?.(sheet);
         }, (e: unknown) => {
           if (returning.get(i) === mine) {
             returning.delete(i);
-            failedRestore.add(i);
+            if (!failedRestore.has(i)) {
+              failedRestore.add(i);
+              visibility?.(i, failedRestore);
+            }
           }
           throw e;
         });

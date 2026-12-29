@@ -22,7 +22,7 @@ import { poolOf } from '../../../src/sim/cards/hand';
 import { levelBodies } from '../../../src/sim/director/index';
 import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { SHARED, askedLate, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
+import { SHARED, askedLate, frame, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
 import type { WorldDoor } from '../../../src/world/index';
 import { STAGED, groupsOf, stagesOf } from '../../../src/world/sheets/levels';
 import { holdSide, openingKeep } from '../../../src/world/sheets/load';
@@ -699,6 +699,64 @@ describe('fresh Keep opening', () => {
     await expect(door.again()).resolves.toBe(true);
     expect(source.update).toHaveBeenCalledOnce();
     expect(source.resource.of).toBe(file);
+  });
+
+  it('keeps Ogre Knights visible through a failed Resume and restores the same art without another pause', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    const boot = new WorldBoot(() => door);
+    const second = 'LA1.2';
+    const group = 'body-la1-ogre-knight';
+    const file = filesOf([group])[0]!;
+    const key = framesOfGroup(json, group)[0]!;
+    const rider = { ...start, clock: { ...start.clock, tick: 370 } };
+    const sent: string[] = [];
+    boot.card(sheet => { sent.push(fileOf(sheet)); }, true);
+    expect(await boot.ask(second)).toBe(true);
+    const sheet = door.sheets(second).find(s => fileOf(s) === file)!;
+    const source = (sheet as unknown as Sheet).source;
+    source.resource = { of: file, close: () => {} };
+    source.update = vi.fn();
+    await boot.begin(second);
+    const texture = frame(key);
+    expect(texture).not.toBeNull();
+    const item = Object.assign(blankItem(), lookOf(group), { kind: 'enemy' as const, size: 1 });
+    const paint = () => {
+      const pictures: string[] = [];
+      const shapes: string[] = [];
+      layItem(item, {
+        now: rider.clock.tick,
+        add: (shape, _x, _y, w, h, _r, _c, a) => { if (a && w && h) shapes.push(shape); },
+        picture: name => { if (name.startsWith(group + '/')) pictures.push(name); },
+      });
+      return { pictures, shapes };
+    };
+    expect(paint().pictures.length).toBeGreaterThan(0);
+    const online = globalThis.fetch;
+    const failure = vi.fn(async () => ({ ok: false, status: 503 }));
+    vi.stubGlobal('fetch', failure);
+    boot.lost();
+    expect(await boot.back()).toBe(true);
+    await boot.retryMissingSheets();
+    expect(failure).toHaveBeenCalledTimes(3);
+    expect(frameInfo(key)).toBeNull();
+    expect(frame(key)).toBeNull();
+    expect(paint().shapes.length).toBeGreaterThan(1);
+    expect(paint().pictures).toEqual([]);
+    const count = loaded.length;
+    vi.stubGlobal('fetch', online);
+    sent.length = asked.length = 0;
+    boot.tend(rider, false);
+    rider.clock.tick += ticksOf(1);
+    boot.tend(rider, false);
+    await settle();
+    expect(loaded).toHaveLength(count);
+    expect(asked).toEqual([file]);
+    expect(sent).toEqual([file]);
+    expect(frameInfo(key)).not.toBeNull();
+    expect(frame(key)).toBe(texture);
+    expect(paint().pictures.length).toBeGreaterThan(0);
+    expect(source.update).toHaveBeenCalledOnce();
   });
 
   it('releases Resume after a silent context restore and retries the same GPU sheet on return', async () => {
