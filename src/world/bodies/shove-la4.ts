@@ -20,11 +20,15 @@ export function shoveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   if (item.deadAt !== undefined || item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned | FLAG.open) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;
-  if (item.form === 'giant' && item.look === 'enemy_la4_giant_sandstone_golem' &&
-      item.card === GIANT_SHOVE && key === 'field-la4/' + GOLEM) {
-    // The giant's first warning can run longer. Brace for the whole
-    // committed cone, not the regular's shorter clip.
-    const t = (sink.now - item.stateSince) / (item.until - item.stateSince);
+  const giant = item.form === 'giant' && item.look === 'enemy_la4_giant_sandstone_golem' &&
+    item.card === GIANT_SHOVE;
+  const regular = item.form === 'regular' && item.look === GOLEM && item.card === CARD &&
+    item.pale === undefined && (item.state === 'tell' || item.state === 'strike');
+  if ((giant || regular) && key === 'field-la4/' + GOLEM) {
+    // Giant warnings can run longer. Regulars use the shifted deadline
+    // so a freeze holds the same brace as the dedicated cuts below.
+    const t = giant ? (sink.now - item.stateSince) / (item.until - item.stateSince)
+      : 1 - (item.until - sink.now) / (item.state === 'tell' ? tell : strike);
     let reach: number;
     if (item.state === 'tell') reach = -.085 * ease(t * 1.6);
     else if (item.state === 'strike') reach = .19 - .045 * ease(t);
