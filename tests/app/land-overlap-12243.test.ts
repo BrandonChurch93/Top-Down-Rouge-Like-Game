@@ -38,7 +38,7 @@ async function bounded<T>(what: string, work: Promise<T>): Promise<T> {
   } finally { clearTimeout(timer); }
 }
 
-type Reply = (good: boolean) => void;
+type Reply = (good: boolean | Response) => void;
 function player() {
   const core = makeCore();
   const level = firstRideStart(core.data).level;
@@ -60,7 +60,7 @@ function player() {
     // Further requests, including any made during cleanup, fail immediately.
     if (++lists > 4 || closed) return unavailable();
     return new Promise<Response>((resolve) => {
-      pending.push((good) => resolve(good ? list(pack) : unavailable()));
+      pending.push((good) => resolve(typeof good !== 'boolean' ? good : good ? list(pack) : unavailable()));
     });
   });
   const door = install(base, [SHARED, pack]);
@@ -165,6 +165,44 @@ it('direct: one failed list retries silently and starts the ride', () => fromTit
   await p.riding([1]);
   expect(p.count()).toBe(2);
 }));
+
+it('two silent land requests expose Try Again; late answers cannot start another ride', async () => {
+  vi.useFakeTimers();
+  try {
+    await fromTitle(async (p) => {
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(p.count()).toBe(2);
+      expect(p.core.asking()).toBe(true);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(p.core.screen().id).toBe(LAND_REFUSED);
+      p.unstarted();
+      p.press(TRY_AGAIN);
+      p.reply(true, true);
+      p.reply(true);
+      p.reply(true);
+      await p.riding([1, 2]);
+    });
+  } finally { vi.useRealTimers(); }
+});
+
+it('a land list still arriving in pieces can take over two minutes without a retry', async () => {
+  vi.useFakeTimers();
+  try {
+    await fromTitle(async (p) => {
+      const bytes = new Uint8Array(await list(packOf(p.level)).arrayBuffer());
+      let stream!: ReadableStreamDefaultController<Uint8Array>;
+      p.pending.shift()!(new Response(new ReadableStream({ start(c) { stream = c; } })));
+      for (let i = 0; i < 5; ++i) {
+        await vi.advanceTimersByTimeAsync(25_000);
+        stream.enqueue(bytes.subarray(i, i + 1));
+      }
+      stream.enqueue(bytes.subarray(5));
+      stream.close();
+      expect(p.count()).toBe(1);
+      await p.riding([1]);
+    });
+  } finally { vi.useRealTimers(); }
+});
 
 it('direct: two failures refuse, then TRY AGAIN gets a fresh list', () => fromTitle(async (p) => {
   await p.firstFailure();
