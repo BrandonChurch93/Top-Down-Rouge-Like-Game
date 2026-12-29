@@ -64,7 +64,9 @@ const roarNow: RoarNow = { strikes: false, x: 0, y: 0, from: 0, until: 0, gust: 
 
 /** What the fight's bag says of a Roar under way; null where it says none (another role, another attack, a bag of another form). The answer is the reader's own and is used again at its next call. */
 export function roarOf(fight: BossFight | null): RoarNow | null {
-  if (fight === null) return null;
+  // A level-ending kill retains the fight for the fall, including the
+  // interrupted command. Neither the front nor its settle survives it.
+  if (fight === null || fight.stage === 'dead') return null;
   const bag = bagOf(fight.own[WARLORD_KEY]);
   if (bag === null || bag['attack'] !== ROAR.attack) return null;
   const phase = bag['phase'];
@@ -134,7 +136,7 @@ export class RoarGust {
     if (this.tick !== now) {
       // THE SETTLE (the header's PICKS). It begins on the tick after the strike's last, where the scene was
       // told that tick and the one before it; it is dropped where the fight is gone or another, or roars again.
-      const same = fight !== null && fight.fight === this.fight;
+      const same = fight !== null && fight.stage !== 'dead' && fight.fight === this.fight;
       if (roar !== null || !same) this.restFrom = -1;
       else if (this.strike >= 0 && this.tick === now - 1 && now >= this.until && this.before >= 0 && this.front > this.before) {
         this.restFrom = now - 1;
