@@ -148,9 +148,16 @@ export function seatPlate(ctx: CanvasRenderingContext2D, name: string, plate: Pl
     ctx.lineTo(visor-46, 0);
     ctx.lineTo(visor-59, -10);
     ctx.lineTo(visor-52, -17);
-    ctx.lineTo(visor-70, -23);
-    ctx.lineTo(visor-60, -29);
-    ctx.lineTo(0, -29);
+    if (plate.hood) {
+      // CO10-3: the box lantern ends at row 137, below the usual crest
+      // cut at 120 but above the first red folds of the moving cape.
+      ctx.lineTo(97, -22);
+      ctx.lineTo(0, -22);
+    } else {
+      ctx.lineTo(visor-70, -23);
+      ctx.lineTo(visor-60, -29);
+      ctx.lineTo(0, -29);
+    }
   }
   ctx.clip();
   const crest = Math.min(24, (120-top)*.41);
