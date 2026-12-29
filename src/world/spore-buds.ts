@@ -1,6 +1,7 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
 import { budsOf, TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
 import type { BossFight } from '../sim/contract/index';
+import { FLAG } from './sheets/words';
 
 export const SPORE_BUD = 'spore-bud';
 const EMPTY: readonly ReturnType<typeof budsOf>[number][] = [];
@@ -22,6 +23,20 @@ const DOTS = Array.from({ length: 16 }, (_, i) => {
 export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
   const { x, y, size: r, t } = it;
   if (it.kind !== 'prop' || it.look !== SPORE_BUD || !(r > 0 && t >= 0 && t < 1)) return;
+  if (it.state === 'crushed') {
+    // Split the ochre crown to either side of the hoof. No circle or danger fill.
+    const p = it.flags & FLAG.reduceMotion ? .5 : t;
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const u = x + side * r * (.29 + .42 * p + .09 * i);
+        const v = y - r * (.14 + p * .47 - i * .18);
+        const s = r * (.2 - .045 * i);
+        sink.add('disc', u, v, s * 1.3, s, 0, INK, 1 - t);
+        sink.add('disc', u, v, s, s * .74, 0, i ? 0xffe2a0 : 0xdea340, 1 - t);
+      }
+    }
+    return;
+  }
   // The knight's centre crosses this dotted boundary. Its radius never
   // tracks the growing cap and the ground between the dots stays bare.
   for (const d of DOTS) {

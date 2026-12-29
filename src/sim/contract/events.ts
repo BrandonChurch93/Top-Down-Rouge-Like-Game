@@ -259,7 +259,7 @@ export type SimEventBody =
    * `enemy_la7_briar_boggart|Standing Stone|tell`.
    * A string, since the list grows with each card (the mapper's pick).
    */
-  | { type: 'bossBeat'; id: number; body: DataId; moment: string }
+  | { type: 'bossBeat'; id: number; body: DataId; moment: string; crushedBud?: { x: number; y: number; r: number } }
   /**
    * B3 (ENEMIES-lords.md l.38): a lord reached a gate of his health, on the tick it is reached; `phase` is
    * the phase just entered, a number as BossFight.phase is: 2 at the first gate, 3 at the second.

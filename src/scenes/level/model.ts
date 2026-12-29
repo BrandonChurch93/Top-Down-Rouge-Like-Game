@@ -41,6 +41,7 @@ import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { digProgress } from '../../sim/enemies/burrower';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
+import { SPORE_BUD } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures } from '../../sim/enemies/glamour';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { censerImpactOf, chainSnagOf } from '../../world/chain-snag';
@@ -1273,6 +1274,8 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly budPuffLife = ticksOf(.3);
+  private readonly budPuffs: { owner: number; at: number; x: number; y: number; r: number }[] = [];
   /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
   private readonly shotBy = new ShotBy();
   private readonly sawBody = (id: number): string | undefined => this.moments.bodyOf(id);
@@ -1570,6 +1573,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.budPuffs.length = 0;
     this.shotBy.reset();
     this.boltPaths.reset();
     this.gateLeavers.reset();
@@ -2105,6 +2109,8 @@ export class SceneModel {
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
+    while (this.budPuffs.length && (state.boss?.stage !== 'fight' || state.boss.enemyId !== this.budPuffs[0]!.owner ||
+        this.budPuffs[0]!.at + this.budPuffLife <= now)) this.budPuffs.shift();
     for (const h of state.hazards) {
       // LA5: the last live sweep ends at the actual wall-clipped stop. A
       // cancelled tell or a land-rule rest placeholder never lands a shard.
@@ -2828,6 +2834,10 @@ export class SceneModel {
         else this.chestRing(e.tick, e.pos.x, e.pos.y);
         break;
       case 'bossBeat': {
+        if (e.crushedBud) {
+          this.budPuffs.push({ owner: e.id, at: e.tick, ...e.crushedBud });
+          break;
+        }
         // The Hart's snap on the last beat of a linked tell (cutoff-arrow.ts; kit/REQUESTS.md R45): the
         // arrow's first tick, said by the fight's own body.
         if (e.moment === CUTOFF_SNAP) {
@@ -4915,6 +4925,14 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    for (const b of this.budPuffs) {
+      if (state.boss?.stage !== 'fight' || state.boss.enemyId !== b.owner || !seen(b.x, b.y, b.r)) continue;
+      const puff = this.item('prop', -1, b.x, b.y, b.r);
+      puff.look = SPORE_BUD;
+      puff.state = 'crushed';
+      puff.t = clamp01((now - b.at + a) / this.budPuffLife);
+      if (this.reduceMotion) puff.flags = FLAG.reduceMotion;
+    }
     for (const pop of this.threadPops) {
       if (!seen(pop.x, pop.y, 2 * pop.r) || !lookFor('ring', GLAMOUR_POP, '')) continue;
       // The threadlets stay below the warnings and out of their printed footprints.

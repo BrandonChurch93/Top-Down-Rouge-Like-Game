@@ -37,7 +37,7 @@
 //   typed.
 import { hypot } from '../../core/math';
 import type { BossFight, Ctx, Json, State, Tick } from '../contract/index';
-import { sayMoment } from './beats';
+import { keyedMoment, sayMoment } from './beats';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { BombardierSeams } from './bombardier';
 import { laySignOwn, namedOrNull, signOwn } from './role';
@@ -194,7 +194,12 @@ export function trampleTheBuds(frame: Frame): Signature<BombardierSeams> {
             if (hypot(rider.x - b.x, rider.y - b.y) <= b.r) {
               own.crushed += 1;
               if (tally) tally.crushed += 1;
-              sayMoment(ctx, body, PUFF);
+              // Several buds can go under one hoof. Keep each centre, not the rider's
+              // later position; the bud itself is gone before the scene gets the tick.
+              if (keyedMoment(body.body, PUFF)) ctx.emit({
+                type: 'bossBeat', id: body.id, body: body.body, moment: PUFF,
+                crushedBud: { x: b.x, y: b.y, r: b.r },
+              });
             } else if (tick < b.grows) {
               stay.push(b);
             } else if (alive(state) < cap && frame.helper(state, ctx, fight, SAPPER, { x: b.x, y: b.y })) {
