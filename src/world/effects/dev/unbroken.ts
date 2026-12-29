@@ -32,7 +32,7 @@ import { PULSE_PART, WINGS } from '../mutations';
 import { PART as STEEL_PART } from '../steel';
 import type { EffectSettings, FrameBook, SettingsOf } from '../steel';
 import { lightLeft, listed } from '../weapons';
-import { edgeAndShadow } from '../../bodies/plan';
+import { unbrokenBlock, unbrokenLance, unbrokenWave } from '../unbroken';
 
 const TURN = Math.PI * 2;
 const WHITE = 0xffffff;
@@ -42,8 +42,8 @@ export const CHARGE_LOOK = 'unbroken_charge';
 
 /** The words the page hands the sheet's painter: the offers of the sheet, side by side. */
 export interface ChargeWords {
-  /** `whole`: the Bulwark's ring laid on the rules' circle as it is listed (the whole radius on every tick of the hit span); `thrown`: the ring's front run out by the painter, as the Bulwark's own front runs. */
-  wave: 'whole' | 'thrown';
+  /** Gameplay: immediate outer rim, travelling bronze ring. Keep the two original sheet comparisons. */
+  wave: 'impact' | 'whole' | 'thrown';
   /** The warm ring inside the wave (SOUND.md l.346). */
   warm: boolean;
   /** The share of the block's flash that is gone; under 0: no block on this tick. */
@@ -53,7 +53,7 @@ export interface ChargeWords {
   /** The dark edge round the ready crescent (U7); absent: laid. `false`: the crescent as the sheet of Dec 5 showed it, for a still to be laid beside. */
   edge?: boolean;
 }
-export const CHARGE_WORDS: ChargeWords = { wave: 'thrown', warm: true, block: -1, dim: true };
+export const CHARGE_WORDS: ChargeWords = { wave: 'impact', warm: true, block: -1, dim: true };
 
 // PICKS U1 to U6 of the sheet, each with the plan's line above:
 export const CHARGE = {
@@ -137,7 +137,9 @@ function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPaint
  * `bodyL`: the knight's body radius (`rider_body_radius_L`); `pulseL`: the radius the crescents were laid for.
  */
 export function chargePainter(book: FrameBook, settings: SettingsOf, words: () => ChargeWords, bodyL: number, pulseL: number): WorldPainter {
-  const thrust = fading(settings, (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)));
+  const thrust = fading(settings, (s) => unbrokenLance(lanceThrust(book, s, settingNumber(LANCE_PART_SETTING))));
+  const impact = unbrokenWave(book, settings, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L'));
+  const shield = unbrokenBlock(book, settings, bodyL, pulseL);
   const ring = fading(settings, (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)));
   const waveName = `${BULWARK_PART}/wave`;
   const crescent = `${PULSE_PART}/crescent-1`;
@@ -147,6 +149,7 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
     const w = words();
     if (item.shape === 'capsule') { thrust(item, sink); return; }
     if (item.shape === 'circle') {
+      if (w.wave === 'impact' && w.warm) return impact(item, sink);
       if (!(item.size > 0)) return;
       const t = clamp01(item.t);
       const start = Math.min(proseNumber('w_bulwark_wave_from_L'), item.size);
@@ -167,7 +170,9 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
       }
       return;
     }
+    if (item.shape === 'sector' && item.state === 'block') return shield(item, sink);
     if (item.shape === 'sector' && item.state === 'armed') {
+      if (w.edge !== false) return shield(w.block < 0 ? item : { ...item, state: 'block', t: w.block }, sink);
       const f = book(crescent);
       if (!f || !(bodyL > 0) || !(pulseL > 0)) return;
       const bright = clamp01(settings(sink).brightness);
@@ -180,17 +185,7 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
       const rot = item.angle - CHARGE.crescentAt * TURN;
       const rest = CHARGE.shieldRest;
       const thin = hit ? rest + (1 - rest) * (1 - w.block) : rest;
-      const paint = w.edge !== false ? thin + (1 - thin) * CHARGE.edgeFill : thin;
-      // U7: the dark edge first, under the crescent
-      if (w.edge !== false) {
-        const e = edgeAndShadow();
-        const out = (e.darkInsideL + e.darkOutsideL) * CHARGE.edgeOut;
-        for (let i = 0; i < CHARGE.edgeCopies; i++) {
-          const at = (i / CHARGE.edgeCopies) * TURN;
-          sink.picture(crescent, item.x + Math.cos(at) * out, y + Math.sin(at) * out, f.wL * k, f.hL * k, rot, e.darkRgb, paint * bright * CHARGE.edgeAlpha, f.ax, f.ay, false);
-        }
-      }
-      sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, paint * bright, f.ax, f.ay, false);
+      sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, thin * bright, f.ax, f.ay, false);
       if (!hit) return;
       sink.picture(crescent, item.x, y, f.wL * k, f.hL * k, rot, WHITE, CHARGE.blockGlow * (1 - w.block) * bright, f.ax, f.ay, true);
       const s = book(spark);

@@ -9,7 +9,7 @@ import { effects, weaponLines } from '../../../src/world/effects/index';
 import { CHARGE, CHARGE_WORDS, chargePainter } from '../../../src/world/effects/dev/unbroken';
 import { WINGS } from '../../../src/world/effects/mutations';
 import { BULWARK_PART, BULWARK_PART_SETTING, bulwarkWave } from '../../../src/world/effects/open';
-import { LANCE_PART_SETTING, lanceThrust } from '../../../src/world/effects/starters';
+import { LANCE, LANCE_PART_SETTING, lanceThrust } from '../../../src/world/effects/starters';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { CHARGE_ARMED, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD, CHARGE_WAVE, blockStands, unbrokenWave } from '../../../src/world/effects/unbroken';
 import { CHARGE_ARMED as SCENE_ARMED, CHARGE_BLOCK as SCENE_BLOCK, CHARGE_LOOK as SCENE_LOOK, CHARGE_SHIELD_SHAPE } from '../../../src/scenes/level/kinds';
@@ -70,22 +70,20 @@ describe('the Unbroken Charge in the weapons\' register (O961)', () => {
     for (const t of SHARES) {
       const it = { shape: 'capsule', x2: 11, y2: 6, size: 0.4, t };
       const want = sink(103);
-      lance(item(it), want.sink);
-      expect(lay(it)).toEqual(want.laid);
+      lance(item({ ...it, t: Math.max(t, LANCE.outBy) }), want.sink);
+      const got = lay(it);
+      expect(got).toEqual(want.laid);
+      expect(got.find(p => p.frame === 'fx-lance/thrust-tip')!.x).toBeCloseTo(it.x2 + it.size, 12);
       seen += want.laid.length;
     }
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('the wave\'s front runs from the Bulwark\'s own start to the rules\' circle over the listed life, evenly', () => {
-    const from = proseNumber('w_bulwark_wave_from_L');
-    expect(from).toBeGreaterThan(0);
-    expect(from).toBeLessThan(R);
+  it('the outer wave stands at full damaging radius from the first live tick', () => {
     const bulwark = bulwarkWave(every, effects, settingNumber(BULWARK_PART_SETTING));
     for (const t of SHARES) {
-      const front = from + (R - from) * t;
       const want = sink(103);
-      bulwark(item({ shape: 'circle', size: front, t }), want.sink);
+      bulwark(item({ shape: 'circle', size: R, t }), want.sink);
       const got = lay({ shape: 'circle', size: R, t });
       const cold = got.filter((p) => p.tint !== WINGS.tint);
       expect(cold, `t ${t}`).toEqual(want.laid);
@@ -100,6 +98,8 @@ describe('the Unbroken Charge in the weapons\' register (O961)', () => {
 
   it('the warm ring is the same piece inside the front: once as paint, once as light, in the wings\' gold', () => {
     const painted = settingNumber(BULWARK_PART_SETTING), from = proseNumber('w_bulwark_wave_from_L');
+    expect(from).toBeGreaterThan(0);
+    expect(from).toBeLessThan(R);
     for (const t of SHARES) {
       const warm = lay({ shape: 'circle', size: R, t }).filter((p) => p.tint === WINGS.tint);
       expect(warm.length, `t ${t}`).toBe(2);
@@ -150,10 +150,15 @@ describe('the Unbroken Charge in the weapons\' register (O961)', () => {
   });
 
   it('is what the look\'s sheet showed: the sheet\'s painter at the ruled words lays the same pictures', () => {
-    expect(CHARGE_WORDS).toEqual({ wave: 'thrown', warm: true, block: -1, dim: true });
+    expect(CHARGE_WORDS).toEqual({ wave: 'impact', warm: true, block: -1, dim: true });
     expect({ warmAt: CHARGE.warmAt, warmBody: CHARGE.warmBody, warmGlow: CHARGE.warmGlow }).toEqual({ ...CHARGE_WAVE });
-    const sheet = chargePainter(every, effects, () => CHARGE_WORDS, settingNumber('rider_body_radius_L'), 1);
-    for (const t of SHARES) for (const it of [{ shape: 'capsule', x2: 11, y2: 6, size: 0.4, t }, { shape: 'circle', size: R, t }, { shape: 'circle', size: R, t, endAt: 107 }, { shape: 'circle', size: R, t, state: TELL }]) {
+    const sheet = chargePainter(every, effects, () => CHARGE_WORDS, settingNumber('rider_body_radius_L'), pulseRadiusL());
+    for (const t of SHARES) for (const it of [
+      { shape: 'capsule', x2: 11, y2: 6, size: 0.4, t },
+      { shape: 'circle', size: R, t, x2: 5.2, y2: 6.1 },
+      { shape: 'circle', size: R, t, endAt: 107 }, { shape: 'circle', size: R, t, state: TELL },
+      { shape: 'sector', state: CHARGE_ARMED, t }, { shape: 'sector', state: CHARGE_BLOCK, t },
+    ]) {
       const want = sink(108);
       sheet(item(it), want.sink);
       expect(lay(it, 108), JSON.stringify(it)).toEqual(want.laid);
@@ -193,7 +198,7 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
 
   it('its shares are the sheet\'s (dev/unbroken.ts, U3, U4 and U7)', () => {
     expect({ ...CHARGE_SHIELD }).toEqual({
-      at: CHARGE.shieldAt, lift: CHARGE.shieldLift, blockOut: CHARGE.blockOut, blockGlow: CHARGE.blockGlow,
+      at: CHARGE.shieldAt, lift: CHARGE.shieldLift, rest: CHARGE.shieldRest, blockOut: CHARGE.blockOut, blockGlow: CHARGE.blockGlow,
       edgeCopies: CHARGE.edgeCopies, edgeOut: CHARGE.edgeOut, edgeAlpha: CHARGE.edgeAlpha, crescentAt: CHARGE.crescentAt,
     });
   });
@@ -283,7 +288,8 @@ describe('the Unbroken Charge\'s shield: the flash on a block (O2951)', () => {
     for (const t of SHARES) {
       expect(lay({ shape: 'capsule', state: CHARGE_ARMED, t, x2: 11, y2: 6, size: 0.4 })).toEqual([]);
       const ready = lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t });
-      expect(ready.length).toBeGreaterThan(0);
+      expect(paintOf(ready)!.alpha).toBeCloseTo(CHARGE.shieldRest, 12);
+      expect(lightOf(ready)).toBeUndefined();
       expect(ready).toEqual(lay({ shape: CHARGE_SHIELD_SHAPE, state: CHARGE_ARMED, t: 0 }));
       expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: 'live', t })).toEqual([]);
       expect(lay({ shape: CHARGE_SHIELD_SHAPE, state: TELL, t })).toEqual([]);
