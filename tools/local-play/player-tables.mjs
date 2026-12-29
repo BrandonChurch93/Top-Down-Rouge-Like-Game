@@ -1,9 +1,9 @@
 import { pack, unpack } from '../../pipeline/art/layout-packing.mjs';
 
-// Eager, default-only JSON imports. Don't touch lazy screens, the named
-// exports of face-widths, or the separate enemy/boss record transform.
+// Eager, default-only JSON imports. For unit cards, the earlier playerRecords
+// transform remains the fallback when JSON cannot round-trip a number.
 const tables = new Set([
-  'attack-cards', 'catalogue', 'enemy-card-measures', 'first-run', 'kit-cards',
+  'attack-cards', 'boss-cards', 'catalogue', 'enemy-cards', 'enemy-card-measures', 'first-run', 'kit-cards',
   'levels', 'rosters', 'settings', 'sound', 'sound-triggers', 'tables', 'text',
   'views', 'weapons',
 ]);
