@@ -24,6 +24,11 @@ import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { scripted } from '../cards/helpers';
 import type { Script } from '../cards/helpers';
 import { REAL_RIDE_MS } from '../cards/helpers';
+import pack from '../../../public/assets/common/pack.json';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem, isKnight } from '../../../src/scenes/level/kinds';
+import { weaponLines } from '../../../src/world/effects/index';
+import { recorder } from '../../scenes/level/run';
 
 /** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
 vi.setConfig({ testTimeout: REAL_RIDE_MS });
@@ -105,6 +110,62 @@ function fusedRow(before: (readonly [DataId, string])[], parents: readonly DataI
   row.splice(at[at.length - FIRST]!, FIRST);
   return row;
 }
+
+it('keeps the delayed burning Pyre ring on the moving rider through Frostfire Collect', () => {
+  const pyre = 'pyre_nova', fusion = 'frostfire_maelstrom';
+  const modules = () => scripted({});
+  const sim = createSim(firstRideStart(), FIRST, 'computer', modules());
+  const { state, ctx } = sim;
+  const ride: Ride = { sim, events: [], modules };
+  state.build.weapons.push({ item: 'frost_horn', rank: CAP, form: 'base', since: 0, own: {} },
+    { item: pyre, rank: CAP, form: 'evolved', since: 0, own: {} });
+  ctx.modules.weapons.rebuild(state, ctx);
+  const scene = new SceneModel();
+  const step = (inputs: InputBody[] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const rings = () => state.shapes.filter(s => s.weapon === pyre && s.shape.kind === 'ring');
+  for (let i = 0; i < ctx.ticks(1) && !rings().length; i++) step();
+  const first = rings()[0]!;
+  ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  toDecision(ride, toChest(ride));
+  press(ride, { type: 'prompt', prompt: 'chestChoice', choice: fusion });
+  press(ride, { type: 'prompt', prompt: 'chestCollect' });
+  expect(state.build.weapons[1]?.item).toBe(fusion);
+  const target = (x: number) => ctx.modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: state.rider.pos.x - x, y: state.rider.pos.y }, hpMult: 100, hp: null, slot: -1 });
+  // Outside the ice/fire pair, the stronger new Burn cannot replace the old one.
+  const foe = target(2), edge = target(settingNumber('w_pyre_radius_L_evolved'));
+  const lines = weaponLines(k => pack.frames[k as keyof typeof pack.frames]);
+  const fronts = new Set<string>();
+  const hits: SimEvent[] = [];
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    const moving = state.clock.tick >= first.until - ctx.ticks(.2) && state.clock.tick < first.until;
+    hits.push(...step([{ type: 'steer', x: 0, y: moving ? STEER_GRID : 0 }]));
+    if (!i) expect(rings()).toContainEqual(expect.objectContaining({ id: first.id, slot: 1, form: 'evolved' }));
+    const rows = scene.list(state, .5);
+    const knight = rows.find(isKnight)!;
+    for (const item of rows) {
+      if (item.shape !== 'ring' || item.state !== 'live' || item.id === first.id || fronts.has(item.what ?? item.look)) continue;
+      if (item.look !== pyre && item.look !== fusion) continue;
+      const rec = recorder();
+      lines.find(l => l.look === item.look)!.painter(asWorldItem(item), { ...rec.sink, now: state.clock.tick });
+      const front = item.what === 'ice' ? 'fx-horn/front-a' : 'fx-fireball/embers';
+      expect(rec.pictures.some(p => p.frame === front && p.alpha > 0)).toBe(true);
+      expect(item.y, item.look).toBeCloseTo(knight.y, 6);
+      fronts.add(item.what ?? item.look);
+    }
+  }
+  expect(fronts).toEqual(new Set([pyre, 'ice', 'fire']));
+  const landed = of(hits, 'enemyHit').filter(e => e.id === foe.id);
+  expect(landed.filter(e => e.weapon === pyre && !e.kind)).toHaveLength(2);
+  const residual = of(hits, 'enemyHit').filter(e => e.id === edge.id);
+  expect(residual.some(e => e.weapon === pyre && e.kind === 'status')).toBe(true);
+  expect(residual.some(e => e.weapon === fusion)).toBe(false);
+  expect(landed.filter(e => e.weapon === fusion && !e.kind)).toHaveLength(2);
+});
 
 it.each(['straight', 'turn'])('first Unbroken Charge thrust after Collect: %s', (way) => {
   const modules = () => scripted({});

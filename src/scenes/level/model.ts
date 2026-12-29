@@ -7748,7 +7748,7 @@ export class SceneModel {
               it.thins = 1 - solidSeenThroughShare();
             }
           }
-        } else if (it.shape === 'ring' && it.look === MAELSTROM_LOOK) {
+        } else if (it.shape === 'ring' && (it.look === MAELSTROM_LOOK || it.look === PYRE_LOOK)) {
           // Each band starts with a new shape id and no previous centre to interpolate.
           it.x = it.x2 = rx; it.y = it.y2 = ry;
         }
