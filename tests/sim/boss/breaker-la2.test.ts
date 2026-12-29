@@ -503,6 +503,23 @@ describe('Crossed Graft: the seam among the fight\'s grounds (the contract\'s Bo
     expect('stateSince' in seam).toBe(false);
   });
 
+  it('aims the return arrows back through the first crossing after riding around an end', () => {
+    const f = sentinel();
+    const { mid } = offered(f);
+    const lock = { ...grounds(f)[0]! };
+    const body = f.data.number('rider_body_radius_L');
+    const past = mid.y + f.data.number('sentinel.graft.seam_L') / 2 + body;
+    const back = { x: mid.x + body, y: mid.y };
+    ride(f, { x: mid.x - body, y: past });
+    ride(f, { x: back.x, y: past });
+    expect(grounds(f)[0]!.state).toBeUndefined();
+    ride(f, { x: mid.x - body, y: mid.y });
+    const target = sideOf(lock, back);
+    expect(grounds(f)[0]).toMatchObject({ shape: lock.shape, state: SEAM_STATES[0], side: target });
+    ride(f, back);
+    expect(grounds(f)[0]).toMatchObject({ shape: lock.shape, state: SEAM_STATES[1] });
+  });
+
   it('changes its state at each crossing and keeps the tick of it: the first (l.33 "the far ticks turn into return arrows"), then the return; its id, its line, its ticks and its side stay', () => {
     const f = sentinel();
     const n = f.data.number;
