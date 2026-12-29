@@ -207,6 +207,19 @@ const held = (t: number, holds: number): number => (t <= holds ? 1 : fade((t - h
  * to `to` of the item's size, quicker at first; under Reduce Motion it stands at `to` and only fades.
  */
 function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RINGS.pickup, t: number, brightness: number, still: boolean): void {
+  // One burst at the keg, not a projectile or a travelling damage ring.
+  if (item.form === 'keg') {
+    const smoke = book('fx-cathedral/smoke');
+    const blast = book('fx-fireball/blast');
+    if (smoke && blast) {
+      const out = still ? 1 : t * (2 - t);
+      lay(sink, 'fx-cathedral/smoke', smoke, item.x, item.y, item.size * (3 + 2 * out) / smoke.wL,
+        0, held(t, c.holds) * brightness, 0x563f37, false);
+      lay(sink, 'fx-fireball/blast', blast, item.x, item.y, item.size * (4 + out) / blast.wL,
+        0, Math.max(0, 1 - 2 * t) * brightness);
+      return;
+    }
+  }
   // Break the Phial at the take, not on the moving rider. These are the
   // same ice chips that fall at thaw, not a travelling damage front.
   if (item.form === 'phial') {

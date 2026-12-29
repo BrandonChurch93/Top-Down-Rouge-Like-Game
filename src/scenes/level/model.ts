@@ -2703,7 +2703,7 @@ export class SceneModel {
         // `weapon` holds; the flash above and the spark stay.
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
-        if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        if (!byEnemy && !tickOfStatus && e.weapon !== 'keg') this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below). A foe's blow
         // comes from the place its event names (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md
         // R113): the way from that place to the struck place. Where it names none, or names the struck place
@@ -2859,7 +2859,7 @@ export class SceneModel {
       case 'pickupCollected':
         if (this.reduceMotion && state.run.phase === 'settling') break;
         this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false,
-          this.life.ring, e.kind === 'phial' || e.kind === 'horn' ? e.kind : '');
+          this.life.ring, e.kind === 'phial' || e.kind === 'horn' || e.kind === 'keg' ? e.kind : '');
         break;
       case 'chestDropped':
         // The chest's ring alone lives longer: a burst's life and a ring's life, so that it stands a whole
