@@ -197,7 +197,21 @@ export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly
     const late = clamp01((t - HORN.fadeFrom) / (1 - HORN.fadeFrom));
     twice(sink, `${HORN_PART}/after-${deg}`, after, item.x, item.y, after.wL * k, after.hL * k * wide, item.angle, late * HORN.after * brightness, HORN.body, HORN.glow);
     // Wind-up is a separate tell. Chill and Freeze both hit the entire moving sector from tick one.
-    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, (1 - late * (1 - HORN.fadeTo)) * brightness, HORN.body, HORN.glow);
+    const light = (1 - late * (1 - HORN.fadeTo)) * brightness;
+    twice(sink, `${HORN_PART}/gust-${deg}`, gust, item.x, item.y, gust.wL * k, gust.hL * k * wide, item.angle, light, HORN.body, HORN.glow);
+    // The wide gust's feathered corners leave outer targets frozen in clear air.
+    // Lay the Horn's own ice fronts inward from the two live sector boundaries.
+    if (item.form === 'evolved' && item.state === 'live' && item.endAt === undefined) {
+      for (const side of [-1, 1]) {
+        const name = `${HORN_PART}/front-${side < 0 ? 'a' : 'b'}`;
+        const front = book(name);
+        if (!front) continue;
+        const edge = item.angle + side * item.arc;
+        const at = item.size * 0.72;
+        twice(sink, name, front, item.x + Math.cos(edge) * at, item.y + Math.sin(edge) * at,
+          item.size * 0.54, side * item.size * 0.1, edge, light, HORN.body, HORN.glow);
+      }
+    }
   };
 }
 
