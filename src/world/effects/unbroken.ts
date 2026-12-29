@@ -30,11 +30,12 @@
 //
 // A function of its item and of the sink: no clock of the wall, no random number, no memory. No length, speed
 // or time of the game is typed here: every figure below is a share.
-import type { WorldItem, WorldPainter } from '../../contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { edgeAndShadow } from '../bodies/plan';
 import { flareShare, paintUnder } from './flare';
 import { PULSE_PART, WINGS } from './mutations';
 import { BULWARK, BULWARK_PART, bulwarkWave } from './open';
+import { lanceBand } from './reach';
 import { LANCE } from './starters';
 import { PART as STEEL_PART, type EffectSettings, type FrameBook, type SettingsOf } from './steel';
 import { CHARGE_ARMED, CHARGE_BLOCK, UNBROKEN_CHARGE, lightLeft } from './weapons';
@@ -47,10 +48,21 @@ export const CHARGE_LOOK = UNBROKEN_CHARGE;
 /** The fusion hits the entire capsule immediately. Skip only the tip's travel,
  * before the Lance's fade and afterimage begin. Leave ordinary Lance alone. */
 export function unbrokenLance(thrust: WorldPainter): WorldPainter {
+  const track = lanceBand(() => true);
   return (item, sink) => {
     if (item.look !== CHARGE_LOOK) return thrust(item, sink);
     if (item.state === CHARGE_ARMED || item.state === 'tell') return;
-    thrust(item.t < LANCE.outBy ? { ...item, t: LANCE.outBy } : item, sink);
+    const full = item.t < LANCE.outBy ? { ...item, t: LANCE.outBy } : item;
+    if (item.state !== 'live' || item.endAt !== undefined || !('part' in sink)) return thrust(full, sink);
+    // The normal painter owns its frame book. Only if it emitted no steel
+    // borrow the parent Lance's shaft and tip cut from the mounted rider.
+    let painted = false;
+    const probe = Object.create(sink) as WorldSink;
+    probe.picture = (...args) => { painted = true; sink.picture(...args); };
+    thrust(full, probe);
+    if (painted) return;
+    track(full, sink);
+    thrust({ ...full, look: 'knight_lance' }, sink);
   };
 }
 
