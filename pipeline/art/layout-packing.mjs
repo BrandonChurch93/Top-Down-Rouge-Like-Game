@@ -6,10 +6,20 @@ import { layoutScript } from './boot-list.mjs';
 
 // Tokens 0..127: 1..128 literals. Tokens 128..255: copy 4..131 bytes from a
 // positive 16-bit distance. Overlapping copies allow runs of any length.
-export function pack(value) {
+export function pack(value, search = 1) {
   const input = Buffer.from(JSON.stringify(value));
   const out = [];
   const last = new Map();
+  // Common JSON prefixes often hide a much longer match one pose back.
+  // Only the build searches this chain; the wire format stays identical.
+  const older = search > 1 ? new Int32Array(input.length) : null;
+  function remember(at) {
+    const key = input.readUInt32LE(at);
+    const previous = last.get(key) ?? -1;
+    if (older) older[at] = previous;
+    last.set(key, at);
+    return previous;
+  }
   let start = 0;
   function literals(end) {
     while (start < end) {
@@ -20,20 +30,31 @@ export function pack(value) {
   }
   let i = 0;
   while (i + 4 <= input.length) {
-    const key = input.readUInt32LE(i);
-    const previous = last.get(key);
-    last.set(key, i);
-    if (previous === undefined || i - previous > 65535) {
+    const previous = remember(i);
+    if (previous < 0 || i - previous > 65535) {
       i++;
       continue;
     }
-    const distance = i - previous;
+    let distance = i - previous;
     let length = 4;
-    while (length < 131 && i + length < input.length && input[i + length] === input[previous + length]) length++;
+    const limit = Math.min(131, input.length - i);
+    let at = previous;
+    for (let n = 0; n < search && at >= 0 && i - at <= 65535 && length < limit; n++) {
+      if (input[i + length] === input[at + length]) {
+        let size = 4;
+        while (size < limit && input[i + size] === input[at + size]) size++;
+        if (size > length) {
+          length = size;
+          distance = i - at;
+        }
+      }
+      if (!older) break;
+      at = older[at];
+    }
     literals(i);
     out.push(length + 124, distance >> 8, distance & 255);
     const end = i + length;
-    for (let j = i + 1; j < end && j + 4 <= input.length; j++) last.set(input.readUInt32LE(j), j);
+    for (let j = i + 1; j < end && j + 4 <= input.length; j++) remember(j);
     start = i = end;
   }
   literals(input.length);
@@ -79,11 +100,21 @@ export function layoutGroups(root) {
   return groups;
 }
 
+// holdAllBars requests every family and scale before control. Share one
+// compression window only where the standalone player already shares a file.
+function playerGroup(group) {
+  return group && /-(?:hud|boss_bar)$/.test(group) ? 'layouts-ride-bars' : group;
+}
+
+export function playerLayout(id) {
+  return playerGroup(layoutScript(id));
+}
+
 // Keep the original module IDs, lazy import maps, default exports, and top-level
 // key order. Screen ID and text scale remain plain metadata on every layout.
 // The group's first module owns its table. The remaining imports never cross
-// a layoutScript boundary and roll up into that same file.
-function modulesFor(paths) {
+// a chunk boundary and roll up into that same file.
+function modulesFor(paths, search) {
   const values = [];
   const bodies = paths.map(path => {
     const layout = JSON.parse(readFileSync(path, 'utf8'));
@@ -94,7 +125,7 @@ function modulesFor(paths) {
     });
     return 'export default {' + fields.join(',') + '};';
   });
-  const { bytes, data } = pack(values);
+  const { bytes, data } = pack(values, search);
   const own = 'export const parts = /* @__PURE__ */ (' + unpack.toString() + ')(' + bytes + ',"' + data + '");';
   const other = 'import { parts } from ' + JSON.stringify(paths[0]) + ';';
   return bodies.map((body, i) => (i === 0 ? own : other) + body);
@@ -104,15 +135,26 @@ function modulesFor(paths) {
 export function layoutPacking() {
   const modules = new Map();
   let root;
+  let player;
   return {
     name: 'pack-layout-groups',
     apply: 'build',
     enforce: 'post',
-    configResolved(config) { root = config.root; },
+    configResolved(config) {
+      root = config.root;
+      player = config.define?.['import.meta.env.LOCAL_PLAY'] === 'true';
+    },
     buildStart() {
       modules.clear();
-      for (const paths of layoutGroups(root).values()) {
-        const sources = modulesFor(paths);
+      const groups = new Map();
+      for (const [name, paths] of layoutGroups(root)) {
+        const group = player ? playerGroup(name) : name;
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push(...paths);
+      }
+      for (const [name, paths] of groups) {
+        const startup = player && /-(?:ride-bars|level_up|pause)$/.test(name);
+        const sources = modulesFor(paths, startup ? 64 : 1);
         paths.forEach((path, i) => modules.set(path, sources[i]));
       }
     },
