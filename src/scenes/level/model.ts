@@ -39,6 +39,7 @@ import { courtierArchesOf } from '../../world/courtier-arches';
 import { MARKSMAN_KEY, marksmanOwn } from '../../sim/boss/marksman';
 import { ACID_BACKWASH, ACID_BACKWASH_KEY, acidOwn } from '../../sim/boss/marksman-la3';
 import { huntHand, orderedWolf, thaneEntry } from '../../world/wolf-count';
+import { BROKEN_HUNT_COUNT } from '../../sim/boss/warlord-la2';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf, sandPlungeOf } from '../../world/burrow-wake';
@@ -8719,6 +8720,10 @@ export class SceneModel {
       }
     }
     if (printed) it.mark = printed.kind;
+    // The Thane's beat supplies a bare box, not the guard's own Cut-in
+    // mark. Point down the locked lane only until the moving bite takes over.
+    if (h.owner === 'boss' && h.attack === BROKEN_HUNT_COUNT && h.phase === 'tell' && s.kind === 'box')
+      it.mark = 'chevrons';
     if (h.attack === WALL_SHATTER_RICOCHET && h.phase === 'tell' && this.fightNow?.own[WALL_SHATTER_RICOCHET_KEY]) {
       // The capsule is inset at both ends and can even run across a short
       // rebound. Keep the same wall contact and bearing as the flying shot.
