@@ -34,17 +34,24 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const hook = item.card === 'Hook, Swarmer';
   const reinforcement = item.form === 'helper' || item.form === 'event';
-  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const span = item.until - item.stateSince, t = sink.now - item.stateSince;
   if (t < 0 || t >= span) return;
   const regularHook = hook && item.form === 'regular' && item.look === 'enemy_la3_bog_drowned' &&
     item.pale === undefined && !(item.flags & FLAG.untargetable);
+  // These two unmarked tells need a readable windup even before the pose sheet arrives.
+  const quiet = item.flags & FLAG.reduceMotion;
+  if (quiet && (item.state !== 'tell' || item.heldSince !== undefined || item.glamour ||
+      item.pale !== undefined || item.flags & FLAG.untargetable || key !== 'field-la3/' + item.look ||
+      !(regularHook || (item.form === 'regular' && item.look === 'enemy_la3_marsh_leech' &&
+        item.card === 'Cut-in, Pack Flanker')))) return;
+  const p = quiet ? 1 : t / span;
   const giantHook = item.form === 'giant' && item.look === 'enemy_la3_giant_bog_drowned' &&
     item.card === 'Giant Hook, inherited giant Swarmer move';
   if ((regularHook || giantHook) && key === 'field-la3/enemy_la3_bog_drowned' && w && h > 0 &&
       (item.state === 'tell' || item.state === 'strike' || item.state === (regularHook ? 'recover' : 'recovery')))
-    return standingHook(item, t/span, w, h, rot);
+    return standingHook(item, p, w, h, rot);
   const giantBite = item.form === 'giant' && item.look === 'enemy_la3_giant_marsh_leech' &&
     item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la3/enemy_la3_marsh_leech';
   const smallAttack = (item.form === 'regular' || reinforcement) && (hook || item.card === 'Cut-in, Pack Flanker');
@@ -52,7 +59,6 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const cut = hook ? '/enemy_la3_bog_drowned' : '/enemy_la3_marsh_leech';
   // Both sizes share EN14-2's raised mouth while the action sheets stream.
   const primaryBite = giantBite || (!hook && item.form === 'regular' && key.endsWith(cut));
-  const p = t / span;
   let reach: number, drop: number;
   // Reinforcements can keep the standing cut during a tell. Only a real
   // Hook or Cut-in loads it; a touch-only brood leech has neither card.
