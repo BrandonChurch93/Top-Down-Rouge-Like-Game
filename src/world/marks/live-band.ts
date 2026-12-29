@@ -31,5 +31,18 @@ export function liveBandFront(it: WorldItem, card: Card, sink: WorldSink, n: Pai
     }
   }
   crest();
+  if (it.lordMark && it.card === 'G1') {
+    // Thorn Courtesy: the printed rim stays at full reach. Key the advancing
+    // edge in light and the spent side in ink, both inside the moving thorns.
+    const depth = outer - inner;
+    const light = Math.min(w.pale, depth / 3);
+    const ink = Math.min(w.surround, depth / 4);
+    sink.add('sector', card.x, card.y, outer, outer, angle, n.edge, 1, arc, (outer - light - ink) / outer);
+    sink.add('sector', card.x, card.y, outer, outer, angle, n.palette.bright, 1, arc, (outer - light) / outer);
+    if (inner > 0) {
+      const back = inner + ink;
+      sink.add('sector', card.x, card.y, back, back, angle, n.edge, 1, arc, inner / back);
+    }
+  }
   return true;
 }
