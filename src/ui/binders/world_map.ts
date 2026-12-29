@@ -10,6 +10,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import type { Family } from '../window-rule';
 import type { Step } from '../road';
+import { nameOf } from '../words';
 import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
@@ -384,10 +385,38 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
 }
 
 const laid: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
+
+// Opening the last land is not the same as finishing it. Count the distinct
+// cleared levels behind the plaques, never the number of rides or open lands.
+function dawnbringer(elements: LayoutElement[], view: MapView): void {
+  const title = named(elements, 'screen title');
+  const tally = named(elements, 'tip count');
+  if (!title?.box || !title.size || !tally) return;
+  const done = LANDS.reduce((n, land) => n + clearedIn(view, land.number), 0);
+  const total = LANDS.reduce((n, land) => n + land.levels.length, 0);
+  const [x, y, width, height] = title.box;
+  const size = title.size;
+  // Split the existing title slot about its centre; the seal, wallet, map and
+  // hit targets keep their authored positions even on the short phone header.
+  const split = y! + height! / 2 + size * 0.17;
+  title.size = Math.round(size * 0.72);
+  title.box = [x!, split - size * 0.86, width!, size * 0.86];
+  const progress: LayoutElement = {
+    name: 'Dawnbringer progress', box: [x!, split, width!, size * 0.58],
+    style: tally.style, size: Math.round(size * 0.46), scales: false, align: 'center', lines: 1,
+    text: `${nameOf('achievement_dawnbringer')}  ${count(done)}/${count(total)}`,
+  };
+  elements.push(progress);
+}
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
 // Under a trouble of the save the banner of rule BN is laid last of all, the map giving it the room (./g2/map-banner.ts; row O3465).
-export const bind: Binder = mapBannered(pointed(headed(walleted(laid))));
+const headedMap = headed(walleted(laid));
+export const bind: Binder = mapBannered(pointed((elements, ctx) => {
+  headedMap(elements, ctx);
+  const view = viewIn<MapView>(ctx);
+  if (view) dawnbringer(elements, view);
+}));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
