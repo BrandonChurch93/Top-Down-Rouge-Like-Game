@@ -135,6 +135,8 @@ export type SquareOwn = {
   owed: boolean;
   /** The loop of its last breaking; -1 before the first. */
   broke: number;
+  /** The posts release before the earned stand if a Reave is locked. */
+  brokeAt?: Tick;
 };
 
 export function squareOwn(fight: BossFight): SquareOwn {
@@ -677,6 +679,7 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           own.through = false;
           own.owed = true;
           own.broke = role.loop;
+          own.brokeAt = tick;
           // "square_break_clatter; signature or counter moment: Break the Square" (the cue B397).
           // PICK (the breaking and the Hierarch's stand may lie apart: a Mace Reave under way is played
           // out first, l.171): it is said on the tick the square breaks and the guards give up their

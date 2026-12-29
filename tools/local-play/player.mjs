@@ -38,7 +38,8 @@ async function checkUpdate() {
 }
 
 async function play() {
-  await boot.first();
+  // Vite preloads this import's dependencies together on loopback. The
+  // paced web queue would put the largest script last behind three batches.
   const { createAppGame } = await import('../../src/app/game');
   const { createSaves, pageStore, pageTabs, webDoor } = await import('../../src/app/save/index');
   const tabs = pageTabs(config.slug);
