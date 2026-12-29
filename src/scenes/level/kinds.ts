@@ -696,6 +696,7 @@ export interface DrawItem extends BossCues {
    * Undefined on every other item. A reader reads them and never writes them.
    */
   joined: TrailJoin | undefined;
+  trailCap?: WorldItem['trailCap'];
   nth: number | undefined;
   /**
    * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the

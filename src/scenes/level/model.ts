@@ -934,6 +934,12 @@ export class SceneModel {
     const after = this.shapesSeen.get(stamp.after);
     const near = before !== undefined && before.tick === now;
     const far = after !== undefined && after.tick === now;
+    // The first point and its wider successor share a centre, but not a radius.
+    // Keep the join for ordering; only the wider cap should supply the paint.
+    if (near && before.item.x === before.item.x2 && before.item.y === before.item.y2 && before.item.size < it.size)
+      it.trailCap = 'wider';
+    if (far && it.x === it.x2 && it.y === it.y2 && it.size < after.item.size)
+      it.trailCap = 'covered';
     it.nth = stamp.nth;
     it.joined = near ? (far ? 'both' : 'near') : far ? 'far' : 'none';
   }
@@ -4765,6 +4771,7 @@ export class SceneModel {
     it.lashReturn = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
+    it.trailCap = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.

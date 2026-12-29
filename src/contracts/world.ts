@@ -1527,6 +1527,8 @@ export interface WorldItem extends Readonly<BossCues> {
    * stampWords).
    */
   readonly joined?: 'none' | 'near' | 'far' | 'both' | undefined;
+  /** A wider swept stamp owns the whole initial hoofprint at their shared centre. */
+  readonly trailCap?: 'covered' | 'wider' | undefined;
   /**
    * kind shape, a stamp of a trail, beside `joined` (the same row and ask; the lead's ruling scene239 (2):
    * "nth, not row"): the stamp's number in its unbroken run, counted from 0 at the run's first stamp; a
