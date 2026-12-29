@@ -60,6 +60,8 @@ export interface LessonFacts {
   secondThumb?: boolean;
   mouseAim?: boolean;
   stickAim?: boolean;
+  /** Live right-stick use changes only the ride plate, not the steering device or card controls. */
+  aimingStick?: boolean;
   /** Whether the danger marks wear the default palette (the setting `danger_mark_palette`): the first boss's lesson names red only then. */
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
@@ -132,7 +134,8 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
   }
   const steered = facts.steered ?? hasSteered(state);
   if (!seen(RIDE) && !seen(RIDE_POINT) && !steered && clock.tick < ticksOf(rideCaptionSeconds())) {
-    return { moment: rideMoment(facts.device, facts.holds ?? (() => false)), keys: [facts.device === 'mouse_point' ? RIDE_POINT : RIDE] };
+    const device = rideDevice(facts);
+    return { moment: rideMoment(device, facts.holds ?? (() => false)), keys: [device === 'mouse_point' ? RIDE_POINT : RIDE] };
   }
   return null;
 }
@@ -192,6 +195,10 @@ export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
   const given = ui as RunUi & GivenFacts;
   const shown = shownFacts(elements);
   return { ...shown, ...given.lesson, seen: given.lessonsSeen ?? shown.seen };
+}
+
+function rideDevice(facts: LessonFacts): RideDevice {
+  return facts.aimingStick && facts.stickAim ? 'controller' : facts.device;
 }
 
 /** Use the flourish's space for the mouse cue, keeping the movement keys and plate. */
@@ -270,7 +277,8 @@ export const bind: Binder = (elements, ctx) => {
   const due = lessonNow(state, facts);
   show(elements, due);
   if (!due?.keys.includes(RIDE)) return;
-  if (facts.device === 'touch' && facts.secondThumb) showThumbs(elements);
-  if (facts.device === 'keys' && facts.mouseAim) showMouseAim(elements);
-  if (facts.device === 'controller' && facts.stickAim) showSticks(elements);
+  const device = rideDevice(facts);
+  if (device === 'touch' && facts.secondThumb) showThumbs(elements);
+  if (device === 'keys' && facts.mouseAim) showMouseAim(elements);
+  if (device === 'controller' && facts.stickAim) showSticks(elements);
 };
