@@ -1363,6 +1363,7 @@ export class SceneModel {
   private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
   private readonly budPuffs: BudPuff[] = [];
+  private duchessFall?: { at: number; x: number; y: number; r: number } | undefined;
   private dueBud: ReturnType<typeof nextBud>;
   /** Whose missile each shot is (shot-by.ts; src/contracts/world.ts, WorldItem.by). */
   private readonly shotBy = new ShotBy();
@@ -1665,6 +1666,7 @@ export class SceneModel {
     this.threadPops.length = 0;
     this.glamourSteps.clear();
     this.budPuffs.length = 0;
+    this.duchessFall = undefined;
     this.dueBud = undefined;
     this.shotBy.reset();
     this.boltPaths.reset();
@@ -3115,6 +3117,10 @@ export class SceneModel {
         // The burst's item names the body that died, as the body's own item does: its id of the data in
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.deathBurst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        if (fx.look === 'enemy_la7_spore_duchess') {
+          this.duchessFall = { at: e.tick + deadFightLastKeyTicks(), x: e.pos.x, y: e.pos.y,
+            r: fallen?.radius ?? body?.radius ?? this.loose };
+        }
         fx.form = e.form;
         // The victim may already be gone, or its final Burn tick paid at expiry.
         if (e.burning) fx.deathElement = 'fire';
@@ -5455,6 +5461,16 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The heap exhales on the last fall key, under the chest and rider.
+    // This is the only spore cue that outlives the fight (LA7, Death 4).
+    const heap = this.duchessFall;
+    if (heap && now >= heap.at && now < heap.at + ticksOf(1) && seen(heap.x, heap.y, heap.r)) {
+      const puff = this.item('prop', -1, heap.x, heap.y, heap.r);
+      puff.look = SPORE_BUD;
+      puff.state = 'fallen';
+      puff.t = clamp01((now - heap.at + a) / ticksOf(1));
+      if (this.reduceMotion) puff.flags = FLAG.reduceMotion;
+    }
     for (const b of this.budPuffs) {
       if (state.boss?.stage !== 'fight' || state.boss.enemyId !== b.owner || !seen(b.x, b.y, b.r)) continue;
       const puff = this.item('prop', -1, b.x, b.y, b.r);

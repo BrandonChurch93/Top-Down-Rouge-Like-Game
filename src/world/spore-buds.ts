@@ -44,6 +44,18 @@ const DOTS = Array.from({ length: 16 }, (_, i) => {
 export function paintSporeBud(it: WorldItem, sink: WorldSink): void {
   const { x, y, size: r, t } = it;
   if (it.kind !== 'prop' || it.look !== SPORE_BUD || !(r > 0 && t >= 0 && t < 1)) return;
+  if (it.state === 'fallen') {
+    // A low, broken cloud, never the dotted boundary of a trample target.
+    const p = it.flags & FLAG.reduceMotion ? .5 : Math.sqrt(t);
+    for (let i = -3; i <= 3; i++) {
+      const u = x + i * r * (.13 + .25 * p);
+      const v = y - r * (.1 + p * (.64 - .13 * Math.abs(i) + .12 * Math.sin(4 * i)));
+      const s = r * (.33 - .04 * Math.abs(i));
+      sink.add('disc', u, v, s, .74 * s, 0, 0xdea340, .68 * (1 - t));
+      sink.add('disc', u + s * .3, v - s, .16 * s, .16 * s, 0, 0xffe2a0, 1 - t);
+    }
+    return;
+  }
   if (it.state === 'withered' || it.state === 'bloom') {
     // Dry gills fold into the moss. Only a successful hatch scatters
     // pale spores up either side of the emerging Cap-Blight.
