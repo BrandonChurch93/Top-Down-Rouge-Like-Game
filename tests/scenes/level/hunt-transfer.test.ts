@@ -6,8 +6,9 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { HUNT_ARROW } from '../../../src/world/effects/hunt';
 import { recorder } from './run';
 import { EAGLE_FRAME, FALCON_FRAME } from '../../../src/world/effects/falcons';
+import { factsOf } from '../../../src/sim/weapons/recipes';
 
-it('paints one returning bird per perch when Collect takes a moving-target dive into the Hunt', () => {
+it.each(['the_wild_hunt', 'evolved_storm_eagles'])('paints one returning bird per perch when Collect takes a moving-target dive into %s', choice => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
   const start = firstRideStart();
   const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
@@ -17,6 +18,7 @@ it('paints one returning bird per perch when Collect takes a moving-target dive 
   for (const id of [bow, birds]) {
     for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
   }
+  if (choice !== hunt) cards.grant(state, ctx, factsOf(birds)!.relic);
   const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
     pos: { x: 5, y: 1 }, hpMult: 1, hp: 500, slot: -1 });
   foe.spawnTick = foe.onScreenTick = -100;
@@ -35,10 +37,15 @@ it('paints one returning bird per perch when Collect takes a moving-target dive 
     if (chest?.kind !== 'chest') break;
     if (state.run.gateTick < chest.inputFrom) step();
     else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
-    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
+    else if (chest.stage === 'choice') {
+      expect(chest.choices).toEqual(expect.arrayContaining([hunt, choice]));
+      step([{ type: 'prompt', prompt: 'chestChoice', choice }]);
+    }
     else step([{ type: 'prompt', prompt: 'chestCollect' }]);
   }
-  expect(state.build.weapons.map(w => w.item)).toEqual([hunt]);
+  expect(state.build.weapons.map(w => [w.item, w.form])).toEqual(choice === hunt
+    ? [[hunt, 'fusion']] : [[bow, 'base'], [birds, 'evolved']]);
+  const count = data.number(choice === hunt ? 'f_wildhunt_falcons' : 'w_falcons_count_evolved') + state.build.derived.extraCount;
   expect(dive()?.id).toBe(id);
   let returned = false;
   for (let i = 0; i < ctx.ticks(1); i++) {
@@ -53,7 +60,7 @@ it('paints one returning bird per perch when Collect takes a moving-target dive 
       }
     }
     const flock = rec.pictures.filter(p => p.alpha > 0 && (p.frame === FALCON_FRAME || p.frame === EAGLE_FRAME));
-    expect(flock, 'tick ' + state.clock.tick).toHaveLength(data.number('f_wildhunt_falcons'));
+    expect(flock, 'tick ' + state.clock.tick).toHaveLength(count);
     expect(flock.every(p => p.alpha === 1)).toBe(true);
   }
   expect(foe.pos.x).not.toBe(before);
