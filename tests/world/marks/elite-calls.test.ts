@@ -5,6 +5,52 @@ import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { hazard, warning } from '../../../src/world/marks/paint';
 import { tellOf } from '../../sim/enemies/elites/looks';
 import { recorder } from './raster';
+import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { STEER_GRID } from '../../../src/sim/contract/index';
+
+it('turns the first Huntsman warning around the safe pocket as the Drake rides inside', () => {
+  const start = firstRideStart();
+  const sim = createSim({ ...start, level: 'LA7.1', firstRun: false,
+    loadout: { ...start.loadout, mount: 'mount_wingless_drake' } }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  // Start the minute's lesson before advancing to the elite slot.
+  state.clock.tick = state.clock.wave = ctx.ticks(60) - 1;
+  sim.step([]);
+  state.clock.tick = state.clock.wave = ctx.ticks(90) - 1;
+  sim.step([]);
+  const hunter = state.enemies.find(e => e.body === 'enemy_la7_huntsman_of_the_glade')!;
+  hunter.pos = { x: state.rider.pos.x - 1.25, y: state.rider.pos.y };
+  const scene = new SceneModel();
+  let warned = false, turn = false;
+  for (let i = 0; i < ctx.ticks(12); i++) {
+    const a = Math.atan2(hunter.pos.y - state.rider.pos.y, hunter.pos.x - state.rider.pos.x);
+    const d = Math.hypot(hunter.pos.x - state.rider.pos.x, hunter.pos.y - state.rider.pos.y);
+    if (warned && d > 2.25) turn = true;
+    const dir = !turn ? a + Math.PI : d < 1.3 ? a + Math.PI / 2 : a;
+    scene.tick(state, sim.step(warned ? [{ type: 'steer', x: Math.round(STEER_GRID*Math.cos(dir)), y: Math.round(STEER_GRID*Math.sin(dir)) }] : []).events);
+    const h = state.hazards.find(q => q.card === 'Chain-Snare Orbit, Huntsman of the Glade');
+    if (!h || h.shape.kind !== 'ring') continue;
+    const { x, y, rInner, rOuter } = h.shape;
+    const row = scene.list(state, 0).find(q => q.kind === 'hazard' && q.id === h.id && !q.line && !q.edges)!;
+    const ticks = draw(row, state.clock.tick).filter(p => p.colour === 0xfff2cb && p.shape === 'box');
+    if (h.phase === 'live') {
+      expect(warned && turn).toBe(true);
+      expect(Math.hypot(state.rider.pos.x - x, state.rider.pos.y - y)).toBeLessThan(rInner);
+      expect(ticks).toHaveLength(0);
+      return;
+    }
+    warned = true;
+    expect(ticks).toHaveLength(2);
+    for (const p of ticks) {
+      const distance = Math.hypot(p.x - x, p.y - y);
+      expect(distance - p.sx / 2).toBeGreaterThan(rInner);
+      expect(distance + p.sx / 2).toBeLessThan(rOuter);
+    }
+    expect(ticks[0]!.rot).toBeCloseTo(2 * Math.PI * row.t);
+  }
+  throw new Error('No Chain-Snare impact: ' + JSON.stringify([hunter.act,hunter.pos,state.rider.pos,state.clock.tick,warned,turn]));
+});
 
 function draw(row: WorldItem, tick: number) {
   const { sink, parts } = recorder(.01, tick);

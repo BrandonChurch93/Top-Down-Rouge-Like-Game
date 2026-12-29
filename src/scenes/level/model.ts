@@ -113,6 +113,7 @@ import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
 import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
+import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
@@ -6968,6 +6969,7 @@ export class SceneModel {
     const ring = fight.ring;
     const it = this.item('warning', k, x, y, this.riderR);
     it.look = ENTRY_MARK_LOOK;
+    if (fight.own[BETWEEN_THE_STILTS_KEY]) it.card = 'Call to Arms, Hollow Herald';
     it.form = form;
     it.t = t;
     it.liveAt = liveAt;

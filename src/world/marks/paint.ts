@@ -50,6 +50,7 @@ import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
 import { eliteContact } from './elite';
+import { orbitTell } from './chain-orbit';
 import { eliteCall } from './elite-calls';
 import { rankRaise as fairyRaise } from './rank-raise';
 import { cadence } from './cadence';
@@ -411,6 +412,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (live && it && (it.swingLand || it.contactLand || it.crestLand)) contact(it, card, sink);
   if (live && it?.rushLand && card.kind === 'lane') rush(it, sink);
   if (live && it?.card) eliteContact(it, card, sink);
+  if (!live && it?.form === 'tell' && it.card === 'Chain-Snare Orbit, Huntsman of the Glade' &&
+      card.kind === 'round' && card.hole > 0) {
+    orbitTell(sink, card.x, card.y, card.hole, card.r, it.flags & REDUCE_MOTION_BIT ? 0 : p);
+  }
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
@@ -2409,6 +2414,20 @@ function entryMark(it: WorldItem, sink: WorldSink, broad: boolean): void {
       }
     } else {
       cueArc(line, at.x, at.y, r, mid - half, mid + half);
+      if (it.card === 'Call to Arms, Hollow Herald') {
+        // Turn the Glade rim's low dome and leaning stem into each grey dash.
+        // The cap grows into the arc, leaving the wall gap and hollow centre clear.
+        const c = Math.cos(mid), s = Math.sin(mid);
+        const x = at.x + .78 * r * c, y = at.y + .78 * r * s;
+        const lean = mid + (i % 2 ? -.16 : .16);
+        const footX = x - .15 * r * Math.cos(lean), footY = y - .15 * r * Math.sin(lean);
+        outer('box', footX, footY, .44 * r, .22 * r, lean);
+        inner('box', footX, footY, .33 * r, .11 * r, lean);
+        outer('disc', x, y, .09 * r, .35 * r, mid);
+        outer('half', x, y, .25 * r, .35 * r, mid);
+        inner('half', x, y, .19 * r, .28 * r, mid);
+        outer('disc', x + .085 * r * c - .10 * r * s, y + .085 * r * s + .10 * r * c, .046 * r, .046 * r, 0);
+      }
       if (hunt) {
         // A pad on each unbroken arc, toes towards the empty centre.
         const c = Math.cos(mid), s = Math.sin(mid);

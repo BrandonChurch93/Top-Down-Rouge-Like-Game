@@ -68,10 +68,11 @@ export function releaseBendLA7(item: WorldItem, sink: WorldSink, key: string,
       // tuck the forewings, then lower the hooks into the existing perch.
       if (!strike || item.pose !== 'air') return;
       const land = ease((p - .62) / .38);
-      const sweep = item.card === 'S4' ? .106 : .052;
+      const cross = item.card === 'S4';
+      const sweep = h * (cross ? .106 : .052) * Math.sin(Math.PI * p);
       return { from: -(.9 + .68 * land) * h, to: -.11 * h,
-        dx: face * h * sweep * Math.sin(Math.PI * p),
-        dy: (item.y - y) * land - .115 * h * (1 - land) };
+        dx: (cross ? Math.cos(item.angle) : face) * sweep,
+        dy: (item.y - y) * land - .115 * h * (1 - land) + (cross ? Math.sin(item.angle) * sweep : 0) };
     }
     case 'S2':
       return tell ? bend(.41, .04, .055 * load, -.12 * load)

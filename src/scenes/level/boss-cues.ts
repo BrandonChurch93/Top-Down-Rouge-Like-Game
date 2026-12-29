@@ -103,6 +103,14 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
       }
     }
   }
+  if (it.look === 'enemy_la7_deaths_head_moth' && it.card === 'S4' &&
+      it.state === 'strike' && fight.own.skylord) {
+    // The second arm stays a preview until the bank commits. The act keeps the first aim.
+    const { x0, y0, x1, y1 } = skylordOwn(fight).lane;
+    const dx = x1 - x0, dy = y1 - y0;
+    it.angle = Math.atan2(dy, dx);
+    if (Math.abs(dx) > facingDeadShare() * Math.hypot(dx, dy)) it.facing = dx < 0 ? -1 : 1;
+  }
   if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
     it.run = skylordOwn(fight).dive;
   }
