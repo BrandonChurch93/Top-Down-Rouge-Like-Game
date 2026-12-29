@@ -301,10 +301,18 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
 async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
-  const json = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
+  const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
     if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
     return answer.json().catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
   });
+  // The Courtier's open arch uses the flowering braid between the two
+  // gateposts, never the closed gate. Share its sheet and release cycle.
+  const gate = source.frames['walls-la7/gate'];
+  const json: PackJson = gate && gate.w === 384 && gate.h === 138 ? { ...source, frames: {
+    ...source.frames,
+    'walls-la7/braid': { ...gate, x: gate.x + 104, y: gate.y + 21, w: 179, h: 34,
+      wL: gate.wL * 179 / gate.w, hL: gate.hL * 34 / gate.h },
+  } } : source;
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
