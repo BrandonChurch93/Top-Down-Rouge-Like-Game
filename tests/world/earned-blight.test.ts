@@ -67,7 +67,7 @@ it('keeps the Boar cheek, foreleg and thigh distinct from the Drake’s three sc
   const eye = 'fx-rings/spark';
   const leg = 'mount-destrier/blight-3-horse-gallop-1';
   const boarCuts = paint(boar, 'gallop-1', 3, gallop);
-  expect(boarCuts.map(([name, x, y]) => [name, x, y])).toEqual([
+  expect(boarCuts.filter(cut => !cut[10]).map(([name, x, y]) => [name, x, y])).toEqual([
     [skin, 97, 25], [skin, 83, 59], [skin, 83, 59],
     [eye, 102, 24], [eye, 102, 24], [leg, 29, 51], [leg, 29, 51],
   ]);
@@ -76,6 +76,23 @@ it('keeps the Boar cheek, foreleg and thigh distinct from the Drake’s three sc
     [skin, 102, 21], [skin, 102, 21], [skin, 92, 47], [skin, 92, 47],
     [skin, 52, 39], [skin, 52, 39], [eye, 125, 20], [eye, 125, 20],
   ]);
+});
+
+it('clips the Boar’s Blightborn hide below the mail as its hind leg folds under the purchased cloth', () => {
+  for (const [key, hock, knee] of [
+    ['gallop-1', [24,64], [83,59]],
+    ['gallop-3', [49,66], [75,58]],
+  ] as const) {
+    const frame = pack.frames[boar + '/' + key]!;
+    const patches: number[][] = [];
+    beastMarks({ add() {}, picture() {}, part(name, x, y, _w, _h, _angle, _tint, _alpha, ax, ay, _light, l, t, r, b) {
+      if (name !== 'mount-destrier/blight-3-horse-halt-1') return;
+      expect([ax, ay]).toEqual([14 / 108, 67 / 87]);
+      patches.push([x, y, r - l, b - t].map(n => Math.round(n * 98.534446)));
+    } }, boar, key, 'blight3 steel3', frame, frame.ax * frame.wL, frame.ay * frame.hL, 1, 0,
+    name => pack.frames[name] ?? null);
+    expect(patches).toEqual([[...hock, 12, 10], [...knee, 12, 12]]);
+  }
 });
 
 it('draws the Sabre Cat’s Blightborn shoulder and eye through a stride, a halt and a rear', () => {
