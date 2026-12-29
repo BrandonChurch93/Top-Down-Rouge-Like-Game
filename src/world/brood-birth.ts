@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import { behaviourAttackNumber } from '../data/index';
 import { enemyById, ticksOf, type State } from '../sim/contract/index';
 import { noteBody } from './bodies/ice';
 import { fieldPainter } from './bodies/field-motion';
@@ -23,6 +24,7 @@ const offspring = new Map([
   ['enemy_la8_shattered_idol', 'idol'],
 ]);
 const fallTicks = ticksOf(regularClipTable().deathS);
+const shardGrace = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'childGrace_s'));
 const residue = (age: number) => 1 - Math.min(1, Math.max(0, (age - riseTicks) / splitFadeTicks));
 
 // S4 opens from behind the shoulders, leaving the face and planted feet
@@ -196,9 +198,12 @@ export function broodBirth(it: WorldItem, sink: WorldSink, state: State): boolea
     facet(0, -0.18, 1.39, h - 0.32, 0.13, core);
     facet(0.13, -0.29, 0.98, h - 0.67, 0.13, edge);
     facet(-0.07, -0.15, 0.48, h - 0.81, 0.13, core);
+    // The mirror shards walk before they can graze. Keep their lids
+    // shut until the freeze-adjusted contact clock catches up.
+    const shut = child === 'mirror' && age < shardGrace;
     for (const s of [-1, 1]) {
-      oval(0.08 + s * 0.24, -0.19, 0.23, 0.14, -s * 0.28, dark);
-      oval(0.1 + s * 0.24, -0.19, 0.11, 0.06, -s * 0.28, glint);
+      oval(0.08 + s * 0.24, -0.19, 0.23, shut ? 0.055 : 0.14, -s * 0.28, dark);
+      if (!shut) oval(0.1 + s * 0.24, -0.19, 0.11, 0.06, -s * 0.28, glint);
     }
     return true;
   }
