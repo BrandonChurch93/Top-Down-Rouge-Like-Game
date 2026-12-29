@@ -1,34 +1,24 @@
 import type { WorldSink } from '../../contracts/world';
 
-// Giant Mire Troll, shove-strike-1..3: five uneven boards bound in three
-// places. The wrist squares up behind the log, then slackens with the chop.
-const boards = [
-  [-.30, .32, 0x704728],
-  [-.38, .36, 0x9a6941],
-  [-.43, .42, 0x805336],
-  [-.39, .39, 0xa37b50],
-  [-.34, .32, 0x735133],
-] as const;
-
+// LA3's Giant Shield Shove is a log chop. The painted body keeps the
+// planks on its other arm; only the club's wet impact belongs on the fan.
 export function shoveLA3(sink: WorldSink, x: number, y: number, angle: number, span: number, t: number): void {
   if (!(span > 0 && t >= 0 && t <= 1)) return;
-  const a = angle - .16 + .22 * t;
-  const c = span * Math.cos(a), s = span * Math.sin(a);
-  const ink = 0x100d09;
-  function cut(dx: number, dy: number, w: number, h: number, tilt: number, colour: number): void {
-    sink.add('box', x + dx * c - dy * s, y + dx * s + dy * c, w * span, h * span, a + tilt, colour, 1);
-  }
-  for (let i = 0; i < boards.length; i++) {
-    const [top, bottom, wood] = boards[i]!;
-    const dx = (i - 2) * .101, dy = (top + bottom) / 2, h = bottom - top;
-    cut(dx, dy, .113, h, 0, ink);
-    cut(dx, dy, .084, h - .046, 0, wood);
-    cut(dx + .024, dy - .025, .014, h - .13, .018, 0xc29d71);
-  }
-  for (const yoke of [-.225, 0, .225]) {
-    const tilt = -.16 + yoke * .24;
-    cut(0, yoke, .555, .077, tilt, ink);
-    cut(0, yoke, .524, .049, tilt, 0x956033);
-    cut(0, yoke - .011, .516, .018, tilt, 0xe4b971);
+  const along = span * Math.cos(angle), across = span * Math.sin(angle);
+  const fade = 1 - .75 * t * t;
+  const ink = 0x191612;
+  // A tapered furrow from the troll toward the leading splash.
+  const length = span * (.56 + .2 * t);
+  const cx = x - .18 * along, cy = y - .18 * across;
+  sink.add('tri', cx, cy, length, .26 * span, angle + Math.PI, ink, fade);
+  sink.add('tri', cx, cy, .91 * length, .18 * span, angle + Math.PI, 0xb47a48, fade);
+  const r = span * (.23 + .13 * t);
+  sink.add('sector', x, y, r, r, angle, ink, fade, 1.32, .56);
+  sink.add('sector', x, y, .94 * r, .94 * r, angle, 0xb3d5c5, fade, 1.23, .76);
+  for (const side of [-1, 1]) {
+    const out = side * (.23 + .2 * t);
+    const dx = x + .15 * along - out * across, dy = y + .15 * across + out * along;
+    sink.add('disc', dx, dy, .07 * span, .035 * span, angle + side, ink, fade);
+    sink.add('disc', dx, dy, .05 * span, .02 * span, angle + side, 0xe6edcf, fade);
   }
 }
