@@ -1,9 +1,24 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const brace = ticksOf(.3);
 const settle = ticksOf(.18);
+const trapped = ticksOf(settingNumber('colossus.sinkhole.open_s'));
+
+// Both open cuts share the 281 x 320 painting. Pin the iron mouth in
+// place around the brass clapper so its shake never moves the planted rim.
+function clapper(swing: number): PictureBend['pins'] {
+  const points = [];
+  for (const y of [0, 112, 237, 252, 263, 271, 281, 320]) {
+    for (const x of [0, 207, 231, 244, 266, 281]) {
+      const moving = (x === 231 || x === 244) && (y === 263 || y === 271);
+      points.push({ u: x / 281, v: y / 320, du: moving ? swing * 7 / 281 : 0, dv: 0 });
+    }
+  }
+  return { columns: 6, points };
+}
 function ease(t: number): number {
   const u = Math.max(0, Math.min(1, t));
   return u * u * (3 - 2 * u);
@@ -32,9 +47,12 @@ export function vulnerableLA3(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from * h, to: -to * h, dx: x * c - y * s, dy: x * s + y * c };
   };
   switch (item.look) {
-    case 'enemy_la3_drowned_colossus':
+    case 'enemy_la3_drowned_colossus': {
       // Rock onto the free wrist, then pull away from the buried bell lip.
-      return bend(.26, .65, .085 * fold - .075 * ready, (.045 + .06 * fold + .017 * breath) * slack - .1 * ready);
+      const pose = bend(.26, .65, .085 * fold - .075 * ready, (.045 + .06 * fold + .017 * breath) * slack - .1 * ready);
+      if (item.card !== 'B2' || item.until - item.stateSince < trapped) return pose;
+      return { ...pose, pins: clapper(slack * Math.sin(age * 2 * Math.PI / ticksOf(.24))) };
+    }
     case 'enemy_la3_fen_hydra_spawn':
       // Cough over the flattened coil, then lift the frills together.
       return bend(.24, .58, -.06 * fold + .045 * ready, (.04 + .048 * fold + .028 * breath) * slack - .15 * ready);
