@@ -44,6 +44,65 @@ import { casesOf } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 import { bound, checkRows, forward, still, weaponFixture } from '../../sim/weapons/helper';
 import { lordRide } from '../../sim/boss/lords/union-ride';
+import { made, put } from '../../sim/weapons/made_loop';
+import { factsOf } from '../../../src/sim/weapons/recipes';
+
+it('keeps the two launched stones and their bounce hits plain until the first Wyrd fan', () => {
+  const id = RUNE_STONES_LOOK, facts = factsOf(id)!;
+  const run = made('LA1.5', { id, rank: settingNumber('rank_cap'), form: 'base' }, { poolUnlocks: [id] });
+  const { state, ctx } = run.sim;
+  run.modules.cards.grant(state, ctx, facts.relic);
+  const scene = new SceneModel();
+  scene.setDamageNumbers('big_hits');
+  const step = (inputs: Parameters<typeof run.sim.step>[0] = []) => {
+    const { events } = run.sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const fan = () => state.shapes.filter(s => s.weapon === id && s.flight);
+  for (let i = 0; i < ctx.ticks(1) && !fan().length; i++) step();
+  const old = fan().map(s => s.id);
+  expect(old).toHaveLength(2);
+  run.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  for (let i = 0; i < ctx.ticks(5); i++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') break;
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: facts.evolvedId }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }]);
+  }
+  expect(state.build.weapons[0]?.form).toBe('evolved');
+  expect(fan().map(s => s.id)).toEqual(old);
+  state.build.derived.critChancePct = 0;
+  const first = put(run, 'enemy_la1_boar_raider', { x: 3, y: 0 }, 100);
+  const second = put(run, 'enemy_la1_boar_raider', { x: 3, y: 1.6 }, 100);
+  const contacts = new Set<number>();
+  let returned = false;
+  for (let i = 0; i < ctx.ticks(2); i++) {
+    const events = step();
+    const rows = scene.list(state, 1);
+    if (fan().some(s => s.form === 'evolved')) {
+      expect(fan()).toHaveLength(settingNumber('w_runestones_count_evolved'));
+      expect(contacts).toEqual(new Set([first.id, second.id]));
+      expect(returned).toBe(true);
+      return;
+    }
+    for (const e of events) {
+      if (e.type === 'weaponFired' && e.weapon === id && e.beat === 'bounce') {
+        expect(e.form).toBe('base');
+        if (e.way === undefined) returned = true;
+        else expect(rows).toContainEqual(expect.objectContaining({ look: RING_STONE_BOUNCE, angle: e.way }));
+      }
+      if (e.type !== 'enemyHit' || e.weapon !== id) continue;
+      contacts.add(e.id);
+      expect(rows.filter(r => r.kind === 'number').map(r => r.value)).toEqual([]);
+      expect(e.castForm).toBe('base');
+    }
+  }
+  throw Error('No Wyrd cast after Collect');
+});
 
 it('keeps the incoming Wyrd Stone bearing on a lethal second contact while riding', () => {
   const ride = lordRide(1, 1);
