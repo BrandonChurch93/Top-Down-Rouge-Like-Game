@@ -104,6 +104,12 @@ export const lookFor: LookFor = (kind, look, form) => {
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
 /** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
 interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening; fx?: LiveSheets }
+// Ask for these as soon as the rider and base effects stand. Each painter
+// can already show the attack, so a slow sheet needn't delay control.
+const STARTER_FX = new Set([
+  'fx-cathedral', 'fx-comet', 'fx-curse', 'fx-flail',
+  'fx-horn', 'fx-lance', 'fx-longbow', 'fx-sunder',
+]);
 // Only effects exclusive to found weapons (and their fusions) outside
 // the fresh LA1.1 pool. Don't infer this from a missing starter alone:
 // e.g. Frost Horn can be the first card, Cathedral smoke paints Keep kegs.
@@ -251,7 +257,10 @@ function ask(o: Owed, liveFx?: LiveSheets): Promise<void> | void {
       // A failed decode of the first ride's warm bytes needs a fresh file.
       here.loaded.forget(o.group);
     }
-    o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
+    // A failed Title preload gets its first live retry on the first step.
+    // A miss once play has begun uses the same backoff as the other FX.
+    const preloadMiss = liveFx?.tick === 0 && STARTER_FX.has(o.group);
+    if (!preloadMiss) o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     // Visibility is a bad retry clock for off-screen arrivals. Retry on
     // the live field, even if the next enemy hasn't been drawn once.
     const opening = liveFx ?? here.opening;
@@ -639,7 +648,8 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
     let staged: Stages | null = null;
     const fresh = opening && pack === 'la1' && level === 'LA1.1' && ride === null;
-    const starterPick = (json: PackJson) => Object.keys(json.groups ?? {}).filter(group => !LATER_FX.has(group));
+    const starterPick = (json: PackJson) => Object.keys(json.groups ?? {}).filter(group =>
+      !LATER_FX.has(group) && !STARTER_FX.has(group));
     const pick = level === null ? (opening && pack === SHARED ? starterPick : null) : (json: PackJson): readonly string[] | null => {
       const all = groupsOf(json, level, shown);
       if (fresh) return openingGroups(level, all);
@@ -656,6 +666,10 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
+      if (opening && pack === SHARED && now && typeof loaded.has === 'function') {
+        for (const group of STARTER_FX)
+          if (now.groups.has(group) && !loaded.has(group)) queueFx(now, group, true);
+      }
       if (fresh && now && typeof loaded.has === 'function') {
         now.opening = { renew: true, fresh: new Set(), tick: 0, retries: new Map() };
       }
