@@ -32,6 +32,29 @@ const span = (fx: WeaponFixture) => fx.ctx.ticks(settingNumber('w_pyre_hit_s'));
 const delay = (fx: WeaponFixture) => fx.ctx.ticks(delayS);
 const period = (fx: WeaponFixture) => fx.ctx.ticks(cooldown);
 
+it('keeps the ice boundary and damage basis when Grimoire and Whetstone arrive before fire', () => {
+  const fx = fixture();
+  const edge = still(fx, radius - 0.01, 0);
+  const outside = still(fx, -radius - 0.01, 0);
+  run(fx, delay(fx));
+  expect(direct(fx)).toMatchObject([{ enemyId: edge.id, amount: damage }]);
+
+  const { state, modules, ctx } = fx;
+  state.build.relics = ['relic_grimoire', 'relic_whetstone'].map(item => ({
+    item, rank: 1, form: 'base', since: state.clock.tick, own: {},
+  }));
+  modules.weapons.rebuild(state, ctx);
+  state.build.derived.critChancePct = 0;
+  expect(state.build.derived.areaMult).toBeGreaterThan(1);
+  expect(state.build.derived.damageMult).toBeGreaterThan(1);
+  run(fx, span(fx));
+  expect(state.shapes.find(s => s.weapon === ID && s.what === 'fire')?.shape)
+    .toMatchObject({ kind: 'ring', rOuter: radius });
+  expect(of(direct(fx), outside)).toHaveLength(0);
+  expect(of(direct(fx), edge).map(h => h.amount)).toEqual([damage, damage * shatter]);
+  expect(edge.status['burn']).toMatchObject({ shots: [{ basis: damage }] });
+});
+
 /** `n` still foes in a ring round the knight, at half the rings' last radius. */
 function crowd(fx: WeaponFixture, n: number): void {
   for (let i = 0; i < n; i++) {
