@@ -614,8 +614,7 @@ const bindView: Binder = (elements, ctx) => {
   // PICK (RULES.md l.22, "the lit chip follows the section in view"; where a list stands is the page's and
   // no binder is told it, src/ui/bind.ts `BindContext`; the page stands a list of rows at its top as a screen
   // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
-  // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
-  // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
+  // chip lit follows the last explicit chip, tile or recipe selection. Scrolling alone does not select an entry.
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
     onRoad(elements, given, ctx.file);
     return;
@@ -676,7 +675,7 @@ export function press(view: ArmouryView, control: string): Step<ArmouryView> | n
   const link = linkOf(control);
   const entry = link ?? entries().find((id) => entryControl(id) === control);
   if (entry === undefined || !isMet(view, entry)) return null;
-  const target = link && sectionOf(link);
+  const target = sectionOf(entry);
   return { kind: 'stay', view: { ...view, chosen: entry, ...(target ? { section: target } : {}) } };
 }
 export const entryControl = (id: string): string => controlOf(`${TILE}${nameOf(id)}`);

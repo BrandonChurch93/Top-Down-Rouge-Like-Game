@@ -26,7 +26,11 @@ it('shows the Comet Flail parents evolved on the fusion ride, not on unrelated r
   for (const [i, chosen] of ['evolved_morning_star_of_ruin', 'evolved_hellfire_barrage'].entries()) {
     const tile = find(`tile fuse comet_flail link ${i + 1}`);
     expect([...each([tile])].some(el => el.picture?.endsWith('/' + chosen + '.webp'))).toBe(true);
-    expect(press(view, tile.control!)).toMatchObject({ view: { chosen } });
+    const parent = press({ ...view, section: 'fusion' }, tile.control!);
+    expect(parent).toMatchObject({ view: { chosen, section: 'evolved' } });
+    if (parent?.kind !== 'stay') throw new Error('Expected an Armoury detail');
+    // Scroll back to the fusion and tap its tile without first pressing the Fusions chip.
+    expect(press(parent.view, 'tile_comet_flail')).toMatchObject({ view: { chosen: 'comet_flail', section: 'fusion' } });
   }
 });
 
