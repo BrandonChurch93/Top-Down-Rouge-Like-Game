@@ -37,16 +37,43 @@ function bite(p: number): PictureBend['pins'] {
     ({ u, v, du: du * snap, dv: dv * snap })) };
 }
 
+// The resident 192×164 Thrall grips the cleaver at (49,94). Sweep the
+// hooked end across the locked aim, not toward the rider's current side.
+function giantHook(state: string, t: number, angle: number, w: number, h: number, rot: number): PictureBend {
+  const settle = 1 - ease(t * 1.8);
+  const drive = state === 'tell' ? -.105 * ease(2.2*t)
+    : state === 'strike' ? .045 + .092 * Math.sin(Math.PI*t) : .045 * settle;
+  const swing = state === 'tell' ? -ease(2*t)
+    : state === 'strike' ? 2*ease(1.25*t)-1 : settle;
+  const points = [];
+  for (const y of [0, 38, 64, 94, 109, 144, 164]) {
+    const blade = ease((y-38)/26) * (1-ease((y-109)/35));
+    for (const x of [0, 49, 112, 149, 181, 192]) {
+      const arc = .12 * (x-49)/192 * swing * blade;
+      points.push({ u: x/192, v: y/164, du: -arc*Math.sin(angle-rot),
+        dv: arc*Math.cos(angle-rot)*w/h });
+    }
+  }
+  return { dx: Math.abs(w)*drive*Math.cos(angle), dy: Math.abs(w)*drive*Math.sin(angle),
+    from: -20*h/164, to: -55*h/164, pins: { columns: 6, points } };
+}
+
 export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.look === 'enemy_la6_hellhound';
-  if (!dog && item.look !== 'enemy_la6_ash_thrall') return;
+  const giant = item.form === 'giant' && item.look === 'enemy_la6_giant_ash_thrall' &&
+    item.card === 'Giant Hook, inherited giant Swarmer move' && key.endsWith('/enemy_la6_ash_thrall');
+  if (!giant && !dog && item.look !== 'enemy_la6_ash_thrall') return;
   const clock = dog ? cut : hook;
-  if (item.card !== clock.card || item.deadAt !== undefined ||
+  if ((!giant && item.card !== clock.card) || item.deadAt !== undefined ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
   const { state, stateSince, until } = item;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  if (giant) {
+    if (!h || item.pale !== undefined || (state !== 'tell' && state !== 'strike' && state !== 'recovery')) return;
+    return giantHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
+  }
   if (state !== 'tell' && state !== 'strike' && state !== 'recover') return;
   // A stopped rush enters recovery immediately. The field may retain the
   // strike cut for its release, but that must never restart the jaw snap.
