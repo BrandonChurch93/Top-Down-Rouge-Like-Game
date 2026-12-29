@@ -44,7 +44,7 @@ import { fieldArrival, fieldBend, fieldFall, fieldHit, fieldPace } from './field
 import { gaitOf, isFlier, paceCycle } from './pace-clock';
 import { wingBeat } from './wing-clock';
 import { fuseForge } from './fuse-forge';
-import { hostMace, hostRings, pointChariot, titanImpact } from './boss-la8';
+import { gateChariot, hostMace, hostRings, titanImpact } from './boss-la8';
 import { fuseLate } from './fuse-late';
 import { fuseWood } from './fuse-wood';
 import { liveBurst } from './live-burst';
@@ -877,7 +877,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.look === 'enemy_la8_gold_seam_titan' && item.state === 'drumStagger' && openBoss && key.endsWith('_open'))
       staggerSeams(item, sink, x, y, w, h, rot, alpha, bend);
     if (item.state === 'wallStun') titanImpact(item, sink);
-    if (item.state === 'gate') pointChariot(item, sink, x, y, w, h, rot, bend);
+    if (item.state === 'gate') gateChariot(item, sink, x, y, w, h, rot, bend, hitAge / s.flinch);
     if (item.astrolabe || item.card === 'W4') hostRings(item, sink, key, x, y, w, h, rot, bend);
     if (active && item.card === 'W3') hostMace(item, sink, key, x, y, w, h, rot, bend);
     // The field painter admits enemy_laN_* only. Use its signed width so the
