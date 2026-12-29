@@ -130,7 +130,22 @@ function wornOf(rows: readonly SolidRow[]): (item: WorldItem) => { row: SolidRow
   };
 }
 
-/** The painter of a class's foot (STONE_FOOT): the stone's contact shadow and nothing else; nothing where the pack holds no picture of the stone. */
+// The fallen trunk's hollow end and high bark leave walkable-looking
+// ground along the near side. Root it below the marks, not over them.
+function logFoot(item: WorldItem, sink: WorldSink, spin: number, left: number): void {
+  const { x, y, x2: hx, y2: hy, size } = item;
+  const span = 2 * Math.hypot(hx, hy);
+  function layer(r: number, colour: number): void {
+    sink.add('box', x, y, span, 2 * r, spin, colour, left);
+    sink.add('disc', x - hx, y - hy, r, r, 0, colour, left);
+    sink.add('disc', x + hx, y + hy, r, r, 0, colour, left);
+  }
+  layer(size, 0x221e1b);
+  layer(size * .89, 0x666039);
+  layer(size * .78, 0x49392d);
+}
+
+/** The contact shadow and grounded roots, only where the pack holds the stone. */
 function footOf(rows: readonly SolidRow[]): WorldPainter {
   const worn = wornOf(rows);
   return (item: WorldItem, sink: WorldSink): void => {
@@ -139,6 +154,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     const { row, spin } = worn(item);
     if (!frameInfo(row.frame)) return;
     shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    if (row.frame === 'props-la2/long' && item.clearedAt === undefined) logFoot(item, sink, spin, left);
   };
 }
 
