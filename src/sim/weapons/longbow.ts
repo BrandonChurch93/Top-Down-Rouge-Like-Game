@@ -113,7 +113,8 @@ function fly(frame: Fire, arrows: Arrow[]): void {
       a.left = 0;
     }
     // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick.
-    show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: a.radius }, { from: a.born, until: f.now, flight: true });
+    show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: a.radius },
+      { from: a.born, until: f.now, flight: true, what: stop ? 'cover' : undefined });
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, a.radius)).sort(byNearThenOld(from));
     // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
     strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, a.radius));

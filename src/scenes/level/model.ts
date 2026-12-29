@@ -2796,6 +2796,11 @@ export class SceneModel {
             seen.bow = { ...grip, span: Math.max(step, span), x0, y0, coverAt };
           }
         }
+        // A ridge can rise after release. Finish the glove lift at the actual
+        // stop of this shaft, not the lane that was clear when it left.
+        if (sh.what === 'cover' && seen.bow) {
+          seen.bow.coverAt = Math.hypot(it.x2 - seen.bow.x0, it.y2 - seen.bow.y0);
+        }
       } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;

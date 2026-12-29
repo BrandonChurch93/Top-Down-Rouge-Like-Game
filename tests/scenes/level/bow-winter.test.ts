@@ -10,6 +10,61 @@ import pack from '../../../public/assets/common/pack.json';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import type { InputBody } from '../../../src/sim/index';
 
+it('stops Winter at a ridge raised after release while the other lanes keep flying', () => {
+  const bow = 'longbow', start = firstRideStart();
+  const sim = createSim({ ...start, level: 'LA1.5', firstRun: false, loadout: { ...start.loadout, starter: bow } },
+    1, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const { cards, weapons, enemies, field } = ctx.modules;
+  for (let i = 1; i < data.number('rank_cap'); i++) cards.grant(state, ctx, bow);
+  cards.grant(state, ctx, partnerRelic(bow));
+  weapons.applyRecipe(state, ctx, weapons.readyRecipes(state, ctx)[0]!);
+  const { x, y } = state.rider.pos;
+  const spawn = (dx: number, dy: number) => {
+    const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x: x + dx, y: y + dy }, hpMult: 1, hp: 500, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = ctx.ticks(2);
+    return foe;
+  };
+  const blocked = spawn(3, 0), open = spawn(-4, 0);
+  spawn(0, 5);
+  const scene = new SceneModel();
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  let face: number | undefined, stopped = false;
+  for (let i = 0; i < ctx.ticks(.7); i++) {
+    const side = i < 4 ? 1 : -1;
+    const { events } = sim.step([{ type: 'steer', x: 1000, y: 0 }, { type: 'face', side, x: side * 1000, y: 0 }]);
+    scene.tick(state, events);
+    expect(events.some(e => e.type === 'enemyHit' && e.id === blocked.id)).toBe(false);
+    const rows = scene.list(state, 1);
+    const arrows = rows.filter(r => r.look === bow && r.shape === 'capsule' && r.endAt === undefined);
+    if (face === undefined && arrows.length) {
+      expect(arrows).toHaveLength(3);
+      expect(state.rider.facing).toBe(-1);
+      expect(state.rider.vel.x).toBeGreaterThan(0);
+      expect(rows.find(r => r.kind === 'rider')!.bowShot!.angle).toBeCloseTo(0);
+      face = state.rider.pos.x + 1.2;
+      field.raise!(state, ctx, { shape: solidCircle(face + .5, y, .5), until: ctx.ticks(2),
+        owner: 'enemies', stopsShots: true, what: 'ridge' });
+    }
+    for (const arrow of arrows) {
+      if (face === undefined || Math.abs(arrow.x2 + arrow.size - face) > 1e-6) continue;
+      paint(arrow, { now: state.clock.tick, add() {}, picture(key, px, py) {
+        if (key !== 'fx-longbow/arrow') return;
+        expect(px).toBeCloseTo(arrow.x2);
+        expect(py).toBeCloseTo(arrow.y2);
+        stopped = true;
+      } });
+    }
+    if (events.some(e => e.type === 'enemyHit' && e.id === open.id && e.weapon === bow)) {
+      expect(stopped).toBe(true);
+      return;
+    }
+  }
+  throw Error('No open Winter hit');
+});
+
 it('holds the original Longbow release through Collect and the last pierce of a close shot', () => {
   const start = firstRideStart(), bow = 'longbow';
   const sim = createSim({ ...start, firstRun: false, loadout: { ...start.loadout, starter: bow } },
