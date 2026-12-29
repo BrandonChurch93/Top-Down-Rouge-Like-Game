@@ -113,9 +113,9 @@ const LATER_FX = new Set([
 ]);
 // Only these deferred groups may be omitted. The pack names their users;
 // the same card pool as the hand decides which ones can appear this ride.
-type CommonNeed = (group: string, json: PackJson) => boolean;
-const allCommon: CommonNeed = () => true;
-const deferCommon: CommonNeed = () => false;
+type CommonNeed = (group: string, json: PackJson) => 'required' | 'live' | 'skip';
+const allCommon: CommonNeed = () => 'required';
+const deferCommon: CommonNeed = () => 'skip';
 function commonFor(start?: RunStart): CommonNeed {
   if (!start) return allCommon;
   const pool = new Set(poolOf({ meta: { start } } as State));
@@ -126,9 +126,10 @@ function commonFor(start?: RunStart): CommonNeed {
     return parents.length > 0 && parents.every(parent => pool.has(parent));
   };
   return (group, json) => {
-    if (group === EARNED_MOUNTS) return earned;
+    if (group === EARNED_MOUNTS) return earned ? 'required' : 'skip';
     const weapons = json.groups?.[group]?.weapons;
-    return !weapons?.length || weapons.some(reachable);
+    if (!weapons?.length) return 'required';
+    return weapons.some(reachable) ? 'live' : 'skip';
   };
 }
 // LA1.1 starts with Boar Raiders alone. Stream the Pack Flanker for
@@ -237,13 +238,19 @@ function ask(o: Owed, liveFx?: LiveSheets): Promise<void> | void {
   return here.loaded.add(o.group).then((stood) => {
     o.coming = false;
     here.opening?.retries.delete(o);
+    const send = liveFx?.retries.delete(o);
     if (stood && standing.get(o.pack) === here) {
       arrive(here, o.group);
-      if (liveFx && here.fx === liveFx)
+      if (send && liveFx && here.fx === liveFx)
         for (const sheet of here.loaded.of(o.group)) liveFx.fresh.add(sheet);
     }
   }, (e: unknown) => {
     o.coming = false;
+    if (liveFx) {
+      if (standing.get(o.pack) !== here || !liveFx.retries.has(o)) return;
+      // A failed decode of the first ride's warm bytes needs a fresh file.
+      here.loaded.forget(o.group);
+    }
     o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
     // Visibility is a bad retry clock for off-screen arrivals. Retry on
     // the live field, even if the next enemy hasn't been drawn once.
@@ -254,6 +261,16 @@ function ask(o: Owed, liveFx?: LiveSheets): Promise<void> | void {
     }
     fault(`${o.pack}/${o.group}: ${e instanceof Error ? e.message : String(e)}`);
   });
+}
+
+// Keep one entry per effect through the press, begin, and any live retry.
+// A missing effect can paint from common while its own sheet is in flight.
+function queueFx(here: Standing, group: string, startNow: boolean): void {
+  const live = here.fx ??= { fresh: new Set(), tick: 0, retries: new Map() };
+  for (const o of live.retries.keys()) if (o.group === group) return;
+  const o = { pack: SHARED, group, seen: 0, wait: 0, coming: false };
+  live.retries.set(o, 0);
+  if (startNow) void ask(o, live);
 }
 
 function tendLive(here: Standing, live: LiveSheets, tick: number): void {
@@ -268,8 +285,8 @@ function tendLive(here: Standing, live: LiveSheets, tick: number): void {
   live.tick = tick;
   for (const [line, due] of live.retries) {
     if (tick < due || line.coming) continue;
-    live.retries.delete(line);
-    if (!here.loaded.has(line.group)) void ask(line, here.fx);
+    if (here.loaded.has(line.group)) live.retries.delete(line);
+    else void ask(line, here.fx);
     break;
   }
 }
@@ -557,8 +574,7 @@ function stand(pack: string, loaded: LoadedPack): void {
   // their recovery with common on every ride, not just the short opening.
   if (pack === SHARED) for (const group of failed) {
     if (!group.startsWith('fx-') || LATER_FX.has(group)) continue;
-    here.fx ??= { fresh: new Set(), tick: 0, retries: new Map() };
-    here.fx.retries.set({ pack, group, seen: 0, wait: 0, coming: false }, 0);
+    queueFx(here, group, false);
   }
   for (const [group, lines] of here.groups) {
     if (has(group)) for (const l of lines) register(l.kind, l.look, l.form, l.painter);
@@ -1026,17 +1042,32 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   // Common outlives the land. A new press (including an imported save)
   // must join the held-back sheets even if common itself already stands.
   let currentNeed = allCommon;
+  const selectCommon = (need: CommonNeed): void => {
+    currentNeed = need;
+    const here = standing.get(SHARED);
+    if (!here?.fx) return;
+    // Cancel a superseded loan, not the retries for ordinary starter FX.
+    for (const line of here.fx.retries.keys()) {
+      if (!LATER_FX.has(line.group) || need(line.group, here.loaded.json) === 'live') continue;
+      here.fx.retries.delete(line);
+      if (line.coming && !here.loaded.has(line.group)) here.loaded.drop(line.group);
+    }
+  };
   const pendingCommon = (need: CommonNeed): string[] => {
     const here = standing.get(SHARED);
     if (!here) return [];
-    // A failed full preload and an intentionally deferred sheet leave
-    // the same hole. FX have no body look rows to retry them on sight.
     return [EARNED_MOUNTS, ...LATER_FX].filter(group =>
-      here.groups.has(group) && !here.loaded.has(group) && need(group, here.loaded.json));
+      here.groups.has(group) && !here.loaded.has(group) && need(group, here.loaded.json) === 'required');
   };
   const completeCommon = async (parts: Part[], need: CommonNeed): Promise<boolean> => {
     const here = standing.get(SHARED);
     if (!here) return true;
+    // Start these alongside the land, never on the ride's critical path.
+    // An earlier press can still be awaiting the same shared manifest.
+    if (need === currentNeed) for (const group of LATER_FX) {
+      if (here.groups.has(group) && !here.loaded.has(group) && need(group, here.loaded.json) === 'live')
+        queueFx(here, group, true);
+    }
     const loaded = await Promise.all(pendingCommon(need).map(async group => {
       try {
         if (!await here.loaded.add(group, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
@@ -1054,8 +1085,12 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     get ready() { return first ?? shared(); },
     // A common-only retry keeps the land on screen and needs the same
     // groups as the press. A Title preload has no start to complete yet.
-    common: (starter, start) => !start || starter ? shared(null, starter)
-      : shared(null, true).then(ok => ok && completeCommon([], commonFor(start))),
+    common: (starter, start) => {
+      if (!start || starter) return shared(null, starter);
+      const need = commonFor(start);
+      selectCommon(need);
+      return shared(null, true).then(ok => ok && completeCommon([], need));
+    },
     enter: (level, shown, ride, opening, start) => {
       const land = packOf(level);
       const parts: Part[] = [];
@@ -1071,17 +1106,19 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
         (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
           ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier' &&
           ride.meta.start.loadout.starter === 'greatsword' && ride.meta.start.loan === null && !ride.meta.start.poolUnlocks.length));
-      // Keep this press's decision even if another ride replaces it while
-      // the manifest is in flight. Only missing() uses the latest press.
+      // Only the latest press owns live effects and the missing-pack check.
       const need = starter ? deferCommon : commonFor(ride?.meta?.start ?? start);
-      currentNeed = need;
+      selectCommon(need);
       const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), need !== allCommon);
       const ready = common.then(() => starter || completeCommon(parts, need));
       return Promise.all([ready, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([held, stood]) => held && stood);
     },
     leave: (level) => {
       const pack = packOf(level);
-      if (asking !== null && packOf(asking.level) === pack) asking = null;
+      if (asking !== null && packOf(asking.level) === pack) {
+        asking = null;
+        selectCommon(allCommon);
+      }
       if (warmed !== null && packOf(warmed.level) === pack) warmed = null;
       if (pack !== SHARED) leave(pack);
     },
