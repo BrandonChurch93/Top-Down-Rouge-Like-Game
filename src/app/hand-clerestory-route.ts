@@ -262,7 +262,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     }
     const draw = { core, state: r.state, room: r.room, facts: r.facts,
       view: r.view, flashing: r.flashing, contact: null };
-    const unit = first && landscape && pct === 100 && lay.pxPerUnit === 1;
+    const unit = first && landscape && pct === 100 && !nativeFirst(core);
     // Only the installed battlefield may start a native opening. An ordinary
     // entrance keeps its existing route to rest, never a mid-rise conversion.
     const continuing = !!opening && fitted.has(opening);
@@ -528,7 +528,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom || riders.has(page) || waitingForLift.has(page))
         && core.screen().id === HAND_STANDARD.id
         && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
-          && (core.layout().pxPerUnit === 1 || nativeFirst(core)) && !previous && transeptDeal()))) opening = page;
+          && !previous && transeptDeal()))) opening = page;
   }
   return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture, ridingRest, paintedRide };
 }
