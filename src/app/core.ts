@@ -1643,10 +1643,18 @@ export function createCore(options: CoreOptions): Core {
   let landAsked = false;
   /** The plate stands: the door answered no, and until the land stands or the player goes back. */
   let plate = false;
-  /** The menu's screen whose files did not come, by its id, while the plate stands for it (`Core.formAnswer`, row O1494 (C)); null else. */
+  /** The screen whose files did not come while its retry plate stands. */
   let unformed: string | null = null;
-  /** That plate stands: the screen named is still the menu's, no ride is live, and no other plate or wait stands. */
-  const formless = (): boolean => unformed !== null && unformed === menu.id && !halted && fixed === null && wanted === null && !landAsked && (sim === null || aside);
+  // Results stay on the settled simulation. Retry only asks for the
+  // layout; Back still goes through the result's normal leaveRun route.
+  function retryableForm(): string | null {
+    if (halted || fixed !== null || wanted !== null || landAsked) return null;
+    if (sim === null || aside) return menu.id;
+    if (playback || sim.state.run.end === null) return null;
+    const { id } = beneath();
+    return id === 'victory' || id === 'defeat' ? id : null;
+  }
+  const formless = (): boolean => unformed !== null && unformed === retryableForm();
   /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
   let acting: string | null = null;
   function atPress(level: string, go: () => void, start: () => RunStart): void {
@@ -4426,9 +4434,9 @@ export function createCore(options: CoreOptions): Core {
     formRefused: () => (formless() ? unformed : null),
     formAnswer(came) {
       if (came) { unformed = null; return; }
-      if (halted || fixed !== null || wanted !== null || landAsked || (sim !== null && !aside)) return;
-      sync();
-      unformed = menu.id;
+      if (retryableForm() === null) return;
+      if (sim === null || aside) sync();
+      unformed = retryableForm();
     },
     onExport: null,
     halt() {
