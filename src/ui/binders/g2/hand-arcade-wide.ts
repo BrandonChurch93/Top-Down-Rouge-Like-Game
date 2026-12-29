@@ -142,12 +142,27 @@ function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
 
 // Use the held wave itself. Keep the ready pair in the input to bindHud;
 // a visible ready cue is outside the unadvanced starter case, not disposable.
-function waveGear(state: State) {
+function waveGear(state: State, suppliesPanel?: El) {
   const hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
   if (!hud || hud.shape !== 'computer' || hud.text_scale !== 1) return null;
   const parts = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot /.test(e.name)));
   bindHud(parts, state);
   const gear = parts.filter(lit);
+  if (suppliesPanel) {
+    // The full rack can have several ready frames and stars. Keep the
+    // HUD's own marks and place the strip's matching key beside them.
+    const key = suppliesPanel.children?.filter(e => lit(e) && e.name.startsWith('build strip ready key ')) ?? [];
+    const plate = key.find(e => e.part === 'pill.dark.plain')?.box;
+    if (!plate || !key.some(e => e.text_key === 'run.hud.ready') || key.some(e => !e.box || e.control)
+        || gear.filter(slots).length !== 12 || gear.some(e => !e.box || e.pin !== 'top_left' || e.control || e.role
+          || (!slots(e) && !/^weapon slot \d+ ready (frame|star)$/.test(e.name)))) return null;
+    const x = Math.max(...gear.map(e => e.box![0] + e.box![2])) + gap;
+    const top = Math.min(...gear.map(e => e.box![1])), bottom = Math.max(...gear.map(e => e.box![1] + e.box![3]));
+    const y = (top + bottom - plate[3]) / 2;
+    gear.push({ name: 'build strip ready key', box: [x, y, plate[2], plate[3]],
+      children: key.map(e => ({ ...e, box: [e.box![0] - plate[0], e.box![1] - plate[1], ...e.box!.slice(2)] })) });
+    return gear;
+  }
   return gear.length === 12 && new Set(gear.map(e => e.name)).size === gear.length
     && gear.every(e => e.pin === 'top_left' && e.part === 'slot.hud' && !e.clip && !e.role && !e.control)
     ? gear : null;
@@ -449,6 +464,14 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
   const room = LiveLesson.geometry(ui.lesson, state, ui);
   if (!room || room.window.touch || room.textPct !== 100) return null;
   const { layout } = room, elements = file.elements.slice();
+  const supplies = toolTold(state, hand).skip === 'noItem';
+  if (supplies) {
+    // No Skip credit exists when only supplies remain. Keep its target
+    // and key in place, but don't advertise the ordinary hand's payout.
+    const skip = elements.findIndex(e => e.kind === 'tool' && e.name === 'tool skip');
+    if (skip >= 0) elements[skip] = { ...elements[skip], off: true,
+      children: elements[skip].children?.filter(k => k.text_key !== 'run.card.tool_skip_xp') };
+  }
   // fitOpeningRims returns true only for an all-New deal. Keep each
   // independently proven replacement, including during a stagger.
   fitOpeningRims(elements, source, state, hand.cards, layout, true);
@@ -457,7 +480,7 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
   if (panel && dim >= 0 && elements.indexOf(panel) > dim && !elements.some(slots)
       && panel.children?.[0]?.children?.filter(slots).length === 12
       && (fullComputerBlock(layout) || roundingGutter(layout))) {
-    const gear = waveGear(state);
+    const gear = waveGear(state, supplies ? panel : undefined);
     if (gear && gear.every(({ box: b }) => b && b[0] >= 0 && b[1] >= 0 && b[2] > 0 && b[3] > 0
         && b[0] + b[2] <= width && b[1] + b[3] <= height)) {
       // Top-left pins start at the safe origin. Reserve the gap plus
@@ -468,7 +491,10 @@ export function earnedGear(source: LayoutFile, file: LayoutFile, state: State, u
         const [x, y, w, h] = e.box!;
         return { name: e.name, box: [x - margin, y - margin, w + 2 * margin, h + 2 * margin] };
       });
-      if (!elements.slice(dim + 1).some(e => e !== panel && lit(e) && underLesson([e], clear, e)))
+      // The HUD's own top-left pins travel together, so their native
+      // spacing is exact even beside a ready frame. Check actual bounds.
+      if (!elements.slice(dim + 1).some(e => e !== panel && lit(e)
+          && underLesson([e], supplies && e.pin === 'top_left' ? gear : clear, e)))
         elements.splice(elements.indexOf(panel), 1, ...gear);
     }
   }
