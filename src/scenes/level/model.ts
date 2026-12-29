@@ -2192,7 +2192,7 @@ export class SceneModel {
       }
       if (h.shape.kind !== 'circle') continue;
       if (h.card === 'Fairy-ring Raise, LA7 Ring-Weaver' && h.phase === 'tell' &&
-          h.liveAt === now + 1 && !h.mark && h.raw > 0) this.fairySnaps.set(h.id, { ...h });
+          h.liveAt === now + 1 && !h.mark && (h.raw ?? 0) > 0) this.fairySnaps.set(h.id, { ...h });
       if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent') {
         if (this.cinders.get(h.ownerId)?.phase !== h.phase) this.cinders.set(h.ownerId, { ...h });
       }
