@@ -165,6 +165,7 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
           tellS: ctx.data.number('marshal.rift_tell_s'),
           lifeS: ctx.data.number('marshal.rift_life_s'),
           once: false,
+          mark: 'patch',
           marks: marks.map((m) => ({ kind: 'circle', x: m.x + 0, y: m.y + 0, r })),
         };
       },
