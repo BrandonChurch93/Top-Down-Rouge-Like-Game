@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { earnedSteel } from '../../../src/world/rider/earned-steel';
+import { beastMarks } from '../../../src/world/rider/beast-marks';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { recorder } from '../marks/raster';
 import { settingNumber } from '../../../src/data/index';
 import { asWorldItem, isKnight } from '../../../src/scenes/level/kinds';
@@ -40,6 +42,35 @@ it('dresses the earned Gryphon in the current Greatsword plates instead of stack
 });
 
 const pack = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')).frames;
+
+it.each([1, -1])('bridges the War Bear plate gap under the stacked saddle facing %i', side => {
+  const bear = 'ride-mount_war_bear';
+  for (const key of ['halt-1', 'gallop-1', 'gallop-4', 'rear-2']) {
+    const hem: Parameters<NonNullable<PictureSink['part']>>[] = [];
+    const order: string[] = [];
+    const sink: PictureSink = {
+      add() {},
+      picture(name) { if (name.includes('/steel-')) order.push('plate'); },
+      part(...args) { order.push('mail'); hem.push(args); },
+    };
+    beastMarks(sink, bear, key, 'blight3 fire3 frost3 holy3 steel3 storm3', pack[bear + '/' + key],
+      0, 0, side, 0, name => pack[name] ?? null);
+    expect(order).toEqual(['mail', 'mail', 'plate']);
+    const [a, b] = hem;
+    for (const [name, x, y, w, h, , , , ax, ay, , l, top, r, bottom] of hem) {
+      expect(name).toBe('mount-destrier/steel-3-horse-gallop-1');
+      expect(Math.sign(w)).toBe(side);
+      expect((ax! + (l - x) / w) * pack[name].w).toBeCloseTo(side === 1 ? 8 : 32);
+      expect((ay! + (top - y) / h) * pack[name].h).toBeCloseTo(36);
+      expect((bottom - top) / h * pack[name].h).toBeCloseTo(22);
+      expect(r).toBeGreaterThan(l);
+    }
+    const distance = Math.hypot(a![1] - b![1], a![2] - b![2]);
+    expect(distance).toBeLessThan(a![13] - a![11]);
+    expect(distance).toBeGreaterThan((a![13] - a![11]) / 2);
+    expect(Math.sign(b![1] - a![1])).toBe(side);
+  }
+});
 
 it('keeps the MU5 breast on the shoulder and adds haunch coverage only from rank two', () => {
   const { sink } = recorder();

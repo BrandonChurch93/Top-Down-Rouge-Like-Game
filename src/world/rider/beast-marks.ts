@@ -1,4 +1,5 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import { earnedBlight } from './earned-blight';
 import { earnedFire } from './earned-fire';
 import { earnedFrost } from './earned-frost';
@@ -95,7 +96,7 @@ export function beastCrestOffset(part: string, key: string, frame: Frame) {
     y: neck.y / referencePixelsPerL - frame.ay * frame.hL };
 }
 
-export function beastMarks(sink: WorldSink, part: string, key: string, look: string, frame: Frame,
+export function beastMarks(sink: WorldSink & Pick<PictureSink, 'part'>, part: string, key: string, look: string, frame: Frame,
   x: number, y: number, facing: number, turn: number, frames: FrameBook, nose?: readonly [number, number]): void {
   const marks = marksFor(part, key);
   if (!marks || !facing) return;
@@ -104,10 +105,17 @@ export function beastMarks(sink: WorldSink, part: string, key: string, look: str
   // Use the same cropped anchor, turn and mirror as the painted base. These
   // are ordinary pooled scene parts; no pixel reads, new textures or clocks.
   function picture(name: string, u: number, v: number, width: number, height: number, angle: number,
-    ax: number, ay: number, tint = 0xffffff, alpha = 1): void {
+    ax: number, ay: number, tint = 0xffffff, alpha = 1, halfWidth?: number, halfHeight?: number): void {
     const dx = u / referencePixelsPerL - frame.ax * frame.wL;
     const dy = v / referencePixelsPerL - frame.ay * frame.hL;
-    sink.picture(name, x + facing * (dx * cos - dy * sin), y + dx * sin + dy * cos,
+    const cx = x + facing * (dx * cos - dy * sin), cy = y + dx * sin + dy * cos;
+    if (halfWidth && halfHeight) {
+      const rx = halfWidth * Math.abs(facing) / referencePixelsPerL, ry = halfHeight / referencePixelsPerL;
+      sink.part?.(name, cx, cy, width * facing / referencePixelsPerL, height / referencePixelsPerL,
+        side * (turn + angle), tint, alpha, ax, ay, false, cx - rx, cy - ry, cx + rx, cy + ry);
+      return;
+    }
+    sink.picture(name, cx, cy,
       width * facing / referencePixelsPerL, height / referencePixelsPerL, side * (turn + angle), tint, alpha, ax, ay);
   }
   function stamp(shape: 'tri' | 'diamond' | 'disc', u: number, v: number, width: number, height: number, angle: number, colour: number): void {
