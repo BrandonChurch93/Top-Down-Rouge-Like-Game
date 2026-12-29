@@ -111,7 +111,7 @@ it('leaves a way into the painted dig and pulls the loose grit inward on collaps
 });
 
 it.each([
-  [2, 'Root Creeper', 'regular', 'box'],
+  [2, 'Root Creeper', 'regular', 'field-la2/enemy_la2_root_creeper'],
   [3, 'Mud Lurker', 'regular', 'annulus'],
   [4, 'Dune Wyrmling', 'regular', 'disc'],
   [5, 'Ice Burrower', 'regular', 'body-ice/heap'],
@@ -120,7 +120,7 @@ it.each([
   const packs = ['common', 'la' + land].map(pack =>
     JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')) as PackJson);
   for (const pack of packs) hold(pack);
-  const bed = makeBed(4, undefined, `LA${land}.4`);
+  const bed = makeBed(4, undefined, land === 2 ? 'LA2.5' : `LA${land}.4`);
   const { state } = bed;
   const card = form === 'elite' ? 'Double Break, elite Burrower' : 'Erupt, Burrower';
   const d = (num(card, 'digFrom_L') + num(card, 'digTo_L')) / 2;
@@ -129,6 +129,7 @@ it.each([
   const scene = new SceneModel();
   scene.tick(state, []);
   const phases: string[] = [];
+  let seamX = 0, pursued = false;
   let strikes = 0;
   installMarks((kind, look, form, paint) => {
     if (look === SAND_ERUPT) register(kind, look, form, paint);
@@ -141,13 +142,39 @@ it.each([
       const { sink, parts } = recorder(1 / 64, state.clock.tick);
       const frames: string[] = [];
       let crest: number[] = [];
-      const output = { ...sink, picture(key: string, px: number, py: number) {
+      const output = { ...sink, part(key: string, px: number, py: number) {
+        frames.push(key);
+        crest = [px, py];
+      }, picture(key: string, px: number, py: number) {
         frames.push(key);
         if (key === 'floor-la4/grit_2' || key === 'body-ice/heap') crest = [px, py];
       } };
       const phase = e.pose === 'under' ? 'travel' : !e.targetable ? 'seam' : e.act?.state ?? 'above';
       const changed = phases.at(-1) !== phase;
       if (changed) phases.push(phase);
+      if (land === 2) {
+        if (phase === 'travel' || phase === 'seam' || phase === 'tell' || phase === 'strike')
+          expect(e.contact).toBe(false);
+        if (phase === 'seam' && changed) {
+          seamX = e.pos.x;
+          state.rider.pos.x = seamX + 3;
+        }
+        if (phase === 'seam' || phase === 'tell' || phase === 'strike') {
+          const h = state.hazards.find(a => a.ownerId === e.id)!;
+          expect(h.mark?.kind).toBe('fissure');
+          expect(h.liveAt - h.mark!.from).toBe(bed.ctx.ticks(.95));
+          expect(h.shape).toEqual(h.mark!.shape);
+          expect(h.once).toBe(true);
+          if (h.shape.kind !== 'box') throw new Error('Expected Fissure strip');
+          expect(h.shape.x - h.shape.hx).toBeCloseTo(seamX - .35);
+          expect(2 * h.shape.hx).toBeCloseTo(1.9);
+          expect(2 * h.shape.w).toBeCloseTo(.65);
+        }
+        if (strikes && phases.includes('recover') && phase !== 'recover' && e.pos.x > seamX + .1) {
+          pursued = true;
+          break;
+        }
+      }
       if (phase === 'tell' && form === 'elite') state.rider.pos.y = y - num(card, 'range_L') / 2;
       expect(sandBelow(e)).toBe(!e.targetable);
       const wakes = rows.filter(q => q.kind === 'warning' && q.look === SAND_ERUPT && q.id === e.id);
@@ -162,7 +189,10 @@ it.each([
         if (form === 'regular') expect(rows.some(q => q.kind === 'health' && q.id === e.id)).toBe(false);
         expect(enemies.damage(state, bed.ctx, { enemyId: e.id, amount: 1, weapon: TEST_WEAPON, crit: false }).dealt).toBe(0);
         expect(layItem(p, output, undefined, false, state)).toBe(true);
-        if (land === 4 || land === 5) {
+        if (land === 2) {
+          expect(crest).toEqual([p.x, p.y]);
+          expect(frames).toEqual(Array(phase === 'seam' ? 1 : 4).fill(texture));
+        } else if (land === 4 || land === 5) {
           expect(crest).toEqual([p.x, p.y]);
           const cuts = land === 5 ? [texture] : ['floor-la4/wind_0', 'floor-la4/grit_2'];
           expect(frames).toEqual(Array(phase === 'seam' ? 1 : 4).fill(cuts).flat());
@@ -180,10 +210,11 @@ it.each([
         if (phase === 'strike') {
           expect(state.hazards[0]?.phase).toBe('live');
           expect(frames.some(key => key.endsWith('_strike'))).toBe(true);
-          if (changed && ++strikes === (form === 'elite' ? 2 : 1)) break;
+          if (changed && ++strikes === (form === 'elite' ? 2 : 1) && land !== 2) break;
         }
       }
     }
+    if (land === 2) expect(pursued).toBe(true);
     expect(phases.filter(p => p === 'travel' || p === 'seam' || p === 'tell' || p === 'strike'))
       .toEqual(Array(form === 'elite' ? 2 : 1).fill(['travel', 'seam', 'tell', 'strike']).flat());
   } finally {
