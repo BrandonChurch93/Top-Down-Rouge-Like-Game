@@ -24,8 +24,7 @@
 // PICKS, each a gap of the plan inside this file (the plan says "a pale arrow" and no more); what stands in ARROW
 // is the LOOK alone, shares of the disc's radius or of the arrow's life, none a number of the game:
 // (1) IT BEGINS OUTSIDE THE DISC'S RIM AND POINTS AT THE GAP'S MIDDLE, on the straight line from the inside end's
-//     middle; it never reaches past the gap's middle, and where the gap lies too near for `least` of an arrow
-//     nothing is laid (an arrow that cannot be read as one is not drawn as a blot).
+//     middle; it never reaches past the gap's middle. In a tight gap the whole outlined arrow stands still.
 // (2) THE CUE'S DARK LINE ROUND IT is the neutral cue's own width, with its floor in points of the screen
 //     (src/world/marks/paint.ts, widths, `danger` false: the switch Highlight enemy attacks does not widen it).
 // (3) IT GROWS OUT OF THE RIM over its first `inBy`, stands whole, and fades over its last share from `fadeFrom`
@@ -52,7 +51,7 @@ export const ARROW = {
   long: 1.7,
   /** A3: its head's length and breadth, and its shaft's breadth, of the radius. */
   headLong: 0.7, headWide: 0.8, shaft: 0.26,
-  /** A4: the least of a whole arrow that is still laid, where the gap lies near; under it, nothing. */
+  /** A4: minimum space for an arrow, including its outline when compact. */
   least: 0.4,
   /** A5: it is born this much of itself and whole by this share of its life. */
   born: 0.35, inBy: 0.03,
@@ -71,6 +70,8 @@ export interface ArrowAt {
   ux: number; uy: number; way: number;
   /** Where the dark foot stands (the nudge in it). */
   from: number;
+  /** Outline actually fitted between the briar and the gap centre. */
+  dark: number;
   /** The pale arrow's length, its head's length and breadth, its shaft's breadth. */
   long: number; headLong: number; headWide: number; shaft: number;
   /** Its strength. */
@@ -90,13 +91,18 @@ export function arrowAt(item: CutoffArrowItem, dark = 0): ArrowAt | null {
   const far = Math.hypot(dx, dy);
   const rest = size * (1 + ARROW.off);
   if (!(far > rest)) return null;
-  const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
-  // the head's half angle is the same at every size of the arrow: its dark line stands out past the tip by this much
-  const tipLine = dark / Math.sin(Math.atan2(ARROW.headWide / 2, ARROW.headLong));
-  // PICK 1: never past the gap's middle, the nudge's whole reach and the dark line counted in
-  const room = far - rest - size * ARROW.nudge - dark - tipLine;
+  // The real clear disk touches the last briar. Reserving a full nudge
+  // and two borders there used to reject even a legal, reachable gap.
+  const span = far - rest;
+  const minimum = size * ARROW.long * ARROW.least;
+  if (!(span >= minimum)) return null;
+  const borders = 1 + 1 / Math.sin(Math.atan2(ARROW.headWide / 2, ARROW.headLong));
+  const compact = span - size * ARROW.nudge - dark * borders < minimum;
+  const still = compact || ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
+  // Leave at least three fifths of a compact arrow pale, including at phone scale.
+  const edge = compact ? Math.min(dark, .4 * span / borders) : dark;
+  const room = span - (compact ? 0 : size * ARROW.nudge) - edge * borders;
   const whole = Math.min(size * ARROW.long, room);
-  if (!(whole >= size * ARROW.long * ARROW.least)) return null;
   // PICK 3 and 5: grown over its first share, or whole at once
   const grown = still ? 1 : ARROW.born + (1 - ARROW.born) * clamp01(t / ARROW.inBy);
   const long = whole * grown;
@@ -104,7 +110,7 @@ export function arrowAt(item: CutoffArrowItem, dark = 0): ArrowAt | null {
   // PICK 4 and 5: at rest on every whole beat, farthest out half a beat on
   const nudge = still ? 0 : size * ARROW.nudge * 0.5 * (1 - Math.cos(Math.PI * 2 * ARROW.beats * t));
   const alpha = t <= ARROW.fadeFrom ? 1 : (1 - t) / (1 - ARROW.fadeFrom);
-  return { ux: dx / far, uy: dy / far, way: Math.atan2(dy, dx), from: rest + nudge, long, headLong: size * ARROW.headLong * k, headWide: size * ARROW.headWide * k, shaft: size * ARROW.shaft * k, alpha };
+  return { ux: dx / far, uy: dy / far, way: Math.atan2(dy, dx), from: rest + nudge, dark: edge, long, headLong: size * ARROW.headLong * k, headWide: size * ARROW.headWide * k, shaft: size * ARROW.shaft * k, alpha };
 }
 
 /** PICK 2: the breadth of the arrow's dark line on this picture, in L: the neutral cue's own, with its floor in points of the screen. */
@@ -115,10 +121,9 @@ export function arrowDark(sink: WorldSink): number {
 /** The painter of the look: two boxes and two triangles of the code, the cue's graphite first and its off-white over it. */
 export function cutoffArrow(): (item: CutoffArrowItem, sink: WorldSink) => void {
   return (item, sink): void => {
-    const dark = arrowDark(sink);
-    const at = arrowAt(item, dark);
+    const at = arrowAt(item, arrowDark(sink));
     if (at === null) return;
-    const { ux, uy, way, alpha } = at;
+    const { ux, uy, way, alpha, dark } = at;
     const lay = (shape: 'box' | 'tri', from: number, to: number, broad: number, colour: number): void => {
       const mid = (from + to) / 2;
       sink.add(shape, item.x + ux * mid, item.y + uy * mid, to - from, broad, way, colour, alpha);
