@@ -1,13 +1,7 @@
 import type { WorldItem, WorldShape, WorldSink } from '../../contracts/world';
-import { enemyCardNumber } from '../../data/index';
-import { ticksOf } from '../../sim/contract/ticks';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
-
-const breath = 'B3. Mire Breath, The Drowned Baron';
-const farDelay = ticksOf(enemyCardNumber(breath, 'Keys', 'time_s'));
-const rush = ticksOf(enemyCardNumber(breath, 'Strike', 'duration_s')) - farDelay;
 
 // The Baron's weathered copper, blue-green wash and peat. Keep the core's
 // danger colours and the unbroken outer rim entirely in the mark painter.
@@ -48,12 +42,10 @@ export function moorStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   }
 
   if (it.strikeBeat !== 1 && it.strikeBeat !== 2) return;
-  // Both hazards have the same liveAt. Only the far jet waits, and only
-  // the live phase can show either one. Never restart from tell progress.
+  // The scene gives each jet its own contact and cutoff.
   let lift = 1;
-  if (!(it.flags & REDUCE_MOTION_BIT) && it.liveAt !== undefined && sink.now !== undefined) {
-    const elapsed = sink.now - it.liveAt - (it.strikeBeat === 2 ? farDelay : 0);
-    const t = Math.max(0, Math.min(1, elapsed / rush));
+  if (!(it.flags & REDUCE_MOTION_BIT) && it.liveAt !== undefined && it.endAt !== undefined && sink.now !== undefined) {
+    const t = Math.max(0, Math.min(1, (sink.now - it.liveAt) / Math.max(1, it.endAt - it.liveAt)));
     lift = 0.46 + 0.54 * Math.sin(Math.PI * t);
   }
   for (const side of [-1, 1]) {

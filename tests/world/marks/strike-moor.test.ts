@@ -35,7 +35,7 @@ function attack(code: 'B1' | 'B3') {
   const lock = marks();
   expect(lock).toHaveLength(code === 'B1' ? 1 : 2);
   for (const mark of lock) expect(paint(mark, f.state.clock.tick)).toEqual([]);
-  const end = lock[0]!.endAt!;
+  const end = Math.max(...lock.map(mark => mark.endAt!));
   const frames: { now: number; item: WorldItem }[] = [];
   while (f.state.clock.tick < end) {
     tick(f);
