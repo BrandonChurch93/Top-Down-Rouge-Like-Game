@@ -475,7 +475,7 @@ export interface WorldItem extends Readonly<BossCues> {
   /** Shared by the active thrust only, never its retained ground image. */
   readonly lanceRider?: WorldItem | undefined;
   readonly glaivePose?: { rider: WorldItem; bearing: number } | undefined;
-  /** This picture's seated rider, only for a starter flail's chain. */
+  /** This picture's seated rider for the equipped flail's chain. */
   readonly flailRider?: WorldItem | undefined;
   /** Screen angle of the lead ball; all links share the same painted grip. */
   readonly flailOrbit?: number | undefined;

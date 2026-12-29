@@ -748,11 +748,18 @@ const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY /
 const LANCE_SHARE = flinchShare(RIG.lance[1]!);
 const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
+// The chain stays live through a sword cut. Give the painted handle back
+// to the glove between cuts, without changing the equipped starter.
+function carriesFlail(rider: WorldItem): boolean {
+  return rider.starterId === 'spiked_flail' || (rider.starterId === 'greatsword' &&
+    rider.flailOrbit !== undefined && rider.swordSweep === undefined && rider.lanceAngle === undefined);
+}
+
 // Raise the handle on the far half of the orbit and follow through on the near
 // half. The fore/aft weight shift mirrors with the seat, not with the orbit.
 function flailLean(rider: WorldItem, width: number): number {
   const angle = rider.flailOrbit;
-  if (angle === undefined || rider.starterId !== 'spiked_flail' || rider.state === 'down' ||
+  if (angle === undefined || !carriesFlail(rider) || rider.state === 'down' ||
       (rider.flags & world.FLAG.reduceMotion) !== 0) return 0;
   return 0.24 * Math.sin(angle) + 0.09 * width * Math.cos(angle);
 }
@@ -824,7 +831,12 @@ export function hatchetGrip(rider: WorldItem, now: number) {
 export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>) {
   const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
   const join = RIG.states[pose.state];
-  if (!join || pose.fall || rider.starterId !== 'spiked_flail') return;
+  if (!join || pose.fall) return;
+  if (!carriesFlail(rider)) {
+    if (rider.starterId !== 'greatsword' || rider.flailOrbit === undefined) return;
+    const glove = hatchetGrip(rider, sink.now ?? 0);
+    return glove && { x: rider.x + glove.x, y: rider.y + glove.y };
+  }
   const w = pose.width;
   const lean = join.lean + flailLean(rider, w);
   const c = Math.cos(lean), s = Math.sin(lean) * (w < 0 ? -1 : 1);
@@ -1319,7 +1331,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // All seated passes use the same silhouette. The original key carries the lance.
     // The scene supplies a bearing only while the lance occupies the hand.
     // Leave the actual loadout alone; the sword returns as the thrust ends.
-    const starter = item.lanceAngle !== undefined ? 'knight_lance' : item.starterId;
+    const starter = item.lanceAngle !== undefined ? 'knight_lance' :
+      carriesFlail(item) ? 'spiked_flail' : item.starterId;
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
