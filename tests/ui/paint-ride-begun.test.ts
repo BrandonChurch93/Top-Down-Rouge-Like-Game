@@ -12,6 +12,7 @@
 // ride, is fetched as before (never a hole).
 // The register and the pictures of this file are made up; no number of the game, no screen's name.
 import './fit/limit-files';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { addressOf, readRegister, type Hold } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
@@ -99,6 +100,37 @@ describe('a ride begun from the menus lets the menus\' single pictures go and th
     expect(sent).toContain(kit.texture(file(open)));
     await kit.hold!(RUN, []);
     expect(since(log, 0, 'unload')).toEqual([]);
+  });
+
+  it('holds the lesson ribbon through immediate Pause and promotes the matching bare chest ribbon after an offline start', async () => {
+    const tall = 'section.strip.iron.tall', bare = tall + '.bare';
+    const raw = JSON.parse(readFileSync('public/assets/ui/kit/register.json', 'utf8'));
+    const parts = { ...RAW.parts, ...Object.fromEntries([closed, tall, bare].map(name => [name, raw.parts[name]])) };
+    const log: string[] = [];
+    const io = ioOf(log);
+    let offline = true;
+    const kit = paint.kitOf(readRegister({ ...RAW, parts }).register, {
+      ...io, load: address => offline && address === file(bare) ? Promise.reject() : io.load(address),
+    }, true, null, true, true, null, () => 'title');
+    kit.openingChest!('defer');
+    kit.warmRide!();
+    await kit.short!();
+    await kit.hold!(RUN, []);
+    await kit.hold!(OVER);
+    expect(kit.texture(file(closed))).toBeDefined();
+    const ribbon = kit.texture(file(tall));
+    expect(ribbon).toBeDefined();
+    expect(kit.faults()).not.toContain(file(bare));
+    await kit.hold!(RUN, []);
+    kit.openingChest!('live');
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(kit.faults()).toContain(file(bare));
+    offline = false;
+    expect(kit.texture(file(bare))).toBe(ribbon);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(kit.texture(file(bare))).not.toBe(ribbon);
+    expect(kit.texture(file(bare))?.source.autoGarbageCollect).toBe(false);
+    expect(kit.faults()).not.toContain(file(bare));
   });
 
   it('keeps real art offline and retries a failed background request at first use', async () => {
