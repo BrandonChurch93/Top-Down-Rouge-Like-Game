@@ -4922,6 +4922,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
+    // A fresh local Title has only one destination. Overlap its file request
+    // with stage setup; the usual Title warm is deduplicated by WorldBoot.
+    if (import.meta.env.LOCAL_PLAY && !driven && core.screen().id === 'title'
+      && saves?.account().rides === 0 && !saves.canResume()) {
+      world.warm(firstRideStart(core.data).level);
+    }
     const loaded = await createStage(canvas, win.width, win.height);
     if (dead) { loaded.context.stop(); loaded.renderer.destroy(); return; }
     stage = loaded;
