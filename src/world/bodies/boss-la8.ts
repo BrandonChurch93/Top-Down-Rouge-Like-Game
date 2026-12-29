@@ -79,9 +79,12 @@ export function hostMace(item: WorldItem, sink: WorldSink, key: string, x: numbe
  * mounting ring. The kneeling cut lowers the spindle, not just the robe. */
 export function hostRings(item: WorldItem, sink: WorldSink, key: string, x: number, y: number,
   w: number, h: number, rot: number, bend?: PictureBend): void {
-  if (!item.astrolabe || item.look !== hierarch) return;
-  const { phase, t } = item.astrolabe;
+  if (item.look !== hierarch) return;
   const dread = key.startsWith('field-la8-dread/'), kneel = key.endsWith('_open');
+  const muster = dread && item.card === 'W4' && (item.state === 'tell' || item.state === 'strike') &&
+    key.endsWith('_' + item.state) && item.stateSince !== undefined && item.until !== undefined &&
+    sink.now !== undefined && sink.now >= item.stateSince && sink.now < item.until;
+  if (!item.astrolabe && !muster) return;
   const u = w * ((dread ? kneel ? 132 : 136 : kneel ? 147 : 150)/184 - .5);
   const v = h * ((dread ? kneel ? 113 : 58 : kneel ? 107 : 49)/320 - 1);
   const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
@@ -89,6 +92,24 @@ export function hostRings(item: WorldItem, sink: WorldSink, key: string, x: numb
   const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
   const still = item.flags & FLAG.reduceMotion;
   const subdued = still || sink.flashing === 'off' || sink.flashing === 'reduced';
+  // The three inner bands can align during the order. Read the six bell
+  // strokes on the painted fourth band alone. A broken square cancels a
+  // tell, but not a marching row: keep its order lit until the strike ends.
+  if (muster) {
+    const p = (sink.now! - item.stateSince!) / (item.until! - item.stateSince!);
+    const beats = item.state === 'strike' || still ? 6 : 1 + Math.floor(6*p);
+    const tilt = rot - Math.sign(w)*62*Math.PI/180;
+    for (let i = 0; i < beats; i++) {
+      const a = Math.sign(w)*i*Math.PI/3;
+      const dx = h*84/510*Math.cos(a), dy = h*65/510*Math.sin(a);
+      const px = cx + dx*Math.cos(tilt) - dy*Math.sin(tilt);
+      const py = cy + dx*Math.sin(tilt) + dy*Math.cos(tilt);
+      sink.add('diamond', px, py, .074*h, .057*h, tilt+a, 0x180f0c, 1);
+      sink.add('diamond', px, py, .054*h, .037*h, tilt+a, subdued ? 0xe8b665 : 0xffefab, 1);
+    }
+  }
+  if (!item.astrolabe) return;
+  const { phase, t } = item.astrolabe;
   const swing = phase === 'align' ? 1-ease(t) : 1;
   const loose = phase === 'loose' && !still ? 2*Math.PI*ease(t) : 0;
   const r = h * (dread ? .084 : .106) * (kneel ? .83 : 1);
