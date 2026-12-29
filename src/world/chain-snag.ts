@@ -6,7 +6,7 @@ import type { BossFight, State } from '../sim/contract';
 import { stepHz } from '../sim/contract/ticks';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { chainOf, snagOwn, SNAG_KEY } from '../sim/boss/bombardier-la8';
-import { haulChain } from './effects/haulchain';
+import { censerCentre, haulChain } from './effects/haulchain';
 import { FLAG } from './sheets/words';
 
 const BEARER = 'enemy_la8_smoke_chain_bearer';
@@ -169,10 +169,9 @@ export function unburdened(item: WorldItem, sink: CutSink, x: number, y: number,
 export function snagCenser(it: WorldItem, sink: CutSink): boolean {
   if (it.look !== 'keg_roll' || (it.form !== 'censer-out' && it.form !== 'censer-haul')) return false;
   if (!sink.part || !(it.size > 0)) return false;
-  if (it.form === 'censer-out') links(it, sink);
-  const scale = Math.min(it.size / 36, 0.012);
+  const { x, y, scale } = censerCentre(it, it.form === 'censer-haul');
+  if (it.form === 'censer-out') links({ x, y, x2: it.x2, y2: it.y2 }, sink);
   const turn = it.flags & FLAG.reduceMotion ? 0 : (it.flown ?? 0) / (25 * scale) * (Math.cos(it.angle) < 0 ? -1 : 1);
-  const x = it.x, y = it.y;
   // Keep the coal trail inside the outgoing leading band. No sparks
   // on the burst, the safe refill or the return.
   if (it.form === 'censer-out' && (it.flown ?? 0) > .36 && !(it.flags & FLAG.reduceMotion)) {
@@ -181,7 +180,7 @@ export function snagCenser(it: WorldItem, sink: CutSink): boolean {
       const t = ((it.flown ?? 0) * 2 + i / 6) % 1;
       const back = .31 + .55*t, side = (i % 2 ? 1 : -1) * (.07 + .18*t);
       if (back > (it.flown ?? 0)) continue;
-      sink.add('diamond', x - back*c - side*s, y - back*s + side*c, .16*(1-t), .045,
+      sink.add('diamond', it.x - back*c - side*s, it.y - back*s + side*c, .16*(1-t), .045,
         it.angle, i % 2 ? 0xffb13b : 0xffeb91, 1-t);
     }
   }

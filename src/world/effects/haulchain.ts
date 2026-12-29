@@ -42,11 +42,29 @@ export const CHAIN = {
 } as const;
 
 /** What the scene hands of the chain (src/contracts/world.ts, WorldItem). */
-interface ChainItem { readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly snagWindow?: number | undefined }
+interface ChainItem { readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly snagWindow?: number | undefined;
+  readonly flown?: number | undefined; readonly size?: number; readonly angle?: number }
+
+// The packed shell is 25 pixels from pivot to rim. The lane tracks the
+// leading edge, not the pivot. Keep the resting bowl at the wall until
+// the returning front has passed through it, then pull it by its near rim.
+export function censerCentre(item: ChainItem, returning: boolean) {
+  const dx = item.x - item.x2, dy = item.y - item.y2;
+  const distance = Math.hypot(dx, dy);
+  const travel = returning ? item.flown ?? 0 : 0;
+  const scale = Math.min((item.size ?? 0) / 36, .012);
+  const radius = Math.min(25 * scale, (distance + travel) / 2);
+  const inset = Math.max(-radius, radius - travel);
+  const ux = distance ? dx / distance : -Math.cos(item.angle ?? 0);
+  const uy = distance ? dy / distance : -Math.sin(item.angle ?? 0);
+  return { x: item.x - inset * ux, y: item.y - inset * uy, scale };
+}
 
 /** The painter of the look `keg_chain`. */
 export function haulChain(): (item: ChainItem, sink: WorldSink) => void {
   return (item, sink): void => {
+    if (item.flown !== undefined && item.size !== undefined)
+      item = { ...item, ...censerCentre(item, true) };
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const long = Math.hypot(dx, dy);
     if (!(long > 0) || !Number.isFinite(long)) return;
