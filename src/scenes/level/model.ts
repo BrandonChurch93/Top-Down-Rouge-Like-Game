@@ -8231,10 +8231,11 @@ export class SceneModel {
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
         // The body that runs it, where it is drawn in this picture: the cut never crosses it (keptLane).
-        // R3's blades run without the Archon. His stationary body can
-        // overlap a diagonal strip, but must not pin the wash behind them.
-        const blades = h.card === 'R3' && h.attack === 'Procession of Blades';
-        const owner = blades ? null : ownerOf(enemies, h.ownerId);
+        // Neither the Archon nor the Pharaoh travels with these fronts.
+        // Their bodies must not pin the warning over already safe ground.
+        const detached = (h.card === 'R3' && h.attack === 'Procession of Blades') ||
+          (h.card === 'D2' && h.attack === 'Sandstorm Wall');
+        const owner = detached ? null : ownerOf(enemies, h.ownerId);
         this.runner.x = owner ? lerp(owner.prev.x, owner.pos.x, alpha) : 0;
         this.runner.y = owner ? lerp(owner.prev.y, owner.pos.y, alpha) : 0;
         this.runner.r = owner ? owner.radius : 0;
