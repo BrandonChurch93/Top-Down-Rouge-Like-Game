@@ -1,0 +1,40 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { bossTimesS } from '../../src/data/index';
+import { ticksOf } from '../../src/sim/index';
+import { count } from '../../src/ui/bind';
+import { BUY, rankPrice, rowControl } from '../../src/ui/binders/upgrades';
+import { composed, SEED, toDefeat, windowOf } from './helpers';
+
+it('returns from Speed to the first Defeat with the live purse, then retries at the paid speed once', async () => {
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  await saves.open();
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, resultLeftOpen: true });
+  const press = (id: string) => {
+    expect(composed(core).controls.some(c => c.id === id && c.enabled), id).toBe(true);
+    expect(core.act(id), id).not.toBe('none');
+  };
+  press('menu.title.ride');
+  const first = core.state()!, speed = 'up_mount_speed';
+  first.clock.wave = ticksOf(bossTimesS(1)[0]!);
+  toDefeat(core);
+  await saves.retry();
+  const award = saves.account().gold;
+  const remaining = award - rankPrice(speed, 1);
+  for (const id of ['run.result.upgrades', rowControl(speed), BUY, 'menu.store.buy.confirm', 'back']) press(id);
+  expect(core.screen().id).toBe('defeat');
+  const lines = composed(core).items.flatMap(i => i.kind === 'text' ? [i.text] : []);
+  expect(lines).toContain('+' + count(award));
+  expect.soft(lines).toContain(`Purse: ${count(remaining)} gold`);
+  press('run.result.retry');
+  press('menu.loadout.ride_out');
+  core.step();
+  await saves.retry();
+  const retry = core.state()!;
+  expect(retry.meta.start.level).toBe('LA1.1');
+  expect(retry.build.derived.mountSpeed).toBeCloseTo(first.build.derived.mountSpeed * (1 + core.data.number(speed)));
+  expect(saves.account()).toMatchObject({ gold: remaining, ranks: { [speed]: 1 } });
+  expect(Object.values(saves.account().receipts)).toMatchObject([{ gold: award, route: 'death' }]);
+});
