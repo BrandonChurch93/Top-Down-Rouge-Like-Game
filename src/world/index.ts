@@ -1371,6 +1371,11 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
         if (pack === SHARED) first = null;
         pending.controller.abort();
       }
+      // A courtyard opened from the first field adds its perimeter to
+      // a standing land. Back must retire that flight, not the floor.
+      const land = standing.get(packOf(level));
+      if (land?.groups.has(KEEP_RUNS) && !omitWallRuns(level) && !land.loaded.has(KEEP_RUNS))
+        land.loaded.drop(KEEP_RUNS);
       const here = standing.get(SHARED);
       if (here && pendingCommon(currentNeed).includes(EARNED_MOUNTS) && !here.loaded.keeps(EARNED_MOUNTS))
         here.loaded.forget(EARNED_MOUNTS);
