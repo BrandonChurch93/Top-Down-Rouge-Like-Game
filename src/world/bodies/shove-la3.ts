@@ -34,15 +34,17 @@ export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
     item.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
   if (!giant && (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
     (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)))) return;
-  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const elapsed = sink.now - item.stateSince, span = item.until - item.stateSince;
   if (elapsed < 0 || elapsed >= span) return;
-  if (giant) return logChop(item, elapsed/span, w, h, rot);
   // EN14-3's standing planks share the middle binding and planted heels
   // with the action cuts. The regular Shove has no separate ground mark.
   const standing = item.form === 'regular' && key.endsWith(troll);
-  const beat = 3 * elapsed / span;
+  const still = (item.flags & FLAG.reduceMotion) !== 0;
+  if (still && (!standing || item.state !== 'tell' || !w || !h)) return;
+  if (giant) return logChop(item, elapsed/span, w, h, rot);
+  const beat = still ? 2 : 3 * elapsed / span;
   let reach: number, drop: number;
   if (item.state === 'tell' && (standing || key.endsWith(troll + '_tell'))) {
     // Settle behind the plank, rock back, then hold the lock for the last third.
@@ -62,8 +64,10 @@ export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   // Replace the generic lean at the binding with the locked world-space thrust.
   const u = w * 54 / 192, v = -h * 81 / 177;
   const c = Math.cos(rot), s = Math.sin(rot);
-  const dx = h * reach * Math.cos(item.angle) + u * (1 - c) + v * s;
-  const dy = h * (drop + reach * Math.sin(item.angle)) + v * (1 - c) - u * s;
+  const height = still ? Math.abs(w)*177/192 : h;
+  const loadX = height * reach * Math.cos(item.angle), loadY = height * (drop + reach * Math.sin(item.angle));
+  const dx = still ? 0 : loadX + u * (1 - c) + v * s;
+  const dy = still ? 0 : loadY + v * (1 - c) - u * s;
   const bend = { from: -h * 22 / 177, to: v, dx, dy };
   if (item.form !== 'regular' || !w || !h) return bend;
 
@@ -80,6 +84,15 @@ export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
     for (const x of [0, 42, 92, 118, 146, 192]) {
       const plank = Math.min(1, Math.max(0, (x - 92 - 26*boot) / (54 - 13*boot)));
       const weight = plank + (1 - plank) * shoulder * (.22 + .46*x/192);
+      if (still) {
+        // Undo the field's changing lean and squash at every pin. Hold the
+        // last loaded silhouette in world space, including both heels.
+        const px = w*(x/192 - .5) + weight*loadX;
+        const py = height*(y/177 - 1) + weight*loadY;
+        points.push({ u: x/192, v: y/177, du: (px*c + py*s)/w - (x/192 - .5),
+          dv: (py*c - px*s)/h - (y/177 - 1) });
+        continue;
+      }
       // Pins add to the row bend in local, pre-mirror coordinates.
       points.push({ u: x/192, v: y/177, du: du*(weight-row), dv: dv*(weight-row) });
     }
