@@ -2698,12 +2698,15 @@ export class SceneModel {
       // (src/sim/weapons/greatsword.ts, `faced`), so its middle stands while his aim turns; read anew on each
       // tick the sense turned to its mirror inside the cut. To undo: say it on every tick, as before.
       if (first) {
-        const previous = matchingSector(sh, this.shapesSeen, now);
+        // A turn between cuts can put the return stroke on the outgoing
+        // sector. Only the live cut inherits its wind-up's sweep direction.
+        const previous = sh.weapon === 'greatsword' && sh.phase === SHAPE_TELL
+          ? undefined : matchingSector(sh, this.shapesSeen, now);
         seen.sense = previous?.sense ?? sweepSense(sh, aimAngle(state));
         // A tell and its live cut are separate shapes. Keep the seated knight
         // facing the same way across both, but let a new tell choose again.
         if (sh.weapon === 'greatsword' && sh.shape.kind === 'sector' && roundAngle(sh) === undefined) {
-          const held = sh.phase === SHAPE_TELL ? undefined : previous?.swordFacing;
+          const held = previous?.swordFacing;
           const { x, y } = wayForward(state);
           seen.swordFacing = held ?? (x === 0 ? state.rider.facing : x < 0 ? -1 : 1);
           seen.swordAim = held === undefined ? Math.atan2(y, Math.abs(x)) : previous?.swordAim;
