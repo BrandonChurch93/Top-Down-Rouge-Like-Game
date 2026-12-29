@@ -87,7 +87,9 @@ export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock' | '
   // Read the recipient's recorded cause so two direct hits never show a chain.
   const source = a.state === 'vented' ? a : b.state === 'vented' ? b : null;
   const partner = source === a ? b : a;
-  if (source && (partner.by !== 'trench' || partner.state === 'vented')) return;
+  // Once the puff arrives the source lid is gone. A silver spur from
+  // the second warning into bare ground would point to a spent pocket.
+  if (source && (partner.by !== 'trench' || partner.state === 'vented' || now >= source.endAt)) return;
   if (!source && a.state !== 'fresh' && b.state !== 'fresh') return;
   const dx = b.x - a.x;
   const dy = b.y - a.y;
