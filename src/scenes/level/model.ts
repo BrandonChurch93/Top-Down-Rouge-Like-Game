@@ -1018,6 +1018,7 @@ export class SceneModel {
   private listNow = 0;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
+  private readonly sweepLights: DrawItem[] = [];
   /** The direction of the breath being aimed (list): one pair, written anew for each. */
   private readonly breathWay = { x: 1, y: 0 };
 
@@ -4755,6 +4756,7 @@ export class SceneModel {
     it.snareCatches = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
+    it.sweepRider = undefined;
     it.glaivePose = undefined;
     it.mirrorLaunch = undefined;
     it.flailRider = undefined;
@@ -4859,6 +4861,7 @@ export class SceneModel {
     if (!beforeCut) this.letBarsGo();
     this.fightNow = state.boss;
     this.breaths.length = 0;
+    this.sweepLights.length = 0;
     this.listNow = now + a;
 
     const rider = state.rider;
@@ -6968,6 +6971,7 @@ export class SceneModel {
     // His last wing sweep (kinds.ts, DrawItem.sweepAt; the lead's row of Dec 7, 2026, 5:29 AM MT, (2)): its
     // tick, earlier by what the world has stood since, as its light's ticks are (shapes).
     if (this.wing.tick >= 0) r.sweepAt = this.wing.tick - this.wingOff(this.stoodBefore + this.stoodFor(state));
+    if (r.mountId === 'mount_war_bear') for (const light of this.sweepLights) light.sweepRider = r;
     // His fall and the safety after a rise, by the three fields a body says its act by (the lead's ruling
     // of Dec 3, 2026, 12:37 PM MT: "NO new field where the three that stand can say it"; src/contracts/world.ts,
     // `state`, kit/REQUESTS.md R75). Each is read from the rules' state at every picture, so a list drawn
@@ -7661,6 +7665,7 @@ export class SceneModel {
       const swept = this.wing.swept.get(sh.id);
       if (swept !== undefined) {
         it.sweepFacing = swept.facing; it.sweepAngle = swept.angle;
+        this.sweepLights.push(it);
         it.mountId = state.meta.start.loadout.mount;
       }
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
@@ -7778,6 +7783,7 @@ export class SceneModel {
       const sweptKept = this.wing.swept.get(id);
       if (sweptKept !== undefined) {
         it.sweepFacing = sweptKept.facing; it.sweepAngle = sweptKept.angle;
+        this.sweepLights.push(it);
         it.mountId = state.meta.start.loadout.mount;
       }
       it.t = 1;
@@ -7851,6 +7857,7 @@ export class SceneModel {
           it.x2 = b.x + b.hx; it.y2 = b.y + b.hy;
           it.angle = Math.atan2(b.hy, b.hx);
           it.sweepFacing = b.facing;
+          this.sweepLights.push(it);
           it.sweepAngle = b.angle;
           it.mountId = state.meta.start.loadout.mount;
           it.look = WING_LOOK;
