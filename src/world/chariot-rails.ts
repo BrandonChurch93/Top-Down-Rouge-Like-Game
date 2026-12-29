@@ -47,7 +47,9 @@ export function chariotRails(state: State) {
   const radius = next.rail === 'inner' || (spoke && next.way > 0) ? inner : outer;
   const a = bearing(next.at);
   const remaining = Math.hypot(body.pos.x - x - radius*Math.cos(a), body.pos.y - y - radius*Math.sin(a));
-  const travel = next.way * (0.25 + 2 / (1 + remaining));
+  // Launch on the switch stud. Earlier saves only carry the locked leg.
+  const progress = own.glintReach ? Math.max(0, 1 - remaining / own.glintReach) : 1 / (1 + remaining);
+  const travel = next.way * 2.25 * progress;
   const angle = spoke ? a : a + travel/radius;
   const r = spoke ? radius + travel : radius;
   return { ...floor, t: 1, x2: x + r*Math.cos(angle), y2: y + r*Math.sin(angle),
