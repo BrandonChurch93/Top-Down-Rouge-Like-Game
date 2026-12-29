@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { PictureSink } from '../../../src/scenes/level/table';
 import { settingNumber } from '../../../src/data/settings';
 import { FLAG, frameInfo, install, leave, lookFor, SHARED } from '../../../src/world/index';
 import { holdSide } from '../../../src/world/sheets/load';
@@ -39,6 +40,40 @@ function openPacks() {
   holdSide(2048);
   return install('/assets/');
 }
+
+it('keeps Frostpeak posts visible without extending gate rails across the lane when the prop sheet drops', async () => {
+  const door = openPacks();
+  const pack: PackJson = JSON.parse(readFileSync(join(import.meta.dirname, '../../../public/assets/la5/pack.json'), 'utf8'));
+  try {
+    expect(await door.enter('LA5.1')).toBe(true);
+    const key = 'props-la5/pillar', slot = pack.frames[key]!.sheet;
+    const size = settingNumber('prop_small_radius_L');
+    const post = { kind: 'solid', look: 'pillar', form: '', id: 1, x: -3, y: 2, size, x2: 0, y2: 0 } as WorldItem;
+    const draw = lookFor('solid', post.look, '')!;
+    const part = vi.fn<NonNullable<PictureSink['part']>>(), add = vi.fn<WorldSink['add']>(), picture = vi.fn<WorldSink['picture']>();
+    const sink = { now: 100, part, add, picture };
+    showSheet(pack, slot, false);
+    draw(post, sink);
+    expect(add.mock.calls[0]?.slice(0, 5)).toEqual(['disc', post.x, post.y, size, size]);
+    expect(picture).not.toHaveBeenCalled();
+    expect(part).toHaveBeenCalledOnce();
+    const [frame, x, , width, , , , , ax, , , x0, , x1] = part.mock.calls[0]!;
+    expect(frame).toBe('walls-la5/gate');
+    const pixels = frameInfo(frame)!.w;
+    expect(pixels * (ax! + (x1 - x) / width)).toBeCloseTo(56);
+    expect(x0).toBeGreaterThanOrEqual(post.x - size);
+    expect(x1).toBeLessThanOrEqual(post.x + size);
+    showSheet(pack, slot, true);
+    draw(post, sink);
+    expect(part).toHaveBeenCalledOnce();
+    expect(picture.mock.calls.map(c => c[0])).toEqual([key]);
+  } finally {
+    door.leave('LA5.1');
+    leave(SHARED);
+    holdSide(null);
+    vi.unstubAllGlobals();
+  }
+});
 
 it('shows the Mire collision footprints under the marks while its prop sheet is unavailable', async () => {
   const door = openPacks();

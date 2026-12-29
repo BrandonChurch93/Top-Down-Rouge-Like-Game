@@ -176,10 +176,8 @@ function wealdStoneFoot(item: WorldItem, sink: WorldSink): void {
   sink.picture(stone, x - .04*r, y + .70*r, .57*r, .36*r, 0, 0xcac7aa, 1, .5, .5);
 }
 
-// The Mire's props share one sheet. Keep the actual circle or capsule
-// visible with the old crossing's timber from the separate arena sheet.
-function mireBlock(item: WorldItem, sink: WorldSink): void {
-  if (item.clearedAt !== undefined) return;
+// A lost prop sheet must not erase the circle or capsule that stops the rider.
+function blockBed(item: WorldItem, sink: WorldSink, edge: number, rim: number, core: number): void {
   const { x, y, size: r } = item;
   const long = item.look === 'long';
   const hx = long ? item.x2 : 0, hy = long ? item.y2 : 0;
@@ -191,9 +189,17 @@ function mireBlock(item: WorldItem, sink: WorldSink): void {
     }
     sink.add('disc', x + hx, y + hy, radius, radius, 0, colour, 1);
   }
-  bed(r, 0x18130f);
-  bed(.91 * r, 0x716e5c);
-  bed(.81 * r, 0x37382e);
+  bed(r, edge);
+  bed(.91 * r, rim);
+  bed(.81 * r, core);
+}
+
+// Old crossing timber from the separate arena sheet.
+function mireBlock(item: WorldItem, sink: WorldSink): void {
+  if (item.clearedAt !== undefined) return;
+  blockBed(item, sink, 0x18130f, 0x716e5c, 0x37382e);
+  const { x, y, size: r, x2: hx, y2: hy } = item;
+  const long = item.look === 'long', turn = Math.atan2(hy, hx);
   if (long) {
     const timber = 'arena-la3/rim_8';
     if (frameInfo(timber)) for (const at of [-1, 0, 1]) {
@@ -202,6 +208,30 @@ function mireBlock(item: WorldItem, sink: WorldSink): void {
   } else {
     const post = 'arena-la3/rim_0';
     if (frameInfo(post)) sink.picture(post, x, y, 1.2*r, 1.6*r, 0, WHITE, 1, .5, .5);
+  }
+}
+
+// The pass's snow-capped left pier is on the walls sheet, not the prop
+// sheet. Stop at column 56 before the crossbars; use only its lower course
+// on low blocks, below danger marks. No standing substitute after clearing.
+function frostpeakBlock(item: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
+  if (item.clearedAt !== undefined) return;
+  blockBed(item, sink, 0x091524, 0xb6c8db, 0x374051);
+  const key = 'walls-la5/gate', art = frameInfo(key);
+  if (!sink.part || !art || art.w !== 378 || art.h !== 130) return;
+  const { x, y, size: r } = item;
+  const pillar = item.look === 'pillar', long = item.look === 'long';
+  const half = (pillar ? .52 : .55) * r;
+  const scale = half / 26;
+  const top = pillar ? 0 : 66;
+  const height = (art.h - top) * scale;
+  const count = long ? 3 : 1;
+  for (let i = 0; i < count; i++) {
+    const u = long ? i - 1 : 0;
+    const px = long ? x + u * item.x2 : x, py = long ? y + u * item.y2 : y;
+    const bottom = py + (pillar ? .72 * r : height / 2);
+    sink.part(key, px, bottom, art.w * scale, art.h * scale, 0, WHITE, 1, 30 / art.w, 1, false,
+      px - half, bottom - height, px + half, bottom);
   }
 }
 
@@ -248,6 +278,7 @@ function footOf(rows: readonly SolidRow[]): WorldPainter {
     const { row, spin } = worn(item);
     if (frameInfo(row.frame)) shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
     else if (row.frame.startsWith('props-la3/')) return mireBlock(item, sink);
+    else if (row.frame.startsWith('props-la5/')) return frostpeakBlock(item, sink);
     else if (!row.frame.startsWith('props-la2/')) return;
     // The Keep tower and mound both end .57 L below centre, leaving
     // more than a rider radius of apparently open deck at the rail.
@@ -302,6 +333,7 @@ function painterOf(rows: readonly SolidRow[]): WorldPainter {
     if (!f) {
       // Only the courtyard pillar has no foot pass below the marks.
       if (row.frame === 'props-la3/pillar') return mireBlock(item, sink);
+      if (row.frame === 'props-la5/pillar') return frostpeakBlock(item, sink);
       if (row.frame.startsWith('props-la8/') && item.clearedAt === undefined) return terraceStone(item, sink, rot);
       if (keepPillars) {
         for (const key of keepPillars) {
