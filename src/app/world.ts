@@ -231,7 +231,7 @@ export const WARNING_BANNER = 'boss warning banner';
  * level-scene.ts `setCovered`: "`figures`, the boxes the scene holds its damage figures from under (the boss
  * warning's banner ...)"; this one call lent to the scene's builder by the app's builder, Dec 12, 2026,
  * 2:34 PM MT). The banner is the laid part named WARNING_BANNER at the list's top level, placed as the clock
- * is; the first list is null where the screen laid shows no such part with a box and a pin, and under the
+ * is; outside a boss fight the first list is null where the screen shows no such banner, and under the
  * same three takings back as the clock's. Each list is told by its own part: a warning with no clock hands
  * the banner's box and null.
  * PICK (the door says "the boss warning's banner" and names no part): THE BANNER'S OWN PLATE ALONE, not the
@@ -246,15 +246,28 @@ export const WARNING_BANNER = 'boss warning banner';
 export function tellCovered(scene: TakesCovered, laid: { laid: { elements: readonly LayoutElement[] }; family: Family } | null, lay: WindowLayout): void {
   const parts = laid === null || laid.family !== lay.family ? [] : laid.laid.elements;
   const placed = (el: LayoutElement): boolean => el.box !== undefined && el.pin !== undefined;
-  const boxOf = (part: LayoutElement | undefined): CoveredBox[] | null => {
-    if (part === undefined) return null;
+  const boxOf = (part: LayoutElement): CoveredBox => {
     const [x, y, width, height] = part.box as [number, number, number, number];
     const rect = pinnedRect(lay, { x, y, width, height }, part.pin as Pin);
-    return [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }];
+    return { x: rect.x, y: rect.y, w: rect.width, h: rect.height };
   };
   const banner = parts.find((el) => el.name === WARNING_BANNER && placed(el) && el.hidden !== true);
   const clock = parts.find((el) => el.name === RUN_CLOCK && placed(el));
-  scene.setCovered?.(boxOf(banner), boxOf(clock));
+  // Replays can have hudTop = 0 even with a boss HUD on screen. Give the number
+  // painter the actual obstacles, not a full-width strip: a moved clock or boss
+  // bar leaves room for the hit to stay near its target.
+  const boss = parts.find((el) => el.name === 'boss health bar' && placed(el) && !el.hidden);
+  const figures: CoveredBox[] = banner ? [boxOf(banner)] : [];
+  const clockBox = clock && boxOf(clock);
+  if (boss) {
+    figures.push(boxOf(boss));
+    if (clockBox && !clock?.hidden) figures.push(clockBox);
+    for (const el of parts) {
+      if (el.name !== 'experience bar' && el.name !== 'boss name plate' && el.name !== 'boss name') continue;
+      if (!el.hidden && placed(el)) figures.push(boxOf(el));
+    }
+  }
+  scene.setCovered?.(figures.length ? figures : null, clockBox ? [clockBox] : null);
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
