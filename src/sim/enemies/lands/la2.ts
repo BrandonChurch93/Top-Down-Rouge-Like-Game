@@ -6,7 +6,7 @@ import { clipWalls, firstHit, solidGap } from '../../contract/index';
 import type { Ctx, Enemy, Hazard, State, Vec } from '../../contract/index';
 import { landRuleAttackNumber, landRuleCarriersOf } from '../../../data/index';
 import type { LandRuleCarrierRule } from '../../../data/index';
-import type { Host, LandRule, RuleEnd } from '../frame';
+import type { FollowSource, Host, LandRule, RuleEnd } from '../frame';
 import { NEUTRAL_CLASS } from '../reads';
 import { giantName, isGiant } from '../ruleland';
 import { carries, layEffect, siteRestSeconds } from './shared';
@@ -73,7 +73,7 @@ export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec)
 }
 
 /** The snag of leaveSnag for a body whose carrying is already asked: a regular or an elite of the three, or the giant. */
-function laySnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
+function laySnag(state: State, ctx: Ctx, host: Host, e: FollowSource, at: Vec): Hazard | null {
   const r = snagRadius();
   const walls = clipWalls(state);
   const inWall = (p: Vec): boolean => walls.some((w) => !(solidGap(w.shape, p.x, p.y) > 0));
@@ -110,15 +110,18 @@ export function noteSnagShot(ctx: Ctx, e: Enemy, shot: Hazard): void {
 /**
  * The noted shots that ended on this tick (on the rider, at their reach, or with their group), before the
  * spent leave the list: each leaves its snag where its tip was. A shot that went with its shooter was
- * cancelled, not ended, and leaves none (l.539, "no trap from ... a cancelled strike": the skirmisher's own PICK spends a
- * shot in flight with its shooter).
+ * cancelled, not ended, and leaves none. A visible arrow can finish without its archer.
  */
 export function snagsWhereShotsEnd(state: State, ctx: Ctx, host: Host): void {
   for (const h of [...state.hazards]) {
     if (h.phase !== 'spent' || h.own['snag'] !== true || h.shape.kind !== 'capsule') continue;
     delete h.own['snag'];
     const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
-    if (by) leaveSnag(state, ctx, host, by, { x: h.shape.x1, y: h.shape.y1 });
+    const at = { x: h.shape.x1, y: h.shape.y1 };
+    if (by) leaveSnag(state, ctx, host, by, at);
+    else if (h.mouth && typeof h.own['snagRadius'] === 'number' &&
+        h.own['rises'] === state.stats.rises && h.own['end'] !== 'cleared')
+      laySnag(state, ctx, host, { id: h.ownerId, pos: h.mouth, radius: h.own['snagRadius'] }, at);
   }
 }
 

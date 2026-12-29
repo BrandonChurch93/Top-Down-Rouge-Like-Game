@@ -23,7 +23,7 @@ import { glamourStage, markGlamourSpent, popGlamour } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared, promisedBrood } from './splitter';
-import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
+import type { FollowSource, Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, bileReplacesTouch, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
@@ -441,7 +441,7 @@ const bookOf = (state: State, ctx: Ctx): Book => book ?? openBook(state, ctx);
  * The places of the land in use, but for the body's own: the counted places and, of the second hand before
  * it asks for places, each body with a card under way and no place of its own.
  */
-function placesUsed(b: Book, but: Enemy): number {
+function placesUsed(b: Book, but: Pick<Enemy, 'id'>): number {
   let n = b.used;
   for (const o of b.stage) if (o.id !== but.id && !o.gone && aiOf(o).place === undefined && aiOf(o).st !== 'move') n += 1;
   return n;
@@ -554,12 +554,12 @@ function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
  *    laid, so that a patch is read as the patch it is and a hit as a hit; with none it is taken off again.
  *    Asked once, told as begun or cancelled, as a later warning of a card is (roomFor).
  */
-function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
+function followUp(state: State, ctx: Ctx, e: FollowSource, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
   const b = bookOf(state, ctx);
   // A body of the boss's (a giant, R89; ENEMIES-bosses.md l.612) holds no place of this module, and its bag
   // is the boss's own: nothing of it is read or written here (ruleland.ts, "WHAT A RULE MAY NOT ASK OF A
   // GIANT"). Its follow-up needs a free place, as a body's that holds none.
-  const passes = e.owner === 'enemies' && !e.gone && aiOf(e).place !== undefined && aiOf(e).off !== 1;
+  const passes = 'owner' in e && e.owner === 'enemies' && !e.gone && aiOf(e).place !== undefined && aiOf(e).off !== 1;
   if (!passes && placesUsed(b, e) >= b.budget) return null;
   // A cast of several (Host.cast) is one instance: all of it on the ground, one asking, one place.
   const laid = inits.map((init) => addHazard(state, init));
@@ -2111,12 +2111,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
     clear: (e: Enemy, laid: readonly Laid[]): boolean => hudLets(state, e, () => laid),
-    follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
+    follow: (e, init) => followUp(state, ctx, e, [init])?.[0] ?? null,
     rest: (e: Enemy, hazard: Hazard): void => {
       const rule = hazard.own['rule'];
       if (typeof rule === 'string') restSite(state, ctx, e, rule, hazard.card, hazard.shape, hazard.endAt, hazard.id);
     },
-    cast: (e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null => followUp(state, ctx, e, inits),
+    cast: (e, inits) => followUp(state, ctx, e, inits),
     ended: (e: Enemy, end: RuleEnd): void => rulesEnded(state, ctx, host, e, end),
     free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
