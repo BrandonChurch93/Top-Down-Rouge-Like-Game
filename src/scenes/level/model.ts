@@ -5940,7 +5940,7 @@ export class SceneModel {
           const front = lungeFront(fight, h);
           if (front?.kind === 'box') {
             it.liveBox = front;
-            if ((this.landCode === 'LA3' && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) ||
+            if (((this.landCode === 'LA3' || this.landCode === 'LA8') && (h.attack === 'Giant Cut-in' || h.attack === 'Pounce Chain')) ||
                 (this.landCode === 'LA6' && h.attack === 'Pounce Chain')) {
               it.rushLand = this.landCode;
             }

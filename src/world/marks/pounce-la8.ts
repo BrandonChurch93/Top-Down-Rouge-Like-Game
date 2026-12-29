@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting } from './hole';
+import { cutting, cuttingCrop } from './hole';
 
 const strike = 'body-la8-giant-brazen-eye-wheel/cutin-strike-3';
 
@@ -13,7 +13,18 @@ export function pounceLA8(sink: WorldSink & Pick<PictureSink, 'part'>, x: number
   const a = angle + 0.46 * (t * (2 - t) - 0.65);
   const dx = Math.cos(a) * span, dy = Math.sin(a) * span;
   const art = sink.part && frameInfo(strike);
-  if (sink.part && art && art.w === 143 && art.h === 174 && !cutting(sink, x, y, span / 2)) {
+  // At the ring edge the empty corners of the broad square can cross the
+  // wall. Check all three actual crops before committing any of the teeth.
+  function fits(i: number): boolean {
+    const bx = x - .12 * dx - i * .205 * dy, by = y - .12 * dy + i * .205 * dx;
+    const half = span * (i === 0 ? .175 : .14);
+    const length = span * (i === 0 ? .49 : .33);
+    const angle = a + i * .2;
+    return !cuttingCrop(sink, bx + Math.cos(angle) * length / 2, by + Math.sin(angle) * length / 2,
+      length / 2, half, angle);
+  }
+  if (sink.part && art && art.w === 143 && art.h === 174 &&
+      (!cutting(sink, x, y, span / 2) || (fits(-1) && fits(1) && fits(0)))) {
     // Top blade and its rim, (46,0)..(94,47). Pivot at the brass
     // socket so the two short blades meet the long one at the root.
     for (const i of [-1, 1, 0]) {

@@ -55,7 +55,7 @@ import { firstLightTicks } from './first-light-ticks';
 import { rimWarning } from './fairy-snare';
 import { smash } from './smash';
 import { liveBoxFront, liveCapsuleFront } from './live-box';
-import { rush, shortBite } from './rush';
+import { rush, shortPounce } from './rush';
 import { eliteContact } from './elite';
 import { jarlCore } from './jarl-core';
 import { orbitTell } from './chain-orbit';
@@ -171,9 +171,9 @@ export function squareEnded(mark: string | undefined): boolean {
 function laneCard(it: WorldItem): Card {
   // The Warden's forks leave no dangerous trail. Move the wash and both
   // edge passes with the actual tine, including a tip shorter than its width.
-  // A rim-shortened bite grows from the lane start. Keep the full
-  // chevrons during the tell, but don't light the far end ahead of its jaws.
-  if (it.liveBox && (it.card === 'W1' || it.card === 'W6' || shortBite(it))) {
+  // A rim-shortened lunge grows from the lane start. Keep the full
+  // chevrons during the tell, but don't light the far end ahead of contact.
+  if (it.liveBox && (it.card === 'W1' || it.card === 'W6' || shortPounce(it))) {
     const { x, y, hx, hy, w } = it.liveBox;
     return { kind: 'lane', x, y, x2: x, y2: y, r: w, square: true, reach: Math.hypot(hx, hy), way: Math.atan2(hy, hx) };
   }
