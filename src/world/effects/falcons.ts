@@ -106,9 +106,8 @@ export const FALCONS = {
   traceAlpha: 0.75,
   /** PICK: the discs the shadow's soft edge is made of (as the hatchets'). */
   shadowDiscs: 3,
-  /** PICK: the crackle under the striking bird is as wide as the circle that hits times this on the strike's last tick, and `burstFrom` of that on its first. */
+  /** Width of the ground crackle as a share of the damaging circle. */
   burst: 1,
-  burstFrom: 0.6,
   /** The crackle laid twice, as the Thunder Bell's strike (open.ts, BELL): as paint at `body`, then as light, added, at `glow`. */
   body: 0.75,
   glow: 0.6,
@@ -123,8 +122,6 @@ export const FALCONS = {
   /** REV 2. PICK: a wide faint halo under the trace's line: its width in strike radii, and its share of the line's strength. */
   haloWide: 0.6,
   haloAlpha: 0.35,
-  /** REV 2. PICK: the Eagles' own strike is this share of the size its part is cut at on its first tick and whole on its last (never larger than its file); its thinning and its flip are the Thunder Bell's (open.ts, BELL). */
-  flashFrom: 0.7,
   /**
    * The Eagles' bolt stands whole until this share of its SHOWN life and is gone at `boltGone`: the two shares the Thunder Bell's
    * bolt had until Dec 10, 2026, kept here as the Eagles' own when the Bell's moved (open.ts, BELL; the keeper's row O2743 faults
@@ -247,14 +244,13 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
       if (t > 1) return;
       const sky = book(EAGLE_BOLT), round = book(EAGLE_STRIKE);
       if (sky && round && facts.boltRadiusL > 0) {
-        // REV 2, THE EAGLES' OWN: the violet strike about the place, growing to the size its part is cut at
-        // (never larger than its file at the data's radius) and thinning as the Thunder Bell's does; over it
+        // The whole lightning circle hits once. Fade the planted footprint without
+        // expanding into a new lane after damage has ended. Over it,
         // the violet bolt, upright, its foot on the place, whole and then gone as the Thunder Bell's, mirrored
         // from the flip on so that one piece flickers as two.
         const k = item.size / facts.boltRadiusL;
         const u = clamp01(t);
-        const s = k * (FALCONS.flashFrom + (1 - FALCONS.flashFrom) * u);
-        twice(sink, EAGLE_STRIKE, round, item.x, item.y, round.wL * s, round.hL * s, turnOf(item.id), (1 - clamp01((u - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * bright);
+        twice(sink, EAGLE_STRIKE, round, item.x, item.y, round.wL * k, round.hL * k, turnOf(item.id), (1 - clamp01((u - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * bright);
         const stands = 1 - clamp01((u - FALCONS.boltUntil) / (FALCONS.boltGone - FALCONS.boltUntil));
         twice(sink, EAGLE_BOLT, sky, item.x, item.y, sky.wL * k * (u < BELL.flip ? 1 : -1), sky.hL * k, 0, stands * bright);
         return;
@@ -302,20 +298,14 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
     // Strike where the weapon landed, even if the target died. Only the bird
     // returns; kept circles still give the current rider position in x2/y2.
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
-    const gone = item.endAt !== undefined;
-    const opened = (item.until ?? now) - facts.hitTicks + 1;
-    const spent = gone || !(facts.hitTicks > 1) ? 1 : clamp01((now - opened) / (facts.hitTicks - 1));
     const home = item.endAt !== undefined && item.keptUntil !== undefined
       ? eased((now - item.endAt) / Math.max(1, item.keptUntil - item.endAt)) : 0;
     const sx = item.x, sy = item.y - height * FALCONS.strikeLow;
     const crackle = book(w.crackle);
     if (crackle && crackle.wL > 0) {
-      // The Hunt's mark follows the prey, but the full strike stays on the
-      // ground where the dive landed. Only the bird lifts away from it.
-      const hunt = item.look === 'the_wild_hunt';
-      const scale = hunt ? 1 : FALCONS.burstFrom + (1 - FALCONS.burstFrom) * spent;
-      const c = ((2 * r * FALCONS.burst) / crackle.wL) * scale;
-      twice(sink, w.crackle, crackle, sx, hunt ? item.y : sy, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
+      // Only the bird lifts away. The entire circle can hit from the first tick.
+      const c = (2 * r * FALCONS.burst) / crackle.wL;
+      twice(sink, w.crackle, crackle, item.x, item.y, crackle.wL * c, crackle.hL * c, turnOf(item.id), left * bright);
     }
     const way = home > 0 ? Math.atan2(dy, dx) : item.falconApproach ?? Math.atan2(-dy, -dx);
     const lift = height * (FALCONS.low - FALCONS.strikeLow);
