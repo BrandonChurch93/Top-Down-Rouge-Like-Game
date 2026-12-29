@@ -2671,8 +2671,8 @@ export class SceneModel {
       const heading = it.angle;
       shapeInto(it, sh);
       if (sh.thread) seen.thread = sh.thread;
-      if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule' && state.meta.start.loadout.mount === 'mount_ninth') {
-        // Only the named first arc leaves the Hart. A jump may start at a foe right under it.
+      if (first && sh.weapon === 'mutation_storm' && sh.shape.kind === 'capsule') {
+        // Only the first arc leaves the mane. A jump may start at a foe right under it.
         const ids = state.build.own['shapeIds'];
         if (ids && typeof ids === 'object' && !Array.isArray(ids))
           seen.crestArc = ids[`mutation_storm|arc@${sh.from}`] === sh.id;

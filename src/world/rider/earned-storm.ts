@@ -1,6 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { FrameBook } from './index';
 import { GRYPHON } from './gryphon-light';
+import { gryphonCrest } from './gryphon-storm';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number, angle: number,
   ax: number, ay: number, tint?: number, alpha?: number) => void;
@@ -65,6 +66,9 @@ const poses: Record<string, Pose> = {
 
 /** MU7 mane anchor in the trimmed mount frame, also the launch of Stormcrest. */
 export function stormNeck(part: string, key: string, marks: readonly number[]) {
+  if (part === GRYPHON) return gryphonCrest(key);
+  const ridge = part === 'ride-mount_wingless_drake' && drakeRidge[key];
+  if (ridge) return { x: ridge[0], y: ridge[1] };
   const fit = fits[part], pose = poses[key];
   if (!fit || !pose) return null;
   const [nx, ny] = fit[pose[0]];

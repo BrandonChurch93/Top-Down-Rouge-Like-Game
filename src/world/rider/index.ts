@@ -17,7 +17,7 @@ import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies
 import rigJson from './rig.json';
 import { fist, paintedSlope } from './lance-cut';
 import { drawLinks, FLAIL_SOCKET } from './flail-links';
-import { beastMarks } from './beast-marks';
+import { beastCrestOffset, beastMarks } from './beast-marks';
 import { FEATHERS, GRYPHON, gryphonCrown } from './gryphon-light';
 
 /** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
@@ -755,6 +755,18 @@ function flailLean(rider: WorldItem, width: number): number {
   if (angle === undefined || rider.starterId !== 'spiked_flail' || rider.state === 'down' ||
       (rider.flags & world.FLAG.reduceMotion) !== 0) return 0;
   return 0.24 * Math.sin(angle) + 0.09 * width * Math.cos(angle);
+}
+
+/** The first Storm arc shares the mane's current animation key and turn. */
+export function stormCrest(rider: WorldItem, sink: WorldSink, frames: FrameBook) {
+  const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
+  if (pose.fall) return;
+  const part = rider.mountId && rider.mountId !== 'mount_destrier' ? 'ride-' + rider.mountId : null;
+  const frame = part && frames(part + '/' + pose.state);
+  const poll = RIG.states[pose.state]?.poll;
+  const offset = part && frame ? beastCrestOffset(part, pose.state, frame)
+    : poll && { x: poll[0]!, y: poll[1]! };
+  if (offset) return { x: rider.x + pose.width * offset.x, y: rider.y + offset.y };
 }
 
 /** Same hand for the ink above the mount and the thrust light beneath it. */
