@@ -771,7 +771,7 @@ export function stormCrest(rider: WorldItem, sink: WorldSink, frames: FrameBook)
   const pose = poseAt(rider, sink.now ?? 0, undefined, undefined, sink.sinceEnd, sink.flashing);
   if (pose.fall) return;
   const part = rider.mountId && rider.mountId !== 'mount_destrier' ? 'ride-' + rider.mountId : null;
-  const frame = part && frames(part + '/' + pose.state);
+  const frame = part && (frames(part + '/' + pose.state) ?? mountedSource(part + '/' + pose.state));
   const poll = RIG.states[pose.state]?.poll;
   const offset = part && frame ? beastCrestOffset(part, pose.state, frame)
     : poll && { x: poll[0]!, y: poll[1]! };
@@ -1283,7 +1283,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const join = RIG.states[pose.state];
     if (!join) return;
     const requested = item.mountId && item.mountId !== 'mount_destrier' ? `ride-${item.mountId}` : null;
-    const selected = requested && frames(`${requested}/${pose.state}`);
+    const selected = requested && (frames(`${requested}/${pose.state}`) ?? mountedSource(`${requested}/${pose.state}`));
     const species = selected ? requested : null;
     const basePart = species ?? MOUNT;
     const baseKey = species ? pose.state : `horse-${pose.state}`;

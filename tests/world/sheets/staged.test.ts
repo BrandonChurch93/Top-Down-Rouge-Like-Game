@@ -12,7 +12,9 @@ import { WorldBoot } from '../../../src/app/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { makeBed } from '../../sim/director/driver';
-import { blankItem, FLAG } from '../../../src/scenes/level/kinds';
+import { asWorldItem, blankItem, FLAG, isKnight } from '../../../src/scenes/level/kinds';
+import { riderPainter } from '../../../src/world/rider';
+import { mountedSource } from '../../../src/world/rider/outfit-source';
 import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
@@ -578,6 +580,43 @@ describe('fresh Keep opening', () => {
         expect([...asked, ...loaded].filter(src => src.startsWith(file))).toHaveLength(1);
       }
     } finally { vi.unstubAllEnvs(); }
+  });
+
+  it('keeps the earned boar on the return from Blackwood while its uploaded sheet is lost', async () => {
+    const common = commonPack();
+    page(common);
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ drawImage() {} }) }) });
+    const door = install(BASE, [SHARED, PACK, 'la2']);
+    const boot = new WorldBoot(() => door);
+    boot.card(() => {}, true);
+    const start = firstRideStart();
+    const mounted = { ...start, firstRun: false, loadout: { ...start.loadout, mount: 'mount_giant_boar' } };
+    const sim = createSim(mounted, 1, 'computer', buildModules());
+    const item = asWorldItem(new SceneModel().list(sim.state, 1).find(isKnight)!);
+    const draw = () => {
+      const body: unknown[][] = [];
+      riderPainter(frameInfo)(item, { now: 0, add() {}, picture(key, x, y, w, h, _rot, _tint, _alpha, ax, ay) {
+        if (key.startsWith('ride-') || key.startsWith('mount-destrier/horse-')) body.push([key, x, y, w, h, ax, ay]);
+      } });
+      return body;
+    };
+    expect(await boot.ask(level, undefined, false, mounted)).toBe(true);
+    const original = draw();
+    const key = String(original[0]?.[0]);
+    expect(key).toMatch(/^ride-mount_giant_boar\//);
+    const sheet = door.sheets(level).find(s => fileOf(s) === mountsFile)!;
+    door.carded(sheet);
+    page(common, JSON.parse(readFileSync(join(ROOT, 'public/assets/la2/pack.json'), 'utf8')));
+    try {
+      expect(await boot.ask('LA2.1', undefined, false, { ...mounted, level: 'LA2.1' })).toBe(true);
+      vi.stubGlobal('createImageBitmap', async () => { throw Error('lost mount sheet'); });
+      expect(await door.again()).toBe(false);
+      page(common);
+      expect(await boot.ask(level, undefined, false, mounted)).toBe(true);
+      expect(frameInfo(key)).toBeNull();
+      expect(draw()).toEqual(original);
+      expect(mountedSource(key)?.canvas.width).toBe(common.frames[key]!.w);
+    } finally { leave('la2'); }
   });
 
   it('restores a cold earned Giant Boar offline from its single ride download', async () => {

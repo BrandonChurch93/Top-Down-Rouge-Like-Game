@@ -615,7 +615,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     for (const [name, f] of Object.entries(json.frames)) {
       if (!mine.has(f.sheet)) continue;
       const frame = new Tex({ source: slots[f.sheet]!.source, frame: new Rectangle(f.x, f.y, f.w, f.h), defaultAnchor: { x: f.ax, y: f.ay }, label: name });
-      keepOutfitSource(name, frame);
+      keepOutfitSource(name, frame, f);
       textures.set(name, frame);
     }
     whole.length = 0;
