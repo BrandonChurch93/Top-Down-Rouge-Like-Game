@@ -60,7 +60,7 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
 }
 
 /** A direct sky strike falls down; splash and chain sparks follow the actual contact. */
-function impactWay(from: Vec, to: Vec): number {
+export function impactWay(from: Vec, to: Vec): number {
   return from.x === to.x && from.y === to.y ? PI / 2 : atan2(to.y - from.y, to.x - from.x);
 }
 
