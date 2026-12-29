@@ -52,7 +52,8 @@ import { eliteNumber } from '../../sim/enemies/elites/reads';
 import { GLAMOUR_POP, glamourCopies } from '../../world/bodies/glamour-copy';
 import { budOutcome, nextBud, SPORE_BUD, type BudPuff } from '../../world/spore-buds';
 import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/glamour';
-import { firstHit, solidsOf } from '../../sim/contract/index';
+import { firstHit, solidsOf, stopsShot } from '../../sim/contract/index';
+import { settingNumber } from '../../data/settings';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
 import { caughtChainOf, censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -9013,7 +9014,19 @@ export class SceneModel {
         continue;
       }
       if (h.phase === 'spent' || !isShot(h)) continue;
-      if (!pieces || (h.pieceOf === undefined && !namedAfter(hazards, i))) this.hazard(h, now, a, true, state.enemies);
+      if (!pieces || (h.pieceOf === undefined && !namedAfter(hazards, i))) {
+        const shot = this.hazard(h, now, a, true, state.enemies);
+        // The painted crystal leads the swept disk by more than a step.
+        // Catch the parapet before the last step, or the point crosses it
+        // and jumps back when stoppedJavelin supplies the break location.
+        if (shot.by === 'enemy_la5_rime_javelineer' && !shot.lineEnd &&
+            (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')) {
+          const reach = settingNumber('shot_body_max_len_L');
+          const stop = firstHit(solidsOf(state).filter(stopsShot), shot.x, shot.y,
+            shot.x + reach * Math.cos(shot.angle), shot.y + reach * Math.sin(shot.angle), shot.size);
+          if (stop) shot.lineEnd = { x: stop.x, y: stop.y };
+        }
+      }
       else if (!flownBefore(hazards, i)) this.boltShot(hazards, i, now, a, state.enemies);
     }
   }
