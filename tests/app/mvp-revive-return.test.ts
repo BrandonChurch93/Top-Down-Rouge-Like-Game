@@ -15,7 +15,7 @@ import { composed, handLimit, presentHand, SEED, windowOf } from './helpers';
 import { reviveSingle } from './save/review-codes';
 import { browser, turn } from './save/web';
 
-it.each(['live', 'blur', 'hide'] as const)('keeps the Revive purchase and spends one charge across Rise Again (%s)', async exit => {
+it.each(['live', 'blur', 'hide', 'before-step'] as const)('keeps the Revive purchase and spends one charge across Rise Again (%s)', async exit => {
   const web = browser(), shop = web.tab();
   const wallet = new Map<string, string>();
   const account = createSaves({ door: memoryDoor(wallet), tabs: shop.tabs });
@@ -52,15 +52,21 @@ it.each(['live', 'blur', 'hide'] as const)('keeps the Revive purchase and spends
   await saves.retry(); // The last durable checkpoint is the unanswered prompt.
   expect(presentHand(core).controls.some(c => c.id === RISE && c.enabled)).toBe(true);
   expect(core.act(RISE)).toBe('input');
-  if (exit === 'hide') {
+  if (exit === 'before-step') {
+    expect(core.riseOwed()).toBe(true);
+    expect(state.stats.rises).toBe(0);
+    expect(state.rider.reviveLeft).toBe(charges);
+  } else if (exit === 'hide') {
     const away = core.away()!;
     void saves.leave(away.state, away.why);
   } else {
     if (exit === 'blur') core.focusLost();
     core.step();
   }
-  expect(state.rider.hp).toBeGreaterThan(0);
-  expect(state.stats.rises).toBe(1);
+  if (exit !== 'before-step') {
+    expect(state.rider.hp).toBeGreaterThan(0);
+    expect(state.stats.rises).toBe(1);
+  }
   tab.freeze();
   await turn();
   const disk = new Map(store);
@@ -75,7 +81,10 @@ it.each(['live', 'blur', 'hide'] as const)('keeps the Revive purchase and spends
   expect(page.act(RESUME)).toBe('screen');
   const back = page.state()!;
   expect(back.run.overlay?.kind).not.toBe('revive');
-  expect(back.rider.hp).toBe(state.rider.hp);
+  if (exit === 'before-step') {
+    expect(back.rider.hp).toBe(back.rider.maxHp * core.data.number('revive_health'));
+    expect(back.rider.reviveSafetyUntil).toBeGreaterThan(back.clock.tick);
+  } else expect(back.rider.hp).toBe(state.rider.hp);
   expect(back.rider.reviveLeft).toBe(charges - 1);
   expect(back.stats.rises).toBe(1);
   const before = back.clock.wave;

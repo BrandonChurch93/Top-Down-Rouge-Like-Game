@@ -2921,7 +2921,12 @@ export function createCore(options: CoreOptions): Core {
     if (overlay.kind === 'revive') {
       const body = reviveInput(control);
       if (body === null) return 'none';
-      if (control === 'run.revive.rise' && (riseTaken === null || !held.includes(riseTaken))) riseTaken = body;
+      if (control === 'run.revive.rise' && (riseTaken === null || !held.includes(riseTaken))) {
+        riseTaken = body;
+        const taken = send(body);
+        checkpointAccepted(state);
+        return taken;
+      }
       return send(body);
     }
     if (overlay.kind === 'hand') {
@@ -3045,7 +3050,7 @@ export function createCore(options: CoreOptions): Core {
         const close: InputBody = { type: 'prompt', prompt: 'chestCollect' };
         closeTaken = rewardTaken = close;
         const taken = send(close);
-        checkpointCollect(state);
+        checkpointAccepted(state);
         return taken;
       }
       if (control === 'run.chest.redraw' && redrawDim(state, overlay) === null) { const redraw: InputBody = { type: 'prompt', prompt: 'chestRedraw' }; rewardTaken = redraw; return send(redraw); }
@@ -4139,15 +4144,23 @@ export function createCore(options: CoreOptions): Core {
     }
   }
 
-  // Collect can be the last browser task before a tab disappears. Run the
+  // Collect or Rise Again can be the last task before a tab disappears. Run the
   // queued inputs on a copy, stopping before combat, without advancing live tallies.
-  function checkpointCollect(state: State): void {
-    if (playback || !ours || saves === null || readsOnly() || state.run.overlay?.kind !== 'chest') return;
+  function checkpointAccepted(state: State): void {
+    const overlay = state.run.overlay;
+    if (playback || !ours || saves === null || readsOnly() || (overlay?.kind !== 'chest' && overlay?.kind !== 'revive')) return;
     const copy = structuredClone(state);
     const checkpoint = resumeSim(copy, modules(), { data });
     // Keep the current input gate: this is not a new Resume.
-    if (copy.run.overlay) copy.run.overlay.inputFrom = state.run.overlay.inputFrom;
+    if (copy.run.overlay) copy.run.overlay.inputFrom = overlay.inputFrom;
     const report = checkpoint.step([...held, { type: BACKGROUND }]);
+    if (overlay.kind === 'revive') {
+      // Fall also emits reviveChoice. Only an actual paid rise may replace the prompt.
+      if (report.events.some(e => e.type === 'revived' && e.source === 'revive')) {
+        void saves.leave(checkpoint.saved(), report.checkpoints.at(-1)?.why ?? 'reviveChoice');
+      }
+      return;
+    }
     if (!report.checkpoints.some(c => c.why === 'afterCollect')) return;
     const forms = { evolved: [...evolved], fused: [...fused] };
     for (const event of report.events) {
