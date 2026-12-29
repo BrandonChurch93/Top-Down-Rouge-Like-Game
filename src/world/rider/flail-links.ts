@@ -22,7 +22,7 @@ export function drawLinks(sink: WorldSink & Pick<PictureSink, 'part'>, chain: No
   if (!(span > 0) || !(chain.wL * scale > 0)) return;
   // As the glove turns towards the ball, rounding two strips down to
   // one doubled every link in a frame. Feed the surplus under the iron.
-  const clip = socketAngle === undefined && from === 0 && sink.part;
+  const clip = from === 0 && sink.part;
   const strip = chain.wL * scale;
   const n = clip ? Math.ceil(span / strip) : Math.max(1, Math.round(span / strip));
   const each = clip ? strip : span / n;
