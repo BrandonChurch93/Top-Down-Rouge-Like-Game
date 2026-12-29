@@ -63,6 +63,16 @@ function idOf(code: string, name: string): string | null {
   return ids.get(`${code}\n${name}`) ?? null;
 }
 
+let lordLooks: ReadonlySet<string> | undefined;
+/** Lords share the boss form with ordinary bosses, but only lords have standing phase cuts. */
+export function isLordLook(look: string): boolean {
+  lordLooks ??= new Set(levels.flatMap(land => {
+    const id = land.code && land.lord && idOf(land.code, land.lord.name);
+    return id ? [id] : [];
+  }));
+  return lordLooks.has(look);
+}
+
 /** A row label of the plan's levels (`1`, `3 to 5`) holds a level. */
 function holds(label: string, level: number): boolean {
   const m = /^(\d+)(?: to (\d+))?$/.exec(label.trim());

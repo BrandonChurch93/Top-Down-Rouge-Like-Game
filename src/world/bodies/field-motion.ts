@@ -40,7 +40,7 @@ import { chariotExit } from './travel-la8';
 import { paintHartHinge } from '../hart-hinge';
 import { paintPlatformCrew } from '../platform-crew';
 import { commandGlove, paintHuntHand, paintWolfCount } from '../wolf-count';
-import { usesToughField } from '../sheets/levels';
+import { isLordLook, usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { archonAttack, terraceWings } from './archon-attack';
@@ -126,7 +126,8 @@ export function fieldPainter(look: string): WorldPainter | null {
   if (!/^enemy_la[2-8]_/.test(look)) return null;
   const key = 'field-' + look.slice(6, 9) + '/' + look;
   const frame = frameInfo(key);
-  if (look === 'enemy_la8_the_dawn_archon' && !(frame && frame.w > 0 && frame.h > 0)) {
+  if (!frame || !(frame.w > 0 && frame.h > 0)) {
+    if (!isLordLook(look)) return null;
     // The standing sheet can be absent while the other poses are resident.
     // Keep the canonical stem for attacks, phase changes and the six death keys.
     for (const suffix of ['_phase2', '_phase3', '_tell', '_strike', '_open', '_fall']) {
@@ -134,8 +135,8 @@ export function fieldPainter(look: string): WorldPainter | null {
       const cut = frameInfo(alternate);
       if (cut && cut.w > 0 && cut.h > 0) return (item, sink) => draw(key, cut, item, sink, alternate);
     }
+    return null;
   }
-  if (!frame || !(frame.w > 0 && frame.h > 0)) return null;
   let paint = painters.get(frame);
   if (!paint) {
     paint = (item, sink) => draw(key, frame, item, sink);
