@@ -13,14 +13,15 @@ const spreadRad = behaviourAttackNumber(fan, 'raySpread_deg') * Math.PI / 180;
 
 // W4 forks from the bridge between the eyes. S1 hands the light to the
 // painted bolts above their common shadow, not to the recoiling cage.
-function wispFan(it: WorldItem, sink: WorldSink, x: number, y: number,
+function wispFan(it: WorldItem, sink: WorldSink, standing: boolean, x: number, y: number,
   w: number, h: number, rot: number, bend?: PictureBend): void {
   if (it.stateSince === undefined || it.until === undefined || sink.now === undefined ||
       sink.now < it.stateSince || sink.now >= it.until) return;
   const strike = it.state === 'strike';
   const phase = (sink.now - it.stateSince) / (it.until - it.stateSince);
   if (strike ? phase >= .25 : phase < .75) return;
-  const dx = (93.5/162 - .5)*w, dy = (103.5/280 - 1)*h;
+  const dx = ((standing ? 74/111 : 93.5/162) - .5)*w;
+  const dy = ((standing ? 70/192 : 103.5/280) - 1)*h;
   const k = bend ? Math.max(0, Math.min(1, (dy - bend.from)/(bend.to - bend.from))) : 0;
   const px = strike ? it.x : x + dx*Math.cos(rot) - dy*Math.sin(rot) + k*(bend?.dx ?? 0);
   const py = strike ? it.y - settingNumber('shot_flight_height_L')
@@ -70,9 +71,10 @@ export function eliteLA7(it: WorldItem, sink: WorldSink, key: string,
   const strike = it.state === 'strike';
   if ((!strike && it.state !== 'tell') || it.deadAt !== undefined || it.pale !== undefined ||
       it.flags & (FLAG.leaving | FLAG.untargetable | FLAG.stunned)) return;
-  if (card === fan && it.form === 'elite' && !it.glamour && it.look === 'enemy_la7_will_o_wisp' &&
-      key.endsWith('/' + it.look + (strike ? '_strike' : '_tell'))) {
-    return wispFan(it, sink, x, y, w, h, rot, bend);
+  if (card === fan && it.form === 'elite' && !it.glamour && it.look === 'enemy_la7_will_o_wisp') {
+    const standing = key === 'field-la7/' + it.look;
+    if (!standing && !key.endsWith('/' + it.look + (strike ? '_strike' : '_tell'))) return;
+    return wispFan(it, sink, standing, x, y, w, h, rot, bend);
   }
   const hunter = card === vault || card === orbit;
   if (!hunter && card !== snare && card !== volley) return;
