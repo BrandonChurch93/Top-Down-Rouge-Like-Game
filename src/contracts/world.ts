@@ -53,6 +53,7 @@ export interface BossCues {
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
   huntHand?: 'held' | 'interrupt' | undefined;
+  sandPlunge?: 'dig' | 'breach' | undefined;
   platformCrew?: CrewPose | undefined;
   ettinSide?: EttinSide | undefined;
   emptyBanner?: EmptyBanner | undefined;

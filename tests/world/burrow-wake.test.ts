@@ -2,8 +2,47 @@ import { expect, it } from 'vitest';
 import { runner, runnerOwn } from '../../src/sim/boss/runner';
 import { sandPlungeCollapse, SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE } from '../../src/sim/boss/runner-la4';
 import { burrowWakeOf, paintBurrowWake } from '../../src/world/burrow-wake';
-import { at, rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
+import { at, fightOf, rideTo, roleFixture, tick, until } from '../sim/boss/role-helpers';
 import { recorder } from './marks/raster';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import pack from '../../public/assets/la4/pack.json';
+import { bossFixture, enter, rideTo as move, tick as advance, until as wait } from '../sim/boss/helpers';
+
+it('digs, disappears and breaches on the live ring, but takes the open cut when rushed', ({ onTestFinished }) => {
+  const land = pack as unknown as PackJson;
+  hold(land);
+  onTestFinished(() => drop(land));
+  const { level, fight } = fightOf('Runner', false, 4);
+  const f = bossFixture({ level }), thief = enter(f, fight), scene = new SceneModel();
+  const bag = runnerOwn(f.state.boss!);
+  const base = 'field-la4/enemy_la4_gold_thief_on_a_sand_strider';
+  const draw = () => {
+    scene.tick(f.state, f.ctx.takeEvents());
+    const rows = scene.list(f.state, 1);
+    const body = rows.find(r => r.kind === 'enemy' && r.id === thief.id)!;
+    const { sink } = recorder(.02, f.state.clock.tick);
+    let cut = '';
+    sink.picture = key => { if (key.includes('sand_strider')) cut = key; };
+    layItem(body, sink);
+    return [cut, rows.find(r => r.look === 'burrow' || r.look === 'burrowWake')?.look];
+  };
+  const dig = () => wait(f, () => {
+    move(f, at(thief.pos, bag.head + Math.PI, 3));
+    return bag.inter?.name === SAND_PLUNGE_COLLAPSE && bag.inter.part === 'tell';
+  }, 'dig');
+  dig();
+  expect(draw()).toEqual([base + '_tell', 'burrow']);
+  wait(f, () => bag.inter?.name === SAND_PLUNGE_BREACH, 'dive');
+  expect(draw()).toEqual(['', 'burrowWake']);
+  wait(f, () => f.state.hazards.some(h => h.attack === SAND_PLUNGE_BREACH && h.phase === 'live'), 'breach');
+  expect(draw()).toEqual([base + '_strike', undefined]);
+  dig();
+  move(f, thief.pos);
+  advance(f);
+  expect(draw()).toEqual([base + '_open', undefined]);
+});
 
 it('moves from the dig to the locked breach while the buried body stays put, then clears on contact', () => {
   const f = roleFixture(frame => runner(frame, [sandPlungeCollapse()]), 'Runner', false, 4);

@@ -54,7 +54,7 @@ export function travelBendLA4(item: WorldItem, sink: WorldSink, key: string,
   if (item.pose === 'air' || item.flags & FLAG.open || !speed || speed <= 0 ||
       (key !== 'field-la4/'+look && key !== 'field-la4-dread/'+look)) return;
   if (state !== 'rest' && !(state === 'approach' && look === 'enemy_la4_giant_dune_scorpion') &&
-      !(state === 'run' && look === 'enemy_la4_gold_thief_on_a_sand_strider')) return;
+      !((state === 'run' || state === 'gate') && look === 'enemy_la4_gold_thief_on_a_sand_strider')) return;
 
   // The Runner's run has no fixed end. Keep phase on the body's running
   // clock, not the attack window or instantaneous speed (which can jump).
