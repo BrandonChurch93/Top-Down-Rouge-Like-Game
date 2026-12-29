@@ -4,8 +4,9 @@ import { bombardierOwn } from '../sim/boss/bombardier';
 import { FALSE_MOORINGS_KEY } from '../sim/boss/bombardier-la3';
 import type { State } from '../sim/contract/index';
 import { KEGS, kegLobAt } from './effects/kegs';
+import { fuseCard } from './marks/numbers';
 
-type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown' | 'until'> & { readonly kind: string };
 const edge = 0x161312, bronze = 0x996437, brass = 0xe4bc72;
 const glass = 0x405543, gas = 0xb3de4c, glint = 0xf4ffce;
 
@@ -77,8 +78,13 @@ function bladder(s: WorldSink, x: number, y: number, r: number, turn: number): v
 
 // The Dread rack has three paired shelves. Keep the cage planted as each
 // fuse expires; the scene already holds it back until the pole sets it down.
-function cage(s: WorldSink, x: number, y: number, r: number, t: number): void {
-  const spent = Math.min(2, Math.floor(3*t));
+function cage(s: WorldSink, x: number, y: number, r: number, t: number, until?: number): void {
+  // The first-loop hold lengthens the tell, not each rim fuse. Count
+  // back from the same release tick as the cords on the landing ring.
+  const fuse = fuseCard();
+  const spent = fuse && until !== undefined && s.now !== undefined
+    ? Math.max(0, Math.min(2, fuse.count - Math.ceil((until - s.now) / fuse.ticks)))
+    : Math.min(2, Math.floor(3*t));
   s.add('disc', x, y, r*1.1, r*.33, 0, edge, .5);
   s.add('annulus', x, y - 2.32*r, .34*r, .34*r, 0, edge, 1, .46);
   s.add('annulus', x, y - 2.32*r, .29*r, .29*r, 0, brass, 1, .72);
@@ -130,7 +136,7 @@ export function mireBomb(state: State, it: Bomb, sink: WorldSink): boolean {
       break;
     }
     case 'great_barrel':
-      cage(sink, x, y, size*.21, Math.max(0, it.t));
+      cage(sink, x, y, size*.21, Math.max(0, it.t), it.until);
       break;
     case 'great_burst':
     case 'keg_blast': {
