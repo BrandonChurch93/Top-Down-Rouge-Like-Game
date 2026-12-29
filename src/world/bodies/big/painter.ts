@@ -149,10 +149,23 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     }
     const own = ease && under ? alpha * ease.grown : alpha;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
-    const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
-    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
+    // The extended Leech is all stripe and jaw. A side flip alone points it
+    // across a vertical lane, especially on a short final pounce at the rim.
+    const pouncing = body.id === 'enemy_la3_giant_marsh_leech' && at.state === 'strike' && item.run !== undefined;
+    const tall = 1 + pose.squash, rot = pouncing
+      ? item.angle - (item.facing < 0 ? Math.PI : 0) : pose.tilt * item.facing;
+    let x = item.x, y = item.y;
+    if (pouncing) {
+      // Pin the mouth end to the front radius instead of revolving the
+      // feet anchor around the lane (which can put the jaw past the wall).
+      const along = (body.radiusL - (1 - f.ax) * f.wL) * scale * item.facing;
+      const across = (f.ay - .5) * f.hL * scale * tall;
+      x += along * Math.cos(rot) - across * Math.sin(rot);
+      y += along * Math.sin(rot) + across * Math.cos(rot);
+    }
+    sink.picture(`${body.part}/${pose.frame}`, x, y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
-    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, own, edge.ax, edge.ay);
+    if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, x, y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, own, edge.ax, edge.ay);
     // A second layer over the first (BigPose.over): its key and its dark edge, hung on the same feet and moved
     // down the picture's own space, so squashed and leaned about the feet with the key under it.
     const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
@@ -179,7 +192,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         // key before whole, this pose's key at its grown share (the scene's dead item keeps the hit's bit for the
         // flash's own life: src/scenes/level/model.ts, layDead)
         if (ease && under) layShape(sink, frames, body.part, ease.frame, under, (p) => [p.wL * scale * item.facing, p.hL * scale * (1 + ease.squash)], item.x, item.y, ease.tilt * item.facing, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
-        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? own * tint.alpha : own);
+        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], x, y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? own * tint.alpha : own);
         if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }

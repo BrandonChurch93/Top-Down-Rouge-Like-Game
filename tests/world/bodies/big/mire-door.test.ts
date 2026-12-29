@@ -118,7 +118,17 @@ it('the Giant Marsh Leech paints the committed Pounce Chain impact before each t
       if (fight.pose !== 'strike') continue;
       const row = scene.list(state, 0).find(it => it.kind === 'enemy' && it.look === look)!;
       const keys: string[] = [];
-      paint(row, { now: state.clock.tick, add() {}, picture(key) { keys.push(key); } });
+      // A spent hit can retire the hazard before the body finishes travelling.
+      const chain = fight.own.chain as { aim: number }[];
+      const aim = chain[row.run!]!.aim;
+      paint(row, { now: state.clock.tick, add() {}, picture(key, x, y, w, h, rot, _rgb, _alpha, ax, ay) {
+        keys.push(key);
+        if (!key.startsWith('body-la3-giant-marsh-leech/pounce-')) return;
+        expect(Math.sign(w) * Math.cos(rot - aim)).toBeCloseTo(1);
+        const u = (1 - ax!) * w, v = (.5 - ay!) * h;
+        expect(x + u*Math.cos(rot) - v*Math.sin(rot)).toBeCloseTo(row.x + row.size*Math.cos(aim));
+        expect(y + u*Math.sin(rot) + v*Math.cos(rot)).toBeCloseTo(row.y + row.size*Math.sin(aim));
+      } });
       const key = keys.find(k => k.startsWith('body-la3-giant-marsh-leech/pounce-'))!;
       expect(frame(key)).not.toBeNull();
       expect(keys).toContain(key.replace('/', '/edge-'));

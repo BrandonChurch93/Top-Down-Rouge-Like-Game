@@ -5877,6 +5877,10 @@ export class SceneModel {
           if (this.reduceMotion) arch.flags |= FLAG.reduceMotion;
         }
       }
+      if (it.look === 'enemy_la3_giant_marsh_leech' && fight?.enemyId === e.id &&
+          fight.own.attack === 'pounce' && fight.pose === 'strike' && typeof fight.own.aim === 'number') {
+        it.angle = fight.own.aim;
+      }
       if (fight?.stage === 'fight' && fight.enemyId === e.id && it.state === 'beat' &&
           it.look === 'enemy_la3_bloodfen_mosquito_queen') {
         const role = skylordOwn(fight), beat = role.inter;
