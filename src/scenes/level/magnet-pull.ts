@@ -64,7 +64,17 @@ export class MagnetPull {
         stamp('gem', -1-i, x + (gx-x)*share, y + (gy-y)*share).look = gemLook(0);
       }
     }
-    for (const g of this.gems) stamp('gem', g.id, g.pos.x, g.pos.y).look = gemLook(g.tier);
+    for (const g of this.gems) {
+      const item = stamp('gem', g.id, g.pos.x, g.pos.y);
+      item.look = gemLook(g.tier);
+      // A Horn can leave distant gems suspended mid-pull behind a hand.
+      // Only mark the long flight, never loose loot or the victory sweep.
+      const dx = g.pos.x - x, dy = g.pos.y - y;
+      if (state.run.phase === 'live' && Math.hypot(dx, dy) > state.build.derived.pickupRadius) {
+        item.state = 'magnet';
+        item.angle = Math.atan2(dy, dx);
+      }
+    }
     for (const c of this.coins) stamp('coin', c.id, c.pos.x, c.pos.y).look = coinLook(c.gold);
   }
 }
