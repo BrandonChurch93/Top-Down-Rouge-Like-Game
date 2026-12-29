@@ -124,6 +124,7 @@ const FIT_WHOLE = 'contain';
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
 export interface Art extends Pick<LayoutElement, 'wears' | 'starter' | 'stages' | 'marshalCape'> {
+  mapThumbnail?: string;
   fallenArm?: true;
   address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number];
 }

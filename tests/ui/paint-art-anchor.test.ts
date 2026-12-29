@@ -15,8 +15,8 @@
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Art, Item } from '../../src/ui/compose';
-import { itemAddress, ITEM_IDS } from '../../src/ui/item-art';
-import { readRegister } from '../../src/ui/kit-register';
+import { artLaid, itemAddress, ITEM_IDS } from '../../src/ui/item-art';
+import { addressOf, COMMITTED, readRegister } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
 
@@ -68,6 +68,31 @@ describe('the painter draws a picture that fills its box about the spot its item
   };
   /** The picture `artSprite` makes of a file of this size in the box. */
   const made = (file: Size, fills: boolean, anchor?: Spot): number[] => read(fill.artSprite(textureOf(file), BOX, fills, anchor) as Drawn);
+
+  it('shows the resident Blackwood card below the lifting fog until the map ground arrives', () => {
+    const address = 'assets/ui/world-map/ground.land2.webp';
+    const card = addressOf(COMMITTED.parts['picture.LA2']!.file);
+    const preview = textureOf({ width: 494, height: 278 }), terrain = textureOf(FILES[0]![1]);
+    const art = { ...artLaid({ picture: address, anchor: [0, 0] }, 'world_map')!, darken: 0 };
+    const item: Item = { kind: 'rect', rect: BOX, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, art };
+    let arrived = false;
+    const requests: string[] = [];
+    const painter = new paint.ScreenPainter({
+      register: COMMITTED, face: () => paint.STAND_IN_FACE, stamp: () => Number(arrived), ready: Promise.resolve(), faults: () => [],
+      texture: key => key === card ? preview : key === address && arrived ? terrain : undefined,
+      ask: key => { requests.push(key); },
+    });
+    const ground = () => {
+      painter.show({ items: [item], controls: [], scrolls: [] }, null, null);
+      return (painter.root.children[0] as Drawn).texture.source;
+    };
+    try {
+      expect(ground()).toBe(preview.source);
+      expect(requests).toEqual([address]);
+      arrived = true;
+      expect(ground()).toBe(terrain.source);
+    } finally { painter.destroy(); }
+  });
 
   it('keeps the glove on the boar with a padded weapon even on a larger reward page', () => {
     const beast = { width: 522, height: 409 };
