@@ -2,7 +2,13 @@ import type { WorldPainter } from '../contracts/world';
 import type { RunnerOwn } from '../sim/boss/runner';
 import type { LandingOwn } from '../sim/boss/runner-la3';
 import type { State } from '../sim/contract/index';
+import { settingNumber } from '../data/settings';
 import { NEUTRAL } from './marks/numbers';
+
+// The catch centre lies on the raw Hit radius, not the visible edge.
+// Keep the entire tick beyond the paint, inside the same catch circle.
+const tickLength = .45;
+const approach = settingNumber('mark_paint_outset_L') + tickLength / 2 + .04;
 
 interface TickItem {
   look: string; form: string; angle: number;
@@ -28,8 +34,8 @@ export function listCommittedLanding(state: State, add: (id: number, x: number, 
 export const paintCommittedLanding: WorldPainter = (it, sink) => {
   const { x, y, angle, size: r } = it;
   // Extend inward from the rim, leaving the separately painted Hit disk clear.
-  const cx = x + .21 * Math.cos(angle), cy = y + .21 * Math.sin(angle);
-  sink.add('box', cx, cy, .45, .17, angle, NEUTRAL.outer, 1);
+  const cx = x + approach * Math.cos(angle), cy = y + approach * Math.sin(angle);
+  sink.add('box', cx, cy, tickLength, .17, angle, NEUTRAL.outer, 1);
   sink.add('box', cx, cy, .36, .08, angle, NEUTRAL.inner, 1);
   if (it.form !== 'catch') return;
   for (let i = 0; i < 16; i++) {
