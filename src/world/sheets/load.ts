@@ -444,15 +444,15 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
    * loadTextures: a bitmap of the file's Blob, an ImageSource of it with `premultiply-alpha-on-upload`, a
    * Texture of that source), with this pack's own words (linear, the mipmaps asked for, the sheet's `repeat`).
    */
-  const decode = async (i: number, bytes: Blob, kept = false): Promise<Texture> => {
+  const decode = async (i: number, bytes: Blob): Promise<Texture> => {
     const { ImageSource } = await import('pixi.js');
     const pending = createImageBitmap(bytes);
-    // Kept bytes bypass sheetOf's deadline. A late bitmap belongs to
-    // this attempt alone: never unload the retry now occupying slot i.
-    const until = kept ? performance.now() + QUIET_MS : 0;
-    const picture = kept ? await bounded(pending, () => {
+    // Download time does not count against decoding. A late bitmap belongs
+    // to this attempt alone, not the retry now occupying the same slot.
+    const until = performance.now() + QUIET_MS;
+    const picture = await bounded(pending, () => {
       void pending.then(shut, () => {});
-    }, () => until) : await pending;
+    }, () => until);
     const source = new ImageSource({ resource: picture, alphaMode: 'premultiply-alpha-on-upload', scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) });
     source.label = urls[i]!;
     const sheet = new Tex({ source, label: urls[i]! });
@@ -506,9 +506,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // still retry through the normal loader on the first live step.
   const watchStarter = starter && import.meta.env?.LOCAL_PLAY &&
     !onLoopback() && typeof createImageBitmap === 'function';
-  // Later lands warm the browser cache, not a compressed-byte handoff.
-  // Bound the opening floor and selected foes even if that warm stalled.
-  const nextLand = watchStarter && pack !== 'la1' && openFields.some(field => field.pack === pack);
+  const openingLand = watchStarter && openFields.some(field => field.pack === pack);
   const sheetOf = (i: number): Promise<Texture> => {
     const url = urls[i]!;
     const attempt = retries.get(url) ?? 0;
@@ -516,36 +514,27 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const src = attempt ? `${url}?retry=${attempt}` : url;
     const common = watchStarter && pack === 'common' &&
       (group === undefined || (!attempt && group.startsWith('fx-') && first.includes(group)));
-    if (common || (nextLand && (group === undefined || first.includes(group)))) {
+    const retry = (): void => {
+      if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
+    };
+    // Ride can overtake the title warm. Join it before starting a cold
+    // request, but never reuse an interrupted or truncated response.
+    const warm = !attempt && handoff?.get(url);
+    if (warm) {
+      handoff?.delete(url);
+      return warm.then(bytes => {
+        if (!bytes || bytes.size !== sizeOf(i)) {
+          retry();
+          return sheetOf(i);
+        }
+        return decode(i, bytes).catch(error => { retry(); throw error; });
+      });
+    }
+    if (common || (openingLand && (group === undefined || first.includes(group)))) {
       return download(src, answer => {
         if (!answer.ok) throw new Error(`The sheet ${url} did not load (${answer.status}).`);
         return answer.blob();
-      }).then(bytes => {
-        const pending = decode(i, bytes);
-        const until = performance.now() + QUIET_MS;
-        return bounded(pending, () => {
-          void pending.then(sheet => unload(i, sheet), () => {});
-        }, () => until);
-      }).catch(error => {
-        if ((retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
-        throw error;
-      });
-    }
-    const warm = handoff?.get(url);
-    if (warm && !attempt) {
-      handoff?.delete(url);
-      return warm.then((bytes) => {
-        // A failed or incomplete warm gets the ordinary load. Never
-        // wait for another sheet before decoding an answer in hand.
-        if (!bytes || bytes.size !== sizeOf(i)) return sheetOf(i);
-        const pending = decode(i, bytes);
-        return bounded(pending, () => {
-          void pending.then(sheet => unload(i, sheet), () => {});
-        }).catch(error => {
-          if (!retries.has(url)) retries.set(url, 1);
-          throw error;
-        });
-      });
+      }).then(bytes => decode(i, bytes)).catch(error => { retry(); throw error; });
     }
     const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
     let interrupted = false;
@@ -557,7 +546,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     void run.then(sheet => { sources.set(sheet, src); }, () => {
       // A same-size local repair within one second can retain the bad
       // sheet's validator. Retry a failed decode at a fresh URL too.
-      if ((interrupted || import.meta.env?.LOCAL_PLAY) && (retries.get(url) ?? 0) === attempt) retries.set(url, attempt + 1);
+      if (interrupted || import.meta.env?.LOCAL_PLAY) retry();
       if (!letSheet(src) || !interrupted) return;
       void pending.then((sheet) => {
         const picture = sheet.source.resource;
@@ -571,7 +560,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   const bring = async (at: readonly number[], kept: () => boolean, count: Tally | null = null): Promise<boolean> => {
     const got = await Promise.allSettled(at.map((i) => {
       // kept bytes: no file is asked of the net and none is counted (its fetch was, at `keep`)
-      if (fromBytes(i)) return decode(i, packed.get(i)!, true);
+      if (fromBytes(i)) return decode(i, packed.get(i)!);
       const run = sheetOf(i);
       // the same sheet on its way for an asking of before is one file: its counts wait together
       if (!flight.has(i)) flight.set(i, new Map());
