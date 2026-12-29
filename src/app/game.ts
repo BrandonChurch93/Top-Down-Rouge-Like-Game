@@ -3264,7 +3264,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   // Only a new riding contact after Collect can steer the summary's closing step.
   let collectRider: number | null = null;
-  let carriedChestAim: number | null = null;
+  let carriedPromptAim: number | null = null;
   const closingChest = () => core.closeOwed() && ground() === 'hand' && !stopStands();
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
@@ -4068,8 +4068,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (run?.pause && !run.overlay && inPauseMenu()) escapeTouch = { pause: run.pause, ids: new Set() };
       }
       // Keep a held aim, but let the next fresh aim landing replace it.
-      if (usedHit === 'input' && hit.id === 'run.chest.collect' && e.pointerType === 'touch')
-        carriedChestAim = thumbs.aims();
+      if (usedHit === 'input' && e.pointerType === 'touch' &&
+          (hit.id === 'run.chest.collect' || hit.id === 'run.revive.rise'))
+        carriedPromptAim = thumbs.aims();
       // Collect closes on press. Spend its approach and lift, not the last
       // field aim; the first free move can still turn the very next strike.
       if (usedHit === 'input' && hit.id === 'run.chest.collect' && byMouse && chestAim
@@ -4128,20 +4129,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
     }
+    // Replace only the old aim, before Rise reads the new landing.
+    const rising = core.riseOwed() && ground() === 'page' && !stopStands();
+    if (carriedPromptAim !== null && e.pointerType === 'touch' && under === null &&
+        (rising || closingChest() || ground() === 'ride') && p.x >= win.width / 2 &&
+        core.store.setting(SECOND_THUMB) === flagWords()[0]) {
+      if (thumbs.aims() === carriedPromptAim) thumbWire.lifted(carriedPromptAim);
+      carriedPromptAim = null;
+    }
     // Rise can resume combat and fire in the same step.
     // Accept a new aim anchor before that step, never the button contact
     // itself or a replacement for the riding thumb.
     if (e.pointerType === 'touch' && under === null && p.x >= win.width / 2 &&
-        stick.pointer !== null && thumbs.aims() === null && !stopStands() &&
-        core.riseOwed() && ground() === 'page') {
+        rising && thumbs.aims() === null && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
       thumbWire.landed(e.pointerId, p.x, p.y, win.height);
       return;
-    }
-    if (carriedChestAim !== null && e.pointerType === 'touch' && under === null &&
-        (closingChest() || ground() === 'ride') && p.x >= win.width / 2 &&
-        core.store.setting(SECOND_THUMB) === flagWords()[0]) {
-      if (thumbs.aims() === carriedChestAim) thumbWire.lifted(carriedChestAim);
-      carriedChestAim = null;
     }
     // Both thumbs can land after Collect or during the last flight, before the next reading
     // assigns the stick. Keep the original anchors: waiting would start the
@@ -4237,12 +4239,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // even in a margin. The head that gathers face precedes the core's thaw:
   // applying the old inverse even once can latch a false direction (064 §5).
   function moveThumb(e: PointerEvent, p: { x: number; y: number }, r: DOMRect): void {
-    // Dragging a stick onto Collect is not a new field direction. Spend
+    // Dragging a stick onto Collect or Rise is not a field direction. Spend
     // just that contact; a thumb still on its stick keeps its anchor.
-    if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId) &&
-        core.state()?.run.overlay?.kind === 'chest' && controlAt(p, true)?.id === 'run.chest.collect') {
-      thumbWire.lifted(e.pointerId);
-      return;
+    if (e.pointerType === 'touch' && (stick.pointer === e.pointerId || thumbs.aims() === e.pointerId)) {
+      const kind = core.state()?.run.overlay?.kind;
+      if ((kind === 'chest' && controlAt(p, true)?.id === 'run.chest.collect') ||
+          (kind === 'revive' && controlAt(p, true)?.id === 'run.revive.rise')) {
+        thumbWire.lifted(e.pointerId);
+        return;
+      }
     }
     const loading = loadingThumbs.get(e.pointerId);
     if (loading) { loading.at = p; return; }
@@ -4532,7 +4537,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The riding thumb's lift ends the stick and tells a rest, in the event, as it was (src/app/thumb-wire.ts `lifted`).
     if (e.pointerId === collectRider) collectRider = null;
-    if (e.pointerId === carriedChestAim) carriedChestAim = null;
+    if (e.pointerId === carriedPromptAim) carriedPromptAim = null;
     thumbWire.lifted(e.pointerId);
     // A finger that waited for the ride and lifted waits no more (row O1929).
     stick.lifted(e.pointerId);
@@ -4556,7 +4561,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     margin.letGo();
     keys.clear();
     collectRider = null;
-    carriedChestAim = null;
+    carriedPromptAim = null;
     thumbWire.letGo();
     stick.lifted();
     drag = null;
