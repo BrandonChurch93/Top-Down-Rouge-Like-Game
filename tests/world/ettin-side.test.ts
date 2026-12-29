@@ -21,9 +21,9 @@ it('tracks the locked left flank through a broken hold, pending Smash and actual
   rideTo(f, front);
   tick(f);
   expect(own(f).attack).toBe('smash');
-  const draw = () => {
+  const draw = (pos = b.pos) => {
     const strokes: Parameters<WorldSink['add']>[] = [];
-    paintEttinSide({ ...asWorldItem(blankItem()), ...b.pos, look: 'enemy_la5_avalanche_ettin',
+    paintEttinSide({ ...asWorldItem(blankItem()), ...pos, look: 'enemy_la5_avalanche_ettin',
       form: 'boss', facing: -1, ettinSide: ettinSide(fight) }, {
       add: (...args) => strokes.push(args), picture: () => { throw Error('not a body'); },
     });
@@ -56,9 +56,15 @@ it('tracks the locked left flank through a broken hold, pending Smash and actual
   expect(heads()).toBeUndefined();
   rideTo(f, flank);
   const duration = f.ctx.ticks(f.data.number('ettin.blind_hold_s'));
+  const limit = fight.ring!.r - f.data.number('rider_body_radius_L');
+  const edge = at(origin, -Math.PI / 2, limit - (inner + outer) / 2);
   for (let i = 1; i <= duration; i++) {
     tick(f);
     if (i === duration / 2) {
+      const marks = draw(edge);
+      const distances = marks.map(([, x, y]) => Math.hypot(x - origin.x, y - origin.y));
+      expect(Math.max(...distances)).toBeCloseTo(limit, 5);
+      expect(marks.filter(a => a[6] === 0xf8ffff)).toHaveLength(Math.floor(marks.length / 2));
       // Mirrored tell: the blind jaw dips, the helmet rises, and the club stays put.
       const { positions, uvs, indices } = recoilChart(heads()!, -284, 320, 0, .5, 1);
       const shift = (x: number, y: number) => {
@@ -76,8 +82,10 @@ it('tracks the locked left flank through a broken hold, pending Smash and actual
   }
   expect(own(f).attack).toBe('smash');
   expect(ettinSide(fight)?.progress).toBe(1);
+  expect(draw(edge).every(a => a[6] === 0xf8ffff)).toBe(true);
   until(f, () => fight.pose === 'quarrel', 'the actual stagger after Smash recovery');
   expect(fight.open).toBe(true);
+  expect(fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('ettin.quarrel_open_s')));
   expect(draw()).toEqual([]);
   until(f, () => !fight.open, 'quarrel over');
   expect(draw()).toEqual([]);
