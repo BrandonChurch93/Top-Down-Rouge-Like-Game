@@ -11,6 +11,19 @@ import './tools/node20.mjs';
 
 const VIRTUAL = 'virtual:showcase-config';
 
+// Only inline the dedicated, tiny arrow sheet. A future combined atlas
+// should go through the ordinary loader, not inflate the game script.
+function openingArrow() {
+  const { sheets } = JSON.parse(readFileSync(at('public/assets/common/pack.json'), 'utf8')) as {
+    sheets: { group?: string; file: string }[];
+  };
+  const sheet = sheets.find(s => s.group === 'fx-longbow');
+  if (!sheet) return null;
+  const bytes = readFileSync(at('public/assets/common/' + sheet.file));
+  if (bytes.length > 4096) return null;
+  return { sha256: createHash('sha256').update(bytes).digest('hex'), data: bytes.toString('base64') };
+}
+
 // The config is validated when Vite starts (build, dev server and tests alike), and the page gets
 // only the part of it that it needs. A fault stops the start with every fault listed.
 function showcaseConfig(): Plugin {
@@ -57,6 +70,7 @@ function showcaseConfig(): Plugin {
 export default defineConfig({
   // Relative paths: the built site plays from any folder (game-plan/STORES.md, section 4, the first line).
   base: './',
+  define: { __OPENING_ARROW__: JSON.stringify(openingArrow()) },
   plugins: [showcaseConfig(), bootList(), layoutPacking()],
   resolve: { preserveSymlinks: true },
   build: {
