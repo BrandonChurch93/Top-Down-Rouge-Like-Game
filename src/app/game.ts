@@ -4105,6 +4105,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const win = core.window();
+    // The final flight still draws card hits over the aim zone. A fresh
+    // second thumb can start there, but never across a queued hand swap.
+    if (e.pointerType === 'touch' && under?.id.startsWith('card:') && p.x >= win.width / 2
+        && stick.pointer !== null && thumbs.aims() === null && core.ui().handMoment?.name === 'choice'
+        && closingPick() && core.store.setting(SECOND_THUMB) === flagWords()[0]) {
+      thumbWire.landed(e.pointerId, p.x, p.y, win.height);
+      return;
+    }
     // A departing card can still cover the left stick. Once the pick is
     // committed, a fresh ride-zone landing replaces only the old rider.
     if (carriedPickRider !== null && e.pointerType === 'touch' && p.x < win.width / 2 &&
