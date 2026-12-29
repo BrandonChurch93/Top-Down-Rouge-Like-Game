@@ -108,6 +108,7 @@ import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
 import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
+import { pausedAt } from '../../sim/contract/sent';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
@@ -3916,6 +3917,7 @@ export class SceneModel {
       }
       if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
       const it = this.item(OUTRIDER_KIND, id, x, y, size);
+      if (e && !e.gone && pausedAt(e, now)) it.state = 'paused';
       it.look = look;
       it.x2 = fx;
       it.y2 = fy;
