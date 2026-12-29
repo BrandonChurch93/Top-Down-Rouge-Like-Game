@@ -56,6 +56,7 @@ import { GLAMOUR_RULE, glamourMeasures, glamourStage } from '../../sim/enemies/g
 import { firstHit, solidsOf, stopsShot } from '../../sim/contract/index';
 import { settingNumber } from '../../data/settings';
 import { shapeTouchesRider } from '../../sim/rider/geometry';
+import { ofSpentGroup, type WordsOwn } from '../../sim/rider/words';
 import { caughtChainOf, censerImpactOf, chainSnagOf, spentHaulOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
 import { steelTouches } from '../../world/effects/steel-touch';
@@ -5418,6 +5419,10 @@ export class SceneModel {
     for (const h of state.hazards) {
       // The zero-radius site reservation is not another Cinder warning.
       if (h.card === CINDER_FALL && h.effect === 'none' && h.own['rest'] === true) continue;
+      // Both Undertow arcs share one hit. A waiting tip visited before the
+      // hit can survive until the next lord step, but cannot hurt again.
+      if (h.card === 'B4' && h.phase === 'tell' && h.own['piece'] !== undefined &&
+          ofSpentGroup((state.rider.own['words'] as WordsOwn | undefined) ?? {}, h)) continue;
       if (h.phase !== 'spent' && isGround(h, now) && copies?.get(h.ownerId)?.hazard !== h.id) marks.push(h);
     }
     // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
