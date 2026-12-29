@@ -37,6 +37,20 @@ const PARTS = 4;
 const SHARES = Array.from({ length: PARTS + 1 }, (_, i) => i / PARTS);
 /** The parts of a float a product may lose: a tool's tolerance. */
 const EPS = 1e-6;
+
+it('labels the available Back arrow at 99% without changing the meter or adding a control', () => {
+  const file = layoutFile('title', 'first_ride', 'computer');
+  const view = (share: number) => takenView(file, RIDE, share, () => true)!;
+  const label = (f: LayoutFile) => items(f, 'computer').filter(i => i.kind === 'text' && i.text === words('menu.common.back'));
+  const pending = view(.99);
+  expect(label(pending)).toHaveLength(1);
+  expect(items(pending, 'computer').some(i => i.kind === 'text' && i.text === words(WAIT_WORDS, { pct: 99 }))).toBe(true);
+  expect(controls(pending, 'computer')).toEqual(controls(view(.98), 'computer'));
+  expect(label(view(.98))).toHaveLength(0);
+  expect(label(view(1))).toHaveLength(0);
+  const noArrow = { ...file, elements: file.elements.filter(el => el.icon !== 'icon.gear') };
+  expect(label(takenView(noArrow, RIDE, .99, () => true)!)).toHaveLength(0);
+});
 /** Made-up counts of files: a small asking, a larger one that is named later. */
 const [FEW, MANY] = [PARTS, PARTS * PARTS];
 

@@ -12,9 +12,10 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
+import { capRowOf } from '../../../src/sim/contract/index';
 import { fieldNumbersPt } from '../../../src/app/field-numbers';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { DAMAGE_NUMBERS, FLAG, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST } from '../../../src/scenes/level/kinds';
+import { DAMAGE_NUMBERS, FLAG, MOUNT_HALF_LENGTH_L, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
@@ -216,6 +217,24 @@ function noneMeet(seen: Map<number, Seen>, at: string): void {
 
 /** The cases, the same whoever lays the number. */
 function cases(): void {
+  it('keeps a phone sweep readable on both sides of the mounted knight', () => {
+    const b = bed('phoneUpright', 4, FAR);
+    b.state.meta.capRow = capRowOf('phone');
+    const rider = b.state.rider.pos;
+    b.bodies.forEach((body, i) => {
+      body.pos = { x: rider.x + (i - 1.5) * b.wide / 8, y: rider.y + MOUNT_HALF_LENGTH_L };
+      body.prev = { ...body.pos };
+    });
+    b.step([0, 1, 2, 3]);
+    const numbers = b.seen();
+    expect(numbers.size).toBe(4);
+    noneMeet(numbers, 'phone sweep');
+    for (const { body, box } of numbers.values()) {
+      if (body.pos.x < rider.x) expect(box.x1).toBeLessThan(rider.x - MOUNT_HALF_LENGTH_L);
+      else expect(box.x0).toBeGreaterThan(rider.x + MOUNT_HALF_LENGTH_L);
+    }
+  });
+
   it('RED CONTROL: unstacked (the picture before the ruling), two numbers born a tick apart over two near bodies MEET', () => {
     for (const key of WINDOWS) {
       const b = bed(key, 2, FAR, APART_OF_BOX, 0, false);

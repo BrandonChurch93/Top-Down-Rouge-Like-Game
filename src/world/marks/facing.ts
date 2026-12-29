@@ -14,6 +14,7 @@
 // tests/world/marks/facing-blade.test.ts holds the law.
 import type { WorldItem, WorldKind, WorldSink } from '../../contracts/world';
 import { settingNumber, settingWord } from '../../data/settings';
+import { mixRgb } from '../bodies/colour';
 
 /**
  * The look's own: the scene's word for the item (`look`), and how far the pale hair shows about the core, in
@@ -74,10 +75,13 @@ export function bladeNumbers(): Blade {
     halfWideL: settingNumber('facing_blade_clear_half_w_L'),
     halfHighL: settingNumber('facing_blade_clear_half_h_L'),
     core: rgb(settingWord('contact_shadow_rgb')),
-    strength: settingNumber('facing_blade_strength'),
+    // Give the blade two coats in one draw. Frost and spell washes
+    // still pass over it, but less of the bright ground bleeds through.
+    strength: 1 - (1 - settingNumber('facing_blade_strength')) ** 2,
     hairL: settingNumber('facing_blade_hair_L'),
-    hair: rgb(settingWord('facing_blade_hair_rgb')),
-    hairStrength: settingNumber('facing_blade_hair_strength'),
+    // A silver highlight separates the tip from blue-grey ground.
+    hair: mixRgb(rgb(settingWord('facing_blade_hair_rgb')), 0xffffff, .8),
+    hairStrength: 1 - (1 - settingNumber('facing_blade_hair_strength')) ** 2,
   };
   return held;
 }

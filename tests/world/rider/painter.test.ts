@@ -4,6 +4,9 @@ import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../../s
 import { collarShare } from './seated-marks';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
+import { makeFixture, STEER_GRID } from '../../../src/sim/contract/index';
+import { rider } from '../../../src/sim/rider/index';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { FLAG } from '../../../src/world/index';
 import { hitPulseRgb, lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
@@ -52,6 +55,34 @@ const flipPaint = (over: Partial<WorldItem>, now: number): Laid[] => {
 describe('the painter of the knight on the Destrier', () => {
   const plan = riderPlan();
   const hz = stepHz();
+
+  it('keeps one planted stride through a one-tick stop and opposite restart', () => {
+    const { state, ctx } = makeFixture({ modules: { rider } });
+    const scene = new SceneModel();
+    const step = (x: number) => {
+      rider.steer(state, ctx, { type: 'steer', x: x * STEER_GRID, y: 0, tick: state.run.gateTick });
+      state.clock.tick++;
+      rider.move(state, ctx);
+      scene.tick(state, []);
+      const q = scene.list(state, 1).find(v => v.kind === 'rider' && v.speed !== undefined)!;
+      return { ...q };
+    };
+    // Brake into the compressed third gallop cut, not an airborne key.
+    for (let i = 0; i < 32; i++) step(1);
+    step(0); step(0);
+    const before = step(0), stop = step(0), after = step(-1);
+    expect([before.speed! > 0, stop.speed, after.facing]).toEqual([true, 0, -1]);
+    const frames = [before, stop, after].map((q, i) => paint(q, state.clock.tick - 2 + i));
+    const layer = (key: string) => frames.map(row => row.find(l => l.frame === key)!);
+    const seats = layer(KNIGHT + '/knight-greatsword').map(l => l.y);
+    expect(Math.max(...seats) - Math.min(...seats)).toBeCloseTo(0, 9);
+    expect(layer(KNIGHT + '/edge-knight-greatsword').map(l => l.y)).toEqual(seats);
+    expect(frames[1]!.map(l => l.frame)).toEqual(frames[0]!.map(l => l.frame));
+    expect(layer(MOUNT + '/edge-horse-gallop-3').map(l => l.sx)).toEqual([1, 1, -1]);
+    expect(poseAt(stop, state.clock.tick - .5).state).toBe('gallop-3');
+    expect(poseAt(stop, state.clock.tick).state).toMatch(/^halt-/);
+    expect(poseAt({ ...stop, flags: FLAG.reduceMotion }, state.clock.tick - 1).state).toMatch(/^halt-/);
+  });
 
   it('is named once for the pack common, for every look and form of the kind rider, and is safe twice', () => {
     const named: string[] = [];
