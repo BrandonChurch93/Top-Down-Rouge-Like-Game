@@ -205,8 +205,10 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   // Turnback can face back across the lane one tick into the skid.
   // Settle on the planted fists, not a mirrored strike before the new tell.
   if (item.look === 'enemy_la6_iron_juggernaut' && item.card === 'Turnback Ram, elite Telegraphed Charger') return false;
-  // The couched point only leads a live Ram; brake on the planted cut.
-  if (item.look === 'enemy_la8_dawn_lancer' && item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') return false;
+  // The lance and lowered horns only lead a live front. Plant immediately
+  // when scenery cuts the lane, even in the middle of the planned rush.
+  if ((item.look === 'enemy_la8_dawn_lancer' || item.look === 'enemy_la5_glacial_ram') &&
+      item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') return false;
   // Guard falls on the first recovery tick. A held shove would show a
   // raised shield for six ticks in which frontal blows already land in full.
   if (item.card === 'Shield Shove, Heavy Shieldbearer' && (item.look === 'enemy_la5_icebound_huskarl' ||
