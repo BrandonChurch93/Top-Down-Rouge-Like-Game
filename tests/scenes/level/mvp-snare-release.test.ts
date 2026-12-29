@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { settingNumber } from '../../../src/data/index';
 import { buildModules, createSim } from '../../../src/sim/index';
-import { sharedStatus, ticksOf, type Enemy } from '../../../src/sim/contract/index';
+import { sharedStatus, STEER_GRID, ticksOf, type Enemy } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { weaponLines } from '../../../src/world/effects/index';
@@ -28,7 +28,7 @@ it('keeps the sprung iron at the trap through the captured runner’s root, with
       if (!runner && trap?.kind === 'circle') {
         const body = taughtBodies(data, level)[0]!.id;
         runner = base.enemies.spawn(s, c, {
-          body, form: 'regular', pos: { x: trap.x - 1.2, y: trap.y }, hpMult: 1, hp: 100, slot: -1,
+          body, form: 'regular', pos: { x: trap.x - 1.2, y: trap.y + .45 }, hpMult: 1, hp: 100, slot: -1,
         });
       }
       base.enemies.move(s, c);
@@ -39,13 +39,19 @@ it('keeps the sprung iron at the trap through the captured runner’s root, with
     for (let i = 0; i < ticksOf(6) && !check(); i++) step();
     expect(check()).toBe(true);
   };
+  let snaps = 0, hits = 0;
   function step() {
-    const { events } = sim.step([]);
+    const { events } = sim.step([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+    for (const e of events) {
+      if (e.type === 'weaponFired' && e.weapon === SNARE_LOOK && e.beat === 'snap') snaps++;
+      if (e.type === 'enemyHit' && e.id === runner?.id && e.weapon === SNARE_LOOK && e.kind !== 'status') hits++;
+    }
     model.tick(state, events);
   }
   until(() => !!runner);
   const foe = runner!;
   const before = { ...foe.pos };
+  const riderX = state.rider.pos.x;
   const trap = state.shapes!.find(sh => sh.weapon === SNARE_LOOK && sh.phase === 'armed')!;
   if (trap.shape.kind !== 'circle') throw Error('expected an armed circle');
   const picture = () => {
@@ -65,8 +71,16 @@ it('keeps the sprung iron at the trap through the captured runner’s root, with
   };
   const height = pack.frames[SNARE_FRAME].hL;
   expect(picture().pictures).toEqual([[trap.shape.x, trap.shape.y, height]]);
+  expect(hits).toBe(0);
+  const hp = foe.hp;
   until(() => !!foe.shown?.includes('root'));
   const caught = { ...foe.pos };
+  expect(state.rider.pos.x).toBeGreaterThan(riderX);
+  expect(foe.hp).toBeLessThan(hp);
+  expect(foe.shown).toContain('bleed');
+  expect(Math.hypot(caught.x - trap.shape.x, caught.y - trap.shape.y)).toBeLessThanOrEqual(trap.shape.r + foe.hurtRadius);
+  const spark = model.list(state, 1).find(i => i.kind === 'spark' && i.x === caught.x && i.y === caught.y);
+  expect(spark?.angle).toBeCloseTo(Math.atan2(caught.y - trap.shape.y, caught.x - trap.shape.x));
   expect(caught).not.toEqual(before);
   const release = sharedStatus(foe).rootUntil!;
   const sprung = state.clock.tick;
@@ -86,6 +100,7 @@ it('keeps the sprung iron at the trap through the captured runner’s root, with
     step();
   }
   expect(foe.shown).not.toContain('root');
+  expect([snaps, hits]).toEqual([1, 1]);
   expect(picture().pictures).toHaveLength(0);
   expect(foe.pos).not.toEqual(caught);
 });
