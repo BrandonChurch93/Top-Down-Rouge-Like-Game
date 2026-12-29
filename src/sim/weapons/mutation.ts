@@ -394,8 +394,8 @@ function fire(m: M, stage: number, own: JsonObject): void {
     show(f, `piece@${p.until}`, { kind: 'capsule', x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1, r: p.half }, { from: p.born, until: p.until - 1 });
   }
   own['trail'] = pieces as Json;
-  // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage. To undo: a `tickAt` of its own for each piece.
-  const due = every(m, own, 'tickAt', tickS!);
+  // First contact hits before Burn (BLD l.149). One interval per foe across
+  // all patches prevents a turn or a quick re-entry from doubling the tick.
   for (const e of foes(m.state)) {
     const inside = [...pieces].reverse().find((p) => inCapsule(e, p.x0, p.y0, p.x1, p.y1, p.half) && !cutFromSpine(m, p, e));
     const was = e.status['mutFireIn'] === true;
@@ -404,7 +404,9 @@ function fire(m: M, stage: number, own: JsonObject): void {
       continue;
     }
     // For a guard: the trail is a field on the ground, an area hit from the piece's newer end.
-    if (due && m.pw.P > 0) strike(m, 'fire', e, inside.hp / m.pw.P, { from: { x: inside.x1, y: inside.y1 }, area: true });
+    if (m.pw.P > 0 && rearmed(m, e, 'mutFireTick', tickS!)) {
+      strike(m, 'fire', e, inside.hp / m.pw.P, { from: { x: inside.x1, y: inside.y1 }, area: true });
+    }
     // Burn on the first entry, or on an entry after the rearm; standing on the trail does not renew it.
     if (!was) {
       e.status['mutFireIn'] = true;
