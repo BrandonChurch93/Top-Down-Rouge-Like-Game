@@ -42,7 +42,7 @@ it.each([
   };
   const paint = (item: DrawItem) => {
     const rec = recorder();
-    if (land === 2) rec.sink.part = rec.sink.picture;
+    if (land === 2 || land === 8) rec.sink.part = rec.sink.picture;
     const sink = land === 8 ? { ...rec.sink, now: state.clock.tick } : rec.sink;
     expect(layItem(item, sink, undefined, false, state)).toBe(true);
     return rec;
@@ -92,6 +92,15 @@ it.each([
   expect(born.map(o => ({ x: o.x, y: o.y }))).toEqual(expect.arrayContaining(points));
   const height = (o: DrawItem) => {
     const { pictures, parts } = paint(o);
+    if (land === 8) {
+      const wings = pictures.filter(p => p.frame === 'field-la8/enemy_la8_winged_sentinel');
+      expect(wings).toHaveLength(2);
+      expect(wings[0]!.sx).toBe(-wings[1]!.sx);
+      const helm = pictures.find(p => p.frame === 'field-la8/enemy_la8_shattered_idol');
+      expect(helm?.alpha).toBeGreaterThan(0);
+      expect(parts.some(p => p.shape === 'diamond')).toBe(false);
+      return helm!.sy;
+    }
     if (land === 2) {
       const cuts = pictures.filter(p => p.frame === 'field-la2/enemy_la2_bramble_pod_fall');
       expect(cuts).toHaveLength(3);
@@ -134,12 +143,14 @@ it.each([
   if (land === 4 || land === 8) {
     const live = seeds();
     expect(live).toHaveLength(2);
+    if (land === 8) live.forEach(height);
     for (const o of live) expect(glints(o)).toHaveLength(2);
     for (const child of children) enemies.kill(state, ctx, child.id, null);
     model.tick(state, ctx.takeEvents());
     bed.step();
     const falling = seeds();
     expect(falling).toHaveLength(2);
+    if (land === 8) falling.forEach(height);
     for (const o of falling) expect(glints(o)).toHaveLength(0);
     bed.step(ticksOf(1));
     expect(seeds()).toHaveLength(0);
