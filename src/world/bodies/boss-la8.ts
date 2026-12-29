@@ -5,6 +5,27 @@ import { FLAG } from '../sheets/words';
 
 const shotGap = ticksOf(settingNumber('marksman.burst.gap_s'));
 const titan = 'enemy_la8_gold_seam_titan';
+
+/** The charge is spent. Kick gold chips back from the capital, not the
+ * smaller collision body, without extending the crimson contact band. */
+export function titanImpact(item: WorldItem, sink: WorldSink): void {
+  if (item.look !== titan || item.state !== 'wallStun' || !(item.flags & FLAG.open) ||
+      (item.card !== 'B1' && item.card !== 'B4') || item.stateSince === undefined ||
+      sink.now === undefined || item.until === undefined || sink.now >= item.until) return;
+  const t = (sink.now - item.stateSince) / ticksOf(.24);
+  if (t < 0 || t >= 1) return;
+  const reach = settingNumber('enemy_boss_hurt_radius_L');
+  const x = item.x + reach * Math.cos(item.angle), y = item.y + reach * Math.sin(item.angle);
+  const still = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const travel = still ? .35 : 1 - (1 - t) ** 2;
+  for (let i = -3; i <= 3; i++) {
+    const a = item.angle + Math.PI + i * .46;
+    const d = travel * (i % 2 ? .62 : .4);
+    const px = x + d * Math.cos(a), py = y + d * Math.sin(a);
+    sink.add('diamond', px, py, .22, .095, a, 0x221824, 1 - t);
+    sink.add('diamond', px, py, .17, .056, a, i % 2 ? 0xe3a344 : 0xffedc3, 1 - t);
+  }
+}
 const arbiter = 'enemy_la8_arbiter_of_rays';
 const hierarch = 'enemy_la8_hierarch_of_the_host';
 
