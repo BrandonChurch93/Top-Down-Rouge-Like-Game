@@ -2695,7 +2695,9 @@ export class ScreenPainter {
       if (!ITEM_IDS.has(id) || side <= 0) return null;
       const name = nameOf(id);
       const words = name.split(/\s+/);
-      const short = words.length === 1 ? name.slice(0, 2) : words.map(word => word[0]).join('').slice(0, 3);
+      // Both would read SF. Use the weapon noun while their tiles are pending.
+      const short = id === 'spiked_flail' ? 'FL' : id === 'storm_falcons' ? 'FA'
+        : words.length === 1 ? name.slice(0, 2) : words.map(word => word[0]).join('').slice(0, 3);
       const full = width >= Math.max(80, name.length * 6);
       const plate = new Graphics().roundRect(x, y, width, height, side / 8).fill(styles.icon_colors.dark);
       plate.alpha = item.alpha;
