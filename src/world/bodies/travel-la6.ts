@@ -45,8 +45,11 @@ export function travelBendLA6(item: WorldItem, sink: WorldSink, key: string,
     return bend(.029*reach - .018*Math.sin(2*a), -.117*Math.sin(a) + .023*reach, .39, .82);
   }
   if (item.pose || !((item.speed ?? 0) > 0)) return;
+  // Spilled is a moving rest. The hound and loaded saddle also keep
+  // bounding after the gate opens, until the actual escape beat.
+  const riding = look === rider && (state === 'run' || state === 'spilled' || state === 'gate');
   if (state !== 'rest' && !(look === stone && state === 'approach') &&
-      !(look === rider && state === 'run') && !(look === marshal && state === 'back')) return;
+      !riding && !(look === marshal && state === 'back')) return;
 
   // Each twin has its own velocity and age. Neither has an act clock in
   // rest; the Tithe-Rider's run also has no scheduled end.

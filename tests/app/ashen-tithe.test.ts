@@ -6,8 +6,17 @@ import { runnerOwn } from '../../src/sim/boss/runner';
 import { MOLTEN_TRAIL_KEY, moltenTrailOwn } from '../../src/sim/boss/runner-la6';
 import { greedTurn } from '../../src/world/greed-turn';
 import { fightOf } from '../sim/boss/role-helpers';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
+import pack from '../../public/assets/la6/pack.json';
+import { recorder } from '../world/marks/raster';
 
-it('banks cooled Tithe coins once, then leaves no trap at the Runner exit', () => {
+it('banks cooled Tithe coins once, then leaves no trap at the Runner exit', ({ onTestFinished }) => {
+  const scene = new SceneModel(), land = pack as unknown as PackJson;
+  hold(land);
+  onTestFinished(() => drop(land));
+  const painted = new Set<string>();
   const { level, fight } = fightOf('Runner', false, 6);
   const core = makeCore();
   core.rideAt(level);
@@ -16,6 +25,28 @@ it('banks cooled Tithe coins once, then leaves no trap at the Runner exit', () =
   s.clock.wave = ticksOf(row.fights[fight]!.atS) - 1;
   let cool = 0, banked = 0, openings = 0, fallen = 0, escaped = 0, exit = false;
   core.onStep = (state, events) => {
+    scene.tick(state, events);
+    const pose = state.boss?.pose;
+    if (state.boss?.own[MOLTEN_TRAIL_KEY] && pose && ['spilled', 'shied', 'gate'].includes(pose) && !painted.has(pose)) {
+      const rows = scene.list(state, 1);
+      const rider = rows.find(it => it.kind === 'enemy' && it.id === state.boss?.enemyId);
+      if (rider && (pose === 'shied' || rider.speed)) {
+        const { sink } = recorder(.02, state.clock.tick);
+        let cut = '', bend = false;
+        sink.picture = (key, ...args) => {
+          if (key.includes('tithe_rider')) { cut = key; bend = !!args[11]; }
+        };
+        layItem(rider, sink);
+        expect(cut).toBe('field-la6/enemy_la6_ashen_tithe_rider' + (pose === 'shied' ? '_open' : ''));
+        expect(bend, pose).toBe(true);
+        if (pose === 'gate') {
+          const gates = rows.find(it => it.kind === 'arena')!.gates!;
+          expect(gates).toHaveLength(2);
+          expect(gates.filter(g => g.open)).toHaveLength(1);
+        }
+        painted.add(pose);
+      }
+    }
     const beforeCollection = banked;
     for (const e of events) {
       if (e.type === 'checkpoint' && e.why === 'runnerExit') exit = true;
@@ -62,8 +93,11 @@ it('banks cooled Tithe coins once, then leaves no trap at the Runner exit', () =
     if (!core.step()) break;
   }
   expect({ banked, openings }).toEqual({ banked: 5, openings: 1 });
+  expect([...painted]).toEqual(['spilled', 'shied', 'gate']);
   expect({ exit, fallen, escaped }).toEqual({ exit: true, fallen: 1, escaped: 1 });
   expect(s.boss).toBeNull();
+  expect(s.field.gems).toHaveLength(core.data.number('runner.escape_gem_count'));
+  expect(s.field.chests).toHaveLength(0);
   expect(s.hazards.filter(h => h.card === 'R1' && h.phase !== 'spent')).toEqual([]);
   expect(greedTurn(s)).toEqual([]);
   const wave = s.clock.wave;
