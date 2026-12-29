@@ -727,7 +727,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       shut(picture);
     },
     again() {
-      return Promise.all([...closed].map((i) => {
+      return Promise.allSettled([...closed].map((i) => {
         const on = returning.get(i);
         if (on) return on;
         const sheet = slots[i]!;
@@ -736,7 +736,30 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
           if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not load again (${answer.status}).`);
           return answer.blob();
         });
-        const mine: Promise<void> = file.then((bytes) => createImageBitmap(bytes)).then((picture) => {
+        const mine: Promise<void> = file.then(async (bytes) => {
+          // The download has finished, but a decoder interrupted by context
+          // loss may never answer. Retry only that sheet from the same bytes.
+          const pending = createImageBitmap(bytes);
+          const until = performance.now() + QUIET_MS;
+          try {
+            return await bounded(pending, () => {
+              void pending.then(shut, () => {});
+            }, () => until);
+          } catch (error) {
+            if (returning.get(i) !== mine || slots[i] !== sheet) throw error;
+            // Bypass a wedged bitmap decoder. Pixi also accepts an image
+            // element; release it via the same carded/unload path.
+            const image = new Image();
+            const close = () => image.removeAttribute('src');
+            const url = URL.createObjectURL(bytes);
+            try {
+              image.src = url;
+              const deadline = performance.now() + QUIET_MS;
+              await bounded(image.decode(), close, () => deadline);
+              return Object.assign(image, { close });
+            } finally { URL.revokeObjectURL(url); }
+          }
+        }).then((picture) => {
           // parted with, or asked anew, while it came: this picture is no one's
           if (returning.get(i) !== mine || slots[i] !== sheet) { shut(picture); return; }
           returning.delete(i);
@@ -747,7 +770,11 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
         }, (e: unknown) => { if (returning.get(i) === mine) returning.delete(i); throw e; });
         returning.set(i, mine);
         return mine;
-      })).then(() => undefined);
+      })).then(results => {
+        // A fast failure must not send the other sheets to the GPU before
+        // their replacement bitmaps arrive.
+        for (const result of results) if (result.status === 'rejected') throw result.reason;
+      });
     },
   };
 }
