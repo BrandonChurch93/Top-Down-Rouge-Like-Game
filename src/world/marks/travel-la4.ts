@@ -1,7 +1,7 @@
 import type { WorldSink } from '../../contracts/world';
 import type { PictureSink } from '../../scenes/level/table';
 import { frameInfo } from '../sheets/pack';
-import { cutting, cuttingCrop } from './hole';
+import { cuttingCrop } from './hole';
 
 const ink = 0x140f10, bronze = 0xb96520, ivory = 0xffdfaa;
 type TravelSink = WorldSink & Pick<PictureSink, 'part'>;
@@ -22,7 +22,7 @@ function contact(sink: TravelSink, x: number, y: number, angle: number, depth: n
     const lead = .48*depth - (.5 + .12*open)*reach;
     const px = x + lead*c, py = y + lead*s;
     const h = (.82 + .18*open)*reach;
-    if (!cutting(sink, px, py, Math.hypot(reach, h)/2)) {
+    if (!cuttingCrop(sink, px, py, reach/2, h/2, angle)) {
       sink.part(jaws, px, py, reach*art.w/33, (c < 0 ? -h : h)*art.h/34, angle, 0xffffff, 1,
         303.5/art.w, 121/art.h, false, px-reach/2, py-h/2, px+reach/2, py+h/2);
       return;

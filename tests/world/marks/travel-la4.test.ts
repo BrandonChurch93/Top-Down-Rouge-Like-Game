@@ -8,9 +8,52 @@ import { item, recorder } from './raster';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { asWorldItem } from '../../../src/scenes/level/kinds';
 import { skylordOwn } from '../../../src/sim/boss/skylord';
-import { bossFixture, enter, until } from '../../sim/boss/helpers';
-import { fightOf } from '../../sim/boss/role-helpers';
+import { runnerOwn } from '../../../src/sim/boss/runner';
+import { bossFixture, enter, rideTo, until } from '../../sim/boss/helpers';
+import { at, fightOf } from '../../sim/boss/role-helpers';
 import { hazard } from '../../../src/world/marks/paint';
+
+it('keeps the Sand Strider’s complete jaw on a northbound R3 ending at the ring', () => {
+  const where = fightOf('Runner', false, 4);
+  const f = bossFixture({ level: where.level });
+  const body = enter(f, where.fight);
+  const o = runnerOwn(f.state.boss!);
+  until(f, () => {
+    if (o.phase === 'beat') return true;
+    rideTo(f, at(body.pos, o.head + Math.PI, 1.7));
+    return false;
+  }, 'dig');
+  rideTo(f, { x: 0, y: 0 });
+  until(f, () => o.inter?.part === 'recovery', 'breach recovery');
+  // Stage a radial lock. Let the boss compute the shortened charge and its live contact.
+  Object.assign(body.pos, { x: 0, y: -5.5 });
+  Object.assign(body.prev, body.pos);
+  rideTo(f, { x: 0, y: -7 });
+  until(f, () => o.attack === 'gore' && o.phase === 'strike' && f.state.clock.tick === o.until - 1, 'last bite');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const row = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === o.hazards[0] && !i.edges && !i.line)!;
+  const ring = row.paintCut!.ring!, box = row.liveBox!;
+  expect(box.y + box.hy).toBeCloseTo(ring.y - ring.r);
+  const key = 'field-la4/enemy_la4_gold_thief_on_a_sand_strider_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  const pictures: string[] = [];
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, _sx, _sy, rot, _tint, _alpha, _ax, _ay, _add, l, t, r, b) {
+      pictures.push(name);
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px-ring.x, py-ring.y)).toBeLessThan(ring.r);
+        expect(Math.abs(px-box.x)).toBeLessThan(box.w);
+        expect(Math.abs(py-box.y)).toBeLessThan(Math.abs(box.hy));
+      }
+    } };
+  hold(sheet);
+  try { hazard(asWorldItem(row), draw); } finally { drop(sheet); }
+  expect(pictures).toEqual([key]);
+});
 
 it('keeps the Great Roc’s four painted claws inside the ring on the last live Desert Talon Dive tick', () => {
   const where = fightOf('Skylord', false, 4);
