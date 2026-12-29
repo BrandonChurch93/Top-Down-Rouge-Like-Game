@@ -1,4 +1,5 @@
 import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureSink } from '../scenes/level/table';
 import type { Enemy } from '../sim/contract/index';
 import { FLAG } from './sheets/words';
 import { frameInfo } from './sheets/pack';
@@ -42,13 +43,15 @@ export function sandErupt(e: Enemy, alpha: number) {
 }
 
 /** A low wake on the floor, underneath the Erupt warning. No body shadow. */
-export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
+export function paintSandErupt(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'part'>): void {
   if (it.kind !== 'warning' || it.look !== SAND_ERUPT || !(it.size > 0)) return;
   const c = Math.cos(it.angle), s = Math.sin(it.angle);
   const r = it.size, seam = it.t === 1;
   const [dark, mid, light] = soil[it.value] ?? soil[4]!;
   const ripple = 'floor-la4/wind_0', grit = 'floor-la4/grit_2';
   const sand = it.value === 4 && frameInfo(ripple) && frameInfo(grit);
+  const roots = 'field-la2/enemy_la2_root_creeper';
+  const wood = it.value === 2 && sink.part && frameInfo(roots);
   for (let i = seam ? 0 : 3; i >= 0; i--) {
     const scale = r * (1 - i * .19);
     const back = i * .54 * r, side = i % 2 ? .1 * r : 0;
@@ -66,7 +69,17 @@ export function paintSandErupt(it: WorldItem, sink: WorldSink): void {
       // Knotted roots lift the loam at alternate angles.
       sink.add('disc', x, y, a, b, tilt, dark, .9);
       sink.add('disc', x, y - .07 * scale, a * .76, b * .88, tilt, mid, 1);
-      sink.add('box', x, y - .12 * scale, a * .32, b * 1.44, tilt, light, .9);
+      if (wood && sink.part && wood.w === 192 && wood.h === 131) {
+        // Only the trailing root fan, never the claws, eyes or beak.
+        // The cut end tucks into the ridge. Stop heaving at the lock.
+        const pulse = seam || it.flags & FLAG.reduceMotion ? 0 :
+          Math.sin((sink.now ?? 0) * .36 - i * 1.5);
+        const unit = scale * (.022 + .003 * pulse);
+        const turn = seam ? it.angle + .91 : tilt + .14 * pulse;
+        sink.part(roots, x, y, wood.w * unit, (i % 2 ? -1 : 1) * wood.h * unit,
+          turn, 0xffedc4, 1 - .15 * i, 39 / wood.w, 82 / wood.h, false,
+          x - 39 * unit, y - 45 * unit, x + 18 * unit, y + 45 * unit);
+      } else sink.add('box', x, y - .12 * scale, a * .32, b * 1.44, tilt, light, .9);
     } else if (it.value === 5) {
       // Shards buckle across the moving trace, then settle along the locked fissure.
       const angle = seam ? it.angle : tilt + Math.PI / 2;
