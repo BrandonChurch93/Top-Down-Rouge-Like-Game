@@ -76,7 +76,9 @@ it('takes the first free move after Enter on Rise Again with A held', () => ride
 it('takes the first free mouse move after Collect on the closing tick with A held', () => ride('collect'));
 it('takes the first free mouse move after keyboard Collect without a click', () => ride('claim'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim') {
+it('lifts the painted Hold icon and lowers it on cancel without moving the target', () => ride('tool'));
+
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -124,13 +126,44 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim') {
+    if (bare === 'collect' || bare === 'claim' || bare === 'tool') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
+      if (bare === 'tool') {
+        const { xpNeed } = await import('../../src/sim/cards/xp');
+        s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
+        const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
+        for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
+        const target = button()!.hit;
+        const height = () => {
+          const icon = sink.rendered!.items.find(i => i.kind === 'rect' && i.piece?.part === 'icon.tool.hold');
+          if (icon?.kind !== 'rect' || !icon.alpha) throw Error('Missing Hold icon');
+          return icon.rect.y;
+        };
+        const toggle = () => {
+          for (const kind of ['move', 'down', 'up'] as const) {
+            pointer(kind, cx(target), cy(target)); frame();
+          }
+          return Array.from({ length: 15 }, () => { frame(); return height(); });
+        };
+        const base = height(), up = toggle();
+        expect(c.ui().handMode).toBe('hold');
+        expect(button()!.hit).toEqual(target);
+        expect(new Set(up).size).toBeGreaterThan(2);
+        expect(up.at(-1)!).toBeLessThan(base);
+        const down = toggle();
+        expect(c.ui().handMode).toBe('pick');
+        expect(new Set(down).size).toBeGreaterThan(2);
+        expect(down.at(-1)).toBe(base);
+        c.setDeviceReduceMotion(true);
+        expect(c.options().reduceMotion).toBe(true);
+        expect(new Set([...toggle(), ...toggle()])).toEqual(new Set([base]));
+        return;
+      }
       key('KeyA'); frame();
       expect(s.rider.steer.x).toBeLessThan(0);
       s.field.chests.push({ id: 1, pos: { ...s.rider.pos }, source: 'elite', baseGold: 60, opened: false, touched: false });
