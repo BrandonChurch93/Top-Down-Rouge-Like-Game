@@ -35,7 +35,7 @@
 // is the land's own S2, the role's kit, not this signature's, and the role builds it (skylord.ts, `drop.roll`).
 import { PI, atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
-import type { BossFight, Enemy, Json, Shape, State, Vec } from '../contract/index';
+import type { BossFight, Enemy, Json, Shape, SimData, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, tellSeconds, toFirstWall, unitOf } from './role';
@@ -68,6 +68,10 @@ export type DowndraftOwn = {
 
 export function downdraftOwn(fight: BossFight): DowndraftOwn {
   return signOwn<DowndraftOwn>(fight, BUCK_THE_DOWNDRAFT_KEY);
+}
+
+function outsideCry(data: SimData, body: Enemy, rider: Vec): boolean {
+  return hypot(rider.x - body.pos.x, rider.y - body.pos.y) > skylordKit(data, LAND).call.radiusL;
 }
 
 /**
@@ -188,6 +192,9 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         own.shown = aim !== null;
         own.turn = aim ? aim.turn : 0;
         if (!aim) return wingbeats(body, [], null, gustS);
+        // The cone is visible now. The next rider step can cross the old
+        // ring before beatTick runs, so remember this approach immediately.
+        own.outside = outsideCry(ctx.data, body, state.rider.pos);
         const chest = aim.chest;
         const face = his + aim.turn;
         own.x = chest.x;
@@ -221,7 +228,7 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         const own = downdraftOwn(fight);
         if (own.bucked || !own.shown) return null;
         const rider = state.rider.pos;
-        if (hypot(rider.x - body.pos.x, rider.y - body.pos.y) > skylordKit(ctx.data, LAND).call.radiusL) own.outside = true;
+        if (!own.outside) own.outside = outsideCry(ctx.data, body, rider);
         if (!own.outside) return null;
         const dx = rider.x - own.x;
         const dy = rider.y - own.y;

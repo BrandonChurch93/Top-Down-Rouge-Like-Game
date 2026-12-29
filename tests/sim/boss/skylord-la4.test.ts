@@ -378,7 +378,7 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     }
   });
 
-  it('a downdraft after one with no cone is shown again', () => {
+  it('counts a rider outside on the first visible tick even after a takeoff with no cone', () => {
     const r = roc();
     const ring = r.f.fight.ring!;
     r.f.body.pos.x = ring.x;
@@ -386,9 +386,12 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL * (1 + NEAR)));
     hem(r);
     expect(r.beat(r.afterCry())!.marks).toHaveLength(0);
+    expect(downdraftOwn(r.f.fight).outside).toBe(false);
     r.f.state.field.solids = [];
     expect(r.beat(r.afterCry())!.marks).toHaveLength(1);
-    expect(downdraftOwn(r.f.fight)).toMatchObject({ shown: true, outside: false, bucked: false });
+    expect(downdraftOwn(r.f.fight)).toMatchObject({ shown: true, outside: true, bucked: false });
+    // The next rider step crosses the old ring before the first beatTick.
+    rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL * (1 - NEAR)));
     expect(r.tick(now(r))).toBeNull();
     ridesUp(r, 0);
     expect(r.tick(now(r))).not.toBeNull();
