@@ -1,8 +1,9 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import type { FrameBook } from './index';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number, angle: number,
-  ax: number, ay: number, tint?: number, alpha?: number) => void;
+  ax: number, ay: number, tint?: number, alpha?: number, halfWidth?: number, halfHeight?: number) => void;
 
 // Centres of the haunch and breast on the trimmed ride-mounts paintings.
 // The hide mark can be a tail root or the fold of a wing, not a plate seat.
@@ -58,7 +59,7 @@ const cuts = [
   { w: 105, h: 58, front: 87, row: 25 },
 ] as const;
 
-export function earnedSteel(_sink: WorldSink, frames: FrameBook, part: string, key: string,
+export function earnedSteel(sink: WorldSink & Pick<PictureSink, 'part'>, frames: FrameBook, part: string, key: string,
   rank: number, _marks: readonly number[], stamp: Stamp): boolean {
   const cut = cuts[rank - 1];
   const fit = seats[part];
@@ -66,9 +67,22 @@ export function earnedSteel(_sink: WorldSink, frames: FrameBook, part: string, k
   const first = key.startsWith('gallop') ? 0 : key.startsWith('halt') ? 6 : 8;
   const [hip, flank, chest, breast] = fit.poses[first + Number(key.at(-1)) - 1]!;
   const name = 'mount-destrier/steel-' + rank + '-horse-gallop-1';
-  if (!frames(name) || !frames(part + '/' + key)) return false;
+  const plate = frames(name);
+  if (!plate || !frames(part + '/' + key)) return false;
   const dx = chest - hip, dy = breast - flank;
   const span = Math.hypot(dx, dy) / 69;
+  // MU9-1: the bear has a continuous mail skirt below the stirrup.
+  // Overlap two scallops of MU5-3's riveted cantle hem under the plates,
+  // following the saddle line even when the bear stands up.
+  if (part === 'ride-mount_war_bear' && rank === 3 && sink.part &&
+      'w' in plate && plate.w === 105 && 'h' in plate && plate.h === 58) {
+    const drop = 13 / (69 * span);
+    for (const t of [.38, .62]) {
+      stamp(name, hip + dx * t - dy * drop, flank + dy * t + dx * drop,
+        105 * span, 58 * .86, Math.atan2(dy, dx), 20 / 105, 47 / 58,
+        0xffffff, 1, 12 * span, 11 * .86);
+    }
+  }
   stamp(name, chest, breast, cut.w * span, cut.h * fit.depth, Math.atan2(dy, dx),
     cut.front / cut.w, cut.row / cut.h);
   return true;
