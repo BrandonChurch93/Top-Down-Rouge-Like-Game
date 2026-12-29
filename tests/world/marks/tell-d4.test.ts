@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
+import { cutSink, keepOf } from '../../../src/world/marks/hole';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
 import { cryptStrike } from '../../../src/world/marks/strike-crypt';
@@ -9,7 +13,7 @@ import { enter, lordFixture, tick } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { reader, recorder, sidesOf } from './raster';
 
-it('D4 fills inward at the locked rider and closes only on the first live tick', () => {
+it('D4 fills inward at the locked rider and closes only on the first live tick', ({ onTestFinished }) => {
   const f = lordFixture({ land: 4 });
   enter(f);
   toTell(f, 'D4', () => inRange(f));
@@ -22,6 +26,36 @@ it('D4 fills inward at the locked rider and closes only on the first live tick',
   const card = cardOf(item);
   if (card.kind !== 'round') throw Error('expected the Sarcophagus Mouth disk');
   const { x, y, r } = card;
+  const key = 'props-la4/small';
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const frame = pack.frames[key]!;
+  const sheet = { ...pack, frames: { [key]: frame } };
+  const painted = recorder();
+  const columns: number[] = [];
+  const out: typeof painted.sink & Pick<PictureSink, 'part'> = { ...painted.sink,
+    part(name, cx, point, sx, sy, rot, tint, alpha, ax, ay, _add, x0, y0, x1, y1) {
+      expect([name, rot, tint, alpha]).toEqual([key, 0, 0xffffff, 1]);
+      expect([x0, x1].map(u => Math.round(frame.w * (ax! + (u-cx)/sx)))).toEqual([14, 86]);
+      expect([y0, y1].map(v => Math.abs(Math.round(frame.h * (ay! + (v-point)/sy)))).sort((a,b) => a-b)).toEqual([0, 84]);
+      const side = Math.sign(sy);
+      expect(Math.sign(point-y)).toBe(side);
+      const edge = painted.parts.at(-1)!;
+      expect(edge).toMatchObject({ shape: 'tri', x: cx, colour: n.palette.bright });
+      expect((point-edge.y)*side).toBeGreaterThan(-edge.sx/2);
+      expect(((side > 0 ? y1 : y0)-edge.y)*side).toBeLessThan(edge.sx/2);
+      for (const u of [x0, x1]) for (const v of [y0, y1]) expect(Math.hypot(u-x, v-y)).toBeLessThan(r);
+      columns.push(cx);
+    },
+  };
+  jawTell(item, card, out, n, w);
+  expect(columns).toEqual([]);
+  painted.parts.length = 0;
+  hold(sheet);
+  onTestFinished(() => drop(sheet));
+  jawTell(item, card, cutSink(out, keepOf([[1, 0, x]]), .001), n, w);
+  expect(columns).toHaveLength(2);
+  expect(columns.every(u => u < x)).toBe(true);
+  painted.parts.length = columns.length = 0;
   const steps = new Set<number>();
   let gap = Infinity, first = 0, front = 1;
   while (item.form === 'tell') {
@@ -29,6 +63,9 @@ it('D4 fills inward at the locked rider and closes only on the first live tick',
     const { sink, parts } = recorder();
     expect(jawTell(item, card, sink, n, w)).toBe(true);
     const teeth = parts.filter(p => p.shape === 'tri');
+    expect(jawTell(item, card, out, n, w)).toBe(true);
+    expect(columns.splice(0)).toEqual(teeth.filter(p => p.colour === n.palette.bright).map(p => p.x));
+    expect(painted.parts.splice(0)).toEqual(parts);
     const corners = teeth.flatMap(p => sidesOf(p).sides);
     expect(Math.max(...corners.map(p => Math.hypot(p.ax - x, p.ay - y)))).toBeLessThan(r);
     const fill = parts.find(p => p.shape === 'annulus' && p.colour === n.palette.core)!;
@@ -51,6 +88,8 @@ it('D4 fills inward at the locked rider and closes only on the first live tick',
   expect(first - gap).toBeGreaterThan(.35 * r);
   expect(steps.size).toBe(3);
   expect(item.form).toBe('live');
+  expect(jawTell(item, card, out, n, w)).toBe(false);
+  expect(columns).toHaveLength(0);
   const live = recorder(0, f.state.clock.tick);
   expect(jawTell(item, card, live.sink, n, w)).toBe(false);
   expect(live.parts).toHaveLength(0);
