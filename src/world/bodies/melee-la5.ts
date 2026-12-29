@@ -69,18 +69,22 @@ function hamstring(beat: number, drive: PictureBend, w: number, h: number, rot: 
 // EN18-1 standing cut: the blade trails down-left from the fist at
 // (70,80). Split through the clear strip between the arm and the coat,
 // then behind the rear boot. Draw right-to-left so the sword passes over it.
-function giantHook(item: WorldItem, now: number, w: number, h: number, rot: number): PictureBend | undefined {
+function standingHook(item: WorldItem, now: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, stateSince, until } = item;
-  if (item.card !== 'Giant Hook, inherited giant Swarmer move' || item.deadAt !== undefined ||
+  const regular = item.form === 'regular';
+  if (item.card !== (regular ? hook.heading : 'Giant Hook, inherited giant Swarmer move') || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
       stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
   const t = (now - stateSince) / (until - stateSince);
   const aim = Math.atan2(Math.sin(item.angle - rot), Math.sign(w) * Math.cos(item.angle - rot));
-  const impact = .28 + .68 * aim - Math.atan2(67, -68);
+  // The regular stroke is narrower. Centre the sweep on the locked
+  // bearing using the actual stretched tip-to-fist vector of this cut.
+  const impact = regular ? aim - .24 - Math.atan2(64*h/157, -65*Math.abs(w)/192)
+    : .28 + .68 * aim - Math.atan2(67, -68);
   let turn: number;
   if (state === 'tell') turn = .85 * ease(t / .72);
   else if (state === 'strike') turn = impact + .48 * ease(t);
-  else if (state === 'recovery') turn = (impact + .48) * (1 - ease(t / .72));
+  else if (state === (regular ? 'recover' : 'recovery')) turn = (impact + .48) * (1 - ease(t / .72));
   else return;
   const c = Math.cos(turn), s = Math.sin(turn);
   const rows = [[157, 60], [112, 64], [92, 85], [80, 85], [72, 89], [57, 98], [53, 99], [53, 99], [0, 99]] as const;
@@ -124,9 +128,10 @@ export function meleeBendLA5(item: WorldItem, sink: WorldSink, key: string,
   if (item.look === 'enemy_la5_giant_snow_stalker' && item.form === 'giant' &&
       key === 'field-la5/enemy_la5_snow_stalker' && sink.now !== undefined && w && h)
     return stalkerSpring(item, sink.now, w, h, rot);
-  if (item.look === 'enemy_la5_giant_frost_draugr' && item.form === 'giant' &&
-      key === 'field-la5/enemy_la5_frost_draugr' && sink.now !== undefined && w && h)
-    return giantHook(item, sink.now, w, h, rot);
+  if (key === 'field-la5/enemy_la5_frost_draugr' && sink.now !== undefined && w && h &&
+      ((item.look === 'enemy_la5_giant_frost_draugr' && item.form === 'giant') ||
+       (item.look === 'enemy_la5_frost_draugr' && item.form === 'regular')))
+    return standingHook(item, sink.now, w, h, rot);
   const wolf = item.look === 'enemy_la5_snow_stalker';
   if (!wolf && item.look !== 'enemy_la5_frost_draugr') return;
   const move = wolf ? cut : hook;
