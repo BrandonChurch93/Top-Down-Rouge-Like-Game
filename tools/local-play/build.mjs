@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { playerPlans } from './player-plans.mjs';
 import { playerFirstRun } from './player-first-run.mjs';
+import { playerRecords } from './player-records.mjs';
 import { layoutScript } from '../../pipeline/art/boot-list.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
@@ -151,7 +152,7 @@ await build({
   envDir: false,
   define: { 'import.meta.env.LOCAL_PLAY': 'true' },
   build: { outDir: site, emptyOutDir: false, copyPublicDir: false, sourcemap: false },
-  plugins: [playerPlans(), playerFirstRun(), {
+  plugins: [playerPlans(), playerFirstRun(), playerRecords(), {
     name: 'local-play-cue-notes',
     enforce: 'pre',
     transform(code, id) {
