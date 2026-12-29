@@ -161,7 +161,36 @@ export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: nu
     // then let the fall cut carry the dropped starter instead of a second ball.
     if (item.flailRider?.state === 'down' && (sink.sinceEnd === undefined || sink.sinceEnd >= riderPlan().flashTicks)) return;
     const ball = book(`${FLAIL_PART}/ball`), chain = book(`${FLAIL_PART}/chain`);
-    if (!ball || !chain) return;
+    if (!ball || !chain) {
+      // Both halves stream together. The rider has no inner chain yet,
+      // so bridge the entire span with the base pack's short metal links.
+      if (!book('fx-chime/chime') || !book('fx-knife/knife')) return;
+      const carry = item.flailRider && book('rider/knight-spiked_flail');
+      const grip = item.flailRider && carry && flailHand(item.flailRider, sink, carry);
+      const x = grip?.x ?? item.x2, y = grip?.y ?? item.y2;
+      const dx = item.x - x, dy = item.y - y, turn = Math.atan2(dy, dx);
+      const r = item.size, span = Math.hypot(dx, dy) - .7 * r;
+      const n = Math.ceil(span / (.75 * r));
+      if (n > 0) {
+        const step = span / n, ux = Math.cos(turn), uy = Math.sin(turn);
+        sink.add('box', x + ux * span / 2, y + uy * span / 2, span, .18 * r, turn, 0x211e21, 1);
+        for (let i = 0; i < n; i++) {
+          const d = (i + .5) * step;
+          sink.picture('fx-chime/chime', x + ux*d, y + uy*d, step, (i % 2 ? .24 : .34)*r,
+            turn, 0xd9edff, 1, .5, .5, false);
+        }
+      }
+      // Bury the hilts under the iron, leaving only the steel tips on
+      // the rim of the live hit circle. No substitute orbit or light.
+      for (let i = 0; i < 10; i++) {
+        const a = turn + (i + .5) * TURN / 10;
+        sink.picture('fx-knife/knife', item.x, item.y, 1.04*r, .46*r, a, WHITE, 1, 0, .5, false);
+      }
+      sink.add('disc', item.x, item.y, .8*r, .8*r, 0, 0x211e21, 1);
+      sink.add('disc', item.x - .06*r, item.y - .08*r, .66*r, .66*r, 0, 0x55535a, 1);
+      sink.add('disc', item.x - .22*r, item.y - .29*r, .33*r, .29*r, 0, 0x93949a, 1);
+      return;
+    }
     const { brightness } = settings(sink);
     const k = item.size / ballRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
