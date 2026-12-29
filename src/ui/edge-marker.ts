@@ -153,9 +153,9 @@ const overlap = (a: SafeRect, b: SafeRect): boolean => a.left < b.right && b.lef
  * window's height (src/ui/hud-top.ts): while a bar shows, the marker at the top border stands below the bar
  * (the lead's ruling of Dec 2, 8:57 PM MT: "the app's own knowledge; the rules read only the row").
  */
-export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout, barShare?: number): LayoutElement | null {
+export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout, barShare?: number, bodyId?: number): LayoutElement | null {
   if (state.boss === null || !bossStands(state)) return null;
-  const body = enemyById(state, state.boss.enemyId);
+  const body = enemyById(state, bodyId ?? state.boss.enemyId);
   if (body === undefined || body.gone) return null;
   const view = state.view;
   const safe = bossSafe(view, barShare);
