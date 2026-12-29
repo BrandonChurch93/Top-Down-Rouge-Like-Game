@@ -45,7 +45,7 @@ const orbit = [
  * top half; on the strike the jaws and tucked feet end about .27h above
  * the bottom. Bend the picture alone, never the drifting ground shadow. */
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
-  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look !== cut || item.deadAt !== undefined ||
       item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving)) return;
   // Once committed, the Dive clock sets touchdown, not targetability.
@@ -59,6 +59,27 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   function bend(bank: number, lift: number, from: number): PictureBend {
     const shear = bank * Math.sign(w) * h;
     return { from: from*h, to: -.86*h, dx: shear*Math.cos(rot), dy: shear*Math.sin(rot) - lift*h };
+  }
+  // EN19-4: the strike's two tucked talons stop at (61,78) and
+  // (95,79), not the canvas baseline. Open them on the way down and
+  // plant both on the shadow even as the wing bank changes above them.
+  function land(pose: PictureBend, plant: number): PictureBend {
+    if (!plant) return pose;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const xs = [0, 33, 61, 95, 122, 152, 192];
+    const points = [0, 27, 59, 78, 108].flatMap(row => xs.map(x => {
+      const foot = x === 61 || x === 95;
+      const py = row === 78 && x === 95 ? 79 : row;
+      const u = x/192, v = py/108;
+      const spread = foot ? (x === 61 ? -7 : 9) : 0;
+      const weight = row <= 27 ? 0 : row === 59 ? .57 : 1;
+      const reach = foot ? 1 : x === 122 ? .62 : x === 33 ? .23 : 0;
+      const dx = spread*w/192;
+      const floor = (item.y-y-((u-.5)*w+dx)*s)/c;
+      const drop = floor/h + 1 - (x === 95 ? 79 : 78)/108;
+      return { u, v, du: plant*weight*spread/192, dv: plant*weight*reach*drop };
+    }));
+    return { ...pose, pins: { columns: xs.length, points } };
   }
   if (item.state === undefined && !item.card && (key === base || key === base + '_stride')) {
     if (item.form !== 'regular' && item.form !== 'elite' && item.form !== 'event' && item.form !== 'helper') return;
@@ -88,17 +109,18 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
     const age = Math.max(0, span - (end - now));
     if (age < descent) {
       const drop = (age / descent) ** 2;
-      return bend(.12 + .075*drop, .43*(1-drop), 1.02);
+      return land(bend(.12 + .075*drop, .43*(1-drop), 1.02), ease(2*age/descent-1));
     }
     const sweep = ease((age - descent) / (span - descent));
-    return bend(.09 - .17*sweep, -.16 + .06*sweep, -.29);
+    return land(bend(.09 - .17*sweep, -.16 + .06*sweep, -.29), 1);
   }
   // The field holds the strike cut briefly even for an interrupted dive.
   // Recovery means no more descent, whether or not the disk ever went live.
   if (item.state === 'recover' && (key === base || key === base + '_strike')) {
     const p = clamp(1 - (end - now) / ticksOf(behaviourAttackNumber(dive, 'recovery_s')));
     const spread = ease(3*p - 1), launch = ease(3*p - 2);
-    return bend(-.08*(1-launch), -.10 + .20*spread + .19*launch, -.29 + .85*launch);
+    const rise = bend(-.08*(1-launch), -.10 + .20*spread + .19*launch, -.29 + .85*launch);
+    return key === base ? rise : land(rise, 1-ease(6*p));
   }
   return;
 }
