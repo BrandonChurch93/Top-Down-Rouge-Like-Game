@@ -1,0 +1,62 @@
+import '../ui/fit/limit-loop';
+import { expect, it, vi } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { CONFIRM } from '../../src/ui/binders/buy_confirm';
+import { START } from '../../src/ui/binders/land_view';
+import { tileControl as starterTile } from '../../src/ui/binders/loadout';
+import { LEVEL_SELECT, STORE } from '../../src/ui/binders/main_menu';
+import { BUY, itemOf, tileControl } from '../../src/ui/binders/store';
+import { ENTER } from '../../src/ui/binders/world_map';
+import { composed, SEED, windowOf } from './helpers';
+import { faultyDoor } from './save/kit';
+
+it('returns from Retry to the owned Store weapon and equips it once in Loadout', async () => {
+  const disk = new Map<string, string>();
+  const door = faultyDoor(memoryDoor(disk));
+  const saves = createSaves({ door });
+  await saves.open();
+  const weapon = 'knight_lance', tile = tileControl(weapon);
+  const price = itemOf(weapon)!.price!;
+  await saves.changeAccount(a => { a.rides = 1; a.gold = price * 2; });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  const focus = new Focus();
+  const controls = () => composed(core).controls;
+  const current = () => focus.on(core.screen(), controls());
+  const enter = () => takeIntent(core, focus, controls(), { kind: 'confirm' });
+  const go = (id: string) => {
+    for (let i = 0; i < controls().length && current() !== id; i++) {
+      takeIntent(core, focus, controls(), { kind: 'focus', step: 1, tab: true });
+    }
+    expect(current()).toBe(id);
+    enter();
+  };
+  core.act('menu.title.main_menu');
+  go(STORE);
+  go(tile);
+  expect(core.screen().id).toBe('buy_confirm');
+  door.failWrites = true;
+  go(CONFIRM);
+  await vi.waitFor(() => expect(saves.status()).toBe('cannotSave'));
+  expect(current()).toBe('menu.save.retry');
+  door.failWrites = false;
+  enter();
+  await vi.waitFor(() => expect(saves.status()).toBe('saved'));
+  expect(current()).toBe(tile);
+  expect(core.view()).toMatchObject({ picked: weapon, owned: [weapon], gold: price });
+  expect(controls().some(c => c.enabled && c.id === BUY)).toBe(false);
+  for (const id of ['back', LEVEL_SELECT, ENTER, START]) core.act(id);
+  expect(core.screen().id).toBe('loadout');
+  expect(core.view()).not.toMatchObject({ starter: weapon });
+  const starter = starterTile('starter', weapon);
+  go(starter);
+  expect(current()).toBe(starter);
+  expect(core.view()).toMatchObject({ starter: weapon, gold: price });
+  await vi.waitFor(() => expect(saves.status()).toBe('saved'));
+  const reopened = createSaves({ door: memoryDoor(disk) });
+  await reopened.open();
+  expect(reopened.account().loadout?.starter).toBe(weapon);
+  expect(reopened.account().unlocks.weapons).toEqual([weapon]);
+  expect(reopened.account().gold).toBe(price);
+});
