@@ -6751,6 +6751,12 @@ export class SceneModel {
       layUpTo(m.level !== 0, m.y);
       this.effect(m.fx, flashNow, a, rx, ry);
     };
+    // Against the Mire bridge's upper wall, the Destrier hides the
+    // Bog Drowned's raised hook and the rider flash hides its release.
+    const mireRail = this.landCode === 'LA3' && bounds?.x0 === null && bounds.y0 !== null &&
+      ry - bounds.y0 <= this.riderR * 2 && state.meta.start.loadout.mount === 'mount_destrier';
+    const mireHook = (b: DrawItem, dy: number) => mireRail && b.look === 'enemy_la3_bog_drowned' &&
+      b.form === 'regular' && dy < 0 && Math.hypot(b.x - rx, b.y - ry) <= this.riderR * 3;
     let rearContact: DrawItem | undefined;
     for (const e of bodies) {
       // When the outline disappears, the regular's body is the only
@@ -7315,7 +7321,8 @@ export class SceneModel {
         if (act.card === 'Hook, Swarmer' &&
             ((look === 'enemy_la1_boar_raider' && state.meta.start.loadout.mount === 'mount_destrier' &&
               y >= ry && act.dir.y < 0) ||
-             (look === 'enemy_la3_bog_drowned' && state.meta.start.loadout.mount === 'mount_war_wolf'))) {
+             (look === 'enemy_la3_bog_drowned' && state.meta.start.loadout.mount === 'mount_war_wolf') ||
+             mireHook(sw, act.dir.y))) {
           this.out.pop();
           winders.push(sw);
         }
@@ -7718,10 +7725,11 @@ export class SceneModel {
         }
         // No floor mark warns of a regular Hook. Keep the loaded blade
         // readable over the mount, never the whole attacker or its shadow.
-        if (((r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte') ||
+        const behindMount = ((r.mountId === 'mount_ninth' && b.look === 'enemy_la8_marble_acolyte') ||
              (r.mountId === 'mount_destrier' && b.look === 'enemy_la1_boar_raider')) &&
+            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size;
+        if ((behindMount || mireHook(b, b.windY)) &&
             b.form === 'regular' && b.card === 'Hook, Swarmer' && b.state === 'tell' &&
-            b.y <= ry && b.y >= ry - r.size2 - r.size && Math.abs(b.x - rx) <= r.size2 + r.size &&
             !(b.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
           const part = this.item('enemy', b.id, b.x, b.y, b.size);
           Object.assign(part, b, { windPart: true });
