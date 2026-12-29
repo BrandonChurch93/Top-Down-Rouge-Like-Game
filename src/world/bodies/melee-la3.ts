@@ -1,15 +1,46 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
 
+// EN14-1 standing cut: pivot the iron beyond the front glove (110,88).
+// The crook at (174,74) sits much lower than on the separate strike cut.
+function giantHook(item: WorldItem, p: number, w: number, h: number, rot: number): PictureBend {
+  const load = Math.min(1, p*1.5), settle = (1-p)**2;
+  const local = Math.atan2(Math.sin(item.angle-rot), Math.sign(w)*Math.cos(item.angle-rot));
+  const aim = Math.max(-1.12, Math.min(1.12, local));
+  const rest = Math.atan2(14*h/190, 64*Math.abs(w)/192);
+  const tell = item.state === 'tell', strike = item.state === 'strike';
+  const turn = tell ? (rest + aim - .48)*load
+    : strike ? rest + aim + .8*(p-.5) : (rest + aim + .4)*settle;
+  const c = Math.cos(turn), s = Math.sin(turn);
+  // Split above the shaft in clear air. The crown, shackle and planted
+  // greaves stay off its hinge while both hands follow the shoulder pull.
+  const points = [];
+  for (const y of [0, 66, 70, 74, 88, 106, 126, 164, 190]) {
+    for (const x of [0, 110, 132, 174, 192]) {
+      const iron = x > 110 && y >= 70 && y <= 106;
+      const u = iron ? (x-110)*Math.abs(w)/192 : 0, v = iron ? (y-88)*h/190 : 0;
+      points.push({ u: x/192, v: y/190, du: ((c-1)*u-s*v)/Math.abs(w), dv: (s*u+(c-1)*v)/h });
+    }
+  }
+  const reach = h*(tell ? -.12*load : strike ? .08 + .08*Math.sin(Math.PI*p) : .08*settle);
+  return { from: -26*h/190, to: -84*h/190, dx: reach*Math.cos(item.angle),
+    dy: reach*Math.sin(item.angle) + h*(tell ? -.055*load : strike ? .08*p : .08*settle),
+    pins: { columns: 5, points } };
+}
+
 export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const hook = item.card === 'Hook, Swarmer';
   const reinforcement = item.form === 'helper' || item.form === 'event';
-  if ((!hook && item.card !== 'Cut-in, Pack Flanker') || (item.form !== 'regular' && !reinforcement) ||
-    item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
+  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const span = item.until - item.stateSince, t = sink.now - item.stateSince;
   if (t < 0 || t >= span) return;
+  if (item.form === 'giant' && item.look === 'enemy_la3_giant_bog_drowned' &&
+      item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la3/enemy_la3_bog_drowned' &&
+      (item.state === 'tell' || item.state === 'strike' || item.state === 'recovery') && w && h > 0)
+    return giantHook(item, t/span, w, h, rot);
+  if ((!hook && item.card !== 'Cut-in, Pack Flanker') || (item.form !== 'regular' && !reinforcement)) return;
   const cut = hook ? '/enemy_la3_bog_drowned' : '/enemy_la3_marsh_leech';
   // A regular Cut-in has no painted lane. Keep its jaw load and release
   // on the standing EN14-2 cut while the action sheets stream.
