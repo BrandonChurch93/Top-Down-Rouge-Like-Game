@@ -4,7 +4,7 @@ import { settingNumber } from '../../data/index';
 import { paintNumbers } from '../marks/numbers';
 import type { QuarrelFacts } from './shots';
 
-// Bare-Wing Volley is a whole live lane (not once, so not a scene shot).
+// Bare-Wing Volley keeps the full flight in its mark, not its swept hitbox.
 // Slab Shard is a whole once capsule: interpolating it afresh every tick
 // would replay the entire flight. Use the live interval once in both cases.
 export function bossLane(h: Hazard, now: number, alpha: number) {
@@ -12,7 +12,8 @@ export function bossLane(h: Hazard, now: number, alpha: number) {
   const by = h.attack === 'Bare-Wing Volley' ? 'enemy_la2_hollowmoon_owl'
     : h.attack === 'Slab Shard' ? 'enemy_la6_ember_wyrm' : null;
   if (!by || h.mouth || h.flown !== undefined) return null;
-  const { x0, y0, x1, y1, r } = h.shape;
+  const { x0, y0, x1, y1, r } = h.attack === 'Bare-Wing Volley' && h.mark?.kind === 'boltLine'
+    && h.mark.shape.kind === 'capsule' ? h.mark.shape : h.shape;
   const dx = x1 - x0, dy = y1 - y0;
   const len = Math.hypot(dx, dy);
   if (!(len > 0)) return null;

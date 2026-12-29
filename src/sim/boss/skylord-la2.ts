@@ -122,6 +122,7 @@ export function bareWingVolley(): Signature<SkylordSeams> {
             if (reach <= body.radius) return null;
             marks.push({
               class: 'Hit',
+              once: true,
               shape: {
                 kind: 'capsule',
                 x0: body.pos.x + u.x * body.radius + 0, y0: body.pos.y + u.y * body.radius + 0,
@@ -154,6 +155,21 @@ export function bareWingVolley(): Signature<SkylordSeams> {
        */
       beatTick(state, ctx, fight, body, now) {
         if (now.name !== BARE_WING_VOLLEY) return null;
+        // Preserve the six locked lines for paint, but hurt only along the
+        // segment each feather crosses this tick, not all the way to the wall.
+        if (now.phase === 'strike') {
+          for (const h of state.hazards) {
+            if (h.ownerId !== body.id || h.attack !== now.name || h.phase !== 'live' || h.shape.kind !== 'capsule') continue;
+            if (state.clock.tick === h.liveAt) h.mark = { kind: 'boltLine', shape: h.shape, from: now.began };
+            if (h.mark?.kind !== 'boltLine' || h.mark.shape.kind !== 'capsule') continue;
+            const { x0, y0, x1, y1, r } = h.mark.shape;
+            const span = h.endAt - h.liveAt;
+            const t = state.clock.tick - h.liveAt;
+            const dx = (x1 - x0) / span, dy = (y1 - y0) / span;
+            h.shape = { kind: 'capsule', r, x0: x0 + dx * t, y0: y0 + dy * t,
+              x1: x0 + dx * (t + 1), y1: y0 + dy * (t + 1) };
+          }
+        }
         const own = volleyOwn(fight);
         if (now.phase === 'strike' && own.stripped === 0) {
           own.stripped = sideOf(body, own.face, state.rider.pos);
