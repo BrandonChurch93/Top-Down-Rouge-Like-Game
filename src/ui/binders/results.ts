@@ -1653,6 +1653,23 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // The run's weapons fill the rows, the most damage first.
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  // The six sample rows cover weapon slots, not the whole damage ledger.
+  // Repeat the last unhighlighted row before layRing measures the scroll area.
+  if (dealt.length > rows.length) {
+    const last = rows[rows.length - 1], previous = rows[rows.length - 2];
+    if (last?.box && previous?.box) {
+      const holder = [...each(elements)].find(el => kids(el).includes(last));
+      const pitch = last.box[Y]! - previous.box[Y]!;
+      const count = rows.length;
+      for (let i = count; holder && i < dealt.length; i++) {
+        const extra = structuredClone(last);
+        extra.box![Y] = last.box[Y]! + (i - count + 1) * pitch;
+        for (const part of each([extra])) part.name += ' ' + i;
+        kids(holder).push(extra);
+        rows.push(extra);
+      }
+    }
+  }
   // A file whose rows hold no picture and no damage a second (a defeat inside a ring) takes them of the form;
   // one whose rows hold them is laid by the same rule, about its own form.
   const ring = ringParts(rows, dealt.length, like, own);
