@@ -192,7 +192,8 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       quiver.push([d.round, e.id]);
     }
     d.taken.push(e.id);
-    hit(f, e, d.damage, { local: d.share, gain: d.gain, from, arrowWay });
+    // A Falcon can still land after its slot became Eagles. Big Hits reads the launch form.
+    hit(f, e, d.damage, { local: d.share, gain: d.gain, from, arrowWay, castForm: d.form });
     struck.push(e);
   }
   if (first && d.bolt > 0) {
@@ -206,7 +207,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       // The bolt falls straight down at its centre and flashes outward
       // around it. It still has no ground origin for a guard.
       const dx = e.pos.x - d.x, dy = e.pos.y - d.y;
-      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null,
+      hit(f, e, d.damage, { local: d.share * d.bolt, gain: d.gain, from: null, castForm: d.form,
         arrowWay: dx || dy ? atan2(dy, dx) : PI / 2 });
       if (!struck.includes(e)) struck.push(e);
     }
