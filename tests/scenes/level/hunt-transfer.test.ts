@@ -8,6 +8,85 @@ import { recorder } from './run';
 import { EAGLE_FRAME, FALCON_FRAME } from '../../../src/world/effects/falcons';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 
+it('steers the same Hunt shafts onto the nearest survivor when their marked prey falls in flight', () => {
+  const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
+  const start = firstRideStart();
+  const sim = createSim({ ...start, firstRun: false, poolUnlocks: [birds],
+    loadout: { ...start.loadout, starter: bow } }, 1, 'computer', buildModules());
+  const { state, ctx, data } = sim;
+  const { cards, enemies, chests } = ctx.modules;
+  for (const id of [bow, birds]) {
+    for (let i = Number(id === bow); i < data.number('rank_cap'); i++) cards.grant(state, ctx, id);
+  }
+  const scene = new SceneModel();
+  const step = (inputs: Parameters<typeof sim.step>[0] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events;
+  };
+  const spawn = (x: number, y: number) => {
+    const foe = enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+      pos: { x, y }, hpMult: 1, hp: 1000, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    foe.stunUntil = ctx.ticks(5);
+    return foe;
+  };
+  const prey = spawn(5, 0);
+  const both = () => [bow, birds].every(w => state.shapes.some(s => s.weapon === w && s.flight));
+  for (let n = 0; n < data.stepHz && !both(); n++) step();
+  chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step();
+  expect(both()).toBe(true);
+  for (let n = 0; n < ctx.ticks(5); n++) {
+    const chest = state.run.overlay;
+    if (chest?.kind !== 'chest') throw Error('expected fusion chest');
+    if (state.run.gateTick < chest.inputFrom) step();
+    else if (chest.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (chest.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: hunt }]);
+    else { step([{ type: 'prompt', prompt: 'chestCollect' }]); break; }
+  }
+  const marked = () => state.shapes.some(s => s.weapon === hunt && s.what === 'mark');
+  for (let i = 0; i < ctx.ticks(3) && !marked(); i++) step();
+  expect(marked()).toBe(true);
+  for (let n = 0; n < data.stepHz; n++) {
+    if (step().some(e => e.type === 'weaponFired' && e.weapon === hunt && e.beat === 'volley')) break;
+  }
+  const shafts = () => scene.list(state, 1).filter(q => q.look === hunt && q.shape === 'capsule' && q.endAt === undefined);
+  const ids = shafts().map(q => q.id);
+  expect(ids).toHaveLength(data.number('f_wildhunt_arrows'));
+  expect(shafts().every(q => q.y2 === q.y)).toBe(true);
+  const ride = () => step([{ type: 'steer', x: 0, y: -1000 }]);
+  ride();
+  const next = spawn(4, 1.1);
+  spawn(-3.75, -1.2); // Nearer the retreating rider, farther from the arrows.
+  expect(enemies.damage(state, ctx, { enemyId: prey.id, amount: prey.hp, weapon: null, crit: false }).killed).toBe(true);
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const paint = weaponLines(key => frames[key]).find(line => line.look === hunt)!.painter;
+  const turn = data.number('f_wildhunt_turn_deg_s') * Math.PI / 180 / data.stepHz;
+  let angle = 0;
+  for (let i = 0; i < ctx.ticks(.5); i++) {
+    const events = ride();
+    expect(marked()).toBe(false);
+    const arrows = shafts();
+    expect(arrows.map(q => q.id)).toEqual(ids);
+    const rec = recorder();
+    for (const arrow of arrows) paint(arrow, { ...rec.sink, now: state.clock.tick + 1 });
+    const art = rec.pictures.filter(p => p.frame === HUNT_ARROW);
+    expect(art).toHaveLength(ids.length);
+    for (const p of art) {
+      expect(p.rot).toBeGreaterThan(0);
+      expect(Math.abs(p.rot - angle)).toBeLessThanOrEqual(turn + 1e-6);
+    }
+    angle = art[0]!.rot;
+    const hits = events.filter(e => e.type === 'enemyHit' && e.weapon === hunt && e.arrowWay !== undefined);
+    if (!hits.length) continue;
+    expect(hits).toMatchObject(ids.map(() => ({ id: next.id, arrowWay: expect.closeTo(angle, 5) })));
+    expect(state.rider.pos.y).toBeLessThan(0);
+    return;
+  }
+  throw Error('no Hunt contact');
+});
+
 it.each(['the_wild_hunt', 'evolved_storm_eagles'])('paints one returning bird per perch when Collect takes a moving-target dive into %s', choice => {
   const bow = 'longbow', birds = 'storm_falcons', hunt = 'the_wild_hunt';
   const start = firstRideStart();
