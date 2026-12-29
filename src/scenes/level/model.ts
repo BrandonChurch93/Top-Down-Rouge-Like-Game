@@ -77,7 +77,7 @@ import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
 import type { BoltPath } from './bolt-paths';
 import { GateLeavers } from './gate-leaving';
-import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, lineEndOf, printedOf } from './footprint';
+import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, lineEndOf, printedOf, stampedeFootprint } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
 import { RALLY_LOOK, RALLY_ROUND, isRallyOutline, rallyShapeOf } from './rally-outline';
@@ -5445,7 +5445,7 @@ export class SceneModel {
         continue;
       }
       const from = this.out.length;
-      const it = this.hazard(h, now, a, false, state.enemies);
+      const it = this.hazard(stampedeFootprint(h, state), now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
       // B3's delayed chunks outlast the stomp. Only accepted rings get ice.
       if (fight?.own['breaker.la5'] && h.ownerId === fight.enemyId && h.owner === 'boss' &&

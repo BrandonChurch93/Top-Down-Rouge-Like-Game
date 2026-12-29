@@ -8,6 +8,7 @@
 import { cos, sin } from '../core/math';
 import { proseNumber, settingNumber } from '../data/index';
 import { drawnHeightL } from '../scenes/level/bodies';
+import { stampedeFootprint } from '../scenes/level/footprint';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
 import { bossStands } from './bind';
@@ -286,7 +287,8 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
     if (h.phase !== 'tell') continue;
     const event = h.own['event'];
     if (event === 'stampede' && (h.shape.kind === 'capsule' || h.shape.kind === 'box')) {
-      const [from, to] = laneEnds(h.shape, num(h, 'dir'));
+      const lane = stampedeFootprint(h, state).shape;
+      const [from, to] = laneEnds(lane.kind === 'box' ? lane : h.shape, num(h, 'dir'));
       const pin = entryOf(safe, from, to);
       if (pin !== null) add(pin);
     } else if (event === 'ring' && h.shape.kind === 'ring') {
