@@ -44,6 +44,13 @@ interface Stone extends JsonObject {
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
 const flies = (s: Stone): boolean => s.back < 0;
 
+// Only Wyrd Stones carry Shock (BALANCE-weapons, weapon 13). That bit is
+// already saved at release, including for stones in pre-evolution saves.
+function launchFire(f: Fire, s: Stone): Fire {
+  const form = s.shock ? 'evolved' : 'base';
+  return f.slot.form === form ? f : { ...f, sourceForm: form, evolved: s.shock };
+}
+
 /** The fan's half-angle for a count of stones, in degrees: the list holds one for each count the rows have. */
 function half(count: number): number {
   const fan = nums('w_runestones_fan_deg');
@@ -87,8 +94,8 @@ function loose(f: Fire, stones: Stone[]): void {
     // stone whose returns are being drawn is not counted and is not removed.
     while (stones.filter(flies).length >= num('w_runestones_max_alive')) {
       // The beat `end` (game-plan/SOUND.md l.314, "or when a 13th would be thrown"): the oldest stone in flight goes.
-      beat(f, 'end', stones.find(flies)!, false);
-      stones.splice(stones.findIndex(flies), 1);
+      const oldest = stones.splice(stones.findIndex(flies), 1)[0]!;
+      beat(launchFire(f, oldest), 'end', oldest, false);
     }
     const a = facing + LEFT * deg * DEG;
     stones.push({
@@ -370,17 +377,18 @@ function tick(f: Fire): void {
   const kept: Stone[] = [];
   const ended: Stone[] = [];
   for (const s of stones) {
-    if (!fly(f, s, quiver)) ended.push(s);
+    const launch = launchFire(f, s);
+    if (!fly(launch, s, quiver)) ended.push(s);
     else {
       // For the scene (contract 3, W1): a stone in flight; one whose returns are being drawn has no place.
       // WeaponShape.sinceTurn, on every tick the stone is listed: the straight way from its last turn to its place.
-      if (flies(s)) show(f, `stone${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius }, { from: s.born, until: s.until - 1, flight: true, sinceTurn: hypot(s.x - s.tx, s.y - s.ty) });
+      if (flies(s)) show(launch, `stone${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius }, { from: s.born, until: s.until - 1, flight: true, sinceTurn: hypot(s.x - s.tx, s.y - s.ty) });
       kept.push(s);
     }
   }
   // The beat `end` (game-plan/SOUND.md l.314, "A stone vanishes after its last hit, after 3.0 s"); `last` is
   // true on the one after which no stone of this weapon is left (contract 3, V8).
-  ended.forEach((s, i) => beat(f, 'end', s, kept.length === 0 && i === ended.length - 1));
+  ended.forEach((s, i) => beat(launchFire(f, s), 'end', s, kept.length === 0 && i === ended.length - 1));
   f.own['stones'] = kept as Json;
   f.own['quiver'] = quiver;
 }
