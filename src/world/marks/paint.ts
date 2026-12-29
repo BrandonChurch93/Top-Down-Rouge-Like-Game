@@ -2040,7 +2040,7 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
     return;
   }
   dangerOf(it, sink);
-  if (it.state === 'cinderBurst') paintCinderHusk(it, sink);
+  if (it.state === 'cinderBurst' || it.state === 'cinderCore') paintCinderHusk(it, sink);
 }
 
 /**

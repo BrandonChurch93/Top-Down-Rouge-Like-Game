@@ -97,6 +97,21 @@ export function paintCinderHusk(it: WorldItem, sink: WorldSink): boolean {
     sink.add('disc', x, y - r * .35, r * .105, r * .28, 0, HOT, 1);
     return true;
   }
+  if (it.kind === 'hazard' && it.state === 'cinderCore' && it.form === 'tell') {
+    // Split shell, not a second target. These are the same fragments
+    // that fly apart on impact, gathered around the exposed ember.
+    const r = .275 * (still ? 1 : .7 + .3 * it.t);
+    sink.add('disc', x, y, r, r * .88, 0, INK, 1);
+    sink.add('disc', x, y, r * .8, r * .7, 0, FIRE, 1);
+    sink.add('disc', x, y, r * .48, r * .42, 0, HOT, 1);
+    for (let j = 0; j < 6; j++) {
+      const a = j * Math.PI / 3 + .2;
+      const px = x + r * Math.cos(a), py = y + r * .88 * Math.sin(a);
+      sink.add('diamond', px, py, r * .72, r * .52, a, INK, 1);
+      sink.add('diamond', px, py, r * .45, r * .29, a, COAL, 1);
+    }
+    return false;
+  }
   if (it.kind !== 'hazard' || it.state !== 'cinderBurst' || it.form !== 'live' ||
       it.liveAt === undefined || it.endAt === undefined) return false;
   const now = sink.now ?? it.liveAt;
