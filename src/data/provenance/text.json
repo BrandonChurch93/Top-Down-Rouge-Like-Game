@@ -12972,6 +12972,15 @@
     ],
     "status": "PROPOSAL"
   },
+  "run.result.purse": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Current wallet below the Victory award",
+    "line": 23,
+    "pick": "PICK: returning from Upgrades shows the current wallet (I4).",
+    "section": ["pipeline/words.picks.tsv"],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.result.retry": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",

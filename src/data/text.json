@@ -2961,6 +2961,7 @@
     "run.result.look_won": "Look won: {look}",
     "run.result.main_menu": "MAIN MENU",
     "run.result.mount_won": "Mount won: {mount}",
+    "run.result.purse": "Purse: {amount} gold",
     "run.result.retry": "RETRY",
     "run.result.survival_bonus": "{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}",
     "run.result.time": "TIME",

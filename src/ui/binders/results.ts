@@ -1651,6 +1651,12 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   }
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
+  // Upgrades can spend the award while this Victory remains open, even across a reload.
+  const purse = (ui as RunUiFacts).victoryPurse;
+  if (purse !== undefined) for (const note of byKey(elements, 'run.result.banked')) {
+    note.text_key = 'run.result.purse';
+    note.vars = { amount: count(purse) };
+  }
   // The run's weapons fill the rows, the most damage first.
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   // The six sample rows cover weapon slots, not the whole damage ledger.

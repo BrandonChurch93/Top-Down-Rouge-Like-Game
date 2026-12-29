@@ -4673,6 +4673,8 @@ export function createCore(options: CoreOptions): Core {
       // What the first defeat's gold can buy (`firstBuy`): told as the save stands at the asking, and no key where it is not.
       const buys = firstBuy();
       if (buys !== null) facts.firstBuy = buys; else delete facts.firstBuy;
+      if (saves && settledUi === ui && sim?.state.run.end?.route === CLEAR) facts.victoryPurse = saves.account().gold;
+      else delete facts.victoryPurse;
       return ui;
     },
     fading,
