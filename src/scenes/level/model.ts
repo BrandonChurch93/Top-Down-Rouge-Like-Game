@@ -1034,6 +1034,7 @@ export class SceneModel {
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
   private listNow = 0;
+  private facingMarkAngle = 0;
   /** The breath's items of the picture being listed (kinds.ts, BREATH_FROM_THE_MUZZLE): each takes the muzzle's point once the knight's item stands. */
   private readonly breaths: DrawItem[] = [];
   private readonly sweepLights: DrawItem[] = [];
@@ -5459,12 +5460,14 @@ export class SceneModel {
     // player's Health bar under mount, turned off, takes the mark too, nor a pack that holds no health mark):
     // those two do NOT take it. They say whether there is a bar at all, not where; and rule 7 has the mark
     // "always" point where the forward weapons strike. To undo: `this.mountBarOn &&` before the rule's call.
+    this.facingMarkAngle = 0;
     if (FACING_MARK && !this.mountBarHidden(state)) {
       const facingPainter = lookFor('warning', FACING_MARK_LOOK, '');
       if (facingPainter !== null && facingPainter !== lookFor('warning', '', '')) {
         const it = this.item('warning', FACING_MARK_ID, rx, ry, this.riderR);
         it.look = FACING_MARK_LOOK;
         it.angle = aimAngle(state);
+        this.facingMarkAngle = it.angle;
         it.flags = 0;
       }
     }
@@ -9964,7 +9967,7 @@ export class SceneModel {
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
-    it.angle = fx.angle;
+    it.angle = fx.kind === 'ring' && fx.look === 'heal' && fx.value > 0 ? this.facingMarkAngle : fx.angle;
     if (fx.contactR) {
       // Keep the feet as the depth sort point. Put the glint on the near
       // shoulder, with less vertical travel on the foreshortened chest.
