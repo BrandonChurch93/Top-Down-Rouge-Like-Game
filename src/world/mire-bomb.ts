@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
 import { bombardierOwn } from '../sim/boss/bombardier';
 import { FALSE_MOORINGS_KEY } from '../sim/boss/bombardier-la3';
@@ -8,6 +8,31 @@ import { KEGS, kegLobAt } from './effects/kegs';
 type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
 const edge = 0x161312, bronze = 0x996437, brass = 0xe4bc72;
 const glass = 0x405543, gas = 0xb3de4c, glint = 0xf4ffce;
+
+// Both 196 x 320 opening cuts carry the rack above the shoulder. The
+// pressure goes up from the lids; no new danger mark under the Ferryman.
+export function paintRackVent(s: WorldSink, progress: number, quiet: boolean,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const t = quiet ? (progress < .25 ? .32 : 1) : Math.min(1, progress * 4);
+  for (const side of [-1, 1]) {
+    const dx = (side * 12 - 8) * w / 196, dy = (side * 5 - 257) * h / 320;
+    const u = x + (bend?.dx ?? 0) + dx*Math.cos(rot) - dy*Math.sin(rot);
+    const v = y + (bend?.dy ?? 0) + dx*Math.sin(rot) + dy*Math.cos(rot);
+    const a = rot + Math.sign(w)*.36;
+    s.add('disc', u, v, h*.031, h*.014, a, edge, 1);
+    if (t === 1) continue;
+    const lift = h*(.025 + .09*t);
+    s.add('box', u + lift*Math.sin(a), v - lift*Math.cos(a), h*.055, h*.013, a + side*t, brass, 1-t);
+    s.add('disc', u, v, h*.024, h*.009, a, glint, 1-t);
+    for (let i = 0; i < 3; i++) {
+      const px = u + side*w*(.01 + .06*t)*i;
+      const py = v - h*(.02 + i*.034 + .12*t);
+      const r = h*(.016 + .008*i + .015*t);
+      s.add('disc', px, py, r, r, 0, glass, 1-t);
+      s.add('disc', px, py, r*.8, r*.8, 0, gas, 1-t);
+    }
+  }
+}
 
 // The Ferryman's rack: round shoulders, a brass foot, a short neck and
 // a loose lid. The gas stays at one level; the landing mark owns all timing.

@@ -30,6 +30,7 @@ import { HOST_SQUARE, hostBreak, hostSquare } from '../../world/host-square';
 import { pinShadowOf } from '../../world/pin-shadow';
 import { platformPose } from '../../world/platform-crew';
 import { SPORE_BUD, sporeBuds } from '../../world/spore-buds';
+import { FALSE_MOORINGS_KEY, mooringsOwn } from '../../sim/boss/bombardier-la3';
 import { wolfCount } from '../../world/wolf-count';
 import { forgePose } from './forge-roles';
 import { FLAG, type DrawItem } from './kinds';
@@ -139,6 +140,15 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   it.cutLoose = cutLooseOf(state, e.id, alpha);
   it.groove = fusedGrooveState(fight, e.id, now);
   if (it.look === 'enemy_la2_briar_huntmistress') it.thornTie = thornTie(fight, now);
+  if (it.look === 'enemy_la3_marsh_gas_ferryman' && fight.open && fight.own[FALSE_MOORINGS_KEY]) {
+    const role = bombardierOwn(fight);
+    // A vented pocket stays in the fight forever. Only the replacement
+    // stand is its payoff, never a later self-blast or loop opening.
+    if (role.inter?.part === 'stand' && role.inter.instead && role.inter.next !== 'blasted' &&
+        mooringsOwn(fight).pockets.some(p => p.by === 'trench' && p.state === 'vented')) {
+      it.rackVent = progress(now + alpha, role);
+    }
+  }
   it.arbiterAngles = arbiterAngles(fight, now);
   const breath = frostBreathStage(fight, e.id);
   if (breath) {

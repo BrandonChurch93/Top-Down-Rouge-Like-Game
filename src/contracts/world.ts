@@ -62,6 +62,8 @@ export interface BossCues {
   cutLoose?: CutLoosePose | undefined;
   groove?: 'glow' | 'flare' | 'fused' | undefined;
   thornTie?: { x: number; y: number } | undefined;
+  /** Fraction of the Ferryman's trench-earned opening, absent on self-blasts. */
+  rackVent?: number | undefined;
   arbiterAngles?: number | undefined;
   /** The one-hit cap has cleared both pairs before First Light's strike ends. */
   firstLightSpent?: true | undefined;

@@ -7,6 +7,7 @@ import { gustLA4 } from '../marks/gust-la4';
 import { mothDust } from './dive-la7';
 import { mothSearchEyes } from './vulnerable-la7';
 import { paintArbiterAngles } from '../arbiter-angles';
+import { paintRackVent } from '../mire-bomb';
 import { paintBloomSeam } from '../backdraft-bloom';
 import { bowThread } from '../thorn-string';
 import { unburdened } from '../chain-snag';
@@ -699,6 +700,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   if (counting && item.huntHand === 'interrupt' && key.endsWith('_tell')) paintHuntHand(sink, x, y, w, h, rot);
   if (!dead && !figure) {
     if (item.backdraftBloom === 'seam' && key.endsWith('_open')) paintBloomSeam(item, sink, x, y, w, h, rot, bend);
+    if (item.rackVent !== undefined && key.endsWith('_open'))
+      paintRackVent(sink, item.rackVent, quiet, x, y, w, h, rot, bend);
     if (item.look === 'enemy_la7_deaths_head_moth') mothSearchEyes(item, sink, key, x, y, w, h, rot, bend);
     if (item.state === 'wallStun') titanImpact(item, sink);
     // The field painter admits enemy_laN_* only. Use its signed width so the

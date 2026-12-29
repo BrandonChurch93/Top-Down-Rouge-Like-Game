@@ -1,4 +1,9 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { bossBodyCues } from '../../src/scenes/level/boss-cues';
+import { blankItem, FLAG } from '../../src/scenes/level/kinds';
+import { fieldPainter } from '../../src/world/bodies/field-motion';
+import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import { settingNumber } from '../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
 import { bombardier } from '../../src/sim/boss/bombardier';
@@ -8,7 +13,7 @@ import { NEUTRAL } from '../../src/world/marks/numbers';
 import { roleFixture } from '../sim/boss/role-helpers';
 import { recorder } from './marks/raster';
 
-it('keeps the gas curl but not the damage ring when a rider takes the first vent', () => {
+it('keeps the spent vent harmless, then vents the rack at the linked blast and leaves the third pocket visible', () => {
   const sim = createSim({ ...firstRideStart(), level: 'LA3.1', firstRun: false }, 20261204, 'computer', buildModules());
   const { state, ctx } = sim;
   const fights = ctx.data.level('LA3.1').fights;
@@ -47,6 +52,38 @@ it('keeps the gas curl but not the damage ring when a rider takes the first vent
   marshVent(state, partner.id, sink);
   expect(parts.some(p => p.x === partner.x && p.colour === 0xb3de4c)).toBe(true);
   expect(hits).toHaveLength(1);
+  const fight = state.boss!;
+  const body = state.enemies.find(e => e.id === fight.enemyId)!;
+  function rack() {
+    const row = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'boss', look: body.body,
+      state: fight.pose || body.act!.state, stateSince: body.act!.since, until: body.act!.until,
+      size: body.radius, flags: fight.open ? FLAG.open : 0 });
+    bossBodyCues(row, state, fight, body, 0);
+    const view = recorder(1 / 96, state.clock.tick);
+    fieldPainter(row.look)!(row, { ...view.sink, picture() {} });
+    return view.parts.filter(p => p.colour === 0xb3de4c);
+  }
+  const pack = JSON.parse(readFileSync('public/assets/la3/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const end = partner.endAt;
+    expect(rack()).toEqual([]);
+    for (let t = state.clock.tick; t < end; t++) ride(pocket.x, pocket.y);
+    expect(fight.openUntil - end).toBe(ctx.ticks(1.8));
+    const jets = rack();
+    expect(jets.length).toBeGreaterThan(0);
+    expect(jets.every(p => p.y < 0)).toBe(true);
+    const fresh = own.pockets.filter(p => p.state === 'fresh');
+    expect(fresh).toHaveLength(1);
+    const floor = recorder(1 / 96, state.clock.tick);
+    marshCounter(state, floor.sink);
+    const rims = floor.parts.filter(p => p.shape === 'sector');
+    expect(rims.length).toBeGreaterThan(0);
+    expect(rims.every(p => p.x === fresh[0]!.x && p.y === fresh[0]!.y)).toBe(true);
+    for (let i = 0; i < ctx.ticks(.9); i++) ride(pocket.x, pocket.y);
+    expect(fight.open).toBe(true);
+    expect(rack()).toEqual([]);
+  } finally { drop(pack); }
 });
 
 function ferryman() {
