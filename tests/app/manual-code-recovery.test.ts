@@ -254,20 +254,21 @@ it('downloads only the campaign code, releasing the local URL after the click', 
   const code = (await page()).saves.exportCode();
   vi.useFakeTimers();
   const link = { download: '', href: '', click: vi.fn(), remove: vi.fn() };
+  vi.setSystemTime(new Date(2026, 0, 2, 3, 4, 5));
   vi.stubGlobal('document', { createElement: () => link });
   const createObjectURL = vi.fn((_file: Blob) => 'blob:local-test');
   const revokeObjectURL = vi.fn();
   vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
   const parent = { append: vi.fn() } as unknown as HTMLElement;
-  expect(downloadCampaign(code, parent)).toBe(true);
-  expect(link.download).toBe('Dusk-Knight-campaign.txt');
+  expect(downloadCampaign(code, parent)).toBe('Dusk-Knight-campaign-2026-01-02-030405.txt');
+  expect(link.download).toBe('Dusk-Knight-campaign-2026-01-02-030405.txt');
   expect(await createObjectURL.mock.calls[0]![0].text()).toBe(code);
   expect(link.click).toHaveBeenCalledOnce();
   expect(link.remove).toHaveBeenCalledOnce();
   expect(revokeObjectURL).not.toHaveBeenCalled();
   vi.runAllTimers();
   expect(revokeObjectURL).toHaveBeenCalledWith('blob:local-test');
-  expect(downloadCampaign('x'.repeat(BACKUP_LIMIT + 1), parent)).toBe(false);
+  expect(downloadCampaign('x'.repeat(BACKUP_LIMIT + 1), parent)).toBeNull();
   expect(createObjectURL).toHaveBeenCalledOnce();
 });
 

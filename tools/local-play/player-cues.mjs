@@ -86,9 +86,13 @@ export function cueDrop(canvas, add) {
       input.accept = '.mp3,.wav,.m4a,.ogg,.flac';
       input.setAttribute('aria-label', 'Add local music files for this tab');
       input.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer';
+      // Return keys to the game rather than leaving an invisible file control
+      // focused after the native dialog closes.
+      input.oncancel = () => input.blur();
       input.onchange = () => {
         if (picker === input.parentNode) select(input.files);
         input.value = '';
+        input.blur();
       };
       picker.append(input);
       doc.body.append(picker);
