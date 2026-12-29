@@ -12,6 +12,8 @@ import type { Texture } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
 import { WorldBoot } from '../../src/app/world';
 import type { Install, WorldDoor } from '../../src/app/world';
+import type { State } from '../../src/sim/contract/index';
+import { ticksOf } from '../../src/sim/contract/ticks';
 
 const sheet = (name: string): Texture => ({ label: name }) as unknown as Texture;
 const nameOf = (sent: Texture): string => (sent as unknown as { label: string }).label;
@@ -35,6 +37,7 @@ const madeUp = (words: boolean): MadeUp => {
     leave: () => {},
     faults: () => [],
     sheets: () => sheets,
+    tend: () => [],
     ...(words ? {
       carded: (s: Texture) => { log.push(`told ${nameOf(s)}`); },
       again: () => { asked += 1; log.push('again'); return new Promise<boolean>((answer) => { waits.push(answer); }); },
@@ -109,6 +112,45 @@ describe('at the return of the card the door loads again, and the land is sent a
     expect(await back).toBe(true);
     expect(world.returning()).toBe(false);
     expect(log).toEqual(['again', 'again', ...sentAndTold]);
+  });
+
+  it('repairs in play after Resume also failed, backing off without repeated requests on a held tick', async () => {
+    const made = madeUp(true);
+    const { world } = await standing(made, true);
+    const step = (tick: number) => world.tend({ clock: { tick } } as State, false);
+    world.lost();
+    const back = world.back();
+    await turns();
+    await made.answerAgain(false);
+    await made.answerAgain(false);
+    await back;
+    const resume = world.retryMissingSheets();
+    await made.answerAgain(false);
+    await resume;
+    let tick = ticksOf(100);
+    step(tick);
+    let requests = 3;
+    for (const wait of [1, 2, 4, 8, 8]) {
+      tick += ticksOf(wait);
+      step(tick - 1);
+      expect(made.asked()).toBe(requests);
+      step(tick);
+      expect(made.asked()).toBe(++requests);
+      step(tick);
+      await world.retryMissingSheets();
+      expect(world.returning()).toBe(false);
+      expect(made.asked()).toBe(requests);
+      await made.answerAgain(false);
+      step(tick);
+    }
+    await world.begin(LAND);
+    step(0);
+    step(ticksOf(1));
+    expect(made.asked()).toBe(++requests);
+    await made.answerAgain();
+    step(ticksOf(99));
+    step(ticksOf(100));
+    expect(made.asked()).toBe(requests);
   });
 
   it('a return that a newer loss overtook sends nothing and ends nothing: the newest return answers', async () => {
