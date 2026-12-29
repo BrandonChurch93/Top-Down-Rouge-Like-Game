@@ -2,10 +2,10 @@
 import config from 'virtual:showcase-config';
 import { bootPage, watchBoot } from '../../src/app/boot-mark';
 import { screenRequests } from './screen-requests.mjs';
-import { playerUpdate } from './player-update.mjs';
+import { playerUpdate, updatePhase } from './player-update.mjs';
 
 let game, saves;
-const checkUpdate = playerUpdate(document.getElementById('boot')?.dataset.list, () => game?.core.state() === null,
+const checkUpdate = playerUpdate(document.getElementById('boot')?.dataset.list, () => updatePhase(game?.core.state(), saves),
   () => saves?.temporaryExport() ?? (saves?.status() === 'cannotSave' ? saves.exportCode() : null),
   code => game.core.onExport?.(code));
 window.__duskScreen = screenRequests(checkUpdate);
