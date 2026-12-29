@@ -197,7 +197,11 @@ export function broodBirth(it: WorldItem, sink: WorldSink & Pick<PictureSink, 'p
       oval(0, -0.38, 0.85, 0.93, -0.22, dark);
       oval(-0.04, -0.43, 0.72, 0.77, -0.22, iced ? 0x607990 : 0x463970);
       oval(0.17, -0.21, 0.58, 0.54, -0.22, dark);
-      for (const side of [-1, 1]) oval(0.19 + side * 0.27, -0.25, 0.09, 0.14, 0, glint);
+      // Dust Shades already walk during grace. Open the eyes on the
+      // actual Graze handoff, not when the funnel stands up.
+      if (it.deadAt === undefined && it.clearedAt === undefined && enemyById(state, it.id)?.contact) {
+        for (const side of [-1, 1]) oval(0.19 + side * 0.27, -0.25, 0.14, 0.18, 0, glint);
+      }
       return true;
     }
     // The three broken materials keep different profiles: jagged rime,

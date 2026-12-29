@@ -125,13 +125,13 @@ it.each([
   standing.forEach((o, i) => expect(height(o)).toBeGreaterThan(low[i]!));
   bed.step(grace - rise - 1, harmless);
   const glints = (o: DrawItem) => paint(o).parts.filter(p => p.colour === 0xfff5d7 && p.alpha > 0);
-  if (land === 8) for (const o of seeds()) expect(glints(o)).toHaveLength(0);
+  if (land === 4 || land === 8) for (const o of seeds()) expect(glints(o)).toHaveLength(0);
   if (land === 2) seeds().forEach(height);
   bed.step();
   expect(children.every(e => e.contact && e.contactClass === 'Graze')).toBe(true);
   if (land === 2) for (const o of seeds())
     expect(paint(o).parts.filter(p => p.colour === 0xffcf69)).toHaveLength(2);
-  if (land === 8) {
+  if (land === 4 || land === 8) {
     const live = seeds();
     expect(live).toHaveLength(2);
     for (const o of live) expect(glints(o)).toHaveLength(2);
