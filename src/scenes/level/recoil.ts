@@ -180,7 +180,19 @@ function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number
   return { vertices, faces };
 }
 
-/** Seated, full-width strokes. Rotation already includes facing. The caller handles
+// Keep face motion on the same clipped mesh as the underlying shoulder or hit bend.
+function pinChart(bend: PictureBend, sy: number, ay: number, dx: number, dy: number) {
+  const { columns: n, points } = bend.pins!;
+  const faces: number[][] = [];
+  const vertices = points.map(({ u, v, du, dv }, i) => {
+    if (i >= n && i % n) faces.push([i-n-1, i-n, i], [i-n-1, i, i-1]);
+    const t = bend.from === bend.to ? 0 : Math.max(0, Math.min(1, ((v-ay)*sy-bend.from)/(bend.to-bend.from)));
+    return { x: u*WIDTH, y: v*HEIGHT, dx: du*WIDTH + dx*t, dy: dv*HEIGHT + dy*t };
+  });
+  return { vertices, faces };
+}
+
+/** Indexed strokes. Rotation already includes facing. The caller handles
  * the atlas and places the result at the picture anchor, with no further lean or scale. */
 export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: number, ax: number, ay: number,
   u0 = 0, v0 = 0, u1 = 1, v1 = 1): RecoilChart {
@@ -198,7 +210,8 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
   const head = -14.32 * Math.PI / 180 * down * down, lance = 0.023 * down * down;
   const hc = Math.cos(head) - 1, hs = Math.sin(head);
   const tc = Math.cos(lance) - 1, ts = Math.sin(lance);
-  const weapon = bend.swordTurn !== undefined ? swordChart(bend.swordTurn, sx, sy, ax, ay, dx)
+  const weapon = bend.pins ? pinChart(bend, sy, ay, dx, dy)
+    : bend.swordTurn !== undefined ? swordChart(bend.swordTurn, sx, sy, ax, ay, dx)
     : bend.bowPull ? bowChart(bend.bowPull, sx, sy, ax, ay, dx, dy) : undefined;
   const vertices: Vertex[] = weapon?.vertices ?? rest.pins.map(({ x, y, part }) => {
     if (part === 'seat') return { x, y, dx: 0, dy: 0 };

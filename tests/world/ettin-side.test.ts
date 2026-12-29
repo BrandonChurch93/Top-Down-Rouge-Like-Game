@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 import type { WorldSink } from '../../src/contracts/world';
 import { levels } from '../../src/data/index';
 import { asWorldItem, blankItem } from '../../src/scenes/level/kinds';
-import { ettinSide, paintEttinSide } from '../../src/world/ettin-side';
+import { ettinHeads, ettinSide, paintEttinSide } from '../../src/world/ettin-side';
+import { recoilChart } from '../../src/scenes/level/recoil';
 import { at, bossBody, bossFixture, enter, own, planNumber, rideTo, tick, until } from '../sim/boss/helpers';
 
 it('tracks the locked left flank through a broken hold, pending Smash and actual once-per-loop quarrel', () => {
@@ -33,6 +34,8 @@ it('tracks the locked left flank through a broken hold, pending Smash and actual
   rideTo(f, flank);
   tick(f);
   const first = draw();
+  const heads = () => ettinHeads({ ...asWorldItem(blankItem()), look: 'enemy_la5_avalanche_ettin',
+    form: 'boss', ettinSide: ettinSide(fight) }, 'field-la5/enemy_la5_avalanche_ettin_tell', f.state.clock.tick);
   expect(first.length).toBeGreaterThan(0);
   const half = f.data.number('ettin.blind_arc_deg') * Math.PI / 360;
   for (const [shape, x, y, , , , colour] of first) {
@@ -50,10 +53,25 @@ it('tracks the locked left flank through a broken hold, pending Smash and actual
   rideTo(f, front);
   tick(f);
   expect(draw().every(a => a[6] === 0x899fb5)).toBe(true);
+  expect(heads()).toBeUndefined();
   rideTo(f, flank);
   const duration = f.ctx.ticks(f.data.number('ettin.blind_hold_s'));
   for (let i = 1; i <= duration; i++) {
     tick(f);
+    if (i === duration / 2) {
+      // Mirrored tell: the blind jaw dips, the helmet rises, and the club stays put.
+      const { positions, uvs, indices } = recoilChart(heads()!, -284, 320, 0, .5, 1);
+      const shift = (x: number, y: number) => {
+        for (const j of indices) {
+          if (Math.round(uvs[j*2]! * 284) === x && Math.round(uvs[j*2+1]! * 320) === y)
+            return positions[j*2+1]! - (y-320);
+        }
+        throw Error('Missing painted pin');
+      };
+      expect(shift(140, 98)).toBeGreaterThan(0);
+      expect(shift(174, 98)).toBeLessThan(0);
+      expect(shift(140, 72)).toBeCloseTo(0);
+    }
     expect(draw().filter(a => a[6] === 0xf8ffff)).toHaveLength(Math.floor(i / duration * first.length));
   }
   expect(own(f).attack).toBe('smash');

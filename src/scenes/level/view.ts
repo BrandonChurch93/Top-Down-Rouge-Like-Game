@@ -2051,7 +2051,7 @@ export class LevelView implements LevelScene {
   private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, bend?: PictureBend): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     // Use the same source window for a whole bent picture, its white shape and a clipped piece.
-    if (bend && (bend.dx !== 0 || bend.dy !== 0) && (bend.seated || bend.from !== bend.to)) {
+    if (bend && (bend.pins || ((bend.dx !== 0 || bend.dy !== 0) && (bend.seated || bend.from !== bend.to)))) {
       this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, -Infinity, Infinity, Infinity, bend, flat);
       return;
     }
@@ -2194,8 +2194,8 @@ export class LevelView implements LevelScene {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const texture = this.outfit.frame(name, frameOf(name));
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
-    const seated = bend?.seated && (bend.dx !== 0 || bend.dy !== 0);
-    if (texture.rotate !== 0 && !seated) {
+    const meshed = bend?.pins || (bend?.seated && (bend.dx !== 0 || bend.dy !== 0));
+    if (texture.rotate !== 0 && !meshed) {
       this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, flat);
       return;
     }
@@ -2226,7 +2226,7 @@ export class LevelView implements LevelScene {
     if (v0 < ty) v0 = ty;
     if (v1 > ty + th) v1 = ty + th;
     if (!(u1 > u0) || !(v1 > v0)) return;
-    if (seated) {
+    if (meshed && bend) {
       const chart = recoilChart(bend, sx, sy, rot, ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5,
         u0 / w, v0 / h, u1 / w, v1 / h);
       if (!chart.indices.length) return;

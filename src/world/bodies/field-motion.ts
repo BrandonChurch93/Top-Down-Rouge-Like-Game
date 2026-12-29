@@ -11,7 +11,7 @@ import { paintEmptySeraph } from '../seraph-carry';
 import { paintCinderHusk } from '../cinder-husk';
 import { paintCutLoose } from '../cut-loose';
 import { paintEmptyBanner } from '../empty-banner';
-import { paintEttinSide } from '../ettin-side';
+import { ettinHeads, paintEttinSide } from '../ettin-side';
 import { frostThroat } from '../frost-throat';
 import { fusedGroove } from '../fused-groove';
 import { paintHartHinge } from '../hart-hinge';
@@ -563,6 +563,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       if (hit) bend = struckPose(bend, hit, rot);
     }
   }
+  if (!figure && !dead && (item.ettinSide || item.state === 'quarrel')) bend = ettinHeads(item, key, sink.now ?? 0, bend);
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {

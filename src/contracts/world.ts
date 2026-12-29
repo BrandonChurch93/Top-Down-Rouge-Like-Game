@@ -1502,7 +1502,7 @@ export type WorldShape =
 /**
  * A bend of the paint alone (G1, LR69). Let v be the signed local distance in L down from the
  * drawing anchor before rotation. The row share is clamp((v - from) / (to - from), 0, 1).
- * With no seated flag every point takes its row's share, including in the narrow proof.
+ * Without a pin grid or seated flag every point takes its row's share, including in the narrow proof.
  * For the knight, from = 0 at the seat and to is negative at the helm.
  *
  * With seated: true, the full-width seated knight's nonzero hit uses one chart for all passes
@@ -1520,6 +1520,8 @@ export interface PictureBend {
   readonly from: number;
   readonly to: number;
   readonly seated?: true;
+  /** Local offsets in frame shares, applied before facing and in addition to the row bend. */
+  readonly pins?: { columns: number; points: readonly { u: number; v: number; du: number; dv: number }[] };
   readonly bowPull?: number;
   /** Turn of the mounted Greatsword about the forward glove, in local radians. */
   readonly swordTurn?: number;

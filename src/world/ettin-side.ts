@@ -1,7 +1,8 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { settingNumber } from '../data/settings';
 import type { BossFight } from '../sim/contract/index';
 import { ticksOf } from '../sim/contract/ticks';
+import { FLAG } from './sheets/words';
 
 export interface EttinSide {
   readonly mid: number;
@@ -21,6 +22,38 @@ export function ettinSide(fight: BossFight): EttinSide | undefined {
       typeof held !== 'number' || !Number.isFinite(held) || typeof ready !== 'boolean') return;
   const ticks = ticksOf(settingNumber('ettin.blind_hold_s'));
   return { mid, inside, progress: ready ? 1 : inside ? Math.max(0, held / ticks) : 0 };
+}
+
+// Both forms share the 284 x 320 cuts. Pin the blind jaw and the helmet
+// separately inside the shoulders, leaving the overhead or lowered pine in place.
+export function ettinHeads(item: WorldItem, key: string, now: number, bend?: PictureBend): PictureBend | undefined {
+  if (item.look !== 'enemy_la5_avalanche_ettin' || item.form !== 'boss' || item.deadAt !== undefined ||
+      item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.untargetable) || item.pale !== undefined) return bend;
+  const base = (item.picture === 2 ? 'field-la5-dread/' : 'field-la5/') + item.look;
+  const quarrel = item.state === 'quarrel' && (item.flags & FLAG.open) !== 0;
+  const side = item.ettinSide;
+  if (!quarrel && !side?.progress) return bend;
+  const pose = key === base ? [144, 68] : key === base + '_tell' ? [151, 110]
+    : key === base + '_strike' ? [161, 109] : key === base + '_open' ? [169, 127] : null;
+  if (!pose) return bend;
+  const cx = pose[0]!, cy = pose[1]!;
+  let lean = side?.progress ?? 0;
+  let pull = lean * (6 + 3*Math.sin(lean*3*Math.PI));
+  if (quarrel) {
+    const start = item.stateSince ?? now;
+    const t = (now-start) / Math.max(1, (item.until ?? now)-start);
+    if (t < 0 || t >= 1) return bend;
+    lean = (1-t)*Math.cos(5*Math.PI*t);
+    pull = (1-t)*(10 + 3*Math.cos(6*Math.PI*t));
+  }
+  const xs = [0, cx-47, cx-11, cx+9, cx+23, cx+41, cx+70, 284];
+  const ys = [0, cy-38, cy-12, cy+12, cy+40, 320];
+  const points = [];
+  for (const y of ys) for (const x of xs) {
+    const head = Math.abs(y-cy) > 12 ? 0 : x >= cx-11 && x <= cx+9 ? -1 : x >= cx+23 && x <= cx+41 ? 1 : 0;
+    points.push({ u: x/284, v: y/320, du: head*pull/284, dv: -head*lean*(head < 0 ? 11 : 6)/320 });
+  }
+  return { ...(bend ?? { from: 0, to: 0, dx: 0, dy: 0 }), pins: { columns: xs.length, points } };
 }
 
 // Follow the boundary from the near end, around the outside and back
