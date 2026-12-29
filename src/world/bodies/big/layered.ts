@@ -23,7 +23,7 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
-import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, blowMoment, holds } from './big';
+import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, blowMoment, holds, withoutHit } from './big';
 import type { BigBody } from './painter';
 import { boxOf, deathSprayOf } from './painter';
 import { hitPulseRgb } from './plan';
@@ -230,7 +230,7 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
   }
   if (asked.deadAt === undefined) {
     // held by the rules (./big.ts, `holds`): a pose of its own reads no hit and the whole tick, as the clips' poses do
-    const own = holds(asked) ? body.ownPose?.({ ...asked, hitAt: undefined }, Math.floor(now)) : body.ownPose?.(asked, now);
+    const own = holds(asked) ? body.ownPose?.(withoutHit(asked), Math.floor(now)) : body.ownPose?.(asked, now);
     if (own) return own;
   }
   return bigPoseAt(body.clips, asked, now);

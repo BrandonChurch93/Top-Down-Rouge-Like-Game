@@ -24,7 +24,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, blowMoment, even, holds } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigPoseAt, blowMoment, even, holds, withoutHit } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -218,7 +218,7 @@ export function warchiefBody(part: PartName = WARCHIEF_PART): BigBody {
     return strong ? { ...pose, plain } : { ...pose, frame: plain };
   };
   // held by the rules (./big.ts, `holds`): a pose of his own reads no hit and the whole tick, as the clips' poses do
-  const living = (at: BigMoment, now: number): BigPose => formed((holds(at) ? own({ ...at, hitAt: undefined }, Math.floor(now)) : own(at, now)) ?? shown(bigPoseAt(clips, at, now)), at.picture === STRONGER_PICTURE);
+  const living = (at: BigMoment, now: number): BigPose => formed((holds(at) ? own(withoutHit(at), Math.floor(now)) : own(at, now)) ?? shown(bigPoseAt(clips, at, now)), at.picture === STRONGER_PICTURE);
   const poseAt = (item: BigMoment, now: number): BigPose => {
     const at = momentOf(item);
     if (at.deadAt === undefined) return living(at, now);

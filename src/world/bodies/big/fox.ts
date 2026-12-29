@@ -37,7 +37,7 @@ import { drawnLengthL, hitLookOf, reducedHitTint, stepHz } from '../plan';
 // (tests/world/bodies/big/big.test.ts, crank-over.test.ts). The shadow's frame is told by the painter.
 import type { FrameBook } from '../regular';
 import type { BigAttack, BigClips, BigMoment, BigPose } from './big';
-import { BIG_SHARES, STRONGER_PICTURE, bigMomentOf, bigPoseAt, bigTell, blowMoment, even, holds, recoiled, walkKept } from './big';
+import { BIG_SHARES, STRONGER_PICTURE, bigMomentOf, bigPoseAt, bigTell, blowMoment, even, holds, recoiled, walkKept, withoutHit } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
@@ -213,7 +213,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // RULED Dec 6, 2026 (the lead, 7:48 AM MT; ./big.ts, `alive`): held by the rules he holds his key: no hit is
     // read (no flinch key, no recoil) and the rules' clocks are read at the whole tick (src/sim/boss/role.ts,
     // `held`: the state's first tick and its end move on by one each held tick, so they stand).
-    const stands = holds(asked), at = stands ? { ...asked, hitAt: undefined } : asked, now = stands ? Math.floor(when) : when;
+    const stands = holds(asked), at = stands ? withoutHit(asked) : asked, now = stands ? Math.floor(when) : when;
     const word = at.state, left = at.until !== undefined ? at.until - now : undefined;
     const since = at.stateSince !== undefined ? Math.max(now - at.stateSince, 0) : 0;
     // The entry, by the fight's own clock.
@@ -224,7 +224,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
       const layered = (at.card === CODES[CALTROP] && word === 'tell') || at.card === CODES[FLICK];
       if (layered) {
         // the rider's key of the card's clip, by the card's own times; the boar gallops on under it
-        const p = bigPoseAt(clips, { ...at, hitAt: undefined }, now);
+        const p = bigPoseAt(clips, withoutHit(at), now);
         return thrown(back(riding(at, now, p.clip, p.key, p.t, p.frame), at), at, now);
       }
       // R4: the gallop continues. The independently hitched cart plays the card (layRegalia).
@@ -285,8 +285,9 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     // rules move it, in L a second; 0 where it stands"): he rides where the item's speed is above 0; an item
     // that says no speed stands (the dev page's stills of the three keys say none). To undo: `rides` false.
     const rides = at.speed !== undefined && at.speed > 0;
-    if (!rides && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
-      const t = now - at.hitAt, key = keyAt(clips.flinch, t);
+    const start = at.flinchAt ?? at.hitAt;
+    if (!rides && start !== undefined && now - start >= 0 && now - start < clips.flinch.ticks) {
+      const t = now - start, key = keyAt(clips.flinch, t);
       return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: 0, tilt: 0, alpha: 1 };
     }
     // The rest while running: the riding key, the glance back, the chest; a hit recoils it.

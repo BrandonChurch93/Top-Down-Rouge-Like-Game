@@ -327,8 +327,9 @@ const TAKE_OFF_KEY = `call-recovery-${part.clips['call-recovery']}`;
 
 /** A hit where he hangs: the three flinch keys over `boss_flinch_s` (l.228); in a state's own keys the code's recoil alone. */
 function hit(T: BattlementTimes, p: BattlementPose, at: BigMoment, now: number): BattlementPose {
-  if (at.hitAt === undefined) return p;
-  const t = now - at.hitAt, len = T.big.flinch;
+  const start = at.flinchAt ?? at.hitAt;
+  if (start === undefined) return p;
+  const t = now - start, len = T.big.flinch;
   if (t < 0 || t >= len) return p;
   const back = 1 - easeOut(t / len), sq = T.motion.squashShare * BIG_SHARES.recoil * back;
   if (p.held) return p.lift > 0 ? p : { ...p, squash: clamp(p.squash - sq, -T.motion.squashShare, T.motion.squashShare) };

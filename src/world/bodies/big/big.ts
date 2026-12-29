@@ -218,7 +218,7 @@ export interface BigMoment {
   readonly run?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
-  /** The live Giant's reaction may predate the most recent hit used for tint. */
+  /** A living Giant or boss can still be reacting to an earlier hit than the one used for tint. */
   readonly flinchAt?: number | undefined;
   readonly speed?: number | undefined;
   /**
@@ -274,7 +274,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
     run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
-    flinchAt: item.form === 'giant' && item.deadAt === undefined ? item.flinchAt : undefined,
+    flinchAt: item.deadAt === undefined && (item.form === 'giant' || item.form === 'boss') ? item.flinchAt : undefined,
     open: (item.flags & openFlag) !== 0,
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
@@ -417,6 +417,11 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
   return { frame: `${a.prefix}-recovery-${key + 1}`, clip: `${a.prefix}-recovery`, key, t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
 }
 
+/** Suppress both reaction clocks on a held pose or a layer whose parent adds recoil. */
+export function withoutHit(at: BigMoment): BigMoment {
+  return { ...at, hitAt: undefined, flinchAt: undefined };
+}
+
 /** How far back a hit still throws the body at `now`: 1 on the hit's tick, 0 from the flinch's end. */
 function recoilAt(clips: BigClips, at: BigMoment, now: number): number {
   const start = at.flinchAt ?? at.hitAt;
@@ -481,7 +486,7 @@ const FREE_OF_A_HOLD: readonly string[] = ['entry', 'tell', 'strike', 'sign', 'c
  * first. To undo: `held` false in bigMomentOf.
  */
 function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
-  return holds(at) ? posed(clips, { ...at, hitAt: undefined, flinchAt: undefined }, Math.floor(now), true) : posed(clips, at, now, false);
+  return holds(at) ? posed(clips, withoutHit(at), Math.floor(now), true) : posed(clips, at, now, false);
 }
 
 /** Whether the body of this moment is drawn held: the one rule of `alive`, for a body that poses by code of its own (./fox.ts). */
