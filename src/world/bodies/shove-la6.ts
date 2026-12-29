@@ -6,9 +6,39 @@ const knight = 'enemy_la6_obsidian_knight';
 const shove = 'Shield Shove, Heavy Shieldbearer';
 const clock = cardTicks(shove);
 
+export function shieldDown(it: WorldItem): boolean {
+  return it.look === knight && it.state === 'recover' && it.deadAt === undefined &&
+    (it.card === shove || it.card === 'Braced Shove, elite Heavy Shieldbearer');
+}
+
 function ease(t: number) {
   const p = Math.min(1, Math.max(0, t));
   return p*p*(3 - 2*p);
+}
+
+// EN20-3: the slab hangs from the forward arm on the standing cut.
+// Keep the low hammer and the front boot clear of its moving bottom tip.
+export function lowerObsidian(it: WorldItem, sink: WorldSink, key: string): PictureBend | undefined {
+  if (!key.endsWith('/' + knight) || it.stateSince === undefined || it.until === undefined ||
+      it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const now = sink.now ?? it.stateSince;
+  if (now < it.stateSince || now >= it.until) return;
+  const t = (now - it.stateSince) / (it.until - it.stateSince);
+  const quiet = it.flags & FLAG.reduceMotion;
+  const hang = quiet ? 1 : 1 - ease(3*t - 2);
+  const lean = quiet ? 0 : Math.sin(Math.PI*t);
+  const points = [];
+  for (const y of [0, 26, 56, 108, 156, 175, 192]) {
+    for (const x of [0, 62, 96, 111, 131, 152, 176]) {
+      const edge = y === 175 ? 152 : y === 56 ? 111 : 131;
+      const slab = y >= 26 && y <= 175 && x >= edge;
+      const shoulder = x >= 62 && x <= 96 && y <= 56;
+      const dx = slab ? hang * (22 - y*.055) : shoulder ? 6*lean : 0;
+      const dy = slab ? hang * (y < 156 ? 20 + 4*lean : 10) : shoulder ? 9*lean : 0;
+      points.push({ u: x/176, v: y/192, du: dx/176, dv: dy/192 });
+    }
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
 }
 
 /** The top lip of the obsidian slab shares the visor row. Hinge from

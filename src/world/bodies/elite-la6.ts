@@ -1,6 +1,7 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { views } from '../../data/index';
 import { FLAG } from '../sheets/words';
+import { shieldDown } from './shove-la6';
 
 const fan = 'Fan Shot, elite Skirmisher';
 const spreadRad = views.behaviourAttacks.cards[fan].numbers.raySpread_deg! * Math.PI / 180;
@@ -38,6 +39,9 @@ export function musterBend(it: WorldItem, sink: WorldSink): PictureBend | undefi
 // The strike cut drives both points forward for Rush. Only the standing
 // cut separates the arms and uncovers the chest for the two-sided finish.
 export function spreadBlades(it: WorldItem): boolean {
+  // Both Knight cards need the lowered standing cut from the first
+  // unguarded tick, not the six-tick follow-through of a short attack.
+  if (shieldDown(it)) return true;
   // The Warlock's barrage strike spends an orb. Muster keeps all three.
   if (mustering(it)) return true;
   return it.look === 'enemy_la6_dread_champion' && it.card === 'X-Cleave Finish, Dread Champion' &&
