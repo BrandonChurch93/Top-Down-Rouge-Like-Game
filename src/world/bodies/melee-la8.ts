@@ -60,6 +60,41 @@ function swordChop(t: number): PictureBend {
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 6, points } };
 }
 
+// The resident Acolyte grips the upright blade at (61,81). Close the
+// folds behind it, then lay the blade over the gloves so a downward
+// hook crosses the robe instead of disappearing behind it.
+function giantHook(item: WorldItem, t: number, w: number, h: number, rot: number): PictureBend {
+  const tell = item.state === 'tell', strike = item.state === 'strike';
+  const face = Math.sign(w), aim = item.angle - rot;
+  const load = tell ? ease(t/.7) : strike ? 1 : 1-ease((t-.15)/.68);
+  const reach = tell ? -.07*load : .14*load;
+  const drop = tell ? .14*load : strike ? .072 : .072*load;
+  const dx = reach*h*Math.cos(aim)/w, dy = drop + reach*Math.sin(aim);
+  const points = [];
+  const blade = [[38, 60, 63], [52, 52, 69], [81, 52, 69]] as const;
+  const rows = [[0,52,69], [38,60,63], ...blade, [81,52,69], [106,52,69], [146,52,69], [192,52,69]] as const;
+  for (const [i,[y,left,right]] of rows.entries()) {
+    for (const x of [0, 26, left, right, 88]) {
+      const arm = ease((x-26)/26)*ease((y-38)/43)*(1-ease((y-106)/40));
+      const fold = i >= 2 && i < 2+blade.length && (x === left || x === right) ? 61-x : 0;
+      points.push({ u: x/88, v: y/192, du: fold/88 + dx*arm, dv: dy*arm });
+    }
+  }
+  // Two zero-area rows separate the blade from the bottom hem in the
+  // indexed mesh. Its live sweep follows the same arc as hookLA8.
+  for (const y of [192, 38]) for (let i = 0; i < 5; i++)
+    points.push({ u: 61/88, v: y/192, du: 0, dv: 0 });
+  const angle = strike ? aim + (t-.5)*.64 : -Math.PI/2 + face*load*(tell ? 1.04 : 2.06);
+  const c = Math.cos(angle), s = Math.sin(angle);
+  for (const [y,left,right] of blade) for (let i = 0; i < 5; i++) {
+    const x = left + (right-left)*i/4;
+    const along = (81-y)*h/192, across = (x-61)*w/88;
+    points.push({ u: x/88, v: y/192, du: dx+(along*c-across*s)/w-(x-61)/88,
+      dv: dy+(along*s+across*c)/h+(81-y)/192 });
+  }
+  return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 5, points } };
+}
+
 // Only the upright 153x192 field painting is guaranteed during Resume.
 // Turn its rim around the axle, not the foot. The pupil inside the brass
 // bezel follows the locked lane even when the rider crosses behind it.
@@ -99,6 +134,9 @@ export function meleeBendLA8(item: WorldItem, sink: WorldSink, key: string,
   const now = sink.now ?? item.stateSince;
   if (now < item.stateSince || now > item.until || item.until <= item.stateSince) return;
   const t = (now-item.stateSince)/(item.until-item.stateSince);
+  if (item.form === 'giant' && item.look === 'enemy_la8_giant_marble_acolyte' &&
+      item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la8/enemy_la8_marble_acolyte' &&
+      (tell || strike || item.state === 'recovery') && w && h) return giantHook(item, t, w, h, rot);
   if (item.form === 'giant' && item.look === 'enemy_la8_giant_brazen_eye_wheel' &&
       key === 'field-la8/enemy_la8_brazen_eye_wheel' && (tell || strike || item.state === 'crouch') &&
       now < item.until && w) return giantRoll(item, t, w, h, rot);
