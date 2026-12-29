@@ -6,7 +6,8 @@ const boot = watchBoot(bootPage());
 document.documentElement.dataset.mode = 'live';
 
 // Compare the hashed game asset, not the launcher's copy ID (which also
-// changes when the same build moves). Only probe after a failed lazy import.
+// changes when the same build moves). A warmed Resume can stay entirely
+// in memory, so returning from Terminal may never cause a failed import.
 const gameFile = text => text?.match(/"assets\/game-[\w-]+\.js":/)?.[0];
 const original = gameFile(document.getElementById('boot')?.dataset.list);
 let checking = false;
@@ -18,6 +19,7 @@ async function checkUpdate() {
     if (!page.ok || !page.headers.has('X-Dusk-Knight-Copy')) return;
     const current = gameFile(await page.text());
     if (!current || current === original) return;
+    window.removeEventListener('focus', checkUpdate);
     window.removeEventListener('vite:preloadError', checkUpdate);
     const notice = document.createElement('aside');
     notice.style.cssText = 'position:fixed;top:1rem;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(40rem,94vw);padding:1rem;background:#17120b;color:#f4ecd8;border:1px solid #f6ad35;font:17px/1.4 Georgia,serif';
@@ -47,7 +49,10 @@ async function play() {
   await saves.open();
   const game = createAppGame({ canvas: document.getElementById('stage'), drive: 'clock' }, saves);
   await game.ready;
-  if (original) window.addEventListener('vite:preloadError', checkUpdate);
+  if (original) {
+    window.addEventListener('focus', checkUpdate);
+    window.addEventListener('vite:preloadError', checkUpdate);
+  }
 }
 play().then(boot.stood, error => {
   console.error(error);
