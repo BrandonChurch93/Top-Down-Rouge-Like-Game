@@ -811,7 +811,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
     if (item.card === 'M1' && alpha === 1) slagFan(item, sink, key, x, y, w, h, rot, bend);
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key, phase, quiet);
-    if (item.arbiterAngles || item.arbiterWall)
+    if (item.arbiterAngles || item.arbiterWall || item.arbiterRelease !== undefined)
       paintArbiterAngles(item, sink, key, x + (bend?.dx ?? 0), y + (bend?.dy ?? 0), w, h, rot, phase);
     if (item.horizonBarrage && key.endsWith('/enemy_la4_jackal_sun_archer_tell'))
       horizonBarrage(item.horizonBarrage, sink, x, y, w, h, rot, bend, quiet ? 1 : phase);

@@ -164,6 +164,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     // Cinder Bead can cross the bow between locks. Fixed Angles can snap
     // the sceptre to a compass stop while its halo previews the next one.
     const aim = firing ?? pending;
+    if (it.look === 'enemy_la8_arbiter_of_rays' && firing) it.arbiterRelease = firing.liveAt;
     if (aim) it.angle = Math.atan2(aim.y1 - aim.y0, aim.x1 - aim.x0);
     if (!trackLock || Math.abs(Math.cos(it.angle)) > facingDeadShare()) it.facing = Math.cos(it.angle) < 0 ? -1 : 1;
   }

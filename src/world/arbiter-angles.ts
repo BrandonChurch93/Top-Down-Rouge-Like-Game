@@ -47,6 +47,24 @@ export function paintArbiterAngles(item: WorldItem & { arbiterAngles?: number | 
   const u = (px / 182 - 0.5) * w, v = (py / 320 - 1) * h;
   const cx = x + u*Math.cos(rot) - v*Math.sin(rot), cy = y + u*Math.sin(rot) + v*Math.cos(rot);
   const scale = Math.min(Math.abs(w) / 182, h / 320);
+  // The sceptre fires the current line while the halo can already be
+  // aimed at a different compass stop. Both sit above the grip hinge.
+  if (item.arbiterRelease !== undefined && sink.now !== undefined && item.card === 'M2' &&
+      item.state === 'strike' && key.endsWith('_strike') && item.deadAt === undefined &&
+      !(item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable))) {
+    const age = sink.now - item.arbiterRelease;
+    if (age >= 0 && age < 5) {
+      const sx = (143/182 - .5)*w, sy = (139/320 - 1)*h;
+      const bx = x + sx*Math.cos(rot) - sy*Math.sin(rot);
+      const by = y + sx*Math.sin(rot) + sy*Math.cos(rot);
+      const still = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+      const reach = scale * (still ? 23 : 36 - 3*age);
+      const a = item.angle, dx = bx + reach*.58*Math.cos(a), dy = by + reach*.58*Math.sin(a);
+      sink.add('diamond', dx, dy, reach*2, 24*scale, a, 0x25180f, 1);
+      sink.add('diamond', dx, dy, reach*1.8, 17*scale, a, 0xffbe49, 1);
+      if (!still) sink.add('diamond', dx, dy, reach*1.6, 9*scale, a, 0xfff9db, 1);
+    }
+  }
   if (item.arbiterWall) {
     // Send opposed glints down the exposed crescent and round the front
     // rim. Only the metal turns; the projected tips hold their world angles.
