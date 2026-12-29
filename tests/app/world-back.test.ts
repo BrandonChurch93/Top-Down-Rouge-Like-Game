@@ -95,7 +95,7 @@ describe('at the return of the card the door loads again, and the land is sent a
     expect(answered).toBe(true);
   });
 
-  it('a file that did not come ends the wait all the same: what stands is sent anew', async () => {
+  it('retries missing sheets before upload and releases Resume even if the retry fails', async () => {
     const made = madeUp(true);
     const { world, log } = await standing(made, true);
     log.length = 0;
@@ -103,9 +103,12 @@ describe('at the return of the card the door loads again, and the land is sent a
     const back = world.back();
     await turns();
     await made.answerAgain(false);
+    expect(world.returning()).toBe(true);
+    expect(log).toEqual(['again', 'again']);
+    await made.answerAgain(false);
     expect(await back).toBe(true);
     expect(world.returning()).toBe(false);
-    expect(log).toEqual(['again', ...sentAndTold]);
+    expect(log).toEqual(['again', 'again', ...sentAndTold]);
   });
 
   it('a return that a newer loss overtook sends nothing and ends nothing: the newest return answers', async () => {

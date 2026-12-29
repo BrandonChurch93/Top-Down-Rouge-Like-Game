@@ -492,11 +492,9 @@ export class WorldBoot {
    * Answers true where this return is still the newest when the door has answered (no loss and no return
    * since); false else: the newer one answers for itself. On a door without the word nothing is waited for and
    * nothing is sent anew (the library lays its pictures again, as before). Never rejects.
-   * PICK (game-plan/GAME-PLAN-exact-rules.md l.195, "the pictures load again and the run goes on from the
-   * pause", and the order name no case where a file does not come again; the door's word: "those sheets are
-   * empty on the card, and the call may be made again"): the door's false ends the wait as its true does, and
-   * what stands is sent; `again` is not called a second time, so the player is not held at a pause for a file
-   * the net does not give (the door's `faults()` holds the line). Easiest to undo: the one `.then` below.
+   * A first request can fail while the tab is waking. Retry before sending:
+   * only missing sheets are still closed then. After one retry, release
+   * Resume even if the network remains unavailable.
    */
   back(): Promise<boolean> {
     this.returns += 1;
@@ -504,9 +502,9 @@ export class WorldBoot {
     const again = this.door.again;
     if (again === undefined) { this.awaited = false; return Promise.resolve(true); }
     this.awaited = true;
-    return Promise.resolve()
-      .then(() => this.door.again?.())
-      .catch(() => false)
+    const restore = () => Promise.resolve().then(() => this.door.again?.()).catch(() => false);
+    return restore()
+      .then(ready => !ready && mine === this.returns ? restore() : ready)
       .then(() => {
         if (mine !== this.returns) return false;
         if (this.laid && this.level !== null) this.send(this.level);
