@@ -316,7 +316,11 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
     const cloth = mix(toll ? NEUTRAL.auraToll : cloth0, WHITE, p.white * lit);
     const a = faint(item, facts);
     const back = item.facing < 0 ? 1 : -1;
-    const fx = item.x + back * item.size * p.behind, fy = item.y - item.size * p.above;
+    // The raised Obsidian Knight's breastplate is already above the
+    // radius-based staff foot. Follow the actual cut, behind the helm.
+    const bodyBox = item.card === 'Rally, War Banner' ? sink.laidBox?.(item.id) : null;
+    const fx = bodyBox ? (back > 0 ? bodyBox.x1 : bodyBox.x0) : item.x + back * item.size * p.behind;
+    const fy = Math.min(item.y - item.size * p.above, bodyBox?.y0 ?? Infinity);
     const top = fy - sizeL * p.staff;
     sink.add('box', fx, (fy + top) / 2, dark * p.staffWide, fy - top, 0, staff, a);
     const long = sizeL * p.cloth * (1 + p.swell * lit);
