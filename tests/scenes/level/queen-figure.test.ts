@@ -10,6 +10,45 @@ import { at, enter, hazards, hit, lordFixture, rideTo, ticks, toGate, toPhase, u
 import { enemies } from '../../../src/sim/enemies/index';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 
+it('keeps the two Mirror Court reflections after a true hit, then folds them away in recovery', () => {
+  for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+  const f = lordFixture({ land: 7 }), scene = new SceneModel();
+  const queen = enter(f);
+  toTell(f, 'G2', () => inRange(f));
+  untilStep(f, 'strike', 'G2');
+  expect(hit(f, 1).dealt).toBeGreaterThan(0);
+  const read = () => {
+    scene.tick(f.state, []);
+    const cuts: { height: number; opacity: number; waist: number }[] = [];
+    const sink: PictureSink = {
+      now: f.state.clock.tick, add() { throw new Error('copy effect'); }, picture() { throw new Error('whole copy'); },
+      part(_key, _x, y, _w, h, _rot, _tint, alpha) {
+        cuts.push({ height: h, opacity: alpha, waist: y - .44 * h });
+      },
+    };
+    for (const row of scene.list(f.state, 1)) {
+      if (row.look === queen.body && row.pale !== undefined) layItem(row, sink, undefined, false, f.state);
+    }
+    return cuts;
+  };
+  expect(read()).toHaveLength(6);
+  untilStep(f, 'recovery', 'G2');
+  const start = read();
+  expect(start).toHaveLength(6);
+  const end = queen.act!.until;
+  ticks(f, end - f.state.clock.tick - 1);
+  const last = read();
+  expect(last).toHaveLength(start.length);
+  last.forEach((cut, i) => {
+    expect(cut.height).toBeLessThan(start[i]!.height / 3);
+    expect(cut.opacity).toBeLessThan(start[i]!.opacity / 10);
+    // The standing cut still breathes; the fold must not sink to the floor.
+    expect(Math.abs(cut.waist - start[i]!.waist)).toBeLessThan(.05);
+  });
+  ticks(f, 1);
+  expect(read()).toHaveLength(0);
+});
+
 it('keeps Mirror Court unarmed and offers an empty hand only beside the Kindly Lie disk', () => {
   for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
   const f = lordFixture({ land: 7 }), scene = new SceneModel();
