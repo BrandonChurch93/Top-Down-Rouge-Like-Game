@@ -11,7 +11,7 @@ import { sandRidge } from '../../src/world/floors/sand-ridge';
 import { warning } from '../../src/world/marks/paint';
 import { inPart, recorder } from './marks/raster';
 import { lookFor, register, unregister } from '../../src/world/index';
-import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import { drop, hold, showSheet, type PackJson } from '../../src/world/sheets/pack';
 
 it.each([
   { name: 'Dune Scorpion', level: 'LA4.1', form: 'regular', distance: 4 },
@@ -87,7 +87,7 @@ it('closes only the real Cut-in ridge, reopening on the first frame of the flat 
       const u = s.x + s.hx * along / half, v = s.y + s.hy * along / half;
       return !!firstHit(solidsOf(state), u - .6, v - .8, u + .6, v + .8, radius);
     };
-    const draw = (tick: number) => {
+    const draw = (tick: number, recovering = false) => {
       while (state.clock.tick < tick) {
         state.clock.tick++;
         enemies.move(state, ctx);
@@ -110,13 +110,28 @@ it('closes only the real Cut-in ridge, reopening on the first frame of the flat 
       const rows = items.filter(v => v.what === 'ridge' && v.form !== 'foot');
       const pics: Parameters<WorldSink['picture']>[] = [];
       for (const row of rows) lookFor(row.kind, row.look, row.form!)!(row, {
-        now: tick, picture(...args) { pics.push(args); }, add() { throw Error('expected shipped LA4 frames'); },
+        now: tick, picture(...args) { pics.push(args); },
+        add: recovering ? sink.add : () => { throw Error('expected shipped LA4 frames'); },
       });
+      if (recovering) {
+        // The old square wall painted both outside corners as solid.
+        for (const side of [-1, 1]) for (const d of [.5, .85]) {
+          const u = s.x + side * s.hx * (1 + d*s.r/half) + .6*d*s.r;
+          const v = s.y + side * s.hy * (1 + d*s.r/half) + .8*d*s.r;
+          expect(parts.some(p => inPart(p, u, v))).toBe(solidGap(s, u, v, 0) <= 0);
+        }
+      }
       return pics;
     };
     expect(draw(h.liveAt - 1)).toHaveLength(0);
     expect(blocked(0)).toBe(false);
-    for (const tick of [h.liveAt, h.endAt - 1]) {
+    const wind = pack.frames['floor-la4/wind_0']!.sheet;
+    showSheet(pack, wind, false);
+    const standing = draw(h.liveAt, true);
+    expect(blocked(0)).toBe(true);
+    expect(standing.map(p => p[0])).toEqual(['props-la4/long']);
+    showSheet(pack, wind, true);
+    for (const tick of [h.liveAt + 1, h.endAt - 1]) {
       const pics = draw(tick);
       expect(blocked(0)).toBe(true);
       expect(blocked(extent + radius + .01)).toBe(false);

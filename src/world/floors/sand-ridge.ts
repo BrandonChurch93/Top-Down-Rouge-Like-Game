@@ -3,7 +3,7 @@ import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ticksOf } from '../../sim/contract/ticks';
 import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
-import { plainWall } from './solids';
+import { packSand } from '../marks/coming-ridge';
 
 const recovery = ticksOf(enemyCardNumber('Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger', 'Recovery', 'time_s'));
 const sand = 'floor-la4/wind_0', grit = 'floor-la4/grit_0';
@@ -33,15 +33,16 @@ export const sandRidge: WorldPainter = (item, sink) => {
     return;
   }
   if (now !== undefined && (since !== undefined && now < since || until !== undefined && now >= until)) return;
-  if (!frameInfo(sand)) return plainWall(item, sink);
+  const wind = frameInfo(sand);
   // The two long edges and both rounded tips stand at full extent from
   // tick zero. Carve the sunlit face inside the dark sand, not beyond it.
   const width = 2 * (half + r);
-  sink.picture(sand, x, y, width, 2*r, angle, 0x492618, 1, .5, .5);
+  if (wind) sink.picture(sand, x, y, width, 2*r, angle, 0x492618, 1, .5, .5);
+  else packSand(sink, x-x2, y-y2, 2*x2, 2*y2, 2*half, r);
   const lip = Math.cos(angle) >= 0 ? .1*r : -.1*r;
   // The wind painting feathers to transparent well inside its frame.
   // Pack sand around each collision endpoint to keep both tips visible.
-  for (const side of [-1, 1]) {
+  if (wind) for (const side of [-1, 1]) {
     const u = x + side*x2, v = y + side*y2;
     sink.picture(sand, u, v, 2*r, 2*r, angle, 0x492618, 1, .5, .5);
     sink.picture(sand, u + Math.sin(angle)*lip, v - Math.cos(angle)*lip,
@@ -56,6 +57,7 @@ export const sandRidge: WorldPainter = (item, sink) => {
     sink.picture(sandstone, x, y, 2*half, depth, x2 < 0 ? angle + Math.PI : angle,
       0xe7bb88, 1, .5, .5);
   }
+  if (!wind) return;
   sink.picture(sand, x + Math.sin(angle)*lip, y - Math.cos(angle)*lip,
     width - .24*r, 1.42*r, angle, 0xffda98, core ? .42 : 1, .5, .5);
   if (!frameInfo(grit)) return;
