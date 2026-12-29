@@ -1524,7 +1524,9 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
     // A centred touch deal can have three faces or a fourth open pane.
     // Keep the reference selector independent and reject a retained family
     // on rotation; fittedNewCaptions checks each rim in the real safe box.
-    const armed = (mode === 'hold' || mode === 'banish') && ask === null && frame?.name === 'rest'
+    // The question uses the same three faces under its dim layer. Keep
+    // the fitted New ribbon instead of restoring a second rank caption.
+    const armed = (mode === 'hold' || mode === 'banish') && (ask === null || live.textPct === 100) && frame?.name === 'rest'
       && win.deviceScale === 1 && win.width > win.height && !state.build.banished.length;
     if (!armed && mode !== 'pick') return;
     if (!armed && open == null && (h.op !== 1 || ui.lesson?.device !== 'touch'
@@ -1534,6 +1536,16 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
     if (rule.family !== 'ipad' || layout.widthPx !== win.width || layout.heightPx !== win.height
         || rule.scale !== layout.scale || rule.pxPerUnit !== layout.pxPerUnit
         || !same(rule.block, layout.block) || !same(rule.safe, layout.safe)) return;
+    // The Banish forms centre their row a point above the hand Cancel
+    // returns to. Match that row only when the three boxes otherwise agree.
+    if (armed && mode === 'banish' && live.textPct === 100 && layout.scale === 1) {
+      const normal = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', live.textPct);
+      const rows = handCards(elements), seats = normal && handCards(normal.elements);
+      if (seats && rows.length === h.cards.length && rows.every((row, i) => {
+        const a = row.box, b = seats[i]?.box;
+        return a && b && a[X] === b[X] && a[WIDTH] === b[WIDTH] && a[HEIGHT] === b[HEIGHT] && a[Y]! + 1 === b[Y];
+      })) rows.forEach((row, i) => { row.box = [...seats[i]!.box!]; });
+    }
   }
   fittedNewCaptions(elements, source, state, h.cards, entering, width, height, live.layout, open);
 }
