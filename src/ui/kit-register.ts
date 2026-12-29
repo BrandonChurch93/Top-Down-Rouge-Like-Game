@@ -579,6 +579,7 @@ export const COMMITTED_FAULTS: readonly string[] = read.faults;
 export interface Piece {
   part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true;
   wears?: string; starter?: string; stages?: Readonly<Record<string, number>>;
+  hidePlume?: boolean;
 }
 
 /**

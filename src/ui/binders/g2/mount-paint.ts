@@ -47,10 +47,11 @@ export function paintStages(ctx: CanvasRenderingContext2D, mount: string, ranks:
 }
 
 export function mountCanvas(original: CanvasImageSource, width: number, height: number, mount: string,
-  cloth?: string, ranks?: Stages, sheet?: CanvasImageSource, starter?: string, weapon?: CanvasImageSource): HTMLCanvasElement | null {
+  cloth?: string, ranks?: Stages, sheet?: CanvasImageSource, starter?: string, weapon?: CanvasImageSource,
+  hidePlume = false): HTMLCanvasElement | null {
   const base = cloth ? stallCloth(original, width, height, mount, cloth) : null;
   const drawWeapon = starter && weapon ? starterPaint.get(starter) : undefined;
-  if ((!ranks || !sheet) && !drawWeapon) return base;
+  if ((!ranks || !sheet) && !drawWeapon && !hidePlume) return base;
   // Allow sparks and the tips of the sword or wings to extend beyond the
   // original trim. The sprite grows by this same margin in layout pixels.
   const pad = 24;
@@ -61,6 +62,12 @@ export function mountCanvas(original: CanvasImageSource, width: number, height: 
   if (!ctx) return base;
   ctx.translate(pad, pad);
   ctx.drawImage(base ?? original, 0, 0);
+  // The Gryphon painting includes the stock plume behind the lantern.
+  // Follow the cape seam in the original cut, before the stand is turned.
+  if (hidePlume && mount === 'mount_gryphon') {
+    ctx.clearRect(170, 0, 124, 54);
+    ctx.clearRect(202, 54, 32, 6);
+  }
   if (drawWeapon) eraseLance(ctx, mount);
   if (sheet && ranks) paintStages(ctx, mount, ranks, sheet);
   if (drawWeapon && weapon) drawWeapon(ctx, mount, weapon);

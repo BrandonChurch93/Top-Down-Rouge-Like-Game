@@ -133,6 +133,8 @@ export function dressPreview(elements: LayoutElement[], preview: LayoutElement, 
   const index = elements.indexOf(preview);
   if (!body || !seat || !size || !preview.box || index < 0) return;
   const head = armour ?? body;
+  if (mount === 'mount_gryphon' && armour === 'armour_gravewarden') preview.hidePlume = true;
+  else delete preview.hidePlume;
   const portrait = named(elements, 'rider picture');
   if (portrait) {
     portrait.picture = 'art/cache/' + head + '-head.webp';
