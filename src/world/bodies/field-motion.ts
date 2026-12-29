@@ -718,7 +718,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
     }
     if (lord) lordAttacks[land]?.(item, sink, key, x, y, w, h, rot, bend);
-    if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot);
+    if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot, bend);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key);

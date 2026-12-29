@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../contracts/world';
 import { cos, hypot, sin } from '../core/math';
 import { settingNumber } from '../data/settings';
 import type { RunnerOwn } from '../sim/boss/runner';
@@ -27,17 +27,19 @@ export function hartHinge(fight: BossFight | null, body: Enemy, now: number, rid
 const INK = 0x1d140e, GOLD = 0xd89a39, LIT = 0xffedab;
 
 export function paintHartHinge(item: WorldItem & { readonly hartHinge?: HartHinge | undefined },
-  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number): void {
+  sink: WorldSink, key: string, x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
   const state = item.hartHinge;
   if (!state || item.look !== 'enemy_la2_reliquary_hart' || item.deadAt !== undefined || item.state === 'dying') return;
-  // The carried chest moves with the crown, not with the ground pivot.
-  // Shares of the three right-facing field cuts; the Dread shrine shares them.
-  const tell = key.endsWith('_tell'), strike = key.endsWith('_strike');
-  const u = w * (tell ? .245 : .23), v = h * (tell ? -.75 : strike ? -.715 : -.815);
-  const cx = x + u * Math.cos(rot) - v * Math.sin(rot);
-  const cy = y + u * Math.sin(rot) + v * Math.cos(rot);
+  // Chest on the 320 x 238 cuts. The latch can release before the Hart
+  // actually kneels, so follow the displayed pose, not the earned flag.
+  const tell = key.endsWith('_tell'), strike = key.endsWith('_strike'), kneel = key.endsWith('_open');
+  const u = w * ((kneel ? 225 : tell ? 239 : 234) / 320 - .5);
+  const v = h * ((kneel ? 90 : tell ? 60 : strike ? 67 : 44) / 238 - 1);
+  const share = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from))) : 0;
+  const cx = x + u * Math.cos(rot) - v * Math.sin(rot) + share * (bend?.dx ?? 0);
+  const cy = y + u * Math.sin(rot) + v * Math.cos(rot) + share * (bend?.dy ?? 0);
   const face = Math.sign(w), size = Math.abs(w);
-  const turn = rot + face * (tell ? .38 : strike ? -.14 : 0);
+  const turn = rot + face * (kneel ? .82 : tell ? .38 : strike ? -.14 : 0);
   const pin = size * .036;
   if (state === 'open') {
     const lid = turn + face * .98;
