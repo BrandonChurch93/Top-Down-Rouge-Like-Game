@@ -80,6 +80,7 @@ const AFTER: readonly string[] = ['call', 'roar'];
 
 /** The platform's two rails (l.132 "each Javelineer leans over the timber rail"): a side of the facing each. */
 const RAILS = [-1, 1] as const;
+export const PLATFORM_CREW_SIZE = RAILS.length;
 
 export type CrewOwn = {
   /** The joint last answered, as its loop, its last attack and that attack's count; '' before the first. */
@@ -120,7 +121,7 @@ export function platformCrew(): Signature<WarlordSeams> {
        * cap each, a Javelineer a rail, and the role calls no guard into those places.
        */
       riders() {
-        return RAILS.length;
+        return PLATFORM_CREW_SIZE;
       },
 
       /**

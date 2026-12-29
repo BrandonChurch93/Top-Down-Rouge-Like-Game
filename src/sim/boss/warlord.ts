@@ -626,14 +626,14 @@ function nextGuard(kit: WarlordKit, guards: readonly { kind: string }[], none: S
 }
 
 /** Project W1 from its original locks, never from yesterday's shifted points.
- * The Herald and Hierarch have no reserved riders or named overrides. A guard dying during
+ * Reserve platform seats before counting ground guards. A guard dying during
  * the tell frees the next slot; moving near a mark can shift its entry. */
 export function showGuardEntries(state: State, ctx: Ctx, fight: BossFight,
-  arrival: (kind: string, mark: Vec) => Vec | null): void {
+  arrival: (kind: string, mark: Vec) => Vec | null, reserved = 0): void {
   const own = warlordOwn(fight);
   if (own.phase !== 'tell' || own.attack !== 'call' || !own.marks.length) return;
   const kit = warlordKit(ctx.data, state.meta.level.land);
-  const room = Math.min(kit.call.guards, kit.helperCap - liveHelpers(state));
+  const room = Math.min(kit.call.guards, kit.helperCap - reserved - liveHelpers(state));
   const guards: { kind: string }[] = own.guards.slice();
   const none = new Set<string>();
   const points: Vec[] = [];
