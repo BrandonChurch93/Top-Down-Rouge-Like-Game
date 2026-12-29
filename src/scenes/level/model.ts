@@ -2913,10 +2913,10 @@ export class SceneModel {
             seen.bow = { ...grip, span: Math.max(step, span), x0, y0, coverAt };
           }
         }
-        // A moving target can meet a turning Hunt shaft before the contact
-        // predicted at release. Settle that shaft on its actual hit step.
-        if (sh.weapon === HUNT_LOOK && seen.bow && sh.from !== now && events.some(e =>
-          e.type === 'enemyHit' && e.weapon === HUNT_LOOK && e.arrowWay !== undefined &&
+        // An approaching foe can meet even a straight Longbow shaft before
+        // the predicted contact. Follow the released shaft, not the current bow form.
+        if (seen.bow && sh.from !== now && events.some(e =>
+          e.type === 'enemyHit' && e.weapon === sh.weapon && e.arrowWay !== undefined &&
           Math.cos(e.arrowWay - it.angle) > 1 - 1e-10)) {
           seen.bow.span = Math.min(seen.bow.span, Math.hypot(it.x2 - seen.bow.x0, it.y2 - seen.bow.y0));
         }

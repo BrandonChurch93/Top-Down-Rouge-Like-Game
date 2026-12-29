@@ -10,6 +10,63 @@ import pack from '../../../public/assets/common/pack.json';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import type { InputBody } from '../../../src/sim/index';
 
+it('lands the airborne base shaft on an approaching Raider after Winter Collect on the War Wolf', () => {
+  const start = firstRideStart(), bow = 'longbow';
+  const sim = createSim({ ...start, firstRun: false,
+    loadout: { ...start.loadout, starter: bow, mount: 'mount_war_wolf' } }, 1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  for (let i = 1; i < data.number('rank_cap'); i++) modules.cards.grant(state, ctx, bow);
+  modules.cards.grant(state, ctx, partnerRelic(bow));
+  const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la1_boar_raider', form: 'regular',
+    pos: { x: 0, y: 2.4 }, hp: 500, hpMult: 1, slot: -1 });
+  foe.spawnTick = foe.onScreenTick = -100;
+  const scene = new SceneModel();
+  const step = (inputs: InputBody[] = []) => {
+    const { events } = sim.step(inputs);
+    scene.tick(state, events);
+    return events.find(e => e.type === 'enemyHit' && e.weapon === bow && e.id === foe.id);
+  };
+  const flight = () => state.shapes.find(q => q.weapon === bow && q.flight);
+  for (let i = 0; i < ctx.ticks(1) && !flight(); i++) step();
+  const id = flight()!.id;
+  const paint = weaponLines(k => pack.frames[k as keyof typeof pack.frames]).find(l => l.look === bow)!.painter;
+  const head = () => {
+    const shaft = scene.list(state, 1).find(q => q.kind === 'shape' && q.id === id && q.look === bow)!;
+    expect(shaft.form).toBe('base');
+    const points: number[][] = [];
+    paint(shaft, { now: state.clock.tick, add() {}, picture(key, x, y) {
+      if (key === 'fx-longbow/arrow') points.push([x, y]);
+    } });
+    expect(points).toHaveLength(1);
+    return { point: points[0]!, shaft };
+  };
+  head();
+  const ride: InputBody = { type: 'steer', x: 1000, y: 0 };
+  modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+  step([ride]);
+  for (let i = 0; i < ctx.ticks(4); i++) {
+    const o = state.run.overlay;
+    if (o?.kind !== 'chest') break;
+    if (state.run.gateTick < o.inputFrom) step();
+    else if (o.stage === 'reveal') step([{ type: 'skip' }]);
+    else if (o.stage === 'choice') step([{ type: 'prompt', prompt: 'chestChoice', choice: factsOf(bow)!.evolvedId }]);
+    else step([{ type: 'prompt', prompt: 'chestCollect' }, ride]);
+  }
+  expect(state.build.weapons[0]!.form).toBe('evolved');
+  head();
+  for (let i = 0; i < ctx.ticks(.5); i++) {
+    const hit = step([ride]);
+    const { point, shaft } = head();
+    if (!hit) continue;
+    expect(hit).toMatchObject({ castForm: 'base', amount: 24 });
+    expect(foe.status['chill']).toHaveLength(2);
+    expect(foe.status['frozenUntil']).toBeUndefined();
+    expect(point).toEqual([shaft.x2, shaft.y2]);
+    return;
+  }
+  throw Error('No piercing hit after Collect');
+});
+
 it('trails the locked Winter shaft when the rider passes the nearest foe during draw', () => {
   const start = firstRideStart(), bow = 'longbow';
   const sim = createSim({ ...start, level: 'LA1.9', firstRun: false, loadout: { ...start.loadout, starter: bow } },
