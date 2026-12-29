@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WorldBoot } from '../../../src/app/world';
+import { makeBed } from '../../sim/director/driver';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
@@ -180,18 +181,49 @@ describe('fresh Keep opening', () => {
     const press = boot.ask(level, undefined, true);
     await settle();
     expect(sheetsOf(door.sheets(level))).toEqual(first);
-    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual(filesOf([captain]));
+    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual([]);
     expect(await press).toBe(true);
     await boot.begin(level, start);
     await settle();
     boot.pictured();
     expect(boot.renewing()).toBe(false);
     expect(draw([lookOf(captain)])).toEqual([false]);
+    boot.tend(start, false);
+    expect(requests).not.toContain(filesOf([captain])[0]);
+    boot.tend({ ...start, clock: { ...start.clock, tick: 1 } }, false);
+    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual(filesOf([captain]));
     release();
     await settle();
     expect(draw([lookOf(captain), lookOf(giant), lookOf(ogre)])).toEqual([true, true, true]);
     expect(requests.filter(f => f === filesOf([captain])[0])).toHaveLength(1);
     expect(sheetsOf(door.tend!(level, start))).toEqual(filesOf([captain]));
+  });
+
+  it('recovers two failed loads off screen and paints the first director-spawned Captain on first sight', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    const bed = makeBed();
+    let attempts = 0;
+    beforeSheet = async src => {
+      if (src.startsWith(filesOf([captain])[0]!) && ++attempts <= 2) throw new Error('offline');
+    };
+    await door.enter(level, undefined, null, true);
+    await door.enter(level, undefined, bed.state);
+    const tend = (state: State) => { door.tend!(level, state); };
+    bed.steps(1, tend);
+    await settle();
+    expect(attempts).toBe(2);
+    bed.toWave(4, tend);
+    await settle();
+    expect(attempts).toBe(3);
+    bed.toWave(91, tend);
+    const arrived = bed.events.find(e => e.type === 'eliteArrived');
+    expect(arrived?.body).toBe(lookOf(captain).look);
+    const frames: string[] = [];
+    const item = Object.assign(blankItem(), lookOf(captain), { kind: 'enemy' as const, size: 1 });
+    layItem(item, { now: bed.state.clock.tick, add: () => {}, picture: key => { frames.push(key); } });
+    expect(frames.some(key => key.startsWith(captain + '/'))).toBe(true);
+    expect(attempts).toBe(3);
   });
 
   it('retries before use, exposes a visible offline body, then restores the actual painter and GPU sheet', async () => {
@@ -200,9 +232,10 @@ describe('fresh Keep opening', () => {
     const file = filesOf([captain])[0]!;
     let attempts = 0;
     beforeSheet = async src => {
-      if (src.startsWith(file) && ++attempts <= 2) throw new Error('offline');
+      if (src.startsWith(file) && ++attempts <= 3) throw new Error('offline');
     };
     await door.enter(level, undefined, null, true);
+    door.tend!(level, { ...start, clock: { ...start.clock, tick: 1 } });
     await settle();
     expect(attempts).toBe(2);
     const shapes: string[] = [];
@@ -211,6 +244,13 @@ describe('fresh Keep opening', () => {
     expect(shapes.length).toBeGreaterThan(1);
     await settle();
     expect(attempts).toBe(3);
+    // A failed first sight used to need another 4096 sightings. One
+    // later live tick must suffice even if the Captain went off screen.
+    const later = { ...start, clock: { ...start.clock, tick: 1 + ticksOf(4) } };
+    door.tend!(level, later);
+    door.tend!(level, later);
+    await settle();
+    expect(attempts).toBe(4);
     expect(draw([lookOf(captain)])).toEqual([true]);
     const sheet = door.sheets(level).find(s => fileOf(s).startsWith(file))!;
     const source = (sheet as unknown as Sheet).source;
