@@ -24,23 +24,12 @@
  * the moving knight over the time the scene lists it on. THE EAGLES' LIGHTNING: the Thunder Bell's
  * bolt from the sky with its foot on the place, and crackles of the storm inside the lightning's own radius.
  *
- * NOT LAID, AND WHY: THE BIRDS THAT CIRCLE (l.766; SOUND.md l.317). The rules list no shape for a falcon that is
- * not in a dive, and a painter of shapes is asked for nothing else; the dive's rise at its perch and the tell
- * at the foe are both a circle of one radius in the phase `tell`, and an item's id is a number, so the two are
- * not told apart. Asked of the lead for kit/REQUESTS.md on the day this was written; until then a bird is seen
- * from the tick its flight begins.
+ * The waiting flock uses the live armed perches. Their centres follow the rider's
+ * facing, and each bird looks along the tangent to its circle.
  *
  * THE PICTURE is the weapon's own icon, cut by script (assets-src/fx-falcon/cut.py, no take): its solid paint
  * stands inside the circle that hits. The lightning and the crackle are the Thunder Bell's frames, which the
  * common pack holds already (assets-src/fx-bell). This file reads no clock and keeps no memory.
- *
- * ROW O2951 (Dec 13, 2026): THE BIRD THAT WAITS HAS A SHAPE COMING, AND IT LAYS NOTHING YET. The weapons builder
- * lays for each falcon not in a dive a circle of the strike's radius at its perch, in the phase `armed`, with
- * the word `perch <n> of <count>` (his mails of 2:26 and 2:31 AM MT; the Wild Hunt's flock the same). The
- * lead's wb127 (3): "no stand-in ring round the knight rides into main ahead of his bird ... the armed shape of
- * this weapon stays undrawn until his picture is in; the owner of the file that draws says which". Read as a
- * dive's circle it was drawn as a strike at the perch on every tick of the wait, and as the Eagles' lightning on
- * the tick its `until` is its `from`: FALCON_WAITS below. The circling bird is a later head of this file.
  *
  * REV 2 (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4; two takes, assets-src/fx-eagle and fx-eaglebolt): THE
  * EAGLES FLY AS THEIR OWN PICTURE, a larger bird, over their own violet crackle, and call their own violet
@@ -227,9 +216,10 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
     if (item.state === FALCON_WAITS) {
-      // The Hunt's waiting birds leave from these exact perches. Show only
+      // Waiting birds leave from these exact perches. Show only
       // the bird and its rim, never a strike, a trail or a spent perch.
-      if (item.form !== 'fusion' || item.endAt !== undefined || !item.what?.startsWith('perch ')) return;
+      if (item.endAt !== undefined || !item.what?.startsWith('perch ')) return;
+      if (item.look !== FALCON_LOOK && item.form !== 'fusion') return;
       const bird = wears(item);
       if (!bird) return;
       const tangent = Math.atan2(item.y - item.y2, item.x - item.x2) + Math.PI / 2;
