@@ -8926,6 +8926,8 @@ export class SceneModel {
       }
     }
     if (printed) it.mark = printed.kind;
+    if (this.landCode === 'LA6' && h.owner === 'boss' && printed?.kind === 'fuse' && h.phase === 'tell')
+      it.state = 'crucibleFuse';
     // The Thane's beat supplies a bare box, not the guard's own Cut-in
     // mark. Point down the locked lane only until the moving bite takes over.
     if (h.owner === 'boss' && h.attack === BROKEN_HUNT_COUNT && h.phase === 'tell' && s.kind === 'box')
