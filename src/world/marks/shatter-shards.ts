@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { Hazard } from '../../sim/contract';
 import { settingNumber } from '../../data/settings';
 import { edgeAndShadow, iceBlock } from '../bodies/plan';
+import { frameInfo } from '../sheets/pack';
 import { paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 
 export const SHATTER_CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
@@ -164,6 +165,14 @@ function fly(it: WorldItem, sink: WorldSink, still: boolean): void {
   sink.add('disc', x, cy, r + bright, r + bright, 0, n.palette.bright, 1);
   sink.add('disc', x, cy, r, r, 0, ice.darkRgb, 1);
   const spin = angle + (still ? 0 : d * Math.PI);
+  const chip = frameInfo('body-ice/chunk');
+  if (chip) {
+    // Fit the whole rotating rectangle inside the disk. Neither bright
+    // edge nor dark surround can be covered by a passing corner.
+    const k = 2*r / Math.hypot(chip.w, chip.h);
+    sink.picture('body-ice/chunk', x, cy, chip.w*k, chip.h*k, spin, 0xffffff, 1, .5, .5);
+    return;
+  }
   for (const side of [-1, 1]) {
     sink.add('tri', x + Math.cos(spin)*side*.41*r, cy + Math.sin(spin)*side*.41*r,
       .84*r, 1.38*r, spin + (side < 0 ? Math.PI : 0), side < 0 ? ice.rgb : ice.lightRgb, 1);
