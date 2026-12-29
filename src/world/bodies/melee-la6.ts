@@ -126,10 +126,25 @@ export function meleeBendLA6(item: WorldItem, sink: WorldSink, key: string,
   if (!giant && !dog && item.look !== 'enemy_la6_ash_thrall') return;
   const clock = dog ? cut : hook;
   if ((!giant && item.card !== clock.card) || item.deadAt !== undefined ||
-      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
   const { state, stateSince, until } = item;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
+  if (item.flags & FLAG.reduceMotion) {
+    if (state !== 'tell' || item.form !== 'regular' || key !== 'field-la6/' + item.look ||
+        item.pale !== undefined || item.heldSince !== undefined || item.glamour || !w || !h) return;
+    // Neither attack has a ground mark. Hold the loaded standing mesh
+    // from W1, undoing even the field's reduced lean and compression.
+    const height = Math.abs(w)*(dog ? 119 : 164)/192*(item.rallyRise ?? 1);
+    const pose = (dog ? regularCut : regularHook)('tell', 1, item.angle, w, height, 0);
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const points = pose.pins!.points.map(({ u, v, du, dv }) => {
+      const x = (u + du - .5)*w, y = (v + dv - 1)*height;
+      return { u, v, du: (c*x + s*y)/w - (u-.5), dv: (c*y - s*x)/h - (v-1) };
+    });
+    return { ...pose, from: pose.from*h/height, to: pose.to*h/height,
+      pins: { columns: pose.pins!.columns, points } };
+  }
   if (giant) {
     if (!h || item.pale !== undefined || (state !== 'tell' && state !== 'strike' && state !== 'recovery')) return;
     return giantHook(state, (now-stateSince)/(until-stateSince), item.angle, w, h, rot);
