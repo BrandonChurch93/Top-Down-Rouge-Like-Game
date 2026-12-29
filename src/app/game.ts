@@ -2738,6 +2738,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it gives back go to the card in this picture). A picture the field is not shown in rests nothing.
     const rest = shown ? restNow(state, { ui: fieldUi }, wholeBefore) : null;
     wholeBefore = rest !== null && rest.whole;
+    // Ride has retired the menu controls but the field can still be waiting
+    // for its pictures. Leave the last loading frame on the canvas instead
+    // of submitting the HUD alone. A restored graphics context needs a draw.
+    if (normal && state !== null && world.entering() && !world.returning()) return;
     if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(avalancheCamera(state, !!calmTold), alpha, fieldUi.look);
     if (shown) drawnFor = { lay: core.layout(), alpha };
