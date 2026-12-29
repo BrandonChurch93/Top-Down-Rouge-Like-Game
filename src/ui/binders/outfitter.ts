@@ -366,16 +366,21 @@ export const bind: Binder = pointed(walleted(laid));
 /**
  * The view of an account: its wallet, the looks it bought, its clears and achievements, and the look worn of
  * each kind (the account names a kind by the catalogue heading's last words: ./store, kindOf). The tab and
- * the look picked are the screen's own, kept from the view before; the first tab is the first of the looks'.
+ * the look picked are the screen's own, kept from the view before.
  */
 export function viewOf(account: Kept, was?: OutfitView): OutfitView {
   const worn: Record<string, string> = {};
   for (const tab of LOOK_TABS) { const id = account.look[kindOf(tab) ?? '']; if (id !== undefined) worn[tab] = id; }
+  // A mount reveal leads straight to the map. Offer the accompanying achievement
+  // look on entry, but leave it unworn until Equip and never override a tab change.
+  const reward = was ? undefined : [...(account.fresh ?? [])].reverse()
+    .map(id => ITEMS.find(item => item.id === id))
+    .find(item => item?.lock.kind === 'deed' && account.unlocks.cosmetics.includes(item.id) && worn[item.tab] !== item.id);
   return {
     gold: account.gold,
     ...(account.loadout && { loadout: account.loadout }),
-    tab: was?.tab ?? LOOK_TABS[0] ?? '',
-    picked: was?.picked ?? null,
+    tab: was?.tab ?? reward?.tab ?? LOOK_TABS[0] ?? '',
+    picked: was?.picked ?? reward?.id ?? null,
     owned: [...account.unlocks.cosmetics],
     cleared: clearedOf(account),
     deeds: { ...account.records.achievements },

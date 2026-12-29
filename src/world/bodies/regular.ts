@@ -332,7 +332,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // EN1-2: the stone hound loads nose-down, not back like a raised axe.
     const cut = body.part === 'body-la1-gargoyle-hound' && item.form === 'regular' &&
       item.card === 'Cut-in, Pack Flanker';
-    const rot = (cut && pose.clip === 'windup' ? -pose.tilt : pose.tilt) * facing + (heading ? heading.rot : 0);
+    // The veteran's low crouch is painted into W3. Use its lean for the locked
+    // intercept, not the rider's current side of the lane after a feint.
+    const lean = cut && item.picture === 2 && (pose.clip === 'windup' || pose.clip === 'strike')
+      ? Math.abs(pose.tilt) * Math.sin(item.angle)
+      : cut && pose.clip === 'windup' ? -pose.tilt : pose.tilt;
+    const rot = lean * facing + (heading ? heading.rot : 0);
     if (cut && !frozen && !(item.flags & (FLAG.stunned | FLAG.reduceMotion)) &&
         (pose.clip === 'strike' || key === 'recovery-1') && frames('fx-pulse/streak')) {
       if (pose.clip === 'strike') {

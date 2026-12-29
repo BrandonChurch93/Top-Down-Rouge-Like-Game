@@ -12,8 +12,27 @@ const queen = 'enemy_la7_the_gloaming_queen';
 export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | null): PictureSink | undefined {
   if (it.pale === undefined || it.look !== queen || !sink.part || state?.boss?.stage !== 'fight') return;
   const card = state.boss.own['card'];
-  if (card !== 'G2' && card !== 'G5' && card !== 'G6' && card !== 'G8') return;
   const strength = it.pale;
+  if (card === 'G7') {
+    // At a lateral step the nearer double's chest sits on the real heel.
+    // Keep the crown and sliding train, but let the shadow and countdown
+    // show through the hollow between them, even on a stationary step.
+    const out = Object.create(sink) as PictureSink;
+    out.picture = (key, x, y, w, h, rot, _tint, alpha, ax = .5, ay = 1) => {
+      const a = x - ax * w, b = a + w;
+      const band = (top: number, bottom: number, opacity: number) =>
+        sink.part!(key, x, y, w, h, rot, 0xb8f4ff, alpha * strength * opacity, ax, ay, false,
+          Math.min(a, b), y + (top - ay) * h, Math.max(a, b), y + (bottom - ay) * h);
+      band(0, .21, 1);
+      band(.21, .29, .55);
+      band(.29, .56, .24);
+      band(.56, .68, .48);
+      band(.68, .86, .85);
+      band(.86, 1, .48);
+    };
+    return out;
+  }
+  if (card !== 'G2' && card !== 'G5' && card !== 'G6' && card !== 'G8') return;
   // On the third wind-up key the copies yield to the real Queen. Hold
   // the bow through both sweeps so neither launch reads as a new caster.
   let bow = 0;

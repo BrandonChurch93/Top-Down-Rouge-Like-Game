@@ -17,6 +17,24 @@ const ease = (v: number) => {
   return t * t * (3 - 2 * t);
 };
 
+// The orange cleft sits higher in the strike cut. Pull its two lips apart
+// around the seeds, leaving the crown and the four roots on the base bend.
+function podLips(tell: boolean, t: number): NonNullable<PictureBend['pins']> {
+  const top = tell ? .33 : .21;
+  const bottom = tell ? .58 : .44;
+  const gap = tell ? .042 * ease((t - .24) / .42)
+    : .022 - .09 * ease(t * 2) + .057 * ease((t - .5) * 2);
+  const points = [];
+  for (const v of [0, top, bottom, .77, 1]) {
+    const lip = v === top ? -gap : v === bottom ? gap : 0;
+    for (const u of [0, .29, .5, .68, .82, 1]) {
+      const weight = u === .68 ? 1 : u === .5 || u === .82 ? .5 : 0;
+      points.push({ u, v, du: 0, dv: lip * weight });
+    }
+  }
+  return { columns: 6, points };
+}
+
 export function ambushSnap(item: WorldItem): boolean {
   // Even the parent carries a splitter bag, so fieldRecruit is absent.
   return item.form === 'event' && item.splitterAge === undefined && item.look === 'enemy_la7_glamour_changeling' &&
@@ -55,7 +73,10 @@ export function shellSnapBend(item: WorldItem, sink: WorldSink, key: string,
   // The field painter already leans around the toes. Remove that row's
   // horizontal travel so vertical bites don't veer with sprite facing.
   const push = h * reach * drive;
+  const lips = item.look === 'enemy_la2_bramble_pod' &&
+    (item.state === 'tell' || item.state === 'strike') && key.endsWith('_' + item.state);
   return { from: -foot * h, to: -working * h,
+    ...(lips ? { pins: podLips(item.state === 'tell', t) } : {}),
     dx: push * Math.cos(item.angle) - Math.sin(rot) * working * h,
     dy: push * Math.sin(item.angle) + lift * h };
 }

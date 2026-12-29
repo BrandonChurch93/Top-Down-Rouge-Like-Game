@@ -10,7 +10,7 @@
 import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, solidNormal, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import { aimable, animScale, inSector, nearest, num } from '../../sim/weapons/frame';
 import { chargeShieldReady } from '../../sim/weapons/unbroken_charge';
 import { falconRelease, huntRise } from '../../sim/weapons/storm_falcons';
@@ -1367,6 +1367,8 @@ export class SceneModel {
   private readonly shardStops: { id: number; at: number; x: number; y: number; r: number; javelin?: number }[] = [];
   private readonly threadLife = ticksOf(glamourMeasures().dissolve);
   private readonly threadPops: { id: number; at: number; x: number; y: number; r: number }[] = [];
+  private readonly hexerReleases: { id: number; at: number; x: number; y: number }[] = [];
+  private readonly hexerBeat = Math.ceil(ticksOf(behaviourAttackNumber('Raise, Summoner', 'strike_s')) / 3);
   private readonly wispOutlines = new Map<number, { x: number; y: number; r: number; at: number }>();
   private readonly glamourSteps = new Map<number, number>();
   private readonly budPuffLife = ticksOf(.3);
@@ -1673,6 +1675,7 @@ export class SceneModel {
     this.shotFlights.reset();
     this.shardStops.length = 0;
     this.threadPops.length = 0;
+    this.hexerReleases.length = 0;
     this.wispOutlines.clear();
     this.glamourSteps.clear();
     this.budPuffs.length = 0;
@@ -2262,6 +2265,7 @@ export class SceneModel {
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     while (this.threadPops.length && this.threadPops[0]!.at + this.threadLife <= now) this.threadPops.shift();
+    while (this.hexerReleases.length && this.hexerReleases[0]!.at + this.hexerBeat <= now) this.hexerReleases.shift();
     for (const [id, at] of this.glamourSteps) if (at < now - 1) this.glamourSteps.delete(id);
     if (worldNew) {
       const puff = budOutcome(state.boss, now, this.dueBud);
@@ -2923,6 +2927,10 @@ export class SceneModel {
       if (!closest) continue;
       if (e.beat === 'catch') closest.item.state = 'catch';
       else {
+        // The last stretch ends at the barrier without a live shape. Use
+        // its approach, not the bearing back to the moving saddle.
+        this.ridgeImpact(state, now, { kind: 'capsule', x0: closest.item.x, y0: closest.item.y,
+          x1: e.pos.x, y1: e.pos.y, r: closest.item.size }, 'rim');
         closest.item.state = 'blocked';
         closest.item.x = e.pos.x;
         closest.item.y = e.pos.y;
@@ -2982,12 +2990,13 @@ export class SceneModel {
     if (trauma > this.kickTarget) this.kickTarget = trauma;
   }
 
-  private ridgeImpact(state: State, now: number, shot: Extract<Shape, { kind: 'capsule' }>): void {
+  private ridgeImpact(state: State, now: number, shot: Extract<Shape, { kind: 'capsule' }>, point: 'rim' | 'tip' = 'tip'): void {
     const { x0, y0, x1, y1, r } = shot;
     const crest = state.field.barriers?.find(b => b.what === 'ridge' && solidGap(b.shape, x1, y1, r) <= 1e-7);
     if (!crest) return;
+    const normal = point === 'rim' ? solidNormal(crest.shape, x1, y1) : null;
     const dust = this.add('ring', RING_SHUFFLE_DUST, now + this.stoodBefore, this.dustLife,
-      x1, y1, 0, 0, crest.shape.r, 0, 0, false);
+      x1 - (normal?.x ?? 0) * r, y1 - (normal?.y ?? 0) * r, 0, 0, crest.shape.r, 0, 0, false);
     dust.since = now;
     dust.angle = atan2(x1 - x0, y0 - y1);
     dust.way = 1;
@@ -3009,6 +3018,10 @@ export class SceneModel {
       }
       case 'enemySpawned':
         if (e.form === 'regular') this.moments.spawned(e.id, e.tick, e.body, e.pos.x, e.pos.y);
+        // Raise S1 peaks at the actual birth, not on a cancelled tell or a wave arrival.
+        if (e.body === 'enemy_la2_briar_thrall' && enemyById(state, e.id)?.ai['summon']) {
+          this.hexerReleases.push({ id: this.nextEffectId++, at: e.tick, x: e.pos.x, y: e.pos.y });
+        }
         break;
       case 'eliteWithdrawn':
         this.startGoing(state, e.id, e.tick);
@@ -5596,6 +5609,14 @@ export class SceneModel {
       puff.t = clamp01((now - b.at + a) / this.budPuffLife);
       if (this.reduceMotion) puff.flags = FLAG.reduceMotion;
     }
+    // The spent warnings stay spent. Keep the release under the new feet and every Archer mark.
+    for (const pop of this.hexerReleases) {
+      const r = behaviourAttackNumber('Raise, Summoner', 'circleRadius_L');
+      if (!seen(pop.x, pop.y, r) || !lookFor('ring', 'hexerRelease', '')) continue;
+      const ring = this.item('ring', pop.id, pop.x, pop.y, r);
+      ring.look = 'hexerRelease';
+      ring.t = this.reduceMotion ? 0 : clamp01((now - pop.at + a) / this.hexerBeat);
+    }
     for (const pop of this.threadPops) {
       if (!seen(pop.x, pop.y, 2 * pop.r) || !lookFor('ring', GLAMOUR_POP, '')) continue;
       // The threadlets stay below the warnings and out of their printed footprints.
@@ -7946,7 +7967,11 @@ export class SceneModel {
       if (!ended && sh.phase === SHAPE_LIVE) {
         // Ray sweeps with the saddle. Dawn flashes once: its first frame
         // must use the same planted hit box as the fading spoke.
-        if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
+        if (sh.thread) {
+          // New jumps have no prior shape to interpolate. Use the same
+          // displayed bodies (or final death points) as the fading vine.
+          placeThread(state, sh.thread, it, a);
+        } else if (sh.shape.kind === 'box' && it.look === RAY_LOOK) {
           const { hx, hy } = sh.shape;
           it.x = rx + hx; it.y = ry + hy;
           it.x2 = rx + 2 * hx; it.y2 = ry + 2 * hy;
@@ -9153,18 +9178,19 @@ export class SceneModel {
         // The painted crystal leads the swept disk by more than a step.
         // Catch the parapet before the last step, or the point crosses it
         // and jumps back when stoppedJavelin supplies the break location.
-        const sunBolt = shot.by === 'enemy_la4_sun_cult_archer' && h.attack === 'Single Bolt';
-        if (!shot.lineEnd && (sunBolt || (shot.by === 'enemy_la5_rime_javelineer' &&
+        const arrow = h.attack === 'Single Bolt' &&
+          (shot.by === 'enemy_la4_sun_cult_archer' || shot.by === 'enemy_la1_brigand_crossbowman');
+        if (!shot.lineEnd && (arrow || (shot.by === 'enemy_la5_rime_javelineer' &&
             (h.attack === 'Single Bolt' || h.attack === 'Fan Shot')))) {
           const reach = settingNumber('shot_body_max_len_L');
           const ux = Math.cos(shot.angle), uy = Math.sin(shot.angle);
-          const stop = sunBolt && h.own['stopped'] && h.shape.kind === 'capsule'
+          const stop = arrow && h.own['stopped'] && h.shape.kind === 'capsule'
             ? { x: h.shape.x1, y: h.shape.y1 }
             : firstHit(solidsOf(state).filter(stopsShot), shot.x, shot.y,
               shot.x + reach * ux, shot.y + reach * uy, shot.size);
           // The arrow point meets the front rim of the disk. The crystal
           // breaks at the disk centre instead.
-          if (stop) shot.lineEnd = sunBolt
+          if (stop) shot.lineEnd = arrow
             ? { x: stop.x + shot.size * ux, y: stop.y + shot.size * uy }
             : { x: stop.x, y: stop.y };
         }

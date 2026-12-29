@@ -5,8 +5,11 @@ import { settingNumber } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { gustLA4 } from '../marks/gust-la4';
 import { mothDust as diveDust } from './dive-la7';
+import { lancerDust } from './ram-field';
 import { drakeLanding } from './dive-la6';
+import { wyvernDrop } from './dive-la5';
 import { owlLanding } from './dive-la2';
+import { mosquitoLanding } from './dive-la3';
 import { duchessSpores, mothSearchEyes } from './vulnerable-la7';
 import { snagFace, staggerSeams } from './vulnerable-la8';
 import { mendFrostbow } from './vulnerable-la5';
@@ -182,6 +185,14 @@ function releasing(item: WorldItem, state: string | undefined, since: number | u
   if (item.card === 'Double Break, elite Burrower' && item.look === 'enemy_la2_root_creeper') return false;
   // Antler Rush brakes on arrival, including a short run into the rim.
   if (item.look === 'enemy_la2_the_horned_warden' && item.card === 'W1') return false;
+  // Turnback can face back across the lane one tick into the skid.
+  // Settle on the planted fists, not a mirrored strike before the new tell.
+  if (item.look === 'enemy_la6_iron_juggernaut' && item.card === 'Turnback Ram, elite Telegraphed Charger') return false;
+  // The couched point only leads a live Ram; brake on the planted cut.
+  if (item.look === 'enemy_la8_dawn_lancer' && item.form === 'regular' && item.card === 'Ram, Telegraphed Charger') return false;
+  // Guard falls on the first recovery tick. A held shove would show a
+  // raised shield for six ticks in which frontal blows already land in full.
+  if (item.look === 'enemy_la5_icebound_huskarl' && item.card === 'Shield Shove, Heavy Shieldbearer') return false;
   // The Marshal can turn toward a rider behind him on recovery. Both
   // attacks already held the strike through the last live row or cone.
   if (item.look === 'enemy_la6_marshal_of_ruin' && (item.card === 'W4' || item.card === 'W3')) return false;
@@ -752,7 +763,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // Last Court: only the real caster plants a shadow. Set it before
     // the doubles bow, and keep it planted through the gap between fans.
     const court = item.card === 'G8' && item.look === 'enemy_la7_the_gloaming_queen';
-    const plant = court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
+    const footfall = item.card === 'G7' && item.look === 'enemy_la7_the_gloaming_queen';
+    const plant = footfall ? 1 : court && item.state === 'tell' ? (quiet ? 1 : clamp(phase * 3))
       : court && item.state === 'strike' ? 1 : 0;
     let share = Math.min(length, item.size * 2.45) / s.edge.shadowWL * (1 + .45 * plant);
     if (finale && item.look === 'enemy_la7_the_gloaming_queen') {
@@ -782,6 +794,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
   }
   if (regular && item.look === 'enemy_la2_night_owlkin') owlLanding(item, sink, elapsed, duration);
+  if (active && item.look === 'enemy_la5_crag_wyvern' && (item.form === 'regular' || recruit))
+    wyvernDrop(item, sink);
+  if (item.look === 'enemy_la3_plague_mosquito' && (regular || reinforcement))
+    mosquitoLanding(item, sink, elapsed, duration);
+  if (regular && !quiet && item.look === 'enemy_la8_dawn_lancer' && duration > 0 && elapsed >= 0)
+    lancerDust(item, sink, phase);
   if (active && item.form === 'regular' && item.look === 'enemy_la6_ash_drake')
     drakeLanding(item, sink, elapsed, duration);
   // A hit can spend the landing disk before paint. Both fliers share the

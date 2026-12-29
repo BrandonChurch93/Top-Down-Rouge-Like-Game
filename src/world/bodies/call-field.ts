@@ -82,8 +82,24 @@ export function callBend(item: WorldItem, sink: WorldSink, key: string,
       return bend(.24, .66, tell ? -.072*raise : .093*snap, tell ? -.026*raise : .045*snap);
     case 'enemy_la6_banner_of_ruin': // cloth above the fist whips back
       return bend(.55, .92, tell ? .066*raise : -.13*snap, tell ? -.04*raise : -.055*snap);
-    case 'enemy_la7_gloom_piper': // chin up, short double beat of the bells
-      return bend(.39, .81, tell ? -.052*raise : .056*snap, tell ? -.072*raise : -.062*(1-t)*Math.cos(3*Math.PI*t));
+    case 'enemy_la7_gloom_piper': {
+      // The three silver bars turn about the brass shoulder pin only
+      // during the trill. Keep the hood and pipes out of the rotation.
+      const chin = bend(.39, .81, tell ? -.052*raise : .056*snap, tell ? -.072*raise : -.062*(1-t)*Math.cos(3*Math.PI*t));
+      const phase = 2 * Math.PI * t;
+      const angle = tell ? .28 * Math.sin(phase) : -.34 * Math.sin(phase / 2);
+      const c = Math.cos(angle), s = Math.sin(angle), aspect = Math.abs(w / h);
+      const points = [];
+      for (const v of [0, .18, .33, .5, .68, 1]) {
+        for (const u of [0, .24, .4, .54, .63, 1]) {
+          const arm = (u - .54) * aspect, rise = v - .24;
+          const weight = u <= .54 && v <= .5 ? (v === .5 && u >= .4 ? 0 : 1) : 0;
+          points.push({ u, v, du: weight * ((c - 1) * arm - s * rise) / aspect,
+            dv: weight * (s * arm + (c - 1) * rise) });
+        }
+      }
+      return { ...chin, pins: { columns: 6, points } };
+    }
     case 'enemy_la8_standard_of_dawn': // straighten the crossbar, vertical pulse
       return bend(.38, .89, tell ? -.067*(1-raise) : 0, tell ? -.035*raise : -.105*snap);
   }
