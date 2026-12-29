@@ -25,7 +25,7 @@
 // KEGS is the LOOK alone: each a PICK of a sheet, marked. What moves, moves by `sink.now` and by the item's own
 // share: no clock of the machine, no chance (tests/no-clock.test.ts).
 import type { WorldSink } from '../../contracts/world';
-import { edgeAndShadow } from '../bodies/plan';
+import { codeMotionOfRegular, edgeAndShadow } from '../bodies/plan';
 import type { FrameBook, SettingsOf } from './steel';
 
 const TURN = Math.PI * 2;
@@ -453,7 +453,19 @@ export interface KegFacts {
 export const KEG_SHADOW_FORM = 'shadow';
 
 /** What the scene hands of a keg (src/contracts/world.ts, WorldItem; `flown` from the scene's T48 on). */
-interface KegItem { readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly size: number; readonly angle: number; readonly t: number; readonly flown?: number; readonly form?: string }
+interface KegItem { readonly id: number; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly size: number; readonly angle: number; readonly t: number; readonly flown?: number; readonly form?: string; readonly value?: number }
+
+function release(item: KegItem, book: FrameBook, pawUpL: number): KegLob['from'] {
+  const side = item.value;
+  const hand = side && book('body-la1-powder-badger/lob-strike-1');
+  if (!hand || !side) return { x: item.x2, y: item.y2, up: pawUpL };
+  // Centre of the open palm on the follow-through, turned about the feet
+  // by the same full forward lean as badgerBody on the release tick.
+  const x = (.89 - hand.ax) * hand.wL, y = (.68 - hand.ay) * hand.hL;
+  const lean = codeMotionOfRegular().tiltRad;
+  const c = Math.cos(lean), s = Math.sin(lean);
+  return { x: item.x2 + side * (x * c - y * s), y: item.y2, up: -(x * s + y * c) };
+}
 
 /**
  * THE PAINTER OF A LOOK, on the scene's item: `keg_lob`: x, y the ring's middle, x2, y2 where his body stood at the
@@ -468,7 +480,7 @@ interface KegItem { readonly id: number; readonly x: number; readonly y: number;
 export function kegPainter(look: KegLook, book: FrameBook, facts: () => KegFacts, alone = false, settings?: SettingsOf): (item: KegItem, sink: WorldSink) => void {
   return (item, sink): void => {
     const f = facts();
-    if (look === 'keg_lob') kegLob(sink, book, { id: item.id, from: { x: item.x2, y: item.y2, up: f.pawUpL }, to: { x: item.x, y: item.y }, ringL: item.size, share: item.t }, f.shadowAlpha, alone, item.form === KEG_SHADOW_FORM ? 'shadow' : 'keg');
+    if (look === 'keg_lob') kegLob(sink, book, { id: item.id, from: release(item, book, f.pawUpL), to: { x: item.x, y: item.y }, ringL: item.size, share: item.t }, f.shadowAlpha, alone, item.form === KEG_SHADOW_FORM ? 'shadow' : 'keg');
     else if (look === 'keg_set') kegSet(sink, book, { id: item.id, at: { x: item.x, y: item.y } }, f.shadowAlpha, alone);
     else if (look === 'keg_blast') { if (!alone) kegBlast(sink, book, { id: item.id, at: { x: item.x, y: item.y }, ringL: item.size, ago: clamp01(item.t) * kegBlastLife(f.strikeTicks), strikeTicks: f.strikeTicks, ...(settings ? { bright: settings(sink).brightness } : {}) }); }
     else kegRoll(sink, book, { id: item.id, front: { x: item.x, y: item.y }, way: item.angle, rolled: item.flown ?? 0, laneWideL: f.laneWideL }, f.shadowAlpha, alone);
