@@ -733,7 +733,10 @@ export function viewOf(account: Kept, was?: MainView): MainView {
 }
 
 /** The screen a door opens. PICK (SCREENS-menus.md l.586, "Codex from Main; its tabs are siblings", names no tab the Codex opens on): the first tab of the Codex's own list. */
-const BEHIND: Record<Door, string> = { stable: OPENS.stable, codex: Object.values(TABS)[0]! };
+function behind(door: Door): string {
+  // Resume can load Main before the Armoury has initialized its tabs.
+  return door === 'stable' ? OPENS.stable : Object.values(TABS)[0]!;
+}
 
 /**
  * A press (SCREENS-menus.md l.576: "Level Select opens World Map. Store, Stable, Codex, Upgrades and
@@ -755,7 +758,7 @@ export function press(view: MainView, control: string): Step<MainView> | null {
   if (control === 'back') return view.tip !== null ? { kind: 'stay', view: stays } : null;
   const door = EARNED.find((d) => control === doorKey(d));
   if (door !== undefined) {
-    if (view.doors.includes(door)) return { kind: 'open', view: shut, screen: BEHIND[door] };
+    if (view.doors.includes(door)) return { kind: 'open', view: shut, screen: behind(door) };
     return { kind: 'stay', view: { ...stays, tip: view.tip === door ? null : door } };
   }
   if (readOnly(view) && SHUT_READ_ONLY.includes(control)) return null;
