@@ -45,7 +45,7 @@ import { burrower, underground } from './burrower';
 import { handOf } from './hands';
 
 /** The cells of the grid on one axis that a key tells apart (as the separation's). */
-const GRID_SPAN = powInt(2, 20);
+export const GRID_SPAN = powInt(2, 20);
 /**
  * How many roundings of the machine a place set by a division, a root and a product may be off: a bound of
  * the arithmetic and no number of the game. A body set out to a distance is set this much past it, so that
