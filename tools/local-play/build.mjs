@@ -10,6 +10,41 @@ import { build } from 'vite';
 import { layoutScript } from '../../pipeline/art/boot-list.mjs';
 import { outsideAddresses } from '../lib/outside.mjs';
 
+// Inline in the Mac page: a failed entry cannot import its own recovery UI.
+function showRetry() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showRetry, { once: true });
+    return;
+  }
+  if (document.getElementById('retry-help')) return;
+  const title = document.querySelector('#boot svg');
+  document.getElementById('boot')?.remove();
+  const box = document.createElement('main');
+  box.style.cssText = 'position:fixed;inset:0;overflow:auto;box-sizing:border-box;padding:12vh 24px 32px;background:#000;color:#f4ecd8;text-align:center;font:18px/1.5 Georgia,serif';
+  if (title) {
+    title.setAttribute('aria-hidden', 'true');
+    title.style.width = 'min(100%, 34rem)';
+    box.append(title);
+  }
+  const heading = document.createElement('h1');
+  heading.textContent = 'Dusk Knight couldn’t start';
+  heading.style.fontSize = '1.4em';
+  const help = document.createElement('p');
+  help.id = 'retry-help';
+  help.style.cssText = 'max-width:30em;margin:0 auto 1.5em';
+  help.textContent = 'Keep the launcher’s Terminal window open and try again. If files are missing, extract the full ZIP again and run Play Dusk Knight.command. Use the same browser profile for your saves.';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'Retry';
+  retry.setAttribute('aria-describedby', help.id);
+  retry.style.cssText = 'cursor:pointer;padding:10px 52px;border:2px solid #ffd679;border-radius:6px;background:linear-gradient(#f6ad35,#d18019);color:#1c1109;font:bold 22px Georgia,serif;outline-offset:4px';
+  // A failed module import can stay failed for the document's lifetime. Reload at the same save origin.
+  retry.addEventListener('click', () => window.location.reload());
+  box.append(heading, help, retry);
+  document.body.appendChild(box);
+  retry.focus();
+}
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dest = process.argv[2];
 if (!dest || !isAbsolute(dest) || resolve(dest).startsWith(root) || realpathSync(dirname(dest)) !== dirname(resolve(dest))) {
@@ -61,6 +96,16 @@ await build({
         const entry = 'src="/src/app/main.ts"';
         if (!html.includes(entry)) throw Error('The game entry changed.');
         return html.replace(entry, 'src="/tools/local-play/player.mjs"');
+      },
+    },
+  }, {
+    name: 'local-play-entry-retry',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const entry = '<script type="module"';
+        if (html.split(entry).length !== 2) throw Error('Expected one player entry.');
+        return html.replace(entry, () => `<script>${showRetry}</script>\n    ${entry} onerror="showRetry()"`);
       },
     },
   }],
