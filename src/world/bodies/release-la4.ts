@@ -40,6 +40,17 @@ function ease(t: number) {
 export function releaseBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { look, state, card, stateSince, until } = item;
+  if (look === roc && item.rocGust !== undefined && key.endsWith('/' + roc) &&
+      !(item.flags & (FLAG.open | FLAG.stunned | FLAG.reduceMotion))) {
+    // Keep the bronze feet planted. Sweep the primaries down quickly,
+    // then pull them back above the shoulders for the next wingbeat.
+    const beat = (2 * item.rocGust) % 1;
+    const down = ease(beat / .36) - ease((beat - .36) / .64);
+    const dx = w * (.082 * down - .028);
+    const dy = h * (.30 * down - .094);
+    return { from: -.40 * h, to: -.89 * h,
+      dx: dx * Math.cos(rot) - dy * Math.sin(rot), dy: dx * Math.sin(rot) + dy * Math.cos(rot) };
+  }
   if (item.form !== 'boss' || (look !== roller && look !== thief && look !== roc) ||
     item.deadAt !== undefined || item.pose === 'out' || item.pose === 'under' ||
     item.flags & (FLAG.open | FLAG.leaving | FLAG.stunned | FLAG.reduceMotion | FLAG.untargetable) ||
