@@ -14,7 +14,9 @@ import { blankItem } from '../../../src/scenes/level/kinds';
 import { layItem } from '../../../src/scenes/level/table';
 import { levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
-import { buildData, parseLevelId } from '../../../src/sim/contract/index';
+import { buildData, firstRideStart, parseLevelId } from '../../../src/sim/contract/index';
+import { fusionParents } from '../../../src/sim/cards/pool';
+import { poolOf } from '../../../src/sim/cards/hand';
 import { levelBodies } from '../../../src/sim/director/index';
 import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -114,13 +116,13 @@ describe('fresh Keep opening', () => {
   const early = ['body-la1-boar-raider', 'body-la1-gargoyle-hound'];
   const base = json.sheets.filter(s => !s.group).map(s => BASE + PACK + '/' + s.file);
   const first = [...base, ...filesOf(early)].sort();
-  const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: { firstRun: true, loadout: { mount: 'mount_destrier' } } } } as unknown as State;
+  const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: firstRideStart() } } as unknown as State;
   afterEach(() => { beforeSheet = undefined; });
 
   const mountsFile = BASE + 'common/ride-mounts.webp';
   const earned = 'ride-mount_aurochs/gallop-1';
   const commonPack = () => JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as PackJson;
-  it('only warms earned mounts after control and reuses the packed file after the land leaves', async () => {
+  it('holds every legal first-build effect and keg smoke; warms only later FX and mounts after control', async () => {
     const common = commonPack();
     page(common);
     const door = install(BASE, [SHARED, PACK]);
@@ -132,18 +134,54 @@ describe('fresh Keep opening', () => {
     await settle();
     boot.pictured();
     expect(boot.renewing()).toBe(false);
-    expect(loaded.filter(f => f.includes('/common/')).sort()).toEqual(common.sheets.map(s => BASE + 'common/' + s.file).filter(f => f !== mountsFile).sort());
+    const pool = new Set(poolOf(start));
+    const reachable = (weapon: string) => {
+      const parents = fusionParents(weapon);
+      return pool.has(weapon) || (parents.length > 0 && parents.every(parent => pool.has(parent)));
+    };
+    const deferred = common.sheets.filter(s => !loaded.includes(BASE + 'common/' + s.file));
+    const fx = deferred.filter(s => s.group !== undefined);
+    expect(fx.map(s => s.group)).toContain('fx-mire');
+    for (const sheet of fx) {
+      const weapons = common.groups![sheet.group!]!.weapons!;
+      expect(weapons.length).toBeGreaterThan(0);
+      expect(weapons.some(reachable), sheet.file).toBe(false);
+      expect(asked).not.toContain(BASE + 'common/' + sheet.file);
+    }
+    expect(frameInfo('fx-cathedral/smoke')).not.toBeNull();
+    expect(frameInfo('fx-horn/front-a')).not.toBeNull();
+    expect(frameInfo('fx-comet/ball')).not.toBeNull();
+    expect(frameInfo('fx-mire/fen')).toBeNull();
     expect(asked).not.toContain(mountsFile);
     expect(frameInfo('mount-destrier/horse-gallop-1')).not.toBeNull();
     boot.stepped();
     await settle();
+    for (const sheet of fx) expect(asked).toContain(BASE + 'common/' + sheet.file);
     expect(asked.filter(f => f === mountsFile)).toHaveLength(1);
     expect(frameInfo(earned)).toBeNull();
     door.leave(level);
     await door.enter(level, undefined, null);
     expect(decoded).toContain(mountsFile);
+    for (const sheet of fx) expect(decoded).toContain(BASE + 'common/' + sheet.file);
+    expect(frameInfo('fx-mire/fen')).not.toBeNull();
     expect(frameInfo(earned)).not.toBeNull();
     expect(asked.filter(f => f === mountsFile)).toHaveLength(1);
+  });
+
+  it('requires Mire before a later entry even when the first ride ends before background warming', async () => {
+    const common = commonPack();
+    page(common);
+    const door = install(BASE, [SHARED, PACK]);
+    await door.common!(true);
+    const file = BASE + 'common/' + common.sheets.find(s => s.group === 'fx-mire')!.file;
+    expect(loaded).not.toContain(file);
+    beforeSheet = async src => { if (src.startsWith(file)) throw new Error('offline'); };
+    expect(await door.enter(level, undefined, null)).toBe(false);
+    expect(door.missing?.(level)).toContain(SHARED);
+    beforeSheet = undefined;
+    expect(await door.enter(level, undefined, null)).toBe(true);
+    expect(frameInfo('fx-mire/pool')).not.toBeNull();
+    expect(door.missing?.(level)).toEqual([]);
   });
 
   it('requires earned mounts on an import during Title preload and refuses on repeated failure', async () => {

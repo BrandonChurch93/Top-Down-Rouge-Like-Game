@@ -101,7 +101,14 @@ export const lookFor: LookFor = (kind, look, form) => {
 
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
 /** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
-interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening }
+interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]>; opening?: Opening; laterFx?: string[] }
+// Only effects exclusive to found weapons (and their fusions) outside
+// the fresh LA1.1 pool. Don't infer this from a missing starter alone:
+// e.g. Frost Horn can be the first card, Cathedral smoke paints Keep kegs.
+const LATER_FX = new Set([
+  'fx-mire', 'fx-eagle', 'fx-eaglebolt', 'fx-falcon', 'fx-glaive',
+  'fx-hatchet', 'fx-maw', 'fx-snare', 'fx-stone',
+]);
 // LA1.1's first appearances (elite slots and fights), not sheet numbers.
 // Never hold back an unknown group or wait until a timer to start fetching.
 const LATER_KEEP = [
@@ -567,7 +574,13 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
     const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
     let staged: Stages | null = null;
     const fresh = opening && pack === 'la1' && level === 'LA1.1' && ride === null;
-    const pick = level === null ? null : (json: PackJson): readonly string[] | null => {
+    const laterFx: string[] = [];
+    const starterPick = (json: PackJson) => {
+      const groups = Object.keys(json.groups ?? {});
+      for (const group of groups) if (LATER_FX.has(group)) laterFx.push(group);
+      return groups.filter(group => !LATER_FX.has(group));
+    };
+    const pick = level === null ? (opening && pack === SHARED ? starterPick : null) : (json: PackJson): readonly string[] | null => {
       const all = groupsOf(json, level, shown);
       if (fresh) return openingGroups(level, all);
       const plan = staged = planOf(json);
@@ -583,6 +596,7 @@ export function enter(pack: string, base: string = ASSETS, mipmaps = false, leve
       coming.delete(pack);
       stand(pack, loaded);
       const now = standing.get(pack);
+      if (now && laterFx.length) now.laterFx = laterFx;
       if (fresh && now && typeof loaded.has === 'function') {
         now.opening = { renew: true, fresh: new Set(), tick: 0, retries: new Map() };
       }
@@ -963,24 +977,28 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
     return asked;
   };
   // Common outlives the land. A new press (including an imported save)
-  // must join the earned sheet even if common itself already stands.
-  let requireMounts = true;
-  const pendingMounts = (): Standing | undefined => {
+  // must join the held-back sheets even if common itself already stands.
+  let requireAll = true;
+  const pendingCommon = (): string[] => {
     const here = standing.get(SHARED);
-    return here?.groups.has(EARNED_MOUNTS) && !here.loaded.has(EARNED_MOUNTS) ? here : undefined;
+    if (!here) return [];
+    return [EARNED_MOUNTS, ...(here.laterFx ?? [])].filter(group => here.groups.has(group) && !here.loaded.has(group));
   };
-  const mounts = async (parts: Part[]): Promise<boolean> => {
-    const here = pendingMounts();
+  const completeCommon = async (parts: Part[]): Promise<boolean> => {
+    const here = standing.get(SHARED);
     if (!here) return true;
-    try {
-      if (!await here.loaded.add(EARNED_MOUNTS, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
-      arrive(here, EARNED_MOUNTS);
-      return true;
-    } catch (e) {
-      here.loaded.forget(EARNED_MOUNTS);
-      fault(`${SHARED}/${EARNED_MOUNTS}: ${e instanceof Error ? e.message : String(e)}`);
-      return false;
-    }
+    const loaded = await Promise.all(pendingCommon().map(async group => {
+      try {
+        if (!await here.loaded.add(group, countOf(SHARED, parts)) || standing.get(SHARED) !== here) return false;
+        arrive(here, group);
+        return true;
+      } catch (e) {
+        here.loaded.forget(group);
+        fault(`${SHARED}/${group}: ${e instanceof Error ? e.message : String(e)}`);
+        return false;
+      }
+    }));
+    return loaded.every(Boolean);
   };
   return {
     get ready() { return first ?? shared(); },
@@ -998,10 +1016,11 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       lists.delete(dir);
       const starter = level === 'LA1.1' && ((opening && ride === null) ||
         (standing.get(land)?.opening?.renew && ride?.clock.tick === 0 &&
-          ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier'));
-      requireMounts = !starter;
+          ride.meta.start.firstRun && ride.meta.start.loadout.mount === 'mount_destrier' &&
+          ride.meta.start.loadout.starter === 'greatsword' && ride.meta.start.loan === null && !ride.meta.start.poolUnlocks.length));
+      requireAll = !starter;
       const common = entered(SHARED) ? Promise.resolve(true) : shared(countOf(SHARED, parts), starter);
-      const ready = common.then(() => starter ? true : mounts(parts));
+      const ready = common.then(() => starter ? true : completeCommon(parts));
       return Promise.all([ready, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride, manifest, opening)]).then(([held, stood]) => held && stood);
     },
     leave: (level) => {
@@ -1040,14 +1059,16 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       return got.every((g) => g.status === 'fulfilled');
     }),
     missing: (level) => of(level).filter((pack) => packs.includes(pack) &&
-      (!entered(pack) || (pack === SHARED && requireMounts && pendingMounts() !== undefined))),
+      (!entered(pack) || (pack === SHARED && requireAll && pendingCommon().length > 0))),
     ahead: (level) => {
       // Only after the first step. Keep compressed for the next ride,
       // without allocating another texture on the Destrier field.
-      const mounts = pendingMounts();
-      if (mounts && !requireMounts) {
-        if (typeof createImageBitmap === 'function') void mounts.loaded.keep(EARNED_MOUNTS).catch(() => {});
-        else fetchAhead(SHARED, mounts.loaded.json, [EARNED_MOUNTS], base, fetched);
+      const sharedPack = standing.get(SHARED);
+      if (sharedPack && !requireAll) {
+        const pending = pendingCommon();
+        if (typeof createImageBitmap === 'function') {
+          for (const group of pending) void sharedPack.loaded.keep(group).catch(() => {});
+        } else fetchAhead(SHARED, sharedPack.loaded.json, pending, base, fetched);
       }
       const pack = packOf(level);
       const here = standing.get(pack);

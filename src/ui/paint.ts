@@ -41,6 +41,7 @@ import { itemAddress } from './item-art';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { onLoopback } from '../loopback';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
@@ -154,6 +155,7 @@ export interface Kit {
    * All absent on a kit that loads nothing of its own (a test's).
    */
   take?(addresses: readonly string[], phase?: 'before-layout'): Promise<void>;
+  warmRide?(): void;
   rest?(): Promise<void>;
   whole?(): boolean;
   /**
@@ -245,12 +247,6 @@ export interface Handed {
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
 
-/** The same play package can be served by the Mac launcher or a remote host. */
-export function onLoopback(): boolean {
-  if (typeof location === 'undefined') return false;
-  const host = location.hostname;
-  return host === 'localhost' || host === '[::1]' || /^127(?:\.\d{1,3}){3}$/.test(host);
-}
 /** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
 const OVER_RIDE: Hold = 'over';
 /** The word of the menus: everything outside a ride. */
@@ -781,23 +777,19 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       more();
     });
   };
+  const warmRide = (): void => {
+    if (!behind || !io || pageTold !== 'title' || queue !== null) return;
+    for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {
+      if (!textures.has(address) && !faults.includes(address)) void load(io, address);
+    }
+  };
   const take = (addresses: readonly string[], phase?: 'before-layout'): Promise<void> => {
     if (io === null) return Promise.resolve();
     const open = landed();
     // The face is waited for with them: a screen laid on what it took is laid in the face of its words.
     const taken = Promise.all([faceComes, ...addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address)).map((address) => load(io, address))]).then(() => undefined);
-    // On a remote host leave the connection to Title until its art and face
-    // settle. A quick Ride can start the normal queue first and take over.
-    if (import.meta.env.LOCAL_PLAY && phase !== 'before-layout' && behind && pageTold === 'title' && queue === null) {
-      const warmRide = (): void => {
-        if (pageTold !== 'title' || queue !== null) return;
-        for (const address of heldIn(register, RIDE, family(), land(), pageTold)) {
-          if (!textures.has(address) && !faults.includes(address)) void load(io, address);
-        }
-      };
-      if (onLoopback()) warmRide();
-      else void taken.then(warmRide);
-    }
+    // Remote play starts this after the selected land and common lists.
+    if (import.meta.env.LOCAL_PLAY && phase !== 'before-layout' && onLoopback()) warmRide();
     return taken;
   };
   const lacks = (addresses: readonly string[]): string[] => {
@@ -1050,7 +1042,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, cardBorders: () => borders, mutationSheet: () => mutations, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, retryMenu, hold, turn: () => turns, words: wordsHeld, watch, ask, takePicture, menuPicture, asked, late: () => late, card, take, warmRide, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**

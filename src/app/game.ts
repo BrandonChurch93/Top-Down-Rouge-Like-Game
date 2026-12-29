@@ -46,7 +46,8 @@ import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block'
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
-import { asksOf, committedKit, onLoopback, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { onLoopback } from '../loopback';
+import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { resumeSheet } from '../ui/menu-pictures';
@@ -1289,11 +1290,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           const next = openLevel(saves.account());
           world.warm(levelName(next.land, next.level));
         } else if (!resume) world.warm(firstRideStart(core.data).level);
-        // Local Title already warms the ride in kit.take(). Starting the menus
+        // The standalone Title warms only ride UI. Starting the menus
         // here makes Ride wait for in-flight shop art that short() can't skip.
         titleMenusDeferred = !!import.meta.env.LOCAL_PLAY && core.screen().id === 'title';
         if (!titleMenusDeferred) void kit.rest?.();
         world.common(!driven && !resume && core.screen().id === 'title' && saves?.account().rides === 0);
+        // Both manifests are in flight. Let this Title draw finish before
+        // starting the bulk UI requests; a rapid Ride can take over first.
+        if (titleMenusDeferred && !onLoopback()) queueMicrotask(() => { if (!dead) kit.warmRide?.(); });
       }
       barsOwed = true;
       firstUp();
@@ -1393,7 +1397,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const start = core.wantedStart();
     // Resume can carry the original firstRun bit too; only Title Ride starts empty.
     const opening = control === TITLE_RIDE && level === 'LA1.1' && start?.firstRun === true &&
-      start.loadout.mount === 'mount_destrier';
+      start.loadout.mount === 'mount_destrier' && start.loadout.starter === 'greatsword' &&
+      start.loan === null && start.poolUnlocks.length === 0;
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null

@@ -2,6 +2,7 @@
 // PixiJS is asked for only here and only inside `loadPack`, when a page with a document calls it: the
 // tests and the bots import src/world/ and load no picture and no drawing code (kit/05-ARCHITECTURE.md).
 import type { Texture } from 'pixi.js';
+import { onLoopback } from '../../loopback';
 import { keepOutfitSource } from '../rider/outfit-source';
 import { overSide } from './pack';
 import type { PackJson } from './pack';
@@ -100,7 +101,9 @@ function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => numb
 function download<T>(url: string, read: (response: Response) => Promise<T>): Promise<T> {
   const controller = new AbortController();
   let until = performance.now() + QUIET_MS;
-  const request = fetch(url, { signal: controller.signal }).then(answer => {
+  const options: RequestInit = { signal: controller.signal };
+  if (import.meta.env?.LOCAL_PLAY && url.endsWith('/pack.json') && !onLoopback()) options.priority = 'high';
+  const request = fetch(url, options).then(answer => {
     if (!answer.ok || !answer.body?.pipeThrough || typeof TransformStream === 'undefined') {
       until = performance.now() + UNMETERED_MS;
       return read(answer);
