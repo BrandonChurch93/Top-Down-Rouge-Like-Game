@@ -89,7 +89,7 @@ const nNew = () => page().items.filter(i => i.kind === 'text' && i.alpha * i.col
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-5;
 const match = (a: Rect, b: Rect) => box(a).every((v, j) => close(v, box(b)[j]));
 
-async function sideways(held: boolean) {
+async function sideways(held: boolean, profile = new Map<string, string>()) {
   const width = 852, height = 393;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -106,7 +106,7 @@ async function sideways(held: boolean) {
   vi.stubGlobal('getComputedStyle', () => ({}));
   vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { next = f; return 1; });
   vi.stubGlobal('cancelAnimationFrame', () => {});
-  const saves = createSaves({ door: memoryDoor(new Map()) });
+  const saves = createSaves({ door: memoryDoor(profile) });
   await saves.open();
   const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
   destroy = () => game.destroy();
@@ -133,6 +133,68 @@ async function sideways(held: boolean) {
   }
   return { c, game, saves, frame, send, point, win, now: () => time };
 }
+
+it('rides and aims from the first field after loading a live checkpoint via Main Menu', async () => {
+  const profile = new Map<string, string>();
+  const first = await sideways(false, profile);
+  await first.saves.retry();
+  await first.game.draw(); first.frame();
+  const ride = first.point('menu.title.ride');
+  first.send('down', 9, ride); first.send('up', 9, ride);
+  for (let i = 0; i < handLimit() && (first.c.state()?.clock.tick ?? 0) < 517; i++) {
+    if (first.c.asking() || first.game.world().entering) await first.game.draw();
+    first.frame();
+  }
+  first.send('down', 10, [183, 312]); first.frame();
+  first.send('move', 10, [167, 312]);
+  for (let i = 0; i < 80; i++) first.frame();
+  first.send('up', 10, [167, 312]);
+  const choice = first.point('card:0');
+  first.send('down', 12, choice); first.frame(); first.send('up', 12, choice);
+  for (let i = 0; i < 45; i++) { first.frame(); await Promise.resolve(); }
+  await first.saves.retry();
+  const save = first.saves.run();
+  if (save.kind !== 'ready') throw Error('Expected an automatic post-pick save');
+  const { clock, run, rider } = save.state;
+  expect([clock.tick, run.pause, run.overlay]).toEqual([538, null, null]);
+  const reopened = new Map(profile);
+  destroy!();
+  const { c, game, send, frame, point } = await sideways(false, reopened);
+  await game.draw(); frame();
+  const tap = async (id: string) => {
+    for (let i = 0; i < 60 && !page().controls.some(t => t.id === id && t.enabled && !t.unseen); i++) {
+      await game.draw(); frame();
+    }
+    const at = point(id);
+    send('down', 9, at); send('up', 9, at);
+  };
+  for (const id of ['menu.title.main_menu', 'resume_card']) {
+    await tap(id); await game.draw(); frame();
+  }
+  await tap('menu.resume.resume');
+  frame();
+  expect(c.asking()).toBe(true);
+  const left: Point = [130, 335], right: Point = [810, 240];
+  for (const [x, y] of [left, right]) {
+    expect(page().controls.filter(({ unseen, hit }) => !unseen &&
+      x >= hit.x && x < hit.x + hit.width && y >= hit.y && y < hit.y + hit.height).map(t => t.id)).toEqual([]);
+  }
+  send('down', 10, left); send('move', 10, [214, 335]);
+  send('down', 11, right); send('move', 11, [730, 240]);
+  frame();
+  await game.draw();
+  frame();
+  const s = c.state()!;
+  expect([c.screen().id, s.clock.tick]).toEqual(['hud', clock.tick]);
+  for (let i = 0; i < 10 && s.clock.tick === clock.tick; i++) { await game.draw(); frame(); }
+  expect([c.screen().id, s.clock.tick]).toEqual(['hud', clock.tick + 1]);
+  expect([Math.sign(s.rider.steer.x), s.rider.faceTold]).toEqual([1, -1]);
+  for (let i = 0; i < 8; i++) frame();
+  expect(s.rider.pos.x).toBeGreaterThan(rider.pos.x);
+  expect(s.rider.faceTold).toBe(-1);
+  send('up', 10, [214, 335]); send('up', 11, [730, 240]); frame();
+  expect([s.rider.steer.x, s.rider.faceTold]).toEqual([0, undefined]);
+});
 
 it('dodges and aims on the first step after touch Resume from a hidden fight', async () => {
   const { c, game, saves, frame, send, point } = await sideways(false);
