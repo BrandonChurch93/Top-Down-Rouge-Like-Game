@@ -1,7 +1,42 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { frameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 
 const ink = 0x140e13;
+
+const banner = 'enemy_la6_banner_of_ruin';
+const herald = 'enemy_la6_dread_herald';
+
+export function ruinSupport(item: WorldItem): boolean {
+  return item.look === banner || item.look === herald;
+}
+
+// EN21-3 and EN21-4. Local coals identify the caster, not a damaging
+// circle. The raised halo clears the shoulder hinge; the cage on the
+// standard sits part way between the grip and the tip of the pole.
+export function citadelSignal(item: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number, bend?: PictureBend): void {
+  const { card, stateSince, until } = item, now = sink.now;
+  if (item.state !== 'tell' || !key.endsWith('/' + item.look + '_tell') ||
+      stateSince === undefined || until === undefined || now === undefined || now < stateSince || now >= until) return;
+  const pole = item.look === banner;
+  if (pole ? card !== 'Rally, War Banner' && card !== 'Marching Rally, elite War Banner'
+    : card !== 'Raise, Summoner' && card !== 'Rank Raise, elite Summoner') return;
+  const coal = 'fx-cinder/cinder';
+  if (!frameInfo(coal)) return;
+  const u = ((pole ? 149/188 : 72/155) - .5)*w, v = (40/192 - 1)*h;
+  const k = bend && bend.to !== bend.from ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+  const cx = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
+  const cy = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
+  const quiet = item.flags & FLAG.reduceMotion || sink.flashing === 'off' || sink.flashing === 'reduced';
+  const t = quiet ? .8 : (now - stateSince)/(until - stateSince);
+  for (const side of [-1, 0, 1]) {
+    const a = rot + side * (pole ? .42 : .72) - Math.PI/2;
+    const length = h * (.06 + .12*t) * (side ? .75 : 1);
+    sink.picture(coal, cx + .52*length*Math.cos(a), cy + .52*length*Math.sin(a),
+      length, length*.32, a, 0xffffff, 1, .5, .5);
+  }
+}
 
 /** Both tiers keep the same packed tell canvases and foot anchors. */
 export function rangedLA6(item: WorldItem, sink: WorldSink, key: string,
