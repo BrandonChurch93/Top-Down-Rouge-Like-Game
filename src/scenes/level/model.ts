@@ -2184,20 +2184,17 @@ export class SceneModel {
     }
     while (this.budPuffs.length && (state.boss?.stage !== 'fight' || state.boss.enemyId !== this.budPuffs[0]!.owner ||
         this.budPuffs[0]!.at + this.budPuffLife <= now)) this.budPuffs.shift();
+    // The rider's arrows end at the crest too. Read their clipped step,
+    // not the lifted bow sprite or the line predicted at release.
+    if (worldNew && state.field.barriers?.some(b => b.what === 'ridge')) {
+      for (const sh of state.shapes) {
+        if (isArrowStep(sh) && sh.until === now && sh.shape.kind === 'capsule') this.ridgeImpact(state, now, sh.shape);
+      }
+    }
     for (const h of state.hazards) {
-      // LA4: on the last swept step, kick sand back toward the shooter. A
-      // bracket, a crumbled ridge or a shot ending on a wall raises no dust.
       if (worldNew && h.phase === 'live' && h.own['hand'] === 'skirmisher.shot' &&
           h.own['stopped'] === true && h.shape.kind === 'capsule') {
-        const { x0, y0, x1, y1, r } = h.shape;
-        const crest = state.field.barriers?.find(b => b.what === 'ridge' && solidGap(b.shape, x1, y1, r) <= 1e-7);
-        if (crest) {
-          const dust = this.add('ring', RING_SHUFFLE_DUST, now + this.stoodBefore, this.dustLife,
-            x1, y1, 0, 0, crest.shape.r, 0, 0, false);
-          dust.since = now;
-          dust.angle = atan2(x1 - x0, y0 - y1);
-          dust.way = 1;
-        }
+        this.ridgeImpact(state, now, h.shape);
       }
       // LA5: the last live sweep ends at the actual wall-clipped stop. A
       // cancelled tell or a land-rule rest placeholder never lands a shard.
@@ -2777,6 +2774,17 @@ export class SceneModel {
     const trauma = Math.min(this.shakeBy.traumaMax, amountL / this.shakeBy.maxL);
     if (trauma > this.traumaNow) this.traumaNow = trauma;
     if (trauma > this.kickTarget) this.kickTarget = trauma;
+  }
+
+  private ridgeImpact(state: State, now: number, shot: Extract<Shape, { kind: 'capsule' }>): void {
+    const { x0, y0, x1, y1, r } = shot;
+    const crest = state.field.barriers?.find(b => b.what === 'ridge' && solidGap(b.shape, x1, y1, r) <= 1e-7);
+    if (!crest) return;
+    const dust = this.add('ring', RING_SHUFFLE_DUST, now + this.stoodBefore, this.dustLife,
+      x1, y1, 0, 0, crest.shape.r, 0, 0, false);
+    dust.since = now;
+    dust.angle = atan2(x1 - x0, y0 - y1);
+    dust.way = 1;
   }
 
   private onEvent(state: State, e: SimEvent): void {
