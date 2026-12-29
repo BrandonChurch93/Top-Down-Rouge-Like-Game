@@ -5,7 +5,7 @@
 // from the row. Evolved (Winter's Crescent): two glaives, one at the nearest and one the opposite way with
 // its own throw. Quiver adds glaives at the next nearest; Fletching speeds the flight and leaves the throw
 // as it is; Area sizes the glaive, not the throw; pierce and Duration do nothing; a crit rolls on each pass.
-import { hypot } from '../../core/math';
+import { atan2, hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
@@ -152,7 +152,9 @@ function tick(f: Fire): void {
         // For a guard: a direct hit from the glaive's place, and it pierces (w_glaive_pierce is all).
         // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
         // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow. To undo: the `from` of this `hit`.
-        hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true });
+        // The returning spark follows the blade toward the rider, not away from the saddle.
+        hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true,
+          arrowWay: g.back ? atan2(g.dy, g.dx) : undefined });
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);
       }
