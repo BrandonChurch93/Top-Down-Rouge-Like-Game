@@ -515,6 +515,12 @@ export class Focus {
     this.id = id;
     this.tabTo = null;
   }
+  /** The prompt owned the ring; the first new hand layout needs its card before composition. */
+  returnToCard(screen: ScreenNow, id: string): void {
+    this.sees(screen);
+    this.screen = screen.id;
+    this.stand(id);
+  }
   /**
    * The focus walked to a thing of the grid it stands in, by where the things are drawn and not by the list's
    * order (`takeIntent`, the Store's grid, the row O3024): a step as `move` makes one, so what `move` forgets is

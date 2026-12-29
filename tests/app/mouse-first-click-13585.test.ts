@@ -80,7 +80,9 @@ it('lifts the painted Hold icon and lowers it on cancel without moving the targe
 
 it('recoils the Reroll and Skip icons within the existing hand transitions', () => ride('redraw'));
 
-async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw') {
+it('returns the ring and card detail to the Banish target on Escape', () => ride('banish'));
+
+async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | 'raise' | 'collect' | 'claim' | 'tool' | 'redraw' | 'banish') {
   const [width, height, pct] = typeof bare === 'string' ? [1440, 810, 100] as const : [960, 540, 150] as const;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
@@ -128,18 +130,36 @@ async function ride(bare: boolean | 'resume' | 'escape' | 'confirm' | 'rise' | '
     await game.draw();
     frame();
     expect(c.store.setting(MOUSE_MODE)).toBe('face');
-    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw') {
+    if (bare === 'collect' || bare === 'claim' || bare === 'tool' || bare === 'redraw' || bare === 'banish') {
       const { firstRideStart } = await import('../../src/sim/index');
       const start = firstRideStart();
       game.startRun({ ...start, firstRun: false, loadout: { ...start.loadout, starter: 'knight_lance' } }, SEED, 'computer');
       await game.draw();
       const s = c.state()!;
       for (let n = 0; n < handLimit() && s.clock.tick < 27; n++) frame();
-      if (bare === 'tool' || bare === 'redraw') {
+      if (bare === 'tool' || bare === 'redraw' || bare === 'banish') {
         const { xpNeed } = await import('../../src/sim/cards/xp');
         s.field.gems.push({ id: 1, xp: xpNeed(s.xp.level), tier: 1, pos: { ...s.rider.pos } });
         const button = () => sink.rendered?.controls.find(k => k.id === 'run.card.tool_hold' && k.enabled);
         for (let i = 0; i < handLimit() && (!button() || c.ui().handMoment?.name !== 'rest'); i++) frame();
+        if (bare === 'banish') {
+          const tap = (code: string) => { key(code); key(code, 'keyup'); frame(); };
+          tap('ArrowRight');
+          const ring = game.ring();
+          expect(ring).not.toBeNull();
+          expect(c.ui().handFocus).toEqual({ card: 1 });
+          tap('KeyB');
+          tap('Enter');
+          expect(c.screen().id).toBe('banish_confirm');
+          expect(game.focus()).toBe('run.card.cancel');
+          tap('Escape');
+          expect([game.ring(), c.ui().handFocus, game.focus(), s.charges.banish])
+            .toEqual([ring, { card: 1 }, 'card:1', 1]);
+          tap('Enter');
+          for (let i = 0; i < handLimit() && !s.stats.cards; i++) frame();
+          expect(s.build.weapons.map(w => w.item)).toContain('blight_curse');
+          return;
+        }
         if (bare === 'redraw') {
           for (const tool of ['reroll', 'skip'] as const) {
             const control = () => sink.rendered!.controls.find(k => k.id === 'run.card.tool_' + tool);

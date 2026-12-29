@@ -1289,7 +1289,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // devices held at the picture's head and not by the telling made under the hand (`steerAll`, the second telling).
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
+  let banishReturn: { hand: object; op: number; card: number } | null = null;
   core.onStep = (state, events) => {
+    // A prompt answer is queued. Only Cancel uncovers the original deal;
+    // Confirm refills the slot and advances op. Restore before the first paint.
+    if (banishReturn) {
+      const { hand, op, card } = banishReturn;
+      banishReturn = null;
+      const open = state.run.overlay;
+      if (open?.kind === 'hand' && open === hand && open.op === op && open.banishAsk === null
+          && lastDevice !== 'pointer' && core.screen().id === HAND_SCREEN) {
+        const id = 'card:' + card;
+        focus.returnToCard(core.screen(), id);
+        core.handFocus({ id, name: id });
+      }
+    }
     resumeMouse = null;
     if (!state.run.pause && state.run.overlay?.kind !== 'revive') pauseAim = undefined;
     else if (pauseAim === undefined) pauseAim = aimBeforeLoss === undefined ? facePoint : aimBeforeLoss;
@@ -2940,6 +2954,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     paged = null;
     const lost = core.ui().controllerLost;
     const taken = takeIntent(core, focus, controlsNow(), i);
+    if (taken === 'input' && core.screen().id === 'banish_confirm') {
+      const hand = core.state()?.run.overlay;
+      if (hand?.kind === 'hand' && hand.banishAsk !== null)
+        banishReturn = { hand, op: hand.op, card: hand.banishAsk };
+    }
     // I5, 065: Escape can uncover the field between readings. Count only travel after dismissal.
     if (lost && taken === 'screen' && liveHead()) voice.liveAt(facePoint?.client ?? null);
     // An idle picture can poll without a simulation step. Tell the moved
