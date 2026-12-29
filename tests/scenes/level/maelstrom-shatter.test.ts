@@ -66,7 +66,7 @@ function foePlace(state: State): Vec {
 }
 
 describe('the shatter of the Frostfire Maelstrom: one item for each beat `shatter`', () => {
-  it('is listed at the beat\'s place from the beat\'s tick, over every body and the knight, with the weapon\'s look and the beat\'s word', () => {
+  it('breaks over the victim but beneath the knight and danger lines at the beat\'s place and tick', () => {
     paint();
     const b = bed();
     const at = foePlace(b.state);
@@ -86,8 +86,9 @@ describe('the shatter of the Frostfire Maelstrom: one item for each beat `shatte
     // No shape of the rules bears its id (theirs count up from 1).
     expect(it0.id).toBeLessThan(0);
     const here = list.indexOf(it0);
-    expect(here).toBeGreaterThan(list.indexOf(knight));
-    for (const [i, o] of list.entries()) if (o.kind === 'enemy') expect(i).toBeLessThan(here);
+    expect(here).toBeLessThan(list.indexOf(knight));
+    for (const [i, o] of list.entries()) if (o.kind === 'hazard' && o.line) expect(here).toBeLessThan(i);
+    for (const [i, o] of list.entries()) if (o.kind === 'enemy' && !o.windPart) expect(i).toBeLessThan(here);
   }, TEST_MS);
 
   it('lives the scene\'s burst life and no tick more; `t` is the share of it spent; it stays at the beat\'s place', () => {
