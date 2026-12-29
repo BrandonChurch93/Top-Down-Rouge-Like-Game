@@ -17,27 +17,32 @@ it('re-enters cold Blackwood without waiting for the cancelled list or accepting
   });
   let release!: (reply: Response) => void;
   const silent = new Promise<Response>(resolve => { release = resolve; });
-  let requests = 0;
+  const requests: string[] = [];
+  const manifest = base + 'la2/pack.json';
   vi.stubGlobal('document', {});
   holdSide(8);
   vi.stubGlobal('fetch', (url: string) => {
     if (url === base + SHARED + '/pack.json') return Promise.resolve(list(SHARED));
-    if (url !== base + 'la2/pack.json') throw new Error('Unexpected request: ' + url);
-    return ++requests === 1 ? silent : Promise.resolve(list('la2', 'new.webp'));
+    requests.push(url);
+    if (url === manifest) return silent;
+    if (url === manifest + '?retry=1') return Promise.resolve(list('la2', 'new.webp'));
+    throw new Error('Unexpected request: ' + url);
   });
   const door = install(base, [SHARED, 'la2']);
   try {
     await door.ready;
     const old = door.enter(level);
-    expect(requests).toBe(1);
+    expect(requests).toEqual([manifest]);
     door.cancelPending?.(level);
     const retry = door.enter(level);
-    expect(requests).toBe(2);
+    expect(requests).toEqual([manifest, manifest + '?retry=1']);
     expect(await retry).toBe(true);
+    expect(await old).toBe(false);
     const [active] = door.sheets(level);
     expect(active).toMatchObject({ src: expect.stringContaining('new.webp') });
     release(list('la2', 'old.webp'));
-    await old;
+    await Promise.resolve();
+    expect(door.faults()).toEqual([]);
     expect(door.missing(level)).toEqual([]);
     expect(door.sheets(level)[0]).toBe(active);
   } finally {
