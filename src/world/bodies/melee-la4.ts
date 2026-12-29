@@ -129,11 +129,31 @@ export function meleeBendLA4(item: WorldItem, sink: WorldSink, key: string,
     item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
     sink.now < item.stateSince || sink.now >= item.until) return;
   const base = (key.startsWith('field-la4-tough/') ? 'field-la4-tough/' : 'field-la4/') + item.look;
-  if (state === 'recover' ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
-
   // Holds move the deadline. A stopped Cut-in enters recovery even when
   // field-motion is still showing the strike cut: don't thrust again.
   const p = 1 - (item.until - sink.now) / beat[state];
+  if (jackal && item.form === 'regular' && state !== 'recover' &&
+      key === 'field-la4/enemy_la4_jackal_raider' && item.pale === undefined && _w && h) {
+    // The standing blades hang below the wrists at (49,43) and (153,84).
+    // Scissor across the locked dash, not the direction the rider has moved to.
+    const load = ease(p * 1.5);
+    const drive = state === 'tell' ? -.105 * load : .09 + .04 * Math.sin(Math.PI * p);
+    const cross = state === 'tell' ? .055 * load : .055 - .13 * ease(p);
+    const c = Math.cos(item.angle - rot), s = Math.sin(item.angle - rot);
+    const columns = [0, 21, 40, 55, 84, 122, 145, 161, 187, 192];
+    const points = [];
+    for (const y of [0, 22, 43, 61, 77, 90, 105, 115, 127]) {
+      for (const x of columns) {
+        const rear = ease((84 - x)/63) * ease((y - 22)/55) * ease((115 - y)/25);
+        const front = ease((x - 122)/65) * ease((y - 61)/44);
+        const along = drive * (front + .55 * rear), across = cross * (front - .4 * rear);
+        points.push({ u: x/192, v: y/127, du: (along*c - across*s) * Math.sign(_w),
+          dv: (along*s + across*c) * Math.abs(_w)/h });
+      }
+    }
+    return { from: 0, to: -h, dx: 0, dy: 0, pins: { columns: columns.length, points } };
+  }
+  if (state === 'recover' ? key !== base && key !== base + '_strike' : key !== base + '_' + state) return;
   let drive: number, sag: number;
   let jaws: PictureBend['pins'];
   if (state === 'tell') {
