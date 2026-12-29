@@ -44,6 +44,15 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  // Empty Basin snaps to a legal causeway, not the Baron's aim at the rider.
+  if (it.card === 'B6' && it.look === 'enemy_la3_the_drowned_baron') {
+    const stem = state.hazards.find(h => h.card === 'B6' && h.owner === 'boss' &&
+      h.own['part'] === 'stem' && h.phase === (it.state === 'tell' ? 'tell' : 'live'));
+    if (stem?.shape.kind === 'box') {
+      it.basinArm = 'stem';
+      it.angle = Math.atan2(stem.shape.hy, stem.shape.hx);
+    }
+  }
   if (it.look === 'enemy_la6_basalt_behemoth' && fight.open && fight.own[CRACKED_STEP_PLATES_KEY] &&
       platesOwn(fight).broke) it.armourBreak = true;
   if (it.card === 'W1' && it.state === 'strike' && it.look === 'enemy_la2_the_horned_warden' &&
