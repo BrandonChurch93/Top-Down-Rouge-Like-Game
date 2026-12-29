@@ -5139,7 +5139,10 @@ export class SceneModel {
     // the state began", and the falling block's item carries its fall's first tick there): `stateSince`. And
     // `until` and `t` beside it, as the falling block's item carries them, so that a painter needs no clock
     // of its own. To undo: these lines.
-    const drop = droppedBlock(state);
+    // The Moth's ball breaks at contact. Only the floor burst belongs
+    // under the live ring; no second falling load over the rider.
+    const falling = droppedBlock(state);
+    const drop = this.landCode === 'LA7' && falling?.hazard.phase === 'live' ? null : falling;
     // Every S2 hits at liveAt. Descend over the last third of its tell,
     // then stay grounded until the obstacle or cloud takes over at endAt.
     const load = drop?.block;

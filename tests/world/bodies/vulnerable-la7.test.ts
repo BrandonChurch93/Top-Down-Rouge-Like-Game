@@ -3,7 +3,8 @@ import { expect, it, onTestFinished } from 'vitest';
 import { dustKept } from '../../../src/sim/boss/skylord-la7';
 import { fieldPainter } from '../../../src/world/bodies/field-motion';
 import { ANY, register, unregister } from '../../../src/world/index';
-import { DUST_CLOUD_PUFFS, dustCloud } from '../../../src/world/effects/cloud';
+import { DUST_CLOUD_PUFFS, dustBall, dustCloud } from '../../../src/world/effects/cloud';
+import { paintRaisedFalling } from '../../../src/world/floors/raised';
 import { layItem } from '../../../src/scenes/level/table';
 import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { levels } from '../../../src/data/index';
@@ -75,21 +76,43 @@ it('beats back to the dust, searches both ways and clears below the next Swoop t
   const level = levels.find(l => l.number === 7)!.levels.find(l => l.fights.some(plain))!;
   const f = bossFixture({ level: `LA7.${level.level}` }), scene = new SceneModel();
   register('ring', 'dustCloud', ANY, dustCloud(frameInfo, f.ctx.ticks(f.data.number('deathshead.cloud_life_s'))));
-  onTestFinished(() => { unregister('ring', 'dustCloud', ANY); });
+  register('ring', 'dustBall', ANY, dustBall(frameInfo));
+  register('solid', 'barrier', 'falling', paintRaisedFalling);
+  onTestFinished(() => {
+    unregister('ring', 'dustCloud', ANY);
+    unregister('ring', 'dustBall', ANY);
+    unregister('solid', 'barrier', 'falling');
+  });
   const e = enter(f, level.fights.findIndex(plain));
   const wing = new Set<number>(), search = new Set<number>();
   const tips: number[] = [];
+  let impact = false, shelter = false;
   for (let i = 0; i < 600; ++i) {
     tick(f);
     const cloud = dustKept(f.state.boss!)?.clouds[0];
     if (cloud) rideTo(f, { x: cloud.x, y: cloud.y });
     scene.tick(f.state, []);
-    const rows = scene.list(f.state, 1);
+    const rows = scene.list(f.state, 0);
+    const burst = rows.find(v => v.look === 'dustBall');
+    if (burst) {
+      impact = true;
+      expect(rows.some(v => v.form === 'falling' && v.dropLand === 'LA7')).toBe(false);
+      expect(rows.indexOf(burst)).toBeLessThan(rows.findIndex(v => v.kind === 'hazard' && v.card === 'S2'));
+    }
     const dust = rows.find(v => v.look === 'dustCloud');
     if (!dust) continue;
     const body = rows.find(v => v.kind === 'enemy' && v.id === e.id)!;
     const { sink } = recorder(0, f.state.clock.tick);
+    if (dust.state === 'hangs' && dust.t === 0) {
+      shelter = true;
+      expect(burst).toBeUndefined();
+      const haze: string[] = [];
+      sink.picture = (key, _x, _y, _w, _h, _rot, _tint, alpha) => { if (alpha > 0) haze.push(key); };
+      layItem(dust, sink);
+      expect(haze.some(key => DUST_CLOUD_PUFFS.includes(key))).toBe(true);
+    }
     if (dust.state === 'fanned') {
+      expect(impact && shelter).toBe(true);
       expect(wing.size).toBeGreaterThan(1);
       expect(search).toContain(-1);
       expect(search).toContain(1);

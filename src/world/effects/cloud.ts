@@ -219,25 +219,33 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
 }
 
 /** The broken ball, not another warning. Keep the grey pieces inside the live rim. */
+function fragments(book: FrameBook, item: WorldItem, sink: WorldSink, spread: number, alpha: number): void {
+  const t = item.flags & REDUCE_MOTION ? .5 : spread;
+  for (let i = 0; i < DUST_CLOUD_PUFFS.length; i++) {
+    const name = DUST_CLOUD_PUFFS[i]!, f = book(name);
+    if (!f) continue;
+    const a = i * GOLDEN;
+    const d = item.size * (.08 + t * (.26 + .06 * i));
+    const w = item.size * (.48 - .14 * t);
+    sink.picture(name, item.x + d * Math.cos(a), item.y + d * Math.sin(a),
+      w, w * f.hL / f.wL, 0, DUST_CLOUD.ownTint, alpha, f.ax, f.ay);
+  }
+}
+
+const settled = .48;
 export function dustBall(book: FrameBook): WorldPainter {
-  return (item, sink) => {
-    const t = item.flags & REDUCE_MOTION ? .5 : thrown(item.t);
-    for (let i = 0; i < DUST_CLOUD_PUFFS.length; i++) {
-      const name = DUST_CLOUD_PUFFS[i]!, f = book(name);
-      if (!f) continue;
-      const a = i * GOLDEN;
-      const d = item.size * (.08 + t * (.26 + .06 * i));
-      const w = item.size * (.48 - .14 * t);
-      sink.picture(name, item.x + d * Math.cos(a), item.y + d * Math.sin(a),
-        w, w * f.hL / f.wL, 0, DUST_CLOUD.ownTint, .9 * (1 - item.t), f.ax, f.ay);
-    }
-  };
+  return (item, sink) => fragments(book, item, sink, thrown(item.t), mix(.9, settled, item.t));
 }
 
 /** The painter of one dust cloud: the ring of the look `dustCloud`. `lifeTicks`: the cloud's life in ticks (the data's `deathshead.cloud_life_s`). */
 export function dustCloud(book: FrameBook, lifeTicks: number): WorldPainter {
   const D = DUST_CLOUD;
   return (item: WorldItem, sink: WorldSink): void => {
+    // At the first safe tick the drifting puffs have not risen yet.
+    // Keep the last grey fragments in place as the shelter fills in.
+    if (item.state === DUST_CLOUD_HANGS && item.t < D.inLen) {
+      fragments(book, item, sink, 1, settled * (1 - ease(item.t / D.inLen)));
+    }
     for (const p of dustCloudPuffs(item, book, lifeTicks, sink.now ?? 0)) {
       if (p.own) sink.picture(p.name, p.x, p.y, p.sx, p.h, p.rot, D.ownTint, D.ownAlpha * p.strength, p.ax, p.ay);
       else if (sink.shapeOf) {
