@@ -8844,6 +8844,9 @@ export class SceneModel {
       // Clear the split point and each fan's common origin as the shots
       // pass. The Hydra's reserved landing disk is separate from its ray.
       const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
+      // Three-Neck Pursuit locks each head separately. Release the ground
+      // behind its glob without shortening the next head's tell.
+      const hydraGlob = (h.card === 'M2' ? this.shotBy.of(h.id) : fanOwner) === 'enemy_la3_fen_hydra_spawn';
       // The Keep's rail stops each quarrel at a different distance. Clear
       // the safe ground behind each bolt without moving its locked end.
       const quarrel = fanOwner === 'enemy_la1_brigand_quarrelmaster';
@@ -8872,7 +8875,7 @@ export class SceneModel {
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (h.card === SHATTER_CARD ||
            splinter || quill || arbiterRay || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           glacier || slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
+           glacier || slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || hydraGlob)) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
