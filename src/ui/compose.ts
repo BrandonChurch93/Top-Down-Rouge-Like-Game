@@ -1765,6 +1765,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       const dress = {
         ...(el.wears !== undefined ? { wears: el.wears } : {}),
         ...(el.starter !== undefined ? { starter: el.starter } : {}),
+        ...(el.hidePlume ? { hidePlume: true } : {}),
         ...(el.stages !== undefined ? { stages: el.stages } : {}),
       };
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...dress };
