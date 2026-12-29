@@ -1,5 +1,4 @@
-// Only installed on the loopback player's canvas. Never open a file dialog or
-// follow a dropped URL. The browser exposes the files only on the actual drop.
+// Only installed on the loopback player. Never follow a dropped URL.
 export function cueDrop(canvas, add) {
   let notice, timer;
   function clear() {
@@ -19,7 +18,7 @@ export function cueDrop(canvas, add) {
   let stopped = false;
   function failed() {
     if (stopped || !canvas.ownerDocument) return;
-    show('Could not play a cue · Drop a working file with the same cue ID · This tab only');
+    show('Could not play a cue · Choose or drop a working file with the same cue ID · This tab only');
   }
   function report({ accepted, present, duplicate, unknown }) {
     const parts = [];
@@ -31,13 +30,16 @@ export function cueDrop(canvas, add) {
     parts.push('This tab only');
     show(parts.join(' · '));
   }
+  function select(files) {
+    if (stopped || !files?.length) return;
+    const counts = add(files, failed);
+    if (canvas.ownerDocument) report(counts);
+  }
   function accept(event) {
     if (!event.dataTransfer?.types.includes('Files')) return;
     event.preventDefault();
     if (event.type !== 'drop') return;
-    const files = event.dataTransfer.files;
-    const counts = add(files, failed);
-    if (files.length && canvas.ownerDocument) report(counts);
+    select(event.dataTransfer.files);
   }
   // The Mac launcher lists only opted-in music. Register lazy inputs before
   // the first screen; the sound door still owns gesture and cue timing.
@@ -58,10 +60,45 @@ export function cueDrop(canvas, add) {
   }
   canvas.addEventListener('dragover', accept);
   canvas.addEventListener('drop', accept);
-  return () => {
+  let picker;
+  function stop() {
     stopped = true;
+    sound();
     clear();
     canvas.removeEventListener('dragover', accept);
     canvas.removeEventListener('drop', accept);
-  };
+  }
+  // Mirror the painted Back box in the unused half of the Sound header.
+  // A real file input receives the touch; Cancel leaves the panel unchanged.
+  function sound(back) {
+    if (!back || stopped) {
+      picker?.remove();
+      picker = undefined;
+      return;
+    }
+    if (!picker) {
+      picker = doc.createElement('label');
+      picker.textContent = 'Add music';
+      picker.style.cssText = 'position:fixed;z-index:3;display:grid;place-items:center;transform:translate(-50%,-50%);box-sizing:border-box;background:#30251e;color:#f2e3c6;border:2px solid #af8950;border-radius:6px;box-shadow:inset 0 0 0 2px #201d1c;text-align:center;font:600 14px/1.05 Vollkorn,serif';
+      const input = doc.createElement('input');
+      input.type = 'file';
+      input.multiple = true;
+      input.accept = '.mp3,.wav,.m4a,.ogg,.flac';
+      input.setAttribute('aria-label', 'Add local music files for this tab');
+      input.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer';
+      input.onchange = () => {
+        if (picker === input.parentNode) select(input.files);
+        input.value = '';
+      };
+      picker.append(input);
+      doc.body.append(picker);
+    }
+    const sx = parseFloat(canvas.style.width) / canvas.width;
+    const sy = parseFloat(canvas.style.height) / canvas.height;
+    picker.style.left = (canvas.width - back.x - back.width / 2) * sx + 'px';
+    picker.style.top = (back.y + back.height / 2) * sy + 'px';
+    picker.style.width = Math.max(48, back.width * sx) + 'px';
+    picker.style.height = Math.max(44, back.height * sy) + 'px';
+  }
+  return Object.assign(stop, { sound });
 }

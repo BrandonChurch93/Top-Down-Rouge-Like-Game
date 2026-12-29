@@ -393,7 +393,7 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
 export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: {
   standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean;
   rideScreens?: (action: 'back' | 'start') => void;
-  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => () => void;
+  cueDrop?: (canvas: HTMLCanvasElement, add: (files: FileList) => void) => (() => void) & { sound?(back?: Rect): void };
 } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
@@ -2950,6 +2950,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? dressedHand(picture, (core.ui() as RunUiFacts).look?.['Card Frames']) : picture;
     const painted = !stale && !driven && core.screen().id === HAND_SCREEN ? liftTool(core, dressed) : dressed;
     painter.show(painted, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    stopCueDrop?.sound?.(!stale && !physical && face === 'settings' && core.screen().moment === 'group_sound'
+      ? painted?.controls.find(c => c.id === BACK && c.enabled)?.drawn : undefined);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
