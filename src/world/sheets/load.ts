@@ -718,7 +718,9 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
       return { bytes: await answer.blob(), retry };
     }, undefined, controller, signal);
-    void run.then(over, over);
+    // A cached error response can outlive the repair. Change only the
+    // failed file's key, just as for unreadable bytes at decode time.
+    void run.then(over, () => { retry(); over(); });
     return run;
   };
   const keepBytes = (group: string, count: Tally | null = null): Promise<boolean> => {
