@@ -1380,6 +1380,7 @@ export class SceneModel {
   private readonly raiseBeat = Math.ceil(ticksOf(behaviourAttackNumber('Raise, Summoner', 'strike_s')) / 3);
   private readonly glamourOutlines = new Map<number, { x: number; y: number; r: number; at: number }>();
   private readonly glamourSteps = new Map<number, number>();
+  private keepLane?: { at: number; box: Extract<AnyShape, { kind: 'box' }> } | undefined;
   private readonly budPuffLife = ticksOf(.3);
   private readonly budPuffs: BudPuff[] = [];
   private duchessFall?: { at: number; x: number; y: number; r: number } | undefined;
@@ -1689,6 +1690,7 @@ export class SceneModel {
     this.raiseReleases.length = 0;
     this.glamourOutlines.clear();
     this.glamourSteps.clear();
+    this.keepLane = undefined;
     this.budPuffs.length = 0;
     this.duchessFall = undefined;
     this.dueBud = undefined;
@@ -2320,6 +2322,8 @@ export class SceneModel {
     if (worldNew) this.singleBoltFlights.clear();
     if (worldNew) this.toadFlights.clear();
     for (const h of state.hazards) {
+      if (state.meta.level.land === 1 && h.own['event'] === 'stampede' && h.mark?.shape.kind === 'box')
+        this.keepLane = { at: h.liveAt, box: h.mark.shape };
       if (h.phase === 'live' && h.own['by'] === 'enemy_la3_venom_toad' && h.own['rays'] === 1)
         this.toadFlights.set(h.ownerId, h);
       if (h.phase === 'live' && h.attack === 'Single Bolt' &&
@@ -5041,6 +5045,7 @@ export class SceneModel {
     it.glamour = undefined;
     it.rallyRise = undefined;
     it.litStandard = undefined;
+    it.rushFront = undefined;
     it.lastMoveSpeed = it.lastMoveHeldTicks = undefined;
     it.fieldRecruit = undefined;
     it.splitterAge = undefined;
@@ -6722,6 +6727,15 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      // The tell retires at release. A prop can slide a runner sideways for
+      // the rest of the crossing. On resume without the tell, show live feet.
+      if (state.meta.level.land === 1 && e.form === 'event' && e.ai['lane'] === 1 &&
+          e.contact && !e.gone && e.body !== 'enemy_la1_carrion_crow_swarm') {
+        const lane = this.keepLane?.at === e.spawnTick ? this.keepLane.box : undefined;
+        if (!lane || Math.abs((y - lane.y) * lane.hx - (x - lane.x) * lane.hy) >
+            (lane.w - e.radius) * Math.hypot(lane.hx, lane.hy))
+          it.rushFront = Math.atan2(e.vel.y, e.vel.x);
+      }
       // The cast can end empty. Only a surviving snapshot link keeps the cage lit.
       if (e.body === 'enemy_la6_banner_of_ruin' && e.targetable &&
           state.enemies.some(o => !o.gone && o.rallyUntil !== undefined && o.rallyUntil > now && o.ai['rallyBy'] === e.id))
