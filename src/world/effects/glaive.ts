@@ -30,8 +30,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingNumber, settingNumbers } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { eased, layShotShadow, saddleOfTheRig } from './hatchets';
-import { poseAt } from '../rider/index';
-import rig from '../rider/rig.json';
+import { hatchetGrip } from '../rider/index';
 import { ringLeft } from './pyre';
 import type { FrameBook } from './steel';
 import { planShadow } from './stones';
@@ -145,14 +144,13 @@ export function rimeGlaive(book: FrameBook, partRadiusL: number, ticksASecond: n
     };
     let handX = seatX * side, handY = seatY;
     if (mounted) {
-      const pose = poseAt(mounted.rider, now, undefined, undefined, sink.sinceEnd, sink.flashing);
-      const join = rig.states[pose.state as keyof typeof rig.states];
-      // The throwing hand sits above the withers. Put the short haft there,
-      // not the centre of the blade; the two mount facings never flip the ice.
-      if (join && !pose.fall) {
+      // The upper body can finish a committed cut opposite the turning
+      // mount. Seat the haft in the same forward glove as other throws.
+      const grip = hatchetGrip(mounted.rider, now);
+      if (grip) {
         const haft = turnAt(age) + GLAIVE_CUT.ownRad;
-        handX = join.withers[0]! * pose.width + pose.dx + r * .52 * Math.cos(haft);
-        handY = join.withers[1]! - join.rise + pose.dy + r * .52 * Math.sin(haft);
+        handX = grip.x + r * .52 * Math.cos(haft);
+        handY = grip.y + r * .52 * Math.sin(haft);
       }
     }
     /** Where a glaive whose ground point is (gx, gy) is drawn: at the saddle beside the knight, on its lane from the pick's length on. */
