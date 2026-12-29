@@ -81,15 +81,16 @@ const holders = new Map<string, number>();
 // for our own fetches count only silence, not time spent receiving bytes.
 const UNMETERED_MS = 120_000;
 export const QUIET_MS = 30_000;
-function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => number): Promise<T> {
+function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => number, signal?: AbortSignal): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const clear = (): void => {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', lost);
       globalThis.removeEventListener?.('offline', lost);
     };
     const lost = (): void => {
       clear();
-      reject(new Error('Asset download interrupted.'));
+      reject(signal?.aborted ? signal.reason : new Error('Asset download interrupted.'));
       stop();
     };
     const check = (): void => {
@@ -99,11 +100,14 @@ function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => numb
     };
     let timer = setTimeout(check, deadline ? QUIET_MS : UNMETERED_MS);
     globalThis.addEventListener?.('offline', lost);
+    if (signal?.aborted) lost();
+    else signal?.addEventListener('abort', lost, { once: true });
     void request.then((value) => { clear(); resolve(value); }, (error) => { clear(); reject(error); });
   });
 }
 
-function download<T>(url: string, read: (response: Response) => Promise<T>, progress?: (n: number) => void, controller = new AbortController()): Promise<T> {
+function download<T>(url: string, read: (response: Response) => Promise<T>, progress?: (n: number) => void, controller = new AbortController(), signal?: AbortSignal): Promise<T> {
+  if (signal?.aborted) return Promise.reject(signal.reason);
   let until = performance.now() + QUIET_MS;
   const options: RequestInit = { signal: controller.signal };
   if (import.meta.env?.LOCAL_PLAY && url.endsWith('/pack.json') && !onLoopback()) options.priority = 'high';
@@ -122,7 +126,14 @@ function download<T>(url: string, read: (response: Response) => Promise<T>, prog
     }));
     return read(new Response(body, { headers: answer.headers, status: answer.status }));
   });
-  return bounded(request, () => controller.abort(), () => until);
+  return bounded(request, () => controller.abort(), () => until, signal);
+}
+
+// An abandoned list can still be in the browser's fetch cache on Resume.
+function landList<T>(url: string, read: (response: Response) => Promise<T>, signal?: AbortSignal): Promise<T> {
+  const { src, retry } = sheetAttempt(url);
+  signal?.addEventListener('abort', retry, { once: true });
+  return download(src, read, undefined, undefined, signal).finally(() => signal?.removeEventListener('abort', retry));
 }
 
 // Pixi owns the fetch and shares its promise by URL. A timed-out attempt needs a
@@ -310,12 +321,12 @@ export function addressOf(repeat: unknown): { addressMode: 'repeat' } | { addres
  * NOT decoded, until `add`. A kept group whose file does not come is named in `failed`. With no `keep`, or
  * where it answers null, nothing is kept and every sheet is loaded by the engine's loader, as before.
  */
-export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
+export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, pick: ((json: PackJson) => readonly string[] | null) | null = null, tally: Tally | null = null, keep: ((json: PackJson) => readonly string[] | null) | null = null, manifest?: Promise<PackJson | null>, starter = false, signal?: AbortSignal): Promise<LoadedPack> {
   if (!canLoad()) return Promise.reject(new Error('loadPack needs a page: under Node no picture is loaded.'));
   if (tally) { tally.asked += 1; if (tally.bytes) tally.bytes.blind += 1; }
   let said = false;
   const listed = (): void => { if (tally && !said) { said = true; tally.come += 1; if (tally.bytes) tally.bytes.blind -= 1; } };
-  return bringPack(pack, base, mipmaps, pick, tally, listed, keep, manifest, starter).finally(listed);
+  return bringPack(pack, base, mipmaps, pick, tally, listed, keep, manifest, starter, signal).finally(listed);
 }
 
 export const EARNED_MOUNTS = 'ride-mounts';
@@ -429,18 +440,23 @@ function fieldView(source: PackJson): PackJson {
 }
 
 /** The load itself (loadPack's words). `listed` is called in the step the pack's first sheets are asked for. */
-async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>, starter = false): Promise<LoadedPack> {
+async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((json: PackJson) => readonly string[] | null) | null, tally: Tally | null, listed: () => void, keep: ((json: PackJson) => readonly string[] | null) | null, manifest?: Promise<PackJson | null>, starter = false, signal?: AbortSignal): Promise<LoadedPack> {
   const dir = `${base}${pack}/`;
-  const source = (manifest && await manifest) ?? await download(`${dir}pack.json`, (answer): Promise<PackJson> => {
+  signal?.throwIfAborted();
+  const warmList = manifest && await (signal ? bounded(manifest, sheetAttempt(dir + 'pack.json').retry, undefined, signal) : manifest);
+  signal?.throwIfAborted();
+  const source = warmList ?? await landList(`${dir}pack.json`, (answer): Promise<PackJson> => {
     if (!answer.ok) throw new Error(`The pack ${dir}pack.json did not load (${answer.status}). Run: npm run art`);
     return answer.json().then(expandFrames).catch(() => { throw new Error(`The pack ${dir}pack.json did not load (no pack lies there). Run: npm run art`); });
-  });
+  }, signal);
+  signal?.throwIfAborted();
   const field = fieldView(source);
   const json = !starter ? field : source.pack === 'common' ? starterPack(source) : openingKeep(field);
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
+  signal?.throwIfAborted();
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
   // A dropped flight may return after the same slot has retried at a
@@ -499,7 +515,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const until = performance.now() + QUIET_MS;
     const picture = await bounded(pending, () => {
       void pending.then(shut, () => {});
-    }, () => until).catch((error: unknown) => {
+    }, () => until, signal).catch((error: unknown) => {
       // A timeout, offline event or temporary allocation failure is not
       // evidence of bad bytes. Let the next attempt reuse those offline.
       if (error instanceof DOMException && (error.name === 'InvalidStateError' || error.name === 'EncodingError'))
@@ -569,7 +585,8 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const warm = !attempt && handoff?.get(url);
     if (warm) {
       handoff?.delete(url);
-      return warm.then(bytes => {
+      return (signal ? bounded(warm, retry, undefined, signal) : warm).then(bytes => {
+        signal?.throwIfAborted();
         if (!bytes || bytes.size !== sizeOf(i)) {
           retry();
           return sheetOf(i);
@@ -581,13 +598,14 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       return download(src, answer => {
         if (!answer.ok) throw new Error(`The sheet ${url} did not load (${answer.status}).`);
         return answer.blob();
-      }).then(bytes => decode(i, bytes)).catch(error => { retry(); throw error; });
+      }, undefined, undefined, signal).then(bytes => decode(i, bytes)).catch(error => { retry(); throw error; });
     }
     const pending = Assets.load<Texture>({ alias: alias(src), src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...addressOf(json.sheets[i]!.repeat) } });
     let interrupted = false;
     const run = bounded(pending, () => {
       interrupted = true;
-    });
+      retry();
+    }, undefined, signal);
     // held from the asking; a sheet that does not come is held by this load no more (`holders`)
     holdSheet(src);
     void run.then(sheet => { sources.set(sheet, src); }, () => {
@@ -699,7 +717,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
     const run = download(src, async (answer) => {
       if (!answer.ok) throw new Error(`The sheet ${urls[i]!} did not come to be kept (${answer.status}).`);
       return { bytes: await answer.blob(), retry };
-    }, undefined, controller);
+    }, undefined, controller, signal);
     void run.then(over, over);
     return run;
   };
@@ -763,12 +781,16 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
   // every sheet of this load is asked for: its list has come
   handoff?.clear();
   listed();
-  const [stood] = await Promise.all(runs).catch((e: unknown) => {
+  try {
+    await Promise.all(runs);
+    signal?.throwIfAborted();
+  } catch (e) {
     released = true;
     part(json.sheets.map((_, i) => i));
     throw e;
-  });
-  void stood;
+  }
+  // Handed to the standing pack. Live groups now belong to its own lifecycle.
+  signal = undefined;
   return {
     json,
     textures,
@@ -894,19 +916,22 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
  * The answer is read piece by piece: the bytes that have come are counted (cameAhead),
  * for the count of the load that follows (Bytes).
  */
-function fetchOnce(url: string, once: Set<string> | null, handoff?: Handoff): void {
+function fetchOnce(url: string, once: Set<string> | null, handoff?: Handoff, signal?: AbortSignal): void {
   if (once?.has(url)) return;
   once?.add(url);
   const flow: Flow = { got: 0, tell: new Set() };
   flows.set(url, flow);
   const more = (n: number): void => { if (n > 0) { flow.got += n; for (const tell of [...flow.tell]) tell(); } };
-  const lost = (): void => { once?.delete(url); if (flows.get(url) === flow) flows.delete(url); flow.tell.clear(); };
+  const lost = (): void => {
+    if (flows.get(url) === flow) { once?.delete(url); flows.delete(url); }
+    flow.tell.clear();
+  };
   try {
     if (handoff) {
       handoff.set(url, download(url, answer => {
         if (!answer.ok) throw new Error(`${url} did not come (${answer.status})`);
         return answer.blob();
-      }, more).then(blob => {
+      }, more, undefined, signal).then(blob => {
         more(blob.size - flow.got);
         flow.tell.clear();
         return blob;
@@ -923,7 +948,7 @@ function fetchOnce(url: string, once: Set<string> | null, handoff?: Handoff): vo
         if (piece.done) return;
         more(piece.value.byteLength);
       }
-    }).then(() => { flow.tell.clear(); }, lost);
+    }, undefined, undefined, signal).then(() => { flow.tell.clear(); }, lost);
   } catch { lost(); }
 }
 
@@ -951,14 +976,14 @@ export function fetchAhead(pack: string, json: PackJson, groups: readonly string
  * `once` as in fetchAhead. A pack this device would refuse (deviceSide) is not warmed. Nothing is thrown,
  * nothing is answered, no fault is written: what does not come is asked for by the load itself.
  */
-export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>, passBytes = false, firstKeep = false): void {
+export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>, passBytes = false, firstKeep = false, signal?: AbortSignal): void {
   if (!canLoad()) return;
   const dir = `${base}${pack}/`;
   let list = lists.get(dir);
   if (!list) {
     let asked: Promise<PackJson | null>;
     try {
-      asked = download(`${dir}pack.json`, async (answer) => (answer.ok ? expandFrames(await answer.json()) : null))
+      asked = landList(`${dir}pack.json`, async (answer) => (answer.ok ? expandFrames(await answer.json()) : null), signal)
         .then((json) => (json !== null && typeof json === 'object' && Array.isArray(json.sheets) ? json : null), () => null);
     } catch { return; }
     list = asked;
@@ -966,7 +991,7 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     void asked.then((json) => { if (json === null && lists.get(dir) === asked) lists.delete(dir); });
   }
   void list.then((json) => {
-    if (json === null || lists.get(dir) !== list) return;
+    if (signal?.aborted || json === null || lists.get(dir) !== list) return;
     const most = deviceSide();
     if (most !== null && overSide(json, most)) return;
     // Keep the original manifest as the compressed-byte handoff key.
@@ -978,7 +1003,7 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     if (handoff) handoffs.set(json, handoff);
     for (const s of view.sheets) {
       if (s.group !== undefined && groups !== null && !groups.includes(s.group)) continue;
-      fetchOnce(`${dir}${s.file}`, once, handoff);
+      fetchOnce(`${dir}${s.file}`, once, handoff, signal);
     }
   }).catch(() => undefined);
 }
