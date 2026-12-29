@@ -757,23 +757,29 @@ function fitThirdRank(cards: LayoutElement[], room: number): number {
   const last = cards[2]!;
   const rank = rankWords(last);
   if (rank?.text_key !== KEY_RANK) return 0;
-  const shortfall = boxOf(last)[Y]! + bottom(rank) - room;
+  const shortfall = bottom(last) - room;
   if (shortfall <= 0) return 0;
   // Leave the rank clear of the shaded scroll edge. Keep at least half
   // the original space between adjacent frames.
   const gap = Math.min(...cards.slice(1).map((card, i) => boxOf(card)[Y]! - bottom(cards[i]!))) / HALF;
   const saved = gap * (cards.length - 1);
-  const by = Math.ceil((shortfall + boxOf(rank)[H]! - saved) / cards.length);
-  if (gap < 0 || by <= 0) return 0;
+  if (gap < 0) return 0;
   const fields = cards.map(card => {
     const words = rankWords(card);
-    if (words?.text_key !== KEY_RANK) return null;
+    if (!words) return null; // The first card can be an evolution or fusion.
     const tile = fieldOf(card, words);
     const art = tile && kids(tile).find(k => k.picture !== undefined);
-    if (!tile || !art || boxOf(tile)[H]! - by < boxOf(art)[H]!) return null;
+    if (!tile || !art) return null;
     return { card, words, tile, art };
   });
   if (fields.some(field => !field)) return 0;
+  // Prefer fitting the whole final bonus (no scroll fade). Otherwise keep
+  // the rank clear of the fade, as on longer three-weapon summaries.
+  const margin = Math.min(...fields.map(field => boxOf(field!.tile)[H]! - boxOf(field!.art)[H]!));
+  const full = Math.ceil((shortfall - saved) / cards.length);
+  const rankEnd = boxOf(last)[Y]! + bottom(rank);
+  const by = full <= margin ? Math.max(0, full) : Math.ceil((rankEnd + boxOf(rank)[H]! - room - saved) / cards.length);
+  if (by < 0 || by > margin) return 0;
   fields.forEach((field, i) => {
     const { card, words, tile, art } = field!;
     const [x, y, w, h] = boxOf(art) as [number, number, number, number];
