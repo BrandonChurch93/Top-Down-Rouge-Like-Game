@@ -79,9 +79,18 @@ it.each(['live', 'blur', 'hide'] as const)('keeps the Revive purchase and spends
   expect(back.rider.reviveLeft).toBe(charges - 1);
   expect(back.stats.rises).toBe(1);
   const before = back.clock.wave;
+  const startX = back.rider.pos.x;
+  if (exit === 'live') {
+    page.steer(1000, 0);
+    page.face(-1, -1000, 0);
+  }
   if (back.run.pause) page.act('run.pause.resume');
   for (let i = 0; i < handLimit() && back.clock.wave === before; ++i) page.step();
   expect(back.clock.wave).toBeGreaterThan(before);
+  if (exit === 'live') {
+    expect(back.rider.pos.x).toBeGreaterThan(startX);
+    expect(back.rider.faceTold).toBe(-1);
+  }
   expect(back.stats.rises).toBe(1);
   expect(back.rider.reviveLeft).toBe(charges - 1);
 });
