@@ -34,6 +34,15 @@ interface ChargeWave extends JsonObject {
   damage: number; gain: number; pushL: number; hitIds: number[];
 }
 
+function chargeWave(f: Fire, from: number, hitIds: number[]): ChargeWave {
+  return {
+    called: from - f.ctx.ticks(num('w_bulwark_windup_s')),
+    from, until: from + f.ctx.ticks(num('w_bulwark_hit_s')) - 1,
+    radius: radial(f, row(f, 'wave_radius_L')), damage: row(f, 'wave_damage'),
+    gain: f.d.damageMult, pushL: row(f, 'wave_push_L'), hitIds,
+  };
+}
+
 function finishParents(f: Fire): void {
   const lance = f.own['pendingThrust'] as ParentCast | undefined;
   if (lance) {
@@ -141,12 +150,18 @@ function tick(f: Fire): void {
       // BALANCE-build l.30: the wave follows the rider, not subsequent
       // upgrades. Its radius is already committed when the tell appears.
       const from = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
-      f.own['wave'] = {
-        called: f.now, from, until: from + f.ctx.ticks(num('w_bulwark_hit_s')) - 1,
-        radius: radial(f, row(f, 'wave_radius_L')), damage: row(f, 'wave_damage'),
-        gain: f.d.damageMult, pushL: row(f, 'wave_push_L'), hitIds: [],
-      } satisfies ChargeWave;
+      f.own['wave'] = chargeWave(f, from, []);
     }
+  }
+  // Older checkpoints kept the first hit tick and victims, even after expiry.
+  // Freeze the old live-build values once, without calling the attack again.
+  if ('waveAt' in f.own) {
+    const at = ownNumber(f.own, 'waveAt', -1);
+    if (at >= 0 && f.now < at + f.ctx.ticks(num('w_bulwark_hit_s'))) {
+      f.own['wave'] ??= chargeWave(f, at, ownList<number>(f.own, 'waveIds'));
+    }
+    delete f.own['waveAt'];
+    delete f.own['waveIds'];
   }
   const wave = f.own['wave'] as ChargeWave | undefined;
   if (!wave) return;
