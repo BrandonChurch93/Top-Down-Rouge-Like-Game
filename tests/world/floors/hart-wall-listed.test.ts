@@ -14,7 +14,7 @@
 //   1. every live disc of the wall whose middle lies in the view is ONE item of the scene's list: kind solid,
 //      look barrier, what bramble, at the disc's middle, of the disc's radius;
 //   2. each such item is LAID: layItem lays parts for it, every part of them seen (alpha over nothing);
-//      with no painter named for the look (under Node no pack stands) that is the scene's stand-in;
+//      the Weald's painted hedge must fit inside its own blocking disc;
 //   3. a disc that is gone from the field is, after the scene's own show of its going, in the list no more.
 //
 // The rider and the hand of the ride are those of runner-wall-what.test.ts clause 4 (its InsideTheBend is
@@ -22,6 +22,10 @@
 // not about the view, so its bed is laid at a view of 1 BY NAME.
 // No number of the game is typed: every length is the data's or the role's own bag's.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { register, unregister } from '../../../src/world';
+import { paintBramble } from '../../../src/world/hart-hinge';
+import { hold, drop, type PackJson } from '../../../src/world/sheets/pack';
 import { TAU } from '../../../src/core/math';
 import { BARRIER } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -81,7 +85,7 @@ const inView = (state: State, b: Barrier): boolean =>
   b.shape.kind === 'circle' && Math.abs(b.shape.x - state.view.x) <= state.view.w / 2 && Math.abs(b.shape.y - state.view.y) <= state.view.h / 2;
 
 /** The scene's items of a barrier: every item of the kind solid with its number and the look of a raised solid, a foot aside (a foot is the ground's part of it). */
-const itemsOf = (list: readonly DrawItem[], id: number): DrawItem[] => list.filter((it) => it.kind === 'solid' && it.id === id && it.look === BARRIER && (it.form ?? '') === '');
+const itemsOf = (list: readonly DrawItem[], id: number): DrawItem[] => list.filter((it) => it.kind === 'solid' && it.id === id && it.look === BARRIER && it.form === WORD);
 
 interface Seen {
   /** The discs that lay in the field with the word, by number. */
@@ -153,6 +157,13 @@ function ride(strong: boolean): Seen {
         // 2. It is laid, and every part of it is seen.
         const got = recorder();
         layItem(item, got.sink);
+        if (!got.pictures.some(p => p.frame.startsWith('arena-la2/rim_'))) fault('missing painted thorn hedge');
+        for (const p of got.pictures) {
+          const along = (p.x-item.x)*Math.cos(p.rot) + (p.y-item.y)*Math.sin(p.rot);
+          const across = (p.y-item.y)*Math.cos(p.rot) - (p.x-item.x)*Math.sin(p.rot);
+          if (Math.hypot(Math.abs(along)+p.sx/2, Math.abs(across)+p.sy/2) > item.size)
+            fault('painted thorn reaches beyond the solid disc');
+        }
         const all = got.parts.length + got.pictures.length;
         if (all === 0) fault(`nothing is laid for the disc ${b.id}`);
         if (!got.parts.every((p) => p.alpha > 0)) fault(`a part of the disc ${b.id} is laid at no strength`);
@@ -173,7 +184,14 @@ function ride(strong: boolean): Seen {
 describe('the Hart\'s wall is in the picture (the keeper\'s row O1547)', () => {
   for (const strong of [false, true]) {
     it(`${strong ? 'the strong form' : 'the first form'}: on the real loop every live disc of the Bramble Cutoff in the view is one item solid / barrier / bramble at its place, laid and seen; a disc that went is listed no more after its show`, { timeout: RIDE_MS }, () => {
-      const seen = ride(strong);
+      const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+      hold(pack);
+      register('solid', BARRIER, WORD, paintBramble);
+      let seen: Seen;
+      try { seen = ride(strong); } finally {
+        unregister('solid', BARRIER, WORD);
+        drop(pack);
+      }
       if (process.env.HART_WALL === 'all') console.log(`HART WALL strong ${strong}: discs lain ${seen.lain.size}, read in the view ${seen.read.size}, steps with a disc in the view ${seen.inViewSteps}, laid ${seen.laid} times with ${seen.parts} parts, gone ${seen.gone.size}, looked for after the show ${seen.checkedGone}, lingered ${seen.lingered}; before the first disc ${seen.beforeSteps} steps of the fight read, ${seen.beforeItems} items with the word`);
       expect(seen.faults).toEqual([]);
       // The ride saw what it is there to see: discs that lay, discs read in the view and laid, discs that went.
