@@ -47,6 +47,20 @@ export const FIRST = 'title';
 /** The built page. */
 const PAGE = 'index.html';
 
+// Reuse the packer's encoded lengths. No requests for extra manifests on Ride.
+/** @param {string} publicDir @returns {Record<string, number>} */
+export function ridePictureBytes(publicDir) {
+  const sizes = {};
+  for (const dir of [KIT, 'assets/items/', 'assets/mutations/']) {
+    const path = join(publicDir, dir, 'pack.json');
+    if (!existsSync(path)) continue;
+    for (const { file, bytes } of JSON.parse(readFileSync(path, 'utf8')).sheets) {
+      if (Number.isSafeInteger(bytes) && bytes > 0) sizes[dir + file] = bytes;
+    }
+  }
+  return sizes;
+}
+
 /**
  * THE MOST A SCRIPT OF THE BUILD MAY BE, in bytes (the lead's ruling of Dec 6, 2026, 6:58 AM MT, C: "no script
  * over 1,000,000 B"): the mark fills a file at a time, so its longest stand is the largest first file coming.

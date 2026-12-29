@@ -154,7 +154,8 @@ import { ridePictures, startPictures } from './ride-list';
 import { loadPlate, preparePlate } from '../world/rider/plates';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import { RIDE as TITLE_RIDE } from '../ui/binders/title';
-import type { PressTaken, Tally } from '../ui/press-taken';
+import type { PressTaken } from '../ui/press-taken';
+import { rideMeter } from './ride-meter';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
 import type { ListsBars, NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
@@ -1197,9 +1198,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: {
-    mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[];
-    /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */
-    kit: number;
+    mark: PressTaken; on: LayoutFile; family: Family; level: string;
+    meter: ReturnType<typeof rideMeter>;
     /** As for pickOrigin, null means a first-ever move. Discarded with this launch. */
     aimFrom?: MouseSample['client'] | null | undefined;
   } | null = null;
@@ -1423,7 +1423,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const list = start === null ? [] : startPictures(start);
     // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
     taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
-      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, meter: rideMeter(kit, list, config.ridePictureBytes) } : null;
     // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
     // counted here, in the press, so an answer to an asking before it is none to this one though this one's
     // own asking is still owed.
@@ -1728,26 +1728,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
   }
 
-  /**
-   * The files the marked press waits for, a part a line: the ride's layouts with the widths' table, the land,
-   * and the ride's own pictures asked at the press (one that failed has answered: it is the kit's stand-in and
-   * holds no ride).
-   */
-  function takenParts(at: NonNullable<typeof taken>): Tally[] {
-    const failed = new Set(kit.faults());
-    // THE KIT IN TWO PARTS: the ride begins when the kit is whole (its telling stands behind the rest), so what
-    // of the kit had not come at the press is a part of the wait. Nothing where the kit was whole at the press.
-    const whole = kit.tally?.() ?? { asked: 0, come: 0 };
-    return [
-      forms.tally(core.layout().family, core.store.textSizePct()),
-      // RIDE also waits for everyBar(), beyond this window’s forms. Count that wait
-      // once while incomplete, not every layout again or any speculative preload.
-      { asked: allBarsHeld() ? 0 : 1, come: 0 },
-      world.landParts(at.level),
-      { asked: at.list.length, come: at.list.filter((address) => kit.texture(address) !== undefined || failed.has(address)).length },
-      { asked: whole.asked - at.kit, come: whole.come - at.kit },
-    ];
-  }
   // The mark and its Back target belong to the launch, not the orientation.
   // Fit the old form to the new window until its replacement is available.
   function layTaken(): void {
@@ -1757,7 +1737,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // While the asking is still owed (`landOwed`, row O3078) nothing of the wait has been asked for yet: the bar
     // stands where it stood, at none, and is counted from the asking on (it never goes backward: a share
     // counted over the files of the screen before would hold it there).
-    const share = landOwed !== null ? taken.mark.share() : taken.mark.count(takenParts(taken));
+    const share = landOwed !== null ? taken.mark.share() : taken.mark.count(taken.meter(
+      world.rideLoad(taken.level), forms.tally(core.layout().family, core.store.textSizePct()), allBarsHeld(),
+    ));
     const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
     if (key === composedKey) return;
     const view = takenView(taken.on, taken.mark.control, share);

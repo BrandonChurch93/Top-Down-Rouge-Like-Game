@@ -744,14 +744,20 @@ export class WorldBoot {
   at(): string | null { return this.level; }
   /** The door of the lands names its count of files (`WorldDoor.coming`): the bar under RIDE fills by it and `landParts` stands in for nothing. */
   counts(): boolean { return this.door.coming !== undefined; }
+  /** The loader already deducts warm bytes. A common-only retry can still be
+   * pending after the original enter's file and byte counts reached their ends. */
+  rideLoad(level: string) {
+    const ready = this.level === level && this.entered;
+    const told = this.door.coming?.(level) ?? { asked: 1, come: ready ? 1 : 0 };
+    return { ...told, ready };
+  }
   /**
    * The files of a level's land asked of the net and how many have come, by the door's own count where it has
    * one. STAND-IN (the door names no count yet: asked of the sheets builder, see `WorldDoor.coming`): the land
    * is ONE part, come when the door has answered for it. Ends when the door's word stands; no edit here then.
    */
   landParts(level: string): { asked: number; come: number } {
-    const told = this.door.coming?.(level);
-    if (told === undefined) return { asked: 1, come: this.level === level && this.entered ? 1 : 0 };
+    const told = this.rideLoad(level);
     const asked = Math.max(0, told.asked), come = Math.max(0, Math.min(asked, told.come));
     const { askedBytes, comeBytes } = told;
     if (come === asked || askedBytes == null || comeBytes == null

@@ -186,8 +186,8 @@ export interface Kit {
   toBring?(): readonly string[];
   /** Of the addresses named, the register's own pictures the kit neither holds nor has failed to load (one that failed is its stand-in and is waited for no more), in the order named. */
   lacks?(addresses: readonly string[]): string[];
-  /** The pictures of the window's family as the register names them, and how many of them have come or failed. */
-  tally?(): { asked: number; come: number };
+  /** Count this window's pictures and optionally a ride's item and cue addresses. Never requests a texture. */
+  tally?(weight?: (address: string, arrived: boolean) => number, singles?: readonly string[]): { asked: number; come: number };
   /** The face of the words has come or failed (true where the kit asks for none): `take` waits for it with the pictures named, so a screen laid on what it took is laid in its words' own face. */
   faced?(): boolean;
   /**
@@ -812,10 +812,22 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const open = landed();
     return addresses.filter((address) => open.has(address) && !textures.has(address) && !faults.includes(address));
   };
-  const tally = (): { asked: number; come: number } => {
-    // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family(), land(), pageTold).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
-    return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
+  const tally: NonNullable<Kit['tally']> = (weight, singles) => {
+    let asked = 0, come = 0;
+    const count = (address: string): void => {
+      const arrived = textures.has(address) || faults.includes(address);
+      const amount = weight ? weight(address, arrived) : 1;
+      asked += amount;
+      if (arrived) come += amount;
+    };
+    for (const address of addressesOf(register, family(), land(), pageTold)) {
+      if (deferred.has(address)) continue;
+      if (!cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address)) count(address);
+    }
+    // startPictures is unique and outside the kit. Do not probe via texture():
+    // looking up a deferred chest frame there can start its reveal download.
+    if (singles) for (const address of singles) if (!own.has(address)) count(address);
+    return { asked, come };
   };
   let last = ready;
   let at: Hold | null = null;

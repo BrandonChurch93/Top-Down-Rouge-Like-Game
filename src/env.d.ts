@@ -11,6 +11,7 @@ declare module 'virtual:showcase-config' {
     tiers: { preview: unknown; final: unknown };
     renderer: string;
     packs: boolean;
+    ridePictureBytes: Readonly<Record<string, number>>;
     hashes: { config: string; planValues: string; lock: string };
     versions: Record<string, string | null>;
   }

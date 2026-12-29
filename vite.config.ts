@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
-import { bootList, scripts } from './pipeline/art/boot-list.mjs';
+import { bootList, ridePictureBytes, scripts } from './pipeline/art/boot-list.mjs';
 import { layoutPacking } from './pipeline/art/layout-packing.mjs';
 import { runtimeView } from './src/core/config.mjs';
 import { loadConfig, printResult } from './tools/config-env.mjs';
@@ -20,6 +20,7 @@ function showcaseConfig(): Plugin {
   const version = (name: string) => lock.packages[`node_modules/${name}`]?.version ?? null;
   const view = {
     ...runtimeView(cfg),
+    ridePictureBytes: ridePictureBytes(at('public')),
     hashes: {
       config: sha('config/showcase.json'),
       planValues: sha('src/scenes/test/plan-values.json'),

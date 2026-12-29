@@ -99,6 +99,26 @@ describe('the kit in two parts', () => {
     expect(kit.lacks(FIRST)).toEqual(FIRST);
   });
 
+  it('weights failures and single pictures without fetching skipped menus or the deferred reveal', async () => {
+    const net = gate(['cue.webp']);
+    const { register } = readRegister({ version: 1, fonts: {}, parts: {
+      'chest.front.closed': row('closed', { hold: RUN }),
+      'chest.front.half.not_approved': row('half', { hold: RUN }),
+      'chest.front.open': row('open', { hold: RUN }),
+      menu: row('menu', { hold: MENUS }),
+    } });
+    const kit = paint.kitOf(register, net.io, false, null, true);
+    kit.openingChest!('defer');
+    kit.ask!('cue.webp');
+    void kit.short!();
+    const read = () => kit.tally!(address => address === at('closed') ? 100 : 10, ['cue.webp']);
+    expect(read()).toEqual({ asked: 110, come: 0 });
+    await net.all();
+    expect(read()).toEqual({ asked: 110, come: 110 });
+    expect(kit.faults()).toEqual(['cue.webp']);
+    expect(net.asked.sort()).toEqual([at('closed'), 'cue.webp'].sort());
+  });
+
   it('take loads the pictures named, those alone, and settles when they have come', async () => {
     const net = gate();
     const kit = behind(net.io);
