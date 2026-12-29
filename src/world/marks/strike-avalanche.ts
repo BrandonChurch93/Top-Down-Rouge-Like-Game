@@ -15,10 +15,26 @@ export function avalancheStrike(it: WorldItem, card: Card, sink: WorldSink, n: P
   // they crowd together and flatten, rather than spilling into the gate.
   const inset = w.surround + Math.max(0, w.dark + w.pale - n.outsetL);
   const depth = outer - inner - 2 * inset;
-  if (depth <= w.surround * 2) return;
   const count = Math.max(1, Math.round(2 * arc * card.r / 0.52));
   const step = 2 * arc / count;
   const rider = sink.riderBox?.();
+  // The first damaging sliver at the wall is too shallow for a curl.
+  // Fit broken ice lips tangent to the live arc, not the wider printed bank.
+  // Reserve the outer corners' radial rise and stop short of both gate edges.
+  if (depth * .44 <= w.surround) {
+    const r = (inner + outer) / 2, half = (outer - inner) * .4;
+    const span = Math.min((r - half) * Math.tan(step * .42),
+      Math.sqrt((outer - r - half) * (outer + r + half)) * .95);
+    const reach = Math.hypot(span, half);
+    for (let i = 0; i < count; i++) {
+      const a = angle - arc + (i + .5) * step;
+      const x = card.x + r * Math.cos(a), y = card.y + r * Math.sin(a);
+      if (rider && x + reach >= rider.x0 && x - reach <= rider.x1 && y + reach >= rider.y0 && y - reach <= rider.y1) continue;
+      sink.add('box', x, y, 2*half, 2*span, a, 0x192839, 1);
+      sink.add('box', x, y, 1.35*half, 1.7*span, a, 0xc4d6e5, 1);
+    }
+    return;
+  }
   for (let i = 0; i < count; i++) {
     const a = angle - arc + (i + 0.5) * step;
     const r = inner + inset + depth * (i % 2 ? 0.56 : 0.44);
