@@ -30,7 +30,10 @@ import { ASSETS, EARNED_MOUNTS, KEEP_RUNS, PACKS, cameAhead, canLoad, countBytes
 import { installBig, WARCHIEF_PART } from './bodies/big/index';
 import { VANE_PART, vaneGuard } from './bodies/lord';
 import { installBodies, keepEliteFallback } from './bodies/index';
+import { keepCaptainFallback } from './bodies/keep-captain';
 import { keepGiantPainter } from './bodies/keep-giant';
+import { keepHoundFallback } from './bodies/keep-hound';
+import { keepOgreFallback } from './bodies/keep-ogre';
 import { fieldPainter } from './bodies/field-motion';
 import { evolvedLook, installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
@@ -98,11 +101,15 @@ export const lookFor: LookFor = (kind, look, form) => {
   }
   // a thing with no painter whose line waits for its group's sheets: this asking is its sight (`sight`)
   if (found === null && owedLines !== 0) sight(kind, look, form);
-  // A base-sheet cut may show while the dedicated group streams, never instead of it.
+  // Prefer the full family animation to the small backup, and never let
+  // either prevent sight() from requesting the enemy's dedicated sheets.
   if (found === null && kind === 'enemy') {
     if (look.startsWith('enemy_la1_')) {
-      if (form === 'giant') return keepGiantPainter(look, form);
-      if (form === 'elite') return keepEliteFallback(look);
+      if (form === 'namedElite') return keepCaptainFallback(look, form);
+      if (form === 'boss') return keepOgreFallback(look, form);
+      if (form === 'giant') found = keepGiantPainter(look, form);
+      if (form === 'elite') found = keepEliteFallback(look);
+      return found ?? keepHoundFallback(look, form);
     }
     // Borrow only the matching field cuts. Keep the giant's own identity for
     // motion, facing, stream retries and the handoff to the dedicated group.
@@ -148,6 +155,7 @@ function commonFor(start?: RunStart): CommonNeed {
     return weapons.some(reachable) ? 'live' : 'skip';
   };
 }
+const KEEP_RESCUE = 'keep-rescue';
 // LA1.1 starts with Boar Raiders alone. Stream the Pack Flanker for
 // the 1:00 lesson before the first 1:30 elite, then the later fights.
 // Never hold back an unknown group or wait until a timer to start fetching.
@@ -646,6 +654,10 @@ function stand(pack: string, loaded: LoadedPack): void {
   }
   for (const line of loaded.failed ?? []) fault(`${pack}/${line}`);
   standing.set(pack, here);
+  // One optional sheet per Keep visit, outside the Ride tally and the
+  // first-step Hound queue. Only arrive() makes its frames drawable.
+  if (pack === 'la1' && here.groups.has(KEEP_RESCUE) && !has(KEEP_RESCUE))
+    queueLive(here, KEEP_RESCUE, true);
 }
 
 /**
@@ -779,13 +791,14 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     st.lateAsked = after;
   }
   const out = plan === null ? [] : after ? plan.early : plan.late;
-  const want = all.filter((g) => !out.includes(g));
+  const want = all.filter((g) => g !== KEEP_RESCUE && !out.includes(g));
   // This is base geometry, not a body with a stand-in. A reused opening
   // pack must restore it before any different level can start.
   if (!omitWallRuns(level) && here.groups.has(KEEP_RUNS) && !want.includes(KEEP_RUNS)) want.push(KEEP_RUNS);
   here.wanted = want;
   for (const group of here.groups.keys()) {
-    if (want.includes(group)) continue;
+    // The backup has no roster row. It belongs to the land, not a level.
+    if (group === KEEP_RESCUE || want.includes(group)) continue;
     if (st !== null && out.includes(group)) sendOff(pack, st, group);
     else depart(pack, here, group);
   }
