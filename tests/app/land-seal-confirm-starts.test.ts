@@ -56,7 +56,7 @@ import { composed, makeCore, WINDOW_NAMES } from './helpers';
 const TEST_MS = RIDES_LOOP_MS;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const CONFIRM: Intent = { kind: 'confirm' };
-const ON: Intent = { kind: 'focus', step: 1 };
+const ON: Intent = { kind: 'focus', step: 1, tab: true };
 /** The first land, and its levels by their numbers. */
 const FIRST = LANDS[0]!;
 const LEVELS = FIRST.levels.map((l) => l.level);

@@ -90,10 +90,24 @@ function inLand(window: string) {
     'the D-pad': [() => button(PAD.right), () => button(PAD.down), () => button(PAD.left), () => button(PAD.up)],
   };
   const view = (): LandView => core.view() as LandView;
-  return { core, on, steps, view, controls };
+  return { core, on, steps, view, controls, key, button };
 }
 
 describe('the Land view: the level in focus is the level picked', () => {
+  it('follows the bend from seal 5 to 6 and previews the locked seal on the left', () => {
+    const land = inLand('wide');
+    expect(land.on()).toBe(sealControl(6));
+    land.button(PAD.down);
+    expect(land.on()).toBe(sealControl(5));
+    land.key('ArrowUp');
+    expect(land.on()).toBe(sealControl(6));
+    land.button(PAD.left);
+    expect(land.on()).toBe(sealControl(7));
+    expect(land.core.screen().moment).toBe('level_locked');
+    land.key('ArrowRight');
+    expect(land.on()).toBe(sealControl(6));
+    expect(land.view().level).toBe(6);
+  });
   it('the first land holds open and locked levels under the account of this file', () => {
     const land = inLand(WINDOWS[0]!);
     expect(land.view().land, 'the land entered').toBe(FIRST.code);
@@ -126,10 +140,12 @@ describe('the Land view: the level in focus is the level picked', () => {
       });
       it(`${window}, ${by}: (2) the ring moved off a seal keeps the level last in focus`, { timeout: TEST_MS }, () => {
         const land = inLand(window);
-        let last: number | null = null, left = 0;
+        // Directional moves clamp at the road's edges. Tab can still leave the seals.
+        land.steps[by][0]!();
+        let last = levelAt(land.on()) ?? null, left = 0;
         const apart: string[] = [];
-        for (const step of land.steps[by]) for (let i = 0; i <= land.controls().length; i += 1) {
-          step();
+        for (let i = 0; i <= land.controls().length; i += 1) {
+          land.key('Tab');
           const level = levelAt(land.on());
           if (level !== undefined) { last = level; continue; }
           if (last === null) continue;

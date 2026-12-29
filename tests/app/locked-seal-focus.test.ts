@@ -79,7 +79,7 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 const LAND = 'land_view';
 const LOCKED: LandMoment = 'level_locked';
 const CONFIRM: Intent = { kind: 'confirm' };
-const ON: Intent = { kind: 'focus', step: 1 };
+const ON: Intent = { kind: 'focus', step: 1, tab: true };
 /** The first land and its levels, as the account's own list names them. */
 const FIRST = LANDS_KEPT[0]!;
 const LEVELS = FIRST.levels.map((l) => l.level);

@@ -99,7 +99,7 @@ export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: 
  * `picked`: the control is drawn as the one picked of its kind (src/ui/compose.ts, `Control.picked`): the tab that is open.
  * `drawn`: where the control is drawn (src/ui/compose.ts, `Control.drawn`): a grid's rows and columns are told by it.
  */
-export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; drawn?: { x: number; y: number } }
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; drawn?: { x: number; y: number; width?: number; height?: number } }
 
 /**
  * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
@@ -925,6 +925,23 @@ function sealIn(core: Core, screen: ScreenNow, id: string): number | null {
   const step = view === undefined ? null : landPress(view, id);
   return step !== null && step.kind === 'stay' ? step.view.level : null;
 }
+
+// Road seals bob within a tier. Group their centres by the vertical span of the first
+// seal in each tier, not by exact y or level order: the road reverses on every turn.
+function sealStep(core: Core, screen: ScreenNow, controls: readonly ControlLike[], from: string | null, step: 1 | -1, across: boolean) {
+  const seals = controls.flatMap(({ id, enabled, drawn }) => {
+    if (!enabled || !drawn || sealIn(core, screen, id) === null) return [];
+    const height = drawn.height ?? 0;
+    return [{ id, enabled, height, drawn: { x: drawn.x + (drawn.width ?? 0) / 2, y: drawn.y + height / 2 } }];
+  }).sort((a, b) => a.drawn.y - b.drawn.y);
+  let row = seals[0];
+  for (const seal of seals) {
+    if (!row || seal.drawn.y > row.drawn.y + row.height / 2) row = seal;
+    seal.drawn.y = row.drawn.y;
+  }
+  return gridStep(seals, from, step, across, new Set(seals.map((seal) => seal.id)));
+}
+
 /**
  * THE LEVEL IN FOCUS IS THE LEVEL PICKED (row O3261 of work/OWED.md; the lead's ruling fr7r7 of Dec 11, 2026,
  * 7:44 PM MT, as floor reader 7's tests/app/land-level-panel-follows-the-focus.test.ts writes it: "with keys or
@@ -1091,6 +1108,14 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
         }
         const to = mapStep(controls, from, intent.step);
         return to === undefined ? 'none' : core.act(to);
+      }
+      if (!intent.tab && LAND_SCREENS.some((land) => land === screen.id)) {
+        const way = sealStep(core, screen, controls, focus.on(screen, controls), intent.step, intent.across === true);
+        if (way) {
+          if (way.leaves || !way.to) return 'none';
+          focus.walk(controls, way.to);
+          return core.act(way.to);
+        }
       }
       // Enter each Loadout row on the equipped tile, not the last lock in file order. Tab keeps list order.
       if (screen.id === 'loadout' && !intent.tab && !intent.across) {
