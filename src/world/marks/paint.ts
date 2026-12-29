@@ -21,6 +21,7 @@ import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
 import { trollBileTell } from './troll-bile';
 import { shatterShards } from './shatter-shards';
+import { hailTell } from './hail-tell';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
@@ -407,6 +408,12 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     ? liveBoxFront(it, card, sink, n, w) || liveCapsuleFront(it, card, sink, n, w) || liveBandFront(it, card, sink, n, w)
     : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
+  }
+  if (!live && it?.form === 'tell' && it.card === 'Crystal Hail Fan, Blizzard Caller' && card.kind === 'lane') {
+    const { len, turn, reach } = laneFrame(card);
+    const head = laneHead(len, reach + under, p);
+    hailTell(sink, card.x, card.y, turn, Math.min(len, head) - w.surround - w.pale,
+      card.r + under - w.pale, n.palette);
   }
   if (!live && it?.lordMark && it.card === 'B1') anchorTell(it, card, sink, n, w);
   if (live && it?.lordMark) lordStrike(it, card, sink, n, w);
@@ -1384,6 +1391,10 @@ const END_SLICES = 32;
  * the painted length (GAME-PLAN-settings.md l.135), with the pale line at the head. Inside a round end the
  * band is laid in slices that end inside the round.
  */
+function laneHead(len: number, out: number, p: number): number {
+  return -out + p * (len + out * 2);
+}
+
 function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number, headAt?: number): void {
   const big = card.r + under;
   if (big <= 0) return;
@@ -1395,7 +1406,7 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   const out = reach + under;
   // The head, along the lane from the card's first end: from the painted back end to the painted far end.
   // `headAt`: the head where another says it (boltLay: the head of a line of several pieces), along the lane.
-  const head = headAt !== undefined ? headAt : live ? len + out : -out + p * (len + out * 2);
+  const head = headAt !== undefined ? headAt : live ? len + out : laneHead(len, out, p);
   const slices = (from: number, to: number, centre: number): void => {
     const each = Math.max(big / END_SLICES, w.point);
     for (let a = from; a < to; a += each) {
