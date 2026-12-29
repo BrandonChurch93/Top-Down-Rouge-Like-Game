@@ -414,6 +414,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
+  const shownLandRules = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const core = createCore({
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
@@ -429,6 +430,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     resultsRise: !driven,
     resultLeftOpen: !driven,
     resultShown: state => shownResults.has(state),
+    landRuleShown: driven ? undefined : state => shownLandRules.has(state),
     sounds: soundSession,
     // The role of a pressed control among those drawn last, a binder's own rows with them (src/app/sound-signals.ts, roleAmong).
     roleOf: (id) => roleAmong(composed?.controls ?? [], id),
@@ -2935,7 +2937,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && !core.ui().revealedNow && !saves?.account().revealed.includes(loan) && core.screen().id === HAND_SCREEN
       && submittedFrame && submittedFrame === composed
       && submittedFrame.items.some(item => item.kind === 'text' && item.alpha > 0 && item.text === words(FOUND));
-    const losses = submit || watch || paired || portraitPage || found || (followsPage && state) ? target.context.losses() : -1;
+    const rule = face === 'land_rules' && normal && !physical && !driven && state && !shownLandRules.has(state)
+      && submittedFrame && submittedFrame === composed
+      && submittedFrame.items.some(item => item.kind === 'text' && item.alpha > 0 && item.text === words(ruleKey(state.meta.level.land)));
+    const losses = submit || watch || paired || portraitPage || found || rule || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
       return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
@@ -2992,6 +2997,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (rendered && submittedFrame && !stale) shownReveal = core.ui().reveal ?? null;
     if (found && rendered && state && visible()) core.foundPresented(state);
+    if (rule && rendered && state && visible()) shownLandRules.add(state);
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && submittedFrame && submittedFrame === composed && visible()) rememberMouseGlass(submittedFrame, visible);

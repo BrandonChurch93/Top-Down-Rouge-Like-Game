@@ -200,6 +200,8 @@ export interface CoreOptions {
   /** A live page may still be drawing the previous screen while the result loads.
    * Without a page, the step opening the result is itself its first picture. */
   resultShown?: (state: State) => boolean;
+  /** A live page can still be loading the caption after the simulation meets the rule. */
+  landRuleShown?: (state: State) => boolean;
   /**
    * Whether this core opens on the result its save kept (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
    * l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"): `true`,
@@ -1275,6 +1277,11 @@ export function createCore(options: CoreOptions): Core {
     const met = ruleMetAt(events, state.meta.level.land, ui.landRuleMetAt ?? null);
     ui.landRuleMetAt = met;
     if (met === null) return;
+    if (!ruleStood && options.landRuleShown?.(state) === false) {
+      // Hold the start, not the ride, until the caption actually reaches the screen.
+      ui.landRuleMetAt = state.clock.tick;
+      return;
+    }
     if (runScreen(state, ui).id === RULE_NOTICE) ruleStood = true;
     else if (ruleStood && state.run.end === null && ruleStayOver(state.clock.tick, met)) {
       ruleStood = false;
@@ -1851,6 +1858,11 @@ export function createCore(options: CoreOptions): Core {
     try { taken = resumeRide(read.state, modules(), { data }); } catch { return; }
     const { start, seed, capRow } = read.state.meta;
     begin(start, seed, capRow.name, undefined, taken);
+    // The director emits the meeting only once per ride. A checkpoint can
+    // remember it before the caption has finished and earned its account flag.
+    if (taken.state.director.own['ruleMet'] === true && !ui.lessonsSeen?.includes(ruleKey(taken.state.meta.level.land))) {
+      ui.landRuleMetAt = taken.state.clock.tick;
+    }
     if (read.revealedLoan && start.loan && saves.account().revealed.includes(start.loan)) ui.revealedNow = start.loan;
     // The kills of before the ride was left (OWED O354): the count its record holds.
     slain = { ...read.tallies.slain };
