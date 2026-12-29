@@ -1,6 +1,12 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT } from './numbers';
 import type { Card } from './shapes';
+
+const sword = 'body-la5-giant-frost-draugr/hook-strike-1';
+const hook = 'body-la6-giant-ash-thrall/hook-strike-1';
 
 export function rakeNorth(it: WorldItem, card: Card, sink: WorldSink): void {
   const { liveAt, endAt, contactLand } = it;
@@ -23,6 +29,25 @@ export function rakeNorth(it: WorldItem, card: Card, sink: WorldSink): void {
       length * r, width * span, angle, colour, 1);
   }
   blade('box', .4, 0, .28, .086, ink);
+  const out: WorldSink & Pick<PictureSink, 'part'> = sink;
+  const key = frost ? sword : hook;
+  const art = out.part && frameInfo(key);
+  if (out.part && art && art.w === (frost ? 287 : 253) && art.h === (frost ? 155 : 165)) {
+    // EN18 and EN20: seat each guard on the grip. Flip the Thrall's
+    // blade and cant it about the heel so the broken toe leads the cut.
+    const heel = (frost ? .401 : .475) * r;
+    const along = (frost ? .539 : .447) * r;
+    const across = (frost ? .15 : .21) * span;
+    const turn = frost ? angle : angle - .15 * span / r;
+    const cx = x + heel*c + along/2 * Math.cos(turn);
+    const cy = y + heel*s + along/2 * Math.sin(turn);
+    if (!cutting(sink, cx, cy, Math.hypot(along, across)/2)) {
+      out.part(key, cx, cy, art.w * along / (frost ? 109 : 80), art.h * across / (frost ? 30 : -50),
+        turn, 0xffffff, 1, (frost ? 232.5 : 213) / art.w, (frost ? 52 : 40) / art.h, false,
+        cx - along/2, cy - across/2, cx + along/2, cy + across/2);
+      return;
+    }
+  }
   if (frost) {
     blade('box', .626, 0, .45, .16, ink);
     blade('tri', .86, 0, .16, .18, ink);
