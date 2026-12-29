@@ -23,7 +23,7 @@ import { ticksOf } from '../../../src/sim/contract/ticks';
 import { SHARED, askedLate, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
 import type { WorldDoor } from '../../../src/world/index';
 import { STAGED, groupsOf, stagesOf } from '../../../src/world/sheets/levels';
-import { holdSide } from '../../../src/world/sheets/load';
+import { holdSide, openingKeep } from '../../../src/world/sheets/load';
 import { framesOfGroup } from '../../../src/world/sheets/pack';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { ROOT } from '../../../pipeline/art/pack.mjs';
@@ -113,8 +113,12 @@ describe('fresh Keep opening', () => {
   const captain = 'body-la1-ironclad-captain';
   const giant = 'body-la1-giant-boar-raider';
   const ogre = 'body-la1-siege-breaker-ogre';
-  const early = ['body-la1-boar-raider', 'body-la1-gargoyle-hound'];
-  const base = json.sheets.filter(s => !s.group).map(s => BASE + PACK + '/' + s.file);
+  const early = ['body-la1-boar-raider'];
+  const hound = 'body-la1-gargoyle-hound';
+  const run = 'walls-la1/run_top_0';
+  const courtyard = json.frames[run]!.sheet;
+  const wallFile = BASE + PACK + '/' + json.sheets[courtyard]!.file;
+  const base = json.sheets.filter((s, i) => !s.group && i !== courtyard).map(s => BASE + PACK + '/' + s.file);
   const first = [...base, ...filesOf(early)].sort();
   const start = { ...ride(), clock: { tick: 0, wave: 0 }, meta: { start: firstRideStart() } } as unknown as State;
   afterEach(() => { beforeSheet = undefined; });
@@ -231,6 +235,32 @@ describe('fresh Keep opening', () => {
     return { door, requests: loaded, release };
   }
 
+  it('keeps a repacked courtyard sheet in the base if it shares even one arena frame', () => {
+    const mixed = { ...json, frames: { ...json.frames, 'walls-la1/ring_gate_barred': { ...json.frames['walls-la1/ring_gate_barred']!, sheet: courtyard } } };
+    expect(openingKeep(mixed)).toBe(mixed);
+  });
+
+  it('restores required courtyard geometry on Keep reuse and refuses a missing wall until retry', async () => {
+    page();
+    const door = install(BASE, [SHARED, PACK]);
+    expect(await door.enter(level, undefined, null, true)).toBe(true);
+    expect(loaded).not.toContain(wallFile);
+    expect(frameInfo(run)).toBeNull();
+    expect(frameInfo('walls-la1/ring_gate_barred')).not.toBeNull();
+    expect(frameInfo('floor-la1/base')).not.toBeNull();
+    beforeSheet = async src => { if (src === wallFile) throw Error('wall offline'); };
+    expect(await door.enter('LA1.3')).toBe(false);
+    expect(door.missing?.('LA1.3')).toContain(PACK);
+    expect(frameInfo(run)).toBeNull();
+    beforeSheet = undefined;
+    expect(await door.enter('LA1.3')).toBe(true);
+    expect(door.missing?.('LA1.3')).toEqual([]);
+    expect(frameInfo(run)).not.toBeNull();
+    expect(sheetsOf(door.sheets('LA1.3'))).toContain(wallFile);
+    expect(await door.enter('LA1.3')).toBe(true);
+    expect(loaded.filter(url => url === wallFile)).toHaveLength(2);
+  });
+
   it('warms and blocks on only base + ordinary foes; begin does not rejoin the delayed Captain', async () => {
     const { door, requests, release } = await heldCaptain();
     const boot = new WorldBoot(() => door);
@@ -251,7 +281,10 @@ describe('fresh Keep opening', () => {
     boot.tend(start, false);
     expect(requests).not.toContain(filesOf([captain])[0]);
     boot.tend({ ...start, clock: { ...start.clock, tick: 1 } }, false);
-    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual(filesOf([captain]));
+    expect(requests.filter(f => f.includes('/la1/') && !first.includes(f))).toEqual(filesOf([hound]));
+    await settle();
+    expect(sheetsOf(door.tend!(level, start))).toEqual(filesOf([hound]));
+    expect(requests).toContain(filesOf([captain])[0]);
     release();
     await settle();
     expect(draw([lookOf(captain), lookOf(giant), lookOf(ogre)])).toEqual([true, true, true]);

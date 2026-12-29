@@ -308,6 +308,25 @@ export function loadPack(pack: string, base: string = ASSETS, mipmaps = false, p
 }
 
 export const EARNED_MOUNTS = 'ride-mounts';
+export const KEEP_RUNS = 'keep-courtyard-runs';
+
+// The first Keep field has no perimeter. Only move a whole base sheet
+// containing nothing but courtyard runs; ring gates and blocks stay live.
+// No part moves: other frames of walls-la1 still share the opening atlas.
+export function openingKeep(source: PackJson): PackJson {
+  if (source.pack !== 'la1' || !source.groups || source.groups[KEEP_RUNS]) return source;
+  const index = source.frames['walls-la1/run_top_0']?.sheet;
+  if (index === undefined) return source;
+  const sheet = source.sheets[index];
+  if (!sheet || sheet.group !== undefined || sheet.repeat ||
+      Object.values(source.groups).some(g => g.sheets.includes(index))) return source;
+  for (const [name, frame] of Object.entries(source.frames)) {
+    if (frame.sheet === index && !/^walls-la1\/run_(?:top|low|left|right)_[0-3](?:_foot)?$/.test(name)) return source;
+  }
+  return { ...source, sheets: source.sheets.map((s, i) => i === index ? { ...s, group: KEEP_RUNS } : s),
+    groups: { ...source.groups, [KEEP_RUNS]: { parts: [], sheets: [index], memoryBytes: sheet.width * sheet.height * 4 } } };
+}
+
 // A standalone file in the shipped pack. Fail closed if a future pack
 // shares this sheet with any starter art or splits a part across sheets.
 function starterPack(source: PackJson): PackJson {
@@ -346,7 +365,7 @@ async function bringPack(pack: string, base: string, mipmaps: boolean, pick: ((j
       'field-la7/lob-cap': { ...glove, x: glove.x + 223, w: 28, h: 18, ax: .5, ay: .56,
         wL: glove.wL * 28 / glove.w, hL: glove.hL * 18 / glove.h },
     } : {}),
-  } } : starter && source.pack === 'common' ? starterPack(source) : source;
+  } } : starter && source.pack === 'common' ? starterPack(source) : starter ? openingKeep(source) : source;
   const most = deviceSide();
   const over = most === null ? null : overSide(json, most);
   if (over) throw new Error(`The pack ${pack} was not loaded: its sheet ${over.file} is ${over.width} by ${over.height} px, and this device draws no picture over ${most} px a side (WebGL MAX_TEXTURE_SIZE).`);
@@ -745,7 +764,7 @@ export function fetchAhead(pack: string, json: PackJson, groups: readonly string
  * `once` as in fetchAhead. A pack this device would refuse (deviceSide) is not warmed. Nothing is thrown,
  * nothing is answered, no fault is written: what does not come is asked for by the load itself.
  */
-export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>, passBytes = false): void {
+export function warmPack(pack: string, pick: (json: PackJson) => readonly string[] | null, base: string, once: Set<string>, lists: Map<string, Promise<PackJson | null>>, passBytes = false, firstKeep = false): void {
   if (!canLoad()) return;
   const dir = `${base}${pack}/`;
   let list = lists.get(dir);
@@ -763,11 +782,13 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     if (json === null || lists.get(dir) !== list) return;
     const most = deviceSide();
     if (most !== null && overSide(json, most)) return;
-    const groups = pick(json);
+    // Keep the original manifest as the compressed-byte handoff key.
+    const view = firstKeep ? openingKeep(json) : json;
+    const groups = pick(view);
     const direct = passBytes && typeof createImageBitmap === 'function' && typeof TransformStream === 'function';
     const handoff: Handoff | undefined = direct ? handoffs.get(json) ?? new Map() : undefined;
     if (handoff) handoffs.set(json, handoff);
-    for (const s of json.sheets) {
+    for (const s of view.sheets) {
       if (s.group !== undefined && groups !== null && !groups.includes(s.group)) continue;
       fetchOnce(`${dir}${s.file}`, once, handoff);
     }
