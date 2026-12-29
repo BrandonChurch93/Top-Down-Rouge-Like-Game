@@ -40,6 +40,7 @@ import { artSprite } from './art-fill';
 import { wornCard } from './worn-card';
 import { mountCanvas, starterPaint, waitingStarter } from './binders/g2/mount-paint';
 import { ITEM_IDS, ITEMS_AT, MUTATION_IDS, cueAddress, itemAddress, shownItem } from './item-art';
+import { factsOf } from '../sim/weapons/recipes';
 import { fetchPicture } from './fetch-picture';
 import { titlePreview } from './title-preview';
 import { nameOf } from './words';
@@ -2813,6 +2814,21 @@ export class ScreenPainter {
       const { x, y, width, height } = item.rect;
       const side = Math.min(width, height);
       if (!ITEM_IDS.has(id) || side <= 0) return null;
+      // The reveal already spells out the weapon. Prefer its resident element to initials.
+      if (art.weaponDiscovery) {
+        const element = factsOf(id)?.element.toLowerCase();
+        const part = element && this.kit.register.parts['icon.element.' + element];
+        if (part) {
+          const address = addressOf(part.file);
+          const emblem = this.kit.texture(address);
+          if (emblem) {
+            const sprite = artSprite(emblem, item.rect, false);
+            sprite.label = address;
+            sprite.alpha = item.alpha;
+            return sprite;
+          }
+        }
+      }
       const name = nameOf(id);
       const words = name.split(/\s+/);
       // Both would read SF. Use the weapon noun while their tiles are pending.
