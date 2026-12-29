@@ -67,6 +67,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       && uprightLargeWindow(core);
   }
   const fitted = new WeakSet<Composed>();
+  const waitingForLift = new WeakSet<Composed>();
   // Evidence for paint only. A new landing cannot adopt an old entrance.
   const riders = new WeakMap<Composed, object>();
   function ridingRest(page: Composed | null, contact: object) {
@@ -271,11 +272,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     // lift. A lifted contact can vouch for the last paint but cannot relax
     // single() on the first interactive rest.
     const rising = (unit || native) && r.facts.handMoment?.name === 'entrance';
-    const riding = native && continuing && settled && s.mixed && !!s.ride && ridingRest(s.page, s.ride);
+    // Two ride thumbs have no single-pointer receipt. They can keep an
+    // inert opening on screen, but can never authorize an interactive deal.
+    const ridePreview = unit && !previous && s.mixed && (rising || (continuing && settled));
+    const riding = (ridePreview && settled) || (native && continuing && settled && s.mixed && !!s.ride && ridingRest(s.page, s.ride));
     const passive = rising || riding;
     const rider = native && passive && s.page && (continuing || s.mixed) ? riders.get(s.page) : undefined;
     const paintOwner = (now: Live) => rider
-      ? now.lastDevice === 'pointer' && now.fingerLast && now.ride === rider : single(now);
+      ? now.lastDevice === 'pointer' && now.fingerLast && now.ride === rider
+      : ridePreview ? now.lastDevice === 'pointer' && now.fingerLast : single(now);
     const repeat = passive && opening && s.page === opening && s.onHand && fitted.has(opening)
       && s.frame?.current(source, opening);
     if ((unit || native || continuing) && !previous) {
@@ -423,7 +428,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
           const painted = () => ({ riding, current: (now: Live, file = source) => sameOpening(now, file) && surface.visible() });
           // Prove the native pose on both sides of render without submitting
           // its lesson. The first touchable page owns its own credit and hits.
-          if (native && passive) {
+          if ((native || ridePreview) && passive) {
             const live = active && present();
             const picture = surface.render(page);
             if (live && picture === next && present() && grant === entering)
@@ -473,6 +478,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     if (passive) {
       if (next.controls.some(t => t.enabled && !t.unseen) || !receipt.current(source, next)) return fallback();
       if (rider) riders.set(next, rider);
+      if (ridePreview && riding) waitingForLift.add(next);
       fitted.add(next);
       paintedOpening = null;
       return { kind: 'install', key, laid, next, receipt };
@@ -519,7 +525,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       else missed = null;
     }
     if (state && hand?.kind === 'hand' && hand === owner && core.layout() === layout && !ordinary
-        && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom || riders.has(page))
+        && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom || riders.has(page) || waitingForLift.has(page))
         && core.screen().id === HAND_STANDARD.id
         && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
           && (core.layout().pxPerUnit === 1 || nativeFirst(core)) && !previous && transeptDeal()))) opening = page;
