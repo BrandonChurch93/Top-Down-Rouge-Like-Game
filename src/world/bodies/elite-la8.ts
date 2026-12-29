@@ -112,6 +112,18 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
   const start = it.stateSince ?? 0;
   const t = it.flags & FLAG.reduceMotion ? .5 :
     Math.max(0, Math.min(1, ((sink.now ?? start) - start) / Math.max(1, (it.until ?? start) - start)));
+  const lifted = it.size2 > .68*h;
+  const bar = y - (lifted ? Math.max(it.size2, 1.08*h) : .68*h);
+  // A hit can spend the floor arc immediately. Bloom from the visible
+  // bells above the rider instead of hiding the chime under the mount.
+  if (lifted && live) {
+    const flare = .094 + .15*t;
+    for (const dy of [.12, .25]) {
+      sink.add('annulus', x, bar - dy, flare, flare, 0, 0x211710, 1-t, .43);
+      sink.add('annulus', x, bar - dy, flare-.02, flare-.02, 0, 0xffedab, 1-t, .62);
+    }
+    return;
+  }
   // Twin ring centres on the packed cut. Only the live hit blooms beyond the metal.
   const r = h * (live ? .084 + .09*t : .046 + .021*t);
   for (const v of [.904, .81]) {
@@ -121,8 +133,6 @@ export function chimeStaff(it: WorldItem, sink: WorldSink, frames: FrameBook): v
     const half = .19*h;
     // When the rider covers the bells, keep their paired silhouette with
     // the lifted bar. The shaft and thread stay on the actual pulse origin.
-    const lifted = it.size2 > .68*h;
-    const bar = y - (lifted ? Math.max(it.size2, 1.08*h) : .68*h);
     if (lifted) {
       for (const dy of [.12, .25]) {
         sink.add('annulus', x, bar - dy, .094, .094, 0, 0x211710, 1, .31);
