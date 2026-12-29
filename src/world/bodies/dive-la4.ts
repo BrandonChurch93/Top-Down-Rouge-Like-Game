@@ -3,6 +3,7 @@ import { behaviourAttackNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { wingBeat } from './wing-clock';
+import { ramBend } from './ram-field';
 
 const ROC = 'enemy_la4_desert_roc_chick';
 const DIVE = 'Dive, Flier';
@@ -32,6 +33,14 @@ function smooth(t: number): number {
 
 export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  if (key === 'field-la4/enemy_la4_dune_scorpion' && item.form === 'regular' &&
+      item.card === 'Ram, Telegraphed Charger' && (item.state === 'tell' || item.state === 'strike') &&
+      Math.abs(Math.sin(item.angle)) > .99) {
+    const ram = ramBend(item, sink, key, _x, _y, w, h, rot);
+    // The outer pincer (190,130) sits low on the 192x164 cut. Start
+    // the bend at the ground so the claw follows the upright lane.
+    if (ram) return { ...ram, from: 0, to: -.32*h, dx: ram.dx - w*34/192 };
+  }
   const recruit = 'fieldRecruit' in item && item.fieldRecruit === true &&
     (item.form === 'helper' || item.form === 'event');
   const untargetable = item.flags & FLAG.untargetable;
