@@ -3,8 +3,9 @@
 export function screenRequests(onFailure = () => {}) {
   // Only the opening plan and its selected pose can report a Title stall.
   // Let a single rejected import recover quietly on its next URL.
+  const title = /^\.\/(?:map_title-|layouts-\w+-title-)/;
   const titleWait = name => {
-    if (/^\.\/(?:map_title-|layouts-\w+-title-)/.test(name)) {
+    if (title.test(name)) {
       globalThis.dispatchEvent?.(new Event('dusk-title-wait'));
     }
   };
@@ -16,27 +17,40 @@ export function screenRequests(onFailure = () => {}) {
     let next = 0, held;
     const request = first => {
       if (held) return held;
+      const opening = next === 0 && title.test(name) && globalThis.document?.getElementById('boot');
       let timer, lost, retry;
       const loading = new Promise((resolve, reject) => {
         lost = () => reject(new Error('Screen did not load: ' + name));
         globalThis.addEventListener?.('offline', lost, { once: true });
+        let pending = 0;
         const start = () => {
           const attempt = next++;
           const answer = attempt ? reload(attempt) : first();
           // The first good answer wins. A late failure from an abandoned
           // URL must not cancel the replacement or undo a recovered screen.
-          answer.then(resolve, error => { if (attempt === next - 1) reject(error); });
+          pending++;
+          answer.then(resolve, error => {
+            // Even a failed alternate can still be rescued by the original.
+            if (opening ? --pending === 0 : attempt === next - 1) reject(error);
+          });
         };
         // A native import cannot be aborted. Go around a silent module-map
         // entry once, then give control to the existing Back / Try Again UI.
         retry = () => {
           if (!waiting.delete(retry)) return;
           clearTimeout(timer);
-          timer = setTimeout(lost, 18_000);
+          // Race the small opening plan early, without bringing the visible
+          // offer or final timeout forward. Only one timer is live at a time.
+          if (opening) timer = setTimeout(() => {
+            titleWait(name);
+            timer = setTimeout(lost, 18_000);
+          }, 9_000);
+          else timer = setTimeout(lost, 18_000);
           start();
         };
         waiting.add(retry);
-        timer = setTimeout(() => { titleWait(name); retry(); }, 12_000);
+        timer = opening ? setTimeout(retry, 3_000)
+          : setTimeout(() => { titleWait(name); retry(); }, 12_000);
         start();
       });
       held = loading.finally(() => {
