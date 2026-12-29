@@ -518,7 +518,13 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad
       for (const group of [null, ...Object.keys(groups).sort()]) {
         const mine = packed.filter((f) => f.group === group);
         const names = new Set(mine.map((f) => f.key));
-        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), pad, MAX_SIDE) : [];
+        const tiles = mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) }));
+        // Keep's open first field needs the gate and rails but no perimeter.
+        // Lay all four runs together so openingKeep can omit the whole sheet,
+        // not just the sides that happen to overflow the first atlas.
+        const run = (tile) => /^walls-la1\/run_(?:top|low|left|right)_[0-3](?:_foot)?$/.test(tile.key);
+        const batches = name === 'la1' && group === null ? [tiles.filter(t => !run(t)), tiles.filter(run)] : [tiles];
+        const laid = batches.flatMap(batch => together(batch, pad, MAX_SIDE));
         const byKey = new Map(mine.map((f) => [f.key, f]));
         for (const s of laid) {
           const sheet = blank(s.width, told(name, s.width, s.height, true));
