@@ -133,6 +133,7 @@ import { dustKept } from '../../sim/boss/skylord-la7';
 import { BETWEEN_THE_STILTS_KEY } from '../../sim/boss/warlord-la7';
 import { heraldStilts, HERALD_STILTS } from '../../world/herald-stilts';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
+import { TRAMPLE_KEY } from '../../sim/boss/bombardier-la7';
 import { bombardierOwn } from '../../sim/boss/bombardier';
 import { FALSE_MOORINGS } from '../../sim/boss/bombardier-la3';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
@@ -2076,9 +2077,9 @@ export class SceneModel {
     for (const e of events) this.onEvent(state, e);
     if (this.impacts.size) this.impacts.clear();
     this.tickEvents = [];
-    // A replay can open after the shell hit and spent its hazard but before
-    // the ice rises. Restore only the unexpired picture, not a new strike.
-    if (firstFrame && fight?.stage === 'fight' && fight.own[ICE_SPIKE_BOX_IN_KEY]) {
+    // A replay can open after impact but before the ice rises or the
+    // Duchess's missed cap sprouts. Restore only the unexpired picture.
+    if (firstFrame && fight?.stage === 'fight' && (fight.own[ICE_SPIKE_BOX_IN_KEY] || fight.own[TRAMPLE_KEY])) {
       const life = burstLifeTicks(KEG_BLAST);
       for (const b of bombardierOwn(fight).blasts) {
         if (b.attack !== 'lob' || !b.lit || now < b.liveAt || now >= b.liveAt + life) continue;
