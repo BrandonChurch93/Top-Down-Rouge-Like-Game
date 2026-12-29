@@ -1,6 +1,30 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
+import { frameInfo } from '../sheets/pack';
+
+// Cold soot marks the disabled tube, not another outgoing shell.
+export function mortarSoot(item: WorldItem, sink: WorldSink, x: number, y: number,
+  w: number, h: number, rot: number, alpha: number, bend?: PictureBend): void {
+  const { stateSince: start, until: end } = item, now = sink.now;
+  if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
+  const puff = 'fx-steel/puff-2', frame = frameInfo(puff);
+  if (!frame) return;
+  const beat = item.flags & FLAG.reduceMotion ? .35 : (now-start)/ticksOf(.2);
+  // The Dread bridge splits the bore on the same 255 x 320 open canvas.
+  for (const col of item.picture === 2 ? [187, 213] : [201]) {
+    const u = (col/255-.5)*w, v = ((col === 187 ? 177 : 184)/320-1)*h;
+    const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v-bend.from)/(bend.to-bend.from))) : 0;
+    const mx = x + u*Math.cos(rot) - v*Math.sin(rot) + k*(bend?.dx ?? 0);
+    const my = y + u*Math.sin(rot) + v*Math.cos(rot) + k*(bend?.dy ?? 0);
+    for (const offset of [1, 0]) {
+      const t = ((beat + offset) % 2) / 2;
+      const width = (.13 + .21*t)*h;
+      sink.picture(puff, mx + w*.21*t, my - h*.34*t, width, width*frame.h/frame.w,
+        rot - Math.sign(w)*.45, t < .5 ? 0x5586a1 : 0xc4f6ff, alpha*(1-t*t), .5, .5);
+    }
+  }
+}
 
 function ease(t: number): number {
   const p = Math.max(0, Math.min(1, t));
@@ -79,6 +103,11 @@ export function vulnerableLA5(item: WorldItem, sink: WorldSink, key: string,
     const brace = ease(12*p-8) * (1-rise);
     return bend(.19, .76, -.09*plant + .035*heave + .11*rise,
       .16*plant + .04*heave + .09*brace - .22*rise);
+  }
+  // The blast kicks the tube back; the separate three-spike jam pulls it down.
+  if (item.look === 'enemy_la5_icebound_mortarman' && state === 'blasted') {
+    const heave = Math.sin(Math.PI*2*(now-start)/ticksOf(.2)) * (1-rise);
+    return bend(.14, .59, -.14*recoil + .04*rise, -.10*recoil + .045 + .022*heave - .08*rise);
   }
   // Only the signature stand. The loop opening and wall stun can share
   // this cut but are not another counter. The sled has its own painter.
