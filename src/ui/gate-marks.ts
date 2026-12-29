@@ -66,7 +66,7 @@ export function gateMarkForm(form: LayoutElement, thiefExit = false): LayoutElem
     if (box) {
       const [x, y, w, h] = box as [number, number, number, number];
       const size = 0.72 * Math.min(w, h);
-      made.children.push({ name: 'Gold-Thief exit', part: 'icon.coin', box: [x + w - size, y - size / 2, size, size] });
+      made.children.push({ name: 'Runner exit', part: 'icon.coin', box: [x + w - size, y - size / 2, size, size] });
     }
   }
   return made;
@@ -79,7 +79,7 @@ export function gateMarkForm(form: LayoutElement, thiefExit = false): LayoutElem
  * `form` is the composed boss's marker (src/ui/edge-marker.ts, bossMarkerForm). `stripShare` as entryChevrons
  * takes it: the top row's share of the window's height where no boss's block stands on the screen; with none
  * given the border is laid from the view's own strip (the boss's block), as the boss's marker's is.
- * Both pins can be visible throughout the Gold-Thief's last run. Badge the unbarred
+ * Both pins can be visible throughout the Smuggler's or Gold-Thief's last run. Badge the unbarred
  * one before placing it so the coin turns with the gate, clear of the guide arrow.
  */
 export function gateMarks(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
@@ -91,7 +91,8 @@ export function gateMarks(form: LayoutElement, state: State, lay: WindowLayout, 
   for (const gate of gates) {
     const pin = pinOnBorder(safe, gate);
     if (pin === null) continue;
-    const chosen = gate.open && state.meta.start.level.startsWith('LA4.');
+    const level = state.meta.start.level;
+    const chosen = gate.open && (level.startsWith('LA3.') || level.startsWith('LA4.'));
     out.push(place(gateMarkForm(form, chosen), `${GATE_MARKER}, ${pin.side}`, pin, pin.side, view, lay, () => true, safe));
   }
   return out;
