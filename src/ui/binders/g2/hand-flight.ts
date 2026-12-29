@@ -122,8 +122,12 @@ function nativeArtBox(m: Moment, state: State, roots: LayoutElement[], source: L
       || m.parts.slotLit || m.step === null || !Number.isInteger(m.step)
       || m.steps !== ticksOf(settingNumber('level_up_choice_s')) || m.step >= m.steps) return null;
   const card = m.before?.[m.chosen];
+  // A delivered reserve is a new item too. A Hold armed on this hand
+  // is not a delivery and must not borrow the vacant slot.
+  const hand = state.run.overlay;
+  const delivered = hand?.kind === 'hand' && hand.landedAt === m.chosen && hand.cards[m.chosen] === card;
   if (!card?.item || !art.picture || itemOf(art.picture) !== card.item || state.xp.handQueue.length
-      || !card.isNew || card.held || card.rank !== FIRST || (card.kind !== 'weapon' && card.kind !== 'relic')
+      || !card.isNew || (card.held && !delivered) || card.rank !== FIRST || (card.kind !== 'weapon' && card.kind !== 'relic')
       || target.pin !== 'top_left' || !matching(target.about, target.to)) return null;
   const all = [...each(roots)], name = 'weapon slot ' + FIRST;
   if (all.some(e => / (settled|in flight|slot lit)$/.test(e.name))
