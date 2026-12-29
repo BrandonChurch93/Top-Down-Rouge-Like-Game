@@ -1,8 +1,14 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
+import { frameInfo } from '../sheets/pack';
+import { cutting } from './hole';
 import { REDUCE_MOTION_BIT, type PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card, Lay } from './shapes';
 import { beamBearing, beamFront, beamHolds, beamPart, sweepAsk } from './sweep';
+
+const staff = 'field-la5/enemy_la5_the_winter_sovereign_phase2_strike';
+const shard = 'field-la5/enemy_la5_the_winter_sovereign_phase3_strike';
 
 export function borealTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
   if (it.mark !== 'sweep.beam' || it.seen === 'spent' || card.kind !== 'wedge') return false;
@@ -29,7 +35,7 @@ export function borealStrike(it: WorldItem, card: Card, sink: WorldSink, n: Pain
 
 // Before release only the advancing half carries ice. At release the split
 // staff head appears and the facets span the live ray on both sides.
-function ice(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNumbers, w: Widths,
+function ice(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink & Pick<PictureSink, 'part'>, n: PaintNumbers, w: Widths,
   beam: { wide: number; angle: number }, lead: -1 | 0 | 1): void {
   // Work between the two cap centres. Keep the live pale stroke clear
   // even when the beam lies directly along a side of the printed fan.
@@ -40,10 +46,30 @@ function ice(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNu
   const ux = Math.cos(beam.angle), uy = Math.sin(beam.angle);
   const count = Math.min(8, Math.max(1, Math.round(run / (1.5 * beam.wide))));
   const pitch = run / count;
+  const rider = !lead && sink.riderBox?.();
+  // One replacement per live cell. The staff points right in its key;
+  // the detached crystal points up. Both fit between the cap centres.
+  function painted(x: number, y: number, half: number, head: boolean): boolean {
+    const reach = pitch * (head ? .45 : .46);
+    const dx = Math.abs(ux)*reach + Math.abs(uy)*half;
+    const dy = Math.abs(uy)*reach + Math.abs(ux)*half;
+    if (rider && x+dx >= rider.x0 && x-dx <= rider.x1 && y+dy >= rider.y0 && y-dy <= rider.y1) return true;
+    if (!sink.part || cutting(sink, x, y, Math.max(dx,dy))) return false;
+    const key = head ? staff : shard;
+    const art = frameInfo(key);
+    if (art?.w !== 320 || art.h !== 272) return false;
+    const px = head ? Math.min(reach/39, half/25.5) : Math.min(reach/29.5, half/10);
+    const hw = (head ? 39 : 10)*px, hh = (head ? 25.5 : 29.5)*px;
+    sink.part(key, x, y, art.w*px, art.h*px, beam.angle + (head ? 0 : Math.PI/2),
+      0xffffff, 1, (head ? 278 : 191)/art.w, (head ? 131.5 : 52.5)/art.h, false,
+      x-hw, y-hh, x+hw, y+hh);
+    return true;
+  }
   // The first facet is the staff head. Its two short flukes frame one longer
   // point on the damage axis, including the snap back to the start at release.
   // Use the capsule's own bearing, never the sprite's left/right facing.
-  if (!lead) for (const side of [-1, 1, 0]) {
+  const first = radius + pitch/2;
+  if (!lead && !painted(card.x + ux*first, card.y + uy*first, room*.96, true)) for (const side of [-1, 1, 0]) {
     const span = pitch * (side ? .54 : .86);
     const base = radius + pitch * (side ? .11 : .05);
     const cross = side * room * .68;
@@ -62,6 +88,7 @@ function ice(card: Extract<Card, { kind: 'wedge' }>, sink: WorldSink, n: PaintNu
     const y = card.y + uy * along + ux * offset;
     const size = i % 2 ? .66 : .84;
     const half = room * size * (lead ? .44 : 1);
+    if (!lead && painted(x, y, half, false)) continue;
     // Two back-to-back points give each crystal its long axis. The short
     // inner face catches light on alternate sides of the central ridge.
     for (const end of [-1, 1]) {
