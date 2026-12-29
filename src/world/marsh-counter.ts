@@ -6,6 +6,7 @@ import { NEUTRAL } from './marks/numbers';
 
 type Ground = Pick<WorldSink, 'add' | 'now' | 'pointL'>;
 const radius = settingNumber('ferryman.pocket_radius_L');
+const outset = settingNumber('mark_paint_outset_L');
 const hz = settingNumber('sim_step_hz');
 const turn = Math.PI * 2;
 
@@ -88,12 +89,21 @@ export function marshCounter(state: Pick<State, 'boss' | 'options' | 'clock' | '
   const y = (a.y + b.y) / 2;
   sink.add('box', x, y, length, width * 1.65, angle, NEUTRAL.outer, 0.96);
   sink.add('box', x, y, length, width * 0.69, angle, NEUTRAL.inner, 1);
-  if (!source || still) return;
+  if (!source) return;
   const t = (now - source.liveAt) / Math.max(1, source.endAt - source.liveAt);
   if (t < 0 || t >= 1) return;
-  const along = (source === a ? 1 : -1) * (t - 0.5) * (length - 2 * width);
-  const px = x + Math.cos(angle) * along;
-  const py = y + Math.sin(angle) * along;
-  sink.add('disc', px, py, width * 1.6, width * 1.6, 0, NEUTRAL.outer, 0.95);
-  sink.add('disc', px, py, width * 1.2, width * 1.2, 0, NEUTRAL.inner, 1);
+  // The painted rings cover both ends of the trench. Keep the gas and
+  // its smaller trailing bubbles between those rims, even on release.
+  const room = length / 2 - outset - 1.6 * width;
+  if (room <= 0) return;
+  const dir = source === a ? angle : angle + Math.PI;
+  const head = still ? 0 : (2 * t - 1) * room;
+  for (let i = 0; i < 3; i++) {
+    const along = head - i * width * 1.85;
+    if (along < -room) break;
+    const px = x + Math.cos(dir) * along, py = y + Math.sin(dir) * along;
+    const r = width * (1.6 - .46 * i);
+    sink.add('disc', px, py, r, r, 0, NEUTRAL.outer, .95);
+    sink.add('disc', px, py, r * .76, r * .76, 0, 0xb3de4c, 1);
+  }
 }
