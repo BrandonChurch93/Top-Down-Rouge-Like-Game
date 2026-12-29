@@ -71,6 +71,22 @@ function standingBite(item: WorldItem, p: number, w: number, h: number, rot: num
   return { from: 0, to: 0, dx: 0, dy: 0, pins: { columns: 7, points } };
 }
 
+// Freeze the loaded silhouette in world space. Even in reduced motion the
+// field applies a small changing lean and vertical squash to the canvas.
+function fixedWarning(item: WorldItem, dog: boolean, w: number, h: number, rot: number): PictureBend | undefined {
+  const height = Math.abs(w) * (dog ? 150/192 : 192/169);
+  const phase = item.state === 'tell' ? 1 : .5;
+  const pose = dog ? standingBite(item, phase, w, height, 0)
+    : standingHook(item, phase, item.x, item.y, w, height, 0);
+  if (!pose?.pins || !h) return;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  const points = pose.pins.points.map(({ u, v, du, dv }) => {
+    const x = (u-.5+du)*w, y = (v-1+dv)*height;
+    return { u, v, du: (x*c+y*s)/w-(u-.5), dv: (y*c-x*s)/h-(v-1) };
+  });
+  return { ...pose, pins: { columns: pose.pins.columns, points } };
+}
+
 export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const dog = item.card === 'Cut-in, Pack Flanker';
@@ -78,11 +94,15 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   const body = dog ? 'enemy_la7_gloam_hound' : 'enemy_la7_redcap_cutthroat';
   const reinforcement = (item.form === 'helper' || item.form === 'event') && item.look === body;
   if (item.glamour || item.pale !== undefined || item.deadAt !== undefined ||
-      item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned) ||
+      item.flags & (FLAG.leaving | FLAG.stunned) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined ||
       item.until <= item.stateSince) return;
   const p = (sink.now - item.stateSince) / (item.until - item.stateSince);
   if (p < 0 || p >= 1) return;
+  const plain = item.form === 'regular' && item.look === body && key === 'field-la7/' + body &&
+    (dog || item.card === 'Hook, Swarmer') && (item.state === 'tell' || item.state === 'strike');
+  if (item.flags & FLAG.reduceMotion)
+    return plain && item.heldSince === undefined ? fixedWarning(item, dog, w, h, rot) : undefined;
   if (item.form === 'giant' && item.look === 'enemy_la7_giant_gloam_hound' &&
       item.card === 'Giant Cut-in, inherited giant Pack Flanker move' && key === 'field-la7/enemy_la7_gloam_hound')
     return standingBite(item, p, w, h, rot);
@@ -93,7 +113,7 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
       item.card === 'Giant Hook, inherited giant Swarmer move' && key === 'field-la7/enemy_la7_redcap_cutthroat')
     return standingHook(item, p, x, y, w, h, rot);
   if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !reinforcement)) return;
-  if (!dog && reinforcement && key === 'field-la7/enemy_la7_redcap_cutthroat')
+  if (!dog && (plain && item.heldSince === undefined || reinforcement) && key === 'field-la7/enemy_la7_redcap_cutthroat')
     return standingHook(item, p, x, y, w, h, rot);
   const base = (key.startsWith('field-la7-tough/') ? 'field-la7-tough/' : 'field-la7/') + body;
   const tell = item.state === 'tell', strike = item.state === 'strike';
