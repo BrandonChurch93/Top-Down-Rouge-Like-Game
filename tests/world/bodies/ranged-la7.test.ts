@@ -40,8 +40,10 @@ it('plants the first Bolt tell at the Glamour landing under a second enemy witho
   let stop: { x: number; y: number } | undefined;
   for (let i = 0; i < ctx.ticks(5); i++) {
     scene.tick(state, sim.step().events);
-    const body = scene.list(state, 0).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    const list = scene.list(state, 0);
+    const body = list.find(o => o.kind === 'enemy' && o.id === e.id)!;
     if (body.glamour?.step && !stop) {
+      expect(list.some(o => o.kind === 'warning' && o.id === body.glamour!.hazard)).toBe(false);
       stop = { x: body.glamour.x, y: body.glamour.y };
       spawn('enemy_la7_blackthorn_knight', stop.x, stop.y + .35);
     }
@@ -50,10 +52,23 @@ it('plants the first Bolt tell at the Glamour landing under a second enemy witho
     expect(e.pos).toEqual(stop);
     expect(body.glamour).toBeUndefined();
     expect([body.x, body.y]).toEqual([e.pos.x, e.pos.y]);
+    const fresh = new SceneModel();
+    fresh.tick(state, []);
+    const lock = fresh.list(state, 0).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    expect([lock.x, lock.y]).toEqual([stop!.x, stop!.y]);
     expect(state.rider.pos).toEqual(start);
-    sim.step([{ type: 'steer', x: 0, y: -STEER_GRID }]);
+    fresh.tick(state, sim.step([{ type: 'steer', x: 0, y: -STEER_GRID }]).events);
     expect(state.rider.pos.y).toBeLessThan(start.y);
-    return;
+    for (let j = 0; j < ctx.ticks(2); j++) {
+      fresh.tick(state, sim.step().events);
+      const bolt = state.hazards.find(h => h.ownerId === e.id && h.attack === 'Single Bolt' && h.phase === 'live');
+      if (!bolt || bolt.shape.kind !== 'capsule') continue;
+      const shots = fresh.list(state, 1).filter(o => o.kind === 'shot' && o.by === e.body);
+      expect(shots).toHaveLength(1);
+      expect(shots[0]).toMatchObject({ from: stop, x: bolt.shape.x1, y: bolt.shape.y1 });
+      return;
+    }
+    throw new Error('No live Wisp bolt');
   }
   throw new Error('No Wisp tell');
 });
