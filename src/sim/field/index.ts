@@ -6,7 +6,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
 import { NO_TICK, PICKUP_KINDS, enemyById, stepSeconds, takeId, ticksOf } from '../contract/index';
-import type { BossStage, Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
+import type { BossStage, Bounds, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { bossTimesS, levels, proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -1148,35 +1148,51 @@ export const field: BuiltField = {
     }
 
     if (f.coins.length > 0) {
-      const flying = agesOf(own.flyCoins, own.flyCoinAge);
-      const stay: Coin[] = [];
-      const fly: number[] = [];
-      const ages: number[] = [];
-      for (const c of f.coins) {
-        const age = flying.get(c.id);
-        if (age === undefined && distSq(c.pos, at) > reachSq) {
-          stay.push(c);
-          continue;
+      // Flying IDs are a subsequence of field order: drops append and capped drops
+      // only increase an existing value. Walk both lists together, without a map.
+      let fly = own.flyCoins, ages = own.flyCoinAge ?? [];
+      const previous = fly.length;
+      let read = 0, pulled = 0, kept = 0;
+      let lastAge: number | undefined, distance = 0;
+      for (let i = 0; i < f.coins.length; i++) {
+        const c = f.coins[i]!;
+        const moving = read < previous && own.flyCoins[read] === c.id;
+        if (moving || distSq(c.pos, at) <= reachSq) {
+          const flown = moving ? (own.flyCoinAge?.[read] ?? 0) : 0;
+          if (moving) read++;
+          if (flown !== lastAge) {
+            distance = step(flown);
+            lastAge = flown;
+          }
+          if (flyToward(c.pos, at, distance, touch)) {
+            const amount = credit(state, ctx, c.gold, c.line);
+            ctx.emit({ type: 'pickupCollected', kind: c.line, amount, pos: { x: at.x, y: at.y } });
+            continue;
+          }
+          // A new pull may precede an unread flight. Split only on that collision.
+          if (fly === own.flyCoins && pulled === read && read < previous) {
+            fly = fly.slice(0, pulled);
+            ages = ages.slice(0, pulled);
+          }
+          fly[pulled] = c.id;
+          ages[pulled++] = flown + 1;
         }
-        const flown = age ?? 0;
-        if (flyToward(c.pos, at, step(flown), touch)) {
-          const amount = credit(state, ctx, c.gold, c.line);
-          ctx.emit({ type: 'pickupCollected', kind: c.line, amount, pos: { x: at.x, y: at.y } });
-        } else {
-          stay.push(c);
-          fly.push(c.id);
-          ages.push(flown + 1);
-        }
+        if (kept !== i) f.coins[kept] = c;
+        kept++;
       }
-      f.coins = stay;
+      f.coins.length = kept;
+      fly.length = ages.length = pulled;
       own.flyCoins = fly;
       own.flyCoinAge = ages;
     }
 
     const touchSq = touch * touch;
     if (f.pickups.length > 0) {
-      const near = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
-      if (near.length > 0) {
+      let near: typeof f.pickups | undefined;
+      for (const p of f.pickups) {
+        if (distSq(p.pos, at) <= touchSq) (near ??= []).push(p);
+      }
+      if (near) {
         // All in his touch but the Roast Haunch leave the list before any does its work, as ever. A haunch
         // leaves it at its own turn and only if it is taken (usePickup; row O1949): one left lying never left
         // the list, so it keeps its place in it and its place under food_field_cap through the work of a Keg
