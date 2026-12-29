@@ -143,6 +143,34 @@ it('drops the empty Thorn Through Glass torso on the hit, then clears the Hunt o
   expect(draw().some(q => q.pale !== undefined || q.card === 'G6')).toBe(false);
 });
 
+it('Silver Footfall paints two pale silhouettes with a hollow over the real landing', () => {
+  for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
+  const f = lordFixture({ land: 7 }), scene = new SceneModel();
+  const queen = enter(f);
+  toPhase(f, 3);
+  untilStep(f, 'tell', 'G7');
+  scene.tick(f.state, []);
+  const rows = scene.list(f.state, 1).filter(q => q.look === queen.body && q.pale !== undefined);
+  expect(rows).toHaveLength(2);
+  for (const row of rows) {
+    const layers: number[] = [];
+    const sink: PictureSink = {
+      now: f.state.clock.tick, add() { throw Error('copy mark'); }, picture() { throw Error('whole copy'); },
+      part(key, _x, y, _w, h, _rot, _tint, alpha, _ax, ay, add, _left, top, _right, bottom, _foot, _bend, flat) {
+        expect(key).toBe('field-la7/' + queen.body);
+        expect(flat).toBe(true);
+        expect(add).toBe(false);
+        for (const v of [.1, .4, .76]) {
+          const at = y + (v - (ay ?? 1)) * h;
+          if (top <= at && at < bottom) layers.push(alpha);
+        }
+      },
+    };
+    layItem(row, sink, undefined, false, f.state);
+    expect(layers).toEqual([row.pale, row.pale! * .24, row.pale! * .85]);
+  }
+});
+
 it('Last Court leaves both false feet clear through the real Queen’s opening', () => {
   for (const pack of ['common', 'la7']) hold(JSON.parse(readFileSync('public/assets/' + pack + '/pack.json', 'utf8')));
   const f = lordFixture({ land: 7 });

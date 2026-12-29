@@ -20,15 +20,23 @@ export function courtDouble(it: DrawItem, sink: PictureSink, state?: State | nul
     const out = Object.create(sink) as PictureSink;
     out.picture = (key, x, y, w, h, rot, _tint, alpha, ax = .5, ay = 1) => {
       const a = x - ax * w, b = a + w;
+      // Use the cut's alpha, not its near-black cloth multiplied by blue.
+      // A whole-frame wash would fill the hollow over the landing mark.
       const band = (top: number, bottom: number, opacity: number) =>
         sink.part!(key, x, y, w, h, rot, 0xb8f4ff, alpha * strength * opacity, ax, ay, false,
-          Math.min(a, b), y + (top - ay) * h, Math.max(a, b), y + (bottom - ay) * h);
-      band(0, .21, 1);
-      band(.21, .29, .55);
+          Math.min(a, b), y + (top - ay) * h, Math.max(a, b), y + (bottom - ay) * h, undefined, undefined, true);
+      // Short ramps keep the pale silhouette from reading as stacked bars.
+      const ramp = (top: number, bottom: number, from: number, to: number) => {
+        const step = (bottom - top) / 5;
+        for (let i = 0; i < 5; i++)
+          band(top + i * step, top + (i + 1) * step, from + (to - from) * (i + .5) / 5);
+      };
+      band(0, .15, 1);
+      ramp(.15, .29, 1, .24);
       band(.29, .56, .24);
-      band(.56, .68, .48);
-      band(.68, .86, .85);
-      band(.86, 1, .48);
+      ramp(.56, .73, .24, .85);
+      band(.73, .81, .85);
+      ramp(.81, 1, .85, .24);
     };
     return out;
   }
