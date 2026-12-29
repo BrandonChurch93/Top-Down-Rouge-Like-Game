@@ -608,6 +608,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'ring', SHARD_DUST, any, shardDust);
   paint(PACK, 'ring', GLAMOUR_POP, any, glamourPop);
   paint(PACK, 'ring', 'hexerRelease', any, hexerRelease);
+  paint(PACK, 'ring', 'prelateRelease', any, hexerRelease);
   // The Dead Fuse's pop (deadfuse.ts; the lead's ruling of Dec 6, 2026, 5:39 AM MT: the flash and the grit under the
   // bodies' feet, the puffs over the bodies). The two looks are the scene's when it lists them (kit/REQUESTS.md): on a
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares, as the

@@ -18,7 +18,7 @@ const calls = new Map<string, typeof callLA1>([
 
 // Highdawn's inlaid star and square gate inside each neutral birth rim.
 // Four strokes close clockwise from the corners, never filling the floor.
-function gateSeal(sink: WorldSink, x: number, y: number, r: number, t: number): void {
+export function gateSeal(sink: WorldSink, x: number, y: number, r: number, t: number): void {
   const half = .42 * r;
   const length = half * (1 + Math.min(1, t * 1.25));
   const ink = 0x211b38, gold = 0xffda79;
