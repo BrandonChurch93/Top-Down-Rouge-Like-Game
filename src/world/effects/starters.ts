@@ -265,8 +265,13 @@ export function arrowPose(item: WorldItem, f: NonNullable<ReturnType<FrameBook>>
     // glove instead, clearing the bow before reaching full shaft length.
     const launch = item.bowLaunch;
     const share = launch?.share ?? 0;
-    const width = f.wL * k * (1 - .6 * share);
+    let width = f.wL * k * (1 - .6 * share);
     const lead = f.wL * k * .4 * f.ax;
+    // A close hit can finish the lift before a full shaft clears the bow.
+    // Keep its head at contact without extending the nock back through the mount.
+    if (item.look === 'longbow' && launch?.travel !== undefined && f.ax > 0) {
+      width = Math.min(width, (launch.travel + lead * share) / f.ax);
+    }
     let x = item.x + share * ((launch?.x ?? 0) + lead * Math.cos(rot));
     let y = item.y + share * ((launch?.y ?? 0) + lead * Math.sin(rot));
     let ax = f.ax;
