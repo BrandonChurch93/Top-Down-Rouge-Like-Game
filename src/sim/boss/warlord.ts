@@ -2044,6 +2044,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // The Muster Line's row has not passed the knight (`rowAhead`): the hold runs on, tick for tick, to the
     // tick after the guards' next step (AHEAD twice, as `sendGuards` has it), before the turn is asked.
     const ahead = !off && rowAhead(state, fight, kit, own);
+    // Broken Hunt Count: the locked Cut-in alone can hit, even if its wolf falls.
+    const countHeld = !off && own.phase === 'beat' && own.inter?.guardsHold === true;
     if (ahead) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, tick + AHEAD + AHEAD);
     // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards; and
     // of the Muster Line's march while its row has not passed the knight.
@@ -2070,11 +2072,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const at = to ?? (keepL === null ? null : keepPlace(state, fight, footing!, e, keepL));
       if (at) {
         if (e.goTo === undefined || e.goTo.x !== at.x || e.goTo.y !== at.y) e.goTo = { x: at.x, y: at.y };
-        e.harmlessUntil = tick + AHEAD;
-      } else {
-        if (e.goTo !== undefined) delete e.goTo;
-        if (e.harmlessUntil !== undefined) delete e.harmlessUntil;
-      }
+      } else if (e.goTo !== undefined) delete e.goTo;
+      if (at || countHeld) e.harmlessUntil = tick + AHEAD;
+      else if (e.harmlessUntil !== undefined) delete e.harmlessUntil;
       // O297: its pause, with the tick the bag says it ends.
       const pause = off ? undefined : own.paused.find((p) => p.id === g.id && p.until > tick);
       if (pause) e.pausedUntil = pause.until;
