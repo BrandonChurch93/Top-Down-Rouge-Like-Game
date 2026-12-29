@@ -3,6 +3,8 @@ import { expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { buildModules, createSim, firstRideStart, STEER_GRID } from '../../../src/sim/index';
+import { partnerRelic } from '../../../src/sim/cards/pool';
 import { weapons } from '../../../src/sim/weapons/index';
 import { power } from '../../../src/sim/weapons/mutation';
 import { mutationLines } from '../../../src/world/effects/index';
@@ -22,6 +24,50 @@ function mounted() {
   weapons.rebuild(fx.state, fx.ctx);
   return fx;
 }
+
+it('keeps both Glory hits but only the surviving flank’s push as the War Bear turns', () => {
+  const starter = 'knight_lance';
+  const sim = createSim({ ...firstRideStart(), firstRun: false,
+    loadout: { starter, mount: 'mount_war_bear' } }, 1, 'computer', buildModules());
+  const { state, ctx, modules } = sim;
+  for (let i = 1; i < settingNumber('rank_cap'); i++) modules.cards.grant(state, ctx, starter);
+  modules.cards.grant(state, ctx, partnerRelic(starter));
+  modules.weapons.applyRecipe(state, ctx, modules.weapons.readyRecipes(state, ctx).find(r => r.kind === 'evolve')!);
+  const scene = new SceneModel();
+  const ride = (x: number) => scene.tick(state, sim.step([{ type: 'steer', x, y: 0 }]).events);
+  for (let i = 0; i < ctx.ticks(.25); i++) ride(STEER_GRID);
+  // Start at the shared beat of the six-second sweep and ten-second Glory.
+  const clock = state.build.own[MUTATION_HOLY] as Record<string, number>;
+  clock.wingsAt = clock.gloryAt = state.clock.tick + 1;
+  const edge = settingNumber('rider_body_radius_L') + settingNumbers('mutation_holy_wings_of_light')[1]! * power(state).G;
+  const spawn = (side: number, hp: number) => {
+    const foe = modules.enemies.spawn(state, ctx, { body: 'enemy_la6_ash_thrall', form: 'regular',
+      pos: { x: state.rider.pos.x, y: side * (edge - .05) }, hp, hpMult: 1, slot: -1 });
+    foe.spawnTick = foe.onScreenTick = -100;
+    return foe;
+  };
+  const killed = spawn(-1, 1), survivor = spawn(1, 500);
+  ride(STEER_GRID);
+  expect(state.enemies).not.toContain(killed);
+  const contact = { ...survivor.pos };
+  const castX = state.rider.pos.x;
+  ride(-STEER_GRID);
+  expect(survivor.pos.y).toBeGreaterThan(contact.y);
+  const rows = scene.list(state, .5).filter(i => i.look === MUTATION_HOLY);
+  const pictures = (shape: string) => rows.filter(i => i.shape === shape)
+    .flatMap(i => paint(i, state.clock.tick + .5, 'on'));
+  const wings = rows.filter(i => i.shape === 'box');
+  expect(wings).toHaveLength(2);
+  for (const wing of wings) {
+    const arm = paint(wing, state.clock.tick + .5, 'on').find(p => p[0] === PULSE_PART + '/streak')!;
+    expect(arm[1] - arm[3] * Math.cos(arm[5])).toBeCloseTo(castX);
+    expect(arm[2] - arm[3] * Math.sin(arm[5])).toBeCloseTo(Math.sign(wing.y2) * edge);
+  }
+  expect(pictures('circle').map(p => p.slice(0, 3))).toEqual(expect.arrayContaining([
+    ['fx-steel/glint', killed.pos.x, killed.pos.y], ['fx-steel/glint', contact.x, contact.y],
+  ]));
+  expect(pictures('capsule').map(p => p.slice(0, 3))).toEqual([[PULSE_PART + '/streak', contact.x, contact.y]]);
+});
 
 it('shows both full flank reaches on the actual push, including a one-tick box under reduced and off', () => {
   const fx = mounted();
