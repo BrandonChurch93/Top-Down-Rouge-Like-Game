@@ -685,6 +685,7 @@ export class SceneModel {
    */
   private riderHitAt = -1;
   private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
+  private beadHit?: { owner: number; x: number; y: number; at: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
   private flashing: string = FLASHING.on;
   private riderHitAngle = 0;
@@ -1611,6 +1612,7 @@ export class SceneModel {
     this.wing.swept.clear();
     this.riderHitAt = -1;
     this.lashHit = undefined;
+    this.beadHit = undefined;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
     this.riderRoseAt = -1;
@@ -2914,6 +2916,10 @@ export class SceneModel {
         // never the forecast or the rider's subsequent position.
         if (e.attack === 'Chain-Collar Lash' && e.pos)
           this.lashHit = { owner: e.from, at: e.tick, x: e.pos.x, y: e.pos.y };
+        if (e.pos && state.boss?.enemyId === e.from && state.boss.own[MARKSMAN_KEY] &&
+            e.attack === kitCard('M2').name && enemyById(state, e.from)?.body === 'enemy_la6_ruin_arbalester') {
+          this.beadHit = { owner: e.from, at: e.tick, x: e.pos.x, y: e.pos.y };
+        }
         this.riderFlashUntil = e.tick + this.stoodBefore + this.life.riderFlash;
         // The way the hit throws him (game-plan/BALANCE-feel.md l.252, "away from the attacker";
         // kit/REQUESTS.md R9, "or from the hit's place"; the mapper's row O1881): away from the place the hit
@@ -8152,6 +8158,23 @@ export class SceneModel {
    */
   private shots(state: State, now: number, a: number): void {
     const hazards = state.hazards;
+    // Cleanup spends a landed Cinder Bead before list(). Finish its flight
+    // at contact for this tick only, not on either newer lock in the band.
+    const hit = this.beadHit;
+    if (hit?.at === now && state.boss?.enemyId === hit.owner && state.boss.own[MARKSMAN_KEY]) {
+      const shot = marksmanOwn(state.boss).shots.find(s => s.attack === 'burst' && s.liveAt <= now && now < s.endAt);
+      if (shot && !hazardPresent(hazards, shot.id)) {
+        const bead = this.item('shot', shot.id, hit.x, hit.y, shot.wideL / 2);
+        bead.by = 'enemy_la6_ruin_arbalester';
+        bead.look = hazardLook('capsule', 'Hit');
+        bead.form = 'live';
+        bead.x2 = hit.x;
+        bead.y2 = hit.y;
+        bead.angle = Math.atan2(shot.y1 - shot.y0, shot.x1 - shot.x0);
+        bead.from = { x: shot.x0, y: shot.y0 };
+        bead.flown = Math.hypot(hit.x - shot.x0, hit.y - shot.y0);
+      }
+    }
     let pieces = false;
     for (const h of hazards) {
       if (h.pieceOf === undefined || h.phase === 'spent') continue;

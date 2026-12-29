@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { SceneModel } from '../../src/scenes/level/model';
-import { layItem } from '../../src/scenes/level/table';
+import { asWorldItem } from '../../src/scenes/level/kinds';
+import { asWorldSink, layItem } from '../../src/scenes/level/table';
 import { marksmanOwn } from '../../src/sim/boss/marksman';
 import { slagGrooveOwn } from '../../src/sim/boss/marksman-la6';
 import { STEER_GRID, type InputBody } from '../../src/sim/contract/inputs';
@@ -9,6 +10,39 @@ import { fusedBand } from '../../src/world/fused-groove';
 import { hold, drop, type PackJson } from '../../src/world/sheets/pack';
 import { recorder } from '../scenes/level/run';
 import { made, step } from '../sim/weapons/made_loop';
+import { shotPainter } from '../../src/world/effects/shots';
+
+it('shows a spent Cinder Bead at contact while the two later lines still warn', () => {
+  const run = made('LA6.5', null);
+  const { state, ctx } = run.sim;
+  const model = new SceneModel();
+  state.due.bossWarning = ctx.data.level('LA6.5').fights.findIndex(f => f.card.includes('Ruin Arbalester'));
+  run.modules.boss.warning(state, ctx);
+  for (let i = 0; i < ctx.ticks(25); i++) {
+    const events = step(run);
+    model.tick(state, events);
+    const fight = state.boss;
+    if (fight?.stage !== 'fight' || !slagGrooveOwn(fight).wedge) continue;
+    const hit = events.find(e => e.type === 'riderHit');
+    if (!hit?.pos) continue;
+    const shots = marksmanOwn(fight).shots;
+    const first = shots.find(s => s.nth === 0)!;
+    expect(state.hazards.some(h => h.id === first.id)).toBe(false);
+    const rows = model.list(state, 1);
+    const bead = rows.find(r => r.kind === 'shot' && r.id === first.id)!;
+    expect(bead).toMatchObject({ ...hit.pos, by: 'enemy_la6_ruin_arbalester', size: first.wideL / 2 });
+    expect(bead.angle).toBeCloseTo(Math.atan2(first.y1 - first.y0, first.x1 - first.x0));
+    const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+    const rec = recorder();
+    shotPainter(key => frames[key])(asWorldItem(bead), asWorldSink(rec.sink));
+    expect(rec.pictures.some(p => p.frame === 'fx-cinder/cinder')).toBe(true);
+    expect(shots.filter(s => rows.some(r => r.kind === 'hazard' && r.id === s.id && r.form === 'tell'))).toHaveLength(2);
+    model.tick(state, step(run));
+    expect(model.list(state, 1).some(r => r.kind === 'shot' && r.id === first.id)).toBe(false);
+    return;
+  }
+  expect.fail('no Cinder Bead contact');
+});
 
 it('sidesteps three Cinder Beads along one bearing and earns the full fused opening', () => {
   const run = made('LA6.5', null);
