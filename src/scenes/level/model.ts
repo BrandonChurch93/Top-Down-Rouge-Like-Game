@@ -8612,8 +8612,11 @@ export class SceneModel {
       // The six feathers travel different distances. Release the ground
       // beside each wing as its own feather passes, not at volley expiry.
       const quill = h.owner === 'boss' && h.attack === BARE_WING_VOLLEY;
+      // The Jarl's follow-up rays leave the buried axe independently.
+      // Once a splinter passes, the rider can cut back across its wake.
+      const splinter = h.card === 'Glacial Cleave, Frost Giant Jarl';
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
-          (quill || bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
+          (splinter || quill || bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
            slagBolt || quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
