@@ -39,3 +39,24 @@ it('roots the paired MU7 cuts below the antlers and behind the wolf’s ears, or
   expect(earnedStorm(sink, missingMane, 'ride-mount_war_wolf', 'gallop-1', 3, wolf, stamp)).toBe(false);
   expect(draws).toHaveLength(0);
 });
+
+it('keeps Storm III on the Drake’s dorsal tail instead of replacing the exposed tip', () => {
+  const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
+  const part = 'ride-mount_wingless_drake';
+  // Top of the scaled tail at x=12 on the trimmed MO14-2 running and halt cuts.
+  const ridge = [12, 17, 22, 24, 29, 25, 35, 30];
+  for (const [i, top] of ridge.entries()) {
+    const key = i < 6 ? 'gallop-' + (i + 1) : 'halt-' + (i - 5);
+    const draws: Parameters<Parameters<typeof earnedStorm>[6]>[] = [];
+    earnedStorm({ add() {}, picture() {} }, k => frames[k], part, key, 3, [], (...args) => draws.push(args));
+    const [tail, crest] = draws;
+    expect(crest![0]).toContain('storm-3-mane-');
+    const [name, x, y, width, height, rot, ax] = tail!;
+    expect(name).toContain('storm-3-tail-');
+    const reach = x - ax * width * Math.cos(rot);
+    expect(Math.abs(reach)).toBeLessThan(4);
+    const spine = y + (12 - x) * Math.tan(rot);
+    expect(Math.abs(spine - top)).toBeLessThan(4);
+    expect(height).toBeLessThan(20);
+  }
+});

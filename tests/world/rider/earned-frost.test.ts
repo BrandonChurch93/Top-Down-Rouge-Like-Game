@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { earnedFrost } from '../../../src/world/rider/earned-frost';
+import { beastMarks } from '../../../src/world/rider/beast-marks';
+import type { PictureSink } from '../../../src/scenes/level/table';
 
 const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8'));
 const sink: WorldSink = {
@@ -43,4 +45,42 @@ it('leaves the fallback available if the requested ice cut is absent', () => {
   expect(earnedFrost(sink, name => name.startsWith('ride-') ? frames[name] : null,
     'ride-mount_gryphon', 'halt-1', 3, [112,16,111,79,29,84,39,38,285,191],
     () => { throw new Error('missing picture stamped'); })).toBe(false);
+});
+
+it('keeps the Hart crown forward of the rack and the beard under the jaw through the stride and rear', () => {
+  const part = 'ride-mount_ninth', px = 98.534446;
+  const tips = [[293,216],[291,213],[296,233],[293,219],[296,207],[292,203],
+    [286,185],[288,202],[234,111],[210,54]] as const;
+  for (const [i, nose] of tips.entries()) {
+    const key = i < 6 ? 'gallop-' + (i + 1) : i < 8 ? 'halt-' + (i - 5) : 'rear-' + (i - 7);
+    const body = frames[part + '/' + key];
+    for (const side of [1, -1]) {
+      const clips: Parameters<NonNullable<PictureSink['part']>>[] = [];
+      const row: PictureSink = { ...sink, part: (...args) => clips.push(args) };
+      beastMarks(row, part, key, 'frost3', body, 0, 0, side, 0, id => frames[id], nose);
+      expect(clips).toHaveLength(3);
+      const crown = clips[0]!, beard = clips[1]!, muzzle = clips[2]!;
+      expect(Math.hypot(muzzle[1] * side - (nose[0] - 192) / 192,
+        muzzle[2] - (nose[1] - 320) / 192) * px).toBeCloseTo(3);
+      const pitch = side * muzzle[5] + .2;
+      function offset(piece: typeof muzzle) {
+        const x = (piece[1] - muzzle[1]) * px * side, y = (piece[2] - muzzle[2]) * px;
+        return [x * Math.cos(pitch) + y * Math.sin(pitch), y * Math.cos(pitch) - x * Math.sin(pitch)] as const;
+      }
+      const [back, above] = offset(crown);
+      expect(back).toBeLessThan(-6);
+      expect(back).toBeGreaterThan(-14);
+      expect(above).toBeLessThan(-12);
+      const [jaw, below] = offset(beard);
+      expect(jaw).toBeLessThan(-4);
+      expect(jaw).toBeGreaterThan(-10);
+      expect(below).toBeGreaterThan(2);
+      expect(Math.cos(beard[5] - crown[5])).toBeLessThan(-.95);
+      for (const clip of clips) {
+        expect(clip[0]).toBe('mount-destrier/frost-3-horse-halt-1');
+        expect((clip[13] - clip[11]) * px).toBeGreaterThan(13);
+        expect(clip[14] - clip[12]).toBeLessThan(clip[4] * .6);
+      }
+    }
+  }
 });

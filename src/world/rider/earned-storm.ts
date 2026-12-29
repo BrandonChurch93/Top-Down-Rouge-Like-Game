@@ -54,6 +54,15 @@ const drakeRidge: Record<string, Ridge> = {
   'rear-2': [58,9,-.57, 40,101,-.48],
 };
 
+// MU9-2 leaves the scaled tail below the lightning. The broad Storm III
+// lock otherwise hides its entire free length under the Holy wing.
+// Height of the top spines at the dock and slope toward the tip in MO14-2.
+const stormSpines: Record<string, readonly [height: number, slope: number]> = {
+  'gallop-1': [20, .23], 'gallop-2': [21, .08], 'gallop-3': [22, -.02],
+  'gallop-4': [24, -.065], 'gallop-5': [27, -.16], 'gallop-6': [25, -.10],
+  'halt-1': [35, -.04], 'halt-2': [30, -.03],
+};
+
 // The flowing locks lag the stride; use the pose key rather than a second clock.
 type Pose = readonly [stance: 'stride' | 'halt' | 'rear1' | 'rear2', lock: number, crestAngle: number, tailAngle: number];
 const poses: Record<string, Pose> = {
@@ -94,7 +103,13 @@ export function earnedStorm(_sink: WorldSink, frames: FrameBook, part: string, k
 
   if (ridge) {
     const [cx, cy, slope, tx, ty, sweep] = ridge;
-    stamp(tail, tx, ty, tailFrame.wL * 100, tailFrame.hL * 66, sweep, tailFrame.ax, tailFrame.ay);
+    const spine = rank === 3 && stormSpines[key];
+    if (spine) {
+      // Leave only the outer sparks beyond the tip at the trimmed left edge.
+      stamp(tail, tx, spine[0], (tx + 3) / tailFrame.ax, tailFrame.hL * 42, spine[1], tailFrame.ax, tailFrame.ay);
+    } else {
+      stamp(tail, tx, ty, tailFrame.wL * 100, tailFrame.hL * 66, sweep, tailFrame.ax, tailFrame.ay);
+    }
     stamp(crest, cx, cy, maneFrame.wL * 64, maneFrame.hL * 43, slope, maneFrame.ax, .5);
     return true;
   }

@@ -1,8 +1,9 @@
 import type { WorldSink } from '../../contracts/world';
+import type { PictureSink } from '../../scenes/level/table';
 import type { FrameBook } from './index';
 
 type Stamp = (name: string, u: number, v: number, width: number, height: number, angle: number,
-  ax: number, ay: number, tint?: number, alpha?: number) => void;
+  ax: number, ay: number, tint?: number, alpha?: number, halfWidth?: number, halfHeight?: number) => void;
 
 // Normalized nostril openings and roots of the horns/crown on the cropped
 // MU6 halt cuts. These are transparent overlays, not horse heads. Use a
@@ -14,7 +15,7 @@ const cuts = [
 ] as const;
 const pixelsPerL = 98.534446;
 
-export function earnedFrost(_sink: WorldSink, frames: FrameBook, part: string, key: string, rank: number,
+export function earnedFrost(sink: WorldSink & Pick<PictureSink, 'part'>, frames: FrameBook, part: string, key: string, rank: number,
   marks: readonly number[], stamp: Stamp): boolean {
   const cut = cuts[rank - 1];
   if (!cut) return false;
@@ -40,6 +41,19 @@ export function earnedFrost(_sink: WorldSink, frames: FrameBook, part: string, k
     // MO15-1: the back of the brow sits under the weapon and antler
     // beam. Seat MU6 in the forward pocket, clear of both outer forks.
     const hart = part === 'ride-mount_ninth';
+    if (hart && rank === 3 && sink.part && 'w' in ice && ice.w === 34 && 'h' in ice && ice.h === 56) {
+      // The Hart's short jaw and tall rack don't share the horse's proportions.
+      // Keep the icy comb on the forward slope of the brow, below the beam.
+      const c = Math.cos(pitch), s = Math.sin(pitch);
+      stamp(name, brow + 9*c + 4*s, top + 9*s - 4*c, 29, 52, pitch + .21,
+        11/34, 12/56, 0xffffff, 1, 11*29/34, 9*52/56);
+      // Hang the same teeth point-down under the jaw behind the muzzle.
+      // The nostril remains on the breath line, not on the beard.
+      stamp(name, u - 7*c - 4*s, v - 7*s + 4*c, 27, 60, Math.PI + pitch + .18,
+        11/34, 12/56, 0xffffff, 1, 11*27/34, 9*60/56);
+      stamp(name, u, v, 27, 45, pitch - .2, cut.ax, cut.ay, 0xffffff, 1, 9*27/34, 15*45/56);
+      return true;
+    }
     // MO2-2: the broad horn roots sit directly under the carried blade.
     // Seat the Winter Crown on the forward brow, clear of that overlap.
     const ox = part === 'ride-mount_aurochs' && rank === 3;
