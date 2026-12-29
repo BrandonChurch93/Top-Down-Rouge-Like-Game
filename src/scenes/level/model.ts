@@ -675,6 +675,7 @@ export class SceneModel {
    * facing last changed (-1: it has not).
    */
   private riderHitAt = -1;
+  private lashHit?: { owner: number; x: number; y: number; at: number } | undefined;
   /** The word of the player's `flashing` (setFlashing). */
   private flashing: string = FLASHING.on;
   private riderHitAngle = 0;
@@ -1597,6 +1598,7 @@ export class SceneModel {
     this.wing.boxes.length = 0;
     this.wing.swept.clear();
     this.riderHitAt = -1;
+    this.lashHit = undefined;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
     this.riderRoseAt = -1;
@@ -2785,6 +2787,10 @@ export class SceneModel {
         break;
       }
       case 'riderHit': {
+        // A landed lash is spent before list(). Keep only the actual impact,
+        // never the forecast or the rider's subsequent position.
+        if (e.attack === 'Chain-Collar Lash' && e.pos)
+          this.lashHit = { owner: e.from, at: e.tick, x: e.pos.x, y: e.pos.y };
         this.riderFlashUntil = e.tick + this.stoodBefore + this.life.riderFlash;
         // The way the hit throws him (game-plan/BALANCE-feel.md l.252, "away from the attacker";
         // kit/REQUESTS.md R9, "or from the hit's place"; the mapper's row O1881): away from the place the hit
@@ -4383,6 +4389,7 @@ export class SceneModel {
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
     it.spit = undefined;
+    it.lashReturn = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
@@ -6355,14 +6362,26 @@ export class SceneModel {
 
     // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second
     // item of the body, which lays that part alone (table.ts, enemy). Only where the stand-in lays the body:
-    // a painted body's wind-up is its painter's own keys.
+    // a painted body's wind-up is its painter's own keys. The spent collar
+    // alone comes back over the rider, where the hit would be hidden.
     // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
     // warning") against game-plan/BALANCE-feel.md l.19 on (the knight is the first thing read): the plan
     // orders no part of a body over the knight; a warning that lies under him for its whole length warns
     // nobody, so the striking part alone is laid over him, and under his weapons' shapes and the shots
     // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
     for (const b of winders) {
-      if (lookFor('enemy', b.look, b.form)) continue;
+      if (lookFor('enemy', b.look, b.form)) {
+        // Only the returning collar crosses the rider. A dead or interrupted
+        // caster has no matching strike here; a later lash has a new start.
+        if (b.card === 'Chain-Collar Lash, Houndmaster' && b.state === 'strike' &&
+            this.lashHit?.owner === b.id && b.stateSince !== undefined && this.lashHit.at >= b.stateSince &&
+            b.until !== undefined && now < b.until) {
+          const part = this.item('enemy', b.id, b.x, b.y, b.size);
+          b.lashReturn = this.lashHit;
+          Object.assign(part, b, { windPart: true });
+        }
+        continue;
+      }
       const it = this.item('enemy', b.id, b.x, b.y, b.size);
       it.look = b.look;
       it.form = b.form;

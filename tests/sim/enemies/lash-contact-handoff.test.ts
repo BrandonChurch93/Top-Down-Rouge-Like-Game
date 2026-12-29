@@ -1,7 +1,36 @@
-import { expect, it } from 'vitest';
+import { expect, it, onTestFinished } from 'vitest';
+import { register, unregister } from '../../../src/world/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { eliteNumber } from '../../../src/sim/enemies/elites/index';
 import { makeEliteBed, start, stepWhile } from './elites/bed';
+import { elitePainter, houndmasterBody } from '../../../src/world/bodies/big/index';
+
+it('reels only the spent collar over the rider from a landed hit and drops it on interruption', () => {
+  const { state, e } = makeEliteBed('Houndmaster');
+  const paint = elitePainter(houndmasterBody(), () => ({ wL: 1, hL: 2, ax: .5, ay: .9 }));
+  register('enemy', e.body, e.form, paint);
+  onTestFinished(() => unregister('enemy', e.body, e.form));
+  const model = new SceneModel();
+  state.clock.tick += 60;
+  e.act = { state: 'strike', since: state.clock.tick, until: state.clock.tick + 14, card: 'Chain-Collar Lash, Houndmaster', dir: { x: 1, y: 0 } };
+  const parts = () => model.list(state, 0).filter(i => i.kind === 'enemy' && i.id === e.id && i.windPart && i.lashReturn);
+  model.tick(state, []);
+  expect(parts()).toHaveLength(0);
+  const tick = ++state.clock.tick;
+  const pos = { x: 1.75, y: 0 };
+  model.tick(state, [{ type: 'riderHit', tick, attack: 'Chain-Collar Lash', from: e.id, pos, class: 'Hit', taken: 1, raw: 1 }]);
+  expect(parts()).toHaveLength(1);
+  const tips: number[][] = [];
+  paint(parts()[0]!, {
+    now: tick, picture: () => { throw new Error('second Houndmaster'); },
+    add(shape, x, y) { if (shape === 'sector') tips.push([x, y]); },
+  });
+  expect(tips).toEqual([[pos.x, pos.y]]);
+  delete e.act;
+  state.clock.tick++;
+  model.tick(state, []);
+  expect(parts()).toHaveLength(0);
+});
 
 it('hands only the moving Chain-Collar Lash head to the live ground pass', () => {
   const heading = 'Chain-Collar Lash, Houndmaster';
