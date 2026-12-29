@@ -611,6 +611,54 @@ function guardLooks(data: SimData, land: number): GuardLook[] {
   return looks;
 }
 
+/** Share the actual call order with the Herald's wall preview. */
+function nextGuard(kit: WarlordKit, guards: readonly { kind: string }[], none: Set<string>): string | null {
+  let kind: string | null = null;
+  let fewest = kit.perGuard;
+  for (const g of kit.guards) {
+    const have = guards.filter((x) => x.kind === g).length;
+    if (!none.has(g) && have < fewest) {
+      kind = g;
+      fewest = have;
+    }
+  }
+  return kind;
+}
+
+/** Project W1 from its original locks, never from yesterday's shifted points.
+ * The Herald has no reserved riders or named overrides. A guard dying during
+ * the tell frees the next slot; moving near a mark can shift its entry. */
+export function showHeraldEntries(state: State, ctx: Ctx, fight: BossFight,
+  arrival: (kind: string, mark: Vec) => Vec | null): void {
+  const own = warlordOwn(fight);
+  if (own.phase !== 'tell' || own.attack !== 'call' || !own.marks.length) return;
+  const kit = warlordKit(ctx.data, state.meta.level.land);
+  const room = Math.min(kit.call.guards, kit.helperCap - liveHelpers(state));
+  const guards: { kind: string }[] = own.guards.slice();
+  const none = new Set<string>();
+  const points: Vec[] = [];
+  for (const mark of own.marks) {
+    while (points.length < room) {
+      const kind = nextGuard(kit, guards, none);
+      if (!kind) break;
+      const p = arrival(kind, mark);
+      if (!p) { none.add(kind); continue; }
+      points.push(p);
+      guards.push({ kind });
+      break;
+    }
+    if (points.length >= room) break;
+  }
+  tellEntryMarks(fight, points, own.from, own.until);
+}
+
+/** The helpers alive in the ring: the cap counts them all (l.107). */
+function liveHelpers(state: State): number {
+  let live = 0;
+  for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+  return live;
+}
+
 /** The Warlord, on the frame's hand. */
 export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] = []): Role<WarlordKit> {
   function kitFor(state: State, ctx: Ctx): WarlordKit {
@@ -620,13 +668,6 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   /** The seams of the land's signature; null in a land whose signature was not handed in. */
   function seamsFor(state: State): WarlordSeams | null {
     return seamsOf(signs, 'Warlord', state.meta.level.land);
-  }
-
-  /** The helpers alive in the ring: the cap counts them all (l.107). */
-  function liveHelpers(state: State): number {
-    let live = 0;
-    for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
-    return live;
   }
 
   /** The bag forgets the guards that fell and the hastes that ran out. */
@@ -1010,15 +1051,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         continue;
       }
       while (room > 0) {
-        let kind: string | null = null;
-        let fewest = kit.perGuard;
-        for (const g of kit.guards) {
-          const have = own.guards.filter((x) => x.kind === g).length;
-          if (!none.has(g) && have < fewest) {
-            kind = g;
-            fewest = have;
-          }
-        }
+        const kind = nextGuard(kit, own.guards, none);
         if (kind === null) return;
         const guard = frame.helper(state, ctx, fight, kind, mark);
         if (guard) {
