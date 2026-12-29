@@ -376,11 +376,14 @@ function layer(part: string, hand: WallHand, foot: boolean): WorldPainter {
           const frame = foot ? `${c.frame}${FOOT_FRAMES.foot}` : c.frame;
           const f = foot ? frameInfo(frame) : c.f;
           if (f) {
-            // The Mire's lower courtyard ivy projects 1.23 L onto the bridge.
-            // Tuck it behind the bank without squashing the leaves or moving
-            // the wall itself. Keep the mounted centre line on visible planks.
-            const bank = foot && part === 'walls-la3' && side === 'y1' && isRail(side, b)
-              ? Math.max(0, f.hL * f.ay - settingNumber('rider_body_radius_L')) : 0;
+            // Both Weald root skirts and the Mire's lower ivy overhang
+            // the mounted centre line. Move only the bridge-side foliage
+            // outward, keeping its painted scale and the wall face fixed.
+            let bank = 0;
+            if (foot && isRail(side, b) && (part === 'walls-la2' || (part === 'walls-la3' && side === 'y1'))) {
+              const inward = f.hL * (side === 'y1' ? f.ay : 1 - f.ay);
+              bank = (side === 'y1' ? 1 : -1) * Math.max(0, inward - settingNumber('rider_body_radius_L'));
+            }
             if (along) sink.picture(frame, at + off, face + bank, len, f.hL, 0, WHITE, 1, 0, f.ay);
             else sink.picture(frame, face, at + off, f.wL, len, 0, WHITE, 1, f.ax, 0);
           }
