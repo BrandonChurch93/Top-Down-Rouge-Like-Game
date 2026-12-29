@@ -81,11 +81,25 @@ const holders = new Map<string, number>();
 // for our own fetches count only silence, not time spent receiving bytes.
 const UNMETERED_MS = 120_000;
 export const QUIET_MS = 30_000;
+
+// One Back action can own a whole land of fetches, Pixi loads and decodes.
+// Share only its notification; each wait still owns its timer and cleanup.
+const waitsBySignal = new WeakMap<AbortSignal, Set<() => void>>();
+function cancelWaits(this: AbortSignal): void {
+  const waits = waitsBySignal.get(this);
+  waitsBySignal.delete(this);
+  waits?.forEach(stop => stop());
+}
+
 function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => number, signal?: AbortSignal): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const clear = (): void => {
       clearTimeout(timer);
-      signal?.removeEventListener('abort', lost);
+      const waits = signal && waitsBySignal.get(signal);
+      if (signal && waits?.delete(lost) && !waits.size) {
+        waitsBySignal.delete(signal);
+        signal.removeEventListener('abort', cancelWaits);
+      }
       globalThis.removeEventListener?.('offline', lost);
     };
     const lost = (): void => {
@@ -101,7 +115,14 @@ function bounded<T>(request: Promise<T>, stop: () => void, deadline?: () => numb
     let timer = setTimeout(check, deadline ? QUIET_MS : UNMETERED_MS);
     globalThis.addEventListener?.('offline', lost);
     if (signal?.aborted) lost();
-    else signal?.addEventListener('abort', lost, { once: true });
+    else if (signal) {
+      let waits = waitsBySignal.get(signal);
+      if (!waits) {
+        waitsBySignal.set(signal, waits = new Set());
+        signal.addEventListener('abort', cancelWaits, { once: true });
+      }
+      waits.add(lost);
+    }
     void request.then((value) => { clear(); resolve(value); }, (error) => { clear(); reject(error); });
   });
 }
