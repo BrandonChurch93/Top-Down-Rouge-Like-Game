@@ -317,11 +317,20 @@ export interface KitIo {
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
-export interface KitBytes { fetch(address: string, signal?: AbortSignal): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+export interface KitBytes { fetch(address: string, signal?: AbortSignal, progress?: () => void): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
 const BROWSER: KitBytes = {
-  fetch: async (address, signal) => {
+  fetch: async (address, signal, progress) => {
     const got = await fetch(address, { signal });
     if (!got.ok) throw new Error(`${got.status} ${address}`);
+    if (progress && got.body?.pipeThrough && typeof TransformStream === 'function') {
+      const body = got.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, output) {
+          if (chunk.byteLength) progress();
+          output.enqueue(chunk);
+        },
+      }));
+      return new Response(body, { headers: got.headers }).blob();
+    }
     return got.blob();
   },
   // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
@@ -333,17 +342,32 @@ export interface KeptIo extends KitIo { /** How many times each address was fetc
 
 // Match the land loader's slow-connection allowance. Abort the fetch, but
 // settle independently: Pixi, fonts and an image already decoding may not abort.
-function boundedKit<T>(start: (signal: AbortSignal) => Promise<T>): Promise<T> {
+function boundedKit<T>(start: (signal: AbortSignal, progress: () => void) => Promise<T>, warm = false): Promise<T> {
   const controller = new AbortController();
   return new Promise<T>((resolve, reject) => {
-    const request = start(controller.signal);
-    const timer = setTimeout(() => {
-      reject(new Error('Menu asset timed out'));
+    const clear = () => {
+      clearTimeout(timer);
+      if (warm) globalThis.removeEventListener?.('offline', interrupt);
+    };
+    const interrupt = () => {
+      clear();
+      reject(new Error(warm ? 'Menu prefetch interrupted or timed out' : 'Menu asset timed out'));
       controller.abort();
-    }, 120_000);
+    };
+    // A background transfer can outlive the whole opening. Limit silence,
+    // not the time spent receiving its bytes.
+    let timer: ReturnType<typeof setTimeout>;
+    const progress = () => {
+      if (controller.signal.aborted) return;
+      clearTimeout(timer);
+      timer = setTimeout(interrupt, 120_000);
+    };
+    const request = start(controller.signal, progress);
+    progress();
+    if (warm) globalThis.addEventListener?.('offline', interrupt);
     void request.then(
-      value => { clearTimeout(timer); resolve(value); },
-      error => { clearTimeout(timer); reject(error); },
+      value => { clear(); resolve(value); },
+      error => { clear(); reject(error); },
     );
   });
 }
@@ -376,7 +400,11 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
     const going = fetching.get(address);
     if (going !== undefined) return going;
     fetched.set(address, (fetched.get(address) ?? 0) + 1);
-    const comes = bytes.fetch(address, signal).then((got) => {
+    // keep() can own the shared request before any timed load joins it.
+    // Publish only the bounded result: a late transport cannot touch either map.
+    const request = signal ? bytes.fetch(address, signal) :
+      boundedKit((stop, progress) => bytes.fetch(address, stop, progress), true);
+    const comes = request.then((got) => {
       fetching.delete(address);
       if (keep(address)) held.set(address, got);
       return got;

@@ -170,6 +170,48 @@ describe('the kit in two parts', () => {
     expect(kit.whole()).toBe(false);
   });
 
+  it('unpins a menu load joined to a silent warm fetch, even when old bytes arrive after retry', async () => {
+    vi.useFakeTimers();
+    const events = new EventTarget();
+    vi.stubGlobal('addEventListener', events.addEventListener.bind(events));
+    vi.stubGlobal('removeEventListener', events.removeEventListener.bind(events));
+    try {
+      const address = FIRST[0]!;
+      const good = new Blob(['new']);
+      const pending: { send: (b: Blob) => void; signal?: AbortSignal; progress?: () => void }[] = [];
+      const io = paint.keptIo(() => true, {
+        fetch: (_, signal, progress) => new Promise<Blob>(send => pending.push({ send, signal, progress })),
+        picture: async bytes => { expect(bytes).toBe(good); return made(); },
+      });
+      const first = settled(io.keep!(address));
+      const menu = settled(io.load(address));
+      expect(pending).toHaveLength(1);
+      events.dispatchEvent(new Event('offline'));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(first() && menu()).toBe(true);
+      expect(pending[0]!.signal?.aborted).toBe(true);
+
+      const silent = settled(io.keep!(address));
+      await vi.advanceTimersByTimeAsync(120_001);
+      expect(silent()).toBe(true);
+      expect(pending[1]!.signal?.aborted).toBe(true);
+
+      const retry = io.keep!(address);
+      await vi.advanceTimersByTimeAsync(90_000);
+      pending[2]!.progress!();
+      await vi.advanceTimersByTimeAsync(90_000);
+      expect(pending[2]!.signal?.aborted).toBe(false);
+      pending[2]!.send(good);
+      await retry;
+      pending[0]!.send(new Blob(['offline']));
+      pending[1]!.send(new Blob(['expired']));
+      await vi.advanceTimersByTimeAsync(0);
+      await io.load(address);
+      expect(io.fetched().get(address)).toBe(3);
+      await io.unload(address);
+    } finally { vi.unstubAllGlobals(); vi.useRealTimers(); }
+  });
+
   it('releases the first screen if one required image never answers', async () => {
     vi.useFakeTimers();
     try {
