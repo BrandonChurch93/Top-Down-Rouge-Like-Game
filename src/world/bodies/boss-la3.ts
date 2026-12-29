@@ -146,6 +146,19 @@ function wallHeads(spit: number, first: boolean): PictureBend['pins'] {
   return { columns: 6, points };
 }
 
+// Both 281 x 320 tells hold the bell above the forward gauntlet. Tip
+// the mouth toward the offered side without moving the visor or boots.
+function bellTilt(angle: number, face: number, load: number): PictureBend['pins'] {
+  const points = [];
+  for (const v of [0, .15, .29, .46, 1]) {
+    for (const u of [0, .55, .71, .9, 1]) {
+      const weight = Math.min(1, Math.max(0, (u - .55) / .25)) * Math.max(0, (.46 - v) / .46) * load;
+      points.push({ u, v, du: .12 * weight * face * Math.cos(angle), dv: .1 * weight * Math.sin(angle) });
+    }
+  }
+  return { columns: 5, points };
+}
+
 export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.form !== 'boss' || item.deadAt !== undefined || item.pose === 'air' ||
@@ -176,7 +189,9 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
     // The bell is already overhead. Lower it into the lane on rushes only.
     switch (card) {
       case 'B1': case 'B4': reach = 0.09; drop = 0.15; break;
-      case 'B2': reach = -0.09; drop = -0.11; break;
+      case 'B2':
+        if (item.bellLip !== undefined) pins = bellTilt(item.bellLip, Math.sign(w), load);
+        reach = -0.09; drop = -0.11; break;
       case 'B3': reach = 0.08; drop = -0.06; break;
       case 'M1':
         if (item.hydraAcid) pins = acidBrace(w > 0, load);

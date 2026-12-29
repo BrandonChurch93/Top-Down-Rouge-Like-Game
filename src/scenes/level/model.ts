@@ -4767,6 +4767,7 @@ export class SceneModel {
     it.spit = undefined;
     it.hydraFan = undefined;
     it.hydraAcid = undefined;
+    it.bellLip = undefined;
     it.hydraPursuit = undefined;
     it.lashReturn = undefined;
     it.run = undefined;
@@ -6537,6 +6538,16 @@ export class SceneModel {
           it.state = 'slabStagger';
           it.stateSince = role.inter.began;
           it.until = role.until;
+        }
+      }
+      if (it.look === 'enemy_la3_drowned_colossus' && it.card === 'B2' && fight?.enemyId === e.id) {
+        const rim = bellside(fight);
+        if (rim) {
+          // The iron is on the right of all three unmirrored cuts. The rider
+          // can cross behind the wrist on approach; the planted bell cannot.
+          const dx = rim.x + rim.r * Math.cos(rim.lip) - e.pos.x;
+          it.facing = dx < 0 ? -1 : 1;
+          it.bellLip = rim.lip;
         }
       }
       // The Gargoyle's empty claws are on its release key. Don't draw a
