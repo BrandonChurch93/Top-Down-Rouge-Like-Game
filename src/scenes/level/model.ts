@@ -8478,6 +8478,9 @@ export class SceneModel {
       // Clear the split point and each fan's common origin as the shots
       // pass. The Hydra's reserved landing disk is separate from its ray.
       const fanOwner = h.card === 'M1' ? this.shotBy.of(h.id) : undefined;
+      // The Keep's rail stops each quarrel at a different distance. Clear
+      // the safe ground behind each bolt without moving its locked end.
+      const quarrel = fanOwner === 'enemy_la1_brigand_quarrelmaster';
       // Reflected Pursuit has two independently travelling fronts. Neither
       // the bow nor the mirror stays dangerous after its arrow passes.
       const sunArrow = fanOwner === 'enemy_la4_jackal_sun_archer' ||
@@ -8491,7 +8494,7 @@ export class SceneModel {
       const quill = h.owner === 'boss' && h.attack === BARE_WING_VOLLEY;
       if (printed?.kind === 'boltLine' && h.phase === 'live' &&
           (quill || bearing || rake || h.card === 'W5' || hex || h.card === 'Crystal Hail Fan, Blizzard Caller' || h.card === 'Sunburst Split-Orb, Sun-Priestess' ||
-           sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
+           quarrel || sunArrow || fanOwner === 'enemy_la8_arbiter_of_rays' || fanOwner === 'enemy_la3_fen_hydra_spawn')) {
         lane = keptLane(lane, h.shape);
       }
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
