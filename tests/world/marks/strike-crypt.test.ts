@@ -1,15 +1,58 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { cardOf, widths } from '../../../src/world/marks/paint';
-import { cryptStrike } from '../../../src/world/marks/strike-crypt';
+import { cryptStrike, jawGrit } from '../../../src/world/marks/strike-crypt';
 import { at, enter, lordFixture, rideTo, tick, toPhase, untilStep, view } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
-import { reader, recorder, sidesOf } from './raster';
+import { item, reader, recorder, sidesOf } from './raster';
 
 const n = paintNumbers();
 const w = widths(n, 1 / 48, true, 1 / 96);
+
+it('keeps painted fangs on their side of the bite and fits both glass caps, never the spent grit', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  const fang = 'props-la4/small', band = 'field-la4/enemy_la4_pharaoh_of_dust_strike';
+  const sheet = { ...pack, frames: { [fang]: pack.frames[fang]!, [band]: pack.frames[band]! } };
+  const disk = { kind: 'round', x: 0, y: 0, r: 1, hole: 0 } as const;
+  const mark = item('hazard', { card: 'D4', lordMark: true, form: 'live', liveAt: 20, size: 1 });
+  const { sink, parts } = recorder(.01, 20);
+  const tips: number[] = [], caps: number[] = [];
+  const out: PictureSink = { ...sink, part(key, x, y, sx, sy, _rot, _tint, _alpha, _ax, _ay, _add, x0, y0, x1, y1) {
+    for (const u of [x0,x1]) for (const v of [y0,y1]) expect(Math.hypot(u,v)).toBeLessThan(disk.r);
+    if (key === fang) {
+      expect(sy < 0 ? y1 : y0).toBe(y);
+      expect(y0*y1).toBeGreaterThanOrEqual(0);
+      if (x !== 0) tips.push(Math.abs(y));
+    } else {
+      expect(key).toBe(band);
+      caps.push(Math.sign(sx));
+    }
+  } };
+  hold(sheet);
+  try {
+    cryptStrike(mark, disk, out, n, w);
+    expect(tips).toHaveLength(4);
+    expect(caps).toHaveLength(2);
+    cryptStrike(mark, disk, { ...out, now: 25 }, n, w);
+    expect(tips[4]!).toBeLessThan(tips[0]!);
+    caps.length = tips.length = 0;
+    for (const strikeBeat of [1, 2] as const) cryptStrike({ ...mark, card: 'D6', strikeBeat }, disk, out, n, w);
+    expect(caps).toEqual([1, 1, -1, -1]);
+    caps.length = parts.length = 0;
+    cryptStrike(mark, disk, { ...out, riderBox: () => ({ x0: -.1, x1: .1, y0: -.5, y1: .5 }) }, n, w);
+    expect(parts.length).toBeGreaterThan(0);
+    parts.length = 0;
+    jawGrit(mark, out);
+    expect(parts).toHaveLength(18);
+    expect(parts.every(p => p.shape === 'diamond')).toBe(true);
+    expect([...caps, ...tips]).toEqual([]);
+  } finally { drop(sheet); }
+});
 
 function draw(mark: WorldItem, now: number, rider = false) {
   const { sink, parts } = recorder(0, now);
