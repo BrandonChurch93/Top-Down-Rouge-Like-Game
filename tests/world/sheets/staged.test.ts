@@ -24,6 +24,7 @@ import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { ASK_AGAIN_AFTER, SHARED, askedLate, frame, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
 import type { WorldDoor } from '../../../src/world/index';
+import { drawnLengthL } from '../../../src/world/bodies/plan';
 import { STAGED, groupsOf, stagesOf } from '../../../src/world/sheets/levels';
 import { holdSide, openingKeep } from '../../../src/world/sheets/load';
 import { framesOfGroup } from '../../../src/world/sheets/pack';
@@ -202,6 +203,27 @@ describe('Highdawn live sheet recovery', () => {
     await settle();
     expect(attempts).toBe(2);
     expect(frameInfo(entry)).toBeNull();
+    const fieldKey = 'field-la8/enemy_la8_marble_acolyte';
+    const size = settingNumber('enemy_giant_body_radius_L');
+    const standing = land.frames[fieldKey]!;
+    const width = drawnLengthL('Giant') * standing.w / standing.h;
+    const now = ticksOf(settingNumber('boss_death_hitstop_s') + settingNumber('boss_death_fall_s') / 2);
+    for (const [state, suffix] of [['rest', ''], ['approach', '_stride'], ['tell', '_tell'],
+      ['strike', '_strike'], ['dying', '_fall']] as const) {
+      const item = Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'giant', size, state,
+        since: now - ticksOf(.32), speed: state === 'approach' ? 2 : 0,
+        facing: -1 as const, x: 3, y: 7, deadAt: state === 'dying' ? 0 : undefined });
+      const painted: string[] = [];
+      expect(layItem(item, { now, add: () => {}, picture: (key, x, y, w, h, _rot, _tint, _alpha, ax, ay) => {
+        if (!key.startsWith(fieldKey)) return;
+        painted.push(key);
+        expect([x, y, ax, ay]).toEqual([item.x, item.y, .5, 1]);
+        expect(w).toBeCloseTo(-width);
+        expect(h).toBeGreaterThan(0);
+      } })).toBe(true);
+      expect(painted).toEqual([fieldKey + suffix]);
+    }
+    expect(lookFor('enemy', look, 'boss')).toBeNull();
     // Repainting a stalled frame must not bypass the live retry deadline.
     for (let n = 0; n <= ASK_AGAIN_AFTER; ++n) lookFor('enemy', look, 'giant');
     step(door, ticksOf(1), ride);
@@ -213,7 +235,7 @@ describe('Highdawn live sheet recovery', () => {
     expect(step(door, 2 + ticksOf(1), ride).filter(f => f.startsWith(file(entry)))).toHaveLength(1);
     expect(step(door, 3 + ticksOf(1), ride)).toEqual([]);
     const keys: string[] = [];
-    layItem(Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'giant', size: 2 }),
+    layItem(Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'giant', size }),
       { now: 1, add: () => {}, picture: key => { keys.push(key); } });
     expect(keys.some(key => key.startsWith(giant + '/'))).toBe(true);
   });
