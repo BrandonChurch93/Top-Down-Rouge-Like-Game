@@ -130,13 +130,13 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     // Preserve progress on the current cooldown; a hit already due stays due.
     const { startAt, nextAt } = slot.own;
     if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
-      const left = (nextAt - now) / (nextAt - startAt);
       if (slot.item === 'censer') {
         // A smoke tick is a whole-tick interval. Collect never burns or heals.
         const period = ticksOf(Math.max(num('cooldown_min_s'), num('w_censer_tick_s_evolved') / build.derived.attackRateMult));
         slot.own['nextAt'] = now + Math.ceil(period * (nextAt - now) / (nextAt - startAt));
       } else if (slot.item === 'greatsword') {
         // Never start a fresh side cut while Oath's new circle can still hit.
+        const left = (nextAt - now) / (nextAt - startAt);
         const period = Math.max(num('cooldown_min_s'), num('w_greatsword_cooldown_s_evolved') / build.derived.attackRateMult);
         const scale = animScale(period, proseNumber('w_greatsword_cut3_end_s'));
         const finished = startAt + ticksOf(proseNumber('w_greatsword_cut3_hit_to_s') * scale);
@@ -160,6 +160,12 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
     const waves = shield.own['waves'];
     if (Array.isArray(waves) && waves.length) own['pendingShield'] = { form: shield.form, waves };
   } else if (ready.into === 'cathedral_of_dawn') {
+    // The smoke continues its interval (BALANCE-build.md l.30); only the new star starts ready.
+    const { startAt, nextAt } = carried(build, 'censer')!.own;
+    if (typeof startAt === 'number' && typeof nextAt === 'number' && startAt <= now && now < nextAt) {
+      const period = ticksOf(Math.max(num('cooldown_min_s'), num('f_cathedral_tick_s') / build.derived.attackRateMult));
+      own['nextAt'] = now + Math.ceil(period * (nextAt - now) / (nextAt - startAt));
+    }
     const ray = carried(build, 'saints_ray')!;
     const sweeps = ray.own['sweeps'];
     if (Array.isArray(sweeps) && sweeps.length) own['pendingRay'] = { form: ray.form, rank: ray.rank, sweeps };
