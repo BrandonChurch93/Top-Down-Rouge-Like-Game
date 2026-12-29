@@ -22,7 +22,7 @@ import { poolOf } from '../../../src/sim/cards/hand';
 import { levelBodies } from '../../../src/sim/director/index';
 import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { SHARED, askedLate, frame, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
+import { ASK_AGAIN_AFTER, SHARED, askedLate, frame, frameInfo, holdLeaving, install, leave, lookFor } from '../../../src/world/index';
 import type { WorldDoor } from '../../../src/world/index';
 import { STAGED, groupsOf, stagesOf } from '../../../src/world/sheets/levels';
 import { holdSide, openingKeep } from '../../../src/world/sheets/load';
@@ -160,7 +160,7 @@ it.each([
   } finally { leave(pack); }
 });
 
-describe('Highdawn field sheets without a separate look', () => {
+describe('Highdawn live sheet recovery', () => {
   const land = JSON.parse(readFileSync(join(ROOT, 'public/assets/la8/pack.json'), 'utf8')) as PackJson;
   const level = 'LA8.10';
   const base = 'field-la8/enemy_la8_the_dawn_archon_phase3';
@@ -168,8 +168,10 @@ describe('Highdawn field sheets without a separate look', () => {
   const open = base + '_open';
   const start = { ...firstRideStart(), firstRun: false, level } as const;
   const state = createSim(start, 5, 'computer', buildModules()).state;
-  const step = (door: WorldDoor, tick: number) =>
-    door.tend!(level, { ...state, clock: { ...state.clock, tick } }).map(fileOf);
+  const field = 'LA8.1';
+  const regular = createSim({ ...start, level: field }, 5, 'computer', buildModules()).state;
+  const step = (door: WorldDoor, tick: number, ride = state) =>
+    door.tend!(ride.meta.start.level, { ...ride, clock: { ...ride.clock, tick } }).map(fileOf);
   const paint = () => {
     const keys: string[] = [];
     const archon = Object.assign(blankItem(), {
@@ -179,6 +181,76 @@ describe('Highdawn field sheets without a separate look', () => {
     return keys;
   };
   afterEach(() => { beforeSheet = undefined; leave('la8'); });
+
+  const giantLevel = 'LA8.4';
+  const giant = 'body-la8-giant-marble-acolyte';
+  const entry = giant + '/entry-1';
+  const look = 'enemy_la8_giant_marble_acolyte';
+  const ride = createSim({ ...start, level: giantLevel }, 5, 'computer', buildModules()).state;
+
+  it('recovers the scheduled giant before its entrance without a second request from sight', async () => {
+    page(shared, land);
+    const door = install(BASE, [SHARED, 'la8']);
+    let attempts = 0;
+    beforeSheet = async src => {
+      if (src.startsWith(file(entry)) && ++attempts <= 2) throw Error('offline');
+    };
+    expect(await door.enter(giantLevel, undefined, null)).toBe(true);
+    expect(await door.enter(giantLevel, undefined, ride)).toBe(true);
+    expect(attempts).toBe(1);
+    step(door, 1, ride);
+    await settle();
+    expect(attempts).toBe(2);
+    expect(frameInfo(entry)).toBeNull();
+    // Repainting a stalled frame must not bypass the live retry deadline.
+    for (let n = 0; n <= ASK_AGAIN_AFTER; ++n) lookFor('enemy', look, 'giant');
+    step(door, ticksOf(1), ride);
+    expect(attempts).toBe(2);
+    step(door, 1 + ticksOf(1), ride);
+    await settle();
+    expect(attempts).toBe(3);
+    expect(frame(entry)).not.toBeNull();
+    expect(step(door, 2 + ticksOf(1), ride).filter(f => f.startsWith(file(entry)))).toHaveLength(1);
+    expect(step(door, 3 + ticksOf(1), ride)).toEqual([]);
+    const keys: string[] = [];
+    layItem(Object.assign(blankItem(), { kind: 'enemy' as const, look, form: 'giant', size: 2 }),
+      { now: 1, add: () => {}, picture: key => { keys.push(key); } });
+    expect(keys.some(key => key.startsWith(giant + '/'))).toBe(true);
+  });
+
+  it.each(['download', 'upload'])('retires the giant %s when changing levels on a reused pack', async phase => {
+    page(shared, land);
+    const door = install(BASE, [SHARED, 'la8']);
+    let attempts = 0;
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    beforeSheet = async src => {
+      if (!src.startsWith(file(entry))) return;
+      if (++attempts === 1) throw Error('offline');
+      if (phase === 'download' && attempts === 2) await gate;
+    };
+    try {
+      expect(await door.enter(field, undefined, regular)).toBe(true);
+      expect(attempts).toBe(0);
+      expect(await door.enter(giantLevel, undefined, null)).toBe(true);
+      const begun = door.enter(giantLevel, undefined, ride);
+      expect(attempts).toBe(1);
+      expect(await begun).toBe(true);
+      step(door, 1, ride);
+      await settle();
+      expect(attempts).toBe(2);
+      expect(!!frame(entry)).toBe(phase === 'upload');
+      expect(await door.enter(field, undefined, regular)).toBe(true);
+      release();
+      await settle();
+      expect(step(door, ticksOf(10), regular)).toEqual([]);
+      expect(frameInfo(entry)).toBeNull();
+      expect(attempts).toBe(2);
+      expect(await door.enter(giantLevel, undefined, ride)).toBe(true);
+      expect(frame(entry)).not.toBeNull();
+      expect(attempts).toBe(3);
+    } finally { release(); }
+  });
 
   it('recovers the Archon opening during play after an interrupted load without another sighting', async () => {
     page(shared, land);
@@ -210,8 +282,6 @@ describe('Highdawn field sheets without a separate look', () => {
   it('drops the in-flight Archon retry when the next ride no longer needs the finale', async () => {
     page(shared, land);
     const door = install(BASE, [SHARED, 'la8']);
-    const field = 'LA8.1';
-    const regular = createSim({ ...start, level: field }, 5, 'computer', buildModules()).state;
     let attempts = 0;
     let release!: () => void;
     const gate = new Promise<void>(resolve => { release = resolve; });
