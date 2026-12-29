@@ -5,6 +5,48 @@ import { cutSink, lessOf } from '../../../src/world/marks/hole';
 import { rush } from '../../../src/world/marks/rush';
 import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { item, recorder } from './raster';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { asWorldItem } from '../../../src/scenes/level/kinds';
+import { skylordOwn } from '../../../src/sim/boss/skylord';
+import { bossFixture, enter, rideTo, until } from '../../sim/boss/helpers';
+import { fightOf } from '../../sim/boss/role-helpers';
+import { hazard } from '../../../src/world/marks/paint';
+
+it('keeps the Moth’s painted hooks inside the ring on the last live Swoop tick', () => {
+  const where = fightOf('Skylord', false, 7);
+  const f = bossFixture({ level: where.level });
+  enter(f, where.fight);
+  rideTo(f, { x: 0, y: .65 });
+  const role = skylordOwn(f.state.boss!);
+  until(f, () => role.attack === 'swoop' && role.phase === 'strike' && f.state.clock.tick === role.until - 1, 'last dive tick');
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const ground = model.list(f.state, 1).find(i => i.kind === 'hazard' && i.id === role.hazard && !i.edges && !i.line)!;
+  const ring = ground.paintCut!.ring!;
+  const box = ground.liveBox!;
+  const len = Math.hypot(box.hx, box.hy);
+  expect(Math.hypot(box.x + box.hx - ring.x, box.y + box.hy - ring.y)).toBeCloseTo(ring.r);
+  const key = 'field-la7/enemy_la7_deaths_head_moth_strike';
+  const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
+  const sheet = { ...pack, frames: { [key]: pack.frames[key]! } };
+  let claws = 0;
+  const draw: PictureSink = { ...recorder(.008, f.state.clock.tick).sink,
+    part(name, x, y, _sx, _sy, rot, _tint, _alpha, _ax, _ay, _add, l, t, r, b) {
+      expect(name).toBe(key);
+      for (const u of [l-x, r-x]) for (const v of [t-y, b-y]) {
+        const px = x + u*Math.cos(rot) - v*Math.sin(rot);
+        const py = y + u*Math.sin(rot) + v*Math.cos(rot);
+        expect(Math.hypot(px - ring.x, py - ring.y)).toBeLessThan(ring.r);
+        const dx = px - box.x, dy = py - box.y;
+        expect(Math.abs(dx*box.hx + dy*box.hy)).toBeLessThan(len*len);
+        expect(Math.abs(dy*box.hx - dx*box.hy)).toBeLessThan(box.w*len);
+      }
+      claws++;
+    } };
+  hold(sheet);
+  try { hazard(asWorldItem(ground), draw); } finally { drop(sheet); }
+  expect(claws).toBe(6);
+});
 
 it('alternates the Hob hooves and pairs the moth hooks inside their moving fronts', () => {
   const pack = JSON.parse(readFileSync('public/assets/la7/pack.json', 'utf8')) as PackJson;
