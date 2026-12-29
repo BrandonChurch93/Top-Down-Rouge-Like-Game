@@ -662,14 +662,14 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faceButton = behind && pages && register.parts['cap.round']
     ? addressOf(register.parts['cap.round'].file) : undefined;
   let rewardBody: string | undefined;
-  // The land plaques work without their flags and terrain. Leaving the
-  // map must not make Level Select or Ride Out wait for those paintings.
-  const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address)
-    || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
-  // Loadout's mount tiles have separate portraits from the equipped body.
-  // Let them arrive like a refit, without holding Back or the ride's short kit.
+  // Stable can start Loadout's head portraits before Loadout marks its
+  // tiles optional. Never join those requests in the ride's short kit.
   const mountTiles = new Set(behind && pages ? Object.entries(register.parts)
     .filter(([name]) => name.startsWith('portrait.mount_')).map(([, part]) => addressOf(part.file)) : []);
+  // The land plaques work without their flags and terrain. Leaving the
+  // map must not make Level Select or Ride Out wait for those paintings.
+  const background = (address: string): boolean => address === faceButton || optionalArt.has(address) || optionalTiles.has(address) || mountTiles.has(address)
+    || (behind && pages !== null && (address === FIRST_MAP_GROUND || address.startsWith('assets/ui/world-map/')));
   const textures = new Map<string, Texture>();
   // The opening ground, rider, wordmark and closed chest have embedded previews. Keep them outside
   // textures so normal loading, retries and the full-size cache stay intact.
@@ -735,7 +735,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     const comes = boundedKit(signal => from.load(address, signal)).then((texture) => {
       coming.delete(address);
       const lateReward = rewardBody === address && at === RIDE;
-      if (lateReward || ((scenery.has(address) || sidePaintings.has(address)) &&
+      if (lateReward || ((scenery.has(address) || sidePaintings.has(address) || mountTiles.has(address)) &&
           (at === RIDE || !heldIn(register, at ?? MENUS, family(), land(), pageTold).includes(address)))) {
         void from.unload(address).catch(() => undefined);
         return;
