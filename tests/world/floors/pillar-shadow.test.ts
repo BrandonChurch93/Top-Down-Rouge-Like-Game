@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { paintGround } from '../../../src/world/floors/index';
+import { drop, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { feetOf, floor } from '../../../src/world/floors/layout';
 import { PILLAR_SHADOW, SHADOW_STEPS } from '../../../src/world/floors/look';
 import solids from '../../../src/world/floors/solids.json';
@@ -56,6 +57,23 @@ describe('the pillars\' shadows lie with the ground, under every mark and every 
   const box = { cx: (bounds.x0! + bounds.x1!) / 2, cy: (bounds.y0! + bounds.y1!) / 2, w: bounds.x1! - bounds.x0!, h: bounds.y1! - bounds.y0! };
   const item = { kind: 'ground', id: 0, x: box.cx, y: box.cy, x2: box.w, y2: box.h, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 } as WorldItem;
   const DISC = 'disc';
+
+  it('beds the Keep plinths to the blocking edge on the ground below Ram warnings', ({ onTestFinished }) => {
+    const pack = JSON.parse(readFileSync(join(ROOT, 'public/assets/la1/pack.json'), 'utf8')) as PackJson;
+    hold(pack);
+    onTestFinished(() => drop(pack));
+    const ground = laidBy({ ...item, bounds });
+    const stone = ground.filter(p => p.what === 'floor-la1/solid_medium_rubble');
+    expect(stone).toHaveLength(feetOf(bounds)!.length);
+    expect(pillars.length).toBeGreaterThan(0);
+    for (const { shape } of pillars) {
+      if (shape.kind !== 'circle') throw new Error('Expected a courtyard pillar');
+      expect(ground).toContainEqual({ what: DISC, x: shape.x, y: shape.y, sx: shape.r, sy: shape.r, alpha: 1 });
+      const toe = stone.find(p => p.x === shape.x && p.y > shape.y && p.y < shape.y + shape.r)!;
+      expect(toe.y + toe.sy / 2).toBeGreaterThan(shape.y + .9 * shape.r);
+      expect(toe.y + toe.sy / 2).toBeLessThanOrEqual(shape.y + shape.r);
+    }
+  });
 
   it('on a ground that carries the Courtyard\'s legal ground the painter lays, after all its floor, one shadow at each pillar the rules hold: the pillar\'s own width, the plan\'s strength', { timeout: RIDE_MS }, () => {
     expect(pillars.length).toBeGreaterThan(0);
