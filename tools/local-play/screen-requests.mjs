@@ -10,7 +10,8 @@ export function screenRequests(onFailure = () => {}) {
     }
   };
   const chunks = new Map();
-  const waiting = new Map();
+  const waiting = new Set();
+  const active = new Map();
   let interrupted = new Set();
   const screen = (name, reload) => {
     if (chunks.has(name)) return chunks.get(name);
@@ -37,25 +38,29 @@ export function screenRequests(onFailure = () => {}) {
         };
         // A native import cannot be aborted. Go around a silent module-map
         // entry once, then give control to the existing Back / Try Again UI.
-        retry = (demand = false) => {
-          if (!waiting.delete(retry)) return;
-          race ||= demand;
+        retry = (demand = false, pressed = false) => {
+          if (!waiting.delete(retry) && !pressed) return;
+          // A press can bypass both silent URLs. Any success still wins,
+          // but a fresh rejection should return control to the player.
+          race = !pressed && (race || demand);
           clearTimeout(timer);
           // Race the small opening plan early, without bringing the visible
           // offer or final timeout forward. Only one timer is live at a time.
-          if (opening) timer = setTimeout(() => {
+          if (opening && !pressed) timer = setTimeout(() => {
             titleWait(name);
             timer = setTimeout(lost, 18_000);
           }, 9_000);
           else timer = setTimeout(lost, 18_000);
           start();
         };
-        waiting.set(retry, next === 0 ? name : null);
+        waiting.add(retry);
+        active.set(name, { retry, first: next === 0 });
         timer = opening ? setTimeout(retry, 3_000)
           : setTimeout(() => { titleWait(name); retry(); }, 12_000);
         start();
       });
       held = loading.finally(() => {
+        active.delete(name);
         waiting.delete(retry);
         interrupted.delete(retry);
         clearTimeout(timer);
@@ -75,25 +80,25 @@ export function screenRequests(onFailure = () => {}) {
   };
   // The map and its selected layout load in series. Spend at most one
   // alternate on the actual outstanding chunk, never on another pose.
-  screen.demand = (id, family, pct, moment) => {
+  screen.demand = (id, family, pct, moment, pressed = false) => {
     const map = './map_' + id + '-';
     const layout = './layouts-' + family + (pct === 100 ? '' : '_t' + pct) + '-' + id + '-';
     // Match layoutScript's device twins as well as its unsuffixed poses.
     const device = /^.+_(keys|pad)(?:_not_approved)?$/.exec(moment)?.[1];
-    for (const [retry, name] of waiting) {
-      if (!name) continue;
+    for (const [name, { retry, first }] of active) {
+      if (!first && !pressed) continue;
       if (!name.startsWith(map)) {
         if (!name.startsWith(layout)) continue;
         if (/^(keys|pad)-/.exec(name.slice(layout.length))?.[1] !== device) continue;
       }
-      retry(true);
+      retry(true, pressed);
       return;
     }
   };
   // Back alone spends no request. On the next launch, bring forward the
   // single retry only for imports still waiting from the abandoned ride.
   screen.ride = action => {
-    if (action === 'back') interrupted = new Set(waiting.keys());
+    if (action === 'back') interrupted = new Set(waiting);
     else if (action === 'start') {
       for (const retry of interrupted) retry();
       interrupted.clear();
